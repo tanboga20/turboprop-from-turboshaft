@@ -9,6 +9,8 @@
 | `figures/phases/en`, `figures/phases/tr` | Figures of the analyses of each phase (prefixes `p0_` to `p3_`) |
 | `figures/step36` … `figures/step312` | Figures of the Phase 3 analyses, written by the tools in `calc/` and `comparison/` |
 | `notes/` | One page per phase with the main numbers and decisions |
+| `verification/` | Checks that do not share the study's assumptions: hand calculations, a full rerun of the tools, the gear and bearing tools on the ISO worked examples |
+| `figures/readme/` | Pictures and animations of the front page |
 
 **TR.** Projenin final raporu, şekilleri ve kısa notları, Türkçe ve İngilizce.
 
@@ -19,3 +21,5 @@
 | `figures/phases/en`, `figures/phases/tr` | Her fazın analiz şekilleri (`p0_` – `p3_` önekleri) |
 | `figures/step36` … `figures/step312` | Faz 3 analizlerinin şekilleri; `calc/` ve `comparison/` araçları yazar |
 | `notes/` | Her faz için ana sayıları ve kararları veren birer sayfa |
+| `verification/` | Çalışmanın varsayımlarını paylaşmayan kontroller: el hesapları, araçların baştan yeniden çalıştırılması, dişli ve rulman araçlarının ISO çözümlü örnekleriyle denenmesi |
+| `figures/readme/` | Ana sayfanın görselleri ve animasyonları |

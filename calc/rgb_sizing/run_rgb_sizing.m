@@ -1,7 +1,8 @@
-function R = run_rgb_sizing(out_dir)
+function R = run_rgb_sizing(out_dir, in)
 %RUN_RGB_SIZING  Full step 1.3 search of layout O: every valid design, the selection, tables and plot.
 %   run_rgb_sizing              run from the repo root; writes to calc/results/step13
 %   R = run_rgb_sizing(out_dir)
+%   R = run_rgb_sizing(out_dir, in)   with your own inputs (see try_it.m)
 %
 %   Sizes stage 1 for every first-stage tooth pair and stage 2 for every
 %   valid tooth-count set (tooth_sets), then the shafts, bearings, critical
@@ -29,7 +30,9 @@ end
 if ~exist(out_dir, 'dir')
     mkdir(out_dir);
 end
-in = rgb_inputs();
+if nargin < 2 || isempty(in)
+    in = rgb_inputs();
+end
 tic
 
 % Every valid tooth-count set; stage 1 depends only on the first-stage pair

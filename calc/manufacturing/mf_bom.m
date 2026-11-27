@@ -28,7 +28,7 @@ P = {
  'sun_quill',      'RGB-P106', 'Sun quill shaft 50/30, fixed and crowned splines', 'make', 'S43';
  'planet',         'RGB-P107', 'Planet gear z 37, m 2, b 70; bore = outer race of the planet bearing', 'make', 'P53';
  'planet_rollers', 'RGB-P108', 'Planet bearing roller set, 18 rollers 7.5 x 56, full complement (matched set per planet)', 'buy', 'supplier';
- 'brg_NU1024',     'RGB-P109', 'Propeller shaft roller bearing NU1024 class (aerospace)', 'buy', 'supplier';
+ 'brg_NU1024',     'RGB-P109', 'Propeller shaft roller bearings: NU1024 at z 134 and NJ1024 at z 413 (push-in standby, rib outboard), aerospace class', 'buy', 'supplier';
  'brg_QJ1024',     'RGB-P110', 'Propeller shaft four-point contact bearing QJ1024 class (aerospace)', 'buy', 'supplier';
  'qj_housing',     'RGB-P111', 'Propeller bearing housing on the case nose', 'make', 'Ti64';
  'nut_KM24',       'RGB-P112', 'Propeller shaft nut M120 with locking key', 'make', 'S43';

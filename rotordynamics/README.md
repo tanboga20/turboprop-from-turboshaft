@@ -1,6 +1,6 @@
 # rotordynamics
 
-**EN.** Rotordynamics models of the RGB shafts and the power turbine shaft, built with [ROSS](https://github.com/petrobras/ross) (Rotordynamic Open-Source Software). Phase 2 adds the power turbine shaft and the RGB input shaft, the support stiffness from the housing model and the bearing dampers. The T700 power turbine shaft already runs above its bending critical speed, so this analysis is central to the shaft design.
+**EN.** Rotordynamics models of the RGB shafts and the power turbine shaft, built with [ROSS](https://github.com/petrobras/ross) (Rotordynamic Open-Source Software). Phase 2 added the power turbine shaft and the RGB input shaft, the support stiffness from the housing model and the bearing dampers. The T700 power turbine shaft already runs above its bending critical speed, so this analysis is central to the shaft design.
 
 Step 1.4: `prop_shaft_campbell.py`, the Campbell diagram of the propeller shaft (Section 4 of the Phase 1 report). Results with bearings of 5e7 to 1e9 N/m:
 
@@ -13,7 +13,7 @@ The script writes `results/campbell.csv`, `results/crossings.csv`, `results/unba
 
 Step 2.1: `step21_reference.py` writes the expected values of the step 2.1 MATLAB tests (`calc/tests/step21_test_cases.csv`, TC18–TC23) from ROSS and closed forms: the Phase 1 model above, and the 120/100 mm shaft chosen in step 2.1 with each bearing in series with a housing seat (ROSS point masses and linked bearing elements). The MATLAB rotor model in `calc/rotor_damper/` matches all 27 values within 0.008%. Section 2.1 of the Phase 2 report explains the result: the backward whirl is solved by a stiffer thin-walled shaft, not by a squeeze-film damper.
 
-**TR.** [ROSS](https://github.com/petrobras/ross) (Rotordynamic Open-Source Software) ile kurulan RGB milleri ve güç türbini mili rotor dinamiği modelleri. Faz 2'de güç türbini mili ve RGB giriş mili, gövde modelinden gelen yatak yuvası rijitlikleri ve yatak sönümleyicileri eklenecek. T700'ün güç türbini mili zaten eğilme kritik hızının üzerinde çalıştığı için bu analiz mil tasarımının merkezinde.
+**TR.** [ROSS](https://github.com/petrobras/ross) (Rotordynamic Open-Source Software) ile kurulan RGB milleri ve güç türbini mili rotor dinamiği modelleri. Faz 2'de güç türbini mili ve RGB giriş mili, gövde modelinden gelen yatak yuvası rijitlikleri ve yatak sönümleyicileri eklendi. T700'ün güç türbini mili zaten eğilme kritik hızının üzerinde çalıştığı için bu analiz mil tasarımının merkezinde.
 
 1.4 adımı: `prop_shaft_campbell.py`, pervane milinin Campbell diyagramı (Faz 1 raporunun 4. bölümü). 5e7 ile 1e9 N/m arası yatak rijitlikleriyle sonuçlar:
 

@@ -2,6 +2,8 @@
 
 # Turboşafttan Turboproba: Güç Aktarımı
 
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=tanboga20/turboprop-from-turboshaft&file=try_it.m)
+
 Bir helikopter motoru nasıl uçak motoruna dönüştürülür? Turboşaftın güç türbini dakikada 22.000 devirle döner; pervanenin ise 1.700 devirle dönmesi gerekir. Bu depo, T700 sınıfı bir çekirdek üzerine kurulan 1.200 shp'lik (895 kW) bir turboprop için aradaki her şeyi tasarlıyor: çıkış mili, iki kademeli redüksiyon dişli kutusu (RGB), yataklar, aksesuar tahrikleri ve yağlama. Gereksinimlerden imalat resimlerine kadar.
 
 <p align="center">
@@ -43,7 +45,7 @@ Bu, Hamit Tanboğa'nın bireysel bir tasarım çalışmasıdır. Bir uçak motor
 - **Tasarımın hikâyesini oku:** [final raporu](docs/final_report_tr.pdf) ya da birer sayfalık [faz notları](docs/notes/).
 - **CAD modelini ücretsiz bir programla aç:** bütün parçalar ve montajın tamamı [`cad/step/`](cad/step/) içinde STEP olarak duruyor (FreeCAD, eDrawings, CAD Assistant).
 
-**MATLAB ile (R2023b ya da daha yeni)**
+**MATLAB ile (R2023b ya da daha yeni)**, kendi bilgisayarında ya da yukarıdaki MATLAB Online düğmesiyle tarayıcıda
 
 ```matlab
 % depo klasöründe

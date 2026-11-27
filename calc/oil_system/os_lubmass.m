@@ -51,5 +51,5 @@ ms = in.mist;
 W.V_acc = 1.0e-3 * 31 * 6 * ms.V_margin;              % L: 1 mL/min per contact, 6 min, margin
 W.mist_parts = struct('oil', W.V_acc * li.oil.rho15 / 1000, 'accumulator', max(W.V_acc * ms.m_acc_per_L, ms.m_acc_min), ...
                       'valve', ms.m_valve, 'lines', ms.m_lines, 'bleed_line', ms.m_air_line);
-W.mist = sum(struct2array(W.mist_parts));
+W.mist = sum(cellfun(@(v) sum(v(:)), struct2cell(W.mist_parts)));
 end

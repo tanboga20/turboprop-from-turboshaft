@@ -23,7 +23,7 @@ Inputs: 895 kW, 22,000 rpm, gears 31/110 (m_n 2, β 15°) and 45/37/119 (m 2), f
 
 ## 2. Full rerun of the tools
 
-`run_all_tests` (this repository, MATLAB R2023b Update 7, PDE Toolbox 23.2) was run on a clean clone together with the full runs of steps 3.2, 3.4, 3.5 and 3.6. Results: see section 4.
+`run_all_tests` (this repository, MATLAB R2023b Update 7, PDE Toolbox 23.2) was run on a clean clone together with the full runs of steps 3.2, 3.4, 3.5 (48 min) and 3.6 (88 min). Results: see section 4.
 
 The step 1.3 sizing search (`try_it` with the original inputs) reproduces the Phase 1 report exactly: 6,367 valid tooth sets, 5,733 valid designs, lightest five planets at 78.7 kg, 109 of 109 test values.
 
@@ -56,13 +56,15 @@ Verdict: **correct, no formula errors found.** Three differences are explained:
 
 | Check | Result |
 | --- | --- |
-| `run_all_tests` on a clean clone | 18 of 18 test suites pass, 1,438 values, 0 failures; steps 3.5 and 3.6 (long finite element runs) checked separately with `run_all_tests('full')`, see below |
+| `run_all_tests` on a clean clone, with the full runs of steps 3.5 and 3.6 | **20 of 20 test suites pass, 1,699 values, 0 failures** |
 | Reproducibility of the committed tables | The full runs rewrite the committed tables and parameter files with the same numbers. One text difference was found and fixed: the step 3.4 BOM writer still had the old description of the propeller shaft bearings P109 (`calc/manufacturing/mf_bom.m`) |
 | Step 1.3 sizing search | identical to the Phase 1 report |
 | Hand checks (section 1) | all match |
 | ISO/TR 6336-30 examples (section 3) | contact within 0.3 %, root within 0.35 % with the 2006 forms; no formula errors |
 | Bearing rating (section 3) | identical to the ISO/TR 1281-1 formulas |
-| Steps 3.5 and 3.6 full runs | in progress |
+| GitHub Actions (Linux, MATLAB R2023b + PDE Toolbox only) | the 18 quick suites pass on every push (3.5 and 3.6 need 2.5 h and run only locally) |
+| Step 3.5 full run (3-D finite elements, 48 min) | test 60 of 60 values; the finite element results match the Phase 3 notes for the planetary case (35–36 MPa at limit load, yield safety 5.37–5.42), the seat stiffness (1.0–1.3e8 N/m) and the flange slip safety (0.52). **Open:** the carrier yield safety under LD-08 comes out 2.25 in the plates and 2.15 at the pin bores, against 2.53 in the note; still above 2, the cause (a later design change such as the pin press fit) is to be confirmed |
+| Step 3.6 full run (forced response, 88 min) | test 201 of 201 values; planet modes 3,309 / 4,008 / 6,658 / 7,370 Hz and the hot Goodman safety at the planetary case flange junction 1.21, as in the Phase 3 notes |
 
 **What this does not cover.** The checks confirm that the tools apply their methods correctly. They do not replace the tests of the verification plan (requirements v4: 25 tests, 39 requirements that need a test), and they do not check the design inputs themselves (load spectrum, material data, supplier values marked TBD).
 
@@ -73,6 +75,6 @@ Verdict: **correct, no formula errors found.** Three differences are explained:
 **TR.** MATLAB testleri her aracı aynı yöntemin bağımsız bir Python uygulamasıyla karşılaştırır. Bu, iki kodun aynı sonucu verdiğini gösterir; ikisinin de aynı yanlış okuduğu bir yöntemi yakalayamaz. Bu klasör, çalışmanın varsayımlarını paylaşmayan kontroller ekliyor:
 
 - **El hesapları (bölüm 1):** oranlar (12,932, hedefin %0,07 altında), devirler, torklar, eksenler arası mesafe (145,97 mm), eş eksenlilik (45 + 2·37 = 119), eşit planet aralığı (164/4 = 41), planet uçları arasındaki boşluk (38,0 mm) ve hunting-tooth koşulu. Hepsi çalışmayla aynı.
-- **Araçların baştan çalıştırılması (bölüm 2, 4):** temiz bir kopyada 18 test paketinin 18'i geçiyor (1.438 değer, 0 hata). 1.3 boyutlandırma araması Faz 1 raporunu birebir tekrarlıyor (6.367 diş takımı, 5.733 geçerli tasarım). Tam koşular, commit edilmiş tabloları aynı sayılarla yeniden yazıyor; bulunan tek metin farkı (P109 rulman açıklaması) düzeltildi.
+- **Araçların baştan çalıştırılması (bölüm 2, 4):** temiz bir kopyada, 3.5 ve 3.6'nın tam koşularıyla birlikte 20 test paketinin 20'si geçiyor (1.699 değer, 0 hata). 1.3 boyutlandırma araması Faz 1 raporunu birebir tekrarlıyor (6.367 diş takımı, 5.733 geçerli tasarım). Tam koşular, commit edilmiş tabloları aynı sayılarla yeniden yazıyor; bulunan tek metin farkı (P109 rulman açıklaması) düzeltildi. Hızlı 18 paket GitHub Actions'ta (Linux, yalnızca PDE Toolbox) her gönderimde geçiyor; 3.5 ve 3.6 toplam 2,5 saat sürdüğü için yalnızca yerelde koşuyor. Adım 3.6'nın koşusu (88 dakika) 201 değerin 201'ini tutturuyor; planet modları ve sıcak durumda flanş bağlantısının Goodman emniyeti (1,21) Faz 3 notlarıyla aynı. Adım 3.5'in 3B sonlu eleman koşusu (48 dakika) 60 değerin 60'ını tutturuyor; planet kademesi gövdesi (sınır yükte 35–36 MPa, akma emniyeti 5,4), yatak yuvası rijitliği ve flanş kayma emniyeti (0,52) Faz 3 notlarıyla aynı. **Açık:** LD-08 yükünde taşıyıcının akma emniyeti notta 2,53, bu koşuda 2,15–2,25; 2'nin üstünde, nedeni (örneğin sonradan eklenen pim presi) doğrulanacak.
 - **ISO çözümlü örnekleri (bölüm 3):** dişli aracı ISO/TR 6336-30'un iki örneğinde (helisel ve düz) temas gerilmesini %0,3, 2006 baskısının formları geri konunca diş dibi gerilmesini %0,35 içinde tutturuyor; formül hatası yok. Araç ISO 6336-3'ün güncel 2019 baskısını kullanıyor; örnekler 2006 baskısına göre hazırlanmış; helisel dişlide 2019 baskısı yaklaşık %12 daha düşük diş dibi gerilmesi verir. Rulman aracı ISO/TR 1281-1 formülleriyle birebir aynı.
 - **Kapsam dışı:** bu kontroller doğrulama planındaki testlerin (25 test) yerini tutmaz ve tasarım girdilerini (yük spektrumu, malzeme verileri, TBD tedarikçi değerleri) kontrol etmez.

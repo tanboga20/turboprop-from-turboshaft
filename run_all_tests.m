@@ -84,8 +84,19 @@ summary = table(names, values, fails, round(seconds, 1), status, ...
     'VariableNames', {'test', 'values', 'failures', 'seconds', 'status'});
 disp(summary)
 ran = ~startsWith(summary.status, "SKIPPED");
-fprintf('TOTAL: %d tests run, %d values checked, %d failures, %d skipped, %d not passing\n', ...
+total = sprintf('%d tests run, %d values checked, %d failures, %d skipped, %d not passing', ...
     sum(ran), sum(values), sum(fails), sum(~ran), sum(ran & summary.status ~= "PASS"));
+fprintf('TOTAL: %s\n', total);
+md = getenv('GITHUB_STEP_SUMMARY');         % on GitHub Actions: show the table on the run page
+if ~isempty(md)
+    fid = fopen(md, 'a');
+    fprintf(fid, '### MATLAB tests\n\n%s\n\n| Test | Values | Failures | Seconds | Status |\n| --- | --- | --- | --- | --- |\n', total);
+    for k = 1:n
+        fprintf(fid, '| %s | %d | %d | %.1f | %s |\n', names(k), values(k), fails(k), seconds(k), ...
+                strrep(char(status(k)), '|', '/'));
+    end
+    fclose(fid);
+end
 if any(ran & summary.status ~= "PASS")
     error('run_all_tests:failed', 'Some tests did not pass.');
 end

@@ -2,7 +2,7 @@
 
 # From Turboshaft to Turboprop: the Power Transmission
 
-[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=tanboga20/turboprop-from-turboshaft&file=try_it.m)
+[![MATLAB tests](https://github.com/tanboga20/turboprop-from-turboshaft/actions/workflows/matlab-tests.yml/badge.svg)](https://github.com/tanboga20/turboprop-from-turboshaft/actions/workflows/matlab-tests.yml) [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=tanboga20/turboprop-from-turboshaft&file=try_it.m)
 
 How do you turn a helicopter engine into an aircraft engine? A turboshaft's power turbine spins at 22,000 rpm; a propeller has to turn at 1,700 rpm. This repository designs everything in between for a 1,200 shp (895 kW) turboprop built on a T700-class core: the output shaft, a two-stage reduction gearbox (RGB), bearings, accessory drives and lubrication, from requirements to manufacturing drawings.
 

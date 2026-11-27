@@ -32,6 +32,9 @@ tests = dir(fullfile(root, 'calc', '**', 'test_*.m'));
 [~, order] = sort(cellfun(@step_key, {tests.name}));
 tests = tests(order);
 n = numel(tests);
+if n < 20
+    error('run_all_tests:missing', 'Found %d test files, expected 20.', n);
+end
 names = strings(n, 1); values = zeros(n, 1); fails = zeros(n, 1);
 seconds = zeros(n, 1); status = strings(n, 1);
 

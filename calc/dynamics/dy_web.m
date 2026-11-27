@@ -99,7 +99,7 @@ nge = numel(ige);
 % web thickness from the hub and from the rim (linearised over the thickness)
 crn = [[p.r_hub p.r_hub p.r_rim p.r_rim] / 1000; zw(1) zw(2) zw(1) zw(2)];
 bnd = unique(A.E(:));
-far = bnd(min(pdist2(X(:, bnd)', crn'), [], 2) > in.r_corner);
+far = bnd(min(sqrt(sum((permute(X(:, bnd)', [1 3 2]) - permute(crn', [3 1 2])).^2, 3)), [], 2) > in.r_corner);   % pdist2 without the Statistics Toolbox
 rs = [p.r_hub + p.t_web / 2, p.r_rim - p.t_web / 2] / 1000;
 Lin = cell(1, 2);  Nsec = cell(1, 2);
 for s = 1:2

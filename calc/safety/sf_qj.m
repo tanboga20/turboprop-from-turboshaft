@@ -51,8 +51,8 @@ Q.phases = table(["(i) mist run under positive thrust (push-in onto the mist-fed
                  'VariableNames', {'phase_en', 'phase_tr', 'duration_s', 'load_path', 'load_kN', 'qj_state', 'p'});
 % mass roll-up (SYS-06)
 ms = q.mass;
-Q.mass_changes = sum(struct2array(ms)) + (Lp.m_total - 0.4573);   % against the G1 P116 total of 0.4573 kg
-Q.rollup = in.ft.sys06.base + in.ft.sys06.thread + Lp.m_total + sum(struct2array(ms));
+Q.mass_changes = sum(cellfun(@(v) sum(v(:)), struct2cell(ms))) + (Lp.m_total - 0.4573);   % against the G1 P116 total of 0.4573 kg
+Q.rollup = in.ft.sys06.base + in.ft.sys06.thread + Lp.m_total + sum(cellfun(@(v) sum(v(:)), struct2cell(ms)));
 Q.offsets = sum([q.offsets{:, 2}]);
 Q.rollup_net = Q.rollup + Q.offsets * (Q.rollup > in.ft.sys06.limit);
 end

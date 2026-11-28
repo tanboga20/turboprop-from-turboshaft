@@ -60,10 +60,7 @@ end
 V.bench.ref = (2 + (1 - 0.2)^3) / (1 - 0.2);
 
 % Limit load and the boundary conditions a submodel inherits
-W = in.m_prop * in.g;
-R_out = in.nz * W * (1 + in.a / in.span) + in.M_gyro * 1e3 / in.span;
-R_in = -(in.nz * W * in.a / in.span + in.M_gyro * 1e3 / in.span);
-L = struct('R_in', R_in, 'R_out', -R_out, 'F_ax', in.F_ax);
+L = hs_loads(in);
 A = @(s) 2 * pi * s(2) * s(1) * 1e-6;
 bc = struct('type', {'fixed', 'traction', 'traction'}, ...
             'seg', {[129.5 0 153.5 0], [90 132 90 160], [90 412 90 446]}, ...

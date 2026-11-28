@@ -8,13 +8,17 @@ classdef Recorder < handle
     %   The value column is a cell column so numbers and text both fit.
     %   checks  : struct array (fields quantity, value, op, limit, pass), built with
     %     gbd.trace.check; may be empty.
+    %   note_tr, note_en : optional text in Turkish and English (stored as '' when left
+    %     out): what the formula and the tables do not say, such as the definition of a
+    %     symbol the calculation does not return, with its file and line.
     %   add(rec, e) validates and appends (errors gbd:trace:field, gbd:trace:duplicate).
     properties (Access = private)
         list = struct('id', {}, 'title_tr', {}, 'title_en', {}, 'formula_tex', {}, ...
-            'inputs', {}, 'outputs', {}, 'reference', {}, 'checks', {})
+            'inputs', {}, 'outputs', {}, 'reference', {}, 'checks', {}, 'note_tr', {}, 'note_en', {})
     end
     methods
         function add(obj, e)
+            e = withNotes(e);
             validate(e);
             if any(strcmp(e.id, {obj.list.id}))
                 error('gbd:trace:duplicate', 'Trace entry id "%s" already exists.', e.id);
@@ -45,8 +49,10 @@ for f = {'id','title_tr','title_en','reference'}
         error('gbd:trace:field', 'Trace field "%s" must be non-empty text.', f{1});
     end
 end
-if ~isText(e.formula_tex)
-    error('gbd:trace:field', 'Trace field "formula_tex" must be text.');
+for f = {'formula_tex', 'note_tr', 'note_en'}
+    if ~isText(e.(f{1}))
+        error('gbd:trace:field', 'Trace field "%s" must be text.', f{1});
+    end
 end
 chkTable(e.inputs, {'name','value','unit','source'}, 'inputs');
 chkTable(e.outputs, {'name','value','unit'}, 'outputs');
@@ -62,6 +68,17 @@ end
 for k = 1:numel(e.checks)
     if ~(isText(e.checks(k).op) && ismember(char(e.checks(k).op), {'>=','<=','=='}))
         error('gbd:trace:field', 'Trace field "checks.op" must be ''>='', ''<='' or ''=='' (element %d).', k);
+    end
+end
+end
+
+function e = withNotes(e)
+% The optional notes: an entry without note_tr or note_en gets '' for it.
+if isstruct(e) && isscalar(e)
+    for f = {'note_tr', 'note_en'}
+        if ~isfield(e, f{1})
+            e.(f{1}) = '';
+        end
     end
 end
 end

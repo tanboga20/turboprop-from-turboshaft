@@ -14,8 +14,9 @@ function in = toLegacyInputs(S)
 %     M_gyro    = M_gyro_Nm,  m_prop = prop_mass_kg,  Ip_prop = prop_Ip_kgm2,
 %     thrust    = thrust_N; the thrust column of thrust_spectrum is scaled by
 %                 thrust_N/20000 N, the legacy spectrum being that of 20 kN
-%     N_list    = planet_counts, Kgam = interp1([3 4 5], [1.00 1.15 1.19], N_list)
-%                 (the K_gamma table of rgb_inputs)
+%     N_list    = unique(planet_counts): each planet count once, ascending (a repeated
+%                 count would be searched twice); Kgam = interp1([3 4 5],
+%                 [1.00 1.15 1.19], N_list) (the K_gamma table of rgb_inputs)
 %     L10_req   = L10_req_h
 %     f.sHlim1 = f.sHlim2 = the contact fatigue limit in the gear_steel id
 %                 (carb_1500: 1500 MPa, carb_1300: 1300 MPa)
@@ -47,16 +48,16 @@ in.Ip_prop = S.prop_Ip_kgm2;
 in.thrust = S.thrust_N;
 in.thrust_spectrum(:, 2) = base.thrust_spectrum(:, 2) * (S.thrust_N / base.thrust);
 
-% Planet counts and their load sharing factors
-in.N_list = S.planet_counts;
+% Planet counts (each once, ascending) and their load sharing factors
+in.N_list = reshape(unique(S.planet_counts), 1, []);
 in.Kgam = interp1(base.N_list, base.Kgam, in.N_list);
 
 % Bearing life, gear steel and criteria
 in.L10_req = S.L10_req_h;
 tok = regexp(char(S.gear_steel), '^carb_(\d+)$', 'tokens', 'once');
 if isempty(tok)
-    error('gbd:m1:steel', ['gear_steel = %s: temas yorulma sınırı bilinmiyor ' ...
-        '(carb_1500 ya da carb_1300 olmalı).'], char(S.gear_steel));
+    error('gbd:m1:steel', 'gear_steel = %s names no contact fatigue limit (carb_1500 or carb_1300).', ...
+        char(S.gear_steel));
 end
 in.f.sHlim1 = str2double(tok{1});
 in.f.sHlim2 = in.f.sHlim1;

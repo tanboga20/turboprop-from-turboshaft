@@ -45,6 +45,22 @@ classdef TraceTest < matlab.unittest.TestCase
             tc.verifyEqual(numel(entries(rec)), 1);
         end
 
+        function testNotesOptional(tc)
+            % note_tr / note_en: optional text, stored as '' when left out
+            rec = gbd.trace.Recorder();
+            add(rec, makeEntry('a'));
+            e = makeEntry('b');
+            e.note_tr = 'Not';
+            e.note_en = 'Note';
+            add(rec, e);
+            E = entries(rec);
+            tc.verifyEqual({E.note_tr}, {'', 'Not'});
+            tc.verifyEqual({E.note_en}, {'', 'Note'});
+            e = makeEntry('c');
+            e.note_tr = 5;
+            tc.verifyError(@() add(rec, e), 'gbd:trace:field');
+        end
+
         function testCheckPass(tc)
             tc.verifyTrue(gbd.trace.check('S_H', 1.21, '>=', 1.2).pass);
             tc.verifyFalse(gbd.trace.check('n', 1750, '<=', 1703.51).pass);

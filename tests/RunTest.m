@@ -1,7 +1,8 @@
 classdef RunTest < matlab.unittest.TestCase
 %RUNTEST The top-level run API gbd.run and the summary text gbd.report.summaryText.
 %   The first three tests are those of the plan. The others cover both input forms
-%   (registry and struct), the revision, every way a run stops before or in M1 (each
+%   (registry and struct), the revision, the sources of the values (res.sources, which
+%   the generated script names), every way a run stops before or in M1 (each
 %   with its Turkish and English message), the English summary, a planet count without
 %   a design within the mass limit and an invalid language (shared study run of the
 %   class setup).
@@ -58,6 +59,20 @@ classdef RunTest < matlab.unittest.TestCase
             % one set call per non-derived field, so the revision counts them
             defs = gbd.params.definitions();
             tc.verifyEqual(res.revision, nnz(~strcmp({defs.kind}, 'derived')));
+        end
+
+        function testSourcesOfParameters(tc)
+            % the source of every value at run time (the generated script names them)
+            res = tc.Study;
+            tc.verifyEqual(fieldnames(res.sources), fieldnames(res.params));
+            for f = fieldnames(res.params)'
+                tc.verifyEqual(res.sources.(f{1}), tc.Reg.source(f{1}), f{1});
+            end
+            S = tc.Reg.toStruct(); S.n_prop_rpm = 1750;     % stops at the conflict
+            res = gbd.run(S);
+            tc.verifyEqual(res.sources.P_TO_kW, 'betik');
+            tc.verifyEqual(res.sources.T_TO_Nm, 'hesap');
+            tc.verifyEqual(gbd.run(42).sources, struct());
         end
 
         function testRegistryNotModified(tc)

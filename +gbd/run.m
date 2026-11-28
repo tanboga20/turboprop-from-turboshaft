@@ -14,6 +14,10 @@ function res = run(src)
 %     message     Turkish text of why it did not run or did not pass; '' when ok
 %     message_en  the same in English
 %     params      struct of every parameter value, derived ones included
+%     sources     struct of the source of every value of params (Registry.source:
+%                 'kullanıcı', 'varsayılan', a library text, 'betik' for a struct src,
+%                 'hesap' for a derived value, '' for a blank input); struct() when the
+%                 values are not known
 %     R           rgb_search output of gbd.arch.m1.run; [] unless ok
 %     trace       calculation trace entries (gbd.trace.Recorder entries); the empty
 %                 entry array when the run did not reach M1
@@ -25,7 +29,7 @@ function res = run(src)
 
 rec = gbd.trace.Recorder();
 res = struct('ok', false, 'message', '', 'message_en', '', 'params', struct(), ...
-    'R', [], 'trace', rec.entries(), 'revision', 0);
+    'sources', struct(), 'R', [], 'trace', rec.entries(), 'revision', 0);
 try
     [reg, tr, en] = toRegistry(src);
     if isempty(reg)
@@ -33,6 +37,7 @@ try
         return
     end
     res.params = reg.toStruct();
+    res.sources = sourcesOf(reg, res.params);
     res.revision = reg.revision();
     [tr, en] = inputProblem(reg);
     if ~isempty(tr)
@@ -91,6 +96,14 @@ for k = 1:numel(fields)
     end
 end
 reg = candidate;
+end
+
+function S = sourcesOf(reg, params)
+% The source of every value of params, under the same field names.
+S = struct();
+for f = reshape(fieldnames(params), 1, [])
+    S.(f{1}) = reg.source(f{1});
+end
 end
 
 function [tr, en] = inputProblem(reg)

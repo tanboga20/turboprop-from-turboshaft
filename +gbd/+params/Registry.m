@@ -33,7 +33,12 @@ classdef Registry < handle
 %                                          NaN for a choice
 %                                  unit    unit of id (definitions)
 %                                  msg_tr, msg_en  the value, why it conflicts and what
-%                                          to enter, in Turkish and in English
+%                                          to enter, in Turkish and in English, each
+%                                          writing its numbers in the format of its
+%                                          language (gbd.ui.fmt: 1.703,5 and 1,703.5).
+%                                          The bounds of the advice are rounded inward,
+%                                          an upper bound down and a lower bound up, so
+%                                          a value entered as shown is allowed
 %   tf = stepComplete(reg, k)    true when every input of step k is filled (optional
 %                                inputs may be left out), none is in conflict and every
 %                                bound they must keep is known
@@ -151,7 +156,7 @@ classdef Registry < handle
 
         function C = conflicts(obj)
             C = noConflicts();
-            f = obj.textTools();
+            f = struct('tr', obj.textTools('tr'), 'en', obj.textTools('en'));
             for k = 1:numel(obj.defs)
                 d = obj.defs(k);
                 if strcmp(d.kind, 'derived') || obj.isBlank(k, obj.vals.(d.id))
@@ -281,7 +286,7 @@ classdef Registry < handle
         end
 
         function c = numberConflict(obj, k, f)
-            % The conflict of number input k, or none; f from textTools.
+            % The conflict of number input k, or none; f.tr and f.en from textTools.
             d = obj.defs(k);
             x = obj.vals.(d.id);
             B = obj.liveBounds(k);
@@ -306,8 +311,8 @@ classdef Registry < handle
                         why_tr{end+1} = 'izinli aralığın dışında'; %#ok<AGROW>
                         why_en{end+1} = 'outside the allowed range'; %#ok<AGROW>
                     else
-                        why_tr{end+1} = obj.rules(r).reason_tr(obj.vals, f); %#ok<AGROW>
-                        why_en{end+1} = obj.rules(r).reason_en(obj.vals, f); %#ok<AGROW>
+                        why_tr{end+1} = obj.rules(r).reason_tr(obj.vals, f.tr); %#ok<AGROW>
+                        why_en{end+1} = obj.rules(r).reason_en(obj.vals, f.en); %#ok<AGROW>
                         with = [with, obj.ruleWith{r}]; %#ok<AGROW>
                     end
                 end
@@ -319,46 +324,46 @@ classdef Registry < handle
                     with = [with, obj.ruleWith{[B(binding).rule]}];
                     names = unique(with, 'stable');
                     advice_tr = sprintf('İzinli aralık boş (alt sınır %s%s, üst sınır %s%s); %s değiştirin', ...
-                        f.num(lo), unit, f.num(hi), unit, orList(names, 'ya da'));
+                        f.tr.lo(lo), unit, f.tr.hi(hi), unit, orList(names, 'ya da'));
                     advice_en = sprintf('The allowed range is empty (lower bound %s%s, upper bound %s%s); change %s', ...
-                        f.num(lo), unit, f.num(hi), unit, orList(names, 'or'));
+                        f.en.lo(lo), unit, f.en.hi(hi), unit, orList(names, 'or'));
                 elseif ~isscalar(x)
-                    advice_tr = sprintf('Her eleman %s aralığında olmalı', rangeText(lo, hi, unit, strictLo, strictHi, 'tr'));
-                    advice_en = sprintf('Every element must be within %s', rangeText(lo, hi, unit, strictLo, strictHi, 'en'));
+                    advice_tr = sprintf('Her eleman %s aralığında olmalı', rangeText(lo, hi, unit, strictLo, strictHi, f.tr));
+                    advice_en = sprintf('Every element must be within %s', rangeText(lo, hi, unit, strictLo, strictHi, f.en));
                 else
                     upper = any(broken & [B.side] > 0);
                     if upper
-                        b = [f.num(hi) unit];
-                        if strictHi
-                            advice_tr = sprintf('%s altında bir değer girin', b);
-                            advice_en = sprintf('Enter less than %s', b);
+                        [b_tr, b_en] = deal([f.tr.hi(hi) unit], [f.en.hi(hi) unit]);
+                        if excludedAsShown(strictHi, hi, f.en)
+                            advice_tr = sprintf('%s altında bir değer girin', b_tr);
+                            advice_en = sprintf('Enter less than %s', b_en);
                         else
-                            advice_tr = sprintf('%s ya da altında bir değer girin', b);
-                            advice_en = sprintf('Enter %s or less', b);
+                            advice_tr = sprintf('%s ya da altında bir değer girin', b_tr);
+                            advice_en = sprintf('Enter %s or less', b_en);
                         end
                     else
-                        b = [f.num(lo) unit];
-                        if strictLo
-                            advice_tr = sprintf('%s üstünde bir değer girin', b);
-                            advice_en = sprintf('Enter more than %s', b);
+                        [b_tr, b_en] = deal([f.tr.lo(lo) unit], [f.en.lo(lo) unit]);
+                        if excludedAsShown(strictLo, lo, f.en)
+                            advice_tr = sprintf('%s üstünde bir değer girin', b_tr);
+                            advice_en = sprintf('Enter more than %s', b_en);
                         else
-                            advice_tr = sprintf('%s ya da üstünde bir değer girin', b);
-                            advice_en = sprintf('Enter %s or more', b);
+                            advice_tr = sprintf('%s ya da üstünde bir değer girin', b_tr);
+                            advice_en = sprintf('Enter %s or more', b_en);
                         end
                     end
                     if ~isnan(lo) && ~isnan(hi)
                         advice_tr = sprintf('%s (izinli aralık %s)', advice_tr, ...
-                            rangeText(lo, hi, unit, strictLo, strictHi, 'tr'));
+                            rangeText(lo, hi, unit, strictLo, strictHi, f.tr));
                         advice_en = sprintf('%s (allowed range %s)', advice_en, ...
-                            rangeText(lo, hi, unit, strictLo, strictHi, 'en'));
+                            rangeText(lo, hi, unit, strictLo, strictHi, f.en));
                     end
                 end
                 c = conflict(d, unique(with, 'stable'), lo, hi, ...
-                    sprintf('%s = %s%s, %s. %s.', d.id, f.num(x), unit, strjoin(why_tr, '; '), advice_tr), ...
-                    sprintf('%s = %s%s: %s. %s.', d.id, f.num(x), unit, strjoin(why_en, '; '), advice_en));
+                    sprintf('%s = %s%s, %s. %s.', d.id, f.tr.num(x), unit, strjoin(why_tr, '; '), advice_tr), ...
+                    sprintf('%s = %s%s: %s. %s.', d.id, f.en.num(x), unit, strjoin(why_en, '; '), advice_en));
             elseif obj.whole(k) && any(x ~= round(x))
-                range_tr = rangeText(lo, hi, unit, strictLo, strictHi, 'tr');
-                range_en = rangeText(lo, hi, unit, strictLo, strictHi, 'en');
+                range_tr = rangeText(lo, hi, unit, strictLo, strictHi, f.tr);
+                range_en = rangeText(lo, hi, unit, strictLo, strictHi, f.en);
                 if isscalar(x)
                     tr = sprintf('tam sayı olmalı. %s aralığında bir tam sayı girin', range_tr);
                     en = sprintf('must be a whole number. Enter a whole number within %s', range_en);
@@ -367,8 +372,8 @@ classdef Registry < handle
                     en = sprintf('every element must be a whole number. Enter whole numbers within %s', range_en);
                 end
                 c = conflict(d, cell(1, 0), lo, hi, ...
-                    sprintf('%s = %s%s, %s.', d.id, f.num(x), unit, tr), ...
-                    sprintf('%s = %s%s: %s.', d.id, f.num(x), unit, en));
+                    sprintf('%s = %s%s, %s.', d.id, f.tr.num(x), unit, tr), ...
+                    sprintf('%s = %s%s: %s.', d.id, f.en.num(x), unit, en));
             else
                 c = noConflicts();
             end
@@ -390,11 +395,16 @@ classdef Registry < handle
             end
         end
 
-        function f = textTools(obj)
-            % Number formatting for the conflict texts of the rules: f.num(x) and
-            % f.val(id), the current value of id with its unit.
-            f.num = @numText;
-            f.val = @(id) [numText(obj.vals.(id)) unitText(obj.defs(obj.index.(id)).unit)];
+        function f = textTools(obj, lang)
+            % Number formatting of the conflict texts in language lang (gbd.ui.fmt):
+            % f.num(x); f.val(id), the current value of id with its unit; f.lo(x) and
+            % f.hi(x), a lower bound rounded up and an upper bound rounded down. The
+            % rules' reason functions get the tools of their language.
+            f.lang = lang;
+            f.num = @(x) gbd.ui.fmt(x, lang);
+            f.val = @(id) [gbd.ui.fmt(obj.vals.(id), lang) unitText(obj.defs(obj.index.(id)).unit)];
+            f.lo = @(x) gbd.ui.fmt(x, lang, 'Round', 'up');
+            f.hi = @(x) gbd.ui.fmt(x, lang, 'Round', 'down');
         end
 
         function ids = inputsBehind(obj, todo)
@@ -574,23 +584,6 @@ c = struct('id', d.id, 'with', {reshape(with, 1, [])}, 'lo', lo, 'hi', hi, 'unit
     'msg_tr', tr, 'msg_en', en);
 end
 
-function s = numText(x)
-% A number for a message: decimal point, at most five significant digits, no exponent
-% (1703.5135 -> '1703.5', 12000 -> '12000', 0.85 -> '0.85'); a vector in brackets.
-if numel(x) ~= 1
-    s = ['[' strjoin(arrayfun(@numText, x, 'UniformOutput', false), ' ') ']'];
-elseif ~isfinite(x)
-    s = sprintf('%g', x);
-elseif x == round(x)
-    s = sprintf('%d', x);
-else
-    s = sprintf('%.*f', max(0, 4 - floor(log10(abs(x)))), x);
-    if any(s == '.')
-        s = regexprep(s, '\.?0+$', '');
-    end
-end
-end
-
 function u = unitText(unit)
 % ' rpm' after a number; nothing for a pure number ('–') or a choice ('').
 if isempty(unit) || strcmp(unit, '–')
@@ -600,23 +593,32 @@ else
 end
 end
 
-function s = rangeText(lo, hi, unit, strictLo, strictHi, lang)
-% '592.1 – 1703.5 rpm'; a bound that is not allowed itself is named.
-s = sprintf('%s – %s%s', numText(lo), numText(hi), unit);
+function s = rangeText(lo, hi, unit, strictLo, strictHi, f)
+% '592,1 – 1.703,5 rpm' with the tools f of a language (textTools): the bounds rounded
+% inward. A bound that is not allowed itself is named (excluded) when it is shown
+% exactly (excludedAsShown).
+s = sprintf('%s – %s%s', f.lo(lo), f.hi(hi), unit);
 out = {};
-if strictLo
-    out{end+1} = numText(lo);
+if excludedAsShown(strictLo, lo, f)
+    out{end+1} = f.lo(lo);
 end
-if strictHi
-    out{end+1} = numText(hi);
+if excludedAsShown(strictHi, hi, f)
+    out{end+1} = f.hi(hi);
 end
 if ~isempty(out)
-    if strcmp(lang, 'tr')
+    if strcmp(f.lang, 'tr')
         s = sprintf('%s, %s hariç', s, strjoin(out, ' ve '));
     else
         s = sprintf('%s, %s excluded', s, strjoin(out, ' and '));
     end
 end
+end
+
+function tf = excludedAsShown(strict, b, f)
+% A bound that is not allowed itself (strict) and is shown exactly, so the value shown
+% is the excluded one. Rounded inward it is allowed as shown, and the advice need not
+% exclude it.
+tf = strict && strcmp(f.lo(b), f.hi(b));
 end
 
 function txt = formulaText(f)

@@ -1,0 +1,201 @@
+function html = entryHtml(e, k, lang, img, numbers)
+%ENTRYHTML One calculation trace entry as an HTML section, for the report and the app.
+%   html = gbd.report.entryHtml(e, k, lang, img)
+%   html = gbd.report.entryHtml(e, k, lang, img, numbers)
+%   css = gbd.report.entryHtml('css')
+%
+%   e is a trace entry (gbd.trace.Recorder) and k its step number. The section holds the
+%   title, the formula image, the note (symbol definitions and caveats), the inputs
+%   (quantity, value, unit, source) and outputs (quantity, value, unit), the checks
+%   (value, condition, limit, unit, pass or fail) and the reference of the method. The
+%   HTML report (gbd.report.writeHtml) has one section per entry; the app shows the
+%   entry selected in its trace tab with the same rendering.
+%   img is the formula image: a struct with src (the image address, a file path relative
+%   to the page or a data URI) and width (pixels shown), or [] for none.
+%   lang, 'tr' or 'en', picks the title and the note (title_tr and note_tr, or title_en
+%   and note_en) and the fixed texts (html_* of the dictionary, gbd.ui.str). References
+%   and sources are citations and stay as written, except that English translates the
+%   Turkish source prefixes and design labels of gbd.arch.m1.run (label_*, prefix_*).
+%   numbers 'point' (default) writes numbers with a decimal point and six significant
+%   digits (whole numbers in full; a power of ten outside [0.001, 1e9)), as the report
+%   does (Review Focus 4); 'lang' writes the same digits in the format of lang
+%   (gbd.ui.fmt), as the app shows them. Each number stands next to its unit: the unit
+%   column of the entry's tables, or for a check the unit of its quantity in those
+%   tables (unitOf). Every inserted text is HTML-escaped.
+%   css is the style sheet of the sections; the report page adds its own rules to it.
+
+if ischar(e) && strcmp(e, 'css')
+    html = css();
+    return
+end
+if nargin < 5
+    numbers = 'point';
+end
+lang = checkLang(lang);
+T = texts(lang);
+if strcmp(numbers, 'point')
+    nf = @pointText;
+elseif strcmp(numbers, 'lang')
+    nf = @(x) gbd.ui.fmt(x, lang, 'Significant', 6);
+else
+    error('gbd:report:numbers', 'numbers must be ''point'' or ''lang''.');
+end
+
+parts = {sprintf('<section class="card entry" id="%s">\n<h2><span class="step">%d</span> %s <code>%s</code></h2>\n', ...
+    esc(e.id), k, esc(e.(['title_' lang])), esc(e.id))};
+if ~isempty(img)
+    parts{end + 1} = sprintf('<div class="formula"><img src="%s" width="%d" alt="%s"></div>\n', ...
+        img.src, img.width, esc([T.html_formula ': ' e.(['title_' lang])]));
+end
+note = e.(['note_' lang]);
+if ~isempty(strtrim(note))
+    parts{end + 1} = sprintf('<p class="note"><span class="label">%s</span> %s</p>\n', esc(T.html_note), esc(note));
+end
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_inputs), ioTable(e.inputs, true, lang, T, nf));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_outputs), ioTable(e.outputs, false, lang, T, nf));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_checks), checkTable(e, T, nf));
+parts{end + 1} = sprintf('<p class="ref"><span class="label">%s</span> %s</p>\n</section>\n', ...
+    esc(T.html_reference), esc(e.reference));
+html = [parts{:}];
+end
+
+% ---------------------------------------------------------------- tables
+
+function s = ioTable(t, withSource, lang, T, nf)
+head = sprintf('<th>%s</th><th class="num">%s</th><th>%s</th>', esc(T.html_quantity), ...
+    esc(T.html_value), esc(T.html_unit));
+if withSource
+    head = [head sprintf('<th>%s</th>', esc(T.html_source))];
+end
+rows = cell(1, height(t));
+for r = 1:height(t)
+    [v, cls] = valueHtml(t.value{r}, nf);
+    cells = sprintf('<td>%s</td><td class="%s">%s</td><td class="unit">%s</td>', ...
+        esc(t.name{r}), cls, v, esc(t.unit{r}));
+    if withSource
+        cells = [cells sprintf('<td class="src">%s</td>', esc(sourceText(t.source{r}, lang)))]; %#ok<AGROW>
+    end
+    rows{r} = sprintf('<tr>%s</tr>\n', cells);
+end
+s = sprintf('<table>\n<thead><tr>%s</tr></thead>\n<tbody>\n%s</tbody>\n</table>\n', head, [rows{:}]);
+end
+
+function s = checkTable(e, T, nf)
+c = reshape(e.checks, 1, []);
+if isempty(c)
+    s = sprintf('<p class="muted">%s</p>\n', esc(T.html_no_checks));
+    return
+end
+ops = struct('ge', '≥', 'le', '≤', 'eq', '=');
+rows = cell(1, numel(c));
+for j = 1:numel(c)
+    op = ops.(opKey(c(j).op));
+    if c(j).pass
+        [cls, word] = deal('pass', T.html_pass);
+    else
+        [cls, word] = deal('fail', T.html_fail);
+    end
+    rows{j} = sprintf(['<tr class="%s"><td>%s</td><td class="num">%s</td><td class="op">%s</td>' ...
+        '<td class="num">%s</td><td class="unit">%s</td><td><span class="badge %s">%s</span></td></tr>\n'], ...
+        cls, esc(c(j).quantity), numHtml(c(j).value, nf), op, numHtml(c(j).limit, nf), ...
+        esc(unitOf(e, c(j).quantity)), cls, esc(word));
+end
+s = sprintf(['<table>\n<thead><tr><th>%s</th><th class="num">%s</th><th>%s</th><th class="num">%s</th>' ...
+    '<th>%s</th><th>%s</th></tr></thead>\n<tbody>\n%s</tbody>\n</table>\n'], esc(T.html_check), ...
+    esc(T.html_value), esc(T.html_condition), esc(T.html_limit), esc(T.html_unit), ...
+    esc(T.html_result), [rows{:}]);
+end
+
+% ---------------------------------------------------------------- values
+
+function [s, cls] = valueHtml(v, nf)
+% A table value as HTML: numbers (scalar, vector, matrix) or text.
+if ischar(v) || isstring(v)
+    s = esc(char(v));
+    cls = 'txt';
+    return
+end
+cls = 'num';
+v = double(v);
+if isempty(v)
+    s = '[]';
+elseif isscalar(v)
+    s = numHtml(v, nf);
+else
+    rows = cell(1, size(v, 1));
+    for r = 1:size(v, 1)
+        rows{r} = strjoin(arrayfun(@(x) numHtml(x, nf), v(r, :), 'UniformOutput', false), ' ');
+    end
+    s = ['[' strjoin(rows, '; ') ']'];
+end
+end
+
+function s = numHtml(x, nf)
+% A number with nf (pointText or the app's language format): whole numbers in full, six
+% significant digits in [0.001, 1e9), else a power of ten with such a mantissa.
+if isnan(x)
+    s = 'NaN';
+elseif isinf(x) && x > 0
+    s = 'Inf';
+elseif isinf(x)
+    s = '-Inf';
+elseif (x == round(x) && abs(x) < 1e15) || (abs(x) >= 1e-3 && abs(x) < 1e9)
+    s = nf(x);
+else
+    t = regexp(sprintf('%.5e', x), '^(-?[\d.]+)e([+-])(\d+)$', 'tokens', 'once');
+    expo = str2double(t{3});
+    if t{2} == '-'
+        expo = -expo;
+    end
+    s = sprintf('%s×10<sup>%s</sup>', nf(str2double(t{1})), strrep(sprintf('%d', expo), '-', '−'));
+end
+end
+
+function s = pointText(x)
+% A decimal point and six significant digits, trailing zeros dropped; whole numbers in
+% full (the numbers of the report).
+if x == round(x)
+    s = sprintf('%d', x);
+else
+    s = sprintf('%.*f', max(0, 5 - floor(log10(abs(x)))), x);
+    s = regexprep(s, '(\.\d*?)0+$', '$1');
+    s = regexprep(s, '\.$', '');
+end
+end
+
+function key = opKey(op)
+switch op
+    case '>='
+        key = 'ge';
+    case '<='
+        key = 'le';
+    otherwise
+        key = 'eq';
+end
+end
+
+function s = css()
+% Rules of the sections, the cards and the badges.
+s = [ ...
+    '.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(16, 24, 40, .10), ' ...
+    '0 4px 14px rgba(16, 24, 40, .05);padding:18px 24px;margin:16px 0}' newline ...
+    'h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:18px 0 6px;color:#3b4654;' ...
+    'text-transform:uppercase;letter-spacing:.4px}' newline ...
+    '.step{display:inline-block;min-width:26px;text-align:center;background:#1b3b63;color:#fff;border-radius:6px;' ...
+    'margin-right:6px;font-size:14px;padding:1px 4px}' newline ...
+    'code{font-family:Consolas,monospace;font-size:12px;color:#5b6675;background:#f1f3f6;padding:1px 5px;border-radius:4px}' newline ...
+    '.formula{overflow-x:auto;padding:12px 14px;margin:6px 0 4px;border:1px solid #eef0f3;border-radius:8px;background:#fff}' newline ...
+    '.formula img{display:block;height:auto}' newline ...
+    '.note{background:#f7f8fa;border-left:3px solid #c9d2de;padding:8px 12px;margin:10px 0;font-size:13.5px;color:#3b4654}' newline ...
+    '.label{font-weight:600;color:#1d2733}' newline ...
+    'table{border-collapse:collapse;font-size:13px}' newline ...
+    'th{text-align:left;background:#f1f3f6;color:#3b4654;font-weight:600;padding:5px 10px}th.num{text-align:right}' newline ...
+    'td{padding:4px 10px;border-bottom:1px solid #eef0f3;vertical-align:top}' newline ...
+    'td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}' newline ...
+    'td.op{text-align:center}td.unit{white-space:nowrap;color:#3b4654}td.src{color:#5b6675}' newline ...
+    '.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:10px}' newline ...
+    '.badge.pass{background:#e3f6ea;color:#16794a}.badge.fail{background:#fdecea;color:#b42318}' newline ...
+    'tr.fail td{background:#fff6f5}' newline ...
+    '.muted{color:#5b6675;margin:4px 0}' newline ...
+    '.ref{margin:14px 0 0;font-size:13.5px;color:#3b4654}' newline];
+end

@@ -37,8 +37,9 @@ function [defs, rules, constants] = definitions()
 %     bound        @(v) ... value of the bound; [] for the other kinds
 %     allowed      choices a 'choice' rule allows (cellstr); {} for the other kinds
 %     reason_tr, reason_en   why the value breaks the rule: @(v, f) text for a bound,
-%                  f.num(x) giving a number and f.val(id) a value with its unit; text for
-%                  a choice; '' for a whole number (the registry words it)
+%                  f.num(x) giving a number and f.val(id) a value with its unit, both in
+%                  the number format of the text's language (gbd.ui.fmt); text for a
+%                  choice; '' for a whole number (the registry words it)
 %
 %   constants holds the named numbers of the rules: M1_ratio_min and M1_ratio_max.
 %

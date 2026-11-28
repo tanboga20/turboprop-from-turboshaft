@@ -1,7 +1,8 @@
 classdef M1Test < matlab.unittest.TestCase
 %M1TEST The M1 adapter: search without files, input mapping, screening and trace.
 %   The first five tests are those of the plan (the failure tests also check the
-%   English message). The others cover the ratio limits of the parameter model, the
+%   English message; each message writes its numbers in the format of its language,
+%   Turkish 6,93 and English 6.93). The others cover the ratio limits of the parameter model, the
 %   mapping onto the legacy inputs, a coaxial layout, the trace of a failed run, sets
 %   without a valid design, the mass limit, duplicate planet counts, a failed check,
 %   malformed inputs and the content of the study trace (shared study run of the class
@@ -62,7 +63,7 @@ classdef M1Test < matlab.unittest.TestCase
         function testRatioOutsideM1Range(tc)                 % Review Focus 2
             S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
             [R, ok, msg, msg_en] = gbd.arch.m1.run(S, gbd.trace.Recorder());
-            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6.93');
+            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93'); tc.verifySubstring(msg_en, '6.93');
             verifyBilingual(tc, msg, msg_en, 'ratio range');
         end
 
@@ -137,7 +138,7 @@ classdef M1Test < matlab.unittest.TestCase
             rec = gbd.trace.Recorder();
             [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
             tc.verifyFalse(ok); tc.verifyEmpty(R);
-            tc.verifySubstring(msg, 'coaxial'); tc.verifySubstring(msg, '6.93');
+            tc.verifySubstring(msg, 'coaxial'); tc.verifySubstring(msg, '6,93');
             verifyBilingual(tc, msg, msg_en, 'offset propeller axis');
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:4));
             c = entryOf(rec.entries(), 'arch.m1.screen').checks;
@@ -148,7 +149,7 @@ classdef M1Test < matlab.unittest.TestCase
             S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
             rec = gbd.trace.Recorder();
             [~, ~, msg, msg_en] = gbd.arch.m1.run(S, rec);
-            tc.verifySubstring(msg, '37.16'); tc.verifySubstring(msg, '6.00');
+            tc.verifySubstring(msg, '37,16'); tc.verifySubstring(msg, '6,00');
             verifyBilingual(tc, msg, msg_en, 'ratio range');
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:4));
             c = entryOf(rec.entries(), 'arch.m1.screen').checks;
@@ -159,7 +160,7 @@ classdef M1Test < matlab.unittest.TestCase
             S = studyRegistry().toStruct(); S.planet_counts = 5; S.n_prop_rpm = 660;
             rec = gbd.trace.Recorder();
             [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
-            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6.93');
+            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93');
             verifyBilingual(tc, msg, msg_en, 'tooth set');
             tc.verifySubstring(msg_en, 'counted once for each planet count');   % the counting basis
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:5));
@@ -175,7 +176,7 @@ classdef M1Test < matlab.unittest.TestCase
             tc.assertEmpty(reg.conflicts());
             rec = gbd.trace.Recorder();
             [R, ok, msg, msg_en] = gbd.arch.m1.run(reg.toStruct(), rec);
-            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6.93');
+            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93');
             verifyBilingual(tc, msg, msg_en, 'valid design');
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:5));
             tc.verifyGreaterThan(valueOf(entryOf(rec.entries(), 'teeth.rules').outputs, 'n_gap'), 0);
@@ -188,10 +189,10 @@ classdef M1Test < matlab.unittest.TestCase
             rec = gbd.trace.Recorder();
             [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
             tc.verifyFalse(ok); tc.verifyEmpty(R);
-            for txt = {msg, msg_en}
-                tc.verifySubstring(txt{1}, '60.00');
-                tc.verifySubstring(txt{1}, sprintf('%.2f', lightest));
-            end
+            tc.verifySubstring(msg_en, '60.00');           % each in the format of its language
+            tc.verifySubstring(msg_en, sprintf('%.2f', lightest));
+            tc.verifySubstring(msg, '60,00');
+            tc.verifySubstring(msg, strrep(sprintf('%.2f', lightest), '.', ','));
             verifyBilingual(tc, msg, msg_en, 'mass limit');
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:11));   % no select entry
             E = rec.entries();
@@ -374,13 +375,27 @@ copyfile(fullfile(root, 'legacy', 'tests', 'step13_test_cases.csv'), fullfile(f.
 end
 
 function verifyBilingual(tc, msg, msg_en, words_en)
-% A Turkish message and its English version with the same numbers.
+% A Turkish message and its English version with the same numbers, each written in the
+% number format of its language (Turkish 1.703,5, English 1,703.5).
 tc.verifyNotEmpty(msg);
 tc.verifyNotEmpty(msg_en);
 tc.verifyNotEqual(msg_en, msg);
 tc.verifySubstring(msg_en, words_en);
-numbers = @(s) unique(regexp(s, '\d+(\.\d+)?', 'match'));
-tc.verifyEqual(numbers(msg_en), numbers(msg));
+tc.verifyEqual(numbersIn(msg_en, 'en'), numbersIn(msg, 'tr'));
+end
+
+function x = numbersIn(s, lang)
+% The numbers of a message, sorted and unique, read with the separators of lang: a dot
+% groups thousands in Turkish and a comma marks its decimals, the other way round in
+% English. A comma or dot that ends a sentence or a list item belongs to no number.
+if strcmp(lang, 'tr')
+    t = regexp(s, '\d[\d.]*(,\d+)?', 'match');
+    t = strrep(strrep(t, '.', ''), ',', '.');
+else
+    t = regexp(s, '\d[\d,]*(\.\d+)?', 'match');
+    t = strrep(t, ',', '');
+end
+x = unique(str2double(t));
 end
 
 function e = entryOf(E, id)

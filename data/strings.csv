@@ -1,0 +1,178 @@
+id;tr;en
+html_kicker;Turboprop redüksiyon dişli kutusu ön tasarımı;Preliminary design of a turboprop reduction gearbox
+html_title;Hesap izi raporu;Calculation trace report
+html_status_ok;Hesap tamamlandı: bütün kontroller geçti.;The run completed: every check passed.
+html_status_fail;Hesap tamamlanmadı.;The run did not complete.
+html_summary;Özet;Summary
+html_steps;Adımlar;Steps
+html_no_trace;Hesap izi yok: hesap M1 adımlarına başlamadan durdu.;No calculation trace: the run stopped before the M1 steps.
+html_formula;Formül;Formula
+html_note;Not:;Note:
+html_inputs;Girdiler;Inputs
+html_outputs;Çıktılar;Outputs
+html_checks;Kontroller;Checks
+html_reference;Yöntemin kaynağı:;Reference of the method:
+html_quantity;Büyüklük;Quantity
+html_value;Değer;Value
+html_unit;Birim;Unit
+html_source;Kaynak;Source
+html_check;Kontrol;Check
+html_condition;Koşul;Condition
+html_limit;Sınır;Limit
+html_result;Sonuç;Result
+html_pass;geçti;pass
+html_fail;kaldı;fail
+html_no_checks;Bu adımda kontrol yok.;This step has no checks.
+html_no_checks_short;kontrol yok;no checks
+html_footer;Değerler hesabın kendisinden gelir ve salt okunurdur. Sayılarda ondalık ayırıcı noktadır.;The values come from the run itself and are read-only. Numbers use a decimal point.
+label_selected;seçilen tasarım (iz: select);selected design (trace: select)
+label_lightest;"en hafif geçerli tasarım (m_max_kg sınırının üstünde; iz: mass)";"lightest valid design (above the m_max_kg limit; trace: mass)"
+prefix_parameter;parametre:;parameter:
+prefix_assumption;varsayım:;assumption:
+prefix_trace;iz:;trace:
+fig_view_title;M1: kaçık helisel birinci kademe + planet kademesi (seçilen tasarım);M1: offset helical first stage + planetary stage (selected design)
+fig_view_line;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   toplam kütle %.2f kg;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   total mass %.2f kg
+fig_pinion;pinyon (kaçık, helisel);pinion (offset, helical)
+fig_gear;birinci kademe çarkı (helisel);first-stage gear (helical)
+fig_sun;güneş dişlisi;sun gear
+fig_planets;planetler (%d);planets (%d)
+fig_ring;çember dişli (saydam);ring gear (transparent)
+fig_carrier;taşıyıcı ve planet pimleri (saydam);carrier and planet pins (transparent)
+fig_shafts;miller ve pervane flanşı;shafts and propeller flange
+fig_from_turbine;güç türbininden;from the power turbine
+fig_to_propeller;pervaneye;to the propeller
+fig_mass_title;Kütle dökümü: toplam %.2f kg%s;Mass breakdown: total %.2f kg%s
+fig_mass_limit;, sınır m_{max} = %.2f kg (%s);, limit m_{max} = %.2f kg (%s)
+fig_mass_kept;geçti;met
+fig_mass_over;aşıldı;exceeded
+fig_mass_note;"Kaba model: parça kütleleri ana ölçülerden; gövde, aksesuar tahrikleri ve diğer parçalar kaba tahmindir.";"Rough model: part masses from the main dimensions; the housing, accessory drives and misc parts are rough estimates."
+fig_mass_axis;Kütle [kg];Mass [kg]
+fig_from_dimensions;ana ölçülerden;from the main dimensions
+fig_rough_estimate;kaba tahmin;rough estimate
+fig_safety_title;Emniyet katsayıları ve en düşük değerleri;Safety factors and their minimums
+fig_safety_axis;Emniyet katsayısı [–];Safety factor [–]
+fig_value_pass;değer (geçti);value (pass)
+fig_value_fail;değer (kaldı);value (fail)
+fig_minimum;en düşük değer (sınır);minimum (limit)
+fig_selected;Seçilen tasarım.;Selected design.
+fig_trace_design;"Hesap tamamlanmadı; değerler hesap izindeki tasarımındır.";"The run did not complete; the values are those of the design in the trace."
+part_m_pinion;Pinyon;Pinion
+part_m_gear;Birinci kademe çarkı;First-stage gear
+part_m_sun;Güneş dişlisi;Sun gear
+part_m_planets;Planetler (makaralarıyla);Planets with their rollers
+part_m_ring;Çember dişli;Ring gear
+part_m_carrier;Taşıyıcı;Carrier
+part_m_shafts;Miller ve pervane flanşı;Shafts and propeller flange
+part_m_bearings;Ana rulmanlar;Main bearings
+part_m_housing;Gövde (döküm alüminyum);Housing (cast aluminium)
+part_m_accessory;Aksesuar tahrikleri;Accessory drives
+part_m_misc;Diğer (sızdırmazlık, jet, boru, cıvata, sensör);Misc (seals, jets, tubes, bolts, sensors)
+group_stage1;Birinci kademe (kaçık helisel);First stage (offset helical)
+group_stage2;Planet kademesi;Planetary stage
+group_layout_shafts;Miller;Shafts
+group_layout_bearings;Planet rulmanı;Planet bearing
+script_title;Turboprop redüksiyon dişli kutusu ön tasarımı (M1): hesabı yeniden üreten betik.;Preliminary design of a turboprop reduction gearbox (M1): script that reproduces the run.
+script_about;"gbd.report.writeScript ile yazıldı. S, parametre modelinin bağımsız girdilerini tutar; gbd.run(S) türetilen değerleri yeniden hesaplar ve M1 tasarımını hesap iziyle birlikte verir; özet ekrana yazılır. Bir değeri değiştirip betiği yeniden çalıştırarak sonucun nasıl değiştiğini görebilirsiniz.";"Written by gbd.report.writeScript. S holds the independent inputs of the parameter model; gbd.run(S) computes the derived values again and gives the M1 design with its calculation trace; the summary is shown. Change a value and run the script again to see how the result changes."
+script_path;"turboprop-gearbox-designer klasörü MATLAB yolunda olmalı ya da betik o klasörden çalıştırılmalı; gbd_setup diğer klasörleri yola ekler.";"The turboprop-gearbox-designer folder must be on the MATLAB path, or the script run from it; gbd_setup adds the other folders."
+script_decimal;Sayılarda ondalık ayırıcı noktadır.;Numbers use a decimal point.
+script_step1;Adım 1: tasarım sürücüleri;Step 1: design drivers
+script_step2;Adım 2: ikincil veriler;Step 2: secondary data
+script_step3;Adım 3: kısıtlar ve hedef;Step 3: constraints and objective
+script_derived;"Türetilen değerler (gbd.run bunları yeniden hesaplar; burada yalnızca bilgi için):";"Derived values (gbd.run computes them again; shown for information only):"
+script_choices;seçenekler;choices
+script_source;kaynak;source
+script_not_given;verilmedi;not given
+ui_title;Turboprop Dişli Kutusu Ön Tasarımı;Turboprop Gearbox Preliminary Design
+ui_badge;M1 · kaçık helisel + planet;M1 · offset helical + planetary
+ui_tagline;Her sayı formülü, birimi ve kaynağıyla;Every number with its formula, unit and source
+ui_lang_tr;Türkçe;Türkçe
+ui_lang_en;English;English
+ui_step1;Adım 1 · Tasarım sürücüleri;Step 1 · Design drivers
+ui_step2;Adım 2 · İkincil veriler;Step 2 · Secondary data
+ui_step3;Adım 3 · Kısıtlar ve hedef;Step 3 · Constraints and objective
+ui_col_value;Değer;Value
+ui_col_unit;Birim;Unit
+ui_col_range;İzinli aralık;Allowed range
+ui_derived;Türetilen değerler (salt okunur);Derived values (read-only)
+ui_propeller;Pervane (kütüphane);Propeller (library)
+ui_custom_propeller;Kendi pervanem;Custom propeller
+ui_choose;— seçin —;— choose —
+ui_required;gerekli;required
+ui_optional;isteğe bağlı;optional
+ui_step_ok;✓ Tamam;✓ Complete
+ui_step_locked;Kilitli: önce %d. adımı tamamlayın;Locked: complete step %d first
+ui_step_missing;Eksik girdi: %s;Missing inputs: %s
+ui_step_conflict;Çelişki: %s;Conflict: %s
+ui_step_unknown;Bir sınır hesaplanamıyor: önceki adımdaki çelişkiyi giderin;A bound cannot be computed: fix the conflict of an earlier step
+ui_tip_source;Kaynak;Source
+ui_tip_formula;Formül;Formula
+ui_tip_derived;Türetilen değer: girdilerden hesaplanır, değiştirilemez;Derived value: computed from the inputs, read-only
+ui_tip_range;İzinli aralık: öteki girdilerden canlı hesaplanır;Allowed range: computed live from the other inputs
+ui_tip_propeller;Seçilen pervanenin çapını, kütlesini, ataletini ve kanat sayısını girer;Enters the diameter, mass, inertia and blade count of the chosen propeller
+ui_bad_number;“%s” sayı olarak okunamadı. Ondalık ayırıcı virgül, binlik ayırıcı noktadır: 1.703,5;“%s” could not be read as a number. The decimal separator is a point, thousands are grouped by commas: 1,703.5
+ui_one_number;%s tek bir sayı ister.;%s takes a single number.
+src_none;girilmedi;not entered
+src_user;kullanıcı;user
+src_default;varsayılan;default
+src_library;kütüphane:;library:
+ui_compute;Hesapla;Compute
+ui_computing;Hesaplanıyor: M1 tasarımları aranıyor…;Computing: searching the M1 designs…
+ui_progress_title;Hesap;Run
+ui_progress_msg;"M1 tasarımları aranıyor; birkaç saniye sürer.";"Searching the M1 designs; this takes a few seconds."
+ui_status_ready;Girdiler tamam: Hesapla'ya basın.;The inputs are complete: press Compute.
+ui_status_incomplete;Hesapla, üç adım tamamlanıp çelişki kalmayınca açılır.;Compute opens once the three steps are complete and nothing conflicts.
+ui_status_ok;Hesap tamamlandı: seçilen tasarım %s kg, %s planet.;The run completed: the selected design is %s kg with %s planets.
+ui_status_stale;Girdiler hesaptan sonra değişti: sonuçlar eski. Yeniden hesaplayın.;The inputs changed after the run: the results are stale. Compute again.
+ui_status_error;Beklenmeyen hata: %s;Unexpected error: %s
+ui_tab_summary;Özet;Summary
+ui_tab_view;3B görünüm;3-D view
+ui_tab_trace;Hesap izi;Calculation trace
+ui_tab_outputs;Çıktılar;Outputs
+ui_stale_mark;(eski);(stale)
+ui_card_title;Seçilen tasarım;Selected design
+ui_card_none_title;Henüz hesap yok;No run yet
+ui_card_none_note;"Üç adımı tamamlayıp Hesapla'ya basın; seçilen tasarım burada görünür.";"Complete the three steps and press Compute; the selected design appears here."
+ui_card_fail_title;Hesap tamamlanmadı;The run did not complete
+ui_card_note;Ön tasarım: kütle modeli kabadır. Her sayının formülü ve kaynağı Hesap izi sekmesinde.;Preliminary design: the mass model is rough. The formula and source of every number are in the Calculation trace tab.
+ui_badge_current;güncel;current
+ui_badge_stale;eski;stale
+ui_badge_failed;kaldı;failed
+ui_table_title;Planet sayısına göre en hafif tasarımlar;Lightest designs per planet count
+ui_col_N;N [–];N [–]
+ui_col_z12;z₁/z₂ [–];z₁/z₂ [–]
+ui_col_zspr;z_s/z_p/z_r [–];z_s/z_p/z_r [–]
+ui_col_mn;m_n [mm];m_n [mm]
+ui_col_m;m [mm];m [mm]
+ui_col_i;i [–];i [–]
+ui_col_mass;Kütle [kg];Mass [kg]
+ui_col_state;Durum;State
+ui_row_selected;seçilen;selected
+ui_row_none;kütle sınırı içinde tasarım yok;no design within the mass limit
+ui_view_caption;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = %s/%s/%s, N = %s, m = %s mm  ·  toplam kütle %s kg;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = %s/%s/%s, N = %s, m = %s mm  ·  total mass %s kg
+ui_view_none;Seçilen tasarım hesaptan sonra burada üç boyutlu görünür.;The selected design appears here in 3-D after a run.
+ui_view_failed;Hesap tamamlanmadı: çizilecek bir tasarım yok.;The run did not complete: there is no design to draw.
+ui_trace_none;Hesap izi hesaptan sonra burada görünür: her adım formülü, girdileri, çıktıları, kontrolleri ve yönteminin kaynağıyla.;The calculation trace appears here after a run: every step with its formula, inputs, outputs, checks and the reference of its method.
+ui_out_intro;Çıktılar son hesaptan, arayüzün dilinde yazılır. Betik ve rapordaki sayılarda ondalık ayırıcı noktadır.;The outputs are written from the last run, in the language of the interface. Numbers in the script and the report use a decimal point.
+ui_out_folder;Klasör;Folder
+ui_out_choose;Seç…;Choose…
+ui_out_folder_none;klasör seçilmedi;no folder chosen
+ui_out_dialog;Çıktı klasörünü seçin;Choose the output folder
+ui_out_script;MATLAB betiği (.m);MATLAB script (.m)
+ui_out_script_desc;gearbox_design.m: hesabı aynı girdilerle yeniden üreten açıklamalı betik (Türkçe);gearbox_design.m: an annotated script that reproduces the run with the same inputs (in Turkish)
+ui_out_report;HTML rapor;HTML report
+ui_out_report_desc;report/index.html: hesap izi raporu, formül görselleriyle;report/index.html: the calculation trace report with its formula images
+ui_out_figures;Görseller (PNG);Figures (PNG)
+ui_out_figures_desc;figures/: 3B görünüm, kütle dökümü ve emniyet katsayıları;figures/: 3-D view, mass breakdown and safety factors
+ui_out_written;Yazıldı: %s;Written: %s
+ui_out_need_run;Çıktılar için önce hesaplayın.;Compute first to write the outputs.
+ui_out_need_fresh;Sonuçlar eski: çıktılar için yeniden hesaplayın.;The results are stale: compute again to write the outputs.
+choice_engine_id_custom;Kendi motorum;Custom engine
+choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
+choice_aircraft_type_crewed;İnsanlı;Crewed
+choice_axis_layout_offset;Kaçık (motor eksenine paralel);Offset (parallel to the engine axis)
+choice_axis_layout_coaxial;Eş eksenli;Coaxial
+choice_prop_config_tractor;Çekici;Tractor
+choice_prop_config_pusher;İtici;Pusher
+choice_gear_steel_carb_1500;Sementasyon çeliği, σHlim 1.500 MPa;Carburized steel, σHlim 1,500 MPa
+choice_gear_steel_carb_1300;Sementasyon çeliği, σHlim 1.300 MPa;Carburized steel, σHlim 1,300 MPa
+choice_objective_min_mass;En düşük kütle;Minimum mass

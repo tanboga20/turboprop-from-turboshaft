@@ -3,8 +3,9 @@ classdef RunTest < matlab.unittest.TestCase
 %   The first three tests are those of the plan. The others cover both input forms
 %   (registry and struct), the revision, the sources of the values (res.sources, which
 %   the generated script names), every way a run stops before or in M1 (each
-%   with its Turkish and English message), the English summary, a planet count without
-%   a design within the mass limit and an invalid language (shared study run of the
+%   with its Turkish and English message), the English summary, the number formats of
+%   the summary (each language's, or a decimal point for the report), a planet count
+%   without a design within the mass limit and an invalid language (shared study run of the
 %   class setup).
 
     properties
@@ -36,8 +37,9 @@ classdef RunTest < matlab.unittest.TestCase
         end
 
         function testSummaryHasMass(tc)
+            % the English text: its numbers have a decimal point (the Turkish one a comma)
             res = tc.Study;
-            tc.verifySubstring(gbd.report.summaryText(res, 'tr'), sprintf('%.1f', res.R.best.mass.total));
+            tc.verifySubstring(gbd.report.summaryText(res, 'en'), sprintf('%.1f', res.R.best.mass.total));
         end
 
         % ---- the result fields and both input forms
@@ -149,17 +151,34 @@ classdef RunTest < matlab.unittest.TestCase
 
         % ---- the summary
         function testSummaryContentTurkish(tc)
+            % Turkish number format: a decimal comma
             txt = gbd.report.summaryText(tc.Study, 'tr');
             b = tc.Study.R.best;
+            comma = @(s) strrep(s, '.', ',');
             tc.verifySubstring(txt, 'Mimari');
             tc.verifySubstring(txt, sprintf('%d', b.t.z1));
             tc.verifySubstring(txt, sprintf('%d', b.t.zr));
-            tc.verifySubstring(txt, sprintf('%.2f mm', b.s1.mn));
-            tc.verifySubstring(txt, sprintf('%.2f mm', b.s2.m));
-            tc.verifySubstring(txt, sprintf('%.2f', minSH(b)));
-            tc.verifySubstring(txt, sprintf('%.2f', minSF(b)));
-            tc.verifySubstring(txt, 'kg');
+            tc.verifySubstring(txt, comma(sprintf('%.2f mm', b.s1.mn)));
+            tc.verifySubstring(txt, comma(sprintf('%.2f mm', b.s2.m)));
+            tc.verifySubstring(txt, comma(sprintf('%.2f', minSH(b))));
+            tc.verifySubstring(txt, comma(sprintf('%.2f', minSF(b))));
+            tc.verifySubstring(txt, comma(sprintf('%.1f kg', b.mass.total)));
             tc.verifyFalse(contains(txt, 'kütle sınırı içinde tasarım yok'));
+        end
+
+        function testSummaryWithDecimalPoint(tc)
+            % the HTML report asks for a decimal point in both languages (Review Focus 4);
+            % the rows are the lines of the text as name and value
+            [txt, rows] = gbd.report.summaryText(tc.Study, 'tr', 'point');
+            b = tc.Study.R.best;
+            tc.verifySubstring(txt, sprintf('%.2f mm', b.s1.mn));
+            tc.verifySubstring(txt, sprintf('%.1f kg', b.mass.total));
+            tc.verifyEmpty(regexp(txt, '\d,\d', 'match'));
+            tc.verifyEqual(size(rows, 2), 2);
+            lines = splitlines(txt);
+            tc.verifyNumElements(lines, size(rows, 1));
+            tc.verifyEqual(lines{1}, [rows{1, 1} ': ' rows{1, 2}]);
+            tc.verifyError(@() gbd.report.summaryText(tc.Study, 'tr', 'comma'), 'gbd:report:numbers');
         end
 
         function testSummaryContentEnglish(tc)

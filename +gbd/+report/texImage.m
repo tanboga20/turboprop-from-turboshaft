@@ -1,7 +1,8 @@
-function [file, info] = texImage(tex, file)
+function [file, info] = texImage(tex, file, maxWidth)
 %TEXIMAGE PNG image of a formula, drawn by MATLAB's own LaTeX interpreter.
 %   file = gbd.report.texImage(tex, file)
-%   [file, info] = gbd.report.texImage(tex, file)
+%   file = gbd.report.texImage(tex, file, maxWidth)
+%   [file, info] = gbd.report.texImage(...)
 %
 %   tex is LaTeX math without the $ delimiters (the formula_tex of a trace entry), file
 %   the PNG to write. The formula is drawn with text(..., 'Interpreter', 'latex') in an
@@ -9,18 +10,20 @@ function [file, info] = texImage(tex, file)
 %   the screen resolution (192 dpi), so shown at half its pixel size it has the font
 %   size FONT_PT. A figure cannot be wider than the screen, and what lies outside it is
 %   clipped, so a wide formula is broken into lines rather than drawn on one.
+%   maxWidth is the widest line in screen pixels: by default MAX_WIDTH_PX, the formula
+%   width of the HTML report; the trace view of the app, which is narrower, gives its own.
 %
 %   The formula is split at its top-level \quad and \qquad separators (outside braces
 %   and \left ... \right pairs; a comma before a separator stays with its part) when
-%     'width'    it is wider on one line than MAX_WIDTH_PX, the formula width of the
-%                HTML report,
+%     'width'    it is wider on one line than maxWidth,
 %     'limit'    it is longer than the interpreter's limit of 1200 characters, or
 %     'refused'  the interpreter refuses it as a whole (a parse error or one of its
 %                internal limits, which some formulas under 1200 characters reach).
-%   The parts are packed into lines no wider than MAX_WIDTH_PX and drawn line by line,
-%   left-aligned; a line the interpreter refuses is split again. A part the
-%   interpreter cannot draw on its own, or one wider than the screen, raises
-%   gbd:report:tex and no file is written: a formula is never shown as raw LaTeX.
+%   The parts are packed into lines no wider than maxWidth (a wider part gets a line of
+%   its own) and drawn line by line, left-aligned; a line the interpreter refuses is
+%   split again. A part the interpreter cannot draw on its own, or one wider than the
+%   screen, raises gbd:report:tex and no file is written: a formula is never shown as
+%   raw LaTeX.
 %
 %   info is a struct with the fields
 %     lines    LaTeX of each drawn line (cell row); joined with '\quad ' they give the
@@ -37,7 +40,7 @@ function [file, info] = texImage(tex, file)
 %   open.
 
 FONT_PT = 13;          % formula font size
-MAX_WIDTH_PX = 900;    % widest line, screen pixels
+MAX_WIDTH_PX = 900;    % widest line by default (the HTML report), screen pixels
 LIMIT = 1200;          % the interpreter's limit, characters with the $ delimiters
 DPI = 192;             % twice the 96 pixels per inch of the screen
 PAD = 4;               % pixels around the formula
@@ -48,6 +51,9 @@ SCENE = 'MATLAB:handle_graphics:exceptions:SceneNode';   % warning of a refused 
 if ~((ischar(tex) && (isrow(tex) || isempty(tex))) || (isstring(tex) && isscalar(tex))) ...
         || strlength(strtrim(tex)) == 0
     error('gbd:report:tex', 'The formula must be non-empty LaTeX text.');
+end
+if nargin < 3
+    maxWidth = MAX_WIDTH_PX;
 end
 tex = strtrim(char(tex));
 file = char(file);
@@ -61,7 +67,7 @@ ax = axes(fig, 'Units', 'pixels', 'Position', [0 0 400 200], 'Visible', 'off');
 cleanup = onCleanup(@() restore(fig, state, lastMsg, lastId, SCENE));
 widest = screen(3) - 2 * PAD - 60;                % what a figure can hold
 tallest = screen(4) - 2 * PAD - 120;
-maxWidth = min(MAX_WIDTH_PX, widest);
+maxWidth = min(maxWidth, widest);
 
 % ---- one line, or the parts of the formula packed into lines
 reason = '';

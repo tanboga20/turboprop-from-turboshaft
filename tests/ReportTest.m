@@ -103,6 +103,18 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyLessThan(im.Width, 2 * 1100);
         end
 
+        function testFormulaWrappedAtAGivenWidth(tc)
+            % the app's trace view is narrower than the report: its formulas wrap there
+            e = tc.Study.trace(strcmp({tc.Study.trace.id}, 'stage2'));
+            folder = newFolder(tc);
+            [~, wide] = gbd.report.texImage(e.formula_tex, fullfile(folder, 'wide.png'));
+            [file, narrow] = gbd.report.texImage(e.formula_tex, fullfile(folder, 'narrow.png'), 460);
+            tc.verifyGreaterThan(numel(narrow.lines), numel(wide.lines));
+            tc.verifyLessThan(narrow.width, wide.width);
+            tc.verifyEqual(noSpace(joinTex(narrow.lines, '\quad ')), noSpace(e.formula_tex));
+            tc.verifyLessThan(imfinfo(file).Width, imfinfo(fullfile(folder, 'wide.png')).Width);
+        end
+
         function testLongFormulaSplitIntoLines(tc)
             tex = joinTex(repmat({'a_{k} = b_{k}'}, 1, 70));        % 1393 characters
             lastwarn('');

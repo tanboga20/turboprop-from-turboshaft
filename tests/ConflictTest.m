@@ -2,7 +2,9 @@ classdef ConflictTest < matlab.unittest.TestCase
 %CONFLICTTEST Live ranges, conflicts and complete steps of gbd.params.Registry.
 %   The first nine tests are those of the plan. The others cover optional inputs,
 %   values outside their static ranges, whole numbers, the source of a cleared input,
-%   the M1 ratio limits, an empty range and the conflict struct itself.
+%   the M1 ratio limits, an empty range and the conflict struct itself, whose messages
+%   write numbers in the format of their language (gbd.ui.fmt) and round the bounds
+%   of the advice inward.
 
     methods (Test)
         function testPropSpeedAboveTipLimit(tc)
@@ -69,6 +71,12 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEqual(C.hi, 3.6 * 0.6 * gbd.phys.isa(6000), 'RelTol', 1e-12);
             tc.verifySubstring(C.msg_tr, 'M_tip_max');
             tc.verifySubstring(C.msg_en, 'M_tip_max');
+            % the bound itself is not allowed (V < 3.6 M_tip_max a), but shown rounded
+            % down it is, so the advice includes it and excludes nothing
+            shown = sprintf('%.2f', floor(C.hi * 100) / 100);       % 683.4846 -> 683.48 km/h
+            tc.verifySubstring(C.msg_en, sprintf('Enter %s km/h or less (allowed range 50 – %s km/h)', shown, shown));
+            tc.verifyFalse(contains(C.msg_en, 'excluded'));
+            tc.verifyFalse(contains(C.msg_tr, 'hariç'));
             for id = {'n_prop_max_rpm', 'i_min'}
                 x = reg.value(id{1});
                 tc.verifyTrue(isscalar(x) && isreal(x) && isnan(x), id{1});
@@ -93,8 +101,8 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEqual({C.id}, {'h_cruise_m'});
             tc.verifyEqual([C.lo C.hi], [0 11000]);
             tc.verifyEqual(C.unit, 'm');
-            tc.verifySubstring(C.msg_tr, '0 – 11000 m');
-            tc.verifySubstring(C.msg_en, '0 – 11000 m');
+            tc.verifySubstring(C.msg_tr, '0 – 11.000 m');     % each in the number format of its language
+            tc.verifySubstring(C.msg_en, '0 – 11,000 m');
             tc.verifyFalse(reg.stepComplete(1));
             tc.verifyFalse(reg.stepComplete(2));       % the tip limit of n_prop_rpm is unknown
             reg.set('h_cruise_m', -100);
@@ -193,12 +201,15 @@ classdef ConflictTest < matlab.unittest.TestCase
                 'D_prop_m', 'n_cruise_pct'}));
             tc.verifyEqual(C.lo, 22000 / 37.156, 'RelTol', 1e-12);
             tc.verifyEqual(C.unit, 'rpm');
-            for t = {'n_prop_rpm = 1750 rpm', 'M_tip_max = 0.85', '1703.5 rpm ya da altında bir değer girin'}
+            % numbers in the format of each language: Turkish 1.703,5, English 1,703.5
+            for t = {'n_prop_rpm = 1.750 rpm', 'M_tip_max = 0,85', '1.703,5 rpm ya da altında bir değer girin'}
                 tc.verifySubstring(C.msg_tr, t{1});
             end
-            for t = {'n_prop_rpm = 1750 rpm', 'M_tip_max = 0.85', 'Enter 1703.5 rpm or less'}
+            for t = {'n_prop_rpm = 1,750 rpm', 'M_tip_max = 0.85', 'Enter 1,703.5 rpm or less'}
                 tc.verifySubstring(C.msg_en, t{1});
             end
+            % a dot in Turkish only groups three digits
+            tc.verifyEmpty(regexp(C.msg_tr, '\d\.(\d{1,2}|\d{4,})(?!\d)', 'match'), 'a decimal point in the Turkish text');
             reg.set('axis_layout', 'coaxial');
             c = reg.conflicts(); c = c(strcmp({c.id}, 'axis_layout'));
             tc.verifySubstring(c.msg_tr, 'M1 kaçık eksen ister; eş eksenli mimariler Plan 2''de');
@@ -211,6 +222,25 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifySubstring(c.msg_tr, 'uç Mach');
             tc.verifySubstring(c.msg_tr, 'M_tip_max');
             tc.verifySubstring(c.msg_en, 'tip Mach');
+        end
+
+        function testAdviceBoundsRoundInward(tc)
+            % the advice shows an upper bound rounded down and a lower bound rounded up,
+            % so a value entered as shown is allowed (nearest would give 1582.2 and 538.27)
+            reg = studyRegistry();
+            reg.set('M_tip_static_max', 0.65);         % n_static_max = 1582.1868 rpm
+            c = reg.conflicts();
+            tc.assertEqual({c.id}, {'n_prop_rpm'});
+            tc.verifySubstring(c.msg_en, 'Enter 1,582.1 rpm or less (allowed range 592.1 – 1,582.1 rpm)');
+            tc.verifySubstring(c.msg_tr, '1.582,1 rpm ya da altında bir değer girin (izinli aralık 592,1 – 1.582,1 rpm)');
+            reg = studyRegistry();
+            reg.set('n_out_rpm', 20000);
+            reg.set('n_prop_rpm', 500);                % below 20000/37.156 = 538.2711 rpm
+            c = reg.conflicts();
+            tc.assertEqual({c.id}, {'n_prop_rpm'});
+            tc.verifySubstring(c.msg_en, 'Enter 538.28 rpm or more (allowed range 538.28 – 1,703.5 rpm)');
+            tc.verifySubstring(c.msg_tr, '538,28 rpm ya da üstünde bir değer girin');
+            tc.verifySubstring(c.msg_tr, 'i = n_out_rpm/n_prop_rpm = 40 > 37,156');
         end
 
         function testRangeOf(tc)

@@ -1,0 +1,1186 @@
+classdef GearboxDesigner < matlab.apps.AppBase
+%GEARBOXDESIGNER Preliminary design of turboprop reduction gearboxes: the app window.
+%   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
+%   hidden (tests). It starts in Turkish; English is the second language.
+%
+%   Left: the three input steps of the parameter model (gbd.params.Registry): 1 design
+%   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
+%   steps 1..k are complete (Registry.stepComplete). Every number field shows its unit
+%   and its live allowed range (gbd.params.rangeOf, bounds rounded inward); the derived
+%   values under the inputs are read-only, with their formula as the tooltip; conflicts
+%   (Registry.conflicts) are shown in red under their step and mark their field.
+%   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
+%   off during a run (with a progress dialog while the window is visible), and a failed
+%   run or an unexpected error is shown in red under it, without an error dialog; the
+%   app stays usable. Middle: tabs with the summary (a card of the selected design and
+%   the lightest design per planet count), the 3-D view (gbd.viz.drawM1), the calculation
+%   trace (a tree of the steps and the selected entry rendered as in the HTML report,
+%   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
+%   outputs (MATLAB script, HTML report, figures). After a run, any change of the inputs
+%   (Registry.revision) marks the results stale until the next run. Every text comes
+%   from the dictionary data/strings.csv (gbd.ui.str) and every number is written in the
+%   format of the language (gbd.ui.fmt; typed numbers are read with gbd.ui.parseNum).
+%
+%   Public methods (test hooks):
+%     setValue(app, id, v)          enters a value as the user would: a number, a row of
+%                                   numbers or a choice; [] clears it. Errors of the
+%                                   registry (gbd:params:derived, gbd:params:value) and
+%                                   gbd:app:locked while the step of id is closed
+%     applyLibrary(app, engineId, propId)  sets engine_id and enters the library data
+%                                   of the engine (gbd.lib.applyEngine; none for
+%                                   'custom') and, when given, of the propeller
+%                                   (gbd.lib.applyPropeller)
+%     compute(app)                  runs gbd.run; returns at once while a run is going
+%                                   on or when Compute is off
+%     C = getConflicts(app)         Registry.conflicts
+%     tf = isComputeEnabled(app)
+%     tf = resultsStale(app)        a result whose inputs changed after its run
+%     setLanguage(app, lang)        'tr' or 'en' (gbd:ui:lang otherwise)
+%     exportScreenshot(app, file)   PNG of the window (exportapp)
+%     t = summaryTable(app)         the data of the summary table, one row per planet
+%                                   count (text in the format of the language)
+%     n = traceNodeCount(app)       nodes of the trace tree (one per trace entry)
+%     showTraceStep(app, k)         shows trace entry k
+%     file = exportScript(app, folder)    the outputs of the current result into
+%     file = exportReport(app, folder)    folder: gearbox_design.m, report/index.html
+%     files = exportFigures(app, folder)  and figures/*.png, in the language of the
+%                                   interface. Without folder the folder chosen in the
+%                                   Outputs tab is used, else uigetdir asks (nothing is
+%                                   written when it is cancelled). gbd:app:outputs when
+%                                   there is no result or it is stale
+%   The components are read-only properties, as are Lang, Result (the last gbd.run
+%   result, [] before the first run) and RunCount (gbd.run calls). RunFcn (hidden) is
+%   the function compute calls with the registry instead of gbd.run (tests).
+
+    properties (SetAccess = private)
+        UIFigure
+        Header                  % uihtml: the title bar
+        LanguageDropDown
+        StepPanels              % 1x3 uipanel, one per input step
+        StepStatus              % 1x3 uilabel: complete, missing inputs, conflict or locked
+        MessageLabels           % 1x3 uilabel: messages of the step's inputs (red)
+        Fields = struct()       % id -> edit field or drop-down of each parameter
+        Units = struct()        % id -> unit label of each number parameter
+        Ranges = struct()       % id -> live range label of each number input
+        PropellerDropDown       % propeller library (not a parameter)
+        StatusLabel             % state of the run, under the Compute button
+        ComputeButton
+        TabGroup
+        SummaryTab
+        ViewTab
+        TraceTab
+        OutputTab
+        ResultCard              % uihtml card of the selected design
+        SummaryTable            % lightest design per planet count
+        ViewAxes
+        ViewCaption
+        TraceTree
+        TraceDetail             % uihtml: the selected trace entry
+        OutputFolderField
+        OutputFolderButton
+        ScriptButton
+        ReportButton
+        FiguresButton
+        OutputStatus
+        Lang = 'tr'             % language of the interface
+        Result = []             % last gbd.run result
+        RunCount = 0            % gbd.run calls
+    end
+
+    properties (Hidden)
+        RunFcn = @gbd.run       % what compute runs with the registry (tests replace it)
+    end
+
+    properties (Access = private)
+        Reg                     % gbd.params.Registry of the inputs
+        Defs                    % gbd.params.definitions
+        Engines                 % gbd.lib.engines
+        Propellers              % gbd.lib.propellers
+        StepGrids               % 1x3 grid of each step panel
+        MessageRows = [0 0 0]   % row of the message label in each step grid
+        Notes = {'', '', ''}    % a typed entry its field cannot take, shown under its step
+        Busy = false            % a run is going on
+        RunError = ''           % unexpected error of the last compute, shown while
+        RunErrorRevision = NaN  % the inputs are those it ran with
+        Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
+        Formulas = {}           % formula image of each trace entry (data URI, width)
+        OutputFolder = ''
+        ViewLegend = []         % legend and labels of the 3-D view
+        ViewLabels = gobjects(1, 0)
+    end
+
+    properties (Constant, Access = private)
+        BG = [0.957 0.965 0.976]            % window background (#f4f6f9)
+        WHITE = [1 1 1]
+        INK = [0.114 0.153 0.200]           % text (#1d2733)
+        MUTED = [0.357 0.400 0.459]         % secondary text (#5b6675)
+        FAINT = [0.478 0.525 0.588]         % ranges and captions
+        RED = [0.706 0.137 0.094]           % conflicts, failures (#b42318)
+        GREEN = [0.086 0.475 0.290]         % complete, passed (#16794a)
+        AMBER = [0.604 0.404 0]             % missing, stale (#9a6700)
+        BLUE = [0.106 0.361 0.659]          % the Compute button
+        HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
+        CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
+        READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
+        FORMULA_WIDTH = 460                 % widest formula line of the trace view, pixels
+        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 280)   % summary card, pixels
+    end
+
+    % ================================================================ public
+    methods (Access = public)
+        function app = GearboxDesigner(varargin)
+            p = inputParser;
+            p.addParameter('Visible', 'on', @(v) any(strcmp(char(v), {'on', 'off'})));
+            p.parse(varargin{:});
+            app.Defs = gbd.params.definitions();
+            app.Reg = gbd.params.Registry();
+            app.Engines = gbd.lib.engines();
+            app.Propellers = gbd.lib.propellers();
+            createComponents(app);
+            registerApp(app, app.UIFigure);
+            refresh(app);
+            renderResults(app);
+            app.UIFigure.Visible = char(p.Results.Visible);
+            if nargout == 0
+                clear app
+            end
+        end
+
+        function delete(app)
+            if ~isempty(app.UIFigure) && isvalid(app.UIFigure)
+                delete(app.UIFigure);
+            end
+        end
+
+        function setValue(app, id, v)
+            if app.Reg.isDerived(id)                % gbd:params:unknown for an unknown id
+                app.Reg.set(id, v);                 % gbd:params:derived names the inputs
+            end
+            k = app.stepOf(id);
+            if ~app.isStepOpen(k)
+                error('gbd:app:locked', 'Step %d is closed until step %d is complete (%s).', ...
+                    k, k - 1, id);
+            end
+            app.Reg.set(id, v);
+            app.Notes = {'', '', ''};
+            refresh(app);
+        end
+
+        function applyLibrary(app, engineId, propId)
+            app.Reg.set('engine_id', engineId);     % a choice of the definitions
+            if ~strcmp(engineId, 'custom')
+                gbd.lib.applyEngine(app.Reg, engineId);
+            end
+            if nargin > 2 && ~isempty(propId)
+                gbd.lib.applyPropeller(app.Reg, propId);
+                app.PropellerDropDown.Value = char(propId);
+            end
+            app.Notes = {'', '', ''};
+            refresh(app);
+        end
+
+        function compute(app)
+            if app.Busy || ~isComputeEnabled(app)
+                return
+            end
+            app.Busy = true;
+            dlg = [];
+            try
+                app.RunError = '';
+                refreshRun(app);                    % Compute off, "computing"
+                dlg = progressDialog(app);
+                drawnow;
+                app.RunCount = app.RunCount + 1;
+                res = app.RunFcn(app.Reg);
+                app.Result = res;
+                app.Formulas = {};
+                renderResults(app);
+            catch err
+                if ~isvalid(app)                    % the window was closed during the run
+                    return
+                end
+                app.RunError = err.message;
+                app.RunErrorRevision = app.Reg.revision();
+            end
+            if ~isempty(dlg) && isvalid(dlg)
+                close(dlg);
+            end
+            app.Busy = false;
+            refresh(app);
+        end
+
+        function C = getConflicts(app)
+            C = app.Reg.conflicts();
+        end
+
+        function tf = isComputeEnabled(app)
+            tf = strcmp(char(app.ComputeButton.Enable), 'on');
+        end
+
+        function tf = resultsStale(app)
+            tf = ~isempty(app.Result) && app.Result.revision ~= app.Reg.revision();
+        end
+
+        function setLanguage(app, lang)
+            if ~((ischar(lang) && isrow(lang)) || (isstring(lang) && isscalar(lang))) ...
+                    || ~any(strcmp(char(lang), {'tr', 'en'}))
+                error('gbd:ui:lang', 'lang must be ''tr'' or ''en''.');
+            end
+            app.Lang = char(lang);
+            app.LanguageDropDown.Value = app.Lang;
+            applyTexts(app);
+            refresh(app);
+            relabelResults(app);
+        end
+
+        function exportScreenshot(app, file)
+            drawnow;
+            pause(1);                               % let the embedded HTML finish drawing
+            exportapp(app.UIFigure, file);
+        end
+
+        function t = summaryTable(app)
+            t = app.SummaryTable.Data;
+        end
+
+        function n = traceNodeCount(app)
+            n = numel(findall(app.TraceTree, 'Type', 'uitreenode'));
+        end
+
+        function showTraceStep(app, k)
+            nodes = app.TraceTree.Children;
+            if isempty(nodes)
+                return
+            end
+            k = min(max(round(k), 1), numel(nodes));
+            app.TraceTree.SelectedNodes = nodes(k);
+            e = app.Result.trace(k);
+            section = gbd.report.entryHtml(e, k, app.Lang, formulaImage(app, k), 'lang');
+            app.TraceDetail.HTMLSource = tracePage(section);
+        end
+
+        function file = exportScript(app, folder)
+            if nargin < 2
+                folder = '';
+            end
+            file = writeOutput(app, folder, @(res, f) writeScriptFile(res, f));
+        end
+
+        function file = exportReport(app, folder)
+            if nargin < 2
+                folder = '';
+            end
+            lang = app.Lang;
+            file = writeOutput(app, folder, @(res, f) gbd.report.writeHtml(res, fullfile(f, 'report'), lang));
+        end
+
+        function files = exportFigures(app, folder)
+            if nargin < 2
+                folder = '';
+            end
+            lang = app.Lang;
+            files = writeOutput(app, folder, @(res, f) gbd.report.figures(res, fullfile(f, 'figures'), lang));
+        end
+    end
+
+    % ================================================================ building
+    methods (Access = private)
+        function createComponents(app)
+            fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
+            fig.CloseRequestFcn = @(~, ~) delete(app);
+            app.UIFigure = fig;
+            bindText(app, fig, 'Name', 'ui_title');
+            main = uigridlayout(fig, [2 2], 'RowHeight', {56, '1x'}, 'ColumnWidth', {560, '1x'}, ...
+                'Padding', [0 0 0 0], 'RowSpacing', 0, 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
+
+            % ---- title bar: the HTML header and the language
+            top = uigridlayout(main, [1 2], 'ColumnWidth', {'1x', 140}, 'Padding', [0 0 0 0], ...
+                'ColumnSpacing', 0, 'BackgroundColor', app.HEAD);
+            top.Layout.Row = 1;
+            top.Layout.Column = [1 2];
+            app.Header = uihtml(top);
+            bind(app, app.Header, 'HTMLSource', @(lang) headerHtml(lang));
+            box = uigridlayout(top, [1 1], 'Padding', [10 14 18 14], 'BackgroundColor', app.HEAD);
+            app.LanguageDropDown = uidropdown(box, 'ItemsData', {'tr', 'en'}, 'Value', 'tr', ...
+                'Items', {gbd.ui.str('ui_lang_tr', 'tr'), gbd.ui.str('ui_lang_en', 'tr')}, ...
+                'FontColor', app.WHITE, 'BackgroundColor', [0.180 0.310 0.471], ...
+                'ValueChangedFcn', @(~, e) setLanguage(app, e.Value));
+
+            % ---- left: the three steps, then the run
+            left = uigridlayout(main, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
+                'RowSpacing', 0, 'BackgroundColor', app.WHITE);
+            left.Layout.Row = 2;
+            left.Layout.Column = 1;
+            steps = uigridlayout(left, [3 1], 'RowHeight', {'fit', 'fit', 'fit'}, 'Scrollable', 'on', ...
+                'Padding', [12 12 10 8], 'RowSpacing', 10, 'BackgroundColor', app.WHITE);
+            app.StepPanels = gobjects(1, 3);
+            app.StepStatus = gobjects(1, 3);
+            app.MessageLabels = gobjects(1, 3);
+            app.StepGrids = gobjects(1, 3);
+            for k = 1:3
+                createStep(app, steps, k);
+            end
+            run = uigridlayout(left, [2 1], 'RowHeight', {'fit', 44}, 'Padding', [12 8 12 12], ...
+                'RowSpacing', 8, 'BackgroundColor', app.WHITE);
+            app.StatusLabel = uilabel(run, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
+                'VerticalAlignment', 'top');
+            app.ComputeButton = uibutton(run, 'FontSize', 15, 'FontWeight', 'bold', ...
+                'BackgroundColor', app.BLUE, 'FontColor', app.WHITE, 'Enable', 'off', ...
+                'ButtonPushedFcn', @(~, ~) compute(app));
+            bindText(app, app.ComputeButton, 'Text', 'ui_compute');
+
+            % ---- middle: the results
+            app.TabGroup = uitabgroup(main);
+            app.TabGroup.Layout.Row = 2;
+            app.TabGroup.Layout.Column = 2;
+            createSummaryTab(app);
+            createViewTab(app);
+            createTraceTab(app);
+            createOutputTab(app);
+            applyTexts(app);
+        end
+
+        function createStep(app, parent, k)
+            % Panel of input step k: status, inputs with unit and range, derived values,
+            % messages. Step 1 also holds the propeller library.
+            defs = app.Defs([app.Defs.step] == k);
+            inputs = defs(~strcmp({defs.kind}, 'derived'));
+            derived = defs(strcmp({defs.kind}, 'derived'));
+            nRows = 3 + numel(inputs) + (~isempty(derived)) * (1 + numel(derived));
+            panel = uipanel(parent, 'FontWeight', 'bold', 'FontSize', 13.5, 'ForegroundColor', app.INK, ...
+                'BackgroundColor', app.WHITE);
+            bindText(app, panel, 'Title', sprintf('ui_step%d', k));
+            g = uigridlayout(panel, [nRows 4], 'ColumnWidth', {'1x', 96, 46, 104}, ...
+                'RowHeight', repmat({'fit'}, 1, nRows), 'RowSpacing', 6, 'ColumnSpacing', 8, ...
+                'Padding', [10 8 10 10], 'BackgroundColor', app.WHITE);
+            app.StepPanels(k) = panel;
+            app.StepGrids(k) = g;
+            r = 1;
+            app.StepStatus(k) = place(uilabel(g, 'FontSize', 12, 'FontWeight', 'bold'), r, [1 4]);
+            captioned = false;
+            for d = inputs
+                if strcmp(d.type, 'number') && ~captioned
+                    r = r + 1;
+                    captionRow(app, g, r);
+                    captioned = true;
+                end
+                r = r + 1;
+                if strcmp(d.id, 'engine_id')
+                    % the library pickers, with room for the entries' names
+                    lib = place(uigridlayout(g, [2 2], 'ColumnWidth', {'fit', '1x'}, ...
+                        'RowHeight', {'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 6, ...
+                        'ColumnSpacing', 12, 'BackgroundColor', app.WHITE), r, [1 4]);
+                    inputRow(app, lib, 1, d, 2);
+                    propellerRow(app, lib, 2);
+                else
+                    inputRow(app, g, r, d, [2 4]);
+                end
+            end
+            if ~isempty(derived)
+                r = r + 1;
+                h = place(uilabel(g, 'FontSize', 11.5, 'FontWeight', 'bold', 'FontColor', app.MUTED), r, [1 4]);
+                bindText(app, h, 'Text', 'ui_derived');
+                for d = derived
+                    r = r + 1;
+                    derivedRow(app, g, r, d);
+                end
+            end
+            r = r + 1;
+            app.MessageLabels(k) = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontColor', app.RED), r, [1 4]);
+            app.MessageRows(k) = r;
+            g.RowHeight{r} = 0;
+        end
+
+        function captionRow(app, g, r)
+            % Headings of the value, unit and allowed range columns.
+            ids = {'ui_col_value', 'ui_col_unit', 'ui_col_range'};
+            for c = 1:3
+                h = place(uilabel(g, 'FontSize', 10.5, 'FontColor', app.FAINT), r, c + 1);
+                bindText(app, h, 'Text', ids{c});
+            end
+        end
+
+        function inputRow(app, g, r, d, choiceColumns)
+            % Label, then the field with its unit and live range, or the drop-down in
+            % choiceColumns.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
+            bind(app, label, 'Text', @(lang) d.(['label_' lang]));
+            if strcmp(d.type, 'choice')
+                h = place(uidropdown(g, 'ItemsData', [{''}, d.choices], ...
+                    'Items', choiceItems(app, d, 'tr'), 'Value', '', ...
+                    'ValueChangedFcn', @(src, ~) onChoiceChosen(app, d.id, src.Value)), r, choiceColumns);
+                bind(app, h, 'Items', @(lang) choiceItems(app, d, lang));
+            else
+                h = place(uieditfield(g, 'text', 'HorizontalAlignment', 'right', ...
+                    'ValueChangedFcn', @(src, ~) onNumberEntered(app, d.id, src.Value)), r, 2);
+                if isnumeric(d.default) && isscalar(d.default) && isnan(d.default)
+                    bindText(app, h, 'Placeholder', 'ui_optional');
+                else
+                    bindText(app, h, 'Placeholder', 'ui_required');
+                end
+                app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
+                app.Ranges.(d.id) = place(uilabel(g, 'FontSize', 11, 'FontColor', app.FAINT), r, 4);
+                bindText(app, app.Ranges.(d.id), 'Tooltip', 'ui_tip_range');
+            end
+            app.Fields.(d.id) = h;
+        end
+
+        function propellerRow(app, g, r)
+            % The propeller library: a choice of the interface, not a parameter.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
+            bindText(app, label, 'Text', 'ui_propeller');
+            app.PropellerDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(app.Propellers.id)', {'custom'}], ...
+                'Items', propellerItems(app, 'tr'), 'Value', '', ...
+                'ValueChangedFcn', @(src, ~) onPropellerChosen(app, src.Value)), r, 2);
+            bind(app, app.PropellerDropDown, 'Items', @(lang) propellerItems(app, lang));
+            bindText(app, app.PropellerDropDown, 'Tooltip', 'ui_tip_propeller');
+        end
+
+        function derivedRow(app, g, r, d)
+            % Label, the read-only value with the formula as its tooltip, the unit.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), r, 1);
+            bind(app, label, 'Text', @(lang) d.(['label_' lang]));
+            h = place(uieditfield(g, 'text', 'Editable', 'off', 'HorizontalAlignment', 'right', ...
+                'BackgroundColor', app.READONLY_BG, 'FontColor', app.INK), r, 2);
+            bind(app, h, 'Tooltip', @(lang) {sprintf('%s (%s)', d.(['label_' lang]), d.id), ...
+                sprintf('%s: %s', gbd.ui.str('ui_tip_formula', lang), texText(d.formula_tex)), ...
+                gbd.ui.str('ui_tip_derived', lang)});
+            app.Fields.(d.id) = h;
+            app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
+        end
+
+        function createSummaryTab(app)
+            app.SummaryTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
+            g = uigridlayout(app.SummaryTab, [3 1], 'RowHeight', {app.CARD_HEIGHT.none, 'fit', '1x'}, ...
+                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', app.BG);
+            app.ResultCard = uihtml(g);
+            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
+            bindText(app, title, 'Text', 'ui_table_title');
+            app.SummaryTable = uitable(g, 'RowName', {}, 'FontSize', 13, 'Data', summaryRows([]), ...
+                'ColumnWidth', {60, 90, 120, 80, 80, 80, 100, 'auto'});
+            bind(app, app.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
+                {'ui_col_N', 'ui_col_z12', 'ui_col_zspr', 'ui_col_mn', 'ui_col_m', 'ui_col_i', ...
+                'ui_col_mass', 'ui_col_state'}, 'UniformOutput', false));
+        end
+
+        function createViewTab(app)
+            app.ViewTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
+            g = uigridlayout(app.ViewTab, [2 1], 'RowHeight', {'fit', '1x'}, ...
+                'Padding', [14 10 14 6], 'RowSpacing', 4, 'BackgroundColor', app.WHITE);
+            app.ViewCaption = uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
+                'FontColor', app.MUTED);
+            app.ViewAxes = uiaxes(g);
+            app.ViewAxes.Toolbar.Visible = 'off';
+            axis(app.ViewAxes, 'off');
+        end
+
+        function createTraceTab(app)
+            app.TraceTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
+            g = uigridlayout(app.TraceTab, [1 2], 'ColumnWidth', {250, '1x'}, ...
+                'Padding', [10 10 10 10], 'ColumnSpacing', 10, 'BackgroundColor', app.BG);
+            app.TraceTree = uitree(g, 'FontSize', 12.5, ...
+                'SelectionChangedFcn', @(~, e) onTraceSelected(app, e));
+            app.TraceDetail = uihtml(g);
+        end
+
+        function createOutputTab(app)
+            app.OutputTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
+            g = uigridlayout(app.OutputTab, [6 3], 'RowHeight', {'fit', 30, 36, 36, 36, '1x'}, ...
+                'ColumnWidth', {200, '1x', 110}, 'Padding', [18 16 18 16], 'RowSpacing', 12, ...
+                'ColumnSpacing', 12, 'BackgroundColor', app.WHITE);
+            intro = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 1, [1 3]);
+            bindText(app, intro, 'Text', 'ui_out_intro');
+            folder = place(uilabel(g, 'FontWeight', 'bold'), 2, 1);
+            bindText(app, folder, 'Text', 'ui_out_folder');
+            app.OutputFolderField = place(uieditfield(g, 'text', 'Editable', 'off'), 2, 2);
+            bindText(app, app.OutputFolderField, 'Placeholder', 'ui_out_folder_none');
+            app.OutputFolderButton = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseFolder(app)), 2, 3);
+            bindText(app, app.OutputFolderButton, 'Text', 'ui_out_choose');
+            kinds = {'script', @exportScript; 'report', @exportReport; 'figures', @exportFigures};
+            buttons = gobjects(1, 3);
+            for j = 1:3
+                fcn = kinds{j, 2};
+                buttons(j) = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
+                    'ButtonPushedFcn', @(~, ~) onOutputButton(app, fcn)), 2 + j, 1);
+                bindText(app, buttons(j), 'Text', ['ui_out_' kinds{j, 1}]);
+                desc = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 2 + j, [2 3]);
+                bindText(app, desc, 'Text', ['ui_out_' kinds{j, 1} '_desc']);
+            end
+            [app.ScriptButton, app.ReportButton, app.FiguresButton] = deal(buttons(1), buttons(2), buttons(3));
+            app.OutputStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
+                6, [1 3]);
+        end
+
+        function bindText(app, h, prop, id)
+            % h.(prop) shows the dictionary text id in the language of the interface.
+            bind(app, h, prop, @(lang) gbd.ui.str(id, lang));
+        end
+
+        function bind(app, h, prop, text)
+            % h.(prop) is text(lang) in the language of the interface (applyTexts).
+            app.Bindings(end + 1) = struct('h', h, 'prop', prop, 'text', text);
+        end
+
+        function applyTexts(app)
+            for b = app.Bindings
+                b.h.(b.prop) = b.text(app.Lang);
+            end
+        end
+    end
+
+    % ================================================================ inputs
+    methods (Access = private)
+        function onNumberEntered(app, id, text)
+            % A typed number: read in the format of the language, then entered.
+            x = gbd.ui.parseNum(text, app.Lang);
+            d = app.Defs(strcmp({app.Defs.id}, id));
+            k = d.step;
+            app.Notes = {'', '', ''};
+            if isscalar(x) && isnan(x)
+                app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), strtrim(text));
+            elseif numel(x) > 1 && numel(d.default) <= 1
+                app.Notes{k} = sprintf(gbd.ui.str('ui_one_number', app.Lang), id);
+            else
+                try
+                    app.Reg.set(id, x);
+                catch err
+                    app.Notes{k} = err.message;
+                end
+            end
+            refresh(app);
+        end
+
+        function onChoiceChosen(app, id, value)
+            app.Notes = {'', '', ''};
+            if strcmp(id, 'engine_id') && any(app.Engines.id == value)
+                applyLibrary(app, value);           % the engine with its library data
+                return
+            end
+            app.Reg.set(id, value);                 % '' clears the choice
+            refresh(app);
+        end
+
+        function onPropellerChosen(app, value)
+            if any(app.Propellers.id == value)
+                gbd.lib.applyPropeller(app.Reg, value);
+                app.Notes = {'', '', ''};
+                refresh(app);
+            end
+        end
+
+        function k = stepOf(app, id)
+            k = app.Defs(strcmp({app.Defs.id}, id)).step;
+        end
+
+        function tf = isStepOpen(app, k)
+            tf = all(arrayfun(@(j) app.Reg.stepComplete(j), 1:k - 1));
+        end
+
+        function refresh(app)
+            % Every view of the inputs from the registry, then the run controls.
+            C = app.Reg.conflicts();
+            complete = arrayfun(@(k) app.Reg.stepComplete(k), 1:3);
+            open = [true, complete(1), all(complete(1:2))];
+            for d = app.Defs
+                refreshField(app, d, any(strcmp({C.id}, d.id)));
+            end
+            for k = 1:3
+                refreshStep(app, k, open, complete, C);
+            end
+            refreshRun(app);
+        end
+
+        function refreshField(app, d, inConflict)
+            h = app.Fields.(d.id);
+            v = app.Reg.value(d.id);
+            if strcmp(d.kind, 'derived')
+                setIf(h, 'Value', app.valueText(v));
+                return
+            end
+            background = app.WHITE;
+            if inConflict
+                background = app.CONFLICT_BG;
+            end
+            setIf(h, 'BackgroundColor', background);
+            setIf(h, 'Tooltip', {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', app.Lang), ...
+                sourceLabel(app, app.Reg.source(d.id)))});
+            if strcmp(d.type, 'choice')
+                setIf(h, 'Value', char(v));
+                return
+            end
+            setIf(h, 'Value', app.inputText(v));
+            [lo, hi] = gbd.params.rangeOf(app.Reg, d.id);
+            setIf(app.Ranges.(d.id), 'Text', sprintf('%s – %s', app.bound(lo, 'up'), app.bound(hi, 'down')));
+        end
+
+        function refreshStep(app, k, open, complete, C)
+            % Lock, status line and messages of step k.
+            ids = {app.Defs([app.Defs.step] == k & ~strcmp({app.Defs.kind}, 'derived')).id};
+            mine = C(ismember({C.id}, ids));
+            setIf(app.StepPanels(k), 'Enable', onOff(open(k)));
+            if ~open(k)
+                text = sprintf(gbd.ui.str('ui_step_locked', app.Lang), find(~complete, 1));
+                color = app.FAINT;
+            elseif ~isempty(mine)
+                text = sprintf(gbd.ui.str('ui_step_conflict', app.Lang), strjoin({mine.id}, ', '));
+                color = app.RED;
+            elseif complete(k)
+                text = gbd.ui.str('ui_step_ok', app.Lang);
+                color = app.GREEN;
+            else
+                blank = nnz(cellfun(@(id) isempty(app.Reg.value(id)), ids));
+                if blank > 0
+                    text = sprintf(gbd.ui.str('ui_step_missing', app.Lang), gbd.ui.fmt(blank, app.Lang));
+                else
+                    text = gbd.ui.str('ui_step_unknown', app.Lang);
+                end
+                color = app.AMBER;
+            end
+            setIf(app.StepStatus(k), 'Text', text);
+            setIf(app.StepStatus(k), 'FontColor', color);
+            messages = [app.Notes(k), {mine.(['msg_' app.Lang])}];
+            messages = messages(~cellfun(@isempty, messages));
+            setIf(app.MessageLabels(k), 'Text', strjoin(messages, newline));
+            height = 0;
+            if ~isempty(messages)
+                height = 'fit';
+            end
+            if ~isequal(app.StepGrids(k).RowHeight{app.MessageRows(k)}, height)
+                app.StepGrids(k).RowHeight{app.MessageRows(k)} = height;
+            end
+        end
+
+        function s = sourceLabel(app, src)
+            % The source of a value in the language: the registry's words and the
+            % library prefix through the dictionary rows src_*; citations as written.
+            lang = app.Lang;
+            if isempty(src)
+                s = gbd.ui.str('src_none', lang);
+                return
+            end
+            for id = {'src_user', 'src_default'}
+                if strcmp(src, gbd.ui.str(id{1}, 'tr'))
+                    s = gbd.ui.str(id{1}, lang);
+                    return
+                end
+            end
+            prefix = gbd.ui.str('src_library', 'tr');
+            s = src;
+            if startsWith(src, prefix)
+                s = [gbd.ui.str('src_library', lang) src(numel(prefix) + 1:end)];
+            end
+        end
+
+        function s = inputText(app, v)
+            % An input value in its field: up to ten significant digits; '' when it is
+            % not given; a row of numbers with spaces.
+            if isempty(v) || (isscalar(v) && isnan(v))
+                s = '';
+            else
+                s = strjoin(arrayfun(@(x) gbd.ui.fmt(x, app.Lang, 'Significant', 10), v, ...
+                    'UniformOutput', false), ' ');
+            end
+        end
+
+        function s = valueText(app, v)
+            % A derived value: five significant digits; '—' while it cannot be computed.
+            if isempty(v) || any(isnan(v))
+                s = '—';
+            else
+                s = gbd.ui.fmt(v, app.Lang);
+            end
+        end
+
+        function s = bound(app, x, direction)
+            % A bound of a live range, rounded inward; '?' while it is unknown.
+            if isnan(x)
+                s = '?';
+            else
+                s = gbd.ui.fmt(x, app.Lang, 'Round', direction);
+            end
+        end
+
+        function items = choiceItems(app, d, lang)
+            % Names of the choices of d: the library names for the engines, the
+            % dictionary rows choice_<id>_<choice> for the others.
+            items = cell(1, numel(d.choices));
+            for j = 1:numel(d.choices)
+                c = d.choices{j};
+                k = find(app.Engines.id == c, 1);
+                if strcmp(d.id, 'engine_id') && ~isempty(k)
+                    items{j} = char(app.Engines.(['name_' lang])(k));
+                else
+                    items{j} = gbd.ui.str(['choice_' d.id '_' c], lang);
+                end
+            end
+            items = [{gbd.ui.str('ui_choose', lang)}, items];
+        end
+
+        function items = propellerItems(app, lang)
+            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(app.Propellers.(['name_' lang]))', ...
+                {gbd.ui.str('ui_custom_propeller', lang)}];
+        end
+    end
+
+    % ================================================================ run and results
+    methods (Access = private)
+        function refreshRun(app)
+            % Compute, the status under it, the stale marks, the card and the outputs.
+            ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
+                && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
+            setIf(app.ComputeButton, 'Enable', onOff(ready));
+            stale = resultsStale(app);
+            [text, color] = runStatus(app, ready, stale);
+            setIf(app.StatusLabel, 'Text', text);
+            setIf(app.StatusLabel, 'FontColor', color);
+            mark = '';
+            if stale
+                mark = [' ' gbd.ui.str('ui_stale_mark', app.Lang)];
+            end
+            tabs = {app.SummaryTab, 'ui_tab_summary'; app.ViewTab, 'ui_tab_view'; ...
+                app.TraceTab, 'ui_tab_trace'; app.OutputTab, 'ui_tab_outputs'};
+            for j = 1:size(tabs, 1)
+                setIf(tabs{j, 1}, 'Title', [gbd.ui.str(tabs{j, 2}, app.Lang) mark]);
+            end
+            current = ~app.Busy && ~isempty(app.Result) && ~stale;
+            for b = [app.ScriptButton, app.ReportButton, app.FiguresButton]
+                setIf(b, 'Enable', onOff(current));
+            end
+            renderCard(app, stale);
+            labelView(app, stale);
+        end
+
+        function [text, color] = runStatus(app, ready, stale)
+            lang = app.Lang;
+            res = app.Result;
+            if app.Busy
+                [text, color] = deal(gbd.ui.str('ui_computing', lang), app.MUTED);
+            elseif ~isempty(app.RunError) && app.RunErrorRevision == app.Reg.revision()
+                [text, color] = deal(sprintf(gbd.ui.str('ui_status_error', lang), app.RunError), app.RED);
+            elseif ~isempty(res) && stale
+                [text, color] = deal(gbd.ui.str('ui_status_stale', lang), app.AMBER);
+            elseif ~isempty(res) && res.ok
+                text = sprintf(gbd.ui.str('ui_status_ok', lang), ...
+                    gbd.ui.fmt(res.R.best.mass.total, lang, 'Decimals', 2), gbd.ui.fmt(res.R.best.t.N, lang));
+                color = app.GREEN;
+            elseif ~isempty(res)
+                [text, color] = deal(res.(messageField(lang)), app.RED);
+            elseif ready
+                [text, color] = deal(gbd.ui.str('ui_status_ready', lang), app.MUTED);
+            else
+                [text, color] = deal(gbd.ui.str('ui_status_incomplete', lang), app.MUTED);
+            end
+        end
+
+        function dlg = progressDialog(app)
+            % The progress dialog of a run; none while the window is hidden (tests), as
+            % uiprogressdlg needs a visible figure.
+            dlg = [];
+            if strcmp(app.UIFigure.Visible, 'on')
+                dlg = uiprogressdlg(app.UIFigure, 'Indeterminate', 'on', ...
+                    'Title', gbd.ui.str('ui_progress_title', app.Lang), ...
+                    'Message', gbd.ui.str('ui_progress_msg', app.Lang));
+            end
+        end
+
+        function renderResults(app)
+            % Everything that shows the result: after a run (and at the start).
+            app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
+            styleSelectedRow(app);
+            drawView(app);
+            renderTrace(app);
+        end
+
+        function relabelResults(app)
+            % The result's texts in the language of the interface (setLanguage).
+            app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
+            styleSelectedRow(app);
+            labelView(app, resultsStale(app));
+            nodes = app.TraceTree.Children;
+            for k = 1:numel(nodes)
+                nodes(k).Text = nodeText(app.Result.trace(k), k, app.Lang);
+            end
+            if isempty(nodes)
+                app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
+            elseif isempty(app.TraceTree.SelectedNodes)
+                showTraceStep(app, 1);
+            else
+                showTraceStep(app, app.TraceTree.SelectedNodes(1).NodeData);
+            end
+        end
+
+        function renderCard(app, stale)
+            % The card of the summary tab, its height following its content.
+            lang = app.Lang;
+            res = app.Result;
+            if isempty(res)
+                kind = 'none';
+            elseif res.ok
+                kind = 'ok';
+            else
+                kind = 'failed';
+            end
+            grid = app.ResultCard.Parent;
+            if ~isequal(grid.RowHeight{1}, app.CARD_HEIGHT.(kind))
+                grid.RowHeight{1} = app.CARD_HEIGHT.(kind);
+            end
+            if isempty(res)
+                html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_none_title', lang), ...
+                    'Badge', {}, 'Note', gbd.ui.str('ui_card_none_note', lang));
+            else
+                badge = {gbd.ui.str('ui_badge_current', lang), 'ok'};
+                if stale
+                    badge = {gbd.ui.str('ui_badge_stale', lang), 'warn'};
+                elseif ~res.ok
+                    badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
+                end
+                if res.ok
+                    [~, rows] = gbd.report.summaryText(res, lang);
+                    html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_title', lang), 'Badge', badge, ...
+                        'Rows', rows(1:5, :), 'Note', gbd.ui.str('ui_card_note', lang));
+                else
+                    html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_fail_title', lang), 'Badge', badge, ...
+                        'Note', res.(messageField(lang)), 'NoteKind', 'fail');
+                end
+            end
+            setIf(app.ResultCard, 'HTMLSource', html);
+        end
+
+        function styleSelectedRow(app)
+            % The row of the selected design, highlighted.
+            t = app.SummaryTable;
+            removeStyle(t);
+            k = find(t.Data.state == string(gbd.ui.str('ui_row_selected', app.Lang)));
+            if ~isempty(k)
+                addStyle(t, uistyle('BackgroundColor', [0.890 0.965 0.918], 'FontColor', app.GREEN, ...
+                    'FontWeight', 'bold'), 'row', k);
+            end
+        end
+
+        function drawView(app)
+            % The 3-D view of the selected design (gbd.viz.drawM1), with a legend and
+            % the directions of the power flow.
+            ax = app.ViewAxes;
+            delete(app.ViewLegend);
+            app.ViewLegend = [];
+            app.ViewLabels = gobjects(1, 0);
+            cla(ax);
+            res = app.Result;
+            if isempty(res) || isempty(res.R) || isempty(res.R.best)
+                axis(ax, 'off');
+                app.ViewLabels = text(ax, 0.5, 0.5, '', 'Units', 'normalized', 'FontSize', 13, ...
+                    'Color', app.FAINT, 'HorizontalAlignment', 'center');
+            else
+                % The camera view angle stays automatic, fitted to tight limits when the
+                % axes is drawn: a zoom frozen while the tab is hidden (the axes not laid
+                % out yet) would show a different size than one frozen in view.
+                ax.CameraViewAngleMode = 'auto';
+                L = res.R.best;
+                p = gbd.viz.drawM1(ax, L);
+                axis(ax, 'tight');
+                app.ViewLegend = legend(ax, [p.pinion, p.gear, p.sun, p.planet, p.ring, p.carrier, p.shaft], ...
+                    repmat({''}, 1, 7), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
+                gray = [0.35 0.38 0.44];
+                app.ViewLabels = [ ...
+                    text(ax, p.input(1), p.input(2), p.input(3) + L.inp.sh.d_o / 2 + 8, '', ...
+                        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray), ...
+                    text(ax, p.output(1), p.output(2), p.output(3) - 15, '', 'HorizontalAlignment', 'center', ...
+                        'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray)];
+            end
+            labelView(app, resultsStale(app));
+        end
+
+        function labelView(app, stale)
+            % Caption, legend and labels of the 3-D view in the language of the interface.
+            lang = app.Lang;
+            res = app.Result;
+            T = gbd.ui.str(lang);
+            if isempty(app.ViewLegend)
+                setIf(app.ViewCaption, 'Text', '');
+                if ~isempty(app.ViewLabels)
+                    hint = T.ui_view_none;
+                    if ~isempty(res)
+                        hint = T.ui_view_failed;            % a run without a design
+                    end
+                    setIf(app.ViewLabels(1), 'String', hint);
+                end
+                return
+            end
+            L = res.R.best;
+            n = @(x) gbd.ui.fmt(x, lang);
+            n2 = @(x) gbd.ui.fmt(x, lang, 'Decimals', 2);
+            caption = sprintf(T.ui_view_caption, n(L.t.z1), n(L.t.z2), n2(L.s1.mn), n2(L.s1.g.a), ...
+                n(L.t.zs), n(L.t.zp), n(L.t.zr), n(L.t.N), n2(L.s2.m), n2(L.mass.total));
+            color = app.MUTED;
+            if stale
+                caption = [T.ui_stale_mark ' ' caption];
+                color = app.AMBER;
+            end
+            setIf(app.ViewCaption, 'Text', caption);
+            setIf(app.ViewCaption, 'FontColor', color);
+            setIf(app.ViewLegend, 'String', {T.fig_pinion, T.fig_gear, T.fig_sun, ...
+                sprintf(T.fig_planets, L.t.N), T.fig_ring, T.fig_carrier, T.fig_shafts});
+            setIf(app.ViewLabels(1), 'String', T.fig_from_turbine);
+            setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
+        end
+
+        function renderTrace(app)
+            % One tree node per trace entry, failed ones in red; the first failed entry
+            % (or the first one) is shown.
+            delete(app.TraceTree.Children);
+            removeStyle(app.TraceTree);
+            res = app.Result;
+            if isempty(res) || isempty(res.trace)
+                app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
+                return
+            end
+            E = res.trace;
+            nodes = gobjects(1, numel(E));
+            for k = 1:numel(E)
+                nodes(k) = uitreenode(app.TraceTree, 'Text', nodeText(E(k), k, app.Lang), 'NodeData', k);
+            end
+            failed = arrayfun(@(e) ~all([e.checks.pass]), E);
+            if any(failed)
+                addStyle(app.TraceTree, uistyle('FontColor', app.RED), 'node', nodes(failed));
+            end
+            first = find(failed, 1);
+            if isempty(first)
+                first = 1;
+            end
+            showTraceStep(app, first);
+        end
+
+        function onTraceSelected(app, event)
+            if ~isempty(event.SelectedNodes)
+                showTraceStep(app, event.SelectedNodes(1).NodeData);
+            end
+        end
+
+        function img = formulaImage(app, k)
+            % The formula image of trace entry k as a data URI (gbd.report.texImage),
+            % kept until the next run; [] when the entry has no formula.
+            if numel(app.Formulas) >= k && ~isempty(app.Formulas{k})
+                img = app.Formulas{k};
+                return
+            end
+            img = [];
+            e = app.Result.trace(k);
+            if isempty(strtrim(e.formula_tex))
+                return
+            end
+            file = [tempname '.png'];
+            cleaner = onCleanup(@() deleteIfThere(file));
+            gbd.report.texImage(e.formula_tex, file, app.FORMULA_WIDTH);
+            fid = fopen(file, 'r');
+            bytes = fread(fid, Inf, '*uint8');
+            fclose(fid);
+            info = imfinfo(file);
+            img = struct('src', ['data:image/png;base64,' matlab.net.base64encode(bytes)], ...
+                'width', round(info.Width / 2));
+            app.Formulas{k} = img;
+        end
+    end
+
+    % ================================================================ outputs
+    methods (Access = private)
+        function out = writeOutput(app, folder, writer)
+            % writer(res, folder) for the current result into folder (chosen when '').
+            if app.Busy || isempty(app.Result) || resultsStale(app)
+                id = 'ui_out_need_run';
+                if ~isempty(app.Result)
+                    id = 'ui_out_need_fresh';
+                end
+                error('gbd:app:outputs', '%s', gbd.ui.str(id, app.Lang));
+            end
+            out = '';
+            if isempty(folder)
+                folder = app.OutputFolder;
+            end
+            if isempty(folder)
+                folder = chooseFolder(app);
+                if isempty(folder)
+                    return
+                end
+            end
+            folder = char(folder);
+            app.OutputFolder = folder;
+            app.OutputFolderField.Value = folder;
+            out = writer(app.Result, folder);
+            files = strrep(cellstr(out), [folder filesep], '');      % the folder is shown above
+            app.OutputStatus.Text = sprintf(gbd.ui.str('ui_out_written', app.Lang), strjoin(files, ', '));
+            app.OutputStatus.FontColor = app.GREEN;
+        end
+
+        function folder = chooseFolder(app)
+            % The output folder from uigetdir; '' when cancelled.
+            folder = uigetdir(app.OutputFolder, gbd.ui.str('ui_out_dialog', app.Lang));
+            if strcmp(app.UIFigure.Visible, 'on')
+                figure(app.UIFigure);               % back to the front after the dialog
+            end
+            if isequal(folder, 0)
+                folder = '';
+                return
+            end
+            app.OutputFolder = folder;
+            app.OutputFolderField.Value = folder;
+        end
+
+        function onOutputButton(app, fcn)
+            % An output button: errors are shown in red under the buttons.
+            try
+                fcn(app);
+            catch err
+                app.OutputStatus.Text = err.message;
+                app.OutputStatus.FontColor = app.RED;
+            end
+        end
+    end
+end
+
+% ================================================================ local functions
+
+function pos = windowPosition()
+% 1440 x 800 pixels, smaller on a smaller screen, in the middle of it.
+screen = get(groot, 'ScreenSize');
+w = min(1440, screen(3) - 60);
+h = min(800, screen(4) - 100);
+pos = [max(1, round((screen(3) - w) / 2)), max(1, round((screen(4) - h) / 2)), w, h];
+end
+
+function h = place(h, row, column)
+h.Layout.Row = row;
+h.Layout.Column = column;
+end
+
+function setIf(h, prop, value)
+% Sets a property only when it changes (fewer redraws); an on/off state compares as text.
+current = h.(prop);
+if isa(current, 'matlab.lang.OnOffSwitchState')
+    current = char(current);
+end
+if ~isequal(current, value)
+    h.(prop) = value;
+end
+end
+
+function s = onOff(tf)
+if tf
+    s = 'on';
+else
+    s = 'off';
+end
+end
+
+function f = messageField(lang)
+% The field of a run result that holds its message in lang.
+if strcmp(lang, 'tr')
+    f = 'message';
+else
+    f = 'message_en';
+end
+end
+
+function t = summaryRows(res, lang)
+% The summary table: one row per planet count of the search, the lightest design
+% within the mass limit (R.best_N) in the format of lang, the selected one marked.
+% Empty without a successful run.
+names = {'N', 'z12', 'zspr', 'mn', 'm', 'i', 'mass', 'state'};
+t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
+    'VariableNames', names);
+if isempty(res) || ~res.ok
+    return
+end
+R = res.R;
+for j = 1:numel(R.best_N)
+    d = R.best_N{j};
+    N = gbd.ui.fmt(R.in.N_list(j), lang);
+    if isempty(d)
+        row = {N, "", "", "", "", "", "", gbd.ui.str('ui_row_none', lang)};
+    else
+        state = "";
+        if isequal(d.t, R.best.t) && d.mass.total == R.best.mass.total
+            state = gbd.ui.str('ui_row_selected', lang);
+        end
+        row = {N, sprintf('%d/%d', d.t.z1, d.t.z2), sprintf('%d/%d/%d', d.t.zs, d.t.zp, d.t.zr), ...
+            gbd.ui.fmt(d.s1.mn, lang, 'Decimals', 2), gbd.ui.fmt(d.s2.m, lang, 'Decimals', 2), ...
+            gbd.ui.fmt(d.t.i, lang, 'Decimals', 3), gbd.ui.fmt(d.mass.total, lang, 'Decimals', 2), state};
+    end
+    t(end + 1, :) = cellfun(@string, row, 'UniformOutput', false); %#ok<AGROW>
+end
+end
+
+function s = nodeText(e, k, lang)
+% A trace tree node: the verdict of its checks, its number and the head of its title
+% (up to the first ':', '(' or ','); the detail shows the whole title.
+if isempty(e.checks)
+    mark = '·';
+elseif all([e.checks.pass])
+    mark = '✓';
+else
+    mark = '✗';
+end
+s = sprintf('%s  %d. %s', mark, k, regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''));
+end
+
+function html = tracePage(section)
+% The page of the trace view: the sections' style sheet (gbd.report.entryHtml), with
+% the card padding of the narrower panel.
+html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
+    'body{margin:0;padding:2px 4px 10px;background:#f4f6f9;color:#1d2733;' ...
+    'font:14px/1.5 "Segoe UI",Arial,sans-serif}' gbd.report.entryHtml('css') ...
+    '.card{margin:0;padding:14px 16px}</style></head><body>' section '</body></html>'];
+end
+
+function s = placeholder(text)
+s = ['<section class="card"><p class="muted">' gbd.ui.esc(text) '</p></section>'];
+end
+
+function html = headerHtml(lang)
+% The title bar: the name of the app, its architecture and its promise.
+html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
+    'body{margin:0;height:56px;display:flex;align-items:center;padding:0 20px;overflow:hidden;' ...
+    'font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:linear-gradient(90deg,#0f2540,#1b3b63)}' ...
+    '.t{font-size:19px;font-weight:600;letter-spacing:.2px;white-space:nowrap}' ...
+    '.b{margin-left:14px;font-size:12px;background:rgba(255,255,255,.14);padding:3px 10px;' ...
+    'border-radius:12px;white-space:nowrap}' ...
+    '.s{margin-left:auto;font-size:12.5px;opacity:.78;white-space:nowrap}</style></head><body>' ...
+    '<div class="t">' gbd.ui.esc(gbd.ui.str('ui_title', lang)) '</div>' ...
+    '<div class="b">' gbd.ui.esc(gbd.ui.str('ui_badge', lang)) '</div>' ...
+    '<div class="s">' gbd.ui.esc(gbd.ui.str('ui_tagline', lang)) '</div></body></html>'];
+end
+
+function s = texText(tex)
+% A formula of the definitions as plain text for a tooltip: \frac{a}{b} as (a)/(b),
+% \sqrt{x} as √(x), Greek letters and spacing as characters, subscripts without braces
+% (ω_out), ^2 as ². Never raw LaTeX: other commands lose their backslash.
+s = regexprep(tex, '\\mathrm\{([^{}]*)\}', '$1');
+s = regexprep(s, '([_^])\{([^{}]*)\}', '$1$2');
+before = '';
+while ~strcmp(before, s)
+    before = s;
+    s = regexprep(s, '\\sqrt\{([^{}]*)\}', '√($1)');
+    s = regexprep(s, '\\frac\{([^{}]*)\}\{([^{}]*)\}', '($1)/($2)');
+end
+pairs = {'\omega', 'ω'; '\Omega', 'Ω'; '\pi', 'π'; '\max', 'max'; '\quad', ' '; '\;', ' '; ...
+    '\,', ' '; '\ ', ' '; '^2', '²'};
+for k = 1:size(pairs, 1)
+    s = strrep(s, pairs{k, 1}, pairs{k, 2});
+end
+s = regexprep(s, '\\([a-zA-Z]+)', '$1');
+s = regexprep(s, '[{}]', '');
+s = regexprep(s, '\(([\w.]+)\)/', '$1/');
+s = regexprep(s, '/\(([\w.]+)\)', '/$1');
+s = strtrim(regexprep(s, ' {2,}', ' '));
+end
+
+function file = writeScriptFile(res, folder)
+% The MATLAB script of a result: folder/gearbox_design.m (gbd.report.writeScript).
+file = fullfile(folder, 'gearbox_design.m');
+gbd.report.writeScript(res, file);
+end
+
+function deleteIfThere(file)
+if isfile(file)
+    delete(file);
+end
+end

@@ -1,0 +1,62 @@
+function html = cardHtml(opts)
+%CARDHTML HTML page of one card, for a uihtml component of the app.
+%   html = gbd.ui.cardHtml(Name, Value, ...)
+%     'Title'     heading of the card
+%     'Subtitle'  line under the heading ('' for none)
+%     'Badge'     {text, kind}: a pill at the right of the heading, kind 'ok' (green),
+%                 'warn' (amber), 'fail' (red) or 'na' (grey); {} for none
+%     'Rows'      n x 2 cell of {name, value}: one line each, the name at the left and
+%                 the value at the right; a row whose value is '' is a sub-heading
+%     'Note'      small text under the rows ('' for none)
+%     'NoteKind'  'muted' (default, grey) or 'fail' (red: the message of a failed run)
+%   Every text is HTML-escaped (gbd.ui.esc). The card has the look of the app: white on
+%   the light window background, rounded, with a soft shadow, Segoe UI.
+
+arguments
+    opts.Title = ''
+    opts.Subtitle = ''
+    opts.Badge = {}
+    opts.Rows = cell(0, 2)
+    opts.Note = ''
+    opts.NoteKind {mustBeMember(opts.NoteKind, {'muted', 'fail'})} = 'muted'
+end
+badge = '';
+if ~isempty(opts.Badge)
+    badge = sprintf('<span class="badge %s">%s</span>', opts.Badge{2}, gbd.ui.esc(opts.Badge{1}));
+end
+parts = {sprintf('<div class="head"><h2>%s</h2>%s</div>', gbd.ui.esc(opts.Title), badge)};
+if ~isempty(opts.Subtitle)
+    parts{end + 1} = sprintf('<div class="sub">%s</div>', gbd.ui.esc(opts.Subtitle));
+end
+for k = 1:size(opts.Rows, 1)
+    [name, value] = opts.Rows{k, :};
+    if isempty(value)
+        parts{end + 1} = sprintf('<div class="row heading">%s</div>', gbd.ui.esc(name)); %#ok<AGROW>
+    else
+        parts{end + 1} = sprintf('<div class="row"><span class="k">%s</span><span class="v">%s</span></div>', ...
+            gbd.ui.esc(name), gbd.ui.esc(value)); %#ok<AGROW>
+    end
+end
+if ~isempty(opts.Note)
+    parts{end + 1} = sprintf('<div class="note %s">%s</div>', opts.NoteKind, gbd.ui.esc(opts.Note));
+end
+html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' css() '</style></head>' ...
+    '<body><div class="card">' [parts{:}] '</div></body></html>'];
+end
+
+function s = css()
+s = ['body{margin:0;padding:2px 3px 8px;font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;color:#1d2733}' ...
+    '.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06);' ...
+    'padding:14px 18px}' ...
+    '.head{display:flex;align-items:center;justify-content:space-between}' ...
+    'h2{font-size:16px;margin:0}.sub{font-size:12px;color:#5b6675;margin:3px 0 6px}' ...
+    '.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0;' ...
+    'border-top:1px solid #eef0f3;font-size:13px}' ...
+    '.row .k{color:#5b6675;white-space:nowrap}.row .v{color:#1d2733;text-align:right}' ...
+    '.row.heading{font-weight:600;color:#3b4654}' ...
+    '.badge{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}' ...
+    '.ok{background:#e3f6ea;color:#16794a}.warn{background:#fff4dd;color:#9a6700}' ...
+    '.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}' ...
+    '.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45}' ...
+    '.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}'];
+end

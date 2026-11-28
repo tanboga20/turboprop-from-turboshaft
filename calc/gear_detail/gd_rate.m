@@ -3,7 +3,9 @@ function r = gd_rate(M, T1, n1, opt)
 %   r = gd_rate(M, T1, n1, opt)
 %
 %   Inputs
-%     M     one mesh from gd_meshes
+%     M     one mesh from gd_meshes (optional field k_sh_corr: the k_sh
+%           the helix correction was designed with, when the actual
+%           k_sh differs; default k_sh)
 %     T1    torque on gear 1 per mesh                                   [N m]
 %     n1    speed of gear 1 (relative to the carrier)                   [rpm]
 %     opt   struct: KA (application factor), Kgam (mesh load factor,
@@ -56,7 +58,9 @@ Kv = kv.Kv;
 Fm = Ft * KA * Kg * Kv;
 Fm_corr = 2000 * opt.T_corr / g.d1 * KA * M.Kgam * Kv;      % the correction is fixed geometry
 fsh = M.k_sh * Fm / b;
-fsh_corr = M.k_sh * Fm_corr / b;
+k_corr = M.k_sh;                                           % the k_sh the correction was designed with
+if isfield(M, 'k_sh_corr') && ~isempty(M.k_sh_corr), k_corr = M.k_sh_corr; end
+fsh_corr = k_corr * Fm_corr / b;
 f_Hb = max(g.tol1.f_Hb, g.tol2.f_Hb);
 Fbx = 1.33 * abs(fsh - 0.9 * fsh_corr) + 0.5 * M.f_ma;   % Table 12 case 5 at T_corr: B1 = 0.1, B2 = 0.5
 Fbx = max([Fbx, 0.005 * Fm / b, 0.5 * f_Hb]);              % F_betax,min, Formula (58)

@@ -18,24 +18,38 @@ in.m50 = struct('E', 202e9, 'nu', 0.30, 'cte', 11.7e-6);                        
 
 % Finite element models
 in.Hmax = 0.008;                            % m, global element size (step 2.8: about one quadratic element through the walls)
-in.Hmax_fine = 0.005;                       % m, convergence check of the limit case
+in.h_fillet = 0.004;                        % m, element size on the R5 flange-root fillet of the case model (a finer
+                                            % global refinement of the whole fillet ring costs too much memory)
+in.h_sub = [3 2 1.5 1 0.7];                 % mm, element sizes on the fillet of its submodel (hs_submodel), the convergence check
 in.Hmax_carrier = 0.005;                    % m, carrier: the 10 mm plates (mass card B) need more than one element through
                                             % their thickness (8 mm: meshed volume 0.5% under CATIA, 5 mm: 0.2%)
 in.case_step = fullfile('cad', 'step', 'case.stp');
 in.fs_step = fullfile('cad', 'step', 'fs_case.stp');      % first-stage case: blind flange holes, 16 mm rear wall (mount card A)
-in.fs = struct('y_pt', -0.145974, 'r_mount', 0.070, 'r_hole', 0.0045, 'r_seat', 0.0425, 'L_seat', 0.023);
-% y_pt: PT (pinion) axis; mount ring holes on PCD 140 about it; pinion bearing bores (NU2209 class) [m]
+in.fs = struct('y_pt', -0.145974, 'r_mount', 0.070, 'r_hole', 0.0045, 'r_seat', 0.0425, 'L_seat', 0.023, ...
+               'r_mid', 0.045, 'z_brg', [-0.025 -0.127], 'qj', [-0.1480 0.0095; -0.1485 0.0100], ...
+               'h_bore', 0.003, 'rot', [-1 1]);
+% y_pt: PT (pinion) axis; mount ring holes on PCD 140 about it; pinion and intermediate shaft bearing bores
+% (NU2209 / NU2210, 23 mm wide) [m]; z_brg: the roller bearing centres of the CAD assembly (cad/params/assembly.txt,
+% both shafts), 102 mm apart; qj: [centre half-width] of the QJ209 (pinion) and QJ210 seats, which take the axial
+% force; h_bore: element size on the bores; rot: senses of the PT rotation about +z solved (SYS-07, ICD-01 TBD)
 in.carrier_step = fullfile('cad', 'step', 'carrier.stp');
-% points that pick the faces of the case [m] (z from the attachment flange face, propeller at +z)
+% points that pick the faces of the case [m] (z from the attachment flange face, propeller at +z); the CATIA
+% STEP splits every bore into two half faces, so st_case3d takes the seat and ring faces by their geometry
+% (every face whose nodes lie on the bore radius within 30 mm of the point's z) and loads them over their
+% meshed area (the inner seat bore is 26.2 mm long in CATIA)
 in.pt = struct('flange', [0.140 0 0], 'seat_in', [0 -0.090 0.146], 'seat_out', [0 -0.090 0.429], ...
                'ring1', [0 -0.1295 0.070], 'ring2', [0 0.1295 0.070]);
 in.seat_in = [0.028 0.090];                 % [width radius] m: inner propeller roller bearing seat
 in.seat_out = [0.034 0.090];                % outer roller and QJ seat
 in.ring_z = [0.017 0.125];                  % m, ring seat (bore 259) loaded by the ring reaction torque
 in.k_joint = 2.43e11;                       % N/m^3, bolted flange as springs, bolts only, joint opened (step 2.8)
+in.fillet = struct('r_c', 0.1425, 'z_c', 0.017, 'R', 0.005);   % m, R5 fillet at the flange root (torus centre r, z; radius)
+in.z_clamp = 0.002;                         % m, nodes this close to the held flange face are not evaluated (support artefact)
 
 % Loads (step 2.5 and 2.8): LD-05 limit, 1P fatigue, ring reaction torque
 in.m_prop = 76.4;  in.g = 9.81;  in.a = 250;  in.span = 300;  in.nz = 2.5;  in.M_gyro = 7190;
+in.seat_span = 283;                         % mm, between the propeller bearing seat centres of the case (z 146 / 429);
+                                            % the case reactions are split with it (the step 2.5 layout model has 300)
 in.F_ax = 20e3;                             % N, LD-03/04 thrust on the outer seat
 in.thrust = 18e3;                           % N, take-off/climb thrust (mean of the fatigue case)
 in.M_1P = 2000;                             % N m, 1P moment (ICD-11: TBR, sensitivity up to about 4,900)

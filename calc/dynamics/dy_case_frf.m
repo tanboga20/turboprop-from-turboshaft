@@ -54,12 +54,21 @@ function C = dy_case_frf(in, hc, mat, P, alpha, bands, z_ring)
 %   pass each node at 4 f_c: alternating, half the longest chord over one
 %   pass period (dy_pass_amp). Quasi-static check: lowest mode of each
 %   n = 4k against 3 n f_c (C.qs). The ring seat has no interference fit.
+%   Once per revolution: the 1P moment in.cs.M_1P as the seat reaction
+%   pair in.cs.P1 (n = 1, the same seats and spacing as the 1 g load),
+%   solved statically on the same section and bracket; it rotates with the
+%   propeller, so the largest von Mises over the circle at each node is its
+%   amplitude sa_1P there.
 %   Goodman node by node: 1 / (k_cast ((sa_mesh + sa_pass + sa_1P) / se +
 %   sm / su)), se the sand-cast endurance x in.cs.k_gc; the bonded seat
 %   corners of 'rim' apart (C.var.corner); at the re-entrant corners of the
 %   section the larger of the raw value and in.cs.Kt_corner x the largest
 %   value at in.r_corner to 2 in.r_corner (C.var.reentrant); the step 3.5
 %   bound in.cs.sm in place of the steady stress as a sensitivity line.
+%   Load balance (C.load_check, largest deviation over the brackets): the
+%   nodal loads of the thrust, of the 1 g reactions and of the 1P pair
+%   against their resultants, and the moment of the 1P loads about the
+%   flange face against M_1P (0 when the loads are right).
 %   Output C: var (one entry per bracket: per band f, sig, sig_flange,
 %   F_ring, sf, sf_flange, Kv_sp, Kv_pr, n_modes; sig_steady, sig_pass and
 %   its (r, z), corner, reentrant), band(h) (sig_pk and its bracket over
@@ -83,7 +92,7 @@ for n = 0:4
 end
 C.f_bare = sort(fb);
 V = struct('label', {}, 'ring', {}, 'sup', {}, 'zeta', {}, 'h', {}, 'sa_full', {}, 'sig_steady', {}, 'sig_pass', {}, ...
-           'pass_rz', {}, 'sig_pass_bound', {}, 'corner', {}, 'reentrant', {}, 'fillet', {});
+           'pass_rz', {}, 'sig_pass_bound', {}, 'corner', {}, 'reentrant', {}, 'sig_1P', {}, 'fillet', {});
 % the case section: the step 2.8 rectangles with the 3.6 flange (in.cs.flange) and the modelled fillets
 % (in.cs.fillets [r z R side], arcs as polygons of 16 segments, which the mesh follows)
 secC = hc.rects;
@@ -101,7 +110,8 @@ th = linspace(0, 2 * pi, 121);  th = th(1:end - 1);
 ipass = 1:numel(th) / 4;                               % one planet-pass period of the n = 4k field
 sa_ = sin(alpha);  ca_ = -cos(alpha);                 % seat load direction of a planet: (+sin, -cos) alpha
 se = in.sigma_e.A357 * cs.k_gc;  su = mat.su;
-gmn = @(sa, sp, sm) 1 ./ (in.k_cast * ((sa + sp + cs.sa_1P) / se + sm / su));
+gmn = @(sa, sp, sm, s1) 1 ./ (in.k_cast * ((sa + sp + s1) / se + sm / su));
+lchk = zeros(1, 4);                                    % load balance: thrust, 1 g, 1P force, 1P moment
 f_c = bands(1, 2) / z_ring;                            % carrier speed at the top of the speed range [Hz]
 rs = cs.r_seat / 1000;  zs = cs.z_seat / 1000;
 QS = [];  Arim = [];  tie_res = 0;
@@ -173,10 +183,20 @@ for ring = rlist
             cn = dps / (2 * pi);  wt = 2 * pi;
             if n > 0, cn = 2 / (n * pi) * sin(n * dps / 2);  wt = pi; end
             Br = zeros(3 * nn, 1);  Bt = Br;  Br(iu) = cn * wt * fs / Ap;  Bt(iv) = cn * wt * fs / Ap;
-            % operating loads at MCT: thrust on the outer seat (n = 0), the 1 g reactions on both seats (n = 1)
-            Fx = zeros(3 * nn, 1);
-            if n == 0, Fx(iw) = cs.thrust * fso / (rsb * diff(zo)); end
-            if n == 1, Fx(iu) = cs.W1(1) * fsi / (rsb * diff(zi)) + cs.W1(2) * fso / (rsb * diff(zo)); end
+            % operating loads at MCT: thrust on the outer seat (n = 0), the 1 g reactions on both seats (n = 1);
+            % second column: the 1P moment as the seat reaction pair (n = 1)
+            Fx = zeros(3 * nn, 2);
+            if n == 0
+                Fx(iw, 1) = cs.thrust * fso / (rsb * diff(zo));
+                lchk(1) = max(lchk(1), abs(sum(Fx(iw, 1)) / cs.thrust - 1));
+            end
+            if n == 1
+                Fx(iu, 1) = cs.W1(1) * fsi / (rsb * diff(zi)) + cs.W1(2) * fso / (rsb * diff(zo));
+                Fx(iu, 2) = cs.P1(1) * fsi / (rsb * diff(zi)) + cs.P1(2) * fso / (rsb * diff(zo));
+                lchk(2) = max(lchk(2), abs(sum(Fx(iu, 1)) / sum(cs.W1) - 1));
+                lchk(3) = max(lchk(3), abs(sum(Fx(iu, 2))) / max(abs(cs.P1)));
+                lchk(4) = max(lchk(4), abs(-sum(Fx(iu, 2) .* z(:)) / cs.M_1P - 1));
+            end
             fxd = [iu(fixed), iv(fixed), iw(fixed)];
             if ~dyn
                 % ring and case nodes of a pair share u (contact, free to slip) for n >= 1, and u, v, w for n = 0
@@ -208,13 +228,13 @@ for ring = rlist
             keep = sqrt(max(w2, 0)) / (2 * pi) <= cs.f_cut * max(bands(:));
             Vm = Vm(:, keep);  w = sqrt(max(w2(keep), 1));
             Vm = Vm ./ sqrt(sum(Vm .* (Mf * Vm), 1));
-            R0 = Kf \ [Br(free), Bt(free), Fx(free)];
+            R0 = Kf \ [Br(free), Bt(free), Fx(free, :)];
             gr = Vm' * Br(free);  gt = Vm' * Bt(free);
             % patch displacement along the line of action: weights over the patch, averaged over its width
             oU = zeros(3 * nn, 1);  oV = oU;  oU(iu) = fsw;  oV(iv) = fsw;  oU = oU(free);  oV = oV(free);
             Rr = R0(:, 1) - Vm * (gr ./ w.^2);  Rt = R0(:, 2) - Vm * (gt ./ w.^2);
             snc = 1;  if n > 0, snc = sin(n * dps / 2) / (n * dps / 2); end
-            U0 = zeros(3 * nn, 3);  U0(free, :) = R0;
+            U0 = zeros(3 * nn, 4);  U0(free, :) = R0;
             H(end + 1) = struct('n', n, 'S', Sg(srow, :), 'free', free, 'phi', Vm, 'w', w, 'gr', gr, 'gt', gt, ...
                                 'Rr', Rr, 'Rt', Rt, 'pU', oU' * Vm, 'pV', oV' * Vm, 'rU', [oU' * Rr, oU' * Rt], ...
                                 'rV', [oV' * Rr, oV' * Rt], 'snc', snc, 'U0', U0); %#ok<AGROW>
@@ -229,7 +249,7 @@ for ring = rlist
         % planet loads (uniform radial load, ring torque), the thrust (n = 0) and the 1 g (n = 1). The n = 4, 8, ...
         % parts rotate with the carrier and pass each node at 4 f_c: alternating (planet pass)
         Fst = P.Ft / cos(alpha);                           % static planet-ring force along the line of action
-        ss = zeros(numel(th), nb, 6);  sp = ss;
+        ss = zeros(numel(th), nb, 6);  sp = ss;  s1 = ss;
         for j = 1:numel(H)
             n = H(j).n;  U = H(j).U0;
             if n == 0
@@ -241,26 +261,31 @@ for ring = rlist
             if any(U(:, 3))
                 ss = addfield(ss, reshape(H(j).S * U(:, 3), 6, nb), n, 'cos');
             end
+            if any(U(:, 4))
+                s1 = addfield(s1, reshape(H(j).S * U(:, 4), 6, nb), n, 'cos');
+            end
         end
         sm_node = max(dy_vm_cycle(ss, 0 * ss), [], 1)' / 1e6;   % largest steady over the circle at each node
+        s1_node = max(dy_vm_cycle(s1, 0 * s1), [], 1)' / 1e6;   % 1P amplitude: the rotating moment sweeps the circle
         [sp_node, sp_bound] = dy_pass_amp(sp(ipass, :, :));
         sp_node = sp_node / 1e6;  sp_bound = sp_bound / 1e6;
         sh = find(shell | fl);  [spm, ip] = max(sp_node(sh));
         % nodes on the modelled fillet arcs (in.cs.fillets), for the stresses there
         nfil = 0;  if isfield(cs, 'fillets'), nfil = size(cs.fillets, 1); end
-        onf = cell(1, nfil);  fpm = NaN(nfil, 2);
+        onf = cell(1, nfil);  fpm = NaN(nfil, 3);
         for k = 1:nfil
             fr = cs.fillets(k, :);  cfx = (fr(1) + fr(4) * fr(3)) / 1000;  cfz = (fr(2) + fr(3)) / 1000;
             onf{k} = find(abs(hypot(r(bnd) - cfx, z(bnd) - cfz) - fr(3) / 1000) < 2e-4 & ...
                           abs(r(bnd) - fr(1) / 1000) <= fr(3) / 1000 + 1e-9 & z(bnd) <= cfz + 1e-9);
-            fpm(k, :) = [max(sp_node(onf{k})), max(sm_node(onf{k}))];
+            fpm(k, :) = [max(sp_node(onf{k})), max(sm_node(onf{k})), max(s1_node(onf{k}))];
         end
         for zeta = cs.zeta
             lab = sprintf('ring %s, flange %s, zeta %.3g', ring{1}, sup{1}, zeta);
             v = struct('label', lab, 'ring', ring{1}, 'sup', sup{1}, 'zeta', zeta, 'h', [], 'sa_full', {cell(1, 3)}, ...
                        'sig_steady', max(sm_node(shell)), 'sig_pass', spm, 'pass_rz', 1000 * [r(bnd(sh(ip))), z(bnd(sh(ip)))], ...
                        'sig_pass_bound', max(sp_bound(shell | fl)), 'corner', [], 'reentrant', [], ...
-                       'fillet', [fpm, NaN(nfil, 1)]);   % per fillet: pass, mean, mesh [MPa]
+                       'sig_1P', max(s1_node(shell | fl)), ...
+                       'fillet', [fpm(:, 1:2), NaN(nfil, 1), fpm(:, 3)]);   % per fillet: pass, mean, mesh, 1P [MPa]
             if po
                 V(end + 1) = v; %#ok<AGROW>
                 continue
@@ -272,7 +297,7 @@ for ring = rlist
                 for h = 1:3
                     sa_node = V(jr).sa_full{h}(bnd);
                     assert(all(isfinite(sa_node)), 'dy_case_frf: slide node without a rim stress');
-                    [hh(h).sf, hh(h).sf_flange, hh(h).sf_parts] = gmin(sa_node, sp_node, sm_node);  hh(h).sig_blocked = NaN;
+                    [hh(h).sf, hh(h).sf_flange, hh(h).sf_parts] = gmin(sa_node, sp_node, sm_node, s1_node);  hh(h).sig_blocked = NaN;
                     sac = max(sac, sa_node);
                 end
                 v.h = hh;
@@ -302,7 +327,7 @@ for ring = rlist
                         sig(k) = max(vmc(:, shell), [], 'all');  sfl(k) = max(vmc(:, fl), [], 'all');
                         sa_node = max(sa_node, max(vmc, [], 1)');
                     end
-                    [sfs_, sff_, sfp_] = gmin(sa_node, sp_node, sm_node);
+                    [sfs_, sff_, sfp_] = gmin(sa_node, sp_node, sm_node, s1_node);
                     sf_ = nan(nn, 1);  sf_(bnd) = sa_node;  v.sa_full{h} = sf_;
                     sac = max(sac, sa_node);
                     e_ = struct('f', fq, 'sig', sig, 'sig_flange', sfl, 'F_ring', Fq, 'F_blocked', TE * (abs(Fpq.D) + abs(Fpq.B)), ...
@@ -325,17 +350,17 @@ for ring = rlist
             % the two bonded seat corners, apart from the A357 minimum (3.9 edge relief, 3.11 gauge position)
             ic = find(cor);
             if isempty(ic)
-                v.corner = struct('rz', NaN(1, 2), 'sm', NaN, 'sa_pass', NaN, 'sa_mesh', NaN, 'sf', NaN);
+                v.corner = struct('rz', NaN(1, 2), 'sm', NaN, 'sa_pass', NaN, 'sa_mesh', NaN, 'sa_1P', NaN, 'sf', NaN);
             else
                 v.corner = struct('rz', 1000 * [r(bnd(ic))', z(bnd(ic))'], 'sm', sm_node(ic), 'sa_pass', sp_node(ic), ...
-                                  'sa_mesh', sac(ic), 'sf', gmn(sac(ic), sp_node(ic), sm_node(ic)));
+                                  'sa_mesh', sac(ic), 'sa_1P', s1_node(ic), 'sf', gmn(sac(ic), sp_node(ic), sm_node(ic), s1_node(ic)));
             end
             for k = 1:nfil, v.fillet(k, 3) = max(sac(onf{k})); end
             v.reentrant = struct('rz', {}, 'raw', {}, 'fillet', {});
             for kc_ = 1:size(RC, 1)
                 ia_ = ann(:, kc_);  i0_ = i0c(kc_);
-                v.reentrant(kc_) = struct('rz', RC(kc_, :), 'raw', [sac(i0_), sp_node(i0_), sm_node(i0_)], ...
-                                          'fillet', cs.Kt_corner * [max(sac(ia_)), max(sp_node(ia_)), max(sm_node(ia_))]);
+                v.reentrant(kc_) = struct('rz', RC(kc_, :), 'raw', [sac(i0_), sp_node(i0_), sm_node(i0_), s1_node(i0_)], ...
+                                          'fillet', cs.Kt_corner * [max(sac(ia_)), max(sp_node(ia_)), max(sm_node(ia_)), max(s1_node(ia_))]);
             end
             V(end + 1) = v; %#ok<AGROW>
             fprintf('   case bracket %s done: Goodman shell %.2f, flange %.2f; pass %.1f MPa at r %.1f z %.1f mm; steady %.1f MPa (%s)\n', ...
@@ -349,6 +374,7 @@ for ring = rlist
 end
 C.var = V;
 C.tie_res = tie_res;
+C.load_check = lchk;                                   % thrust, 1 g, 1P force, 1P moment: 0 when right
 if po                                                  % check mode: the planet-pass amplitudes only
     C.pass = table({V.label}', [V.sig_pass]', reshape([V.pass_rz], 2, [])', [V.sig_pass_bound]', [V.sig_steady]', ...
                    cell2mat(arrayfun(@(v) reshape(v.fillet(:, 1:2)', 1, []), V, 'UniformOutput', false)'), ...
@@ -363,6 +389,7 @@ isl = strcmp({V.ring}, 'slide');  irm = strcmp({V.ring}, 'rim');  ims = strcmp({
 j0 = find(isl & strcmp({V.sup}, 'fixed') & [V.zeta] == cs.zeta(1), 1);
 jr0 = find(irm & strcmp({V.sup}, 'fixed') & [V.zeta] == cs.zeta(1), 1);
 sp_slide = max([V(isl).sig_pass]);
+s1_slide = max([V(isl).sig_1P]);                       % largest 1P amplitude of the slide brackets
 for h = 1:3
     pk = arrayfun(@(j) max(V(j).h(h).sig), 1:numel(V));
     pkf = arrayfun(@(j) max(V(j).h(h).sig_flange), 1:numel(V));
@@ -379,34 +406,34 @@ for h = 1:3
                        'sf_base', sfa(j0), 'sf_worst', sf_worst, 'worst_sf', V(jws).label, ...
                        'sf_rim', min(sfa(irm)), 'sf_mass', min(sfa(ims)), 'sf_all', sfa, ...
                        'sig_flange', max(pkf(irm)), 'sf_flange', min(sff(isl)), ...
-                       'sf_bound', 1 / (in.k_cast * ((sig_pk + sp_slide + cs.sa_1P) / se + cs.sm / su)), ...
+                       'sf_bound', 1 / (in.k_cast * ((sig_pk + sp_slide + s1_slide) / se + cs.sm / su)), 'sig_1P', s1_slide, ...
                        'sig_blocked', V(jr0).h(h).sig_blocked, 'Kv_sp', max(arrayfun(@(j) V(j).h(h).Kv_sp, find(~isl))), ...
                        'Kv_pr', max(arrayfun(@(j) V(j).h(h).Kv_pr, find(~isl))), ...
                        'F_coupled', max(arrayfun(@(j) max(V(j).h(h).F_ring), find(~isl))), ...
                        'F_blocked', max(V(jr0).h(h).F_blocked), 'n_modes', [min(nm) max(nm)], ...
                        'sig_steady', V(j0).sig_steady, 'sig_pass', sp_slide, ...
-                       'sf_worst_parts', V(jws).h(h).sf_parts(1, :), ...   % [sa_mesh sa_pass sm] where sf_worst is set
+                       'sf_worst_parts', V(jws).h(h).sf_parts(1, :), ...   % [sa_mesh sa_pass sm sa_1P] where sf_worst is set
                        'sf_flange_parts', V(jf).h(h).sf_parts(2, :));
 end
 C.labels = {V.label};
 cr = arrayfun(@(v) min(v.corner.sf), V);
 C.brackets = table({V.label}', arrayfun(@(v) min([v.h.sf]), V)', arrayfun(@(v) min([v.h.sf_flange]), V)', ...
-                   [V.sig_steady]', [V.sig_pass]', reshape([V.pass_rz], 2, [])', [V.sig_pass_bound]', ...
+                   [V.sig_steady]', [V.sig_pass]', reshape([V.pass_rz], 2, [])', [V.sig_pass_bound]', [V.sig_1P]', ...
                    arrayfun(@(v) max(v.corner.sa_pass), V)', arrayfun(@(v) max(v.corner.sa_mesh), V)', cr', ...
                    'VariableNames', {'bracket', 'sf_shell', 'sf_flange', 'sig_steady', 'sig_pass', 'pass_rz_mm', ...
-                                     'sig_pass_bound', 'corner_pass', 'corner_mesh', 'corner_sf'});
+                                     'sig_pass_bound', 'sig_1P', 'corner_pass', 'corner_mesh', 'corner_sf'});
 
-    function [sfs, sff, parts] = gmin(sa, sp_, sm)
+    function [sfs, sff, parts] = gmin(sa, sp_, sm, s1_)
         % lowest Goodman factor on the shell and at the flange junction (A357 nodes), with the cast-fillet value
-        % at each re-entrant corner; parts = [sa_mesh sa_pass sm] where the shell and the flange minima are set
-        g_ = gmn(sa, sp_, sm);
-        is_ = find(shell);  [sfs, i1] = min(g_(is_));  ps = [sa(is_(i1)), sp_(is_(i1)), sm(is_(i1))];
-        if_ = find(fl);  [sff, i2] = min(g_(if_));  pf = [sa(if_(i2)), sp_(if_(i2)), sm(if_(i2))];
+        % at each re-entrant corner; parts = [sa_mesh sa_pass sm sa_1P] where the shell and the flange minima are set
+        g_ = gmn(sa, sp_, sm, s1_);
+        is_ = find(shell);  [sfs, i1] = min(g_(is_));  ps = [sa(is_(i1)), sp_(is_(i1)), sm(is_(i1)), s1_(is_(i1))];
+        if_ = find(fl);  [sff, i2] = min(g_(if_));  pf = [sa(if_(i2)), sp_(if_(i2)), sm(if_(i2)), s1_(if_(i2))];
         for k_ = 1:size(RC, 1)
             a_ = ann(:, k_);
             if ~any(a_), continue, end
-            pk_ = cs.Kt_corner * [max(sa(a_)), max(sp_(a_)), max(sm(a_))];
-            gk = gmn(pk_(1), pk_(2), pk_(3));
+            pk_ = cs.Kt_corner * [max(sa(a_)), max(sp_(a_)), max(sm(a_)), max(s1_(a_))];
+            gk = gmn(pk_(1), pk_(2), pk_(3), pk_(4));
             if RC(k_, 2) > 20 && gk < sfs, sfs = gk;  ps = pk_; end
             if RC(k_, 2) > 2 && RC(k_, 2) <= 20 && gk < sff, sff = gk;  pf = pk_; end
         end

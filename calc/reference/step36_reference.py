@@ -30,13 +30,17 @@ TC97  Ring, from the copied families:
         larger of both brackets and both crossings;
       - the ring mass and preload, the rim ratio under the groove and the full rim beyond it.
 TC98  Planetary case: mass against the CATIA volume, the lowest modes of the bare case against step 2.8. Goodman
-      factors (casting factor, gigacycle knock-down, steady bound and 1P amplitude) of the planetary case per band and
+      factors (casting factor, gigacycle knock-down, steady bound and the 1P amplitude at each node) of the planetary case per band and
       of the first-stage case, from their copied peak stresses; the Goodman factor at the web roots, bare and with the
       ring.
-TC99  Planet: the modes (rx, y, ry, spin) against an independent exact-tensor model (3%); the tooth-root
-      safety factors rescaled with K_v,FE (S_F,2.4 K_v,2.4 / K_v,FE); K_v at the TE2 sensitivity value; the cycle
+TC99  Planet: the modes (rx, y, ry, spin) against an independent hexahedral model (1%); the tooth-root
+      safety factors rescaled with K_v,FE (S_F K_v of the step 3.5 back-check with the 3-D pin tilt, over K_v,FE);
+      K_v at the TE2 sensitivity value; the cycle
       maximum of von Mises against a sweep of the cycle; the coupling of the planet to the ring and case by receptance
       against a direct solve of a two-DOF planet-mesh-case system.
+TC126 Load balance of the models: the web patch nodal loads, the static planet mesh forces and the share of the
+      rollers, the thrust, 1 g and 1P loads of the case; and the planet rating of dy_inputs against the step 3.5
+      back-check with the 3-D carrier pin tilt.
 
 Source: Phase 3 report, Section 3.6 ("Tests").
 """
@@ -53,14 +57,21 @@ G_ALPHA = 9.5213                                       # mm, length of the path 
 F_BANDS_P = ((2733.0, 3749.0), (5466.0, 7497.0))
 TE = (0.5, 0.2, 0.1)                                   # um, first stage
 TE_P, TE2_SENS = (0.5, 0.15, 0.1), 0.2                 # um, planetary meshes (TE2 <= 0.15 um derived requirement)
-KV24, SF24, KA = (1.154396783, 1.161456625), (1.875906272, 1.807289837), 1.25   # step 2.4 (TC35, TC36), STR-01
-K_GC, SM_CASE, SA_1P, SU_A357, SM_FS = 0.7, 35.4, 8.4, 310.0, 28.7   # case Goodman inputs (dy_inputs)
+# planet rating at MCT, K_gamma P99: the step 3.5 back-check with the 3-D carrier pin tilt and the drawn helix
+# correction (dy_inputs planet24; TC126 checks it against step35.mat)
+KV24, SF24, KA = (1.150113466, 1.156977452), (1.047488864, 0.9967157316), 1.25
+# case Goodman inputs (dy_inputs): steady bounds from step 3.5 at limit load, the planetary case R5 flange root
+# (converged, flange fixed) and the first-stage case (flange support, both PT senses); the 1P amplitude is per node
+K_GC, SM_CASE, SU_A357, SM_FS = 0.7, 42.2, 310.0, 53.3
 # hot, cycle-consistent check: 12 % endurance loss at 150 degC; a factor 0.9 per decade beyond 1e8 cycles (0.70 at
 # 2.4e11, the k_gc of the coded check) at 8.2e9 (planet pass), 7.3e11 (mesh only) and 8.2e11 (first-stage mesh)
 # cycles; hot ultimate 310 x 200 / 240 MPa
 K_T, SU_HOT = 0.88, 310.0 * 200 / 240
 K_PASS, K_MESH, K_FS = [0.9 ** math.log10(n / 1e8) for n in (8.2e9, 7.3e11, 8.2e11)]
-F_PLANET_EXACT = {'rx': 3297.0, 'y': 3986.0, 'ry': 6527.0, 'spin': 7195.0}   # independent exact-tensor model
+# planet modes of an independent model with the same assumptions: 20-node hexahedra on a structured mesh with the
+# load patches and the edges of the roller zone on element boundaries, the same spring tensors and smeared teeth,
+# everything integrated with Gauss points (a second independent code agrees within 0.03%)
+F_PLANET_EXACT = {'rx': 3298.5, 'y': 3987.1, 'ry': 6621.4, 'spin': 7345.4}
 VM_SAMPLE = ((10, -4, 2, 3, -1, 0.5), (-3, 6, 1, -2, 2, 1))
 RHO, NU = 7830.0, 0.3
 SIG_E = {'P53': 550.0, 'A357': 60.0}
@@ -84,54 +95,55 @@ BARE_OOP_1X = (0, 1, 2, 3, 4, 5, 6, 7)
 RING_H, RING_E = 8, 20             # mm, chosen ring thickness and groove offset
 N_RULE = 4                                  # families the s <= 0.6 rule was applied to
 FAMS = [                                    # in-band families: n, mesh harmonic, plane, f, W_in and I (both brackets)
-    dict(n=0, h=1, oop=True, f=9302.739603, Win=(0.009340683739, 0.00533196488), I=(5.489555501e-07, 4.606575194e-07)),
-    dict(n=0, h=1, oop=False, f=10921.49085, Win=(6.982644282e-05, 0.004323542953), I=(1.665295803e-07, 1.904116133e-07)),
-    dict(n=1, h=1, oop=True, f=9563.663422, Win=(0.01580111729, 0.01365465776), I=(7.322076733e-06, 6.893991787e-06)),
-    dict(n=1, h=1, oop=False, f=12408.09979, Win=(0.006855428269, 0.009851850047), I=(4.657441723e-06, 5.58247752e-06)),
-    dict(n=2, h=1, oop=True, f=10370.89613, Win=(0.009402270231, 0.01561518783), I=(2.069515916e-06, 2.481611394e-06)),
-    dict(n=3, h=1, oop=True, f=9128.546471, Win=(0.002811400301, 0.006183193363), I=(3.326991568e-07, 2.587661975e-07)),
-    dict(n=3, h=1, oop=True, f=11960.00331, Win=(0.005953712228, 0.01060756477), I=(9.79380655e-07, 1.312948966e-06)),
-    dict(n=4, h=1, oop=True, f=9867.530917, Win=(0.004981621917, 0.004891931473), I=(7.420632799e-07, 7.340795759e-07)),
-    dict(n=4, h=1, oop=True, f=10349.20976, Win=(0.005336645832, 0.01212086725), I=(1.462975979e-06, 1.752467697e-06)),
-    dict(n=5, h=1, oop=False, f=11370.67453, Win=(0.0008477965452, 0.003778614577), I=(2.552096968e-07, 3.551561219e-07)),
-    dict(n=5, h=1, oop=True, f=12935.36497, Win=(0.002242441385, 0.003440014221), I=(4.163031532e-07, 5.005713731e-07)),
-    dict(n=6, h=1, oop=True, f=9667.879363, Win=(0.03204453271, 0.01315437059), I=(3.5034467e-06, 2.479334544e-06)),
-    dict(n=6, h=1, oop=False, f=12652.25883, Win=(0.000342292778, 0.004278057986), I=(4.835522714e-07, 7.102709329e-07)),
-    dict(n=7, h=1, oop=True, f=11733.79636, Win=(0.02121370321, 0.008175789459), I=(2.516241136e-06, 1.582816137e-06)),
-    dict(n=0, h=2, oop=False, f=18992.19302, Win=(2.922490723e-06, 6.883632232e-06), I=(3.456979006e-08, 3.600106593e-08)),
-    dict(n=0, h=2, oop=False, f=23267.17088, Win=(9.592996932e-05, 0.0001027370608), I=(3.648513834e-08, 2.839764346e-08)),
-    dict(n=1, h=2, oop=True, f=19220.24706, Win=(3.555138938e-06, 1.261590987e-05), I=(3.110384274e-08, 4.070571333e-08)),
-    dict(n=2, h=2, oop=True, f=20084.58296, Win=(2.808639304e-06, 1.372112657e-05), I=(2.069048038e-08, 2.513461652e-08)),
-    dict(n=3, h=2, oop=False, f=18373.75872, Win=(6.156465745e-05, 2.206269106e-05), I=(1.370120665e-07, 8.64180181e-08)),
-    dict(n=3, h=2, oop=True, f=21643.47545, Win=(5.792839104e-06, 1.118057221e-05), I=(2.036009622e-08, 2.095864191e-08)),
-    dict(n=3, h=2, oop=False, f=24341.85762, Win=(0.0007692786587, 0.0007606105736), I=(5.717543464e-07, 5.684668759e-07)),
-    dict(n=4, h=2, oop=False, f=21486.97022, Win=(1.307634455e-05, 1.48013975e-05), I=(2.35556328e-08, 2.373554668e-08)),
-    dict(n=4, h=2, oop=True, f=23950.59483, Win=(1.683308329e-05, 2.013277328e-05), I=(7.3301156e-08, 7.159477362e-08)),
-    dict(n=5, h=2, oop=False, f=24817.64459, Win=(1.915538591e-05, 1.564836674e-05), I=(5.804317689e-08, 5.821205655e-08)),
-    dict(n=6, h=2, oop=True, f=21368.97238, Win=(3.925304293e-05, 8.362119888e-05), I=(4.455098693e-08, 5.733740615e-08)),
-    dict(n=7, h=2, oop=True, f=19884.50205, Win=(1.785454059e-05, 1.939670514e-05), I=(2.731852833e-08, 2.903991979e-08)),
-    dict(n=7, h=2, oop=True, f=25393.81116, Win=(3.227529601e-05, 6.028108804e-05), I=(4.026653866e-08, 4.861703884e-08)),
-    dict(n=8, h=2, oop=True, f=23659.80943, Win=(3.58246379e-05, 2.133401169e-05), I=(7.597913139e-08, 4.662868294e-08)),
-    dict(n=9, h=2, oop=True, f=18227.08218, Win=(5.734906573e-05, 0.000194697104), I=(1.252815837e-07, 1.285853585e-07)),
-    dict(n=10, h=2, oop=True, f=18440.56185, Win=(0.000220973381, 2.560315263e-05), I=(2.526649453e-07, 9.842948996e-08)),
-    dict(n=10, h=2, oop=True, f=20693.97238, Win=(2.419803067e-05, 0.0001431784862), I=(3.997334605e-08, 2.979185713e-08)),
-    dict(n=11, h=2, oop=True, f=20921.73312, Win=(0.0001701568497, 2.086732169e-05), I=(2.022834188e-07, 6.378021375e-08)),
-    dict(n=11, h=2, oop=True, f=23409.44409, Win=(3.581865931e-05, 0.000126386063), I=(6.099898066e-08, 3.605515071e-08)),
-    dict(n=12, h=2, oop=True, f=23546.71382, Win=(0.0001410160197, 3.278783193e-05), I=(1.759915766e-07, 6.905291007e-08)),
-    dict(n=12, h=2, oop=True, f=26337.36967, Win=(9.03795213e-05, 0.0001018412488), I=(1.274262952e-07, 4.625809112e-08)),
-    dict(n=13, h=2, oop=True, f=26310.45325, Win=(0.0001107046379, 8.544609009e-05), I=(1.431557806e-07, 5.175361216e-08)),
+    dict(n=0, h=1, oop=True, f=9302.739603, Win=(0.008383676124, 0.004785716997), I=(5.200740434e-07, 4.364223433e-07)),
+    dict(n=0, h=1, oop=False, f=10921.49085, Win=(6.26687274e-05, 0.003880512857), I=(1.577676497e-07, 1.803930655e-07)),
+    dict(n=1, h=1, oop=True, f=9563.663422, Win=(0.01418223418, 0.01225570705), I=(6.936857895e-06, 6.531297598e-06)),
+    dict(n=1, h=1, oop=False, f=12408.09979, Win=(0.006152789938, 0.008842174395), I=(4.412310998e-06, 5.288683577e-06)),
+    dict(n=2, h=1, oop=True, f=10370.89613, Win=(0.008438997895, 0.01401526191), I=(1.960641939e-06, 2.351048625e-06)),
+    dict(n=3, h=1, oop=True, f=9128.546471, Win=(0.002523264669, 0.005549538418), I=(3.151949104e-07, 2.451526078e-07)),
+    dict(n=3, h=1, oop=True, f=11960.00331, Win=(0.005343762661, 0.009520731776), I=(9.278555284e-07, 1.243869424e-06)),
+    dict(n=4, h=1, oop=True, f=9867.530917, Win=(0.004471232827, 0.004390731257), I=(7.030227772e-07, 6.954591403e-07)),
+    dict(n=4, h=1, oop=True, f=10349.20976, Win=(0.00478987086, 0.01087889241), I=(1.386010329e-06, 1.660266061e-06)),
+    dict(n=5, h=1, oop=False, f=11370.67453, Win=(0.0007609132685, 0.003391424901), I=(2.417804123e-07, 3.364685487e-07)),
+    dict(n=5, h=1, oop=True, f=12935.36497, Win=(0.002012718873, 0.003087558656), I=(3.943997247e-07, 4.742320271e-07)),
+    dict(n=6, h=1, oop=True, f=9667.879363, Win=(0.02876123232, 0.01180678773), I=(3.31911756e-06, 2.34890424e-06)),
+    dict(n=6, h=1, oop=False, f=12652.25883, Win=(0.0003072134751, 0.003839684575), I=(4.581018423e-07, 6.72892304e-07)),
+    dict(n=7, h=1, oop=True, f=11733.79636, Win=(0.01904007081, 0.007338183996), I=(2.383846305e-06, 1.499545702e-06)),
+    dict(n=0, h=2, oop=False, f=18992.19302, Win=(2.622966485e-06, 6.178414214e-06), I=(3.275034791e-08, 3.410629221e-08)),
+    dict(n=0, h=2, oop=False, f=23267.17088, Win=(8.60978259e-05, 9.220726592e-05), I=(3.456493812e-08, 2.690300055e-08)),
+    dict(n=1, h=2, oop=True, f=19220.24706, Win=(3.190732565e-06, 1.132337479e-05), I=(2.946676919e-08, 3.856370119e-08)),
+    dict(n=2, h=2, oop=True, f=20084.58296, Win=(2.520745999e-06, 1.231529057e-05), I=(1.960150028e-08, 2.381192718e-08)),
+    dict(n=3, h=2, oop=False, f=18373.75872, Win=(5.525504692e-05, 1.980140358e-05), I=(1.298015151e-07, 8.186956662e-08)),
+    dict(n=3, h=2, oop=True, f=21643.47545, Win=(5.199107553e-06, 1.003503417e-05), I=(1.928854123e-08, 1.985571216e-08)),
+    dict(n=3, h=2, oop=False, f=24341.85762, Win=(0.0006904320043, 0.0006826522075), I=(5.416616536e-07, 5.385471539e-07)),
+    dict(n=4, h=2, oop=False, f=21486.97022, Win=(1.173572063e-05, 1.328423453e-05), I=(2.231590941e-08, 2.248642582e-08)),
+    dict(n=4, h=2, oop=True, f=23950.59483, Win=(1.510783577e-05, 1.806960813e-05), I=(6.944316656e-08, 6.782660928e-08)),
+    dict(n=5, h=2, oop=False, f=24817.64459, Win=(1.719166955e-05, 1.404417592e-05), I=(5.498823447e-08, 5.514821857e-08)),
+    dict(n=6, h=2, oop=True, f=21368.97238, Win=(3.523012923e-05, 7.505206774e-05), I=(4.220637213e-08, 5.432012907e-08)),
+    dict(n=7, h=2, oop=True, f=19884.50205, Win=(1.602493924e-05, 1.740891028e-05), I=(2.588084577e-08, 2.751157703e-08)),
+    dict(n=7, h=2, oop=True, f=25393.81116, Win=(2.89674789e-05, 5.410376285e-05), I=(3.814729685e-08, 4.605853322e-08)),
+    dict(n=8, h=2, oop=True, f=23659.80943, Win=(3.215325553e-05, 1.914752475e-05), I=(7.198047045e-08, 4.41744775e-08)),
+    dict(n=9, h=2, oop=True, f=18227.08218, Win=(5.147095266e-05, 0.0001747435536), I=(1.186878131e-07, 1.218177469e-07)),
+    dict(n=10, h=2, oop=True, f=18440.56185, Win=(0.0001983277196, 2.297869291e-05), I=(2.393682713e-07, 9.324840082e-08)),
+    dict(n=10, h=2, oop=True, f=20693.97238, Win=(2.171770621e-05, 0.0001285045986), I=(3.786965723e-08, 2.82238853e-08)),
+    dict(n=11, h=2, oop=True, f=20921.73312, Win=(0.000152718652, 1.872834025e-05), I=(1.91638002e-07, 6.042282088e-08)),
+    dict(n=11, h=2, oop=True, f=23409.44409, Win=(3.214742951e-05, 0.0001134328129), I=(5.778871229e-08, 3.415745621e-08)),
+    dict(n=12, h=2, oop=True, f=23546.71382, Win=(0.0001265639472, 2.942716469e-05), I=(1.66729583e-07, 6.54181642e-08)),
+    dict(n=12, h=2, oop=True, f=26337.36967, Win=(8.111663908e-05, 9.140326897e-05), I=(1.207200752e-07, 4.382316507e-08)),
+    dict(n=13, h=2, oop=True, f=26310.45325, Win=(9.935873796e-05, 7.668843172e-05), I=(1.356217421e-07, 4.902941043e-08)),
 ]
-CHECK = {'sig0_direct_2d': 41.82254481, 'Win_direct_2d': 0.00777926977, 'I_direct_2d': 4.255143366e-06,
+CHECK = {'sig0_direct_2d': 39.621394, 'Win_direct_2d': 0.00698196001, 'I_direct_2d': 4.712049197e-06,
          'sig0_direct_3d': 12.47805222, 'Win_direct_3d': 0.000598102932,
-         'f_2d': 10258.8051, 'sig0_2d': 14.06069843, 'Win_2d': 0.0006420231273}
+         'f_2d': 10258.8051, 'sig0_2d': 13.3206679, 'Win_2d': 0.0005762207419}
 KV = ((1.022578975, 1.022417865), (1.371823146, 1.358212212), (1.115600846, 1.137924176))   # K_v,FE sun-planet / planet-ring, 1x 2x 3x
 SIG_CASE = (7.53250471, 5.183000205, 2.08625235)            # MPa, case peak over the brackets, 1x 2x 3x
 SIG_PASS = 12.21783804                             # MPa, largest planet-pass amplitude, slide bracket
-SF_WORST_PARTS = ((6.024680405, 11.84869511, 9.777260262), (3.21946939, 11.84869511, 9.777260262), (0.9513656239, 11.84869511, 9.777260262))   # MPa, slide shell minimum: mesh, pass, mean
-SF_FLANGE_PARTS = ((6.30202602, 12.21783804, 9.412262583), (3.504515051, 12.21493298, 9.156902282), (1.041000231, 12.21783804, 9.412262583))  # MPa, slide flange minimum
-FS_SIG = 9.346711008                               # MPa, first-stage case peak
-ROOT = (42.41562421, 106.6512476)                      # MPa, web roots nominal mean and once-per-rev alternating
-SIG_VIB = (105.7015141, 56.58044409)                   # MPa, largest vibratory stress, bare and with the ring
+SIG_1P = 11.99066996                               # MPa, largest 1P amplitude, slide bracket
+SF_WORST_PARTS = ((4.410855324, 9.70871988, 12.88931533, 11.99066996), (1.880781935, 9.70871988, 12.88931533, 11.99066996), (0.6740009951, 9.70871988, 12.88931533, 11.99066996))   # MPa, slide shell minimum: mesh, pass, mean, 1P
+SF_FLANGE_PARTS = ((4.749242313, 10.15443546, 12.54748126, 11.46896386), (1.938779563, 9.964261011, 12.73801344, 11.75983023), (0.7107953473, 9.964261011, 12.73801344, 11.75983023))  # MPa, slide flange minimum
+FS_SIG = 10.83864033                               # MPa, first-stage case peak
+ROOT = (40.18322212, 101.0380206)                      # MPa, web roots nominal mean and once-per-rev alternating
+SIG_VIB = (100.1400939, 53.60363547)                   # MPa, largest vibratory stress, bare and with the ring
 # --- end copied ---
 
 
@@ -277,19 +289,19 @@ def main():
     se = SIG_E['A357'] * K_GC
     for h, lab in enumerate(('1x', '2x', '3x')):
         # the steady bound in place of the steady stress; the planet-pass amplitude (slide) and the 1P on the alternating
-        add('TC98', 'sf_bound_' + lab, 1 / (K_CAST * ((SIG_CASE[h] + SIG_PASS + SA_1P) / se + SM_CASE / SU_A357)))
+        add('TC98', 'sf_bound_' + lab, 1 / (K_CAST * ((SIG_CASE[h] + SIG_PASS + SIG_1P) / se + SM_CASE / SU_A357)))
         # slide bracket, node by node: Goodman recomputed from the stresses where the shell and flange minima are set
-        # (mesh, planet pass, mean [MPa]); 0.1% (the parts are printed to 10 digits)
+        # (mesh, planet pass, mean, 1P [MPa]); 0.1% (the parts are printed to 10 digits)
         for q, parts in (('sf_worst_', SF_WORST_PARTS[h]), ('sf_flange_', SF_FLANGE_PARTS[h])):
-            sa, sp, sm = parts
-            add('TC98', q + lab, 1 / (K_CAST * ((sa + sp + SA_1P) / se + sm / SU_A357)))
+            sa, sp, sm, s1 = parts
+            add('TC98', q + lab, 1 / (K_CAST * ((sa + sp + s1) / se + sm / SU_A357)))
             # hot: the full amplitude at the planet-pass cycles, the mesh amplitude alone at the mesh cycles
             se0 = SIG_E['A357']
-            hot = min(1 / (K_CAST * ((sa + sp + SA_1P) / (K_T * K_PASS * se0) + sm / SU_HOT)),
+            hot = min(1 / (K_CAST * ((sa + sp + s1) / (K_T * K_PASS * se0) + sm / SU_HOT)),
                       1 / (K_CAST * (sa / (K_T * K_MESH * se0) + sm / SU_HOT)))
             add('TC98', 'hot_' + q + lab, hot, 2e-3)
-        sa, sp, sm = SF_FLANGE_PARTS[h]
-        add('TC98', 'kT_star_' + lab, (sa + sp + SA_1P) / (K_PASS * SIG_E['A357'] * (1 / K_CAST - sm / SU_HOT)), 2e-3)
+        sa, sp, sm, s1 = SF_FLANGE_PARTS[h]
+        add('TC98', 'kT_star_' + lab, (sa + sp + s1) / (K_PASS * SIG_E['A357'] * (1 / K_CAST - sm / SU_HOT)), 2e-3)
     add('TC98', 'sf_fscase', 1 / (K_CAST * (FS_SIG / se + SM_FS / SU_A357)))
     add('TC98', 'hot_sf_fscase', 1 / (K_CAST * (FS_SIG / (K_T * K_FS * SIG_E['A357']) + SM_FS / SU_HOT)), 2e-3)
     # two-DOF coupling benchmark: the coupled mesh force solved directly (independent of the receptance formula)
@@ -312,7 +324,7 @@ def main():
     # TC99 planet: modes against the independent exact-tensor model; S_F rescaled with K_v; TE2 sensitivity;
     # the cycle maximum of von Mises by sweeping the cycle
     for k, f in F_PLANET_EXACT.items():
-        add('TC99', 'f_' + k, f, 0.03)
+        add('TC99', 'f_' + k, f, 0.01)
     for h, lab in enumerate(('1x', '2x', '3x')):
         add('TC99', 'SF_sp_' + lab, SF24[0] * KV24[0] / KV[h][0])
         add('TC99', 'SF_pr_' + lab, SF24[1] * KV24[1] / KV[h][1])
@@ -332,6 +344,19 @@ def main():
     # (the bolt-face reaction, K u at the fixed nodes, against the nominal pinion force: the bearing-width load bands
     # cut the coarse 12 mm elements, so the applied total is within a few percent of nominal; gravity checks to 0.1%)
     add('TC98', 'fs_reaction', 0, 0.04)
+    # load balance of the models (expected 0): the web patch nodal loads against the patch area and its second
+    # moment (exact for the quadratic edges), the static planet mesh forces against the bearing load 2 F_t (the
+    # face asymmetry leaves a small residue) and the share of the rollers (the weak spin restraint takes almost
+    # nothing), the case loads against the thrust, the 1 g pair, the 1P pair and the 1P moment
+    add('TC126', 'web_patch_force', 0, 1e-9)
+    add('TC126', 'web_patch_moment', 0, 1e-9)
+    add('TC126', 'planet_static_load', 0, 0.01)
+    add('TC126', 'planet_static_rollers', 0, 1e-3)
+    for k in ('case_thrust', 'case_1g', 'case_1P_force', 'case_1P_moment'):
+        add('TC126', k, 0, 1e-3)
+    # the planet tooth-root rating of dy_inputs (planet24) is the step 3.5 back-check with the 3-D pin tilt
+    for k in ('planet24_SF_sp', 'planet24_SF_pr', 'planet24_Kv_sp', 'planet24_Kv_pr'):
+        add('TC126', k, 1.0, 1e-6)
 
     with open(OUT, 'w', newline='') as f:
         w = csv.writer(f)

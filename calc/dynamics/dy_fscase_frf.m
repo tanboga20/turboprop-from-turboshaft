@@ -13,14 +13,17 @@ function Q = dy_fscase_frf(in, st, Ld, band, Hmax)
 %   superposition (modal damping, envelope over in.cs.zeta) at in.n_freq
 %   points over the band and at every mode inside it. Load: the dynamic
 %   mesh force k TE_1 along the line of action (tangential along x,
-%   separating along y, axial on the rear four-point seats), split equally
-%   between the front and rear bosses (z -23 and -140 mm, over the bearing
-%   width L_seat, each bore normalised by its own area 2 pi r_bore L_seat),
-%   equal and opposite on the pinion and the intermediate-shaft bores (as
-%   st_fscase3d); the moment of the axial force F_a r_w about each shaft as
-%   +-F_a r_w / L_b along y on its bosses; the shuttle couples F_t dZ1 and
-%   F_r dZ1 as opposite forces on the front and rear bosses, bracketed in
-%   phase and in antiphase. Both half-cylinder faces of every bore and of
+%   separating along y, axial on the four-point contact seats st.fs.qj),
+%   split equally between the front and rear roller bearings (CAD centres
+%   st.fs.z_brg, z -25 and -127 mm, over the bearing width L_seat, each bore
+%   normalised by its own area 2 pi r_bore L_seat), equal and opposite on
+%   the pinion and the intermediate-shaft bores (as st_fscase3d: the
+%   right-hand pinion takes (w F_t, -F_r, w F_a) with the PT turning w about
+%   +z; both senses st.fs.rot are solved); the moment of the axial force
+%   F_a r_w about each shaft as +-F_a r_w / L_b along y on its bearings (L_b
+%   0.102 m); the shuttle couples F_t dZ1 and F_r dZ1 as opposite forces on
+%   the front and rear bearings, bracketed in phase and in antiphase. Both
+%   half-cylinder faces of every bore and of
 %   every bolt hole are picked (the faces are split on the seams). Check: a
 %   static run with the pinion bosses alone, whose bolt-face reaction is
 %   minus the applied force (Q.check). Stress: cycle-maximum von Mises
@@ -48,9 +51,9 @@ away = true(size(z));
 for t = (0:29) * 2 * pi / 30
     away = away & ~(hypot(N(1, :)' - 0.145 * cos(t), N(2, :)' - 0.145 * sin(t)) < 0.0025 + 0.006 & z > -0.016);
 end
-rb = [fs.r_seat, 0.045];                              % m, pinion and gear (intermediate shaft) bores
+rb = [fs.r_seat, fs.r_mid];                           % m, pinion and gear (intermediate shaft) bores
 Fb = Ld.Fb(1);  Ft = Fb * cos(Ld.alpha);  Fr = Fb * sin(Ld.alpha);  Fa = Fb * Ld.tbb;
-Lb = 0.117;                                           % m, front to rear boss centres (z -23 and -140 mm)
+zb = fs.z_brg;  Lb = zb(1) - zb(2);                   % m, roller bearing centres (z -25 and -127 mm), 0.102 m apart
 sg = sign(ypt);                                       % the pinion axis lies at y_pt, the gear axis at y = 0
 % one-off check: the pinion bosses alone, static; the bolt-face reaction must be minus the applied force
 ms = createpde('structural', 'static-solid');
@@ -58,8 +61,8 @@ importGeometry(ms, st.fs_step);
 structuralProperties(ms, 'YoungsModulus', st.al.E, 'PoissonsRatio', st.al.nu);
 generateMesh(ms, 'Hmax', Hmax, 'GeometricOrder', 'quadratic');
 structuralBC(ms, 'Face', f_bolt, 'Constraint', 'fixed');
-cx = 0;  cy = 0;
-for fp = f_pin, structuralBoundaryLoad(ms, 'Face', fp, 'SurfaceTraction', @(r, s) seat(r, -1)); end
+cx = 0;  cy = 0;  w = fs.rot(1);
+for fp = f_pin, structuralBoundaryLoad(ms, 'Face', fp, 'SurfaceTraction', @(r, s) seat(r, -1, w)); end
 Rs = solve(ms);
 % reaction as K u at the fixed nodes (discrete equilibrium; evaluateReaction integrates recovered stresses over
 % the small hole faces and reads low on this coarse mesh)
@@ -68,16 +71,17 @@ Nn = size(ms.Mesh.Nodes, 2);
 Fe_ = assembleFEMatrices(ms, 'none');
 r_ = Fe_.K * [Rs.Displacement.ux; Rs.Displacement.uy; Rs.Displacement.uz];
 Fr_ = [sum(r_(nfix)); sum(r_(Nn + nfix)); sum(r_(2 * Nn + nfix))];
-Q.check = struct('applied', [-Ft; -Fr; Fa], 'reaction', Fr_);
+Q.check = struct('applied', [w * Ft; -Fr; w * Fa], 'reaction', Fr_);
 m.AnalysisType = 'frequency-solid';
 fq = unique([linspace(band(1), band(2), in.n_freq), f(f >= band(1) & f <= band(2))]);
 Q.f_resp = fq;  Q.sig = zeros(size(fq));
+for w = fs.rot                                        % both senses of the PT rotation (SYS-07, ICD-01 TBD)
 for zeta = in.cs.zeta
     structuralDamping(m, 'Zeta', zeta);
     for sgn = [1 -1]
         cx = sgn * Ld.Fs(1) * Ld.dZ(1) / Lb;  cy = sgn * Ld.Fs(2) * Ld.dZ(1) / Lb;   % shuttle couples, front + / rear -
-        for fp = f_pin, structuralBoundaryLoad(m, 'Face', fp, 'SurfaceTraction', @(r, s) seat(r, -1)); end
-        for fp = f_mid, structuralBoundaryLoad(m, 'Face', fp, 'SurfaceTraction', @(r, s) seat(r, 1)); end
+        for fp = f_pin, structuralBoundaryLoad(m, 'Face', fp, 'SurfaceTraction', @(r, s) seat(r, -1, w)); end
+        for fp = f_mid, structuralBoundaryLoad(m, 'Face', fp, 'SurfaceTraction', @(r, s) seat(r, 1, w)); end
         for k0 = 1:10:numel(fq)
             kk = k0:min(k0 + 9, numel(fq));
             om = 2 * pi * fq(kk);
@@ -90,24 +94,27 @@ for zeta = in.cs.zeta
                 Q.sig(kk(j)) = max(Q.sig(kk(j)), max(dy_vm_cycle(Sr, Si)) / 1e6);
             end
         end
-        fprintf('   first-stage case: zeta %.3g, shuttle %+d done, peak so far %.2f MPa (%s)\n', zeta, sgn, max(Q.sig), ...
-                datestr(now, 'HH:MM'));
+        fprintf('   first-stage case: PT sense %+d, zeta %.3g, shuttle %+d done, peak so far %.2f MPa (%s)\n', w, zeta, ...
+                sgn, max(Q.sig), datestr(now, 'HH:MM'));
     end
+end
 end
 [Q.sig_pk, i] = max(Q.sig);  Q.f_pk = fq(i);
 se = in.sigma_e.A357 * in.cs.k_gc;
 [Q.sf, Q.sf_hot] = dy_fscase_sf(Q, in, st);           % coded and hot Goodman factors
 
-    function t = seat(region, s)
-        % one shaft's bosses (s = -1 pinion, +1 gear): the dynamic mesh force half on each boss over the bearing
-        % width, the axial force on the rear seat and its moment F_a r_w / L_b along y, the shuttle couple
+    function t = seat(region, s, w)
+        % one shaft's bores (s = -1 pinion, +1 gear; PT sense w): the dynamic mesh force half on each roller bearing
+        % over its width, the axial force on the four-point contact seat and its moment F_a r_w / L_b along y, the
+        % shuttle couple; the right-hand pinion takes (w F_t, -F_r, w F_a), the gear the opposite
         k_ = 1.5 + s / 2;  Ab = 2 * pi * rb(k_) * fs.L_seat;
-        front = abs(region.z + 0.023) <= fs.L_seat / 2;  rear = abs(region.z + 0.140) <= fs.L_seat / 2;
+        front = abs(region.z - zb(1)) <= fs.L_seat / 2;  rear = abs(region.z - zb(2)) <= fs.L_seat / 2;
         on = front | rear;
-        ca = sg * Ld.rw(k_) * Fa / Lb;                % the same sign on both shafts (axial force -s F_a)
-        tx = s * (on * Ft / 2 + (front - rear) * cx) / Ab;
+        ax = abs(region.z - fs.qj(k_, 1)) <= fs.qj(k_, 2);
+        ca = sg * Ld.rw(k_) * w * Fa / Lb;            % the same sign on both shafts (axial force w F_a on the pinion)
+        tx = -s * w * (on * Ft / 2 + (front - rear) * cx) / Ab;
         ty = (s * (on * Fr / 2 + (front - rear) * cy) + (front - rear) * ca) / Ab;
-        tz = -s * rear * Fa / Ab;
+        tz = -s * w * ax * Fa / (4 * pi * rb(k_) * fs.qj(k_, 2));
         t = [tx; ty; tz] .* ones(3, numel(region.x));
     end
 end

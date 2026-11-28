@@ -118,7 +118,7 @@ Rp = p.r_out / 1000;  bm = p.b / 1000;
 Ap = Rp * dth * bm;  Ip = Rp * dth * bm^3 / 12;
 Eo = A.E(:, all(abs(reshape(r(A.E), size(A.E)) - Rp) < 1e-9, 1));
 f0 = zeros(nn, 1);  f1 = f0;
-gp = [-sqrt(3 / 5), 0, sqrt(3 / 5)];  gw = [5 9 5] / 9;
+gp = [-sqrt(3 / 5), 0, sqrt(3 / 5)];  gw = [5 8 5] / 9;   % three-point Gauss rule on [-1, 1] (weights sum to 2)
 for e = 1:size(Eo, 2)
     za = z(Eo(1, e));  L = z(Eo(2, e)) - za;
     for q = 1:3
@@ -128,6 +128,9 @@ for e = 1:size(Eo, 2)
         f1(Eo(:, e)) = f1(Eo(:, e)) + gw(q) / 2 * abs(L) * Rp * N * (za + xi * L - bm / 2);
     end
 end
+% load balance of the patch: the nodal loads of the uniform traction add up to its area, those of the face-linear
+% one have its second moment about the face centre (both exact for the quadratic edges: 0)
+W.patch_check = [sum(f0) * dth / Ap - 1, (f1' * (z(:) - bm / 2)) * dth / Ip - 1];
 f_cut = in.f_cut * 2 * band(2);
 nh = 0:in.n_harm;
 H = struct('n', {}, 'K', {}, 'M', {}, 'S', {}, 'free', {}, 'phi', {}, 'w', {}, 'B', {}, 'Us', {});

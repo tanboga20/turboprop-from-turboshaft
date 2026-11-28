@@ -24,9 +24,13 @@ in.n_freq = 41;                             % points over each band (plus the mo
 in.Hmax_planet = 0.004;                     % m (step 2.8)
 in.f_cut_planet = 1.5;                      % planet modes kept up to this x the top of the 3x band, plus the static residual
 in.KA = 1.25;                               % application factor (STR-01): K_v,FE = 1 + max F_dyn / (K_A F_t)
-% step 2.4 rating of the planet meshes (calc/tests/step24_test_cases.csv TC35, TC36): K_v, K_Hbeta - 1 (load
-% asymmetry over the face) and the lower tooth-root safety factor of each mesh (sun-planet: sun; planet-ring: planet)
-in.planet24 = struct('Kv', [1.154396783 1.161456625], 'c', [0.260734092 0.358889692], 'SF', [1.875906272 1.807289837]);
+% rating of the planet meshes at MCT with K_gamma P99, from the step 3.5 back-check with the 3-D carrier pin tilt
+% in f_sh and the drawn helix correction (S.carrier.khb, the 'after' values): K_v and the lower tooth-root safety
+% factor of each mesh, the planet in both (sun-planet, planet-ring). c = K_Hbeta - 1, the load asymmetry over the
+% face in the planet model, stays that of the step 2.4 rating (TC35, TC36): with the 3-D tilt K_Hbeta - 1 is about
+% 1.3 / 1.5, beyond the linear face-load model (part of the face out of contact), so the planet modes and K_v,FE
+% keep the step 2.4 load pattern
+in.planet24 = struct('Kv', [1.150113466 1.156977452], 'c', [0.260734092 0.358889692], 'SF', [1.047488864 0.9967157316]);
 in.SF_min = 1.5;                            % STR-01 tooth-root safety factor
 in.Hmax_web = 0.008;                        % m, the 3-D check of the web model (dy_web_check3d)
 in.h_axi = 1;                               % mm, 2-D section mesh of the gear blank (harmonic model, dy_web)
@@ -50,8 +54,7 @@ in.cs = struct('r_seat', 129.5, 'z_seat', [36 106], ...      % mm, case bore and
                'k_joint', 2.43e11, ...                       % N/m^3, flange joint springs (step 3.5 st_inputs)
                'zeta', [0.02 0.01], ...                      % case damping bracket
                'k_gc', 0.7, ...                              % gigacycle knock-down of the A357 endurance (2.4e11 cycles, TBR)
-               'sm', 35.4, ...                               % MPa, steady stress bound: the step 3.5 case peak at limit load
-               'sa_1P', 8.4, ...                             % MPa, step 3.5 1P amplitude added to the alternating stress
+               'sm', 42.2, ...                               % MPa, steady stress bound: the step 3.5 case peak at limit load (R5 flange root, converged, flange fixed)
                'Kt_corner', 1.4, ...                         % cast fillet R5 (hs_inputs case.rf) at the re-entrant corners (TBR, 3.9)
                'flange', [137.5 162.5 0 12], ...             % mm, attachment flange of the 3.6 design change: PCD 308, OD 325
                'fillets', [137.5 12 10 1; 129.5 12 5 -1]);   % mm, modelled fillets [r z R side]: outer R10 at the wall-flange
@@ -63,7 +66,7 @@ in.hot = struct('k_T', 0.88, 'k_pass', 0.818, 'k_mesh', 0.666, 'k_fs', 0.662, 's
 % First-stage case (dy_fscase_frf): coarse 3-D modes and forced response in the first-stage 1x band
 in.fs_Hmax = 0.012;                         % m, coarse mesh (about one quadratic element through the walls)
 in.fs_fcut = 1.3;                           % modes up to this x the band top
-in.fs_sm = 28.7;                            % MPa, steady stress bound: step 3.5 first-stage case peak at limit, flange support (st_fscase3d, both bore halves)
+in.fs_sm = 53.3;                            % MPa, steady stress bound: step 3.5 first-stage case peak at limit, flange support (st_fscase3d, CAD bearings, both PT senses)
 % DYN-03 limit: vibratory stress amplitude against the endurance at the mean stress (Goodman, TBR)
 in.sigma_e = struct('P53', 550, 'A357', 60);  % MPa, R = -1 endurance: Pyrowear 53 core (about 0.45 su), A357 sand cast
 in.su_A357 = 310;                           % MPa, A357-T6 ultimate (hs_inputs, st_inputs)
@@ -74,14 +77,18 @@ in.k_cast = 1.25;
 % rim, at an axial offset from the rim mid-plane so that the out-of-plane web modes make it slip. Sizing rule: the
 % lightest ring with s <= s_max on the worst bracket for the slipping families within rule_frac of the largest bare
 % stress (the ones that set the Goodman factor); for the others s is reported and the Goodman factor checked
+% The slip model of dy_web / dy_ring takes the groove motion at the ring centroid with thin-ring kinematics and has
+% no contact lift-off or axial sliding (the 8 mm ring has its contact face 4 mm outside its centroid), so its
+% amplitude ratios are not valid and cannot size the ring: the ring of the design decision (8 x 4 mm, groove at
+% e = 20 mm, z 46 mm) is kept fixed, and its effectiveness is not claimed until a contact model is added
 in.ring = struct('rho', 7830, 'E', 205e9, 'mu', 0.15, ...   % steel ring on the steel rim, oil-wetted (TBR)
-                 'e', 0.016, ...                            % m, axial offset of the groove from the rim mid-plane (fitted ring)
-                 'e_list', [0.016 0.018 0.020], ...         % m, offsets tried (>= 4 mm of full rim beyond a 4 mm groove)
+                 'e', 0.020, ...                            % m, axial offset of the groove from the rim mid-plane (fitted ring)
+                 'e_list', 0.020, ...                       % m, offset of the design decision (no search, see above)
                  'e_gain', 0.02, ...                        % kg, a further-out groove is taken only if it saves this much
                  'rule_frac', 0.8, ...                      % s <= s_max applies to the slipping families near the top
                  'mu_range', [0.08 0.10 0.20 0.30], ...     % friction spread reported with the chosen ring
                  'u_pre', 0.1e-6, ...                       % m, contact pre-sliding at mu 0.15 (scales with mu; TBR)
-                 'h', (1.5:0.5:9.5) * 1e-3, ...             % m, ring radial thickness tried
+                 'h', 8e-3, ...                             % m, ring radial thickness of the design decision (no search)
                  'w', 4e-3, ...                             % m, ring axial width
                  'h_mass', 0, ...                           % m, ring section in the blank model (0: bare; set by run_step36)
                  'k_size', 2, ...                           % rule 1: E_f >= k_size W_in at the lowest in-band resonance speed

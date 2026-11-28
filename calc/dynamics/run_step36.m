@@ -125,6 +125,10 @@ if Rs.h ~= in.ring.h_mass || Rs.e ~= in.ring.e
     end
 end
 S.ring_rule_met = Rs.s_max <= in.ring.s_max && Rs.sf >= 1;
+S.ring_valid = false;                                  % thin-ring slip at the centroid, no lift-off, no axial sliding
+fprintf(['   NOT VALID: the damping-ring results below (slip, amplitude ratio s, with-ring stresses and Goodman, ' ...
+         'ring trade, friction spread) come from a slip model with thin-ring kinematics at the ring centroid and no ' ...
+         'contact lift-off or axial sliding; the ring is the fixed 8 x 4 mm design decision\n']);
 if ~S.ring_rule_met
     fprintf('   RING RULE NOT MET up to the largest ring tried: s %.3f, Goodman %.2f\n', Rs.s_max, Rs.sf);
 end
@@ -132,7 +136,7 @@ Ar = Rs.h * in.ring.w;
 G = dy_ring(in, W, frot2, Ar, Rs.ie, in.ring.mu);
 Gt = dy_ring(in, Wt, frot2, Ar, Rs.ie, in.ring.mu);
 Gm = arrayfun(@(mu) dy_ring(in, W, frot2, Ar, Rs.ie, mu), in.ring.mu_range);
-key = @(T) T.n * 10 + T.h + 100 * T.oop;               % same n, mesh harmonic and plane
+key = @(T) T.n * 10 + T.h + 1000 * T.oop;              % same n (up to 99), mesh harmonic and plane
 jt = near(W.inband.f, key(W.inband), Wt.inband.f, key(Wt.inband));
 kt = key(Wt.inband);  ft = Wt.inband.f(jt);  st = Gt.s(jt);
 other = kt(jt) ~= key(W.inband) | ft > 1.03 * W.inband.f | ft < 0.8 * W.inband.f;
@@ -195,7 +199,7 @@ fprintf('ring mass for the SYS-06 roll-up: %.3f kg (%g x %g mm at e = %g mm)\n',
 S.web = W;  S.web_k = k1;  S.web_Ld = Ld;  S.web_pw = pw;  S.shuttle = Dz;
 mt = T0.modes;                                         % all modes of the teeth-as-mass model (same n and plane)
 S.web_bracket = table(W0.inband.f, W0.inband.n, W0.inband.h, W0.inband.oop, mt.f(near(W0.inband.f, ...
-                      W0.inband.n * 10 + 100 * W0.inband.oop, mt.f, mt.n * 10 + 100 * mt.out_of_plane)), ...
+                      W0.inband.n * 10 + 1000 * W0.inband.oop, mt.f, mt.n * 10 + 1000 * mt.out_of_plane)), ...
                       'VariableNames', {'f', 'n', 'h', 'oop', 'f_teeth_mass'});
 S.web_bracket.df = S.web_bracket.f_teeth_mass ./ S.web_bracket.f - 1;
 fprintf('teeth as mass only (rim to the root, %.3f kg): in-band families %.1f to %.1f%% from the present model\n', T0.mass, ...
@@ -264,7 +268,7 @@ function j = near(fa, na, fb, nb)
 j = zeros(size(fa));
 for k = 1:numel(fa)
     c = find(nb == na(k));
-    if isempty(c), c = find(mod(nb, 100) == mod(na(k), 100)); end   % no family of that plane: same n
+    if isempty(c), c = find(mod(nb, 1000) == mod(na(k), 1000)); end   % no family of that plane: same n
     if isempty(c), c = (1:numel(fb))'; end
     [~, i] = min(abs(fb(c) - fa(k)));
     j(k) = c(i);

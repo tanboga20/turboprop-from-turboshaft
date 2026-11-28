@@ -5,10 +5,12 @@ classdef AppTest < matlab.unittest.TestCase
 %   with their formula as the tooltip), a limit entered in step 1 that never locks its
 %   own step, typed numbers and the library drop-downs (through the components'
 %   callbacks), the calculation trace in both languages, the outputs after a good and a
-%   failed run, a result the app cannot show, messages that follow the language, the
-%   output buttons and the folder choice, an unexpected error during a run, the visible
-%   window with its progress dialog and the screenshot. Each test opens its own window,
-%   hidden (Visible 'off') but for the visible-window test, and closes it.
+%   failed run (the figures of a run stopped by the mass limit too), a result the app
+%   cannot show (on the first run and after a good one: one result in every view),
+%   messages that follow the language, the output buttons and the folder choice, an
+%   unexpected error during a run, the visible window with its progress dialog and the
+%   screenshot. Each test opens its own window, hidden (Visible 'off') but for the
+%   visible-window test, and closes it.
 
     methods (Test)
         % ---- the plan's tests
@@ -128,12 +130,15 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEmpty(findobj(app.ViewAxes, 'Type', 'surface'));      % no design to draw
             tc.verifyNotEmpty(findobj(app.ViewAxes, 'Type', 'text', 'String', gbd.ui.str('ui_view_failed', 'tr')));
             tc.verifyTrue(isComputeEnabled(app));
-            % its report and script can be written (they show the failure); the figures,
-            % which need a design, cannot
+            % its report and script can be written (they show the failure); the figures
+            % cannot: the run stopped before anything they draw (N6)
             tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
                 {'on', 'on', 'off'});
             folder = newFolder(tc);
             tc.verifyError(@() exportFigures(app, folder), 'gbd:app:outputs');
+            press(app.FiguresButton);                               % what is missing, in red
+            tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_nothing_to_draw', 'tr'));
+            tc.verifyTrue(isRed(app.OutputStatus.FontColor));
             report = exportReport(app, folder);
             tc.verifySubstring(readUtf8(report), esc(expected.message));
             tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), ...
@@ -350,6 +355,29 @@ classdef AppTest < matlab.unittest.TestCase
             % stale results are not written
             setValue(app, 'm_max_kg', 90);
             tc.verifyError(@() exportScript(app, folder), 'gbd:app:outputs');
+            % a new run clears the status line, which named the files of the last one (N8)
+            tc.assertNotEmpty(app.OutputStatus.Text);
+            compute(app);
+            tc.verifyEmpty(app.OutputStatus.Text);
+        end
+
+        function testFiguresOfARunStoppedByTheMassLimit(tc)       % N6
+            % the run stopped by the mass limit has no design, yet gbd.report.figures
+            % draws its mass breakdown and the safety factors of its lightest design
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'm_max_kg', 60);                          % the lightest design is 78,71 kg
+            compute(app);
+            tc.assertFalse(app.Result.ok);
+            tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
+                {'on', 'on', 'on'});
+            folder = newFolder(tc);
+            files = exportFigures(app, folder);
+            names = {'mass_breakdown.png', 'safety_factors.png'};
+            tc.verifyEqual(files, fullfile(folder, 'figures', names));
+            tc.verifyTrue(all(isfile(files)));
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), ...
+                strjoin(fullfile('figures', names), ', ')));
         end
 
         function testUnexpectedErrorShownAndAppUsable(tc)         % Review Focus 5
@@ -371,40 +399,98 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(app.Result.ok);
         end
 
-        function testRenderErrorKeepsTheResultAndClearsTheTrace(tc)    % C1
-            % a result the app cannot show is not taken: the last one stays, the tree is
-            % cleared, so no node points into a trace that is not shown, and the error is
-            % shown in red
+        function testRenderErrorOnTheFirstRunShowsNoResult(tc)    % N1 (C1)
+            % a result the app cannot show is not taken: before any other, every result
+            % view (card, table, 3-D view, trace) stays empty, the error is the red
+            % status line, nothing escapes compute and the app goes on
+            app = openApp(tc);
+            enterStudy(app);
+            app.RunFcn = @(reg) undrawable(gbd.run(reg));
+            compute(app);
+            tc.verifyEqual(app.RunCount, 1);
+            tc.verifyEmpty(app.Result);
+            verifyErrorStatus(tc, app);
+            verifyNoResultShown(tc, app);
+            goOn(app);                                              % no view raises
+            verifyNoResultShown(tc, app);
+            app.RunFcn = @gbd.run;                                  % a good run shows in full
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(res.ok);
+            v = viewsOf(app);
+            mass = gbd.ui.fmt(res.R.best.mass.total, 'tr', 'Decimals', 2);
+            tc.verifySubstring(v.card, mass);
+            tc.verifyEqual(height(v.table), 3);
+            tc.verifySubstring(v.caption, mass);
+            tc.verifyEqual(v.planets, res.R.best.t.N);
+            tc.verifyNumElements(v.nodes, numel(res.trace));
+            tc.verifyFalse(isRed(app.StatusLabel.FontColor));
+        end
+
+        function testRenderErrorAfterAGoodRunShowsTheLastResult(tc)    % N1 (C1)
+            % after a good run, a result the app cannot show is not taken: every result
+            % view shows the last result (stale now), none the rejected one, the error is
+            % the red status line, nothing escapes compute and the app goes on
             app = openApp(tc);
             enterStudy(app);
             compute(app);
             before = app.Result;
-            app.RunFcn = @(reg) withoutDesigns(before);
+            tc.assertTrue(before.ok);
+            shown = viewsOf(app);
+            setValue(app, 'planet_counts', [3 4]);                  % another design: N = 4
+            app.RunFcn = @(reg) undrawable(gbd.run(reg));
             compute(app);
             tc.verifyEqual(app.RunCount, 2);
             tc.verifyEqual(app.Result, before);
-            tc.verifyEqual(traceNodeCount(app), 0);
-            tc.verifyTrue(startsWith(app.StatusLabel.Text, extractBefore(gbd.ui.str('ui_status_error', 'tr'), '%s')));
-            tc.verifyTrue(isRed(app.StatusLabel.FontColor));
-            setLanguage(app, 'en');                                 % relabels without a tree
-            tc.verifyEqual(traceNodeCount(app), 0);
-            showTraceStep(app, 1);
-            tc.verifyEqual(traceNodeCount(app), 0);
+            verifyErrorStatus(tc, app);
+            kept = viewsOf(app);
+            tc.verifyEqual(kept.table, shown.table);
+            tc.verifyEqual(kept.planets, before.R.best.t.N);
+            tc.verifyEqual(kept.legend, shown.legend);
+            tc.verifyEqual(kept.caption, [gbd.ui.str('ui_stale_mark', 'tr') ' ' shown.caption]);
+            tc.verifyEqual(kept.nodes, shown.nodes);
+            tc.verifyEqual(kept.detail, shown.detail);
+            tc.verifySubstring(kept.card, gbd.ui.fmt(before.R.best.mass.total, 'tr', 'Decimals', 2));
+            tc.verifySubstring(kept.card, gbd.ui.str('ui_badge_stale', 'tr'));
+            goOn(app);                                              % no view raises
+            tc.verifyEqual(viewsOf(app).planets, before.R.best.t.N);
+            app.RunFcn = @gbd.run;                                  % a good run shows in full
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(res.ok);
+            tc.verifyEqual(res.R.best.t.N, 4);
+            v = viewsOf(app);
+            mass = gbd.ui.fmt(res.R.best.mass.total, 'tr', 'Decimals', 2);
+            tc.verifySubstring(v.card, mass);
+            tc.verifyEqual(height(v.table), 2);
+            tc.verifySubstring(v.caption, mass);
+            tc.verifyEqual(v.planets, 4);
+            tc.verifySubstring(v.legend{4}, '4');
+            tc.verifyNumElements(v.nodes, numel(res.trace));
+            tc.verifyFalse(isRed(app.StatusLabel.FontColor));
         end
 
-        function testMessagesFollowTheLanguage(tc)                % R3
+        function testMessagesFollowTheLanguage(tc)                % R3, N4
             % a note under a step and the status line of the outputs are written again
-            % in the language chosen after them
+            % in the language chosen after them; a note on a number typed in the format
+            % of one language goes, as it explains that format
             app = openApp(tc);
             enterStudy(app);
             compute(app);
             exportScript(app, newFolder(tc));
-            typeInto(tc, app, 'D_prop_m', '2.67');
-            tc.verifyEqual(app.MessageLabels(1).Text, sprintf(gbd.ui.str('ui_bad_number', 'tr'), '2.67'));
+            typeInto(tc, app, 'n_prop_rpm', '1.700 1.750');
+            tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'tr'), 'n_prop_rpm'));
             tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), 'gearbox_design.m'));
             setLanguage(app, 'en');
-            tc.verifyEqual(app.MessageLabels(1).Text, sprintf(gbd.ui.str('ui_bad_number', 'en'), '2.67'));
+            tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'en'), 'n_prop_rpm'));
             tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'en'), 'gearbox_design.m'));
+            setLanguage(app, 'tr');
+            typeInto(tc, app, 'D_prop_m', '2.67');                  % a point: no Turkish decimal separator
+            tc.verifyEqual(app.MessageLabels(1).Text, sprintf(gbd.ui.str('ui_bad_number', 'tr'), '2.67'));
+            setLanguage(app, 'en');
+            tc.verifyEmpty(app.MessageLabels(1).Text);
+            setLanguage(app, 'tr');
+            tc.verifyEmpty(app.MessageLabels(1).Text);              % gone, not hidden
         end
 
         function testOutputButtonsAndFolderChoice(tc)             % V1
@@ -457,7 +543,8 @@ classdef AppTest < matlab.unittest.TestCase
             app.RunFcn = @(reg) noteDialogThenRun(app, reg, seen);
             compute(app);
             tc.verifyTrue(seen('dialog'));                          % open during the run
-            tc.verifyEmpty(app.ProgressDialog);                     % closed after it
+            tc.verifyFalse(isvalid(seen('handle')));                % closed after it, not only forgotten
+            tc.verifyEmpty(app.ProgressDialog);
             tc.verifyTrue(app.Result.ok);
             tc.verifyTrue(isComputeEnabled(app));
             fig = app.UIFigure;
@@ -512,15 +599,69 @@ res = gbd.run(reg);
 end
 
 function res = noteDialogThenRun(app, reg, seen)
-% Stands in for gbd.run: records whether the progress dialog is open, then runs.
+% Stands in for gbd.run: records whether the progress dialog is open, and the dialog,
+% then runs.
 d = app.ProgressDialog;
-seen('dialog') = isa(d, 'matlab.ui.dialog.ProgressDialog') && isvalid(d); %#ok<NASGU> a handle
+seen('dialog') = isa(d, 'matlab.ui.dialog.ProgressDialog') && isvalid(d);
+seen('handle') = d; %#ok<NASGU> a handle: the caller reads it
 res = gbd.run(reg);
 end
 
-function res = withoutDesigns(res)
-% A result the app cannot show: ok, but without the search output.
-res.R = [];
+function res = undrawable(res)
+% A result the app cannot show: no formula of its trace can be drawn (texImage raises
+% gbd:report:tex), so it fails in the trace, after the other views took it.
+for k = 1:numel(res.trace)
+    res.trace(k).formula_tex = '\notacommand{x}';
+end
+end
+
+function v = viewsOf(app)
+% What the result views show: the card, the table, the 3-D view (planets drawn, legend
+% and caption), the trace tree and its detail.
+v.card = app.ResultCard.HTMLSource;
+v.table = summaryTable(app);
+v.planets = numel(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'));
+v.legend = {};
+lg = findall(app.UIFigure, 'Type', 'legend');
+if ~isempty(lg)
+    v.legend = lg(1).String;
+end
+v.caption = app.ViewCaption.Text;
+v.nodes = arrayfun(@(n) n.Text, app.TraceTree.Children, 'UniformOutput', false);
+v.detail = app.TraceDetail.HTMLSource;
+end
+
+function verifyNoResultShown(tc, app)
+% Every result view as before the first run.
+v = viewsOf(app);
+tc.verifySubstring(v.card, esc(gbd.ui.str('ui_card_none_title', app.Lang)));
+tc.verifyEqual(height(v.table), 0);
+tc.verifyEqual(v.planets, 0);
+tc.verifyEmpty(findobj(app.ViewAxes, 'Type', 'surface'));
+tc.verifyEmpty(v.legend);
+tc.verifyEmpty(v.caption);
+tc.verifyNotEmpty(findobj(app.ViewAxes, 'Type', 'text', 'String', gbd.ui.str('ui_view_none', app.Lang)));
+tc.verifyEmpty(v.nodes);
+tc.verifySubstring(v.detail, esc(gbd.ui.str('ui_trace_none', app.Lang)));
+end
+
+function verifyErrorStatus(tc, app)
+% The status line under Compute names an unexpected error, in red.
+prefix = extractBefore(gbd.ui.str('ui_status_error', app.Lang), '%s');
+tc.verifyTrue(startsWith(app.StatusLabel.Text, prefix), app.StatusLabel.Text);
+tc.verifyTrue(isRed(app.StatusLabel.FontColor));
+end
+
+function goOn(app)
+% What a user does next, none of which may raise: two entries, both languages and two
+% trace steps.
+m = studyRegistry().value('m_max_kg');
+setValue(app, 'm_max_kg', m + 1);
+setValue(app, 'm_max_kg', m);
+setLanguage(app, 'en');
+showTraceStep(app, 2);
+setLanguage(app, 'tr');
+showTraceStep(app, 1);
 end
 
 function typeInto(tc, app, id, text)

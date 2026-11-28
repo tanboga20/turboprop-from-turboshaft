@@ -207,6 +207,13 @@ classdef RunTest < matlab.unittest.TestCase
             tc.assertGreaterThan(res.R.n_designs(1), 0);
             tc.verifySubstring(gbd.report.summaryText(res, 'tr'), 'kütle sınırı içinde tasarım yok');
             tc.verifySubstring(gbd.report.summaryText(res, 'en'), 'no design within the mass limit');
+            % the notes of the selection name that value as the trace shows it: a dash (N3)
+            k = find(strcmp({res.trace.id}, 'select'));
+            e = res.trace(k);
+            tc.verifyFalse(contains([e.note_tr e.note_en], 'NaN'));
+            tc.verifySubstring(e.note_tr, 'tire (—)');
+            tc.verifySubstring(e.note_en, 'a dash (—)');
+            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), '<td>m_total,N=3</td><td class="num">—</td>');
         end
 
         function testInvalidLanguage(tc)

@@ -162,7 +162,7 @@ ui_view_caption;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = 
 ui_view_none;Seçilen tasarım hesaptan sonra burada üç boyutlu görünür.;The selected design appears here in 3-D after a run.
 ui_view_failed;Hesap tamamlanmadı: çizilecek bir tasarım yok.;The run did not complete: there is no design to draw.
 ui_trace_none;Hesap izi hesaptan sonra burada görünür: her adım formülü, girdileri, çıktıları, kontrolleri ve yönteminin kaynağıyla.;The calculation trace appears here after a run: every step with its formula, inputs, outputs, checks and the reference of its method.
-ui_out_intro;Çıktılar son hesaptan yazılır: rapor ve görseller arayüzün dilinde, MATLAB betiği Türkçe. Betik ve rapordaki sayılarda ondalık ayırıcı noktadır.;The outputs are written from the last run: the report and the figures in the language of the interface, the MATLAB script in Turkish. Numbers in the script and the report use a decimal point.
+ui_out_intro;Çıktılar son hesaptan yazılır: rapor ve görseller arayüzün dilinde, MATLAB betiği Türkçe. Betik ve rapordaki sayılarda ondalık ayırıcı noktadır. Yalnız başarısız bir hesabın mesajı, hesabın yazdığı gibi kendi dilinin biçimindedir.;The outputs are written from the last run: the report and the figures in the language of the interface, the MATLAB script in Turkish. Numbers in the script and the report use a decimal point. Only the message of a failed run keeps the format of its language, as the run wrote it.
 ui_out_folder;Klasör;Folder
 ui_out_choose;Seç…;Choose…
 ui_out_folder_none;klasör seçilmedi;no folder chosen
@@ -176,7 +176,7 @@ ui_out_figures_desc;figures/: 3B görünüm, kütle dökümü ve emniyet katsay�
 ui_out_written;Yazıldı: %s;Written: %s
 ui_out_need_run;Çıktılar için önce hesaplayın.;Compute first to write the outputs.
 ui_out_need_fresh;Sonuçlar eski: çıktılar için yeniden hesaplayın.;The results are stale: compute again to write the outputs.
-ui_out_need_design;Görseller bir tasarım ister: bu hesap tasarım vermedi.;The figures need a design: this run gave none.
+ui_out_nothing_to_draw;Görseller için veri yok: bu hesap bir tasarıma, kütle dökümüne ya da emniyet katsayılarına ulaşmadı.;Nothing to draw: this run reached no design, mass breakdown or safety factors.
 ui_out_nothing;Bu hesaptan yazılacak dosya çıkmadı.;This run gave no file to write.
 choice_engine_id_custom;Kendi motorum;Custom engine
 choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)

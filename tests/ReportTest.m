@@ -107,8 +107,8 @@ classdef ReportTest < matlab.unittest.TestCase
         function testFormulasFitTheirWidth(tc)
             % the last resort breaks a line still too wide at its top-level + and -: at the
             % report's width and at the app's, no study formula is wider than its line,
-            % and the mass sum continues on more lines, each continuation starting with
-            % its operator
+            % and the mass sum continues on more lines, a continuation starting with {}
+            % and its operator
             folder = newFolder(tc);
             for width = [900, GearboxDesigner.FORMULA_WIDTH]
                 for e = reshape(tc.Study.trace, 1, [])
@@ -122,7 +122,8 @@ classdef ReportTest < matlab.unittest.TestCase
                 m = tc.Study.trace(strcmp({tc.Study.trace.id}, 'mass'));
                 [~, info] = gbd.report.texImage(m.formula_tex, fullfile(folder, 'mass.png'), width);
                 tc.verifyGreaterThan(numel(info.lines), 1, sprintf('mass at %d px', width));
-                tc.verifyTrue(any(startsWith(strtrim(info.lines(2:end)), '+')), strjoin(info.lines, ' | '));
+                % {} before the operator: TeX spaces it as a binary one (N7)
+                tc.verifyTrue(any(startsWith(strtrim(info.lines(2:end)), '{}+')), strjoin(info.lines, ' | '));
             end
         end
 
@@ -315,6 +316,13 @@ classdef ReportTest < matlab.unittest.TestCase
             folder = newFolder(tc);
             tc.verifyEmpty(gbd.report.figures(tc.Conflict, folder));
             tc.verifyEmpty(dir(fullfile(folder, '*.png')));
+            % without a folder: the names of the figures the result has the data for,
+            % nothing written (what the app's Figures button offers, N6)
+            tc.verifyEqual(gbd.report.figures(tc.Study), ...
+                {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png'});
+            tc.verifyEqual(gbd.report.figures(tc.MassLimit), {'mass_breakdown.png', 'safety_factors.png'});
+            tc.verifyEmpty(gbd.report.figures(tc.NoSet));
+            tc.verifyEmpty(gbd.report.figures(tc.Conflict));
         end
 
         function testSafetyFactorsAreTheDimensionlessMinimumChecks(tc)
@@ -508,8 +516,9 @@ end
 end
 
 function s = noSpace(s)
-% The formula without spaces and \quad separators: equal for a formula and its lines.
-s = regexprep(s, '\s|\\quad', '');
+% The formula without spaces, \quad separators and the {} before the operator of a
+% continuation line: equal for a formula and its lines.
+s = regexprep(s, '\s|\\quad|\{\}(?=[+-])', '');
 end
 
 function [x, y, z] = partData(ax, tag)

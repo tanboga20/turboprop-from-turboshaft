@@ -14,14 +14,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
 %   off during a run (with a progress dialog while the window is visible), and a failed
 %   run or an unexpected error is shown in red under it, without an error dialog; the
-%   app stays usable. Middle: tabs with the summary (a card of the selected design and
-%   the lightest design per planet count), the 3-D view (gbd.viz.drawM1), the calculation
-%   trace (a tree of the steps and the selected entry rendered as in the HTML report,
-%   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
-%   outputs (MATLAB script, HTML report, figures). After a run, any change of the inputs
-%   (Registry.revision) marks the results stale until the next run. Every text comes
-%   from the dictionary data/strings.csv (gbd.ui.str) and every number is written in the
-%   format of the language (gbd.ui.fmt; typed numbers are read with gbd.ui.parseNum).
+%   app stays usable. A result the app cannot show (an error while drawing it) is not
+%   taken: every result view shows the last result again (none before the first run),
+%   so no view shows a result the others do not. Middle: tabs with the summary (a card
+%   of the selected design and the lightest design per planet count), the 3-D view
+%   (gbd.viz.drawM1), the calculation trace (a tree of the steps and the selected entry
+%   rendered as in the HTML report, gbd.report.entryHtml, with its formula image from
+%   gbd.report.texImage) and the outputs (MATLAB script, HTML report, figures). After a
+%   run, any change of the inputs (Registry.revision) marks the results stale until the
+%   next run. Every text comes from the dictionary data/strings.csv (gbd.ui.str) and
+%   every number is written in the format of the language (gbd.ui.fmt; typed numbers
+%   are read with gbd.ui.parseNum).
 %
 %   Public methods (test hooks):
 %     setValue(app, id, v)          enters a value as the user would: a number, a row of
@@ -50,8 +53,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   folder chosen in the Outputs tab is used, else
 %                                   FolderFcn asks (nothing is written when it is
 %                                   cancelled). gbd:app:outputs when there is no
-%                                   result, it is stale, or (figures) the run gave no
-%                                   design
+%                                   result, it is stale, or (figures) it has nothing
+%                                   to draw (gbd.report.figures). A new run clears
+%                                   the status line of the outputs
 %   The components are read-only properties, as are Lang, Result (the last gbd.run
 %   result that was shown, [] before the first run), RunCount (gbd.run calls) and
 %   ProgressDialog (the progress dialog while a run is going on in a visible window).
@@ -112,8 +116,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         StepGrids               % 1x3 grid of each step panel
         MessageRows = [0 0 0]   % row of the message label in each step grid
         Notes = {[], [], []}    % per step, a note on an entry its field cannot take:
-                                % @(lang) text, written again when the language changes
-        OutputMessage = []      % status line of the outputs: text @(lang) and color
+                                % @(lang) text, written again when the language
+                                % changes, or text of one language (char), which goes
+        OutputMessage = []      % status line of the outputs: text (as a note) and color
         Busy = false            % a run is going on
         RunError = ''           % unexpected error of the last compute, shown while
         RunErrorRevision = NaN  % the inputs are those it ran with
@@ -199,6 +204,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 return
             end
             app.Busy = true;
+            app.OutputMessage = [];                 % it named the files of the last run
+            showOutputMessage(app);
             try
                 app.RunError = '';
                 refreshRun(app);                    % Compute off, "computing"
@@ -210,15 +217,20 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 if ~isvalid(app)                    % the window was closed during the run
                     return
                 end
-                app.RunError = err.message;
-                app.RunErrorRevision = app.Reg.revision();
+                noteRunError(app, err);
             end
             if ~isempty(app.ProgressDialog) && isvalid(app.ProgressDialog)
                 close(app.ProgressDialog);
             end
             app.ProgressDialog = [];
             app.Busy = false;
-            refresh(app);
+            try
+                refresh(app);
+            catch err                               % the views of the result failed after
+                noteRunError(app, err);             % all: none is shown, the error in red
+                dropResult(app);
+                refresh(app);
+            end
         end
 
         function C = getConflicts(app)
@@ -237,6 +249,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~((ischar(lang) && isrow(lang)) || (isstring(lang) && isscalar(lang))) ...
                     || ~any(strcmp(char(lang), {'tr', 'en'}))
                 error('gbd:ui:lang', 'lang must be ''tr'' or ''en''.');
+            end
+            if ~strcmp(app.Lang, char(lang))        % a message of one language goes
+                app.Notes(cellfun(@ischar, app.Notes)) = {[]};
+                if ~isempty(app.OutputMessage) && ischar(app.OutputMessage.text)
+                    app.OutputMessage = [];
+                end
             end
             app.Lang = char(lang);
             app.LanguageDropDown.Value = app.Lang;
@@ -537,23 +555,25 @@ classdef GearboxDesigner < matlab.apps.AppBase
     methods (Access = private)
         function onNumberEntered(app, id, text)
             % A typed number: read in the format of the language, then entered. What the
-            % field cannot take is a note under its step, kept as the dictionary text and
-            % its arguments so that it follows the language; a message of the registry
-            % has one language only and goes when the language changes.
+            % field cannot take is a note under its step. One that counts the numbers is
+            % kept as the dictionary text and its arguments, so it follows the language;
+            % one on the format of the typed text (which holds for the language it was
+            % typed in) and a message of the registry are of one language and go when
+            % the language changes.
             x = gbd.ui.parseNum(text, app.Lang);
             d = app.Defs(strcmp({app.Defs.id}, id));
             k = d.step;
             typed = strtrim(text);
             app.Notes = {[], [], []};
             if isscalar(x) && isnan(x)
-                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_bad_number', lang), typed);
+                app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), typed);
             elseif numel(x) > 1 && numel(d.default) <= 1
                 app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), id);
             else
                 try
                     app.Reg.set(id, x);
                 catch err
-                    app.Notes{k} = shownIn(app.Lang, err.message);
+                    app.Notes{k} = err.message;
                 end
             end
             refresh(app);
@@ -647,9 +667,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             setIf(app.StepStatus(k), 'Text', text);
             setIf(app.StepStatus(k), 'FontColor', color);
-            note = '';
-            if ~isempty(app.Notes{k})
-                note = app.Notes{k}(app.Lang);
+            note = app.Notes{k};
+            if isa(note, 'function_handle')
+                note = note(app.Lang);
             end
             messages = [{note}, {mine.(['msg_' app.Lang])}];
             messages = messages(~cellfun(@isempty, messages));
@@ -759,7 +779,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             for j = 1:size(buttons, 1)
                 setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
             end
-            renderCard(app, stale);
+            renderCard(app, app.Result, stale);
             labelView(app, app.Result, stale);
         end
 
@@ -772,9 +792,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [text, color] = deal(sprintf(gbd.ui.str('ui_status_error', lang), app.RunError), app.RED);
             elseif ~isempty(res) && stale
                 [text, color] = deal(gbd.ui.str('ui_status_stale', lang), app.AMBER);
-            elseif ~isempty(res) && res.ok
+            elseif ~isempty(res) && res.ok && ~isempty(designOf(res))
+                L = designOf(res);
                 text = sprintf(gbd.ui.str('ui_status_ok', lang), ...
-                    gbd.ui.fmt(res.R.best.mass.total, lang, 'Decimals', 2), gbd.ui.fmt(res.R.best.t.N, lang));
+                    gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), gbd.ui.fmt(L.t.N, lang));
                 color = app.GREEN;
             elseif ~isempty(res)
                 [text, color] = deal(res.(messageField(lang)), app.RED);
@@ -797,21 +818,45 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function showResult(app, res)
-            % Shows res, then takes it as the result. When it cannot be shown, the last
-            % result stays and the trace tree is cleared, so no node stands for an entry
-            % of a trace that is not the result's; the error goes on to compute.
+            % Shows res in every result view, then takes it as the result. When it cannot
+            % be shown, every view shows the last result again, with its formula images
+            % (nothing before the first run; nothing either when even that fails, the
+            % last result then dropped), so no view shows a result the others do not;
+            % the error goes on to compute.
+            kept = app.Formulas;
             app.Formulas = struct('tr', {{}}, 'en', {{}});
             try
                 renderResults(app, res);
             catch err
-                clearTrace(app);
+                app.Formulas = kept;
+                try
+                    renderResults(app, app.Result);
+                catch
+                    dropResult(app);
+                end
                 rethrow(err);
             end
             app.Result = res;
         end
 
+        function dropResult(app)
+            % No result: every result view as before the first run.
+            app.Result = [];
+            app.Formulas = struct('tr', {{}}, 'en', {{}});
+            renderResults(app, []);
+        end
+
+        function noteRunError(app, err)
+            % An unexpected error of compute, shown in red while the inputs are those it
+            % ran with.
+            app.RunError = err.message;
+            app.RunErrorRevision = app.Reg.revision();
+        end
+
         function renderResults(app, res)
-            % Everything that shows the result res: after a run (and [] at the start).
+            % Every view of the result res as just run (not stale): the card, the table,
+            % the 3-D view and the trace; [] for none.
+            renderCard(app, res, false);
             app.SummaryTable.Data = summaryRows(res, app.Lang);
             styleSelectedRow(app);
             drawView(app, res);
@@ -837,10 +882,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
         end
 
-        function renderCard(app, stale)
-            % The card of the summary tab, its height following its content.
+        function renderCard(app, res, stale)
+            % The card of the summary tab for res, its height following its content.
             lang = app.Lang;
-            res = app.Result;
             if isempty(res)
                 kind = 'none';
             elseif res.ok
@@ -898,7 +942,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.ViewLegend = [];
             app.ViewLabels = gobjects(1, 0);
             cla(ax);
-            if isempty(res) || isempty(res.R) || isempty(res.R.best)
+            L = designOf(res);
+            if isempty(L)
                 axis(ax, 'off');
                 app.ViewLabels = text(ax, 0.5, 0.5, '', 'Units', 'normalized', 'FontSize', 13, ...
                     'Color', app.FAINT, 'HorizontalAlignment', 'center');
@@ -907,7 +952,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 % axes is drawn: a zoom frozen while the tab is hidden (the axes not laid
                 % out yet) would show a different size than one frozen in view.
                 ax.CameraViewAngleMode = 'auto';
-                L = res.R.best;
                 p = gbd.viz.drawM1(ax, L);
                 axis(ax, 'tight');
                 app.ViewLegend = legend(ax, [p.pinion, p.gear, p.sun, p.planet, p.ring, p.carrier, p.shaft], ...
@@ -924,12 +968,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function labelView(app, res, stale)
             % Caption, legend and labels of the 3-D view of res in the language of the
-            % interface.
+            % interface; no caption when res has no design or none is drawn.
             lang = app.Lang;
             T = gbd.ui.str(lang);
-            if isempty(app.ViewLegend)
+            L = designOf(res);
+            if isempty(L) || isempty(app.ViewLegend)
                 setIf(app.ViewCaption, 'Text', '');
-                if ~isempty(app.ViewLabels)
+                if isempty(app.ViewLegend) && ~isempty(app.ViewLabels)
                     hint = T.ui_view_none;
                     if ~isempty(res)
                         hint = T.ui_view_failed;            % a run without a design
@@ -938,7 +983,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
                 return
             end
-            L = res.R.best;
             n = @(x) gbd.ui.fmt(x, lang);
             n2 = @(x) gbd.ui.fmt(x, lang, 'Decimals', 2);
             caption = sprintf(T.ui_view_caption, n(L.t.z1), n(L.t.z2), n2(L.s1.mn), n2(L.s1.g.a), ...
@@ -1041,15 +1085,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function id = outputRefusal(app, kind)
             % Why output kind ('script', 'report' or 'figures') cannot be written now, as
             % a dictionary id, or '': no result yet or a run going on, stale results, or
-            % figures of a run that gave no design. The script and the report show a
-            % failed run as well.
+            % figures of a result with nothing to draw (gbd.report.figures lists none: a
+            % run stopped before its design, mass and safety checks). The script and the
+            % report show a failed run as well, and the figures of a run stopped by the
+            % mass limit draw its lightest design's mass and safety factors.
             id = '';
             if app.Busy || isempty(app.Result)
                 id = 'ui_out_need_run';
             elseif resultsStale(app)
                 id = 'ui_out_need_fresh';
-            elseif strcmp(kind, 'figures') && ~app.Result.ok
-                id = 'ui_out_need_design';
+            elseif strcmp(kind, 'figures') && isempty(gbd.report.figures(app.Result))
+                id = 'ui_out_nothing_to_draw';
             end
         end
 
@@ -1118,22 +1164,29 @@ classdef GearboxDesigner < matlab.apps.AppBase
             try
                 writeOutput(app, kind, '');
             catch err
-                setOutputMessage(app, shownIn(app.Lang, err.message), app.RED);
+                setOutputMessage(app, err.message, app.RED);
             end
         end
 
         function setOutputMessage(app, text, color)
-            % The status line of the outputs: text(lang) in color.
+            % The status line of the outputs in color: text @(lang), which follows the
+            % language, or text of one language (char), which goes when it changes.
             app.OutputMessage = struct('text', text, 'color', color);
             showOutputMessage(app);
         end
 
         function showOutputMessage(app)
-            % The status line of the outputs in the language of the interface.
+            % The status line of the outputs in the language of the interface; empty
+            % without a message.
             if isempty(app.OutputMessage)
+                setIf(app.OutputStatus, 'Text', '');
                 return
             end
-            app.OutputStatus.Text = app.OutputMessage.text(app.Lang);
+            text = app.OutputMessage.text;
+            if isa(text, 'function_handle')
+                text = text(app.Lang);
+            end
+            app.OutputStatus.Text = text;
             app.OutputStatus.FontColor = app.OutputMessage.color;
         end
     end
@@ -1251,9 +1304,12 @@ html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     '<div class="s">' gbd.ui.esc(gbd.ui.str('ui_tagline', lang)) '</div></body></html>'];
 end
 
-function f = shownIn(lang0, text)
-% A message that has no other language: text in lang0, nothing in the other one.
-f = @(lang) text(1:numel(text) * strcmp(lang, lang0));
+function L = designOf(res)
+% The selected design of a run result; [] for none (no result, or a failed run).
+L = [];
+if ~isempty(res) && ~isempty(res.R) && isfield(res.R, 'best')
+    L = res.R.best;
+end
 end
 
 function deleteIfThere(file)

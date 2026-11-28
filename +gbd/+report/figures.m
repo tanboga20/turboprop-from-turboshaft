@@ -3,6 +3,7 @@ function [files, shown] = figures(res, folder, lang)
 %   files = gbd.report.figures(res, folder)
 %   files = gbd.report.figures(res, folder, lang)    lang 'tr' (default) or 'en'
 %   [files, shown] = gbd.report.figures(...)
+%   names = gbd.report.figures(res)
 %
 %   Writes into folder (made when missing) each figure the result has the data for:
 %     gearbox_3d.png      the selected design in 3-D (gbd.viz.drawM1) with its tooth
@@ -19,6 +20,9 @@ function [files, shown] = figures(res, folder, lang)
 %   A failed run gets what its trace allows: the run stopped by the mass limit has the
 %   mass and safety figures of the lightest design but no 3-D view, a run stopped
 %   before M1 has none. Missing data is never an error.
+%   Without a folder nothing is written: names lists the figures res has the data for
+%   (cell row of the names above, in their order; empty when there is nothing to draw),
+%   as the app offers its Figures button by it.
 %   files lists the files written (cell row of paths). shown holds the data drawn:
 %   shown.mass_breakdown (name, label, mass in kg, rough) and shown.safety_factors
 %   (group, quantity, value, limit, pass), each empty when its figure is not written.
@@ -31,6 +35,13 @@ end
 lang = checkLang(lang);
 T = texts(lang);
 names = {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png'};
+shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res));
+drawn = [~isempty(res.R) && isfield(res.R, 'best') && ~isempty(res.R.best), ...
+    ~isempty(shown.mass_breakdown), ~isempty(shown.safety_factors)];
+if nargin < 2
+    files = names(drawn);
+    return
+end
 if ~isfolder(folder)
     mkdir(folder);
 end
@@ -40,15 +51,14 @@ for k = 1:numel(names)
     end
 end
 files = cell(1, 0);
-shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res));
-if ~isempty(res.R) && isfield(res.R, 'best') && ~isempty(res.R.best)
+if drawn(1)
     files{end + 1} = gearbox3d(res.R.best, fullfile(folder, names{1}), T);
 end
-if ~isempty(shown.mass_breakdown)
+if drawn(2)
     files{end + 1} = massBreakdown(shown.mass_breakdown, traceEntry(res, 'mass'), res.ok, ...
         fullfile(folder, names{2}), T);
 end
-if ~isempty(shown.safety_factors)
+if drawn(3)
     files{end + 1} = safetyFactors(shown.safety_factors, res.ok, fullfile(folder, names{3}), T);
 end
 end

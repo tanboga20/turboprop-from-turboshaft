@@ -21,7 +21,8 @@ function [file, info] = texImage(tex, file, maxWidth)
 %                internal limits, which some formulas under 1200 characters reach).
 %   As the last resort, a part still wider than maxWidth is broken at its top-level
 %   binary + and - (outside braces and \left ... \right pairs): its terms follow each
-%   other, each continuation starting with its operator. The parts are packed into
+%   other, each starting with its operator; a line that starts with one puts {} before
+%   the operator, so TeX spaces it as a binary one, not a sign. The parts are packed into
 %   lines no wider than maxWidth (a part or term wider than that gets a line of its own)
 %   and drawn line by line, left-aligned; a line the interpreter refuses is split in
 %   two, and a line drawn wider than maxWidth gives its last part to a line of its own.
@@ -31,7 +32,8 @@ function [file, info] = texImage(tex, file, maxWidth)
 %   info is a struct with the fields
 %     lines    LaTeX of each drawn line (cell row); joined with '\quad ' they give the
 %              formula back, but for its spacing (inside a line, the parts follow each
-%              other after a \quad, the terms of a broken part after a space)
+%              other after a \quad, the terms of a broken part after a space) and the {}
+%              before the operator of a line that starts with a term
 %     reason   '' when the formula is drawn on one line, else 'width', 'limit' or
 %              'refused' (above)
 %     width, height   size of the drawn formula in screen pixels (96 per inch); the
@@ -205,8 +207,12 @@ info = struct('lines', {lines}, 'reason', reason, 'width', max(widths), 'height'
 
     function s = joinParts(g)
         % The parts numbered g on one line, each after its separator (strjoin would read
-        % the backslash of \quad as an escape character).
+        % the backslash of \quad as an escape character); a line that starts with a term
+        % of a broken part puts {} before its operator, for the spacing of a binary one.
         s = parts{g(1)};
+        if strcmp(seps{g(1)}, TERM)
+            s = ['{}' s];
+        end
         for j = 2:numel(g)
             s = [s seps{g(j)} parts{g(j)}]; %#ok<AGROW>
         end

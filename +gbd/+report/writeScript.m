@@ -9,9 +9,10 @@ function writeScript(res, file)
 %   with a comment giving its Turkish name, its unit (the choices for a choice) and its
 %   source at run time (res.sources; not named when res has no sources), runs
 %   res = gbd.run(S) and shows gbd.report.summaryText(res, 'tr', 'point'), the summary
-%   with a decimal point like the rest of the script. The derived values
-%   appear as comments only, each with its unit ([–] for a pure number): gbd.run
-%   ignores derived fields and computes them again. The values are those of
+%   with a decimal point like the rest of the script; only the message of a failed run,
+%   which the summary quotes as the run wrote it, keeps the Turkish decimal comma. The
+%   derived values appear as comments only, each with its unit ([–] for a pure number):
+%   gbd.run ignores derived fields and computes them again. The values are those of
 %   res.params, so the script reproduces the result, a failed run included; a run
 %   stopped before its values were known (res.params empty) gives an empty S. The
 %   script holds no trace references; its fixed texts come from the texts table of

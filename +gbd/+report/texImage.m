@@ -29,8 +29,12 @@ function [file, info] = texImage(tex, file)
 %              'refused' (above)
 %     width, height   size of the drawn formula in screen pixels (96 per inch); the
 %              PNG is about twice as large
-%   The interpreter's warning for a refused formula is handled here: it is not printed
-%   and lastwarn is left as it was. No figure stays open.
+%     refused  how many times the interpreter refused a text here: the whole formula
+%              and packed lines that had to be split again (0 when every text it was
+%              given was drawn)
+%   The interpreter's warning for a refused text is handled here: it is not printed and
+%   lastwarn is left as it was, so info.refused is the way to see it. No figure stays
+%   open.
 
 FONT_PT = 13;          % formula font size
 MAX_WIDTH_PX = 900;    % widest line, screen pixels
@@ -61,6 +65,7 @@ maxWidth = min(MAX_WIDTH_PX, widest);
 
 % ---- one line, or the parts of the formula packed into lines
 reason = '';
+refused = 0;
 parts = {tex};
 groups = {1};
 if numel(tex) + 2 > LIMIT
@@ -69,6 +74,7 @@ else
     [w, ok] = measure(tex);
     if ~ok
         reason = 'refused';
+        refused = refused + 1;
     elseif w > maxWidth
         reason = 'width';
     end
@@ -106,6 +112,7 @@ while k <= numel(lines)
         continue
     end
     delete(hk);
+    refused = refused + 1;
     g = groups{k};
     if numel(g) == 1
         error('gbd:report:tex', 'The LaTeX interpreter cannot draw this part of the formula: %s', ...
@@ -135,7 +142,8 @@ for k = 1:numel(h)
 end
 drawnow;
 exportgraphics(fig, file, 'Resolution', DPI, 'BackgroundColor', 'white');
-info = struct('lines', {lines}, 'reason', reason, 'width', max(widths), 'height', H - 2 * PAD);
+info = struct('lines', {lines}, 'reason', reason, 'width', max(widths), 'height', H - 2 * PAD, ...
+    'refused', refused);
 
     function [w, ok, h] = measure(str, keep)
         % Width of one line drawn on its own (pixels) and whether the interpreter drew

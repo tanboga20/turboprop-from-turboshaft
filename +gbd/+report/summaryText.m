@@ -9,11 +9,7 @@ function txt = summaryText(res, lang)
 %   Numbers use a decimal point (a later task adds the Turkish number format); every
 %   number carries its unit.
 
-if ~((ischar(lang) && isrow(lang)) || (isstring(lang) && isscalar(lang))) ...
-        || ~any(strcmp(char(lang), {'tr', 'en'}))
-    error('gbd:report:lang', 'lang must be ''tr'' or ''en''.');
-end
-tr = strcmp(char(lang), 'tr');
+tr = strcmp(checkLang(lang), 'tr');          % gbd:report:lang unless 'tr' or 'en'
 if ~res.ok
     if tr
         txt = res.message;

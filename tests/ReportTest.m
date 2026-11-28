@@ -2,14 +2,17 @@ classdef ReportTest < matlab.unittest.TestCase
 %REPORTTEST The outputs of a run: MATLAB script, HTML report, formula images, figures and
 %   the 3-D view of an M1 design.
 %   The first four tests are those of the plan. The others cover the rulings of Task 9:
-%   formulas rendered by MATLAB's LaTeX interpreter without warnings (split into lines
-%   when too wide, too long or refused, never shown as raw LaTeX), a UTF-8 report with
-%   escaped text, the entry notes, the English report with its translated source
-%   prefixes, numbers with a decimal point and a unit, failed runs, a script that sets
-%   only the independent parameters and passes checkcode, and the 3-D view drawn with the
-%   dimensions of the design. The class setup runs the study once, three failing cases
-%   (mass limit, no tooth set, conflict) and writes the study's reports and figures to a
-%   temporary folder; every other file goes to a temporary folder of its test.
+%   formulas rendered by MATLAB's LaTeX interpreter without warnings or refusals (split
+%   into lines when too wide, too long or refused, never shown as raw LaTeX), a UTF-8
+%   report with escaped text, the entry notes, the English report with its translated
+%   source prefixes, numbers with a decimal point and a unit and no decimal comma on the
+%   pages, failed runs, the rows of the safety factor figure (the report's unit rule),
+%   outputs of an earlier run removed from a reused folder, a script that sets only the
+%   independent parameters (derived values as comments with their units) and passes
+%   checkcode, and the 3-D view drawn with the dimensions of the design. The class setup
+%   runs the study once, three failing cases (mass limit, no tooth set, conflict) and
+%   writes the study's reports and figures to a temporary folder; every other file goes
+%   to a temporary folder of its test.
 
     properties
         Study       % gbd.run of the study registry
@@ -81,6 +84,7 @@ classdef ReportTest < matlab.unittest.TestCase
                 [~, id] = lastwarn;
                 tc.verifyEmpty(id, e.id);
                 tc.verifyFalse(any(strcmp(info.reason, {'limit', 'refused'})), e.id);
+                tc.verifyEqual(info.refused, 0, e.id);      % the interpreter drew every text it got
                 tc.verifyEqual(noSpace(joinTex(info.lines, '\quad ')), noSpace(e.formula_tex), e.id);
                 % the image holds the whole drawn formula (twice the screen size): not clipped
                 im = imfinfo(file);
@@ -106,6 +110,7 @@ classdef ReportTest < matlab.unittest.TestCase
             [~, id] = lastwarn;
             tc.verifyEmpty(id);
             tc.verifyEqual(info.reason, 'limit');
+            tc.verifyEqual(info.refused, 0);
             tc.verifyGreaterThan(numel(info.lines), 1);
             tc.verifyTrue(all(cellfun(@numel, info.lines) + 2 <= 1200));
             tc.verifyEqual(noSpace(joinTex(info.lines, '\quad ')), noSpace(tex));
@@ -120,6 +125,9 @@ classdef ReportTest < matlab.unittest.TestCase
             [~, id] = lastwarn;
             tc.verifyEmpty(id);
             tc.verifyEqual(info.reason, 'refused');
+            % refused twice: the whole formula, then the line of all eight narrow parts,
+            % which is split in two
+            tc.verifyEqual(info.refused, 2);
             tc.verifyGreaterThan(numel(info.lines), 1);
             tc.verifyEqual(noSpace(joinTex(info.lines, '\quad ')), noSpace(tex));
             tc.verifyTrue(isfile(file));
@@ -208,6 +216,20 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyMatches(html, '<td>m_total</td><td class="num">[^<]+</td><td class="op">≤</td><td class="num">[^<]+</td><td class="unit">kg</td>');
         end
 
+        function testHtmlHasNoDecimalComma(tc)              % Review Focus 4
+            % No number with a decimal comma on the study pages, in any text (the formulas
+            % are images): no digits that start a number, then a comma and a digit. The
+            % subscripts of a symbol continue its name and are no number: L_10,100 is L10
+            % at 100 % torque.
+            for lang = {'tr', 'en'}
+                html = readUtf8(fullfile(tc.Out, lang{1}, 'index.html'));
+                hits = regexp(html, '(?<![\w.])\d+,\d+', 'match');
+                tc.verifyEmpty(hits, [lang{1} ': ' strjoin(hits, ' | ')]);
+                tc.verifySubstring(html, 'en hafif ± 0.5 kg içinde');      % the select reference
+                tc.verifySubstring(html, '<td>L_10,100</td>');
+            end
+        end
+
         function testHtmlFailedRun(tc)
             % stopped before M1: the message and no trace
             folder = newFolder(tc);
@@ -245,6 +267,60 @@ classdef ReportTest < matlab.unittest.TestCase
             folder = newFolder(tc);
             tc.verifyEmpty(gbd.report.figures(tc.Conflict, folder));
             tc.verifyEmpty(dir(fullfile(folder, '*.png')));
+        end
+
+        function testSafetyFactorsAreTheDimensionlessMinimumChecks(tc)
+            [~, shown] = gbd.report.figures(tc.Study, newFolder(tc));
+            rows = shown.safety_factors;
+            groups = {'stage1', 'stage2', 'layout.shafts', 'layout.bearings'};
+            tc.verifyEqual(cellfun(@(g) nnz(strcmp({rows.group}, g)), groups), [6 12 9 1]);
+            % not the post gap (mm), the planet bearing life (h), the DN limits (<=)
+            tc.verifyFalse(any(ismember({rows.quantity}, {'g_post', 'L_10,mis', 'DN_in', 'DN_mid', 'DN_prop'})));
+            tc.verifyEqual({rows(end).group, rows(end).quantity}, {'layout.bearings', 's_0'});
+            % every row is its check of the trace, as it stands there
+            for r = rows
+                e = tc.Study.trace(strcmp({tc.Study.trace.id}, r.group));
+                c = e.checks(strcmp({e.checks.quantity}, r.quantity));
+                tc.verifyEqual([r.value, r.limit, r.pass], [c.value, c.limit, c.pass], r.quantity);
+                tc.verifyEqual(c.op, '>=', r.quantity);
+            end
+            % the mass figure draws the parts of the mass entry, which add up to the total
+            parts = shown.mass_breakdown;
+            tc.verifyEqual(sum([parts.mass]), tc.Study.R.best.mass.total, 'AbsTol', 1e-9);
+            tc.verifyEqual({parts([parts.rough]).name}, {'m_housing', 'm_accessory', 'm_misc'});
+            % one unit rule for the figure and the report: with a unit, S_H of stage1 leaves
+            % the safety factors and its check is labelled with that unit
+            res = tc.Study;
+            res.ok = false;
+            res.R = [];
+            res.trace = res.trace(strcmp({res.trace.id}, 'stage1'));
+            res.trace.outputs.unit{strcmp(res.trace.outputs.name, 'S_H')} = 'MPa';
+            folder = newFolder(tc);
+            [~, shown] = gbd.report.figures(res, folder);
+            tc.verifyEqual({shown.safety_factors.quantity}, {'S_F,1', 'S_F,2', 'S_H,st', 'S_F,1,st', 'S_F,2,st'});
+            html = readUtf8(gbd.report.writeHtml(res, folder));
+            tc.verifyMatches(html, '<td>S_H</td><td class="num">[^<]+</td><td class="op">≥</td><td class="num">[^<]+</td><td class="unit">MPa</td>');
+        end
+
+        function testStaleOutputsRemoved(tc)                % Review Focus 3
+            % the study's report and figures in one folder, with a file of the user's
+            folder = newFolder(tc);
+            copyfile(fullfile(tc.Out, 'tr', '*'), folder);
+            copyfile(fullfile(tc.Out, 'fig', '*.png'), folder);
+            fid = fopen(fullfile(folder, 'notes.txt'), 'w');
+            fclose(fid);
+            tc.assertTrue(isfile(fullfile(folder, 'gearbox_3d.png')));
+            tc.assertTrue(isfile(fullfile(folder, 'img', '12_select.png')));
+            % a failed run written over them leaves none of the study's outputs
+            gbd.report.writeHtml(tc.MassLimit, folder);
+            files = gbd.report.figures(tc.MassLimit, folder);
+            tc.verifyFalse(isfile(fullfile(folder, 'gearbox_3d.png')));
+            tc.verifyNumElements(files, 2);
+            tc.verifyTrue(all(isfile(files)));
+            tc.verifyEqual(numel(dir(fullfile(folder, 'img', '*.png'))), numel(tc.MassLimit.trace));
+            tc.verifyFalse(isfile(fullfile(folder, 'img', '12_select.png')));
+            tc.verifySubstring(readUtf8(fullfile(folder, 'index.html')), esc(tc.MassLimit.message));
+            tc.verifyTrue(isfile(fullfile(folder, 'notes.txt')));
         end
 
         function testDrawM1UsesDesignDimensions(tc)
@@ -285,8 +361,11 @@ classdef ReportTest < matlab.unittest.TestCase
             for d = defs
                 assigned = startsWith(lines, ['S.' d.id ' = ']);
                 if strcmp(d.kind, 'derived')
+                    % a comment with its unit, [–] for a pure number
                     tc.verifyFalse(any(assigned), d.id);
-                    tc.verifyTrue(any(startsWith(lines, ['%   ' d.id ' = '])), d.id);
+                    comment = lines(startsWith(lines, ['%   ' d.id ' = ']));
+                    tc.assertNumElements(comment, 1, d.id);
+                    tc.verifySubstring(comment{1}, ['[' d.unit ']'], d.id);
                 else
                     tc.verifyEqual(nnz(assigned), 1, d.id);
                 end

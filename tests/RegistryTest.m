@@ -1,0 +1,277 @@
+classdef RegistryTest < matlab.unittest.TestCase
+    methods (Test)
+        function testTorqueIsDerived(tc)
+            reg = studyRegistry();
+            tc.verifyEqual(reg.value('T_TO_Nm'), 388.483, 'AbsTol', 1e-3);
+            reg.set('P_TO_kW', 1000);
+            tc.verifyEqual(reg.value('T_TO_Nm'), 1000e3 / (2*pi*22000/60), 'RelTol', 1e-12);
+        end
+
+        function testDerivedNotEditable(tc)
+            reg = studyRegistry();
+            tc.verifyError(@() reg.set('T_TO_Nm', 500), 'gbd:params:derived');
+            tc.verifyTrue(reg.isDerived('T_TO_Nm'));
+            tc.verifyFalse(reg.isDerived('P_TO_kW'));
+            r0 = reg.revision();
+            err = [];
+            try
+                reg.set('T_TO_Nm', 500);
+            catch err
+            end
+            tc.assertNotEmpty(err);
+            tc.verifySubstring(err.message, 'P_TO_kW');     % the inputs to change instead
+            tc.verifySubstring(err.message, 'n_out_rpm');   % reached through omega_out_rads
+            tc.verifyEqual(reg.value('T_TO_Nm'), 388.483, 'AbsTol', 1e-3);
+            tc.verifyEqual(reg.revision(), r0);
+        end
+
+        function testTipLimitDerived(tc)
+            reg = studyRegistry();                 % D 2.67 m, M 0.85, V 450 km/h, h 6000 m, n_out 22000
+            tc.verifyEqual(reg.value('n_prop_max_rpm'), 1703.51, 'AbsTol', 0.01);
+            tc.verifyEqual(reg.value('i_min'), 12.9145, 'AbsTol', 1e-4);
+            tc.verifyEqual(reg.value('M_tip_cruise'), 0.8486, 'AbsTol', 1e-4);   % n_prop 1700
+        end
+
+        function testStudyMatchesLegacyInputs(tc)
+            % The verified step 1.3 inputs (legacy rgb_inputs) check the other formulas.
+            reg = studyRegistry();
+            in = rgb_inputs();
+            tc.verifyEqual(reg.value('omega_out_rads'), 2*pi*22000/60, 'RelTol', 1e-12);
+            tc.verifyEqual(reg.value('T_TO_Nm'), in.T_PT, 'RelTol', 1e-12);
+            tc.verifyEqual(reg.value('T_MC_Nm'), in.T_PT, 'RelTol', 1e-12);   % P_MC = P_TO in the study
+            tc.verifyEqual(reg.value('a_cruise_ms'), 316.428, 'AbsTol', 1e-3);
+            tc.verifyEqual(reg.value('i_total'), in.i_target, 'RelTol', 1e-12);
+            tc.verifyEqual(reg.value('T_prop_Nm'), in.T_prop, 'RelTol', 1e-12);
+            tc.verifyEqual(reg.value('M_gyro_Nm'), in.M_gyro, 'RelTol', 1e-12);
+            tc.verifyEqual(reg.value('M_tip_static'), 0.6984, 'AbsTol', 1e-4);   % 237.66 / 340.29
+        end
+
+        function testDefinitionsTable(tc)
+            defs = gbd.params.definitions();
+            tc.verifyEqual(fieldnames(defs)', {'id', 'kind', 'step', 'unit', 'label_tr', ...
+                'label_en', 'type', 'choices', 'default', 'lo', 'hi', 'depends', ...
+                'formula_tex', 'compute'});
+            T = {
+                'engine_id'      'driver'     1 ''      'choice'
+                'P_TO_kW'        'driver'     1 'kW'    'number'
+                'P_MC_kW'        'driver'     1 'kW'    'number'
+                'n_out_rpm'      'driver'     1 'rpm'   'number'
+                'D_prop_m'       'driver'     1 'm'     'number'
+                'M_tip_max'      'driver'     1 '–'     'number'
+                'V_cruise_kmh'   'driver'     1 'km/h'  'number'
+                'h_cruise_m'     'driver'     1 'm'     'number'
+                'aircraft_type'  'driver'     1 ''      'choice'
+                'MTOW_kg'        'driver'     1 'kg'    'number'
+                'axis_layout'    'driver'     1 ''      'choice'
+                'prop_config'    'driver'     1 ''      'choice'
+                'omega_out_rads' 'derived'    1 'rad/s' 'number'
+                'T_TO_Nm'        'derived'    1 'N·m'   'number'
+                'T_MC_Nm'        'derived'    1 'N·m'   'number'
+                'a_cruise_ms'    'derived'    1 'm/s'   'number'
+                'n_prop_max_rpm' 'derived'    1 'rpm'   'number'
+                'i_min'          'derived'    1 '–'     'number'
+                'n_prop_rpm'     'secondary'  2 'rpm'   'number'
+                'prop_mass_kg'   'secondary'  2 'kg'    'number'
+                'prop_Ip_kgm2'   'secondary'  2 'kg·m²' 'number'
+                'prop_blades'    'secondary'  2 '–'     'number'
+                'thrust_N'       'secondary'  2 'N'     'number'
+                'L10_req_h'      'secondary'  2 'h'     'number'
+                'gear_steel'     'secondary'  2 ''      'choice'
+                'planet_counts'  'secondary'  2 '–'     'number'
+                'i_total'        'derived'    2 '–'     'number'
+                'T_prop_Nm'      'derived'    2 'N·m'   'number'
+                'M_tip_cruise'   'derived'    2 '–'     'number'
+                'M_tip_static'   'derived'    2 '–'     'number'
+                'M_gyro_Nm'      'derived'    2 'N·m'   'number'
+                'm_max_kg'       'constraint' 3 'kg'    'number'
+                'SH_min'         'constraint' 3 '–'     'number'
+                'SF_min'         'constraint' 3 '–'     'number'
+                'objective'      'constraint' 3 ''      'choice'
+                };
+            tc.verifySize(defs, [1 size(T, 1)]);
+            tc.verifyEqual({defs.id}, T(:, 1)');
+            tc.verifyEqual({defs.kind}, T(:, 2)');
+            tc.verifyEqual([defs.step], [T{:, 3}]);
+            tc.verifyEqual({defs.unit}, T(:, 4)');
+            tc.verifyEqual({defs.type}, T(:, 5)');
+            choices = struct('engine_id', {{'study_t700', 'custom'}}, ...
+                'aircraft_type', {{'uav', 'crewed'}}, 'axis_layout', {{'offset', 'coaxial'}}, ...
+                'prop_config', {{'tractor', 'pusher'}}, 'gear_steel', {{'carb_1500', 'carb_1300'}}, ...
+                'objective', {{'min_mass'}});
+            for d = defs
+                derived = strcmp(d.kind, 'derived');
+                tc.verifyNotEmpty(d.label_tr, d.id);
+                tc.verifyNotEmpty(d.label_en, d.id);
+                tc.verifyEqual(isa(d.compute, 'function_handle'), derived, d.id);
+                tc.verifyEqual(~isempty(d.depends), derived, d.id);
+                tc.verifyEqual(~isempty(d.formula_tex), derived, d.id);
+                if strcmp(d.type, 'choice')
+                    tc.verifyEqual(d.choices, choices.(d.id), d.id);
+                else
+                    tc.verifyEmpty(d.choices, d.id);
+                end
+                if strcmp(d.type, 'number') && ~derived
+                    tc.verifyLessThan(d.lo, d.hi, d.id);    % static range of a number input
+                else
+                    tc.verifyEmpty([d.lo d.hi], d.id);
+                end
+            end
+        end
+
+        function testDependsMatchFormula(tc)
+            % A formula reads exactly the ids in its depends list: the order of the
+            % computation and the error message of set rely on it.
+            defs = gbd.params.definitions();
+            for d = defs(strcmp({defs.kind}, 'derived'))
+                t = regexp(func2str(d.compute), '\<v\.(\w+)', 'tokens');
+                used = unique(cellfun(@(c) c{1}, t, 'UniformOutput', false));
+                tc.verifyEqual(used, sort(d.depends), d.id);
+            end
+        end
+
+        function testStudyAndDefaultsInsideStaticRanges(tc)
+            % Task 4 turns [lo, hi] into conflicts; the study itself must not conflict.
+            reg = studyRegistry();
+            defs = gbd.params.definitions();
+            for d = defs(strcmp({defs.type}, 'number') & ~strcmp({defs.kind}, 'derived'))
+                v = reg.value(d.id);
+                tc.verifyTrue(all(v >= d.lo & v <= d.hi), d.id);
+                if ~isempty(d.default)
+                    tc.verifyTrue(all(d.default >= d.lo & d.default <= d.hi), d.id);
+                end
+            end
+        end
+
+        function testFreshRegistryStartsFromDefaults(tc)
+            reg = gbd.params.Registry();
+            given = struct('thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
+                'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'objective', 'min_mass');
+            defs = gbd.params.definitions();
+            for d = defs(~strcmp({defs.kind}, 'derived'))
+                if isfield(given, d.id)
+                    tc.verifyEqual(reg.value(d.id), given.(d.id), d.id);
+                else
+                    tc.verifyEmpty(reg.value(d.id), d.id);    % no default: starts unfilled
+                end
+            end
+            tc.verifyEmpty(reg.value('T_TO_Nm'));             % its inputs are unfilled
+            reg.set('P_TO_kW', 895);
+            tc.verifyEmpty(reg.value('T_TO_Nm'));             % n_out_rpm still unfilled
+            reg.set('n_out_rpm', 22000);
+            tc.verifyEqual(reg.value('T_TO_Nm'), 388.483, 'AbsTol', 1e-3);
+            reg.set('n_out_rpm', []);                         % clearing empties what needs it
+            tc.verifyEmpty(reg.value('n_out_rpm'));
+            tc.verifyEmpty(reg.value('omega_out_rads'));
+            tc.verifyEmpty(reg.value('T_TO_Nm'));
+        end
+
+        function testSources(tc)
+            reg = gbd.params.Registry();
+            tc.verifyEqual(reg.source('thrust_N'), 'varsayılan');   % definition default
+            tc.verifyEqual(reg.source('P_TO_kW'), '');              % unfilled
+            tc.verifyEqual(reg.source('T_TO_Nm'), 'hesap');
+            reg.set('P_TO_kW', 895);
+            tc.verifyEqual(reg.source('P_TO_kW'), 'kullanıcı');
+            reg.set('n_out_rpm', 22000, "kütüphane: study_t700 (gereksinimler v1, SYS-02)");
+            tc.verifyEqual(reg.source('n_out_rpm'), 'kütüphane: study_t700 (gereksinimler v1, SYS-02)');
+            tc.verifyEqual(reg.source('T_TO_Nm'), 'hesap');
+            tc.verifyError(@() reg.set('n_out_rpm', 22000, 42), 'gbd:params:source');
+        end
+
+        function testRevisionCountsSuccessfulSets(tc)
+            reg = gbd.params.Registry();
+            tc.verifyEqual(reg.revision(), 0);
+            reg.set('P_TO_kW', 895);
+            reg.set('P_TO_kW', 895);                          % the same value is still a set
+            reg.set('axis_layout', 'offset');
+            tc.verifyEqual(reg.revision(), 3);
+            tc.verifyError(@() reg.set('T_TO_Nm', 1), 'gbd:params:derived');
+            tc.verifyError(@() reg.set('axis_layout', 'diagonal'), 'gbd:params:value');
+            tc.verifyEqual(reg.revision(), 3);
+        end
+
+        function testToStructHasEveryParameter(tc)
+            reg = studyRegistry();
+            S = reg.toStruct();
+            defs = gbd.params.definitions();
+            tc.verifyEqual(fieldnames(S)', {defs.id});
+            for k = 1:numel(defs)
+                tc.verifyEqual(S.(defs(k).id), reg.value(defs(k).id), defs(k).id);
+            end
+            tc.verifyEqual(S.planet_counts, [3 4 5]);
+            tc.verifyEqual(S.axis_layout, 'offset');
+        end
+
+        function testInvalidValuesRejected(tc)
+            reg = studyRegistry();
+            tc.verifyError(@() reg.set('no_such_id', 1), 'gbd:params:unknown');
+            tc.verifyError(@() reg.value('no_such_id'), 'gbd:params:unknown');
+            tc.verifyError(@() reg.set('axis_layout', 'diagonal'), 'gbd:params:value');
+            tc.verifyError(@() reg.set('axis_layout', 3), 'gbd:params:value');
+            tc.verifyError(@() reg.set('P_TO_kW', '895'), 'gbd:params:value');
+            tc.verifyError(@() reg.set('P_TO_kW', NaN), 'gbd:params:value');
+            tc.verifyError(@() reg.set('P_TO_kW', 895 + 1i), 'gbd:params:value');
+            tc.verifyError(@() reg.set('P_TO_kW', [895 900]), 'gbd:params:value');
+            tc.verifyEqual(reg.value('P_TO_kW'), 895);        % nothing changed
+            reg.set('axis_layout', "coaxial");                % a string is stored as char
+            tc.verifyEqual(reg.value('axis_layout'), 'coaxial');
+            reg.set('planet_counts', [4; 5]);                 % the vector parameter, kept as a row
+            tc.verifyEqual(reg.value('planet_counts'), [4 5]);
+        end
+
+        function testCruiseBeyondTipLimitDoesNotThrow(tc)
+            % M_tip_max a <= V: no propeller speed meets the limit. Task 4 makes this a
+            % conflict; until then set and toStruct still work and the value is not a
+            % usable real number.
+            reg = studyRegistry();
+            reg.set('V_cruise_kmh', 1100);
+            S = reg.toStruct();
+            tc.verifyFalse(isreal(S.n_prop_max_rpm) && isfinite(S.n_prop_max_rpm));
+        end
+
+        function testDerivedFollowDependencyOrder(tc)
+            % c is listed before the b it needs; the registry still computes b first.
+            defs = [toyEntry('speed', 'driver', {}, [], 2), ...
+                    toyEntry('c', 'derived', {'b'}, @(v) v.b + 1, []), ...
+                    toyEntry('b', 'derived', {'speed'}, @(v) 10 * v.speed, [])];
+            reg = gbd.params.Registry(defs);
+            tc.verifyEqual(reg.value('c'), 21);
+            reg.set('speed', 3);
+            tc.verifyEqual(reg.value('c'), 31);
+            err = [];
+            try
+                reg.set('c', 0);
+            catch err
+            end
+            tc.assertNotEmpty(err);
+            tc.verifyEqual(err.identifier, 'gbd:params:derived');
+            tc.verifySubstring(err.message, 'speed');         % the input behind b
+        end
+
+        function testDependencyCycleRejected(tc)
+            defs = [toyEntry('speed', 'driver', {}, [], 2), ...
+                    toyEntry('p', 'derived', {'q', 'speed'}, @(v) v.q + v.speed, []), ...
+                    toyEntry('q', 'derived', {'p'}, @(v) 2 * v.p, [])];
+            tc.verifyError(@() gbd.params.Registry(defs), 'gbd:params:definitions');
+        end
+    end
+end
+
+function e = toyEntry(id, kind, depends, compute, default)
+% One definition entry with the fields of gbd.params.definitions.
+defs = gbd.params.definitions();
+e = defs(strcmp({defs.id}, 'P_TO_kW'));
+e.id = id;
+e.kind = kind;
+e.depends = depends;
+e.compute = compute;
+e.default = default;
+if strcmp(kind, 'derived')
+    e.lo = [];
+    e.hi = [];
+    e.formula_tex = id;
+else
+    e.lo = 0;
+    e.hi = 10;
+end
+end

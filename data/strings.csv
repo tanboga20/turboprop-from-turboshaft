@@ -139,6 +139,7 @@ ui_tab_summary;Özet;Summary
 ui_tab_view;3B görünüm;3-D view
 ui_tab_trace;Hesap izi;Calculation trace
 ui_tab_outputs;Çıktılar;Outputs
+ui_tab_fea;FEA (T700);FEA (T700)
 ui_stale_mark;(eski);(stale)
 ui_card_title;Seçilen tasarım;Selected design
 ui_card_none_title;Henüz hesap yok;No run yet
@@ -178,6 +179,36 @@ ui_out_need_run;Çıktılar için önce hesaplayın.;Compute first to write the 
 ui_out_need_fresh;Sonuçlar eski: çıktılar için yeniden hesaplayın.;The results are stale: compute again to write the outputs.
 ui_out_nothing_to_draw;Görseller için veri yok: bu hesap bir tasarıma, kütle dökümüne ya da emniyet katsayılarına ulaşmadı.;Nothing to draw: this run reached no design, mass breakdown or safety factors.
 ui_out_nothing;Bu hesaptan yazılacak dosya çıkmadı.;This run gave no file to write.
+ui_fea_frame;"Bu sekmedeki sonlu eleman sonuçları önceki projenin T700 örneğinin ayrıntılı tasarımına (Faz 2–3) aittir. Uygulamanın Hesapla ile bulduğu T700 ön tasarımı (önceki projenin adım 1.3 boyutlandırması) farklı bir geometridir; bu değerler onun parçalarıyla aynı parçaymış gibi karşılaştırılmaz.";"The finite-element results in this tab belong to the detailed design (Phases 2–3) of the earlier project's T700 example. The T700 preliminary design that the app finds with Compute (the earlier project's step 1.3 sizing) has a different geometry; these values are not to be compared with its parts as if they were the same parts."
+ui_fea_source;"Kaynak: turboprop-from-turboshaft, commit f9147e8 (github.com/tanboga20/turboprop-from-turboshaft). Metinlerdeki adım numaraları (adım 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6) ve dosya yolları o projenindir; uygulamanın Adım 1–3 girdi adımlarıyla ilgileri yoktur. Uygulamanın M1 hesabı o projenin adım 1.3 boyutlandırma motorunu kullanır.";"Source: turboprop-from-turboshaft, commit f9147e8 (github.com/tanboga20/turboprop-from-turboshaft). Step numbers in the texts (step 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6) and file paths belong to that project, not to the app's input Steps 1–3. The app's M1 run uses that project's step 1.3 sizing engine."
+ui_fea_repro;"Kayıtlı sonuçlar (calc/results/step35 ve calc/results/step36) git'te izlenmez; turboprop-from-turboshaft'ın f9147e8 commit'inde run_step35 ve run_step36 tam koşularıyla yeniden üretilir (MATLAB R2023b, PDE Toolbox; run_step35 önce run_step32 ve run_step34 ister; yaklaşık 48 ve 88 dk).";"The stored results (calc/results/step35 and calc/results/step36) are not tracked by git; they are reproduced by full runs of run_step35 and run_step36 at commit f9147e8 of turboprop-from-turboshaft (MATLAB R2023b with the PDE Toolbox; run_step35 needs run_step32 and run_step34 first; about 48 and 88 min)."
+ui_fea_other;"FEA sonuçları yalnızca T700 çalışması için var; diğer motorlar için isteğe bağlı 'FEA ile doğrula' adımı sonraki bir aşamada.";"Finite-element results exist only for the T700 study; an optional 'Verify with FEA' step for other engines comes in a later stage."
+ui_fea_error;FEA sonuçları gösterilemiyor: %s;The FEA results cannot be shown: %s
+ui_fea_value;Değer;Value
+ui_fea_analytic;Analitik karşılık;Analytic counterpart
+ui_fea_state;Tasarım durumu;Design state
+ui_fea_caveat;Denetim notu;Audit note
+ui_fea_sources;Kaynak notları (İngilizce);Source notes
+ui_fea_figure;Şekil;Figure
+ui_fea_excluded;Gösterilmeyen sonuçlar;Results not shown
+ui_fea_report;Rapor: EN s. %s · TR s. %s;Report: EN p. %s · TR p. %s
+ui_fea_estimate;"Gerekçelerde 'Denetim tahmini:' etiketinden sonra gelen sayılar bağımsız denetimin kendi yaklaşık hesaplarıdır; sonuç değildir.";"Numbers after the label 'Audit estimate:' in the reasons are the independent audit's own approximate calculations; they are not results."
+fea_fe06_xlabel;Hız [%];Speed [%]
+fea_fe06_ylabel;Frekans [Hz];Frequency [Hz]
+fea_fe06_legend1;Gövde (çember dişli kütle katmanı, flanş ankastre);Case (ring gear as mass layer, flange clamped)
+fea_fe06_legend2;Planet;Planet
+fea_fe06_legend3;Kavrama frekansı 1×;Mesh frequency 1×
+fea_fe06_legend4;Kavrama frekansı 2×;Mesh frequency 2×
+fea_fe06_legend5;Kavrama frekansı 3×;Mesh frequency 3×
+fea_fe06_legend6;Kavrama bantları (%90–101 hız, iki yana %10 pay);Mesh bands (90–101 % speed, 10 % margin each side)
+fea_fe06_legend7;Sürekli hız aralığı (%90–101);Steady speed range (90–101 %)
+fea_fe10_xlabel;Düğüm çapı sayısı n;Number of nodal diameters n
+fea_fe10_ylabel;Frekans [Hz];Frequency [Hz]
+fea_fe10_legend1;Düzlem dışı mod;Out-of-plane mode
+fea_fe10_legend2;Düzlem içi mod;In-plane mode
+fea_fe10_legend3;1× bandındaki aile;Family in the 1× band
+fea_fe10_legend4;1× kavrama bandı (± n × 103,3 Hz);1× mesh band (± n × 103.3 Hz)
+fea_fe10_legend5;Adım 2.8 3B model (karşılaştırma);Step 2.8 3-D model (comparison)
 choice_engine_id_custom;Kendi motorum;Custom engine
 choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
 choice_aircraft_type_crewed;İnsanlı;Crewed

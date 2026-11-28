@@ -81,6 +81,8 @@ classdef AppTest < matlab.unittest.TestCase
             for tab = tabs
                 tc.verifySubstring(tab.Title, mark);
             end
+            fea = gbd.ui.str('ui_tab_fea', 'tr');                   % the FEA tab does not depend on a run
+            tc.verifyEqual(app.FeaTab.Title, fea);
             tc.verifySubstring(app.ResultCard.HTMLSource, gbd.ui.str('ui_badge_stale', 'tr'));
             tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
                 {'off', 'off', 'off'});                             % no outputs from stale results
@@ -91,6 +93,7 @@ classdef AppTest < matlab.unittest.TestCase
             compute(app);
             tc.verifyFalse(resultsStale(app));
             tc.verifyFalse(any(contains({tabs.Title}, mark)));
+            tc.verifyEqual(app.FeaTab.Title, fea);
         end
 
         function testComputeReentryIgnored(tc)                    % Review Focus 5

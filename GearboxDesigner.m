@@ -1,7 +1,8 @@
 classdef GearboxDesigner < matlab.apps.AppBase
 %GEARBOXDESIGNER Preliminary design of turboprop reduction gearboxes: the app window.
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
-%   hidden (tests). It starts in Turkish; English is the second language.
+%   hidden (tests), and GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
+%   folder (gbd.fea.load; tests). It starts in Turkish; English is the second language.
 %
 %   Left: the three input steps of the parameter model (gbd.params.Registry): 1 design
 %   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
@@ -22,9 +23,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   rendered as in the HTML report, gbd.report.entryHtml, with its formula image from
 %   gbd.report.texImage) and the outputs (MATLAB script, HTML report, figures). After a
 %   run, any change of the inputs (Registry.revision) marks the results stale until the
-%   next run. Every text comes from the dictionary data/strings.csv (gbd.ui.str) and
-%   every number is written in the format of the language (gbd.ui.fmt; typed numbers
-%   are read with gbd.ui.parseNum).
+%   next run. The fifth tab, FEA (T700), needs no run and is never stale: for the engine
+%   study_t700 it shows the audited finite-element results of the earlier project's T700
+%   example (gbd.fea; its detailed design, not the app's preliminary design, as the
+%   sentences above the tree say) and the results not shown with their reasons, for any
+%   other engine a note; a set that cannot be read or a figure that cannot be drawn is a
+%   red message in the tab. Every text comes from the dictionary data/strings.csv
+%   (gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
+%   typed numbers are read with gbd.ui.parseNum).
 %
 %   Public methods (test hooks):
 %     setValue(app, id, v)          enters a value as the user would: a number, a row of
@@ -46,6 +52,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   count (text in the format of the language)
 %     n = traceNodeCount(app)       nodes of the trace tree (one per trace entry)
 %     showTraceStep(app, k)         shows trace entry k
+%     n = feaNodeCount(app)         nodes of the FEA tree: N items and the results not
+%                                   shown for study_t700 with its set read, else 0
+%     showFeaItem(app, k)           shows FEA item k (1..N) or, for 0, the results not
+%                                   shown; nothing when no node stands for k
+%     html = feaDetailHtml(app)     the page of the FEA detail
 %     file = exportScript(app, folder)    the outputs of the current result into
 %     file = exportReport(app, folder)    folder: gearbox_design.m (in Turkish),
 %     files = exportFigures(app, folder)  report/index.html and figures/*.png (in the
@@ -56,7 +67,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   result, it is stale, or (figures) it has nothing
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
-%   The components are read-only properties, as are Lang, Result (the last gbd.run
+%   The components are read-only properties (the FEA tab's FeaTab, FeaIntro, FeaTree and
+%   FeaDetail too), as are Lang, Result (the last gbd.run
 %   result that was shown, [] before the first run), RunCount (gbd.run calls) and
 %   ProgressDialog (the progress dialog while a run is going on in a visible window).
 %   The hidden RunFcn (default @gbd.run) is what compute runs with the registry, and
@@ -93,6 +105,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ReportButton
         FiguresButton
         OutputStatus
+        FeaTab
+        FeaIntro                % the sentences above the FEA tree: frame, source, reproduction
+        FeaTree
+        FeaDetail               % uihtml: the selected FEA item or the results not shown
         Lang = 'tr'             % language of the interface
         Result = []             % last gbd.run result that was shown
         RunCount = 0            % gbd.run calls
@@ -128,6 +144,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
         OutputFolder = ''
         ViewLegend = []         % legend and labels of the 3-D view
         ViewLabels = gobjects(1, 0)
+        Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
+        FeaShown = {}           % the {engine_id, Lang} the FEA tab was built for
+        FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
+                                % item (gbd.fea.figureImage), kept for the session
     end
 
     properties (Constant, Access = private)
@@ -144,6 +164,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
         CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 280)   % summary card, pixels
+        FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
     end
 
     % ================================================================ public
@@ -151,10 +172,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function app = GearboxDesigner(varargin)
             p = inputParser;
             p.addParameter('Visible', 'on', @(v) any(strcmp(char(v), {'on', 'off'})));
+            p.addParameter('FeaFolder', '');        % '' for the app's own FEA set
             p.parse(varargin{:});
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
             app.Engines = gbd.lib.engines();
+            try                                     % a set it cannot read: its tab says why
+                app.Fea = gbd.fea.load(p.Results.FeaFolder);
+            catch err
+                app.Fea = err;
+            end
             app.Propellers = gbd.lib.propellers();
             createComponents(app);
             registerApp(app, app.UIFigure);
@@ -284,6 +311,39 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
         end
 
+        function n = feaNodeCount(app)
+            n = numel(findall(app.FeaTree, 'Type', 'uitreenode'));
+        end
+
+        function showFeaItem(app, k)
+            % FEA item k (1..N) or the results not shown (0) in the detail, its node
+            % selected; nothing when no node stands for k. A figure is read or drawn once
+            % per language and item; one that fails is a red message, as is any error.
+            nodes = app.FeaTree.Children;
+            if isempty(nodes) || ~any([nodes.NodeData] == k)
+                return
+            end
+            app.FeaTree.SelectedNodes = nodes([nodes.NodeData] == k);
+            lang = app.Lang;
+            try
+                if k == 0
+                    section = gbd.fea.excludedHtml(app.Fea, lang);
+                else
+                    if numel(app.FeaFigures.(lang)) < k || isempty(app.FeaFigures.(lang){k})
+                        app.FeaFigures.(lang){k} = gbd.fea.figureImage(app.Fea, k, lang);
+                    end
+                    section = gbd.fea.itemHtml(app.Fea.items(k, :), lang, app.FeaFigures.(lang){k});
+                end
+                app.FeaDetail.HTMLSource = tracePage(section);
+            catch err
+                app.FeaDetail.HTMLSource = feaErrorPage(err.message, lang, app.RED);
+            end
+        end
+
+        function html = feaDetailHtml(app)
+            html = app.FeaDetail.HTMLSource;
+        end
+
         function file = exportScript(app, folder)
             if nargin < 2
                 folder = '';
@@ -360,6 +420,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             createViewTab(app);
             createTraceTab(app);
             createOutputTab(app);
+            createFeaTab(app);
             applyTexts(app);
         end
 
@@ -534,6 +595,22 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 6, [1 3]);
         end
 
+        function createFeaTab(app)
+            % The FEA (T700) tab: the sentences on its source over both columns, the tree
+            % of the items and the detail under them (refreshFea fills and sizes them).
+            app.FeaTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
+            bindText(app, app.FeaTab, 'Title', 'ui_tab_fea');
+            g = uigridlayout(app.FeaTab, [2 2], 'RowHeight', {'fit', '1x'}, ...
+                'ColumnWidth', {app.FEA_TREE_WIDTH, '1x'}, 'Padding', [10 10 10 10], 'RowSpacing', 8, ...
+                'ColumnSpacing', 10, 'BackgroundColor', app.BG);
+            app.FeaIntro = place(uilabel(g, 'WordWrap', 'on', 'FontSize', 12.5, 'FontColor', app.MUTED), 1, [1 2]);
+            bind(app, app.FeaIntro, 'Text', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
+                {'ui_fea_frame', 'ui_fea_source', 'ui_fea_repro'}, 'UniformOutput', false));
+            app.FeaTree = place(uitree(g, 'FontSize', 12.5, ...
+                'SelectionChangedFcn', @(~, e) onFeaSelected(app, e)), 2, 1);
+            app.FeaDetail = place(uihtml(g), 2, 2);
+        end
+
         function bindText(app, h, prop, id)
             % h.(prop) shows the dictionary text id in the language of the interface.
             bind(app, h, prop, @(lang) gbd.ui.str(id, lang));
@@ -617,6 +694,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 refreshStep(app, k, open, complete, C);
             end
             refreshRun(app);
+            refreshFea(app);
         end
 
         function refreshField(app, d, inConflict)
@@ -1190,6 +1268,61 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.OutputStatus.FontColor = app.OutputMessage.color;
         end
     end
+
+    % ================================================================ FEA (T700)
+    methods (Access = private)
+        function refreshFea(app)
+            % The FEA tab for the engine and the language of the interface, built again
+            % only when one of them changed (refresh runs after every entry): for the T700
+            % study its items and the results not shown (gbd.fea), item 1 shown; a red
+            % message when its set could not be read; a note for any other engine, with
+            % the sentences above and the tree hidden. The language alone rewrites the
+            % nodes from their NodeData and shows the selected one again. Never raises.
+            engine = char(app.Reg.value('engine_id'));
+            if isequal(app.FeaShown, {engine, app.Lang})
+                return
+            end
+            relabel = ~isempty(app.FeaShown) && strcmp(app.FeaShown{1}, engine);
+            app.FeaShown = {engine, app.Lang};
+            nodes = app.FeaTree.Children;
+            try
+                if relabel && ~isempty(nodes)
+                    texts = gbd.fea.nodeTexts(app.Fea, app.Lang);
+                    for node = reshape(nodes, 1, [])     % NodeData 0, the results not shown, last
+                        node.Text = texts{node.NodeData + numel(texts) * (node.NodeData == 0)};
+                    end
+                    selected = [app.FeaTree.SelectedNodes; nodes(1)];
+                    showFeaItem(app, selected(1).NodeData);
+                    return
+                end
+                delete(nodes);
+                study = strcmp(engine, 'study_t700');
+                loaded = study && isstruct(app.Fea);
+                sizes = {0, 0; 'fit', 0; 'fit', app.FEA_TREE_WIDTH};  % other engine, unread, read
+                app.FeaTree.Parent.RowHeight{1} = sizes{1 + study + loaded, 1};
+                app.FeaTree.Parent.ColumnWidth{1} = sizes{1 + study + loaded, 2};
+                if loaded
+                    texts = gbd.fea.nodeTexts(app.Fea, app.Lang);
+                    for k = [1:numel(texts) - 1, 0]
+                        uitreenode(app.FeaTree, 'Text', texts{k + numel(texts) * (k == 0)}, 'NodeData', k);
+                    end
+                    showFeaItem(app, 1);
+                elseif study
+                    app.FeaDetail.HTMLSource = feaErrorPage(app.Fea.message, app.Lang, app.RED);
+                else
+                    app.FeaDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_fea_other', app.Lang)));
+                end
+            catch err
+                app.FeaDetail.HTMLSource = feaErrorPage(err.message, app.Lang, app.RED);
+            end
+        end
+
+        function onFeaSelected(app, event)
+            if ~isempty(event.SelectedNodes)
+                showFeaItem(app, event.SelectedNodes(1).NodeData);
+            end
+        end
+    end
 end
 
 % ================================================================ local functions
@@ -1286,8 +1419,18 @@ html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     '.card{margin:0;padding:14px 16px}</style></head><body>' section '</body></html>'];
 end
 
-function s = placeholder(text)
-s = ['<section class="card"><p class="muted">' gbd.ui.esc(text) '</p></section>'];
+function s = placeholder(text, color)
+% A card of one muted line; in color (RGB) when given.
+style = '';
+if nargin > 1
+    style = sprintf(' style="color:#%02x%02x%02x"', round(255 * color));
+end
+s = ['<section class="card"><p class="muted"' style '>' gbd.ui.esc(text) '</p></section>'];
+end
+
+function html = feaErrorPage(message, lang, color)
+% The FEA detail of an error: its message after ui_fea_error, in color.
+html = tracePage(placeholder(sprintf(gbd.ui.str('ui_fea_error', lang), message), color));
 end
 
 function html = headerHtml(lang)

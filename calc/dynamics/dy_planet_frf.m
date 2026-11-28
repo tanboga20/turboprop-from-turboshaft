@@ -73,11 +73,17 @@ I = [];  J = [];  V = [];
         I = [I; ii(:)];  J = [J; jj(:)];  V = [V; Kn(:)];
     end
 nb = find(wb > 0);
+Ab = sparse(1, 3 * N);                               % x force of the roller springs per displacement (static check)
 for i = nb'                                          % loaded zone opposite the net mesh force (+x): cos psi < 0
     c = -cos(psi(i));
-    if c > 0, add(i, kr(Qmax * c^(10/9)) / A_roll * wb(i), [cos(psi(i)), sin(psi(i)), 0]); end
+    if c > 0
+        kk = kr(Qmax * c^(10/9)) / A_roll * wb(i);  nv = [cos(psi(i)), sin(psi(i)), 0];
+        add(i, kk, nv);
+        Ab(dofs(i)) = Ab(dofs(i)) + kk * nv(1) * nv;
+    end
     add(i, 1e6 * wb(i) / sum(wb), [0 0 1]);           % soft axial support
 end
+nsup = numel(V);                                     % entries of the bearing support (rollers, axial)
 ds = [cos(p.alpha), sin(p.alpha), 0];                 % sun patch at -90 deg: tangential +x, towards the centre +y
 dr = [cos(p.alpha), -sin(p.alpha), 0];                % ring patch at +90 deg: tangential +x, towards the centre -y
 ps = find(wo > 0 & abs(angle(exp(1i * (psi + pi / 2)))) <= p.psi_mesh / 2);
@@ -87,6 +93,13 @@ wr = zeros(size(wo));  wr(pr) = wo(pr) / sum(wo(pr));
 for i = ps', add(i, p.k_sp * ws(i), ds); end
 for i = pr', add(i, p.k_pr * wr(i), dr); end
 Kt = K + sparse(I, J, V, 3 * N, 3 * N);
+% the steady stress needs the planet on its bearing alone: in Kt the mesh springs would carry the static mesh forces
+% to ground at their own nodes. The two mesh forces balance the spin; a weak tangential restraint on the bore
+% (1e-3 of k_sp in all) takes the free spin and almost no load
+nt = numel(V);
+for i = nb', add(i, 1e-3 * p.k_sp * wb(i) / sum(wb), [-sin(psi(i)), cos(psi(i)), 0]); end
+is = [1:nsup, nt + 1:numel(V)];
+Kst = K + sparse(I(is), J(is), V(is), 3 * N, 3 * N);
 % patch operators: delta = sum k w (d . u) and the TE loads (unit TE) with the face asymmetry
 As = sparse(1, 3 * N);  Ar = As;  fs = zeros(3 * N, 1);  fr = fs;  fst = fs;
 for i = ps'
@@ -124,8 +137,10 @@ pt = (Vm' * M * rb).^2 ./ sum(rb .* (M * rb), 1);
 names = {'x', 'y', 'z', 'rx', 'ry', 'spin'};
 [pmax, kmax] = max(pt, [], 2);
 P.kind = names(kmax);  P.kind(pmax < 0.3) = {'elastic'};
-% static: residuals of the unit TE loads, and the steady stress of the static mesh forces
-Us = Kt \ [fs, fr, fst];
+% static: residuals of the unit TE loads (with the mesh springs), and the steady stress of the static mesh forces
+% (on the bearing alone); load balance: the mesh forces add up to the bearing load 2 F_t, and the rollers take it
+Us = [Kt \ [fs, fr], Kst \ fst];
+P.check_static = [sum(fst(1:N)) / (2 * p.Ft) - 1, full(Ab * Us(:, 3)) / sum(fst(1:N)) - 1];
 Sall = dy_tet10_stress(X, Tm, p.E, p.nu, [Vm, Us]);
 Sm = Sall(:, :, 1:end - 3);  Sres = Sall(:, :, end - 2:end - 1);  Sst = Sall(:, :, end);
 vm_st = dy_vm_cycle(Sst, 0 * Sst) / 1e6;

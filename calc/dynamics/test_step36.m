@@ -18,7 +18,10 @@
 %     search on a two-harmonic case).
 %   Self-checks with expected value 0: the slide ties (u equal at the pairs)
 %   and the first-stage case reaction (bolt faces against the applied
-%   pinion force). A missing value counts as a failure.
+%   pinion force); the load balance of the web patch, of the static planet
+%   and of the static case loads (TC126). The planet tooth-root rating must
+%   be the one of the step 3.5 back-check (calc/results/step35/step35.mat).
+%   A missing value counts as a failure.
 %   The finite element models are checked against the step 2.8 3-D models
 %   (web frequencies, bare case mass and modes), the planet modes against an
 %   independent exact-tensor model, against the CATIA case volume,
@@ -95,6 +98,22 @@ cc = S.couple_check;                                  % two-DOF benchmark of the
 for k = 1:numel(cc.f)
     res.TC99.(sprintf('couple_formula_%d', cc.f(k))) = cc.F_formula(k);
     res.TC99.(sprintf('couple_direct_%d', cc.f(k))) = cc.F_direct(k);
+end
+% TC126: load balance of the models (0 when the loads are right): the web patch loads against the patch area and
+% its second moment, the static planet mesh forces against the bearing load and the share the rollers take, the
+% thrust, 1 g and 1P loads of the case against their resultants and the 1P moment; and the planet rating taken
+% from the step 3.5 back-check with the 3-D pin tilt (ratio 1)
+res.TC126 = struct('web_patch_force', W0.patch_check(1), 'web_patch_moment', W0.patch_check(2), ...
+                   'planet_static_load', P.check_static(1), 'planet_static_rollers', P.check_static(2), ...
+                   'case_thrust', C.load_check(1), 'case_1g', C.load_check(2), 'case_1P_force', C.load_check(3), ...
+                   'case_1P_moment', C.load_check(4));
+f35 = fullfile('calc', 'results', 'step35', 'step35.mat');
+if isfile(f35)
+    kb = load(f35).S.carrier.khb;
+    res.TC126.planet24_SF_sp = S.in.planet24.SF(1) / kb(1).S_F1(2);
+    res.TC126.planet24_SF_pr = S.in.planet24.SF(2) / kb(2).S_F1(2);
+    res.TC126.planet24_Kv_sp = S.in.planet24.Kv(1) / kb(1).Kv(2);
+    res.TC126.planet24_Kv_pr = S.in.planet24.Kv(2) / kb(2).Kv(2);
 end
 
 nfail = 0;

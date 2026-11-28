@@ -68,13 +68,13 @@ hl = [plot(nan, nan, '-', 'Color', orange), plot(nan, nan, '--', 'Color', orange
 if tr
     xlabel('hız [%]');  ylabel('frekans [kHz]');
     title({'Birinci kademe dişlisi gövdesi: modlar f \pm n f_{dönme}', 'etiketler: kural aileleri (düzlem dışı)'}, 'FontSize', 10);
-    legend(hl, {'düzlem dışı', 'düzlem içi', 'bantta', 'kavrama 1x (düz), 2x (kesikli)', 'bant içi kesişme, halka kayıyor', ...
-                'bant içi kesişme, halka yapışık'}, 'Location', 'southeast', 'NumColumns', 2, 'FontSize', 7);
+    legend(hl, {'düzlem dışı', 'düzlem içi', 'bantta', 'kavrama 1x (düz), 2x (kesikli)', 'bant içi kesişme, halka kayıyor (model geçersiz)', ...
+                'bant içi kesişme, halka yapışık (model geçersiz)'}, 'Location', 'southeast', 'NumColumns', 2, 'FontSize', 7);
 else
     xlabel('speed [%]');  ylabel('frequency [kHz]');
     title({'First-stage gear web: modes f \pm n f_{rot}', 'labels: rule families (out of plane)'}, 'FontSize', 10);
-    legend(hl, {'out of plane', 'in plane', 'in a band', 'mesh 1x (solid), 2x (dashed)', 'in-band crossing, ring slips', ...
-                'in-band crossing, ring sticks'}, 'Location', 'southeast', 'NumColumns', 2, 'FontSize', 7);
+    legend(hl, {'out of plane', 'in plane', 'in a band', 'mesh 1x (solid), 2x (dashed)', 'in-band crossing, ring slips (model not valid)', ...
+                'in-band crossing, ring sticks (model not valid)'}, 'Location', 'southeast', 'NumColumns', 2, 'FontSize', 7);
 end
 set(findall(fig, '-property', 'FontName'), 'FontName', 'Arial');
 exportgraphics(fig, fullfile(out_dir, ['campbell_' lang '.png']), 'Resolution', 150);
@@ -104,7 +104,7 @@ end
 % Goodman allowable mesh stress: sigma_e k_gc (1 / k_cast - sigma_m / sigma_u) - sigma_1P - sigma_pass, with the largest
 % steady stress and planet-pass amplitude of the slide bracket (static solve at MCT)
 cs = S.in.cs;  se = S.in.sigma_e.A357 * cs.k_gc;
-lim = se * (1 / S.in.k_cast - S.case.band(1).sig_steady / S.in.su_A357) - cs.sa_1P - S.case.band(1).sig_pass;
+lim = se * (1 / S.in.k_cast - S.case.band(1).sig_steady / S.in.su_A357) - S.case.band(1).sig_1P - S.case.band(1).sig_pass;
 yline(lim, 'r--', 'LineWidth', 1);
 ylim([0 1.3 * lim]);                                   % the limit line in view across the plot, the legend below it
 lbl = sprintf('%.1f MPa', lim);
@@ -155,6 +155,11 @@ else
     xlabel('family (i: in-plane, o: out-of-plane)');
     ylabel('vibratory stress [MPa]');  title('First-stage gear web: bare and with the ring (1x, slipping families)');
     legend({'bare', 'with the ring'});
+end
+if tr
+    sgtitle('GEÇERSİZ: halka kayma modeli ince halka kinematiği kullanıyor, temas ayrılması ve eksenel kayma yok', 'FontSize', 9, 'Color', [0.75 0.1 0.1]);
+else
+    sgtitle('NOT VALID: the ring slip model uses thin-ring kinematics, no contact lift-off or axial sliding', 'FontSize', 9, 'Color', [0.75 0.1 0.1]);
 end
 set(findall(fig, '-property', 'FontName'), 'FontName', 'Arial');
 exportgraphics(fig, fullfile(out_dir, ['ring_' lang '.png']), 'Resolution', 150);

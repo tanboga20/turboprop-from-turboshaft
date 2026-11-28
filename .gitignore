@@ -1,0 +1,6 @@
+*.asv
+out/
+results/
+docs/design/
+docs/plans/
+.superpowers/

@@ -12,7 +12,10 @@ function L = st_loads(in, gi)
 %   outer seat): LD-05 limit (2.5 g and the gyroscopic moment), the 1 g
 %   weight and the 1P moment; inner and outer seat act in opposite
 %   directions (moment pair). Step 2.8 applied both in the same direction
-%   (Section 3.5, "Case").
+%   (Section 3.5, "Case"). The pair is split with the seat spacing of the
+%   case, in.seat_span (283 mm), so that the seat loads carry the full
+%   propeller moment about the case (the 300 mm of the step 2.5 layout
+%   model gave 5.7% less).
 %   Source: Phase 3 report, Section 3.5 ("Loads").
 
 M = gd_meshes(gi);
@@ -30,7 +33,7 @@ ls1 = gd_loadshare(M(2), M(3), in.K_over * Ts, k_sp, k_pr, gi);
 ls8 = gd_loadshare(M(2), M(3), L.k08 * Ts, k_sp, k_pr, gi);
 L.cases = struct('name', {'LD-01', 'LD-08'}, 'T', {in.K_over * L.T_mct, in.T_LD08}, 'Kgam', {ls1.Kgam_p99, ls8.Kgam_p99});
 W = in.m_prop * in.g;
-sp = in.span / 1e3;  a = in.a / 1e3;
+sp = in.seat_span / 1e3;  a = in.a / 1e3;
 L.R_out = -(in.nz * W * (1 + a / sp) + in.M_gyro / sp);
 L.R_in = in.nz * W * a / sp + in.M_gyro / sp;
 L.W1 = [W * a / sp, -W * (1 + a / sp)];               % [inner outer] N

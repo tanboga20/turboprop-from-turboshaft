@@ -2,14 +2,15 @@ function S = run_step35(out_dir, parts)
 %RUN_STEP35  Step 3.5: 3-D structural analysis of the case, carrier, seat liners and flange bolts; mass closure.
 %   S = run_step35()                    full run (about 30 minutes), results in calc/results/step35
 %   S = run_step35(out_dir)
-%   S = run_step35(out_dir, parts)      parts: any of 'case', 'carrier', 'fscase', 'conv' (default all)
+%   S = run_step35(out_dir, parts)      parts: any of 'case', 'carrier', 'fscase', 'conv' (default all);
+%                                       a partial run keeps the other parts of the saved step35.mat
 %
 %   Run from the repo root with calc/structures, calc/gear_detail,
 %   calc/manufacturing and calc/assembly on the path, after run_step34
 %   (calc/results/step34/step34.mat). Loads (st_loads), seat liners
 %   (st_liners), flange bolts (st_bolts, VDI 2230), the 3-D case (st_case3d)
 %   and carrier (st_carrier3d) on the CATIA STEP geometry, the case limit
-%   stress at a finer mesh ('conv'), and the mass closure (st_mass). Writes
+%   stress of its R5 flange-root fillet converged in a submodel ('conv'), and the mass closure (st_mass). Writes
 %   CSV tables, plots in Turkish and English and step35.mat.
 %   Source: Phase 3 report, Section 3.5.
 
@@ -26,6 +27,11 @@ fprintf('\n== Loads: T_prop MCT %.0f N m, ring torque MCT %.0f / limit %.0f N m;
 fprintf('K_gamma P99: LD-01 %.3f, LD-08 %.3f; LD-05 seat reactions: inner %.0f N, outer %.0f N\n', ...
         L.cases(1).Kgam, L.cases(2).Kgam, L.R_in, L.R_out);
 S = struct('in', in, 'L', L);
+f35 = fullfile(out_dir, 'step35.mat');
+if nargin >= 2 && isfile(f35)                        % partial run: keep the saved results of the other parts
+    X = load(f35);
+    S = X.S;  S.in = in;  S.L = L;
+end
 
 Ln = st_liners(in);
 fprintf('\n== Seat liners (interference sized for %g degC)\n', max(in.T_fit));
@@ -57,21 +63,47 @@ end
 if any(strcmp(parts, 'case'))
     t = tic;
     K = st_case3d(in, L);
-    fprintf(['\n== Case 3-D (%d nodes, %.2f kg, %.0f s)\n   seat stiffness inner %.3g / %.3g, outer %.3g / %.3g N/m (fixed / springs)\n' ...
-             '   limit von Mises %.0f / %.0f MPa (allowed %.0f): n_y %.2f / %.2f, n_u %.2f / %.2f\n' ...
-             '   liners at -40 degC: %.0f MPa alone, %.0f MPa with the limit load (n_y %.2f / %.2f)\n' ...
-             '   fatigue: sa %.1f, sm %.1f MPa at z %.0f mm, Goodman n %.2f\n   ring seat twist at MCT %.2f um over 70 mm\n'], ...
-            K.n_nodes, K.m, toc(t), K.k_in, K.k_out, K.sig_lim, K.allow, K.n_y, K.n_u, K.sig_liner, K.sig_liner_lim, ...
-            K.n_liner, K.fatigue.sa, K.fatigue.sm, K.fatigue.node_z, K.fatigue.n_f, K.twist_um);
-    S.case = rmfield(K, 'R_lim');
+    % 3-D factor of the NU1024 boss on the CATIA bore (r 90, the model has no liner counterbore): the FE stress
+    % over the Lame stress of the same bore under the same pressure, carried to the liner seat of st_liners (r 93)
+    l1 = in.liner(1);  hh = (l1.r_boss^2 + l1.r_i^2) / (l1.r_boss^2 - l1.r_i^2);
+    lame_cad = L.p_liner(1) * sqrt(hh^2 + 1 + hh);
+    k3 = [K.sig_liner, K.sig_liner_lim] / lame_cad;
+    K.liner = struct('lame_cad', lame_cad, 'k3', k3, 'sig_design', k3 * Ln.T.sig_vm_cold(1), ...
+                     'n_design', in.al.sy ./ (in.k_cast * k3 * Ln.T.sig_vm_cold(1)));
+    fprintf(['\n== Case 3-D (%d nodes, %.2f kg, %.0f s; R5 flange-root fillet at %.1f mm)\n' ...
+             '   seat faces cover %.3f / %.3f of the bores (ring seat %.3f), meshed areas %.0f / %.0f / %.0f mm^2\n' ...
+             '   seat stiffness inner %.3g / %.3g, outer %.3g / %.3g N/m (fixed / springs)\n' ...
+             '   limit von Mises %.1f / %.1f MPa at r %.1f z %.1f / r %.1f z %.1f mm (allowed %.0f): n_y %.2f / %.2f, n_u %.2f / %.2f\n' ...
+             '      flange-root fillet %.1f / %.1f MPa, around the bolt holes %.1f / %.1f MPa, beyond z = 20 mm %.1f / %.1f MPa\n' ...
+             '   liners at -40 degC on the CATIA bore: %.0f MPa alone at r %.1f z %.1f mm, %.0f MPa with the limit load (Lame %.1f MPa)\n' ...
+             '      3-D factor %.3f / %.3f; at the liner seat r %.0f: %.0f / %.0f MPa, n_y %.2f / %.2f\n' ...
+             '   fatigue: sa %.1f, sm %.1f MPa at r %.1f z %.1f mm, Goodman n %.2f; 1P at the fillet %.2f / %.2f MPa (fixed / springs)\n' ...
+             '   ring seat twist at MCT %.2f um over 70 mm\n'], ...
+            K.n_nodes, K.m, toc(t), 1e3 * in.h_fillet, K.cover, K.area * 1e6, K.k_in, K.k_out, K.sig_lim, K.at_lim', K.allow, ...
+            K.n_y, K.n_u, K.sig_lim_fillet, K.sig_lim_holes, K.sig_lim_z20, K.sig_liner, K.at_liner, K.sig_liner_lim, lame_cad, ...
+            k3, l1.r_i + l1.t, K.liner.sig_design, K.liner.n_design, K.fatigue.sa, K.fatigue.sm, K.fatigue.node_r, ...
+            K.fatigue.node_z, K.fatigue.n_f, K.fatigue.sa_1P, K.twist_um);
+    fprintf(['   load balance (fixed flange): applied / intended [N], moment of the applied loads about the flange face\n' ...
+             '   [N m]; wall section at z 80 mm: force [N] and moment about its centre against that of the applied loads [N m]\n']);
+    for b = K.balance
+        fprintf('      %-22s %s / %s, M %s; section F %s, M %s / %s\n', b.name, mat2str(round(b.F_applied)), ...
+                mat2str(round(b.F_intended)), mat2str(round(b.M_applied)), mat2str(round(b.F_section)), ...
+                mat2str(round(b.M_section)), mat2str(round(b.M_cut)));
+    end
+    S.case = rmfield(K, {'R_lim', 'R_sub'});
+    Rsub = K.R_sub;  K = rmfield(K, 'R_sub');          % the solutions for the fillet submodel ('conv')
     H = st_khb(gi, K.twist_um);
     fprintf('   K_Hbeta back-check, planet-ring mesh: f_ma %.1f -> %.1f um, K_Hbeta %.3f -> %.3f, S_H ring %.2f -> %.2f\n', ...
             H.f_ma, H.KHb, H.S_H2);
     S.khb = H;
-    X = st_liner_fix(in, K.sig_liner / Ln.T.sig_vm_cold(1));
-    fprintf(['   NU1024 liner fix (A357 at n >= %.2f): boss r %.0f -> %.1f mm, +%.2f kg (fit held to 149 degC); ' ...
-             'or the fit held only to %.0f degC with the present boss\n'], in.n_liner_min, in.liner(1).r_boss, X.r_boss, X.dm_kg, X.T_hold);
+    X = st_liner_fix(in, k3(1));                     % the rule of in.n_liner_min: the liner fit alone at -40 degC
+    Xl = st_liner_fix(in, k3(2));                    % the same rule with the limit load added (for comparison)
+    fprintf(['   NU1024 liner fix (A357 at n >= %.2f), liner alone: n %.2f with the present boss; boss r %.0f -> %.1f mm, +%.2f kg ' ...
+             '(fit held to 149 degC), or the fit held to %.0f degC\n' ...
+             '      with the limit load: n %.2f; boss r %.0f -> %.1f mm, +%.2f kg, or the fit held to %.0f degC\n'], ...
+            in.n_liner_min, X.n_now, l1.r_boss, X.r_boss, X.dm_kg, X.T_hold, Xl.n_now, l1.r_boss, Xl.r_boss, Xl.dm_kg, Xl.T_hold);
     S.liner_fix = X;
+    S.liner_fix_lim = Xl;
     S.case_R = K.R_lim;
 end
 if any(strcmp(parts, 'fscase'))
@@ -79,10 +111,18 @@ if any(strcmp(parts, 'fscase'))
         t = tic;
         Q = st_fscase3d(in, L, B, gi, [], sup{1});
         fprintf(['\n== First-stage case 3-D, held at the %s (%d nodes, %.2f kg, %.0f s): gear forces Ft %.0f, Fr %.0f, Fa %.0f N at MCT\n' ...
-                 '   limit von Mises %.0f MPa: n_y %.2f, n_u %.2f, largest displacement %.2f mm; fatigue sa %.1f sm %.1f MPa, Goodman n %.2f\n' ...
-                 '   first-stage alignment at MCT: %.2f um over the face width (f_ma of step 2.4 %.1f um), centre distance %.1f um\n'], ...
-                sup{1}, Q.n_nodes, Q.m, toc(t), Q.F1, Q.sig_lim, Q.n_y, Q.n_u, Q.u_max_mm, Q.fatigue.sa, Q.fatigue.sm, Q.fatigue.n_f, ...
-                Q.slope_um, Q.f_ma, Q.dcd_um);
+                 '   limit von Mises %.1f / %.1f MPa (PT turning -z / +z): n_y %.2f, n_u %.2f, largest displacement %.2f mm\n' ...
+                 '   LD-08 (reverse torque x%.2f) von Mises %.1f / %.1f MPa: n_y %.2f, n_u %.2f\n' ...
+                 '   fatigue sa %.1f sm %.1f MPa, Goodman n %.2f\n' ...
+                 '   first-stage alignment at MCT: %.2f / %.2f um over the face width (f_ma of step 2.4 %.1f um), ' ...
+                 'centre distance %.1f / %.1f um\n'], ...
+                sup{1}, Q.n_nodes, Q.m, toc(t), Q.F1, Q.sig_rot, Q.n_y, Q.n_u, Q.u_max_mm, L.k08, Q.sig_08_rot, Q.n_y08, Q.n_u08, ...
+                Q.fatigue.sa, Q.fatigue.sm, Q.fatigue.n_f, Q.slope_rot, Q.f_ma, Q.dcd_rot);
+        for b = Q.balance
+            fprintf('   load balance, %s bores (limit): applied %s / gear forces %s N, moment %.0f / %.0f N m\n', ...
+                    ifelse(b.shaft == 1, 'pinion', 'gear'), mat2str(round(b.F_applied)), mat2str(round(b.F_intended)), ...
+                    b.M_applied, b.M_intended);
+        end
         H1 = st_khb(gi, Q.slope_um, 1);
         fprintf('   K_Hbeta back-check, first stage: f_ma %.1f -> %.1f um, K_Hbeta %.3f -> %.3f, S_H %.2f -> %.2f\n', H1.f_ma, H1.KHb, H1.S_H1);
         Q.khb = H1;
@@ -91,9 +131,43 @@ if any(strcmp(parts, 'fscase'))
     end
 end
 if any(strcmp(parts, 'conv'))
-    K2 = st_case3d(in, L, in.Hmax_fine, true);
-    fprintf('== Case at Hmax %g mm: %d nodes, limit %.0f / %.0f MPa (fixed / springs)\n', in.Hmax_fine * 1e3, K2.n_nodes, K2.sig_lim);
-    S.case_fine = rmfield(K2, 'R_lim');
+    % convergence at the governing corner: a submodel of the R5 flange-root fillet (hs_submodel on the case section,
+    % which has no flange holes), driven by the case solutions, in the bending plane (90 deg, midway between two
+    % flange holes) with the fillet element size falling to in.h_sub; limit (fixed and springs), fatigue mean and 1P
+    % (fixed). Its converged value over the case model's fillet value at the same place gives the mesh factor that
+    % carries the case model's peak (next to a flange hole) to its converged estimate
+    assert(exist('Rsub', 'var') == 1, 'run_step35: the convergence check needs the case part in the same run');
+    hi = hs_inputs();
+    th_s = pi / 2;
+    so = struct('rf', in.fillet.R * 1e3, 'half', 30, 'n_seg', 120, 'n_fac', 3, 'n_sub', 2, 'Hmax', 3, 'h', in.h_sub, ...
+                'E', in.al.E, 'nu', in.al.nu, 'th_c', th_s, 'bc', struct('type', 'fixed', 'seg', [129.5 0 153.5 0], 't', []));
+    so2 = so;  so2.bc.type = 'global';                 % the flange face follows the springs
+    cr = [137.5 12];                                   % the re-entrant corner of the section at the flange root
+    sub = {Rsub.lim_fixed, so; Rsub.lim_springs, so2; Rsub.mean, so; Rsub.amp, so};
+    sig = zeros(size(sub, 1), numel(in.h_sub));  g_at = zeros(size(sub, 1), 1);  g_pk = g_at;
+    fl = in.fillet;
+    for q = 1:size(sub, 1)
+        Sq = hs_submodel(sub{q, 1}, hi.case.rects, cr, sub{q, 2});
+        sig(q, :) = Sq.sig;
+        X = sub{q, 1}.Mesh.Nodes;  rq = hypot(X(1, :), X(2, :));  zq = X(3, :);  tq = atan2(X(2, :), X(1, :));
+        onf = abs(hypot(rq - fl.r_c, zq - fl.z_c) - fl.R) < 1.5e-3 & rq < fl.r_c + 1e-4 & zq < fl.z_c + 1e-4 & zq > in.z_clamp;
+        vq = sub{q, 1}.VonMisesStress' / 1e6;
+        g_at(q) = max(vq(onf & abs(angle(exp(1i * (tq - th_s)))) <= deg2rad(3)));   % case model, same place
+        g_pk(q) = max(vq(onf & ~near_holes(X, in)));                               % case model, the fillet peak
+    end
+    k_mesh = sig(:, end) ./ g_at;                      % converged over the case model at the same place
+    est = g_pk .* k_mesh;                              % the case model's fillet peak carried to convergence
+    S.case_sub = struct('h', in.h_sub, 'sig', sig, 'case_at', g_at, 'case_peak', g_pk, 'k_mesh', k_mesh, 'est', est, ...
+                        'n_y', in.al.sy ./ (in.k_cast * est(1:2)'), 'n_u', in.al.su ./ (1.5 * in.k_cast * est(1:2)'), ...
+                        'n_f', 1 / (in.k_cast * (est(4) / in.al.sf + est(3) / in.al.su)));
+    fprintf(['== R5 flange-root fillet: submodel (case section, no flange holes) at 90 deg, fillet elements %s mm\n' ...
+             '   limit fixed %s, springs %s, mean %s, 1P %s MPa\n' ...
+             '   case model at the same place %s MPa, mesh factor %s; case model fillet peak %s MPa -> converged %s MPa\n' ...
+             '   limit n_y %.2f / %.2f, n_u %.2f / %.2f (fixed / springs); fatigue Goodman n %.2f\n'], mat2str(in.h_sub), ...
+            mat2str(round(sig(1, :), 1)), mat2str(round(sig(2, :), 1)), mat2str(round(sig(3, :), 1)), mat2str(round(sig(4, :), 2)), ...
+            mat2str(round(g_at', 2)), mat2str(round(k_mesh', 3)), mat2str(round(g_pk', 2)), mat2str(round(est', 2)), ...
+            S.case_sub.n_y, S.case_sub.n_u, S.case_sub.n_f);
+    clear Rsub
 end
 if any(strcmp(parts, 'carrier'))
     t = tic;
@@ -105,12 +179,21 @@ if any(strcmp(parts, 'carrier'))
         fprintf('   %s: plates %.0f MPa (n_y %.2f), at the pin bores %.0f + press %.0f -> n_y %.2f; shaft %.0f MPa\n', ...
                 Cr.names{q}, Cr.sig(q), Cr.n_y(q), Cr.sig_bore(q), Cr.press.sig_hoop, Cr.n_y_with_press(q), Cr.sig_shaft(q));
     end
-    for k = 2:3                                        % 10 mm plates (mass card B): extra pin tilt against the 15 mm carrier
-        Hc(k - 1) = st_khb(gi, Cr.pin_tilt_um - in.carr_tilt_15, k); %#ok<AGROW>
-        fprintf('   K_Hbeta with the extra pin tilt %.2f um, mesh %d: %.3f -> %.3f, S_H %.2f -> %.2f / %.2f -> %.2f\n', ...
-                Cr.pin_tilt_um - in.carr_tilt_15, k, Hc(k - 1).KHb, Hc(k - 1).S_H1, Hc(k - 1).S_H2);
+    % gear rating with the 3-D pin tilt in the elastic misalignment f_sh (the step 2.4 rating used the beam model of
+    % the posts): the drawn helix correction ('tilt') and, for comparison, a correction re-designed on the 3-D tilt
+    nm = {'', 'sun-planet', 'planet-ring'};
+    for k = 2:3
+        Hc(k - 1) = st_khb(gi, Cr.pin_tilt_um, k, 'tilt'); %#ok<AGROW>
+        Hr(k - 1) = st_khb(gi, Cr.pin_tilt_um, k, 'redesign'); %#ok<AGROW>
+        fprintf(['   %s, 3-D pin tilt %.2f um in f_sh (k_sh %.4f -> %.4f um per N/mm), K_gamma %.3f:\n' ...
+                 '      drawn helix correction:   K_Hbeta %.3f -> %.3f, S_H %.2f -> %.2f / %.2f -> %.2f, S_F %.2f -> %.2f / %.2f -> %.2f\n' ...
+                 '      correction re-designed:   K_Hbeta %.3f, S_H %.2f / %.2f, S_F %.2f / %.2f (not the drawn design)\n'], ...
+                nm{k}, Cr.pin_tilt_um, Hc(k - 1).k_sh, Hc(k - 1).Kgam, Hc(k - 1).KHb, Hc(k - 1).S_H1, Hc(k - 1).S_H2, ...
+                Hc(k - 1).S_F1, Hc(k - 1).S_F2, Hr(k - 1).KHb(2), Hr(k - 1).S_H1(2), Hr(k - 1).S_H2(2), ...
+                Hr(k - 1).S_F1(2), Hr(k - 1).S_F2(2));
     end
     Cr.khb = Hc;
+    Cr.khb_redesign = Hr;
     S.carrier = rmfield(Cr, 'R');
     S.carrier_R = Cr.R;
 end
@@ -176,15 +259,21 @@ Ln = S.liners.T;
 [v, n] = addm(v, n, ifelse(tr, 'NU1024 gömleği: -40 °C''de A357', 'NU1024 liner: A357 at -40 degC'), Ln.n_cold(1));
 if isfield(S, 'case')
     K = S.case;
-    [v, n] = addm(v, n, ifelse(tr, 'gövde: sınır yük, akma (flanş sabit)', 'case: limit, yield (flange fixed)'), K.n_y(1));
-    [v, n] = addm(v, n, ifelse(tr, 'gövde: sınır yük, akma (yay flanş)', 'case: limit, yield (bolted springs)'), K.n_y(2));
-    [v, n] = addm(v, n, ifelse(tr, 'gövde: -40 °C gömlek + sınır yük', 'case: liners at -40 degC + limit'), K.n_liner(2));
-    [v, n] = addm(v, n, ifelse(tr, 'gövde: yorulma, 1P (Goodman)', 'case: fatigue, 1P (Goodman)'), K.fatigue.n_f);
+    ny = K.n_y;  nf = K.fatigue.n_f;
+    if isfield(S, 'case_sub'), ny = S.case_sub.n_y;  nf = S.case_sub.n_f; end   % the converged flange-root fillet
+    [v, n] = addm(v, n, ifelse(tr, 'gövde: sınır yük, akma (flanş sabit)', 'case: limit, yield (flange fixed)'), ny(1));
+    [v, n] = addm(v, n, ifelse(tr, 'gövde: sınır yük, akma (yay flanş)', 'case: limit, yield (bolted springs)'), ny(2));
+    [v, n] = addm(v, n, ifelse(tr, 'gövde: -40 °C gömlek + sınır yük', 'case: liners at -40 degC + limit'), K.liner.n_design(2));
+    [v, n] = addm(v, n, ifelse(tr, 'gövde: yorulma, 1P (Goodman)', 'case: fatigue, 1P (Goodman)'), nf);
     [v, n] = addm(v, n, ifelse(tr, 'gövde: dış yuva direngenliği / taban (yay)', 'case: outer seat stiffness / floor (springs)'), K.k_out(2) / 5e7);
 end
 if isfield(S, 'fscase_mount')
     [v, n] = addm(v, n, ifelse(tr, 'birinci kademe gövdesi, 3.1 bağlantısı: akma', 'first-stage case, step 3.1 mount: yield'), S.fscase_mount.n_y);
     [v, n] = addm(v, n, ifelse(tr, 'birinci kademe gövdesi, flanş bağlantısı: akma', 'first-stage case, flange mounts: yield'), S.fscase_flange.n_y);
+    if isfield(S.fscase_flange, 'n_u08')
+        [v, n] = addm(v, n, ifelse(tr, 'birinci kademe gövdesi, flanş bağlantısı: LD-08 kopma', ...
+                                   'first-stage case, flange mounts: LD-08 ultimate'), S.fscase_flange.n_u08);
+    end
 end
 if isfield(S, 'carrier')
     C = S.carrier;
@@ -211,4 +300,13 @@ end
 
 function v = ifelse(c, a, b)
 if c, v = a; else, v = b; end
+end
+
+function h = near_holes(X, in)
+% nodes X (3 x n, m) around the 30 flange bolt holes of the case, as st_case3d leaves them out of the stresses
+h = false(1, size(X, 2));
+rp = in.bolt.pcd / 2e3;
+for t = (0:in.bolt.n - 1) * 2 * pi / in.bolt.n
+    h = h | (hypot(X(1, :) - rp * cos(t), X(2, :) - rp * sin(t)) < in.bolt.dh / 2e3 + 0.002 & X(3, :) < 0.0125);
+end
 end

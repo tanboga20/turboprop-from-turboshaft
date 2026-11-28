@@ -6,8 +6,9 @@ An independent Python implementation of the closed forms of step 3.5 (calc/struc
 st_inputs.m; the ring reaction torque at maximum continuous torque (from the step 2.4 gear design) and the step 3.4
 fastener and liner masses are copied from their runs. Test cases:
 
-TC85  Loads: LD-05 propeller bearing reactions (2.5 g, 250 mm overhang, 300 mm span, 7,190 N m gyroscopic
-      moment) as a moment pair on the two seats, 1 g weight, 1P moment, ring torque at LD-01/02.
+TC85  Loads: LD-05 propeller bearing reactions (2.5 g, 250 mm overhang, 7,190 N m gyroscopic moment) as a moment
+      pair on the two seats, split with the 283 mm between the seat centres of the case, 1 g weight, 1P moment,
+      ring torque at LD-01/02.
 TC86  Seat liners (Lame compound cylinder, steel in A357): interference sized for the pressure at 149 degC,
       contact pressure at -40 and 149 degC, von Mises at the A357 bore at -40 degC and its yield safety with the
       casting factor; NU1024 and 6305.
@@ -17,8 +18,24 @@ TC88  The engine mount ring, 12 x M8 and 12 x M10 on PCD 140: bolt load, minimum
 TC89  Press fit of the hollow M50NiL planet pin in the carrier plate (Lame): pressure, hoop stress, yield safety.
 TC90  Mass closure lines a (fastener basis), b (liners), c (dowels), e (shaft wall) and package A.
 TC91  Mass of the finite element models (case and first-stage case A357, carrier 4340) against CATIA.
-TC92  NU1024 liner fix: boss radius and its mass for an A357 yield safety of 1.25 at -40 degC (3-D / Lame ratio
-      179.18 / 122.82 MPa copied from the case run), and the hold temperature with the present boss.
+TC92  NU1024 liner fix: boss radius and its mass for an A357 yield safety of 1.25 at -40 degC, and the hold
+      temperature with the present boss (both kept when the present boss meets the target), for the liner fit
+      alone and with the limit load added. The 3-D factor of the boss is copied from the case run: the FE von
+      Mises stress on the CATIA bore (r 90) over the Lame stress of that bore under the same pressure.
+TC123  Load balance of the 3-D case model (closed forms of the propeller loads): the seat faces cover the whole
+      bores (both half faces of the STEP file), the resultant and the moment about the flange face of the seat
+      loads of each case (1% for the moments: the seat faces of the CATIA case have their own centroids), and
+      the stress resultant of each solution over the case wall at z 80 mm against the applied loads beyond it
+      (bending moment and axial force, ratio 1 within 3%).
+TC124 Gear rating of the planetary meshes with the 3-D carrier pin tilt (25.7751 um over the 70 mm face at
+      MCT, copied from the carrier run) in the elastic misalignment f_sh, K_gamma P99 1.337076: K_Hbeta, pitting
+      and root safety factors with the drawn helix correction (designed on the step 2.4 beam model of the
+      posts) and with a correction re-designed on the 3-D tilt. Expected values from the Python port of
+      gd_rate in step24_reference.py (rate() with the actual and the correction k_sh kept apart), copied here
+      because that port needs scipy; to be re-derived with it when the inputs change.
+TC125 Load balance of the first-stage case (flange support, limit case): the tractions on the bores of each
+      shaft add up to its gear forces, and their moment about the mesh centre on the shaft axis is the moment
+      of the axial tooth force at the pitch point (r_w F_a).
 
 Source: Phase 3 report, Section 3.5 ("Tests").
 """
@@ -33,6 +50,15 @@ E_ST, NU_ST, CTE_ST, SY_ST = 205e3, 0.29, 12.3e-6, 1100.0
 K_CAST = 1.25
 T_RING_MCT = 3645.4                                    # N m, copied (gear design, ring reaction at MCT), see TC85
 T_MCT = 5024.2                                         # N m, copied (propeller torque at MCT)
+# 3-D factor of the NU1024 boss, copied from the case run (S.case.liner.k3): FE von Mises on the CATIA bore over
+# the Lame stress of that bore under the same pressure; liner fit alone, and with the limit load added
+K3_ALONE, K3_LIM = 1.280837011, 1.423590752
+# TC124: rating with the 3-D pin tilt in f_sh (step24_reference.rate, separate correction k_sh), copied
+KHB_3D = {'tilt': {'sp': dict(KHb=2.289125, S_H1=0.992794, S_H2=1.003900, S_F1=1.047501, S_F2=1.470854),
+                   'pr': dict(KHb=2.500703, S_H1=1.512061, S_H2=1.410823, S_F1=0.996728, S_F2=1.240828)},
+          'redesign': {'sp': dict(KHb=1.361303, S_H1=1.287408, S_F1=1.703786),
+                       'pr': dict(KHb=1.474307, S_H1=1.969275, S_F1=1.634390)}}
+KGAM_P99 = 1.337076
 
 
 def vdi(n, d, P, d2, d3, As, pcd, Lk, dw, dh, DA, dwash, Dins, Lins, z_prop, T_flange, F_rad):
@@ -72,9 +98,9 @@ def vdi(n, d, P, d2, d3, As, pcd, Lk, dw, dh, DA, dwash, Dins, Lins, z_prop, T_f
     return r
 
 
-def liner_fix():
-    """NU1024 liner: boss radius for n = 1.25 (fit held to 149 degC) and hold temperature with the present boss."""
-    k3 = 179.1831038550886 / 122.8171857658361
+def liner_fix(k3):
+    """NU1024 liner: boss radius for n = 1.25 (fit held to 149 degC) and hold temperature with the present boss;
+    both kept when the present boss already meets the target."""
     ri, t, rb0, B, Fr = 90.0, 3.0, 108.0, 32.0, 27.4e3
     rm = ri + t
     preq = max(5.0, Fr / (0.15 * 2 * math.pi * rm * B))
@@ -94,8 +120,10 @@ def liner_fix():
             else:
                 b = m
         return (a + b) / 2
-    rb = bisect(lambda x: vm(pc(x, 149), x) - target, rb0 + 0.1, 3 * rb0)
-    Th = bisect(lambda T: vm(pc(rb0, T), rb0) - target, -30, 149)
+    f1 = lambda x: vm(pc(x, 149), x) - target
+    f2 = lambda T: vm(pc(rb0, T), rb0) - target
+    rb = rb0 if f1(rb0) <= 0 else bisect(f1, rb0, 3 * rb0)
+    Th = 149.0 if f2(149) <= 0 else bisect(f2, -30, 149)
     return {'r_boss': rb, 'dm_kg': math.pi * (rb ** 2 - rb0 ** 2) * (28 + 34) * 2680e-9, 'T_hold': Th,
             'n_now': SY_AL / (K_CAST * k3 * vm(pc(rb0, 149), rb0)), 'dm': math.pi * (rb ** 2 - rb0 ** 2) * (28 + 34) * 2680e-9}
 
@@ -104,8 +132,8 @@ def main():
     rows = []
     add = lambda tc, q, v, tol=1e-3: rows.append((tc, q, float(v), tol))
 
-    # TC85
-    W, sp, a = 76.4 * 9.81, 0.3, 0.25
+    # TC85 (seat spacing of the case 283 mm)
+    W, sp, a = 76.4 * 9.81, 0.283, 0.25
     add('TC85', 'R_in', 2.5 * W * a / sp + 7190 / sp)
     add('TC85', 'R_out', -(2.5 * W * (1 + a / sp) + 7190 / sp))
     add('TC85', 'W1_out', -W * (1 + a / sp))
@@ -169,7 +197,7 @@ def main():
     add('TC90', 'e', -math.pi / 4 * (104 ** 2 - 100 ** 2) * (535 - 112) * 7830e-9)
     d = 23.103 - 25.007731182                         # CATIA carrier with 10 mm plates less the step 3.1 carrier
     add('TC90', 'd', d)
-    f = liner_fix()['dm']
+    f = liner_fix(K3_ALONE)['dm']                      # 0 when the present boss meets the target (absolute tolerance)
     add('TC90', 'f', f, 2e-3)
     add('TC90', 'pkg_A', 111.0899093 + fa - allow + liners + c + f, 2e-3)
     add('TC90', 'pkg_B', 111.0899093 + fa - allow + liners + c + f + d, 2e-3)
@@ -178,9 +206,42 @@ def main():
     add('TC91', 'm_case', 10.978753464, 5e-3)
     add('TC91', 'm_carrier', 2933331.9 * 7830e-9, 5e-3)              # CATIA, 10 mm plates (mass card B)
     add('TC91', 'm_fscase', 3347668.2 * 2680e-9, 5e-3)                # CATIA, 16 mm rear wall (mount card A)
-    X = liner_fix()
-    for k in ('r_boss', 'dm_kg', 'T_hold', 'n_now'):
-        add('TC92', k, X[k], 2e-3)
+    for k3, sfx in ((K3_ALONE, ''), (K3_LIM, '_lim')):
+        X = liner_fix(k3)
+        for k in ('r_boss', 'dm_kg', 'T_hold', 'n_now'):
+            add('TC92', k + sfx, X[k], 2e-3)
+
+    # TC123: load balance of the case model; moments about the flange face centre (x axis, propeller at +z)
+    z_out = 0.429                                     # m, outer seat centre from the flange face
+    add('TC123', 'cover_in', 1.0, 0.01)
+    add('TC123', 'cover_out', 1.0, 0.01)
+    add('TC123', 'cover_ring', 1.0, 0.01)
+    for k in ('stiff_in', 'stiff_out', 'limit', '1P'):
+        add('TC123', 'section_Mx_' + k, 1.0, 0.03)      # wall section at z 80 mm: moment carried / moment of the loads
+    for k in ('limit', 'mean'):
+        add('TC123', 'section_Fz_' + k, 1.0, 0.03)      # axial force carried / thrust
+    add('TC123', 'Fy_stiff_in', -1e4)
+    add('TC123', 'Fy_stiff_out', -1e4)
+    add('TC123', 'Fy_limit', -2.5 * W)                  # the pair adds up to the 2.5 g propeller weight
+    add('TC123', 'Fz_limit', 20e3)
+    add('TC123', 'Mx_limit', 2.5 * W * (z_out + a) + 7190, 0.01)   # propeller weight at its CG and the gyroscopic moment
+    add('TC123', 'Mx_mean', W * (z_out + a), 0.01)
+    add('TC123', 'Fy_1P', 0.0, 1.0)                     # N, a pure moment
+    add('TC123', 'Mx_1P', 2000, 0.01)
+    add('TC123', 'Mz_ring', T_RING_MCT, 5e-3)
+
+    # TC124: planetary meshes with the 3-D pin tilt (sp: sun-planet, pr: planet-ring; gear 1 is the planet)
+    add('TC124', 'Kgam_p99', KGAM_P99)
+    for how, sfx in (('tilt', ''), ('redesign', '_redesign')):
+        for mesh, vals in KHB_3D[how].items():
+            for k, v in vals.items():
+                add('TC124', '%s_%s%s' % (k, mesh, sfx), v)
+
+    # TC125: first-stage case, the gear forces reach the bores of each shaft (force error 0 within 2%; moment of
+    # the axial force at the pitch point about the mesh centre on the shaft axis, ratio 1 within 2%)
+    for sh in ('pinion', 'gear'):
+        add('TC125', 'F_err_' + sh, 0.0, 0.02)
+        add('TC125', 'M_' + sh, 1.0, 0.02)
 
     with open(OUT, 'w', newline='') as f:
         w = csv.writer(f)

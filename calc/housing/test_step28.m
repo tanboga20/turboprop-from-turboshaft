@@ -2,13 +2,18 @@
 %   Run from the repo root:  addpath('calc/housing');  test_step28
 %   The expected values are closed-form results from
 %   calc/reference/step28_reference.py; each row carries its own tolerance
-%   (the exact volume to 0.1%, beam and ring theory and the stress
-%   concentration at a hole to a few percent).
+%   (the exact volume to 0.1%, beam theory to a few percent, the thick
+%   ring and the 3-D stress concentration at a hole to 1%) and the limit
+%   loads of the case against the propeller loads (TC122: a moment pair).
 
 T = readtable('calc/tests/step28_test_cases.csv', 'TextType', 'string');
 in = hs_inputs();
 res = struct();
 tmp = tempname;
+
+% TC122: the LD-05 seat reactions are opposite in sign and add up to the 2.5 g propeller weight
+L = hs_loads(in);
+res.TC122 = struct('R_sum', L.R_in + L.R_out, 'R_ratio', L.R_in / L.R_out);
 
 % TC52: faceted volume of the housing and its A357 mass, from the PDE mesh of the revolved section
 TR = hs_revolve(in.case.rects, in.n_seg, 4);

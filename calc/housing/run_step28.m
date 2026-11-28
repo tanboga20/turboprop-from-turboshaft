@@ -20,6 +20,8 @@ function S = run_step28(out_dir, mode)
 %   Writes summary.txt, the mode charts and 3-D pictures (stress, seat
 %   deflection, mode shapes) in English and Turkish and step28.mat to
 %   out_dir (calc/results is not committed). A run takes about 25 minutes.
+%   The seat reactions come from hs_loads, a moment pair (an earlier
+%   version applied both downwards, which doubled the flange moment).
 %
 %   Source: Phase 2 report, Section 2.8.
 
@@ -42,10 +44,7 @@ end
 S = struct('in', in);
 
 % 1. Housing: limit loads on the propeller bearing seats (LD-05, 2.5 g, with the step 2.5 layout)
-W = in.m_prop * in.g;
-R_out = in.nz * W * (1 + in.a / in.span) + in.M_gyro * 1e3 / in.span;
-R_in = -(in.nz * W * in.a / in.span + in.M_gyro * 1e3 / in.span);
-L = struct('R_in', R_in, 'R_out', -R_out, 'F_ax', in.F_ax);
+L = hs_loads(in);
 S.loads = L;
 opt = struct('Hmax', in.Hmax, 'f_max', in.f_max, 'n_seg', in.n_seg, 'stl', fullfile(out_dir, 'case.stl'));
 for k = 1:numel(in.mat)
@@ -128,7 +127,9 @@ for k = 1:numel(S.H)
             h.mat, h.m, h.n_nodes, h.k_in, h.k_out, in.k_floor, in.k_target);
     fprintf(fid, '  modes below %.0f Hz (%d): %s\n', in.f_max, numel(h.f), mat2str(round(h.f)));
     fprintf(fid, '  modes in the planetary 1x / 2x bands: %d / %d\n', h.inband);
-    fprintf(fid, '  von Mises at limit %.0f MPa: n_y %.2f, n_u %.2f\n\n', h.sig, h.n_y, h.n_u);
+    fprintf(fid, '  von Mises at limit %.0f MPa: n_y %.2f, n_u %.2f\n', h.sig, h.n_y, h.n_u);
+    fprintf(fid, ['  load balance at limit: the case wall at z 80 mm carries %.3f of the moment of the seat loads ' ...
+                  '(%.0f N m) and %.3f of the thrust\n\n'], h.balance(1), h.M_cut, h.balance(2));
 end
 nm = {'free', 'on the loaded rollers', 'rollers and meshes'};
 fprintf(fid, 'Planet in 3-D (%d dof): bands 1x %d-%d, 2x %d-%d Hz\n', S.P(1).n_dof, in.f_bands');

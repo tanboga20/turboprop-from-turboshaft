@@ -56,8 +56,11 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'P_TO_kW'        'driver'     1 'kW'    'number'
                 'P_MC_kW'        'driver'     1 'kW'    'number'
                 'n_out_rpm'      'driver'     1 'rpm'   'number'
+                'T_lim_Nm'       'driver'     1 'N·m'   'number'
+                'K_transient'    'driver'     1 '–'     'number'
                 'D_prop_m'       'driver'     1 'm'     'number'
                 'M_tip_max'      'driver'     1 '–'     'number'
+                'n_cruise_pct'   'driver'     1 '%'     'number'
                 'V_cruise_kmh'   'driver'     1 'km/h'  'number'
                 'h_cruise_m'     'driver'     1 'm'     'number'
                 'aircraft_type'  'driver'     1 ''      'choice'
@@ -67,6 +70,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'omega_out_rads' 'derived'    1 'rad/s' 'number'
                 'T_TO_Nm'        'derived'    1 'N·m'   'number'
                 'T_MC_Nm'        'derived'    1 'N·m'   'number'
+                'T_design_Nm'    'derived'    1 'N·m'   'number'
                 'a_cruise_ms'    'derived'    1 'm/s'   'number'
                 'n_prop_max_rpm' 'derived'    1 'rpm'   'number'
                 'i_min'          'derived'    1 '–'     'number'
@@ -86,6 +90,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'm_max_kg'       'constraint' 3 'kg'    'number'
                 'SH_min'         'constraint' 3 '–'     'number'
                 'SF_min'         'constraint' 3 '–'     'number'
+                'M_tip_static_max' 'constraint' 3 '–'   'number'
                 'objective'      'constraint' 3 ''      'choice'
                 };
             tc.verifySize(defs, [1 size(T, 1)]);
@@ -130,22 +135,25 @@ classdef RegistryTest < matlab.unittest.TestCase
         end
 
         function testStudyAndDefaultsInsideStaticRanges(tc)
-            % Task 4 turns [lo, hi] into conflicts; the study itself must not conflict.
+            % Values outside [lo, hi] are conflicts; the study itself must not conflict.
+            % NaN is an optional input left out (T_lim_Nm, M_tip_static_max).
             reg = studyRegistry();
             defs = gbd.params.definitions();
             for d = defs(strcmp({defs.type}, 'number') & ~strcmp({defs.kind}, 'derived'))
                 v = reg.value(d.id);
+                v = v(~isnan(v));
                 tc.verifyTrue(all(v >= d.lo & v <= d.hi), d.id);
-                if ~isempty(d.default)
-                    tc.verifyTrue(all(d.default >= d.lo & d.default <= d.hi), d.id);
-                end
+                x = d.default(~isnan(d.default));
+                tc.verifyTrue(all(x >= d.lo & x <= d.hi), d.id);
             end
         end
 
         function testFreshRegistryStartsFromDefaults(tc)
             reg = gbd.params.Registry();
-            given = struct('thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
-                'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'objective', 'min_mass');
+            given = struct('T_lim_Nm', NaN, 'K_transient', 1.375, 'n_cruise_pct', 100, ...
+                'thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
+                'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'M_tip_static_max', NaN, ...
+                'objective', 'min_mass');                    % NaN: optional, not given
             defs = gbd.params.definitions();
             for d = defs(~strcmp({defs.kind}, 'derived'))
                 if isfield(given, d.id)
@@ -220,9 +228,9 @@ classdef RegistryTest < matlab.unittest.TestCase
         end
 
         function testCruiseBeyondTipLimitDoesNotThrow(tc)
-            % M_tip_max a <= V: no propeller speed meets the limit. Task 4 makes this a
-            % conflict; until then set and toStruct still work and the value is not a
-            % usable real number.
+            % M_tip_max a <= V: no propeller speed meets the limit. set and toStruct
+            % still work and the value is not a usable number (a real NaN, with a
+            % conflict on V_cruise_kmh: ConflictTest).
             reg = studyRegistry();
             reg.set('V_cruise_kmh', 1100);
             S = reg.toStruct();

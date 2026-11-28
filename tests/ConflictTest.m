@@ -4,7 +4,8 @@ classdef ConflictTest < matlab.unittest.TestCase
 %   values outside their static ranges, whole numbers, the source of a cleared input,
 %   the M1 ratio limits, an empty range and the conflict struct itself, whose messages
 %   write numbers in the format of their language (gbd.ui.fmt) and round the bounds
-%   of the advice inward.
+%   of the advice inward, and the order of the steps: a rule bounds an input only by
+%   inputs of the same or an earlier step.
 
     methods (Test)
         function testPropSpeedAboveTipLimit(tc)
@@ -336,5 +337,38 @@ classdef ConflictTest < matlab.unittest.TestCase
                 tc.verifyEqual(used, sort(r.depends), r.id);
             end
         end
+
+        function testRulesBoundByTheSameOrEarlierSteps(tc)
+            % A rule bounds an input only by inputs of its own step or an earlier one
+            % (derived values resolved to the inputs behind them). Its conflict then lands
+            % on the later input, which stays editable while the app keeps the steps after
+            % an incomplete one closed: a limit can never lock the step it is entered in.
+            [defs, rules] = gbd.params.definitions();
+            step = containers.Map({defs.id}, num2cell([defs.step]));
+            for r = rules
+                for id = inputsBehind(defs, r.depends)
+                    tc.verifyLessThanOrEqual(step(id{1}), step(r.id), [r.id ' is bounded by ' id{1}]);
+                end
+            end
+            % the static tip Mach limit is a design driver beside the cruise one
+            ids = {defs.id};
+            tc.verifyEqual(step('M_tip_static_max'), 1);
+            tc.verifyEqual(find(strcmp(ids, 'M_tip_static_max')), find(strcmp(ids, 'M_tip_max')) + 1);
+        end
     end
+end
+
+function ids = inputsBehind(defs, todo)
+% The inputs that the ids in todo stand for: inputs themselves, derived values replaced
+% by the inputs they are computed from, transitively.
+ids = {};
+while ~isempty(todo)
+    d = defs(strcmp({defs.id}, todo{1}));
+    todo(1) = [];
+    if strcmp(d.kind, 'derived')
+        todo = [todo, d.depends]; %#ok<AGROW>
+    elseif ~any(strcmp(ids, d.id))
+        ids{end + 1} = d.id; %#ok<AGROW>
+    end
+end
 end

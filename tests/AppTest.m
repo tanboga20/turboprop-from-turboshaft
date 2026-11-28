@@ -1,10 +1,14 @@
 classdef AppTest < matlab.unittest.TestCase
-%APPTEST The app window GearboxDesigner, run invisibly through its test hooks.
+%APPTEST The app window GearboxDesigner, run through its test hooks.
 %   The first six tests are those of the plan. The others cover the order in which the
 %   steps open, the fields (unit and live range next to each, derived values read-only
-%   with their formula as the tooltip), the calculation trace in both languages, the
-%   outputs, an unexpected error during a run and the screenshot. Each test opens its
-%   own window (Visible 'off') and closes it.
+%   with their formula as the tooltip), a limit entered in step 1 that never locks its
+%   own step, typed numbers and the library drop-downs (through the components'
+%   callbacks), the calculation trace in both languages, the outputs after a good and a
+%   failed run, a result the app cannot show, messages that follow the language, the
+%   output buttons and the folder choice, an unexpected error during a run, the visible
+%   window with its progress dialog and the screenshot. Each test opens its own window,
+%   hidden (Visible 'off') but for the visible-window test, and closes it.
 
     methods (Test)
         % ---- the plan's tests
@@ -29,9 +33,13 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(t.state(k), string(gbd.ui.str('ui_row_selected', 'tr')));
             tc.verifyEqual(nnz(t.state ~= ""), 1);
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
+            % one mass, with two decimals, in the card, the status line and the 3-D view
+            mass = strrep(sprintf('%.2f kg', best.mass.total), '.', ',');
+            tc.verifySubstring(app.ResultCard.HTMLSource, mass);
+            tc.verifySubstring(app.StatusLabel.Text, mass);
             % the 3-D view of the selected design (gbd.viz.drawM1) with its numbers
             tc.verifyNumElements(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'), best.t.N);
-            tc.verifySubstring(app.ViewCaption.Text, strrep(sprintf('%.2f kg', best.mass.total), '.', ','));
+            tc.verifySubstring(app.ViewCaption.Text, mass);
         end
 
         function testConflictDisablesCompute(tc)
@@ -120,6 +128,16 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEmpty(findobj(app.ViewAxes, 'Type', 'surface'));      % no design to draw
             tc.verifyNotEmpty(findobj(app.ViewAxes, 'Type', 'text', 'String', gbd.ui.str('ui_view_failed', 'tr')));
             tc.verifyTrue(isComputeEnabled(app));
+            % its report and script can be written (they show the failure); the figures,
+            % which need a design, cannot
+            tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
+                {'on', 'on', 'off'});
+            folder = newFolder(tc);
+            tc.verifyError(@() exportFigures(app, folder), 'gbd:app:outputs');
+            report = exportReport(app, folder);
+            tc.verifySubstring(readUtf8(report), esc(expected.message));
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), ...
+                fullfile('report', 'index.html')));
             % usable: the valid values run
             setValue(app, 'planet_counts', [3 4 5]);
             setValue(app, 'n_prop_rpm', 1700);
@@ -194,12 +212,76 @@ classdef AppTest < matlab.unittest.TestCase
             tip = strjoin(cellstr(app.Fields.omega_out_rads.Tooltip), ' ');
             tc.verifySubstring(tip, 'ω_out');
             tc.verifyFalse(contains(tip, '\'));                     % no raw LaTeX
+            % formula constants in the format of the language, whole numbers as they are
+            tip = strjoin(cellstr(app.Fields.a_cruise_ms.Tooltip), ' ');
+            tc.verifySubstring(tip, 'T = 288,15 - 0,0065 h');
+            tc.verifyFalse(contains(tip, '288.15'));
+            setLanguage(app, 'en');
+            tc.verifySubstring(strjoin(cellstr(app.Fields.a_cruise_ms.Tooltip), ' '), 'T = 288.15 - 0.0065 h');
+            setLanguage(app, 'tr');
             % the field of a value in conflict is marked; it clears when fixed
             plain = app.Fields.n_prop_rpm.BackgroundColor;
             setValue(app, 'n_prop_rpm', 1750);
             tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, plain);
             setValue(app, 'n_prop_rpm', 1700);
             tc.verifyEqual(app.Fields.n_prop_rpm.BackgroundColor, plain);
+        end
+
+        function testStaticTipLimitLocksNoStepItIsEnteredIn(tc)    % R1
+            % the static tip Mach limit is a step-1 driver: entered there, its conflict
+            % lands on n_prop_rpm of step 2, which stays editable while step 3 waits; the
+            % limit itself can be changed or cleared again
+            app = openApp(tc);
+            enterStudy(app);
+            typeInto(tc, app, 'M_tip_static_max', '0,65');              % allows 1.582,1 rpm < 1.700
+            C = getConflicts(app);
+            tc.verifyEqual({C.id}, {'n_prop_rpm'});
+            tc.verifySubstring(app.MessageLabels(2).Text, C.msg_tr);
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'off'});
+            tc.verifyFalse(isComputeEnabled(app));
+            typeInto(tc, app, 'n_prop_rpm', '1.500');
+            tc.verifyEmpty(getConflicts(app));
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
+            tc.verifyTrue(isComputeEnabled(app));
+            typeInto(tc, app, 'M_tip_static_max', '0,6');               % allows 1.460,5 rpm < 1.500
+            C = getConflicts(app);
+            tc.verifyEqual({C.id}, {'n_prop_rpm'});
+            typeInto(tc, app, 'M_tip_static_max', '');                  % not given again
+            tc.verifyEmpty(getConflicts(app));
+            tc.verifyEqual(app.Fields.M_tip_static_max.Value, '');
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
+        end
+
+        function testTypedNumbersAndLibraryChoices(tc)            % C3
+            % what a user types is read in the format of the language; the library
+            % drop-downs enter their entries
+            app = openApp(tc);
+            typeInto(tc, app, 'D_prop_m', '2,67');
+            tc.verifyEqual(app.Fields.D_prop_m.Value, '2,67');
+            tc.verifyEmpty(app.MessageLabels(1).Text);
+            typeInto(tc, app, 'D_prop_m', '2.67');                      % a point is no Turkish decimal separator
+            tc.verifyEqual(app.MessageLabels(1).Text, sprintf(gbd.ui.str('ui_bad_number', 'tr'), '2.67'));
+            tc.verifyEqual(app.Fields.D_prop_m.Value, '2,67');      % the stored value shows again
+            setLanguage(app, 'en');
+            typeInto(tc, app, 'D_prop_m', '2.8');
+            tc.verifyEqual(app.Fields.D_prop_m.Value, '2.8');
+            tc.verifyEmpty(app.MessageLabels(1).Text);
+            setLanguage(app, 'tr');
+            choose(tc, app.Fields.engine_id, 'study_t700');
+            tc.verifyEqual(app.Fields.P_TO_kW.Value, '895');
+            tc.verifySubstring(strjoin(cellstr(app.Fields.P_TO_kW.Tooltip), ' '), 'kütüphane: study_t700');
+            choose(tc, app.PropellerDropDown, 'study_pc12');
+            tc.verifyEqual(app.Fields.D_prop_m.Value, '2,67');
+            tc.verifyEqual(app.Fields.prop_mass_kg.Value, '76,4');
+            % a list field takes several numbers; a field of one number refuses them
+            enterStudy(app);
+            typeInto(tc, app, 'planet_counts', '3 5');
+            tc.verifyEqual(app.Fields.planet_counts.Value, '3 5');
+            typeInto(tc, app, 'planet_counts', '3 4 5');
+            tc.verifyEqual(app.Fields.planet_counts.Value, '3 4 5');
+            typeInto(tc, app, 'n_prop_rpm', '1.700 1.750');
+            tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'tr'), 'n_prop_rpm'));
+            tc.verifyEqual(app.Fields.n_prop_rpm.Value, '1.700');
         end
 
         % ---- results
@@ -210,13 +292,21 @@ classdef AppTest < matlab.unittest.TestCase
             E = app.Result.trace;
             nodes = app.TraceTree.Children;
             tc.assertNumElements(nodes, numel(E));
-            for k = 1:numel(E)                                      % the head of each title
-                tc.verifyTrue(startsWith(E(k).title_tr, nodeTitle(nodes(k), k)), nodes(k).Text);
-            end
+            tc.verifyEqual([nodes.NodeData], 1:numel(E));           % each node knows its entry
             html = app.TraceDetail.HTMLSource;                      % the first step is shown
             tc.verifySubstring(html, esc(E(1).title_tr));
             tc.verifySubstring(html, esc(E(1).note_tr));
             tc.verifySubstring(html, 'src="data:image/png;base64,');  % its formula (texImage)
+            % an optional parameter not given reads as a dash, not NaN
+            tc.verifySubstring(html, '<td>T_lim</td><td class="num">—</td>');
+            tc.verifyFalse(contains(html, 'NaN'));
+            % formula images follow the language: 3.6 is drawn 3,6 in Turkish (entry 3)
+            showTraceStep(app, 3);
+            image_tr = imageOf(app.TraceDetail.HTMLSource);
+            setLanguage(app, 'en');
+            tc.verifyNotEqual(imageOf(app.TraceDetail.HTMLSource), image_tr);
+            setLanguage(app, 'tr');
+            tc.verifyEqual(imageOf(app.TraceDetail.HTMLSource), image_tr);   % from the cache
             showTraceStep(app, 6);
             html = app.TraceDetail.HTMLSource;
             tc.verifySubstring(html, esc(E(6).title_tr));
@@ -227,8 +317,8 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNotEmpty(regexp(html, turkish, 'once'));
             tc.verifyEmpty(regexp(html, '<td class="num">\d+\.\d{1,2}</td>', 'once'));
             setLanguage(app, 'en');
-            for k = 1:numel(E)
-                tc.verifyTrue(startsWith(E(k).title_en, nodeTitle(nodes(k), k)), nodes(k).Text);
+            for k = 1:numel(E)                                      % the head of each title
+                tc.verifySubstring(nodes(k).Text, sprintf('%d. %s', k, regexprep(E(k).title_en, '\s*[:(,].*$', '')));
             end
             html = app.TraceDetail.HTMLSource;                      % step 6 again, in English
             tc.verifySubstring(html, esc(E(6).title_en));
@@ -281,6 +371,100 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(app.Result.ok);
         end
 
+        function testRenderErrorKeepsTheResultAndClearsTheTrace(tc)    % C1
+            % a result the app cannot show is not taken: the last one stays, the tree is
+            % cleared, so no node points into a trace that is not shown, and the error is
+            % shown in red
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            before = app.Result;
+            app.RunFcn = @(reg) withoutDesigns(before);
+            compute(app);
+            tc.verifyEqual(app.RunCount, 2);
+            tc.verifyEqual(app.Result, before);
+            tc.verifyEqual(traceNodeCount(app), 0);
+            tc.verifyTrue(startsWith(app.StatusLabel.Text, extractBefore(gbd.ui.str('ui_status_error', 'tr'), '%s')));
+            tc.verifyTrue(isRed(app.StatusLabel.FontColor));
+            setLanguage(app, 'en');                                 % relabels without a tree
+            tc.verifyEqual(traceNodeCount(app), 0);
+            showTraceStep(app, 1);
+            tc.verifyEqual(traceNodeCount(app), 0);
+        end
+
+        function testMessagesFollowTheLanguage(tc)                % R3
+            % a note under a step and the status line of the outputs are written again
+            % in the language chosen after them
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            exportScript(app, newFolder(tc));
+            typeInto(tc, app, 'D_prop_m', '2.67');
+            tc.verifyEqual(app.MessageLabels(1).Text, sprintf(gbd.ui.str('ui_bad_number', 'tr'), '2.67'));
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), 'gearbox_design.m'));
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.MessageLabels(1).Text, sprintf(gbd.ui.str('ui_bad_number', 'en'), '2.67'));
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'en'), 'gearbox_design.m'));
+        end
+
+        function testOutputButtonsAndFolderChoice(tc)             % V1
+            % the buttons of the Outputs tab: "Seç…" asks for the folder (FolderFcn stands
+            % in for uigetdir), a button writes there and says so; what cannot be written
+            % is shown in red under the buttons, never as a dialog
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            folder = newFolder(tc);
+            app.FolderFcn = @(start, title) 0;                      % cancelled
+            press(app.OutputFolderButton);
+            tc.verifyEqual(app.OutputFolderField.Value, '');
+            app.FolderFcn = @(start, title) folder;
+            press(app.OutputFolderButton);
+            tc.verifyEqual(app.OutputFolderField.Value, folder);
+            press(app.ScriptButton);
+            tc.verifyTrue(isfile(fullfile(folder, 'gearbox_design.m')));
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), 'gearbox_design.m'));
+            tc.verifyFalse(isRed(app.OutputStatus.FontColor));
+            % a folder that cannot take the files: the system's message, in red
+            blocker = fullfile(folder, 'not_a_folder');
+            fclose(fopen(blocker, 'w'));
+            app.FolderFcn = @(start, title) blocker;
+            press(app.OutputFolderButton);
+            press(app.ReportButton);
+            tc.verifyNotEmpty(app.OutputStatus.Text);
+            tc.verifyTrue(isRed(app.OutputStatus.FontColor));
+            setLanguage(app, 'en');                                 % a message it cannot rewrite goes
+            tc.verifyEmpty(app.OutputStatus.Text);
+            % stale results: the buttons are off, and a press anyway is refused in red
+            setValue(app, 'm_max_kg', 90);
+            tc.verifyEqual(char(app.FiguresButton.Enable), 'off');
+            press(app.FiguresButton);
+            tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_need_fresh', 'en'));
+            tc.verifyTrue(isRed(app.OutputStatus.FontColor));
+            setLanguage(app, 'tr');
+            tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_need_fresh', 'tr'));
+        end
+
+        function testVisibleWindowRun(tc)                         % V1
+            % the visible window: a run shows the progress dialog, which is gone after it;
+            % the window stays usable and closes
+            tc.assumeTrue(logical(feature('ShowFigureWindows')), 'MATLAB cannot show windows here.');
+            app = GearboxDesigner();
+            tc.addTeardown(@delete, app);
+            tc.verifyEqual(char(app.UIFigure.Visible), 'on');
+            enterStudy(app);
+            seen = containers.Map();
+            app.RunFcn = @(reg) noteDialogThenRun(app, reg, seen);
+            compute(app);
+            tc.verifyTrue(seen('dialog'));                          % open during the run
+            tc.verifyEmpty(app.ProgressDialog);                     % closed after it
+            tc.verifyTrue(app.Result.ok);
+            tc.verifyTrue(isComputeEnabled(app));
+            fig = app.UIFigure;
+            delete(app);
+            tc.verifyFalse(isvalid(fig));
+        end
+
         function testScreenshotAndClose(tc)
             app = GearboxDesigner('Visible', 'off');
             fig = app.UIFigure;
@@ -327,9 +511,58 @@ seen('count') = app.RunCount; %#ok<NASGU> a handle: the caller reads it
 res = gbd.run(reg);
 end
 
-function s = nodeTitle(node, k)
-% The title part of trace tree node k ("✓  6. First stage" gives "First stage").
-s = extractAfter(node.Text, sprintf('%d. ', k));
+function res = noteDialogThenRun(app, reg, seen)
+% Stands in for gbd.run: records whether the progress dialog is open, then runs.
+d = app.ProgressDialog;
+seen('dialog') = isa(d, 'matlab.ui.dialog.ProgressDialog') && isvalid(d); %#ok<NASGU> a handle
+res = gbd.run(reg);
+end
+
+function res = withoutDesigns(res)
+% A result the app cannot show: ok, but without the search output.
+res.R = [];
+end
+
+function typeInto(tc, app, id, text)
+% Types text into the field of id and leaves it, as a user does (the field's callback).
+% A field in a closed step takes no typing.
+h = app.Fields.(id);
+tc.assertTrue(isOpen(h), sprintf('%s is in a closed step', id));
+h.Value = text;
+h.ValueChangedFcn(h, struct('Value', text));
+end
+
+function choose(tc, h, value)
+% Chooses value in the drop-down h, as a user does (its callback), in an open step.
+tc.assertTrue(isOpen(h), 'the drop-down is in a closed step');
+h.Value = value;
+h.ValueChangedFcn(h, struct('Value', value));
+end
+
+function tf = isOpen(h)
+% The step panel holding the component h is enabled.
+p = h.Parent;
+while ~isa(p, 'matlab.ui.container.Panel')
+    p = p.Parent;
+end
+tf = strcmp(char(p.Enable), 'on');
+end
+
+function press(h)
+% Presses the button h, as a user does: its callback.
+h.ButtonPushedFcn(h, struct());
+end
+
+function s = imageOf(html)
+% The formula image of a trace page (its data URI).
+s = regexp(html, 'src="(data:image/png;base64,[^"]+)"', 'tokens', 'once');
+s = s{1};
+end
+
+function txt = readUtf8(file)
+fid = fopen(file, 'r');
+c = onCleanup(@() fclose(fid));
+txt = native2unicode(fread(fid, Inf, '*uint8').', 'UTF-8');
 end
 
 function res = failingRun(~) %#ok<STOUT> it raises before any output

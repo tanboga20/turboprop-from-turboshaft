@@ -60,6 +60,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'K_transient'    'driver'     1 '–'     'number'
                 'D_prop_m'       'driver'     1 'm'     'number'
                 'M_tip_max'      'driver'     1 '–'     'number'
+                'M_tip_static_max' 'driver'   1 '–'     'number'
                 'n_cruise_pct'   'driver'     1 '%'     'number'
                 'V_cruise_kmh'   'driver'     1 'km/h'  'number'
                 'h_cruise_m'     'driver'     1 'm'     'number'
@@ -90,7 +91,6 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'm_max_kg'       'constraint' 3 'kg'    'number'
                 'SH_min'         'constraint' 3 '–'     'number'
                 'SF_min'         'constraint' 3 '–'     'number'
-                'M_tip_static_max' 'constraint' 3 '–'   'number'
                 'objective'      'constraint' 3 ''      'choice'
                 };
             tc.verifySize(defs, [1 size(T, 1)]);

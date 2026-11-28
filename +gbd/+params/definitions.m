@@ -33,7 +33,11 @@ function [defs, rules, constants] = definitions()
 %     depends      ids the bound is computed from. The bound does not apply while one
 %                  of them is unfilled or an optional input not given, and is unknown
 %                  while one is in conflict. The conflict names the inputs behind them.
-%                  {} for the other kinds
+%                  {} for the other kinds. They stand for inputs of the step of id or
+%                  an earlier one (directly or through derived values): the conflict
+%                  then falls on id, the input of the later step, and the app, which
+%                  keeps the steps after an incomplete one closed, never locks the step
+%                  a bound's input is entered in (ConflictTest checks it)
 %     bound        @(v) ... value of the bound; [] for the other kinds
 %     allowed      choices a 'choice' rule allows (cellstr); {} for the other kinds
 %     reason_tr, reason_en   why the value breaks the rule: @(v, f) text for a bound,
@@ -72,6 +76,9 @@ defs = [
     num(1, 'D_prop_m', 'm', 'Pervane çapı', 'Propeller diameter', [], 0.5, 6.5)
     num(1, 'M_tip_max', '–', 'Azami pervane uç Mach sayısı', ...
         'Maximum propeller tip Mach number', [], 0.5, 1)
+    % optional (NaN: not given); a design driver like M_tip_max, which it stands beside
+    num(1, 'M_tip_static_max', '–', 'Kalkışta statik uç Mach üst sınırı (ISA, deniz seviyesi)', ...
+        'Static tip Mach limit at take-off (ISA sea level)', NaN, 0.5, 0.95)
     num(1, 'n_cruise_pct', '%', 'Seyirde pervane devri (anma devrinin yüzdesi)', ...
         'Propeller speed in cruise (percent of the rated speed)', 100, 50, 100)
     num(1, 'V_cruise_kmh', 'km/h', 'Seyir hızı', 'Cruise speed', [], 50, 950)
@@ -163,9 +170,6 @@ defs = [
         'Minimum pitting safety factor S_H', 1.2, 1, 3)
     num(3, 'SF_min', '–', 'En düşük diş dibi eğilme emniyet katsayısı S_F', ...
         'Minimum tooth root bending safety factor S_F', 1.5, 1, 3)
-    % optional (NaN: not given)
-    num(3, 'M_tip_static_max', '–', 'Kalkışta statik uç Mach üst sınırı (ISA, deniz seviyesi)', ...
-        'Static tip Mach limit at take-off (ISA sea level)', NaN, 0.5, 0.95)
     pick(3, 'objective', 'Optimizasyon hedefi', 'Optimization objective', {'min_mass'}, 'min_mass')
     ].';
 

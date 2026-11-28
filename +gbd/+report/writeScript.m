@@ -8,7 +8,8 @@ function writeScript(res, file)
 %   non-derived one of gbd.params.definitions, by step) as fields of the struct S, each
 %   with a comment giving its Turkish name, its unit (the choices for a choice) and its
 %   source at run time (res.sources; not named when res has no sources), runs
-%   res = gbd.run(S) and shows gbd.report.summaryText(res, 'tr'). The derived values
+%   res = gbd.run(S) and shows gbd.report.summaryText(res, 'tr', 'point'), the summary
+%   with a decimal point like the rest of the script. The derived values
 %   appear as comments only, each with its unit ([–] for a pure number): gbd.run
 %   ignores derived fields and computes them again. The values are those of
 %   res.params, so the script reproduces the result, a failed run included; a run
@@ -66,7 +67,7 @@ end
 tail = {
     ''
     'res = gbd.run(S);'
-    'disp(gbd.report.summaryText(res, ''tr''));'
+    'disp(gbd.report.summaryText(res, ''tr'', ''point''));'
     };
 txt = strjoin([head; body(:); tail], newline);
 

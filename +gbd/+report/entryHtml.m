@@ -19,9 +19,11 @@ function html = entryHtml(e, k, lang, img, numbers)
 %   numbers 'point' (default) writes numbers with a decimal point and six significant
 %   digits (whole numbers in full; a power of ten outside [0.001, 1e9)), as the report
 %   does (Review Focus 4); 'lang' writes the same digits in the format of lang
-%   (gbd.ui.fmt), as the app shows them. Each number stands next to its unit: the unit
-%   column of the entry's tables, or for a check the unit of its quantity in those
-%   tables (unitOf). Every inserted text is HTML-escaped.
+%   (gbd.ui.fmt), as the app shows them. A value not given (NaN: an optional parameter
+%   left out, whose source says so) reads as a dash. Each number stands next to its
+%   unit: the unit column of the entry's tables, or for a check the unit of its quantity
+%   in those tables (unitOf). Every inserted text is HTML-escaped. The formula box keeps
+%   within its section; a formula wider than the box scrolls inside it.
 %   css is the style sheet of the sections; the report page adds its own rules to it.
 
 if ischar(e) && strcmp(e, 'css')
@@ -132,9 +134,10 @@ end
 
 function s = numHtml(x, nf)
 % A number with nf (pointText or the app's language format): whole numbers in full, six
-% significant digits in [0.001, 1e9), else a power of ten with such a mantissa.
+% significant digits in [0.001, 1e9), else a power of ten with such a mantissa; NaN, a
+% value not given, as a dash.
 if isnan(x)
-    s = 'NaN';
+    s = '—';
 elseif isinf(x) && x > 0
     s = 'Inf';
 elseif isinf(x)
@@ -184,7 +187,8 @@ s = [ ...
     '.step{display:inline-block;min-width:26px;text-align:center;background:#1b3b63;color:#fff;border-radius:6px;' ...
     'margin-right:6px;font-size:14px;padding:1px 4px}' newline ...
     'code{font-family:Consolas,monospace;font-size:12px;color:#5b6675;background:#f1f3f6;padding:1px 5px;border-radius:4px}' newline ...
-    '.formula{overflow-x:auto;padding:12px 14px;margin:6px 0 4px;border:1px solid #eef0f3;border-radius:8px;background:#fff}' newline ...
+    '.formula{box-sizing:border-box;max-width:100%;overflow-x:auto;padding:12px 14px;margin:6px 0 4px;' ...
+    'border:1px solid #eef0f3;border-radius:8px;background:#fff}' newline ...
     '.formula img{display:block;height:auto}' newline ...
     '.note{background:#f7f8fa;border-left:3px solid #c9d2de;padding:8px 12px;margin:10px 0;font-size:13.5px;color:#3b4654}' newline ...
     '.label{font-weight:600;color:#1d2733}' newline ...

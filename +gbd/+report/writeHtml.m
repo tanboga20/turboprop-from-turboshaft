@@ -21,9 +21,10 @@ function file = writeHtml(res, folder, lang)
 %   citations and stay as written, except that the English page translates the Turkish
 %   source prefixes and design labels of gbd.arch.m1.run (label_*, prefix_*).
 %   Every inserted text is HTML-escaped. Numbers have a decimal point and six
-%   significant digits (whole numbers in full; below 0.001 as a power of ten), the
-%   summary a decimal point too, and each number stands next to its unit. The message
-%   of a failed run is quoted as the run wrote it, in the format of its language.
+%   significant digits (whole numbers in full; below 0.001 as a power of ten; a value
+%   not given as a dash), the summary a decimal point too, and each number stands next
+%   to its unit. The message of a failed run is quoted as the run wrote it, in the
+%   format of its language.
 
 if nargin < 3
     lang = 'tr';

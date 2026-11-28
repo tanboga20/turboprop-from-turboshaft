@@ -114,6 +114,39 @@ classdef UiTextTest < matlab.unittest.TestCase
             end
         end
 
+        % ---- formulas in the format of the language (gbd.ui.texLocal, gbd.ui.texText)
+        function testFormulaLatexInBothLanguages(tc)
+            % the LaTeX the app's formula images are drawn from: a point between two
+            % digits becomes a braced comma in Turkish; whole numbers and the commas
+            % between arguments or in subscripts stay
+            tex = 'T = 288.15 - 0.0065\,h,\quad M_{tip,max} = \max(T_{TO},\, T_{lim}),\quad n = 1000/60';
+            tc.verifyEqual(gbd.ui.texLocal(tex, 'tr'), ['T = 288{,}15 - 0{,}0065\,h,\quad ' ...
+                'M_{tip,max} = \max(T_{TO},\, T_{lim}),\quad n = 1000/60']);
+            tc.verifyEqual(gbd.ui.texLocal(tex, 'en'), tex);
+            tc.verifyEqual(gbd.ui.texLocal('L_{10,100} = 3.6', 'tr'), 'L_{10,100} = 3{,}6');
+            tc.verifyError(@() gbd.ui.texLocal(tex, 'de'), 'gbd:ui:lang');
+        end
+
+        function testFormulaTextInBothLanguages(tc)
+            % the plain text of a formula tooltip
+            tex = 'a = \sqrt{1.4\,R\,T},\quad T = 288.15 - 0.0065\,h,\quad R = 287.05';
+            tc.verifyEqual(gbd.ui.texText(tex, 'tr'), 'a = √(1,4 R T), T = 288,15 - 0,0065 h, R = 287,05');
+            tc.verifyEqual(gbd.ui.texText(tex, 'en'), 'a = √(1.4 R T), T = 288.15 - 0.0065 h, R = 287.05');
+            % whole numbers and argument commas stay in both languages
+            tc.verifyEqual(gbd.ui.texText('\omega_{out} = \frac{2\pi\,n_{out}}{60}', 'tr'), 'ω_out = (2π n_out)/60');
+            tc.verifyEqual(gbd.ui.texText('T_{design} = \max(T_{TO},\, T_{lim})', 'tr'), 'T_design = max(T_TO, T_lim)');
+            tc.verifyEqual(gbd.ui.texText('V = \frac{V_{cruise}}{3.6}', 'tr'), 'V = V_cruise/3,6');
+            tc.verifyEqual(gbd.ui.texText('V = \frac{V_{cruise}}{3.6}', 'en'), 'V = V_cruise/3.6');
+            % every formula of the definitions reads as text, without LaTeX commands
+            defs = gbd.params.definitions();
+            for d = defs(strcmp({defs.kind}, 'derived'))
+                for lang = {'tr', 'en'}
+                    s = gbd.ui.texText(d.formula_tex, lang{1});
+                    tc.verifyFalse(contains(s, '\') || contains(s, '{') || contains(s, '}'), [d.id ': ' s]);
+                end
+            end
+        end
+
         % ---- gbd.ui.str and data/strings.csv
         function testDictionaryRows(tc)
             T = readDictionary();
@@ -139,11 +172,19 @@ classdef UiTextTest < matlab.unittest.TestCase
         end
 
         function testReportTextsComeFromTheDictionary(tc)
-            % the fixed texts of the report outputs live in data/strings.csv only
+            % the fixed texts of the report outputs live in data/strings.csv only: the
+            % report's text table and the lines of the summary
             root = fileparts(fileparts(mfilename('fullpath')));
             src = fileread(fullfile(root, '+gbd', '+report', 'private', 'texts.m'));
             tc.verifyFalse(contains(src, 'Hesap izi raporu'));
             tc.verifySubstring(src, 'gbd.ui.str');
+            src = readUtf8(fullfile(root, '+gbd', '+report', 'summaryText.m'));
+            for t = {'Mimari', 'Architecture', 'Modül', 'Modules', 'kütle', 'emniyet', 'seçilen', ...
+                    'planet kademesi', 'Lowest safety factors', 'no design within', 'Lightest mass per', ...
+                    'planetary stage'}
+                tc.verifyFalse(contains(src, t{1}), t{1});
+            end
+            tc.verifySubstring(src, 'texts(');
         end
     end
 end
@@ -152,4 +193,11 @@ function T = readDictionary()
 % data/strings.csv as written, independent of gbd.ui.str.
 root = fileparts(fileparts(mfilename('fullpath')));
 T = gbd.lib.readLibrary(fullfile(root, 'data', 'strings.csv'), {});
+end
+
+function txt = readUtf8(file)
+% A source file as text (UTF-8, independent of the Windows locale).
+fid = fopen(file, 'r');
+c = onCleanup(@() fclose(fid));
+txt = native2unicode(fread(fid, Inf, '*uint8').', 'UTF-8');
 end

@@ -19,15 +19,19 @@ function [file, info] = texImage(tex, file, maxWidth)
 %     'limit'    it is longer than the interpreter's limit of 1200 characters, or
 %     'refused'  the interpreter refuses it as a whole (a parse error or one of its
 %                internal limits, which some formulas under 1200 characters reach).
-%   The parts are packed into lines no wider than maxWidth (a wider part gets a line of
-%   its own) and drawn line by line, left-aligned; a line the interpreter refuses is
-%   split again. A part the interpreter cannot draw on its own, or one wider than the
-%   screen, raises gbd:report:tex and no file is written: a formula is never shown as
-%   raw LaTeX.
+%   As the last resort, a part still wider than maxWidth is broken at its top-level
+%   binary + and - (outside braces and \left ... \right pairs): its terms follow each
+%   other, each continuation starting with its operator. The parts are packed into
+%   lines no wider than maxWidth (a part or term wider than that gets a line of its own)
+%   and drawn line by line, left-aligned; a line the interpreter refuses is split in
+%   two, and a line drawn wider than maxWidth gives its last part to a line of its own.
+%   A part the interpreter cannot draw on its own, or one wider than the screen, raises
+%   gbd:report:tex and no file is written: a formula is never shown as raw LaTeX.
 %
 %   info is a struct with the fields
 %     lines    LaTeX of each drawn line (cell row); joined with '\quad ' they give the
-%              formula back, but for its spacing
+%              formula back, but for its spacing (inside a line, the parts follow each
+%              other after a \quad, the terms of a broken part after a space)
 %     reason   '' when the formula is drawn on one line, else 'width', 'limit' or
 %              'refused' (above)
 %     width, height   size of the drawn formula in screen pixels (96 per inch); the
@@ -46,6 +50,7 @@ DPI = 192;             % twice the 96 pixels per inch of the screen
 PAD = 4;               % pixels around the formula
 GAP = 6;               % pixels between lines
 SEP = '\quad ';        % separator of the parts on one line
+TERM = ' ';            % separator of the terms of a broken part
 SCENE = 'MATLAB:handle_graphics:exceptions:SceneNode';   % warning of a refused text
 
 if ~((ischar(tex) && (isrow(tex) || isempty(tex))) || (isstring(tex) && isscalar(tex))) ...
@@ -73,6 +78,7 @@ maxWidth = min(maxWidth, widest);
 reason = '';
 refused = 0;
 parts = {tex};
+seps = {''};           % what stands before each part on a line (nothing at a line start)
 groups = {1};
 if numel(tex) + 2 > LIMIT
     reason = 'limit';
@@ -103,31 +109,37 @@ if ~isempty(reason)
                 parts{k});
         end
     end
+    seps = [{''}, repmat({SEP}, 1, numel(parts) - 1)];
+    breakWideParts();
     groups = pack(pw, cellfun(@numel, parts));
 end
 
-% ---- draw the lines; a line the interpreter refuses is split in two
-lines = cellfun(@(g) joinParts(parts(g)), groups, 'UniformOutput', false);
+% ---- draw the lines; a line the interpreter refuses is split in two, a line drawn
+% wider than maxWidth (the packing estimates widths) puts its last part on a new line
+lines = cellfun(@joinParts, groups, 'UniformOutput', false);
 k = 1;
 h = gobjects(1, 0);
 while k <= numel(lines)
-    [~, ok, hk] = measure(lines{k}, true);
-    if ok
+    [w, ok, hk] = measure(lines{k}, true);
+    g = groups{k};
+    if ok && (w <= maxWidth || numel(g) == 1)
         h(k) = hk;
         k = k + 1;
         continue
     end
     delete(hk);
-    refused = refused + 1;
-    g = groups{k};
-    if numel(g) == 1
-        error('gbd:report:tex', 'The LaTeX interpreter cannot draw this part of the formula: %s', ...
-            lines{k});
+    if ok
+        cut = numel(g) - 1;
+    else
+        refused = refused + 1;
+        if numel(g) == 1
+            error('gbd:report:tex', 'The LaTeX interpreter cannot draw this part of the formula: %s', ...
+                lines{k});
+        end
+        cut = floor(numel(g) / 2);
     end
-    half = floor(numel(g) / 2);
-    groups = [groups(1:k - 1), {g(1:half)}, {g(half + 1:end)}, groups(k + 1:end)];
-    lines = [lines(1:k - 1), {joinParts(parts(g(1:half)))}, {joinParts(parts(g(half + 1:end)))}, ...
-        lines(k + 1:end)];
+    groups = [groups(1:k - 1), {g(1:cut)}, {g(cut + 1:end)}, groups(k + 1:end)];
+    lines = [lines(1:k - 1), {joinParts(g(1:cut))}, {joinParts(g(cut + 1:end))}, lines(k + 1:end)];
 end
 E = reshape([h.Extent], 4, []);
 widths = E(3, :);
@@ -168,16 +180,21 @@ info = struct('lines', {lines}, 'reason', reason, 'width', max(widths), 'height'
 
     function groups = pack(pw, nchar)
         % Parts in order on lines no wider than maxWidth and within LIMIT characters;
-        % groups{j} holds the part numbers of line j.
-        sepWidth = FONT_PT * 96 / 72;       % \quad is one em
+        % groups{j} holds the part numbers of line j. Widths are estimated: a \quad is
+        % one em, the space before a term about half an em (a binary operator's spaces).
+        em = FONT_PT * 96 / 72;
         groups = {1};
         lineWidth = pw(1);
         lineChars = nchar(1) + 2;
         for j = 2:numel(pw)
-            if lineWidth + sepWidth + pw(j) <= maxWidth && lineChars + numel(SEP) + nchar(j) <= LIMIT
+            sepWidth = em;
+            if strcmp(seps{j}, TERM)
+                sepWidth = 0.5 * em;
+            end
+            if lineWidth + sepWidth + pw(j) <= maxWidth && lineChars + numel(seps{j}) + nchar(j) <= LIMIT
                 groups{end}(end + 1) = j;
                 lineWidth = lineWidth + sepWidth + pw(j);
-                lineChars = lineChars + numel(SEP) + nchar(j);
+                lineChars = lineChars + numel(seps{j}) + nchar(j);
             else
                 groups{end + 1} = j; %#ok<AGROW>
                 lineWidth = pw(j);
@@ -186,12 +203,40 @@ info = struct('lines', {lines}, 'reason', reason, 'width', max(widths), 'height'
         end
     end
 
-    function s = joinParts(p)
-        % Parts on one line, separated by \quad (strjoin would read the backslash as an
-        % escape character).
-        s = p{1};
-        for j = 2:numel(p)
-            s = [s SEP p{j}]; %#ok<AGROW>
+    function s = joinParts(g)
+        % The parts numbered g on one line, each after its separator (strjoin would read
+        % the backslash of \quad as an escape character).
+        s = parts{g(1)};
+        for j = 2:numel(g)
+            s = [s seps{g(j)} parts{g(j)}]; %#ok<AGROW>
+        end
+    end
+
+    function breakWideParts()
+        % The last resort: a part wider than maxWidth is replaced by its terms
+        % (splitTerms), the first keeping the part's separator. A part with one term,
+        % or with a term the interpreter cannot draw on its own, stays whole.
+        j = 1;
+        while j <= numel(parts)
+            terms = {};
+            if pw(j) > maxWidth
+                terms = splitTerms(parts{j});
+            end
+            drawn = numel(terms) > 1;
+            tw = zeros(1, numel(terms));
+            t = 1;
+            while drawn && t <= numel(terms)
+                [tw(t), drawn] = measure(terms{t});
+                t = t + 1;
+            end
+            if ~drawn
+                j = j + 1;
+                continue
+            end
+            parts = [parts(1:j - 1), terms, parts(j + 1:end)];
+            seps = [seps(1:j), repmat({TERM}, 1, numel(terms) - 1), seps(j + 1:end)];
+            pw = [pw(1:j - 1), tw, pw(j + 1:end)];
+            j = j + numel(terms);
         end
     end
 end
@@ -241,6 +286,58 @@ for j = 1:numel(parts)
     parts{j} = strtrim(tex(edges(2 * j - 1) + 1:edges(2 * j) - 1));
 end
 parts = parts(~cellfun(@isempty, parts));
+end
+
+function terms = splitTerms(part)
+% Terms of a part, cut before each binary + and - outside braces and \left ... \right
+% pairs; each term after the first starts with its operator. A sign is binary after a
+% letter, a digit or a closing ) ] } |; at the start, after an operator, an opening
+% bracket or a control symbol (\, \{) it is unary and stays with what follows.
+depth = 0;
+cuts = zeros(1, 0);
+last = '';                             % the last character that is not a space
+n = numel(part);
+k = 1;
+while k <= n
+    c = part(k);
+    if c == '\'
+        j = k + 1;
+        while j <= n && isAsciiLetter(part(j))
+            j = j + 1;
+        end
+        if j == k + 1                  % a control symbol such as \{ \} \, \;
+            last = part(min(k + 1, n));
+            k = k + 2;
+            continue
+        end
+        switch part(k + 1:j - 1)
+            case 'left'
+                depth = depth + 1;
+            case 'right'
+                depth = depth - 1;
+        end
+        last = part(j - 1);
+        k = j;
+        continue
+    end
+    if c == '{'
+        depth = depth + 1;
+    elseif c == '}'
+        depth = depth - 1;
+    elseif any(c == '+-') && depth == 0 && ~isempty(last) && ...
+            (isAsciiLetter(last) || (last >= '0' && last <= '9') || any(last == ')]}|'))
+        cuts(end + 1) = k; %#ok<AGROW>
+    end
+    if c ~= ' '
+        last = c;
+    end
+    k = k + 1;
+end
+edges = [1, cuts, n + 1];
+terms = cell(1, numel(edges) - 1);
+for j = 1:numel(terms)
+    terms{j} = strtrim(part(edges(j):edges(j + 1) - 1));
+end
 end
 
 function tf = isAsciiLetter(c)

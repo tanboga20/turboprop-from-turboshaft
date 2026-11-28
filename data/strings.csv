@@ -82,6 +82,17 @@ script_derived;"Türetilen değerler (gbd.run bunları yeniden hesaplar; burada 
 script_choices;seçenekler;choices
 script_source;kaynak;source
 script_not_given;verilmedi;not given
+sum_architecture;Mimari;Architecture
+sum_architecture_value;M1, ofset helisel birinci kademe + planet kademesi;M1, offset helical first stage + planetary stage
+sum_teeth;Seçilen dişli sayıları;Selected tooth counts
+sum_teeth_value;z1 = %d, z2 = %d, zs = %d, zp = %d, zr = %d, N = %d planet;z1 = %d, z2 = %d, zs = %d, zp = %d, zr = %d, N = %d planets
+sum_modules;Modüller;Modules
+sum_modules_value;birinci kademe mn = %s mm, planet kademesi m = %s mm;first stage mn = %s mm, planetary stage m = %s mm
+sum_mass;Toplam kütle;Total mass
+sum_safety;En düşük emniyet katsayıları;Lowest safety factors
+sum_safety_value;S_H = %s, S_F = %s (seçilen tasarım);S_H = %s, S_F = %s (selected design)
+sum_per_N;Planet sayısına göre en hafif kütle;Lightest mass per planet count
+sum_no_design;kütle sınırı içinde tasarım yok;no design within the mass limit
 ui_title;Turboprop Dişli Kutusu Ön Tasarımı;Turboprop Gearbox Preliminary Design
 ui_badge;M1 · kaçık helisel + planet;M1 · offset helical + planetary
 ui_tagline;Her sayı formülü, birimi ve kaynağıyla;Every number with its formula, unit and source
@@ -147,12 +158,11 @@ ui_col_i;i [–];i [–]
 ui_col_mass;Kütle [kg];Mass [kg]
 ui_col_state;Durum;State
 ui_row_selected;seçilen;selected
-ui_row_none;kütle sınırı içinde tasarım yok;no design within the mass limit
 ui_view_caption;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = %s/%s/%s, N = %s, m = %s mm  ·  toplam kütle %s kg;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = %s/%s/%s, N = %s, m = %s mm  ·  total mass %s kg
 ui_view_none;Seçilen tasarım hesaptan sonra burada üç boyutlu görünür.;The selected design appears here in 3-D after a run.
 ui_view_failed;Hesap tamamlanmadı: çizilecek bir tasarım yok.;The run did not complete: there is no design to draw.
 ui_trace_none;Hesap izi hesaptan sonra burada görünür: her adım formülü, girdileri, çıktıları, kontrolleri ve yönteminin kaynağıyla.;The calculation trace appears here after a run: every step with its formula, inputs, outputs, checks and the reference of its method.
-ui_out_intro;Çıktılar son hesaptan, arayüzün dilinde yazılır. Betik ve rapordaki sayılarda ondalık ayırıcı noktadır.;The outputs are written from the last run, in the language of the interface. Numbers in the script and the report use a decimal point.
+ui_out_intro;Çıktılar son hesaptan yazılır: rapor ve görseller arayüzün dilinde, MATLAB betiği Türkçe. Betik ve rapordaki sayılarda ondalık ayırıcı noktadır.;The outputs are written from the last run: the report and the figures in the language of the interface, the MATLAB script in Turkish. Numbers in the script and the report use a decimal point.
 ui_out_folder;Klasör;Folder
 ui_out_choose;Seç…;Choose…
 ui_out_folder_none;klasör seçilmedi;no folder chosen
@@ -166,6 +176,8 @@ ui_out_figures_desc;figures/: 3B görünüm, kütle dökümü ve emniyet katsay�
 ui_out_written;Yazıldı: %s;Written: %s
 ui_out_need_run;Çıktılar için önce hesaplayın.;Compute first to write the outputs.
 ui_out_need_fresh;Sonuçlar eski: çıktılar için yeniden hesaplayın.;The results are stale: compute again to write the outputs.
+ui_out_need_design;Görseller bir tasarım ister: bu hesap tasarım vermedi.;The figures need a design: this run gave none.
+ui_out_nothing;Bu hesaptan yazılacak dosya çıkmadı.;This run gave no file to write.
 choice_engine_id_custom;Kendi motorum;Custom engine
 choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
 choice_aircraft_type_crewed;İnsanlı;Crewed

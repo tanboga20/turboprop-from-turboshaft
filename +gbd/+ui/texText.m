@@ -1,0 +1,32 @@
+function s = texText(tex, lang)
+%TEXTEXT A LaTeX formula as plain text, in the number format of an interface language.
+%   s = gbd.ui.texText(tex, lang)    lang 'tr' or 'en'
+%
+%   For the formula tooltips of the app: \frac{a}{b} as (a)/(b), \sqrt{x} as √(x), Greek
+%   letters and spacing as characters, subscripts without braces (ω_out), ^2 as ², a
+%   parenthesis around one name or number dropped next to a slash. Never raw LaTeX:
+%   other commands lose their backslash, braces go. Decimals take the separator of lang
+%   (gbd.ui.texLocal): in Turkish 288.15 reads 288,15; whole numbers and the commas
+%   between arguments stay.
+%   Error gbd:ui:lang when lang is not 'tr' or 'en'.
+
+s = regexprep(char(tex), '\\mathrm\{([^{}]*)\}', '$1');
+s = regexprep(s, '([_^])\{([^{}]*)\}', '$1$2');
+before = '';
+while ~strcmp(before, s)
+    before = s;
+    s = regexprep(s, '\\sqrt\{([^{}]*)\}', '√($1)');
+    s = regexprep(s, '\\frac\{([^{}]*)\}\{([^{}]*)\}', '($1)/($2)');
+end
+pairs = {'\omega', 'ω'; '\Omega', 'Ω'; '\pi', 'π'; '\max', 'max'; '\quad', ' '; '\;', ' '; ...
+    '\,', ' '; '\ ', ' '; '^2', '²'};
+for k = 1:size(pairs, 1)
+    s = strrep(s, pairs{k, 1}, pairs{k, 2});
+end
+s = regexprep(s, '\\([a-zA-Z]+)', '$1');
+s = regexprep(s, '\(([\w.]+)\)/', '$1/');
+s = regexprep(s, '/\(([\w.]+)\)', '/$1');
+s = gbd.ui.texLocal(s, lang);            % the decimals of the language, as {,} in Turkish
+s = regexprep(s, '[{}]', '');
+s = strtrim(regexprep(s, ' {2,}', ' '));
+end

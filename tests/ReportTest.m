@@ -9,7 +9,10 @@ classdef ReportTest < matlab.unittest.TestCase
 %   pages, failed runs, the rows of the safety factor figure (the report's unit rule),
 %   outputs of an earlier run removed from a reused folder, a script that sets only the
 %   independent parameters (derived values as comments with their units) and passes
-%   checkcode, and the 3-D view drawn with the dimensions of the design. The class setup
+%   checkcode, and the 3-D view drawn with the dimensions of the design. Task 10 adds the
+%   formulas with Turkish decimals, every formula within the report's width and the
+%   app's (a sum still too wide broken at its + and -), the summary the script prints
+%   with a decimal point, and a dash for a value not given. The class setup
 %   runs the study once, three failing cases (mass limit, no tooth set, conflict) and
 %   writes the study's reports and figures to a temporary folder; every other file goes
 %   to a temporary folder of its test.
@@ -45,9 +48,12 @@ classdef ReportTest < matlab.unittest.TestCase
         function testScriptReproduces(tc)
             file = fullfile(newFolder(tc), 'study_design.m');
             gbd.report.writeScript(tc.Study, file);
-            res = runScript(file);
+            [res, printed] = runScript(file);
             tc.verifyTrue(res.ok);
             tc.verifyEqual(res.R.best.mass.total, tc.Study.R.best.mass.total, 'AbsTol', 1e-12);
+            % the summary it prints keeps the script's decimal point (Review Focus 4)
+            tc.verifySubstring(printed, sprintf('%.2f kg', res.R.best.mass.total));
+            tc.verifyEmpty(regexp(printed, '\d,\d', 'match'));
         end
 
         function testScriptNumbersUseDot(tc)               % Review Focus 4
@@ -77,19 +83,46 @@ classdef ReportTest < matlab.unittest.TestCase
 
         % ---- formula images
         function testFormulasRenderWithoutWarnings(tc)
+            % as written (the report) and with Turkish decimals (the app's Turkish trace)
             folder = newFolder(tc);
             for e = reshape(tc.Study.trace, 1, [])
-                lastwarn('');
-                [file, info] = gbd.report.texImage(e.formula_tex, fullfile(folder, [e.id '.png']));
-                [~, id] = lastwarn;
-                tc.verifyEmpty(id, e.id);
-                tc.verifyFalse(any(strcmp(info.reason, {'limit', 'refused'})), e.id);
-                tc.verifyEqual(info.refused, 0, e.id);      % the interpreter drew every text it got
-                tc.verifyEqual(noSpace(joinTex(info.lines, '\quad ')), noSpace(e.formula_tex), e.id);
-                % the image holds the whole drawn formula (twice the screen size): not clipped
-                im = imfinfo(file);
-                tc.verifyGreaterThanOrEqual(im.Width, 1.9 * info.width, e.id);
-                tc.verifyGreaterThanOrEqual(im.Height, 1.9 * info.height, e.id);
+                for lang = {'en', 'tr'}
+                    tex = gbd.ui.texLocal(e.formula_tex, lang{1});
+                    lastwarn('');
+                    [file, info] = gbd.report.texImage(tex, fullfile(folder, [e.id '_' lang{1} '.png']));
+                    [~, id] = lastwarn;
+                    what = [e.id ' (' lang{1} ')'];
+                    tc.verifyEmpty(id, what);
+                    tc.verifyFalse(any(strcmp(info.reason, {'limit', 'refused'})), what);
+                    tc.verifyEqual(info.refused, 0, what);  % the interpreter drew every text it got
+                    tc.verifyEqual(noSpace(joinTex(info.lines, '\quad ')), noSpace(tex), what);
+                    % the image holds the whole drawn formula (twice the screen size): not clipped
+                    im = imfinfo(file);
+                    tc.verifyGreaterThanOrEqual(im.Width, 1.9 * info.width, what);
+                    tc.verifyGreaterThanOrEqual(im.Height, 1.9 * info.height, what);
+                end
+            end
+        end
+
+        function testFormulasFitTheirWidth(tc)
+            % the last resort breaks a line still too wide at its top-level + and -: at the
+            % report's width and at the app's, no study formula is wider than its line,
+            % and the mass sum continues on more lines, each continuation starting with
+            % its operator
+            folder = newFolder(tc);
+            for width = [900, GearboxDesigner.FORMULA_WIDTH]
+                for e = reshape(tc.Study.trace, 1, [])
+                    file = fullfile(folder, sprintf('%s_%d.png', e.id, width));
+                    [~, info] = gbd.report.texImage(e.formula_tex, file, width);
+                    what = sprintf('%s at %d px', e.id, width);
+                    tc.verifyLessThanOrEqual(info.width, width, what);
+                    tc.verifyLessThanOrEqual(imfinfo(file).Width, 2 * (width + 10), what);
+                    tc.verifyEqual(noSpace(joinTex(info.lines, '\quad ')), noSpace(e.formula_tex), what);
+                end
+                m = tc.Study.trace(strcmp({tc.Study.trace.id}, 'mass'));
+                [~, info] = gbd.report.texImage(m.formula_tex, fullfile(folder, 'mass.png'), width);
+                tc.verifyGreaterThan(numel(info.lines), 1, sprintf('mass at %d px', width));
+                tc.verifyTrue(any(startsWith(strtrim(info.lines(2:end)), '+')), strjoin(info.lines, ' | '));
             end
         end
 
@@ -214,9 +247,12 @@ classdef ReportTest < matlab.unittest.TestCase
             num = regexp(html, '<td class="num">(.*?)</td>', 'tokens');
             num = [num{:}];
             tc.verifyNotEmpty(num);
-            one = '-?\d+(\.\d+)?(×10<sup>−?\d+</sup>)?|NaN|-?Inf';
+            one = '-?\d+(\.\d+)?(×10<sup>−?\d+</sup>)?|—|-?Inf';
             ok = ~cellfun(@isempty, regexp(num, ['^(' one ')$|^\[((' one ')[ ;]*)*\]$'], 'once'));
             tc.verifyTrue(all(ok), strjoin(unique(num(~ok)), ' | '));
+            % a value not given (an optional parameter, NaN) reads as a dash
+            tc.verifySubstring(html, '<td>T_lim</td><td class="num">—</td><td class="unit">N·m</td>');
+            tc.verifyFalse(contains(html, '>NaN<'));
             % every row with a number shows its unit
             rows = regexp(html, '<tr>(.*?)</tr>|<tr class="[a-z]+">(.*?)</tr>', 'match');
             rows = rows(contains(rows, '<td class="num">'));
@@ -393,7 +429,7 @@ classdef ReportTest < matlab.unittest.TestCase
             txt = strjoin(lines, newline);
             tc.verifySubstring(txt, 'gbd_setup');
             tc.verifySubstring(txt, 'res = gbd.run(S);');
-            tc.verifySubstring(txt, 'disp(gbd.report.summaryText(res, ''tr''));');
+            tc.verifySubstring(txt, 'disp(gbd.report.summaryText(res, ''tr'', ''point''));');
             tc.verifyFalse(contains(txt, 'iz:'));
         end
 
@@ -433,11 +469,11 @@ f = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
 folder = f.Folder;
 end
 
-function res = runScript(file) %#ok<INUSD,STOUT> both used through the evalc expression
+function [res, printed] = runScript(file) %#ok<INUSD,STOUT> both used through the evalc expression
 % Runs a generated script in this function's own, clean workspace and returns its res,
-% which the script assigns (its printed output, gbd_setup and the summary, is kept out
-% of the test log).
-evalc('run(file)');
+% which the script assigns, and what it printed (gbd_setup and the summary), which is
+% kept out of the test log.
+printed = evalc('run(file)');
 end
 
 function txt = readUtf8(file)

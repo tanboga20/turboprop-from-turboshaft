@@ -37,9 +37,10 @@ classdef RunTest < matlab.unittest.TestCase
         end
 
         function testSummaryHasMass(tc)
-            % the English text: its numbers have a decimal point (the Turkish one a comma)
+            % the English text: the total mass with two decimals and a decimal point (the
+            % Turkish text writes a comma)
             res = tc.Study;
-            tc.verifySubstring(gbd.report.summaryText(res, 'en'), sprintf('%.1f', res.R.best.mass.total));
+            tc.verifySubstring(gbd.report.summaryText(res, 'en'), sprintf('%.2f kg', res.R.best.mass.total));
         end
 
         % ---- the result fields and both input forms
@@ -162,7 +163,7 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifySubstring(txt, comma(sprintf('%.2f mm', b.s2.m)));
             tc.verifySubstring(txt, comma(sprintf('%.2f', minSH(b))));
             tc.verifySubstring(txt, comma(sprintf('%.2f', minSF(b))));
-            tc.verifySubstring(txt, comma(sprintf('%.1f kg', b.mass.total)));
+            tc.verifySubstring(txt, comma(sprintf('%.2f kg', b.mass.total)));
             tc.verifyFalse(contains(txt, 'kütle sınırı içinde tasarım yok'));
         end
 
@@ -172,7 +173,7 @@ classdef RunTest < matlab.unittest.TestCase
             [txt, rows] = gbd.report.summaryText(tc.Study, 'tr', 'point');
             b = tc.Study.R.best;
             tc.verifySubstring(txt, sprintf('%.2f mm', b.s1.mn));
-            tc.verifySubstring(txt, sprintf('%.1f kg', b.mass.total));
+            tc.verifySubstring(txt, sprintf('%.2f kg', b.mass.total));
             tc.verifyEmpty(regexp(txt, '\d,\d', 'match'));
             tc.verifyEqual(size(rows, 2), 2);
             lines = splitlines(txt);
@@ -185,7 +186,7 @@ classdef RunTest < matlab.unittest.TestCase
             txt = gbd.report.summaryText(tc.Study, 'en');
             b = tc.Study.R.best;
             tc.verifySubstring(txt, 'Architecture');
-            tc.verifySubstring(txt, sprintf('%.1f kg', b.mass.total));
+            tc.verifySubstring(txt, sprintf('%.2f kg', b.mass.total));
             tc.verifySubstring(txt, sprintf('%.2f', minSH(b)));
             tc.verifySubstring(txt, sprintf('%.2f', minSF(b)));
             tc.verifyFalse(contains(txt, 'Mimari'));

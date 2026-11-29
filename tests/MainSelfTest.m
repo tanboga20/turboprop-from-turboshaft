@@ -75,8 +75,8 @@ tc.verifyEqual(F.best_mass_kg, 78.71, 'AbsTol', 0.01);
 n = reshape(F.n_designs, 1, []);                    % jsondecode makes a number array a column
 tc.verifyEqual(n, [2054 3158 521]);
 tc.verifyEqual(n, ref.R.n_designs);
-tc.verifyEqual(F.fea_items, 7);
-tc.verifyEqual(F.fea_excluded, 23);
+tc.verifyEqual(F.fea_items, 10);
+tc.verifyEqual(F.fea_excluded, 18);
 tc.assertEqual(fieldnames(F.checks)', {'window', 'study', 'compute', 'formula', 'fea', 'report'});
 for c = fieldnames(F.checks)'
     tc.verifyTrue(F.checks.(c{1}), c{1});

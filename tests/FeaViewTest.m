@@ -12,7 +12,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
         function testPayloadIntact(tc)
             folder = setFolder();
             rows = payloadTable(folder);
-            tc.assertSize(rows, [13 2]);
+            tc.assertSize(rows, [17 2]);
             for j = 1:size(rows, 1)
                 file = fullfile(folder, rows{j, 1});
                 tc.verifyTrue(isfile(file), rows{j, 1});
@@ -42,28 +42,32 @@ classdef FeaViewTest < matlab.unittest.TestCase
 
         function testLoad(tc)
             D = gbd.fea.load();
-            tc.verifyEqual(D.items.id', ["FE-01" "FE-03" "FE-04" "FE-06" "FE-08" "FE-09" "FE-10"]);
-            tc.verifyEqual(D.items.order', 1:7);
-            tc.verifyEqual(D.excluded.id', compose("X-%02d", 1:23));
+            tc.verifyEqual(D.items.id', ["FE-01" "FE-02" "FE-03" "FE-04" "FE-11" "FE-12" "FE-06" "FE-08" ...
+                "FE-09" "FE-10"]);
+            tc.verifyEqual(D.items.order', 1:10);
+            tc.verifyEqual(D.excluded.id', compose("X-%02d", [1 5:9 11:18 20:23]));   % 18 rows
             tc.verifyEmpty(intersect(D.items.id, D.excluded.id));
             tc.verifyFalse(any(ismissing(D.items), 'all'));
             tc.verifyFalse(any(ismissing(D.excluded), 'all'));
             tc.verifyEqual(D.items.analytic_value(ismember(D.items.id, ["FE-04" "FE-06" "FE-10"]))', ["" "" ""]);
             tc.verifySubstring(D.excluded.item_tr(D.excluded.id == "X-18"), '"son konik burun"');
-            png = ismember(D.items.id, ["FE-04" "FE-09"]);
+            % the figures: four items with a PNG of the set, two drawn by the app, four none
+            png = ismember(D.items.id, ["FE-01" "FE-04" "FE-11" "FE-09"]);
             tc.verifyTrue(all(endsWith(D.items.png_tr(png), '_tr.png') & isfile(D.items.png_tr(png))));
             tc.verifyTrue(all(endsWith(D.items.png_en(png), '_en.png') & isfile(D.items.png_en(png))));
-            tc.verifyEqual([D.items.png_tr(~png); D.items.png_en(~png)]', repmat("", 1, 10));
+            tc.verifyEqual([D.items.png_tr(~png); D.items.png_en(~png)]', repmat("", 1, 12));
+            tc.verifyEqual(D.items.id(D.items.figure == "app-drawn")', ["FE-06" "FE-10"]);
+            tc.verifyEqual(D.items.id(D.items.figure == "none")', ["FE-02" "FE-03" "FE-12" "FE-08"]);
             tc.verifyNotEmpty(regexp(D.folder, '^([A-Za-z]:[\\/]|[\\/])', 'once'), D.folder);   % absolute
             tc.verifyTrue(endsWith(D.folder, fullfile('data', 'fea_t700')), D.folder);
         end
 
         function testLoadRejectsBadData(tc)
             broken = {
-                'items.csv', 'FE-03;2;', 'FE-01;2;', 'FE-01'                    % an id used twice
+                'items.csv', 'FE-02;2;', 'FE-01;2;', 'FE-01'                    % an id used twice
                 'excluded.csv', 'X-01;', 'FE-10;', 'FE-10'                      % an item id in the list too
                 'items.csv', ';Hz | Hz | Hz;', ';Hz | Hz;', 'FE-03'             % three groups, two units
-                'items.csv', ';none;No figure. docs', ';app-drawn;No figure. docs', 'FE-01'};   % not drawn
+                'items.csv', ';none;No figure (one', ';app-drawn;No figure (one', 'FE-02'};   % not drawn
             for j = 1:size(broken, 1)
                 folder = brokenCopy(tc, broken{j, 1:3});
                 verifyDataError(tc, @() gbd.fea.load(folder), broken{j, 4});
@@ -90,8 +94,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
                 tc.verifyEqual(gbd.ui.fmtNumbers(written{j, 1}, 'tr'), written{j, 2}, written{j, 1});
                 tc.verifyEqual(gbd.ui.fmtNumbers(written{j, 1}, 'en'), written{j, 3}, written{j, 1});
             end
-            for s = {'T700', 'LD-08', 'FE-06', 'f9147e8', '≤1 / ≤3', '—', 'kavrama bandı', '', ...
-                    '1.2.3', 'v2.10.4'}                % no number next to a point and a digit
+            for s = {'T700', 'LD-08', 'FE-06', 'f9147e8', '1d3a208', '≤1 / ≤3', '—', 'kavrama bandı', ...
+                    '', '1.2.3', 'v2.10.4'}            % no number next to a point and a digit
                 tc.verifyEqual(gbd.ui.fmtNumbers(s{1}, 'tr'), s{1}, s{1});
                 tc.verifyEqual(gbd.ui.fmtNumbers(s{1}, 'en'), s{1}, s{1});
             end
@@ -101,8 +105,9 @@ classdef FeaViewTest < matlab.unittest.TestCase
 
         function testFigureImage(tc)
             D = gbd.fea.load();
-            for c = {3, 'p2_case_defl'; 6, 'step35_carrier'}'                % FE-04 and FE-09
-                for lang = {'tr', 'en'}
+            % the PNG of the language, by its _tr / _en ending (items.csv lists _en first)
+            for c = {1, 'p2_benchmark'; 4, 'p2_case_defl'; 5, 'step35_case'; 9, 'step35_carrier'}'
+                for lang = {'tr', 'en'}                                     % FE-01, FE-04, FE-11, FE-09
                     file = fullfile(D.folder, 'figures', sprintf('%s_%s.png', c{2}, lang{1}));
                     img = gbd.fea.figureImage(D, c{1}, lang{1});
                     tc.verifyEqual(img.src, ['data:image/png;base64,' matlab.net.base64encode(bytesOf(file))]);
@@ -110,10 +115,13 @@ classdef FeaViewTest < matlab.unittest.TestCase
                     tc.verifyEqual(img.width, info.Width);
                 end
             end
-            tc.verifyEmpty(gbd.fea.figureImage(D, 1, 'tr'));                % FE-01 has no figure
-            img = gbd.fea.figureImage(D, 4, 'tr');                          % FE-06 is drawn
-            tc.verifyTrue(startsWith(img.src, 'data:image/png;base64,iVBORw0KGgo'));   % a PNG
-            tc.verifyGreaterThan(img.width, 500);
+            tc.verifyEmpty(gbd.fea.figureImage(D, 2, 'tr'));                % FE-02 has no figure
+            for k = [7 10]                                                  % FE-06 and FE-10 are drawn
+                img = gbd.fea.figureImage(D, k, 'tr');
+                id = char(D.items.id(k));
+                tc.verifyTrue(startsWith(img.src, 'data:image/png;base64,iVBORw0KGgo'), id);   % a PNG
+                tc.verifyGreaterThan(img.width, 500, id);
+            end
         end
 
         function testItemHtmlBothLanguages(tc)
@@ -121,10 +129,11 @@ classdef FeaViewTest < matlab.unittest.TestCase
             W = struct('tr', {{'Denetim notu', 'Kaynak notları (İngilizce)'}}, ...
                 'en', {{'Audit note', 'Source notes'}});
             E = cardBlocks();
+            tc.assertEqual(E(:, 1)', cellstr(D.items.id'));                 % a row for each item, in order
             for k = 1:height(D.items)
                 item = D.items(k, :);
                 id = char(item.id);
-                e = E(strcmp(E(:, 1), id), :);
+                e = E(k, :);
                 for lang = {'tr', 'en'}
                     L = lang{1};
                     img = gbd.fea.figureImage(D, k, L);
@@ -148,6 +157,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                     column = 2 + strcmp(L, 'en');
                     tc.verifySubstring(textOf(blockOf(html, 'p', 'fea-value')), e{column}, what);
                     analytic = textOf(blockOf(html, 'div', 'fea-analytic'));
+                    tc.verifyEqual(isempty(e{column + 2}), strlength(item.analytic_value) == 0, what);
                     if strlength(item.analytic_value) == 0                  % the method alone
                         tc.verifyEqual(analytic, [gbd.ui.str('ui_fea_analytic', L) ' ' ...
                             char(item.(['analytic_method_' L]))], what);
@@ -161,7 +171,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                         after = strtrim(extractAfter(extractAfter(html, '<p id="fea-value">'), '</p>'));
                         tc.verifyTrue(startsWith(after, ['<img src="' img.src '"']), what);
                     end
-                    if any(strcmp(id, {'FE-04', 'FE-09'}))
+                    if any(strcmp(id, {'FE-01', 'FE-04', 'FE-11', 'FE-09'}))
                         tc.verifySubstring(html, ['src="data:image/png;base64,' ...
                             matlab.net.base64encode(bytesOf(char(item.(['png_' L])))) '"'], what);
                     end
@@ -171,8 +181,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
 
         function testExcludedHtml(tc)
             D = gbd.fea.load();
-            W = struct('tr', {{'Gösterilmeyen sonuçlar', 'Rapor: EN s. 34, 50 · TR s. 34, 50'}}, ...
-                'en', {{'Results not shown', 'Report: EN p. 34, 50 · TR p. 34, 50'}});
+            W = struct('tr', {{'Gösterilmeyen sonuçlar', 'Rapor: EN s. 34, 50 · TR s. 35, 51'}}, ...
+                'en', {{'Results not shown', 'Report: EN p. 34, 50 · TR p. 35, 51'}});
             for lang = {'tr', 'en'}
                 L = lang{1};
                 txt = textOf(gbd.fea.excludedHtml(D, L));
@@ -188,7 +198,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             end
             txt = textOf(gbd.fea.excludedHtml(D, 'tr'));
             tc.verifySubstring(char(extractBetween(txt, 'X-12 · ', 'X-13 · ')), ...
-                'Rapor: EN s. 1, 22, 33, 50 · TR s. 1, 21, 33, 50');
+                'Rapor: EN s. 1, 22, 33, 50–51 · TR s. 1, 21, 34, 51–52');
         end
 
         % ---- the drawn figures
@@ -199,7 +209,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             expected = struct('id', {'FE-06', 'FE-10'}, 'key', {'fea_fe06_', 'fea_fe10_'}, 'n', {7, 5}, ...
                 'check', {struct('bands', [9 25 46], 'steady', [3 11 16]), ...
                           struct('inband', 13, 'oop', 8, 'n_oop', 0:7)}, ...
-                'marks', {struct('grey', 147, 'orange', 8, 'ytop', 12933.35), ...
+                'marks', {struct('grey', 147, 'orange', 9, 'ytop', 12933.35), ...
                           struct('circles', 30, 'red', 13, 'crosses', 8)});
             tick = struct('tr', '12.000', 'en', '12,000');
             for e = expected
@@ -253,32 +263,36 @@ classdef FeaViewTest < matlab.unittest.TestCase
             g = app.FeaTree.Parent;
             tc.verifyEqual(g.RowHeight{1}, 'fit');
             tc.verifyGreaterThan(g.ColumnWidth{1}, 0);
-            tc.verifyEqual(feaNodeCount(app), N + 1);
+            tc.verifyEqual(feaNodeCount(app), 11);                          % N + 1: the ten items, the list
             nodes = app.FeaTree.Children;
             tc.verifyEqual([nodes.NodeData], [1:N 0]);
             tc.verifyEqual({nodes.Text}, gbd.fea.nodeTexts(D, 'tr'));
+            tc.verifyEqual(nodes(7).Text, '7. FE-06 · Planet kademesi');
+            tc.verifyEqual(nodes(end).Text, 'Gösterilmeyen sonuçlar (18)');
             tc.verifyEqual(app.FeaTree.SelectedNodes, nodes(1));
             tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-01 · ' char(D.items.title_tr(1))]);
-            showFeaItem(app, 4);
+            showFeaItem(app, 7);
             html = feaDetailHtml(app);
-            tc.verifySubstring(textOf(html), ['FE-06 · ' char(D.items.title_tr(4))]);
+            tc.verifySubstring(textOf(html), ['FE-06 · ' char(D.items.title_tr(7))]);
             tc.verifySubstring(html, 'src="data:image/png;base64,');      % its drawn figure
             setValue(app, 'h_cruise_m', 7620);                              % another entry: the view stays
-            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 4);
+            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);
             tc.verifyEqual(feaDetailHtml(app), html);
             showFeaItem(app, 99);                                           % no such node: nothing changes
             tc.verifyEqual(feaDetailHtml(app), html);
-            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 4);
+            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);
             setLanguage(app, 'en');
             tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'en'));
-            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 4);          % the selection is kept
-            tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_en(4))]);
+            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);          % the selection is kept
+            tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_en(7))]);
             tc.verifyEqual({app.FeaTree.Children.Text}, gbd.fea.nodeTexts(D, 'en'));
+            tc.verifyEqual(app.FeaTree.Children(7).Text, '7. FE-06 · Planetary stage');
+            tc.verifyEqual(app.FeaTree.Children(end).Text, 'Results not shown (18)');
             verifyIntro(tc, app, 'en');
             showFeaItem(app, 0);
             txt = textOf(feaDetailHtml(app));
             tc.verifySubstring(txt, 'Results not shown');
-            for j = 1:23
+            for j = [1 5:9 11:18 20:23]
                 tc.verifySubstring(txt, sprintf('X-%02d · ', j));
             end
         end
@@ -312,7 +326,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             N = height(D.items);
             head = @(lang) extractBefore(gbd.ui.str('ui_fea_error', lang), '%s');
             % (a) a set that cannot be loaded: the window opens, the tab says why, in red
-            app = openApp(tc, 'FeaFolder', brokenCopy(tc, 'items.csv', 'FE-03;2;', 'FE-01;2;'));
+            app = openApp(tc, 'FeaFolder', brokenCopy(tc, 'items.csv', 'FE-02;2;', 'FE-01;2;'));
             applyLibrary(app, 'study_t700');
             tc.verifyEqual(feaNodeCount(app), 0);
             html = feaDetailHtml(app);
@@ -330,7 +344,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             applyLibrary(app, 'study_t700');
             tc.verifyEqual(feaNodeCount(app), N + 1);
             tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-01 · ' char(D.items.title_tr(1))]);
-            showFeaItem(app, 4);
+            showFeaItem(app, 7);                                            % FE-06
             tc.verifySubstring(textOf(feaDetailHtml(app)), head('tr'));
             tc.verifySubstring(textOf(feaDetailHtml(app)), 'FE-06');
             showFeaItem(app, 1);
@@ -347,14 +361,14 @@ classdef FeaViewTest < matlab.unittest.TestCase
             seen = containers.Map({'inner'}, {0});
             listener = addlistener(groot, 'ObjectChildAdded', @(~, ~) chooseOnce(app, seen));
             tc.addTeardown(@() delete(listener));
-            showFeaItem(app, 4);                    % FE-06, drawn: its figure is made meanwhile
+            showFeaItem(app, 7);                    % FE-06, drawn: its figure is made meanwhile
             delete(listener);
             tc.assertEqual(seen('inner'), 1, 'no item was chosen during the drawing');
             tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 1);
             tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-01 · ' char(D.items.title_tr(1))]);
             tc.verifyFalse(contains(textOf(feaDetailHtml(app)), 'FE-06 · '));
-            showFeaItem(app, 4);                    % chosen again, it shows (drawn once, kept)
-            tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_tr(4))]);
+            showFeaItem(app, 7);                    % chosen again, it shows (drawn once, kept)
+            tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_tr(7))]);
         end
     end
 end
@@ -463,19 +477,26 @@ tc.verifySubstring(textOf(feaDetailHtml(app)), name);
 end
 
 function E = cardBlocks()
-% The value and analytic blocks of each card: id, value TR and EN, analytic TR and EN
-% ('' where the card shows the method alone).
+% The value and analytic blocks of each card, in the order of the set: id, value TR and
+% EN, analytic TR and EN ('' where the card shows the method alone).
 E = {
-    'FE-01', '≤1 / ≤3 [%]', '≤1 / ≤3 [%]', '3,14 [–]', '3.14 [–]'
+    'FE-01', '3,154 [–] | 3,187 [–]', '3.154 [–] | 3.187 [–]', ...
+             '3,153 [–] | 3,177 [–]', '3.153 [–] | 3.177 [–]'
+    'FE-02', '4.818,7 [Hz]', '4,818.7 [Hz]', '4.795,6 [Hz]', '4,795.6 [Hz]'
     'FE-03', ['252,13 / 712,22 / 1.363,13 [Hz] | 239,36 / 693,15 / 1.340,75 [Hz] | ' ...
               '913,0 / 974,1 / 1.664,3 / 1.720,4 [Hz]'], ...
              ['252.13 / 712.22 / 1,363.13 [Hz] | 239.36 / 693.15 / 1,340.75 [Hz] | ' ...
               '913.0 / 974.1 / 1,664.3 / 1,720.4 [Hz]'], ...
              '252,32 / 713,67 / 1.368,40 [Hz] | 239,69 / 695,11 / 1.347,13 [Hz] | —', ...
              '252.32 / 713.67 / 1,368.40 [Hz] | 239.69 / 695.11 / 1,347.13 [Hz] | —'
-    'FE-04', '3,3×10⁷ [N/m] | 9,47×10⁷ / 6,56×10⁷ [N/m]', '3.3×10⁷ [N/m] | 9.47×10⁷ / 6.56×10⁷ [N/m]', '', ''
-    'FE-06', '9 / 25 / 46 [–] | 3.309 / 4.008 / 6.658 / 7.370 [Hz]', ...
-             '9 / 25 / 46 [–] | 3,309 / 4,008 / 6,658 / 7,370 [Hz]', '', ''
+    'FE-04', '3,26×10⁷ [N/m] | 9,47×10⁷ / 6,56×10⁷ [N/m] | 9,65×10⁷ / 6,69×10⁷ [N/m]', ...
+             '3.26×10⁷ [N/m] | 9.47×10⁷ / 6.56×10⁷ [N/m] | 9.65×10⁷ / 6.69×10⁷ [N/m]', '', ''
+    'FE-11', '42,2 / 67,3 [MPa] | 4,55 / 2,85 [–]', '42.2 / 67.3 [MPa] | 4.55 / 2.85 [–]', ...
+             '24,5 [MPa] | —', '24.5 [MPa] | —'
+    'FE-12', '157,3 / 174,8 [MPa] | 1,22 / 1,10 [–]', '157.3 / 174.8 [MPa] | 1.22 / 1.10 [–]', ...
+             '122,8 [MPa] | 1,56 [–]', '122.8 [MPa] | 1.56 [–]'
+    'FE-06', '9 / 25 / 46 [–] | 1.802 / 1.891 / 5.556 / 5.582 / 8.370 [Hz]', ...
+             '9 / 25 / 46 [–] | 1,802 / 1,891 / 5,556 / 5,582 / 8,370 [Hz]', '', ''
     'FE-08', '25,78 [µm] | 0,0371 [°]', '25.78 [µm] | 0.0371 [°]', '13,13 [µm] | —', '13.13 [µm] | —'
     'FE-09', '252,8 [MPa]', '252.8 [MPa]', '234,2 [MPa]', '234.2 [MPa]'
     'FE-10', '8 / 13 [–]', '8 / 13 [–]', '', ''};

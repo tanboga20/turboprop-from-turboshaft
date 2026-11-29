@@ -10,7 +10,7 @@ function html = itemHtml(item, lang, img)
 %     the title, 'id · title' (the texts refer to each other by their ids);
 %     the value (<p id="fea-value">): each ' | ' group of value with the same group of
 %       unit in brackets, the numbers in the format of lang (gbd.ui.fmtNumbers), e.g.
-%       '9 / 25 / 46 [–] | 3.309 / 4.008 / 6.658 / 7.370 [Hz]' in Turkish;
+%       '9 / 25 / 46 [–] | 1.802 / 1.891 / 5.556 / 5.582 / 8.370 [Hz]' in Turkish;
 %     the figure right under it and the caption, which explains the item in every card;
 %     the analytic counterpart (<div id="fea-analytic">): each group of analytic_value
 %       is numbers and their own unit (the part after its last space), shown as the

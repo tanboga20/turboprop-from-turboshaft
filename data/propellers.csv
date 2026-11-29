@@ -1,2 +1,2 @@
-id;name_tr;name_en;blades;D_m;mass_kg;Ip_kgm2;source
-study_pc12;Referans pervane (PC-12 sınıfı, 5 pal);Reference propeller (PC-12 class, 5 blades);5;2.67;76.4;15;"turboprop-from-turboshaft varsayım A-04 (Hartzell Pilatus kataloğu; Ip tahmin)"
+id;name_tr;name_en;blades;D_m;mass_kg;Ip_kgm2;source;source_en
+study_pc12;Referans pervane (PC-12 sınıfı, 5 pal);Reference propeller (PC-12 class, 5 blades);5;2.67;76.4;15;"turboprop-from-turboshaft varsayım A-04 (Hartzell Pilatus kataloğu; Ip tahmin)";"turboprop-from-turboshaft assumption A-04 (Hartzell Pilatus catalogue; Ip estimated)"

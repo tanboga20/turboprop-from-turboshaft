@@ -33,6 +33,33 @@ prefix_parameter;parametre:;parameter:
 prefix_assumption;varsayım:;assumption:
 prefix_trace;iz:;trace:
 src_not_given;(verilmedi);(not given)
+srcnote_1;ISA, deniz seviyesi (gbd.phys.isa);ISA, sea level (gbd.phys.isa)
+srcnote_2;arama aralığı;search range
+srcnote_3;her biri bir kez;each once
+srcnote_4;statik kontrol;static check
+srcnote_5;ISO 6336-2:2019 Tablo 3;ISO 6336-2:2019 Table 3
+srcnote_6;birinci kademede planet yok;no planets in the first stage
+srcnote_7;ISO 6336-1:2019 Tablo 4;ISO 6336-1:2019 Table 4
+srcnote_8;AGMA 6123-C16 Tablo 7, seviye 3;AGMA 6123-C16 Table 7, level 3
+srcnote_9;güneş ve çember;sun and ring
+srcnote_10;iki yönlü eğilme;two-way bending
+srcnote_11;nitrürlenmiş çember;nitrided ring
+srcnote_12;giriş mili;input shaft
+srcnote_13;ara mil torku T_design u_1;intermediate shaft torque T_design u_1
+srcnote_14;pervane mili;propeller shaft
+srcnote_15;sınır yük;limit load
+srcnote_16;taşlanmış yüzey;ground surface
+srcnote_17;güvenilirlik;reliability
+srcnote_18;statik yük;static load
+srcnote_19;"zaman payları; A-05";"time shares; A-05"
+srcnote_20;"tork payları; A-05";"torque shares; A-05"
+srcnote_21;zaman payı, itki;time share, thrust
+srcnote_22;planet_stage: planet ve makaraları;planet_stage: planet and its rollers
+srcnote_23;n_s, ara mil;n_s, intermediate shaft
+srcnote_24;planet ve makaraları;planet and its rollers
+srcnote_25;A357 döküm gövde;A357 cast housing
+srcnote_26;kaburga, flanş, yatak yuvaları;ribs, flanges, bearing seats
+srcnote_27;arama (rgb_search): geçerli tasarımlar;search (rgb_search): valid designs
 fig_view_title;M1: kaçık helisel birinci kademe + planet kademesi (seçilen tasarım);M1: offset helical first stage + planetary stage (selected design)
 fig_view_line;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   toplam kütle %.2f kg;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   total mass %.2f kg
 fig_pinion;pinyon (kaçık, helisel);pinion (offset, helical)

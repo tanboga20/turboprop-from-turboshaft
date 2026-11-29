@@ -7,7 +7,8 @@ classdef M1Test < matlab.unittest.TestCase
 %   ratio limits of the parameter model, the mapping onto the legacy inputs, a coaxial
 %   layout, the trace of a failed run, sets without a valid design, the mass limit,
 %   duplicate planet counts, a failed check, malformed inputs, the content of the study
-%   trace and its texts (shared study run of the class setup).
+%   trace and its texts (shared study run of the class setup), and the legacy lines its
+%   citations point at.
 
     properties (Constant)
         Ids = {'derived.torque', 'derived.ratio', 'derived.tip', 'arch.m1.screen', ...
@@ -453,8 +454,8 @@ classdef M1Test < matlab.unittest.TestCase
             base = rgb_inputs();
             tc.verifyEqual(base.f.YM1, base.f.YM2);
             cr = entryOf(E, 'layout.critical').inputs;
-            tc.verifyEqual(cr.source{strcmp(cr.name, 'm_d,in')}, 'rgb_mass(''pinion'') (rgb_layout.m:46)');
-            tc.verifyEqual(cr.source{strcmp(cr.name, 'm_d,mid')}, 'rgb_mass(''gear2'') (rgb_layout.m:47)');
+            tc.verifyEqual(cr.source{strcmp(cr.name, 'm_d,in')}, 'rgb_mass(''pinion'') (rgb_layout.m:47)');
+            tc.verifyEqual(cr.source{strcmp(cr.name, 'm_d,mid')}, 'rgb_mass(''gear2'') (rgb_layout.m:48)');
             b = entryOf(E, 'layout.bearings');
             tc.verifyEqual(valueOf(b.inputs, 'h_rim'), base.rim * tc.Study.R.best.s2.m, 'RelTol', 1e-15);
             tc.verifyEqual(b.inputs.unit{strcmp(b.inputs.name, 'h_rim')}, 'mm');
@@ -464,6 +465,13 @@ classdef M1Test < matlab.unittest.TestCase
             tq = entryOf(E, 'derived.torque').inputs;
             tc.verifyEqual(tq.source{strcmp(tq.name, 'T_lim')}, ...
                 ['parametre: T_lim_Nm ' gbd.ui.str('src_not_given', 'tr')]);
+        end
+
+        function testCitedLegacyLinesHoldTheirCalls(tc)        % atıf kaymasın
+            % the lines of the legacy file that the disc masses of layout.critical cite
+            lines = readlines(which('rgb_layout'));
+            tc.verifySubstring(lines(47), "rgb_mass('pinion'");
+            tc.verifySubstring(lines(48), "rgb_mass('gear2'");
         end
 
         % ---- what the notes say about the inputs

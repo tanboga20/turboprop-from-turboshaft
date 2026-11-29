@@ -16,8 +16,9 @@ function html = entryHtml(e, k, lang, img, numbers)
 %   and reference_tr, or the _en ones), written as the entry holds them, with numbers in
 %   the format of their language, and the fixed texts (html_* of the dictionary,
 %   gbd.ui.str). Sources are citations and stay as written, except that English
-%   translates the Turkish source prefixes, design labels and the words of a parameter
-%   not given of gbd.arch.m1.run (label_*, prefix_*, src_not_given).
+%   translates the Turkish source prefixes, design labels, notes and the words of a
+%   parameter not given of gbd.arch.m1.run (label_*, prefix_*, srcnote_*,
+%   src_not_given).
 %   numbers 'point' (default) writes the numbers of the tables with a decimal point and
 %   six significant digits (whole numbers in full; a power of ten outside [0.001, 1e9)),
 %   as the report does; 'lang' writes the same digits in the format of lang

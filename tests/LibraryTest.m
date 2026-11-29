@@ -65,6 +65,14 @@ classdef LibraryTest < matlab.unittest.TestCase
             tc.verifyEqual(reg.value('prop_blades'), 5);
             tc.verifyTrue(contains(reg.source('D_prop_m'), 'study_pc12'));
         end
+        function testEmptyPropellerCellsResetTheirParameter(tc)
+            % as for an engine: an empty cell leaves no value of an earlier choice in
+            % force; the propeller inputs have no default, so it becomes unfilled
+            T = gbd.lib.propellers(); T.Ip_kgm2(T.id == "study_pc12") = NaN;
+            reg = studyRegistry(); gbd.lib.applyPropeller(reg, 'study_pc12', T);
+            tc.verifyEmpty(reg.value('prop_Ip_kgm2')); tc.verifyEqual(reg.source('prop_Ip_kgm2'), '');
+            tc.verifyTrue(startsWith(reg.source('D_prop_m'), 'kütüphane: study_pc12'));
+        end
         function testDecimalDotIndependentOfLocale(tc)
             tc.verifyEqual(gbd.lib.propellers().D_m(1), 2.67);
             tc.verifyEqual(gbd.lib.engines().K_transient(1), 1.375);

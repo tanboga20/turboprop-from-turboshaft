@@ -22,13 +22,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
 %   off during a run (with a progress dialog while the window is visible), and a failed
 %   run or an unexpected error is shown in red under it, without an error dialog; the
-%   app stays usable. So is an error while showing a trace step or switching the
-%   language, which the callbacks of the tree and the language drop-down catch. A result
-%   the app cannot show (an error while drawing it) is not taken: every result view
-%   shows the last result again (none before the first run; none either when even that
-%   cannot be shown, the last result then dropped), so no view shows a result the others
-%   do not; when the views fail after a run, the result is dropped, and when not even
-%   that can be shown the error alone stands in red under Compute. Middle: tabs with
+%   app stays usable; an unexpected error of a run stays until the inputs change. So is
+%   an error while showing a trace step or switching the language, which the callbacks
+%   of the tree and the language drop-down catch, until the inputs change or the next
+%   of these callbacks goes through. A result the app cannot show (an error while
+%   drawing it) is not taken: every result view shows the last result again (none
+%   before the first run; none either when even that cannot be shown, the last result
+%   then dropped), so no view shows a result the others do not; when the views fail
+%   after a run, the result is dropped, and when not even that can be shown the error
+%   alone stands in red under Compute. Middle: tabs with
 %   the summary (a card of the selected design and the lightest design per planet count;
 %   when the inputs leave the T700 study, gbd.lib.differsFromStudy, the card says that
 %   the study's fixed load and layout assumptions are not scaled), the 3-D view
@@ -149,8 +151,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % changes, or text of one language (char), which goes
         OutputMessage = []      % status line of the outputs: text (as a note) and color
         Busy = false            % a run is going on
-        RunError = ''           % unexpected error of the last compute, shown while
-        RunErrorRevision = NaN  % the inputs are those it ran with
+        RunError = ''           % unexpected error of the last compute or of a callback,
+        RunErrorRevision = NaN  % shown while the inputs are those it came with
+        RunErrorKind = ''       % 'compute' or 'callback'; a callback's error also goes
+                                % when the next callback goes through
         Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
         Formulas = struct('tr', {{}}, 'en', {{}})  % formula images per language (data
                                 % URI, width) of each trace entry, until the next run
@@ -252,6 +256,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             showOutputMessage(app);
             try
                 app.RunError = '';
+                app.RunErrorKind = '';
                 refreshRun(app);                    % Compute off, "computing"
                 app.ProgressDialog = progressDialog(app);
                 drawnow;
@@ -261,7 +266,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 if ~isvalid(app)                    % the window was closed during the run
                     return
                 end
-                noteRunError(app, err);
+                noteRunError(app, err, 'compute');
             end
             if ~isempty(app.ProgressDialog) && isvalid(app.ProgressDialog)
                 close(app.ProgressDialog);
@@ -271,7 +276,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             try
                 refresh(app);
             catch err                               % the views of the result failed after
-                noteRunError(app, err);             % all: none is shown, the error in red
+                noteRunError(app, err, 'compute');  % all: none is shown, the error in red
                 try
                     dropResult(app);
                     refresh(app);
@@ -989,21 +994,35 @@ classdef GearboxDesigner < matlab.apps.AppBase
             renderResults(app, []);
         end
 
-        function noteRunError(app, err)
-            % An unexpected error of compute or of a callback, shown in red while the
-            % inputs are those it came with.
+        function noteRunError(app, err, kind)
+            % An unexpected error of compute (kind 'compute') or of a callback
+            % ('callback'), shown in red while the inputs are those it came with; one of a
+            % callback also goes when the next callback goes through (clearCallbackError).
             app.RunError = err.message;
             app.RunErrorRevision = app.Reg.revision();
+            app.RunErrorKind = kind;
         end
 
         function showCallbackError(app, err)
             % An error of a callback (the trace tree, the language drop-down): the red
             % status line under Compute; raises nothing.
-            noteRunError(app, err);
+            noteRunError(app, err, 'callback');
             try
                 refreshRun(app);
             catch
                 showErrorStatus(app, false);
+            end
+        end
+
+        function clearCallbackError(app)
+            % A callback of the trace tree or the language drop-down went through: the
+            % error of an earlier one no longer holds, so the status line under Compute
+            % shows the state of the run again. An error of compute stays until the
+            % inputs change.
+            if strcmp(app.RunErrorKind, 'callback')
+                app.RunError = '';
+                app.RunErrorKind = '';
+                refreshRun(app);
             end
         end
 
@@ -1223,12 +1242,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function onTraceSelected(app, event)
             % A step chosen in the trace tree; an error while showing it (a formula that
-            % cannot be drawn) is the red status line, not an error of the callback.
+            % cannot be drawn) is the red status line, not an error of the callback, until
+            % this callback or that of the language goes through.
             if isempty(event.SelectedNodes)
                 return
             end
             try
                 showTraceStep(app, event.SelectedNodes(1).NodeData);
+                clearCallbackError(app);
             catch err
                 showCallbackError(app, err);
             end
@@ -1236,9 +1257,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function onLanguageChosen(app, lang)
             % The language drop-down; an error while the views take the language (a
-            % formula of the shown trace step that cannot be drawn) is the red status line.
+            % formula of the shown trace step that cannot be drawn) is the red status line,
+            % until this callback or that of the trace tree goes through.
             try
                 setLanguage(app, lang);
+                clearCallbackError(app);
             catch err
                 showCallbackError(app, err);
             end

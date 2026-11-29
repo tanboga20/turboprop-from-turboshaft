@@ -518,18 +518,7 @@ E = {
 end
 
 % ---------------------------------------------------------------- text and bytes
-
-function s = textOf(html)
-% The text of an HTML part: the data URIs out first (their base64 may spell anything),
-% then the tags, then the five character references of gbd.ui.esc back.
-s = regexprep(html, 'src="data:[^"]*"', '');
-s = regexprep(s, '<[^>]*>', '');
-s = strrep(s, '&lt;', '<');
-s = strrep(s, '&gt;', '>');
-s = strrep(s, '&quot;', '"');
-s = strrep(s, '&#39;', '''');
-s = strrep(s, '&amp;', '&');
-end
+% textOf, the text of an HTML part, is a shared helper of the tests (tests/textOf.m).
 
 function s = blockOf(html, tag, id)
 % The inner HTML of the element <tag id="id">.

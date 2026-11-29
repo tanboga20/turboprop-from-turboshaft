@@ -22,20 +22,9 @@ defs = gbd.params.definitions();
 for p = {'P_TO_kW', 'P_MC_kW', 'n_out_rpm', 'T_lim_Nm', 'K_transient', 'n_cruise_pct'}
     v = T.(p{1})(k);
     if isnan(v)
-        reset(reg, defs(strcmp({defs.id}, p{1})));
+        resetInput(reg, defs(strcmp({defs.id}, p{1})));
     else
         reg.set(p{1}, v, src);
     end
-end
-end
-
-function reset(reg, d)
-% Input d as a new registry starts it: its default with the source 'varsayılan', else blank
-% (an optional input not given, any other unfilled).
-x = d.default;
-if isempty(x) || (isnumeric(x) && isscalar(x) && isnan(x))
-    reg.set(d.id, []);
-else
-    reg.set(d.id, x, 'varsayılan');
 end
 end

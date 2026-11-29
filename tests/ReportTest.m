@@ -6,11 +6,13 @@ classdef ReportTest < matlab.unittest.TestCase
 %   MATLAB's LaTeX interpreter without warnings or refusals (split into lines when too
 %   wide, too long or refused, never shown as raw LaTeX), a UTF-8 report with escaped
 %   text, the entry notes, the English report with its translated source prefixes and
-%   no Turkish word, numbers with a decimal point and a unit and no decimal comma in the
-%   tables, the inputs and constraints with their sources, failed runs, the rows of the
-%   safety factor figure (the report's unit rule), outputs of an earlier run removed from
-%   a reused folder, a script that sets only the independent parameters (derived values
-%   as comments with their units) and passes checkcode, the 3-D view drawn with the
+%   notes and no Turkish word or letter (the English trace of the app neither), numbers
+%   with a decimal point and a unit and no decimal comma in the tables, the inputs and
+%   constraints with their sources (a library value with the English source of its row
+%   on the English page), failed runs, the rows of the safety factor figure (the
+%   report's unit rule), outputs of an earlier run removed from a reused folder, a
+%   script that sets only the independent parameters (derived values as comments with
+%   their units) and passes checkcode, the 3-D view drawn with the
 %   dimensions of the design, the formulas with Turkish decimals, every formula within
 %   the report's width and the app's (a sum still too wide broken at its + and -), the
 %   summary the script prints with a decimal point, and a dash for a value not given. The class setup
@@ -238,6 +240,33 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifySubstring(html, 'Design rule of this app');
         end
 
+        function testEnglishPagesHoldNoTurkishLetters(tc)
+            % İngilizce rapor: önce src="data:…" değerleri, sonra etiketler atılmış metin (textOf, tests/textOf.m)
+            txt = textOf(readUtf8(fullfile(tc.Out, 'en', 'index.html')));
+            tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+            tc.verifyFalse(contains(txt, 'deniz seviyesi'));          % Türkçe harfsiz Türkçe hücre de çevrilir
+            % so are the notes in parentheses without a Turkish letter
+            for w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane'}
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
+            for k = 1:numel(tc.Study.trace)                           % uygulamanın İngilizce izi de
+                tc.verifyEmpty(regexp(textOf(gbd.report.entryHtml(tc.Study.trace(k), k, 'en', [], 'lang')), ...
+                    '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), tc.Study.trace(k).id);
+            end
+        end
+
+        function testEnglishNotesInEveryPartOfASource(tc)
+            % a note of a source reads in English as a part of it between '; ' as well as
+            % the whole of it, and in parentheses after a prefix of its part
+            k = find(strcmp({tc.Study.trace.id}, 'derived.tip'));
+            e = tc.Study.trace(k);
+            e.inputs.source{1} = 'parametre: D_prop_m; ISA, deniz seviyesi (gbd.phys.isa)';
+            e.inputs.source{2} = 'varsayım: rgb_inputs.x (statik kontrol); iz: stage1 (giriş mili)';
+            txt = textOf(gbd.report.entryHtml(e, k, 'en', [], 'lang'));
+            tc.verifySubstring(txt, 'parameter: D_prop_m; ISA, sea level (gbd.phys.isa)');
+            tc.verifySubstring(txt, 'assumption: rgb_inputs.x (static check); trace: stage1 (input shaft)');
+        end
+
         function testEnglishTextsHoldNoTurkishWords(tc)
             % the English report and the English trace of the app (the same rendering in
             % the number format of the language) hold none of these Turkish words of
@@ -376,6 +405,12 @@ classdef ReportTest < matlab.unittest.TestCase
                         [expected{j, 2} ' ' L{k}]);
                 end
             end
+            % the English page names the document of a library value in English
+            sec = inputsSection(readUtf8(gbd.report.writeHtml(lib, newFolder(tc), 'en')));
+            tc.verifySubstring(rowOf(sec, 'P_TO_kW'), ['<td class="src">library: study_t700 ' ...
+                '(turboprop-from-turboshaft requirements v1, SYS-01, SYS-02 and LD-01)</td>']);
+            tc.verifySubstring(rowOf(sec, 'D_prop_m'), ['<td class="src">library: study_pc12 ' ...
+                '(turboprop-from-turboshaft assumption A-04 (Hartzell Pilatus catalogue; Ip estimated))</td>']);
         end
 
         function testHtmlFailedRun(tc)

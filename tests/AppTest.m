@@ -11,7 +11,8 @@ classdef AppTest < matlab.unittest.TestCase
 %   numbers and the library drop-downs (through the components' callbacks), a group
 %   separator read outside a range, the calculation trace in both languages, the outputs
 %   after a good and a failed run (the figures of a run stopped by the mass limit too),
-%   errors of the trace and language callbacks and of the views after a run, a result
+%   errors of the trace and language callbacks (cleared by the next one that goes
+%   through, while an error of a run stays) and of the views after a run, a result
 %   the app cannot show (on the first run and after a good one: one result in every
 %   view), messages that follow the language, the output buttons and the folder choice,
 %   an unexpected error during a run, the visible window with its progress dialog and
@@ -521,6 +522,13 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(isRed(app.StatusLabel.FontColor));
             tc.verifyTrue(isComputeEnabled(app));                   % not left busy
             tc.verifyEqual(app.RunCount, 1);
+            % a callback that goes through leaves the error of a run in red: it stays
+            % until the inputs change
+            box = app.LanguageDropDown;
+            box.Value = 'en';
+            box.ValueChangedFcn(box, struct('Value', 'en'));
+            tc.verifySubstring(app.StatusLabel.Text, 'boom');
+            tc.verifyTrue(isRed(app.StatusLabel.FontColor));
             % the next run goes through (a quick one that stops at the tooth sets)
             app.RunFcn = @gbd.run;
             setValue(app, 'planet_counts', 5);
@@ -534,7 +542,8 @@ classdef AppTest < matlab.unittest.TestCase
         function testTraceAndLanguageErrorsShownInRed(tc)
             % an error while showing a trace step (a formula the interpreter cannot draw)
             % or while switching the language does not escape the callback of the tree or
-            % of the drop-down: it is the red status line, and the app goes on
+            % of the drop-down: it is the red status line, and the app goes on; the next
+            % of these callbacks that goes through clears it, the status of the run is back
             app = openApp(tc);
             enterStudy(app);
             app.RunFcn = @(reg) undrawableEntry(gbd.run(reg), 2);   % entry 1 still draws
@@ -550,8 +559,10 @@ classdef AppTest < matlab.unittest.TestCase
             box.ValueChangedFcn(box, struct('Value', 'en'));       % entry 2 again, in English
             tc.verifyEqual(app.Lang, 'en');
             verifyErrorStatus(tc, app);
-            tree.SelectionChangedFcn(tree, struct('SelectedNodes', nodes(1)));
+            tree.SelectionChangedFcn(tree, struct('SelectedNodes', nodes(1)));      % başarılı tıklama
             tc.verifySubstring(app.TraceDetail.HTMLSource, esc(app.Result.trace(1).title_en));
+            tc.verifyFalse(isRed(app.StatusLabel.FontColor));
+            tc.verifySubstring(app.StatusLabel.Text, extractBefore(gbd.ui.str('ui_status_ok', 'en'), '%s'));
             setValue(app, 'm_max_kg', 101);                         % the app goes on
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
         end

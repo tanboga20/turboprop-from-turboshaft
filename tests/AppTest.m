@@ -575,21 +575,6 @@ app = GearboxDesigner('Visible', 'off');
 tc.addTeardown(@delete, app);
 end
 
-function enterStudy(app)
-% The study values of studyRegistry entered as a user would: the library entries first,
-% then every other input of steps 1 to 3 in their order.
-S = studyRegistry().toStruct();
-applyLibrary(app, 'study_t700', 'study_pc12');
-fromLibrary = {'engine_id', 'P_TO_kW', 'P_MC_kW', 'n_out_rpm', 'K_transient', 'n_cruise_pct', ...
-    'D_prop_m', 'prop_mass_kg', 'prop_Ip_kgm2', 'prop_blades'};
-defs = gbd.params.definitions();
-for d = defs(~strcmp({defs.kind}, 'derived'))
-    if ~any(strcmp(d.id, fromLibrary))
-        setValue(app, d.id, S.(d.id));
-    end
-end
-end
-
 function res = computeAgainThenRun(app, reg, seen)
 % Stands in for gbd.run: calls compute again while the first call runs, records what
 % the second call did in seen (a containers.Map, so the caller sees it), then runs.

@@ -361,6 +361,67 @@ classdef M1Test < matlab.unittest.TestCase
                 delete(h);
             end
         end
+
+        % ---- what the notes say about the inputs
+        function testTorqueLimitBelowTakeoffTorqueRemarked(tc)
+            % a certified torque limit below the take-off torque contradicts the power and
+            % speed: the note of derived.torque says so, and the design torque stays T_TO
+            reg = studyRegistry();
+            reg.set('T_lim_Nm', 300);                              % T_TO = 388.48 N·m
+            reg.set('planet_counts', 5);                           % a quick run: it stops at
+            reg.set('n_prop_rpm', 660);                            % teeth.rules
+            rec = gbd.trace.Recorder();
+            gbd.arch.m1.run(reg.toStruct(), rec);
+            e = entryOf(rec.entries(), 'derived.torque');
+            tc.verifyEqual(valueOf(e.outputs, 'T_design'), valueOf(e.outputs, 'T_TO'));
+            tc.verifySubstring(e.note_tr, 'T_lim, T_TO''dan küçük');
+            tc.verifySubstring(e.note_en, 'T_lim is below T_TO');
+            study = entryOf(tc.Study.E, 'derived.torque');        % not given: no remark
+            tc.verifyFalse(contains(study.note_tr, 'T_TO''dan küçük'));
+            tc.verifyFalse(contains(study.note_en, 'below T_TO'));
+        end
+
+        function testGearSteelChangesOnlyTheContactLimit(tc)
+            % gear_steel sets sigma_Hlim; the notes of both stages say that sigma_Flim stays
+            for id = {'stage1', 'stage2'}
+                e = entryOf(tc.Study.E, id{1});
+                tc.verifySubstring(e.note_tr, 'gear_steel bu sürümde yalnız σ_Hlim''i değiştirir', id{1});
+                tc.verifySubstring(e.note_en, 'In this version gear_steel changes only σ_Hlim', id{1});
+            end
+        end
+
+        function testInputsTheSizingDoesNotUse(tc)
+            % P_MC_kW, aircraft_type, MTOW_kg, prop_config and prop_blades are required but
+            % the M1 sizing of this version does not read them: each changed alone gives
+            % the same legacy inputs, all changed together the same design, and the note
+            % of derived.torque names them
+            ids = gbd.arch.m1.unusedInputs();
+            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config', 'prop_blades'});
+            other = struct('P_MC_kW', 700, 'aircraft_type', 'crewed', 'MTOW_kg', 20000, ...
+                'prop_config', 'tractor', 'prop_blades', 4);
+            base = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
+            changed = studyRegistry();
+            for id = ids
+                one = studyRegistry();
+                one.set(id{1}, other.(id{1}));
+                tc.assertEmpty(one.conflicts(), id{1});
+                tc.verifyEqual(gbd.arch.m1.toLegacyInputs(one.toStruct()), base, id{1});
+                changed.set(id{1}, other.(id{1}));
+            end
+            rec = gbd.trace.Recorder();
+            [R, ok, msg] = gbd.arch.m1.run(changed.toStruct(), rec);
+            tc.assertTrue(ok, msg);
+            L = tc.Study.R.best;
+            tc.verifyEqual(R.best.t, L.t);                         % tooth set and planet count
+            tc.verifyEqual(R.best.mass.total, L.mass.total, 'AbsTol', 1e-12);
+            tc.verifyEqual(R.n_sets, tc.Study.R.n_sets);
+            tc.verifyEqual(R.n_designs, tc.Study.R.n_designs);
+            e = entryOf(rec.entries(), 'derived.torque');
+            for id = ids
+                tc.verifySubstring(e.note_tr, id{1});
+                tc.verifySubstring(e.note_en, id{1});
+            end
+        end
     end
 end
 

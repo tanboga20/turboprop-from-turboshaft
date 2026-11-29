@@ -45,7 +45,8 @@ function varargout = GearboxDesignerMain(varargin)
 %   gbd:main:write; the executable writes the text on the standard output and exits
 %   with code 1. Arguments may be char or string; the executable gives them as char.
 %   The function does not change the path (gbd_setup, addpath): in the executable it
-%   is fixed when the executable is built, in MATLAB the caller sets it (gbd_setup).
+%   is fixed when the executable is built, in MATLAB the caller sets it (gbd_setup), or
+%   the app window does when the legacy sizing is not on it.
 
 if nargin == 0
     app = GearboxDesigner();

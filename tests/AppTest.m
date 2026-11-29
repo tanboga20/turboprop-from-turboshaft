@@ -233,6 +233,82 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, plain);
             setValue(app, 'n_prop_rpm', 1700);
             tc.verifyEqual(app.Fields.n_prop_rpm.BackgroundColor, plain);
+            % the required inputs the sizing of this version does not read say so
+            unused = gbd.ui.str('ui_tip_unused', 'tr');
+            for id = gbd.arch.m1.unusedInputs()
+                tc.verifySubstring(strjoin(cellstr(app.Fields.(id{1}).Tooltip), ' '), unused, id{1});
+            end
+            tc.verifyFalse(contains(strjoin(cellstr(app.Fields.P_TO_kW.Tooltip), ' '), unused));
+            setLanguage(app, 'en');
+            tc.verifySubstring(strjoin(cellstr(app.Fields.MTOW_kg.Tooltip), ' '), gbd.ui.str('ui_tip_unused', 'en'));
+        end
+
+        function testLibraryEngineClearsATypedLimit(tc)
+            % a torque limit typed for a custom engine does not stay when the T700 study
+            % engine is chosen from the library: its empty cell clears the limit, and the
+            % study gives its own design
+            app = openApp(tc);
+            applyLibrary(app, 'custom');
+            setValue(app, 'P_TO_kW', 895);
+            setValue(app, 'P_MC_kW', 895);
+            setValue(app, 'n_out_rpm', 22000);
+            setValue(app, 'T_lim_Nm', 450);
+            tc.assertEqual(app.Fields.T_design_Nm.Value, '450');
+            applyLibrary(app, 'study_t700', 'study_pc12');
+            tc.verifyEqual(app.Fields.T_lim_Nm.Value, '');                 % not given, as in the library
+            tc.verifyEqual(app.Fields.T_design_Nm.Value, '388,48');
+            S = studyRegistry().toStruct();                                 % the inputs a user enters
+            for id = {'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'aircraft_type', 'MTOW_kg', ...
+                    'axis_layout', 'prop_config', 'n_prop_rpm', 'gear_steel'}
+                setValue(app, id{1}, S.(id{1}));
+            end
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            tc.verifyEqual(app.Result.params.T_design_Nm, 388.483, 'AbsTol', 1e-3);
+            tc.verifyEqual(app.Result.R.best.mass.total, 78.71, 'AbsTol', 0.005);
+            tc.verifySubstring(app.ResultCard.HTMLSource, '78,71 kg');
+        end
+
+        function testCustomEngineKeepsTheStudyAssumptions(tc)
+            % an engine other than the T700 study's is sized with the study's fixed load
+            % and layout assumptions, and the card and the report say so (the study does
+            % not get the note)
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            note = @(lang) esc(gbd.ui.str('note_study_fixed', lang));
+            tc.verifyFalse(contains(app.ResultCard.HTMLSource, note('tr')));
+            applyLibrary(app, 'custom');
+            setValue(app, 'P_TO_kW', 1000);
+            setValue(app, 'P_MC_kW', 1000);
+            setValue(app, 'n_out_rpm', 21000);
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(res.ok, app.StatusLabel.Text);
+            b = res.R.best;
+            tc.verifyEqual([b.t.z1 b.t.z2 b.t.zs b.t.zp b.t.zr b.t.N], [33 112 44 36 116 5]);
+            tc.verifyEqual(b.mass.total, 80.75, 'AbsTol', 0.005);
+            tc.verifySubstring(app.ResultCard.HTMLSource, note('tr'));
+            html = readUtf8(exportReport(app, newFolder(tc)));
+            tc.verifySubstring(extractBefore(html, '<section class="card">'), note('tr'));   % above the summary
+            setLanguage(app, 'en');
+            tc.verifySubstring(app.ResultCard.HTMLSource, note('en'));
+            html = readUtf8(exportReport(app, newFolder(tc)));
+            tc.verifySubstring(extractBefore(html, '<section class="card">'), note('en'));
+        end
+
+        function testSetupWhenTheLegacyIsNotOnThePath(tc)
+            % opened from the repository folder without gbd_setup, the window adds the
+            % folders itself, so Compute finds the legacy sizing
+            legacy = fileparts(which('rgb_search'));
+            tc.assertNotEmpty(legacy);
+            tc.addTeardown(@() addpath(legacy));
+            rmpath(legacy);
+            tc.assertEqual(exist('rgb_search', 'file'), 0);
+            [printed, app] = evalc('GearboxDesigner(''Visible'', ''off'');');
+            tc.addTeardown(@delete, app);
+            tc.verifyEqual(exist('rgb_search', 'file'), 2);
+            tc.verifySubstring(printed, 'gbd_setup');
         end
 
         function testStaticTipLimitLocksNoStepItIsEnteredIn(tc)    % R1
@@ -290,6 +366,27 @@ classdef AppTest < matlab.unittest.TestCase
             typeInto(tc, app, 'n_prop_rpm', '1.700 1.750');
             tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'tr'), 'n_prop_rpm'));
             tc.verifyEqual(app.Fields.n_prop_rpm.Value, '1.700');
+        end
+
+        function testGroupSeparatorReadingNoted(tc)
+            % a number typed with the group separator of the language and read outside the
+            % static range of its field gets a note on how it was read; the reading itself
+            % stays, and 22.000 rpm (inside its range) gets no note
+            app = openApp(tc);
+            typeInto(tc, app, 'K_transient', '1.375');
+            tc.verifyEqual(app.Fields.K_transient.Value, '1.375');         % 1375, out of range
+            note = sprintf(gbd.ui.str('ui_group_read', 'tr'), '1.375', '1375', ' (1,375)');
+            tc.verifySubstring(app.MessageLabels(1).Text, note);
+            tc.verifySubstring(note, '“1.375” 1375 olarak okundu');
+            typeInto(tc, app, 'n_out_rpm', '22.000');
+            tc.verifyEqual(app.Fields.n_out_rpm.Value, '22.000');
+            tc.verifyFalse(contains(app.MessageLabels(1).Text, '“22.000”'));
+            tc.verifyFalse(contains(app.MessageLabels(1).Text, 'olarak okundu'));
+            setLanguage(app, 'en');
+            typeInto(tc, app, 'K_transient', '1,375');
+            note = sprintf(gbd.ui.str('ui_group_read', 'en'), '1,375', '1375', ' (1.375)');
+            tc.verifySubstring(app.MessageLabels(1).Text, note);
+            tc.verifySubstring(note, '“1,375” was read as 1375');
         end
 
         % ---- results

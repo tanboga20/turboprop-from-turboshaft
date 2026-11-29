@@ -95,6 +95,9 @@ classdef RegistryTest < matlab.unittest.TestCase
                 };
             tc.verifySize(defs, [1 size(T, 1)]);
             tc.verifyEqual({defs.id}, T(:, 1)');
+            % a propeller without thrust is no input: the static range starts at 100 N
+            thrust = defs(strcmp({defs.id}, 'thrust_N'));
+            tc.verifyEqual([thrust.lo, thrust.hi], [100, 200000]);
             tc.verifyEqual({defs.kind}, T(:, 2)');
             tc.verifyEqual([defs.step], [T{:, 3}]);
             tc.verifyEqual({defs.unit}, T(:, 4)');
@@ -146,6 +149,17 @@ classdef RegistryTest < matlab.unittest.TestCase
                 x = d.default(~isnan(d.default));
                 tc.verifyTrue(all(x >= d.lo & x <= d.hi), d.id);
             end
+        end
+
+        function testThrustBelowPlausibleMinimumConflicts(tc)
+            % no thrust (0 N) would size a thrust bearing that carries nothing
+            reg = studyRegistry();
+            reg.set('thrust_N', 0);
+            C = reg.conflicts();
+            tc.verifyEqual({C.id}, {'thrust_N'});
+            tc.verifyEqual([C.lo, C.hi], [100, 200000]);
+            reg.set('thrust_N', 100);
+            tc.verifyEmpty(reg.conflicts());
         end
 
         function testFreshRegistryStartsFromDefaults(tc)

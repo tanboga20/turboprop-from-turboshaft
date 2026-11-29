@@ -11,15 +11,50 @@ classdef LibraryTest < matlab.unittest.TestCase
             tc.verifyEqual(reg.value('K_transient'), 1.375);
             tc.verifyEqual(reg.value('n_cruise_pct'), 100);
         end
-        function testEmptyCellsNotWritten(tc)
+        function testEmptyCellsResetTheirParameter(tc)
+            % an empty cell of the library resets its parameter, so no value of an earlier
+            % choice stays in force: an optional input is not given, one with a default
+            % takes it again with the source 'varsayılan'
             reg = gbd.params.Registry();
             reg.set('T_lim_Nm', 9000);
-            gbd.lib.applyEngine(reg, 'study_t700');
-            tc.verifyEqual(reg.value('T_lim_Nm'), 9000);
-            tc.verifyEqual(reg.source('T_lim_Nm'), 'kullanıcı');
+            gbd.lib.applyEngine(reg, 'study_t700');           % its T_lim_Nm cell is empty
+            tc.verifyTrue(isnan(reg.value('T_lim_Nm')));
+            tc.verifyEqual(reg.source('T_lim_Nm'), '');
             T = gbd.lib.engines();
             tc.verifyTrue(isnan(T.T_lim_Nm(1)));
             tc.verifyTrue(isnan(T.m_dry_kg(1)));
+            % an entry without K_transient and n_cruise_pct: their definition defaults
+            T.K_transient(1) = NaN;
+            T.n_cruise_pct(1) = NaN;
+            reg.set('K_transient', 1.6);
+            reg.set('n_cruise_pct', 90);
+            gbd.lib.applyEngine(reg, 'study_t700', T);
+            tc.verifyEqual(reg.value('K_transient'), 1.375);
+            tc.verifyEqual(reg.source('K_transient'), 'varsayılan');
+            tc.verifyEqual(reg.value('n_cruise_pct'), 100);
+            tc.verifyEqual(reg.source('n_cruise_pct'), 'varsayılan');
+            tc.verifyTrue(startsWith(reg.source('P_TO_kW'), "kütüphane: study_t700 ("));
+        end
+
+        function testDifferenceFromTheStudy(tc)
+            % the T700 study's fixed assumptions hold for its library entries only: an
+            % engine other than study_t700, or a value the library fills that differs from
+            % the study's engine or propeller entry, leaves the study
+            S = studyRegistry().toStruct();
+            tc.verifyFalse(gbd.lib.differsFromStudy(S));
+            tc.verifyFalse(gbd.lib.differsFromStudy(gbd.lib.studyCase()));
+            tc.verifyFalse(gbd.lib.differsFromStudy(struct()));      % no values known
+            changes = {'engine_id', 'custom'; 'P_TO_kW', 1000; 'n_out_rpm', 21000; ...
+                'T_lim_Nm', 450; 'K_transient', 1.5; 'n_cruise_pct', 95; 'D_prop_m', 2.5; ...
+                'prop_mass_kg', 80; 'prop_Ip_kgm2', 20; 'prop_blades', 4};
+            for j = 1:size(changes, 1)
+                C = S;
+                C.(changes{j, 1}) = changes{j, 2};
+                tc.verifyTrue(gbd.lib.differsFromStudy(C), changes{j, 1});
+            end
+            C = S;
+            C.thrust_N = 15000;                                       % not a library value
+            tc.verifyFalse(gbd.lib.differsFromStudy(C));
         end
         function testPropellerApplied(tc)
             reg = gbd.params.Registry();

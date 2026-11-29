@@ -120,8 +120,10 @@ ui_tip_formula;Formül;Formula
 ui_tip_derived;Türetilen değer: girdilerden hesaplanır, değiştirilemez;Derived value: computed from the inputs, read-only
 ui_tip_range;İzinli aralık: öteki girdilerden canlı hesaplanır;Allowed range: computed live from the other inputs
 ui_tip_propeller;Seçilen pervanenin çapını, kütlesini, ataletini ve kanat sayısını girer;Enters the diameter, mass, inertia and blade count of the chosen propeller
+ui_tip_unused;"Plan 1'de boyutlandırmaya girmez; sonraki aşamalarda kullanılır";"Not used by the sizing in Plan 1; later stages use it"
 ui_bad_number;“%s” sayı olarak okunamadı. Ondalık ayırıcı virgül, binlik ayırıcı noktadır: 1.703,5;“%s” could not be read as a number. The decimal separator is a point, thousands are grouped by commas: 1,703.5
 ui_one_number;%s tek bir sayı ister.;%s takes a single number.
+ui_group_read;"“%s” %s olarak okundu: Türkçede nokta binlik ayırıcıdır; ondalık için virgül kullanın%s";"“%s” was read as %s: in English the comma groups thousands; use a point for decimals%s"
 src_none;girilmedi;not entered
 src_user;kullanıcı;user
 src_default;varsayılan;default
@@ -146,6 +148,7 @@ ui_card_none_title;Henüz hesap yok;No run yet
 ui_card_none_note;"Üç adımı tamamlayıp Hesapla'ya basın; seçilen tasarım burada görünür.";"Complete the three steps and press Compute; the selected design appears here."
 ui_card_fail_title;Hesap tamamlanmadı;The run did not complete
 ui_card_note;Ön tasarım: kütle modeli kabadır. Her sayının formülü ve kaynağı Hesap izi sekmesinde.;Preliminary design: the mass model is rough. The formula and source of every number are in the Calculation trace tab.
+note_study_fixed;Girdiler T700 çalışmasınınkinden farklı, ancak sabit yük ve yerleşim kabulleri (1P eğilme momenti, rulman açıklıkları, görev profili ve itki spektrumu, aksesuar kütlesi) T700 çalışmasınındır ve bu girdilere göre ölçeklenmez. Hesap izinde layout.shafts, layout.bearings ve mass adımlarına bakın.;The inputs differ from the T700 study, but the fixed load and layout assumptions (1P bending moment, bearing spans, mission and thrust spectrum, accessory mass) are those of the T700 study and are not scaled to them. See the layout.shafts, layout.bearings and mass steps of the calculation trace.
 ui_badge_current;güncel;current
 ui_badge_stale;eski;stale
 ui_badge_failed;kaldı;failed

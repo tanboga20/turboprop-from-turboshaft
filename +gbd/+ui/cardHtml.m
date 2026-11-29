@@ -7,6 +7,8 @@ function html = cardHtml(opts)
 %                 'warn' (amber), 'fail' (red) or 'na' (grey); {} for none
 %     'Rows'      n x 2 cell of {name, value}: one line each, the name at the left and
 %                 the value at the right; a row whose value is '' is a sub-heading
+%     'Notice'    text in an amber box under the rows, before the note: a limit of the
+%                 result the reader must see ('' for none)
 %     'Note'      small text under the rows ('' for none)
 %     'NoteKind'  'muted' (default, grey) or 'fail' (red: the message of a failed run)
 %   Every text is HTML-escaped (gbd.ui.esc). The card has the look of the app: white on
@@ -17,6 +19,7 @@ arguments
     opts.Subtitle = ''
     opts.Badge = {}
     opts.Rows = cell(0, 2)
+    opts.Notice = ''
     opts.Note = ''
     opts.NoteKind {mustBeMember(opts.NoteKind, {'muted', 'fail'})} = 'muted'
 end
@@ -36,6 +39,9 @@ for k = 1:size(opts.Rows, 1)
         parts{end + 1} = sprintf('<div class="row"><span class="k">%s</span><span class="v">%s</span></div>', ...
             gbd.ui.esc(name), gbd.ui.esc(value)); %#ok<AGROW>
     end
+end
+if ~isempty(opts.Notice)
+    parts{end + 1} = sprintf('<div class="notice">%s</div>', gbd.ui.esc(opts.Notice));
 end
 if ~isempty(opts.Note)
     parts{end + 1} = sprintf('<div class="note %s">%s</div>', opts.NoteKind, gbd.ui.esc(opts.Note));
@@ -57,6 +63,8 @@ s = ['body{margin:0;padding:2px 3px 8px;font-family:"Segoe UI",Arial,sans-serif;
     '.badge{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}' ...
     '.ok{background:#e3f6ea;color:#16794a}.warn{background:#fff4dd;color:#9a6700}' ...
     '.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}' ...
+    '.notice{font-size:12px;background:#fff4dd;color:#7a5200;padding:8px 10px;border-radius:8px;' ...
+    'margin-top:10px;line-height:1.45}' ...
     '.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45}' ...
     '.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}'];
 end

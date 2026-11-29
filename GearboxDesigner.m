@@ -3,6 +3,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
 %   hidden (tests), and GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
 %   folder (gbd.fea.load; tests). It starts in Turkish; English is the second language.
+%   Opened from the repository folder without gbd_setup (the legacy sizing not on the
+%   path), it runs gbd_setup itself; the executable has its path built in.
 %
 %   Left: the three input steps of the parameter model (gbd.params.Registry): 1 design
 %   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
@@ -11,14 +13,20 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   closes the step its cause is entered in. Every number field shows its unit
 %   and its live allowed range (gbd.params.rangeOf, bounds rounded inward); the derived
 %   values under the inputs are read-only, with their formula as the tooltip; conflicts
-%   (Registry.conflicts) are shown in red under their step and mark their field.
+%   (Registry.conflicts) are shown in red under their step and mark their field. A number
+%   typed with the group separator of the language and read outside the static range of
+%   its field gets a note on how it was read ("1.375" is 1375 in Turkish); the required
+%   inputs the M1 sizing of this version does not read say so in their tooltips
+%   (gbd.arch.m1.unusedInputs).
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
 %   off during a run (with a progress dialog while the window is visible), and a failed
 %   run or an unexpected error is shown in red under it, without an error dialog; the
 %   app stays usable. A result the app cannot show (an error while drawing it) is not
 %   taken: every result view shows the last result again (none before the first run),
 %   so no view shows a result the others do not. Middle: tabs with the summary (a card
-%   of the selected design and the lightest design per planet count), the 3-D view
+%   of the selected design and the lightest design per planet count; when the inputs
+%   leave the T700 study, gbd.lib.differsFromStudy, the card says that the study's fixed
+%   load and layout assumptions are not scaled), the 3-D view
 %   (gbd.viz.drawM1), the calculation trace (a tree of the steps and the selected entry
 %   rendered as in the HTML report, gbd.report.entryHtml, with its formula image from
 %   gbd.report.texImage) and the outputs (MATLAB script, HTML report, figures). After a
@@ -164,6 +172,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
         CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 280)   % summary card, pixels
+        NOTICE_HEIGHT = 84                  % added to the card by the notice on the study's assumptions
         FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
     end
 
@@ -174,6 +183,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             p.addParameter('Visible', 'on', @(v) any(strcmp(char(v), {'on', 'off'})));
             p.addParameter('FeaFolder', '');        % '' for the app's own FEA set
             p.parse(varargin{:});
+            if ~isdeployed && exist('rgb_search', 'file') ~= 2
+                gbd_setup();                        % opened without it: the legacy sizing
+            end
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
             app.Engines = gbd.lib.engines();
@@ -649,11 +661,36 @@ classdef GearboxDesigner < matlab.apps.AppBase
             else
                 try
                     app.Reg.set(id, x);
+                    app.Notes{k} = groupNote(app, typed, x, d);
                 catch err
                     app.Notes{k} = err.message;
                 end
             end
             refresh(app);
+        end
+
+        function note = groupNote(app, typed, x, d)
+            % The note on a number typed with the group separator of the language between
+            % digits and read outside the static range of its field: how the text was
+            % read ("1.375" is 1375 in Turkish) and, for one separator, the decimal
+            % writing; '' otherwise. It holds for the language it was typed in.
+            note = '';
+            if strcmp(app.Lang, 'tr')
+                [group, decimal] = deal('.', ',');
+            else
+                [group, decimal] = deal(',', '.');
+            end
+            between = regexp(typed, ['(?<=\d)' regexptranslate('escape', group) '(?=\d)'], 'start');
+            if isempty(between) || ~any(x < d.lo | x > d.hi)
+                return
+            end
+            read = strjoin(arrayfun(@(v) strrep(gbd.ui.fmt(v, app.Lang, 'Significant', 15), group, ''), ...
+                x, 'UniformOutput', false), ' ');
+            example = '';
+            if isscalar(between) && ~contains(typed, decimal)
+                example = [' (' strrep(typed, group, decimal) ')'];
+            end
+            note = sprintf(gbd.ui.str('ui_group_read', app.Lang), typed, read, example);
         end
 
         function onChoiceChosen(app, id, value)
@@ -709,8 +746,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 background = app.CONFLICT_BG;
             end
             setIf(h, 'BackgroundColor', background);
-            setIf(h, 'Tooltip', {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', app.Lang), ...
-                sourceLabel(app, app.Reg.source(d.id)))});
+            tip = {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', app.Lang), ...
+                sourceLabel(app, app.Reg.source(d.id)))};
+            if any(strcmp(d.id, gbd.arch.m1.unusedInputs()))
+                tip{end + 1} = gbd.ui.str('ui_tip_unused', app.Lang);   % required, not sized yet
+            end
+            setIf(h, 'Tooltip', tip);
             if strcmp(d.type, 'choice')
                 setIf(h, 'Value', char(v));
                 return
@@ -970,9 +1011,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
             else
                 kind = 'failed';
             end
+            % the T700 study's fixed assumptions, said when the inputs leave the study
+            notice = '';
+            if ~isempty(res) && ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params)
+                notice = gbd.ui.str('note_study_fixed', lang);
+            end
             grid = app.ResultCard.Parent;
-            if ~isequal(grid.RowHeight{1}, app.CARD_HEIGHT.(kind))
-                grid.RowHeight{1} = app.CARD_HEIGHT.(kind);
+            height = app.CARD_HEIGHT.(kind) + app.NOTICE_HEIGHT * ~isempty(notice);
+            if ~isequal(grid.RowHeight{1}, height)
+                grid.RowHeight{1} = height;
             end
             if isempty(res)
                 html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_none_title', lang), ...
@@ -992,10 +1039,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                         rows = rows(1:heading - 1, :);
                     end
                     html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_title', lang), 'Badge', badge, ...
-                        'Rows', rows, 'Note', gbd.ui.str('ui_card_note', lang));
+                        'Rows', rows, 'Notice', notice, 'Note', gbd.ui.str('ui_card_note', lang));
                 else
                     html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_fail_title', lang), 'Badge', badge, ...
-                        'Note', res.(messageField(lang)), 'NoteKind', 'fail');
+                        'Notice', notice, 'Note', res.(messageField(lang)), 'NoteKind', 'fail');
                 end
             end
             setIf(app.ResultCard, 'HTMLSource', html);

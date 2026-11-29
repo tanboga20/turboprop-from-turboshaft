@@ -128,8 +128,10 @@ defs = [
     num(2, 'prop_Ip_kgm2', 'kg·m²', 'Pervane kutupsal atalet momenti', ...
         'Propeller polar moment of inertia', [], 0.01, 5000)
     num(2, 'prop_blades', '–', 'Pervane kanat sayısı', 'Number of propeller blades', [], 2, 8)
+    % a plausibility minimum: a propeller without thrust would size a thrust bearing that
+    % carries nothing
     num(2, 'thrust_N', 'N', 'Pervane itkisi (iki yönde)', 'Propeller thrust (either direction)', ...
-        20000, 0, 200000)
+        20000, 100, 200000)
     num(2, 'L10_req_h', 'h', 'İstenen rulman ömrü (L10)', 'Required bearing life (L10)', ...
         12000, 500, 100000)
     % the choice ids carry the contact fatigue limit sigma_Hlim in MPa (carburized steel)

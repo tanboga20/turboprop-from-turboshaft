@@ -8,7 +8,9 @@ function file = writeHtml(res, folder, lang)
 %   folder/img/NN_<id>.png (gbd.report.texImage; folders made when missing). An earlier
 %   report in the folder is removed first, index.html and img/*.png only, so no image
 %   of an earlier run stays next to the new page. The page gives the outcome of the run
-%   with its summary (gbd.report.summaryText), the list of steps with their checks'
+%   (with a notice when the inputs leave the T700 study, whose fixed load and layout
+%   assumptions are not scaled: gbd.lib.differsFromStudy, note_study_fixed of the
+%   dictionary) with its summary (gbd.report.summaryText), the list of steps with their checks'
 %   verdict and one section per trace entry, in trace order (gbd.report.entryHtml, the
 %   rendering the app shows too): the title, the formula image, the note (symbol
 %   definitions and caveats), the inputs (quantity, value, unit, source) and outputs
@@ -63,10 +65,15 @@ end
 % ---------------------------------------------------------------- page parts
 
 function s = header(res, T)
+% The title, the outcome and, when the inputs leave the T700 study, the notice that its
+% fixed load and layout assumptions are not scaled (gbd.lib.differsFromStudy).
 if res.ok
     status = sprintf('<p class="status pass">%s</p>', esc(T.html_status_ok));
 else
     status = sprintf('<p class="status fail">%s</p>', esc(T.html_status_fail));
+end
+if ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params)
+    status = sprintf('%s\n<p class="notice">%s</p>', status, esc(T.note_study_fixed));
 end
 s = sprintf('<header>\n<p class="kicker">%s</p>\n<h1>%s</h1>\n%s\n</header>\n', ...
     esc(T.html_kicker), esc(T.html_title), status);
@@ -133,6 +140,8 @@ s = [ ...
     'h1{margin:2px 0 10px;font-size:26px}' newline ...
     '.status{display:inline-block;margin:0;padding:4px 12px;border-radius:14px;font-weight:600;font-size:14px}' newline ...
     '.status.pass{background:#e3f6ea;color:#16794a}.status.fail{background:#fdecea;color:#b42318}' newline ...
+    '.notice{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#fff4dd;color:#7a5200;' ...
+    'font-size:13.5px}' newline ...
     'pre.summary{margin:0;font:13px/1.55 Consolas,monospace;white-space:pre-wrap}' newline ...
     'nav ol{margin:0;padding-left:22px}nav li{margin:3px 0}nav a{color:#1b3b63;text-decoration:none}' newline ...
     '.badge.none{background:#eef0f3;color:#5b6675}' newline ...

@@ -456,11 +456,14 @@ end
 end
 
 function verifyIntro(tc, app, lang)
-% The three sentences above the cards, in the language.
+% The three sentences above the cards, in the language; the source and the reproduction
+% cite the commit of the set, 1d3a208, and no longer that of the earlier set.
 intro = strjoin(cellstr(app.FeaIntro.Text), newline);
 for id = {'ui_fea_frame', 'ui_fea_source', 'ui_fea_repro'}
     tc.verifySubstring(intro, gbd.ui.str(id{1}, lang), id{1});
 end
+tc.verifyEqual(count(intro, '1d3a208'), 2, [lang ': the commit in the source and the reproduction']);
+tc.verifyFalse(contains(intro, 'f9147e8'), [lang ': the commit of the earlier set']);
 end
 
 function verifyNote(tc, app, lang)

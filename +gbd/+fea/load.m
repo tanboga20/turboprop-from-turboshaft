@@ -4,10 +4,12 @@ function D = load(folder)
 %   D = gbd.fea.load(folder)    a set in another folder ('' for the app's)
 %
 %   The set holds the finite-element results of the T700 example of the earlier project
-%   (turboprop-from-turboshaft, commit f9147e8) that its independent audit found
-%   trustworthy or conditional and whose every number traces to a stored result, a test
-%   row, a report page or a closed form of those; the results of the report it does not
-%   show are listed with their reasons. Its KAYNAK.md describes the files and fields.
+%   (turboprop-from-turboshaft, commit 1d3a208, its corrected version) that an
+%   independent audit found reliable or conditional, or whose audit defect was fixed,
+%   rerun and then checked independently, and whose every number traces to a stored
+%   result, a test row, a report page or a closed form of those; the results of the
+%   report it does not show are listed with their reasons. Its KAYNAK.md describes the
+%   files and fields.
 %   D.folder     the folder, an absolute path (the app's is found from this package,
 %                not from the working folder)
 %   D.items      items.csv (gbd.lib.readLibrary: order a number, the other columns text,

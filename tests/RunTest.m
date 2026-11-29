@@ -2,7 +2,8 @@ classdef RunTest < matlab.unittest.TestCase
 %RUNTEST The top-level run API gbd.run and the summary text gbd.report.summaryText.
 %   The first three tests cover the study run, a conflict that blocks the run and the
 %   mass in the summary. The others cover both input forms
-%   (registry and struct), the revision, the sources of the values (res.sources, which
+%   (registry and struct), the study with either propeller axis allowed (axis_layout
+%   'any'), the revision, the sources of the values (res.sources, which
 %   the generated script names), every way a run stops before or in M1 (each
 %   with its Turkish and English message), the English summary, the number formats of
 %   the summary (each language's, or a decimal point for the report), a planet count
@@ -63,6 +64,23 @@ classdef RunTest < matlab.unittest.TestCase
             % one set call per non-derived field, so the revision counts them
             defs = gbd.params.definitions();
             tc.verifyEqual(res.revision, nnz(~strcmp({defs.kind}, 'derived')));
+        end
+
+        function testEitherAxisRunsTheStudy(tc)
+            % axis_layout 'any' asks for no particular axis: the study's M1 still runs,
+            % the axis check of its screen passes, and the design is the study's
+            reg = studyRegistry();
+            reg.set('axis_layout', 'any');
+            tc.assertEmpty(reg.conflicts());
+            res = gbd.run(reg);
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyEqual(res.R.best.mass.total, 78.71, 'AbsTol', 0.01);
+            e = res.trace(strcmp({res.trace.id}, 'arch.m1.screen'));
+            tc.assertNumElements(e, 1);
+            axisCheck = e.checks(startsWith({e.checks.quantity}, 'axis_layout'));
+            tc.assertNumElements(axisCheck, 1);
+            tc.verifyTrue(axisCheck.pass);
+            tc.verifyTrue(all([e.checks.pass]));
         end
 
         function testSourcesOfParameters(tc)

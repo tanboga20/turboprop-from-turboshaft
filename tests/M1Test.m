@@ -148,6 +148,9 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyFalse(ok); tc.verifyEmpty(R);
             tc.verifySubstring(msg, 'coaxial'); tc.verifySubstring(msg, '6,93');
             verifyBilingual(tc, msg, msg_en, 'offset propeller axis');
+            % the axis named as given, then the allowed ratio range; nothing more
+            tc.verifySubstring(msg, 'M1 kaçık eksen ister (axis_layout = coaxial). M1''in izinli oran aralığı:');
+            tc.verifySubstring(msg_en, 'M1 needs an offset propeller axis (axis_layout = coaxial). Allowed ratio range of M1:');
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:4));
             c = entryOf(rec.entries(), 'arch.m1.screen').checks;
             tc.verifyEqual([c.pass], [true true false]);   % ratio range met, offset axis not

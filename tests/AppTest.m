@@ -204,7 +204,8 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');
             verifyArchitectureItems(tc, app, 'tr');
             tc.verifyEqual(app.Fields.architecture.Items{3}, 'kaçık birinci kademe + planet');
-            tc.verifyEqual(app.Fields.prop_rotation.Items, {'— seçin —', 'Aynı yön', 'Ters yön', 'Farketmez'});
+            tc.verifyEqual(app.Fields.prop_rotation.Items, {'— seçin —', 'Aynı yön', 'Ters yön', 'Fark etmez'});
+            tc.verifyEqual(app.Fields.axis_layout.Items{end}, 'Fark etmez');
             tc.verifyError(@() setLanguage(app, 'de'), 'gbd:ui:lang');
         end
 

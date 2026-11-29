@@ -248,10 +248,10 @@ choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
 choice_aircraft_type_crewed;İnsanlı;Crewed
 choice_axis_layout_offset;Kaçık (motor eksenine paralel);Offset (parallel to the engine axis)
 choice_axis_layout_coaxial;Eş eksenli;Coaxial
-choice_axis_layout_any;Farketmez;Either
+choice_axis_layout_any;Fark etmez;Either
 choice_prop_rotation_same;Aynı yön;Same direction
 choice_prop_rotation_opposite;Ters yön;Opposite direction
-choice_prop_rotation_any;Farketmez;Either
+choice_prop_rotation_any;Fark etmez;Either
 choice_architecture_auto;Otomatik (elemeden geçen her mimari);Automatic (every architecture that passes the screening)
 choice_prop_config_tractor;Çekici;Tractor
 choice_prop_config_pusher;İtici;Pusher

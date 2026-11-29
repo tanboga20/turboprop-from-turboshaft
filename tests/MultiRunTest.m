@@ -31,12 +31,19 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen', ...
                 'teeth.rules','stage1','stage2','layout.shafts','layout.bearings','layout.critical','mass','select'});
             tc.verifyEqual(res.R.n_designs, [2054 3158 521]);
-            % the one candidate of the catalog, its own trace and the catalog of the run
-            c = res.candidates;
+            % the forced candidate with its own trace, every other architecture of the
+            % catalog not requested (no run, no trace), and the catalog of the run
+            tc.verifyEqual({res.catalog.code}, {gbd.arch.catalog().code});
+            tc.verifyEqual({res.candidates.code}, {res.catalog.code});
+            forced = strcmp({res.candidates.code}, 'M1');
+            c = res.candidates(forced);
             tc.verifyEqual({c.code, c.status, c.rank, c.near}, {'M1', 'ranked', 1, true});
             tc.verifyEqual(c.mass, res.R.best.mass.total);
             tc.verifyEqual({c.trace.id}, {res.trace(5:end).id});
-            tc.verifyEqual({res.catalog.code}, {gbd.arch.catalog().code});
+            others = res.candidates(~forced);
+            tc.verifyNotEmpty(others);
+            tc.verifyEqual(unique({others.status}), {'not_requested'});
+            tc.verifyTrue(all(arrayfun(@(o) isempty(o.trace) && isempty(o.R), others)));
         end
 
         function testAutoStudyAddsTheSelection(tc)

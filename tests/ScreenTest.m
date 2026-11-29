@@ -4,9 +4,9 @@ classdef ScreenTest < matlab.unittest.TestCase
 %   stand-ins (stubCatalog), or gbd.run screens out a stand-in architecture. The tests
 %   cover the screening entry of the study (windows, sources, texts), a forced
 %   architecture screened out by gbd.run, a ratio outside the window of M1, a coaxial
-%   propeller axis, the direction of rotation and the request of a forced run, the
-%   published limit rows of the stages (none without stages) with their English sources,
-%   and the count of an automatic screening.
+%   propeller axis (M1 screened out, M4 in), the direction of rotation and the request
+%   of a forced run, the published limit rows of the stages (none without stages) with
+%   the English sources of every stage, and the count of an automatic screening.
 %   The parameter model holds the rules of the screening for the real catalog, so the
 %   cases it refuses (a ratio outside every window, an axis no architecture gives) reach
 %   gbd.run only as conflicts, before the trace: they are screened here directly.
@@ -63,7 +63,7 @@ classdef ScreenTest < matlab.unittest.TestCase
             tc.verifyEqual(valueOf(e.inputs, 'i_target'), 6);
         end
 
-        function testCoaxialScreensOutM1(tc)
+        function testCoaxialAxisScreensOutM1AndInM4(tc)
             S = studyRegistry().toStruct(); S.axis_layout = 'coaxial';
             [V, e] = gbd.arch.screen(S, gbd.arch.catalog());
             v = V(strcmp({V.code}, 'M1'));
@@ -74,6 +74,17 @@ classdef ScreenTest < matlab.unittest.TestCase
             tc.verifyEqual(v.reason_en, 'needs an offset propeller axis, which conflicts with axis_layout = coaxial');
             tc.verifyEqual(valueOf(e.outputs, 'axis_ok,M1'), 0);
             tc.verifyEqual(valueOf(e.outputs, 'pass,M1'), 0);
+            % an automatic run at a ratio inside the window of M4, the coaxial
+            % architecture, screens M4 in and M1 out
+            S.architecture = 'auto'; S.n_out_rpm = 9000; S.n_prop_rpm = 1500;      % i = 6
+            [V, e] = gbd.arch.screen(S, gbd.arch.catalog());
+            m4 = V(strcmp({V.code}, 'M4'));
+            tc.verifyEqual([m4.axis_ok, m4.rot_ok, m4.ratio_ok, m4.pass], true(1, 4));
+            tc.verifyEqual(m4.reason_tr, '');
+            tc.verifyFalse(V(strcmp({V.code}, 'M1')).pass);
+            tc.verifyEqual([valueOf(e.outputs, 'i_lo,M4'), valueOf(e.outputs, 'i_hi,M4')], [2.566 10]);
+            tc.verifyEqual(valueOf(e.outputs, 'n_pass'), 1);
+            tc.verifyTrue(all([e.checks.pass]));
         end
 
         function testRotationAndRequest(tc)
@@ -99,9 +110,11 @@ classdef ScreenTest < matlab.unittest.TestCase
 
         function testPublishedLimitsOfTheStages(tc)
             % one input row per stage type of the catalog with its published ratio limits
-            % and its source, and the planet counts with their limit when a planetary stage
-            % is there; the English page names the sources in English. A catalog without
-            % stages (the stand-ins) has no such row
+            % and its source (the planetary stage of M4 is of the type of M1's second
+            % stage: one row for both), and the planet counts with their limit when a
+            % planetary stage is there; the English page names the source of every stage
+            % of the catalog in English. A catalog without stages (the stand-ins) has no
+            % such row
             C = gbd.arch.catalog();
             M1 = C(strcmp({C.code}, 'M1'));
             [~, e] = gbd.arch.screen(studyRegistry().toStruct(), C);
@@ -114,7 +127,9 @@ classdef ScreenTest < matlab.unittest.TestCase
             tc.verifyEqual(src(5:6)', {M1.stages.ref_tr});
             tc.verifySubstring(src{7}, 'AGMA 6123-C16 Tablo 7');
             txt = textOf(gbd.report.entryHtml(e, 4, 'en', [], 'lang'));
-            for ref = {M1.stages.ref_en}
+            stages = [C.stages];
+            tc.verifyGreaterThan(numel(stages), numel(M1.stages));     % not M1's stages alone
+            for ref = {stages.ref_en}
                 tc.verifySubstring(txt, ref{1});
             end
             tc.verifySubstring(txt, 'AGMA 6123-C16 Table 7');

@@ -42,9 +42,11 @@ label_selected;seçilen tasarım (iz: select);selected design (trace: select)
 label_lightest;"en hafif geçerli tasarım (m_max_kg sınırının üstünde; iz: mass)";"lightest valid design (above the m_max_kg limit; trace: mass)"
 label_lightest_plv;"kütle sınırı içindeki en hafif tasarım (çevre hızı sınırının üstünde; iz: stage1, stage2)";"lightest design within the mass limit (above the pitch line speed limit; trace: stage1, stage2)"
 label_lightest_offset;"sınırlar içindeki en hafif tasarım (offset_min_mm sınırının altında; iz: select)";"lightest design within the limits (below the offset_min_mm limit; trace: select)"
+label_lightest_plv_stage1;"kütle sınırı içindeki en hafif tasarım (çevre hızı sınırının üstünde; iz: stage1)";"lightest design within the mass limit (above the pitch line speed limit; trace: stage1)"
 prefix_parameter;parametre:;parameter:
 prefix_assumption;varsayım:;assumption:
 prefix_trace;iz:;trace:
+prefix_app;uygulamanın varsayımı:;assumption of the app:
 src_not_given;(verilmedi);(not given)
 srcnote_1;ISA, deniz seviyesi (gbd.phys.isa);ISA, sea level (gbd.phys.isa)
 srcnote_2;arama aralığı;search range
@@ -78,6 +80,8 @@ srcnote_29;bölüm 9;chapter 9
 srcnote_30;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Table 7
 srcnote_31;Tablo 1, PDF s. 9, dipnot a;Table 1, PDF p. 9, footnote a
 srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF p. 9, footnote a
+srcnote_33;yüzer güneş mili;floating sun shaft
+srcnote_34;geçerli tasarımlar;valid designs
 fig_view_title;%s (seçilen tasarım);%s (selected design)
 fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
 fig_pinion;pinyon;pinion
@@ -290,6 +294,8 @@ arch_M1_name;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset hel
 arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
 arch_M1_name_spur;M1, kaçık düz birinci kademe + planet kademesi;M1, offset spur first stage + planetary stage
 arch_M1_short_spur;kaçık düz birinci kademe + planet;offset spur first stage + planetary
+arch_M4_name;M4, eş eksenli tek planet kademesi;M4, coaxial single planetary stage
+arch_M4_short;tek planet kademesi;single planetary stage
 arch_label_validated;doğrulanmış;validated
 arch_label_experimental;deneysel;experimental
 arch_status_ranked;sıralandı;ranked

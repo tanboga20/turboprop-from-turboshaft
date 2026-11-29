@@ -1,17 +1,18 @@
 classdef ConflictTest < matlab.unittest.TestCase
 %CONFLICTTEST Live ranges, conflicts and complete steps of gbd.params.Registry.
-%   The first twelve tests cover the main conflicts and derived limits: the propeller
+%   The first thirteen tests cover the main conflicts and derived limits: the propeller
 %   speed against the tip Mach limit, the cruise speed alone above it, a driver change
-%   that flags a later input, the maximum continuous power, the coaxial layout without
-%   a coaxial architecture in the catalog, the architecture against the propeller axis
-%   and rotation (and the selectable architectures behind its choices), the propeller
-%   speed share in cruise, the design torque, the static tip limit and the static tip
-%   Mach number below one. The others cover optional inputs, values outside their
-%   static ranges, whole numbers, the source of a cleared input, the ratio hull of the
-%   selectable architectures, an empty range and the conflict struct itself, whose
-%   messages write numbers in the format of their language (gbd.ui.fmt) and round the
-%   bounds of the advice inward, and the rules themselves: a rule reads exactly its
-%   depends, and it bounds an input only by inputs of the same or an earlier step.
+%   that flags a later input, the maximum continuous power, the coaxial layout, which M4
+%   gives, the architecture against the propeller axis and rotation (and the selectable
+%   architectures behind its choices), a forced M4 against them, the propeller speed
+%   share in cruise, the design torque, the static tip limit and the static tip Mach
+%   number below one. The others cover optional inputs, values outside their static
+%   ranges, whole numbers, the source of a cleared input, the ratio hull of the
+%   selectable architectures (the window of a forced one), an empty range and the
+%   conflict struct itself, whose messages write numbers in the format of their language
+%   (gbd.ui.fmt) and round the bounds of the advice inward, and the rules themselves: a
+%   rule reads exactly its depends, and it bounds an input only by inputs of the same or
+%   an earlier step.
 
     methods (Test)
         function testPropSpeedAboveTipLimit(tc)
@@ -44,19 +45,22 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyTrue(any(strcmp({reg.conflicts().id}, 'P_MC_kW')));
         end
 
-        function testCoaxialHasNoArchitectureYet(tc)
-            % the catalog holds no coaxial architecture yet: with the study's forced M1
-            % the conflict falls on architecture, not on the axis; with auto no
-            % architecture is left to select
+        function testCoaxialAutoSelectsM4(tc)
+            % M4 gives a coaxial axis: with the study's forced M1 the coaxial layout is a
+            % conflict of architecture, not of the axis; with auto (prop_rotation 'any')
+            % M4 is selectable and the architecture has no conflict, the propeller speed
+            % being bounded by the window of M4 alone
             reg = studyRegistry(); reg.set('axis_layout', 'coaxial');
             ids = {reg.conflicts().id};
             tc.verifyTrue(any(strcmp(ids, 'architecture')));
             tc.verifyFalse(any(strcmp(ids, 'axis_layout')));
-            reg.set('architecture', 'auto');                          % prop_rotation 'any'
-            c = conflictOf(reg, 'architecture');
-            tc.verifyNotEmpty(c);
-            tc.verifySubstring(c.msg_tr, 'coaxial');
-            tc.verifySubstring(c.msg_en, 'coaxial');
+            reg.set('architecture', 'auto');
+            tc.verifyEqual(gbd.arch.allowedChoices('coaxial', 'any'), {'auto', 'M4'});
+            tc.verifyEmpty(conflictOf(reg, 'architecture'));
+            c = conflictOf(reg, 'n_prop_rpm');                         % the study's i = 12.94 > 10
+            tc.verifySubstring(c.msg_tr, 'seçilebilir mimarilerin (M4) oran pencerelerinin zarfı 2,566 – 10,000');
+            reg.set('n_out_rpm', 9000);                                % i = 5.29, inside the window of M4
+            tc.verifyEmpty(reg.conflicts());
         end
 
         function testArchitectureConflictsWithAxisAndRotation(tc)
@@ -68,9 +72,40 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg.set('prop_rotation', 'any'); reg.set('axis_layout', 'coaxial');
             tc.verifyNotEmpty(conflictOf(reg, 'architecture'));       % M1 needs an offset axis
             reg.set('prop_rotation', 'opposite'); reg.set('architecture', 'auto');
-            c = conflictOf(reg, 'architecture');                      % no coaxial architecture turns opposite in the catalog
+            c = conflictOf(reg, 'architecture');                      % the coaxial M4 turns the same way
             tc.verifySubstring(c.msg_tr, 'coaxial'); tc.verifySubstring(c.msg_en, 'opposite');
             reg.set('axis_layout', 'any'); tc.verifyEmpty(reg.conflicts());
+        end
+
+        function testForcedM4AgainstTheAxisAndRotation(tc)
+            % a forced M4 names what it needs or does against the inputs that do not
+            % match it: the coaxial axis, the same direction of rotation; then the
+            % architectures to choose instead, or what to change when none is selectable
+            reg = studyRegistry(); reg.set('architecture', 'M4');      % the study: offset, rotation any
+            c = conflictOf(reg, 'architecture');
+            tc.verifyEqual(c.msg_tr, ['architecture = M4, M4 eş eksen ister; axis_layout = offset ile ' ...
+                'çelişiyor. Otomatik ya da şunlardan birini seçin: M1.']);
+            tc.verifyEqual(c.msg_en, ['architecture = M4: M4 needs a coaxial propeller axis; conflicts with ' ...
+                'axis_layout = offset. Choose automatic or one of these: M1.']);
+            tc.verifyEqual(c.with, {'axis_layout', 'prop_rotation'});
+            reg.set('axis_layout', 'coaxial'); reg.set('prop_rotation', 'opposite');
+            c = conflictOf(reg, 'architecture');
+            tc.verifyEqual(c.msg_tr, ['architecture = M4, M4 pervaneyi motor çıkış miline göre aynı yönde ' ...
+                'döndürür; prop_rotation = opposite ile çelişiyor. axis_layout ya da prop_rotation değiştirin.']);
+            tc.verifyEqual(c.msg_en, ['architecture = M4: M4 turns the propeller in the same direction as the ' ...
+                'engine output shaft; conflicts with prop_rotation = opposite. Change axis_layout or prop_rotation.']);
+            reg.set('axis_layout', 'any');                             % M1 turns opposite: selectable
+            c = conflictOf(reg, 'architecture');
+            tc.verifySubstring(c.msg_tr, 'prop_rotation = opposite ile çelişiyor. Otomatik ya da şunlardan birini seçin: M1.');
+            % the ratio is bounded by the window of the forced M4 even when the axis asked
+            % for makes it unselectable, and the message names it as the forced one
+            reg.set('prop_rotation', 'any'); reg.set('axis_layout', 'offset');
+            c = conflictOf(reg, 'n_prop_rpm');                         % the study's i = 12.94
+            tc.verifyEqual(c.lo, 22000 / 10, 'RelTol', 1e-12);
+            tc.verifySubstring(c.msg_tr, 'i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10,000 dışında');
+            tc.verifySubstring(c.msg_en, ['i = 12.94, outside the ratio window of the forced architecture (M4), ' ...
+                '2.566 – 10.000']);
+            tc.verifyFalse(contains(c.msg_tr, 'seçilebilir'));
         end
 
         function testSelectableArchitecturesAndTheirChoices(tc)
@@ -86,6 +121,8 @@ classdef ConflictTest < matlab.unittest.TestCase
             end
             tc.verifyFalse(any(strcmp(gbd.arch.selectable('coaxial', 'any'), 'M1')));
             tc.verifyFalse(any(strcmp(gbd.arch.selectable('any', 'same'), 'M1')));
+            tc.verifyFalse(any(strcmp(gbd.arch.selectable('offset', 'any'), 'M4')));
+            tc.verifyFalse(any(strcmp(gbd.arch.selectable('any', 'opposite'), 'M4')));
             tc.verifyEqual(gbd.arch.selectable('coaxial', 'opposite'), {});    % none in the catalog
             tc.verifyEqual(gbd.arch.allowedChoices('any', 'any'), [{'auto'}, {C.code}]);
             tc.verifyEqual(gbd.arch.allowedChoices('coaxial', 'opposite'), {});
@@ -272,16 +309,16 @@ classdef ConflictTest < matlab.unittest.TestCase
             end
             % a dot in Turkish only groups three digits
             tc.verifyEmpty(regexp(C.msg_tr, '\d\.(\d{1,2}|\d{4,})(?!\d)', 'match'), 'a decimal point in the Turkish text');
-            % a choice: the architecture and what does not match it, then what to change
-            % (no architecture is selectable with a coaxial axis); the inputs behind its
-            % rule, no range
+            % a choice: the architecture and what does not match it, then what to choose
+            % (M4 is selectable with a coaxial axis and either rotation); the inputs behind
+            % its rule, no range
             reg.set('axis_layout', 'coaxial');
             c = conflictOf(reg, 'architecture');
             tc.assertNumElements(c, 1);
             tc.verifyEqual(c.msg_tr, ['architecture = M1, M1 kaçık eksen ister; axis_layout = coaxial ' ...
-                'ile çelişiyor. axis_layout ya da prop_rotation değiştirin.']);
+                'ile çelişiyor. Otomatik ya da şunlardan birini seçin: M4.']);
             tc.verifyEqual(c.msg_en, ['architecture = M1: M1 needs an offset propeller axis; conflicts ' ...
-                'with axis_layout = coaxial. Change axis_layout or prop_rotation.']);
+                'with axis_layout = coaxial. Choose automatic or one of these: M4.']);
             tc.verifyEqual(c.with, {'axis_layout', 'prop_rotation'});
             tc.verifyTrue(isnan(c.lo) && isnan(c.hi));
             reg.set('prop_rotation', 'same');                 % both properties named
@@ -334,10 +371,8 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.assertEqual({c.id}, {'n_prop_rpm'});
             tc.verifySubstring(c.msg_en, 'Enter 538.28 rpm or more (allowed range 538.28 – 1,703.5 rpm)');
             tc.verifySubstring(c.msg_tr, '538,28 rpm ya da üstünde bir değer girin');
-            tc.verifySubstring(c.msg_tr, ['i = 40,00, seçilebilir mimarilerin (M1) oran pencerelerinin ' ...
-                'zarfı 6,933 – 37,156 dışında']);
-            tc.verifySubstring(c.msg_en, ['i = 40.00, outside the hull of the ratio windows of the ' ...
-                'selectable architectures (M1), 6.933 – 37.156']);
+            tc.verifySubstring(c.msg_tr, 'i = 40,00, zorlanan mimarinin (M1) oran penceresi 6,933 – 37,156 dışında');
+            tc.verifySubstring(c.msg_en, 'i = 40.00, outside the ratio window of the forced architecture (M1), 6.933 – 37.156');
         end
 
         function testRangeOf(tc)
@@ -378,15 +413,24 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.assertEqual({C.id}, {'n_prop_rpm'});
             tc.verifyEqual(sort(C.with), sort({'n_out_rpm', 'architecture', 'axis_layout', 'prop_rotation'}));
             tc.verifyEqual(C.hi, 22000 / 6.933, 'RelTol', 1e-12);
-            tc.verifySubstring(C.msg_tr, ['i = 6,29, seçilebilir mimarilerin (M1) oran pencerelerinin ' ...
-                'zarfı 6,933 – 37,156 dışında']);
-            % auto: the hull of the selectable architectures, here M1 alone
+            tc.verifySubstring(C.msg_tr, 'i = 6,29, zorlanan mimarinin (M1) oran penceresi 6,933 – 37,156 dışında');
+            % auto: the hull of the selectable architectures, with the study's offset axis
+            % M1 alone, with either axis M1 and M4: from the lower end of M4 to the upper
+            % end of M1
             reg.set('architecture', 'auto');
             [lo, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
             tc.verifyEqual([lo hi], [22000 / 37.156, 22000 / 6.933], 'RelTol', 1e-12);
+            reg.set('axis_layout', 'any');
+            reg.set('n_prop_rpm', 500);                                % i = 44
+            c = conflictOf(reg, 'n_prop_rpm');
+            tc.verifySubstring(c.msg_tr, 'i = 44,00, seçilebilir mimarilerin (M1, M4) oran pencerelerinin zarfı 2,566 – 37,156 dışında');
+            tc.verifySubstring(c.msg_en, ['i = 44.00, outside the hull of the ratio windows of the selectable ' ...
+                'architectures (M1, M4), 2.566 – 37.156']);
             tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'lo'), 6.933);
             tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'hi'), 37.156);
-            tc.verifyTrue(isnan(gbd.arch.hull('auto', 'coaxial', 'any', 'hi')));    % nothing selectable
+            tc.verifyEqual(gbd.arch.hull('auto', 'any', 'any', 'lo'), 2.566);
+            tc.verifyEqual(gbd.arch.hull('auto', 'coaxial', 'any', 'hi'), 10);       % M4 alone
+            tc.verifyTrue(isnan(gbd.arch.hull('auto', 'coaxial', 'opposite', 'hi')));    % nothing selectable
             tc.verifyEqual(gbd.arch.hull('M1', 'coaxial', 'same', 'hi'), 37.156);   % a forced one: its own window
             tc.verifyError(@() gbd.arch.hull('M9', 'offset', 'any', 'lo'), 'gbd:arch:unknown');
             tc.verifyError(@() gbd.arch.hull('M1', 'offset', 'any', 'mid'), 'gbd:arch:side');

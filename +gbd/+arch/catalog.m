@@ -53,9 +53,9 @@ function [C, types] = catalog()
 %               part id, as is that of every object of the part), counts (struct of
 %               text for a part that names a count, such as counts.planet = '5') and the
 %               points input and output [x y z] where the labels of the power flow
-%               stand, any margin from the drawing already added; a legend names each
-%               part by the dictionary row fig_<part>, its %s filled from counts
-%               (gbd.viz.partTexts)
+%               stand, any margin from the drawing already added (the views place the
+%               labels at these points and add none); a legend names each part by the
+%               dictionary row fig_<part>, its %s filled from counts (gbd.viz.partTexts)
 %   The result views (gbd.report.summaryText, gbd.report.figures, gbd.report.writeHtml,
 %   GearboxDesigner) take these two handles from the catalog of the run (res.catalog)
 %   by the code of the shown architecture (res.arch); of a design L they read no field
@@ -90,14 +90,30 @@ function [C, types] = catalog()
 %   Systems, chapter 9 (planetary gear trains). It reads planet_counts, stage1_tooth
 %   and, as an architecture with an offset axis, offset_min_mm. Its description is
 %   gbd.arch.m1.describe, its drawing gbd.viz.drawM1.
+%
+%   M4, a single planetary stage (sun input, fixed ring, carrier output) on the axis of
+%   the engine output shaft: that shaft drives the sun through a floating quill shaft and
+%   the carrier drives the propeller shaft, so the propeller axis is coaxial, and the
+%   stage with its fixed ring keeps the direction of rotation: the propeller turns the
+%   same way as the engine output shaft (Lynwander, Gear Drive Systems, chapter 9). Its
+%   stage is of the planetary stage type, its range that of its tooth-count search
+%   (gbd.arch.m4.ranges: zs 17 to 60, zp 17 to 70), 2 + 2 x 17/60 = 2.5667 to
+%   2 + 2 x 70/17 = 10.235, within its published limits 2 to 10: its window is 2.566 to
+%   10 (M4Test computes it again). It reads planet_counts; without an axis offset it does
+%   not read offset_min_mm. Its run is gbd.arch.m4.run, its description
+%   gbd.arch.m4.describe, its drawing gbd.viz.drawM4.
 
 persistent cache stageTypes
 if isempty(cache)
     stageTypes = typesOfStages();
-    cache = struct('code', {'M1'}, 'axis', {'offset'}, 'rotation', {'opposite'}, ...
-        'paths', {1}, 'stages', {m1Stages(stageTypes)}, 'window', {[6.933 37.156]}, ...
-        'reads', {{'planet_counts', 'stage1_tooth', 'offset_min_mm'}}, 'run', {@gbd.arch.m1.run}, ...
-        'describe', {@gbd.arch.m1.describe}, 'draw', {@gbd.viz.drawM1});
+    cache = struct('code', {'M1', 'M4'}, 'axis', {'offset', 'coaxial'}, ...
+        'rotation', {'opposite', 'same'}, 'paths', {1, 1}, ...
+        'stages', {m1Stages(stageTypes), m4Stages(stageTypes)}, ...
+        'window', {[6.933 37.156], [2.566 10]}, ...
+        'reads', {{'planet_counts', 'stage1_tooth', 'offset_min_mm'}, {'planet_counts'}}, ...
+        'run', {@gbd.arch.m1.run, @gbd.arch.m4.run}, ...
+        'describe', {@gbd.arch.m1.describe, @gbd.arch.m4.describe}, ...
+        'draw', {@gbd.viz.drawM1, @gbd.viz.drawM4});
 end
 C = cache;
 types = stageTypes;
@@ -123,4 +139,13 @@ s = struct('kind', {'parallel', planetary.kind}, 'tooth', {'input', planetary.to
     'search', {[2.6 3.8], [2 + 2 * 15 / 45, 2 + 2 * 70 / 18]}, ...
     'published', {limits, planetary.published}, ...
     'ref_tr', {parallel(1).ref_tr, planetary.ref_tr}, 'ref_en', {parallel(1).ref_en, planetary.ref_en});
+end
+
+function s = m4Stages(T)
+% The one stage of M4: a planetary stage, its ratio 2 + 2 zp/zs over the search ranges
+% of gbd.arch.m4.ranges (zs 17 to 60, zp 17 to 70).
+planetary = T(strcmp({T.kind}, 'planetary'));
+s = struct('kind', planetary.kind, 'tooth', planetary.tooth, ...
+    'search', [2 + 2 * 17 / 60, 2 + 2 * 70 / 17], 'published', planetary.published, ...
+    'ref_tr', planetary.ref_tr, 'ref_en', planetary.ref_en);
 end

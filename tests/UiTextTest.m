@@ -157,6 +157,25 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifyTrue(all(strlength(strtrim(T.en)) > 0 & ~ismissing(T.en)), 'English text of every id');
         end
 
+        function testEveryArchitectureHasItsNames(tc)
+            % each code of the catalog has its name and short name, arch_<code>_name and
+            % arch_<code>_short, in both languages: its description and the choices of
+            % the architecture input read them, and without the short name
+            % gbd.arch.genericName would say '—' without an error
+            T = readDictionary();
+            for code = {gbd.arch.catalog().code}
+                for row = strcat('arch_', code{1}, {'_name', '_short'})
+                    k = find(T.id == row{1});
+                    tc.assertNumElements(k, 1, row{1});
+                    tc.verifyGreaterThan(strlength(strtrim([T.tr(k), T.en(k)])), [0 0], row{1});
+                end
+                for lang = {'tr', 'en'}
+                    tc.verifyEqual(gbd.arch.genericName(code{1}, lang{1}), ...
+                        [code{1} ' · ' gbd.ui.str(['arch_' code{1} '_short'], lang{1})], [code{1} ' ' lang{1}]);
+                end
+            end
+        end
+
         function testTextsOfBothLanguages(tc)
             tc.verifyEqual(gbd.ui.str('html_title', 'tr'), 'Hesap izi raporu');
             tc.verifyEqual(gbd.ui.str('html_title', 'en'), 'Calculation trace report');

@@ -12,7 +12,9 @@ function [best, best_N, keep, why, shown] = pick(D, group, lim, G)
 %   Three filters are applied in this order, each to the designs the earlier ones left:
 %     mass     key.mass <= m_max
 %     plv      all(key.v <= key.v_max): the pitch line speed of every stage within its limit
-%     offset   offset_min is NaN, or key.offset >= offset_min
+%     offset   offset_min is NaN, the design has no axis offset (key.offset NaN: a
+%              coaxial architecture, to which offset_min does not apply), or
+%              key.offset >= offset_min
 %   keep (1xn logical) marks the designs that pass all three; why holds the number each
 %   filter removed (why.mass, why.plv, why.offset), so numel(D) less the three is
 %   nnz(keep). Among the kept designs the selection is the first of
@@ -43,7 +45,8 @@ keys = reshape([D.key], 1, []);
 m = [keys.mass];
 ok_m = m <= lim.m_max;
 ok_v = arrayfun(@(k) all(k.v <= k.v_max), keys);
-ok_a = isnan(lim.offset_min) | [keys.offset] >= lim.offset_min;
+a = [keys.offset];
+ok_a = isnan(lim.offset_min) | isnan(a) | a >= lim.offset_min;
 left = {true(size(m)), ok_m, ok_m & ok_v, ok_m & ok_v & ok_a};   % before and after each filter
 keep = left{4};
 why = struct('mass', nnz(~left{2}), 'plv', nnz(left{2} & ~left{3}), 'offset', nnz(left{3} & ~left{4}));

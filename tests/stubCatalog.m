@@ -96,8 +96,10 @@ d = struct('name', name, 'short', short, 'teeth', teeth, 'modules', modules, 'of
 end
 
 function p = stubDraw(ax, ~)
-% One cylinder for a stand-in design (the draw of gbd.arch.catalog).
+% One cylinder for a stand-in design (the draw of gbd.arch.catalog): the input label at
+% its foot, the output label 15 mm below its top, the margin included as the catalog's
+% draw contract says.
 [X, Y, Z] = cylinder(20, 24);
 h = surface(ax, X, Y, 200 * Z, 'Tag', 'shaft', 'FaceColor', [0.62 0.65 0.70], 'EdgeColor', 'none');
-p = struct('parts', {{'shaft'}}, 'h', h, 'counts', struct(), 'input', [0 0 0], 'output', [0 0 200]);
+p = struct('parts', {{'shaft'}}, 'h', h, 'counts', struct(), 'input', [0 0 0], 'output', [0 0 185]);
 end

@@ -148,7 +148,7 @@ classdef BlocksTest < matlab.unittest.TestCase
 
         function testPlanetarySetsCountIndependently(tc)
             % the sets and the number passing each rule, counted independently with
-            % array operations (countPlanetary below)
+            % array operations (countPlanetary, shared with M4Test)
             r = struct('zs', 17:60, 'zp', 17:70);
             cases = {6 * [0.995 1.005], [3 4 5], 1.0       % a narrow window
                      [2.566 10],        [3 4 5], 1.0       % every stage ratio up to the published limit
@@ -275,6 +275,28 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifySubstring(en, '210');                       % the smallest v/v_max: 210/200
             tc.verifySubstring(en, 'v = 210 m/s, v_max = 200 m/s, v/v_max = 1.05');
             tc.verifySubstring(tr, 'v = 210 m/s, v_max = 200 m/s, v/v_max = 1,05');
+        end
+
+        function testOffsetLimitPassesADesignWithoutOffset(tc)
+            % offset_min applies to the architectures with an axis offset only: a design
+            % without one (key.offset NaN, a coaxial architecture) passes the offset
+            % filter whatever offset_min is, so an automatic run with offset_min_mm given
+            % keeps the coaxial designs; a design with an offset below it is removed
+            key = @(m, a) struct('mass', m, 'ratio', 6, 'ratio_err', 0, 'hunt', true, 'v', 50, ...
+                'v_max', 100, 'offset', a);
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', 90);
+            D = struct('key', {key(52, NaN), key(50, NaN), key(51, NaN)});
+            [best, best_N, keep, why, shown] = gbd.arch.select.pick(D, [1 1 2], lim);
+            tc.verifyEqual(keep, [true true true]);
+            tc.verifyEqual(why, struct('mass', 0, 'plv', 0, 'offset', 0));
+            tc.verifyEqual({best.key.mass, shown}, {50, 2});
+            tc.verifyEqual(cellfun(@(L) L.key.mass, best_N), [50 51]);
+            % the rule is that of each design: one with an offset below the limit goes
+            D = struct('key', {key(52, NaN), key(50, 80), key(51, 120)});
+            [best, ~, keep, why] = gbd.arch.select.pick(D, [1 1 1], lim);
+            tc.verifyEqual(keep, [true false true]);
+            tc.verifyEqual(why.offset, 1);
+            tc.verifyEqual(best.key.mass, 51);
         end
 
         function testEmptyMessageCountsOverTheDesignsEachFilterReceived(tc)
@@ -455,24 +477,5 @@ for k = 1:numel(D)
     D(k).key = struct('mass', L.mass.total, 'ratio', L.t.i, 'ratio_err', abs(L.t.i / in.i_target - 1), ...
         'hunt', L.t.hunt_sp && L.t.hunt_pr, 'v', [L.s1.r.v, L.s2.r_sp.v], 'v_max', [200 100], ...
         'offset', L.s1.g.a);
-end
-end
-
-function [n, list] = countPlanetary(r, win, N_list, c_min)
-% The (zs, zp, N) sets of a planetary stage counted with array operations, without a
-% loop: all of them, then those passing each rule in turn (ratio window, published upper
-% limit 10, assembly, gap between neighbouring planets); list holds [N zs zp] of the
-% sets passing every rule, sorted by N, zs, zp.
-[zs, zp, N] = ndgrid(r.zs, r.zp, N_list);
-zr = zs + 2 * zp;
-i = 1 + zr ./ zs;
-a = i >= win(1) & i <= win(2);
-b = a & i <= 10;
-c = b & mod(zs + zr, N) == 0;
-d = c & (zs + zp) .* sin(pi ./ N) - (zp + 2) >= c_min;
-n = [numel(zs), nnz(a), nnz(b), nnz(c), nnz(d)];
-list = sortrows([N(d), zs(d), zp(d)]);
-if isempty(list)
-    list = zeros(0, 3);
 end
 end

@@ -1,0 +1,341 @@
+classdef M4Test < matlab.unittest.TestCase
+%M4TEST M4, the single planetary stage: its catalog entry, its tooth sets, its run and its views.
+%   The class setup runs the coaxial case once, archCase('M4', 9000, 1500) (i = 6, an
+%   output torque of about 5.7 kN·m), and times it. The tests cover the window of M4,
+%   computed again from its search ranges and the published limits, and the rest of its
+%   catalog entry; the counts of its tooth-count rules against a recount independent of
+%   the code under test; that run (its time, its trace and texts, the result and the
+%   design key, the blocks each design is built from and its masses and housing against
+%   an independent computation, its description and summary, its drawing and figures);
+%   the first stage of the PT6 turboshaft against the rules; and the runs that stop: no
+%   tooth set with five planets, no valid design and the mass limit.
+%   No run here stops on the pitch line speed limit of 100 m/s: a search over the
+%   parameter ranges found no valid M4 design above 86 m/s (the planet bearing stops
+%   the faster designs first).
+
+    properties
+        Res     % gbd.run(archCase('M4', 9000, 1500)): the coaxial case, a forced M4 run
+        Time    % its run time [s]
+    end
+
+    methods (TestClassSetup)
+        function runTheCoaxialCase(tc)
+            S = archCase('M4', 9000, 1500);                     % i = 6; output torque about 5.7 kN·m
+            t0 = tic;
+            tc.Res = gbd.run(S);
+            tc.Time = toc(t0);
+        end
+    end
+
+    methods (Test)
+        % ---- the catalog entry
+        function testWindow(tc)                                % computed again from its own ranges
+            C = gbd.arch.catalog(); m4 = C(strcmp({C.code}, 'M4'));
+            r = gbd.arch.m4.ranges();                          % i = 1 + z_r/z_s, z_r = z_s + 2 z_p
+            srch = 2 + 2 * [min(r.zp) / max(r.zs), max(r.zp) / min(r.zs)];
+            pub = m4.stages(1).published;
+            w = [floor(1000 * max(srch(1), pub(1))), ceil(1000 * min(srch(2), pub(2)))] / 1000;   % rounded outward
+            tc.verifyEqual(m4.window, w, 'AbsTol', 1e-12);
+            tc.verifyEqual(m4.window, [2.566 10]);
+        end
+
+        function testCatalogEntry(tc)
+            % a coaxial axis, the propeller turning the same way as the engine output
+            % shaft, one power path and one planetary stage of the catalog's planetary
+            % type (its published limits and their sources) with the stage ratios of the
+            % search ranges; the input it reads and its three handles; the ranges: at
+            % least 17 teeth, the tip clearance of rgb_inputs
+            [C, types] = gbd.arch.catalog();
+            m4 = C(strcmp({C.code}, 'M4'));
+            tc.assertNumElements(m4, 1);
+            tc.verifyEqual({m4.axis, m4.rotation, m4.paths}, {'coaxial', 'same', 1});
+            tc.verifyNumElements(m4.stages, 1);
+            tc.verifyEqual(rmfield(m4.stages, 'search'), types(strcmp({types.kind}, 'planetary')));
+            r = gbd.arch.m4.ranges();
+            tc.verifyEqual({r.zs, r.zp, r.c_min}, {17:60, 17:70, rgb_inputs().tip_clear_min});
+            tc.verifyEqual(m4.stages.search, 2 + 2 * [17 / 60, 70 / 17], 'RelTol', 1e-15);
+            tc.verifyEqual(m4.reads, {'planet_counts'});
+            tc.verifyEqual(cellfun(@func2str, {m4.run, m4.describe, m4.draw}, 'UniformOutput', false), ...
+                {'gbd.arch.m4.run', 'gbd.arch.m4.describe', 'gbd.viz.drawM4'});
+        end
+
+        % ---- the coaxial case
+        function testCountsEqualAnIndependentRecount(tc)
+            % the counts of teeth.rules, the (z_s, z_p, N) sets passing each rule in
+            % turn and those of each planet count, against a recount independent of the
+            % code under test (countPlanetary: every set of the ranges with array
+            % operations) over the stage ratio window i_target (1 ± i_tol) of the run
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            in = res.R.in;
+            win = in.i_target * [1 - in.i_tol, 1 + in.i_tol];
+            [n, list] = countPlanetary(struct('zs', 17:60, 'zp', 17:70), win, in.N_list, 1.0);
+            out = entryOf(res.trace, 'teeth.rules').outputs;
+            tc.verifyEqual(cellfun(@(id) valueOf(out, id), {'n_space', 'n_ratio', 'n_published', ...
+                'n_assembly', 'n_gap'}), n);
+            perN = arrayfun(@(N) nnz(list(:, 1) == N), in.N_list);
+            tc.verifyEqual(arrayfun(@(N) valueOf(out, sprintf('n_sets,N=%d', N)), in.N_list), perN);
+            tc.verifyEqual(res.R.n_sets, perN);
+            tc.verifyGreaterThan(n(5), 0);
+        end
+
+        function testCoaxialStudyRun(tc)
+            res = tc.Res;
+            tc.verifyLessThan(tc.Time, 6);                      % twice the M4 budget (3 s)
+            tc.verifyTrue(res.ok, res.message_en);
+            tc.verifyEqual({res.mode, res.arch}, {'forced', 'M4'});
+            tc.verifyEqual({res.trace(5:end).id}, {'teeth.rules','stage1','layout.shafts','layout.bearings', ...
+                'layout.critical','mass','select'});
+            verifyTraceTexts(tc, res.trace);
+            ax = drawn(res);
+            tc.addTeardown(@close, ancestor(ax, 'figure'));
+            tc.verifyNumElements(findobj(ax, 'Tag', 'planet', 'Type', 'surface'), res.R.best.t.N);
+        end
+
+        function testResultHoldsTheGroupsAndTheDesignKey(tc)
+            % the fields of an architecture result: one group per planet count, nothing
+            % pruned, the valid designs of each group; each selected design with the
+            % fields of an M4 design and its key: the sun-planet pitch line speed against
+            % the limit of a spur stage, no axis offset (coaxial)
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            R = res.R;
+            tc.verifyEqual(R.arch, 'M4');
+            tc.verifyEqual(R.in, gbd.arch.baseInputs(res.params));
+            tc.verifyEqual([R.groups.key], R.in.N_list);
+            tc.verifyEqual({R.groups.label}, arrayfun(@(N) sprintf('N = %d', N), R.in.N_list, 'UniformOutput', false));
+            tc.verifyEqual(R.n_pruned, zeros(1, numel(R.in.N_list)));
+            tc.verifyEqual(R.n_designs, arrayfun(@(N) nnz(arrayfun(@(d) d.t.N == N, R.designs)), R.in.N_list));
+            tc.verifyEqual(numel(R.best_N), numel(R.in.N_list));
+            designs = [{R.best}, R.best_N(~cellfun(@isempty, R.best_N))];
+            for j = 1:numel(designs)
+                L = designs{j};
+                tc.verifyEqual(sort(fieldnames(L))', sort({'t', 's', 'quill', 'prop', 'mass', 'env', 'key'}));
+                k = L.key;
+                tc.verifyEqual(fieldnames(k)', {'mass', 'ratio', 'ratio_err', 'hunt', 'v', 'v_max', 'offset'});
+                tc.verifyEqual(k.mass, L.mass.total);
+                tc.verifyEqual(k.ratio, 1 + L.t.zr / L.t.zs, 'RelTol', 1e-15);
+                tc.verifyEqual(k.ratio_err, abs(k.ratio / R.in.i_target - 1), 'RelTol', 1e-12);
+                tc.verifyEqual(k.hunt, gcd(L.t.zs, L.t.zp) == 1 && gcd(L.t.zp, L.t.zs + 2 * L.t.zp) == 1);
+                tc.verifyEqual(k.v, L.s.r_sp.v);
+                tc.verifyEqual(k.v_max, 100);
+                tc.verifyTrue(isnan(k.offset));
+            end
+            m = arrayfun(@(d) d.mass.total, R.designs);
+            tc.verifyLessThanOrEqual(R.best.mass.total, min(m) + R.in.select_band);
+        end
+
+        function testDesignIsBuiltFromTheBlocks(tc)
+            % the sun is driven by the engine output shaft: the stage sized at the
+            % design torque and the output speed, the input shaft a quill shaft of
+            % length b + 60 mm that carries the sun, the propeller shaft driven by the
+            % carrier
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;
+            in = res.R.in;
+            set = gbd.arch.stage.planetarySets(struct('zs', L.t.zs, 'zp', L.t.zp), in.i_target * ...
+                [1 - in.i_tol, 1 + in.i_tol], L.t.N, 1.0);
+            tc.assertNumElements(set, 1);
+            tc.verifyEqual(L.t, set);
+            tc.verifyTrue(isequaln(L.s, gbd.arch.stage.planetarySize(set, in.T_PT, in.n_PT, in)));
+            m_sun = rgb_mass('sun', in, L.s.ds, L.s.b);
+            tc.verifyEqual(L.quill, gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, L.s.b + 60, m_sun, in));
+            tc.verifyEqual(L.prop, gbd.arch.layout.propShaft(in));
+            tc.verifyEqual([in.T_PT, in.n_PT], [res.params.T_design_Nm, 9000]);
+        end
+
+        function testMassAndHousingEqualAnIndependentComputation(tc)
+            % every part mass and the housing envelope of the selected design, from its
+            % main dimensions with the formulas of the rough mass model written out here:
+            % the parts of the planetary stage, the quill shaft (b + 60 mm long) and the
+            % propeller shaft with its flange, two rollers and a QJ on the propeller
+            % shaft only, a cylindrical housing around the one axis
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;
+            in = res.R.in;
+            s = L.s;  q = L.quill.sh;  p = L.prop.sh;
+            rho = in.rho_steel;
+            disc = @(d, b) rho * pi / 4 * d^2 * b;
+            tube = @(d_o, d_i, len) rho * pi / 4 * (d_o^2 - d_i^2) * len;
+            bearing = @(d, k) 0.55 * rho * pi / 4 * ((1.6 * d + 20)^2 - d^2) * 0.22 * (1.6 * d + 20) * k;
+            D_h = s.dr + 2.5 * s.m + 7 * s.m;
+            t_c = 0.25 * s.b;
+            d_c = s.ds + 2 * s.dp;
+            m.sun = 0.7 * disc(s.ds, s.b);
+            m.planets = L.t.N * s.m_planet;
+            m.ring = 1.3 * rho * pi / 4 * (D_h^2 - (s.dr - 2 * s.m)^2) * s.b;
+            m.carrier = 2 * 0.55 * disc(d_c, t_c) + L.t.N * tube(s.brg.d_pin, 0.5 * s.brg.d_pin, s.b + 2 * t_c);
+            m.shafts = tube(q.d_o, q.d_i, s.b + 60) + tube(p.d_o, p.d_i, in.prop_span + 0.5 * in.prop_overhang + 50) ...
+                + 0.7 * disc(2 * p.d_o, 20);
+            m.bearings = 2 * bearing(p.d_o, 1) + bearing(p.d_o, 1.2);
+            D_z = D_h + 30;
+            L_g = (s.b + 2 * t_c + 30) + 200;
+            m.housing = in.rho_al * (pi * D_z * L_g + 2 * pi / 4 * D_z^2) * in.housing_wall * in.housing_factor;
+            m.accessory = in.m_accessory;
+            subtotal = m.sun + m.planets + m.ring + m.carrier + m.shafts + m.bearings + m.housing + m.accessory;
+            m.misc = in.misc_share * subtotal;
+            m.total = subtotal + m.misc;
+            for f = reshape(fieldnames(m), 1, [])
+                tc.verifyEqual(L.mass.(f{1}), m.(f{1}), 'RelTol', 1e-12, f{1});
+            end
+            tc.verifyEqual(sort(fieldnames(L.mass)), sort(fieldnames(m)));
+            tc.verifyEqual([L.env.a, L.env.D_h, L.env.D_z, L.env.L_g], [0, D_h, D_z, L_g], 'RelTol', 1e-12);
+            tc.verifyEqual(valueOf(entryOf(res.trace, 'mass').outputs, 'm_total'), m.total, 'RelTol', 1e-12);
+        end
+
+        function testDescriptionAndSummary(tc)
+            % the name and short name from the dictionary, the tooth counts with the
+            % planet count after them, the module in the number format of the language,
+            % no axis offset; the summary has no offset line and its lowest safety
+            % factors are those of the stage
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;  t = L.t;
+            for lang = {'tr', 'en'}
+                T = gbd.ui.str(lang{1});
+                d = gbd.arch.m4.describe(L, lang{1});
+                tc.verifyEqual({d.name, d.short}, {T.arch_M4_name, T.arch_M4_short}, lang{1});
+                tc.verifyEqual(d.teeth, sprintf('z_s/z_p/z_r = %d/%d/%d · N = %d', t.zs, t.zp, t.zr, t.N));
+                tc.verifyEqual(d.modules, ['m = ' gbd.ui.fmt(L.s.m, lang{1}, 'Decimals', 2) ' mm']);
+                tc.verifyTrue(isnan(d.offset));
+                tc.verifyEqual(d.ratio, t.i);
+                tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
+                [~, rows] = gbd.report.summaryText(res, lang{1});
+                tc.verifyEqual(rows(1:6, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, T.sum_mass, ...
+                    T.sum_safety, T.sum_per_group}, lang{1});
+                tc.verifyEqual(rows{1, 2}, [d.name ' · ' T.arch_label_experimental], lang{1});
+            end
+            tc.verifyEqual(gbd.arch.m4.describe(L, 'tr').name, 'M4, eş eksenli tek planet kademesi');
+            tc.verifyEqual(gbd.arch.m4.describe(L, 'en').name, 'M4, coaxial single planetary stage');
+            tc.verifyEqual(gbd.arch.genericName('M4', 'en'), 'M4 · single planetary stage');
+            tc.verifyError(@() gbd.arch.m4.describe(L, 'de'), 'gbd:ui:lang');
+        end
+
+        function testDrawM4UsesDesignDimensions(tc)
+            % the parts in legend order, one object of each with its part as the Tag,
+            % the planet count, the label points with their margins (above the free end
+            % of the input shaft, 8 mm above the outer diameter of the ring; 15 mm below
+            % the bottom of the propeller flange rim); the sun on the propeller axis, N
+            % planets on the circle
+            % of diameter d_s + d_p, the transparent ring with the outer diameter D_h of
+            % the mass model, the carrier plates of diameter d_s + 2 d_p
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;  s = L.s;
+            fig = figure('Visible', 'off');
+            tc.addTeardown(@close, fig);
+            ax = axes(fig);
+            p = gbd.viz.drawM4(ax, L);
+            tc.verifyEqual(p.parts, {'sun', 'planet', 'ring', 'carrier', 'shaft'});
+            tc.verifyEqual(arrayfun(@(h) h.Tag, p.h, 'UniformOutput', false), p.parts);
+            tc.verifyEqual(p.counts.planet, sprintf('%d', L.t.N));
+            x_sun = 15 + 0.25 * s.b;                            % the planets' face, past the first carrier plate
+            tc.verifyEqual(p.input, [x_sun - 60, 0, L.env.D_h / 2 + 8], 'AbsTol', 1e-9);
+            tc.verifyEqual(p.output, [L.env.L_g + 40, 0, -L.prop.sh.d_o - 15], 'AbsTol', 1e-9);
+            sun = findobj(ax, 'Tag', 'sun', 'Type', 'surface');
+            tc.assertNumElements(sun, 1);
+            tc.verifyEqual(max(hypot(sun.YData(:), sun.ZData(:))), s.ds / 2 + s.m, 'AbsTol', 0.05 * s.m);
+            tc.verifyEqual([min(sun.XData(:)), max(sun.XData(:))], x_sun + [0, s.b], 'AbsTol', 1e-9);
+            planets = findobj(ax, 'Tag', 'planet', 'Type', 'surface');
+            tc.verifyNumElements(planets, L.t.N);
+            for h = reshape(planets, 1, [])
+                c = [(max(h.YData(:)) + min(h.YData(:))) / 2, (max(h.ZData(:)) + min(h.ZData(:))) / 2];
+                tc.verifyEqual(norm(c), (s.ds + s.dp) / 2, 'AbsTol', 0.05 * s.m);
+            end
+            ring = findobj(ax, 'Tag', 'ring', 'Type', 'surface');
+            tc.verifyTrue(all([ring.FaceAlpha] < 1));
+            tc.verifyEqual(max(arrayfun(@(h) max(hypot(h.YData(:), h.ZData(:))), ring)), L.env.D_h / 2, 'AbsTol', 1e-6);
+            carrier = findobj(ax, 'Tag', 'carrier', 'Type', 'surface');
+            tc.assertNumElements(carrier, 2 + L.t.N);                      % two plates and N pins
+            centre = @(h) norm([max(h.YData(:)) + min(h.YData(:)), max(h.ZData(:)) + min(h.ZData(:))]) / 2;
+            radius = @(h) (max(h.YData(:)) - min(h.YData(:))) / 2;
+            plate = arrayfun(centre, carrier) < 1e-9;
+            tc.verifyEqual(nnz(plate), 2);
+            tc.verifyEqual(arrayfun(radius, carrier(plate)), repmat((s.ds + 2 * s.dp) / 2, 2, 1), 'AbsTol', 1e-9);
+            tc.verifyEqual(arrayfun(centre, carrier(~plate)), repmat((s.ds + s.dp) / 2, L.t.N, 1), 'AbsTol', 1e-9);
+            tc.verifyEqual(arrayfun(radius, carrier(~plate)), repmat(s.brg.d_pin / 2, L.t.N, 1), 'AbsTol', 1e-9);
+        end
+
+        function testFiguresAndReportOfTheRun(tc)
+            % the result views of any architecture read the run through the catalog: the
+            % three figures of a forced run, and the report naming M4 in both languages
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyEqual(gbd.report.figures(res), {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png'});
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            files = gbd.report.figures(res, fullfile(folder, 'fig'), 'en');
+            tc.verifyTrue(all(isfile(files)));
+            [~, shown] = gbd.report.figures(res);
+            tc.verifyEqual({shown.mass_breakdown.name}, {'m_sun', 'm_planets', 'm_ring', 'm_carrier', ...
+                'm_shafts', 'm_bearings', 'm_housing', 'm_accessory', 'm_misc'});
+            tc.verifyEqual(unique({shown.safety_factors.group}, 'stable'), {'stage1', 'layout.shafts', 'layout.bearings'});
+            for lang = {'tr', 'en'}
+                html = fileread(gbd.report.writeHtml(res, fullfile(folder, lang{1}), lang{1}), 'Encoding', 'UTF-8');
+                tc.verifySubstring(html, gbd.ui.str('arch_M4_name', lang{1}), lang{1});
+            end
+        end
+
+        % ---- the PT6 turboshaft and the runs that stop
+        function testPT6TurboshaftSetPassesTheRules(tc)
+            i_t = 33000 / 6230;                                 % 5.2970 (SAE 630042, Table 1, PDF p. 3)
+            sets = gbd.arch.stage.planetarySets(gbd.arch.m4.ranges(), i_t * [0.995 1.005], [3 4 5], 1.0);
+            k = [sets.zs] == 17 & [sets.zp] == 28;
+            tc.verifyEqual([sets(k).N], 3);                     % N = 4 fails the assembly, N = 5 the neighbour gap
+        end
+
+        function testNoSetWithFivePlanets(tc)
+            S = archCase('M4', 14250, 1500, 'planet_counts', 5);     % i = 9.5
+            res = gbd.run(S); tc.verifyFalse(res.ok);           % gbd.arch.select.noSetMessage for M4
+            tc.verifySubstring(res.message_en, 'planet gap rule'); tc.verifySubstring(res.message_en, 'i = 9.50');
+            % the Turkish message with its own numbers; the trace ends at the rules
+            tc.verifySubstring(res.message, 'i = 9,50 için M4''te');
+            tc.verifySubstring(res.message, 'M4''ün izinli oran aralığı: 2,57 – 10,00.');
+            tc.verifyEqual(res.trace(end).id, 'teeth.rules');
+            tc.verifyEqual(valueOf(res.trace(end).outputs, 'n_gap'), 0);
+            tc.verifyFalse(all([res.trace(end).checks.pass]));
+            verifyTraceTexts(tc, res.trace);
+        end
+
+        function testNoValidDesignNamesTheCauses(tc)
+            % a gyroscopic moment no propeller shaft up to 200 mm carries: tooth sets
+            % exist, valid designs do not; the message counts the sets each cause stops,
+            % which add up to the sets of teeth.rules, and the trace ends there
+            S = archCase('M4', 9000, 1500, 'prop_Ip_kgm2', 5000);
+            res = gbd.run(S);
+            tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
+            tc.verifyEqual(res.trace(end).id, 'teeth.rules');
+            n = valueOf(res.trace(end).outputs, 'n_gap');
+            tc.verifyGreaterThan(n, 0);
+            tc.verifySubstring(res.message_en, sprintf('M4: %d tooth sets found, but none gives a valid design.', n));
+            tc.verifySubstring(res.message_en, 'a shaft finds no diameter up to the largest one');
+            tc.verifySubstring(res.message, sprintf('M4: %d diş takımı bulundu', n));
+            causes = extractBetween(res.message_en, 'Causes (with the number of sets): ', '. Allowed');
+            tc.assertNumElements(causes, 1);
+            counts = regexp(causes{1}, ': (\d+)', 'tokens');
+            tc.verifyEqual(sum(cellfun(@(c) str2double(c{1}), counts)), n);
+        end
+
+        function testMassLimitStopsTheRun(tc)
+            % a mass limit below the lightest valid design: the selection is left
+            % without a design, the entries describe the lightest valid design and the
+            % run stops at the mass entry, its message naming the limit with both masses
+            lightest = min(arrayfun(@(d) d.mass.total, tc.Res.R.designs));
+            m_max = floor(lightest) - 1;
+            res = gbd.run(archCase('M4', 9000, 1500, 'm_max_kg', m_max));
+            tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
+            tc.verifyEqual(res.trace(end).id, 'mass');
+            e = res.trace(end);
+            tc.verifyEqual(valueOf(e.outputs, 'm_total'), lightest);
+            tc.verifyEqual({e.checks(~[e.checks.pass]).quantity}, {'m_total'});
+            tc.verifyEqual(entryOf(res.trace, 'stage1').inputs.source{1}, gbd.ui.str('label_lightest', 'tr'));
+            tc.verifySubstring(res.message_en, 'the mass limit removed');
+            tc.verifySubstring(res.message_en, gbd.ui.fmt(m_max, 'en', 'Decimals', 2));
+            tc.verifySubstring(res.message_en, gbd.ui.fmt(lightest, 'en', 'Decimals', 2));
+            tc.verifySubstring(res.message, 'kütle sınırı');
+            tc.verifySubstring(res.message, gbd.ui.fmt(lightest, 'tr', 'Decimals', 2));
+            verifyTraceTexts(tc, res.trace);
+        end
+    end
+end

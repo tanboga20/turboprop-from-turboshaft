@@ -60,6 +60,16 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNumElements(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'), best.t.N);
             tc.verifySubstring(app.ViewCaption.Text, mass);
             tc.verifySubstring(app.ViewCaption.Text, d.line);
+            % the labels of the power flow stand at the points the drawing gives, its
+            % margins included: the view adds none of its own
+            fig = figure('Visible', 'off');
+            tc.addTeardown(@close, fig);
+            p = gbd.viz.drawM1(axes(fig), best);
+            for label = {'fig_from_turbine', 'fig_to_propeller'; p.input, p.output}
+                h = findobj(app.ViewAxes, 'Type', 'text', 'String', gbd.ui.str(label{1}, 'tr'));
+                tc.assertNumElements(h, 1, label{1});
+                tc.verifyEqual(h.Position, label{2}, 'AbsTol', 1e-9, label{1});
+            end
             % one Turkish term for the first stage: kaçık helisel, in the card; the badge
             % names the architecture by its short name, without the tooth type, and its label
             tc.verifySubstring(app.ResultCard.HTMLSource, 'M1, kaçık helisel birinci kademe');

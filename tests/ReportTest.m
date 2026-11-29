@@ -657,13 +657,14 @@ classdef ReportTest < matlab.unittest.TestCase
             ax = axes(fig);
             p = gbd.viz.drawM1(ax, L);
             % what the views read: the parts in legend order, one object of each with
-            % its part as the Tag, the planet count, the label points (the input one
-            % above the input shaft by its radius and 8 mm)
+            % its part as the Tag, the planet count, the label points with their margins
+            % (the input one above the input shaft by its radius and 8 mm, the output one
+            % 15 mm below the bottom of the propeller flange rim)
             tc.verifyEqual(p.parts, {'pinion', 'gear', 'sun', 'planet', 'ring', 'carrier', 'shaft'});
             tc.verifyEqual(arrayfun(@(h) h.Tag, p.h, 'UniformOutput', false), p.parts);
             tc.verifyEqual(p.counts.planet, sprintf('%d', L.t.N));
             tc.verifyEqual(p.input, [-60, 0, L.s1.g.a + L.inp.sh.d_o / 2 + 8]);
-            tc.verifyEqual(p.output, [L.env.L_g + 40, 0, -L.prop.sh.d_o]);
+            tc.verifyEqual(p.output, [L.env.L_g + 40, 0, -L.prop.sh.d_o - 15]);
             % the offset pinion above the propeller axis (x), at the first-stage centre distance
             [~, y, z] = partData(ax, 'pinion');
             tc.verifyEqual((max(z) + min(z)) / 2, L.s1.g.a, 'AbsTol', 0.05 * L.s1.mn);

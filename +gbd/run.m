@@ -21,7 +21,7 @@ function res = run(src, varargin)
 %     1. the inputs, as checked before any architecture (below); a run that stops here
 %        has no trace;
 %     2. the entries every run starts with, derived.torque, derived.ratio and
-%        derived.tip (gbd.arch.sharedEntries on gbd.arch.m1.toLegacyInputs); a failed
+%        derived.tip (gbd.arch.sharedEntries on gbd.arch.baseInputs); a failed
 %        check stops the run, the message naming the check (gbd.trace.checkMessage);
 %     3. the screening, entry arch.screen (gbd.arch.screen); the run stops when the
 %        forced architecture does not pass, or in an automatic run when none does, with a
@@ -30,7 +30,9 @@ function res = run(src, varargin)
 %     4. each architecture that passed runs with a recorder of its own,
 %        [R, ok, msg, msg_en] = C(k).run(S, rec) (the architecture run of
 %        gbd.arch.catalog); a run that is not ok or raises an error drops out: its
-%        message, or the text of the error, is its reason;
+%        message, or the text of the error, is its reason. So does a run whose selected
+%        design lacks a field of the design key (mass, ratio, ratio_err, hunt, v, v_max,
+%        offset), by which the designs are ranked: its reason names the field;
 %     5. an automatic run ranks the candidates whose run gave a design (gbd.arch.rank,
 %        entry arch.select) and shows the first; when none is left the run is not ok and
 %        its message is "Hiçbir mimari geçerli bir tasarım vermedi:" with a line
@@ -104,7 +106,7 @@ try
     S = res.params;
 
     % the entries every run starts with
-    for e = gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S))
+    for e = gbd.arch.sharedEntries(S, gbd.arch.baseInputs(S))
         rec.add(e);
         if ~all([e.checks.pass])
             res.trace = rec.entries();
@@ -227,12 +229,21 @@ end
 function c = runCandidate(a, S, c)
 % Runs the architecture a of the catalog on S with a recorder of its own: candidate c
 % gets its trace and either its result (status 'ranked', the mass of its selected
-% design) or the reason it gave none (status 'failed': its message or the error text).
+% design) or the reason it gave none (status 'failed': its message or the error text;
+% also a selected design whose key lacks a field, named in the reason).
 rec = gbd.trace.Recorder();
 try
     [R, ok, tr, en] = a.run(S, rec);
     if ok
-        c.mass = R.best.key.mass;
+        missing = setdiff({'mass', 'ratio', 'ratio_err', 'hunt', 'v', 'v_max', 'offset'}, ...
+            fieldnames(R.best.key), 'stable');
+        if isempty(missing)
+            c.mass = R.best.key.mass;
+        else
+            [R, ok] = deal([], false);
+            tr = ['seçilen tasarımın anahtarında alan eksik: ' strjoin(missing, ', ')];
+            en = ['the key of the selected design lacks a field: ' strjoin(missing, ', ')];
+        end
     end
 catch err
     [R, ok] = deal([], false);

@@ -5,7 +5,7 @@ function [V, e] = screen(S, C)
 %   S holds the parameter values with the parameter ids as field names
 %   (gbd.params.Registry toStruct). The screening reads the speeds n_out_rpm and
 %   n_prop_rpm, from which the target ratio is i_target = n_out_rpm/n_prop_rpm (as
-%   gbd.arch.m1.toLegacyInputs), axis_layout, prop_rotation, architecture and, when an
+%   gbd.arch.baseInputs), axis_layout, prop_rotation, architecture and, when an
 %   architecture of the catalog has a planetary stage, planet_counts. C is the catalog
 %   (gbd.arch.catalog, or the stand-ins of the tests). Each architecture k of C is
 %   screened by three rules and by the request:

@@ -1,7 +1,7 @@
 function S = studyCase()
 %STUDYCASE Inputs of the T700-class turboprop study, as the struct gbd.run takes.
 %   S = gbd.lib.studyCase() returns every non-derived input of gbd.params.definitions
-%   (30), in definition order, set to the values of the turboprop-from-turboshaft study
+%   (31), in definition order, set to the values of the turboprop-from-turboshaft study
 %   (the inputs of the verified step 1.3 sizing, legacy rgb_inputs, plus the propeller
 %   tip limit); gbd.run(S) computes the study by the script path:
 %     step 1  P_TO = P_MC = 895 kW, n_out 22000 rpm, transient torque factor 1.375,
@@ -11,9 +11,9 @@ function S = studyCase()
 %     step 2  n_prop 1700 rpm, propeller 76.4 kg and 15 kg m^2 with 5 blades,
 %             thrust 20000 N, L10 12000 h, carb_1500 gear steel, planet counts [3 4 5]
 %     step 3  m_max 100 kg, S_H,min 1.2, S_F,min 1.5
-%   The study gives no certified torque limit and no static tip Mach limit: the
-%   optional inputs T_lim_Nm and M_tip_static_max are NaN, not given, as in the
-%   script of gbd.report.writeScript.
+%   The study gives no certified torque limit, no static tip Mach limit and no smallest
+%   axis offset: the optional inputs T_lim_Nm, M_tip_static_max and offset_min_mm are
+%   NaN, not given, as in the script of gbd.report.writeScript.
 %   The study fixes no engine entry, aircraft type, MTOW, propeller rotation, propeller
 %   configuration or objective. These are chosen values, not study data: engine_id
 %   'study_t700', aircraft_type 'uav', MTOW_kg 5000, prop_rotation 'any' (none asked
@@ -40,6 +40,7 @@ S.h_cruise_m       = 6000;
 S.aircraft_type    = 'uav';             % chosen
 S.MTOW_kg          = 5000;              % chosen
 S.axis_layout      = 'offset';
+S.offset_min_mm    = NaN;               % not given
 S.prop_rotation    = 'any';             % chosen
 S.architecture     = 'M1';              % the study's architecture
 S.prop_config      = 'pusher';          % chosen

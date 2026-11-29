@@ -75,13 +75,14 @@ function C = catalog()
 %   zp 15 to 70), both within their published limits; its window is 2.6 x 2.667 = 6.933
 %   to 3.8 x 9.778 = 37.156 (gbd.arch.m1.ratioRange of legacy rgb_inputs; M1Test checks
 %   both). Source: the file above; Lynwander, Gear Drive Systems, chapter 9 (planetary
-%   gear trains). Its description is gbd.arch.m1.describe, its drawing gbd.viz.drawM1.
+%   gear trains). It reads planet_counts and, as an architecture with an offset axis,
+%   offset_min_mm. Its description is gbd.arch.m1.describe, its drawing gbd.viz.drawM1.
 
 persistent cache
 if isempty(cache)
     cache = struct('code', {'M1'}, 'axis', {'offset'}, 'rotation', {'opposite'}, ...
         'paths', {1}, 'stages', {m1Stages()}, 'window', {[6.933 37.156]}, ...
-        'reads', {{'planet_counts'}}, 'run', {@gbd.arch.m1.run}, ...
+        'reads', {{'planet_counts', 'offset_min_mm'}}, 'run', {@gbd.arch.m1.run}, ...
         'describe', {@gbd.arch.m1.describe}, 'draw', {@gbd.viz.drawM1});
 end
 C = cache;

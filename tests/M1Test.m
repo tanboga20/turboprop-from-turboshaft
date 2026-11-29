@@ -6,9 +6,10 @@ classdef M1Test < matlab.unittest.TestCase
 %   the format of its language, Turkish 6,93 and English 6.93). The others cover the
 %   ratio window, the stages and the other properties of M1 in the architecture catalog,
 %   the mapping onto the legacy inputs, the trace of a failed run, sets without a valid
-%   design, the mass limit, duplicate planet counts, malformed inputs, the result fields
-%   and design key the run adds, the content of the study trace and its texts (shared
-%   study run of the class setup), and the legacy lines its citations point at. The
+%   design (the most frequent cause named), the mass limit, duplicate planet counts,
+%   malformed inputs, the result fields and design key the run adds, the content of the
+%   study trace, pinned by a fixture, and its texts (shared study run of the class
+%   setup), and the legacy lines its citations point at. The
 %   entries every run starts with and the screening belong to gbd.run (MultiRunTest,
 %   ScreenTest).
 
@@ -83,7 +84,7 @@ classdef M1Test < matlab.unittest.TestCase
             % its propeller axis and rotation, one power path, the inputs only it reads,
             % its run
             tc.verifyEqual({M1.axis, M1.rotation, M1.paths}, {'offset', 'opposite', 1});
-            tc.verifyEqual(M1.reads, {'planet_counts'});
+            tc.verifyEqual(M1.reads, {'planet_counts', 'offset_min_mm'});
             tc.verifyEqual(func2str(M1.run), 'gbd.arch.m1.run');
         end
 
@@ -183,6 +184,47 @@ classdef M1Test < matlab.unittest.TestCase
             verifyBilingual(tc, msg, msg_en, 'valid design');
             tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1));
             tc.verifyGreaterThan(valueOf(entryOf(rec.entries(), 'teeth.rules').outputs, 'n_gap'), 0);
+        end
+
+        function testNoValidDesignNamesTheDominantCause(tc)
+            % no tooth set gives a valid design: the message gives each cause with the
+            % number of tooth sets it stops, the most frequent first. The numbers are
+            % counted here by sizing the sets of tooth_sets in turn with size_stage1,
+            % size_stage2 and rgb_layout (causeCounts below).
+            % Safety factors of 4 that no planetary stage reaches (with 3 the search
+            % still finds designs, far above the mass limit), then the gyroscopic moment
+            % of testSetsWithoutValidDesign, which no propeller shaft carries.
+            S = studyRegistry().toStruct(); S.SH_min = 4; S.SF_min = 4;
+            reg = studyRegistry(); reg.set('prop_Ip_kgm2', 5000); reg.set('planet_counts', 3);
+            cases = {S, reg.toStruct()};
+            dominant = {'stage2', 'shaft'};
+            words = struct( ...
+                'stage1',   'the first stage passes with no module (gear safety factors)', ...
+                'stage2',   'the second stage passes with no module (gear safety factors, planet bearing or planet gap)', ...
+                'shaft',    'a shaft finds no diameter up to the largest one', ...
+                'DN',       'a main bearing exceeds the DN limit', ...
+                'critical', 'a shaft misses the critical speed margin');
+            for j = 1:numel(cases)
+                rec = gbd.trace.Recorder();
+                [R, ok, msg, msg_en] = gbd.arch.m1.run(cases{j}, rec);
+                tc.verifyFalse(ok); tc.verifyEmpty(R);
+                tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1));
+                [n, valid] = causeCounts(gbd.arch.m1.toLegacyInputs(cases{j}));
+                tc.assertEqual(valid, 0);
+                ids = fieldnames(n)';
+                count = cellfun(@(id) n.(id), ids);
+                [~, k] = sort(count, 'descend');                 % equal counts keep their order
+                k = k(count(k) > 0);
+                tc.verifyEqual(ids{k(1)}, dominant{j});
+                parts = arrayfun(@(i) sprintf('%s: %s', words.(ids{i}), gbd.ui.fmt(count(i), 'en')), k, ...
+                    'UniformOutput', false);
+                tc.verifySubstring(msg_en, sprintf(['M1: %s tooth sets found, but none gives a valid design. ' ...
+                    'Causes (with the number of sets): %s. Allowed ratio range of M1'], ...
+                    gbd.ui.fmt(sum(count), 'en'), strjoin(parts, '; ')));
+                tc.verifySubstring(msg, gbd.ui.fmt(count(k(1)), 'tr'));
+                tc.verifySubstring(msg, '6,93');
+                verifyBilingual(tc, msg, msg_en, 'valid design');
+            end
         end
 
         function testMassLimitBelowLightest(tc)
@@ -355,6 +397,32 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual(m, [80.8 79.1 78.7], 'AbsTol', 0.05);   % Phase 1 result
         end
 
+        function testTraceEqualsTheFixture(tc)
+            % the M1 entries of the study are those of tests/fixtures/m1_study_trace.json,
+            % written by the code before M1 moved onto the shared blocks, byte for byte,
+            % but for the rows the limits of the selection add: in select the inputs
+            % v_max,1, v_max,2 and offset_min, the outputs n_keep, n_plv and n_offset and
+            % the check n_keep >= 1; in stage1 and stage2 the check v <= v_max. Exactly
+            % these are taken out of the live trace (each must be there), and the rest is
+            % written as the fixture was and compared with it.
+            E = tc.Study.E;
+            k = find(strcmp({E.id}, 'select'));
+            E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,1', 'v_max,2', 'offset_min'});
+            E(k).outputs = withoutRows(tc, E(k).outputs, {'n_keep', 'n_plv', 'n_offset'});
+            E(k).checks = withoutCheck(tc, E(k).checks, 'n_keep', '>=', 1);
+            k = find(strcmp({E.id}, 'stage1'));
+            E(k).checks = withoutCheck(tc, E(k).checks, 'v_1', '<=', 200);
+            k = find(strcmp({E.id}, 'stage2'));
+            E(k).checks = withoutCheck(tc, E(k).checks, 'v_sp', '<=', 100);
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            live = fullfile(folder, 'live.json');
+            traceFixture('write', live, E);
+            pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json');
+            % entry by entry first, which names a difference; then the bytes
+            tc.verifyEqual(traceFixture('read', live), traceFixture('read', pinned));
+            tc.verifyTrue(isequal(bytesOf(live), bytesOf(pinned)), 'the trace differs from the fixture');
+        end
+
         % ---- the texts of the trace
         function testTraceTexts(tc)
             % the formulas drawn by the LaTeX interpreter, references naming their
@@ -426,6 +494,51 @@ root = fileparts(fileparts(mfilename('fullpath')));
 f = tc.applyFixture(matlab.unittest.fixtures.WorkingFolderFixture);
 mkdir(fullfile(f.Folder, 'calc', 'tests'));
 copyfile(fullfile(root, 'legacy', 'tests', 'step13_test_cases.csv'), fullfile(f.Folder, 'calc', 'tests'));
+end
+
+function [n, valid] = causeCounts(in)
+% The tooth sets of in by the first step of the sizing that stops them, and the number
+% of valid designs: each set of tooth_sets through size_stage1, size_stage2 and
+% rgb_layout in turn.
+n = struct('stage1', 0, 'stage2', 0, 'shaft', 0, 'DN', 0, 'critical', 0);
+valid = 0;
+for t = tooth_sets(in)
+    s1 = size_stage1(t.z1, t.z2, in);
+    if isempty(s1), n.stage1 = n.stage1 + 1; continue, end
+    s2 = size_stage2(t, in);
+    if isempty(s2), n.stage2 = n.stage2 + 1; continue, end
+    L = rgb_layout(t, s1, s2, in);
+    if isempty(L), n.shaft = n.shaft + 1; continue, end
+    DN_ok = L.inp.roller.DN_ok && L.mid.roller.DN_ok && L.prop.QJ.DN_ok;
+    speeds_ok = L.inp.ncr_ok && L.mid.ncr_ok && L.prop.ncr_ok;
+    if ~DN_ok
+        n.DN = n.DN + 1;
+    elseif ~speeds_ok
+        n.critical = n.critical + 1;
+    else
+        valid = valid + 1;
+    end
+end
+end
+
+function T = withoutRows(tc, T, names)
+% The inputs or outputs table T without the rows named, each of which it must hold once.
+k = ismember(T.name, names);
+tc.verifyEqual(sort(reshape(T.name(k), 1, [])), sort(names));
+T = T(~k, :);
+end
+
+function c = withoutCheck(tc, c, quantity, op, limit)
+% The checks c without the one check of quantity with op and limit, which they must hold.
+k = strcmp({c.quantity}, quantity) & strcmp({c.op}, op) & [c.limit] == limit;
+tc.verifyEqual(nnz(k), 1, quantity);
+c = c(~k);
+end
+
+function b = bytesOf(file)
+fid = fopen(file, 'r');
+closer = onCleanup(@() fclose(fid));
+b = fread(fid, [1 Inf], 'uint8=>uint8');
 end
 
 function verifyBilingual(tc, msg, msg_en, words_en)

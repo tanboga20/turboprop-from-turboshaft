@@ -98,6 +98,23 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyTrue(res.ok); tc.verifyEmpty(res.candidates(2).R); tc.verifyTrue(isnan(res.candidates(2).rank));
         end
 
+        function testIncompleteDesignKeyFailsItsCandidateOnly(tc)
+            % a run whose selected design lacks a field of the design key drops out with a
+            % reason naming the field; the other candidate is ranked and shown
+            C = stubCatalog(struct('code', {'A', 'B'}, 'mass', {40, 50}));
+            full = C(1).run;
+            C(1).run = @(S, rec) withoutKeyField(full, S, rec, 'hunt');
+            res = gbd.run(autoStudy(), 'Catalog', C);
+            tc.verifyTrue(res.ok, res.message_en); tc.verifyEqual(res.arch, 'B');
+            tc.verifyEqual({res.candidates.status}, {'failed', 'ranked'});
+            a = res.candidates(1);
+            tc.verifyEqual(a.reason_tr, 'seçilen tasarımın anahtarında alan eksik: hunt');
+            tc.verifyEqual(a.reason_en, 'the key of the selected design lacks a field: hunt');
+            tc.verifyEmpty(a.R); tc.verifyTrue(isnan(a.mass));
+            tc.verifyEqual(res.candidates(2).rank, 1);
+            tc.verifySubstring(res.trace(end).note_en, '- A: the key of the selected design lacks a field: hunt');
+        end
+
         function testNoCandidateLeft(tc)
             res = gbd.run(autoStudy(), 'Catalog', stubCatalog(struct('code', {'A','B'}, 'axis', {'coaxial','offset'}, ...
                 'fail', {'','noset'})));
@@ -300,4 +317,10 @@ end
 function note(seen, code, k, K)
 % A progress call of gbd.run, recorded in seen (a containers.Map, so the caller sees it).
 seen('calls') = [seen('calls'); {code, k, K}]; %#ok<NASGU> a handle: the caller reads it
+end
+
+function [R, ok, msg, msg_en] = withoutKeyField(run, S, rec, field)
+% The architecture run with one field of the key of its selected design taken out.
+[R, ok, msg, msg_en] = run(S, rec);
+R.best.key = rmfield(R.best.key, field);
 end

@@ -67,6 +67,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'aircraft_type'  'driver'     1 ''      'choice'
                 'MTOW_kg'        'driver'     1 'kg'    'number'
                 'axis_layout'    'driver'     1 ''      'choice'
+                'offset_min_mm'  'driver'     1 'mm'    'number'
                 'prop_rotation'  'driver'     1 ''      'choice'
                 'architecture'   'driver'     1 ''      'choice'
                 'prop_config'    'driver'     1 ''      'choice'
@@ -144,7 +145,7 @@ classdef RegistryTest < matlab.unittest.TestCase
 
         function testStudyAndDefaultsInsideStaticRanges(tc)
             % Values outside [lo, hi] are conflicts; the study itself must not conflict.
-            % NaN is an optional input left out (T_lim_Nm, M_tip_static_max).
+            % NaN is an optional input left out (T_lim_Nm, M_tip_static_max, offset_min_mm).
             reg = studyRegistry();
             defs = gbd.params.definitions();
             for d = defs(strcmp({defs.type}, 'number') & ~strcmp({defs.kind}, 'derived'))
@@ -172,7 +173,7 @@ classdef RegistryTest < matlab.unittest.TestCase
             given = struct('T_lim_Nm', NaN, 'K_transient', 1.375, 'n_cruise_pct', 100, ...
                 'thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
                 'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'M_tip_static_max', NaN, ...
-                'objective', 'min_mass', 'prop_rotation', 'any', ...
+                'objective', 'min_mass', 'prop_rotation', 'any', 'offset_min_mm', NaN, ...
                 'architecture', 'auto');                     % NaN: optional, not given
             defs = gbd.params.definitions();
             for d = defs(~strcmp({defs.kind}, 'derived'))

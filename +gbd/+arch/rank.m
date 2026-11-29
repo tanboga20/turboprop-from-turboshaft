@@ -7,10 +7,11 @@ function [order, e, near] = rank(cands, S)
 %   reason_tr, reason_en, R, ...), one per architecture of the catalog. Those with a
 %   result R, whose run gave a design, are ranked by the key of their selected design,
 %   R.best.key (gbd.arch.catalog): the lightest mass m_min is found; the candidates
-%   within select_band of it (rgb_inputs.select_band, 0.5 kg, of the legacy-form inputs
-%   of S) count as equally light and come first, in the lexicographic order of
+%   within select_band of it (rgb_inputs.select_band, 0.5 kg, of gbd.arch.baseInputs(S))
+%   count as equally light and come first, in the lexicographic order of
 %   (1 - hunt, ratio_err, mass), the Phase 1 selection rule of the earlier project; the
-%   others follow by mass. S holds the parameter values (gbd.params.Registry toStruct).
+%   others follow by mass (gbd.arch.select.order, which also selects the design of each
+%   architecture). S holds the parameter values (gbd.params.Registry toStruct).
 %   order holds the indices into cands of the ranked candidates, the first one best (1xn;
 %   empty when no candidate has a result). near (1xK logical) marks the candidates within
 %   select_band of the lightest.
@@ -21,29 +22,23 @@ function [order, e, near] = rank(cands, S)
 %   the run's message, one line "- <code>: <reason>" each, and says that the mass model
 %   is uncalibrated.
 
-in = gbd.arch.m1.toLegacyInputs(S);
+in = gbd.arch.baseInputs(S);
 band = in.select_band;
 K = numel(cands);
 m = NaN(1, K);
 h = NaN(1, K);
 err = NaN(1, K);
 ranked = find(arrayfun(@(c) ~isempty(c.R), cands));
-for k = ranked
-    key = cands(k).R.best.key;
-    [m(k), h(k), err(k)] = deal(key.mass, double(key.hunt), key.ratio_err);
-end
 near = false(1, K);
 order = zeros(1, 0);
-m_min = NaN;
 if ~isempty(ranked)
-    m_min = min(m(ranked));
-    near(ranked) = m(ranked) <= m_min + band;
-    first = ranked(near(ranked));
-    rest = ranked(~near(ranked));
-    [~, a] = sortrows([1 - h(first); err(first); m(first)].');
-    [~, b] = sort(m(rest));
-    order = [reshape(first(a), 1, []), reshape(rest(b), 1, [])];
+    keys = arrayfun(@(c) struct('mass', c.R.best.key.mass, 'hunt', double(c.R.best.key.hunt), ...
+        'ratio_err', c.R.best.key.ratio_err), cands(ranked));
+    [m(ranked), h(ranked), err(ranked)] = deal([keys.mass], [keys.hunt], [keys.ratio_err]);
+    [idx, near(ranked)] = gbd.arch.select.order(keys, band);
+    order = ranked(idx);
 end
+m_min = min([m(ranked), NaN]);
 place = NaN(1, K);
 place(order) = 1:numel(order);
 e = selectEntry(cands, S, band, m, h, err, place, near, m_min);

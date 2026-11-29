@@ -4,7 +4,7 @@ function E = sharedEntries(S, in)
 %
 %   S holds the parameter values with the parameter ids as field names
 %   (gbd.params.Registry toStruct), in the legacy-form inputs built from them
-%   (gbd.arch.m1.toLegacyInputs); of in the entries read the fields T_PT, P, K_over,
+%   (gbd.arch.baseInputs); of in the entries read the fields T_PT, P, K_over,
 %   T_prop, n_PT, n_prop, i_tol and i_target. gbd.run builds in and adds the entries to
 %   the trace before the screening, whatever the catalog. E is the 1x3 array of the
 %   entries, in this order:

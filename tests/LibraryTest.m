@@ -55,6 +55,14 @@ classdef LibraryTest < matlab.unittest.TestCase
             C = S;
             C.thrust_N = 15000;                                       % not a library value
             tc.verifyFalse(gbd.lib.differsFromStudy(C));
+            % the study's assumptions are those of its layout, M1: another architecture
+            % leaves the study with the study's values too; none named leaves nothing
+            tc.verifyFalse(gbd.lib.differsFromStudy(S, 'M1'));
+            tc.verifyFalse(gbd.lib.differsFromStudy(S, ''));
+            tc.verifyTrue(gbd.lib.differsFromStudy(S, 'M3'));
+            tc.verifyTrue(gbd.lib.differsFromStudy(C, "M3"));
+            C.engine_id = 'custom';
+            tc.verifyTrue(gbd.lib.differsFromStudy(C, 'M1'));
         end
         function testPropellerApplied(tc)
             reg = gbd.params.Registry();

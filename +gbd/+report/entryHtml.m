@@ -1,10 +1,14 @@
-function html = entryHtml(e, k, lang, img, numbers)
+function html = entryHtml(e, k, lang, img, numbers, varargin)
 %ENTRYHTML One calculation trace entry as an HTML section, for the report and the app.
 %   html = gbd.report.entryHtml(e, k, lang, img)
 %   html = gbd.report.entryHtml(e, k, lang, img, numbers)
+%   html = gbd.report.entryHtml(e, k, lang, img, numbers, 'IdPrefix', prefix)
 %   css = gbd.report.entryHtml('css')
 %
-%   e is a trace entry (gbd.trace.Recorder) and k its step number. The section holds the
+%   e is a trace entry (gbd.trace.Recorder) and k its step number. The section's id is
+%   the id of the entry, after prefix when one is given (default ''): the report gives
+%   the entries of a candidate it does not show the prefix 'cand-<code>-', as the
+%   candidates of a run hold the same entry ids. The section holds the
 %   title, the formula image, the note (symbol definitions and caveats), the inputs
 %   (quantity, value, unit, source) and outputs (quantity, value, unit), the checks
 %   (value, condition, limit, unit, pass or fail) and the reference of the method. The
@@ -37,6 +41,10 @@ end
 if nargin < 5
     numbers = 'point';
 end
+opts = inputParser;
+opts.FunctionName = 'gbd.report.entryHtml';
+opts.addParameter('IdPrefix', '', @(s) (ischar(s) && (isrow(s) || isempty(s))) || (isstring(s) && isscalar(s)));
+opts.parse(varargin{:});
 lang = checkLang(lang);
 T = texts(lang);
 if strcmp(numbers, 'point')
@@ -48,7 +56,7 @@ else
 end
 
 parts = {sprintf('<section class="card entry" id="%s">\n<h2><span class="step">%d</span> %s <code>%s</code></h2>\n', ...
-    esc(e.id), k, esc(e.(['title_' lang])), esc(e.id))};
+    esc([char(opts.Results.IdPrefix) e.id]), k, esc(e.(['title_' lang])), esc(e.id))};
 if ~isempty(img)
     parts{end + 1} = sprintf('<div class="formula"><img src="%s" width="%d" alt="%s"></div>\n', ...
         img.src, img.width, esc([T.html_formula ': ' e.(['title_' lang])]));

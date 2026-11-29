@@ -2,10 +2,11 @@ function p = drawM1(ax, L)
 %DRAWM1 3-D view of an M1 design: offset helical first stage and planetary stage.
 %   p = gbd.viz.drawM1(ax, L)
 %
-%   L is one design of the M1 search (an rgb_layout output such as res.R.best of
-%   gbd.run). The view replaces the content of the axes ax. The propeller axis is the x
-%   axis, horizontal, z points up and the offset pinion sits above the propeller axis;
-%   the camera looks from the propeller side and slightly from above (view(35, 18)).
+%   The drawing of M1 in gbd.arch.catalog. L is one design of the M1 search (an
+%   rgb_layout output such as res.R.best of gbd.run). The view replaces the content of
+%   the axes ax. The propeller axis is the x axis, horizontal, z points up and the
+%   offset pinion sits above the propeller axis; the camera looks from the propeller
+%   side and slightly from above (view(35, 18)).
 %   Every diameter, face width, module and tooth count comes from L (mm):
 %     pinion    helical, z_1 teeth, pitch diameter d_1, face width b_1, normal module
 %               m_n, helix angle beta; its axis lies the centre distance a_1 above the
@@ -30,10 +31,15 @@ function p = drawM1(ax, L)
 %   with the planets in the second (15 mm from each end), the propeller bearings in the
 %   third and the flange outside the housing. The shaft lengths are drawing choices.
 %
-%   p holds one graphics object of each part for a legend (fields pinion, gear, sun,
-%   planet, ring, carrier, shaft) and two points [x y z] for labels: input, the free
-%   end of the input shaft, and output, the bottom of the propeller flange rim. Every
-%   object of a part has the part name as its Tag.
+%   p, as the drawing of every architecture gives it (gbd.arch.catalog), holds
+%     parts    the part ids in legend order: pinion, gear, sun, planet, ring, carrier,
+%              shaft
+%     h        one graphics object of each part, in that order, for a legend
+%     counts   counts.planet, the planet count N as text
+%     input    [x y z] of the label of the input: above the free end of the input
+%              shaft by its radius and 8 mm
+%     output   [x y z] of the label of the output: the bottom of the propeller flange rim
+%   Every object of a part has the part id as its Tag.
 
 t = L.t;  s1 = L.s1;  g1 = s1.g;  s2 = L.s2;
 b1 = s1.b;
@@ -55,26 +61,29 @@ C = struct('pinion', [0.88 0.56 0.22], 'gear', [0.60 0.66 0.76], 'sun', [0.90 0.
 
 cla(ax);
 hold(ax, 'on');
-p.pinion = gear(ax, [0, g1.a], xStage1, g1.d1 / 2, s1.mn, t.z1, b1, g1.beta, C.pinion, 'pinion');
-p.gear = gear(ax, [0, 0], xStage1, g1.d2 / 2, s1.mn, t.z2, b1, -g1.beta, C.gear, 'gear');
-p.sun = gear(ax, [0, 0], xPlanets, s2.ds / 2, s2.m, t.zs, b2, 0, C.sun, 'sun');
+h = gobjects(1, 7);                     % one object of each part, in the order of parts
+h(1) = gear(ax, [0, g1.a], xStage1, g1.d1 / 2, s1.mn, t.z1, b1, g1.beta, C.pinion, 'pinion');
+h(2) = gear(ax, [0, 0], xStage1, g1.d2 / 2, s1.mn, t.z2, b1, -g1.beta, C.gear, 'gear');
+h(3) = gear(ax, [0, 0], xPlanets, s2.ds / 2, s2.m, t.zs, b2, 0, C.sun, 'sun');
 for k = 0:t.N - 1
     th = pi / 2 + pi / t.N + 2 * pi * k / t.N;
-    h = gear(ax, rc * [cos(th), sin(th)], xPlanets, s2.dp / 2, s2.m, t.zp, b2, 0, C.planet, 'planet');
+    planet = gear(ax, rc * [cos(th), sin(th)], xPlanets, s2.dp / 2, s2.m, t.zp, b2, 0, C.planet, 'planet');
     cylinderX(ax, rc * [cos(th), sin(th)], xPlateA, xPlateB + tc, s2.brg.d_pin / 2, C.shaft, 1, 'carrier');
     if k == 0
-        p.planet = h;
+        h(4) = planet;
     end
 end
-p.ring = ring(ax, xPlanets, s2.dr / 2, s2.m, t.zr, b2, L.env.D_h / 2, C.ring, 'ring');
-p.carrier = cylinderX(ax, [0, 0], xPlateA, xPlateA + tc, (s2.ds + 2 * s2.dp) / 2, C.carrier, 0.35, 'carrier');
+h(5) = ring(ax, xPlanets, s2.dr / 2, s2.m, t.zr, b2, L.env.D_h / 2, C.ring, 'ring');
+h(6) = cylinderX(ax, [0, 0], xPlateA, xPlateA + tc, (s2.ds + 2 * s2.dp) / 2, C.carrier, 0.35, 'carrier');
 cylinderX(ax, [0, 0], xPlateB, xPlateB + tc, (s2.ds + 2 * s2.dp) / 2, C.carrier, 0.35, 'carrier');
 cylinderX(ax, [0, g1.a], -60, zone2, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
 cylinderX(ax, [0, 0], 10, xPlanets + b2, L.mid.sh.d_o / 2, C.shaft, 1, 'shaft');
-p.shaft = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
+h(7) = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
 cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
-p.input = [-60, 0, g1.a];
-p.output = [xFlange + 10, 0, -L.prop.sh.d_o];      % bottom of the flange rim
+p = struct('parts', {{'pinion', 'gear', 'sun', 'planet', 'ring', 'carrier', 'shaft'}}, 'h', h, ...
+    'counts', struct('planet', sprintf('%d', t.N)), ...
+    'input', [-60, 0, g1.a + L.inp.sh.d_o / 2 + 8], ...     % above the input shaft end
+    'output', [xFlange + 10, 0, -L.prop.sh.d_o]);           % bottom of the flange rim
 
 axis(ax, 'equal');
 axis(ax, 'off');

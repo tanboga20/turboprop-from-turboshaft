@@ -5,23 +5,42 @@ function file = writeHtml(res, folder, lang)
 %   file = gbd.report.writeHtml(...)            the index.html written
 %
 %   Writes folder/index.html (UTF-8) and one formula image per trace entry,
-%   folder/img/NN_<id>.png (gbd.report.texImage; folders made when missing). An earlier
-%   report in the folder is removed first, its index.html and its own images
-%   (img/NN_<id>.png: two digits, an underscore and a trace entry id) only, so no image
-%   of an earlier run stays next to the new page and no other file is touched. The page
-%   gives the outcome of the run (with a notice when the inputs leave the T700 study,
-%   whose fixed load and layout assumptions are not scaled: gbd.lib.differsFromStudy,
-%   note_study_fixed of the dictionary) with its summary (gbd.report.summaryText), the
-%   inputs and constraints of the run (each parameter by input step, from
+%   folder/img/NN_<id>.png, and per entry of a candidate the page does not show,
+%   folder/img/<code>_NN_<id>.png with the code in lower case (gbd.report.texImage;
+%   folders made when missing). An earlier report in the folder is removed first, its
+%   index.html and its own images (img/NN_<id>.png or img/<code>_NN_<id>.png: two digits,
+%   an underscore and a trace entry id, after a code in lower-case letters and digits
+%   and an underscore) only, so no image of an earlier run stays next to the new page
+%   and no other file is touched. The page gives the outcome of the run (with a notice
+%   when the inputs or the architecture shown leave the T700 study, whose fixed load
+%   and layout assumptions are not scaled: gbd.lib.differsFromStudy(res.params,
+%   res.arch), note_study_fixed of the dictionary) with its summary
+%   (gbd.report.summaryText), in an automatic run the comparison of its architectures,
+%   the inputs and constraints of the run (each parameter by input step, from
 %   gbd.params.definitions, res.params and res.sources: its label and id, value, unit and
 %   source; a derived value is marked computed, with its formula as text), the list of
 %   steps with their checks' verdict and one section per trace entry, in trace order
 %   (gbd.report.entryHtml, the rendering the app shows too): the title, the formula
 %   image, the note (symbol definitions and caveats), the inputs (quantity, value, unit,
 %   source) and outputs (quantity, value, unit), the checks (value, condition, limit,
-%   unit, pass or fail) and the reference of the method. A run that did not pass
-%   (res.ok false) gets its message and the entries it reached; none when it stopped
-%   before M1.
+%   unit, pass or fail) and the reference of the method.
+%   The trace is that of the architecture shown (gbd.run): the entries every run starts
+%   with and the screening (arch.screen), then the entries of the forced architecture
+%   or, in an automatic run, those of the first of the ranking and the selection
+%   (arch.select). A run that did not pass (res.ok false) gets its message and the
+%   entries it reached: none when it stopped at its inputs; the screening last when it
+%   removed the forced architecture or every one; the forced architecture's entries up
+%   to its stop; in an automatic run where no candidate gave a design, the selection.
+%   An automatic run adds, after the summary, the comparison (section arch-compare):
+%   one row per candidate in catalog order with its code, name (its description's,
+%   gbd.arch.catalog), state, rank, mass of its selected design, the mass above the
+%   lightest ranked one (Δm), label (gbd.arch.label) and the reason it was screened out
+%   or failed. Each candidate the run searched but does not show (one ranked below the
+%   first, or one whose run failed) gets a section of its own trace after the shown
+%   entries (cand-<code>, its code in the comparison a link to it): its state, then its
+%   entries rendered the same way, their section ids prefixed 'cand-<code>-' (the
+%   candidates write the same entry ids), so the steps of a failed candidate stay
+%   visible.
 %
 %   Titles, notes and references are the entry's title_tr/note_tr/reference_tr or
 %   title_en/note_en/reference_en; the fixed texts come from the dictionary
@@ -52,9 +71,14 @@ if ~isempty(E) && ~isfolder(fullfile(folder, 'img'))
     mkdir(fullfile(folder, 'img'));
 end
 
-body = {header(res, T), summary(res, lang, T), parameters(res, lang, T), contents(E, lang, T)};
+hidden = hiddenCandidates(res);
+body = {header(res, T), summary(res, lang, T), comparison(res, hidden, lang, T), ...
+    parameters(res, lang, T), contents(E, lang, T)};
 for k = 1:numel(E)
-    body{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder)); %#ok<AGROW>
+    body{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, '')); %#ok<AGROW>
+end
+for c = hidden
+    body{end + 1} = candidateSection(c, lang, T, folder); %#ok<AGROW>
 end
 body{end + 1} = sprintf('<footer>%s</footer>\n', esc(T.html_footer));
 html = [sprintf(['<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n' ...
@@ -74,14 +98,15 @@ end
 % ---------------------------------------------------------------- page parts
 
 function s = header(res, T)
-% The title, the outcome and, when the inputs leave the T700 study, the notice that its
-% fixed load and layout assumptions are not scaled (gbd.lib.differsFromStudy).
+% The title, the outcome and, when the inputs or the architecture shown leave the T700
+% study, the notice that its fixed load and layout assumptions are not scaled
+% (gbd.lib.differsFromStudy).
 if res.ok
     status = sprintf('<p class="status pass">%s</p>', esc(T.html_status_ok));
 else
     status = sprintf('<p class="status fail">%s</p>', esc(T.html_status_fail));
 end
-if ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params)
+if ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params, res.arch)
     status = sprintf('%s\n<p class="notice">%s</p>', status, esc(T.note_study_fixed));
 end
 s = sprintf('<header>\n<p class="kicker">%s</p>\n<h1>%s</h1>\n%s\n</header>\n', ...
@@ -91,6 +116,88 @@ end
 function s = summary(res, lang, T)
 s = sprintf('<section class="card">\n<h2>%s</h2>\n<pre class="summary">%s</pre>\n</section>\n', ...
     esc(T.html_summary), esc(gbd.report.summaryText(res, lang, 'point')));
+end
+
+function s = comparison(res, hidden, lang, T)
+% The comparison of the candidates of an automatic run, one row each in catalog order:
+% code (a link to its section when it is one of hidden, the candidates the page shows
+% apart), name, state, rank, mass, the mass above the lightest ranked one (Δm), the
+% unit of both, label and reason; the shown one in bold. Nothing for a forced run or a
+% run that stopped before its screening.
+s = '';
+if ~strcmp(res.mode, 'auto') || isempty(res.candidates)
+    return
+end
+C = res.candidates(~strcmp({res.candidates.status}, 'not_requested'));
+m_min = min([C.mass]);                              % NaN when none is ranked
+head = sprintf(['<thead><tr><th>%s</th><th>%s</th><th>%s</th><th class="num">%s</th>' ...
+    '<th class="num">%s</th><th class="num">Δm</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>'], ...
+    esc(T.html_code), esc(T.html_architecture), esc(T.html_state), esc(T.html_rank), ...
+    esc(T.html_mass), esc(T.html_unit), esc(T.html_label), esc(T.html_reason));
+rows = cell(1, numel(C));
+for k = 1:numel(C)
+    c = C(k);
+    code = esc(c.code);
+    if any(strcmp({hidden.code}, c.code))
+        code = sprintf('<a href="#cand-%s">%s</a>', code, code);
+    end
+    shown = '';
+    if strcmp(c.code, res.arch)
+        shown = ' class="shown"';
+    end
+    rows{k} = sprintf(['<tr%s><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td>' ...
+        '<td class="num">%s</td><td class="num">%s</td><td class="unit">kg</td><td>%s</td><td>%s</td></tr>\n'], ...
+        shown, code, esc(nameOf(c, res, lang, T)), esc(T.(['arch_status_' c.status])), ...
+        numHtml(c.rank, @pointText), numHtml(c.mass, @pointText), numHtml(c.mass - m_min, @pointText), ...
+        esc(T.(['arch_label_' gbd.arch.label(c.code).label])), esc(c.(['reason_' lang])));
+end
+s = sprintf(['<section class="card" id="arch-compare">\n<h2>%s</h2>\n<table>\n%s\n<tbody>\n%s' ...
+    '</tbody>\n</table>\n<p class="muted">%s</p>\n</section>\n'], esc(T.html_compare), head, ...
+    [rows{:}], esc(T.html_compare_note));
+end
+
+function s = nameOf(c, res, lang, T)
+% The name of candidate c: its description's when it gave a design, else the dictionary
+% row arch_<code>_name of its code, else a dash.
+if ~isempty(c.R)
+    a = res.catalog(strcmp({res.catalog.code}, c.code));
+    s = a.describe(c.R.best, lang).name;
+elseif isfield(T, ['arch_' c.code '_name'])
+    s = T.(['arch_' c.code '_name']);
+else
+    s = '—';
+end
+end
+
+function C = hiddenCandidates(res)
+% The candidates the run searched but does not show: ranked below the first, or failed
+% (1xn; a forced run shows its one candidate and requests no other).
+C = res.candidates(ismember({res.candidates.status}, {'ranked', 'failed'}) ...
+    & ~strcmp({res.candidates.code}, res.arch));
+C = reshape(C, 1, []);
+end
+
+function s = candidateSection(c, lang, T, folder)
+% The section of candidate c, which the page does not show: its state, then its own
+% trace entries with the ids of their sections prefixed and its own formula images.
+E = reshape(c.trace, 1, []);
+if strcmp(c.status, 'ranked')
+    state = sprintf(T.sum_rank_value, sprintf('%d', c.rank), sprintf('%.2f', c.mass));
+else
+    state = c.(['reason_' lang]);
+end
+parts = {sprintf('<section id="cand-%s">\n<div class="card">\n<h2>%s</h2>\n<p class="muted">%s: %s</p>\n</div>\n', ...
+    esc(c.code), esc(sprintf(T.html_cand_title, c.code)), esc(T.(['arch_status_' c.status])), esc(state))};
+for k = 1:numel(E)
+    parts{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, lower(c.code)), ...
+        'point', 'IdPrefix', ['cand-' c.code '-']); %#ok<AGROW>
+end
+if isempty(E)
+    parts{end + 1} = sprintf('<section class="card">\n<p class="muted">%s</p>\n</section>\n', ...
+        esc(T.html_cand_no_trace));
+end
+parts{end + 1} = sprintf('</section>\n');
+s = [parts{:}];
 end
 
 function s = parameters(res, lang, T)
@@ -154,14 +261,19 @@ end
 s = sprintf('<nav class="card">\n<h2>%s</h2>\n<ol>\n%s</ol>\n</nav>\n', esc(T.html_steps), [items{:}]);
 end
 
-function img = formulaImage(e, k, folder)
-% The formula image of entry k, folder/img/NN_<id>.png, shown at half its pixel width
-% (texImage draws at twice the screen resolution); [] for an entry without a formula.
+function img = formulaImage(e, k, folder, code)
+% The formula image of entry k, folder/img/NN_<id>.png, or folder/img/<code>_NN_<id>.png
+% for an entry of the candidate with that code (in lower case; '' for the shown trace),
+% shown at half its pixel width (texImage draws at twice the screen resolution); [] for
+% an entry without a formula.
 img = [];
 if isempty(strtrim(e.formula_tex))
     return
 end
 name = sprintf('%02d_%s.png', k, regexprep(e.id, '\W', '_'));
+if ~isempty(code)
+    name = [code '_' name];
+end
 png = gbd.report.texImage(e.formula_tex, fullfile(folder, 'img', name));
 info = imfinfo(png);
 img = struct('src', ['img/' name], 'width', round(info.Width / 2));
@@ -180,13 +292,14 @@ end
 
 function removeEarlierReport(folder)
 % Deletes the index.html of an earlier report in folder and its own formula images,
-% img/NN_<id>.png (formulaImage: two digits, an underscore and an entry id written in
-% lower-case letters, digits and underscores); any other file stays.
+% img/NN_<id>.png and img/<code>_NN_<id>.png (formulaImage: two digits, an underscore
+% and an entry id written in lower-case letters, digits and underscores, after a code in
+% lower-case letters and digits and an underscore); any other file stays.
 if isfile(fullfile(folder, 'index.html'))
     delete(fullfile(folder, 'index.html'));
 end
 for f = reshape(dir(fullfile(folder, 'img', '*.png')), 1, [])
-    if ~f.isdir && ~isempty(regexp(f.name, '^\d{2}_[a-z][a-z0-9_]*\.png$', 'once'))
+    if ~f.isdir && ~isempty(regexp(f.name, '^([a-z0-9]+_)?\d{2}_[a-z][a-z0-9_]*\.png$', 'once'))
         delete(fullfile(f.folder, f.name));
     end
 end
@@ -206,6 +319,7 @@ s = [ ...
     'font-size:13.5px}' newline ...
     'pre.summary{margin:0;font:13px/1.55 Consolas,monospace;white-space:pre-wrap}' newline ...
     'nav ol{margin:0;padding-left:22px}nav li{margin:3px 0}nav a{color:#1b3b63;text-decoration:none}' newline ...
+    '#arch-compare a{color:#1b3b63}tr.shown td{font-weight:600}' newline ...
     '.badge.none{background:#eef0f3;color:#5b6675}' newline ...
     'footer{color:#5b6675;font-size:12.5px;margin-top:20px}' newline];
 end

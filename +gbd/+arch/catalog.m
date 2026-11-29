@@ -33,6 +33,27 @@ function C = catalog()
 %               (1xS pitch line speed and its limit [m/s]), offset [mm], NaN on a coaxial
 %               axis). Otherwise R is [] and msg (Turkish) and msg_en (English) say why,
 %               each in the number format of its language.
+%     describe  its description for the result views, a fixed handle:
+%               d = describe(L, lang) for one of its designs L (R.best or an element of
+%               R.best_N) and lang 'tr' or 'en', with the fields name (the dictionary row
+%               arch_<code>_name), short (arch_<code>_short), teeth (tooth counts in
+%               symbols, the same in both languages), modules (in the number format of
+%               lang), offset (axis offset [mm], NaN on a coaxial axis), ratio (overall
+%               ratio) and line (teeth and modules joined by ' · '). teeth and modules
+%               hold symbols and numbers only, so those of lang 'en' carry a decimal
+%               point, which the report, the script and the figures write
+%     draw      its drawing, a fixed handle: p = draw(ax, L) draws design L into the axes
+%               ax (replacing its content) and returns parts (the ids of its parts in
+%               legend order), h (one graphics object of each part, whose Tag is the
+%               part id, as is that of every object of the part), counts (struct of
+%               text for a part that names a count, such as counts.planet = '5') and the
+%               points input and output [x y z] where the labels of the power flow
+%               stand, any margin from the drawing already added; a legend names each
+%               part by the dictionary row fig_<part>, its %s filled from counts
+%   The result views (gbd.report.summaryText, gbd.report.figures, gbd.report.writeHtml,
+%   GearboxDesigner) take these two handles from the catalog of the run (res.catalog)
+%   by the code of the shown architecture (res.arch); of a design L they read no field
+%   but its mass, L.mass.total.
 %   The windows are fixed numbers here, so the parameter model, which bounds the
 %   propeller speed by them (gbd.arch.hull), does not depend on the sizing code; the
 %   test of each architecture computes its window again from the ranges it searches.
@@ -53,13 +74,14 @@ function C = catalog()
 %   zp 15 to 70), both within their published limits; its window is 2.6 x 2.667 = 6.933
 %   to 3.8 x 9.778 = 37.156 (gbd.arch.m1.ratioRange of legacy rgb_inputs; M1Test checks
 %   both). Source: the file above; Lynwander, Gear Drive Systems, chapter 9 (planetary
-%   gear trains).
+%   gear trains). Its description is gbd.arch.m1.describe, its drawing gbd.viz.drawM1.
 
 persistent cache
 if isempty(cache)
     cache = struct('code', {'M1'}, 'axis', {'offset'}, 'rotation', {'opposite'}, ...
         'paths', {1}, 'stages', {m1Stages()}, 'window', {[6.933 37.156]}, ...
-        'reads', {{'planet_counts'}}, 'run', {@gbd.arch.m1.run});
+        'reads', {{'planet_counts'}}, 'run', {@gbd.arch.m1.run}, ...
+        'describe', {@gbd.arch.m1.describe}, 'draw', {@gbd.viz.drawM1});
 end
 C = cache;
 end

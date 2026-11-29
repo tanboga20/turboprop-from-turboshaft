@@ -1,8 +1,11 @@
 classdef ReportTest < matlab.unittest.TestCase
 %REPORTTEST The outputs of a run: MATLAB script, HTML report, formula images, figures and
 %   the 3-D view of an M1 design.
-%   The first four tests cover the script that reproduces the study, its decimal point,
-%   every step in the report and the figures. The others cover formulas rendered by
+%   The first four tests cover the script that reproduces the study (its first line
+%   naming the architecture and the kind of run), its decimal point, every step in the
+%   report and the figures. The report of an automatic run compares the architectures
+%   and shows the trace of each candidate it does not show (a failed one too), and only
+%   an automatic run has the figure of the architectures. The others cover formulas rendered by
 %   MATLAB's LaTeX interpreter without warnings or refusals (split into lines when too
 %   wide, too long or refused, never shown as raw LaTeX), a UTF-8 report with escaped
 %   text, the entry notes, the English report with its translated source prefixes and
@@ -51,6 +54,10 @@ classdef ReportTest < matlab.unittest.TestCase
         function testScriptReproduces(tc)
             file = fullfile(newFolder(tc), 'study_design.m');
             gbd.report.writeScript(tc.Study, file);
+            % its first line names the architecture and the kind of run
+            lines = splitlines(readUtf8(file));
+            tc.verifySubstring(lines{1}, 'M1');
+            tc.verifySubstring(lines{1}, 'zorlanmış');
             [res, printed] = runScript(file);
             tc.verifyTrue(res.ok);
             tc.verifyEqual(res.R.best.mass.total, tc.Study.R.best.mass.total, 'AbsTol', 1e-12);
@@ -245,9 +252,9 @@ classdef ReportTest < matlab.unittest.TestCase
             txt = textOf(readUtf8(fullfile(tc.Out, 'en', 'index.html')));
             tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
             tc.verifyFalse(contains(txt, 'deniz seviyesi'));          % a Turkish cell without a Turkish letter is translated too
-            % so are the notes in parentheses without a Turkish letter, and the pages of
-            % the published sources
-            for w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane', 'PDF s.'}
+            % so are the notes in parentheses without a Turkish letter, the pages of the
+            % published sources and the words of the summary
+            for w = asciiTurkish()
                 tc.verifyFalse(contains(txt, w{1}), w{1});
             end
             for k = 1:numel(tc.Study.trace)                           % the English trace of the app as well
@@ -438,6 +445,88 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyEqual(numel(dir(fullfile(folder, 'img', '*.png'))), numel(tc.MassLimit.trace));
         end
 
+        function testHtmlComparesTheArchitectures(tc)
+            % an automatic run of two ranked stand-ins, S1 of 52 kg and S2 of 50 kg, shows
+            % S2: the page compares the candidates (arch-compare: each code with its
+            % name, rank, mass, the mass above the lightest and its label), gives S1 a
+            % section of its own trace (cand-S1, the ids of its entries prefixed, its
+            % formula images named after it) and has the notice on the study's
+            % assumptions, as S2 is not M1; every id of the page stands once and every
+            % image it shows is written. The English page holds no Turkish letter or word
+            res = autoRun(stubCatalog(struct('code', {'S1', 'S2'}, 'mass', {52, 50})));
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyEqual(res.arch, 'S2');
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                folder = newFolder(tc);
+                html = readUtf8(gbd.report.writeHtml(res, folder, L));
+                cmp = regexp(html, '<section class="card" id="arch-compare">.*?</section>', 'match', 'once');
+                tc.assertNotEmpty(cmp, L);
+                cells = {'S1', '2', '52', '2'; 'S2', '1', '50', '0'};     % code, rank, mass, Δm
+                for j = 1:2
+                    code = cells{j, 1};
+                    row = regexp(cmp, ['<tr[^>]*><td>(<a [^>]*>)?' code '(</a>)?</td>.*?</tr>'], 'match', 'once');
+                    tc.assertNotEmpty(row, [L ' ' code]);
+                    tc.verifySubstring(row, ['<td>' esc(res.catalog(j).describe(res.candidates(j).R.best, L).name) ...
+                        '</td>'], [L ' ' code]);
+                    tc.verifySubstring(row, sprintf(['<td class="num">%s</td><td class="num">%s</td>' ...
+                        '<td class="num">%s</td><td class="unit">kg</td>'], cells{j, 2:4}), [L ' ' code]);
+                    tc.verifySubstring(row, ['<td>' gbd.ui.str('arch_label_experimental', L) '</td>'], [L ' ' code]);
+                end
+                tc.verifySubstring(cmp, '<a href="#cand-S1">S1</a>');
+                tc.verifySubstring(html, 'id="cand-S1"');
+                tc.verifyFalse(contains(html, 'id="cand-S2"'));
+                for id = {'teeth.rules', 'select'}
+                    tc.verifySubstring(html, ['id="cand-S1-' id{1} '"']);
+                    tc.verifySubstring(html, ['id="' id{1} '"']);      % the shown candidate's entry
+                end
+                tc.verifySubstring(html, esc(gbd.ui.str('note_study_fixed', L)));
+                ids = regexp(html, '\sid="([^"]*)"', 'tokens');
+                ids = [ids{:}];
+                tc.verifyEqual(numel(unique(ids)), numel(ids), L);
+                src = regexp(html, '<img src="([^"]*)"', 'tokens');
+                src = [src{:}];
+                tc.verifyTrue(any(strcmp(src, 'img/s1_01_teeth_rules.png')), strjoin(src, ' | '));
+                tc.verifyTrue(all(isfile(fullfile(folder, src))), [L ': ' strjoin(src, ' | ')]);
+            end
+            txt = textOf(html);                                         % the English page
+            tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+            for w = asciiTurkish()
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
+        end
+
+        function testHtmlShowsTheStepsOfAFailedCandidate(tc)
+            % an automatic run whose one candidate fails (M1 finds no tooth set for i =
+            % 33.3 with five planets) shows no architecture and its trace ends at the
+            % selection: the comparison names the failure and the candidate's own steps
+            % stand in its section, its images named after it; a report written over it
+            % into the same folder removes them
+            C = gbd.arch.catalog();
+            C = C(strcmp({C.code}, 'M1'));          % any other architecture would be searched too
+            reg = studyRegistry();
+            reg.set('architecture', 'auto');
+            reg.set('planet_counts', 5);
+            reg.set('n_prop_rpm', 660);
+            res = gbd.run(reg, 'Catalog', C);
+            tc.assertFalse(res.ok);
+            tc.assertEqual(res.arch, '');
+            tc.assertEqual(res.trace(end).id, 'arch.select');
+            tc.assertEqual({res.candidates.status}, {'failed'});
+            folder = newFolder(tc);
+            html = readUtf8(gbd.report.writeHtml(res, folder));
+            cmp = regexp(html, '<section class="card" id="arch-compare">.*?</section>', 'match', 'once');
+            tc.verifySubstring(cmp, esc(res.candidates.reason_tr));
+            tc.verifySubstring(cmp, gbd.ui.str('arch_status_failed', 'tr'));
+            tc.verifySubstring(html, 'id="cand-M1"');
+            for e = reshape(res.candidates.trace, 1, [])
+                tc.verifySubstring(html, ['id="cand-M1-' e.id '"']);
+            end
+            tc.verifyTrue(isfile(fullfile(folder, 'img', 'm1_01_teeth_rules.png')));
+            gbd.report.writeHtml(tc.NoSet, folder);
+            tc.verifyFalse(isfile(fullfile(folder, 'img', 'm1_01_teeth_rules.png')));
+        end
+
         function testInvalidLanguage(tc)
             tc.verifyError(@() gbd.report.writeHtml(tc.Conflict, newFolder(tc), 'de'), 'gbd:report:lang');
             tc.verifyError(@() gbd.report.figures(tc.Conflict, newFolder(tc), 'de'), 'gbd:report:lang');
@@ -462,6 +551,36 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.report.figures(tc.MassLimit), {'mass_breakdown.png', 'safety_factors.png'});
             tc.verifyEmpty(gbd.report.figures(tc.NoSet));
             tc.verifyEmpty(gbd.report.figures(tc.Conflict));
+        end
+
+        function testArchitectureFigureOnlyForAutoRuns(tc)
+            % the figure of the architectures belongs to an automatic run: stand-ins run
+            % automatically (S3 screened out by its axis, S4 without a tooth set) have it,
+            % besides the 3-D view of the shown one (their traces hold no mass or stage
+            % entry); a forced stand-in and the forced study have none. Its bars are the
+            % ranked candidates in their order
+            C = stubCatalog(struct('code', {'S1', 'S2', 'S3', 'S4'}, 'mass', {52, 50, [], []}, ...
+                'axis', {'', '', 'coaxial', ''}, 'fail', {'', '', '', 'noset'}));
+            auto = autoRun(C);
+            tc.assertTrue(auto.ok, auto.message_en);
+            forced = gbd.run(gbd.lib.studyCase(), 'Catalog', stubCatalog(struct('code', 'M1')));
+            tc.assertTrue(forced.ok, forced.message_en);
+            tc.verifyEqual(gbd.report.figures(auto), {'gearbox_3d.png', 'architectures.png'});
+            tc.verifyEqual(gbd.report.figures(forced), {'gearbox_3d.png'});
+            tc.verifyFalse(any(strcmp(gbd.report.figures(tc.Study), 'architectures.png')));
+            folder = newFolder(tc);
+            for lang = {'en', 'tr'}
+                [files, shown] = gbd.report.figures(auto, folder, lang{1});
+                tc.verifyEqual(files, fullfile(folder, {'gearbox_3d.png', 'architectures.png'}), lang{1});
+                d = dir(fullfile(folder, 'architectures.png'));
+                tc.verifyGreaterThan(d.bytes, 10e3, lang{1});
+                tc.verifyEqual({shown.architectures.code}, {'S2', 'S1'}, lang{1});
+                tc.verifyEqual([shown.architectures.mass], [50 52], lang{1});
+            end
+            % the figures of a forced run written into the folder leave no comparison
+            gbd.report.figures(forced, folder);
+            tc.verifyFalse(isfile(fullfile(folder, 'architectures.png')));
+            tc.verifyTrue(isfile(fullfile(folder, 'gearbox_3d.png')));
         end
 
         function testSafetyFactorsAreTheDimensionlessMinimumChecks(tc)
@@ -532,7 +651,15 @@ classdef ReportTest < matlab.unittest.TestCase
             fig = figure('Visible', 'off');
             tc.addTeardown(@() close(fig));
             ax = axes(fig);
-            gbd.viz.drawM1(ax, L);
+            p = gbd.viz.drawM1(ax, L);
+            % what the views read: the parts in legend order, one object of each with
+            % its part as the Tag, the planet count, the label points (the input one
+            % above the input shaft by its radius and 8 mm)
+            tc.verifyEqual(p.parts, {'pinion', 'gear', 'sun', 'planet', 'ring', 'carrier', 'shaft'});
+            tc.verifyEqual(arrayfun(@(h) h.Tag, p.h, 'UniformOutput', false), p.parts);
+            tc.verifyEqual(p.counts.planet, sprintf('%d', L.t.N));
+            tc.verifyEqual(p.input, [-60, 0, L.s1.g.a + L.inp.sh.d_o / 2 + 8]);
+            tc.verifyEqual(p.output, [L.env.L_g + 40, 0, -L.prop.sh.d_o]);
             % the offset pinion above the propeller axis (x), at the first-stage centre distance
             [~, y, z] = partData(ax, 'pinion');
             tc.verifyEqual((max(z) + min(z)) / 2, L.s1.g.a, 'AbsTol', 0.05 * L.s1.mn);
@@ -617,6 +744,21 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyError(@() gbd.report.writeScript(tc.Conflict, fullfile(folder, 'design.txt')), 'gbd:report:file');
         end
     end
+end
+
+function w = asciiTurkish()
+% Turkish words of the report texts written without a Turkish letter: none may stand on
+% an English page (the letters themselves are checked apart).
+w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane', 'PDF s.', ...
+    'deneysel', 'Mimari', 'Gruplara', 'elendi', 'Aday', 'otomatik', 'Taslak', 'Durum', 'Etiket'};
+end
+
+function res = autoRun(C)
+% The study as an automatic run over the catalog C (stand-ins): every architecture of C
+% that passes the screening is searched.
+S = gbd.lib.studyCase();
+S.architecture = 'auto';
+res = gbd.run(S, 'Catalog', C);
 end
 
 function s = inputsSection(html)

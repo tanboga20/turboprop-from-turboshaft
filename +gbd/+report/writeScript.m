@@ -4,19 +4,21 @@ function writeScript(res, file)
 %
 %   file is the .m file to write (UTF-8; its folder is made when missing). Its name must
 %   be a valid MATLAB name, as a script runs by its name (gbd:report:file otherwise).
-%   The script, in Turkish, calls gbd_setup, sets the independent parameters (every
-%   non-derived one of gbd.params.definitions, by step) as fields of the struct S, each
-%   with a comment giving its Turkish name, its unit (the choices for a choice) and its
-%   source at run time (res.sources; not named when res has no sources), runs
-%   res = gbd.run(S) and shows gbd.report.summaryText(res, 'tr', 'point'), the summary
-%   with a decimal point like the rest of the script; only the message of a failed run,
-%   which the summary quotes as the run wrote it, keeps the Turkish decimal comma. The
-%   derived values appear as comments only, each with its unit ([–] for a pure number):
-%   gbd.run ignores derived fields and computes them again. The values are those of
-%   res.params, so the script reproduces the result, a failed run included; a run
-%   stopped before its values were known (res.params empty) gives an empty S. The
-%   script holds no trace references; its fixed texts come from the texts table of
-%   gbd.report (script_*).
+%   Its first line, the help line of the script, names the architecture res shows
+%   (res.arch) and the kind of run (res.mode: forced or automatic), either left out when
+%   res does not know it. The script, in Turkish, calls gbd_setup, sets the independent
+%   parameters (every non-derived one of gbd.params.definitions, by step) as fields of
+%   the struct S, each with a comment giving its Turkish name, its unit (the choices for
+%   a choice) and its source at run time (res.sources; not named when res has no
+%   sources), runs res = gbd.run(S) and shows gbd.report.summaryText(res, 'tr',
+%   'point'), the summary with a decimal point like the rest of the script; only the
+%   message of a failed run, which the summary quotes as the run wrote it, keeps the
+%   Turkish decimal comma. The derived values appear as comments only, each with its
+%   unit ([–] for a pure number): gbd.run ignores derived fields and computes them
+%   again. The values are those of res.params, so the script reproduces the result, a
+%   failed run included; a run stopped before its values were known (res.params empty)
+%   gives an empty S. The script holds no trace references; its fixed texts come from
+%   the texts table of gbd.report (script_*).
 %   Every number, in code and in comments, has a decimal point: sprintf('%.10g'), or
 %   '%.17g' when ten digits do not give the same double back; a vector as [3 4 5]; NaN
 %   for an optional value not given and [] for a blank input.
@@ -37,7 +39,7 @@ if isfield(res, 'sources')
     src = res.sources;
 end
 
-head = [{sprintf('%%%s %s', upper(name), T.script_title)}
+head = [{sprintf('%%%s %s', upper(name), sprintf(T.script_title, runText(res, T)))}
     commentLines(T.script_about)
     commentLines(T.script_path)
     commentLines(T.script_decimal)
@@ -78,6 +80,22 @@ if fid < 0
 end
 closer = onCleanup(@() fclose(fid));
 fprintf(fid, '%s\n', txt);
+end
+
+function s = runText(res, T)
+% The architecture shown and the kind of run, "M1, zorlanmış koşu", each left out when
+% res does not know it (no architecture shown: a run that stopped before one or found
+% none; no kind: the architecture input not known), script_run_unknown when neither.
+parts = {char(res.arch)};
+if any(strcmp(res.mode, {'forced', 'auto'}))
+    parts{end + 1} = T.(['script_run_' res.mode]);
+end
+parts = parts(~cellfun(@isempty, parts));
+if isempty(parts)
+    s = T.script_run_unknown;
+else
+    s = strjoin(parts, ', ');
+end
 end
 
 function s = inputComment(d, src, T)

@@ -181,10 +181,41 @@ classdef UiTextTest < matlab.unittest.TestCase
             src = readUtf8(fullfile(root, '+gbd', '+report', 'summaryText.m'));
             for t = {'Mimari', 'Architecture', 'Modül', 'Modules', 'kütle', 'emniyet', 'seçilen', ...
                     'planet kademesi', 'Lowest safety factors', 'no design within', 'Lightest mass per', ...
-                    'planetary stage'}
+                    'planetary stage', 'Diş sayıları', 'Tooth counts', 'Eksen kaçıklığı', 'Axis offset', ...
+                    'Gruplara', 'per group', 'sıra', 'elendi', 'düştü', 'deneysel', 'experimental'}
                 tc.verifyFalse(contains(src, t{1}), t{1});
             end
             tc.verifySubstring(src, 'texts(');
+            % the name and short name of M1's description are dictionary rows too
+            src = readUtf8(fullfile(root, '+gbd', '+arch', '+m1', 'describe.m'));
+            for t = {'kaçık', 'helisel', 'planet kademesi', 'offset first', 'helical first'}
+                tc.verifyFalse(contains(src, t{1}), t{1});
+            end
+            tc.verifySubstring(src, 'arch_M1_name');
+            tc.verifySubstring(src, 'arch_M1_short');
+        end
+
+        function testPartTextsOfTheViews(tc)
+            % the legends of the 3-D view and of its figure name each part of a drawing
+            % by the dictionary row fig_<part>, a count of the part through %s (the
+            % parts of M1); the pinion and the gear without their tooth type, which the
+            % name of the architecture gives
+            for lang = {'tr', 'en'}
+                T = gbd.ui.str(lang{1});
+                for part = {'pinion', 'gear', 'sun', 'planet', 'ring', 'carrier', 'shaft'}
+                    tc.verifyTrue(isfield(T, ['fig_' part{1}]), [lang{1} ' ' part{1}]);
+                end
+                tc.verifyEqual(numel(strfind(T.fig_planet, '%s')), 1, lang{1});
+                tc.verifyFalse(any(isfield(T, {'fig_planets', 'fig_shafts'})), lang{1});
+            end
+            tc.verifyEqual({gbd.ui.str('fig_pinion', 'tr'), gbd.ui.str('fig_gear', 'tr')}, {'pinyon', 'çark'});
+            tc.verifyEqual({gbd.ui.str('fig_pinion', 'en'), gbd.ui.str('fig_gear', 'en')}, {'pinion', 'gear'});
+            tc.verifyEqual(sprintf(gbd.ui.str('fig_planet', 'tr'), '5'), 'planetler (5)');
+            tc.verifyEqual(sprintf(gbd.ui.str('fig_planet', 'en'), '3 + 5'), 'planets (3 + 5)');
+            % the title of the figure: the name of the architecture, then its line and mass
+            tc.verifyEqual(sprintf(gbd.ui.str('fig_view_title', 'en'), 'M1, x'), 'M1, x (selected design)');
+            tc.verifyEqual(sprintf(gbd.ui.str('fig_view_line', 'tr'), 'z = 1', '2.00'), ...
+                'z = 1   |   toplam kütle 2.00 kg');
         end
     end
 end

@@ -6,38 +6,56 @@ function [files, shown] = figures(res, folder, lang)
 %   names = gbd.report.figures(res)
 %
 %   Writes into folder (made when missing) each figure the result has the data for:
-%     gearbox_3d.png      the selected design in 3-D (gbd.viz.drawM1) with its tooth
-%                         counts, modules, centre distance and mass; needs res.R.best
+%     gearbox_3d.png      the selected design of the architecture shown (res.arch) in
+%                         3-D, drawn by the draw of its entry in the catalog of the run
+%                         (res.catalog, gbd.arch.catalog), with a legend of its parts
+%                         and the labels of the power flow at the points the drawing
+%                         gives; its title the name of the architecture and the line of
+%                         its description (tooth counts and modules) with the total
+%                         mass; needs res.R.best
 %     mass_breakdown.png  the parts of the trace entry 'mass' against the mass limit
 %                         m_max, rough estimates marked, each with its share
 %     safety_factors.png  the safety factors of the trace entries stage1, stage2,
-%                         layout.shafts and layout.bearings, each against its minimum:
-%                         their '>=' checks whose quantity is dimensionless ('–' by
-%                         the unit rule the HTML report labels the checks with, unitOf)
-%   These three names are removed from folder first, so no figure of an earlier run
+%                         layout.shafts and layout.bearings (an entry the architecture
+%                         does not write, such as stage2 of a one-stage architecture,
+%                         is left out), each against its minimum: their '>=' checks
+%                         whose quantity is dimensionless ('–' by the unit rule the
+%                         HTML report labels the checks with, unitOf)
+%     architectures.png   only in an automatic run with a ranked candidate: the total
+%                         mass of the selected design of each ranked candidate as a
+%                         bar, in the order of the ranking, the shown one marked, the
+%                         band of the selection shaded (from the lightest mass up by Δm
+%                         of the trace entry arch.select: the candidates within it count
+%                         as equally light), and under the title the candidates
+%                         screened out or failed with their reasons
+%   These four names are removed from folder first, so no figure of an earlier run
 %   stays next to the new ones; nothing else in folder is touched. The mass and safety
 %   figures read the calculation trace, so their numbers are those of the HTML report.
 %   A failed run gets what its trace allows: the run stopped by the mass limit has the
-%   mass and safety figures of the lightest design but no 3-D view, a run stopped
-%   before M1 has none. Missing data is never an error.
+%   mass and safety figures of the lightest design but no 3-D view; a run stopped at
+%   its inputs or by the screening, or an automatic run in which no candidate gave a
+%   design (its trace ends at the selection, each candidate's entries kept apart), has
+%   none. Missing data is never an error.
 %   Without a folder nothing is written: names lists the figures res has the data for
 %   (cell row of the names above, in their order; empty when there is nothing to draw),
 %   as the app offers its Figures button by it.
 %   files lists the files written (cell row of paths). shown holds the data drawn:
-%   shown.mass_breakdown (name, label, mass in kg, rough) and shown.safety_factors
-%   (group, quantity, value, limit, pass), each empty when its figure is not written.
-%   Every number carries its unit; the fixed texts come from the texts table of
-%   gbd.report (fig_*, part_*, group_*).
+%   shown.mass_breakdown (name, label, mass in kg, rough), shown.safety_factors
+%   (group, quantity, value, limit, pass) and shown.architectures (code, short name,
+%   mass in kg, near: within the band; the ranked candidates in their order), each empty
+%   when its figure is not written. Numbers have a decimal point and carry their unit;
+%   the fixed texts come from the texts table of gbd.report (fig_*, part_*, group_*).
 
 if nargin < 3
     lang = 'tr';
 end
 lang = checkLang(lang);
 T = texts(lang);
-names = {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png'};
-shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res));
+names = {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png', 'architectures.png'};
+shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res), ...
+    'architectures', rankedRows(res, lang));
 drawn = [~isempty(res.R) && isfield(res.R, 'best') && ~isempty(res.R.best), ...
-    ~isempty(shown.mass_breakdown), ~isempty(shown.safety_factors)];
+    ~isempty(shown.mass_breakdown), ~isempty(shown.safety_factors), ~isempty(shown.architectures)];
 if nargin < 2
     files = names(drawn);
     return
@@ -52,7 +70,7 @@ for k = 1:numel(names)
 end
 files = cell(1, 0);
 if drawn(1)
-    files{end + 1} = gearbox3d(res.R.best, fullfile(folder, names{1}), T);
+    files{end + 1} = gearbox3d(res, fullfile(folder, names{1}), T, lang);
 end
 if drawn(2)
     files{end + 1} = massBreakdown(shown.mass_breakdown, traceEntry(res, 'mass'), res.ok, ...
@@ -61,26 +79,33 @@ end
 if drawn(3)
     files{end + 1} = safetyFactors(shown.safety_factors, res.ok, fullfile(folder, names{3}), T);
 end
+if drawn(4)
+    files{end + 1} = architectures(shown.architectures, res, fullfile(folder, names{4}), T, lang);
+end
 end
 
 % ---------------------------------------------------------------- figures
 
-function file = gearbox3d(L, file, T)
+function file = gearbox3d(res, file, T, lang)
+% The selected design drawn by its architecture, its description in the title: the
+% line in lang 'en' holds symbols and numbers only and so writes the decimal point of
+% every figure.
+L = res.R.best;
+a = archOf(res, res.arch);
+d = a.describe(L, lang);
 [fig, cleanup] = newFigure([1280 860]); %#ok<ASGLU> closes the figure
 lay = tiledlayout(fig, 1, 1, 'Padding', 'tight');
 ax = nexttile(lay);
-p = gbd.viz.drawM1(ax, L);
+p = a.draw(ax, L);
 camzoom(ax, 1.25);
-t = L.t;
-title(lay, {T.fig_view_title, sprintf(T.fig_view_line, t.z1, t.z2, numText(L.s1.mn), L.s1.g.a, ...
-    t.zs, t.zp, t.zr, t.N, numText(L.s2.m), L.mass.total)}, 'FontSize', 12);
-legend(ax, [p.pinion, p.gear, p.sun, p.planet, p.ring, p.carrier, p.shaft], ...
-    {T.fig_pinion, T.fig_gear, T.fig_sun, sprintf(T.fig_planets, t.N), T.fig_ring, T.fig_carrier, ...
-    T.fig_shafts}, 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
-text(ax, p.input(1) - 25, p.input(2), p.input(3), T.fig_from_turbine, 'HorizontalAlignment', 'right', ...
-    'FontSize', 11, 'Color', [0.35 0.38 0.44]);
+title(lay, {sprintf(T.fig_view_title, d.name), sprintf(T.fig_view_line, a.describe(L, 'en').line, ...
+    sprintf('%.2f', L.mass.total))}, 'FontSize', 12);
+legend(ax, p.h, partTexts(p, T), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
+gray = [0.35 0.38 0.44];
+text(ax, p.input(1), p.input(2), p.input(3), T.fig_from_turbine, 'HorizontalAlignment', 'center', ...
+    'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray);
 text(ax, p.output(1), p.output(2), p.output(3) - 15, T.fig_to_propeller, 'HorizontalAlignment', 'center', ...
-    'VerticalAlignment', 'top', 'FontSize', 11, 'Color', [0.35 0.38 0.44]);
+    'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray);
 exportgraphics(fig, file, 'Resolution', 150);
 end
 
@@ -171,6 +196,53 @@ hold(ax, 'off');
 exportgraphics(fig, file, 'Resolution', 150);
 end
 
+function file = architectures(rows, res, file, T, lang)
+% One bar per ranked candidate in the order of the ranking, the shown one first; the
+% band of the selection shaded behind; the candidates screened out or failed, with
+% their reasons as the run wrote them, under the title.
+n = numel(rows);
+m = [rows.mass];
+e = traceEntry(res, 'arch.select');
+band = e.inputs.value{strcmp(e.inputs.name, 'Δm')};
+dropped = res.candidates(ismember({res.candidates.status}, {'screened', 'failed'}));
+notes = wrapped(T.fig_arch_note, 120, '');
+if ~isempty(dropped)
+    notes{end + 1} = T.fig_arch_dropped;
+    for c = reshape(dropped, 1, [])
+        notes = [notes, wrapped(sprintf('- %s: %s', c.code, c.(['reason_' lang])), 120, '    ')]; %#ok<AGROW>
+    end
+end
+top = 90 + 17 * numel(notes);                % title and the lines under it [px]
+height = max(130, 56 * n);                   % the bars
+[fig, cleanup] = newFigure([1280, top + height + 70]); %#ok<ASGLU> closes the figure
+ax = axes(fig, 'Units', 'pixels', 'Position', [300, 60, 620, height]);   % the legend at its right
+hold(ax, 'on');
+y = 1:n;
+h = [bars(ax, y(1), m(1), [0.18 0.60 0.40]), bars(ax, y(2:end), m(2:end), [0.27 0.50 0.75]), ...
+    patch(ax, min(m) + [0, band, band, 0], [0.4, 0.4, n + 0.6, n + 0.6], [0.98 0.80 0.35], ...
+    'FaceAlpha', 0.45, 'EdgeColor', [0.85 0.60 0.10])];
+uistack(h(3), 'bottom');
+for k = 1:n
+    text(ax, m(k) + 0.01 * max(m), y(k), sprintf('%.2f kg', m(k)), 'VerticalAlignment', 'middle', ...
+        'FontSize', 10.5);
+end
+labels = arrayfun(@(r) sprintf('%s · %s', r.code, r.short), rows, 'UniformOutput', false);
+set(ax, 'YDir', 'reverse', 'YTick', y, 'YTickLabel', labels, 'TickLabelInterpreter', 'none', ...
+    'FontSize', 11, 'Box', 'off', 'TitleHorizontalAlignment', 'left');
+ylim(ax, [0.4, n + 0.6]);
+xlim(ax, [0, 1.3 * max(m)]);
+grid(ax, 'on');
+ax.YGrid = 'off';
+xlabel(ax, T.fig_mass_axis);
+words = {T.fig_arch_shown, T.fig_arch_ranked, sprintf(T.fig_arch_band, band)};
+legend(ax, h(isgraphics(h)), words(isgraphics(h)), 'Location', 'eastoutside', 'Box', 'off', ...
+    'FontSize', 10.5);
+title(ax, T.fig_arch_title, 'FontWeight', 'normal', 'FontSize', 13);
+subtitle(ax, notes, 'FontSize', 10, 'Color', [0.35 0.38 0.44], 'Interpreter', 'none');
+hold(ax, 'off');
+exportgraphics(fig, file, 'Resolution', 150);
+end
+
 % ---------------------------------------------------------------- data
 
 function e = traceEntry(res, id)
@@ -223,7 +295,55 @@ for id = {'stage1', 'stage2', 'layout.shafts', 'layout.bearings'}
 end
 end
 
+function rows = rankedRows(res, lang)
+% The ranked candidates of an automatic run in the order of the ranking: code, short
+% name (its description's), mass of the selected design in kg and near (within the
+% band of the selection); none for a forced run or without a ranked candidate.
+rows = struct('code', {}, 'short', {}, 'mass', {}, 'near', {});
+if ~strcmp(res.mode, 'auto') || isempty(res.candidates)
+    return
+end
+C = res.candidates([res.candidates.rank] >= 1);      % NaN: not ranked
+[~, order] = sort([C.rank]);
+for c = reshape(C(order), 1, [])
+    a = archOf(res, c.code);
+    d = a.describe(c.R.best, lang);
+    rows(end + 1) = struct('code', c.code, 'short', d.short, 'mass', c.mass, 'near', c.near); %#ok<AGROW>
+end
+end
+
 % ---------------------------------------------------------------- helpers
+
+function a = archOf(res, code)
+% The entry of the architecture code in the catalog of the run res.
+a = res.catalog(strcmp({res.catalog.code}, code));
+end
+
+function s = partTexts(p, T)
+% The legend of a drawing p (the draw of gbd.arch.catalog): the dictionary row
+% fig_<part> of each part, its %s filled from p.counts.
+s = cell(1, numel(p.parts));
+for k = 1:numel(p.parts)
+    s{k} = T.(['fig_' p.parts{k}]);
+    if contains(s{k}, '%s')
+        s{k} = sprintf(s{k}, p.counts.(p.parts{k}));
+    end
+end
+end
+
+function lines = wrapped(s, n, indent)
+% The text s in lines of at most n characters where its words allow, broken between
+% words, the lines after the first starting with indent.
+words = strsplit(strtrim(s), ' ');
+lines = words(1);
+for k = 2:numel(words)
+    if numel(lines{end}) + 1 + numel(words{k}) > n
+        lines{end + 1} = [indent words{k}]; %#ok<AGROW>
+    else
+        lines{end} = [lines{end} ' ' words{k}];
+    end
+end
+end
 
 function h = bars(ax, y, x, col)
 % Horizontal bars at the positions y, or a placeholder when there are none.
@@ -237,11 +357,6 @@ function [fig, cleanup] = newFigure(sizePx)
 fig = figure('Visible', 'off', 'Units', 'pixels', 'Position', [0 0 sizePx], 'Color', 'w', ...
     'HandleVisibility', 'off');
 cleanup = onCleanup(@() close(fig));
-end
-
-function s = numText(x)
-% A number with a decimal point, as short as it is exact to six significant digits.
-s = sprintf('%.6g', x);
 end
 
 function s = designNote(ok, T)

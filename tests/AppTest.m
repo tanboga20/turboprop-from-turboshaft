@@ -7,16 +7,17 @@ classdef AppTest < matlab.unittest.TestCase
 %   (unit and live range next to each, derived values read-only with their formula as
 %   the tooltip, the inputs the sizing does not read), a library engine that clears a
 %   typed torque limit, a custom engine sized with the study's fixed assumptions, the
-%   setup of the path, a limit entered in step 1 that never locks its own step, typed
-%   numbers and the library drop-downs (through the components' callbacks), a group
-%   separator read outside a range, the calculation trace in both languages, the outputs
-%   after a good and a failed run (the figures of a run stopped by the mass limit too),
-%   errors of the trace and language callbacks (cleared by the next one that goes
-%   through, while an error of a run stays) and of the views after a run, a result
-%   the app cannot show (on the first run and after a good one: one result in every
-%   view), messages that follow the language, the output buttons and the folder choice,
-%   an unexpected error during a run, the visible window with its progress dialog and
-%   the screenshot. Each test opens its own window, hidden (Visible 'off') but for the
+%   result of a stand-in architecture shown through the describe and draw of its
+%   catalog, the setup of the path, a limit entered in step 1 that never locks its own
+%   step, typed numbers and the library drop-downs (through the components' callbacks),
+%   a group separator read outside a range, the calculation trace in both languages, the
+%   outputs after a good and a failed run (the figures of a run stopped by the mass limit
+%   too), errors of the trace and language callbacks (cleared by the next one that goes
+%   through, while an error of a run stays) and of the views after a run, a result the
+%   app cannot show (on the first run and after a good one: one result in every view),
+%   messages that follow the language, the output buttons and the folder choice, an
+%   unexpected error during a run, the visible window with its progress dialog and the
+%   screenshot. Each test opens its own window, hidden (Visible 'off') but for the
 %   visible-window test, and closes it.
 
     methods (Test)
@@ -26,6 +27,8 @@ classdef AppTest < matlab.unittest.TestCase
             enterStudy(app);
             tc.verifyEmpty(getConflicts(app));
             tc.verifyTrue(isComputeEnabled(app));
+            % before a result the badge of the title bar names the architecture input
+            tc.verifySubstring(app.Header.HTMLSource, esc(sprintf(gbd.ui.str('ui_badge_input', 'tr'), 'M1')));
             compute(app);
             t = summaryTable(app);
             tc.verifyEqual(height(t), 3);                           % N = 3, 4 and 5
@@ -33,26 +36,39 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(resultsStale(app));
             tc.verifyEqual(app.RunCount, 1);
             tc.verifyTrue(app.Result.ok);
-            % one row per planet count, numbers in the Turkish format; the selected one
-            tc.verifyEqual(t.N', ["3" "4" "5"]);
+            % one row per group, a planet count of M1, numbers in the Turkish format; the
+            % tooth counts and modules as the description of M1 writes them; the selected one
+            tc.verifyEqual(t.Properties.VariableNames, {'group', 'teeth', 'modules', 'i', 'mass', 'state'});
+            tc.verifyEqual(t.group', ["N = 3" "N = 4" "N = 5"]);
             tc.verifyTrue(all(matches(t.mass, regexpPattern('\d+,\d\d'))), strjoin(t.mass, ' | '));
             best = app.Result.R.best;
-            k = find(t.N == string(best.t.N));
+            k = find(t.group == sprintf("N = %d", best.t.N));
             tc.verifyEqual(t.mass(k), string(strrep(sprintf('%.2f', best.mass.total), '.', ',')));
             tc.verifyEqual(t.state(k), string(gbd.ui.str('ui_row_selected', 'tr')));
             tc.verifyEqual(nnz(t.state ~= ""), 1);
+            d = gbd.arch.m1.describe(best, 'tr');
+            tc.verifyEqual([t.teeth(k), t.modules(k)], string({d.teeth, d.modules}));
+            tc.verifyEqual(t.i(k), string(strrep(sprintf('%.3f', best.t.i), '.', ',')));
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
             % one mass, with two decimals, in the card, the status line and the 3-D view
             mass = strrep(sprintf('%.2f kg', best.mass.total), '.', ',');
             tc.verifySubstring(app.ResultCard.HTMLSource, mass);
             tc.verifySubstring(app.StatusLabel.Text, mass);
-            % the 3-D view of the selected design (gbd.viz.drawM1) with its numbers
+            tc.verifySubstring(app.StatusLabel.Text, d.short);
+            % the 3-D view of the selected design (the draw of M1) with its numbers
             tc.verifyNumElements(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'), best.t.N);
             tc.verifySubstring(app.ViewCaption.Text, mass);
-            % one Turkish term for the first stage: kaçık helisel, in the card and the badge
+            tc.verifySubstring(app.ViewCaption.Text, d.line);
+            % one Turkish term for the first stage: kaçık helisel, in the card; the badge
+            % names the architecture by its short name, without the tooth type, and its label
             tc.verifySubstring(app.ResultCard.HTMLSource, 'M1, kaçık helisel birinci kademe');
-            tc.verifySubstring(app.Header.HTMLSource, 'kaçık helisel');
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(gbd.ui.str('sum_offset', 'tr')));
+            tc.verifySubstring(app.Header.HTMLSource, 'kaçık birinci kademe');
+            tc.verifySubstring(app.Header.HTMLSource, gbd.ui.str('arch_label_experimental', 'tr'));
+            tc.verifyFalse(contains(app.Header.HTMLSource, 'helisel'));
             tc.verifyFalse(contains(app.ResultCard.HTMLSource, 'ofset'));
+            % the study's own architecture keeps the study's assumptions: no notice
+            tc.verifyFalse(contains(app.ResultCard.HTMLSource, esc(gbd.ui.str('note_study_fixed', 'tr'))));
         end
 
         function testUnchangedValueKeepsTheResultCurrent(tc)
@@ -192,6 +208,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');     % opens in Turkish
             tc.verifyEqual(app.Fields.K_transient.Value, '1,375');      % default 1.375
             tc.verifySubstring(app.Header.HTMLSource, 'Her adım formülü, birimi ve kaynağıyla');   % the tagline
+            tc.verifySubstring(app.Header.HTMLSource, 'Mimari: otomatik');   % the architecture input
             setLanguage(app, 'en');
             tc.verifySubstring(app.StepPanels(1).Title, 'Step 1');
             tc.verifyFalse(contains(app.StepPanels(1).Title, 'Adım'));
@@ -199,11 +216,13 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.Fields.K_transient.Value, '1.375');
             tc.verifyEqual(app.UIFigure.Name, gbd.ui.str('ui_title', 'en'));
             tc.verifySubstring(app.Header.HTMLSource, 'Every step with its formula, unit and source');
+            tc.verifySubstring(app.Header.HTMLSource, 'Architecture: automatic');
             verifyArchitectureItems(tc, app, 'en');
+            tc.verifyEqual(app.Fields.architecture.Items{3}, 'M1 · offset first stage + planetary');
             setLanguage(app, 'tr');
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');
             verifyArchitectureItems(tc, app, 'tr');
-            tc.verifyEqual(app.Fields.architecture.Items{3}, 'kaçık birinci kademe + planet');
+            tc.verifyEqual(app.Fields.architecture.Items{3}, 'M1 · kaçık birinci kademe + planet');
             tc.verifyEqual(app.Fields.prop_rotation.Items, {'— seçin —', 'Aynı yön', 'Ters yön', 'Fark etmez'});
             tc.verifyEqual(app.Fields.axis_layout.Items{end}, 'Fark etmez');
             tc.verifyError(@() setLanguage(app, 'de'), 'gbd:ui:lang');
@@ -336,6 +355,49 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.ResultCard.HTMLSource, note('en'));
             html = readUtf8(exportReport(app, newFolder(tc)));
             tc.verifySubstring(extractBefore(html, '<section class="card">'), note('en'));
+        end
+
+        function testStubResultShownGenerically(tc)
+            % the result of a stand-in architecture (an automatic run over a stand-in
+            % catalog) shows in every view through the describe and draw of its catalog
+            % entry: the card with its lines and the notice on the study's assumptions,
+            % as it is not M1; one table row for its one group; its drawing with its
+            % legend; the line of its description under the view; the status line and
+            % the badge with its short name; no error, in both languages
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            C = stubCatalog(struct('code', 'S1'));
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', C);
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(~isempty(res) && res.ok, app.StatusLabel.Text);
+            tc.verifyEqual(res.arch, 'S1');
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                setLanguage(app, L);
+                T = gbd.ui.str(L);
+                d = C.describe(res.R.best, L);
+                mass = gbd.ui.fmt(50, L, 'Decimals', 2);
+                tc.verifyFalse(isRed(app.StatusLabel.FontColor), L);
+                tc.verifyEqual(app.StatusLabel.Text, sprintf(T.ui_status_ok, d.short, mass), L);
+                card = app.ResultCard.HTMLSource;
+                tc.verifySubstring(card, esc([d.name ' · ' T.arch_label_experimental]), L);
+                tc.verifySubstring(card, esc(d.teeth), L);
+                tc.verifySubstring(card, [mass ' kg'], L);
+                tc.verifySubstring(card, esc(T.note_study_fixed), L);
+                t = summaryTable(app);
+                tc.verifyEqual(height(t), 1, L);
+                tc.verifyEqual([t.group, t.teeth, t.modules, t.mass, t.state], ...
+                    string({'—', d.teeth, d.modules, mass, T.ui_row_selected}), L);
+                tc.verifyNumElements(findobj(app.ViewAxes, 'Tag', 'shaft', 'Type', 'surface'), 1);
+                lg = findall(app.UIFigure, 'Type', 'legend');
+                tc.assertNumElements(lg, 1);
+                tc.verifyEqual(lg.String, {T.fig_shaft}, L);
+                tc.verifySubstring(app.ViewCaption.Text, d.line, L);
+                tc.verifySubstring(app.ViewCaption.Text, mass, L);
+                tc.verifySubstring(app.Header.HTMLSource, esc([d.short ' · ' T.arch_label_experimental]), L);
+            end
         end
 
         function testSetupWhenTheLegacyIsNotOnThePath(tc)
@@ -856,13 +918,13 @@ end
 
 function verifyArchitectureItems(tc, app, lang)
 % The choices of the architecture input in the language lang: auto by its dictionary
-% row, then each code of the catalog by its short name (arch_<code>_short); auto, its
-% default, chosen.
+% row, then each code of the catalog with its short name (arch_<code>_short), as
+% "<code> · <short>", the codes the conflict messages name; auto, its default, chosen.
 codes = {gbd.arch.catalog().code};
 h = app.Fields.architecture;
 tc.verifyEqual(h.ItemsData, [{''}, {'auto'}, codes]);
 tc.verifyEqual(h.Items, [{gbd.ui.str('ui_choose', lang), gbd.ui.str('choice_architecture_auto', lang)}, ...
-    cellfun(@(c) gbd.ui.str(['arch_' c '_short'], lang), codes, 'UniformOutput', false)]);
+    cellfun(@(c) [c ' · ' gbd.ui.str(['arch_' c '_short'], lang)], codes, 'UniformOutput', false)]);
 tc.verifyEqual(h.Value, 'auto');
 end
 

@@ -4,16 +4,27 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   txt = gbd.report.summaryText(res, lang, numbers)   numbers 'lang' (default) or 'point'
 %   [txt, rows] = gbd.report.summaryText(...)
 %
-%   For a successful run: the architecture (M1), the selected design (tooth counts,
-%   modules, total mass), the lowest S_H and S_F of that design and the lightest mass
-%   for each planet count N. A planet count without a design within the mass limit says
-%   so. When res.ok is false the text is the message of the run in that language, as the
-%   run wrote it. Every number carries its unit; masses have two decimals. The texts of
-%   the lines come from the dictionary data/strings.csv (sum_*).
+%   For a successful run, of whichever architecture it shows (res.arch), the lines of
+%   its selected design, in this order: the architecture (the name its description
+%   gives and the word of its label, gbd.arch.label), the tooth counts and the modules
+%   (its description: the describe of the catalog entry of res.arch in res.catalog), the
+%   axis offset when the architecture has one (not NaN), the total mass, and the lowest
+%   S_H and S_F of the design when its trace holds a stage entry: the smallest values of
+%   the '>=' checks of the entries stage1 and stage2 whose quantity starts with S_H or
+%   S_F, at the rated torque (not the static ones, named ',st' at their end). Then a
+%   heading and, for each group of the result (R.groups, such as the planet counts of
+%   M1), the lightest mass of its selected design, or that it has none within the mass
+%   limit. An automatic run adds a heading and a line for each architecture it
+%   screened or searched, in catalog order: its rank and mass, or its state and the
+%   reason it was screened out or failed. When res.ok is false the text is the message
+%   of the run in that language, as the run wrote it. Every number carries its unit;
+%   masses and the offset have two decimals. The texts of the lines come from the
+%   dictionary data/strings.csv (sum_*, arch_label_*, arch_status_*).
 %   Numbers are written in the format of lang (gbd.ui.fmt: 78,71 kg in Turkish, 78.71 kg
 %   in English), as the interface shows them; with numbers 'point' they have a decimal
 %   point and no digit grouping in both languages, as in the HTML report and the MATLAB
-%   script.
+%   script (the tooth counts and modules of the description in lang 'en', which holds
+%   symbols and numbers only).
 %   rows holds the lines as an n x 2 cell of {name, value}: a line of txt is
 %   'name: value', or 'name:' when the value is '' (a heading; the lines of the selected
 %   design come before the first heading). rows is empty (0 x 2) when res.ok is false.
@@ -27,6 +38,7 @@ if ~((ischar(numbers) && isrow(numbers)) || (isstring(numbers) && isscalar(numbe
         || ~any(strcmp(numbers, {'lang', 'point'}))
     error('gbd:report:numbers', 'numbers must be ''lang'' or ''point''.');
 end
+lang = char(lang);
 rows = cell(0, 2);
 if ~res.ok
     if strcmp(lang, 'tr')
@@ -38,29 +50,43 @@ if ~res.ok
 end
 if strcmp(numbers, 'point')
     num = @(x, d) sprintf('%.*f', d, x);
+    symbols = 'en';                          % the decimal point of the description
 else
-    num = @(x, d) gbd.ui.fmt(x, char(lang), 'Decimals', d);
+    num = @(x, d) gbd.ui.fmt(x, lang, 'Decimals', d);
+    symbols = lang;
 end
 
-b = res.R.best;
-t = b.t;
-SH = min([b.s1.r.S_H, b.s2.S_H_sp, b.s2.S_H_ring]);
-SF = min([b.s1.r.S_F1, b.s1.r.S_F2, b.s2.S_F_sun, b.s2.S_F_planet_sp, ...
-    b.s2.S_F_planet_pr, b.s2.S_F_ring]);
+R = res.R;
+a = res.catalog(strcmp({res.catalog.code}, res.arch));
+d = a.describe(R.best, lang);
+s = a.describe(R.best, symbols);
+label = gbd.arch.label(res.arch);
 rows = {
-    T.sum_architecture,  T.sum_architecture_value
-    T.sum_teeth,         sprintf(T.sum_teeth_value, t.z1, t.z2, t.zs, t.zp, t.zr, t.N)
-    T.sum_modules,       sprintf(T.sum_modules_value, num(b.s1.mn, 2), num(b.s2.m, 2))
-    T.sum_mass,          sprintf('%s kg', num(b.mass.total, 2))
-    T.sum_safety,        sprintf(T.sum_safety_value, num(SH, 2), num(SF, 2))
-    T.sum_per_N,         ''};
-N = planetCounts(res.R);
-for j = 1:numel(res.R.best_N)
-    d = res.R.best_N{j};
-    if isempty(d)
-        rows(end + 1, :) = {sprintf('  N = %d', N(j)), T.sum_no_design}; %#ok<AGROW>
+    T.sum_architecture,  [d.name ' · ' T.(['arch_label_' label.label])]
+    T.sum_teeth,         s.teeth
+    T.sum_modules,       s.modules};
+if ~isnan(d.offset)
+    rows(end + 1, :) = {T.sum_offset, sprintf('%s mm', num(d.offset, 2))};
+end
+rows(end + 1, :) = {T.sum_mass, sprintf('%s kg', num(R.best.mass.total, 2))};
+[SH, SF] = lowestSafety(res.trace);
+if ~isempty(SH) && ~isempty(SF)
+    rows(end + 1, :) = {T.sum_safety, sprintf(T.sum_safety_value, num(SH, 2), num(SF, 2))};
+end
+rows(end + 1, :) = {T.sum_per_group, ''};
+for j = 1:numel(R.groups)
+    L = R.best_N{j};
+    if isempty(L)
+        value = T.sum_no_design;
     else
-        rows(end + 1, :) = {sprintf('  N = %d', N(j)), sprintf('%s kg', num(d.mass.total, 2))}; %#ok<AGROW>
+        value = sprintf('%s kg', num(L.mass.total, 2));
+    end
+    rows(end + 1, :) = {['  ' R.groups(j).label], value}; %#ok<AGROW>
+end
+if strcmp(res.mode, 'auto')
+    rows(end + 1, :) = {T.sum_architectures, ''};
+    for c = reshape(res.candidates(~strcmp({res.candidates.status}, 'not_requested')), 1, [])
+        rows(end + 1, :) = {['  ' c.code], candidateText(c, lang, T, num)}; %#ok<AGROW>
     end
 end
 lines = strcat(rows(:, 1), {': '}, rows(:, 2));
@@ -69,7 +95,30 @@ lines(heading) = strcat(rows(heading, 1), ':');
 txt = strjoin(lines, newline);
 end
 
-function N = planetCounts(R)
-% Planet counts in the order of R.best_N (the N list of the search inputs).
-N = R.in.N_list;
+function [SH, SF] = lowestSafety(E)
+% The lowest S_H and S_F of the stage entries stage1 and stage2 of the trace E, from
+% their '>=' checks at the rated torque (the static ones end in ',st'); [] when the
+% trace holds no stage entry.
+c = struct('quantity', {}, 'value', {}, 'op', {}, 'limit', {}, 'pass', {});
+for e = reshape(E(ismember({E.id}, {'stage1', 'stage2'})), 1, [])
+    c = [c; e.checks(:)]; %#ok<AGROW>
+end
+q = {c.quantity};
+rated = strcmp({c.op}, '>=') & ~endsWith(q, ',st');
+SH = min([c(rated & startsWith(q, 'S_H')).value]);
+SF = min([c(rated & startsWith(q, 'S_F')).value]);
+end
+
+function s = candidateText(c, lang, T, num)
+% The line of candidate c of an automatic run: its rank and mass when ranked, else its
+% state with the reason in parentheses.
+if strcmp(c.status, 'ranked')
+    s = sprintf(T.sum_rank_value, sprintf('%d', c.rank), num(c.mass, 2));
+    return
+end
+s = T.(['arch_status_' c.status]);
+reason = c.(['reason_' lang]);
+if ~isempty(reason)
+    s = sprintf('%s (%s)', s, reason);
+end
 end

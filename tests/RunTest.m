@@ -6,9 +6,11 @@ classdef RunTest < matlab.unittest.TestCase
 %   'any'), the revision, the sources of the values (res.sources, which
 %   the generated script names), every way a run stops before or in M1 (each
 %   with its Turkish and English message), the English summary, the number formats of
-%   the summary (each language's, or a decimal point for the report), a planet count
-%   without a design within the mass limit and an invalid language (shared study run of the
-%   class setup).
+%   the summary (each language's, or a decimal point for the report), the lines of the
+%   study's summary as the description of M1 gives them, the summary of an automatic
+%   run of stand-ins (its candidates, no safety factor or axis offset of a stand-in), a
+%   planet count without a design within the mass limit and an invalid language (shared
+%   study run of the class setup).
 
     properties
         Reg     % study registry
@@ -222,6 +224,76 @@ classdef RunTest < matlab.unittest.TestCase
             txt = gbd.report.summaryText(tc.Study, 'en');
             for N = [3 4 5]
                 tc.verifySubstring(txt, sprintf('N = %d', N));
+            end
+        end
+
+        function testSummaryLinesOfTheStudy(tc)
+            % the lines before the first heading, which the card of the app shows: the
+            % architecture with its label, the tooth counts and the modules as the
+            % description of M1 gives them (the catalog's fixed handle), the axis offset
+            % of the offset first stage, the total mass and the lowest safety factors;
+            % then the lightest mass of each group, a planet count of M1
+            res = tc.Study;
+            C = gbd.arch.catalog();
+            M1 = C(strcmp({C.code}, 'M1'));
+            tc.verifyEqual(func2str(M1.describe), 'gbd.arch.m1.describe');
+            tc.verifyEqual(func2str(M1.draw), 'gbd.viz.drawM1');
+            b = res.R.best;
+            d = gbd.arch.m1.describe(b, 'tr');
+            comma = @(s) strrep(s, '.', ',');
+            tc.verifyEqual(d.name, 'M1, kaçık helisel birinci kademe + planet kademesi');
+            tc.verifyEqual(d.short, 'kaçık birinci kademe + planet');
+            tc.verifyEqual(d.teeth, sprintf('z₁/z₂ = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', ...
+                b.t.z1, b.t.z2, b.t.zs, b.t.zp, b.t.zr, b.t.N));
+            tc.verifyEqual(d.modules, comma(sprintf('m_n = %.2f mm · m = %.2f mm', b.s1.mn, b.s2.m)));
+            tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
+            tc.verifyEqual([d.offset, d.ratio], [b.s1.g.a, b.t.i]);
+            tc.verifyEqual(gbd.arch.m1.describe(b, 'en').name, 'M1, offset helical first stage + planetary stage');
+            [~, rows] = gbd.report.summaryText(res, 'tr');
+            T = gbd.ui.str('tr');
+            tc.verifyEqual(rows(1:7, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, ...
+                T.sum_offset, T.sum_mass, T.sum_safety, T.sum_per_group});
+            tc.verifyEqual(rows(1:5, 2)', {[d.name ' · deneysel'], d.teeth, d.modules, ...
+                comma(sprintf('%.2f mm', b.s1.g.a)), comma(sprintf('%.2f kg', b.mass.total))});
+            tc.verifyEqual(rows{6, 2}, sprintf(T.sum_safety_value, comma(sprintf('%.2f', minSH(b))), ...
+                comma(sprintf('%.2f', minSF(b)))));
+            tc.verifyEqual(rows(8:end, 1)', {'  N = 3', '  N = 4', '  N = 5'});
+            tc.verifyFalse(any(strcmp(rows(:, 1), T.sum_architectures)));     % a forced run
+        end
+
+        function testSummaryOfAnAutoRun(tc)
+            % an automatic run of stand-ins (A screened out by its axis, B without a tooth
+            % set, C ranked and shown): the heading of the architectures and a line for
+            % each, the screened out one with its reason; a stand-in's trace holds no
+            % stage entry and its offset is NaN, so the summary has no safety factor and
+            % no axis offset
+            C = stubCatalog(struct('code', {'A', 'B', 'C'}, 'axis', {'coaxial', 'offset', 'offset'}, ...
+                'fail', {'', 'noset', ''}));
+            S = gbd.lib.studyCase();
+            S.architecture = 'auto';
+            res = gbd.run(S, 'Catalog', C);
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual(res.arch, 'C');
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                T = gbd.ui.str(L);
+                [txt, rows] = gbd.report.summaryText(res, L);
+                lines = splitlines(txt);
+                tc.verifyEqual(nnz(strcmp(lines, [T.sum_architectures ':'])), 1, L);
+                head = find(strcmp(lines, [T.sum_architectures ':']));
+                for code = {'A', 'B', 'C'}
+                    tc.verifyEqual(nnz(startsWith(lines(head + 1:end), ['  ' code{1} ': '])), 1, [L ' ' code{1}]);
+                end
+                c = res.candidates;
+                tc.verifySubstring(lines{startsWith(lines, '  A: ')}, c(1).(['reason_' L]), L);
+                tc.verifySubstring(lines{startsWith(lines, '  B: ')}, c(2).(['reason_' L]), L);
+                tc.verifySubstring(lines{startsWith(lines, '  C: ')}, gbd.ui.fmt(50, L, 'Decimals', 2), L);
+                tc.verifyEqual(rows(1:5, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, ...
+                    T.sum_mass, T.sum_per_group}, L);
+                tc.verifyEqual(rows{1, 2}, [C(3).describe(res.R.best, L).name ' · ' ...
+                    T.arch_label_experimental], L);
+                tc.verifyFalse(contains(txt, T.sum_safety), L);
+                tc.verifyFalse(contains(txt, T.sum_offset), L);
             end
         end
 

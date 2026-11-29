@@ -31,12 +31,21 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   then dropped), so no view shows a result the others do not; when the views fail
 %   after a run, the result is dropped, and when not even that can be shown the error
 %   alone stands in red under Compute. Middle: tabs with
-%   the summary (a card of the selected design and the lightest design per planet count;
-%   when the inputs leave the T700 study, gbd.lib.differsFromStudy, the card says that
-%   the study's fixed load and layout assumptions are not scaled), the 3-D view
-%   (gbd.viz.drawM1), the calculation trace (a tree of the steps and the selected entry
-%   rendered as in the HTML report, gbd.report.entryHtml, with its formula image from
-%   gbd.report.texImage) and the outputs (MATLAB script, HTML report, figures). After a
+%   the summary (a card of the selected design, the lines of gbd.report.summaryText
+%   before its first heading, and the lightest design of each group of the result; when
+%   the inputs or the architecture shown leave the T700 study,
+%   gbd.lib.differsFromStudy(res.params, res.arch), the card says that the study's fixed
+%   load and layout assumptions are not scaled), the 3-D view, the calculation trace (a
+%   tree of the steps and the selected entry rendered as in the HTML report,
+%   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
+%   outputs (MATLAB script, HTML report, figures). Every view shows a result of
+%   whichever architecture it holds (res.arch) through the describe and the draw of its
+%   entry in the catalog of the run (res.catalog, gbd.arch.catalog): the tooth counts
+%   and modules of the card and of the table, the caption of the 3-D view, its drawing
+%   with a legend of its parts and the labels of the power flow at the points the
+%   drawing gives. The badge of the title bar names the architecture input ("Mimari:
+%   otomatik") until a result with a design is shown, then the short name of its
+%   architecture and the word of its label (gbd.arch.label). After a
 %   run, any change of the inputs (Registry.revision) marks the results stale until the
 %   next run. The fifth tab, FEA (T700), needs no run and is never stale: for the engine
 %   study_t700 it shows the audited finite-element results of the earlier project's T700
@@ -63,8 +72,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     tf = resultsStale(app)        a result whose inputs changed after its run
 %     setLanguage(app, lang)        'tr' or 'en' (gbd:ui:lang otherwise)
 %     exportScreenshot(app, file)   PNG of the window (exportapp)
-%     t = summaryTable(app)         the data of the summary table, one row per planet
-%                                   count (text in the format of the language)
+%     t = summaryTable(app)         the data of the summary table, one row per group of
+%                                   the result (columns group, teeth, modules, i, mass,
+%                                   state; text in the format of the language)
 %     n = traceNodeCount(app)       nodes of the trace tree (one per trace entry)
 %     showTraceStep(app, k)         shows trace entry k
 %     n = feaNodeCount(app)         nodes of the FEA tree: N items and the results not
@@ -161,6 +171,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         OutputFolder = ''
         ViewLegend = []         % legend and labels of the 3-D view
         ViewLabels = gobjects(1, 0)
+        ViewParts = []          % the parts and counts of the drawing in the 3-D view
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
         FeaShown = {}           % the {engine_id, Lang} the FEA tab was built for
         FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
@@ -180,7 +191,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
-        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 280)   % summary card, pixels
+        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 313)   % summary card, pixels (ok: six lines)
         NOTICE_HEIGHT = 84                  % added to the card by the notice on the study's assumptions
         FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
     end
@@ -414,8 +425,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 'ColumnSpacing', 0, 'BackgroundColor', app.HEAD);
             top.Layout.Row = 1;
             top.Layout.Column = [1 2];
-            app.Header = uihtml(top);
-            bind(app, app.Header, 'HTMLSource', @(lang) headerHtml(lang));
+            app.Header = uihtml(top);               % its badge follows the run (refreshHeader)
             box = uigridlayout(top, [1 1], 'Padding', [10 14 18 14], 'BackgroundColor', app.HEAD);
             app.LanguageDropDown = uidropdown(box, 'ItemsData', {'tr', 'en'}, 'Value', 'tr', ...
                 'Items', {gbd.ui.str('ui_lang_tr', 'tr'), gbd.ui.str('ui_lang_en', 'tr')}, ...
@@ -574,10 +584,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
             bindText(app, title, 'Text', 'ui_table_title');
             app.SummaryTable = uitable(g, 'RowName', {}, 'FontSize', 13, 'Data', summaryRows([]), ...
-                'ColumnWidth', {60, 90, 120, 80, 80, 80, 100, 'auto'});
+                'ColumnWidth', {100, 'auto', 'auto', 80, 90, 'auto'});
             bind(app, app.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
-                {'ui_col_N', 'ui_col_z12', 'ui_col_zspr', 'ui_col_mn', 'ui_col_m', 'ui_col_i', ...
-                'ui_col_mass', 'ui_col_state'}, 'UniformOutput', false));
+                {'ui_col_group', 'ui_col_teeth', 'ui_col_modules', 'ui_col_i', 'ui_col_mass', ...
+                'ui_col_state'}, 'UniformOutput', false));
         end
 
         function createViewTab(app)
@@ -882,8 +892,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function items = choiceItems(app, d, lang)
-            % Names of the choices of d: the library names for the engines, the short
-            % name of each architecture code (dictionary rows arch_<code>_short), the
+            % Names of the choices of d: the library names for the engines, each
+            % architecture code with its short name, "<code> · <short>" (dictionary rows
+            % arch_<code>_short), as the conflict messages name the codes, the
             % dictionary rows choice_<id>_<choice> for the others (auto included).
             items = cell(1, numel(d.choices));
             for j = 1:numel(d.choices)
@@ -892,7 +903,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 if strcmp(d.id, 'engine_id') && ~isempty(k)
                     items{j} = char(app.Engines.(['name_' lang])(k));
                 elseif strcmp(d.id, 'architecture') && ~strcmp(c, 'auto')
-                    items{j} = gbd.ui.str(['arch_' c '_short'], lang);
+                    items{j} = [c ' · ' gbd.ui.str(['arch_' c '_short'], lang)];
                 else
                     items{j} = gbd.ui.str(['choice_' d.id '_' c], lang);
                 end
@@ -909,7 +920,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ run and results
     methods (Access = private)
         function refreshRun(app)
-            % Compute, the status under it, the stale marks, the card and the outputs.
+            % Compute, the status under it, the stale marks, the card, the outputs and
+            % the badge of the title bar.
             ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
                 && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
             setIf(app.ComputeButton, 'Enable', onOff(ready));
@@ -932,6 +944,30 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             renderCard(app, app.Result, stale);
             labelView(app, app.Result, stale);
+            refreshHeader(app);
+        end
+
+        function refreshHeader(app)
+            % The title bar in the language of the interface, its badge naming the
+            % architecture input ("Mimari: otomatik", the code of a forced one) until a
+            % result with a design is shown, then the short name of the architecture of
+            % that result and the word of its label (gbd.arch.label).
+            lang = app.Lang;
+            L = designOf(app.Result);
+            if isempty(L)
+                v = char(app.Reg.value('architecture'));
+                if strcmp(v, 'auto')
+                    v = gbd.ui.str('ui_badge_auto', lang);
+                elseif isempty(v)
+                    v = gbd.ui.str('ui_choose', lang);
+                end
+                badge = sprintf(gbd.ui.str('ui_badge_input', lang), v);
+            else
+                a = archOf(app.Result);
+                d = a.describe(L, lang);
+                badge = [d.short ' · ' labelWord(app.Result.arch, lang)];
+            end
+            setIf(app.Header, 'HTMLSource', headerHtml(lang, badge));
         end
 
         function [text, color] = runStatus(app, ready, stale)
@@ -945,8 +981,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [text, color] = deal(gbd.ui.str('ui_status_stale', lang), app.AMBER);
             elseif ~isempty(res) && res.ok && ~isempty(designOf(res))
                 L = designOf(res);
-                text = sprintf(gbd.ui.str('ui_status_ok', lang), ...
-                    gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), gbd.ui.fmt(L.t.N, lang));
+                a = archOf(res);
+                d = a.describe(L, lang);
+                text = sprintf(gbd.ui.str('ui_status_ok', lang), d.short, ...
+                    gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
                 color = app.GREEN;
             elseif ~isempty(res)
                 [text, color] = deal(res.(messageField(lang)), app.RED);
@@ -1082,9 +1120,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             else
                 kind = 'failed';
             end
-            % the T700 study's fixed assumptions, said when the inputs leave the study
+            % the T700 study's fixed assumptions, said when the inputs or the
+            % architecture shown leave the study
             notice = '';
-            if ~isempty(res) && ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params)
+            if ~isempty(res) && ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params, res.arch)
                 notice = gbd.ui.str('note_study_fixed', lang);
             end
             grid = app.ResultCard.Parent;
@@ -1131,12 +1170,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function drawView(app, res)
-            % The 3-D view of the selected design of res (gbd.viz.drawM1), with a legend
-            % and the directions of the power flow.
+            % The 3-D view of the selected design of res, drawn by the draw of its
+            % architecture (gbd.arch.catalog), with a legend of its parts and the
+            % directions of the power flow at the points the drawing gives.
             ax = app.ViewAxes;
             delete(app.ViewLegend);
             app.ViewLegend = [];
             app.ViewLabels = gobjects(1, 0);
+            app.ViewParts = [];
             cla(ax);
             L = designOf(res);
             if isempty(L)
@@ -1148,14 +1189,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 % axes is drawn: a zoom frozen while the tab is hidden (the axes not laid
                 % out yet) would show a different size than one frozen in view.
                 ax.CameraViewAngleMode = 'auto';
-                p = gbd.viz.drawM1(ax, L);
+                a = archOf(res);
+                p = a.draw(ax, L);
                 axis(ax, 'tight');
-                app.ViewLegend = legend(ax, [p.pinion, p.gear, p.sun, p.planet, p.ring, p.carrier, p.shaft], ...
-                    repmat({''}, 1, 7), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
+                app.ViewParts = struct('parts', {p.parts}, 'counts', p.counts);
+                app.ViewLegend = legend(ax, p.h, repmat({''}, 1, numel(p.h)), 'Location', 'northeast', ...
+                    'FontSize', 11, 'Box', 'off');
                 gray = [0.35 0.38 0.44];
                 app.ViewLabels = [ ...
-                    text(ax, p.input(1), p.input(2), p.input(3) + L.inp.sh.d_o / 2 + 8, '', ...
-                        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray), ...
+                    text(ax, p.input(1), p.input(2), p.input(3), '', 'HorizontalAlignment', 'center', ...
+                        'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray), ...
                     text(ax, p.output(1), p.output(2), p.output(3) - 15, '', 'HorizontalAlignment', 'center', ...
                         'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray)];
             end
@@ -1164,7 +1207,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function labelView(app, res, stale)
             % Caption, legend and labels of the 3-D view of res in the language of the
-            % interface; no caption when res has no design or none is drawn.
+            % interface; no caption when res has no design or none is drawn. The caption
+            % is the line of the design's description (gbd.arch.catalog) and its mass,
+            % the legend the dictionary row fig_<part> of each part drawn.
             lang = app.Lang;
             T = gbd.ui.str(lang);
             L = designOf(res);
@@ -1179,10 +1224,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
                 return
             end
-            n = @(x) gbd.ui.fmt(x, lang);
-            n2 = @(x) gbd.ui.fmt(x, lang, 'Decimals', 2);
-            caption = sprintf(T.ui_view_caption, n(L.t.z1), n(L.t.z2), n2(L.s1.mn), n2(L.s1.g.a), ...
-                n(L.t.zs), n(L.t.zp), n(L.t.zr), n(L.t.N), n2(L.s2.m), n2(L.mass.total));
+            a = archOf(res);
+            d = a.describe(L, lang);
+            caption = sprintf(T.ui_view_caption, d.line, gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
             color = app.MUTED;
             if stale
                 caption = [T.ui_stale_mark ' ' caption];
@@ -1190,8 +1234,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             setIf(app.ViewCaption, 'Text', caption);
             setIf(app.ViewCaption, 'FontColor', color);
-            setIf(app.ViewLegend, 'String', {T.fig_pinion, T.fig_gear, T.fig_sun, ...
-                sprintf(T.fig_planets, L.t.N), T.fig_ring, T.fig_carrier, T.fig_shafts});
+            setIf(app.ViewLegend, 'String', partTexts(app.ViewParts, T));
             setIf(app.ViewLabels(1), 'String', T.fig_from_turbine);
             setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
         end
@@ -1506,31 +1549,54 @@ end
 end
 
 function t = summaryRows(res, lang)
-% The summary table: one row per planet count of the search, the lightest design
-% within the mass limit (R.best_N) in the format of lang, the selected one marked.
-% Empty without a successful run.
-names = {'N', 'z12', 'zspr', 'mn', 'm', 'i', 'mass', 'state'};
+% The summary table: one row per group of the result (R.groups: the planet counts of
+% M1), the lightest design within the mass limit (R.best_N) described by its
+% architecture (gbd.arch.catalog) in the format of lang, the selected one (R.best)
+% marked. Empty without a successful run.
+names = {'group', 'teeth', 'modules', 'i', 'mass', 'state'};
 t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
     'VariableNames', names);
 if isempty(res) || ~res.ok
     return
 end
 R = res.R;
-for j = 1:numel(R.best_N)
-    d = R.best_N{j};
-    N = gbd.ui.fmt(R.in.N_list(j), lang);
-    if isempty(d)
-        row = {N, "", "", "", "", "", "", gbd.ui.str('sum_no_design', lang)};
+a = archOf(res);
+for j = 1:numel(R.groups)
+    L = R.best_N{j};
+    if isempty(L)
+        row = {R.groups(j).label, "", "", "", "", gbd.ui.str('sum_no_design', lang)};
     else
+        d = a.describe(L, lang);
         state = "";
-        if isequal(d.t, R.best.t) && d.mass.total == R.best.mass.total
+        if isequaln(L, R.best)
             state = gbd.ui.str('ui_row_selected', lang);
         end
-        row = {N, sprintf('%d/%d', d.t.z1, d.t.z2), sprintf('%d/%d/%d', d.t.zs, d.t.zp, d.t.zr), ...
-            gbd.ui.fmt(d.s1.mn, lang, 'Decimals', 2), gbd.ui.fmt(d.s2.m, lang, 'Decimals', 2), ...
-            gbd.ui.fmt(d.t.i, lang, 'Decimals', 3), gbd.ui.fmt(d.mass.total, lang, 'Decimals', 2), state};
+        row = {R.groups(j).label, d.teeth, d.modules, gbd.ui.fmt(d.ratio, lang, 'Decimals', 3), ...
+            gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), state};
     end
     t(end + 1, :) = cellfun(@string, row, 'UniformOutput', false); %#ok<AGROW>
+end
+end
+
+function a = archOf(res)
+% The entry of the architecture res shows in the catalog of its run.
+a = res.catalog(strcmp({res.catalog.code}, res.arch));
+end
+
+function s = labelWord(code, lang)
+% The word of the validation label of architecture code (gbd.arch.label) in lang.
+s = gbd.ui.str(['arch_label_' gbd.arch.label(code).label], lang);
+end
+
+function s = partTexts(p, T)
+% The legend of a drawing p (parts and counts of the draw of gbd.arch.catalog): the
+% dictionary row fig_<part> of each part, its %s filled from p.counts.
+s = cell(1, numel(p.parts));
+for k = 1:numel(p.parts)
+    s{k} = T.(['fig_' p.parts{k}]);
+    if contains(s{k}, '%s')
+        s{k} = sprintf(s{k}, p.counts.(p.parts{k}));
+    end
 end
 end
 
@@ -1570,8 +1636,8 @@ function html = feaErrorPage(message, lang, color)
 html = tracePage(placeholder(sprintf(gbd.ui.str('ui_fea_error', lang), message), color));
 end
 
-function html = headerHtml(lang)
-% The title bar: the name of the app, its architecture and its promise.
+function html = headerHtml(lang, badge)
+% The title bar: the name of the app, the badge (the architecture) and its promise.
 html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     'body{margin:0;height:56px;display:flex;align-items:center;padding:0 20px;overflow:hidden;' ...
     'font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:linear-gradient(90deg,#0f2540,#1b3b63)}' ...
@@ -1580,7 +1646,7 @@ html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     'border-radius:12px;white-space:nowrap}' ...
     '.s{margin-left:auto;font-size:12.5px;opacity:.78;white-space:nowrap}</style></head><body>' ...
     '<div class="t">' gbd.ui.esc(gbd.ui.str('ui_title', lang)) '</div>' ...
-    '<div class="b">' gbd.ui.esc(gbd.ui.str('ui_badge', lang)) '</div>' ...
+    '<div class="b">' gbd.ui.esc(badge) '</div>' ...
     '<div class="s">' gbd.ui.esc(gbd.ui.str('ui_tagline', lang)) '</div></body></html>'];
 end
 

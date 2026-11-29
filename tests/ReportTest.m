@@ -499,9 +499,11 @@ classdef ReportTest < matlab.unittest.TestCase
         function testHtmlShowsTheStepsOfAFailedCandidate(tc)
             % an automatic run whose one candidate fails (M1 finds no tooth set for i =
             % 33.3 with five planets) shows no architecture and its trace ends at the
-            % selection: the comparison names the failure and the candidate's own steps
-            % stand in its section, its images named after it; a report written over it
-            % into the same folder removes them
+            % selection: the comparison names the failure, and the candidate, which gave
+            % no design to describe, by its code and short name as the architecture
+            % choice reads (no tooth type); the candidate's own steps stand in its
+            % section, its images named after it; a report written over it into the same
+            % folder removes them
             C = gbd.arch.catalog();
             C = C(strcmp({C.code}, 'M1'));          % any other architecture would be searched too
             reg = studyRegistry();
@@ -518,6 +520,8 @@ classdef ReportTest < matlab.unittest.TestCase
             cmp = regexp(html, '<section class="card" id="arch-compare">.*?</section>', 'match', 'once');
             tc.verifySubstring(cmp, esc(res.candidates.reason_tr));
             tc.verifySubstring(cmp, gbd.ui.str('arch_status_failed', 'tr'));
+            tc.verifySubstring(cmp, '<td>M1 · kaçık birinci kademe + planet</td>');
+            tc.verifyFalse(contains(cmp, 'helisel'));
             tc.verifySubstring(html, 'id="cand-M1"');
             for e = reshape(res.candidates.trace, 1, [])
                 tc.verifySubstring(html, ['id="cand-M1-' e.id '"']);

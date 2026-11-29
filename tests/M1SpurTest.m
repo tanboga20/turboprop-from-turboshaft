@@ -1,17 +1,22 @@
 classdef M1SpurTest < matlab.unittest.TestCase
 %M1SPURTEST M1 with a spur first stage: the input stage1_tooth = 'spur'.
 %   The class setup runs the study once with a spur first stage (gbd.lib.studyCase with
-%   stage1_tooth 'spur', a forced M1 run) and times it. The tests cover the mapping onto
-%   the legacy inputs (the helix angle alone changes; the other factors stay those of
-%   the helical stage), that run and its trace (the factors and forces of a spur stage,
-%   the unloaded QJs of the first-stage shafts, the pitch line speed limit of a spur
-%   stage, the notes and the texts), the description and the drawing of its design, its
-%   screening and a tooth the input does not know. No other search runs here: the
-%   helical default keeps the study, which AcceptanceTest, MultiRunTest and M1Test pin.
+%   stage1_tooth 'spur', a forced M1 run) and, as an automatic run, a faster spur case
+%   whose pitch line speed limit removes every design; it times each. The tests cover
+%   the mapping onto the legacy inputs (the helix angle alone changes; the other factors
+%   stay those of the helical stage), the study run and its trace (the factors and
+%   forces of a spur stage, the unloaded QJs of the first-stage shafts, the pitch line
+%   speed limit of a spur stage, the notes and the texts), the description and the
+%   drawing of its design, its screening, a tooth the input does not know, and the fast
+%   case: the candidate the limit stops and how the report names it. No other search
+%   runs here: the helical default keeps the study, which AcceptanceTest, MultiRunTest
+%   and M1Test pin.
 
     properties
         Spur        % gbd.run of the study with stage1_tooth = 'spur'
         SpurTime    % its run time [s]
+        Fast        % gbd.run of an automatic spur case above the pitch line speed limit
+        FastTime    % its run time [s]
     end
 
     methods (TestClassSetup)
@@ -21,6 +26,21 @@ classdef M1SpurTest < matlab.unittest.TestCase
             t = tic;
             tc.Spur = gbd.run(S);
             tc.SpurTime = toc(t);
+        end
+
+        function runTheFastSpurCase(tc)
+            % the study with a spur first stage at 35000 rpm and a propeller of 1.6 m at
+            % 2700 rpm (i = 12.96, no conflict), an automatic run: every design within
+            % the mass limit runs its first stage above 100 m/s
+            S = gbd.lib.studyCase();
+            S.stage1_tooth = 'spur';
+            S.architecture = 'auto';
+            S.n_out_rpm = 35000;
+            S.D_prop_m = 1.6;
+            S.n_prop_rpm = 2700;
+            t = tic;
+            tc.Fast = gbd.run(S);
+            tc.FastTime = toc(t);
         end
     end
 
@@ -141,6 +161,45 @@ classdef M1SpurTest < matlab.unittest.TestCase
             tc.verifyEqual(e.inputs.source{5}, 'NASA RP-1152 (Tablo 1, PDF s. 9)');
             tc.verifyEqual([valueOf(e.outputs, 'i_lo,M1'), valueOf(e.outputs, 'i_hi,M1')], [6.933 37.156]);
             tc.verifyTrue(all([e.checks.pass]));
+        end
+
+        function testSpurCandidateStoppedByThePitchLineLimit(tc)
+            % the fast case: M1 gives no design; its own trace ends at stage1 on the
+            % failing v_1 <= v_max check of the design it shows, the lightest within the
+            % mass limit (v_1 = 113.62 m/s), and its reason names the pitch line speed
+            % limit with the design nearest to it among those it removed (v = 111.33
+            % m/s). With no design to describe, the comparison of the report names M1 by
+            % its code and short name, as the architecture choice reads, with no tooth
+            % type, in both languages
+            res = tc.Fast;
+            tc.verifyLessThan(tc.FastTime, 50);                       % twice the M1 budget (~25 s)
+            tc.assertFalse(res.ok);
+            tc.assertEqual(res.mode, 'auto');
+            c = res.candidates(strcmp({res.candidates.code}, 'M1'));
+            tc.assertEqual(c.status, 'failed');
+            tc.verifyEmpty(c.R);
+            e = c.trace(end);
+            tc.verifyEqual(e.id, 'stage1');
+            k = e.checks(strcmp({e.checks.quantity}, 'v_1'));
+            tc.verifyEqual({k.op, k.limit, k.pass}, {'<=', 100, false});
+            tc.verifyEqual(k.value, 113.62, 'AbsTol', 0.005);
+            tc.verifySubstring(c.reason_en, 'the pitch line speed limit removed');
+            tc.verifySubstring(c.reason_en, 'v = 111.33 m/s, v_max = 100 m/s');
+            tc.verifySubstring(c.reason_tr, 'çevre hızı sınırı');
+            tc.verifySubstring(c.reason_tr, 'v = 111,33 m/s, v_max = 100 m/s');
+            names = struct('tr', 'M1 · kaçık birinci kademe + planet', 'en', 'M1 · offset first stage + planetary');
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                html = fileread(gbd.report.writeHtml(res, fullfile(folder, L), L), 'Encoding', 'UTF-8');
+                cmp = regexp(html, '<section class="card" id="arch-compare">.*?</section>', 'match', 'once');
+                row = regexp(cmp, '<tr[^>]*><td>(<a [^>]*>)?M1(</a>)?</td>.*?</tr>', 'match', 'once');
+                tc.assertNotEmpty(row, L);
+                tc.verifySubstring(row, ['<td>' names.(L) '</td>'], L);
+                tc.verifyEmpty(regexp(row, 'helisel|helical', 'match', 'once'), L);
+                tc.verifyEqual(gbd.arch.genericName('M1', L), names.(L), L);
+            end
+            tc.verifyEqual(gbd.arch.genericName('S1', 'en'), '—');     % a code without a dictionary row
         end
 
         function testUnknownToothDoesNotThrow(tc)

@@ -33,14 +33,15 @@ function file = writeHtml(res, folder, lang)
 %   to its stop; in an automatic run where no candidate gave a design, the selection.
 %   An automatic run adds, after the summary, the comparison (section arch-compare):
 %   one row per candidate in catalog order with its code, name (its description's,
-%   gbd.arch.catalog), state, rank, mass of its selected design, the mass above the
-%   lightest ranked one (Δm), label (gbd.arch.label) and the reason it was screened out
-%   or failed. Each candidate the run searched but does not show (one ranked below the
-%   first, or one whose run failed) gets a section of its own trace after the shown
-%   entries (cand-<code>, its code in the comparison a link to it): its state, then its
-%   entries rendered the same way, their section ids prefixed 'cand-<code>-' (the
-%   candidates write the same entry ids), so the steps of a failed candidate stay
-%   visible.
+%   gbd.arch.catalog; for a candidate that gave no design, gbd.arch.genericName: code
+%   and short name, no variant), state, rank, mass of its selected design, the mass
+%   above the lightest ranked one (Δm), label (gbd.arch.label) and the reason it was
+%   screened out or failed. Each candidate the run searched but does not show (one
+%   ranked below the first, or one whose run failed) gets a section of its own trace
+%   after the shown entries (cand-<code>, its code in the comparison a link to it): its
+%   state, then its entries rendered the same way, their section ids prefixed
+%   'cand-<code>-' (the candidates write the same entry ids), so the steps of a failed
+%   candidate stay visible.
 %
 %   Titles, notes and references are the entry's title_tr/note_tr/reference_tr or
 %   title_en/note_en/reference_en; the fixed texts come from the dictionary
@@ -147,7 +148,7 @@ for k = 1:numel(C)
     end
     rows{k} = sprintf(['<tr%s><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td>' ...
         '<td class="num">%s</td><td class="num">%s</td><td class="unit">kg</td><td>%s</td><td>%s</td></tr>\n'], ...
-        shown, code, esc(nameOf(c, res, lang, T)), esc(T.(['arch_status_' c.status])), ...
+        shown, code, esc(nameOf(c, res, lang)), esc(T.(['arch_status_' c.status])), ...
         numHtml(c.rank, @pointText), numHtml(c.mass, @pointText), numHtml(c.mass - m_min, @pointText), ...
         esc(T.(['arch_label_' gbd.arch.label(c.code).label])), esc(c.(['reason_' lang])));
 end
@@ -156,16 +157,16 @@ s = sprintf(['<section class="card" id="arch-compare">\n<h2>%s</h2>\n<table>\n%s
     [rows{:}], esc(T.html_compare_note));
 end
 
-function s = nameOf(c, res, lang, T)
-% The name of candidate c: its description's when it gave a design, else the dictionary
-% row arch_<code>_name of its code, else a dash.
+function s = nameOf(c, res, lang)
+% The name of candidate c: its description's when it gave a design; else, with no
+% design to describe, the name of its code that holds whatever the inputs are
+% (gbd.arch.genericName: '<code> · <short>', as the architecture choice of the app
+% reads, a dash for a code without that row).
 if ~isempty(c.R)
     a = res.catalog(strcmp({res.catalog.code}, c.code));
     s = a.describe(c.R.best, lang).name;
-elseif isfield(T, ['arch_' c.code '_name'])
-    s = T.(['arch_' c.code '_name']);
 else
-    s = '—';
+    s = gbd.arch.genericName(c.code, lang);
 end
 end
 

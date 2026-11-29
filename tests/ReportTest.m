@@ -241,15 +241,16 @@ classdef ReportTest < matlab.unittest.TestCase
         end
 
         function testEnglishPagesHoldNoTurkishLetters(tc)
-            % İngilizce rapor: önce src="data:…" değerleri, sonra etiketler atılmış metin (textOf, tests/textOf.m)
+            % the English report as text: the src="data:…" values out first, then the tags (textOf)
             txt = textOf(readUtf8(fullfile(tc.Out, 'en', 'index.html')));
             tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
-            tc.verifyFalse(contains(txt, 'deniz seviyesi'));          % Türkçe harfsiz Türkçe hücre de çevrilir
-            % so are the notes in parentheses without a Turkish letter
-            for w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane'}
+            tc.verifyFalse(contains(txt, 'deniz seviyesi'));          % a Turkish cell without a Turkish letter is translated too
+            % so are the notes in parentheses without a Turkish letter, and the pages of
+            % the published sources
+            for w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane', 'PDF s.'}
                 tc.verifyFalse(contains(txt, w{1}), w{1});
             end
-            for k = 1:numel(tc.Study.trace)                           % uygulamanın İngilizce izi de
+            for k = 1:numel(tc.Study.trace)                           % the English trace of the app as well
                 tc.verifyEmpty(regexp(textOf(gbd.report.entryHtml(tc.Study.trace(k), k, 'en', [], 'lang')), ...
                     '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), tc.Study.trace(k).id);
             end

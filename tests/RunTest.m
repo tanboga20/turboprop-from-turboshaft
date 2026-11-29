@@ -68,18 +68,16 @@ classdef RunTest < matlab.unittest.TestCase
 
         function testEitherAxisRunsTheStudy(tc)
             % axis_layout 'any' asks for no particular axis: the study's M1 still runs,
-            % the axis check of its screen passes, and the design is the study's
+            % the screening passes its axis and M1, and the design is the study's
             reg = studyRegistry();
             reg.set('axis_layout', 'any');
             tc.assertEmpty(reg.conflicts());
             res = gbd.run(reg);
             tc.assertTrue(res.ok, res.message_en);
             tc.verifyEqual(res.R.best.mass.total, 78.71, 'AbsTol', 0.01);
-            e = res.trace(strcmp({res.trace.id}, 'arch.m1.screen'));
-            tc.assertNumElements(e, 1);
-            axisCheck = e.checks(startsWith({e.checks.quantity}, 'axis_layout'));
-            tc.assertNumElements(axisCheck, 1);
-            tc.verifyTrue(axisCheck.pass);
+            e = entryOf(res.trace, 'arch.screen');
+            tc.verifyEqual(valueOf(e.outputs, 'axis_ok,M1'), 1);
+            tc.verifyEqual(valueOf(e.outputs, 'pass,M1'), 1);
             tc.verifyTrue(all([e.checks.pass]));
         end
 
@@ -162,6 +160,8 @@ classdef RunTest < matlab.unittest.TestCase
 
         % ---- stop inside M1
         function testM1FailureReturnsItsMessages(tc)
+            % the forced run ends with M1's own message; its trace holds the three shared
+            % entries, the screening and M1's entries up to the stop
             reg = studyRegistry(); reg.set('m_max_kg', 60);
             res = gbd.run(reg);
             tc.verifyFalse(res.ok);
@@ -171,7 +171,7 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifyEqual(res.message, msg);
             tc.verifyEqual(res.message_en, msg_en);
             tc.verifyEmpty(res.R);
-            tc.verifyEqual(numel(res.trace), numel(rec.entries()));
+            tc.verifyEqual(numel(res.trace), numel(rec.entries()) + 4);
             tc.verifyEqual(gbd.report.summaryText(res, 'tr'), msg);
             tc.verifyEqual(gbd.report.summaryText(res, 'en'), msg_en);
         end

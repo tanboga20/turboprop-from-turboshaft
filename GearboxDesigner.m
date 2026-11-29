@@ -16,8 +16,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   (Registry.conflicts) are shown in red under their step and mark their field. A number
 %   typed with the group separator of the language and read outside the static range of
 %   its field gets a note on how it was read ("1.375" is 1375 in Turkish); the required
-%   inputs the M1 sizing of this version does not read say so in their tooltips
-%   (gbd.arch.m1.unusedInputs). Entering the value an input already holds changes
+%   inputs no sizing of this version reads say so in their tooltips
+%   (gbd.arch.unusedInputs). Entering the value an input already holds changes
 %   nothing, so a result stays current.
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
 %   off during a run (with a progress dialog while the window is visible), and a failed
@@ -777,7 +777,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             setIf(h, 'BackgroundColor', background);
             tip = {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', app.Lang), ...
                 sourceLabel(app, app.Reg.source(d.id)))};
-            if any(strcmp(d.id, gbd.arch.m1.unusedInputs()))
+            if any(strcmp(d.id, gbd.arch.unusedInputs()))
                 tip{end + 1} = gbd.ui.str('ui_tip_unused', app.Lang);   % required, not sized yet
             end
             setIf(h, 'Tooltip', tip);

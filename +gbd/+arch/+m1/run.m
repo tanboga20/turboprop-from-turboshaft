@@ -2,14 +2,11 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %RUN M1 preliminary design (offset helical first stage + planetary stage) with its trace.
 %   [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec)
 %
-%   S holds the parameter values with the parameter ids as field names
-%   (gbd.params.Registry toStruct). rec is the gbd.trace.Recorder that receives the
-%   calculation trace (a new one if left out; it must not hold these ids yet, as a
-%   recorder takes each id once), one entry per step, in this order:
-%     derived.torque   design torque and power, propeller shaft torque, transient torques
-%     derived.ratio    target ratio and the ratio window of the tooth search
-%     derived.tip      propeller tip Mach numbers against their limits
-%     arch.m1.screen   ratio range of M1 (gbd.arch.m1.ratioRange) and the offset axis
+%   The architecture run of M1 (gbd.arch.catalog). S holds the parameter values with the
+%   parameter ids as field names (gbd.params.Registry toStruct). rec is the
+%   gbd.trace.Recorder that receives the calculation trace of M1 (a new one if left out;
+%   it must not hold these ids yet, as a recorder takes each id once), one entry per
+%   step, in this order:
 %     teeth.rules      (z1, z2, zs, zp, N) sets passing each tooth-count rule in turn
 %     stage1           first stage of the design (helical; ISO 6336)
 %     stage2           planetary stage of the design (ISO 6336)
@@ -18,13 +15,17 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %     layout.critical  bending critical speeds
 %     mass             mass breakdown and the mass limit m_max_kg
 %     select           the selection among the valid designs within the mass limit
+%   gbd.run writes the entries every run starts with (derived.torque, derived.ratio,
+%   derived.tip: gbd.arch.sharedEntries) and the screening (arch.screen: gbd.arch.screen)
+%   before these into its own trace, and runs M1 only when the screening passes it: a
+%   target ratio within its window and a propeller axis it gives.
 %   The legacy search runs once: rgb_search on gbd.arch.m1.toLegacyInputs(S). m_max_kg
 %   then filters the valid designs before the selection (the Phase 1 rule, applied to
 %   the designs within the limit), as S_H,min and S_F,min filter each design in the
 %   legacy sizing. The entries stage1 to mass describe the selected design; when no
 %   valid design is within the mass limit they describe the lightest one, whose mass
 %   check fails. Every number of an entry comes from the parameters, rgb_inputs, a
-%   legacy function output or the adapter's own steps (mapping, screen, rule counts,
+%   legacy function output or the adapter's own steps (mapping, rule counts,
 %   selection); a symbol the legacy code computes but does not return is defined in the
 %   entry note (note_tr, note_en) with its file and line. The reference of each entry
 %   (reference_tr, reference_en) names its documents: the public files of the earlier
@@ -33,19 +34,25 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   references write their numbers in the format of their language (Turkish 2,5 m,
 %   English 2.5 m); the names and units of the tables are symbols, the same in both.
 %
-%   ok is true only when every check of every entry passes. R is then the rgb_search
-%   output (in, n_sets, n_designs, designs, best_N, best) with best_N and best selected
-%   among the designs within m_max_kg (n_sets, n_designs and designs are those of the
-%   search), and msg and msg_en are ''. Otherwise ok is false, R is [], the trace ends
-%   with the entry that stopped the run, and msg (Turkish) and msg_en (English) say why
-%   with the same numbers, each in the number format of its language (gbd.ui.fmt:
-%   Turkish 6,93 and 1.234, English 6.93 and 1,234; ratios and masses with two
-%   decimals, check values with five significant digits):
-%     - M1 screened out: a target ratio outside gbd.arch.m1.ratioRange or a coaxial
-%       propeller axis (message with the allowed ratio range);
-%     - no tooth set meets the rules, or no set gives a valid design (with the range);
+%   ok is true only when every check of every entry passes. R is then the result of an
+%   architecture run (gbd.arch.catalog): arch 'M1'; in, n_sets, n_designs and designs of
+%   the search (rgb_search; the counts per planet count); groups, one per planet count of
+%   in.N_list (key N, label 'N = <N>'); n_pruned zero for each (M1 prunes nothing);
+%   best_N and best selected among the designs within m_max_kg. best and each best_N{j}
+%   carry the design key: mass, ratio i, ratio_err = |i/i_target - 1|, hunt =
+%   hunt_sp && hunt_pr (the Phase 1 rule), v = [v_1, v_sp] (the pitch line speed of the
+%   first stage and the sun-planet speed of the planetary stage), v_max = [200 100]
+%   (helical and spur: NASA RP-1152, Table 1, PDF p. 9, footnote a, aircraft and high
+%   precision; the planetary stage is spur) and offset = a_1, the centre distance of the
+%   first stage [mm]. msg and msg_en are then ''. Otherwise ok is false, R is [], the
+%   trace ends with the entry that stopped the run, and msg (Turkish) and msg_en
+%   (English) say why with the same numbers, each in the number format of its language
+%   (gbd.ui.fmt: Turkish 6,93 and 1.234, English 6.93 and 1,234; ratios and masses with
+%   two decimals, check values with five significant digits):
+%     - no tooth set meets the rules, or no set gives a valid design (with the allowed
+%       ratio range of M1, gbd.arch.m1.ratioRange);
 %     - no valid design within m_max_kg (the limit and the lightest mass);
-%     - any other failed check (named);
+%     - any other failed check (named, gbd.trace.checkMessage);
 %     - any error: run never throws, the error text is in the message.
 
 if nargin < 2
@@ -58,10 +65,6 @@ msg_en = '';
 try
     in = gbd.arch.m1.toLegacyInputs(S);
     [lo, hi] = gbd.arch.m1.ratioRange(in);
-    if ~addEntry(torqueEntry(S, in)) || ~addEntry(ratioEntry(in)) || ~addEntry(tipEntry(S)) ...
-            || ~addEntry(screenEntry(S, in, lo, hi), @() screenMessage(S, in, lo, hi))
-        return
-    end
     n = ruleCounts(in);
     if n.gap == 0
         addEntry(teethEntry(in, n, []), @() noSetMessage(in, n, lo, hi));
@@ -91,9 +94,7 @@ try
             || ~addEntry(selectEntry(in, found, m, within, best, best_N))
         return
     end
-    R = found;
-    R.best_N = best_N;
-    R.best = best;
+    R = result(found, best, best_N, in);
     ok = true;
 catch err
     R = [];
@@ -111,7 +112,7 @@ end
             if nargin > 1
                 [msg, msg_en] = onFail();
             else
-                [msg, msg_en] = checkMessage(e);
+                [msg, msg_en] = gbd.trace.checkMessage(e);
             end
         end
     end
@@ -119,181 +120,9 @@ end
 
 % ---------------------------------------------------------------- trace entries
 
-function e = torqueEntry(S, in)
-inputs = inTable({
-    'P_TO',    S.P_TO_kW,      'kW',   'parametre: P_TO_kW'
-    'n_out',   S.n_out_rpm,    'rpm',  'parametre: n_out_rpm'
-    'n_prop',  S.n_prop_rpm,   'rpm',  'parametre: n_prop_rpm'
-    'T_lim',   S.T_lim_Nm,     'N·m',  givenSource('T_lim_Nm', S.T_lim_Nm)
-    'K_tr',    S.K_transient,  '–',    'parametre: K_transient'
-    });
-outputs = outTable({
-    'ω_out',          in.n_PT * 2 * pi / 60,    'rad/s'
-    'ω_prop',         in.n_prop * 2 * pi / 60,  'rad/s'
-    'T_TO',           S.T_TO_Nm,                'N·m'
-    'T_design',       in.T_PT,                  'N·m'
-    'P_design',       in.P / 1e3,               'kW'
-    'T_prop,design',  in.T_prop,                'N·m'
-    'T_tr',           in.K_over * in.T_PT,      'N·m'
-    'T_prop,tr',      in.K_over * in.T_prop,    'N·m'
-    });
-note_tr = ['T_design parametre modelinin tasarım torkudur (T_lim verilmediyse T_TO). Dişliler, ' ...
-    'miller ve rulmanlar bu torkla boyutlandırılır (toLegacyInputs: T_PT = T_design, ' ...
-    'P = P_design). T_prop,design tasarım torkundan gelen pervane mili torkudur ' ...
-    '(T_design n_out/n_prop); parametre modelindeki T_prop_Nm ise kalkış gücünden gelir ' ...
-    '(1000 P_TO/ω_prop) ve T_lim > T_TO olduğunda T_prop,design''dan küçüktür. T_tr ve ' ...
-    'T_prop,tr statik kontrollerin ve sınır yükün torklarıdır.'];
-note_en = ['T_design is the design torque of the parameter model (T_TO when T_lim is not given). ' ...
-    'The gears, shafts and bearings are sized with it (toLegacyInputs: T_PT = T_design, ' ...
-    'P = P_design). T_prop,design is the propeller shaft torque from the design torque ' ...
-    '(T_design n_out/n_prop); T_prop_Nm of the parameter model comes from the take-off ' ...
-    'power (1000 P_TO/ω_prop) and is smaller than T_prop,design when T_lim > T_TO. T_tr ' ...
-    'and T_prop,tr are the torques of the static checks and of the limit load.'];
-if isscalar(S.T_lim_Nm) && ~isnan(S.T_lim_Nm) && S.T_lim_Nm < S.T_TO_Nm
-    note_tr = [note_tr ' T_lim, T_TO''dan küçük: motor bu tork sınırıyla kalkış gücünü anma ' ...
-        'devrinde veremez, yani girdiler birbiriyle çelişir; tasarım torku T_TO''dur.'];
-    note_en = [note_en ' T_lim is below T_TO: within this torque limit the engine cannot ' ...
-        'deliver the take-off power at its rated speed, so the inputs contradict each other; ' ...
-        'the design torque is T_TO.'];
-end
-unused = gbd.arch.m1.unusedInputs();
-note_tr = [note_tr sprintf([' %s bu sürümde (Plan 1) boyutlandırmaya girmez; sonraki ' ...
-    'aşamalarda kullanılır.'], listText(unused, 've'))];
-note_en = [note_en sprintf(' %s do not enter the sizing in this version (Plan 1); later stages use them.', ...
-    listText(unused, 'and'))];
-e = entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervane mili torku', ...
-    'Design torque, design power and propeller shaft torque', ...
-    ['\omega_{out} = \frac{2\pi\,n_{out}}{60},\quad \omega_{prop} = \frac{2\pi\,n_{prop}}{60},\quad ' ...
-     'T_{TO} = \frac{1000\,P_{TO}}{\omega_{out}},\quad T_{design} = \max(T_{TO},\, T_{lim}),\quad ' ...
-     'P_{design} = \frac{T_{design}\,\omega_{out}}{1000},\quad T_{prop,design} = ' ...
-     '\frac{1000\,P_{design}}{\omega_{prop}},\quad T_{tr} = K_{tr}\,T_{design},\quad ' ...
-     'T_{prop,tr} = K_{tr}\,T_{prop,design}'], ...
-    inputs, outputs, ...
-    ['Bu uygulamanın tasarım kuralı (gbd.params.definitions, T_design_Nm): tasarım torku = ' ...
-     'max(P/ω, T_lim), anlık aşırı yük torku = K_tr · tasarım torku; K_tr: ' ...
-     'turboprop-from-turboshaft gereksinimler v1, LD-01 (geçici tork %137,5, 20 s)'], ...
-    ['Design rule of this app (gbd.params.definitions, T_design_Nm): design torque = ' ...
-     'max(P/ω, T_lim), transient overload torque = K_tr · design torque; K_tr: ' ...
-     'turboprop-from-turboshaft requirements v1, LD-01 (transient torque 137.5 %, 20 s)'], ...
-    noChecks(), note_tr, note_en);
-end
-
-function e = ratioEntry(in)
-inputs = inTable({
-    'n_out',   in.n_PT,    'rpm',  'parametre: n_out_rpm'
-    'n_prop',  in.n_prop,  'rpm',  'parametre: n_prop_rpm'
-    'i_tol',   in.i_tol,   '–',    'varsayım: rgb_inputs.i_tol (SYS-02)'
-    });
-outputs = outTable({
-    'i_target',  in.i_target,                   '–'
-    'i_low',     (1 - in.i_tol) * in.i_target,  '–'
-    'i_high',    (1 + in.i_tol) * in.i_target,  '–'
-    });
-e = entry('derived.ratio', 'Hedef dişli oranı ve oran penceresi', ...
-    'Target gear ratio and ratio window', ...
-    ['i_{target} = \frac{n_{out}}{n_{prop}},\quad i_{low} = (1 - i_{tol})\,i_{target},\quad ' ...
-     'i_{high} = (1 + i_{tol})\,i_{target}'], ...
-    inputs, outputs, ...
-    ['turboprop-from-turboshaft gereksinimler v1, SYS-02 (hızlar, toplam oran ve ±%0,5 ' ...
-     'tolerans); turboprop-from-turboshaft final raporu (docs/final_report_tr.pdf), bölüm IV.C, ' ...
-     's. 16, Tablo 7 (oran kuralı); Lynwander, Gear Drive Systems, bölüm 9 (planet dişli dizileri)'], ...
-    ['turboprop-from-turboshaft requirements v1, SYS-02 (speeds, overall ratio and ±0.5 % ' ...
-     'tolerance); turboprop-from-turboshaft final report (docs/final_report_en.pdf), Section ' ...
-     'IV.C, p. 16, Table 7 (ratio rule); Lynwander, Gear Drive Systems, chapter 9 (planetary ' ...
-     'gear trains)'], ...
-    noChecks(), ...
-    'Bir diş takımının toplam oranı i_low ile i_high arasında olmalıdır (teeth.rules, oran penceresi).', ...
-    'The overall ratio of a tooth set must lie between i_low and i_high (teeth.rules, ratio window).');
-end
-
-function e = tipEntry(S)
-inputs = inTable({
-    'D',            S.D_prop_m,          'm',     'parametre: D_prop_m'
-    'n_prop',       S.n_prop_rpm,        'rpm',   'parametre: n_prop_rpm'
-    'n_cr',         S.n_cruise_pct,      '%',     'parametre: n_cruise_pct'
-    'V_cruise',     S.V_cruise_kmh,      'km/h',  'parametre: V_cruise_kmh'
-    'h',            S.h_cruise_m,        'm',     'parametre: h_cruise_m'
-    'n_out',        S.n_out_rpm,         'rpm',   'parametre: n_out_rpm'
-    'M_tip,max',    S.M_tip_max,         '–',     'parametre: M_tip_max'
-    'M_tip,0,max',  S.M_tip_static_max,  '–',     givenSource('M_tip_static_max', S.M_tip_static_max)
-    'a_0',          gbd.phys.isa(0),     'm/s',   'ISA, deniz seviyesi (gbd.phys.isa)'
-    });
-outputs = outTable({
-    'a',           S.a_cruise_ms,     'm/s'
-    'M_tip',       S.M_tip_cruise,    '–'
-    'M_tip,0',     S.M_tip_static,    '–'
-    'n_prop,max',  S.n_prop_max_rpm,  'rpm'
-    'i_min',       S.i_min,           '–'
-    });
-checks = gbd.trace.check('M_tip', S.M_tip_cruise, '<=', S.M_tip_max);
-if ~isnan(S.M_tip_static_max)
-    checks = [checks; gbd.trace.check('M_tip,0', S.M_tip_static, '<=', S.M_tip_static_max)];
-end
-e = entry('derived.tip', 'Pervane uç Mach sayısı (seyirde ve statik)', ...
-    'Propeller tip Mach number (cruise and static)', ...
-    ['M_{tip} = \frac{\sqrt{(\pi D\,n_{prop}\,(n_{cr}/100)/60)^2 + (V_{cruise}/3.6)^2}}{a} ' ...
-     '\le M_{tip,max},\quad M_{tip,0} = \frac{\pi D\,n_{prop}/60}{a_0} \le M_{tip,0,max},\quad ' ...
-     'n_{prop,max} = \frac{60\sqrt{(M_{tip,max}\,a)^2 - (V_{cruise}/3.6)^2}}{\pi D\,(n_{cr}/100)},\quad ' ...
-     'i_{min} = \frac{n_{out}}{n_{prop,max}}'], ...
-    inputs, outputs, ...
-    ['ISA (ICAO standart atmosferi, troposfer); Gudmundsson, General Aviation Aircraft Design, ' ...
-     '2. baskı, bölüm 15 (pervane itki modeli: uç hızı ve uç Mach sayısı)'], ...
-    ['ISA (ICAO standard atmosphere, troposphere); Gudmundsson, General Aviation Aircraft ' ...
-     'Design, 2nd edition, chapter 15 (thrust modelling for propellers: tip speed and tip ' ...
-     'Mach number)'], checks, ...
-    ['a, h irtifasında ISA ses hızıdır; a_0 = a(h = 0) (gbd.phys.isa). Bu değerleri parametre ' ...
-     'modeli hesaplar (gbd.params.definitions). M_tip,0,max verilmediyse statik uç Mach ' ...
-     'kontrolü yapılmaz.'], ...
-    ['a is the ISA speed of sound at the altitude h; a_0 = a(h = 0) (gbd.phys.isa). The ' ...
-     'parameter model computes these values (gbd.params.definitions). Without M_tip,0,max ' ...
-     'the static tip Mach number is not checked.']);
-end
-
-function e = screenEntry(S, in, lo, hi)
-inputs = inTable({
-    'i_target',     in.i_target,          '–',  'iz: derived.ratio'
-    'u_1,min',      min(in.u1_range),     '–',  'varsayım: rgb_inputs.u1_range (arama aralığı)'
-    'u_1,max',      max(in.u1_range),     '–',  'varsayım: rgb_inputs.u1_range (arama aralığı)'
-    'z_s,min',      min(in.zs_range),     '–',  'varsayım: rgb_inputs.zs_range (arama aralığı)'
-    'z_s,max',      max(in.zs_range),     '–',  'varsayım: rgb_inputs.zs_range (arama aralığı)'
-    'z_p,min',      min(in.zp_range),     '–',  'varsayım: rgb_inputs.zp_range (arama aralığı)'
-    'z_p,max',      max(in.zp_range),     '–',  'varsayım: rgb_inputs.zp_range (arama aralığı)'
-    'axis_layout',  char(S.axis_layout),  '',   'parametre: axis_layout'
-    });
-outputs = outTable({
-    'i_M1,min',  lo,  '–'
-    'i_M1,max',  hi,  '–'
-    });
-checks = [gbd.trace.check('i_target', in.i_target, '>=', lo)
-          gbd.trace.check('i_target', in.i_target, '<=', hi)
-          gbd.trace.check('axis_layout ∈ {offset, any} (0/1)', ...
-              double(any(strcmp(char(S.axis_layout), {'offset', 'any'}))), '==', 1)];
-e = entry('arch.m1.screen', 'M1 elemesi: oran aralığı ve kaçık pervane ekseni', ...
-    'M1 screening: ratio range and offset propeller axis', ...
-    ['i_{M1,min} = \frac{\lfloor 1000\,u_{1,min}\,(2 + 2\,z_{p,min}/z_{s,max}) \rfloor}{1000},\quad ' ...
-     'i_{M1,max} = \frac{\lceil 1000\,u_{1,max}\,(2 + 2\,z_{p,max}/z_{s,min}) \rceil}{1000},\quad ' ...
-     'i_{M1,min} \le i_{target} \le i_{M1,max}'], ...
-    inputs, outputs, ...
-    ['turboprop-from-turboshaft calc/rgb_sizing/rgb_inputs.m:36-41 (diş sayısı arama ' ...
-     'aralıkları); Lynwander, Gear Drive Systems, bölüm 9 (planet diş sayısı koşulları)'], ...
-    ['turboprop-from-turboshaft calc/rgb_sizing/rgb_inputs.m:36-41 (tooth-count search ' ...
-     'ranges); Lynwander, Gear Drive Systems, chapter 9 (planetary tooth-count conditions)'], ...
-    checks, ...
-    ['M1''in toplam oranı i = u_1 i_2, planet oranı i_2 = 1 + z_r/z_s = 2 + 2 z_p/z_s ' ...
-     '(z_r = z_s + 2 z_p). Sınırlar arama aralıklarının uçlarından gelir ve 0,001''e dışa ' ...
-     'yuvarlanır; parametre modelinin pervane devri kuralı aynı sınırları kullanır ' ...
-     '(gbd.arch.m1.ratioRange). M1 kaçık pervane ekseni ister: axis_layout offset ya da ' ...
-     'any olmalı (kontrolde 1 öyle, 0 değil).'], ...
-    ['The overall ratio of M1 is i = u_1 i_2 with the planetary ratio i_2 = 1 + z_r/z_s = ' ...
-     '2 + 2 z_p/z_s (z_r = z_s + 2 z_p). The limits come from the ends of the search ' ...
-     'ranges, rounded outward to 0.001; the propeller speed rule of the parameter model ' ...
-     'uses the same limits (gbd.arch.m1.ratioRange). M1 needs an offset propeller axis: ' ...
-     'axis_layout must be offset or any (in the check 1 when it is, 0 otherwise).']);
-end
-
 function e = teethEntry(in, n, found)
 % found is the rgb_search output, or [] when the rules leave no set to search.
-inputs = inTable({
+inputs = gbd.trace.inTable({
     'i_target',  in.i_target,           '–',      'iz: derived.ratio'
     'i_tol',     in.i_tol,              '–',      'varsayım: rgb_inputs.i_tol (SYS-02)'
     'z_1',       rangeOf(in.z1_range),  '–',      'varsayım: rgb_inputs.z1_range (arama aralığı)'
@@ -318,14 +147,14 @@ checks = gbd.trace.check('n_gap', n.gap, '>=', 1);
 if ~isempty(found)
     checks = [checks; gbd.trace.check('n_gap (tooth_sets)', n.gap, '==', sum(found.n_sets))];
 end
-e = entry('teeth.rules', ...
+e = gbd.trace.entry('teeth.rules', ...
     'Diş sayısı kuralları: her kuraldan sırayla geçen (z_1, z_2, z_s, z_p, N) takımları', ...
     'Tooth-count rules: (z_1, z_2, z_s, z_p, N) sets passing each rule in turn', ...
     ['\lceil u_{1,min} z_1 \rceil \le z_2 \le \lfloor u_{1,max} z_1 \rfloor,\quad z_r = z_s + 2 z_p,\quad ' ...
      'i = \frac{z_2}{z_1}\left(1 + \frac{z_r}{z_s}\right):\quad \left|\frac{i}{i_{target}} - 1\right| ' ...
      '\le i_{tol},\quad \gcd(z_1, z_2) = 1,\quad \frac{z_s + z_r}{N} \in \mathbf{Z},\quad ' ...
      '(z_s + z_p)\sin\frac{\pi}{N} - (z_p + 2) \ge c_{min}'], ...
-    inputs, outTable(rows), ...
+    inputs, gbd.trace.outTable(rows), ...
     ['turboprop-from-turboshaft final raporu (docs/final_report_tr.pdf), bölüm IV.C, s. 16, ' ...
      'Tablo 7 (diş sayısı kuralları), ve calc/rgb_sizing/tooth_set_check.m; ' ...
      'turboprop-from-turboshaft gereksinimler v1, SYS-02 (oran toleransı); Lynwander, Gear ' ...
@@ -356,7 +185,7 @@ end
 
 function e = stage1Entry(in, L, who)
 t = L.t;  s1 = L.s1;  g = s1.g;  r = s1.r;  rs = s1.rs;
-inputs = inTable([
+inputs = gbd.trace.inTable([
     {'z_1',         t.z1,         '–',    who
      'z_2',         t.z2,         '–',    who
      'T_design',    in.T_PT,      'N·m',  'iz: derived.torque'
@@ -370,7 +199,7 @@ inputs = inTable([
      'K_γ',         in.f.Kgam,    '–',    'varsayım: rgb_inputs.f.Kgam (birinci kademede planet yok)'
      'Y_M',         in.f.YM1,     '–',    'varsayım: rgb_inputs.f.YM1'}
     ratingRows(in)]);
-outputs = outTable({
+outputs = gbd.trace.outTable({
     'm_n',       s1.mn,        'mm'
     'b_1',       s1.b,         'mm'
     'd_1',       g.d1,         'mm'
@@ -408,7 +237,7 @@ checks = [gbd.trace.check('S_H',      r.S_H,   '>=', in.SH_min)
           gbd.trace.check('S_H,st',   rs.S_H,  '>=', in.SH_min)
           gbd.trace.check('S_F,1,st', rs.S_F1, '>=', in.SF_min)
           gbd.trace.check('S_F,2,st', rs.S_F2, '>=', in.SF_min)];
-e = entry('stage1', 'Birinci kademe (kaçık helisel): en küçük uygun modül, temas ve diş dibi emniyeti', ...
+e = gbd.trace.entry('stage1', 'Birinci kademe (kaçık helisel): en küçük uygun modül, temas ve diş dibi emniyeti', ...
     'First stage (offset helical): smallest passing module, contact and root safety', ...
     ['F_{t1} = \frac{2000\,T_{design}}{d_1},\quad b_1 = \lceil \psi_1 d_1 \rceil,\quad ' ...
      '\sigma_H = Z_H Z_E Z_\varepsilon Z_\beta \sqrt{\frac{F_{t1}}{d_1 b_1}\,\frac{z_1 + z_2}{z_2}\,' ...
@@ -437,7 +266,7 @@ end
 
 function e = stage2Entry(in, L, who)
 t = L.t;  s2 = L.s2;
-inputs = inTable([
+inputs = gbd.trace.inTable([
     {'z_s',           t.zs,                       '–',    who
      'z_p',           t.zp,                       '–',    who
      'z_r',           t.zr,                       '–',    who
@@ -507,7 +336,7 @@ for j = 1:2
               gbd.trace.check(['S_F,1,' k ',st'],  rs.S_F1, '>=', in.SF_min)
               gbd.trace.check(['S_F,2,' k ',st'],  rs.S_F2, '>=', in.SF_min)]; %#ok<AGROW>
 end
-e = entry('stage2', 'İkinci kademe (planet): en küçük uygun modül, temas ve diş dibi emniyeti', ...
+e = gbd.trace.entry('stage2', 'İkinci kademe (planet): en küçük uygun modül, temas ve diş dibi emniyeti', ...
     'Second stage (planetary): smallest passing module, contact and root safety', ...
     ['n_s = \frac{n_{out}}{u_1},\quad F_{t2} = \frac{2000\,T_{design}\,u_1}{N\,d_s},\quad ' ...
      'b_2 = \lceil \psi_2 \min(d_s, d_p) \rceil,\quad \sigma_{H,j} = Z_{H,j} Z_E Z_{\varepsilon,j} ' ...
@@ -518,7 +347,7 @@ e = entry('stage2', 'İkinci kademe (planet): en küçük uygun modül, temas ve
      'Y_{\varepsilon,j} Y_{\beta,j}\,K_A K_\gamma K_v K_{F\beta,j} K_{H\alpha},\quad S_{F,k,j} = ' ...
      '\frac{2\,\sigma_{Flim,k,j} Y_{NT} Y_{M,k,j}}{\sigma_{F,k,j}},\quad g_{post} = ' ...
      'm\left[(z_s + z_p)\sin\frac{\pi}{N} - (z_p + 2)\right] \ge g_{post,min}'], ...
-    inputs, outTable(rows), gearReference('tr'), gearReference('en'), checks, ...
+    inputs, gbd.trace.outTable(rows), gearReference('tr'), gearReference('en'), checks, ...
     ['j = sp güneş-planet dış teması, 1. dişli küçük olandır (planet_stage.m:39-52); ' ...
      'j = pr planet-çember iç teması, 1. dişli planet, 2. dişli çemberdir ' ...
      '(planet_stage.m:56-64); ± dış temasta +, iç temasta −; k = 1, 2 temasın dişlisi. ' ...
@@ -554,7 +383,7 @@ end
 
 function e = shaftEntry(in, L)
 s1 = L.s1;  r = s1.r;
-inputs = inTable({
+inputs = gbd.trace.inTable({
     'F_t1',           r.Ft,                                    'N',     'iz: stage1'
     'F_r1',           r.Fr,                                    'N',     'iz: stage1'
     'F_a1',           r.Fa,                                    'N',     'iz: stage1'
@@ -593,7 +422,7 @@ rows = {
     'M_alt,prop',  L.prop.M_alt,  'N·m'
     'M_lim,prop',  L.prop.M_lim,  'N·m'
     };
-checks = noChecks();
+checks = gbd.trace.noChecks();
 shafts = {'in', L.inp.sh; 'mid', L.mid.sh; 'prop', L.prop.sh};
 for j = 1:3
     [x, sh] = shafts{j, :};
@@ -613,7 +442,7 @@ for j = 1:3
               gbd.trace.check(['n_y,' x], sh.n_yield, '>=', 1)
               gbd.trace.check(['n_u,' x], sh.n_ult,   '>=', 1)]; %#ok<AGROW>
 end
-e = entry('layout.shafts', 'Miller: en küçük çap, Goodman yorulma ve sınır yük emniyeti', ...
+e = gbd.trace.entry('layout.shafts', 'Miller: en küçük çap, Goodman yorulma ve sınır yük emniyeti', ...
     'Shafts: smallest diameter, Goodman fatigue and limit-load safety', ...
     ['M_{in} = \frac{1}{1000}\sqrt{\left(\frac{F_{t1} L_1}{4}\right)^2 + \left(\frac{F_{r1} L_1}{4} ' ...
      '+ \frac{F_{a1} d_1}{4}\right)^2},\quad M_{mid} = \frac{1}{1000}\sqrt{\left(\frac{F_{t1} L_1}' ...
@@ -622,7 +451,7 @@ e = entry('layout.shafts', 'Miller: en küçük çap, Goodman yorulma ve sınır
      '\frac{n_z m_p g\,a_p}{1000} + M_{gyro},\quad n_{f,x} = \left(\frac{\sigma_{a,x}}{S_{e,x}} + ' ...
      '\frac{\sigma_{m,x}}{S_{ut}}\right)^{-1} \ge n_{f,min},\quad n_{y,x} = \frac{S_y}{\sigma_{lim,x}} ' ...
      '\ge 1,\quad n_{u,x} = \frac{S_{ut}}{k_{ult}\,\sigma_{lim,x}} \ge 1,\quad x = in, mid, prop'], ...
-    inputs, outTable(rows), ...
+    inputs, gbd.trace.outTable(rows), ...
     ['Budynas ve Nisbett, Shigley''s Mechanical Engineering Design, 10. baskı (Goodman ' ...
      'yorulma ölçütü ve Marin katsayıları); turboprop-from-turboshaft final raporu ' ...
      '(docs/final_report_tr.pdf), bölüm IV.C, s. 16 (milde sonsuz yorulma ömrü), ve ' ...
@@ -663,7 +492,7 @@ end
 
 function e = bearingEntry(in, L)
 t = L.t;  s2 = L.s2;  b = s2.brg;  prop = L.prop;
-inputs = inTable({
+inputs = gbd.trace.inTable({
     'L_10,req',        in.L10_req,                    'h',       'parametre: L10_req_h'
     's_0,min',         in.s0_min,                     '–',       'varsayım: rgb_inputs.s0_min (STR-02)'
     'DN_max',          in.DN_max,                     'mm·rpm',  'varsayım: rgb_inputs.DN_max'
@@ -738,7 +567,7 @@ checks = [gbd.trace.check('L_10,mis', b.L10_mission, '>=', in.L10_req)
           gbd.trace.check('DN_in',    DN(1),         '<=', in.DN_max)
           gbd.trace.check('DN_mid',   DN(2),         '<=', in.DN_max)
           gbd.trace.check('DN_prop',  DN(3),         '<=', in.DN_max)];
-e = entry('layout.bearings', 'Rulmanlar: planet rulmanı ömrü, ana rulman yükleri ve DN', ...
+e = gbd.trace.entry('layout.bearings', 'Rulmanlar: planet rulmanı ömrü, ana rulman yükleri ve DN', ...
     'Bearings: planet bearing life, main bearing loads and DN', ...
     ['P_{100} = \sqrt{F_{gear}^2 + F_c^2},\quad L_{10,100} = \left(\frac{C}{P_{100}}\right)^{10/3}' ...
      '\frac{10^6}{60\,n_{p,rel}},\quad \frac{1}{L_{10,mis}} = \sum_j t_j\,\frac{60\,n_{p,rel}}{10^6}' ...
@@ -748,7 +577,7 @@ e = entry('layout.bearings', 'Rulmanlar: planet rulmanı ömrü, ana rulman yük
      '(k_{os}^2 F_c)^2}} \ge s_{0,min},\quad P_{eq,b} = \left(\sum_j t_{j,b} P_{j,b}^{\,p_b}\right)^{1/p_b},' ...
      '\quad C_{req,b} = P_{eq,b}\left(\frac{60\,n_x\,L_{10,req}}{10^6}\right)^{1/p_b},\quad DN_x = ' ...
      'd_{o,x}\,n_x\,k_{os} \le DN_{max}'], ...
-    inputs, outTable(rows), ...
+    inputs, gbd.trace.outTable(rows), ...
     ['ISO 281:2007, temel dinamik yük sayısı ve anma ömrü (L10 = (C/P)^p); ISO 76:2006, ' ...
      'temel statik yük sayısı (C_0, s_0); turboprop-from-turboshaft final raporu ' ...
      '(docs/final_report_tr.pdf), bölüm IV.C, s. 16 (planet rulmanı modeli ve ömrü), ve ' ...
@@ -811,7 +640,7 @@ prop = L.prop;
 n_run = [L.inp.n, L.mid.n, in.n_prop];
 n_cr = [L.inp.n_cr, L.mid.n_cr, prop.n_cr];
 n_lim = in.ncr_margin * in.n_cont_max * n_run;
-inputs = inTable({
+inputs = gbd.trace.inTable({
     'E',         in.shaft_E,       'MPa',     'varsayım: rgb_inputs.shaft_E'
     'ρ',         in.rho_steel,     'kg/mm³',  'varsayım: rgb_inputs.rho_steel'
     'd_o,in',    L.inp.sh.d_o,     'mm',      'iz: layout.shafts'
@@ -835,12 +664,12 @@ inputs = inTable({
     });
 names = {'in', 'mid', 'prop'};
 rows = cell(0, 3);
-checks = noChecks();
+checks = gbd.trace.noChecks();
 for j = 1:3
     rows = [rows; {['n_crit,' names{j}], n_cr(j), 'rpm'; ['n_lim,' names{j}], n_lim(j), 'rpm'}]; %#ok<AGROW>
     checks = [checks; gbd.trace.check(['n_crit,' names{j}], n_cr(j), '>=', n_lim(j))]; %#ok<AGROW>
 end
-e = entry('layout.critical', 'Kritik hızlar (eğilme, rijit yataklar)', ...
+e = gbd.trace.entry('layout.critical', 'Kritik hızlar (eğilme, rijit yataklar)', ...
     'Bending critical speeds (rigid bearings)', ...
     ['\omega_{d,x} = \sqrt{\frac{1000 \cdot 48\,E I_x}{L_1^3\,m_{d,x}}},\quad \omega_{s,x} = ' ...
      '\left(\frac{1000\,\pi}{L_1}\right)^2\sqrt{\frac{10^{-6}\,E I_x}{\mu_x}},\quad ' ...
@@ -848,7 +677,7 @@ e = entry('layout.critical', 'Kritik hızlar (eğilme, rijit yataklar)', ...
      '(x = in, mid),\quad \omega_{crit,prop} = \sqrt{\frac{1000 \cdot 3\,E I_{prop}}{a_p^2\,' ...
      '(L_p + a_p)\,m_p}},\quad n_{crit,x} = \frac{60\,\omega_{crit,x}}{2\pi} \ge n_{lim,x} = ' ...
      'k_{crit}\,k_{cont}\,n_x'], ...
-    inputs, outTable(rows), ...
+    inputs, gbd.trace.outTable(rows), ...
     ['turboprop-from-turboshaft calc/rgb_sizing/critical_speed.m (rijit yataklar, Dunkerley ' ...
      'formülü); turboprop-from-turboshaft final raporu (docs/final_report_tr.pdf), bölüm ' ...
      'IV.C, s. 16 (kritik hızlar çalışma hızlarından %20 uzakta); turboprop-from-turboshaft ' ...
@@ -874,7 +703,7 @@ end
 
 function e = massEntry(in, L, who)
 t = L.t;  s1 = L.s1;  s2 = L.s2;  m = L.mass;  env = L.env;
-inputs = inTable({
+inputs = gbd.trace.inTable({
     'd_1',          s1.g.d1,            'mm',      'iz: stage1'
     'd_2',          s1.g.d2,            'mm',      'iz: stage1'
     'b_1',          s1.b,               'mm',      'iz: stage1'
@@ -897,7 +726,7 @@ inputs = inTable({
     's_misc',       in.misc_share,      '–',       'varsayım: rgb_inputs.misc_share'
     'm_max',        in.m_max,           'kg',      'parametre: m_max_kg (SYS-06)'
     });
-outputs = outTable({
+outputs = gbd.trace.outTable({
     'm_pinion',     m.pinion,     'kg'
     'm_gear',       m.gear2,      'kg'
     'm_sun',        m.sun,        'kg'
@@ -915,7 +744,7 @@ outputs = outTable({
     'D_z',          env.D_z,      'mm'
     'L_g',          env.L_g,      'mm'
     });
-e = entry('mass', 'Kütle dökümü (ana ölçülerden kaba kütle modeli)', ...
+e = gbd.trace.entry('mass', 'Kütle dökümü (ana ölçülerden kaba kütle modeli)', ...
     'Mass breakdown (rough model from the main dimensions)', ...
     ['m_{total} = (1 + s_{misc})\,(m_{pinion} + m_{gear} + m_{sun} + m_{planets} + m_{ring} + ' ...
      'm_{carrier} + m_{shafts} + m_{bearings} + m_{housing} + m_{accessory}) \le m_{max},\quad ' ...
@@ -955,7 +784,7 @@ function e = selectEntry(in, found, m, within, best, best_N)
 t = best.t;
 N_of = arrayfun(@(d) d.t.N, found.designs);
 m_min = min(m(within));
-inputs = inTable({
+inputs = gbd.trace.inTable({
     'n_designs',  numel(found.designs),  '–',   'arama (rgb_search): geçerli tasarımlar'
     'm_max',      in.m_max,              'kg',  'parametre: m_max_kg'
     'Δm',         in.select_band,        'kg',  'varsayım: rgb_inputs.select_band'
@@ -992,12 +821,12 @@ for j = 1:numel(in.N_list)
 end
 checks = [gbd.trace.check('n_within', nnz(within), '>=', 1)
           gbd.trace.check('m_total', best.mass.total, '<=', m_min + in.select_band)];
-e = entry('select', 'Tasarım seçimi (her planet sayısı için ve genel)', ...
+e = gbd.trace.entry('select', 'Tasarım seçimi (her planet sayısı için ve genel)', ...
     'Design selection (for each planet count and overall)', ...
     ['m_{min} = \min_{k:\ m_k \le m_{max}} m_k,\quad K = \{k:\ m_k \le m_{max},\ m_k \le m_{min} ' ...
      '+ \Delta m\},\quad k^{*} = \arg\min_{k \in K} \left(1 - h_{sp,k}\,h_{pr,k},\ ' ...
      '\left|\frac{i_k}{i_{target}} - 1\right|,\ m_k\right)'], ...
-    inputs, outTable(rows), ...
+    inputs, gbd.trace.outTable(rows), ...
     ['turboprop-from-turboshaft calc/rgb_sizing/run_rgb_sizing.m:113-124 (Faz 1 seçim kuralı: ' ...
      'en hafif tasarımın 0,5 kg yakınında önce iki planet temasında da hunting, sonra oran ' ...
      'hatası, sonra kütle); turboprop-from-turboshaft final raporu (docs/final_report_tr.pdf), ' ...
@@ -1055,6 +884,35 @@ end
 L = D(near(order(1)));
 end
 
+% ---------------------------------------------------------------- result
+
+function R = result(found, best, best_N, in)
+% The result of the M1 run (an architecture result of gbd.arch.catalog): the search
+% found (rgb_search) with the selection within the mass limit, one group per planet
+% count, nothing pruned, and the key of each selected design.
+groups = struct('key', num2cell(in.N_list), ...
+    'label', arrayfun(@(N) sprintf('N = %d', N), in.N_list, 'UniformOutput', false));
+R = struct('arch', 'M1', 'in', found.in, 'groups', groups, 'n_sets', found.n_sets, ...
+    'n_designs', found.n_designs, 'n_pruned', zeros(1, numel(in.N_list)), ...
+    'designs', found.designs, 'best_N', {cellfun(@(L) withKey(L, in), best_N, ...
+    'UniformOutput', false)}, 'best', withKey(best, in));
+end
+
+function L = withKey(L, in)
+% Design L with its key (gbd.arch.catalog): mass, ratio and ratio error, hunting teeth
+% in both planet meshes (the Phase 1 rule), the pitch line speeds of the two stages
+% (the first stage and the sun-planet mesh) with their limits, and the centre distance
+% of the first stage. The limits are those of a helical and of a spur stage, NASA
+% RP-1152, Table 1, PDF p. 9, footnote a (aircraft, high precision); the planetary stage
+% is spur. [] stays [].
+if isempty(L)
+    return
+end
+L.key = struct('mass', L.mass.total, 'ratio', L.t.i, 'ratio_err', abs(L.t.i / in.i_target - 1), ...
+    'hunt', L.t.hunt_sp && L.t.hunt_pr, 'v', [L.s1.r.v, L.s2.r_sp.v], 'v_max', [200 100], ...
+    'offset', L.s1.g.a);
+end
+
 % ---------------------------------------------------------------- rule counts
 
 function n = ruleCounts(in)
@@ -1101,23 +959,6 @@ end
 % as whole numbers (1.234 and 1,234), ratios and masses with two decimals (two), check
 % values with five significant digits.
 
-function [tr, en] = screenMessage(S, in, lo, hi)
-tr = {};
-en = {};
-if ~(in.i_target >= lo && in.i_target <= hi)
-    tr{end + 1} = sprintf(['Hedef oran i = n_out_rpm/n_prop_rpm = %s, M1''in izinli oran ' ...
-        'aralığının dışında; n_out_rpm ya da n_prop_rpm değiştirin.'], two(in.i_target, 'tr'));
-    en{end + 1} = sprintf(['The target ratio i = n_out_rpm/n_prop_rpm = %s is outside the ' ...
-        'allowed ratio range of M1; change n_out_rpm or n_prop_rpm.'], two(in.i_target, 'en'));
-end
-if ~any(strcmp(char(S.axis_layout), {'offset', 'any'}))
-    tr{end + 1} = sprintf('M1 kaçık eksen ister (axis_layout = %s).', char(S.axis_layout));
-    en{end + 1} = sprintf('M1 needs an offset propeller axis (axis_layout = %s).', char(S.axis_layout));
-end
-tr = sprintf('%s M1''in izinli oran aralığı: %s – %s.', strjoin(tr, ' '), two(lo, 'tr'), two(hi, 'tr'));
-en = sprintf('%s Allowed ratio range of M1: %s – %s.', strjoin(en, ' '), two(lo, 'en'), two(hi, 'en'));
-end
-
 function [tr, en] = noSetMessage(in, n, lo, hi)
 counts = @(lang) strjoin(arrayfun(@(x) gbd.ui.fmt(x, lang), in.N_list, 'UniformOutput', false), ', ');
 num = @(lang) cellfun(@(x) gbd.ui.fmt(x, lang), {n.ratio, n.hunt, n.assembly, n.gap}, ...
@@ -1158,42 +999,12 @@ en = sprintf(['The mass limit cannot be met: the lightest valid design is %s kg,
     'the inputs (the mass model is rough, see the mass step).'], two(m_lightest, 'en'), two(m_max, 'en'));
 end
 
-function [tr, en] = checkMessage(e)
-% Names the first failed check of trace entry e.
-c = e.checks(find(~[e.checks.pass], 1));
-tr = sprintf('%s adımında kontrol geçmedi: %s = %s, sınır %s %s.', e.id, c.quantity, ...
-    gbd.ui.fmt(c.value, 'tr'), c.op, gbd.ui.fmt(c.limit, 'tr'));
-en = sprintf('A check failed in step %s: %s = %s, limit %s %s.', e.id, c.quantity, ...
-    gbd.ui.fmt(c.value, 'en'), c.op, gbd.ui.fmt(c.limit, 'en'));
-end
-
 function s = two(x, lang)
 % A ratio or a mass for a message: two decimals in the number format of lang.
 s = gbd.ui.fmt(x, lang, 'Decimals', 2);
 end
 
 % ---------------------------------------------------------------- helpers
-
-function e = entry(id, tr, en, tex, inputs, outputs, ref_tr, ref_en, checks, note_tr, note_en)
-e = struct('id', id, 'title_tr', tr, 'title_en', en, 'formula_tex', tex, 'inputs', inputs, ...
-    'outputs', outputs, 'reference_tr', ref_tr, 'reference_en', ref_en, 'checks', checks, ...
-    'note_tr', note_tr, 'note_en', note_en);
-end
-
-function T = inTable(rows)
-% rows: one row per input {name, value, unit, source}; the value column stays a cell.
-T = table(rows(:, 1), rows(:, 2), rows(:, 3), rows(:, 4), ...
-    'VariableNames', {'name', 'value', 'unit', 'source'});
-end
-
-function T = outTable(rows)
-% rows: one row per output {name, value, unit}; the value column stays a cell.
-T = table(rows(:, 1), rows(:, 2), rows(:, 3), 'VariableNames', {'name', 'value', 'unit'});
-end
-
-function c = noChecks()
-c = repmat(gbd.trace.check('x', 0, '>=', 0), 0, 1);
-end
 
 function rows = ratingRows(in)
 % Factors of the simplified ISO 6336 rating shared by both stages (rgb_inputs.f).
@@ -1239,24 +1050,6 @@ else
 end
 end
 
-function s = givenSource(id, x)
-% Source text of an optional parameter, saying so when it is not given (NaN) in the
-% words of the dictionary (src_not_given; the English page translates them).
-s = ['parametre: ' id];
-if isnan(x)
-    s = [s ' ' gbd.ui.str('src_not_given', 'tr')];
-end
-end
-
 function r = rangeOf(x)
 r = [min(x), max(x)];
-end
-
-function s = listText(c, word)
-% 'a', 'a ve b', 'a, b ve c' (word 've'; 'and' in English)
-if numel(c) < 2
-    s = strjoin(c, '');
-else
-    s = [strjoin(c(1:end-1), ', ') ' ' word ' ' c{end}];
-end
 end

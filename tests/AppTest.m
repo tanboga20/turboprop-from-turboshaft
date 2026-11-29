@@ -271,12 +271,15 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, plain);
             setValue(app, 'n_prop_rpm', 1700);
             tc.verifyEqual(app.Fields.n_prop_rpm.BackgroundColor, plain);
-            % the required inputs the sizing of this version does not read say so
+            % the required inputs the sizing of this version does not read say so; the
+            % inputs the screening and the run read do not
             unused = gbd.ui.str('ui_tip_unused', 'tr');
-            for id = gbd.arch.m1.unusedInputs()
+            for id = gbd.arch.unusedInputs()
                 tc.verifySubstring(strjoin(cellstr(app.Fields.(id{1}).Tooltip), ' '), unused, id{1});
             end
-            tc.verifyFalse(contains(strjoin(cellstr(app.Fields.P_TO_kW.Tooltip), ' '), unused));
+            for id = {'P_TO_kW', 'axis_layout', 'prop_rotation', 'architecture'}
+                tc.verifyFalse(contains(strjoin(cellstr(app.Fields.(id{1}).Tooltip), ' '), unused), id{1});
+            end
             setLanguage(app, 'en');
             tc.verifySubstring(strjoin(cellstr(app.Fields.MTOW_kg.Tooltip), ' '), gbd.ui.str('ui_tip_unused', 'en'));
         end

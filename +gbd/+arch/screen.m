@@ -1,0 +1,245 @@
+function [V, e] = screen(S, C)
+%SCREEN Architecture screening: which architectures of a catalog a design may take.
+%   [V, e] = gbd.arch.screen(S, C)
+%
+%   S holds the parameter values with the parameter ids as field names
+%   (gbd.params.Registry toStruct). The screening reads the speeds n_out_rpm and
+%   n_prop_rpm, from which the target ratio is i_target = n_out_rpm/n_prop_rpm (as
+%   gbd.arch.m1.toLegacyInputs), axis_layout, prop_rotation, architecture and, when an
+%   architecture of the catalog has a planetary stage, planet_counts. C is the catalog
+%   (gbd.arch.catalog, or the stand-ins of the tests). Each architecture k of C is
+%   screened by three rules and by the request:
+%     axis_ok    axis_layout is 'any' or the propeller axis of k
+%     rot_ok     prop_rotation is 'any' or the direction of rotation of k
+%     ratio_ok   i_target lies in the ratio window of k, window(1) <= i_target <= window(2)
+%     forced_ok  architecture is 'auto' (an automatic run: every architecture may pass)
+%                or the code of k (a forced run: only that one may)
+%     pass       all four: k is a candidate of the run
+%   V is a 1xK struct array in catalog order with the fields code, pass, axis_ok, rot_ok,
+%   ratio_ok, forced_ok (logical), window and reason_tr, reason_en: why k does not pass,
+%   '' when it does. A forced run names only the request ("zorlanmış koşuda istenmedi
+%   (architecture = M1)"); otherwise each failed rule in turn, joined by '; ': what k
+%   needs against the input ("kaçık eksen ister, axis_layout = coaxial ile çelişiyor")
+%   and the target ratio against the window ("hedef oran 12,94, penceresi 2,000 – 8,000
+%   dışında": the ratio with two decimals, the window with three), the two languages with
+%   the same numbers, each in its number format (gbd.ui.fmt).
+%   e is the trace entry arch.screen: its inputs are i_target, the three parameters and,
+%   for each stage type of the catalog's architectures (stages of gbd.arch.catalog), its
+%   published ratio limits with their source, then planet_counts with the limit of the
+%   planet count when a planetary stage is among them (a catalog without stages has none
+%   of these rows); its outputs, for each architecture, i_lo,<code> and i_hi,<code> (its
+%   window), axis_ok,<code>, rot_ok,<code>, ratio_ok,<code> and pass,<code> (0/1), then
+%   n_pass, the number that pass. Its one check is n_pass >= 1 in an automatic run and
+%   pass,<code> == 1 for the forced architecture (0, and the check fails, when the catalog
+%   does not hold it). Its note gives the sources of the rules, the published limits on
+%   which they differ and the choice made.
+
+axis_layout = char(S.axis_layout);
+prop_rotation = char(S.prop_rotation);
+architecture = char(S.architecture);
+i_target = S.n_out_rpm / S.n_prop_rpm;
+auto = strcmp(architecture, 'auto');
+V = struct('code', {}, 'pass', {}, 'axis_ok', {}, 'rot_ok', {}, 'ratio_ok', {}, ...
+    'forced_ok', {}, 'window', {}, 'reason_tr', {}, 'reason_en', {});
+for k = 1:numel(C)
+    a = C(k);
+    axis_ok = strcmp(axis_layout, 'any') || strcmp(a.axis, axis_layout);
+    rot_ok = strcmp(prop_rotation, 'any') || strcmp(a.rotation, prop_rotation);
+    ratio_ok = a.window(1) <= i_target && i_target <= a.window(2);
+    forced_ok = auto || strcmp(a.code, architecture);
+    v = struct('code', a.code, 'pass', axis_ok && rot_ok && ratio_ok && forced_ok, ...
+        'axis_ok', axis_ok, 'rot_ok', rot_ok, 'ratio_ok', ratio_ok, 'forced_ok', forced_ok, ...
+        'window', a.window, 'reason_tr', '', 'reason_en', '');
+    [v.reason_tr, v.reason_en] = reasons(v, a, axis_layout, prop_rotation, architecture, i_target);
+    V(k) = v;
+end
+V = reshape(V, 1, []);
+e = screenEntry(S, C, V, i_target, auto);
+end
+
+% ---------------------------------------------------------------- reasons
+
+function [tr, en] = reasons(v, a, axis_layout, prop_rotation, architecture, i_target)
+% Why architecture a (screened as v) does not pass, in Turkish and English; '' when it does.
+tr = '';
+en = '';
+if v.pass
+    return
+elseif ~v.forced_ok
+    tr = sprintf('zorlanmış koşuda istenmedi (architecture = %s)', architecture);
+    en = sprintf('not requested in a forced run (architecture = %s)', architecture);
+    return
+end
+tr = {};
+en = {};
+if ~v.axis_ok
+    t = needs('axis', a.axis);
+    tr{end + 1} = sprintf('%s, axis_layout = %s ile çelişiyor', t{1}, axis_layout);
+    en{end + 1} = sprintf('%s, which conflicts with axis_layout = %s', t{2}, axis_layout);
+end
+if ~v.rot_ok
+    t = needs('rotation', a.rotation);
+    tr{end + 1} = sprintf('%s, prop_rotation = %s ile çelişiyor', t{1}, prop_rotation);
+    en{end + 1} = sprintf('%s, which conflicts with prop_rotation = %s', t{2}, prop_rotation);
+end
+if ~v.ratio_ok
+    tr{end + 1} = sprintf('hedef oran %s, penceresi %s – %s dışında', fixed(i_target, 'tr', 2), ...
+        fixed(a.window(1), 'tr', 3), fixed(a.window(2), 'tr', 3));
+    en{end + 1} = sprintf('target ratio %s, outside its window %s – %s', fixed(i_target, 'en', 2), ...
+        fixed(a.window(1), 'en', 3), fixed(a.window(2), 'en', 3));
+end
+tr = strjoin(tr, '; ');
+en = strjoin(en, '; ');
+end
+
+function t = needs(what, value)
+% What an architecture with this axis or rotation needs or does, {Turkish, English}, in
+% the words of the parameter model's conflicts (gbd.params.definitions).
+switch [what ' ' value]
+    case 'axis offset'
+        t = {'kaçık eksen ister', 'needs an offset propeller axis'};
+    case 'axis coaxial'
+        t = {'eş eksen ister', 'needs a coaxial propeller axis'};
+    case 'rotation opposite'
+        t = {'pervaneyi motor çıkış miline göre ters döndürür', ...
+            'turns the propeller opposite to the engine output shaft'};
+    case 'rotation same'
+        t = {'pervaneyi motor çıkış miline göre aynı yönde döndürür', ...
+            'turns the propeller in the same direction as the engine output shaft'};
+    otherwise
+        error('gbd:arch:screen', 'A catalog entry has the %s %s, not one of the catalog''s.', what, value);
+end
+end
+
+function s = fixed(x, lang, d)
+% x with d decimals in the number format of lang.
+s = gbd.ui.fmt(x, lang, 'Decimals', d);
+end
+
+% ---------------------------------------------------------------- trace entry
+
+function e = screenEntry(S, C, V, i_target, auto)
+architecture = char(S.architecture);
+rows = {
+    'i_target',       i_target,              '–',  'iz: derived.ratio'
+    'axis_layout',    char(S.axis_layout),   '',   'parametre: axis_layout'
+    'prop_rotation',  char(S.prop_rotation), '',   'parametre: prop_rotation'
+    'architecture',   architecture,          '',   'parametre: architecture'
+    };
+planetary = false;
+for a = reshape(C, 1, [])
+    for st = reshape(a.stages, 1, [])
+        name = stageName(st);
+        if ~any(strcmp(rows(:, 1), name))
+            rows(end + 1, :) = {name, st.published, '–', st.ref_tr}; %#ok<AGROW>
+        end
+        planetary = planetary || strcmp(st.kind, 'planetary');
+    end
+end
+if planetary
+    rows(end + 1, :) = {'planet_counts', S.planet_counts, '–', ...
+        'parametre: planet_counts (3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7)'};
+end
+out = cell(0, 3);
+for v = V
+    c = v.code;
+    out = [out; {    %#ok<AGROW>
+        ['i_lo,' c],      v.window(1),         '–'
+        ['i_hi,' c],      v.window(2),         '–'
+        ['axis_ok,' c],   double(v.axis_ok),   '–'
+        ['rot_ok,' c],    double(v.rot_ok),    '–'
+        ['ratio_ok,' c],  double(v.ratio_ok),  '–'
+        ['pass,' c],      double(v.pass),      '–'
+        }];
+end
+n_pass = nnz([V.pass]);
+out(end + 1, :) = {'n_pass', n_pass, '–'};
+tex = ['i_{target} = \frac{n_{out}}{n_{prop}},\quad i_{lo,k} = \prod_j \max(i_{s,lo,j},\ i_{p,lo,j}),\quad ' ...
+    'i_{hi,k} = \prod_j \min(i_{s,hi,j},\ i_{p,hi,j}),\quad ' ...
+    '\mathrm{ratio\_ok}_k = [\,i_{lo,k} \le i_{target} \le i_{hi,k}\,],\quad '];
+if auto
+    tex = [tex '\mathrm{pass}_k = \mathrm{axis\_ok}_k\,\mathrm{rot\_ok}_k\,\mathrm{ratio\_ok}_k,\quad ' ...
+        'n_{pass} = \sum_k \mathrm{pass}_k \ge 1'];
+    checks = gbd.trace.check('n_pass', n_pass, '>=', 1);
+else
+    tex = [tex '\mathrm{pass}_k = \mathrm{axis\_ok}_k\,\mathrm{rot\_ok}_k\,\mathrm{ratio\_ok}_k\,' ...
+        '[\,k = \mathrm{' architecture '}\,],\quad n_{pass} = \sum_k \mathrm{pass}_k,\quad ' ...
+        '\mathrm{pass}_{\mathrm{' architecture '}} = 1'];
+    k = find(strcmp({V.code}, architecture), 1);
+    p = 0;
+    if ~isempty(k)
+        p = double(V(k).pass);
+    end
+    checks = gbd.trace.check(['pass,' architecture], p, '==', 1);
+end
+e = gbd.trace.entry('arch.screen', 'Mimari elemesi: pervane ekseni, dönüş yönü ve oran penceresi', ...
+    'Architecture screening: propeller axis, direction of rotation and ratio window', tex, ...
+    gbd.trace.inTable(rows), gbd.trace.outTable(out), ...
+    ['gbd.arch.catalog (mimarilerin pervane ekseni, dönüş yönü ve oran penceresi); ' ...
+     'NASA RP-1152, Tablo 1, PDF s. 9 (kademe türüne göre anma oran aralığı) ve Tablo 20, ' ...
+     'PDF s. 59 (planet kademesinin oran aralığı); Lynwander, Gear Drive Systems, bölüm 9 ' ...
+     '(planet dişli dizileri: oran aralığı ve dönüş yönü); Dudley''s Handbook of Practical ' ...
+     'Gear Design and Manufacture, 4. baskı, bölüm 9, Şekil 9.33 (planet kademesinin oran ' ...
+     'aralığı) ve bölüm 22, denklem 22.4 (komşu planetler arasındaki boşluk); SAE 710433 ' ...
+     '(PT6A dişli kutusu: ikinci kademenin oranı)'], ...
+    ['gbd.arch.catalog (propeller axis, direction of rotation and ratio window of the ' ...
+     'architectures); NASA RP-1152, Table 1, PDF p. 9 (nominal ratio range by stage type) and ' ...
+     'Table 20, PDF p. 59 (ratio range of a planetary stage); Lynwander, Gear Drive Systems, ' ...
+     'chapter 9 (planetary gear trains: ratio range and direction of rotation); Dudley''s ' ...
+     'Handbook of Practical Gear Design and Manufacture, 4th edition, chapter 9, Figure 9.33 ' ...
+     '(ratio range of a planetary stage) and chapter 22, equation 22.4 (clearance between ' ...
+     'neighbouring planets); SAE 710433 (PT6A gearbox: ratio of the second stage)'], ...
+    checks, ...
+    ['Her mimari üç kuralla elenir; axis_ok, rot_ok, ratio_ok ve pass 1 (sağlanıyor) ya da ' ...
+     '0''dır (köşeli parantez, içindeki önerme doğruysa 1, değilse 0). axis_ok: axis_layout ' ...
+     'any ya da mimarinin pervane ekseni (gbd.arch.catalog). rot_ok: prop_rotation any ya da ' ...
+     'mimarinin dönüş yönü; yön motor çıkış miline göredir: dış temas dönüşü ters çevirir, ' ...
+     'çemberi sabit planet kademesi çevirmez (Lynwander, bölüm 9), bu yüzden M0 ve M1 ' ...
+     'pervaneyi ters, M2, M3 (iki dış temas) ve M4 aynı yönde döndürür. Yıldız (taşıyıcısı ' ...
+     'sabit) kademesi olan mimari yoktur, onun kuralı yazılmaz. ratio_ok: hedef oran ' ...
+     'mimarinin oran penceresinde kalır; j kademesinin oranı arama aralıklarının verdiği ' ...
+     'aralıkta (i_s) ve yayımlanmış sınırında (i_p, girdi tablosu) kalır, pencere bunların ' ...
+     'uçlarının çarpımıdır ve 0,001''e dışa yuvarlanır (gbd.arch.catalog). Planet ' ...
+     'kademesinde kaynaklar ayrışır: Lynwander 2–10, Dudley (bölüm 9, Şekil 9.33) 3–9, ' ...
+     'RP-1152 (Tablo 20, PDF s. 59) 4–10 verir; geniş aralık kullanılır, çünkü PT6A''nın ' ...
+     'gerçek ikinci kademesi 2,83''tür (SAE 710433). Planet sayısının sınırı girdi ' ...
+     'tablosundaki planet_counts satırıdır (3–5, K_γ tablosunun aralığı: rgb_inputs.Kgam, ' ...
+     'AGMA 6123-C16 Tablo 7); asıl sınır aramadaki komşu planet boşluğu kuralıdır (Dudley, ' ...
+     'bölüm 22, denklem 22.4). Parametre modeli pervane devrini seçilebilir mimarilerin ' ...
+     'pencerelerinin zarfıyla sınırlar (gbd.arch.hull); iki pencerenin arasındaki bir oranı ' ...
+     'bu eleme söyler. Otomatik koşuda (architecture = auto) elemeden geçen her mimari ' ...
+     'aranır ve en az biri geçmelidir; zorlanmış koşuda yalnız seçilen mimari aday olur ' ...
+     '(öbürlerinin pass değeri 0) ve o geçmelidir.'], ...
+    ['Each architecture is screened by three rules; axis_ok, rot_ok, ratio_ok and pass are 1 ' ...
+     '(met) or 0 (a square bracket is 1 when the statement in it holds, 0 otherwise). ' ...
+     'axis_ok: axis_layout any or the propeller axis of the architecture (gbd.arch.catalog). ' ...
+     'rot_ok: prop_rotation any or the direction of rotation of the architecture, relative ' ...
+     'to the engine output shaft: an external mesh reverses the rotation, a planetary stage ' ...
+     'with a fixed ring does not (Lynwander, chapter 9), so M0 and M1 turn the propeller the ' ...
+     'opposite way, M2, M3 (two external meshes) and M4 the same way. No architecture has a ' ...
+     'star stage (fixed carrier), so its rule is not written. ratio_ok: the target ratio ' ...
+     'lies in the ratio window of the architecture; the ratio of stage j stays in the range ' ...
+     'its search ranges give (i_s) and within its published limit (i_p, inputs table), the ' ...
+     'window is the product of their ends, rounded outward to 0.001 (gbd.arch.catalog). For ' ...
+     'a planetary stage the sources differ: Lynwander gives 2–10, Dudley (chapter 9, Figure ' ...
+     '9.33) 3–9, RP-1152 (Table 20, PDF p. 59) 4–10; the wide range is used, as the real ' ...
+     'second stage of the PT6A is 2.83 (SAE 710433). The planet count is limited by the ' ...
+     'planet_counts row of the inputs table (3–5, the range of the K_γ table: ' ...
+     'rgb_inputs.Kgam, AGMA 6123-C16 Table 7); the actual limit is the neighbouring planet ' ...
+     'clearance rule of the search (Dudley, chapter 22, equation 22.4). The parameter model ' ...
+     'bounds the propeller speed by the hull of the windows of the selectable architectures ' ...
+     '(gbd.arch.hull); a ratio between two windows is reported by this screening. In an ' ...
+     'automatic run (architecture = auto) every architecture that passes is searched and at ' ...
+     'least one must pass; in a forced run only the chosen architecture is a candidate (pass ' ...
+     'is 0 for the others) and it must pass.']);
+end
+
+function name = stageName(st)
+% The input row of a stage type: the ratio of a parallel stage by its teeth, of a
+% planetary stage (fixed ring, carrier output) by its kind.
+if strcmp(st.kind, 'planetary')
+    name = 'i_planetary';
+else
+    name = ['i_' st.kind ',' st.tooth];
+end
+end

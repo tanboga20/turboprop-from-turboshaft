@@ -9,7 +9,7 @@ classdef Recorder < handle
     %   reference_tr, reference_en : the reference of the method in Turkish and in
     %     English, each naming its documents (belge + konu); both required.
     %   checks  : struct array (fields quantity, value, op, limit, pass), built with
-    %     gbd.trace.check; may be empty.
+    %     gbd.trace.check (op '>=', '<=', '==', '<' or '>'); may be empty.
     %   note_tr, note_en : optional text in Turkish and English (stored as '' when left
     %     out): what the formula and the tables do not say, such as the definition of a
     %     symbol the calculation does not return, with its file and line.
@@ -69,8 +69,9 @@ for f = cf
     end
 end
 for k = 1:numel(e.checks)
-    if ~(isText(e.checks(k).op) && ismember(char(e.checks(k).op), {'>=','<=','=='}))
-        error('gbd:trace:field', 'Trace field "checks.op" must be ''>='', ''<='' or ''=='' (element %d).', k);
+    if ~(isText(e.checks(k).op) && ismember(char(e.checks(k).op), {'>=', '<=', '==', '<', '>'}))
+        error('gbd:trace:field', ['Trace field "checks.op" must be ''>='', ''<='', ''=='', ''<'' ' ...
+            'or ''>'' (element %d).'], k);
     end
 end
 end

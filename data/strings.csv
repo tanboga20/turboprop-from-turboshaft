@@ -60,6 +60,9 @@ srcnote_24;planet ve makaraları;planet and its rollers
 srcnote_25;A357 döküm gövde;A357 cast housing
 srcnote_26;kaburga, flanş, yatak yuvaları;ribs, flanges, bearing seats
 srcnote_27;arama (rgb_search): geçerli tasarımlar;search (rgb_search): valid designs
+srcnote_28;Tablo 1, PDF s. 9;Table 1, PDF p. 9
+srcnote_29;bölüm 9;chapter 9
+srcnote_30;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Table 7
 fig_view_title;M1: kaçık helisel birinci kademe + planet kademesi (seçilen tasarım);M1: offset helical first stage + planetary stage (selected design)
 fig_view_line;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   toplam kütle %.2f kg;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   total mass %.2f kg
 fig_pinion;pinyon (kaçık, helisel);pinion (offset, helical)
@@ -150,7 +153,7 @@ ui_tip_formula;Formül;Formula
 ui_tip_derived;Türetilen değer: girdilerden hesaplanır, değiştirilemez;Derived value: computed from the inputs, read-only
 ui_tip_range;İzinli aralık: öteki girdilerden canlı hesaplanır;Allowed range: computed live from the other inputs
 ui_tip_propeller;Seçilen pervanenin çapını, kütlesini, ataletini ve kanat sayısını girer;Enters the diameter, mass, inertia and blade count of the chosen propeller
-ui_tip_unused;"Plan 1'de boyutlandırmaya girmez; sonraki aşamalarda kullanılır";"Not used by the sizing in Plan 1; later stages use it"
+ui_tip_unused;"Bu sürümde boyutlandırmaya girmez; sonraki aşamalarda kullanılır";"Not used by the sizing in this version; later stages use it"
 ui_bad_number;“%s” sayı olarak okunamadı. Ondalık ayırıcı virgül, binlik ayırıcı noktadır: 1.703,5;“%s” could not be read as a number. The decimal separator is a point, thousands are grouped by commas: 1,703.5
 ui_one_number;%s tek bir sayı ister.;%s takes a single number.
 ui_group_read;"“%s” %s olarak okundu: Türkçede nokta binlik ayırıcıdır; ondalık için virgül kullanın%s";"“%s” was read as %s: in English the comma groups thousands; use a point for decimals%s"

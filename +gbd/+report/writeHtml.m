@@ -27,7 +27,7 @@ function file = writeHtml(res, folder, lang)
 %   title_en/note_en/reference_en; the fixed texts come from the dictionary
 %   data/strings.csv (html_*). Sources are citations and stay as written, except that
 %   the English page translates the Turkish source prefixes, design labels, notes and the
-%   words of a parameter not given of gbd.arch.m1.run (label_*, prefix_*, srcnote_*,
+%   words of a parameter not given of the trace (label_*, prefix_*, srcnote_*,
 %   src_not_given) and the words of the parameter sources (src_*: user, default, script;
 %   a library value takes the English source of its row, source_en).
 %   Every inserted text is HTML-escaped. The numbers of the tables have a decimal point

@@ -1,6 +1,7 @@
-function res = run(src)
-%RUN Top-level run of the preliminary design: parameters in, M1 design and trace out.
+function res = run(src, varargin)
+%RUN Top-level run of the preliminary design: parameters in, designs and their trace out.
 %   res = gbd.run(src)
+%   res = gbd.run(src, 'Catalog', C, 'Progress', f)
 %
 %   src is either a gbd.params.Registry (the UI path; conflicts, completeness of steps
 %   1-3 and the revision come from it, and it is not modified) or a struct holding
@@ -8,29 +9,84 @@ function res = run(src)
 %   gbd.params.definitions(), every non-derived field is set with the source 'betik',
 %   derived fields are ignored as they are recomputed, and the revision is that
 %   registry's).
+%   Options:
+%     'Catalog'   the architectures the run screens and searches (gbd.arch.catalog by
+%                 default; the tests give stand-ins)
+%     'Progress'  a function f(code, k, K), called before the run of each candidate: the
+%                 k-th of the K architectures that passed the screening
+%
+%   The input architecture makes the run automatic ('auto': every architecture of the
+%   catalog that passes the screening is searched, the best is shown) or forced (a code:
+%   that architecture only). The run, in this order:
+%     1. the inputs, as checked before any architecture (below); a run that stops here
+%        has no trace;
+%     2. the entries every run starts with, derived.torque, derived.ratio and
+%        derived.tip (gbd.arch.sharedEntries on gbd.arch.m1.toLegacyInputs); a failed
+%        check stops the run, the message naming the check (gbd.trace.checkMessage);
+%     3. the screening, entry arch.screen (gbd.arch.screen); the run stops when the
+%        forced architecture does not pass, or in an automatic run when none does, with a
+%        message that names the architecture or each of them with its reason, a line
+%        "- <code>: <reason>" each (its window, axis or direction of rotation);
+%     4. each architecture that passed runs with a recorder of its own,
+%        [R, ok, msg, msg_en] = C(k).run(S, rec) (the architecture run of
+%        gbd.arch.catalog); a run that is not ok or raises an error drops out: its
+%        message, or the text of the error, is its reason;
+%     5. an automatic run ranks the candidates whose run gave a design (gbd.arch.rank,
+%        entry arch.select) and shows the first; when none is left the run is not ok and
+%        its message is "Hiçbir mimari geçerli bir tasarım vermedi:" with a line
+%        "- <code>: <reason>" for each candidate. A forced run shows its architecture,
+%        and its message is the architecture's own when it gave no design.
 %
 %   res is a struct with the fields
-%     ok          true when the design ran and every check passed
+%     ok          true when an architecture gave a design and every check of the trace
+%                 shown passed
 %     message     Turkish text of why it did not run or did not pass; '' when ok
-%     message_en  the same in English
+%     message_en  the same in English, with the same numbers in the English format
 %     params      struct of every parameter value, derived ones included
 %     sources     struct of the source of every value of params (Registry.source:
 %                 'kullanıcı', 'varsayılan', a library text, 'betik' for a struct src,
 %                 'hesap' for a derived value, '' for a blank input); struct() when the
 %                 values are not known
-%     R           rgb_search output of gbd.arch.m1.run; [] unless ok
-%     trace       calculation trace entries (gbd.trace.Recorder entries); the empty
-%                 entry array when the run did not reach M1
+%     R           result of the shown architecture (the architecture result of
+%                 gbd.arch.catalog); [] unless ok
+%     trace       calculation trace entries (gbd.trace.Recorder entries): the shared
+%                 entries, arch.screen, the entries of the shown architecture and, in an
+%                 automatic run, arch.select, as far as the run went; the empty entry array
+%                 when it stopped at its inputs
 %     revision    revision of the registry the values came from
-%   The run never throws for bad input. It stops with ok = false, in this order, for:
-%   a src that is neither a registry nor a struct, unknown fields of a struct, a value
-%   a registry refuses, conflicts between parameters, a blank required input of steps
-%   1-3, or a failed M1 run (the message of gbd.arch.m1.run).
+%     arch        code of the shown architecture: the forced one once it has run, the
+%                 first of the ranking in an automatic run; '' when none is shown
+%     mode        'auto' or 'forced', from the input architecture; '' when it is not known
+%     candidates  1xK struct, one per architecture of the catalog in its order, once the
+%                 screening has run (1x0 before), with the fields
+%                   code       architecture code
+%                   status     'screened' (removed by the screening), 'not_requested'
+%                              (another architecture is forced), 'failed' (its run gave
+%                              no design or raised an error) or 'ranked' (its run gave a
+%                              design: the forced one, or ranked by gbd.arch.rank)
+%                   reason_tr, reason_en   why it is screened out, not requested or
+%                              failed, in each language; '' when ranked
+%                   mass       mass of its selected design (R.best.key.mass) [kg]; NaN
+%                              without a design
+%                   rank       its place, 1 the shown one; NaN when not ranked
+%                   near       within select_band of the lightest ranked candidate
+%                   R          its result; [] without a design
+%                   trace      its own trace entries (also those of the shown candidate
+%                              in res.trace)
+%     catalog     the catalog of the run
+%   The run never throws for bad input. Before any architecture it stops with ok = false,
+%   in this order, for: bad options, a src that is neither a registry nor a struct,
+%   unknown fields of a struct, a value a registry refuses, conflicts between parameters
+%   or a blank required input of steps 1-3. Any unexpected error gives ok = false with its
+%   text in the message ("Beklenmeyen hata: ...") and the trace so far.
 
 rec = gbd.trace.Recorder();
 res = struct('ok', false, 'message', '', 'message_en', '', 'params', struct(), ...
-    'sources', struct(), 'R', [], 'trace', rec.entries(), 'revision', 0);
+    'sources', struct(), 'R', [], 'trace', rec.entries(), 'revision', 0, 'arch', '', ...
+    'mode', '', 'candidates', noCandidates(), 'catalog', []);
 try
+    [C, progress] = options(varargin{:});
+    res.catalog = C;
     [reg, tr, en] = toRegistry(src);
     if isempty(reg)
         [res.message, res.message_en] = deal(tr, en);
@@ -39,24 +95,201 @@ try
     res.params = reg.toStruct();
     res.sources = sourcesOf(reg, res.params);
     res.revision = reg.revision();
+    res.mode = modeOf(res.params.architecture);
     [tr, en] = inputProblem(reg);
     if ~isempty(tr)
         [res.message, res.message_en] = deal(tr, en);
         return
     end
-    [R, ok, tr, en] = gbd.arch.m1.run(res.params, rec);
+    S = res.params;
+
+    % the entries every run starts with
+    for e = gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S))
+        rec.add(e);
+        if ~all([e.checks.pass])
+            res.trace = rec.entries();
+            [res.message, res.message_en] = gbd.trace.checkMessage(e);
+            return
+        end
+    end
+
+    % the screening
+    [V, e] = gbd.arch.screen(S, C);
+    rec.add(e);
     res.trace = rec.entries();
-    res.ok = ok;
-    res.R = R;
-    res.message = tr;
-    res.message_en = en;
+    res.candidates = screened(V);
+    if ~all([e.checks.pass])
+        [res.message, res.message_en] = screenMessage(V, S.architecture, strcmp(res.mode, 'auto'));
+        return
+    end
+
+    % the run of each candidate
+    run_k = find([V.pass]);
+    for j = 1:numel(run_k)
+        k = run_k(j);
+        if ~isempty(progress)
+            progress(C(k).code, j, numel(run_k));
+        end
+        res.candidates(k) = runCandidate(C(k), S, res.candidates(k));
+    end
+
+    if strcmp(res.mode, 'forced')
+        k = run_k(1);
+        c = res.candidates(k);
+        res = show(res, rec, c, []);
+        if strcmp(c.status, 'ranked')
+            [res.candidates(k).rank, res.candidates(k).near] = deal(1, true);
+        else
+            [res.message, res.message_en] = deal(c.reason_tr, c.reason_en);
+        end
+        return
+    end
+
+    % the ranking of an automatic run
+    [order, e, near] = gbd.arch.rank(res.candidates, S);
+    for j = 1:numel(order)
+        res.candidates(order(j)).rank = j;
+    end
+    for k = 1:numel(near)
+        res.candidates(k).near = near(k);
+    end
+    if isempty(order)
+        rec.add(e);
+        res.trace = rec.entries();
+        [res.message, res.message_en] = candidateLines('Hiçbir mimari geçerli bir tasarım vermedi:', ...
+            'No architecture gave a valid design:', res.candidates);
+        return
+    end
+    res = show(res, rec, res.candidates(order(1)), e);
 catch err
     res.ok = false;
     res.R = [];
+    res.arch = '';
+    res.trace = rec.entries();
     res.message = ['Beklenmeyen hata: ' err.message];
     res.message_en = ['Unexpected error: ' err.message];
 end
 end
+
+% ---------------------------------------------------------------- the run
+
+function [C, progress] = options(varargin)
+% The options of the run: the catalog (gbd.arch.catalog by default) and the progress
+% function ([] for none).
+p = inputParser;
+p.FunctionName = 'gbd.run';
+p.addParameter('Catalog', []);
+p.addParameter('Progress', []);
+p.parse(varargin{:});
+C = p.Results.Catalog;
+if isempty(C)
+    C = gbd.arch.catalog();
+end
+progress = p.Results.Progress;
+end
+
+function m = modeOf(architecture)
+% 'auto' or 'forced' for the input architecture; '' when it is blank.
+architecture = char(architecture);
+if isempty(architecture)
+    m = '';
+elseif strcmp(architecture, 'auto')
+    m = 'auto';
+else
+    m = 'forced';
+end
+end
+
+function c = noCandidates()
+% The candidates of a run that has not screened yet: 1x0 with the fields of a candidate.
+c = reshape(struct('code', {}, 'status', {}, 'reason_tr', {}, 'reason_en', {}, 'mass', {}, ...
+    'rank', {}, 'near', {}, 'R', {}, 'trace', {}), 1, 0);
+end
+
+function c = screened(V)
+% The candidates after the screening V: those that do not pass with their status and
+% reason, the others waiting for their run.
+c = noCandidates();
+none = gbd.trace.Recorder().entries();
+for k = 1:numel(V)
+    status = '';
+    if ~V(k).forced_ok
+        status = 'not_requested';
+    elseif ~V(k).pass
+        status = 'screened';
+    end
+    c(k) = struct('code', V(k).code, 'status', status, 'reason_tr', V(k).reason_tr, ...
+        'reason_en', V(k).reason_en, 'mass', NaN, 'rank', NaN, 'near', false, 'R', [], ...
+        'trace', none);
+end
+end
+
+function c = runCandidate(a, S, c)
+% Runs the architecture a of the catalog on S with a recorder of its own: candidate c
+% gets its trace and either its result (status 'ranked', the mass of its selected
+% design) or the reason it gave none (status 'failed': its message or the error text).
+rec = gbd.trace.Recorder();
+try
+    [R, ok, tr, en] = a.run(S, rec);
+    if ok
+        c.mass = R.best.key.mass;
+    end
+catch err
+    [R, ok] = deal([], false);
+    tr = ['koşu hata verdi: ' err.message];
+    en = ['the run raised an error: ' err.message];
+end
+c.trace = rec.entries();
+if ok
+    [c.status, c.R] = deal('ranked', R);
+else
+    [c.status, c.reason_tr, c.reason_en, c.mass] = deal('failed', tr, en, NaN);
+end
+end
+
+function res = show(res, rec, c, select)
+% res showing candidate c: its entries after the screening, then the entry select of
+% an automatic run ([] in a forced one).
+for e = reshape(c.trace, 1, [])
+    rec.add(e);
+end
+if ~isempty(select)
+    rec.add(select);
+end
+res.trace = rec.entries();
+res.arch = c.code;
+res.R = c.R;
+res.ok = ~isempty(c.R) && all(arrayfun(@(e) all([e.checks.pass]), res.trace));
+end
+
+% ---------------------------------------------------------------- messages
+
+function [tr, en] = screenMessage(V, architecture, auto)
+% Why the screening stops the run: in an automatic run every architecture with its
+% reason, in a forced one the forced architecture (or that the catalog does not hold it).
+if auto
+    [tr, en] = candidateLines('Hiçbir mimari elemeden geçmedi:', ...
+        'No architecture passed the screening:', V);
+    return
+end
+v = V(strcmp({V.code}, char(architecture)));
+if isempty(v)
+    v = struct('code', char(architecture), 'reason_tr', 'katalogda yok', 'reason_en', 'not in the catalog');
+end
+[tr, en] = candidateLines('Seçilen mimari elemeden geçmedi:', ...
+    'The chosen architecture did not pass the screening:', v(1));
+end
+
+function [tr, en] = candidateLines(head_tr, head_en, c)
+% A head and one line "- <code>: <reason>" for each element of c with a reason.
+c = c(~cellfun(@isempty, {c.reason_tr}));
+tr = strjoin([{head_tr}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_tr), c, ...
+    'UniformOutput', false)], newline);
+en = strjoin([{head_en}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_en), c, ...
+    'UniformOutput', false)], newline);
+end
+
+% ---------------------------------------------------------------- the inputs
 
 function [reg, tr, en] = toRegistry(src)
 % The registry behind src, or [] with the messages when src cannot give one.
@@ -108,7 +341,7 @@ end
 
 function [tr, en] = inputProblem(reg)
 % Messages when the registry has conflicts or a blank required input; '' when the
-% inputs are fit for M1.
+% inputs are fit for a run.
 tr = '';
 en = '';
 C = reg.conflicts();

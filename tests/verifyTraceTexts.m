@@ -1,0 +1,112 @@
+function verifyTraceTexts(tc, E)
+%VERIFYTRACETEXTS The rules every text of the calculation trace keeps, entry by entry.
+%   verifyTraceTexts(tc, E) verifies with the test case tc, for each trace entry of E
+%   (gbd.trace.Recorder entries: a gbd.run trace or a part of it):
+%     - its formula is drawn by MATLAB's own LaTeX interpreter without a warning and,
+%       with the $ delimiters, stays below the interpreter's limit of 1200 characters;
+%     - every part of its reference (between '; '), in both languages, names a document
+%       a reader can find: the public files of the earlier project
+%       turboprop-from-turboshaft (its final report with section and page, its code
+%       paths, its requirements v1 and assumptions v1), a standard (ISO, ICAO), a book
+%       (Lynwander, Gudmundsson, Shigley, Dudley), NASA RP-1152, an SAE paper number,
+%       ASME 84-GT-257, a type certificate data sheet (EASA or FAA TCDS), a US patent
+%       number or the app's own code (gbd.params.definitions, gbd.arch.catalog); never
+%       the unpublished Phase 1 report or a dated decision. A requirement or assumption
+%       id that the entry uses (sources, notes, reference) is named in its reference with
+%       that document;
+%     - its notes are text in both languages or in neither, and the Turkish note and
+%       reference write decimals with a comma (2,5 m), the English ones with a point
+%       (2.5 m); the number of a figure, table, equation, chapter or section of a book
+%       (Şekil 9.33) is no decimal;
+%     - the quantity names, check names and units of its tables read the same in both
+%       languages: symbols and unit symbols, no Turkish word;
+%     - its English page as the app shows it (gbd.report.entryHtml(e, k, 'en', [],
+%       'lang'), the tags removed with textOf) holds no Turkish letter: every Turkish
+%       source note has its English row (srcnote_* of data/strings.csv).
+%
+%   Shared helper of the tests (not a test itself).
+
+E = reshape(E, 1, []);
+verifyFormulasRender(tc, E);
+verifyReferences(tc, E);
+for k = 1:numel(E)
+    e = E(k);
+    % the notes in both languages, the numbers in the format of their language
+    tc.verifyTrue(ischar(e.note_tr) && ischar(e.note_en), e.id);
+    tc.verifyEqual(isempty(e.note_tr), isempty(e.note_en), e.id);
+    numbering = '(Şekil|Tablo|denklem|bölüm|Figure|Table|equation|chapter|Section) \d+(\.\d+)+';
+    for t = {e.note_tr, e.reference_tr}
+        tc.verifyEmpty(regexp(regexprep(t{1}, numbering, ''), '\d\.\d', 'match'), [e.id ': ' t{1}]);
+    end
+    for t = {e.note_en, e.reference_en}
+        tc.verifyEmpty(regexp(t{1}, '\d,\d', 'match'), [e.id ': ' t{1}]);
+    end
+    % names and units in no language
+    cells = [e.inputs.name; e.outputs.name; reshape({e.checks.quantity}, [], 1); ...
+        e.inputs.unit; e.outputs.unit];
+    bad = cells(~cellfun(@isempty, regexp(cells, ...
+        '[ığşçöüİĞŞÇÖÜ]|dizisi|jant|spektrum|modül|evet', 'once')));
+    tc.verifyEmpty(bad, e.id);
+    % the English page holds no Turkish letter
+    txt = textOf(gbd.report.entryHtml(e, k, 'en', [], 'lang'));
+    tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), e.id);
+end
+end
+
+function verifyFormulasRender(tc, E)
+% Every formula drawn with the LaTeX interpreter: no warning, a drawn width, and within
+% the interpreter's limit.
+fig = figure('Visible', 'off');
+closer = onCleanup(@() close(fig));
+ax = axes(fig);
+for e = E
+    tc.verifyLessThan(numel(e.formula_tex) + 2, 1200, e.id);   % the interpreter's limit
+    lastwarn('');
+    h = text(ax, 0, 0.5, ['$' e.formula_tex '$'], 'Interpreter', 'latex');
+    drawnow;
+    [~, id] = lastwarn;
+    tc.verifyEmpty(id, e.id);
+    tc.verifyGreaterThan(h.Extent(3), 0, e.id);
+    delete(h);
+end
+end
+
+function verifyReferences(tc, E)
+% Every part of every reference names a document a reader can find; the requirement and
+% assumption ids an entry uses are named in its reference with their document.
+docs = ['turboprop-from-turboshaft |ISO \d|ICAO|gbd\.params\.definitions|gbd\.arch\.catalog|' ...
+    'Lynwander, Gear Drive Systems|Gudmundsson, General Aviation Aircraft Design|' ...
+    'Shigley''s Mechanical Engineering Design|' ...
+    'Dudley''s Handbook of Practical Gear Design and Manufacture|NASA RP-1152|SAE \d{6}|' ...
+    'ASME 84-GT-257|(EASA|FAA) TCDS|US \d,\d{3},\d{3}'];
+months = ['(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|' ...
+    'Aralık|January|February|March|April|May|June|July|August|September|October|' ...
+    'November|December) \d{4}'];
+requirements = struct('tr', 'turboprop-from-turboshaft gereksinimler v1, ', ...
+    'en', 'turboprop-from-turboshaft requirements v1, ');
+assumptions = struct('tr', 'turboprop-from-turboshaft varsayımlar v1, ', ...
+    'en', 'turboprop-from-turboshaft assumptions v1, ');
+for e = E
+    used = strjoin([{e.note_tr, e.note_en, e.reference_tr, e.reference_en}, ...
+        reshape(e.inputs.source, 1, [])], ' ');
+    ids = reshape(unique(regexp(used, '\<(SYS|LD|STR|DYN)-\d{2}\>', 'match')), 1, []);
+    assumed = reshape(unique(regexp(used, '\<A-\d{2}\>', 'match')), 1, []);
+    for lang = {'tr', 'en'}
+        ref = e.(['reference_' lang{1}]);
+        what = [e.id ' ' lang{1}];
+        for part = strsplit(ref, '; ')
+            tc.verifyNotEmpty(regexp(part{1}, docs, 'once'), [what ': ' part{1}]);
+        end
+        tc.verifyEmpty(regexp(ref, ['Faz 1 rapor|Phase 1 report|Proje sahibi|' months], 'once'), what);
+        if ~isempty(ids)
+            tc.verifySubstring(ref, requirements.(lang{1}), what);
+        end
+        if ~isempty(assumed)
+            tc.verifySubstring(ref, assumptions.(lang{1}), what);
+        end
+        for id = [ids, assumed]
+            tc.verifySubstring(ref, id{1}, what);
+        end
+    end
+end
+end

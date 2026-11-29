@@ -17,8 +17,9 @@ function html = entryHtml(e, k, lang, img, numbers)
 %   the format of their language, and the fixed texts (html_* of the dictionary,
 %   gbd.ui.str). Sources are citations and stay as written, except that English
 %   translates the Turkish source prefixes, design labels, notes and the words of a
-%   parameter not given of gbd.arch.m1.run (label_*, prefix_*, srcnote_*,
-%   src_not_given).
+%   parameter not given of the trace (label_*, prefix_*, srcnote_*, src_not_given). A
+%   note keeps its line breaks (the lines "- <code>: <reason>" of arch.select). A check
+%   shows its operator as a sign: ≥, ≤, =, < or >.
 %   numbers 'point' (default) writes the numbers of the tables with a decimal point and
 %   six significant digits (whole numbers in full; a power of ten outside [0.001, 1e9)),
 %   as the report does; 'lang' writes the same digits in the format of lang
@@ -91,10 +92,10 @@ if isempty(c)
     s = sprintf('<p class="muted">%s</p>\n', esc(T.html_no_checks));
     return
 end
-ops = struct('ge', '≥', 'le', '≤', 'eq', '=');
+ops = struct('ge', '≥', 'le', '≤', 'eq', '=', 'lt', '<', 'gt', '>');
 rows = cell(1, numel(c));
 for j = 1:numel(c)
-    op = ops.(opKey(c(j).op));
+    op = esc(ops.(opKey(c(j).op)));
     if c(j).pass
         [cls, word] = deal('pass', T.html_pass);
     else
@@ -116,13 +117,20 @@ end
 % section of the report (gbd.report.writeHtml) writes its numbers with them too.
 
 function key = opKey(op)
+% The field of ops for the operator of a check (gbd.trace.check).
 switch op
     case '>='
         key = 'ge';
     case '<='
         key = 'le';
-    otherwise
+    case '=='
         key = 'eq';
+    case '<'
+        key = 'lt';
+    case '>'
+        key = 'gt';
+    otherwise
+        error('gbd:report:op', 'Unknown operator of a check: %s.', op);
 end
 end
 
@@ -139,7 +147,8 @@ s = [ ...
     '.formula{box-sizing:border-box;max-width:100%;overflow-x:auto;padding:12px 14px;margin:6px 0 4px;' ...
     'border:1px solid #eef0f3;border-radius:8px;background:#fff}' newline ...
     '.formula img{display:block;height:auto}' newline ...
-    '.note{background:#f7f8fa;border-left:3px solid #c9d2de;padding:8px 12px;margin:10px 0;font-size:13.5px;color:#3b4654}' newline ...
+    '.note{background:#f7f8fa;border-left:3px solid #c9d2de;padding:8px 12px;margin:10px 0;font-size:13.5px;color:#3b4654;' ...
+    'white-space:pre-line}' newline ...
     '.label{font-weight:600;color:#1d2733}' newline ...
     'table{border-collapse:collapse;font-size:13px}' newline ...
     'th{text-align:left;background:#f1f3f6;color:#3b4654;font-weight:600;padding:5px 10px}th.num{text-align:right}' newline ...

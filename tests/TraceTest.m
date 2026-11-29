@@ -31,7 +31,7 @@ classdef TraceTest < matlab.unittest.TestCase
             tc.verifyError(@() add(rec, e), 'gbd:trace:field');
             e = makeEntry('a');
             e.checks = gbd.trace.check('x', 1, '>=', 0);
-            e.checks(1).op = '>';
+            e.checks(1).op = '=>';
             tc.verifyError(@() add(rec, e), 'gbd:trace:field');
             e = makeEntry('a');
             e.inputs = table(1, 'VariableNames', {'name'});
@@ -74,7 +74,57 @@ classdef TraceTest < matlab.unittest.TestCase
             tc.verifyFalse(gbd.trace.check('n', 1750, '<=', 1703.51).pass);
             tc.verifyTrue(gbd.trace.check('z', 3, '==', 3).pass);
             tc.verifyFalse(gbd.trace.check('z', NaN, '>=', 0).pass);
-            tc.verifyError(@() gbd.trace.check('z', 1, '>', 0), 'gbd:trace:field');
+            % the strict comparisons
+            tc.verifyTrue(gbd.trace.check('M', 0.7, '<', 1).pass);
+            tc.verifyFalse(gbd.trace.check('M', 1, '<', 1).pass);
+            tc.verifyTrue(gbd.trace.check('z', 1, '>', 0).pass);
+            tc.verifyFalse(gbd.trace.check('z', 0, '>', 0).pass);
+            tc.verifyFalse(gbd.trace.check('M', NaN, '<', 1).pass);
+            tc.verifyError(@() gbd.trace.check('z', 1, '=>', 0), 'gbd:trace:field');
+        end
+
+        function testStrictOpsShownInTheReport(tc)
+            % an entry with strict checks is recorded, and the report writes their
+            % operators as such, not as "="
+            e = makeEntry('a');
+            e.checks = [gbd.trace.check('M', 0.7, '<', 1); gbd.trace.check('z', 1, '>', 0)];
+            rec = gbd.trace.Recorder();
+            add(rec, e);
+            html = gbd.report.entryHtml(entries(rec), 1, 'en', []);
+            tc.verifySubstring(html, '<td class="op">&lt;</td>');
+            tc.verifySubstring(html, '<td class="op">&gt;</td>');
+            tc.verifyFalse(contains(html, '<td class="op">=</td>'));
+            e.checks = gbd.trace.check('z', 3, '==', 3);           % the equality keeps its sign
+            rec = gbd.trace.Recorder();
+            add(rec, e);
+            tc.verifySubstring(gbd.report.entryHtml(entries(rec), 1, 'en', []), '<td class="op">=</td>');
+        end
+
+        function testEntryHelpers(tc)
+            % gbd.trace.entry, inTable, outTable and noChecks build what the recorder
+            % takes: cell value columns, no check at all as a 0x1 check array
+            e = gbd.trace.entry('a', 'Baslik', 'Title', 'T = P/\omega', ...
+                gbd.trace.inTable({'P', 1000, 'kW', 'user'; 'mode', 'auto', '', 'user'}), ...
+                gbd.trace.outTable({'T', 388.5, 'Nm'}), 'Kitap bölüm 1', 'Book ch. 1', ...
+                gbd.trace.noChecks(), 'Not', 'Note');
+            rec = gbd.trace.Recorder();
+            add(rec, e);
+            E = entries(rec);
+            tc.verifyEqual(E.inputs.value, {1000; 'auto'});
+            tc.verifyEqual(E.outputs.Properties.VariableNames, {'name', 'value', 'unit'});
+            tc.verifyEqual(size(E.checks), [0 1]);
+            tc.verifyEqual(fieldnames(E.checks)', {'quantity', 'value', 'op', 'limit', 'pass'});
+            tc.verifyEqual({E.note_tr, E.note_en}, {'Not', 'Note'});
+        end
+
+        function testCheckMessage(tc)
+            % the first failed check of an entry, named with its step, value and limit in
+            % the number format of each language
+            e = makeEntry('derived.tip');
+            e.checks = [gbd.trace.check('M_tip', 0.8, '<=', 0.85); gbd.trace.check('M_tip,0', 1.25, '<', 1)];
+            [tr, en] = gbd.trace.checkMessage(e);
+            tc.verifyEqual(tr, 'derived.tip adımında kontrol geçmedi: M_tip,0 = 1,25, sınır < 1.');
+            tc.verifyEqual(en, 'A check failed in step derived.tip: M_tip,0 = 1.25, limit < 1.');
         end
     end
 end

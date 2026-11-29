@@ -7,26 +7,68 @@ function C = catalog()
 %     rotation  direction of rotation of the propeller relative to the engine output
 %               shaft: 'opposite' or 'same'
 %     paths     number of power paths from the input to the propeller shaft
-%     window    [lo hi] overall gear ratio window: the product of the lower and of the
-%               upper ends of the stage ratio ranges, rounded outward to 0.001
+%     stages    1xS struct array, one per stage from the input, with the fields
+%                 kind       'parallel' or 'planetary' (fixed ring, carrier output)
+%                 tooth      'helical' or 'spur'
+%                 search     [lo hi] stage ratio the tooth-count search ranges give
+%                 published  [lo hi] published ratio limits of the stage type
+%                 ref_tr, ref_en   source of the published limits (document and place),
+%                            in Turkish and English (the screening shows them)
+%     window    [lo hi] overall gear ratio window: the product of the lower ends of the
+%               stage ranges, each its search range within its published limits
+%               (max(search lo, published lo)), and of the upper ends (min(search hi,
+%               published hi)), rounded outward to 0.001
 %     reads     the architecture-specific inputs it reads (cellstr)
+%     run       its run, a fixed handle: [R, ok, msg, msg_en] = run(S, rec) with the
+%               parameter values S (gbd.params.Registry toStruct, derived values too) and
+%               a gbd.trace.Recorder rec of its own; it writes its entries (teeth.rules
+%               ... select) into rec and never throws. ok is true when it gave a design:
+%               R is then its result, with the fields arch (its code), in (its
+%               legacy-form inputs), groups (1xG struct: key, a row of numbers, and
+%               label, the same in both languages, such as 'N = 5'), n_sets, n_designs
+%               and n_pruned (1xG), designs (the valid designs), best_N (1xG cell: the
+%               selected design of each group or []) and best (the selected design); each
+%               selected design carries its key (fields mass [kg], ratio, ratio_err =
+%               |ratio/i_target - 1|, hunt (hunting teeth in every mesh), v and v_max
+%               (1xS pitch line speed and its limit [m/s]), offset [mm], NaN on a coaxial
+%               axis). Otherwise R is [] and msg (Turkish) and msg_en (English) say why,
+%               each in the number format of its language.
 %   The windows are fixed numbers here, so the parameter model, which bounds the
 %   propeller speed by them (gbd.arch.hull), does not depend on the sizing code; the
 %   test of each architecture computes its window again from the ranges it searches.
 %   The result is built once and kept for the MATLAB session.
 %
+%   Published stage limits (the screening, gbd.arch.screen, shows them with these
+%   sources): a parallel helical stage 1 to 10 and a spur stage 1 to 5 (NASA RP-1152,
+%   Table 1, PDF p. 9: nominal ratio range); a planetary stage with a fixed ring and the
+%   carrier as output 2 to 10 (Lynwander, Gear Drive Systems, chapter 9; the note of the
+%   screening gives the narrower ranges of other sources).
+%
 %   M1, an offset helical first stage and a planetary stage (sun input, fixed ring,
 %   carrier output): the external first-stage mesh turns the propeller opposite to the
-%   engine output shaft, and the planetary stage keeps that direction. Its window is the
-%   ratio range of its tooth-count search, 2.6 x 2.667 = 6.933 and 3.8 x 9.778 = 37.156
-%   (gbd.arch.m1.ratioRange of legacy rgb_inputs; M1Test checks it). Source:
-%   turboprop-from-turboshaft calc/rgb_sizing/rgb_inputs.m:36-41 (tooth-count search
-%   ranges); Lynwander, Gear Drive Systems, chapter 9 (planetary gear trains).
+%   engine output shaft, and the planetary stage keeps that direction. Its stage ranges
+%   are those of its tooth-count search (turboprop-from-turboshaft
+%   calc/rgb_sizing/rgb_inputs.m:36-41): u1 = z2/z1 from 2.6 to 3.8, and the planetary
+%   ratio 2 + 2 zp/zs from 2 + 2 x 15/45 = 2.667 to 2 + 2 x 70/18 = 9.778 (zs 18 to 45,
+%   zp 15 to 70), both within their published limits; its window is 2.6 x 2.667 = 6.933
+%   to 3.8 x 9.778 = 37.156 (gbd.arch.m1.ratioRange of legacy rgb_inputs; M1Test checks
+%   both). Source: the file above; Lynwander, Gear Drive Systems, chapter 9 (planetary
+%   gear trains).
 
 persistent cache
 if isempty(cache)
     cache = struct('code', {'M1'}, 'axis', {'offset'}, 'rotation', {'opposite'}, ...
-        'paths', {1}, 'window', {[6.933 37.156]}, 'reads', {{'planet_counts'}});
+        'paths', {1}, 'stages', {m1Stages()}, 'window', {[6.933 37.156]}, ...
+        'reads', {{'planet_counts'}}, 'run', {@gbd.arch.m1.run});
 end
 C = cache;
+end
+
+function s = m1Stages()
+% The two stages of M1: the offset helical first stage and the planetary stage.
+s = struct('kind', {'parallel', 'planetary'}, 'tooth', {'helical', 'spur'}, ...
+    'search', {[2.6 3.8], [2 + 2 * 15 / 45, 2 + 2 * 70 / 18]}, ...
+    'published', {[1 10], [2 10]}, ...
+    'ref_tr', {'NASA RP-1152 (Tablo 1, PDF s. 9)', 'Lynwander, Gear Drive Systems (bölüm 9)'}, ...
+    'ref_en', {'NASA RP-1152 (Table 1, PDF p. 9)', 'Lynwander, Gear Drive Systems (chapter 9)'});
 end

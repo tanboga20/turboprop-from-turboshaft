@@ -1,0 +1,303 @@
+classdef MultiRunTest < matlab.unittest.TestCase
+%MULTIRUNTEST The run over the architectures of a catalog, gbd.run, and its shared entries.
+%   The class setup runs the study once (forced to M1) and times it. The tests cover that
+%   run and its trace, the automatic run of the study (the selection added), the ranking
+%   of stand-in candidates within the selection band, candidates that drop out for
+%   different reasons (screened out, no tooth set, an error) and none left, a ratio
+%   between the windows, the progress calls, the candidates a forced run does not
+%   request, the stand-ins' views, the shared entries every run starts with (their
+%   values, texts and checks: the static tip Mach number always below one, a failed check
+%   that would stop the run), the notes on a torque limit and on the inputs no sizing of
+%   this version reads.
+
+    properties
+        Forced      % gbd.run(gbd.lib.studyCase()): the study, a forced M1 run
+        ForcedTime  % its run time [s]
+    end
+
+    methods (TestClassSetup)
+        function runTheStudy(tc)
+            t = tic;
+            tc.Forced = gbd.run(gbd.lib.studyCase());
+            tc.ForcedTime = toc(t);
+        end
+    end
+
+    methods (Test)
+        % ---- the study, forced and automatic
+        function testForcedStudyTrace(tc)
+            res = tc.Forced; tc.verifyLessThan(tc.ForcedTime, 50);   % twice the M1 budget (~25 s)
+            tc.verifyTrue(res.ok); tc.verifyEqual(res.mode, 'forced'); tc.verifyEqual(res.arch, 'M1');
+            tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen', ...
+                'teeth.rules','stage1','stage2','layout.shafts','layout.bearings','layout.critical','mass','select'});
+            tc.verifyEqual(res.R.n_designs, [2054 3158 521]);
+            % the one candidate of the catalog, its own trace and the catalog of the run
+            c = res.candidates;
+            tc.verifyEqual({c.code, c.status, c.rank, c.near}, {'M1', 'ranked', 1, true});
+            tc.verifyEqual(c.mass, res.R.best.mass.total);
+            tc.verifyEqual({c.trace.id}, {res.trace(5:end).id});
+            tc.verifyEqual({res.catalog.code}, {gbd.arch.catalog().code});
+        end
+
+        function testAutoStudyAddsTheSelection(tc)
+            % the catalog with M1 alone: once M3 is in the catalog the study ratio also
+            % falls in its window
+            C = gbd.arch.catalog(); C = C(strcmp({C.code}, 'M1'));
+            S = gbd.lib.studyCase(); S.architecture = 'auto'; res = gbd.run(S, 'Catalog', C);
+            tc.verifyEqual(res.trace(end).id, 'arch.select'); tc.verifyEqual(res.arch, 'M1');
+            tc.verifyEqual(res.R.best.mass.total, tc.Forced.R.best.mass.total, 'AbsTol', 1e-12);
+            tc.verifyTrue(res.ok); tc.verifyEqual(res.mode, 'auto');
+            e = res.trace(end);
+            tc.verifyEqual(valueOf(e.outputs, 'rank,M1'), 1);
+            tc.verifyEqual(valueOf(e.outputs, 'm_total,M1'), res.R.best.key.mass);
+            tc.verifyEqual(valueOf(e.outputs, 'n_ranked'), 1);
+            tc.verifySubstring(e.note_tr, 'kalibre'); tc.verifySubstring(e.note_en, 'uncalibrated');
+            verifyTraceTexts(tc, e);
+        end
+
+        % ---- candidates of stand-in catalogs
+        function testRankingWithinTheBand(tc)
+            C = stubCatalog(struct('code', {'S1','S2','S3'}, 'mass', {50.0, 50.3, 52.0}, ...
+                'hunt', {false, true, true}, 'err', {0.001, 0.004, 0}, 'fail', {'','',''}));
+            res = gbd.run(autoStudy(), 'Catalog', C);
+            tc.verifyEqual(res.arch, 'S2');                              % hunting first within the band
+            tc.verifyEqual([res.candidates.rank], [2 1 3]); tc.verifyEqual([res.candidates.near], [true true false]);
+            % the shown candidate's entries between the screening and the selection
+            tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen', ...
+                'teeth.rules','select','arch.select'});
+            tc.verifyEqual(res.R.best.mass.total, 50.3);
+            tc.verifyEqual([res.candidates.mass], [50.0 50.3 52.0]);
+            e = res.trace(end);
+            tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['rank,' c]), {'S1','S2','S3'}), [2 1 3]);
+            tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['h,' c]), {'S1','S2','S3'}), [0 1 1]);
+            tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['Δi/i,' c]), {'S1','S2','S3'}), [0.1 0.4 0], ...
+                'AbsTol', 1e-12);
+            tc.verifyEqual(valueOf(e.outputs, 'n_band'), 2);
+            tc.verifySubstring(e.note_en, 'No candidate was screened out or failed');
+        end
+
+        function testFailingCandidatesListedWithReasons(tc)
+            C = stubCatalog(struct('code', {'A','B','C'}, 'axis', {'coaxial','offset','offset'}, 'fail', {'','noset',''}));
+            res = gbd.run(autoStudy(), 'Catalog', C);                  % A screened out (axis), B finds no set, C ranked
+            tc.verifyTrue(res.ok); tc.verifyEqual(res.arch, 'C');
+            tc.verifyEqual({res.candidates.status}, {'screened','failed','ranked'});
+            tc.verifySubstring(res.trace(end).note_tr, '- A:'); tc.verifySubstring(res.trace(end).note_tr, '- B:');
+            tc.verifySubstring(res.trace(end).note_en, '- A:');
+            % each reason in both languages
+            tc.verifySubstring(res.trace(end).note_tr, '- A: eş eksen ister, axis_layout = offset ile çelişiyor');
+            tc.verifySubstring(res.trace(end).note_en, '- B: no tooth set');
+            tc.verifyEqual({res.candidates(1:2).reason_tr}, {'eş eksen ister, axis_layout = offset ile çelişiyor', 'takım yok'});
+            tc.verifyEqual(res.candidates(3).reason_tr, '');
+        end
+
+        function testCandidateErrorDoesNotStopTheOthers(tc)
+            res = gbd.run(autoStudy(), 'Catalog', stubCatalog(struct('code', {'C','D'}, 'fail', {'','error'})));
+            tc.verifyEqual(res.arch, 'C'); tc.verifyEqual(res.candidates(2).status, 'failed');
+            tc.verifySubstring(res.candidates(2).reason_en, 'boom');   % the stand-in raises error('stub:boom', 'boom')
+            tc.verifySubstring(res.candidates(2).reason_tr, 'boom');
+            tc.verifyTrue(res.ok); tc.verifyEmpty(res.candidates(2).R); tc.verifyTrue(isnan(res.candidates(2).rank));
+        end
+
+        function testNoCandidateLeft(tc)
+            res = gbd.run(autoStudy(), 'Catalog', stubCatalog(struct('code', {'A','B'}, 'axis', {'coaxial','offset'}, ...
+                'fail', {'','noset'})));
+            tc.verifyFalse(res.ok); tc.verifySubstring(res.message, '- A:'); tc.verifySubstring(res.message, '- B:');
+            tc.verifySubstring(res.message_en, '- A:'); tc.verifyEqual(res.trace(end).id, 'arch.select');
+            tc.verifyFalse(res.trace(end).checks(end).pass);
+            % the head of the message, no design, no shown architecture
+            tc.verifyTrue(startsWith(res.message, ['Hiçbir mimari geçerli bir tasarım vermedi:' newline]));
+            tc.verifyTrue(startsWith(res.message_en, ['No architecture gave a valid design:' newline]));
+            tc.verifyEmpty(res.R); tc.verifyEqual(res.arch, '');
+            tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen','arch.select'});
+        end
+
+        function testRatioInTheGapNamesEveryWindow(tc)
+            % stand-in windows [2 8] and [14 37]; the study's i = 12.94 lies between
+            % them (the hull of the real M1 accepts it)
+            res = gbd.run(autoStudy(), 'Catalog', stubCatalog(struct('code', {'A','B'}, 'window', {[2 8], [14 37]})));
+            tc.verifyFalse(res.ok); tc.verifySubstring(res.message, '2,000 – 8,000');
+            tc.verifySubstring(res.message, '14,000 – 37,000'); tc.verifySubstring(res.message_en, '14.000 – 37.000');
+            tc.verifyFalse(entryOf(res.trace, 'arch.screen').checks(end).pass);
+            % the screening stops the run: no candidate runs, no selection
+            tc.verifyEqual(res.trace(end).id, 'arch.screen');
+            tc.verifySubstring(res.message, '- A: hedef oran 12,94, penceresi 2,000 – 8,000 dışında');
+            tc.verifySubstring(res.message_en, '- B: target ratio 12.94, outside its window 14.000 – 37.000');
+            tc.verifyEqual({res.candidates.status}, {'screened', 'screened'});
+        end
+
+        function testProgressBeforeEachCandidate(tc)
+            % f(code, k, K) for each architecture that passed the screening, in catalog
+            % order: k of the K that run
+            seen = containers.Map({'calls'}, {cell(0, 3)});
+            C = stubCatalog(struct('code', {'A', 'B', 'C'}, 'window', {[2 100], [2 8], [2 100]}));
+            res = gbd.run(autoStudy(), 'Catalog', C, 'Progress', @(code, k, K) note(seen, code, k, K));
+            tc.verifyTrue(res.ok);
+            tc.verifyEqual(seen('calls'), {'A', 1, 2; 'C', 2, 2});
+        end
+
+        function testForcedRunLeavesTheOthersUnrequested(tc)
+            % the study forces M1: only it is screened in and run, there is no selection
+            C = stubCatalog(struct('code', {'M1', 'S2'}));
+            res = gbd.run(gbd.lib.studyCase(), 'Catalog', C);
+            tc.verifyTrue(res.ok); tc.verifyEqual(res.mode, 'forced'); tc.verifyEqual(res.arch, 'M1');
+            tc.verifyEqual({res.candidates.status}, {'ranked', 'not_requested'});
+            tc.verifySubstring(res.candidates(2).reason_tr, 'architecture = M1');
+            tc.verifySubstring(res.candidates(2).reason_en, 'architecture = M1');
+            tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen', ...
+                'teeth.rules','select'});
+            tc.verifyEqual(res.R.best.key.mass, 50);
+            tc.verifyEqual({res.catalog.code}, {'M1', 'S2'});
+            tc.verifyEmpty(res.candidates(2).trace);
+        end
+
+        function testStandInDescribesAndDraws(tc)
+            res = gbd.run(autoStudy(), 'Catalog', stubCatalog(struct('code', 'S1')));
+            tc.assertTrue(res.ok);
+            a = res.catalog(strcmp({res.catalog.code}, res.arch));
+            tc.verifyEqual(a.describe(res.R.best, 'tr').name, 'Taslak S1');
+            tc.verifyEqual(a.describe(res.R.best, 'en').name, 'Stub S1');
+            fig = figure('Visible', 'off');
+            tc.addTeardown(@() close(fig));
+            p = a.draw(axes(fig), res.R.best);
+            tc.verifyEqual(p.parts, {'shaft'});
+            tc.verifyNumElements(findobj(fig, 'Tag', 'shaft', 'Type', 'surface'), 1);
+            tc.verifyEqual({res.catalog.paths, res.catalog.reads}, {1, {}});
+            tc.verifyEmpty(res.catalog.stages);
+        end
+
+        % ---- the shared entries
+        function testSharedEntriesOfTheStudy(tc)
+            % the values behind the formulas of the three entries every run starts with,
+            % and their texts
+            E = reshape(tc.Forced.trace(1:3), 1, []);
+            tc.verifyEqual({E.id}, {'derived.torque','derived.ratio','derived.tip'});
+            base = rgb_inputs();
+            tq = entryOf(E, 'derived.torque').outputs;
+            tc.verifyEqual(valueOf(tq, 'T_design'), base.T_PT);
+            tc.verifyEqual(valueOf(tq, 'P_design'), 895);
+            tc.verifyEqual(valueOf(tq, 'T_prop,design'), base.T_prop);
+            tc.verifyTrue(any(strcmp(tq.name, 'T_prop,design')) && ~any(strcmp(tq.name, 'T_prop')));
+            tc.verifyTrue(any(strcmp(tq.name, 'P_design')) && ~any(strcmp(tq.name, 'P')));
+            tc.verifyEqual(valueOf(entryOf(E, 'derived.ratio').outputs, 'i_target'), base.i_target);
+            tc.verifyTrue(any(strcmp(entryOf(E, 'derived.tip').inputs.name, 'a_0')));
+            for e = E
+                tc.verifyNotEmpty(strtrim(e.formula_tex), e.id);
+                tc.verifyGreaterThan(height(e.inputs), 0, e.id);
+                tc.verifyGreaterThan(height(e.outputs), 0, e.id);
+                tc.verifyTrue(all([e.checks.pass]), e.id);
+                tc.verifyNotEmpty(e.note_tr, e.id);
+            end
+            % the same entries as gbd.arch.sharedEntries gives for the study
+            S = tc.Forced.params;
+            tc.verifyEqual(gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S)), E);
+            verifyTraceTexts(tc, E);
+        end
+
+        function testStaticTipMachAlwaysChecked(tc)
+            % M_tip,0 < 1 with or without a static limit; with M_tip_static_max given
+            % that limit is checked as well
+            tip = entryOf(tc.Forced.trace, 'derived.tip');
+            c = tip.checks(strcmp({tip.checks.quantity}, 'M_tip,0'));
+            tc.verifyEqual({c.op}, {'<'}); tc.verifyEqual([c.limit], 1); tc.verifyTrue(all([c.pass]));
+            tc.verifySubstring(tip.note_tr, 'M_tip,0 < 1 her zaman denetlenir');
+            tc.verifySubstring(tip.note_en, 'M_tip,0 < 1 is always checked');
+            tc.verifySubstring(tip.formula_tex, 'M_{tip,0} = \frac{\pi D\,n_{prop}/60}{a_0} < 1');
+            reg = studyRegistry(); reg.set('M_tip_static_max', 0.8);
+            S = reg.toStruct();
+            E = gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S));
+            tip = entryOf(E, 'derived.tip');
+            c = tip.checks(strcmp({tip.checks.quantity}, 'M_tip,0'));
+            tc.verifyEqual({c.op}, {'<', '<='}); tc.verifyEqual([c.limit], [1 0.8]);
+            tc.verifyEqual([c.value], [S.M_tip_static S.M_tip_static]);
+        end
+
+        function testFailedCheckStopsTheRun(tc)
+            % a check of a shared entry that fails is what stops a run there: with S
+            % edited by hand (a cruise tip Mach number above the limit, which the
+            % parameter model does not allow) the check of derived.tip fails, and its
+            % message names the step and the check
+            S = studyRegistry().toStruct(); S.M_tip_cruise = 0.9;
+            E = gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S));
+            tc.verifyEqual({E.id}, {'derived.torque','derived.ratio','derived.tip'});
+            tc.verifyEmpty([E(1:2).checks]);                       % the torque and ratio entries check nothing
+            tip = entryOf(E, 'derived.tip');
+            c = tip.checks(strcmp({tip.checks.quantity}, 'M_tip'));
+            tc.verifyFalse(c.pass); tc.verifyEqual(c.value, 0.9);
+            [msg, msg_en] = gbd.trace.checkMessage(tip);
+            tc.verifySubstring(msg, 'derived.tip'); tc.verifySubstring(msg, 'M_tip = 0,9');
+            tc.verifySubstring(msg_en, 'A check failed in step derived.tip: M_tip = 0.9');
+        end
+
+        % ---- what the notes say about the inputs
+        function testTorqueLimitBelowTakeoffTorqueRemarked(tc)
+            % a certified torque limit below the take-off torque contradicts the power and
+            % speed: the note of derived.torque says so, and the design torque stays T_TO
+            reg = studyRegistry();
+            reg.set('T_lim_Nm', 300);                              % T_TO = 388.48 N·m
+            reg.set('planet_counts', 5);                           % a quick run: M1 stops at
+            reg.set('n_prop_rpm', 660);                            % teeth.rules
+            res = gbd.run(reg);
+            tc.assertFalse(res.ok);
+            tc.assertEqual(res.trace(end).id, 'teeth.rules');
+            e = entryOf(res.trace, 'derived.torque');
+            tc.verifyEqual(valueOf(e.outputs, 'T_design'), valueOf(e.outputs, 'T_TO'));
+            tc.verifySubstring(e.note_tr, 'T_lim, T_TO''dan küçük');
+            tc.verifySubstring(e.note_en, 'T_lim is below T_TO');
+            study = entryOf(tc.Forced.trace, 'derived.torque');   % not given: no remark
+            tc.verifyFalse(contains(study.note_tr, 'T_TO''dan küçük'));
+            tc.verifyFalse(contains(study.note_en, 'below T_TO'));
+        end
+
+        function testTorqueLimitNotGivenSaysSo(tc)
+            % a parameter not given says so in the words of the dictionary
+            tq = entryOf(tc.Forced.trace, 'derived.torque').inputs;
+            tc.verifyEqual(tq.source{strcmp(tq.name, 'T_lim')}, ...
+                ['parametre: T_lim_Nm ' gbd.ui.str('src_not_given', 'tr')]);
+        end
+
+        function testInputsTheSizingDoesNotUse(tc)
+            % P_MC_kW, aircraft_type, MTOW_kg, prop_config and prop_blades are required but
+            % no sizing of this version reads them (axis_layout, prop_rotation and
+            % architecture are read by the screening and the run): each changed alone
+            % gives the same legacy inputs, all changed together the same design, and the
+            % note of derived.torque names them
+            ids = gbd.arch.unusedInputs();
+            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config', 'prop_blades'});
+            other = struct('P_MC_kW', 700, 'aircraft_type', 'crewed', 'MTOW_kg', 20000, ...
+                'prop_config', 'tractor', 'prop_blades', 4);
+            base = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
+            changed = studyRegistry();
+            for id = ids
+                one = studyRegistry();
+                one.set(id{1}, other.(id{1}));
+                tc.assertEmpty(one.conflicts(), id{1});
+                tc.verifyEqual(gbd.arch.m1.toLegacyInputs(one.toStruct()), base, id{1});
+                changed.set(id{1}, other.(id{1}));
+            end
+            res = gbd.run(changed);
+            tc.assertTrue(res.ok, res.message_en);
+            L = tc.Forced.R.best;
+            tc.verifyEqual(res.R.best.t, L.t);                     % tooth set and planet count
+            tc.verifyEqual(res.R.best.mass.total, L.mass.total, 'AbsTol', 1e-12);
+            tc.verifyEqual(res.R.n_sets, tc.Forced.R.n_sets);
+            tc.verifyEqual(res.R.n_designs, tc.Forced.R.n_designs);
+            e = entryOf(res.trace, 'derived.torque');
+            for id = ids
+                tc.verifySubstring(e.note_tr, id{1});
+                tc.verifySubstring(e.note_en, id{1});
+            end
+            tc.verifySubstring(e.note_tr, 'bu sürümde'); tc.verifySubstring(e.note_en, 'in this version');
+        end
+    end
+end
+
+function S = autoStudy()
+% The study as an automatic run: every architecture that passes the screening is searched.
+S = gbd.lib.studyCase();
+S.architecture = 'auto';
+end
+
+function note(seen, code, k, K)
+% A progress call of gbd.run, recorded in seen (a containers.Map, so the caller sees it).
+seen('calls') = [seen('calls'); {code, k, K}]; %#ok<NASGU> a handle: the caller reads it
+end

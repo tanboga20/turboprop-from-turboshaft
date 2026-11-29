@@ -8,9 +8,10 @@ function s = sourceText(s, lang)
 %       gbd.lib.applyPropeller), as "library: <id> (<source_en>)" with the English source
 %       of its row; the id is looked up in the engines (gbd.lib.engines) first, then in
 %       the propellers (gbd.lib.propellers);
-%     - the notes of gbd.arch.m1.run (srcnote_*): the whole text or a part of it between
-%       '; ' that is the Turkish of a note, and every group in parentheses that is;
-%     - the prefixes of gbd.arch.m1.run and of a library value at the start or after
+%     - the notes of the trace sources (srcnote_*: gbd.arch.sharedEntries,
+%       gbd.arch.screen, gbd.arch.m1.run): the whole text or a part of it between '; '
+%       that is the Turkish of a note, and every group in parentheses that is;
+%     - the prefixes of the trace sources and of a library value at the start or after
 %       '; ' (prefix_*, src_library) and the words of a parameter not given
 %       (src_not_given).
 %   The rest of each citation (names, files, ids) stays as written. Used by

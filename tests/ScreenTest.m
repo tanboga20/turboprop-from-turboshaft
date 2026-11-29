@@ -1,0 +1,137 @@
+classdef ScreenTest < matlab.unittest.TestCase
+%SCREENTEST The architecture screening gbd.arch.screen and the run that stops on it.
+%   No search runs here: the screening is called directly, with the real catalog or with
+%   stand-ins (stubCatalog), or gbd.run screens out a stand-in architecture. The tests
+%   cover the screening entry of the study (windows, sources, texts), a forced
+%   architecture screened out by gbd.run, a ratio outside the window of M1, a coaxial
+%   propeller axis, the direction of rotation and the request of a forced run, the
+%   published limit rows of the stages (none without stages) with their English sources,
+%   and the count of an automatic screening.
+%   The parameter model holds the rules of the screening for the real catalog, so the
+%   cases it refuses (a ratio outside every window, an axis no architecture gives) reach
+%   gbd.run only as conflicts, before the trace: they are screened here directly.
+
+    methods (Test)
+        function testScreenEntryForTheStudy(tc)
+            [V, e] = gbd.arch.screen(studyRegistry().toStruct(), gbd.arch.catalog());
+            tc.verifyTrue(V(strcmp({V.code}, 'M1')).pass);
+            tc.verifyEqual(valueOf(e.outputs, 'i_lo,M1'), 6.933); tc.verifyEqual(valueOf(e.outputs, 'i_hi,M1'), 37.156);
+            tc.verifyEqual(valueOf(e.outputs, 'pass,M1'), 1);
+            for ref = {e.reference_tr, e.reference_en}
+                tc.verifySubstring(ref{1}, 'NASA RP-1152'); tc.verifySubstring(ref{1}, 'Lynwander');
+            end
+            tc.verifySubstring(e.reference_tr, 'PDF s. 9'); tc.verifySubstring(e.reference_en, 'PDF p. 9');
+            verifyTraceTexts(tc, e);
+        end
+
+        function testForcedArchitectureScreenedOut(tc)
+            % with the real catalog a ratio outside the window of a forced M1 is a
+            % conflict of the parameters (no trace); the stand-in M1 has the window
+            % [14 37]: the parameter model (the real M1) accepts 12.94, the screening
+            % removes it
+            res = gbd.run(gbd.lib.studyCase(), 'Catalog', stubCatalog(struct('code', 'M1', 'window', [14 37])));
+            tc.verifyFalse(res.ok); tc.verifyEqual(res.trace(end).id, 'arch.screen'); tc.verifyNumElements(res.trace, 4);
+            c = res.trace(end).checks(end);
+            tc.verifyEqual(c.quantity, 'pass,M1'); tc.verifyFalse(c.pass);
+            tc.verifySubstring(res.message, '14,000 – 37,000'); tc.verifySubstring(res.message_en, '12.94');
+            % the forced architecture names itself and its reason; no design, no candidate run
+            tc.verifySubstring(res.message, '- M1: '); tc.verifySubstring(res.message_en, '- M1: ');
+            tc.verifyEmpty(res.R); tc.verifyEqual(res.arch, '');
+            tc.verifyEqual({res.candidates.status}, {'screened'});
+        end
+
+        function testRatioOutsideTheM1Window(tc)
+            S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
+            [V, e] = gbd.arch.screen(S, gbd.arch.catalog());
+            v = V(strcmp({V.code}, 'M1'));
+            tc.verifyFalse(v.ratio_ok); tc.verifyTrue(v.axis_ok); tc.verifyFalse(v.pass);
+            tc.verifySubstring(v.reason_tr, '6,00'); tc.verifySubstring(v.reason_tr, '6,933 – 37,156');
+            tc.verifySubstring(v.reason_en, '6.933 – 37.156');
+            tc.verifyEqual(v.reason_tr, 'hedef oran 6,00, penceresi 6,933 – 37,156 dışında');
+            tc.verifyEqual(v.reason_en, 'target ratio 6.00, outside its window 6.933 – 37.156');
+            c = e.checks(end);
+            tc.verifyEqual(c.quantity, 'pass,M1'); tc.verifyEqual(c.op, '=='); tc.verifyFalse(c.pass);
+            tc.verifyEqual(valueOf(e.outputs, 'ratio_ok,M1'), 0);
+            tc.verifyEqual(valueOf(e.inputs, 'i_target'), 6);
+        end
+
+        function testCoaxialScreensOutM1(tc)
+            S = studyRegistry().toStruct(); S.axis_layout = 'coaxial';
+            [V, e] = gbd.arch.screen(S, gbd.arch.catalog());
+            v = V(strcmp({V.code}, 'M1'));
+            tc.verifyFalse(v.axis_ok); tc.verifyTrue(v.ratio_ok); tc.verifyFalse(v.pass);
+            tc.verifySubstring(v.reason_tr, 'coaxial'); tc.verifySubstring(v.reason_en, 'coaxial');
+            % the axis M1 needs against the axis asked for, nothing more
+            tc.verifyEqual(v.reason_tr, 'kaçık eksen ister, axis_layout = coaxial ile çelişiyor');
+            tc.verifyEqual(v.reason_en, 'needs an offset propeller axis, which conflicts with axis_layout = coaxial');
+            tc.verifyEqual(valueOf(e.outputs, 'axis_ok,M1'), 0);
+            tc.verifyEqual(valueOf(e.outputs, 'pass,M1'), 0);
+        end
+
+        function testRotationAndRequest(tc)
+            % a direction of rotation the architecture does not give screens it out; a
+            % forced run leaves every other architecture unrequested
+            C = stubCatalog(struct('code', {'M1', 'B'}, 'rotation', {'opposite', 'same'}));
+            S = studyRegistry().toStruct(); S.prop_rotation = 'opposite'; S.architecture = 'auto';
+            [V, e] = gbd.arch.screen(S, C);
+            tc.verifyEqual([V.rot_ok], [true false]); tc.verifyEqual([V.forced_ok], [true true]);
+            tc.verifyEqual([V.pass], [true false]);
+            tc.verifyEqual(V(2).reason_tr, ...
+                'pervaneyi motor çıkış miline göre aynı yönde döndürür, prop_rotation = opposite ile çelişiyor');
+            tc.verifyEqual(V(2).reason_en, ['turns the propeller in the same direction as the engine ' ...
+                'output shaft, which conflicts with prop_rotation = opposite']);
+            tc.verifyEqual(V(1).reason_tr, ''); tc.verifyEqual(V(1).reason_en, '');
+            tc.verifyEqual({e.checks.quantity}, {'n_pass'}); tc.verifyTrue(e.checks.pass);
+            S.architecture = 'M1'; S.prop_rotation = 'any';
+            V = gbd.arch.screen(S, C);
+            tc.verifyEqual([V.forced_ok], [true false]); tc.verifyEqual([V.pass], [true false]);
+            tc.verifyEqual(V(2).reason_tr, 'zorlanmış koşuda istenmedi (architecture = M1)');
+            tc.verifyEqual(V(2).reason_en, 'not requested in a forced run (architecture = M1)');
+        end
+
+        function testPublishedLimitsOfTheStages(tc)
+            % one input row per stage type of the catalog with its published ratio limits
+            % and its source, and the planet counts with their limit when a planetary stage
+            % is there; the English page names the sources in English. A catalog without
+            % stages (the stand-ins) has no such row
+            C = gbd.arch.catalog();
+            M1 = C(strcmp({C.code}, 'M1'));
+            [~, e] = gbd.arch.screen(studyRegistry().toStruct(), C);
+            tc.verifyEqual(e.inputs.name', {'i_target', 'axis_layout', 'prop_rotation', 'architecture', ...
+                'i_parallel,helical', 'i_planetary', 'planet_counts'});
+            tc.verifyEqual(valueOf(e.inputs, 'i_parallel,helical'), [1 10]);
+            tc.verifyEqual(valueOf(e.inputs, 'i_planetary'), [2 10]);
+            tc.verifyEqual(valueOf(e.inputs, 'planet_counts'), [3 4 5]);
+            src = e.inputs.source;
+            tc.verifyEqual(src(5:6)', {M1.stages.ref_tr});
+            tc.verifySubstring(src{7}, 'AGMA 6123-C16 Tablo 7');
+            txt = textOf(gbd.report.entryHtml(e, 4, 'en', [], 'lang'));
+            for ref = {M1.stages.ref_en}
+                tc.verifySubstring(txt, ref{1});
+            end
+            tc.verifySubstring(txt, 'AGMA 6123-C16 Table 7');
+            for w = {'Tablo', 'PDF s.', 'bölüm'}
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
+            [~, e] = gbd.arch.screen(studyRegistry().toStruct(), stubCatalog(struct('code', 'A')));
+            tc.verifyEqual(e.inputs.name', {'i_target', 'axis_layout', 'prop_rotation', 'architecture'});
+        end
+
+        function testAutomaticScreeningCountsTheCandidates(tc)
+            % every architecture with its window and rules in the outputs, n_pass the
+            % number that pass; an automatic run needs one
+            C = stubCatalog(struct('code', {'A', 'B', 'C'}, 'window', {[2 8], [14 37], [10 20]}));
+            S = studyRegistry().toStruct(); S.architecture = 'auto';
+            [V, e] = gbd.arch.screen(S, C);
+            tc.verifyEqual({V.code}, {'A', 'B', 'C'});
+            tc.verifyEqual([V.pass], [false false true]); tc.verifyEqual({V.window}, {[2 8], [14 37], [10 20]});
+            tc.verifyEqual(V(1).reason_tr, 'hedef oran 12,94, penceresi 2,000 – 8,000 dışında');
+            tc.verifyEqual(valueOf(e.outputs, 'n_pass'), 1);
+            tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['i_lo,' c]), {V.code}), [2 14 10]);
+            tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['pass,' c]), {V.code}), [0 0 1]);
+            c = e.checks(end);
+            tc.verifyEqual({c.quantity, c.op, c.limit}, {'n_pass', '>=', 1}); tc.verifyTrue(c.pass);
+            tc.verifyEqual(valueOf(e.inputs, 'architecture'), 'auto');
+        end
+    end
+end

@@ -1,18 +1,19 @@
 classdef M1Test < matlab.unittest.TestCase
-%M1TEST The M1 adapter: search without files, input mapping, screening and trace.
-%   The first five tests cover the search against the legacy run, the study through the
-%   adapter, the design torque, a ratio outside the range of M1 and no tooth set found
-%   (the failure tests also check the English message; each message writes its numbers
-%   in the format of its language, Turkish 6,93 and English 6.93). The others cover the
-%   ratio window and the other properties of M1 in the architecture catalog, the
-%   mapping onto the legacy inputs, a coaxial layout, the trace of a failed run, sets
-%   without a valid design, the mass limit, duplicate planet counts, a failed check,
-%   malformed inputs, the content of the study trace and its texts (shared study run of
-%   the class setup), and the legacy lines its citations point at.
+%M1TEST The M1 architecture run: search without files, input mapping and its own trace.
+%   The first four tests cover the search against the legacy run, the study through the
+%   architecture run (its eight entries), the design torque and no tooth set found (the
+%   failure tests also check the English message; each message writes its numbers in
+%   the format of its language, Turkish 6,93 and English 6.93). The others cover the
+%   ratio window, the stages and the other properties of M1 in the architecture catalog,
+%   the mapping onto the legacy inputs, the trace of a failed run, sets without a valid
+%   design, the mass limit, duplicate planet counts, malformed inputs, the result fields
+%   and design key the run adds, the content of the study trace and its texts (shared
+%   study run of the class setup), and the legacy lines its citations point at. The
+%   entries every run starts with and the screening belong to gbd.run (MultiRunTest,
+%   ScreenTest).
 
     properties (Constant)
-        Ids = {'derived.torque', 'derived.ratio', 'derived.tip', 'arch.m1.screen', ...
-            'teeth.rules', 'stage1', 'stage2', 'layout.shafts', 'layout.bearings', ...
+        Ids = {'teeth.rules', 'stage1', 'stage2', 'layout.shafts', 'layout.bearings', ...
             'layout.critical', 'mass', 'select'};
     end
 
@@ -50,27 +51,20 @@ classdef M1Test < matlab.unittest.TestCase
             rec = gbd.trace.Recorder(); [R, ok] = gbd.arch.m1.run(studyRegistry().toStruct(), rec);
             tc.verifyTrue(ok); tc.verifyEqual(R.n_designs, [2054 3158 521]);
             % Recorder.ids gives a column (TraceTest); compared here as a row
-            tc.verifyEqual(reshape(rec.ids(), 1, []), {'derived.torque','derived.ratio','derived.tip','arch.m1.screen','teeth.rules', ...
+            tc.verifyEqual(reshape(rec.ids(), 1, []), {'teeth.rules', ...
                 'stage1','stage2','layout.shafts','layout.bearings','layout.critical','mass','select'});
         end
 
         function testDesignTorqueDrivesLegacyInputs(tc)
-            S = studyRegistry().toStruct(); S.T_design_Nm = 450;    % toStruct değeri; adaptör bunu kullanır
+            S = studyRegistry().toStruct(); S.T_design_Nm = 450;    % a value of toStruct; the adapter uses it
             in = gbd.arch.m1.toLegacyInputs(S);
             tc.verifyEqual(in.T_PT, 450, 'AbsTol', 1e-12);
             tc.verifyEqual(in.P / 1e3, 1036.726, 'AbsTol', 1e-3);
             tc.verifyEqual(in.K_over, 1.375, 'AbsTol', 1e-12);
         end
 
-        function testRatioOutsideM1Range(tc)                 % no crash: the allowed range
-            S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
-            [R, ok, msg, msg_en] = gbd.arch.m1.run(S, gbd.trace.Recorder());
-            tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93'); tc.verifySubstring(msg_en, '6.93');
-            verifyBilingual(tc, msg, msg_en, 'ratio range');
-        end
-
         function testNoToothSetFound(tc)                     % no crash: the allowed range
-            S = studyRegistry().toStruct(); S.planet_counts = 5; S.n_prop_rpm = 660;   % i = 33,3: beş planet sığmaz
+            S = studyRegistry().toStruct(); S.planet_counts = 5; S.n_prop_rpm = 660;   % i = 33.3: five planets do not fit
             [~, ok, msg, msg_en] = gbd.arch.m1.run(S, gbd.trace.Recorder());
             tc.verifyFalse(ok); tc.verifyNotEmpty(msg);
             verifyBilingual(tc, msg, msg_en, 'tooth set');
@@ -86,9 +80,33 @@ classdef M1Test < matlab.unittest.TestCase
             tc.assertNumElements(M1, 1);
             tc.verifyEqual(M1.window, [lo, hi]);
             tc.verifyEqual([lo, hi], [6.933, 37.156]);
-            % its propeller axis and rotation, one power path, the inputs only it reads
+            % its propeller axis and rotation, one power path, the inputs only it reads,
+            % its run
             tc.verifyEqual({M1.axis, M1.rotation, M1.paths}, {'offset', 'opposite', 1});
             tc.verifyEqual(M1.reads, {'planet_counts'});
+            tc.verifyEqual(func2str(M1.run), 'gbd.arch.m1.run');
+        end
+
+        function testStagesGiveTheWindow(tc)
+            % the two stages of M1: the stage ratios its search ranges give and their
+            % published limits; the window is the product of the ends of each stage
+            % range within its limit, rounded outward to 0.001
+            in = rgb_inputs();
+            C = gbd.arch.catalog();
+            M1 = C(strcmp({C.code}, 'M1'));
+            st = M1.stages;
+            tc.verifyEqual({st.kind}, {'parallel', 'planetary'});
+            tc.verifyEqual({st.tooth}, {'helical', 'spur'});
+            tc.verifyEqual(st(1).search, in.u1_range);
+            tc.verifyEqual(st(2).search, [2 + 2 * min(in.zp_range) / max(in.zs_range), ...
+                2 + 2 * max(in.zp_range) / min(in.zs_range)], 'RelTol', 1e-15);
+            tc.verifyEqual({st.published}, {[1 10], [2 10]});
+            S = reshape([st.search], 2, []);
+            P = reshape([st.published], 2, []);
+            window = [floor(1000 * prod(max(S(1, :), P(1, :)))), ceil(1000 * prod(min(S(2, :), P(2, :))))] / 1000;
+            tc.verifyEqual(window, M1.window);
+            tc.verifySubstring(st(1).ref_tr, 'NASA RP-1152'); tc.verifySubstring(st(1).ref_en, 'PDF p. 9');
+            tc.verifySubstring(st(2).ref_tr, 'Lynwander'); tc.verifySubstring(st(2).ref_en, 'chapter 9');
         end
 
         function testStudyMapsOntoLegacyInputs(tc)
@@ -141,32 +159,6 @@ classdef M1Test < matlab.unittest.TestCase
         end
 
         % ---- runs that stop, and malformed inputs
-        function testCoaxialScreenedOut(tc)
-            S = studyRegistry().toStruct(); S.axis_layout = 'coaxial';
-            rec = gbd.trace.Recorder();
-            [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
-            tc.verifyFalse(ok); tc.verifyEmpty(R);
-            tc.verifySubstring(msg, 'coaxial'); tc.verifySubstring(msg, '6,93');
-            verifyBilingual(tc, msg, msg_en, 'offset propeller axis');
-            % the axis named as given, then the allowed ratio range; nothing more
-            tc.verifySubstring(msg, 'M1 kaçık eksen ister (axis_layout = coaxial). M1''in izinli oran aralığı:');
-            tc.verifySubstring(msg_en, 'M1 needs an offset propeller axis (axis_layout = coaxial). Allowed ratio range of M1:');
-            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:4));
-            c = entryOf(rec.entries(), 'arch.m1.screen').checks;
-            tc.verifyEqual([c.pass], [true true false]);   % ratio range met, offset axis not
-        end
-
-        function testScreenFailureKeepsTraceSoFar(tc)     % the trace up to the stop
-            S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
-            rec = gbd.trace.Recorder();
-            [~, ~, msg, msg_en] = gbd.arch.m1.run(S, rec);
-            tc.verifySubstring(msg, '37,16'); tc.verifySubstring(msg, '6,00');
-            verifyBilingual(tc, msg, msg_en, 'ratio range');
-            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:4));
-            c = entryOf(rec.entries(), 'arch.m1.screen').checks;
-            tc.verifyEqual([c.pass], [false true true]);   % below the smallest M1 ratio
-        end
-
         function testNoToothSetTrace(tc)                  % the trace up to the stop
             S = studyRegistry().toStruct(); S.planet_counts = 5; S.n_prop_rpm = 660;
             rec = gbd.trace.Recorder();
@@ -174,7 +166,7 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93');
             verifyBilingual(tc, msg, msg_en, 'tooth set');
             tc.verifySubstring(msg_en, 'counted once for each planet count');   % the counting basis
-            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:5));
+            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1));
             e = entryOf(rec.entries(), 'teeth.rules');
             tc.verifyEqual(valueOf(e.outputs, 'n_gap'), 0);
             tc.verifyFalse(all([e.checks.pass]));
@@ -189,7 +181,7 @@ classdef M1Test < matlab.unittest.TestCase
             [R, ok, msg, msg_en] = gbd.arch.m1.run(reg.toStruct(), rec);
             tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93');
             verifyBilingual(tc, msg, msg_en, 'valid design');
-            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:5));
+            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1));
             tc.verifyGreaterThan(valueOf(entryOf(rec.entries(), 'teeth.rules').outputs, 'n_gap'), 0);
         end
 
@@ -205,7 +197,7 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifySubstring(msg, '60,00');
             tc.verifySubstring(msg, strrep(sprintf('%.2f', lightest), '.', ','));
             verifyBilingual(tc, msg, msg_en, 'mass limit');
-            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:11));   % no select entry
+            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:7));    % no select entry
             E = rec.entries();
             e = entryOf(E, 'mass');
             tc.verifyEqual(valueOf(e.outputs, 'm_total'), lightest);   % the lightest design
@@ -238,18 +230,6 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual(valueOf(entryOf(E, 'select').outputs, 'm_total'), R.best.mass.total);
         end
 
-        function testFailedCheckStopsTheRun(tc)
-            % a check that fails ends the run there, naming the check (S edited by hand:
-            % a cruise tip Mach number above the limit)
-            S = studyRegistry().toStruct(); S.M_tip_cruise = 0.9;
-            rec = gbd.trace.Recorder();
-            [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
-            tc.verifyFalse(ok); tc.verifyEmpty(R);
-            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:3));
-            tc.verifySubstring(msg, 'derived.tip'); tc.verifySubstring(msg, 'M_tip');
-            verifyBilingual(tc, msg, msg_en, 'check failed');
-        end
-
         function testMalformedInputsDoNotThrow(tc)
             [R, ok, msg, msg_en] = gbd.arch.m1.run(struct('n_out_rpm', 22000), gbd.trace.Recorder());
             tc.verifyFalse(ok); tc.verifyEmpty(R);
@@ -259,6 +239,33 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyFalse(ok); tc.verifyEmpty(R);
             tc.verifySubstring(msg, 'gear_steel'); tc.verifySubstring(msg_en, 'gear_steel');
             verifyBilingual(tc, msg, msg_en, 'could not be completed');
+        end
+
+        % ---- the result
+        function testResultHoldsTheGroupsAndTheDesignKey(tc)
+            % the fields every architecture result has: the architecture, one group per
+            % planet count, nothing pruned, and the key of each selected design (overall
+            % and per planet count) by which designs and architectures are compared
+            R = tc.Study.R;
+            tc.verifyEqual(R.arch, 'M1');
+            tc.verifyEqual([R.groups.key], [3 4 5]);
+            tc.verifyEqual({R.groups.label}, {'N = 3', 'N = 4', 'N = 5'});
+            tc.verifyEqual(R.n_pruned, [0 0 0]);
+            tc.verifyEqual(R.in, rgb_inputs());
+            designs = [{R.best}, R.best_N];
+            for j = 1:numel(designs)
+                L = designs{j};
+                k = L.key;
+                tc.verifyEqual(fieldnames(k)', {'mass', 'ratio', 'ratio_err', 'hunt', 'v', 'v_max', 'offset'});
+                tc.verifyEqual(k.mass, L.mass.total);
+                tc.verifyEqual(k.ratio, L.t.i);
+                tc.verifyEqual(k.ratio_err, abs(L.t.i / R.in.i_target - 1));
+                tc.verifyEqual(k.hunt, L.t.hunt_sp && L.t.hunt_pr);
+                tc.verifyEqual(k.v, [L.s1.r.v, L.s2.r_sp.v]);
+                tc.verifyEqual(k.v_max, [200 100]);
+                tc.verifyEqual(k.offset, L.s1.g.a);
+            end
+            tc.verifyEqual(R.best.key.mass, 78.71, 'AbsTol', 0.005);
         end
 
         % ---- the study trace
@@ -311,14 +318,10 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifySubstring(sh.formula_tex, 'm_p g\,a_p}{1000}');   % N·mm to N·m, as rgb_layout
             tc.verifySubstring(sh.note_tr, 'shaft_check.m');
             tc.verifySubstring(entryOf(E, 'layout.critical').note_tr, 'critical_speed.m');
-            tc.verifyTrue(any(strcmp(entryOf(E, 'derived.tip').inputs.name, 'a_0')));
             ms = entryOf(E, 'mass');
             tc.verifyFalse(contains(ms.formula_tex, 'P\,L_g') || contains(ms.formula_tex, 'A_u'));   % P and A_u written out
             tc.verifySubstring(ms.note_en, 'stage 4');
             tc.verifySubstring(ms.note_tr, '4. aşama');
-            tq = entryOf(E, 'derived.torque').outputs;
-            tc.verifyTrue(any(strcmp(tq.name, 'T_prop,design')) && ~any(strcmp(tq.name, 'T_prop')));
-            tc.verifyTrue(any(strcmp(tq.name, 'P_design')) && ~any(strcmp(tq.name, 'P')));
             tc.verifySubstring(entryOf(E, 'teeth.rules').note_en, 'once for each planet count');
         end
 
@@ -335,11 +338,6 @@ classdef M1Test < matlab.unittest.TestCase
         function testStudyTraceMatchesSelectedDesign(tc)
             E = tc.Study.E;
             L = tc.Study.R.best;
-            base = rgb_inputs();
-            tc.verifyEqual(valueOf(entryOf(E, 'derived.torque').outputs, 'T_design'), base.T_PT);
-            tc.verifyEqual(valueOf(entryOf(E, 'derived.torque').outputs, 'P_design'), 895);
-            tc.verifyEqual(valueOf(entryOf(E, 'derived.torque').outputs, 'T_prop,design'), base.T_prop);
-            tc.verifyEqual(valueOf(entryOf(E, 'derived.ratio').outputs, 'i_target'), base.i_target);
             tc.verifyEqual(valueOf(entryOf(E, 'stage1').outputs, 'm_n'), L.s1.mn);
             tc.verifyEqual(valueOf(entryOf(E, 'stage1').outputs, 'S_H'), L.s1.r.S_H);
             tc.verifyEqual(valueOf(entryOf(E, 'stage2').outputs, 'm'), L.s2.m);
@@ -357,101 +355,29 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual(m, [80.8 79.1 78.7], 'AbsTol', 0.05);   % Phase 1 result
         end
 
-        function testFormulasRenderWithLatex(tc)
-            % the report draws every formula with MATLAB's own LaTeX interpreter
-            fig = figure('Visible', 'off');
-            tc.addTeardown(@() close(fig));
-            ax = axes(fig);
-            for e = reshape(tc.Study.E, 1, [])
-                tc.verifyLessThan(numel(e.formula_tex) + 2, 1200, e.id);   % the interpreter's limit
-                lastwarn('');
-                h = text(ax, 0, 0.5, ['$' e.formula_tex '$'], 'Interpreter', 'latex');
-                drawnow;
-                [~, id] = lastwarn;
-                tc.verifyEmpty(id, e.id);
-                tc.verifyGreaterThan(h.Extent(3), 0, e.id);
-                delete(h);
-            end
-        end
-
         % ---- the texts of the trace
-        function testReferencesNameTheirDocuments(tc)
-            % every part of every reference, in both languages, names a document a
-            % reader can find: the earlier project's public files (its final report with
-            % section and page, its code paths, its requirements v1 and assumptions v1),
-            % a standard, a book or this app's own code; never the unpublished Phase 1
-            % report or a dated decision. A requirement or assumption id that an entry
-            % uses (sources, notes, reference) is named in its reference with that document
-            docs = ['turboprop-from-turboshaft |ISO \d|ICAO|gbd\.params\.definitions|' ...
-                'Lynwander, Gear Drive Systems|Gudmundsson, General Aviation Aircraft Design|' ...
-                'Shigley''s Mechanical Engineering Design'];
-            months = ['(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|' ...
-                'Aralık|January|February|March|April|May|June|July|August|September|October|' ...
-                'November|December) \d{4}'];
-            requirements = struct('tr', 'turboprop-from-turboshaft gereksinimler v1, ', ...
-                'en', 'turboprop-from-turboshaft requirements v1, ');
-            assumptions = struct('tr', 'turboprop-from-turboshaft varsayımlar v1, ', ...
-                'en', 'turboprop-from-turboshaft assumptions v1, ');
-            for e = reshape(tc.Study.E, 1, [])
-                used = strjoin([{e.note_tr, e.note_en, e.reference_tr, e.reference_en}, ...
-                    reshape(e.inputs.source, 1, [])], ' ');
-                ids = reshape(unique(regexp(used, '\<(SYS|LD|STR|DYN)-\d{2}\>', 'match')), 1, []);
-                assumed = reshape(unique(regexp(used, '\<A-\d{2}\>', 'match')), 1, []);
-                for lang = {'tr', 'en'}
-                    ref = e.(['reference_' lang{1}]);
-                    what = [e.id ' ' lang{1}];
-                    for part = strsplit(ref, '; ')
-                        tc.verifyNotEmpty(regexp(part{1}, docs, 'once'), [what ': ' part{1}]);
-                    end
-                    tc.verifyEmpty(regexp(ref, ['Faz 1 rapor|Phase 1 report|Proje sahibi|' months], 'once'), what);
-                    if ~isempty(ids)
-                        tc.verifySubstring(ref, requirements.(lang{1}), what);
-                    end
-                    if ~isempty(assumed)
-                        tc.verifySubstring(ref, assumptions.(lang{1}), what);
-                    end
-                    for id = [ids, assumed]
-                        tc.verifySubstring(ref, id{1}, what);
-                    end
-                end
-            end
+        function testTraceTexts(tc)
+            % the formulas drawn by the LaTeX interpreter, references naming their
+            % documents, notes in both languages with the numbers of each, names and units
+            % in no language, no Turkish letter on the English page (verifyTraceTexts)
+            verifyTraceTexts(tc, tc.Study.E);
         end
 
         function testNumbersInTheFormatOfTheirLanguage(tc)
-            % the Turkish notes and references write decimals with a comma (2,5 m), the
-            % English ones with a point (2.5 m)
-            for e = reshape(tc.Study.E, 1, [])
-                for t = {e.note_tr, e.reference_tr}
-                    tc.verifyEmpty(regexp(t{1}, '\d\.\d', 'match'), [e.id ': ' t{1}]);
-                end
-                for t = {e.note_en, e.reference_en}
-                    tc.verifyEmpty(regexp(t{1}, '\d,\d', 'match'), [e.id ': ' t{1}]);
-                end
-            end
+            % the Turkish notes write decimals with a comma (2,5 m), the English ones with
+            % a point (2.5 m)
             b = entryOf(tc.Study.E, 'layout.bearings');
             tc.verifySubstring(b.note_tr, '2,5 m');
             tc.verifySubstring(b.note_tr, '1,07 τ_j');
             tc.verifySubstring(b.note_en, '2.5 m');
         end
 
-        function testNamesAndUnitsInNoLanguage(tc)
-            % the quantity names, check names and units of the trace read the same in
-            % both languages: symbols and unit symbols, no Turkish word
-            for e = reshape(tc.Study.E, 1, [])
-                cells = [e.inputs.name; e.outputs.name; reshape({e.checks.quantity}, [], 1); ...
-                    e.inputs.unit; e.outputs.unit];
-                bad = cells(~cellfun(@isempty, regexp(cells, ...
-                    '[ığşçöüİĞŞÇÖÜ]|dizisi|jant|spektrum|modül|evet', 'once')));
-                tc.verifyEmpty(bad, e.id);
-            end
-        end
-
         function testTraceSymbolsAndSources(tc)
             % the shaft notes write the limit-load torque K_tr T, not T_lim (the engine's
             % torque limit in derived.torque); Y_M of stage 2 cites both legacy fields it
             % stands for; the disc masses of the critical speeds cite where they are
-            % computed; the rim of the planet bearing is in mm; a parameter not given says
-            % so in the words of the dictionary; ISO 76 backs the static rating
+            % computed; the rim of the planet bearing is in mm; ISO 76 backs the static
+            % rating
             E = tc.Study.E;
             sh = entryOf(E, 'layout.shafts');
             for note = {sh.note_tr, sh.note_en}
@@ -471,12 +397,9 @@ classdef M1Test < matlab.unittest.TestCase
             for ref = {b.reference_tr, b.reference_en}
                 tc.verifySubstring(ref{1}, 'ISO 76:2006');
             end
-            tq = entryOf(E, 'derived.torque').inputs;
-            tc.verifyEqual(tq.source{strcmp(tq.name, 'T_lim')}, ...
-                ['parametre: T_lim_Nm ' gbd.ui.str('src_not_given', 'tr')]);
         end
 
-        function testCitedLegacyLinesHoldTheirCalls(tc)        % atıf kaymasın
+        function testCitedLegacyLinesHoldTheirCalls(tc)        % the citations do not drift
             % the lines of the legacy file that the disc masses of layout.critical cite
             lines = readlines(which('rgb_layout'));
             tc.verifySubstring(lines(47), "rgb_mass('pinion'");
@@ -484,63 +407,12 @@ classdef M1Test < matlab.unittest.TestCase
         end
 
         % ---- what the notes say about the inputs
-        function testTorqueLimitBelowTakeoffTorqueRemarked(tc)
-            % a certified torque limit below the take-off torque contradicts the power and
-            % speed: the note of derived.torque says so, and the design torque stays T_TO
-            reg = studyRegistry();
-            reg.set('T_lim_Nm', 300);                              % T_TO = 388.48 N·m
-            reg.set('planet_counts', 5);                           % a quick run: it stops at
-            reg.set('n_prop_rpm', 660);                            % teeth.rules
-            rec = gbd.trace.Recorder();
-            gbd.arch.m1.run(reg.toStruct(), rec);
-            e = entryOf(rec.entries(), 'derived.torque');
-            tc.verifyEqual(valueOf(e.outputs, 'T_design'), valueOf(e.outputs, 'T_TO'));
-            tc.verifySubstring(e.note_tr, 'T_lim, T_TO''dan küçük');
-            tc.verifySubstring(e.note_en, 'T_lim is below T_TO');
-            study = entryOf(tc.Study.E, 'derived.torque');        % not given: no remark
-            tc.verifyFalse(contains(study.note_tr, 'T_TO''dan küçük'));
-            tc.verifyFalse(contains(study.note_en, 'below T_TO'));
-        end
-
         function testGearSteelChangesOnlyTheContactLimit(tc)
             % gear_steel sets sigma_Hlim; the notes of both stages say that sigma_Flim stays
             for id = {'stage1', 'stage2'}
                 e = entryOf(tc.Study.E, id{1});
                 tc.verifySubstring(e.note_tr, 'gear_steel bu sürümde yalnız σ_Hlim''i değiştirir', id{1});
                 tc.verifySubstring(e.note_en, 'In this version gear_steel changes only σ_Hlim', id{1});
-            end
-        end
-
-        function testInputsTheSizingDoesNotUse(tc)
-            % P_MC_kW, aircraft_type, MTOW_kg, prop_config and prop_blades are required but
-            % the M1 sizing of this version does not read them: each changed alone gives
-            % the same legacy inputs, all changed together the same design, and the note
-            % of derived.torque names them
-            ids = gbd.arch.m1.unusedInputs();
-            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config', 'prop_blades'});
-            other = struct('P_MC_kW', 700, 'aircraft_type', 'crewed', 'MTOW_kg', 20000, ...
-                'prop_config', 'tractor', 'prop_blades', 4);
-            base = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
-            changed = studyRegistry();
-            for id = ids
-                one = studyRegistry();
-                one.set(id{1}, other.(id{1}));
-                tc.assertEmpty(one.conflicts(), id{1});
-                tc.verifyEqual(gbd.arch.m1.toLegacyInputs(one.toStruct()), base, id{1});
-                changed.set(id{1}, other.(id{1}));
-            end
-            rec = gbd.trace.Recorder();
-            [R, ok, msg] = gbd.arch.m1.run(changed.toStruct(), rec);
-            tc.assertTrue(ok, msg);
-            L = tc.Study.R.best;
-            tc.verifyEqual(R.best.t, L.t);                         % tooth set and planet count
-            tc.verifyEqual(R.best.mass.total, L.mass.total, 'AbsTol', 1e-12);
-            tc.verifyEqual(R.n_sets, tc.Study.R.n_sets);
-            tc.verifyEqual(R.n_designs, tc.Study.R.n_designs);
-            e = entryOf(rec.entries(), 'derived.torque');
-            for id = ids
-                tc.verifySubstring(e.note_tr, id{1});
-                tc.verifySubstring(e.note_en, id{1});
             end
         end
     end
@@ -578,19 +450,6 @@ else
     t = strrep(t, ',', '');
 end
 x = unique(str2double(t));
-end
-
-function e = entryOf(E, id)
-% The trace entry with the given id.
-e = E(strcmp({E.id}, id));
-assert(isscalar(e), 'M1Test: no single trace entry %s', id);
-end
-
-function x = valueOf(T, name)
-% The value of the row with the given name in an inputs or outputs table.
-k = find(strcmp(T.name, name));
-assert(isscalar(k), 'M1Test: no single row %s', name);
-x = T.value{k};
 end
 
 function n = countRules(in)

@@ -155,6 +155,11 @@ defs = [
     % planet load sharing K_gamma is tabulated for 3-5 planets (legacy rgb_inputs, AGMA 6123-C16)
     num(2, 'planet_counts', '–', 'Aranacak planet sayıları', 'Planet counts to search', ...
         [3 4 5], 3, 5)
+    % the tooth of the first stage of M1 (gbd.arch.catalog: reads): helical with the helix
+    % angle of the study, 15 deg, or spur, 0 deg; a spur stage keeps every other factor of
+    % the helical one (gbd.arch.m1.toLegacyInputs)
+    pick(2, 'stage1_tooth', 'M1 birinci kademe dişi', 'M1 first-stage teeth', ...
+        {'helical', 'spur'}, 'helical')
 
     % ---- Step 2: derived
     der(2, 'i_total', '–', 'Toplam dişli oranı', 'Overall gear ratio', ...

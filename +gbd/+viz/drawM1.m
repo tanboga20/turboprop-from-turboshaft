@@ -1,5 +1,5 @@
 function p = drawM1(ax, L)
-%DRAWM1 3-D view of an M1 design: offset helical first stage and planetary stage.
+%DRAWM1 3-D view of an M1 design: offset first stage (helical or spur) and planetary stage.
 %   p = gbd.viz.drawM1(ax, L)
 %
 %   The drawing of M1 in gbd.arch.catalog. L is one design of the M1 search (an
@@ -8,11 +8,12 @@ function p = drawM1(ax, L)
 %   offset pinion sits above the propeller axis; the camera looks from the propeller
 %   side and slightly from above (view(35, 18)).
 %   Every diameter, face width, module and tooth count comes from L (mm):
-%     pinion    helical, z_1 teeth, pitch diameter d_1, face width b_1, normal module
-%               m_n, helix angle beta; its axis lies the centre distance a_1 above the
-%               propeller axis
-%     gear      helical (opposite hand), z_2 teeth, pitch diameter d_2, on the
-%               propeller axis
+%     pinion    helical, or spur when the helix angle beta of the first stage
+%               (L.s1.g.beta) is 0 (stage1_tooth 'spur'); z_1 teeth, pitch diameter d_1,
+%               face width b_1, normal module m_n; its axis lies the centre distance a_1
+%               above the propeller axis
+%     gear      the tooth of the pinion (the opposite hand when helical), z_2 teeth,
+%               pitch diameter d_2, on the propeller axis
 %     sun, planet, ring   spur, module m, face width b_2, z_s, z_p and z_r teeth with
 %               pitch diameters d_s, d_p, d_r; N planets on the circle of diameter
 %               d_s + d_p; the ring transparent, with the outer diameter D_h of the mass
@@ -25,7 +26,8 @@ function p = drawM1(ax, L)
 %               propeller flange of the mass model (diameter 2 d_o, 20 mm thick)
 %   Teeth are drawn as the smooth profile r_pitch + m tanh(3 sin(z theta)), an addendum
 %   and a dedendum of about one module, twisted along the face width by the helix angle
-%   on the first stage. Along the axis the parts follow the housing envelope of the
+%   on the first stage; at beta = 0, a spur first stage, they run straight, as on the
+%   planetary stage. Along the axis the parts follow the housing envelope of the
 %   mass model, L_g = (b_1 + 60) + (b_2 + 2 t_c + 30) + 200 with t_c = 0.25 b_2
 %   (rgb_layout.m:89-92): the first stage in the middle of the first zone, the carrier
 %   with the planets in the second (15 mm from each end), the propeller bearings in the

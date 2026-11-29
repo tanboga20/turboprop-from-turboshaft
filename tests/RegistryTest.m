@@ -86,6 +86,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'L10_req_h'      'secondary'  2 'h'     'number'
                 'gear_steel'     'secondary'  2 ''      'choice'
                 'planet_counts'  'secondary'  2 '–'     'number'
+                'stage1_tooth'   'secondary'  2 ''      'choice'
                 'i_total'        'derived'    2 '–'     'number'
                 'T_prop_Nm'      'derived'    2 'N·m'   'number'
                 'M_tip_cruise'   'derived'    2 '–'     'number'
@@ -111,7 +112,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'prop_rotation', {{'same', 'opposite', 'any'}}, ...
                 'architecture', {[{'auto'}, {gbd.arch.catalog().code}]}, ...
                 'prop_config', {{'tractor', 'pusher'}}, 'gear_steel', {{'carb_1500', 'carb_1300'}}, ...
-                'objective', {{'min_mass'}});
+                'stage1_tooth', {{'helical', 'spur'}}, 'objective', {{'min_mass'}});
             for d = defs
                 derived = strcmp(d.kind, 'derived');
                 tc.verifyNotEmpty(d.label_tr, d.id);
@@ -130,6 +131,15 @@ classdef RegistryTest < matlab.unittest.TestCase
                     tc.verifyEmpty([d.lo d.hi], d.id);
                 end
             end
+            % the tooth of the first stage of M1, helical unless spur is chosen; the
+            % names of its choices give the helix angle
+            tooth = defs(strcmp({defs.id}, 'stage1_tooth'));
+            tc.verifyEqual({tooth.label_tr, tooth.label_en, tooth.default}, ...
+                {'M1 birinci kademe dişi', 'M1 first-stage teeth', 'helical'});
+            names = @(lang) cellfun(@(c) gbd.ui.str(['choice_stage1_tooth_' c], lang), tooth.choices, ...
+                'UniformOutput', false);
+            tc.verifyEqual(names('tr'), {'Helisel (β = 15°)', 'Düz (β = 0°)'});
+            tc.verifyEqual(names('en'), {'Helical (β = 15°)', 'Spur (β = 0°)'});
         end
 
         function testDependsMatchFormula(tc)
@@ -174,7 +184,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
                 'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'M_tip_static_max', NaN, ...
                 'objective', 'min_mass', 'prop_rotation', 'any', 'offset_min_mm', NaN, ...
-                'architecture', 'auto');                     % NaN: optional, not given
+                'architecture', 'auto', 'stage1_tooth', 'helical');   % NaN: optional, not given
             defs = gbd.params.definitions();
             for d = defs(~strcmp({defs.kind}, 'derived'))
                 if isfield(given, d.id)

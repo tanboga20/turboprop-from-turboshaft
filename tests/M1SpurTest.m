@@ -1,0 +1,157 @@
+classdef M1SpurTest < matlab.unittest.TestCase
+%M1SPURTEST M1 with a spur first stage: the input stage1_tooth = 'spur'.
+%   The class setup runs the study once with a spur first stage (gbd.lib.studyCase with
+%   stage1_tooth 'spur', a forced M1 run) and times it. The tests cover the mapping onto
+%   the legacy inputs (the helix angle alone changes; the other factors stay those of
+%   the helical stage), that run and its trace (the factors and forces of a spur stage,
+%   the unloaded QJs of the first-stage shafts, the pitch line speed limit of a spur
+%   stage, the notes and the texts), the description and the drawing of its design, its
+%   screening and a tooth the input does not know. No other search runs here: the
+%   helical default keeps the study, which AcceptanceTest, MultiRunTest and M1Test pin.
+
+    properties
+        Spur        % gbd.run of the study with stage1_tooth = 'spur'
+        SpurTime    % its run time [s]
+    end
+
+    methods (TestClassSetup)
+        function runTheSpurStudy(tc)
+            S = gbd.lib.studyCase();
+            S.stage1_tooth = 'spur';
+            t = tic;
+            tc.Spur = gbd.run(S);
+            tc.SpurTime = toc(t);
+        end
+    end
+
+    methods (Test)
+        function testSpurMapsOntoLegacyInputs(tc)
+            S = studyRegistry().toStruct(); S.stage1_tooth = 'spur';
+            in = gbd.arch.m1.toLegacyInputs(S); ref = rgb_inputs(); ref.beta1 = 0;
+            tc.verifyEqual(in, ref);
+        end
+
+        function testSpurStudyRuns(tc)
+            res = tc.Spur;                                            % studyCase, stage1_tooth = 'spur'
+            tc.verifyLessThan(tc.SpurTime, 50);                       % twice the M1 budget (~25 s)
+            tc.verifyTrue(res.ok, res.message_en);
+            d = gbd.arch.m1.describe(res.R.best, 'tr'); tc.verifySubstring(d.short, 'düz');
+            s1 = entryOf(res.trace, 'stage1');
+            tc.verifyEqual(valueOf(s1.outputs, 'Z_β'), 1); tc.verifyEqual(valueOf(s1.outputs, 'F_a1'), 0);
+            tc.verifyEqual(valueOf(s1.outputs, 'ε_β'), 0); tc.verifySubstring(s1.title_tr, 'düz');
+            b = entryOf(res.trace, 'layout.bearings');
+            tc.verifyEqual([valueOf(b.outputs, 'C_req,in,QJ'), valueOf(b.outputs, 'C_req,mid,QJ')], [0 0]);
+            tc.verifyEqual(valueOf(entryOf(res.trace, 'select').inputs, 'v_max,1'), 100);
+            verifyTraceTexts(tc, res.trace);
+        end
+
+        function testPitchLineLimitOfASpurStage(tc)
+            % every design of the spur run carries the limits of a spur first stage and
+            % of the spur planetary stage, 100 m/s each; stage1 shows its limit and
+            % checks against it, and its helix angle of 0 comes from stage1_tooth
+            res = tc.Spur;
+            tc.assertTrue(res.ok, res.message_en);
+            keys = [res.R.designs.key];
+            tc.verifyEqual(unique(reshape([keys.v_max], 2, []).', 'rows'), [100 100]);
+            s1 = entryOf(res.trace, 'stage1');
+            tc.verifyEqual(valueOf(s1.inputs, 'v_max,1'), 100);
+            c = s1.checks(strcmp({s1.checks.quantity}, 'v_1'));
+            tc.verifyEqual({c.op, c.limit}, {'<=', 100});
+            tc.verifyTrue(c.pass);
+            tc.verifyEqual(valueOf(s1.inputs, 'β_1'), 0);
+            tc.verifyEqual(s1.inputs.source{strcmp(s1.inputs.name, 'β_1')}, 'parametre: stage1_tooth = spur');
+            tc.verifyEqual(res.R.best.s1.g.beta, 0);
+            tc.verifyEqual(valueOf(s1.outputs, 'Y_β'), 1);
+        end
+
+        function testNotesOfTheSpurStage(tc)
+            % the first stage says that its other factors are those of the helical stage
+            % and gives the limit of a spur stage; the bearings say that the QJs of the
+            % first-stage shafts carry no load and still count in the mass; the selection
+            % names the spur first stage with its limit
+            E = tc.Spur.trace;
+            s1 = entryOf(E, 'stage1');
+            tc.verifyEqual(s1.title_en, 'First stage (offset spur): smallest passing module, contact and root safety');
+            tc.verifySubstring(s1.note_tr, 'helisel kademeninkidir');
+            tc.verifySubstring(s1.note_en, 'are those of the helical stage');
+            tc.verifySubstring(s1.note_tr, 'v_1 ≤ v_max,1 = 100 m/s düz kademenindir (helisel kademede 200 m/s)');
+            tc.verifySubstring(s1.note_en, 'v_1 ≤ v_max,1 = 100 m/s is that of a spur stage (200 m/s for a helical stage)');
+            tc.verifyFalse(contains(s1.note_tr, 'v_max,1 = 200'));
+            tc.verifyFalse(contains(s1.note_en, 'v_max,1 = 200'));
+            b = entryOf(E, 'layout.bearings');
+            tc.verifySubstring(b.note_tr, 'QJ''leri yük taşımaz');
+            tc.verifySubstring(b.note_en, 'carry no load');
+            for note = {b.note_tr, b.note_en}
+                tc.verifySubstring(note{1}, 'm_bearings');
+                tc.verifySubstring(note{1}, 'rgb_layout.m:84-87');
+            end
+            sel = entryOf(E, 'select');
+            tc.verifySubstring(sel.note_tr, '(v_1, düz, v_max,1 = 100 m/s)');
+            tc.verifySubstring(sel.note_en, '(v_1, spur, v_max,1 = 100 m/s)');
+            tc.verifyFalse(contains(sel.note_tr, 'helisel, v_max,1'));
+        end
+
+        function testSpurDesignNamedInBothLanguages(tc)
+            % the name and the short name of a spur design name its tooth type; the
+            % summary shows that name; the short name of the architecture's choice in the
+            % app names none
+            res = tc.Spur;
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;
+            tr = gbd.arch.m1.describe(L, 'tr');
+            en = gbd.arch.m1.describe(L, 'en');
+            tc.verifyEqual({tr.name, tr.short}, {'M1, kaçık düz birinci kademe + planet kademesi', ...
+                'kaçık düz birinci kademe + planet'});
+            tc.verifyEqual({en.name, en.short}, {'M1, offset spur first stage + planetary stage', ...
+                'offset spur first stage + planetary'});
+            tc.verifySubstring(gbd.report.summaryText(res, 'tr'), 'M1, kaçık düz birinci kademe + planet kademesi');
+            tc.verifySubstring(gbd.report.summaryText(res, 'en'), 'M1, offset spur first stage + planetary stage');
+            tc.verifyEqual(gbd.ui.str('arch_M1_short', 'tr'), 'kaçık birinci kademe + planet');
+        end
+
+        function testSpurDrawnWithStraightTeeth(tc)
+            % the pinion and the gear of a spur design have straight teeth: the profile
+            % at one face of each is that at the other. The same design with the helix
+            % angle of the helical stage twists them, which this comparison would show.
+            fig = figure('Visible', 'off');
+            tc.addTeardown(@() close(fig));
+            ax = axes(fig);
+            L = tc.Spur.R.best;
+            gbd.viz.drawM1(ax, L);
+            for part = {'pinion', 'gear'}
+                h = findobj(ax, 'Tag', part{1}, 'Type', 'surface');
+                tc.assertNumElements(h, 1, part{1});
+                tc.verifyEqual(h.YData(end, :), h.YData(1, :), 'AbsTol', 1e-9, part{1});
+                tc.verifyEqual(h.ZData(end, :), h.ZData(1, :), 'AbsTol', 1e-9, part{1});
+            end
+            L.s1.g.beta = deg2rad(15);
+            gbd.viz.drawM1(ax, L);
+            h = findobj(ax, 'Tag', 'pinion', 'Type', 'surface');
+            tc.verifyGreaterThan(max(abs(h.YData(end, :) - h.YData(1, :))), 1e-3);
+        end
+
+        function testScreeningShowsTheSpurStage(tc)
+            % the first stage of M1 takes its tooth from stage1_tooth: the screening of
+            % the spur run shows the published limits of a spur parallel stage, 1 to 5,
+            % with their source; the window of M1 holds for either tooth
+            e = entryOf(tc.Spur.trace, 'arch.screen');
+            tc.verifyEqual(e.inputs.name', {'i_target', 'axis_layout', 'prop_rotation', 'architecture', ...
+                'i_parallel,spur', 'i_planetary', 'planet_counts'});
+            tc.verifyEqual(valueOf(e.inputs, 'i_parallel,spur'), [1 5]);
+            tc.verifyEqual(e.inputs.source{5}, 'NASA RP-1152 (Tablo 1, PDF s. 9)');
+            tc.verifyEqual([valueOf(e.outputs, 'i_lo,M1'), valueOf(e.outputs, 'i_hi,M1')], [6.933 37.156]);
+            tc.verifyTrue(all([e.checks.pass]));
+        end
+
+        function testUnknownToothDoesNotThrow(tc)
+            % a tooth the input does not know (a struct edited by hand: the parameter
+            % model refuses it) is no helix angle: the mapping raises, the run says why
+            S = studyRegistry().toStruct(); S.stage1_tooth = 'bevel';
+            tc.verifyError(@() gbd.arch.m1.toLegacyInputs(S), 'gbd:arch:tooth');
+            [R, ok, msg, msg_en] = gbd.arch.m1.run(S, gbd.trace.Recorder());
+            tc.verifyFalse(ok); tc.verifyEmpty(R);
+            tc.verifySubstring(msg, 'stage1_tooth'); tc.verifySubstring(msg_en, 'stage1_tooth');
+            tc.verifyError(@() studyRegistry().set('stage1_tooth', 'bevel'), 'gbd:params:value');
+        end
+    end
+end

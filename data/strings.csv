@@ -283,9 +283,13 @@ choice_prop_config_tractor;Çekici;Tractor
 choice_prop_config_pusher;İtici;Pusher
 choice_gear_steel_carb_1500;Sementasyon çeliği, σHlim 1.500 MPa;Carburized steel, σHlim 1,500 MPa
 choice_gear_steel_carb_1300;Sementasyon çeliği, σHlim 1.300 MPa;Carburized steel, σHlim 1,300 MPa
+choice_stage1_tooth_helical;Helisel (β = 15°);Helical (β = 15°)
+choice_stage1_tooth_spur;Düz (β = 0°);Spur (β = 0°)
 choice_objective_min_mass;En düşük kütle;Minimum mass
 arch_M1_name;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset helical first stage + planetary stage
 arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
+arch_M1_name_spur;M1, kaçık düz birinci kademe + planet kademesi;M1, offset spur first stage + planetary stage
+arch_M1_short_spur;kaçık düz birinci kademe + planet;offset spur first stage + planetary
 arch_label_validated;doğrulanmış;validated
 arch_label_experimental;deneysel;experimental
 arch_status_ranked;sıralandı;ranked

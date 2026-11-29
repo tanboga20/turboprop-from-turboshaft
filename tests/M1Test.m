@@ -84,28 +84,42 @@ classdef M1Test < matlab.unittest.TestCase
             % its propeller axis and rotation, one power path, the inputs only it reads,
             % its run
             tc.verifyEqual({M1.axis, M1.rotation, M1.paths}, {'offset', 'opposite', 1});
-            tc.verifyEqual(M1.reads, {'planet_counts', 'offset_min_mm'});
+            tc.verifyEqual(M1.reads, {'planet_counts', 'stage1_tooth', 'offset_min_mm'});
             tc.verifyEqual(func2str(M1.run), 'gbd.arch.m1.run');
         end
 
         function testStagesGiveTheWindow(tc)
             % the two stages of M1: the stage ratios its search ranges give and their
             % published limits; the window is the product of the ends of each stage
-            % range within its limit, rounded outward to 0.001
+            % range within its limit, rounded outward to 0.001. The first stage takes the
+            % tooth stage1_tooth asks for (tooth 'input') and the narrower limits of a
+            % helical and a spur parallel stage, so the window holds for either tooth
             in = rgb_inputs();
-            C = gbd.arch.catalog();
+            [C, types] = gbd.arch.catalog();
             M1 = C(strcmp({C.code}, 'M1'));
             st = M1.stages;
             tc.verifyEqual({st.kind}, {'parallel', 'planetary'});
-            tc.verifyEqual({st.tooth}, {'helical', 'spur'});
+            tc.verifyEqual({st.tooth}, {'input', 'spur'});
             tc.verifyEqual(st(1).search, in.u1_range);
             tc.verifyEqual(st(2).search, [2 + 2 * min(in.zp_range) / max(in.zs_range), ...
                 2 + 2 * max(in.zp_range) / min(in.zs_range)], 'RelTol', 1e-15);
-            tc.verifyEqual({st.published}, {[1 10], [2 10]});
+            % the stage types with their published limits: a parallel helical stage 1 to
+            % 10 and a spur one 1 to 5 (NASA RP-1152, Table 1), a planetary one 2 to 10
+            % (Lynwander)
+            tc.verifyEqual({types.kind; types.tooth; types.published}, ...
+                {'parallel', 'parallel', 'planetary'; 'helical', 'spur', 'spur'; [1 10], [1 5], [2 10]});
+            tc.verifyEqual({types.ref_tr}, [repmat({'NASA RP-1152 (Tablo 1, PDF s. 9)'}, 1, 2), ...
+                {'Lynwander, Gear Drive Systems (bölüm 9)'}]);
+            tc.verifyEqual({st.published}, {[1 5], [2 10]});
             S = reshape([st.search], 2, []);
             P = reshape([st.published], 2, []);
             window = [floor(1000 * prod(max(S(1, :), P(1, :)))), ceil(1000 * prod(min(S(2, :), P(2, :))))] / 1000;
             tc.verifyEqual(window, M1.window);
+            for t = types(strcmp({types.kind}, 'parallel'))      % either tooth: the same window
+                P(:, 1) = t.published.';
+                tc.verifyEqual([floor(1000 * prod(max(S(1, :), P(1, :)))), ...
+                    ceil(1000 * prod(min(S(2, :), P(2, :))))] / 1000, M1.window, t.tooth);
+            end
             tc.verifySubstring(st(1).ref_tr, 'NASA RP-1152'); tc.verifySubstring(st(1).ref_en, 'PDF p. 9');
             tc.verifySubstring(st(2).ref_tr, 'Lynwander'); tc.verifySubstring(st(2).ref_en, 'chapter 9');
         end

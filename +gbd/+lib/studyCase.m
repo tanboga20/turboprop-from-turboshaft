@@ -1,7 +1,7 @@
 function S = studyCase()
 %STUDYCASE Inputs of the T700-class turboprop study, as the struct gbd.run takes.
 %   S = gbd.lib.studyCase() returns every non-derived input of gbd.params.definitions
-%   (31), in definition order, set to the values of the turboprop-from-turboshaft study
+%   (32), in definition order, set to the values of the turboprop-from-turboshaft study
 %   (the inputs of the verified step 1.3 sizing, legacy rgb_inputs, plus the propeller
 %   tip limit); gbd.run(S) computes the study by the script path:
 %     step 1  P_TO = P_MC = 895 kW, n_out 22000 rpm, transient torque factor 1.375,
@@ -9,7 +9,8 @@ function S = studyCase()
 %             V 450 km/h at h 6000 m, offset propeller axis, the study's architecture
 %             M1 (architecture 'M1': a forced run, not the screening of auto)
 %     step 2  n_prop 1700 rpm, propeller 76.4 kg and 15 kg m^2 with 5 blades,
-%             thrust 20000 N, L10 12000 h, carb_1500 gear steel, planet counts [3 4 5]
+%             thrust 20000 N, L10 12000 h, carb_1500 gear steel, planet counts [3 4 5],
+%             the helical first stage of M1 (stage1_tooth 'helical': helix angle 15 deg)
 %     step 3  m_max 100 kg, S_H,min 1.2, S_F,min 1.5
 %   The study gives no certified torque limit, no static tip Mach limit and no smallest
 %   axis offset: the optional inputs T_lim_Nm, M_tip_static_max and offset_min_mm are
@@ -53,6 +54,7 @@ S.thrust_N         = 20000;
 S.L10_req_h        = 12000;
 S.gear_steel       = 'carb_1500';
 S.planet_counts    = [3 4 5];
+S.stage1_tooth     = 'helical';         % the study's helical first stage
 % step 3: constraints and objective
 S.m_max_kg         = 100;
 S.SH_min           = 1.2;

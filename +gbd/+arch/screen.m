@@ -5,10 +5,11 @@ function [V, e] = screen(S, C)
 %   S holds the parameter values with the parameter ids as field names
 %   (gbd.params.Registry toStruct). The screening reads the speeds n_out_rpm and
 %   n_prop_rpm, from which the target ratio is i_target = n_out_rpm/n_prop_rpm (as
-%   gbd.arch.baseInputs), axis_layout, prop_rotation, architecture and, when an
-%   architecture of the catalog has a planetary stage, planet_counts. C is the catalog
-%   (gbd.arch.catalog, or the stand-ins of the tests). Each architecture k of C is
-%   screened by three rules and by the request:
+%   gbd.arch.baseInputs), axis_layout, prop_rotation, architecture, stage1_tooth when a
+%   stage of the catalog takes its tooth from it and, when an architecture of the catalog
+%   has a planetary stage, planet_counts. C is the catalog (gbd.arch.catalog, or the
+%   stand-ins of the tests). Each architecture k of C is screened by three rules and by
+%   the request:
 %     axis_ok    axis_layout is 'any' or the propeller axis of k
 %     rot_ok     prop_rotation is 'any' or the direction of rotation of k
 %     ratio_ok   i_target lies in the ratio window of k, window(1) <= i_target <= window(2)
@@ -27,12 +28,15 @@ function [V, e] = screen(S, C)
 %   for each stage type of the catalog's architectures (stages of gbd.arch.catalog), its
 %   published ratio limits with their source, then planet_counts with the limit of the
 %   planet count when a planetary stage is among them (a catalog without stages has none
-%   of these rows); its outputs, for each architecture, i_lo,<code> and i_hi,<code> (its
-%   window), axis_ok,<code>, rot_ok,<code>, ratio_ok,<code> and pass,<code> (0/1), then
-%   n_pass, the number that pass. Its one check is n_pass >= 1 in an automatic run and
-%   pass,<code> == 1 for the forced architecture (0, and the check fails, when the catalog
-%   does not hold it). Its note gives the sources of the rules, the published limits on
-%   which they differ and the choice made.
+%   of these rows). A stage whose tooth an input chooses (tooth 'input': the first stage
+%   of M1) counts as the type stage1_tooth asks for, with the limits and source of that
+%   type (the stage types of gbd.arch.catalog). Its outputs, for each architecture,
+%   i_lo,<code> and i_hi,<code> (its window), axis_ok,<code>, rot_ok,<code>,
+%   ratio_ok,<code> and pass,<code> (0/1), then n_pass, the number that pass. Its one
+%   check is n_pass >= 1 in an automatic run and pass,<code> == 1 for the forced
+%   architecture (0, and the check fails, when the catalog does not hold it). Its note
+%   gives the sources of the rules, the published limits on which they differ and the
+%   choice made.
 
 axis_layout = char(S.axis_layout);
 prop_rotation = char(S.prop_rotation);
@@ -127,8 +131,10 @@ rows = {
     'architecture',   architecture,          '',   'parametre: architecture'
     };
 planetary = false;
+[~, types] = gbd.arch.catalog();
 for a = reshape(C, 1, [])
-    for st = reshape(a.stages, 1, [])
+    for stage = reshape(a.stages, 1, [])
+        st = asAsked(stage, types, S);      % the stage type the inputs ask for
         name = stageName(st);
         if ~any(strcmp(rows(:, 1), name))
             rows(end + 1, :) = {name, st.published, '–', st.ref_tr}; %#ok<AGROW>
@@ -246,4 +252,20 @@ if strcmp(st.kind, 'planetary')
 else
     name = ['i_' st.kind ',' st.tooth];
 end
+end
+
+function st = asAsked(st, types, S)
+% Stage st of a catalog entry as the inputs S ask for it: a stage whose tooth an input
+% chooses (tooth 'input': the first stage of M1) takes the tooth stage1_tooth asks for,
+% with the published limits and source of that stage type (types of gbd.arch.catalog);
+% any other stage stays as it is.
+if ~strcmp(st.tooth, 'input')
+    return
+end
+tooth = char(S.stage1_tooth);
+t = types(strcmp({types.kind}, st.kind) & strcmp({types.tooth}, tooth));
+if ~isscalar(t)
+    error('gbd:arch:tooth', 'No %s stage with the tooth stage1_tooth = %s.', st.kind, tooth);
+end
+[st.tooth, st.published, st.ref_tr, st.ref_en] = deal(t.tooth, t.published, t.ref_tr, t.ref_en);
 end

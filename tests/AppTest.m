@@ -240,10 +240,14 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.Header.HTMLSource, 'Architecture: automatic');
             verifyArchitectureItems(tc, app, 'en');
             tc.verifyEqual(app.Fields.architecture.Items{3}, 'M1 · offset first stage + planetary');
+            tc.verifyEqual(app.Fields.stage1_tooth.Items, {'— choose —', 'Helical (β = 15°)', 'Spur (β = 0°)'});
             setLanguage(app, 'tr');
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');
             verifyArchitectureItems(tc, app, 'tr');
             tc.verifyEqual(app.Fields.architecture.Items{3}, 'M1 · kaçık birinci kademe + planet');
+            % the tooth of the first stage of M1, helical by default
+            tc.verifyEqual(app.Fields.stage1_tooth.Items, {'— seçin —', 'Helisel (β = 15°)', 'Düz (β = 0°)'});
+            tc.verifyEqual(app.Fields.stage1_tooth.Value, 'helical');
             tc.verifyEqual(app.Fields.prop_rotation.Items, {'— seçin —', 'Aynı yön', 'Ters yön', 'Fark etmez'});
             tc.verifyEqual(app.Fields.axis_layout.Items{end}, 'Fark etmez');
             tc.verifyError(@() setLanguage(app, 'de'), 'gbd:ui:lang');

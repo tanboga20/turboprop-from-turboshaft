@@ -6,23 +6,29 @@ function file = writeHtml(res, folder, lang)
 %
 %   Writes folder/index.html (UTF-8) and one formula image per trace entry,
 %   folder/img/NN_<id>.png (gbd.report.texImage; folders made when missing). An earlier
-%   report in the folder is removed first, index.html and img/*.png only, so no image
-%   of an earlier run stays next to the new page. The page gives the outcome of the run
-%   (with a notice when the inputs leave the T700 study, whose fixed load and layout
-%   assumptions are not scaled: gbd.lib.differsFromStudy, note_study_fixed of the
-%   dictionary) with its summary (gbd.report.summaryText), the list of steps with their checks'
-%   verdict and one section per trace entry, in trace order (gbd.report.entryHtml, the
-%   rendering the app shows too): the title, the formula image, the note (symbol
-%   definitions and caveats), the inputs (quantity, value, unit, source) and outputs
-%   (quantity, value, unit), the checks (value, condition, limit, unit, pass or fail)
-%   and the reference of the method. A run that did not pass (res.ok false) gets its
-%   message and the entries it reached; none when it stopped before M1.
+%   report in the folder is removed first, its index.html and its own images
+%   (img/NN_<id>.png: two digits, an underscore and a trace entry id) only, so no image
+%   of an earlier run stays next to the new page and no other file is touched. The page
+%   gives the outcome of the run (with a notice when the inputs leave the T700 study,
+%   whose fixed load and layout assumptions are not scaled: gbd.lib.differsFromStudy,
+%   note_study_fixed of the dictionary) with its summary (gbd.report.summaryText), the
+%   inputs and constraints of the run (each parameter by input step, from
+%   gbd.params.definitions, res.params and res.sources: its label and id, value, unit and
+%   source; a derived value is marked computed, with its formula as text), the list of
+%   steps with their checks' verdict and one section per trace entry, in trace order
+%   (gbd.report.entryHtml, the rendering the app shows too): the title, the formula
+%   image, the note (symbol definitions and caveats), the inputs (quantity, value, unit,
+%   source) and outputs (quantity, value, unit), the checks (value, condition, limit,
+%   unit, pass or fail) and the reference of the method. A run that did not pass
+%   (res.ok false) gets its message and the entries it reached; none when it stopped
+%   before M1.
 %
 %   Titles, notes and references are the entry's title_tr/note_tr/reference_tr or
 %   title_en/note_en/reference_en; the fixed texts come from the dictionary
 %   data/strings.csv (html_*). Sources are citations and stay as written, except that
 %   the English page translates the Turkish source prefixes, design labels and the words
-%   of a parameter not given of gbd.arch.m1.run (label_*, prefix_*, src_not_given).
+%   of a parameter not given of gbd.arch.m1.run (label_*, prefix_*, src_not_given) and
+%   the words of the parameter sources (src_*: user, default, script, the library prefix).
 %   Every inserted text is HTML-escaped. The numbers of the tables have a decimal point
 %   and six significant digits (whole numbers in full; below 0.001 as a power of ten; a
 %   value not given as a dash), the summary a decimal point too, and each number stands
@@ -40,12 +46,12 @@ file = fullfile(folder, 'index.html');
 if ~isfolder(folder)
     mkdir(folder);
 end
-removeFiles(file, fullfile(folder, 'img', '*.png'));
+removeEarlierReport(folder);
 if ~isempty(E) && ~isfolder(fullfile(folder, 'img'))
     mkdir(fullfile(folder, 'img'));
 end
 
-body = {header(res, T), summary(res, lang, T), contents(E, lang, T)};
+body = {header(res, T), summary(res, lang, T), parameters(res, lang, T), contents(E, lang, T)};
 for k = 1:numel(E)
     body{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder)); %#ok<AGROW>
 end
@@ -86,6 +92,54 @@ s = sprintf('<section class="card">\n<h2>%s</h2>\n<pre class="summary">%s</pre>\
     esc(T.html_summary), esc(gbd.report.summaryText(res, lang, 'point')));
 end
 
+function s = parameters(res, lang, T)
+% The inputs and constraints of the run, by input step: per parameter its label and id,
+% value, unit and source in the language of the page (sourceText); a derived value is
+% marked computed, with its formula as text (numbers with a decimal point, as in every
+% table of the page); a blank source reads "not entered". Nothing when the values of the
+% run are not known (res.params empty).
+P = res.params;
+s = '';
+if ~isstruct(P) || isempty(fieldnames(P))
+    return
+end
+src = struct();
+if isfield(res, 'sources') && isstruct(res.sources)
+    src = res.sources;
+end
+defs = gbd.params.definitions();
+head = sprintf('<thead><tr><th>%s</th><th class="num">%s</th><th>%s</th><th>%s</th></tr></thead>', ...
+    esc(T.html_parameter), esc(T.html_value), esc(T.html_unit), esc(T.html_source));
+parts = {sprintf('<section class="card" id="inputs">\n<h2>%s</h2>\n', esc(T.html_params))};
+for k = 1:3
+    D = defs([defs.step] == k & isfield(P, {defs.id}));
+    rows = cell(1, numel(D));
+    for j = 1:numel(D)
+        d = D(j);
+        v = P.(d.id);
+        if isempty(v)
+            [value, cls] = deal('—', 'num');                % an input not filled
+        else
+            [value, cls] = valueHtml(v, @pointText);
+        end
+        if strcmp(d.kind, 'derived')
+            from = [T.src_computed ': ' gbd.ui.texText(d.formula_tex, 'en')];
+        elseif isfield(src, d.id) && ~isempty(src.(d.id))
+            from = sourceText(src.(d.id), lang);
+        else
+            from = T.src_none;
+        end
+        rows{j} = sprintf(['<tr><td>%s</td><td class="%s">%s</td><td class="unit">%s</td>' ...
+            '<td class="src">%s</td></tr>\n'], esc(sprintf('%s (%s)', d.(['label_' lang]), d.id)), ...
+            cls, value, esc(d.unit), esc(from));
+    end
+    parts{end + 1} = sprintf('<h3>%s</h3>\n<table>\n%s\n<tbody>\n%s</tbody>\n</table>\n', ...
+        esc(T.(sprintf('ui_step%d', k))), head, [rows{:}]); %#ok<AGROW>
+end
+parts{end + 1} = sprintf('</section>\n');
+s = [parts{:}];
+end
+
 function s = contents(E, lang, T)
 if isempty(E)
     s = sprintf('<section class="card">\n<p class="muted">%s</p>\n</section>\n', esc(T.html_no_trace));
@@ -123,11 +177,16 @@ else
 end
 end
 
-function removeFiles(varargin)
-% Deletes the files that match the given names or patterns, if there are any.
-for k = 1:numel(varargin)
-    if ~isempty(dir(varargin{k}))
-        delete(varargin{k});
+function removeEarlierReport(folder)
+% Deletes the index.html of an earlier report in folder and its own formula images,
+% img/NN_<id>.png (formulaImage: two digits, an underscore and an entry id written in
+% lower-case letters, digits and underscores); any other file stays.
+if isfile(fullfile(folder, 'index.html'))
+    delete(fullfile(folder, 'index.html'));
+end
+for f = reshape(dir(fullfile(folder, 'img', '*.png')), 1, [])
+    if ~f.isdir && ~isempty(regexp(f.name, '^\d{2}_[a-z][a-z0-9_]*\.png$', 'once'))
+        delete(fullfile(f.folder, f.name));
     end
 end
 end

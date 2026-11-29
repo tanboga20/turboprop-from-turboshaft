@@ -24,7 +24,9 @@ html_pass;geçti;pass
 html_fail;kaldı;fail
 html_no_checks;Bu adımda kontrol yok.;This step has no checks.
 html_no_checks_short;kontrol yok;no checks
-html_footer;Değerler hesabın kendisinden gelir ve salt okunurdur. Sayılarda ondalık ayırıcı noktadır.;The values come from the run itself and are read-only. Numbers use a decimal point.
+html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardaki ve özetteki sayılarda ondalık ayırıcı noktadır; notlar ve kaynaklar ile başarısız bir hesabın mesajı, hesabın yazdığı gibi, Türkçe sayı biçimindedir (2,5; 1.703,5).";"The values come from the run itself and are read-only. Numbers in the tables and the summary use a decimal point; the message of a failed run keeps the number format of its language, as the run wrote it."
+html_params;Girdiler ve kısıtlar;Inputs and constraints
+html_parameter;Parametre;Parameter
 label_selected;seçilen tasarım (iz: select);selected design (trace: select)
 label_lightest;"en hafif geçerli tasarım (m_max_kg sınırının üstünde; iz: mass)";"lightest valid design (above the m_max_kg limit; trace: mass)"
 prefix_parameter;parametre:;parameter:
@@ -129,6 +131,8 @@ src_none;girilmedi;not entered
 src_user;kullanıcı;user
 src_default;varsayılan;default
 src_library;kütüphane:;library:
+src_script;betik;script
+src_computed;hesap;computed
 ui_compute;Hesapla;Compute
 ui_computing;Hesaplanıyor: M1 tasarımları aranıyor…;Computing: searching the M1 designs…
 ui_progress_title;Hesap;Run

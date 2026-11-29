@@ -111,62 +111,8 @@ s = sprintf(['<table>\n<thead><tr><th>%s</th><th class="num">%s</th><th>%s</th><
 end
 
 % ---------------------------------------------------------------- values
-
-function [s, cls] = valueHtml(v, nf)
-% A table value as HTML: numbers (scalar, vector, matrix) or text.
-if ischar(v) || isstring(v)
-    s = esc(char(v));
-    cls = 'txt';
-    return
-end
-cls = 'num';
-v = double(v);
-if isempty(v)
-    s = '[]';
-elseif isscalar(v)
-    s = numHtml(v, nf);
-else
-    rows = cell(1, size(v, 1));
-    for r = 1:size(v, 1)
-        rows{r} = strjoin(arrayfun(@(x) numHtml(x, nf), v(r, :), 'UniformOutput', false), ' ');
-    end
-    s = ['[' strjoin(rows, '; ') ']'];
-end
-end
-
-function s = numHtml(x, nf)
-% A number with nf (pointText or the app's language format): whole numbers in full, six
-% significant digits in [0.001, 1e9), else a power of ten with such a mantissa; NaN, a
-% value not given, as a dash.
-if isnan(x)
-    s = '—';
-elseif isinf(x) && x > 0
-    s = 'Inf';
-elseif isinf(x)
-    s = '-Inf';
-elseif (x == round(x) && abs(x) < 1e15) || (abs(x) >= 1e-3 && abs(x) < 1e9)
-    s = nf(x);
-else
-    t = regexp(sprintf('%.5e', x), '^(-?[\d.]+)e([+-])(\d+)$', 'tokens', 'once');
-    expo = str2double(t{3});
-    if t{2} == '-'
-        expo = -expo;
-    end
-    s = sprintf('%s×10<sup>%s</sup>', nf(str2double(t{1})), strrep(sprintf('%d', expo), '-', '−'));
-end
-end
-
-function s = pointText(x)
-% A decimal point and six significant digits, trailing zeros dropped; whole numbers in
-% full (the numbers of the report).
-if x == round(x)
-    s = sprintf('%d', x);
-else
-    s = sprintf('%.*f', max(0, 5 - floor(log10(abs(x)))), x);
-    s = regexprep(s, '(\.\d*?)0+$', '$1');
-    s = regexprep(s, '\.$', '');
-end
-end
+% valueHtml, numHtml and pointText are private functions of gbd.report: the inputs
+% section of the report (gbd.report.writeHtml) writes its numbers with them too.
 
 function key = opKey(op)
 switch op

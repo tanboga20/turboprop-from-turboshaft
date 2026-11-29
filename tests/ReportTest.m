@@ -314,13 +314,74 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifySubstring(tr, '2,5 m');                                      % a note
         end
 
+        function testHtmlListsTheInputsWithTheirSources(tc)
+            % the section "Girdiler ve kısıtlar" / "Inputs and constraints", before the
+            % steps: every parameter by input step with its label (id), value, unit and
+            % source, the source in the language of the page; a derived value is marked
+            % computed, with its formula; an input not given or not entered says so
+            defs = gbd.params.definitions();
+            W = struct('tr', struct('user', 'kullanıcı', 'none', 'girilmedi', 'computed', 'hesap: '), ...
+                'en', struct('user', 'user', 'none', 'not entered', 'computed', 'computed: '));
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                html = readUtf8(fullfile(tc.Out, L, 'index.html'));
+                sec = inputsSection(html);
+                tc.assertNotEmpty(sec, L);
+                tc.verifySubstring(sec, ['<h2>' esc(gbd.ui.str('html_params', L)) '</h2>']);
+                tc.verifyLessThan(strfind(html, 'id="inputs"'), strfind(html, '<nav class="card">'));
+                for d = defs
+                    row = rowOf(sec, d.id);
+                    tc.assertNotEmpty(row, [L ' ' d.id]);
+                    tc.verifySubstring(row, ['<td>' esc(d.(['label_' L])) ' (' d.id ')</td>'], d.id);
+                    if strcmp(d.kind, 'derived')
+                        tc.verifySubstring(row, ['<td class="src">' esc(W.(L).computed)], d.id);
+                    elseif any(strcmp(d.id, {'T_lim_Nm', 'M_tip_static_max'}))   % not given
+                        tc.verifySubstring(row, ['<td class="src">' W.(L).none '</td>'], d.id);
+                        tc.verifySubstring(row, '<td class="num">—</td>', d.id);
+                    else
+                        tc.verifySubstring(row, ['<td class="src">' W.(L).user '</td>'], d.id);
+                    end
+                end
+                % the gyroscopic moment with its formula and its assumed rates
+                tc.verifySubstring(rowOf(sec, 'M_gyro_Nm'), 'Ω_yaw = 2.5, Ω_pitch = 1.0 rad/s');
+                tc.verifySubstring(rowOf(sec, 'gear_steel'), '<td class="txt">carb_1500</td>');
+            end
+            % the sources of the library, a default and the script, on both pages
+            reg = gbd.params.Registry();
+            gbd.lib.applyEngine(reg, 'study_t700');
+            gbd.lib.applyPropeller(reg, 'study_pc12');
+            lib = gbd.run(reg);                                     % stops: step 1 not complete
+            S = gbd.lib.studyCase();
+            S.n_prop_rpm = 1750;
+            script = gbd.run(S);                                    % stops: a conflict
+            expected = {
+                lib,     'P_TO_kW',    'kütüphane: study_t700 (',  'library: study_t700 ('
+                lib,     'D_prop_m',   'kütüphane: study_pc12 (',  'library: study_pc12 ('
+                lib,     'thrust_N',   'varsayılan',               'default'
+                lib,     'engine_id',  'girilmedi',                'not entered'
+                script,  'P_TO_kW',    'betik',                    'script'};
+            for j = 1:size(expected, 1)
+                for k = 1:2
+                    L = {'tr', 'en'};
+                    html = readUtf8(gbd.report.writeHtml(expected{j, 1}, newFolder(tc), L{k}));
+                    row = rowOf(inputsSection(html), expected{j, 2});
+                    tc.verifySubstring(row, ['<td class="src">' esc(expected{j, 2 + k})], ...
+                        [expected{j, 2} ' ' L{k}]);
+                end
+            end
+        end
+
         function testHtmlFailedRun(tc)
-            % stopped before M1: the message and no trace
+            % stopped before M1: the message and no trace; the footer says that the
+            % message keeps the number format of its language
             folder = newFolder(tc);
             html = readUtf8(gbd.report.writeHtml(tc.Conflict, folder));
             tc.verifySubstring(html, esc(tc.Conflict.message));
             tc.verifySubstring(html, 'Hesap izi yok');
             tc.verifyEmpty(dir(fullfile(folder, 'img', '*.png')));
+            tc.verifySubstring(html, ['<footer>' esc(gbd.ui.str('html_footer', 'tr')) '</footer>']);
+            tc.verifySubstring(gbd.ui.str('html_footer', 'tr'), 'başarısız bir hesabın mesajı');
+            tc.verifySubstring(gbd.ui.str('html_footer', 'en'), 'the message of a failed run');
             % stopped by the mass limit: the entries it reached, the failed check
             folder = newFolder(tc);
             html = readUtf8(gbd.report.writeHtml(tc.MassLimit, folder, 'en'));
@@ -393,25 +454,34 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyMatches(html, '<td>S_H</td><td class="num">[^<]+</td><td class="op">≥</td><td class="num">[^<]+</td><td class="unit">MPa</td>');
         end
 
-        function testStaleOutputsRemoved(tc)                % Review Focus 3
-            % the study's report and figures in one folder, with a file of the user's
+        function testStaleOutputsRemoved(tc)                % outputs of an earlier run
+            % the study's report and figures in one folder, with files of the user's, a
+            % picture in img/ among them
             folder = newFolder(tc);
             copyfile(fullfile(tc.Out, 'tr', '*'), folder);
             copyfile(fullfile(tc.Out, 'fig', '*.png'), folder);
             fid = fopen(fullfile(folder, 'notes.txt'), 'w');
             fclose(fid);
+            own = {'photo.png', 'Plan_1.png', '1_view.png'};
+            for f = own
+                copyfile(fullfile(tc.Out, 'fig', 'gearbox_3d.png'), fullfile(folder, 'img', f{1}));
+            end
             tc.assertTrue(isfile(fullfile(folder, 'gearbox_3d.png')));
             tc.assertTrue(isfile(fullfile(folder, 'img', '12_select.png')));
-            % a failed run written over them leaves none of the study's outputs
+            % a failed run written over them leaves none of the study's outputs, and
+            % removes nothing but its own images from img/
             gbd.report.writeHtml(tc.MassLimit, folder);
             files = gbd.report.figures(tc.MassLimit, folder);
             tc.verifyFalse(isfile(fullfile(folder, 'gearbox_3d.png')));
             tc.verifyNumElements(files, 2);
             tc.verifyTrue(all(isfile(files)));
-            tc.verifyEqual(numel(dir(fullfile(folder, 'img', '*.png'))), numel(tc.MassLimit.trace));
+            pngs = dir(fullfile(folder, 'img', '*.png'));
+            left = setdiff({pngs.name}, own);
+            tc.verifyNumElements(left, numel(tc.MassLimit.trace));
             tc.verifyFalse(isfile(fullfile(folder, 'img', '12_select.png')));
             tc.verifySubstring(readUtf8(fullfile(folder, 'index.html')), esc(tc.MassLimit.message));
             tc.verifyTrue(isfile(fullfile(folder, 'notes.txt')));
+            tc.verifyTrue(all(isfile(fullfile(folder, 'img', own))), 'a picture of the user''s was removed');
         end
 
         function testDrawM1UsesDesignDimensions(tc)
@@ -504,6 +574,16 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyError(@() gbd.report.writeScript(tc.Conflict, fullfile(folder, 'design.txt')), 'gbd:report:file');
         end
     end
+end
+
+function s = inputsSection(html)
+% The section of the inputs and constraints of a report page; '' when it has none.
+s = regexp(html, '<section class="card" id="inputs">.*?</section>', 'match', 'once');
+end
+
+function row = rowOf(section, id)
+% The table row of parameter id in the inputs section; '' when it has none.
+row = regexp(section, ['<tr><td>[^<]*\(' id '\)</td>.*?</tr>'], 'match', 'once');
 end
 
 function folder = newFolder(tc)

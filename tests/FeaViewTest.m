@@ -335,7 +335,35 @@ classdef FeaViewTest < matlab.unittest.TestCase
             showFeaItem(app, 1);
             tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-01 · ' char(D.items.title_tr(1))]);
         end
+
+        function testChoiceDuringDrawingKeepsItsItem(tc)
+            % an item chosen while the figure of another is being drawn (a click handled
+            % during the drawing) keeps its node and its detail: the first call, which
+            % ends later, does not write over them
+            app = openApp(tc);
+            applyLibrary(app, 'study_t700');
+            D = gbd.fea.load();
+            seen = containers.Map({'inner'}, {0});
+            listener = addlistener(groot, 'ObjectChildAdded', @(~, ~) chooseOnce(app, seen));
+            tc.addTeardown(@() delete(listener));
+            showFeaItem(app, 4);                    % FE-06, drawn: its figure is made meanwhile
+            delete(listener);
+            tc.assertEqual(seen('inner'), 1, 'no item was chosen during the drawing');
+            tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 1);
+            tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-01 · ' char(D.items.title_tr(1))]);
+            tc.verifyFalse(contains(textOf(feaDetailHtml(app)), 'FE-06 · '));
+            showFeaItem(app, 4);                    % chosen again, it shows (drawn once, kept)
+            tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_tr(4))]);
+        end
     end
+end
+
+function chooseOnce(app, seen)
+% Chooses FEA item 1 the first time a figure is made, as a click handled during a drawing.
+if seen('inner') == 0
+    seen('inner') = 1;
+    showFeaItem(app, 1);
+end
 end
 
 % ---------------------------------------------------------------- the set and its copies
@@ -422,12 +450,15 @@ end
 
 function verifyNote(tc, app, lang)
 % The tab of an engine other than the T700 study: no nodes, the sentences above and the
-% tree hidden, the note in the detail.
+% tree hidden, the note in the detail, which names the engine to choose to see the results.
 tc.verifyEqual(feaNodeCount(app), 0);
 g = app.FeaTree.Parent;
 tc.verifyEqual(g.RowHeight{1}, 0);
 tc.verifyEqual(g.ColumnWidth{1}, 0);
-tc.verifySubstring(textOf(feaDetailHtml(app)), gbd.ui.str('ui_fea_other', lang));
+E = gbd.lib.engines();
+name = char(E.(['name_' lang])(E.id == "study_t700"));
+tc.verifySubstring(textOf(feaDetailHtml(app)), sprintf(gbd.ui.str('ui_fea_other', lang), name));
+tc.verifySubstring(textOf(feaDetailHtml(app)), name);
 end
 
 function E = cardBlocks()

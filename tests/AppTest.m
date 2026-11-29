@@ -42,6 +42,30 @@ classdef AppTest < matlab.unittest.TestCase
             % the 3-D view of the selected design (gbd.viz.drawM1) with its numbers
             tc.verifyNumElements(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'), best.t.N);
             tc.verifySubstring(app.ViewCaption.Text, mass);
+            % one Turkish term for the first stage: kaçık helisel, in the card and the badge
+            tc.verifySubstring(app.ResultCard.HTMLSource, 'M1, kaçık helisel birinci kademe');
+            tc.verifySubstring(app.Header.HTMLSource, 'kaçık helisel');
+            tc.verifyFalse(contains(app.ResultCard.HTMLSource, 'ofset'));
+        end
+
+        function testUnchangedValueKeepsTheResultCurrent(tc)
+            % entering a value the input already holds changes nothing: the result stays
+            % current (typed in another writing, chosen again, cleared again)
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            tc.assertFalse(resultsStale(app));
+            typeInto(tc, app, 'n_prop_rpm', '1700');                % over the shown "1.700"
+            tc.verifyFalse(resultsStale(app));
+            typeInto(tc, app, 'planet_counts', '[3 4 5]');
+            choose(tc, app.Fields.gear_steel, 'carb_1500');
+            typeInto(tc, app, 'M_tip_static_max', '');             % an optional input not given
+            setValue(app, 'm_max_kg', 100);
+            tc.verifyFalse(resultsStale(app));
+            tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
+                {'on', 'on', 'on'});
+            typeInto(tc, app, 'n_prop_rpm', '1650');                % a change marks it stale
+            tc.verifyTrue(resultsStale(app));
         end
 
         function testConflictDisablesCompute(tc)
@@ -499,6 +523,61 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(app.Result.ok);
         end
 
+        function testTraceAndLanguageErrorsShownInRed(tc)
+            % an error while showing a trace step (a formula the interpreter cannot draw)
+            % or while switching the language does not escape the callback of the tree or
+            % of the drop-down: it is the red status line, and the app goes on
+            app = openApp(tc);
+            enterStudy(app);
+            app.RunFcn = @(reg) undrawableEntry(gbd.run(reg), 2);   % entry 1 still draws
+            compute(app);
+            tc.assertTrue(~isempty(app.Result) && app.Result.ok, app.StatusLabel.Text);
+            nodes = app.TraceTree.Children;
+            tree = app.TraceTree;
+            tree.SelectionChangedFcn(tree, struct('SelectedNodes', nodes(2)));   % a click
+            verifyErrorStatus(tc, app);
+            tc.verifySubstring(app.StatusLabel.Text, 'notacommand');
+            box = app.LanguageDropDown;
+            box.Value = 'en';
+            box.ValueChangedFcn(box, struct('Value', 'en'));       % entry 2 again, in English
+            tc.verifyEqual(app.Lang, 'en');
+            verifyErrorStatus(tc, app);
+            tree.SelectionChangedFcn(tree, struct('SelectedNodes', nodes(1)));
+            tc.verifySubstring(app.TraceDetail.HTMLSource, esc(app.Result.trace(1).title_en));
+            setValue(app, 'm_max_kg', 101);                         % the app goes on
+            tc.verifyFalse(isRed(app.StatusLabel.FontColor));
+        end
+
+        function testFailureAfterTheResultIsShownDropsIt(tc)
+            % the views take the result, then the refresh after the run fails (the list of
+            % the figures cannot read a broken trace entry): the result is dropped, every
+            % view shows none, the error is the red status line, nothing escapes compute
+            app = openApp(tc);
+            enterStudy(app);
+            app.RunFcn = @(reg) brokenForTheFigures(gbd.run(reg));
+            compute(app);
+            tc.verifyEmpty(app.Result);
+            verifyErrorStatus(tc, app);
+            verifyNoResultShown(tc, app);
+            tc.verifyTrue(isComputeEnabled(app));
+            goOn(app);
+            app.RunFcn = @gbd.run;
+            compute(app);
+            tc.verifyTrue(app.Result.ok);
+        end
+
+        function testComputeLetsNothingEscape(tc)
+            % even when not one view can be refreshed after a run (a part of the window
+            % gone during it), compute raises nothing: the error is the red status line
+            % and Compute is on again
+            app = openApp(tc);
+            enterStudy(app);
+            app.RunFcn = @(reg) breakWindowThenRun(app, reg);
+            compute(app);
+            verifyErrorStatus(tc, app);
+            tc.verifyTrue(isComputeEnabled(app));
+        end
+
         function testRenderErrorOnTheFirstRunShowsNoResult(tc)    % N1 (C1)
             % a result the app cannot show is not taken: before any other, every result
             % view (card, table, 3-D view, trace) stays empty, the error is the red
@@ -698,6 +777,24 @@ function res = undrawable(res)
 for k = 1:numel(res.trace)
     res.trace(k).formula_tex = '\notacommand{x}';
 end
+end
+
+function res = undrawableEntry(res, k)
+% A result whose trace entry k has a formula the interpreter cannot draw; the others draw.
+res.trace(k).formula_tex = '\notacommand{x}';
+end
+
+function res = brokenForTheFigures(res)
+% A result the views take (the first trace entry draws) but the list of its figures
+% cannot read: the outputs of stage1 are no table.
+res.trace(strcmp({res.trace.id}, 'stage1')).outputs = [];
+end
+
+function res = breakWindowThenRun(app, reg)
+% Stands in for gbd.run: removes a part of the window every refresh writes (the status
+% line of step 1), then runs.
+delete(app.StepStatus(1));
+res = gbd.run(reg);
 end
 
 function v = viewsOf(app)

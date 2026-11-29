@@ -17,16 +17,21 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   typed with the group separator of the language and read outside the static range of
 %   its field gets a note on how it was read ("1.375" is 1375 in Turkish); the required
 %   inputs the M1 sizing of this version does not read say so in their tooltips
-%   (gbd.arch.m1.unusedInputs).
+%   (gbd.arch.m1.unusedInputs). Entering the value an input already holds changes
+%   nothing, so a result stays current.
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
 %   off during a run (with a progress dialog while the window is visible), and a failed
 %   run or an unexpected error is shown in red under it, without an error dialog; the
-%   app stays usable. A result the app cannot show (an error while drawing it) is not
-%   taken: every result view shows the last result again (none before the first run),
-%   so no view shows a result the others do not. Middle: tabs with the summary (a card
-%   of the selected design and the lightest design per planet count; when the inputs
-%   leave the T700 study, gbd.lib.differsFromStudy, the card says that the study's fixed
-%   load and layout assumptions are not scaled), the 3-D view
+%   app stays usable. So is an error while showing a trace step or switching the
+%   language, which the callbacks of the tree and the language drop-down catch. A result
+%   the app cannot show (an error while drawing it) is not taken: every result view
+%   shows the last result again (none before the first run; none either when even that
+%   cannot be shown, the last result then dropped), so no view shows a result the others
+%   do not; when the views fail after a run, the result is dropped, and when not even
+%   that can be shown the error alone stands in red under Compute. Middle: tabs with
+%   the summary (a card of the selected design and the lightest design per planet count;
+%   when the inputs leave the T700 study, gbd.lib.differsFromStudy, the card says that
+%   the study's fixed load and layout assumptions are not scaled), the 3-D view
 %   (gbd.viz.drawM1), the calculation trace (a tree of the steps and the selected entry
 %   rendered as in the HTML report, gbd.report.entryHtml, with its formula image from
 %   gbd.report.texImage) and the outputs (MATLAB script, HTML report, figures). After a
@@ -76,8 +81,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
 %   The components are read-only properties (the FEA tab's FeaTab, FeaIntro, FeaTree and
-%   FeaDetail too), as are Lang, Result (the last gbd.run
-%   result that was shown, [] before the first run), RunCount (gbd.run calls) and
+%   FeaDetail too), as are Lang, Result (the last gbd.run result that was shown, [] before
+%   the first run or after a result was dropped), RunCount (gbd.run calls) and
 %   ProgressDialog (the progress dialog while a run is going on in a visible window).
 %   The hidden RunFcn (default @gbd.run) is what compute runs with the registry, and
 %   FolderFcn (default @uigetdir) what "Seç…" asks the output folder with: tests
@@ -220,7 +225,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 error('gbd:app:locked', 'Step %d is closed until step %d is complete (%s).', ...
                     k, k - 1, id);
             end
-            app.Reg.set(id, v);
+            enter(app, id, v);
             app.Notes = {[], [], []};
             refresh(app);
         end
@@ -267,8 +272,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 refresh(app);
             catch err                               % the views of the result failed after
                 noteRunError(app, err);             % all: none is shown, the error in red
-                dropResult(app);
-                refresh(app);
+                try
+                    dropResult(app);
+                    refresh(app);
+                catch                               % not even the views without a result:
+                    showErrorStatus(app, true);     % the error alone, Compute on again
+                end
             end
         end
 
@@ -331,11 +340,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % FEA item k (1..N) or the results not shown (0) in the detail, its node
             % selected; nothing when no node stands for k. A figure is read or drawn once
             % per language and item; one that fails is a red message, as is any error.
+            % Another item chosen while a figure is drawn (a click handled meanwhile) keeps
+            % the detail: this call then writes nothing, its figure kept for later.
             nodes = app.FeaTree.Children;
             if isempty(nodes) || ~any([nodes.NodeData] == k)
                 return
             end
-            app.FeaTree.SelectedNodes = nodes([nodes.NodeData] == k);
+            node = nodes([nodes.NodeData] == k);
+            app.FeaTree.SelectedNodes = node;
             lang = app.Lang;
             try
                 if k == 0
@@ -346,9 +358,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     end
                     section = gbd.fea.itemHtml(app.Fea.items(k, :), lang, app.FeaFigures.(lang){k});
                 end
-                app.FeaDetail.HTMLSource = tracePage(section);
+                if isequal(app.FeaTree.SelectedNodes, node)
+                    app.FeaDetail.HTMLSource = tracePage(section);
+                end
             catch err
-                app.FeaDetail.HTMLSource = feaErrorPage(err.message, lang, app.RED);
+                if isequal(app.FeaTree.SelectedNodes, node)
+                    app.FeaDetail.HTMLSource = feaErrorPage(err.message, lang, app.RED);
+                end
             end
         end
 
@@ -399,7 +415,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.LanguageDropDown = uidropdown(box, 'ItemsData', {'tr', 'en'}, 'Value', 'tr', ...
                 'Items', {gbd.ui.str('ui_lang_tr', 'tr'), gbd.ui.str('ui_lang_en', 'tr')}, ...
                 'FontColor', app.WHITE, 'BackgroundColor', [0.180 0.310 0.471], ...
-                'ValueChangedFcn', @(~, e) setLanguage(app, e.Value));
+                'ValueChangedFcn', @(~, e) onLanguageChosen(app, e.Value));
 
             % ---- left: the three steps, then the run
             left = uigridlayout(main, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
@@ -660,13 +676,21 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), id);
             else
                 try
-                    app.Reg.set(id, x);
+                    enter(app, id, x);
                     app.Notes{k} = groupNote(app, typed, x, d);
                 catch err
                     app.Notes{k} = err.message;
                 end
             end
             refresh(app);
+        end
+
+        function enter(app, id, v)
+            % Input id takes v unless it already holds that value: an unchanged value is
+            % no change, so the result stays current (the registry counts every set).
+            if ~isUnchanged(app.Reg.value(id), v)
+                app.Reg.set(id, v);
+            end
         end
 
         function note = groupNote(app, typed, x, d)
@@ -699,7 +723,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 applyLibrary(app, value);           % the engine with its library data
                 return
             end
-            app.Reg.set(id, value);                 % '' clears the choice
+            enter(app, id, value);                  % '' clears the choice
             refresh(app);
         end
 
@@ -966,10 +990,35 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function noteRunError(app, err)
-            % An unexpected error of compute, shown in red while the inputs are those it
-            % ran with.
+            % An unexpected error of compute or of a callback, shown in red while the
+            % inputs are those it came with.
             app.RunError = err.message;
             app.RunErrorRevision = app.Reg.revision();
+        end
+
+        function showCallbackError(app, err)
+            % An error of a callback (the trace tree, the language drop-down): the red
+            % status line under Compute; raises nothing.
+            noteRunError(app, err);
+            try
+                refreshRun(app);
+            catch
+                showErrorStatus(app, false);
+            end
+        end
+
+        function showErrorStatus(app, computeOn)
+            % The last resort when the views cannot be refreshed: the error of RunError
+            % written in red under Compute, and Compute on again when computeOn (after a
+            % run, whose inputs are still those it ran with); raises nothing.
+            try
+                app.StatusLabel.Text = sprintf(gbd.ui.str('ui_status_error', app.Lang), app.RunError);
+                app.StatusLabel.FontColor = app.RED;
+                if computeOn
+                    app.ComputeButton.Enable = 'on';
+                end
+            catch
+            end
         end
 
         function renderResults(app, res)
@@ -1173,8 +1222,25 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function onTraceSelected(app, event)
-            if ~isempty(event.SelectedNodes)
+            % A step chosen in the trace tree; an error while showing it (a formula that
+            % cannot be drawn) is the red status line, not an error of the callback.
+            if isempty(event.SelectedNodes)
+                return
+            end
+            try
                 showTraceStep(app, event.SelectedNodes(1).NodeData);
+            catch err
+                showCallbackError(app, err);
+            end
+        end
+
+        function onLanguageChosen(app, lang)
+            % The language drop-down; an error while the views take the language (a
+            % formula of the shown trace step that cannot be drawn) is the red status line.
+            try
+                setLanguage(app, lang);
+            catch err
+                showCallbackError(app, err);
             end
         end
 
@@ -1255,12 +1321,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     out = gbd.report.figures(app.Result, fullfile(folder, 'figures'), app.Lang);
             end
             files = strrep(cellstr(out), [folder filesep], '');      % the folder is shown above
-            if isempty(files)
-                setOutputMessage(app, @(lang) gbd.ui.str('ui_out_nothing', lang), app.AMBER);
-            else
-                written = strjoin(files, ', ');
-                setOutputMessage(app, @(lang) sprintf(gbd.ui.str('ui_out_written', lang), written), app.GREEN);
-            end
+            written = strjoin(files, ', ');         % never none: outputRefusal refuses that
+            setOutputMessage(app, @(lang) sprintf(gbd.ui.str('ui_out_written', lang), written), app.GREEN);
         end
 
         function folder = chooseFolder(app)
@@ -1356,8 +1418,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     showFeaItem(app, 1);
                 elseif study
                     app.FeaDetail.HTMLSource = feaErrorPage(app.Fea.message, app.Lang, app.RED);
-                else
-                    app.FeaDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_fea_other', app.Lang)));
+                else                                % the note names the engine to choose
+                    name = app.Engines.(['name_' app.Lang])(app.Engines.id == "study_t700");
+                    app.FeaDetail.HTMLSource = tracePage(placeholder( ...
+                        sprintf(gbd.ui.str('ui_fea_other', app.Lang), char(name))));
                 end
             catch err
                 app.FeaDetail.HTMLSource = feaErrorPage(err.message, app.Lang, app.RED);
@@ -1505,5 +1569,21 @@ end
 function deleteIfThere(file)
 if isfile(file)
     delete(file);
+end
+end
+
+function tf = isUnchanged(cur, v)
+% Whether entering v leaves the value cur of an input as it is: [] or '' clears it (an
+% input unfilled, or an optional one not given, NaN); a number compares as the row of
+% doubles the registry keeps, a choice as text.
+if isstring(v) && isscalar(v)
+    v = char(v);
+end
+if isempty(v)
+    tf = isempty(cur) || isequaln(cur, NaN);
+elseif ischar(v)
+    tf = ischar(cur) && strcmp(v, cur);
+else
+    tf = isnumeric(v) && isnumeric(cur) && ~isempty(cur) && isequaln(double(reshape(v, 1, [])), cur);
 end
 end

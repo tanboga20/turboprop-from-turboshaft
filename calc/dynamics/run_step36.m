@@ -66,8 +66,19 @@ S.speed.bandsP = bandsP;
 pp.k_sp = pp.k_mesh;  pp.k_pr = r3.c_ga * M(3).g.b * 1e6;
 pp.c_sp = in.planet24.c(1);  pp.c_pr = in.planet24.c(2);
 pp.Ft = Ftm;  pp.Kv24 = in.planet24.Kv;  pp.SF24 = in.planet24.SF;
+% the planet as built: involute teeth, rollers on their length with their mass, clearance, pin in the carrier
+pp.teeth = dy_teeth_inertia(gsp, pp.rho);
+pp.z_roll = [pb.L_ends / 2, gsp.b - pb.L_ends / 2];   % mm, roller length on the bore (cad/params/rollers.txt)
+pp.m_roller = pp.rho * pi / 4 * pb.Dw^2 * pp.Lwe * 1e-9;
+pp.Pd = in.planet_brg.Pd;  pp.K_pin = in.planet_brg.K_pin;
 P = dy_planet_frf(in, pp, bandsP);
-fprintf('== Planet (%d dof): modes %s Hz (%s)\n', P.n_dof, mat2str(round(P.f_all(P.f_all < 12000))), strjoin(P.kind(P.f_all < 12000), ' '));
+fprintf(['== Planet (%d dof): %.3f kg, J %.4g kg m^2 (teeth %.3f kg, r_g %.1f mm); rollers %g-%g mm, load zone +-%.0f deg ' ...
+         '(eps %.3f at Pd %.0f um, Qmax %.0f N), %.1f rollers loaded; pin in the carrier\n'], P.n_dof, P.m, P.J, ...
+        pp.teeth.m, pp.teeth.r_g, pp.z_roll, P.zone.psi_l * 180 / pi, P.zone.eps, pp.Pd * 1e6, P.zone.Qmax, P.zone.n_loaded);
+fprintf('   modes %s Hz (%s)\n', mat2str(round(P.f_all(P.f_all < 12000))), strjoin(P.kind(P.f_all < 12000), ' '));
+fb = P.base.f < 12000;
+fprintf('   study idealisation (smeared teeth, rollers over the face, no clearance, rigid pin): %s Hz (%s)\n', ...
+        mat2str(round(P.base.f(fb))), strjoin(P.base.kind(fb), ' '));
 for h = 1:3
     R = P.h(h);
     fprintf('   %dx band %.0f-%.0f Hz: modes %s; K_v,FE %.3f (sun-planet) / %.3f (planet-ring), S_F %.2f / %.2f; rim %.2f MPa, Goodman %.1f\n', ...

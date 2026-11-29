@@ -19,12 +19,15 @@
 %   Self-checks with expected value 0: the slide ties (u equal at the pairs)
 %   and the first-stage case reaction (bolt faces against the applied
 %   pinion force); the load balance of the web patch, of the static planet
-%   and of the static case loads (TC126). The planet tooth-root rating must
+%   and of the static case loads (TC126). The planet as built against the
+%   CATIA volumes and the involute teeth, and its bearing load zone (TC127).
+%   The planet tooth-root rating must
 %   be the one of the step 3.5 back-check (calc/results/step35/step35.mat).
 %   A missing value counts as a failure.
 %   The finite element models are checked against the step 2.8 3-D models
-%   (web frequencies, bare case mass and modes), the planet modes against an
-%   independent exact-tensor model, against the CATIA case volume,
+%   (web frequencies, bare case mass and modes), the planet modes of the
+%   study idealisation against an independent exact-tensor model, against
+%   the CATIA case volume,
 %   between modal and direct solutions, and against the 3-D toolbox model
 %   of the web.
 
@@ -77,13 +80,16 @@ res.TC98 = struct('m_case', C.mass, 'f_case_1', fb(1), 'f_case_2', fb(2), 'f_cas
                   'hot_sf_flange_1x', S.hot.case_flange(1), 'hot_sf_flange_2x', S.hot.case_flange(2), 'hot_sf_flange_3x', S.hot.case_flange(3), ...
                   'kT_star_1x', S.hot.kT_star(1), 'kT_star_2x', S.hot.kT_star(2), 'kT_star_3x', S.hot.kT_star(3), ...
                   'fs_reaction', max(abs(S.fscase.check.reaction + S.fscase.check.applied)) / max(abs(S.fscase.check.applied)));
-% planet: modes against an independent exact-tensor model, the K_v to S_F rescaling, the TE2 sensitivity; the
-% cycle maximum of von Mises against a sweep of the cycle
+% planet: modes of the study idealisation against an independent exact-tensor model, the K_v to S_F rescaling,
+% the TE2 sensitivity; the cycle maximum of von Mises against a sweep of the cycle
 P = S.planet;  kd = {'rx', 'y', 'ry', 'spin'};
 for k = 1:4
-    i = find(strcmp(P.kind, kd{k}), 1);
-    res.TC99.(['f_' kd{k}]) = P.f_all(i);
+    i = find(strcmp(P.base.kind, kd{k}), 1);
+    res.TC99.(['f_' kd{k}]) = P.base.f(i);
 end
+% TC127: the planet as built (teeth against CATIA, polar inertia, load zone with the clearance, roller mass)
+res.TC127 = struct('teeth_m', P.teeth.m, 'teeth_J', P.teeth.J, 'planet_J', P.J, 'zone_eps', P.zone.eps, ...
+                   'zone_Qmax', P.zone.Qmax, 'zone_psi_l', P.zone.psi_l, 'm_roller', P.m_roller);
 for h = 1:3
     res.TC99.(sprintf('SF_sp_%dx', h)) = P.h(h).SF_sp;
     res.TC99.(sprintf('SF_pr_%dx', h)) = P.h(h).SF_pr;
@@ -100,11 +106,11 @@ for k = 1:numel(cc.f)
     res.TC99.(sprintf('couple_direct_%d', cc.f(k))) = cc.F_direct(k);
 end
 % TC126: load balance of the models (0 when the loads are right): the web patch loads against the patch area and
-% its second moment, the static planet mesh forces against the bearing load and the share the rollers take, the
+% its second moment, the static planet mesh forces against the bearing load and the share the pin takes, the
 % thrust, 1 g and 1P loads of the case against their resultants and the 1P moment; and the planet rating taken
 % from the step 3.5 back-check with the 3-D pin tilt (ratio 1)
 res.TC126 = struct('web_patch_force', W0.patch_check(1), 'web_patch_moment', W0.patch_check(2), ...
-                   'planet_static_load', P.check_static(1), 'planet_static_rollers', P.check_static(2), ...
+                   'planet_static_load', P.check_static(1), 'planet_static_pin', P.check_static(2), ...
                    'case_thrust', C.load_check(1), 'case_1g', C.load_check(2), 'case_1P_force', C.load_check(3), ...
                    'case_1P_moment', C.load_check(4));
 f35 = fullfile('calc', 'results', 'step35', 'step35.mat');

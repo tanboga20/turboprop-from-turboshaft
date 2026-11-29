@@ -31,6 +31,18 @@ in.KA = 1.25;                               % application factor (STR-01): K_v,F
 % 1.3 / 1.5, beyond the linear face-load model (part of the face out of contact), so the planet modes and K_v,FE
 % keep the step 2.4 load pattern
 in.planet24 = struct('Kv', [1.150113466 1.156977452], 'c', [0.260734092 0.358889692], 'SF', [1.047488864 0.9967157316]);
+% planet bearing and pin as built (dy_planet_frf): Pd, operating diametral clearance of the full-complement planet
+% bearing (TBR with the supplier; the pin and the planet bore are its raceways, no fits); K_pin, support stiffness
+% of a pin in the carrier, [x y theta_x theta_y] (x tangential, y radial outward, tilts at the mid-face) [N/m,
+% N m/rad], from st_pin_support(st_inputs(), 0.006, [0.023 0.079], 'balanced'): the carrier of step 3.5 with the
+% four pins loaded + - + - (no net force or torque on the carrier: the 1x to 3x planet phasing never loads the
+% four pins in phase, and at the planet frequencies the carrier inertia holds its rigid motion), relative to the
+% hub (rounded; the 7.5 mm mesh gives the same within 0.7 %); one pin alone (the carrier free to wind up) gives
+% about 4.5e8 N/m in x and y
+in.planet_brg = struct('Pd', 15e-6, 'K_pin', [ 9.644e8 -2.37e6 -1.9e5  -1.88e6
+                                               -2.37e6  5.412e8 2.59e6 -8e4
+                                               -1.9e5   2.59e6  1.365e6 0
+                                               -1.88e6 -8e4     0       1.979e6]);
 in.SF_min = 1.5;                            % STR-01 tooth-root safety factor
 in.Hmax_web = 0.008;                        % m, the 3-D check of the web model (dy_web_check3d)
 in.h_axi = 1;                               % mm, 2-D section mesh of the gear blank (harmonic model, dy_web)

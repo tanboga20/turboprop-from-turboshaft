@@ -33,14 +33,18 @@ TC98  Planetary case: mass against the CATIA volume, the lowest modes of the bar
       factors (casting factor, gigacycle knock-down, steady bound and the 1P amplitude at each node) of the planetary case per band and
       of the first-stage case, from their copied peak stresses; the Goodman factor at the web roots, bare and with the
       ring.
-TC99  Planet: the modes (rx, y, ry, spin) against an independent hexahedral model (1%); the tooth-root
+TC99  Planet: the modes (rx, y, ry, spin) of the study idealisation (smeared teeth, rollers over the face, zero
+      clearance, rigid pin; solved beside the planet as built) against an independent hexahedral model (1%); the tooth-root
       safety factors rescaled with K_v,FE (S_F K_v of the step 3.5 back-check with the 3-D pin tilt, over K_v,FE);
       K_v at the TE2 sensitivity value; the cycle
       maximum of von Mises against a sweep of the cycle; the coupling of the planet to the ring and case by receptance
       against a direct solve of a two-DOF planet-mesh-case system.
 TC126 Load balance of the models: the web patch nodal loads, the static planet mesh forces and the share of the
-      rollers, the thrust, 1 g and 1P loads of the case; and the planet rating of dy_inputs against the step 3.5
-      back-check with the 3-D carrier pin tilt.
+      pin in the carrier, the thrust, 1 g and 1P loads of the case; and the planet rating of dy_inputs against the
+      step 3.5 back-check with the 3-D carrier pin tilt.
+TC127 Planet as built: the involute teeth (mass against the CATIA volume of the planet less its annulus, polar
+      inertia), the polar inertia of the planet model, the load zone of the planet bearing with the operating
+      clearance (Stribeck-Harris line contact, solved by bisection), the roller mass against the CATIA volume.
 
 Source: Phase 3 report, Section 3.6 ("Tests").
 """
@@ -86,6 +90,13 @@ F28 = {0: 9923.0, 4: 10100.0, 1: 10106.0, 6: 10321.0, 2: 10864.0, 3: 12459.0, 7:
 F28_CASE = (915.0, 977.0, 1684.0, 1726.0)              # lowest case modes (pairs counted once), step 2.8
 N28_CASE_1X = 9
 V_CASE_CATIA = 4096549.8e-9                            # m^3, cad/assy/part_volumes.csv
+# planet as built (TC127): cad/params/planet.txt, rollers.txt, sb_inputs (Dw 7.5, L_ends 14, full complement of 18),
+# cad/assy/part_volumes.csv; the planet bearing load of run_step36 is 2 F_t x 1.22 (F_t of the sun-planet mesh at
+# the rated torque, four planets); operating diametral clearance of dy_inputs (TBR)
+PL = dict(z=37, m=2.0, x=0.0, alpha=20.0, da=78.0, df=69.0, b=70.0, bore=53.0, rho=7830.0)
+V_PLANET_CATIA, V_ROLLERS_CATIA = 143673.7, 44413.4       # mm^3
+Z_ROLL, DW, L_WE, PD_OP = 18, 7.5, 56.0, 15e-3           # mm
+Z_SUN, Z_PLANETS = 45, 4
 
 # --- copied from the run (dump36) ---
 K1 = 884125907                       # N/m, first stage
@@ -135,12 +146,12 @@ FAMS = [                                    # in-band families: n, mesh harmonic
 CHECK = {'sig0_direct_2d': 39.621394, 'Win_direct_2d': 0.00698196001, 'I_direct_2d': 4.712049197e-06,
          'sig0_direct_3d': 12.47805222, 'Win_direct_3d': 0.000598102932,
          'f_2d': 10258.8051, 'sig0_2d': 13.3206679, 'Win_2d': 0.0005762207419}
-KV = ((1.022578975, 1.022417865), (1.371823146, 1.358212212), (1.115600846, 1.137924176))   # K_v,FE sun-planet / planet-ring, 1x 2x 3x
-SIG_CASE = (7.53250471, 5.183000205, 2.08625235)            # MPa, case peak over the brackets, 1x 2x 3x
+KV = ((1.023122906, 1.022963903), (1.142136607, 1.135622705), (1.273724676, 1.259350685))   # K_v,FE sun-planet / planet-ring, 1x 2x 3x
+SIG_CASE = (5.020468963, 5.138777249, 2.474621798)            # MPa, case peak over the brackets, 1x 2x 3x
 SIG_PASS = 12.21783804                             # MPa, largest planet-pass amplitude, slide bracket
 SIG_1P = 11.99066996                               # MPa, largest 1P amplitude, slide bracket
-SF_WORST_PARTS = ((4.410855324, 9.70871988, 12.88931533, 11.99066996), (1.880781935, 9.70871988, 12.88931533, 11.99066996), (0.6740009951, 9.70871988, 12.88931533, 11.99066996))   # MPa, slide shell minimum: mesh, pass, mean, 1P
-SF_FLANGE_PARTS = ((4.749242313, 10.15443546, 12.54748126, 11.46896386), (1.938779563, 9.964261011, 12.73801344, 11.75983023), (0.7107953473, 9.964261011, 12.73801344, 11.75983023))  # MPa, slide flange minimum
+SF_WORST_PARTS = ((2.022865715, 9.70871988, 12.88931533, 11.99066996), (1.10231322, 9.70871988, 12.88931533, 11.99066996), (0.7315805848, 9.70871988, 12.88931533, 11.99066996))   # MPa, slide shell minimum: mesh, pass, mean, 1P
+SF_FLANGE_PARTS = ((2.107309473, 9.964261011, 12.73801344, 11.75983023), (1.18224015, 9.964261011, 12.73801344, 11.75983023), (0.7557053222, 9.964261011, 12.73801344, 11.75983023))  # MPa, slide flange minimum
 FS_SIG = 10.83864033                               # MPa, first-stage case peak
 ROOT = (40.18322212, 101.0380206)                      # MPa, web roots nominal mean and once-per-rev alternating
 SIG_VIB = (100.1400939, 53.60363547)                   # MPa, largest vibratory stress, bare and with the ring
@@ -169,6 +180,43 @@ def shuttle(n_phase=720, n_strip=4000):
         im = sum(v * math.sin(2 * math.pi * k * j / n_phase) for j, v in enumerate(zc)) / n_phase
         return 2 * math.hypot(re, im)
     return harm(1), harm(2)
+
+
+def teeth():
+    # involute teeth of the planet: transverse thickness 2 r (s / d + inv a - inv a_r), held at the base circle below
+    # it; area and polar moment per section (midpoint rule)
+    a = math.radians(PL['alpha']);  rp = PL['z'] * PL['m'] / 2;  rb = rp * math.cos(a)
+    s_p = PL['m'] * (math.pi / 2 + 2 * PL['x'] * math.tan(a))
+    inv = lambda u: math.tan(u) - u
+    n = 200000;  r0, r1 = PL['df'] / 2, PL['da'] / 2;  h = (r1 - r0) / n
+    area = j2 = 0.0
+    for i in range(n):
+        r = r0 + (i + 0.5) * h;  rr = max(r, rb)
+        s = 2 * rr * (s_p / (2 * rp) + inv(a) - inv(math.acos(min(rb / rr, 1.0))))
+        area += PL['z'] * s * h;  j2 += PL['z'] * s * r * r * h
+    return area, j2
+
+
+def load_zone(F, Pd):
+    # line contact: Q = Qmax (1 - (1 - cos psi) / (2 eps))^(10/9), Qmax = F / (Z J_r), delta_r = delta_max + Pd / 2,
+    # eps = (1 - Pd / (2 delta_r)) / 2, delta_max = 2 x 3.84e-5 Qmax^0.9 / L^0.8 (two contacts) [mm]; bisection on eps
+    def jr(e):
+        pl = math.acos(1 - 2 * e);  n = 4000;  h = 2 * pl / n;  s = 0.0
+        for i in range(n + 1):
+            u = -pl + i * h
+            v = max(1 - (1 - math.cos(u)) / (2 * e), 0.0) ** (10 / 9) * math.cos(u)
+            s += v * (1 if i in (0, n) else (4 if i % 2 else 2))
+        return s * h / 3 / (2 * math.pi)
+    def g(e):
+        dmax = 2 * 3.84e-5 * (F / (Z_ROLL * jr(e))) ** 0.9 / L_WE ** 0.8
+        return e - (1 - Pd / (2 * (dmax + Pd / 2))) / 2
+    lo, hi = 1e-3, 0.5
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if g(mid) > 0: hi = mid
+        else: lo = mid
+    e = (lo + hi) / 2
+    return e, F / (Z_ROLL * jr(e)), math.acos(1 - 2 * e)
 
 
 def keys(fams):
@@ -346,17 +394,34 @@ def main():
     add('TC98', 'fs_reaction', 0, 0.04)
     # load balance of the models (expected 0): the web patch nodal loads against the patch area and its second
     # moment (exact for the quadratic edges), the static planet mesh forces against the bearing load 2 F_t (the
-    # face asymmetry leaves a small residue) and the share of the rollers (the weak spin restraint takes almost
+    # face asymmetry leaves a small residue) and the share of the pin (the weak spin restraint takes almost
     # nothing), the case loads against the thrust, the 1 g pair, the 1P pair and the 1P moment
     add('TC126', 'web_patch_force', 0, 1e-9)
     add('TC126', 'web_patch_moment', 0, 1e-9)
     add('TC126', 'planet_static_load', 0, 0.01)
-    add('TC126', 'planet_static_rollers', 0, 1e-3)
+    add('TC126', 'planet_static_pin', 0, 1e-3)
     for k in ('case_thrust', 'case_1g', 'case_1P_force', 'case_1P_moment'):
         add('TC126', k, 0, 1e-3)
     # the planet tooth-root rating of dy_inputs (planet24) is the step 3.5 back-check with the 3-D pin tilt
     for k in ('planet24_SF_sp', 'planet24_SF_pr', 'planet24_Kv_sp', 'planet24_Kv_pr'):
         add('TC126', k, 1.0, 1e-6)
+
+    # TC127 planet as built: teeth against CATIA, polar inertia, load zone with the clearance, roller mass
+    area, j2 = teeth()
+    rho, b = PL['rho'], PL['b']
+    v_ann = math.pi / 4 * (PL['df'] ** 2 - PL['bore'] ** 2) * b
+    add('TC127', 'teeth_m', rho * (V_PLANET_CATIA - v_ann) * 1e-9, 2e-3)        # the CAD teeth (chamfers: 0.05 %)
+    add('TC127', 'teeth_J', rho * j2 * b * 1e-15, 1e-4)
+    ri, ro = PL['bore'] / 2e3, PL['df'] / 2e3
+    # (the tetrahedral annulus holds its polar inertia within about 1 % of the exact cylinder)
+    add('TC127', 'planet_J', rho * math.pi / 2 * (ro ** 4 - ri ** 4) * b * 1e-3 + rho * j2 * b * 1e-15, 1e-2)
+    T_sun = T1 * 110 / 31                                    # first-stage ratio z2 / z1 (gd_inputs)
+    Ft_p = 2000 * T_sun / Z_PLANETS / (Z_SUN * PL['m'])      # sun-planet tangential force, standard centre distance
+    eps, qmax, psi_l = load_zone(2 * Ft_p * 1.22, PD_OP)
+    add('TC127', 'zone_eps', eps, 2e-3)
+    add('TC127', 'zone_Qmax', qmax, 2e-3)
+    add('TC127', 'zone_psi_l', psi_l, 2e-3)
+    add('TC127', 'm_roller', rho * V_ROLLERS_CATIA / Z_ROLL * 1e-9, 5e-3)
 
     with open(OUT, 'w', newline='') as f:
         w = csv.writer(f)

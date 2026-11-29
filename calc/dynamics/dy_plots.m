@@ -122,10 +122,12 @@ set(findall(fig, '-property', 'FontName'), 'FontName', 'Arial');
 exportgraphics(fig, fullfile(out_dir, ['response_' lang '.png']), 'Resolution', 150);
 close(fig);
 
-% web and ring: largest amplitude ratio of the rule families against the ring section, per groove offset
-fig = figure('Visible', 'off', 'Position', [100 100 1200 480]);
+% web and ring: largest amplitude ratio of the rule families against the ring section, per groove offset (only
+% when a ring search was run; one ring, the fixed design decision: the bars alone)
+T = S.web.ring_trade;  ev = unique(T.e_mm)';  trade = height(T) > 1;
+fig = figure('Visible', 'off', 'Position', [100 100 700 + 500 * trade 480]);
+if trade
 subplot(1, 2, 1);  hold on;  grid on
-T = S.web.ring_trade;  ev = unique(T.e_mm)';
 for e = ev
     k = T.e_mm == e;
     plot(T.mass_kg(k), T.s_max(k), '-o', 'LineWidth', 1.5, 'MarkerSize', 4);
@@ -141,7 +143,11 @@ else
     title('Damping ring: amplitude ratio against ring mass');
     legend([arrayfun(@(e) sprintf('e = %g mm', e), ev, 'UniformOutput', false), {'rule s = 0.6', 'chosen ring'}]);
 end
-subplot(1, 2, 2);  hold on;  grid on
+subplot(1, 2, 2);
+else
+axes('Position', [0.09 0.12 0.88 0.72]);              % room above for the title and the NOT VALID line
+end
+hold on;  grid on
 ib = S.web.inband;  k = find(ib.slips & ib.h == 1);
 x = 1:numel(k);
 bar(x, [ib.sig_bare(k), ib.sig_ring_MPa(k)]);

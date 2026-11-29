@@ -405,8 +405,27 @@ classdef M1Test < matlab.unittest.TestCase
             % the check n_keep >= 1; in stage1 and stage2 the check v <= v_max. Exactly
             % these are taken out of the live trace (each must be there), and the rest is
             % written as the fixture was and compared with it.
+            % Three texts of select are left out of the comparison as well: its formula
+            % and its two notes. The fixture holds them as they were when the mass limit
+            % was the only one, and they now describe the three limits (mass, pitch line
+            % speed, minimum offset) and the counts that follow, so they must differ from
+            % the fixture's; here they must name v_max and offset_min, and the fixture's
+            % texts take their place before the bytes are compared.
             E = tc.Study.E;
+            pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json');
+            was = entryOf(traceFixture('read', pinned), 'select');
             k = find(strcmp({E.id}, 'select'));
+            for f = {'formula_tex', 'note_tr', 'note_en'}
+                tc.verifyNotEqual(E(k).(f{1}), was.(f{1}), f{1});
+                E(k).(f{1}) = was.(f{1});
+            end
+            now = tc.Study.E(k);
+            tc.verifySubstring(now.formula_tex, 'v_{max,j}'); tc.verifySubstring(now.formula_tex, 'offset_{min}');
+            for note = {now.note_tr, now.note_en}
+                tc.verifySubstring(note{1}, 'v_max'); tc.verifySubstring(note{1}, 'offset_min');
+                tc.verifySubstring(note{1}, 'NASA RP-1152');
+                tc.verifySubstring(note{1}, 'n_keep = n_within − n_plv − n_offset');
+            end
             E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,1', 'v_max,2', 'offset_min'});
             E(k).outputs = withoutRows(tc, E(k).outputs, {'n_keep', 'n_plv', 'n_offset'});
             E(k).checks = withoutCheck(tc, E(k).checks, 'n_keep', '>=', 1);
@@ -417,7 +436,6 @@ classdef M1Test < matlab.unittest.TestCase
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             live = fullfile(folder, 'live.json');
             traceFixture('write', live, E);
-            pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json');
             % entry by entry first, which names a difference; then the bytes
             tc.verifyEqual(traceFixture('read', live), traceFixture('read', pinned));
             tc.verifyTrue(isequal(bytesOf(live), bytesOf(pinned)), 'the trace differs from the fixture');

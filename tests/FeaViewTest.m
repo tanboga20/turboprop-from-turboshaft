@@ -457,13 +457,25 @@ end
 
 function verifyIntro(tc, app, lang)
 % The three sentences above the cards, in the language; the source and the reproduction
-% cite the commit of the set, 1d3a208, and no longer that of the earlier set.
-intro = strjoin(cellstr(app.FeaIntro.Text), newline);
+% cite the commit of the set, 1d3a208, and no longer that of the earlier set. Parts of
+% them as the set's note (KAYNAK.md) words them, written here by hand: the step list in
+% the source, the runs and their times in the reproduction.
+lines = cellstr(app.FeaIntro.Text);
+tc.assertNumElements(lines, 3, 'the frame, the source and the reproduction');
+intro = strjoin(lines, newline);
 for id = {'ui_fea_frame', 'ui_fea_source', 'ui_fea_repro'}
     tc.verifySubstring(intro, gbd.ui.str(id{1}, lang), id{1});
 end
 tc.verifyEqual(count(intro, '1d3a208'), 2, [lang ': the commit in the source and the reproduction']);
 tc.verifyFalse(contains(intro, 'f9147e8'), [lang ': the commit of the earlier set']);
+part = struct('tr', {{'(adım 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
+        'run_step28 ve run_step28v, run_step35 ve run_step36', 'yaklaşık 25 + 20, 25 ve 70 dk'}}, ...
+    'en', {{'(step 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
+        'run_step28 and run_step28v, run_step35 and run_step36', 'about 25 + 20, 25 and 70 min'}});
+sentence = [2 3 3];                                         % the source, then the reproduction twice
+for j = 1:3
+    tc.verifySubstring(lines{sentence(j)}, part.(lang){j}, [lang ': ' part.(lang){j}]);
+end
 end
 
 function verifyNote(tc, app, lang)

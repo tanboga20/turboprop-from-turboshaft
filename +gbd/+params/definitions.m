@@ -1,6 +1,6 @@
-function [defs, rules, constants] = definitions()
+function [defs, rules] = definitions()
 %DEFINITIONS Parameter definitions of the gearbox designer, one entry per parameter.
-%   [defs, rules, constants] = gbd.params.definitions()
+%   [defs, rules] = gbd.params.definitions()
 %
 %   defs is a 1xN struct array, in input-step order, with the fields
 %     id           parameter name; also its field name in Registry.toStruct
@@ -30,22 +30,27 @@ function [defs, rules, constants] = definitions()
 %     kind         'whole' (every element a whole number), 'bound' (value op bound) or
 %                  'choice' (one of allowed)
 %     op           '>=', '>' (lower bounds), '<=' or '<' (upper bounds) of a bound; ''
-%     depends      ids the bound is computed from. The bound does not apply while one
-%                  of them is unfilled or an optional input not given, and is unknown
-%                  while one is in conflict. The conflict names the inputs behind them.
-%                  {} for the other kinds. They stand for inputs of the step of id or
-%                  an earlier one (directly or through derived values): the conflict
-%                  then falls on id, the input of the later step, and the app, which
-%                  keeps the steps after an incomplete one closed, never locks the step
-%                  a bound's input is entered in (ConflictTest checks it)
+%     depends      ids the bound, or the allowed list of a choice rule, is computed
+%                  from. The rule does not apply while one of them is unfilled or an
+%                  optional input not given, and a bound is unknown while one is in
+%                  conflict. The conflict names the inputs behind them. {} for the other
+%                  kinds. They stand for inputs of the step of id or an earlier one
+%                  (directly or through derived values): the conflict then falls on id,
+%                  the input of the later step, and the app, which keeps the steps after
+%                  an incomplete one closed, never locks the step a rule's input is
+%                  entered in (ConflictTest checks it)
 %     bound        @(v) ... value of the bound; [] for the other kinds
-%     allowed      choices a 'choice' rule allows (cellstr); {} for the other kinds
-%     reason_tr, reason_en   why the value breaks the rule: @(v, f) text for a bound,
-%                  f.num(x) giving a number and f.val(id) a value with its unit, both in
-%                  the number format of the text's language (gbd.ui.fmt); text for a
-%                  choice; '' for a whole number (the registry words it)
-%
-%   constants holds the named numbers of the rules: M1_ratio_min and M1_ratio_max.
+%     allowed      choices a 'choice' rule allows: a cellstr, or @(v) ... computing the
+%                  cellstr from the current values (depends then lists what it reads);
+%                  {} for the other kinds
+%     reason_tr, reason_en   why the value breaks the rule: @(v, f) text for a bound and
+%                  for a choice rule that computes its allowed list, f.num(x) giving a
+%                  number and f.val(id) a value with its unit, both in the number format
+%                  of the text's language f.lang (gbd.ui.fmt); for such a choice rule the
+%                  text is all that follows the value, what to choose or change included.
+%                  Text for a choice rule with a fixed list, after which the registry
+%                  names the choices to choose from; '' for a whole number (the registry
+%                  words it)
 %
 %   Units: power kW, shaft speed rpm, lengths m, airspeed km/h, altitude m. The
 %   formulas convert: W = 1000 kW, m/s = (km/h)/3.6, rad/s = rpm 2 pi/60. Speeds of
@@ -53,13 +58,12 @@ function [defs, rules, constants] = definitions()
 %   sea-level value gbd.phys.isa(0). n_cruise_pct is the propeller speed in cruise as a
 %   percentage of the rated propeller speed n_prop_rpm: the tip Mach limit holds in
 %   cruise, at that speed.
-
-% Overall ratio limits of the M1 search: the first-stage ratio range times the planet
-% ratio range of legacy rgb_inputs (2.6 x 2.667 and 3.8 x 9.778).
-% They must equal gbd.arch.m1.ratioRange (M1Test checks it).
-M1_RATIO_MIN = 6.933;
-M1_RATIO_MAX = 37.156;
-constants = struct('M1_ratio_min', M1_RATIO_MIN, 'M1_ratio_max', M1_RATIO_MAX);
+%
+%   The architectures come from gbd.arch.catalog: architecture is 'auto' (every
+%   architecture that passes the screening) or a code of the catalog. The axis and the
+%   rotation asked for ('any' asks for none) decide which architectures are selectable
+%   (gbd.arch.selectable), and the propeller speed must give a ratio inside the hull of
+%   their ratio windows (gbd.arch.hull).
 
 defs = [
     % ---- Step 1: design drivers
@@ -86,8 +90,15 @@ defs = [
     num(1, 'h_cruise_m', 'm', 'Seyir irtifası (ISA)', 'Cruise altitude (ISA)', [], 0, 11000)
     pick(1, 'aircraft_type', 'Uçak tipi', 'Aircraft type', {'uav', 'crewed'}, [])
     num(1, 'MTOW_kg', 'kg', 'Azami kalkış kütlesi', 'Maximum take-off mass', [], 100, 250000)
+    % 'any': either axis will do
     pick(1, 'axis_layout', 'Pervane ekseni yerleşimi', 'Propeller axis layout', ...
-        {'offset', 'coaxial'}, [])
+        {'offset', 'coaxial', 'any'}, [])
+    % 'any': either direction will do
+    pick(1, 'prop_rotation', 'Pervane dönüş yönü (motor çıkış miline göre)', ...
+        'Propeller direction of rotation (relative to the engine output shaft)', ...
+        {'same', 'opposite', 'any'}, 'any')
+    % 'auto' designs every architecture that passes the screening; a code forces one
+    pick(1, 'architecture', 'Mimari', 'Architecture', [{'auto'}, {gbd.arch.catalog().code}], 'auto')
     pick(1, 'prop_config', 'Pervane düzeni', 'Propeller configuration', ...
         {'tractor', 'pusher'}, [])
 
@@ -194,17 +205,17 @@ rules = [
             '(V/a = %s ≥ M_tip_max = %s; a = %s), so no propeller speed meets the limit'], ...
             f.num(v.V_cruise_kmh / 3.6 / v.a_cruise_ms), f.val('M_tip_max'), f.val('a_cruise_ms')))
 
-    % ---- the propeller speed: M1 ratio range, tip Mach in cruise, static tip Mach
-    boundRule('n_prop_rpm', '>=', {'n_out_rpm'}, @(v) v.n_out_rpm / M1_RATIO_MAX, ...
-        @(v, f) sprintf('M1''in en büyük dişli oranını aşıyor (i = n_out_rpm/n_prop_rpm = %s > %s)', ...
-            f.num(v.n_out_rpm / v.n_prop_rpm), f.num(M1_RATIO_MAX)), ...
-        @(v, f) sprintf('needs a gear ratio above the largest of M1 (i = n_out_rpm/n_prop_rpm = %s > %s)', ...
-            f.num(v.n_out_rpm / v.n_prop_rpm), f.num(M1_RATIO_MAX)))
-    boundRule('n_prop_rpm', '<=', {'n_out_rpm'}, @(v) v.n_out_rpm / M1_RATIO_MIN, ...
-        @(v, f) sprintf('M1''in en küçük dişli oranının altında kalıyor (i = n_out_rpm/n_prop_rpm = %s < %s)', ...
-            f.num(v.n_out_rpm / v.n_prop_rpm), f.num(M1_RATIO_MIN)), ...
-        @(v, f) sprintf('needs a gear ratio below the smallest of M1 (i = n_out_rpm/n_prop_rpm = %s < %s)', ...
-            f.num(v.n_out_rpm / v.n_prop_rpm), f.num(M1_RATIO_MIN)))
+    % ---- the propeller speed: the ratio hull of the architectures, tip Mach in cruise,
+    % static tip Mach. The ratio i = n_out_rpm/n_prop_rpm must lie in the hull of the
+    % ratio windows of the architectures the design may take (gbd.arch.hull: the
+    % selectable ones for auto, else the forced one); a ratio in a gap between two
+    % windows is inside the hull, and the screening of the run reports it.
+    boundRule('n_prop_rpm', '>=', {'n_out_rpm', 'architecture', 'axis_layout', 'prop_rotation'}, ...
+        @(v) v.n_out_rpm / gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'hi'), ...
+        @(v, f) hullReason(v, f), @(v, f) hullReason(v, f))
+    boundRule('n_prop_rpm', '<=', {'n_out_rpm', 'architecture', 'axis_layout', 'prop_rotation'}, ...
+        @(v) v.n_out_rpm / gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'lo'), ...
+        @(v, f) hullReason(v, f), @(v, f) hullReason(v, f))
     boundRule('n_prop_rpm', '<=', {'n_prop_max_rpm'}, @(v) v.n_prop_max_rpm, ...
         @(v, f) [sprintf('uç Mach sınırıyla çelişiyor (M_tip_max = %s', f.val('M_tip_max')) ...
             atSpeed('; bu devirde seyirde M_tip = %s', v.M_tip_cruise, f) ')'], ...
@@ -217,10 +228,17 @@ rules = [
             f.val('M_tip_static_max')) atSpeed('; bu devirde M_tip_static = %s', v.M_tip_static, f) ')'], ...
         @(v, f) [sprintf('conflicts with the static tip Mach limit (M_tip_static_max = %s', ...
             f.val('M_tip_static_max')) atSpeed('; at this speed M_tip_static = %s', v.M_tip_static, f) ')'])
+    % a sonic tip at take-off, M_tip_static = 1, whether or not that limit is given: the
+    % speed 60 a(0)/(pi D_prop_m) itself is not allowed
+    boundRule('n_prop_rpm', '<', {'D_prop_m'}, @(v) 60 * gbd.phys.isa(0) / (pi * v.D_prop_m), ...
+        @(v, f) 'statik uç Mach 1''e ulaşıyor (ses üstü uç hızı)', ...
+        @(v, f) 'the static tip Mach number reaches 1 (supersonic tip speed)')
 
-    % ---- Plan 1 designs the M1 architecture only
-    choiceRule('axis_layout', {'offset'}, 'M1 kaçık eksen ister; eş eksenli mimariler Plan 2''de', ...
-        'M1 needs an offset propeller axis; coaxial architectures come in Plan 2')
+    % ---- the architecture: auto while some architecture gives the propeller axis and
+    % rotation asked for, or one of those (gbd.arch.allowedChoices)
+    choiceRule('architecture', @(v) gbd.arch.allowedChoices(v.axis_layout, v.prop_rotation), ...
+        {'axis_layout', 'prop_rotation'}, @(v, f) architectureReason(v, f), ...
+        @(v, f) architectureReason(v, f))
     ].';
 end
 
@@ -260,9 +278,10 @@ function r = boundRule(id, op, depends, bound, tr, en)
 r = rule(id, 'bound', op, depends, bound, {}, tr, en);
 end
 
-function r = choiceRule(id, allowed, tr, en)
-% Choice input id must be one of allowed.
-r = rule(id, 'choice', '', {}, [], allowed, tr, en);
+function r = choiceRule(id, allowed, depends, tr, en)
+% Choice input id must be one of allowed: a cellstr (depends {}, tr and en texts), or
+% @(v) ... computing it from the values of depends (tr and en @(v, f) texts).
+r = rule(id, 'choice', '', depends, [], allowed, tr, en);
 end
 
 function r = rule(id, kind, op, depends, bound, allowed, tr, en)
@@ -290,4 +309,93 @@ if isfinite(x)
 else
     s = '';
 end
+end
+
+function s = hullReason(v, f)
+% Why the ratio of the propeller speed is outside the ratio hull, in the language of f:
+% the ratio (two decimals), the architectures behind the hull and the hull (three
+% decimals, as the windows of gbd.arch.catalog are given), e.g. "i = 44,00,
+% seçilebilir mimarilerin (M1) oran pencerelerinin zarfı 6,933 – 37,156 dışında".
+if strcmp(v.architecture, 'auto')
+    codes = gbd.arch.selectable(v.axis_layout, v.prop_rotation);
+else
+    codes = {v.architecture};
+end
+i = gbd.ui.fmt(v.n_out_rpm / v.n_prop_rpm, f.lang, 'Decimals', 2);
+lo = gbd.ui.fmt(gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'lo'), f.lang, 'Decimals', 3);
+hi = gbd.ui.fmt(gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'hi'), f.lang, 'Decimals', 3);
+if strcmp(f.lang, 'tr')
+    s = sprintf('i = %s, seçilebilir mimarilerin (%s) oran pencerelerinin zarfı %s – %s dışında', ...
+        i, strjoin(codes, ', '), lo, hi);
+else
+    s = sprintf('i = %s, outside the hull of the ratio windows of the selectable architectures (%s), %s – %s', ...
+        i, strjoin(codes, ', '), lo, hi);
+end
+end
+
+function s = architectureReason(v, f)
+% Why the architecture does not fit the propeller axis and rotation asked for, then what
+% to choose or change, in the language of f. A forced architecture names itself and
+% each property that does not match ("M1 kaçık eksen ister; axis_layout = coaxial ile
+% çelişiyor"); auto, which conflicts only when no architecture is selectable, names the
+% axis and the rotation asked for.
+tr = strcmp(f.lang, 'tr');
+codes = gbd.arch.selectable(v.axis_layout, v.prop_rotation);
+if strcmp(v.architecture, 'auto')
+    if tr
+        s = sprintf(['axis_layout = %s ve prop_rotation = %s ile seçilebilir mimari yok; ' ...
+            'axis_layout ya da prop_rotation değiştirin'], v.axis_layout, v.prop_rotation);
+    else
+        s = sprintf(['no architecture is selectable with axis_layout = %s and prop_rotation = %s; ' ...
+            'change axis_layout or prop_rotation'], v.axis_layout, v.prop_rotation);
+    end
+    return
+end
+C = gbd.arch.catalog();
+a = C(strcmp({C.code}, v.architecture));
+does = {};                                  % what the architecture needs or does
+asked = {};                                 % the values asked for against it
+if ~any(strcmp(v.axis_layout, {'any', a.axis}))
+    does{end + 1} = propertyText('axis', a.axis, tr);
+    asked{end + 1} = ['axis_layout = ' v.axis_layout];
+end
+if ~any(strcmp(v.prop_rotation, {'any', a.rotation}))
+    does{end + 1} = propertyText('rotation', a.rotation, tr);
+    asked{end + 1} = ['prop_rotation = ' v.prop_rotation];
+end
+if tr
+    s = sprintf('%s %s; %s ile çelişiyor', a.code, strjoin(does, ' ve '), strjoin(asked, ' ve '));
+    if isempty(codes)
+        s = [s '. axis_layout ya da prop_rotation değiştirin'];
+    else
+        s = sprintf('%s. Otomatik ya da şunlardan birini seçin: %s', s, strjoin(codes, ', '));
+    end
+else
+    s = sprintf('%s %s; conflicts with %s', a.code, strjoin(does, ' and '), strjoin(asked, ' and '));
+    if isempty(codes)
+        s = [s '. Change axis_layout or prop_rotation'];
+    else
+        s = sprintf('%s. Choose automatic or one of these: %s', s, strjoin(codes, ', '));
+    end
+end
+end
+
+function s = propertyText(what, value, tr)
+% What an architecture with the axis or the rotation value needs or does, in Turkish
+% (tr) or English.
+switch [what ' ' value]
+    case 'axis offset'
+        t = {'kaçık eksen ister', 'needs an offset propeller axis'};
+    case 'axis coaxial'
+        t = {'eş eksen ister', 'needs a coaxial propeller axis'};
+    case 'rotation opposite'
+        t = {'pervaneyi motor çıkış miline göre ters döndürür', ...
+            'turns the propeller opposite to the engine output shaft'};
+    case 'rotation same'
+        t = {'pervaneyi motor çıkış miline göre aynı yönde döndürür', ...
+            'turns the propeller in the same direction as the engine output shaft'};
+    otherwise
+        error('gbd:params:definitions', 'gbd.arch.catalog: unknown %s %s.', what, value);
+end
+s = t{2 - tr};
 end

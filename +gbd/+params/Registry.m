@@ -44,10 +44,12 @@ classdef Registry < handle
 %                                bound they must keep is known
 %
 %   A number input conflicts when it lies outside its live range (its static [lo, hi]
-%   narrowed by the bound rules of the definitions), when it must be a whole number and
-%   is not, or when a choice rule does not allow it. A bound that cannot be computed
-%   because a value it needs is in conflict leaves its side of the range unknown (NaN)
-%   and unchecked until that conflict is fixed.
+%   narrowed by the bound rules of the definitions) or when it must be a whole number
+%   and is not; a choice input when a choice rule does not allow it. A bound that cannot
+%   be computed because a value it needs is in conflict leaves its side of the range
+%   unknown (NaN) and unchecked until that conflict is fixed. A choice rule may compute
+%   its allowed choices from other values: like a bound it applies once they are given,
+%   and its conflict names the inputs behind them.
 %
 %   Errors: gbd:params:derived (set on a derived id; the message names the inputs to
 %   change), gbd:params:value (value of the wrong type, shape or choice; NaN only for an
@@ -165,7 +167,7 @@ classdef Registry < handle
                 if strcmp(d.type, 'number')
                     c = obj.numberConflict(k, f);
                 else
-                    c = obj.choiceConflict(k);
+                    c = obj.choiceConflict(k, f);
                 end
                 C = [C, c]; %#ok<AGROW>
             end
@@ -379,14 +381,30 @@ classdef Registry < handle
             end
         end
 
-        function c = choiceConflict(obj, k)
-            % The first choice rule that does not allow the current choice.
+        function c = choiceConflict(obj, k, f)
+            % The first choice rule that does not allow the current choice; f.tr and
+            % f.en from textTools. A rule with a fixed list names its choices; one that
+            % computes its list applies once its depends are given, names the inputs
+            % behind them, and its reasons give the whole text after the value.
             d = obj.defs(k);
             x = obj.vals.(d.id);
             c = noConflicts();
             for r = obj.ruleOf{k}
                 rule = obj.rules(r);
-                if strcmp(rule.kind, 'choice') && ~any(strcmp(x, rule.allowed))
+                if ~strcmp(rule.kind, 'choice')
+                    continue
+                end
+                if isa(rule.allowed, 'function_handle')
+                    j = obj.ruleDeps{r};
+                    if any(arrayfun(@(p) obj.isBlank(p, obj.vals.(obj.defs(p).id)), j)) ...
+                            || any(strcmp(x, rule.allowed(obj.vals)))
+                        continue
+                    end
+                    c = conflict(d, obj.ruleWith{r}, NaN, NaN, ...
+                        sprintf('%s = %s, %s.', d.id, x, rule.reason_tr(obj.vals, f.tr)), ...
+                        sprintf('%s = %s: %s.', d.id, x, rule.reason_en(obj.vals, f.en)));
+                    return
+                elseif ~any(strcmp(x, rule.allowed))
                     c = conflict(d, cell(1, 0), NaN, NaN, ...
                         sprintf('%s = %s, %s. %s seçin.', d.id, x, rule.reason_tr, orList(rule.allowed, 'ya da')), ...
                         sprintf('%s = %s: %s. Choose %s.', d.id, x, rule.reason_en, orList(rule.allowed, 'or')));
@@ -497,8 +515,13 @@ for r = 1:numel(rules)
                 && isa(rule.bound, 'function_handle') && ~isempty(rule.depends) ...
                 && isa(rule.reason_tr, 'function_handle') && isa(rule.reason_en, 'function_handle');
         case 'choice'
-            ok = strcmp(d.type, 'choice') && ~isempty(rule.allowed) && all(ismember(rule.allowed, d.choices)) ...
-                && ischar(rule.reason_tr) && ischar(rule.reason_en);
+            if isa(rule.allowed, 'function_handle')        % computed from its depends
+                ok = strcmp(d.type, 'choice') && ~isempty(rule.depends) ...
+                    && isa(rule.reason_tr, 'function_handle') && isa(rule.reason_en, 'function_handle');
+            else
+                ok = strcmp(d.type, 'choice') && iscellstr(rule.allowed) && ~isempty(rule.allowed) ...
+                    && all(ismember(rule.allowed, d.choices)) && ischar(rule.reason_tr) && ischar(rule.reason_en);
+            end
         otherwise
             ok = false;
     end

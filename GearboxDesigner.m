@@ -882,14 +882,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function items = choiceItems(app, d, lang)
-            % Names of the choices of d: the library names for the engines, the
-            % dictionary rows choice_<id>_<choice> for the others.
+            % Names of the choices of d: the library names for the engines, the short
+            % name of each architecture code (dictionary rows arch_<code>_short), the
+            % dictionary rows choice_<id>_<choice> for the others (auto included).
             items = cell(1, numel(d.choices));
             for j = 1:numel(d.choices)
                 c = d.choices{j};
                 k = find(app.Engines.id == c, 1);
                 if strcmp(d.id, 'engine_id') && ~isempty(k)
                     items{j} = char(app.Engines.(['name_' lang])(k));
+                elseif strcmp(d.id, 'architecture') && ~strcmp(c, 'auto')
+                    items{j} = gbd.ui.str(['arch_' c '_short'], lang);
                 else
                     items{j} = gbd.ui.str(['choice_' d.id '_' c], lang);
                 end

@@ -4,11 +4,11 @@ classdef M1Test < matlab.unittest.TestCase
 %   adapter, the design torque, a ratio outside the range of M1 and no tooth set found
 %   (the failure tests also check the English message; each message writes its numbers
 %   in the format of its language, Turkish 6,93 and English 6.93). The others cover the
-%   ratio limits of the parameter model, the mapping onto the legacy inputs, a coaxial
-%   layout, the trace of a failed run, sets without a valid design, the mass limit,
-%   duplicate planet counts, a failed check, malformed inputs, the content of the study
-%   trace and its texts (shared study run of the class setup), and the legacy lines its
-%   citations point at.
+%   ratio window and the other properties of M1 in the architecture catalog, the
+%   mapping onto the legacy inputs, a coaxial layout, the trace of a failed run, sets
+%   without a valid design, the mass limit, duplicate planet counts, a failed check,
+%   malformed inputs, the content of the study trace and its texts (shared study run of
+%   the class setup), and the legacy lines its citations point at.
 
     properties (Constant)
         Ids = {'derived.torque', 'derived.ratio', 'derived.tip', 'arch.m1.screen', ...
@@ -78,11 +78,17 @@ classdef M1Test < matlab.unittest.TestCase
 
         % ---- ratio limits and input mapping
         function testRatioRangeEqualsParameterModel(tc)
-            % the propeller speed rule of gbd.params.definitions uses the same limits
+            % the window of M1 in the architecture catalog, which bounds the propeller
+            % speed in the parameter model, is the ratio range of its tooth-count search
             [lo, hi] = gbd.arch.m1.ratioRange(rgb_inputs());
-            [~, ~, k] = gbd.params.definitions();
-            tc.verifyEqual([lo, hi], [k.M1_ratio_min, k.M1_ratio_max]);
+            C = gbd.arch.catalog();
+            M1 = C(strcmp({C.code}, 'M1'));
+            tc.assertNumElements(M1, 1);
+            tc.verifyEqual(M1.window, [lo, hi]);
             tc.verifyEqual([lo, hi], [6.933, 37.156]);
+            % its propeller axis and rotation, one power path, the inputs only it reads
+            tc.verifyEqual({M1.axis, M1.rotation, M1.paths}, {'offset', 'opposite', 1});
+            tc.verifyEqual(M1.reads, {'planet_counts'});
         end
 
         function testStudyMapsOntoLegacyInputs(tc)

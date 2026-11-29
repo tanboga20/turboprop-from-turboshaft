@@ -67,6 +67,8 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'aircraft_type'  'driver'     1 ''      'choice'
                 'MTOW_kg'        'driver'     1 'kg'    'number'
                 'axis_layout'    'driver'     1 ''      'choice'
+                'prop_rotation'  'driver'     1 ''      'choice'
+                'architecture'   'driver'     1 ''      'choice'
                 'prop_config'    'driver'     1 ''      'choice'
                 'omega_out_rads' 'derived'    1 'rad/s' 'number'
                 'T_TO_Nm'        'derived'    1 'N·m'   'number'
@@ -102,8 +104,11 @@ classdef RegistryTest < matlab.unittest.TestCase
             tc.verifyEqual([defs.step], [T{:, 3}]);
             tc.verifyEqual({defs.unit}, T(:, 4)');
             tc.verifyEqual({defs.type}, T(:, 5)');
+            % the architectures are those of the catalog, after auto
             choices = struct('engine_id', {{'study_t700', 'custom'}}, ...
-                'aircraft_type', {{'uav', 'crewed'}}, 'axis_layout', {{'offset', 'coaxial'}}, ...
+                'aircraft_type', {{'uav', 'crewed'}}, 'axis_layout', {{'offset', 'coaxial', 'any'}}, ...
+                'prop_rotation', {{'same', 'opposite', 'any'}}, ...
+                'architecture', {[{'auto'}, {gbd.arch.catalog().code}]}, ...
                 'prop_config', {{'tractor', 'pusher'}}, 'gear_steel', {{'carb_1500', 'carb_1300'}}, ...
                 'objective', {{'min_mass'}});
             for d = defs
@@ -167,7 +172,8 @@ classdef RegistryTest < matlab.unittest.TestCase
             given = struct('T_lim_Nm', NaN, 'K_transient', 1.375, 'n_cruise_pct', 100, ...
                 'thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
                 'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'M_tip_static_max', NaN, ...
-                'objective', 'min_mass');                    % NaN: optional, not given
+                'objective', 'min_mass', 'prop_rotation', 'any', ...
+                'architecture', 'auto');                     % NaN: optional, not given
             defs = gbd.params.definitions();
             for d = defs(~strcmp({defs.kind}, 'derived'))
                 if isfield(given, d.id)
@@ -276,6 +282,47 @@ classdef RegistryTest < matlab.unittest.TestCase
                     toyEntry('q', 'derived', {'p'}, @(v) 2 * v.p, [])];
             tc.verifyError(@() gbd.params.Registry(defs), 'gbd:params:definitions');
         end
+
+        function testChoiceRuleWithComputedAllowedList(tc)
+            % A choice rule may compute its allowed choices from other values: it applies
+            % only once they are given, its conflict names the inputs behind them, and
+            % its reasons, functions of the values, give the whole text after the value.
+            % A rule with a fixed list keeps the advice to choose one of it.
+            defs = [toyChoice('shape', {'round', 'square'}, []), ...
+                    toyChoice('fit', {'loose', 'tight'}, 'tight'), ...
+                    toyChoice('finish', {'bare', 'painted'}, 'painted')];
+            rules = [toyChoiceRule('fit', @(v) toyFits(v.shape), {'shape'}, ...
+                         @(v, f) sprintf('%s parça %s ister', v.shape, strjoin(toyFits(v.shape), ' ya da ')), ...
+                         @(v, f) sprintf('a %s part takes %s', v.shape, strjoin(toyFits(v.shape), ' or '))), ...
+                     toyChoiceRule('finish', {'bare'}, {}, 'boyanamaz', 'cannot be painted')];
+            reg = gbd.params.Registry(defs, rules);
+            C = reg.conflicts();
+            tc.verifyEqual({C.id}, {'finish'});               % shape not given: fit is not checked
+            tc.verifyEqual(C.with, cell(1, 0));
+            tc.verifyEqual(C.msg_tr, 'finish = painted, boyanamaz. bare seçin.');
+            tc.verifyEqual(C.msg_en, 'finish = painted: cannot be painted. Choose bare.');
+            reg.set('finish', 'bare');
+            reg.set('shape', 'round');                        % round takes either fit
+            tc.verifyEmpty(reg.conflicts());
+            reg.set('shape', 'square');                       % square takes loose only
+            C = reg.conflicts();
+            tc.verifyEqual({C.id}, {'fit'});
+            tc.verifyEqual(C.with, {'shape'});
+            tc.verifyTrue(isnan(C.lo) && isnan(C.hi));
+            tc.verifyEqual(C.msg_tr, 'fit = tight, square parça loose ister.');
+            tc.verifyEqual(C.msg_en, 'fit = tight: a square part takes loose.');
+            tc.verifyFalse(reg.stepComplete(1));
+            reg.set('fit', 'loose');
+            tc.verifyEmpty(reg.conflicts());
+            tc.verifyTrue(reg.stepComplete(1));
+            % a computed list needs its depends and reasons that are functions
+            bad = rules(1); bad.depends = {};
+            tc.verifyError(@() gbd.params.Registry(defs, bad), 'gbd:params:definitions');
+            bad = rules(1); bad.reason_tr = 'boyanamaz';
+            tc.verifyError(@() gbd.params.Registry(defs, bad), 'gbd:params:definitions');
+            bad = rules(2); bad.allowed = {'glossy'};          % a fixed list holds choices only
+            tc.verifyError(@() gbd.params.Registry(defs, bad), 'gbd:params:definitions');
+        end
     end
 end
 
@@ -295,5 +342,31 @@ if strcmp(kind, 'derived')
 else
     e.lo = 0;
     e.hi = 10;
+end
+end
+
+function e = toyChoice(id, choices, default)
+% One choice input of step 1 with the fields of gbd.params.definitions.
+e = toyEntry(id, 'driver', {}, [], default);
+e.unit = '';
+e.type = 'choice';
+e.choices = choices;
+e.lo = [];
+e.hi = [];
+end
+
+function r = toyChoiceRule(id, allowed, depends, tr, en)
+% A choice rule with the fields of gbd.params.definitions: allowed a fixed list or a
+% function of the values.
+r = struct('id', id, 'kind', 'choice', 'op', '', 'depends', {depends}, 'bound', [], ...
+    'allowed', {allowed}, 'reason_tr', tr, 'reason_en', en);
+end
+
+function c = toyFits(shape)
+% The fits a toy part of the given shape takes.
+if strcmp(shape, 'round')
+    c = {'loose', 'tight'};
+else
+    c = {'loose'};
 end
 end

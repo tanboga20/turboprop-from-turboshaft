@@ -1,15 +1,17 @@
 classdef ConflictTest < matlab.unittest.TestCase
 %CONFLICTTEST Live ranges, conflicts and complete steps of gbd.params.Registry.
-%   The first nine tests cover the main conflicts and derived limits: the propeller
+%   The first twelve tests cover the main conflicts and derived limits: the propeller
 %   speed against the tip Mach limit, the cruise speed alone above it, a driver change
-%   that flags a later input, the maximum continuous power, the coaxial layout, the
-%   propeller speed share in cruise, the design torque and the static tip limit. The
-%   others cover optional inputs,
-%   values outside their static ranges, whole numbers, the source of a cleared input,
-%   the M1 ratio limits, an empty range and the conflict struct itself, whose messages
-%   write numbers in the format of their language (gbd.ui.fmt) and round the bounds
-%   of the advice inward, and the order of the steps: a rule bounds an input only by
-%   inputs of the same or an earlier step.
+%   that flags a later input, the maximum continuous power, the coaxial layout without
+%   a coaxial architecture in the catalog, the architecture against the propeller axis
+%   and rotation (and the selectable architectures behind its choices), the propeller
+%   speed share in cruise, the design torque, the static tip limit and the static tip
+%   Mach number below one. The others cover optional inputs, values outside their
+%   static ranges, whole numbers, the source of a cleared input, the ratio hull of the
+%   selectable architectures, an empty range and the conflict struct itself, whose
+%   messages write numbers in the format of their language (gbd.ui.fmt) and round the
+%   bounds of the advice inward, and the rules themselves: a rule reads exactly its
+%   depends, and it bounds an input only by inputs of the same or an earlier step.
 
     methods (Test)
         function testPropSpeedAboveTipLimit(tc)
@@ -42,9 +44,51 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyTrue(any(strcmp({reg.conflicts().id}, 'P_MC_kW')));
         end
 
-        function testCoaxialNotYetAvailable(tc)
+        function testCoaxialHasNoArchitectureYet(tc)
+            % the catalog holds no coaxial architecture yet: with the study's forced M1
+            % the conflict falls on architecture, not on the axis; with auto no
+            % architecture is left to select
             reg = studyRegistry(); reg.set('axis_layout', 'coaxial');
-            tc.verifyTrue(any(strcmp({reg.conflicts().id}, 'axis_layout')));
+            ids = {reg.conflicts().id};
+            tc.verifyTrue(any(strcmp(ids, 'architecture')));
+            tc.verifyFalse(any(strcmp(ids, 'axis_layout')));
+            reg.set('architecture', 'auto');                          % prop_rotation 'any'
+            c = conflictOf(reg, 'architecture');
+            tc.verifyNotEmpty(c);
+            tc.verifySubstring(c.msg_tr, 'coaxial');
+            tc.verifySubstring(c.msg_en, 'coaxial');
+        end
+
+        function testArchitectureConflictsWithAxisAndRotation(tc)
+            reg = studyRegistry();                                    % M1, offset
+            reg.set('prop_rotation', 'same');
+            c = conflictOf(reg, 'architecture');
+            tc.verifyEqual(sort(c.with), {'axis_layout', 'prop_rotation'});
+            tc.verifySubstring(c.msg_tr, 'M1'); tc.verifySubstring(c.msg_en, 'opposite');
+            reg.set('prop_rotation', 'any'); reg.set('axis_layout', 'coaxial');
+            tc.verifyNotEmpty(conflictOf(reg, 'architecture'));       % M1 needs an offset axis
+            reg.set('prop_rotation', 'opposite'); reg.set('architecture', 'auto');
+            c = conflictOf(reg, 'architecture');                      % no coaxial architecture turns opposite in the catalog
+            tc.verifySubstring(c.msg_tr, 'coaxial'); tc.verifySubstring(c.msg_en, 'opposite');
+            reg.set('axis_layout', 'any'); tc.verifyEmpty(reg.conflicts());
+        end
+
+        function testSelectableArchitecturesAndTheirChoices(tc)
+            % the architectures of the catalog whose propeller axis and rotation match
+            % ('any' matches each), in catalog order; the choices of architecture they
+            % allow: auto first, then them, or none at all
+            C = gbd.arch.catalog();
+            tc.verifyEqual(gbd.arch.selectable('any', 'any'), {C.code});
+            for k = 1:numel(C)
+                for asked = {{C(k).axis, C(k).rotation}, {C(k).axis, 'any'}, {'any', C(k).rotation}}
+                    tc.verifyTrue(any(strcmp(gbd.arch.selectable(asked{1}{:}), C(k).code)), C(k).code);
+                end
+            end
+            tc.verifyFalse(any(strcmp(gbd.arch.selectable('coaxial', 'any'), 'M1')));
+            tc.verifyFalse(any(strcmp(gbd.arch.selectable('any', 'same'), 'M1')));
+            tc.verifyEqual(gbd.arch.selectable('coaxial', 'opposite'), {});    % none in the catalog
+            tc.verifyEqual(gbd.arch.allowedChoices('any', 'any'), [{'auto'}, {C.code}]);
+            tc.verifyEqual(gbd.arch.allowedChoices('coaxial', 'opposite'), {});
         end
 
         function testCruisePercentRaisesLimit(tc)
@@ -62,6 +106,19 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg = studyRegistry(); reg.set('M_tip_static_max', 0.65);   % n_prop 1700 → statik uç Mach 0,6984
             c = reg.conflicts(); c = c(strcmp({c.id}, 'n_prop_rpm'));
             tc.verifyNotEmpty(c); tc.verifyEqual(c.hi, 1582.19, 'AbsTol', 0.05);
+        end
+
+        function testStaticTipMachBelowOne(tc)
+            reg = studyRegistry(); reg.set('n_cruise_pct', 50); reg.set('n_prop_rpm', 2500);
+            c = conflictOf(reg, 'n_prop_rpm');
+            tc.verifyEqual(c.hi, 60 * gbd.phys.isa(0) / (pi * 2.67), 'AbsTol', 1e-9);   % 2434.13 rpm
+            tc.verifyTrue(any(strcmp(c.with, 'D_prop_m')));
+            % the reason in both languages, the bound of the advice rounded down
+            tc.verifySubstring(c.msg_tr, 'statik uç Mach 1''e ulaşıyor (ses üstü uç hızı)');
+            tc.verifySubstring(c.msg_tr, '2.434,1 rpm');
+            tc.verifySubstring(c.msg_en, 'static tip Mach number reaches 1 (supersonic tip speed)');
+            tc.verifySubstring(c.msg_en, '2,434.1 rpm');
+            reg.set('n_prop_rpm', 2400); tc.verifyEmpty(reg.conflicts());
         end
 
         function testCruiseSpeedAloneExceedsMachInsideStaticRange(tc)   % a message, not NaN
@@ -215,11 +272,43 @@ classdef ConflictTest < matlab.unittest.TestCase
             end
             % a dot in Turkish only groups three digits
             tc.verifyEmpty(regexp(C.msg_tr, '\d\.(\d{1,2}|\d{4,})(?!\d)', 'match'), 'a decimal point in the Turkish text');
+            % a choice: the architecture and what does not match it, then what to change
+            % (no architecture is selectable with a coaxial axis); the inputs behind its
+            % rule, no range
             reg.set('axis_layout', 'coaxial');
-            c = reg.conflicts(); c = c(strcmp({c.id}, 'axis_layout'));
-            tc.verifySubstring(c.msg_tr, 'M1 kaçık eksen ister; eş eksenli mimariler Plan 2''de');
-            tc.verifyTrue(iscell(c.with) && isempty(c.with));
+            c = conflictOf(reg, 'architecture');
+            tc.assertNumElements(c, 1);
+            tc.verifyEqual(c.msg_tr, ['architecture = M1, M1 kaçık eksen ister; axis_layout = coaxial ' ...
+                'ile çelişiyor. axis_layout ya da prop_rotation değiştirin.']);
+            tc.verifyEqual(c.msg_en, ['architecture = M1: M1 needs an offset propeller axis; conflicts ' ...
+                'with axis_layout = coaxial. Change axis_layout or prop_rotation.']);
+            tc.verifyEqual(c.with, {'axis_layout', 'prop_rotation'});
             tc.verifyTrue(isnan(c.lo) && isnan(c.hi));
+            reg.set('prop_rotation', 'same');                 % both properties named
+            c = conflictOf(reg, 'architecture');
+            tc.verifySubstring(c.msg_tr, ['M1 kaçık eksen ister ve pervaneyi motor çıkış miline göre ' ...
+                'ters döndürür; axis_layout = coaxial ve prop_rotation = same ile çelişiyor']);
+            tc.verifySubstring(c.msg_en, ['M1 needs an offset propeller axis and turns the propeller ' ...
+                'opposite to the engine output shaft; conflicts with axis_layout = coaxial and ' ...
+                'prop_rotation = same']);
+            reg.set('axis_layout', 'offset');                 % the rotation alone
+            c = conflictOf(reg, 'architecture');
+            tc.verifySubstring(c.msg_tr, ['M1 pervaneyi motor çıkış miline göre ters döndürür; ' ...
+                'prop_rotation = same ile çelişiyor. axis_layout ya da prop_rotation değiştirin.']);
+            tc.verifySubstring(c.msg_en, ['M1 turns the propeller opposite to the engine output shaft; ' ...
+                'conflicts with prop_rotation = same. Change axis_layout or prop_rotation.']);
+            reg.set('axis_layout', 'coaxial');                % auto: nothing to select
+            reg.set('prop_rotation', 'opposite');
+            reg.set('architecture', 'auto');
+            c = conflictOf(reg, 'architecture');
+            tc.verifyEqual(c.msg_tr, ['architecture = auto, axis_layout = coaxial ve prop_rotation = ' ...
+                'opposite ile seçilebilir mimari yok; axis_layout ya da prop_rotation değiştirin.']);
+            tc.verifyEqual(c.msg_en, ['architecture = auto: no architecture is selectable with ' ...
+                'axis_layout = coaxial and prop_rotation = opposite; change axis_layout or prop_rotation.']);
+            % the bound of the ratio hull is unknown then: no conflict on n_prop_rpm, and
+            % its step is not complete
+            tc.verifyEmpty(conflictOf(reg, 'n_prop_rpm'));
+            tc.verifyFalse(reg.stepComplete(2));
             reg = studyRegistry();
             reg.set('V_cruise_kmh', 1100);             % the message names the tip limit
             c = reg.conflicts(); c = c(strcmp({c.id}, 'V_cruise_kmh'));
@@ -245,7 +334,10 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.assertEqual({c.id}, {'n_prop_rpm'});
             tc.verifySubstring(c.msg_en, 'Enter 538.28 rpm or more (allowed range 538.28 – 1,703.5 rpm)');
             tc.verifySubstring(c.msg_tr, '538,28 rpm ya da üstünde bir değer girin');
-            tc.verifySubstring(c.msg_tr, 'i = n_out_rpm/n_prop_rpm = 40 > 37,156');
+            tc.verifySubstring(c.msg_tr, ['i = 40,00, seçilebilir mimarilerin (M1) oran pencerelerinin ' ...
+                'zarfı 6,933 – 37,156 dışında']);
+            tc.verifySubstring(c.msg_en, ['i = 40.00, outside the hull of the ratio windows of the ' ...
+                'selectable architectures (M1), 6.933 – 37.156']);
         end
 
         function testRangeOf(tc)
@@ -272,24 +364,32 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyError(@() gbd.params.rangeOf(reg, 'no_such_id'), 'gbd:params:unknown');
         end
 
-        function testRatioLimitsOfM1(tc)
-            [~, ~, k] = gbd.params.definitions();
-            tc.verifyEqual([k.M1_ratio_min k.M1_ratio_max], [6.933 37.156]);
-            reg = studyRegistry();
-            reg.set('n_prop_rpm', 500);                % i = 44 > 37.156
-            C = reg.conflicts();
-            tc.verifyEqual({C.id}, {'n_prop_rpm'});
-            tc.verifyEqual(C.with, {'n_out_rpm'});
-            tc.verifyEqual(C.lo, 22000 / 37.156, 'RelTol', 1e-12);
-            tc.verifySubstring(C.msg_en, '37.156');
+        function testRatioHullOfTheSelectableArchitectures(tc)
+            reg = studyRegistry(); reg.set('n_prop_rpm', 500);        % i = 44
+            c = conflictOf(reg, 'n_prop_rpm');
+            tc.verifyEqual(c.lo, 22000 / 37.156, 'RelTol', 1e-12);
+            tc.verifyTrue(all(ismember({'n_out_rpm','architecture','axis_layout','prop_rotation'}, c.with)));
+            tc.verifySubstring(c.msg_en, '37.156');
+            % the other end of the hull: the smallest ratio
             reg.set('M_tip_max', 1);                   % the tip limit allows 5552 rpm
-            reg.set('D_prop_m', 1);
+            reg.set('D_prop_m', 1);                    % and the static tip Mach one 6499 rpm
             reg.set('n_prop_rpm', 3500);               % i = 6.29 < 6.933
             C = reg.conflicts();
-            tc.verifyEqual({C.id}, {'n_prop_rpm'});
-            tc.verifyEqual(C.with, {'n_out_rpm'});
+            tc.assertEqual({C.id}, {'n_prop_rpm'});
+            tc.verifyEqual(sort(C.with), sort({'n_out_rpm', 'architecture', 'axis_layout', 'prop_rotation'}));
             tc.verifyEqual(C.hi, 22000 / 6.933, 'RelTol', 1e-12);
-            tc.verifySubstring(C.msg_en, '6.933');
+            tc.verifySubstring(C.msg_tr, ['i = 6,29, seçilebilir mimarilerin (M1) oran pencerelerinin ' ...
+                'zarfı 6,933 – 37,156 dışında']);
+            % auto: the hull of the selectable architectures, here M1 alone
+            reg.set('architecture', 'auto');
+            [lo, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
+            tc.verifyEqual([lo hi], [22000 / 37.156, 22000 / 6.933], 'RelTol', 1e-12);
+            tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'lo'), 6.933);
+            tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'hi'), 37.156);
+            tc.verifyTrue(isnan(gbd.arch.hull('auto', 'coaxial', 'any', 'hi')));    % nothing selectable
+            tc.verifyEqual(gbd.arch.hull('M1', 'coaxial', 'same', 'hi'), 37.156);   % a forced one: its own window
+            tc.verifyError(@() gbd.arch.hull('M9', 'offset', 'any', 'lo'), 'gbd:arch:unknown');
+            tc.verifyError(@() gbd.arch.hull('M1', 'offset', 'any', 'mid'), 'gbd:arch:side');
         end
 
         function testEmptyRange(tc)
@@ -332,11 +432,19 @@ classdef ConflictTest < matlab.unittest.TestCase
         end
 
         function testRuleBoundsReadTheirDepends(tc)
-            % A bound reads exactly the ids in its depends list: it applies only once
-            % they are given, and its conflict names the inputs behind them.
+            % A bound, and the allowed list a choice rule computes, reads exactly the
+            % ids in its depends list: it applies only once they are given, and its
+            % conflict names the inputs behind them.
             [~, rules] = gbd.params.definitions();
-            for r = rules(strcmp({rules.kind}, 'bound'))
-                t = regexp(func2str(r.bound), '\<v\.(\w+)', 'tokens');
+            computed = arrayfun(@(r) isa(r.allowed, 'function_handle'), rules);
+            tc.verifyEqual({rules(computed).id}, {'architecture'});
+            for r = rules(strcmp({rules.kind}, 'bound') | computed)
+                if strcmp(r.kind, 'bound')
+                    f = r.bound;
+                else
+                    f = r.allowed;
+                end
+                t = regexp(func2str(f), '\<v\.(\w+)', 'tokens');
                 used = unique(cellfun(@(c) c{1}, t, 'UniformOutput', false));
                 tc.verifyEqual(used, sort(r.depends), r.id);
             end
@@ -354,12 +462,24 @@ classdef ConflictTest < matlab.unittest.TestCase
                     tc.verifyLessThanOrEqual(step(id{1}), step(r.id), [r.id ' is bounded by ' id{1}]);
                 end
             end
+            % the choice rule whose allowed list follows other inputs is among them: the
+            % architecture, by the axis and the rotation of step 1
+            dependent = rules(strcmp({rules.kind}, 'choice') & ~cellfun(@isempty, {rules.depends}));
+            tc.assertEqual({dependent.id}, {'architecture'});
+            tc.verifyEqual(sort(dependent.depends), {'axis_layout', 'prop_rotation'});
+            tc.verifyEqual(cellfun(@(id) step(id), [{'architecture'}, dependent.depends]), [1 1 1]);
             % the static tip Mach limit is a design driver beside the cruise one
             ids = {defs.id};
             tc.verifyEqual(step('M_tip_static_max'), 1);
             tc.verifyEqual(find(strcmp(ids, 'M_tip_static_max')), find(strcmp(ids, 'M_tip_max')) + 1);
         end
     end
+end
+
+function c = conflictOf(reg, id)
+% The conflict of input id in the registry reg, or an empty struct when it has none.
+c = reg.conflicts();
+c = c(strcmp({c.id}, id));
 end
 
 function ids = inputsBehind(defs, todo)

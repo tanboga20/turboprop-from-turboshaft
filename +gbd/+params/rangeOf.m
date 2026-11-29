@@ -4,9 +4,11 @@ function [lo, hi] = rangeOf(reg, id)
 %   id must lie in now, given the other values held by gbd.params.Registry reg: its
 %   static [lo, hi] from gbd.params.definitions, narrowed by the bound rules there that
 %   compute a bound from other values. For the propeller speed, for example,
-%       n_out_rpm/37.156 <= n_prop_rpm <= min(n_prop_max_rpm, n_out_rpm/6.933, n_static_max)
-%   with n_static_max = M_tip_static_max a(0) 60/(pi D_prop_m) when that optional limit
-%   is given.
+%       n_out_rpm/i_hi <= n_prop_rpm <= min(n_prop_max_rpm, n_out_rpm/i_lo, n_static_max)
+%   and n_prop_rpm < 60 a(0)/(pi D_prop_m), the static tip Mach number below one, with
+%   i_lo and i_hi the ends of the ratio hull of the architectures the design may take
+%   (gbd.arch.hull; 6.933 and 37.156 for M1) and n_static_max = M_tip_static_max a(0)
+%   60/(pi D_prop_m) when that optional limit is given.
 %
 %   A rule does not narrow the range while one of its inputs is unfilled or is an
 %   optional input not given. A side is NaN while its bound cannot be computed because

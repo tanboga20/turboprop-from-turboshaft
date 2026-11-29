@@ -199,8 +199,12 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.Fields.K_transient.Value, '1.375');
             tc.verifyEqual(app.UIFigure.Name, gbd.ui.str('ui_title', 'en'));
             tc.verifySubstring(app.Header.HTMLSource, 'Every step with its formula, unit and source');
+            verifyArchitectureItems(tc, app, 'en');
             setLanguage(app, 'tr');
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');
+            verifyArchitectureItems(tc, app, 'tr');
+            tc.verifyEqual(app.Fields.architecture.Items{3}, 'kaçık birinci kademe + planet');
+            tc.verifyEqual(app.Fields.prop_rotation.Items, {'— seçin —', 'Aynı yön', 'Ters yön', 'Farketmez'});
             tc.verifyError(@() setLanguage(app, 'de'), 'gbd:ui:lang');
         end
 
@@ -844,6 +848,18 @@ tc.verifyEmpty(v.caption);
 tc.verifyNotEmpty(findobj(app.ViewAxes, 'Type', 'text', 'String', gbd.ui.str('ui_view_none', app.Lang)));
 tc.verifyEmpty(v.nodes);
 tc.verifySubstring(v.detail, esc(gbd.ui.str('ui_trace_none', app.Lang)));
+end
+
+function verifyArchitectureItems(tc, app, lang)
+% The choices of the architecture input in the language lang: auto by its dictionary
+% row, then each code of the catalog by its short name (arch_<code>_short); auto, its
+% default, chosen.
+codes = {gbd.arch.catalog().code};
+h = app.Fields.architecture;
+tc.verifyEqual(h.ItemsData, [{''}, {'auto'}, codes]);
+tc.verifyEqual(h.Items, [{gbd.ui.str('ui_choose', lang), gbd.ui.str('choice_architecture_auto', lang)}, ...
+    cellfun(@(c) gbd.ui.str(['arch_' c '_short'], lang), codes, 'UniformOutput', false)]);
+tc.verifyEqual(h.Value, 'auto');
 end
 
 function verifyErrorStatus(tc, app)

@@ -248,8 +248,16 @@ choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
 choice_aircraft_type_crewed;İnsanlı;Crewed
 choice_axis_layout_offset;Kaçık (motor eksenine paralel);Offset (parallel to the engine axis)
 choice_axis_layout_coaxial;Eş eksenli;Coaxial
+choice_axis_layout_any;Farketmez;Either
+choice_prop_rotation_same;Aynı yön;Same direction
+choice_prop_rotation_opposite;Ters yön;Opposite direction
+choice_prop_rotation_any;Farketmez;Either
+choice_architecture_auto;Otomatik (elemeden geçen her mimari);Automatic (every architecture that passes the screening)
 choice_prop_config_tractor;Çekici;Tractor
 choice_prop_config_pusher;İtici;Pusher
 choice_gear_steel_carb_1500;Sementasyon çeliği, σHlim 1.500 MPa;Carburized steel, σHlim 1,500 MPa
 choice_gear_steel_carb_1300;Sementasyon çeliği, σHlim 1.300 MPa;Carburized steel, σHlim 1,300 MPa
 choice_objective_min_mass;En düşük kütle;Minimum mass
+arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
+arch_label_validated;doğrulanmış;validated
+arch_label_experimental;deneysel;experimental

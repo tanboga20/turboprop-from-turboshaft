@@ -93,5 +93,33 @@ classdef LibraryTest < matlab.unittest.TestCase
                 tc.verifyTrue(contains(e.message, 'nope'));
             end
         end
+
+        function testLabelsReadAndUnknownCodeIsExperimental(tc)
+            % data/labels.csv holds one row for each of M0 to M4, every one experimental
+            % until validated against a real example; a code without a row is
+            % experimental too and raises no error
+            root = fileparts(fileparts(mfilename('fullpath')));
+            T = gbd.lib.readLibrary(fullfile(root, 'data', 'labels.csv'), {});
+            tc.verifyEqual(T.Properties.VariableNames, {'arch', 'label', 'basis_tr', 'basis_en'});
+            tc.verifyEqual(cellstr(T.arch)', {'M0', 'M1', 'M2', 'M3', 'M4'});
+            tc.verifyTrue(all(T.label == "experimental"));
+            for code = cellstr(T.arch)'
+                L = gbd.arch.label(code{1});
+                tc.verifyEqual(fieldnames(L)', {'label', 'basis_tr', 'basis_en'}, code{1});
+                tc.verifyEqual(L.label, 'experimental', code{1});
+                tc.verifyEqual(L.basis_tr, 'Henüz gerçek bir örnekle doğrulanmadı', code{1});
+                tc.verifyEqual(L.basis_en, 'Not yet validated against a real example', code{1});
+            end
+            L = gbd.arch.label('S1');
+            tc.verifyEqual(L.label, 'experimental');
+            tc.verifyEqual(L.basis_tr, 'Etiket kaydı yok');
+            tc.verifyEqual(L.basis_en, 'No label record');
+            tc.verifyEqual(gbd.arch.label("M1"), gbd.arch.label('M1'));     % a string reads as char
+            % the words shown for a label
+            tc.verifyEqual(gbd.ui.str('arch_label_validated', 'tr'), 'doğrulanmış');
+            tc.verifyEqual(gbd.ui.str('arch_label_validated', 'en'), 'validated');
+            tc.verifyEqual(gbd.ui.str('arch_label_experimental', 'tr'), 'deneysel');
+            tc.verifyEqual(gbd.ui.str('arch_label_experimental', 'en'), 'experimental');
+        end
     end
 end

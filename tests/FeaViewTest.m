@@ -90,7 +90,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
                 tc.verifyEqual(gbd.ui.fmtNumbers(written{j, 1}, 'tr'), written{j, 2}, written{j, 1});
                 tc.verifyEqual(gbd.ui.fmtNumbers(written{j, 1}, 'en'), written{j, 3}, written{j, 1});
             end
-            for s = {'T700', 'LD-08', 'FE-06', 'f9147e8', '≤1 / ≤3', '—', 'kavrama bandı', ''}
+            for s = {'T700', 'LD-08', 'FE-06', 'f9147e8', '≤1 / ≤3', '—', 'kavrama bandı', '', ...
+                    '1.2.3', 'v2.10.4'}                % no number next to a point and a digit
                 tc.verifyEqual(gbd.ui.fmtNumbers(s{1}, 'tr'), s{1}, s{1});
                 tc.verifyEqual(gbd.ui.fmtNumbers(s{1}, 'en'), s{1}, s{1});
             end
@@ -361,7 +362,7 @@ end
 function chooseOnce(app, seen)
 % Chooses FEA item 1 the first time a figure is made, as a click handled during a drawing.
 if seen('inner') == 0
-    seen('inner') = 1;
+    seen('inner') = 1; %#ok<NASGU> a handle: the test reads it
     showFeaItem(app, 1);
 end
 end

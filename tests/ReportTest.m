@@ -256,16 +256,22 @@ classdef ReportTest < matlab.unittest.TestCase
         end
 
         function testHtmlEscapesText(tc)
+            % every inserted text is escaped; an entry without a note has no note block
             res = tc.NoSet;
             res.trace(1).title_tr = 'a < b & "c"';
             res.trace(1).inputs.source{1} = '<script>alert(1)</script>';
             res.trace(1).reference_tr = 'R&D <ref>';
+            res.trace(1).note_tr = '';
             html = readUtf8(gbd.report.writeHtml(res, newFolder(tc)));
             tc.verifySubstring(html, 'a &lt; b &amp; &quot;c&quot;');
             tc.verifySubstring(html, '&lt;script&gt;alert(1)&lt;/script&gt;');
             tc.verifySubstring(html, 'R&amp;D &lt;ref&gt;');
             tc.verifyFalse(contains(html, '<script>'));
             tc.verifyFalse(contains(html, '<ref>'));
+            entries = regexp(html, '<section class="card entry".*?</section>', 'match');
+            tc.assertNumElements(entries, numel(res.trace));
+            tc.verifyFalse(contains(entries{1}, 'class="note"'));
+            tc.verifySubstring(entries{2}, 'class="note"');           % the next one keeps its note
         end
 
         function testHtmlNumbersUseDotAndUnits(tc)          % in any Windows locale

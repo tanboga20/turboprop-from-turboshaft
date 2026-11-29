@@ -94,6 +94,13 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifySubstring(res.message, 'M_tip_max');
             tc.verifyEmpty(res.R);
             tc.verifyEmpty(res.trace);
+            % both messages list the input in conflict and the inputs it conflicts with
+            C = reg.conflicts();
+            ids = strjoin([{C(1).id}, C(1).with], ', ');
+            tc.verifySubstring(res.message, ['- ' ids ': ']);
+            tc.verifySubstring(res.message_en, ['- ' ids ': ']);
+            tc.verifySubstring(res.message, 'h_cruise_m');          % named only in that list
+            tc.verifyFalse(contains(C(1).msg_tr, 'h_cruise_m'));
         end
 
         % ---- stops before M1

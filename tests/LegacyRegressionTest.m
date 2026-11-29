@@ -40,16 +40,18 @@ classdef LegacyRegressionTest < matlab.unittest.TestCase
         end
 
         function testPhase1Search(tc)
-            % test_rgb_sizing reads calc/tests/step13_test_cases.csv relative
-            % to the working folder, so run from a temp folder that has it.
-            work = tempname;
-            mkdir(fullfile(work, 'calc', 'tests'));
+            % test_rgb_sizing, which run_rgb_sizing calls, reads
+            % calc/tests/step13_test_cases.csv relative to the working folder: run in a
+            % temporary working folder that has it (removed after the test with the files
+            % run_rgb_sizing writes); its printed summary is kept out of the log
             root = fileparts(fileparts(mfilename('fullpath')));
+            f = tc.applyFixture(matlab.unittest.fixtures.WorkingFolderFixture);
+            mkdir(fullfile(f.Folder, 'calc', 'tests'));
             copyfile(fullfile(root, 'legacy', 'tests', 'step13_test_cases.csv'), ...
-                     fullfile(work, 'calc', 'tests'));
-            old = cd(work);
-            tc.addTeardown(@() cd(old));
-            R = run_rgb_sizing(tempname, rgb_inputs());
+                     fullfile(f.Folder, 'calc', 'tests'));
+            in = rgb_inputs();                        %#ok<NASGU> used by the evalc expression
+            out = fullfile(f.Folder, 'out');          %#ok<NASGU> used by the evalc expression
+            [~, R] = evalc('run_rgb_sizing(out, in)');
             tc.verifyEqual(sum(R.n_sets), 6367);
             tc.verifyEqual(R.n_designs, [2054 3158 521]);
             m = cellfun(@(L) L.mass.total, R.best_N);

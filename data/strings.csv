@@ -152,7 +152,7 @@ ui_card_title;Seçilen tasarım;Selected design
 ui_card_none_title;Henüz hesap yok;No run yet
 ui_card_none_note;"Üç adımı tamamlayıp Hesapla'ya basın; seçilen tasarım burada görünür.";"Complete the three steps and press Compute; the selected design appears here."
 ui_card_fail_title;Hesap tamamlanmadı;The run did not complete
-ui_card_note;Ön tasarım: kütle modeli kabadır. Her sayının formülü ve kaynağı Hesap izi sekmesinde.;Preliminary design: the mass model is rough. The formula and source of every number are in the Calculation trace tab.
+ui_card_note;Ön tasarım: kütle modeli kabadır. Her adımın formülü ve kaynağı Hesap izi sekmesinde.;Preliminary design: the mass model is rough. The formula and source of every step are in the Calculation trace tab.
 note_study_fixed;Girdiler T700 çalışmasınınkinden farklı, ancak sabit yük ve yerleşim kabulleri (1P eğilme momenti, rulman açıklıkları, görev profili ve itki spektrumu, aksesuar kütlesi) T700 çalışmasınındır ve bu girdilere göre ölçeklenmez. Hesap izinde layout.shafts, layout.bearings ve mass adımlarına bakın.;The inputs differ from the T700 study, but the fixed load and layout assumptions (1P bending moment, bearing spans, mission and thrust spectrum, accessory mass) are those of the T700 study and are not scaled to them. See the layout.shafts, layout.bearings and mass steps of the calculation trace.
 ui_badge_current;güncel;current
 ui_badge_stale;eski;stale

@@ -100,7 +100,7 @@ p = a.draw(ax, L);
 camzoom(ax, 1.25);
 title(lay, {sprintf(T.fig_view_title, d.name), sprintf(T.fig_view_line, a.describe(L, 'en').line, ...
     sprintf('%.2f', L.mass.total))}, 'FontSize', 12);
-legend(ax, p.h, partTexts(p, T), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
+legend(ax, p.h, gbd.viz.partTexts(p, lang), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
 gray = [0.35 0.38 0.44];
 text(ax, p.input(1), p.input(2), p.input(3), T.fig_from_turbine, 'HorizontalAlignment', 'center', ...
     'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray);
@@ -317,18 +317,6 @@ end
 function a = archOf(res, code)
 % The entry of the architecture code in the catalog of the run res.
 a = res.catalog(strcmp({res.catalog.code}, code));
-end
-
-function s = partTexts(p, T)
-% The legend of a drawing p (the draw of gbd.arch.catalog): the dictionary row
-% fig_<part> of each part, its %s filled from p.counts.
-s = cell(1, numel(p.parts));
-for k = 1:numel(p.parts)
-    s{k} = T.(['fig_' p.parts{k}]);
-    if contains(s{k}, '%s')
-        s{k} = sprintf(s{k}, p.counts.(p.parts{k}));
-    end
-end
 end
 
 function lines = wrapped(s, n, indent)

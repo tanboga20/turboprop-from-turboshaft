@@ -2,8 +2,9 @@ classdef AppTest < matlab.unittest.TestCase
 %APPTEST The app window GearboxDesigner, run through its test hooks.
 %   The first tests cover the main flow: the study from its inputs to its result, an
 %   unchanged value that keeps it current, a conflict that turns Compute off, results
-%   marked stale after a driver change, a second Compute during a run, a failed run and
-%   the language switch. The others cover the order in which the steps open, the fields
+%   marked stale after a driver change, a second Compute during a run, a failed run, the
+%   stop message of an automatic run kept line by line in the card and the language
+%   switch. The others cover the order in which the steps open, the fields
 %   (unit and live range next to each, derived values read-only with their formula as
 %   the tooltip, the inputs the sizing does not read), a library engine that clears a
 %   typed torque limit, a custom engine sized with the study's fixed assumptions, the
@@ -201,6 +202,26 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(height(summaryTable(app)), 3);
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
             tc.verifyEqual(app.RunCount, 2);
+        end
+
+        function testStopMessageKeepsItsLinesInTheCard(tc)
+            % an automatic run in which no candidate is left (stand-ins: A screened out by
+            % its axis, B without a tooth set) stops with a head and a line "- <code>:
+            % <reason>" for each candidate: the card shows the message as the run wrote
+            % it, its note keeping the line breaks, as the report does
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', stubCatalog(struct('code', {'A', 'B'}, ...
+                'axis', {'coaxial', 'offset'}, 'fail', {'', 'noset'})));
+            compute(app);
+            res = app.Result;
+            tc.assertFalse(isempty(res) || res.ok);
+            tc.assertEqual(numel(splitlines(res.message)), 3, res.message);
+            card = app.ResultCard.HTMLSource;
+            tc.verifySubstring(card, ['<div class="note fail">' esc(res.message) '</div>']);
+            tc.verifyNotEmpty(regexp(card, '\.note\{[^}]*white-space:\s*pre-line', 'once'), ...
+                'the note of the card keeps the line breaks of the message');
         end
 
         function testLanguageSwitch(tc)

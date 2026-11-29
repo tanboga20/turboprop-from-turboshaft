@@ -50,6 +50,7 @@ function C = catalog()
 %               points input and output [x y z] where the labels of the power flow
 %               stand, any margin from the drawing already added; a legend names each
 %               part by the dictionary row fig_<part>, its %s filled from counts
+%               (gbd.viz.partTexts)
 %   The result views (gbd.report.summaryText, gbd.report.figures, gbd.report.writeHtml,
 %   GearboxDesigner) take these two handles from the catalog of the run (res.catalog)
 %   by the code of the shown architecture (res.arch); of a design L they read no field

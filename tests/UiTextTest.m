@@ -217,6 +217,20 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifyEqual(sprintf(gbd.ui.str('fig_view_line', 'tr'), 'z = 1', '2.00'), ...
                 'z = 1   |   toplam kütle 2.00 kg');
         end
+
+        function testLegendOfADrawing(tc)
+            % one function writes the legend of a drawing for the 3-D view of the app and
+            % for its figure: the row fig_<part> of each part in the language, its %s
+            % from the counts of the drawing; a part without a count as it is
+            p = struct('parts', {{'sun', 'planet', 'shaft'}}, 'counts', struct('planet', '3 + 5'));
+            tc.verifyEqual(gbd.viz.partTexts(p, 'en'), {'sun gear', 'planets (3 + 5)', ...
+                'shafts and propeller flange'});
+            tc.verifyEqual(gbd.viz.partTexts(p, 'tr'), {'güneş dişlisi', 'planetler (3 + 5)', ...
+                'miller ve pervane flanşı'});
+            tc.verifyEqual(gbd.viz.partTexts(struct('parts', {{'shaft'}}, 'counts', struct()), 'en'), ...
+                {'shafts and propeller flange'});
+            tc.verifyError(@() gbd.viz.partTexts(p, 'de'), 'gbd:ui:lang');
+        end
     end
 end
 

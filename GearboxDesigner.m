@@ -1209,7 +1209,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % Caption, legend and labels of the 3-D view of res in the language of the
             % interface; no caption when res has no design or none is drawn. The caption
             % is the line of the design's description (gbd.arch.catalog) and its mass,
-            % the legend the dictionary row fig_<part> of each part drawn.
+            % the legend the text of each part drawn (gbd.viz.partTexts).
             lang = app.Lang;
             T = gbd.ui.str(lang);
             L = designOf(res);
@@ -1234,7 +1234,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             setIf(app.ViewCaption, 'Text', caption);
             setIf(app.ViewCaption, 'FontColor', color);
-            setIf(app.ViewLegend, 'String', partTexts(app.ViewParts, T));
+            setIf(app.ViewLegend, 'String', gbd.viz.partTexts(app.ViewParts, lang));
             setIf(app.ViewLabels(1), 'String', T.fig_from_turbine);
             setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
         end
@@ -1586,18 +1586,6 @@ end
 function s = labelWord(code, lang)
 % The word of the validation label of architecture code (gbd.arch.label) in lang.
 s = gbd.ui.str(['arch_label_' gbd.arch.label(code).label], lang);
-end
-
-function s = partTexts(p, T)
-% The legend of a drawing p (parts and counts of the draw of gbd.arch.catalog): the
-% dictionary row fig_<part> of each part, its %s filled from p.counts.
-s = cell(1, numel(p.parts));
-for k = 1:numel(p.parts)
-    s{k} = T.(['fig_' p.parts{k}]);
-    if contains(s{k}, '%s')
-        s{k} = sprintf(s{k}, p.counts.(p.parts{k}));
-    end
-end
 end
 
 function s = nodeText(e, k, lang)

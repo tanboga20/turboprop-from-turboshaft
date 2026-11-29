@@ -9,7 +9,8 @@ function html = cardHtml(opts)
 %                 the value at the right; a row whose value is '' is a sub-heading
 %     'Notice'    text in an amber box under the rows, before the note: a limit of the
 %                 result the reader must see ('' for none)
-%     'Note'      small text under the rows ('' for none)
+%     'Note'      small text under the rows ('' for none); its line breaks stay, as in
+%                 the lines "- <code>: <reason>" of the message of a run that stopped
 %     'NoteKind'  'muted' (default, grey) or 'fail' (red: the message of a failed run)
 %   Every text is HTML-escaped (gbd.ui.esc). The card has the look of the app: white on
 %   the light window background, rounded, with a soft shadow, Segoe UI.
@@ -65,6 +66,6 @@ s = ['body{margin:0;padding:2px 3px 8px;font-family:"Segoe UI",Arial,sans-serif;
     '.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}' ...
     '.notice{font-size:12px;background:#fff4dd;color:#7a5200;padding:8px 10px;border-radius:8px;' ...
     'margin-top:10px;line-height:1.45}' ...
-    '.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45}' ...
+    '.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45;white-space:pre-line}' ...
     '.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}'];
 end

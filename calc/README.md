@@ -214,9 +214,10 @@ Step 2.8, housing and planet finite element models: the calculation basis is Sec
 | File | Task | Test |
 | --- | --- | --- |
 | `hs_inputs.m` | All step 2.8 inputs and assumptions: case section, materials, flange joint, limit loads, meshes, verification settings | — |
+| `hs_loads.m` | LD-05 limit reactions on the two propeller bearing seats: a moment pair, opposite in sign | TC122 |
 | `hs_poly.m` | Section region from rectangles and polygons | TC52 |
 | `hs_revolve.m` | Closed STL surface of the revolved section | TC52 |
-| `hs_housing.m` | Case: mass, seat stiffness, modes, limit-load stress; fixed or spring-supported flange | TC52 |
+| `hs_housing.m` | Case: mass, seat stiffness, modes, limit-load stress; fixed or spring-supported flange; load balance (bending moment and axial force carried by the case wall against the seat loads) | TC52 |
 | `hs_planet3d.m` | Planet in 3-D: free, on its loaded rollers, with its two meshes | TC54 |
 | `hs_gear_web.m` | First-stage gear blank in 3-D: out-of-plane web modes and their nodal diameters (the DYN-04 check step 2.4 handed on) | — |
 | `hs_bench_hole.m` | Local-stress benchmark: hole in a tension plate | TC55 |
@@ -229,11 +230,11 @@ Step 2.8, housing and planet finite element models: the calculation basis is Sec
 | `run_step28v.m` | Verification: benchmark, mesh convergence, flange bracketing, filleted submodels, the first section; writes `summary_verify.txt` and its plots | — |
 | `test_step28.m` | Compares results with `tests/step28_test_cases.csv` | All |
 
-`tests/step28_test_cases.csv` holds the expected values of TC52–TC56, one tolerance per row: the exact volume of the faceted case (Pappus over the section pieces) to 0.1%, a cantilever tube against Euler-Bernoulli and the free planet ring against Hoppe's ring to a few percent, and the hole in a plate against Heywood's fit to Howland's solution (3% in 3-D, 1% in 2-D), from `calc/reference/step28_reference.py`. Run from the repo root:
+`tests/step28_test_cases.csv` holds the expected values of TC52–TC56 and TC122, one tolerance per row: the exact volume of the faceted case (Pappus over the section pieces) to 0.1%, a cantilever tube against Euler-Bernoulli to 3%, the free planet ring against a thick ring (Timoshenko: shear and rotary inertia, plate modulus) to 1%, the hole in a plate in 3-D against the 3-D mid-plane value 3.18 to 1% and in 2-D against Heywood's fit to Howland's solution to 1%, and the limit seat reactions as a moment pair (TC122), from `calc/reference/step28_reference.py`. Run from the repo root:
 
 ```matlab
 addpath('calc/housing', 'calc/gear_detail', 'calc/shafts_bearings');
-test_step28              % 7 values, 0 failures
+test_step28              % 9 values, 0 failures
 S = run_step28();        % full run, about 25 minutes (run_step28([], 'quick') checks the script in 3)
 V = run_step28v();       % verification after run_step28, about 20 minutes
 ```
@@ -345,22 +346,22 @@ Step 3.5, 3-D structural analysis: the basis is Section 3.5 of the Phase 3 repor
 | File | Purpose | Test cases |
 | --- | --- | --- |
 | `st_inputs.m` | Materials, element sizes, face picking points, loads, carrier and liner data, VDI 2230 bolt data, dowel pins, mount ring | — |
-| `st_loads.m` | Torques, K_gamma P99 at LD-01 and LD-08, propeller bearing reactions (LD-05, 1 g, 1P) | TC85 |
+| `st_loads.m` | Torques, K_gamma P99 at LD-01 and LD-08, propeller bearing reactions (LD-05, 1 g, 1P) as moment pairs split with the 283 mm between the seat centres of the case | TC85 |
 | `st_liners.m` | Steel seat liners in the A357: Lame shrink fit sized for 149 °C, pressure and stresses from −40 to 149 °C | TC86 |
 | `st_bolts.m` | VDI 2230 Part 1 of a bolted circle (flange 30 x M6 on PCD 290, mount ring 12 x M8/M10 on PCD 140), dowel pins | TC87, TC88 |
-| `st_case3d.m` | Case: seat stiffness (fixed and bolted springs), limit stress with the casting factor, liners at −40 °C, 1P fatigue (Goodman), ring seat twist | TC91 |
+| `st_case3d.m` | Case: seat stiffness (fixed and bolted springs), limit stress with the casting factor, liners at −40 °C, 1P fatigue (Goodman, fixed and on springs), ring seat twist. Both half faces of every bore of the STEP file are loaded, over their meshed area; the R5 flange-root fillet is meshed finely and evaluated; load balance of every case (applied loads, and the bending moment and axial force the case wall carries) | TC91, TC123 |
 | `st_carrier3d.m` | Carrier: windup at MCT, LD-01 and LD-08 stresses, press fit of the separate M50NiL pins (Lame) | TC89, TC91 |
-| `st_fscase3d.m` | First-stage case (`cad/step/fs_case.stp`: flange holes blind, 10 mm; rear wall 16 mm): held at the PT-axis mount ring (step 3.1 layout) or at the planetary case flange; gear forces on both half faces of each bore over the bearing width, with the axial-force moment (corrected in step 3.6); limit stress, fatigue, first-stage mesh tilt | TC91 |
-| `st_khb.m` | K_Hbeta back-check of a mesh with an added misalignment (case twist, first-stage tilt), the step 2.4 rating | — |
+| `st_fscase3d.m` | First-stage case (`cad/step/fs_case.stp`: flange holes blind, 10 mm; rear wall 16 mm; PCD 290 as in CATIA): held at the PT-axis mount ring (step 3.1 layout) or at the planetary case flange; gear forces from the helix hands on both half faces of each bore at the CAD roller bearings (arm 102 mm), the axial force on the four-point contact seats, for both senses of the PT rotation; limit and LD-08 stress, fatigue, first-stage mesh tilt; load balance on the bores | TC91, TC125 |
+| `st_khb.m` | K_Hbeta back-check of a mesh: an added misalignment (case twist, first-stage tilt), or the 3-D pin tilt of the carrier in f_sh with the drawn helix correction (and with one re-designed on it), the step 2.4 rating | TC124 |
 | `st_liner_fix.m` | NU1024 liner: thicker boss or lower hold temperature for an A357 safety of 1.25 at −40 °C | TC92 |
 | `st_mass.m` | SYS-06 mass closure options for Hamit's card (nothing applied) | TC90 |
 | `run_step35.m` | Full run (about 30 minutes): tables, plots in English and Turkish to `calc/results/step35/` (not committed) | — |
-| `test_step35.m` | Compares results with `tests/step35_test_cases.csv` (60 values, `calc/reference/step35_reference.py`, standard library) | All |
+| `test_step35.m` | Compares results with `tests/step35_test_cases.csv` (103 values, `calc/reference/step35_reference.py`, standard library); a missing value counts as a failure | All |
 
 ```matlab
 addpath('calc/structures', 'calc/gear_detail', 'calc/manufacturing', 'calc/assembly');
-S = run_step35();        % about 30 minutes, after run_step34
-test_step35              % 60 values, 0 failures
+S = run_step35();        % about 25 minutes, after run_step34
+test_step35              % 103 values, 0 failures
 ```
 
 Step 3.6, dynamics: the basis is Section 3.6 of the Phase 3 report. Forced response to the mesh excitation (DYN-03, DYN-04), the damping ring of the first-stage gear and the Campbell diagrams. The planet is a 3-D PDE Toolbox model on its rollers and meshes (exact spring tensors); the first-stage gear blank and the planetary case are axisymmetric harmonic models (one Fourier harmonic at a time, quadratic triangles on the section); the first-stage case is a coarse 3-D model. It needs `calc/gear_detail/`, `calc/shafts_bearings/`, `calc/housing/` and `calc/structures/` on the path; in `calc/dynamics/`:
@@ -369,20 +370,20 @@ Step 3.6, dynamics: the basis is Section 3.6 of the Phase 3 report. Forced respo
 | --- | --- | --- |
 | `dy_inputs.m` | Transmission error, damping, ring rule, case brackets and Goodman inputs | — |
 | `dy_axi_mesh.m`, `dy_axi_km.m`, `dy_axi_ring.m` | Harmonic axisymmetric element: section mesh, stiffness, mass and nodal stresses (optionally from selected elements only); free-ring check | TC95 |
-| `dy_planet_frf.m`, `dy_face_weights.m`, `dy_tet10_stress.m`, `dy_planet_forces.m` | Planet modes and dynamic tooth forces, K_v,FE and S_F per mesh band; consistent face weights; tet10 stresses; mesh forces per unit TE | TC93, TC99 |
+| `dy_planet_frf.m`, `dy_face_weights.m`, `dy_tet10_stress.m`, `dy_planet_forces.m` | Planet modes and dynamic tooth forces, K_v,FE and S_F per mesh band (the tooth-root rating of the step 3.5 back-check with the 3-D pin tilt); steady rim stress with the planet on its bearing; consistent face weights; tet10 stresses; mesh forces per unit TE | TC93, TC99, TC126 |
 | `dy_shuttle.m` | Axial shuttle of the contact-line centroid of the helical first-stage mesh | TC93 |
-| `dy_web.m`, `dy_ring.m`, `dy_web_check3d.m` | First-stage gear blank: in-band families, once-per-revolution stress, friction damping ring (slip, stick limit, energy balance), 3-D check | TC94, TC96, TC97 |
-| `dy_case_frf.m`, `dy_ring_couple.m`, `dy_couple_check.m`, `dy_pass_amp.m`, `dy_case_stage.m` | Planetary case coupled to the planets by receptance; ring seat brackets slide / rim / mass; steady and planet-pass static fields; Goodman node by node on A357 nodes with the corner rule | TC98, TC99 |
-| `dy_fscase_frf.m`, `dy_fscase_stage.m` | First-stage case, coarse 3-D, in the first-stage 1x band; reaction check | TC98 |
+| `dy_web.m`, `dy_ring.m`, `dy_web_check3d.m` | First-stage gear blank: in-band families, once-per-revolution stress, friction damping ring (slip, stick limit, energy balance; the slip model has thin-ring kinematics and no contact lift-off, so its results are not valid and the ring stays the 8 x 4 mm design decision), 3-D check; patch-load balance | TC94, TC96, TC97, TC126 |
+| `dy_case_frf.m`, `dy_ring_couple.m`, `dy_couple_check.m`, `dy_pass_amp.m`, `dy_case_stage.m` | Planetary case coupled to the planets by receptance; ring seat brackets slide / rim / mass; steady, planet-pass and once-per-revolution (1P moment, n = 1) static fields; Goodman node by node on A357 nodes with the corner rule; load balance of the static loads | TC98, TC99, TC126 |
+| `dy_fscase_frf.m`, `dy_fscase_stage.m` | First-stage case, coarse 3-D, in the first-stage 1x band, the load model of `st_fscase3d` (both PT senses); reaction check | TC98 |
 | `dy_vm_cycle.m` | Cycle maximum of von Mises of a harmonic stress state | TC99 |
 | `dy_ring_export.m`, `dy_plots.m` | Groove and ring data for CATIA (`cad/params/gear2_ring.txt`); Campbell, response and ring plots in English and Turkish | — |
 | `run_step36.m`, `run_step36_case.m` | Full run (about 70 min) to `calc/results/step36/` (not committed); rerun of the case stages on a saved step36.mat | — |
-| `test_step36.m` | Compares results with `tests/step36_test_cases.csv` (201 values, `calc/reference/step36_reference.py`, standard library); a missing value counts as a failure | All |
+| `test_step36.m` | Compares results with `tests/step36_test_cases.csv` (213 values, `calc/reference/step36_reference.py`, standard library); a missing value counts as a failure | All |
 
 ```matlab
 addpath('calc/dynamics', 'calc/gear_detail', 'calc/shafts_bearings', 'calc/housing', 'calc/structures');
 S = run_step36();        % about 70 minutes
-test_step36              % 201 values, 0 failures
+test_step36              % 213 values, 0 failures
 ```
 
 Step 3.7, safety: the basis is Section 3.7 of the Phase 3 report. Fault trees of propeller release (SAF-01, CS-E 510) and of the two dual failures the FMEA points to, the FMEA of the RGB and its oil system, the critical parts (SAF-02, CS-E 515) with their surface damage tolerance (EASA CM-PIFS-007), and the fire assessment of the oil-wetted cases (SAF-05, CS-E 130). Core MATLAB only; the tables go to `safety/`. In `calc/safety/`:
@@ -657,7 +658,8 @@ S = run_step27();        % tam çalıştırma, yaklaşık 10 saniye
 | `hs_inputs.m` | 2.8 adımının bütün girdi ve kabulleri: gövde kesiti, malzemeler, flanş bağlantısı, sınır yükler, ağlar, doğrulama ayarları | — |
 | `hs_poly.m` | Dikdörtgen ve çokgenlerden kesit bölgesi | TC52 |
 | `hs_revolve.m` | Döndürülmüş kesitin kapalı STL yüzeyi | TC52 |
-| `hs_housing.m` | Gövde: kütle, yuva direngenliği, modlar, sınır yük gerilmesi; sabit ya da yaylı flanş | TC52 |
+| `hs_loads.m` | İki pervane yatağı yuvasındaki LD-05 sınır tepkileri: zıt işaretli bir moment çifti | TC122 |
+| `hs_housing.m` | Gövde: kütle, yuva direngenliği, modlar, sınır yük gerilmesi; sabit ya da yaylı flanş; yük dengesi (gövde duvarının taşıdığı eğilme momenti ve eksenel kuvvet, yuva yüklerine karşı) | TC52 |
 | `hs_planet3d.m` | 3B planet: serbest, yüklü makaraları üzerinde, iki kavramasıyla | TC54 |
 | `hs_gear_web.m` | Birinci kademe dişlisinin 3B taslağı: gövdenin eksenel modları ve düğüm çapları (2.4'ün 2.8'e bıraktığı DYN-04 kontrolü) | — |
 | `hs_bench_hole.m` | Yerel gerilme testi: çekmedeki delikli plaka | TC55 |
@@ -670,11 +672,11 @@ S = run_step27();        % tam çalıştırma, yaklaşık 10 saniye
 | `run_step28v.m` | Doğrulama: test problemi, ağ yakınsaması, flanş uç durumları, yuvarlatmalı alt modeller, ilk kesit; `summary_verify.txt` ve grafiklerini yazar | — |
 | `test_step28.m` | Sonuçları `tests/step28_test_cases.csv` ile karşılaştırır | Hepsi |
 
-`tests/step28_test_cases.csv`, TC52–TC56'nın beklenen değerlerini tutuyor, her satırın kendi toleransı var: yüzeyli gövdenin tam hacmi (kesit parçaları üzerinden Pappus) %0,1 ile, konsol boru Euler-Bernoulli'ye ve serbest planet halkası Hoppe halkasına karşı birkaç yüzde ile, delikli plaka Heywood'un Howland çözümüne uydurmasına karşı (3B'de %3, 2B'de %1); değerler `calc/reference/step28_reference.py`'den geliyor. Depo kökünden:
+`tests/step28_test_cases.csv`, TC52–TC56 ve TC122'nin beklenen değerlerini tutuyor, her satırın kendi toleransı var: yüzeyli gövdenin tam hacmi (kesit parçaları üzerinden Pappus) %0,1 ile, konsol boru Euler-Bernoulli'ye karşı %3 ile, serbest planet halkası kalın halkaya (Timoshenko: kayma ve dönme ataleti, plaka modülü) karşı %1 ile, 3B delikli plaka 3B orta düzlem değeri 3,18'e karşı %1 ile, 2B delikli plaka Heywood'un Howland çözümüne uydurmasına karşı %1 ile ve sınır yuva tepkileri bir moment çifti olarak (TC122); değerler `calc/reference/step28_reference.py`'den geliyor. Depo kökünden:
 
 ```matlab
 addpath('calc/housing', 'calc/gear_detail', 'calc/shafts_bearings');
-test_step28              % 7 değer, 0 hata
+test_step28              % 9 değer, 0 hata
 S = run_step28();        % tam çalıştırma, yaklaşık 25 dakika (run_step28([], 'quick') betiği 3 dakikada dener)
 V = run_step28v();       % doğrulama, run_step28'den sonra, yaklaşık 20 dakika
 ```
@@ -741,10 +743,10 @@ Adım 3.3, arayüzler: esaslar Faz 3 raporunun 3.3 bölümünde. Arayüz kontrol
 
 Adım 3.4, malzemeler, prosesler ve malzeme listesi: esaslar Faz 3 raporunun 3.4 bölümünde. Metin tabloları (malzemeler, prosesler, rotalar, bileşenler) `manufacturing/` klasöründe (`manufacturing/make_mfg.py`); sayılarını `calc/manufacturing/` veriyor: `mf_casedepth.m` diş yüzleri ve planet rulmanı yolları için Hertz yarı genişliği, en büyük kayma gerilmesi derinliği ve gereken sementasyon derinliği (TC80); `mf_film.m` yüzey bitirmesine karşı film oranı (TC83); `mf_fasteners.m` 3.1'deki %5 paya karşı alttan bağlantı elemanı kütlesi (TC81); `mf_liners.m` çelik yuva gömlekleri (TC82); `mf_bom.m` malzeme listesi (TC84); `run_step34.m` tam çalıştırma, `manufacturing/bom_v1.csv` dosyasını yazar. Depo kökünden: `S = run_step34();` (run_step32'den sonra), `test_step34` (40 değer, 0 hata).
 
-Adım 3.5, 3-B yapısal analiz: esaslar Faz 3 raporunun 3.5 bölümünde. Planet gövdesi, birinci kademe gövdesi ve pervane milli taşıyıcı CATIA STEP dosyalarından (`cad/step/case.stp`, `fs_case.stp`, `carrier.stp`) PDE Toolbox `femodel` ile ağlanıyor (ikinci derece dörtyüzlüler). `st_loads.m` yükler (TC85); `st_liners.m` A357 içindeki çelik yuva gömlekleri, −40 ile 149 °C arası Lamé sıkı geçmesi (TC86); `st_bolts.m` VDI 2230 Kısım 1: flanş 30 x M6 ve bağlantı halkası 12 x M8/M10, pimler (TC87, TC88); `st_case3d.m` gövde: yuva direngenliği, döküm katsayısıyla sınır gerilme, −40 °C gömlekler, 1P yorulması, halka yuvası burulması; `st_carrier3d.m` taşıyıcı: MCT'de burulma, LD-01 ve LD-08 gerilmeleri, ayrı M50NiL pimlerin pres geçmesi (TC89); `st_fscase3d.m` birinci kademe gövdesi, PT eksenindeki bağlantı halkasında ya da planet gövdesi flanşında tutulmuş (TC91); `st_khb.m` ek eksen kaçıklığıyla K_Hbeta kontrolü; `st_liner_fix.m` NU1024 gömleği için kalın göbek ya da düşük tutma sıcaklığı (TC92); `st_mass.m` Hamit'in kartı için SYS-06 kütle kapatma seçenekleri (TC90); sonlu eleman modellerinin kütlesi CATIA'ya karşı (TC91). Depo kökünden: `S = run_step35();` (yaklaşık 30 dakika, run_step34'ten sonra), `test_step35` (60 değer, 0 hata).
+Adım 3.5, 3-B yapısal analiz: esaslar Faz 3 raporunun 3.5 bölümünde. Planet gövdesi, birinci kademe gövdesi ve pervane milli taşıyıcı CATIA STEP dosyalarından (`cad/step/case.stp`, `fs_case.stp`, `carrier.stp`) PDE Toolbox `femodel` ile ağlanıyor (ikinci derece dörtyüzlüler). `st_loads.m` yükler, yuva tepki çiftleri gövdenin 283 mm'lik yuva aralığıyla (TC85); `st_liners.m` A357 içindeki çelik yuva gömlekleri, −40 ile 149 °C arası Lamé sıkı geçmesi (TC86); `st_bolts.m` VDI 2230 Kısım 1: flanş 30 x M6 ve bağlantı halkası 12 x M8/M10, pimler (TC87, TC88); `st_case3d.m` gövde: yuva direngenliği, döküm katsayısıyla sınır gerilme, −40 °C gömlekler, 1P yorulması, halka yuvası burulması; STEP dosyasındaki her deliğin iki yarım yüzü de ağ alanıyla yükleniyor, R5 flanş kökü yuvarlatması değerlendiriliyor ve bir alt modelde yakınsatılıyor, her yük durumunun yük dengesi (TC123); `st_carrier3d.m` taşıyıcı: MCT'de burulma, LD-01 ve LD-08 gerilmeleri, ayrı M50NiL pimlerin pres geçmesi (TC89); `st_fscase3d.m` birinci kademe gövdesi, PT eksenindeki bağlantı halkasında ya da planet gövdesi flanşında tutulmuş; dişli kuvvetleri helis yönlerinden, CAD rulmanlarında (kol 102 mm), eksenel kuvvet dört noktalı rulman yuvalarında, PT dönüşünün iki yönü için; sınır ve LD-08 gerilmesi (TC91, TC125); `st_khb.m` K_Hbeta kontrolü: ek eksen kaçıklığıyla ya da taşıyıcının 3-B pim eğikliği f_sh içinde, çizilen helis düzeltmesiyle (TC124); `st_liner_fix.m` NU1024 gömleği için kalın göbek ya da düşük tutma sıcaklığı (TC92); `st_mass.m` Hamit'in kartı için SYS-06 kütle kapatma seçenekleri (TC90); sonlu eleman modellerinin kütlesi CATIA'ya karşı (TC91). Depo kökünden: `S = run_step35();` (yaklaşık 25 dakika, run_step34'ten sonra), `test_step35` (103 değer, 0 hata; eksik değer hata sayılır).
 
 
-Adım 3.6, dinamik: esaslar Faz 3 raporunun 3.6 bölümünde. Kavrama uyarımına zorlanmış cevap (DYN-03, DYN-04), birinci kademe dişlisinin sönüm halkası ve Campbell diyagramları. Planet, makaraları ve kavramaları üzerinde 3-B PDE Toolbox modeli (tam yay tensörleri); birinci kademe dişli gövdesi ve planet gövdesi eksenel simetrik harmonik modeller; birinci kademe gövdesi kaba bir 3-B model. `calc/gear_detail/`, `calc/shafts_bearings/`, `calc/housing/` ve `calc/structures/` yolda olmalı; dosyalar `calc/dynamics/` içinde: `dy_inputs` girdiler; `dy_axi_mesh`, `dy_axi_km`, `dy_axi_ring` harmonik eleman (TC95); `dy_planet_frf`, `dy_face_weights`, `dy_tet10_stress`, `dy_planet_forces` planet modları, dinamik diş kuvvetleri, K_v,FE ve S_F (TC93, TC99); `dy_shuttle` helisel kavramanın eksenel mekiği (TC93); `dy_web`, `dy_ring`, `dy_web_check3d` birinci kademe dişli gövdesi ve sürtünmeli sönüm halkası (TC94, TC96, TC97); `dy_case_frf`, `dy_ring_couple`, `dy_couple_check`, `dy_pass_amp`, `dy_case_stage` planetlere bağlı planet gövdesi, kayar temas / bağlı jant / kütle katmanı senaryoları, sabit ve planet geçişi alanları, A357 düğümlerinde Goodman (TC98, TC99); `dy_fscase_frf`, `dy_fscase_stage` birinci kademe gövdesi (TC98); `dy_vm_cycle` çevrim maksimumu von Mises (TC99); `dy_ring_export`, `dy_plots` CATIA için oluk ve halka verileri ve grafikler; `run_step36` tam çalıştırma (yaklaşık 70 dakika), `run_step36_case` gövde aşamalarını kayıtlı step36.mat üzerinde yeniden çalıştırır. Depo kökünden: `S = run_step36();`, `test_step36` (201 değer, 0 hata; eksik değer hata sayılır).
+Adım 3.6, dinamik: esaslar Faz 3 raporunun 3.6 bölümünde. Kavrama uyarımına zorlanmış cevap (DYN-03, DYN-04), birinci kademe dişlisinin sönüm halkası ve Campbell diyagramları. Planet, makaraları ve kavramaları üzerinde 3-B PDE Toolbox modeli (tam yay tensörleri); birinci kademe dişli gövdesi ve planet gövdesi eksenel simetrik harmonik modeller; birinci kademe gövdesi kaba bir 3-B model. `calc/gear_detail/`, `calc/shafts_bearings/`, `calc/housing/` ve `calc/structures/` yolda olmalı; dosyalar `calc/dynamics/` içinde: `dy_inputs` girdiler; `dy_axi_mesh`, `dy_axi_km`, `dy_axi_ring` harmonik eleman (TC95); `dy_planet_frf`, `dy_face_weights`, `dy_tet10_stress`, `dy_planet_forces` planet modları, dinamik diş kuvvetleri, K_v,FE ve S_F (diş dibi derecelendirmesi adım 3.5'in 3-B pim eğikliğiyle yaptığı kontrolden), planet yalnız yatağında iken sabit jant gerilmesi (TC93, TC99, TC126); `dy_shuttle` helisel kavramanın eksenel mekiği (TC93); `dy_web`, `dy_ring`, `dy_web_check3d` birinci kademe dişli gövdesi ve sürtünmeli sönüm halkası; kayma modeli ince halka kinematiği kullandığı ve temastan ayrılmayı hesaba katmadığı için halka sonuçları geçerli değil, halka 8 × 4 mm tasarım kararı olarak kalıyor (TC94, TC96, TC97, TC126); `dy_case_frf`, `dy_ring_couple`, `dy_couple_check`, `dy_pass_amp`, `dy_case_stage` planetlere bağlı planet gövdesi, kayar temas / bağlı jant / kütle katmanı senaryoları, sabit ve planet geçişi alanları, 1P momentinin (n = 1) statik alanı, A357 düğümlerinde Goodman, statik yüklerin dengesi (TC98, TC99, TC126); `dy_fscase_frf`, `dy_fscase_stage` birinci kademe gövdesi, `st_fscase3d`'nin yük modeliyle (iki PT dönüş yönü) (TC98); `dy_vm_cycle` çevrim maksimumu von Mises (TC99); `dy_ring_export`, `dy_plots` CATIA için oluk ve halka verileri ve grafikler; `run_step36` tam çalıştırma (yaklaşık 70 dakika), `run_step36_case` gövde aşamalarını kayıtlı step36.mat üzerinde yeniden çalıştırır. Depo kökünden: `S = run_step36();`, `test_step36` (213 değer, 0 hata; eksik değer hata sayılır).
 
 Adım 3.7, emniyet: esaslar Faz 3 raporunun 3.7 bölümünde. Pervanenin ayrılmasının (SAF-01, CS-E 510) ve FMEA'nın gösterdiği iki çift hatanın hata ağaçları, RGB ve yağ sisteminin FMEA'sı, kritik parçalar (SAF-02, CS-E 515) ve yüzey hasar toleransları (EASA CM-PIFS-007), yağla ıslanan gövdelerin yangın değerlendirmesi (SAF-05, CS-E 130). Yalnız temel MATLAB; tablolar `safety/` klasörüne. Dosyalar `calc/safety/` içinde: `sf_inputs` girdiler (varsayılan değerler kaynaklarıyla TBR); `sf_qj` QJ1024 eksenel kayıp takibi (TC118); `sf_fta`, `sf_cutset`, `sf_lip`, `sf_plot_fta` pervanenin ayrılması, Uçuşa Elverişlilik Sınırlamaları maddeleri, hasar sonrası tutma tüpü, burun kapağı P116 ve dudak sürtünmesi, E7 yağ kaybı evreleri (TC100, TC114); `sf_coupling` diyafram kavrama seçenekleri (TC117); `sf_protect` mil kopması ve yük kaybı koruma kapsaması (TC115); `sf_fta2`, `sf_plot_fta2` PT aşırı devri ve pervane aşırı devir korumasının kaybı (TC105); `sf_fmea`, `sf_plot_fmea` FMEA kontrolleri (gizli her satır için KTT görevi, kritik parçalar türetilen küme artı karar gereği tutulanlar dahil), özetleri ve büyük etki oranları (TC101); `sf_nr`, `sf_nr_check` Newman-Raju K ve yayımlanmış FE değerleriyle kontrolü (TC102, TC103); `sf_locations`, `sf_dt`, `sf_dt_all`, `sf_plot_dt` on iki kritik konumda sabit düzlemde hasar toleransı, boydan boya çatlaklar ve gömülü kusur (TC103); `sf_dt_design`, `sf_plot_dt_design` P103 dişi seçenekleri, taşıyıcı çıkıntıları ve 1P momenti duyarlılığı (TC113); `sf_parts` kritik parça listesi (TC104); `sf_fire`, `sf_fire_all`, `sf_fire_joint`, `sf_plot_fire` yangın: sıfır yağ debisine süre, standart alevde silindirik 1-B duvarlar ve 2-B P101 / F201 birleşimi (TC106); `run_step37` tam çalıştırma (yaklaşık 1 dakika). Depo kökünden: `S = run_step37();`, `test_step37` (416 değer, 0 hata; eksik değer hata sayılır).
 

@@ -1,0 +1,84 @@
+classdef MainSelfTest < matlab.unittest.TestCase
+%MAINSELFTEST The entry point of the trial executable, GearboxDesignerMain, run in MATLAB.
+%   The class setup computes the study once through the script path,
+%   ref = gbd.run(gbd.lib.studyCase()), counts the open figures and runs the self-test
+%   of the executable in this MATLAB session, GearboxDesignerMain('--selftest', f), f a
+%   JSON file in a temporary folder. The tests check the study inputs of
+%   gbd.lib.studyCase (the 28 non-derived inputs in definition order, the two optional
+%   ones not given, the values studyRegistry holds), the JSON file and the struct the
+%   call returned (MATLAB not closed, every check passed, no figure left open) and the
+%   usage errors. No executable is needed: ExeSmokeTest runs the built one.
+
+    properties
+        Ref     % gbd.run(gbd.lib.studyCase())
+        Open    % figures open before the self-test
+        File    % the JSON file of the self-test
+        J       % what GearboxDesignerMain('--selftest', File) returned
+    end
+
+    methods (TestClassSetup)
+        function runSelftest(tc)
+            tc.Ref = gbd.run(gbd.lib.studyCase());
+            tc.Open = numel(findall(groot, 'Type', 'figure'));
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            tc.File = fullfile(folder, 'selftest.json');
+            tc.J = GearboxDesignerMain('--selftest', tc.File);
+        end
+    end
+
+    methods (Test)
+        function testStudyCase(tc)
+            % the non-derived inputs in definition order, the two optional ones not given;
+            % the run passes with the values of studyRegistry
+            S = gbd.lib.studyCase();
+            defs = gbd.params.definitions();
+            tc.verifyEqual(fieldnames(S)', {defs(~strcmp({defs.kind}, 'derived')).id});
+            tc.verifyEqual(numel(fieldnames(S)), 28);
+            tc.verifyEqual(S.T_lim_Nm, NaN);
+            tc.verifyEqual(S.M_tip_static_max, NaN);
+            tc.assertTrue(tc.Ref.ok, tc.Ref.message_en);
+            tc.verifyEqual(tc.Ref.params, studyRegistry().toStruct());
+        end
+
+        function testSelftestJson(tc)
+            % the call returned (MATLAB was not closed); the file holds the study's
+            % results and this MATLAB's root, the struct returned is the one written
+            tc.assertTrue(isstruct(tc.J), 'GearboxDesignerMain returned no struct');
+            F = verifySelftestJson(tc, tc.File, tc.Ref);
+            tc.verifyEqual(F.matlabroot, matlabroot);
+            tc.verifyEqual(fieldnames(tc.J), fieldnames(F));
+            tc.verifyTrue(tc.J.ok, tc.J.message);
+            tc.verifyEqual(numel(findall(groot, 'Type', 'figure')), tc.Open);
+        end
+
+        function testUsageErrors(tc)
+            % --selftest without a file, an unknown argument (a string), one argument too many
+            f = tc.File;
+            tc.verifyError(@() GearboxDesignerMain('--selftest'), 'gbd:main:usage');
+            tc.verifyError(@() GearboxDesignerMain("--bogus", f), 'gbd:main:usage');
+            tc.verifyError(@() GearboxDesignerMain('--selftest', f, 'x'), 'gbd:main:usage');
+        end
+    end
+end
+
+function F = verifySelftestJson(tc, file, ref)
+% The JSON file of a self-test: its fields in order, every check passed, the results of
+% the study (ref = gbd.run(gbd.lib.studyCase())) and the counts of the FEA set.
+F = jsondecode(fileread(file, 'Encoding', 'UTF-8'));
+tc.assertEqual(fieldnames(F)', {'ok', 'best_mass_kg', 'n_designs', 'fea_items', ...
+    'fea_excluded', 'checks', 'matlabroot', 'message'});
+tc.verifyTrue(F.ok, F.message);
+tc.verifyEmpty(F.message);
+tc.assertTrue(ref.ok, ref.message_en);
+tc.verifyEqual(F.best_mass_kg, ref.R.best.mass.total, 'AbsTol', 1e-9);
+tc.verifyEqual(F.best_mass_kg, 78.71, 'AbsTol', 0.01);
+n = reshape(F.n_designs, 1, []);                    % jsondecode makes a number array a column
+tc.verifyEqual(n, [2054 3158 521]);
+tc.verifyEqual(n, ref.R.n_designs);
+tc.verifyEqual(F.fea_items, 7);
+tc.verifyEqual(F.fea_excluded, 23);
+tc.assertEqual(fieldnames(F.checks)', {'window', 'study', 'compute', 'formula', 'fea', 'report'});
+for c = fieldnames(F.checks)'
+    tc.verifyTrue(F.checks.(c{1}), c{1});
+end
+end

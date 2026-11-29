@@ -39,6 +39,8 @@ GearboxDesigner    % uygulamayı açar
 
 **Testler:** `run_tests` bütün testleri çalıştırır (yaklaşık 10 dakika) ve bir test geçmezse hata verir. `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir.
 
+**Deneme .exe (Windows).** Derlemek için MATLAB Compiler gerekir (uygulamanın kendisi gerektirmez): MATLAB'da depo klasöründe `build_exe` birkaç dakikada `out/exe/GearboxDesigner.exe` dosyasını yazar; `out/` depoya girmez, .exe dağıtılmaz. MATLAB R2023b kurulu ve kurulum klasöründeki `runtime\win64` PATH'te olan bir bilgisayarda (`where.exe mclmcrrt23_2.dll` bunu gösterir) .exe çift tıklanınca ayrı bir MATLAB Runtime kurmadan açılır; yanında bir komut penceresi de açılır. MATLAB R2023b'si olmayan bir bilgisayarda ücretsiz MATLAB Runtime R2023b gerekir; bu yol denenmedi. Kurulum paketi ve indirme sayfası Plan 6'da.
+
 **Yol haritası**
 
 - Plan 2: M0 (tek kademe kaçık helisel), M2 (iki kademe planet), M3 (kaçık bileşik, güç iki yola bölünür), M4 (tek kademe planet) ve mimari eleme.
@@ -74,6 +76,8 @@ GearboxDesigner    % opens the app
 **Requirements:** MATLAB R2023b. No toolbox and no internet connection is needed.
 
 **Tests:** `run_tests` runs every test (about 10 minutes) and raises an error if one fails. `make_screenshots` makes the screenshots above again.
+
+**Trial .exe (Windows).** Building it needs MATLAB Compiler (the app itself does not): in MATLAB, in the repository folder, `build_exe` writes `out/exe/GearboxDesigner.exe` in a few minutes; `out/` is not part of the repository and the .exe is not distributed. On a computer with MATLAB R2023b installed and the `runtime\win64` folder of the installation on the PATH (`where.exe mclmcrrt23_2.dll` shows it), a double click opens the .exe without a separate MATLAB Runtime; a command window opens beside it. A computer without MATLAB R2023b needs the free MATLAB Runtime R2023b; this has not been tried. The installer and the download page come in Plan 6.
 
 **Roadmap**
 

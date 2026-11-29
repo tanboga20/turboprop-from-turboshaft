@@ -104,13 +104,13 @@ NEW = [
     ("STR-10", {
         "id": "STR-11", "group": "STR", "type": "shall",
         "title_tr": "Yüklü iletim hatası", "title_en": "Loaded transmission error",
-        "text_tr": "Güneş-planet ve planet-halka kavramalarının yüklü iletim hatasının ikinci kavrama harmoniği azami sürekli torkta 0,15 µm'yi geçmemeli (TBR).",
-        "text_en": "The second mesh harmonic of the loaded transmission error of the sun-planet and planet-ring meshes at maximum continuous torque shall not exceed 0.15 µm (TBR).",
+        "text_tr": "Güneş-planet ve planet-halka kavramalarının yüklü iletim hatasının ikinci ve üçüncü kavrama harmonikleri azami sürekli torkta 0,15 µm'yi ve 0,10 µm'yi geçmemeli (TBR).",
+        "text_en": "The second and third mesh harmonics of the loaded transmission error of the sun-planet and planet-ring meshes at maximum continuous torque shall not exceed 0.15 µm and 0.10 µm (TBR).",
         "source_tr": "STR-01; DYN-04; Faz 3 adım 3.6",
         "source_en": "STR-01; DYN-04; Phase 3 step 3.6",
         "source_type": "asm",
-        "rationale_tr": "3.6, planet ve gövde cevabının ve dinamik diş katsayısının bu harmoniğe bağlı olduğunu gösterdi; 0,15 µm diş dibi güvenliğini 1,55'in üstünde tutuyor. Profil düzeltmesinin yüklü temas analizi ve yüklü iletim hatası testiyle gösterilecek.",
-        "rationale_en": "Step 3.6 showed that the planet and case responses and the dynamic tooth factor depend on this harmonic; 0.15 µm keeps the tooth root safety above 1.55. To be shown by a loaded tooth contact analysis of the profile modification and by the loaded transmission error test.",
+        "rationale_tr": "3.6, planet ve gövde cevabının ve dinamik diş katsayısının bu harmoniklere bağlı olduğunu gösterdi; yapıldığı gibi planetle ve taşıyıcı sehimine göre yeniden tasarlanan helis düzeltmesiyle üçüncü harmonikte 0,10 µm diş dibi güvenliğini 1,50'de, ikincide 0,15 µm 1,6'nın üstünde tutuyor. Profil düzeltmesinin yüklü temas analizi ve yüklü iletim hatası testiyle gösterilecek.",
+        "rationale_en": "Step 3.6 showed that the planet and case responses and the dynamic tooth factor depend on these harmonics; with the planet as built and the helix correction re-designed on the carrier deflection, 0.10 µm at the third keeps the tooth root safety at 1.50 and 0.15 µm at the second above 1.6. To be shown by a loaded tooth contact analysis of the profile modification and by the loaded transmission error test.",
         "verification": "A;T", "verification_phase": "P3", "allocation": "ger", "status": "TBR",
     }),
     ("CTL-03", {
@@ -156,8 +156,8 @@ EVIDENCE = {
                "3.7'de dört koruma katmanı ve kullanılamazlık bütçeleriyle yeniden yazıldı: bütün tehlikeli etkiler saatte 2,9e-8, sınır 1e-7 (3.7). Aşırı hız regülatörü ayarı ve katman bütçeleri pervane üreticisine gidiyor (ICD-13).",
                "Rewritten in 3.7 as four protection layers with unavailability budgets: all hazardous effects 2.9e-8 per hour against 1e-7 (3.7). The overspeed governor setting and the layer budgets go to the propeller maker (ICD-13)."),
     "DYN-04": ("partial",
-               "Planet modları tam yay tensörleriyle 3.309 / 4.008 / 6.658 / 7.370 Hz (3.6, 2.8'i düzeltiyor); bantlardan ayrım sağlanmıyor, kabul dinamik diş kuvvetine dayanıyor (S_F en az 1,55, STR-11 ile). Birinci kademe dişli gövdesi: kayan aileler için 8 x 4 mm sönüm halkası, diğerleri DYN-03 Goodman katsayısıyla. Gövde panelleri DYN-03 içinde (3.6). Sönümlenme testi RT-04'te.",
-               "Planet modes with exact spring tensors 3,309 / 4,008 / 6,658 / 7,370 Hz (3.6, corrects 2.8); separation is not met in the bands and acceptance rests on the dynamic tooth force (S_F at least 1.55 with STR-11). First-stage gear web: an 8 x 4 mm damping ring for the slipping families, the others on the DYN-03 Goodman factor. Housing panels within DYN-03 (3.6). Ring-down test in RT-04."),
+               "Yapıldığı gibi planetin modları 1.802 / 1.891 / 5.556 / 5.582 / 8.370 Hz (3.6, 2.8'i düzeltiyor); 2x ve 3x bantlarında ayrım sağlanmıyor, kabul dinamik diş kuvvetine dayanıyor (yeniden tasarlanan helis düzeltmesi ve STR-11 ile S_F en az 1,50). Birinci kademe dişli gövdesi: 8 x 4 mm sönüm halkası (kayma modeli 8 mm'lik halka için geçerli değil, etkisi iddia edilmiyor); gövde halkasız DYN-03 Goodman katsayısıyla (1,94). Gövde panelleri DYN-03 içinde (3.6). Sönümlenme testi RT-04'te.",
+               "Modes of the planet as built 1,802 / 1,891 / 5,556 / 5,582 / 8,370 Hz (3.6, corrects 2.8); separation is not met in the 2x and 3x bands and acceptance rests on the dynamic tooth force (S_F at least 1.50 with the re-designed helix correction and STR-11). First-stage gear web: an 8 x 4 mm damping ring (its slip model is not valid for an 8 mm ring, so its effect is not claimed); the web on its bare DYN-03 Goodman factor (1.94). Housing panels within DYN-03 (3.6). Ring-down test in RT-04."),
 }
 
 CLOSURE = {"shown": ("shown by analysis, inspection or design", "analiz, inceleme ya da tasarımla gösterildi"),

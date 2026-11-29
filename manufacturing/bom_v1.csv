@@ -54,7 +54,7 @@ RGB-E505,mist_oil,"Accumulator oil charge",1,-,oil,0.2799765,weighed 3.2,lub07_m
 RGB-H701,hums,"HUMS sensors and harness (step 2.10)",1,buy,supplier,0.8,allowance 3.1,hums
 RGB-L405,filter_valves,"filter housing and valves (step 2.7)",1,buy,supplier,0.9,allowance 3.1,lubrication
 RGB-S600,fasteners,"Bolts, studs, washers, locking: bottom-up list of step 3.4 x 1.5 (mass card B)",1,buy,A286,1.958092,allowance 3.1,standard
-RGB-S640,extras_card_B,"Seat liners, flange dowel pins, thicker NU1024 bosses (mass card B; the liner lines S621-S628 are its detail)",1,make,S43,1.805484,allowance 3.1,standard
+RGB-S640,extras_card_B,"Seat liners, flange dowel pins, thicker NU1024 bosses (mass card B; the liner lines S621-S628 are its detail)",1,make,S43,1.429293,allowance 3.1,standard
 RGB-S601,fastener,"planetary case to first-stage case flange (step 2.8) (M6 x 26)",30,buy,S129,0.252285404599911,estimate 3.4,standard
 RGB-S602,fastener,"first-stage case to accessory cover (M5 x 20)",24,buy,A286,0.110562737008509,estimate 3.4,standard
 RGB-S603,fastener,"engine mount ring on the first-stage case (TBD, engine maker) (M8 x 30)",12,buy,A286,0.216853895056337,estimate 3.4,standard

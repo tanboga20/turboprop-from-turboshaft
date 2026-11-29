@@ -173,7 +173,7 @@ ROWS = [
      'The customer\'s need for a cold quick-launch', 'Müşterinin soğukta hızlı kalkış ihtiyacı', 'open'),
     ('ICD-34', 'AC', 'SYS-06, SYS-11', 'Installed engine mass ceiling and engine centre-of-gravity station (open item)',
      'Kurulu motor kütle tavanı ve motor ağırlık merkezi istasyonu (açık konu)',
-     'TBD, set by the aircraft integrator (N-05, N-08); estimate: T700-class core about 198 kg (T700-GE-700, 437 lb) + RGB 108.4 kg (SYS-06, after Hamit\'s mass and mount cards) + input drive 5.5 kg (SYS-11: PT output shaft, couplings and tunnel) + oil tank 1.6 kg = about 314 kg dry',
+     'TBD, set by the aircraft integrator (N-05, N-08); estimate: T700-class core about 198 kg (T700-GE-700, 437 lb) + RGB 108.1 kg (SYS-06, after Hamit\'s mass and mount cards, NU1024 bosses +0.5 mm) + input drive 5.5 kg (SYS-11: PT output shaft, couplings and tunnel) + oil tank 1.6 kg = about 313 kg dry',
      '3.1/3.2 mass roll-up; 3.12',
      'About 84 kg over the 229.5 kg of the PT6A-67A; the payload and CG cost is assessed in step 3.12.',
      'PT6A-67A\'nın 229,5 kg\'ının yaklaşık 84 kg üstünde; faydalı yük ve ağırlık merkezi bedeli 3.12 adımında değerlendiriliyor.',

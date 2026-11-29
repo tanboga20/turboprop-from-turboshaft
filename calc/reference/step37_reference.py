@@ -208,7 +208,7 @@ def qj(Lp, par=QJ):
     o['R4'] = min(1.0, sum(o['branch']))
     o['p_qj'] = par['p_mist'] + 0.01 * min(1.0, 6 / 60) + 1e-3
     changes = 0.25 + 0.05 - 0.20 + 0.05 + 0.05 + 0.02 + 0.08 - 0.10
-    o['rollup'] = 109.24 + 0.18 + Lp['m_total'] + changes
+    o['rollup'] = 108.864 + 0.18 + Lp['m_total'] + changes
     o['rollup_net'] = o['rollup'] + (-0.15 - 0.10) * (o['rollup'] > 110)
     return o
 

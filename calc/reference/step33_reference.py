@@ -17,7 +17,7 @@ TC77  DYN-05: propeller bearing seat stiffness of the bolted flange (6.56e7 N/m,
 TC79  Oil decision (Type II only): RGB oil inlet at maximum continuous power with the step 2.7 cooler core (UA
       419.025 W/K, oil 730.898 W/K, air 725.04 W/K, cross-flow both unmixed eps = 1 - exp(NTU^0.22/Cr (exp(-Cr
       NTU^0.78) - 1))) for 14.9 and 18 kW on 53, -20 and -40 degC days, and the ambient for a 73 degC inlet.
-TC78  ICD-34: installed dry engine mass, T700-GE-700 core 437 lb + RGB 108.4456268 kg (step 3.2 roll-up, mass card B and mount card A) + SYS-11 input drive
+TC78  ICD-34: installed dry engine mass, T700-GE-700 core 437 lb + RGB 108.0694358 kg (step 3.2 roll-up, mass card B and mount card A) + SYS-11 input drive
       5.460681 kg (PT output shaft, couplings, tunnel; step 3.1 TC66) + oil tank 1.6 kg, and its excess over the
       229.5 kg of the PT6A-67A.
 
@@ -52,7 +52,7 @@ def main():
         add('TC77', 'margin_k_%g' % km, k / 5e7)
     for nz in (2.5, 3.17, 4.0, 5.0):
         add('TC77', 'M_pad_%g' % nz, 16 * 9.81 * nz * 140 / 1000)
-    m = 437 * 0.45359237 + 108.4456268 + 5.460681 + 1.6
+    m = 437 * 0.45359237 + 108.0694358 + 5.460681 + 1.6
     add('TC78', 'm_installed', m)
     add('TC78', 'over_PT6A67A', m - 229.5)
     UA, Co, Ca = 419.025, 730.898, 725.04

@@ -24,7 +24,7 @@ This is an individual design study by Hamit Tanboğa. It follows an aero-engine 
 | --- | --- |
 | Gearbox | Offset helical first stage + four-planet planetary stage, 31/110 \| 45/37/119, **12.93:1** |
 | Torque | 389 N·m in, 5,030 N·m out |
-| Mass | **109.95 kg** against a 110 kg limit (propeller shaft and accessory drives included) |
+| Mass | **109.72 kg** against a 110 kg limit (propeller shaft and accessory drives included) |
 | Efficiency | **98.71 %** |
 | Requirements | 69 tracked: 34 met, 19 met in part, 7 open (need tests), 9 waiting for supplier data |
 | Safety | Fault tree, 100-mode FMEA, 7 critical parts, damage tolerance, fire |
@@ -70,13 +70,13 @@ The customer class, a single-engine pusher MALE UAV like the Heron TP, flies tod
 
 - **Power to spare is useful.** The T700-GE-700 makes about 1,622 shp; flat-rating it at 1,200 shp keeps take-off power on hot days and up to the 45,000 ft ceiling.
 - **A local supply chain.** TEI produces the T700 under licence in Eskişehir ([T700-TEI-701D](https://www.tei.com.tr/en/projects/ait-mro/t700-tei-701d-2584)), shared with the T-70 helicopter fleet.
-- **The honest cost.** The converted engine comes out about 85.5 kg heavier than the PT6A-67A (3.2 % of the aircraft's payload, step 3.12). Whether better fuel burn pays that back over a 30-hour mission needs an engine cycle and mission study that is outside this work.
+- **The honest cost.** The converted engine comes out about 85.3 kg heavier than the PT6A-67A (3.2 % of the aircraft's payload, step 3.12). Whether better fuel burn pays that back over a 30-hour mission needs an engine cycle and mission study that is outside this work.
 
 ## How the design was checked
 
 - **Two independent implementations.** Every MATLAB tool has a separate Python reference, and the 20 test suites compare them value by value (pass within 0.1 %). This shows the code does what the method says. It does not by itself show the method is right, so:
 - **Checks against the standards and by hand.** [`docs/verification/`](docs/verification/) has the results of running the gear and bearing tools on the worked examples of the ISO technical reports, and hand checks of the main numbers.
-- **The known limits** are written down, not hidden: the mass margin is only 0.05 kg; the fire seals (SAF-05) are open; the engine mount reaction (7.45 kN·m) is above the 6.4 kN·m interface value and not rechecked; the CATIA model does not yet carry the last Phase 3 detail changes (open item OI-16: flange bolt circle 308 mm, damping-ring groove, nose parts P116 to P120).
+- **The known limits** are written down, not hidden: the mass margin is only 0.28 kg; the fire seals (SAF-05) are open; the engine mount reaction (7.45 kN·m) is above the 6.4 kN·m interface value and not rechecked; the CATIA model does not yet carry the last Phase 3 detail changes (open item OI-16: flange bolt circle 308 mm, damping-ring groove, nose parts P116 to P120).
 
 ## Drawings and GD&T: where they stand
 

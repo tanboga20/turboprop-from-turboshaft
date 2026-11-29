@@ -24,7 +24,7 @@ Bu, Hamit Tanboğa'nın bireysel bir tasarım çalışmasıdır. Bir uçak motor
 | --- | --- |
 | Dişli kutusu | Kaçık eksenli helisel birinci kademe + dört planetli ikinci kademe, 31/110 \| 45/37/119, **12,93:1** |
 | Tork | Girişte 389 N·m, çıkışta 5.030 N·m |
-| Kütle | 110 kg sınırına karşı **109,95 kg** (pervane mili ve aksesuar tahrikleri dahil) |
+| Kütle | 110 kg sınırına karşı **109,72 kg** (pervane mili ve aksesuar tahrikleri dahil) |
 | Verim | **%98,71** |
 | Gereksinimler | 69 gereksinim izleniyor: 34'ü karşılandı, 19'u kısmen, 7'si açık (test gerekiyor), 9'u tedarikçi verisi bekliyor |
 | Emniyet | Hata ağacı, 100 hata türlü FMEA, 7 kritik parça, hasar toleransı, yangın |
@@ -70,13 +70,13 @@ Müşteri sınıfı, Heron TP gibi tek motorlu, itici pervaneli bir MALE İHA, b
 
 - **Fazla güç işe yarar.** T700-GE-700 yaklaşık 1.622 shp üretir; 1.200 shp'de sabitlemek (flat rating), kalkış gücünü sıcak havada ve 45.000 ft tavana kadar korur.
 - **Yerli tedarik zinciri.** TEI, T700'ü Eskişehir'de lisansla üretiyor ([T700-TEI-701D](https://www.tei.com.tr/en/projects/ait-mro/t700-tei-701d-2584)); T-70 helikopter filosuyla ortak.
-- **Dürüst bedel.** Dönüştürülen motor PT6A-67A'dan yaklaşık 85,5 kg daha ağır çıkıyor (uçağın faydalı yükünün %3,2'si, adım 3.12). Daha iyi yakıt tüketiminin bunu 30 saatlik bir görevde geri kazandırıp kazandırmadığı, bu çalışmanın dışında kalan bir motor çevrimi ve görev analizi gerektiriyor.
+- **Dürüst bedel.** Dönüştürülen motor PT6A-67A'dan yaklaşık 85,3 kg daha ağır çıkıyor (uçağın faydalı yükünün %3,2'si, adım 3.12). Daha iyi yakıt tüketiminin bunu 30 saatlik bir görevde geri kazandırıp kazandırmadığı, bu çalışmanın dışında kalan bir motor çevrimi ve görev analizi gerektiriyor.
 
 ## Tasarım nasıl kontrol edildi
 
 - **İki bağımsız uygulama.** Her MATLAB aracının ayrı bir Python referansı var; 20 test paketi ikisini değer değer karşılaştırıyor (%0,1 içinde geçer). Bu, kodun yöntemin söylediğini yaptığını gösterir; yöntemin kendisinin doğru olduğunu tek başına göstermez. Bu yüzden:
 - **Standartlara karşı ve elle kontroller.** [`docs/verification/`](docs/verification/), dişli ve rulman araçlarının ISO teknik raporlarındaki çözümlü örneklerle çalıştırılmasının sonuçlarını ve ana sayıların el hesaplarını içeriyor.
-- **Bilinen sınırlar** saklanmadan yazıldı: kütle payı yalnızca 0,05 kg; yangın contaları (SAF-05) açık; motor bağlantısındaki tepki (7,45 kN·m) arayüz değeri olan 6,4 kN·m'nin üstünde ve yeniden kontrol edilmedi; CATIA modeli Faz 3'ün son ayrıntı değişikliklerini henüz içermiyor (açık madde OI-16: 308 mm flanş cıvata dairesi, sönüm halkası oluğu, P116–P120 burun parçaları).
+- **Bilinen sınırlar** saklanmadan yazıldı: kütle payı yalnızca 0,28 kg; yangın contaları (SAF-05) açık; motor bağlantısındaki tepki (7,45 kN·m) arayüz değeri olan 6,4 kN·m'nin üstünde ve yeniden kontrol edilmedi; CATIA modeli Faz 3'ün son ayrıntı değişikliklerini henüz içermiyor (açık madde OI-16: 308 mm flanş cıvata dairesi, sönüm halkası oluğu, P116–P120 burun parçaları).
 
 ## Teknik resimler ve GD&T: şu anki durum
 

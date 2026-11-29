@@ -9,7 +9,7 @@ OI-07,Fire-zone partition and aircraft fire items (D5 F1),the CS-E 30 partition 
 OI-08,D5 F4 and F5 not done (scope freeze),fire items table; shield-or-locate rule for FM35/43/44/45; SAF-05 text; PR-16 test conditions; AS6826 flame note; the 3.11 F201 / joint fire test,3.11 and final report,TBR
 OI-09,Lip run-down rub basis (G1c),shared-contact 736 degC is the basis; the one-sided bound exceeds the Ti-6Al-4V solidus (melts; bound not physical for a closed contact); the feather-first spin-down profile and the 1P tilt were not run; q_R7 rests on the 3.11 rub test,3.11 run-down rub test,TBR
 OI-10,In-flight shutdown sequence (G1c),feather first with the PT governing then cut the fuel: to be written into CTL-04 and SAF-04,3.9 control logic; final report,TBR
-OI-11,SYS-06 offsets (G1c),P111 pockets count only once they have a D4 row: until then 110.10 - 0.15 (P115 scallops) = 109.95 kg against 110 kg TBR,3.9 CAD and D4,TBR
+OI-11,SYS-06 offsets (G1c),"After the final review (NU1024 bosses +0.5 mm instead of +3.8 mm) the roll-up is 109.72 kg against 110 kg TBR, so the offsets (P115 scallops -0.15 kg, P111 pockets -0.10 kg) are no longer needed; they stay available (before: 110.10 - 0.15 = 109.95 kg)",3.9 CAD and D4,TBR
 OI-12,NJ1024 f_kappa 0.85 (G1b),no source: the limp cap 3.0 kN rests on the 3.11 NJ rib rig test,3.11 NJ rig test,TBR
 OI-13,D1 sensitivity to the rub test (G1c),q_R7 = 1 and q_wear = 1 rows for E7 + R7 and E4 + R4 not run,final report,TBR
 OI-14,Gear jam and mount pads (G4),G4 model withdrawn (known faults); the jam is the STANAG 4671 USAR.361(b)(1) sudden-stoppage limit load enveloped by LD-08; detailed check and the mount pads at LD-08 open,3.9 structures,TBR

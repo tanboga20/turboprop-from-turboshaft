@@ -54,7 +54,7 @@ R_FLANGE = 153.5
 CARR = dict(n_sc=8, r_sc=122.0, R_sc=22.0, rho=7830.0, E=205e3, nu=0.29)
 PLATE_T, PLATE_R, BORE_R, PIN_A, PIN_R = 10.0, 112.0, 50.0, 82.0, 19.0     # plates 10 mm (Hamit's mass card B)
 ALLOW_SHARE, ALLOW = 0.05, (1.5, 0.8, 0.9)
-FASTENERS, EXTRA = 1.958092, (1.281249, 0.088555, 0.435680)   # mass card B (step 3.5): bottom-up fasteners, extras
+FASTENERS, EXTRA = 1.958092, (1.281249, 0.088555, 0.059489)   # mass card B (step 3.5): bottom-up fasteners, extras
 # gear data (gd_inputs / ad_inputs): first stage 31/110 mn 2 beta 15, planetary 45/37/119 m 2
 Z1, Z2, MN, BETA = 31, 110, 2.0, 15.0
 ZS, ZR = 45, 119

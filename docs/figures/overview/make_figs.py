@@ -288,12 +288,13 @@ def torquechain(lang):
 
 def masshist(lang):
     """RGB dry mass through the project: PDR and CDR estimates, then the CATIA roll-ups of Phase 3
-    (Phase 1 report section 5, Phase 2 report CDR table, Phase 3 report steps 3.1-3.9)."""
+    (Phase 1 report section 5, Phase 2 report CDR table, Phase 3 report steps 3.1-3.9), and the roll-up after the
+    final review (NU1024 bosses +0.5 mm instead of +3.8 mm: the 3.7 offsets are no longer needed)."""
     tr = lang == 'tr'
-    steps = (['PDR\ntahmini', 'CDR\ntahmini', '3.1 ilk\nCAD tartımı', '3.1\nA paketi', '3.2 yağ\ndonanımı, sis', '3.5 ikinci\npaket', '3.6 halka,\nflanş', '3.7 burun\nparçaları', '3.9\nson']
-             if tr else ['PDR\nestimate', 'CDR\nestimate', '3.1 first\nCAD weighing', '3.1\npackage A', '3.2 oil\nhardware, mist', '3.5 second\npackage', '3.6 ring,\nflange', '3.7 nose\nparts', '3.9\nfinal'])
-    m = [77.6, 90.3, 114.6, 107.7, 111.09, 108.45, 109.24, 110.10, 109.95]
-    lab = ['77.6', '90.3', '114.6', '107.7', '111.09', '108.45', '109.24', '110.10', '109.95']
+    steps = (['PDR\ntahmini', 'CDR\ntahmini', '3.1 ilk\nCAD tartımı', '3.1\nA paketi', '3.2 yağ\ndonanımı, sis', '3.5 ikinci\npaket', '3.6 halka,\nflanş', '3.7 burun\nparçaları', '3.9', 'gözden\ngeçirme']
+             if tr else ['PDR\nestimate', 'CDR\nestimate', '3.1 first\nCAD weighing', '3.1\npackage A', '3.2 oil\nhardware, mist', '3.5 second\npackage', '3.6 ring,\nflange', '3.7 nose\nparts', '3.9', 'final\nreview'])
+    m = [77.6, 90.3, 114.6, 107.7, 111.09, 108.45, 109.24, 110.10, 109.95, 109.72]
+    lab = ['77.6', '90.3', '114.6', '107.7', '111.09', '108.45', '109.24', '110.10', '109.95', '109.72']
     fig, ax = plt.subplots(figsize=(6.6, 3.4), dpi=220)
     x = list(range(len(m)))
     ax.plot(x[:3], m[:3], ls='--', color=GREY, lw=1.2)
@@ -301,19 +302,19 @@ def masshist(lang):
     ax.plot(x[:2], m[:2], 'o', mfc='white', mec=GREY, mew=1.6, ms=8, label='tahmin' if tr else 'estimate')
     ax.plot(x[2:], m[2:], 'o', color=BLUE, ms=8, label='CATIA tartımı' if tr else 'CATIA weighing')
     for i, v in enumerate(m):
-        below = i in (3, 5, 8)
+        below = i in (3, 5, 9)
         dx, ha = (-0.15, 'right') if i in (0, 1) else (0, 'center')
         ax.text(i + dx, v + (-3.8 if below else 1.6) - (1.5 if i in (0, 1) else 0), lab[i].replace('.', ',') if tr else lab[i],
                 ha=ha, fontsize=8.5)
     ax.plot([-0.4, 2.5], [100, 100], color=RED, ls=':', lw=1.4)
-    ax.plot([2.5, 8.4], [110, 110], color=RED, lw=1.4)
+    ax.plot([2.5, 9.4], [110, 110], color=RED, lw=1.4)
     ax.text(-0.3, 101.2, 'sınır 100 kg (v1-v3)' if tr else 'limit 100 kg (v1-v3)', color=RED, fontsize=8.5)
     ax.text(5.45, 104.6, 'sınır 110 kg (TBR, v4)' if tr else 'limit 110 kg (TBR, v4)', color=RED, fontsize=8.5)
     ax.annotate('ilk tam CAD toplamı: tahminin\nkaçırdığı parçalar ortaya çıktı' if tr else 'first full CAD roll-up: parts\nthe estimate had missed appear',
                 xy=(2, 114.6), xytext=(2.6, 86), fontsize=8.5, arrowprops=dict(arrowstyle='->', color=GREY))
     ax.set_xticks(x); ax.set_xticklabels(steps, fontsize=8)
     ax.set_ylabel('RGB kuru kütlesi, kg' if tr else 'RGB dry mass, kg')
-    ax.set_xlim(-0.5, 8.5); ax.set_ylim(70, 120); ax.grid(axis='y', alpha=0.3)
+    ax.set_xlim(-0.5, 9.5); ax.set_ylim(70, 120); ax.grid(axis='y', alpha=0.3)
     ax.spines[['top', 'right']].set_visible(False)
     ax.legend(loc='lower right', fontsize=8.5, frameon=False)
     fig.tight_layout()

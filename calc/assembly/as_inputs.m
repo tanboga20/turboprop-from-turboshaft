@@ -86,10 +86,11 @@ in.m_limit_tbr = 110;                       % kg, SYS-06 by Hamit's decision in 
 in.allow_share = 0.05;                      % bolts, studs, washers, locking (share of the modelled mass): steps 3.1-3.4
 % Hamit's mass card (package B, step 3.5): the share is replaced by the bottom-up fastener list of step 3.4 x 1.5,
 % and the parts the CATIA bodies do not hold are added: steel seat liners (3.4), flange dowels and the thicker
-% NU1024 bosses (3.5); requirements/changes_phase3.csv
+% NU1024 bosses (3.5: +0.5 mm, st_liner_fix, the author's decision after the final review; the 3.8 mm of the first
+% 3.5 run came from a load model that loaded only half of each bore); requirements/changes_phase3.csv
 in.fasteners = 1.958092;                    % kg, 170 fasteners in 12 joints, 1.31 kg x 1.5 (calc/manufacturing)
 in.extra = struct('name', {'steel bearing seat liners (step 3.4)', 'flange dowel pins 6 x 10 mm (step 3.5)', ...
-                           'thicker NU1024 bosses for the liner fit (step 3.5)'}, 'm', {1.281249, 0.088555, 0.435680});
+                           'thicker NU1024 bosses for the liner fit (step 3.5)'}, 'm', {1.281249, 0.088555, 0.059489});
 in.allow = struct('name', {'oil jets, tubes and manifolds (step 3.2)', 'HUMS sensors and harness (step 2.10)', ...
                            'filter housing and valves (step 2.7)'}, 'm', {1.5, 0.8, 0.9});
 % Input drive (SYS-11, Hamit's decision, TBR): the PT output shaft, its two couplings and the

@@ -121,7 +121,8 @@ in.ft.lip.rub = struct('mu', 0.4, 'n0', 1700, 'n_f', 0.05, 'F_wm', 5e3, 'F_f', 0
 % down to ky x the room-temperature value at T_ref, T_max the service limit of the lip [degC]; [k rho c] of the
 % 4340 collar and the Ti lip; f_neg: share of the flight at negative thrust; c_det: share of QJ1024 wear-out axial
 % losses shut down on the ODM / chip alert before the first negative-thrust phase; q_resid: residual (all TBR)
-in.ft.sys06 = struct('base', 109.24, 'thread', 0.18, 'limit', 110);   % kg: roll-up after 3.6, the 95 mm bore
+in.ft.sys06 = struct('base', 108.864, 'thread', 0.18, 'limit', 110);  % kg: roll-up after 3.6, the 95 mm bore; 109.24
+% before the NU1024 bosses went from +3.8 to +0.5 mm (-0.376 kg, the author's decision after the final review)
                                                                     % option of D4, the 110 kg TBR
 % G1b QJ1024 axial-loss follow-up (design decisions, delegated by Hamit), sf_qj:
 % thrust floor: in flight the FADEC holds a positive thrust floor above the gust and manoeuvre swings (no flight-idle

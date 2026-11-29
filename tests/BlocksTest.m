@@ -237,13 +237,15 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEmpty(best); tc.verifyFalse(any(keep));
             tc.verifyEqual({why.mass, why.plv, why.offset, shown}, {1, 1, 3, 1});
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
-            tc.verifySubstring(en, 'the minimum axis offset removed 3 (offset_min_mm = 200.00 mm; the largest axis offset is 100.00 mm)');
+            tc.verifySubstring(en, ['the minimum axis offset removed 3 (offset_min_mm = 200.00 mm; the largest axis offset ' ...
+                'among the designs within the mass and pitch line speed limits is 100.00 mm)']);
             tc.verifySubstring(en, 'the mass limit removed 1 (m_max_kg = 100.00 kg; the lightest valid design is 50.00 kg)');
             tc.verifySubstring(en, 'the pitch line speed limit removed 1');
             tc.verifySubstring(en, 'of 5 valid designs');
             tc.verifySubstring(tr, '200,00 mm'); tc.verifySubstring(tr, 'offset_min_mm');
-            tc.verifyLessThan(strfind(en, 'mass limit'), strfind(en, 'pitch line'));     % in the order of the filters
-            tc.verifyLessThan(strfind(en, 'pitch line'), strfind(en, 'minimum axis offset'));
+            at = cellfun(@(part) strfind(en, part), {'the mass limit removed', ...
+                'the pitch line speed limit removed', 'the minimum axis offset removed'});
+            tc.verifyTrue(issorted(at, 'strictascend'));          % in the order of the filters
             % a mass limit below every design: the lightest valid design is shown
             lim = struct('m_max', 40, 'select_band', 0.5, 'offset_min', NaN);
             [best, ~, ~, why, shown] = gbd.arch.select.pick(D, [1 1 2 2 2], lim, 3);
@@ -269,12 +271,47 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifySubstring(tr, 'v = 210 m/s, v_max = 200 m/s, v/v_max = 1,05');
         end
 
+        function testEmptyMessageCountsOverTheDesignsEachFilterReceived(tc)
+            % two filters remove designs: the number of each is taken over the designs
+            % the filter received, not over a design an earlier filter removed
+            key = @(m, v, a) struct('mass', m, 'ratio', 10, 'ratio_err', 0, 'hunt', true, 'v', v, ...
+                'v_max', [200 100], 'offset', a);
+            % the 120 kg design is far below its speed limits, but the mass limit removes it
+            D = struct('key', {key(50, [210 50], 150), key(60, [100 120], 150), key(120, [50 20], 150)});
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            [best, ~, ~, why] = gbd.arch.select.pick(D, [1 1 1], lim);
+            tc.verifyEmpty(best); tc.verifyEqual({why.mass, why.plv, why.offset}, {1, 2, 0});
+            [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
+            tc.verifySubstring(en, ['the pitch line speed limit removed 2 (among the designs within the mass limit ' ...
+                'the nearest to it has v = 210 m/s, v_max = 200 m/s, v/v_max = 1.05)']);
+            tc.verifySubstring(tr, ['çevre hızı sınırı 2 tasarımı eledi (kütle sınırı içindeki tasarımlardan sınıra ' ...
+                'en yakın olanında v = 210 m/s, v_max = 200 m/s, v/v_max = 1,05)']);
+            tc.verifyFalse(contains(en, '0.25') || contains(tr, '0,25'));      % the 120 kg design is not named
+            % the largest offset belongs to a design above the mass limit: the offset
+            % named is the largest among the designs the offset filter received
+            D = struct('key', {key(50, [100 50], 120), key(60, [100 50], 140), key(120, [100 50], 300), ...
+                key(70, [250 50], 145)});
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', 150);
+            [best, ~, ~, why] = gbd.arch.select.pick(D, [1 1 1 1], lim);
+            tc.verifyEmpty(best); tc.verifyEqual({why.mass, why.plv, why.offset}, {1, 1, 2});
+            [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
+            tc.verifySubstring(en, ['the minimum axis offset removed 2 (offset_min_mm = 150.00 mm; the largest axis ' ...
+                'offset among the designs within the mass and pitch line speed limits is 140.00 mm)']);
+            tc.verifySubstring(tr, ['en küçük eksen kaçıklığı 2 tasarımı eledi (offset_min_mm = 150,00 mm; kütle ve ' ...
+                'çevre hızı sınırları içindeki tasarımlarda en büyük eksen kaçıklığı 140,00 mm)']);
+            tc.verifyFalse(contains(en, '300.00') || contains(en, '145.00'));
+        end
+
         function testOffsetMinAboveEveryDesign(tc)
             % an axis offset no design of the study reaches: the design shown passes the
             % mass and the pitch line speed, and the selection stops the run
             S = gbd.lib.studyCase(); S.offset_min_mm = 2000; res = gbd.run(S);
             tc.verifyFalse(res.ok); tc.verifyEqual(res.trace(end).id, 'select');
-            a = max(arrayfun(@(d) d.s1.g.a, tc.Legacy.designs));
+            % the largest offset among the designs within the mass and pitch line speed
+            % limits, the designs the offset filter received
+            D = tc.Legacy.designs;
+            in_limits = arrayfun(@(d) d.mass.total <= 100 && d.s1.r.v <= 200 && d.s2.r_sp.v <= 100, D);
+            a = max(arrayfun(@(d) d.s1.g.a, D(in_limits)));
             tc.verifySubstring(res.message_en, gbd.ui.fmt(a, 'en', 'Decimals', 2));
             tc.verifySubstring(res.message, 'offset_min_mm');
             tc.verifySubstring(res.message, gbd.ui.fmt(a, 'tr', 'Decimals', 2));
@@ -358,19 +395,28 @@ classdef BlocksTest < matlab.unittest.TestCase
                 'reference_tr', 'NASA RP-1152', 'reference_en', 'NASA RP-1152', 'note_tr', '', 'note_en', '');
             lead = {'z_1', L.t.z1, '–', 'iz: select'};
             opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', in.beta1, 'beta_src', 'varsayım: rgb_inputs.beta1', ...
-                'v_max', 200);
+                'v_max', 200, 'v_max_src', 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, L.s1, in, opt);
             tc.verifyEqual({e.id, e.title_tr, e.title_en, e.formula_tex}, {'stage1', 'Kademe', 'Stage', 'v \le v_{max}'});
             c = e.checks(end);
             tc.verifyEqual({c.quantity, c.value, c.op, c.limit, c.pass}, {'v_1', L.s1.r.v, '<=', 200, true});
             tc.verifyEqual(e.inputs.name{1}, 'z_1'); tc.verifyEqual(valueOf(e.outputs, 'v_1'), L.s1.r.v);
+            % the limit is an input row with its source, the last one
+            row = e.inputs(end, :);
+            tc.verifyEqual({row.name{1}, row.value{1}, row.unit{1}, row.source{1}}, ...
+                {'v_max,1', 200, 'm/s', 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a'});
             opt.v_max = L.s1.r.v / 2;
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, L.s1, in, opt);
             tc.verifyEqual({e.checks(~[e.checks.pass]).quantity}, {'v_1'});
-            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, in, struct('stage', '2', 'v_max', 100));
+            opt = struct('stage', '2', 'v_max', 100, 'v_max_src', 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
+            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, in, opt);
+            row = e.inputs(end, :);
+            tc.verifyEqual({row.name{1}, row.value{1}, row.unit{1}, row.source{1}}, ...
+                {'v_max,2', 100, 'm/s', 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a'});
             c = e.checks(end);
             tc.verifyEqual({c.quantity, c.value, c.op, c.limit, c.pass}, {'v_sp', L.s2.r_sp.v, '<=', 100, true});
-            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, in, struct('stage', '2', 'v_max', 1));
+            opt.v_max = 1;
+            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, in, opt);
             tc.verifyEqual({e.checks(~[e.checks.pass]).quantity}, {'v_sp'});
         end
 

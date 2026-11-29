@@ -411,7 +411,46 @@ classdef M1Test < matlab.unittest.TestCase
             % speed, minimum offset) and the counts that follow, so they must differ from
             % the fixture's; here they must name v_max and offset_min, and the fixture's
             % texts take their place before the bytes are compared.
+            % The stage entries name the source of their pitch line speed limit: an input
+            % row v_max,1 in stage1 and v_max,2 in stage2, a sentence at the end of their
+            % notes and NASA RP-1152 at the end of their references and of the reference
+            % of select. Each of these texts must be the fixture's text followed by
+            % exactly the added text below, so the old part stays byte for byte; the
+            % fixture's text then takes its place.
             E = tc.Study.E;
+            ref = struct('tr', '; NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (çevre hızı sınırı)', ...
+                'en', '; NASA RP-1152, Table 1, PDF p. 9, footnote a (pitch line speed limit)');
+            added = struct('id', {'stage1', 'stage2', 'select'}, ...
+                'reference_tr', ref.tr, 'reference_en', ref.en, ...
+                'note_tr', {[' Çevre hızı sınırı v_1 ≤ v_max,1 = 200 m/s helisel kademenindir (düz kademede ' ...
+                    '100 m/s): NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (uçak, yüksek hassasiyet).'], ...
+                    [' Çevre hızı sınırı v_sp ≤ v_max,2 = 100 m/s düz kademenindir (helisel kademede 200 m/s); ' ...
+                    'planet kademesi düz dişlidir: NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (uçak, yüksek ' ...
+                    'hassasiyet).'], ''}, ...
+                'note_en', {[' The pitch line speed limit v_1 ≤ v_max,1 = 200 m/s is that of a helical stage ' ...
+                    '(100 m/s for a spur stage): NASA RP-1152, Table 1, PDF p. 9, footnote a (aircraft, high ' ...
+                    'precision).'], ...
+                    [' The pitch line speed limit v_sp ≤ v_max,2 = 100 m/s is that of a spur stage (200 m/s ' ...
+                    'for a helical stage); the planetary stage is spur: NASA RP-1152, Table 1, PDF p. 9, ' ...
+                    'footnote a (aircraft, high precision).'], ''});
+            fixture = traceFixture('read', fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json'));
+            for a = added
+                k = find(strcmp({E.id}, a.id));
+                was = entryOf(fixture, a.id);
+                for f = {'reference_tr', 'reference_en', 'note_tr', 'note_en'}
+                    if isempty(a.(f{1}))
+                        continue                                 % the notes of select: below
+                    end
+                    tc.verifyEqual(E(k).(f{1}), [was.(f{1}) a.(f{1})], [a.id ' ' f{1}]);
+                    E(k).(f{1}) = was.(f{1});
+                end
+            end
+            k = find(strcmp({E.id}, 'stage1'));
+            E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,1'});
+            tc.verifyEqual(tc.Study.E(k).inputs.source{end}, 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
+            k = find(strcmp({E.id}, 'stage2'));
+            E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,2'});
+            tc.verifyEqual(tc.Study.E(k).inputs.source{end}, 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
             pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json');
             was = entryOf(traceFixture('read', pinned), 'select');
             k = find(strcmp({E.id}, 'select'));

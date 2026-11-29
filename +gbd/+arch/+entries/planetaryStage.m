@@ -12,9 +12,10 @@ function e = planetaryStage(id, txt, lead, t, s, ns, in, opt)
 %   stage:
 %     stage     its index in the names of its quantities, e.g. '2' (psi_2, b_2, F_t2)
 %     v_max     the limit of its pitch line speed, taken in the sun-planet mesh [m/s]
+%     v_max_src the source text of that limit
 %   Inputs after lead: K_tr, K_gamma of the planet count, psi, the smallest post gap,
 %   the module list, Y_M of the sun and ring and of the planet, the ring material and
-%   its static life factors, and the rating factors every stage shares. Outputs: the
+%   its static life factors, the rating factors every stage shares, then v_max. Outputs: the
 %   sun speed, the module and face width, the pitch diameters, the post gap, the carrier
 %   speed and the planet speed relative to it, the tangential force of a mesh, the
 %   sun-planet pitch line speed, then for the sun-planet mesh (,sp) and the planet-ring
@@ -36,7 +37,8 @@ inputs = [lead; {
     'σ_Flim,ring',   in.ring_sFlim,              'MPa',  'varsayım: rgb_inputs.ring_sFlim'
     'Z_NT,st,ring',  in.ring_ZNT_static,         '–',    'varsayım: rgb_inputs.ring_ZNT_static'
     'Y_NT,st,ring',  in.ring_YNT_static,         '–',    'varsayım: rgb_inputs.ring_YNT_static'}
-    ratingRows(in)];
+    ratingRows(in)
+    {['v_max,' st], opt.v_max, 'm/s', opt.v_max_src}];
 rows = {
     'n_s',       ns,          'rpm'
     'm',         s.m,         'mm'

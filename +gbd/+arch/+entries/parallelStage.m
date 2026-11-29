@@ -13,9 +13,10 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %     gear      the indices of its pinion and gear in the pitch diameters, e.g. {'1', '2'}
 %     beta      its helix angle [deg], and beta_src the source text of that value
 %     v_max     the limit of its pitch line speed [m/s]
+%     v_max_src the source text of that limit
 %   Inputs after lead: K_tr, the helix angle, alpha_n, psi, the module list, f_ZCa,
 %   K_gamma = 1 (no planets; the source says so in the words of a first stage), Y_M and
-%   the rating factors every stage shares. Outputs: the module and face width, the pitch
+%   the rating factors every stage shares, then v_max. Outputs: the module and face width, the pitch
 %   diameters and the centre distance, the contact ratios, the pitch line speed, the
 %   tooth forces, the factors and stresses of iso6336_lite and the safeties at the rated
 %   torque and in the static check (,st); index 1 is the pinion, 2 the gear. Checks:
@@ -32,7 +33,8 @@ inputs = [lead; {
     'f_ZCa',       in.f.fZCa,    '–',    'varsayım: rgb_inputs.f.fZCa (ISO 6336-2:2019 Tablo 3)'
     'K_γ',         in.f.Kgam,    '–',    'varsayım: rgb_inputs.f.Kgam (birinci kademede planet yok)'
     'Y_M',         in.f.YM1,     '–',    'varsayım: rgb_inputs.f.YM1'}
-    ratingRows(in)];
+    ratingRows(in)
+    {['v_max,' st], opt.v_max, 'm/s', opt.v_max_src}];
 outputs = {
     'm_n',                 s.mn,         'mm'
     ['b_' st],             s.b,          'mm'

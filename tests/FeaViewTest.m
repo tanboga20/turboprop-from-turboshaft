@@ -377,10 +377,10 @@ folder = fullfile(repoRoot(), 'data', 'fea_t700');
 end
 
 function rows = payloadTable(folder)
-% The table "Uygulamaya kopyalanacak dosyalar" of the set's KAYNAK.md: per file its path
+% The table "Uygulamaya kopyalanan dosyalar" of the set's KAYNAK.md: per file its path
 % and its MD5 ('' where the table has none, the note itself).
 lines = splitlines(readUtf8(fullfile(folder, 'KAYNAK.md')));
-k = find(startsWith(lines, '## Uygulamaya kopyalanacak dosyalar'), 1);
+k = find(startsWith(lines, '## Uygulamaya kopyalanan dosyalar'), 1);
 k = k + find(startsWith(lines(k + 1:end), '|'), 1);
 rows = cell(0, 2);
 while k <= numel(lines) && startsWith(lines{k}, '|')

@@ -13,7 +13,7 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   Numbers are written in the format of lang (gbd.ui.fmt: 78,71 kg in Turkish, 78.71 kg
 %   in English), as the interface shows them; with numbers 'point' they have a decimal
 %   point and no digit grouping in both languages, as in the HTML report and the MATLAB
-%   script (Review Focus 4).
+%   script.
 %   rows holds the lines as an n x 2 cell of {name, value}: a line of txt is
 %   'name: value', or 'name:' when the value is '' (a heading; the lines of the selected
 %   design come before the first heading). rows is empty (0 x 2) when res.ok is false.

@@ -1,6 +1,10 @@
 classdef ConflictTest < matlab.unittest.TestCase
 %CONFLICTTEST Live ranges, conflicts and complete steps of gbd.params.Registry.
-%   The first nine tests are those of the plan. The others cover optional inputs,
+%   The first nine tests cover the main conflicts and derived limits: the propeller
+%   speed against the tip Mach limit, the cruise speed alone above it, a driver change
+%   that flags a later input, the maximum continuous power, the coaxial layout, the
+%   propeller speed share in cruise, the design torque and the static tip limit. The
+%   others cover optional inputs,
 %   values outside their static ranges, whole numbers, the source of a cleared input,
 %   the M1 ratio limits, an empty range and the conflict struct itself, whose messages
 %   write numbers in the format of their language (gbd.ui.fmt) and round the bounds
@@ -19,13 +23,13 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg = studyRegistry(); tc.verifyEmpty(reg.conflicts());
         end
 
-        function testCruiseSpeedAloneExceedsMach(tc)        % Review Focus 1
+        function testCruiseSpeedAloneExceedsMach(tc)        % a message, not NaN or a complex root
             reg = studyRegistry(); reg.set('V_cruise_kmh', 1100);
             c = reg.conflicts(); tc.verifyTrue(any(strcmp({c.id}, 'V_cruise_kmh')));
             tc.verifyTrue(isnan(reg.value('n_prop_max_rpm')) && isreal(reg.value('n_prop_max_rpm')));
         end
 
-        function testUpstreamChangeFlagsDownstream(tc)       % Review Focus 3
+        function testUpstreamChangeFlagsDownstream(tc)       % a later input flagged, its step incomplete
             reg = studyRegistry(); r0 = reg.revision(); reg.set('D_prop_m', 3.0);
             tc.verifyGreaterThan(reg.revision(), r0);
             tc.verifyEqual(reg.value('n_prop_max_rpm'), 1516.12, 'AbsTol', 0.05);
@@ -60,7 +64,7 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyNotEmpty(c); tc.verifyEqual(c.hi, 1582.19, 'AbsTol', 0.05);
         end
 
-        function testCruiseSpeedAloneExceedsMachInsideStaticRange(tc)   % Review Focus 1
+        function testCruiseSpeedAloneExceedsMachInsideStaticRange(tc)   % a message, not NaN
             % 700 km/h is inside the static range of V_cruise_kmh, but M_tip_max a is
             % only 683.5 km/h: no propeller speed meets the limit.
             reg = studyRegistry();
@@ -217,7 +221,7 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyTrue(iscell(c.with) && isempty(c.with));
             tc.verifyTrue(isnan(c.lo) && isnan(c.hi));
             reg = studyRegistry();
-            reg.set('V_cruise_kmh', 1100);             % Review Focus 1: the message names the tip limit
+            reg.set('V_cruise_kmh', 1100);             % the message names the tip limit
             c = reg.conflicts(); c = c(strcmp({c.id}, 'V_cruise_kmh'));
             tc.verifyTrue(any(strcmp(c.with, 'M_tip_max')));
             tc.verifySubstring(c.msg_tr, 'uç Mach');
@@ -305,7 +309,7 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifySubstring(C.msg_en, 'empty');
         end
 
-        function testConflictClearsWhenUpstreamAllows(tc)    % Review Focus 3, the other way
+        function testConflictClearsWhenUpstreamAllows(tc)    % a driver change that clears a conflict
             reg = studyRegistry();
             reg.set('n_prop_rpm', 1750);
             tc.verifyFalse(reg.stepComplete(2));

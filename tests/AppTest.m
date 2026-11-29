@@ -1,19 +1,25 @@
 classdef AppTest < matlab.unittest.TestCase
 %APPTEST The app window GearboxDesigner, run through its test hooks.
-%   The first six tests are those of the plan. The others cover the order in which the
-%   steps open, the fields (unit and live range next to each, derived values read-only
-%   with their formula as the tooltip), a limit entered in step 1 that never locks its
-%   own step, typed numbers and the library drop-downs (through the components'
-%   callbacks), the calculation trace in both languages, the outputs after a good and a
-%   failed run (the figures of a run stopped by the mass limit too), a result the app
-%   cannot show (on the first run and after a good one: one result in every view),
-%   messages that follow the language, the output buttons and the folder choice, an
-%   unexpected error during a run, the visible window with its progress dialog and the
-%   screenshot. Each test opens its own window, hidden (Visible 'off') but for the
+%   The first tests cover the main flow: the study from its inputs to its result, an
+%   unchanged value that keeps it current, a conflict that turns Compute off, results
+%   marked stale after a driver change, a second Compute during a run, a failed run and
+%   the language switch. The others cover the order in which the steps open, the fields
+%   (unit and live range next to each, derived values read-only with their formula as
+%   the tooltip, the inputs the sizing does not read), a library engine that clears a
+%   typed torque limit, a custom engine sized with the study's fixed assumptions, the
+%   setup of the path, a limit entered in step 1 that never locks its own step, typed
+%   numbers and the library drop-downs (through the components' callbacks), a group
+%   separator read outside a range, the calculation trace in both languages, the outputs
+%   after a good and a failed run (the figures of a run stopped by the mass limit too),
+%   errors of the trace and language callbacks and of the views after a run, a result
+%   the app cannot show (on the first run and after a good one: one result in every
+%   view), messages that follow the language, the output buttons and the folder choice,
+%   an unexpected error during a run, the visible window with its progress dialog and
+%   the screenshot. Each test opens its own window, hidden (Visible 'off') but for the
 %   visible-window test, and closes it.
 
     methods (Test)
-        % ---- the plan's tests
+        % ---- the main flow
         function testStudyFlow(tc)
             app = openApp(tc);
             enterStudy(app);
@@ -91,7 +97,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(isComputeEnabled(app));
         end
 
-        function testResultsMarkedStaleAfterDriverChange(tc)      % Review Focus 3
+        function testResultsMarkedStaleAfterDriverChange(tc)      % stale until the next run
             app = openApp(tc);
             enterStudy(app);
             compute(app);
@@ -120,7 +126,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.FeaTab.Title, fea);
         end
 
-        function testComputeReentryIgnored(tc)                    % Review Focus 5
+        function testComputeReentryIgnored(tc)                    % a second click during a run
             % a second compute call while the first one runs (as a queued click would)
             % returns at once: one gbd.run, so one legacy search
             app = openApp(tc);
@@ -136,7 +142,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(height(summaryTable(app)), 3);
         end
 
-        function testComputeErrorShownAndAppUsable(tc)            % Review Focus 5
+        function testComputeErrorShownAndAppUsable(tc)            % a failed run, no dialog
             % a ratio M1 cannot make with five planets (i = 33,3): no tooth set
             app = openApp(tc);
             enterStudy(app);
@@ -158,7 +164,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNotEmpty(findobj(app.ViewAxes, 'Type', 'text', 'String', gbd.ui.str('ui_view_failed', 'tr')));
             tc.verifyTrue(isComputeEnabled(app));
             % its report and script can be written (they show the failure); the figures
-            % cannot: the run stopped before anything they draw (N6)
+            % cannot: the run stopped before anything they draw
             tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
                 {'on', 'on', 'off'});
             folder = newFolder(tc);
@@ -335,7 +341,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(printed, 'gbd_setup');
         end
 
-        function testStaticTipLimitLocksNoStepItIsEnteredIn(tc)    % R1
+        function testStaticTipLimitLocksNoStepItIsEnteredIn(tc)
             % the static tip Mach limit is a step-1 driver: entered there, its conflict
             % lands on n_prop_rpm of step 2, which stays editable while step 3 waits; the
             % limit itself can be changed or cleared again
@@ -360,7 +366,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
         end
 
-        function testTypedNumbersAndLibraryChoices(tc)            % C3
+        function testTypedNumbersAndLibraryChoices(tc)
             % what a user types is read in the format of the language; the library
             % drop-downs enter their entries
             app = openApp(tc);
@@ -479,13 +485,13 @@ classdef AppTest < matlab.unittest.TestCase
             % stale results are not written
             setValue(app, 'm_max_kg', 90);
             tc.verifyError(@() exportScript(app, folder), 'gbd:app:outputs');
-            % a new run clears the status line, which named the files of the last one (N8)
+            % a new run clears the status line, which named the files of the last one
             tc.assertNotEmpty(app.OutputStatus.Text);
             compute(app);
             tc.verifyEmpty(app.OutputStatus.Text);
         end
 
-        function testFiguresOfARunStoppedByTheMassLimit(tc)       % N6
+        function testFiguresOfARunStoppedByTheMassLimit(tc)
             % the run stopped by the mass limit has no design, yet gbd.report.figures
             % draws its mass breakdown and the safety factors of its lightest design
             app = openApp(tc);
@@ -504,7 +510,7 @@ classdef AppTest < matlab.unittest.TestCase
                 strjoin(fullfile('figures', names), ', ')));
         end
 
-        function testUnexpectedErrorShownAndAppUsable(tc)         % Review Focus 5
+        function testUnexpectedErrorShownAndAppUsable(tc)         % an error during a run, no dialog
             app = openApp(tc);
             enterStudy(app);
             app.RunFcn = @failingRun;
@@ -578,7 +584,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(isComputeEnabled(app));
         end
 
-        function testRenderErrorOnTheFirstRunShowsNoResult(tc)    % N1 (C1)
+        function testRenderErrorOnTheFirstRunShowsNoResult(tc)
             % a result the app cannot show is not taken: before any other, every result
             % view (card, table, 3-D view, trace) stays empty, the error is the red
             % status line, nothing escapes compute and the app goes on
@@ -606,7 +612,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
         end
 
-        function testRenderErrorAfterAGoodRunShowsTheLastResult(tc)    % N1 (C1)
+        function testRenderErrorAfterAGoodRunShowsTheLastResult(tc)
             % after a good run, a result the app cannot show is not taken: every result
             % view shows the last result (stale now), none the rejected one, the error is
             % the red status line, nothing escapes compute and the app goes on
@@ -649,7 +655,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
         end
 
-        function testMessagesFollowTheLanguage(tc)                % R3, N4
+        function testMessagesFollowTheLanguage(tc)
             % a note under a step and the status line of the outputs are written again
             % in the language chosen after them; a note on a number typed in the format
             % of one language goes, as it explains that format
@@ -672,7 +678,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEmpty(app.MessageLabels(1).Text);              % gone, not hidden
         end
 
-        function testOutputButtonsAndFolderChoice(tc)             % V1
+        function testOutputButtonsAndFolderChoice(tc)
             % the buttons of the Outputs tab: "Seç…" asks for the folder (FolderFcn stands
             % in for uigetdir), a button writes there and says so; what cannot be written
             % is shown in red under the buttons, never as a dialog
@@ -710,7 +716,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_need_fresh', 'tr'));
         end
 
-        function testVisibleWindowRun(tc)                         % V1
+        function testVisibleWindowRun(tc)
             % the visible window: a run shows the progress dialog, which is gone after it;
             % the window stays usable and closes
             tc.assumeTrue(logical(feature('ShowFigureWindows')), 'MATLAB cannot show windows here.');

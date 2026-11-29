@@ -56,7 +56,7 @@ function [defs, rules, constants] = definitions()
 
 % Overall ratio limits of the M1 search: the first-stage ratio range times the planet
 % ratio range of legacy rgb_inputs (2.6 x 2.667 and 3.8 x 9.778).
-% They must equal gbd.arch.m1.ratioRange (Task 7).
+% They must equal gbd.arch.m1.ratioRange (M1Test checks it).
 M1_RATIO_MIN = 6.933;
 M1_RATIO_MAX = 37.156;
 constants = struct('M1_ratio_min', M1_RATIO_MIN, 'M1_ratio_max', M1_RATIO_MAX);

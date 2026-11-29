@@ -1,18 +1,19 @@
 classdef ReportTest < matlab.unittest.TestCase
 %REPORTTEST The outputs of a run: MATLAB script, HTML report, formula images, figures and
 %   the 3-D view of an M1 design.
-%   The first four tests are those of the plan. The others cover the rulings of Task 9:
-%   formulas rendered by MATLAB's LaTeX interpreter without warnings or refusals (split
-%   into lines when too wide, too long or refused, never shown as raw LaTeX), a UTF-8
-%   report with escaped text, the entry notes, the English report with its translated
-%   source prefixes, numbers with a decimal point and a unit and no decimal comma on the
-%   pages, failed runs, the rows of the safety factor figure (the report's unit rule),
-%   outputs of an earlier run removed from a reused folder, a script that sets only the
-%   independent parameters (derived values as comments with their units) and passes
-%   checkcode, and the 3-D view drawn with the dimensions of the design. Task 10 adds the
-%   formulas with Turkish decimals, every formula within the report's width and the
-%   app's (a sum still too wide broken at its + and -), the summary the script prints
-%   with a decimal point, and a dash for a value not given. The class setup
+%   The first four tests cover the script that reproduces the study, its decimal point,
+%   every step in the report and the figures. The others cover formulas rendered by
+%   MATLAB's LaTeX interpreter without warnings or refusals (split into lines when too
+%   wide, too long or refused, never shown as raw LaTeX), a UTF-8 report with escaped
+%   text, the entry notes, the English report with its translated source prefixes and
+%   no Turkish word, numbers with a decimal point and a unit and no decimal comma in the
+%   tables, the inputs and constraints with their sources, failed runs, the rows of the
+%   safety factor figure (the report's unit rule), outputs of an earlier run removed from
+%   a reused folder, a script that sets only the independent parameters (derived values
+%   as comments with their units) and passes checkcode, the 3-D view drawn with the
+%   dimensions of the design, the formulas with Turkish decimals, every formula within
+%   the report's width and the app's (a sum still too wide broken at its + and -), the
+%   summary the script prints with a decimal point, and a dash for a value not given. The class setup
 %   runs the study once, three failing cases (mass limit, no tooth set, conflict) and
 %   writes the study's reports and figures to a temporary folder; every other file goes
 %   to a temporary folder of its test.
@@ -44,19 +45,19 @@ classdef ReportTest < matlab.unittest.TestCase
     end
 
     methods (Test)
-        % ---- the plan's tests
+        % ---- script, report steps, figures
         function testScriptReproduces(tc)
             file = fullfile(newFolder(tc), 'study_design.m');
             gbd.report.writeScript(tc.Study, file);
             [res, printed] = runScript(file);
             tc.verifyTrue(res.ok);
             tc.verifyEqual(res.R.best.mass.total, tc.Study.R.best.mass.total, 'AbsTol', 1e-12);
-            % the summary it prints keeps the script's decimal point (Review Focus 4)
+            % the summary it prints keeps the script's decimal point
             tc.verifySubstring(printed, sprintf('%.2f kg', res.R.best.mass.total));
             tc.verifyEmpty(regexp(printed, '\d,\d', 'match'));
         end
 
-        function testScriptNumbersUseDot(tc)               % Review Focus 4
+        function testScriptNumbersUseDot(tc)               % in any Windows locale
             file = fullfile(newFolder(tc), 'study_design.m');
             gbd.report.writeScript(tc.Study, file);
             txt = readUtf8(file);
@@ -126,7 +127,7 @@ classdef ReportTest < matlab.unittest.TestCase
                 m = tc.Study.trace(strcmp({tc.Study.trace.id}, 'mass'));
                 [~, info] = gbd.report.texImage(m.formula_tex, fullfile(folder, 'mass.png'), width);
                 tc.verifyGreaterThan(numel(info.lines), 1, sprintf('mass at %d px', width));
-                % {} before the operator: TeX spaces it as a binary one (N7)
+                % {} before the operator: TeX spaces it as a binary one
                 tc.verifyTrue(any(startsWith(strtrim(info.lines(2:end)), '{}+')), strjoin(info.lines, ' | '));
             end
         end
@@ -267,7 +268,7 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(html, '<ref>'));
         end
 
-        function testHtmlNumbersUseDotAndUnits(tc)          % Review Focus 4
+        function testHtmlNumbersUseDotAndUnits(tc)          % in any Windows locale
             html = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
             num = regexp(html, '<td class="num">(.*?)</td>', 'tokens');
             num = [num{:}];
@@ -413,7 +414,7 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyEmpty(gbd.report.figures(tc.Conflict, folder));
             tc.verifyEmpty(dir(fullfile(folder, '*.png')));
             % without a folder: the names of the figures the result has the data for,
-            % nothing written (what the app's Figures button offers, N6)
+            % nothing written (what the app's Figures button offers)
             tc.verifyEqual(gbd.report.figures(tc.Study), ...
                 {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png'});
             tc.verifyEqual(gbd.report.figures(tc.MassLimit), {'mass_breakdown.png', 'safety_factors.png'});

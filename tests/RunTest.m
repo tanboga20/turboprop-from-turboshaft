@@ -1,6 +1,7 @@
 classdef RunTest < matlab.unittest.TestCase
 %RUNTEST The top-level run API gbd.run and the summary text gbd.report.summaryText.
-%   The first three tests are those of the plan. The others cover both input forms
+%   The first three tests cover the study run, a conflict that blocks the run and the
+%   mass in the summary. The others cover both input forms
 %   (registry and struct), the revision, the sources of the values (res.sources, which
 %   the generated script names), every way a run stops before or in M1 (each
 %   with its Turkish and English message), the English summary, the number formats of
@@ -21,7 +22,7 @@ classdef RunTest < matlab.unittest.TestCase
     end
 
     methods (Test)
-        % ---- the plan's tests
+        % ---- the study run, a conflict, the summary
         function testStudyRun(tc)
             tc.verifyTrue(tc.Study.ok);
             tc.verifyEqual(numel(tc.Study.trace), 12);
@@ -168,8 +169,8 @@ classdef RunTest < matlab.unittest.TestCase
         end
 
         function testSummaryWithDecimalPoint(tc)
-            % the HTML report asks for a decimal point in both languages (Review Focus 4);
-            % the rows are the lines of the text as name and value
+            % the HTML report asks for a decimal point in both languages; the rows are the
+            % lines of the text as name and value
             [txt, rows] = gbd.report.summaryText(tc.Study, 'tr', 'point');
             b = tc.Study.R.best;
             tc.verifySubstring(txt, sprintf('%.2f mm', b.s1.mn));
@@ -207,7 +208,7 @@ classdef RunTest < matlab.unittest.TestCase
             tc.assertGreaterThan(res.R.n_designs(1), 0);
             tc.verifySubstring(gbd.report.summaryText(res, 'tr'), 'kütle sınırı içinde tasarım yok');
             tc.verifySubstring(gbd.report.summaryText(res, 'en'), 'no design within the mass limit');
-            % the notes of the selection name that value as the trace shows it: a dash (N3)
+            % the notes of the selection name that value as the trace shows it: a dash
             k = find(strcmp({res.trace.id}, 'select'));
             e = res.trace(k);
             tc.verifyFalse(contains([e.note_tr e.note_en], 'NaN'));

@@ -1,12 +1,13 @@
 classdef M1Test < matlab.unittest.TestCase
 %M1TEST The M1 adapter: search without files, input mapping, screening and trace.
-%   The first five tests are those of the plan (the failure tests also check the
-%   English message; each message writes its numbers in the format of its language,
-%   Turkish 6,93 and English 6.93). The others cover the ratio limits of the parameter model, the
-%   mapping onto the legacy inputs, a coaxial layout, the trace of a failed run, sets
-%   without a valid design, the mass limit, duplicate planet counts, a failed check,
-%   malformed inputs and the content of the study trace (shared study run of the class
-%   setup).
+%   The first five tests cover the search against the legacy run, the study through the
+%   adapter, the design torque, a ratio outside the range of M1 and no tooth set found
+%   (the failure tests also check the English message; each message writes its numbers
+%   in the format of its language, Turkish 6,93 and English 6.93). The others cover the
+%   ratio limits of the parameter model, the mapping onto the legacy inputs, a coaxial
+%   layout, the trace of a failed run, sets without a valid design, the mass limit,
+%   duplicate planet counts, a failed check, malformed inputs, the content of the study
+%   trace and its texts (shared study run of the class setup).
 
     properties (Constant)
         Ids = {'derived.torque', 'derived.ratio', 'derived.tip', 'arch.m1.screen', ...
@@ -27,7 +28,7 @@ classdef M1Test < matlab.unittest.TestCase
     end
 
     methods (Test)
-        % ---- the plan's tests
+        % ---- search, adapter and screening
         function testSearchEqualsLegacyRun(tc)
             useLegacyWorkFolder(tc);    % run_rgb_sizing runs test_rgb_sizing, which reads calc/tests/
             in = rgb_inputs();
@@ -47,7 +48,7 @@ classdef M1Test < matlab.unittest.TestCase
         function testStudyThroughAdapter(tc)
             rec = gbd.trace.Recorder(); [R, ok] = gbd.arch.m1.run(studyRegistry().toStruct(), rec);
             tc.verifyTrue(ok); tc.verifyEqual(R.n_designs, [2054 3158 521]);
-            % Recorder.ids gives a column (TraceTest); the plan writes the ids as a row
+            % Recorder.ids gives a column (TraceTest); compared here as a row
             tc.verifyEqual(reshape(rec.ids(), 1, []), {'derived.torque','derived.ratio','derived.tip','arch.m1.screen','teeth.rules', ...
                 'stage1','stage2','layout.shafts','layout.bearings','layout.critical','mass','select'});
         end
@@ -60,14 +61,14 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual(in.K_over, 1.375, 'AbsTol', 1e-12);
         end
 
-        function testRatioOutsideM1Range(tc)                 % Review Focus 2
+        function testRatioOutsideM1Range(tc)                 % no crash: the allowed range
             S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
             [R, ok, msg, msg_en] = gbd.arch.m1.run(S, gbd.trace.Recorder());
             tc.verifyFalse(ok); tc.verifyEmpty(R); tc.verifySubstring(msg, '6,93'); tc.verifySubstring(msg_en, '6.93');
             verifyBilingual(tc, msg, msg_en, 'ratio range');
         end
 
-        function testNoToothSetFound(tc)                     % Review Focus 2
+        function testNoToothSetFound(tc)                     % no crash: the allowed range
             S = studyRegistry().toStruct(); S.planet_counts = 5; S.n_prop_rpm = 660;   % i = 33,3: beş planet sığmaz
             [~, ok, msg, msg_en] = gbd.arch.m1.run(S, gbd.trace.Recorder());
             tc.verifyFalse(ok); tc.verifyNotEmpty(msg);
@@ -145,7 +146,7 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual([c.pass], [true true false]);   % ratio range met, offset axis not
         end
 
-        function testScreenFailureKeepsTraceSoFar(tc)     % Review Focus 2
+        function testScreenFailureKeepsTraceSoFar(tc)     % the trace up to the stop
             S = studyRegistry().toStruct(); S.n_out_rpm = 12000; S.n_prop_rpm = 2000;   % i = 6
             rec = gbd.trace.Recorder();
             [~, ~, msg, msg_en] = gbd.arch.m1.run(S, rec);
@@ -156,7 +157,7 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual([c.pass], [false true true]);   % below the smallest M1 ratio
         end
 
-        function testNoToothSetTrace(tc)                  % Review Focus 2
+        function testNoToothSetTrace(tc)                  % the trace up to the stop
             S = studyRegistry().toStruct(); S.planet_counts = 5; S.n_prop_rpm = 660;
             rec = gbd.trace.Recorder();
             [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
@@ -169,7 +170,7 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyFalse(all([e.checks.pass]));
         end
 
-        function testSetsWithoutValidDesign(tc)           % Review Focus 2
+        function testSetsWithoutValidDesign(tc)           % the trace up to the stop
             % a propeller inertia at the top of its range gives a gyroscopic moment no
             % propeller shaft up to 200 mm carries: tooth sets exist, valid designs do not
             reg = studyRegistry(); reg.set('prop_Ip_kgm2', 5000); reg.set('planet_counts', 3);
@@ -273,7 +274,7 @@ classdef M1Test < matlab.unittest.TestCase
         end
 
         function testTraceShowsTheValuesBehindItsFormulas(tc)
-            % review findings: every formula symbol has a value in its entry, or the note
+            % every formula symbol has a value in its entry, or the note
             % defines it with the legacy file and line
             E = tc.Study.E;
             L = tc.Study.R.best;

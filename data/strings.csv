@@ -98,7 +98,7 @@ sum_per_N;Planet sayısına göre en hafif kütle;Lightest mass per planet count
 sum_no_design;kütle sınırı içinde tasarım yok;no design within the mass limit
 ui_title;Turboprop Dişli Kutusu Ön Tasarımı;Turboprop Gearbox Preliminary Design
 ui_badge;M1 · kaçık helisel + planet;M1 · offset helical + planetary
-ui_tagline;Her sayı formülü, birimi ve kaynağıyla;Every number with its formula, unit and source
+ui_tagline;Her adım formülü, birimi ve kaynağıyla;Every step with its formula, unit and source
 ui_lang_tr;Türkçe;Türkçe
 ui_lang_en;English;English
 ui_step1;Adım 1 · Tasarım sürücüleri;Step 1 · Design drivers

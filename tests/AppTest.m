@@ -190,12 +190,14 @@ classdef AppTest < matlab.unittest.TestCase
             app = openApp(tc);
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');     % opens in Turkish
             tc.verifyEqual(app.Fields.K_transient.Value, '1,375');      % default 1.375
+            tc.verifySubstring(app.Header.HTMLSource, 'Her adım formülü, birimi ve kaynağıyla');   % the tagline
             setLanguage(app, 'en');
             tc.verifySubstring(app.StepPanels(1).Title, 'Step 1');
             tc.verifyFalse(contains(app.StepPanels(1).Title, 'Adım'));
             tc.verifyEqual(app.ComputeButton.Text, gbd.ui.str('ui_compute', 'en'));
             tc.verifyEqual(app.Fields.K_transient.Value, '1.375');
             tc.verifyEqual(app.UIFigure.Name, gbd.ui.str('ui_title', 'en'));
+            tc.verifySubstring(app.Header.HTMLSource, 'Every step with its formula, unit and source');
             setLanguage(app, 'tr');
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');
             tc.verifyError(@() setLanguage(app, 'de'), 'gbd:ui:lang');

@@ -213,16 +213,21 @@ for lang = {'en', 'tr'}
     semilogx(b.h, b.Kt3, 'o-', 'Color', blue, 'MarkerFaceColor', blue);  hold on
     semilogx(b.h, b.Kt3mid, 's--', 'Color', blue);
     semilogx(b.h2, b.Kt2, 'd-', 'Color', red, 'MarkerFaceColor', red);
-    yline(b.ref, ':', 'Color', grey, 'LineWidth', 1.5);
+    % exact values of this finite plate (step28_reference, TC55): plane stress 3.153 (converged 2-D solution) and the
+    % 3-D mid-plane 3.153 x 1.0076 = 3.177; Heywood's fit (b.ref, 3.14) is an approximation of the plane-stress value
+    yline(3.153, ':', 'Color', grey, 'LineWidth', 1.5);
+    yline(3.153 * 1.0076, '--', 'Color', grey, 'LineWidth', 1);
     set(gca, 'XDir', 'reverse');  grid on;  ylim([2.8 3.5]);
     if tr
         xlabel('Delik yüzeyinde eleman boyutu (mm)');  ylabel('Gerilme yığılma katsayısı K_t');
-        legend({'3B, en büyük düğüm', '3B, kenarda orta düzlem', '2B düzlem gerilme', 'Teori (Heywood/Howland) 3,14'}, 'Location', 'southeast');
-        title('Delikli plaka testi: yerel gerilme ağ sıklaştıkça teoriye yakınsıyor', 'FontWeight', 'normal', 'FontSize', 10);
+        legend({'3B, en büyük düğüm', '3B, kenarda orta düzlem', '2B düzlem gerilme', 'Tam çözüm, düzlem gerilme 3,153', ...
+                'Tam çözüm, 3B orta düzlem 3,177'}, 'Location', 'southeast');
+        title('Delikli plaka testi: hesaplanan katsayı ve bu plakanın tam çözümleri', 'FontWeight', 'normal', 'FontSize', 10);
     else
         xlabel('Element size on the hole (mm)');  ylabel('Stress concentration factor K_t');
-        legend({'3-D, largest node', '3-D, mid-plane at the edge', '2-D plane stress', 'Theory (Heywood/Howland) 3.14'}, 'Location', 'southeast');
-        title('Hole-in-plate benchmark: the local stress converges to theory as the mesh is refined', 'FontWeight', 'normal', 'FontSize', 10);
+        legend({'3-D, largest node', '3-D, mid-plane at the edge', '2-D plane stress', 'Exact, plane stress 3.153', ...
+                'Exact, 3-D mid-plane 3.177'}, 'Location', 'southeast');
+        title('Hole-in-plate benchmark: the computed factor against the exact values of this plate', 'FontWeight', 'normal', 'FontSize', 10);
     end
     exportgraphics(fig, fullfile(out_dir, ['verify_bench_' lang{1} '.png']), 'Resolution', 150);
     close(fig);

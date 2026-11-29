@@ -21,5 +21,5 @@ quantity_en,quantity_tr,value
 "p NJ fails given E4",E4'te NJ hasarı olasılığı,0.0816666666666667
 "R4",R4,0.00109105833333333
 "E7 p (three phases)",E7 p (üç evre),0.012
-"SYS-06 roll-up [kg]",SYS-06 toplamı [kg],110.096487155505
-"SYS-06 with offsets [kg]",dengelemelerle SYS-06 [kg],109.846487155505
+"SYS-06 roll-up [kg]",SYS-06 toplamı [kg],109.720487155505
+"SYS-06 with offsets [kg]",dengelemelerle SYS-06 [kg],109.720487155505

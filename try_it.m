@@ -14,7 +14,7 @@
 % designs; the lightest has five planets (78.7 kg). At the PDR the study took
 % the four-planet 31/110 | 45/37/119 set instead (hunting teeth in both
 % planet meshes and a 38 mm carrier post gap instead of 18 mm, for less than
-% a kilogram), and the later phases detailed it to the final 109.95 kg with
+% a kilogram), and the later phases detailed it to the final 109.72 kg with
 % housings, accessory drives and the oil system (docs/notes/phase01.md).
 
 setup();

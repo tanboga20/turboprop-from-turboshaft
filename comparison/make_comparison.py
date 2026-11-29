@@ -40,8 +40,8 @@ CT7 = dict(P_mcp=1305.0, P_apr=1394.0, n_prop=1384.0, n_pt=22000.0, speed_ratio=
 PT6 = dict(P_to=895.0, n_prop=1700.0, n_pt=29894.0, T_to=5028.0, T_tr=6915.0, dry=229.5, L=1888.5, D=466.1,
            dry_66=206.8, T_66=3024.0, P_66=634.0)
 # --- this design (design records) --------------------------------------------------------------------
-OURS = dict(P=895.0, n_prop=1700.0, n_pt=22000.0, i=12.932, T=5027.0, m=109.95, m_drive=5.46,
-            m_planetary=66.43, m_first=21.77, m_acc=10.09, m_oil=4.70, m_allow=5.46, m_later=1.50,
+OURS = dict(P=895.0, n_prop=1700.0, n_pt=22000.0, i=12.932, T=5027.0, m=109.72, m_drive=5.46,
+            m_planetary=66.20, m_first=21.77, m_acc=10.09, m_oil=4.70, m_allow=5.46, m_later=1.50,
             losses=12.39, eff=98.71, heat_oil=14.9, tbo=4000, L=798.0, OD=325.0, offset=146.0)
 K = (0.75, 1.0)
 CORE, TANK = 198.0, 1.6                     # kg: T700-GE-700 dry (Phase 0), RGB oil tank (ICD-34)

@@ -109,7 +109,7 @@ def main():
     add('TC83', 'Ra_lambda1_sun_planet_100', 0.09982486321 / math.sqrt(2))
 
     # TC84: BOM roll-up (step 3.2) and bottom-up estimate
-    total, bolts = 108.4456268, 1.958092             # roll-up with the mass card B basis (bottom-up fasteners, extras)
+    total, bolts = 108.0694358, 1.958092             # roll-up with the mass card B basis (bottom-up fasteners, extras)
     add('TC84', 'rollup', total)
     add('TC84', 'bottom_up', total)                   # the roll-up already has the bottom-up basis (mass card B)
 

@@ -13,7 +13,9 @@ function verifyTraceTexts(tc, E)
 %       number or the app's own code (gbd.params.definitions, gbd.arch.catalog); never
 %       the unpublished Phase 1 report or a dated decision. A requirement or assumption
 %       id that the entry uses (sources, notes, reference) is named in its reference with
-%       that document;
+%       that document. A cited SAE paper number is followed by its place in the paper, a
+%       table, figure, chapter, equation or PDF page in the words of the language
+%       ("SAE 710433, Tablo 2, PDF s. 5", "SAE 710433, Table 2, PDF p. 5");
 %     - its notes are text in both languages or in neither, and the Turkish note and
 %       reference write decimals with a comma (2,5 m), the English ones with a point
 %       (2.5 m); the number of a figure, table, equation, chapter or section of a book
@@ -86,6 +88,10 @@ requirements = struct('tr', 'turboprop-from-turboshaft gereksinimler v1, ', ...
     'en', 'turboprop-from-turboshaft requirements v1, ');
 assumptions = struct('tr', 'turboprop-from-turboshaft varsayımlar v1, ', ...
     'en', 'turboprop-from-turboshaft assumptions v1, ');
+% an SAE paper number without its place right after it: "SAE 710433 (" fails,
+% "SAE 710433, Tablo 2" passes
+bareSae = struct('tr', 'SAE \d{6}(?!, ((Tablo|Şekil|bölüm|denklem) \d|PDF s\. \d))', ...
+    'en', 'SAE \d{6}(?!, ((Table|Figure|chapter|equation) \d|PDF p\. \d))');
 for e = E
     used = strjoin([{e.note_tr, e.note_en, e.reference_tr, e.reference_en}, ...
         reshape(e.inputs.source, 1, [])], ' ');
@@ -98,6 +104,7 @@ for e = E
             tc.verifyNotEmpty(regexp(part{1}, docs, 'once'), [what ': ' part{1}]);
         end
         tc.verifyEmpty(regexp(ref, ['Faz 1 rapor|Phase 1 report|Proje sahibi|' months], 'once'), what);
+        tc.verifyEmpty(regexp(ref, bareSae.(lang{1}), 'match'), [what ': an SAE paper without its place']);
         if ~isempty(ids)
             tc.verifySubstring(ref, requirements.(lang{1}), what);
         end

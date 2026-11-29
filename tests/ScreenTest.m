@@ -21,6 +21,14 @@ classdef ScreenTest < matlab.unittest.TestCase
                 tc.verifySubstring(ref{1}, 'NASA RP-1152'); tc.verifySubstring(ref{1}, 'Lynwander');
             end
             tc.verifySubstring(e.reference_tr, 'PDF s. 9'); tc.verifySubstring(e.reference_en, 'PDF p. 9');
+            % the published second stage of the PT6A, the reason for the wide planetary
+            % range, with its place and its tooth counts, in each language's numbers
+            tc.verifySubstring(e.reference_tr, 'SAE 710433, Tablo 2, PDF s. 5');
+            tc.verifySubstring(e.reference_en, 'SAE 710433, Table 2, PDF p. 5');
+            tc.verifySubstring(e.note_tr, '(SAE 710433, Tablo 2, PDF s. 5: ');
+            tc.verifySubstring(e.note_en, '(SAE 710433, Table 2, PDF p. 5: ');
+            tc.verifySubstring(e.note_tr, '46/19/84, 1 + 84/46 = 2,83');
+            tc.verifySubstring(e.note_en, '46/19/84, 1 + 84/46 = 2.83');
             verifyTraceTexts(tc, e);
         end
 

@@ -240,7 +240,13 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifySubstring(en, ['the minimum axis offset removed 3 (offset_min_mm = 200.00 mm; the largest axis offset ' ...
                 'among the designs within the mass and pitch line speed limits is 100.00 mm)']);
             tc.verifySubstring(en, 'the mass limit removed 1 (m_max_kg = 100.00 kg; the lightest valid design is 50.00 kg)');
-            tc.verifySubstring(en, 'the pitch line speed limit removed 1');
+            % the speed number is that of the one design the speed limit removed (210/200),
+            % not of a design that passes it (100/200)
+            tc.verifySubstring(en, ['the pitch line speed limit removed 1 (among the designs within the mass limit that it removed, the nearest to it has v = 210 m/s, v_max = 200 m/s, ' ...
+                'v/v_max = 1.05)']);
+            tc.verifySubstring(tr, ['çevre hızı sınırı 1 tasarımı eledi (kütle sınırı içinde bu sınırın eledikleri arasında sınıra en yakın olanında v = 210 m/s, v_max = 200 m/s, ' ...
+                'v/v_max = 1,05)']);
+            tc.verifyFalse(contains(en, '0.50') || contains(tr, '0,50'));
             tc.verifySubstring(en, 'of 5 valid designs');
             tc.verifySubstring(tr, '200,00 mm'); tc.verifySubstring(tr, 'offset_min_mm');
             at = cellfun(@(part) strfind(en, part), {'the mass limit removed', ...
@@ -283,9 +289,9 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEmpty(best); tc.verifyEqual({why.mass, why.plv, why.offset}, {1, 2, 0});
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
             tc.verifySubstring(en, ['the pitch line speed limit removed 2 (among the designs within the mass limit ' ...
-                'the nearest to it has v = 210 m/s, v_max = 200 m/s, v/v_max = 1.05)']);
-            tc.verifySubstring(tr, ['çevre hızı sınırı 2 tasarımı eledi (kütle sınırı içindeki tasarımlardan sınıra ' ...
-                'en yakın olanında v = 210 m/s, v_max = 200 m/s, v/v_max = 1,05)']);
+                'that it removed, the nearest to it has v = 210 m/s, v_max = 200 m/s, v/v_max = 1.05)']);
+            tc.verifySubstring(tr, ['çevre hızı sınırı 2 tasarımı eledi (kütle sınırı içinde bu sınırın eledikleri ' ...
+                'arasında sınıra en yakın olanında v = 210 m/s, v_max = 200 m/s, v/v_max = 1,05)']);
             tc.verifyFalse(contains(en, '0.25') || contains(tr, '0,25'));      % the 120 kg design is not named
             % the largest offset belongs to a design above the mass limit: the offset
             % named is the largest among the designs the offset filter received

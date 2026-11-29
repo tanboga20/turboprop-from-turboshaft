@@ -65,10 +65,14 @@ classdef ReportTest < matlab.unittest.TestCase
         end
 
         function testHtmlHasEveryStep(tc)
-            html = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
-            for e = reshape(tc.Study.trace, 1, [])
-                tc.verifySubstring(html, e.id);
-                tc.verifySubstring(html, e.reference);
+            % every entry with the reference of its method in the language of the page,
+            % as the page writes it (HTML-escaped)
+            for lang = {'tr', 'en'}
+                html = readUtf8(fullfile(tc.Out, lang{1}, 'index.html'));
+                for e = reshape(tc.Study.trace, 1, [])
+                    tc.verifySubstring(html, e.id);
+                    tc.verifySubstring(html, esc(e.(['reference_' lang{1}])), [e.id ' ' lang{1}]);
+                end
             end
             tc.verifyGreaterThanOrEqual(numel(dir(fullfile(tc.Out, 'tr', 'img', '*.png'))), 12);
         end
@@ -228,13 +232,33 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyTrue(all(cellfun(@isempty, hits)), strjoin(src(~cellfun(@isempty, hits)), ' | '));
             tc.verifyFalse(contains(html, 'seçilen tasarım'));
             tc.verifyFalse(contains(html, 'Girdiler'));
+            % a parameter not given says so in English; the references are English
+            tc.verifySubstring(html, 'parameter: T_lim_Nm (not given)');
+            tc.verifySubstring(html, 'Design rule of this app');
+        end
+
+        function testEnglishTextsHoldNoTurkishWords(tc)
+            % the English report and the English trace of the app (the same rendering in
+            % the number format of the language) hold none of these Turkish words of
+            % units, names, sources and references
+            words = {'modül', 'jant', 'dizisi', 'verilmedi', 'raporu', 'bölüm', 'Proje sahibinin'};
+            pages = {readUtf8(fullfile(tc.Out, 'en', 'index.html'))};
+            E = tc.Study.trace;
+            for k = 1:numel(E)
+                pages{end + 1} = gbd.report.entryHtml(E(k), k, 'en', [], 'lang'); %#ok<AGROW>
+            end
+            for p = 1:numel(pages)
+                for w = words
+                    tc.verifyFalse(contains(pages{p}, w{1}), sprintf('page %d: %s', p, w{1}));
+                end
+            end
         end
 
         function testHtmlEscapesText(tc)
             res = tc.NoSet;
             res.trace(1).title_tr = 'a < b & "c"';
             res.trace(1).inputs.source{1} = '<script>alert(1)</script>';
-            res.trace(1).reference = 'R&D <ref>';
+            res.trace(1).reference_tr = 'R&D <ref>';
             html = readUtf8(gbd.report.writeHtml(res, newFolder(tc)));
             tc.verifySubstring(html, 'a &lt; b &amp; &quot;c&quot;');
             tc.verifySubstring(html, '&lt;script&gt;alert(1)&lt;/script&gt;');
@@ -265,18 +289,29 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyMatches(html, '<td>m_total</td><td class="num">[^<]+</td><td class="op">≤</td><td class="num">[^<]+</td><td class="unit">kg</td>');
         end
 
-        function testHtmlHasNoDecimalComma(tc)              % Review Focus 4
-            % No number with a decimal comma on the study pages, in any text (the formulas
-            % are images): no digits that start a number, then a comma and a digit. The
+        function testHtmlHasNoDecimalComma(tc)              % decimal point in the report
+            % The tables and the summary of the study pages write their numbers with a
+            % decimal point in both languages (the formulas are images): no digits that
+            % start a number, then a comma and a digit. The English page has no decimal
+            % comma anywhere; the notes and references of the Turkish page are Turkish
+            % text and write their decimals with a comma, as the footer says. The
             % subscripts of a symbol continue its name and are no number: L_10,100 is L10
             % at 100 % torque.
             for lang = {'tr', 'en'}
                 html = readUtf8(fullfile(tc.Out, lang{1}, 'index.html'));
-                hits = regexp(html, '(?<![\w.])\d+,\d+', 'match');
+                parts = [regexp(html, '<td[^>]*>.*?</td>', 'match'), ...
+                    regexp(html, '<pre class="summary">.*?</pre>', 'match')];
+                hits = regexp([parts{:}], '(?<![\w.])\d+,\d+', 'match');
                 tc.verifyEmpty(hits, [lang{1} ': ' strjoin(hits, ' | ')]);
-                tc.verifySubstring(html, 'en hafif ± 0.5 kg içinde');      % the select reference
                 tc.verifySubstring(html, '<td>L_10,100</td>');
             end
+            en = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
+            hits = regexp(en, '(?<![\w.])\d+,\d+', 'match');
+            tc.verifyEmpty(hits, ['en: ' strjoin(hits, ' | ')]);
+            tc.verifySubstring(en, 'within 0.5 kg of the lightest design');       % the select reference
+            tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
+            tc.verifySubstring(tr, 'en hafif tasarımın 0,5 kg yakınında');
+            tc.verifySubstring(tr, '2,5 m');                                      % a note
         end
 
         function testHtmlFailedRun(tc)

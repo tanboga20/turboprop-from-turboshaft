@@ -18,15 +18,17 @@ function file = writeHtml(res, folder, lang)
 %   and the reference of the method. A run that did not pass (res.ok false) gets its
 %   message and the entries it reached; none when it stopped before M1.
 %
-%   Titles and notes are the entry's title_tr/note_tr or title_en/note_en; the fixed
-%   texts come from the dictionary data/strings.csv (html_*). References and sources are
-%   citations and stay as written, except that the English page translates the Turkish
-%   source prefixes and design labels of gbd.arch.m1.run (label_*, prefix_*).
-%   Every inserted text is HTML-escaped. Numbers have a decimal point and six
-%   significant digits (whole numbers in full; below 0.001 as a power of ten; a value
-%   not given as a dash), the summary a decimal point too, and each number stands next
-%   to its unit. The message of a failed run is quoted as the run wrote it, in the
-%   format of its language.
+%   Titles, notes and references are the entry's title_tr/note_tr/reference_tr or
+%   title_en/note_en/reference_en; the fixed texts come from the dictionary
+%   data/strings.csv (html_*). Sources are citations and stay as written, except that
+%   the English page translates the Turkish source prefixes, design labels and the words
+%   of a parameter not given of gbd.arch.m1.run (label_*, prefix_*, src_not_given).
+%   Every inserted text is HTML-escaped. The numbers of the tables have a decimal point
+%   and six significant digits (whole numbers in full; below 0.001 as a power of ten; a
+%   value not given as a dash), the summary a decimal point too, and each number stands
+%   next to its unit. The notes and references are text of their language and write
+%   their decimals in its format (Turkish 2,5 m), as does the message of a failed run,
+%   quoted as the run wrote it.
 
 if nargin < 3
     lang = 'tr';

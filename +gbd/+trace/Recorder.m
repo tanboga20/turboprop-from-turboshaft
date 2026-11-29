@@ -2,10 +2,12 @@ classdef Recorder < handle
     %RECORDER  Holds the calculation trace (hesap izi): an ordered list of entries.
     %   Each entry is a plain struct with fields
     %     id, title_tr, title_en, formula_tex (LaTeX, may be empty), inputs, outputs,
-    %     reference, checks.
+    %     reference_tr, reference_en, checks.
     %   inputs  : table with variables name, value, unit, source.
     %   outputs : table with variables name, value, unit.
     %   The value column is a cell column so numbers and text both fit.
+    %   reference_tr, reference_en : the reference of the method in Turkish and in
+    %     English, each naming its documents (belge + konu); both required.
     %   checks  : struct array (fields quantity, value, op, limit, pass), built with
     %     gbd.trace.check; may be empty.
     %   note_tr, note_en : optional text in Turkish and English (stored as '' when left
@@ -14,7 +16,8 @@ classdef Recorder < handle
     %   add(rec, e) validates and appends (errors gbd:trace:field, gbd:trace:duplicate).
     properties (Access = private)
         list = struct('id', {}, 'title_tr', {}, 'title_en', {}, 'formula_tex', {}, ...
-            'inputs', {}, 'outputs', {}, 'reference', {}, 'checks', {}, 'note_tr', {}, 'note_en', {})
+            'inputs', {}, 'outputs', {}, 'reference_tr', {}, 'reference_en', {}, 'checks', {}, ...
+            'note_tr', {}, 'note_en', {})
     end
     methods
         function add(obj, e)
@@ -35,7 +38,7 @@ classdef Recorder < handle
 end
 
 function validate(e)
-req = {'id','title_tr','title_en','formula_tex','inputs','outputs','reference','checks'};
+req = {'id','title_tr','title_en','formula_tex','inputs','outputs','reference_tr','reference_en','checks'};
 if ~isstruct(e) || ~isscalar(e)
     error('gbd:trace:field', 'Trace entry must be a scalar struct.');
 end
@@ -44,7 +47,7 @@ for f = req
         error('gbd:trace:field', 'Trace entry is missing field "%s".', f{1});
     end
 end
-for f = {'id','title_tr','title_en','reference'}
+for f = {'id','title_tr','title_en','reference_tr','reference_en'}
     if ~isText(e.(f{1})) || isempty(strtrim(char(e.(f{1}))))
         error('gbd:trace:field', 'Trace field "%s" must be non-empty text.', f{1});
     end

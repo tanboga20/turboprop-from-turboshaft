@@ -13,7 +13,9 @@ function [lo, hi] = ratioRange(in)
 %   accepts is never screened out here. M1 is screened out for a target ratio outside
 %   [lo, hi] (gbd.arch.m1.run).
 %
-%   Source: Phase 1 report, Section 3 (tooth-count search ranges); Lynwander, chapter 9.
+%   Source: turboprop-from-turboshaft calc/rgb_sizing/rgb_inputs.m:36-41 (tooth-count
+%   search ranges); Lynwander, Gear Drive Systems, chapter 9 (planetary tooth-count
+%   conditions).
 
 i2_min = 2 + 2 * min(in.zp_range) / max(in.zs_range);
 i2_max = 2 + 2 * max(in.zp_range) / min(in.zs_range);

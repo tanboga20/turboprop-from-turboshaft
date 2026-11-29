@@ -259,7 +259,8 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual({E.id}, tc.Ids);
             for e = reshape(E, 1, [])
                 tc.verifyNotEmpty(strtrim(e.formula_tex), e.id);
-                tc.verifyNotEmpty(strtrim(e.reference), e.id);
+                tc.verifyNotEmpty(strtrim(e.reference_tr), e.id);
+                tc.verifyNotEmpty(strtrim(e.reference_en), e.id);
                 tc.verifyTrue(iscell(e.inputs.value) && iscell(e.outputs.value), e.id);
                 tc.verifyGreaterThan(height(e.inputs), 0, e.id);
                 tc.verifyGreaterThan(height(e.outputs), 0, e.id);
@@ -360,6 +361,108 @@ classdef M1Test < matlab.unittest.TestCase
                 tc.verifyGreaterThan(h.Extent(3), 0, e.id);
                 delete(h);
             end
+        end
+
+        % ---- the texts of the trace
+        function testReferencesNameTheirDocuments(tc)
+            % every part of every reference, in both languages, names a document a
+            % reader can find: the earlier project's public files (its final report with
+            % section and page, its code paths, its requirements v1 and assumptions v1),
+            % a standard, a book or this app's own code; never the unpublished Phase 1
+            % report or a dated decision. A requirement or assumption id that an entry
+            % uses (sources, notes, reference) is named in its reference with that document
+            docs = ['turboprop-from-turboshaft |ISO \d|ICAO|gbd\.params\.definitions|' ...
+                'Lynwander, Gear Drive Systems|Gudmundsson, General Aviation Aircraft Design|' ...
+                'Shigley''s Mechanical Engineering Design'];
+            months = ['(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|' ...
+                'Aralık|January|February|March|April|May|June|July|August|September|October|' ...
+                'November|December) \d{4}'];
+            requirements = struct('tr', 'turboprop-from-turboshaft gereksinimler v1, ', ...
+                'en', 'turboprop-from-turboshaft requirements v1, ');
+            assumptions = struct('tr', 'turboprop-from-turboshaft varsayımlar v1, ', ...
+                'en', 'turboprop-from-turboshaft assumptions v1, ');
+            for e = reshape(tc.Study.E, 1, [])
+                used = strjoin([{e.note_tr, e.note_en, e.reference_tr, e.reference_en}, ...
+                    reshape(e.inputs.source, 1, [])], ' ');
+                ids = reshape(unique(regexp(used, '\<(SYS|LD|STR|DYN)-\d{2}\>', 'match')), 1, []);
+                assumed = reshape(unique(regexp(used, '\<A-\d{2}\>', 'match')), 1, []);
+                for lang = {'tr', 'en'}
+                    ref = e.(['reference_' lang{1}]);
+                    what = [e.id ' ' lang{1}];
+                    for part = strsplit(ref, '; ')
+                        tc.verifyNotEmpty(regexp(part{1}, docs, 'once'), [what ': ' part{1}]);
+                    end
+                    tc.verifyEmpty(regexp(ref, ['Faz 1 rapor|Phase 1 report|Proje sahibi|' months], 'once'), what);
+                    if ~isempty(ids)
+                        tc.verifySubstring(ref, requirements.(lang{1}), what);
+                    end
+                    if ~isempty(assumed)
+                        tc.verifySubstring(ref, assumptions.(lang{1}), what);
+                    end
+                    for id = [ids, assumed]
+                        tc.verifySubstring(ref, id{1}, what);
+                    end
+                end
+            end
+        end
+
+        function testNumbersInTheFormatOfTheirLanguage(tc)
+            % the Turkish notes and references write decimals with a comma (2,5 m), the
+            % English ones with a point (2.5 m)
+            for e = reshape(tc.Study.E, 1, [])
+                for t = {e.note_tr, e.reference_tr}
+                    tc.verifyEmpty(regexp(t{1}, '\d\.\d', 'match'), [e.id ': ' t{1}]);
+                end
+                for t = {e.note_en, e.reference_en}
+                    tc.verifyEmpty(regexp(t{1}, '\d,\d', 'match'), [e.id ': ' t{1}]);
+                end
+            end
+            b = entryOf(tc.Study.E, 'layout.bearings');
+            tc.verifySubstring(b.note_tr, '2,5 m');
+            tc.verifySubstring(b.note_tr, '1,07 τ_j');
+            tc.verifySubstring(b.note_en, '2.5 m');
+        end
+
+        function testNamesAndUnitsInNoLanguage(tc)
+            % the quantity names, check names and units of the trace read the same in
+            % both languages: symbols and unit symbols, no Turkish word
+            for e = reshape(tc.Study.E, 1, [])
+                cells = [e.inputs.name; e.outputs.name; reshape({e.checks.quantity}, [], 1); ...
+                    e.inputs.unit; e.outputs.unit];
+                bad = cells(~cellfun(@isempty, regexp(cells, ...
+                    '[ığşçöüİĞŞÇÖÜ]|dizisi|jant|spektrum|modül|evet', 'once')));
+                tc.verifyEmpty(bad, e.id);
+            end
+        end
+
+        function testTraceSymbolsAndSources(tc)
+            % the shaft notes write the limit-load torque K_tr T, not T_lim (the engine's
+            % torque limit in derived.torque); Y_M of stage 2 cites both legacy fields it
+            % stands for; the disc masses of the critical speeds cite where they are
+            % computed; the rim of the planet bearing is in mm; a parameter not given says
+            % so in the words of the dictionary; ISO 76 backs the static rating
+            E = tc.Study.E;
+            sh = entryOf(E, 'layout.shafts');
+            for note = {sh.note_tr, sh.note_en}
+                tc.verifySubstring(note{1}, '3 (1000 K_tr T/W_t)²');
+                tc.verifyFalse(contains(note{1}, 'T_lim'));
+            end
+            s2 = entryOf(E, 'stage2').inputs;
+            tc.verifyEqual(s2.source{strcmp(s2.name, 'Y_M')}, 'varsayım: rgb_inputs.f.YM1 = f.YM2 (güneş ve çember)');
+            base = rgb_inputs();
+            tc.verifyEqual(base.f.YM1, base.f.YM2);
+            cr = entryOf(E, 'layout.critical').inputs;
+            tc.verifyEqual(cr.source{strcmp(cr.name, 'm_d,in')}, 'rgb_mass(''pinion'') (rgb_layout.m:46)');
+            tc.verifyEqual(cr.source{strcmp(cr.name, 'm_d,mid')}, 'rgb_mass(''gear2'') (rgb_layout.m:47)');
+            b = entryOf(E, 'layout.bearings');
+            tc.verifyEqual(valueOf(b.inputs, 'h_rim'), base.rim * tc.Study.R.best.s2.m, 'RelTol', 1e-15);
+            tc.verifyEqual(b.inputs.unit{strcmp(b.inputs.name, 'h_rim')}, 'mm');
+            for ref = {b.reference_tr, b.reference_en}
+                tc.verifySubstring(ref{1}, 'ISO 76:2006');
+            end
+            tq = entryOf(E, 'derived.torque').inputs;
+            tc.verifyEqual(tq.source{strcmp(tq.name, 'T_lim')}, ...
+                ['parametre: T_lim_Nm ' gbd.ui.str('src_not_given', 'tr')]);
         end
 
         % ---- what the notes say about the inputs

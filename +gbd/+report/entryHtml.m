@@ -12,13 +12,15 @@ function html = entryHtml(e, k, lang, img, numbers)
 %   entry selected in its trace tab with the same rendering.
 %   img is the formula image: a struct with src (the image address, a file path relative
 %   to the page or a data URI) and width (pixels shown), or [] for none.
-%   lang, 'tr' or 'en', picks the title and the note (title_tr and note_tr, or title_en
-%   and note_en) and the fixed texts (html_* of the dictionary, gbd.ui.str). References
-%   and sources are citations and stay as written, except that English translates the
-%   Turkish source prefixes and design labels of gbd.arch.m1.run (label_*, prefix_*).
-%   numbers 'point' (default) writes numbers with a decimal point and six significant
-%   digits (whole numbers in full; a power of ten outside [0.001, 1e9)), as the report
-%   does (Review Focus 4); 'lang' writes the same digits in the format of lang
+%   lang, 'tr' or 'en', picks the title, the note and the reference (title_tr, note_tr
+%   and reference_tr, or the _en ones), written as the entry holds them, with numbers in
+%   the format of their language, and the fixed texts (html_* of the dictionary,
+%   gbd.ui.str). Sources are citations and stay as written, except that English
+%   translates the Turkish source prefixes, design labels and the words of a parameter
+%   not given of gbd.arch.m1.run (label_*, prefix_*, src_not_given).
+%   numbers 'point' (default) writes the numbers of the tables with a decimal point and
+%   six significant digits (whole numbers in full; a power of ten outside [0.001, 1e9)),
+%   as the report does; 'lang' writes the same digits in the format of lang
 %   (gbd.ui.fmt), as the app shows them. A value not given (NaN: an optional parameter
 %   left out, whose source says so) reads as a dash. Each number stands next to its
 %   unit: the unit column of the entry's tables, or for a check the unit of its quantity
@@ -57,7 +59,7 @@ parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_inputs), ioTable(e.inputs
 parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_outputs), ioTable(e.outputs, false, lang, T, nf));
 parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_checks), checkTable(e, T, nf));
 parts{end + 1} = sprintf('<p class="ref"><span class="label">%s</span> %s</p>\n</section>\n', ...
-    esc(T.html_reference), esc(e.reference));
+    esc(T.html_reference), esc(e.(['reference_' lang])));
 html = [parts{:}];
 end
 

@@ -11,10 +11,18 @@ classdef TraceTest < matlab.unittest.TestCase
         end
 
         function testReferenceRequired(tc)
+            % the reference of the method in both languages, each non-empty
             rec = gbd.trace.Recorder();
-            e = makeEntry('a');
-            e.reference = '';
-            tc.verifyError(@() add(rec, e), 'gbd:trace:field');
+            for f = {'reference_tr', 'reference_en'}
+                e = makeEntry('a');
+                e.(f{1}) = '';
+                tc.verifyError(@() add(rec, e), 'gbd:trace:field', f{1});
+                tc.verifyError(@() add(rec, rmfield(makeEntry('a'), f{1})), 'gbd:trace:field', f{1});
+            end
+            add(rec, makeEntry('a'));
+            E = entries(rec);
+            tc.verifyEqual({E.reference_tr, E.reference_en}, {'Kitap bölüm 1', 'Book ch. 1'});
+            tc.verifyFalse(isfield(E, 'reference'));
         end
 
         function testMissingFieldAndBadOp(tc)
@@ -78,6 +86,7 @@ e.title_en = 'Title';
 e.formula_tex = 'T = P/\omega';
 e.inputs = table({'P'}, {1000}, {'kW'}, {'user'}, 'VariableNames', {'name','value','unit','source'});
 e.outputs = table({'T'}, {388.5}, {'Nm'}, 'VariableNames', {'name','value','unit'});
-e.reference = 'Book ch. 1';
+e.reference_tr = 'Kitap bölüm 1';
+e.reference_en = 'Book ch. 1';
 e.checks = gbd.trace.check('S_H', 1.21, '>=', 1.2);
 end

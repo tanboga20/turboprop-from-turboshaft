@@ -10,9 +10,10 @@ function [html, lines] = conflictHtml(reg, C, lang, P)
 %     - a list of the inputs that can resolve it alone within their own ranges (the
 %       fixes of Registry.explain, in their order: the input itself first), each a link
 %       with its value and what to do: decrease it to at most a bound, increase it to
-%       at least one (rounded inward, so a value entered as shown resolves it) or
-%       choose one of the choices named; joined with "ya da" / "or". A line says so
-%       when no input can alone.
+%       at least one (rounded inward, so a value entered as shown resolves it), choose
+%       one of the choices named, or enter one of the whole numbers named (a value
+%       that must be whole); joined with "ya da" / "or". A line says so when no input
+%       can alone.
 %   A link is <a href="#" data-id="<id>">; the page of the app sends that id to MATLAB
 %   when it is clicked. lines holds the text of each line of the list without its markup
 %   (the app sizes the list from it). '' and {} without conflicts.
@@ -48,6 +49,10 @@ for m = 1:numel(C)
             case 'choose'
                 names = cellfun(@(c) choiceName(f.id, c, lang), f.choices, 'UniformOutput', false);
                 items{j} = sprintf(gbd.ui.esc(T.ui_fix_choose), name, value, gbd.ui.esc(strjoin(names, ', ')));
+            case 'whole'                        % the whole numbers next to the value
+                numbers = cellfun(@(c) gbd.ui.fmt(c, lang), f.choices, 'UniformOutput', false);
+                items{j} = sprintf(gbd.ui.esc(T.ui_fix_whole), name, value, ...
+                    gbd.ui.esc(orList(numbers, T.ui_fix_or)));
             otherwise                           % 'down' or 'up', the bound rounded inward
                 bound = [gbd.ui.fmt(f.bound, lang, 'Round', f.direction) unitText(e.unit)];
                 items{j} = sprintf(gbd.ui.esc(T.(['ui_fix_' f.direction])), name, value, gbd.ui.esc(bound));
@@ -136,6 +141,15 @@ for m = 1:numel(starts)
 end
 parts{end + 1} = gbd.ui.esc(text(pos:end));
 html = [parts{:}];
+end
+
+function s = orList(c, word)
+% 'a', 'a ya da b', 'a, b ya da c' (word 'ya da'; 'or' in English)
+if numel(c) < 2
+    s = strjoin(c, '');
+else
+    s = [strjoin(c(1:end - 1), ', ') ' ' word ' ' c{end}];
+end
 end
 
 function s = plain(html)

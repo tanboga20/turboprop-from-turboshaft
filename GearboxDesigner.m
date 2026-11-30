@@ -2227,7 +2227,9 @@ end
 
 function H = readHistory(file, n)
 % The history in file, its first n entries (the newest), without results; an empty
-% history when there is no file or it cannot be read, an entry that is not one left out.
+% history when there is no file or it cannot be read. An entry that is not one, or
+% whose summary holds a field of another type than runSummary writes, is left out, so
+% no file keeps the window from opening.
 H = emptyHistory();
 if isempty(file) || ~isfile(file)
     return
@@ -2239,9 +2241,11 @@ try
         return
     end
     for e = reshape(h, 1, [])
-        if isnumeric(e.no) && isscalar(e.no) && isnumeric(e.time) && isscalar(e.time) ...
-                && isstruct(e.inputs) && all(isfield(e.inputs, {'values', 'sources'})) ...
-                && isstruct(e.summary)
+        if isnumeric(e.no) && isscalar(e.no) && isreal(e.no) && isnumeric(e.time) ...
+                && isscalar(e.time) && isreal(e.time) && isstruct(e.inputs) && isscalar(e.inputs) ...
+                && all(isfield(e.inputs, {'values', 'sources'})) && isstruct(e.inputs.values) ...
+                && isscalar(e.inputs.values) && isstruct(e.inputs.sources) ...
+                && isscalar(e.inputs.sources) && isSummary(e.summary)
             H(end + 1) = struct('no', double(e.no), 'time', double(e.time), 'inputs', e.inputs, ...
                 'summary', summaryWith(e.summary), 'result', []); %#ok<AGROW>
         end
@@ -2249,6 +2253,19 @@ try
     H = H(1:min(end, n));
 catch
     H = emptyHistory();
+end
+end
+
+function tf = isSummary(s)
+% A run summary whose fields have the types runSummary writes: text rows, a logical or
+% numeric ok, real numbers N and mass (fields it lacks take their defaults).
+tf = isstruct(s) && isscalar(s);
+for f = {'arch', 'mode', 'teeth', 'message_tr', 'message_en'}
+    tf = tf && (~isfield(s, f{1}) || (ischar(s.(f{1})) && (isempty(s.(f{1})) || isrow(s.(f{1})))));
+end
+for f = {'ok', 'N', 'mass'}
+    tf = tf && (~isfield(s, f{1}) || ((isnumeric(s.(f{1})) || islogical(s.(f{1}))) ...
+        && isscalar(s.(f{1})) && isreal(s.(f{1}))));
 end
 end
 
@@ -2303,8 +2320,9 @@ for e = H
     s = summaryWith(e.summary);
     v = e.inputs.values;
     inputs = '—';
-    if all(isfield(v, {'P_TO_kW', 'n_out_rpm', 'n_prop_rpm'})) && isscalar(v.P_TO_kW) ...
-            && isscalar(v.n_out_rpm) && isscalar(v.n_prop_rpm)
+    if all(isfield(v, {'P_TO_kW', 'n_out_rpm', 'n_prop_rpm'})) ...
+            && all(cellfun(@(x) isnumeric(x) && isscalar(x) && isreal(x), ...
+            {v.P_TO_kW, v.n_out_rpm, v.n_prop_rpm}))
         inputs = sprintf('%s kW · %s → %s rpm · i = %s', gbd.ui.fmt(v.P_TO_kW, lang), ...
             gbd.ui.fmt(v.n_out_rpm, lang), gbd.ui.fmt(v.n_prop_rpm, lang), ...
             gbd.ui.fmt(v.n_out_rpm / v.n_prop_rpm, lang, 'Decimals', 3));

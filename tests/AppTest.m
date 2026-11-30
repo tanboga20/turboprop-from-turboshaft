@@ -391,6 +391,21 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNumElements(S.history, 50);
             other = openApp(tc, 'HistoryFile', fullfile(folder, 'none', 'history.mat'));   % missing
             tc.verifyEqual(height(historyTable(other)), 0);
+            % a file that loads but holds a field of another type: that entry is left out,
+            % the window opens with the others
+            good = struct('arch', 'M1', 'mode', 'forced', 'ok', true, 'teeth', 'z', 'N', 5, ...
+                'mass', 78.71, 'message_tr', '', 'message_en', '');
+            bad = good;
+            bad.mass = 'abc';
+            inputs = struct('values', struct('P_TO_kW', 895, 'n_out_rpm', 22000, 'n_prop_rpm', 1700), ...
+                'sources', struct());
+            history = struct('no', {8, 7}, 'time', 739000, 'inputs', inputs, 'summary', {bad, good});
+            typed = fullfile(folder, 'typed.mat');
+            save(typed, 'history');
+            other = openApp(tc, 'HistoryFile', typed);
+            t = historyTable(other);
+            tc.verifyEqual(t.no', "7");
+            tc.verifyEqual(t.mass', "78,71");
         end
 
         % ---- the reset buttons

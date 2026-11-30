@@ -51,19 +51,28 @@ classdef Registry < matlab.mixin.Copyable
 %                                          it within its own live range, the others held:
 %                                          id itself, then the inputs of its with list
 %                                            id         the input
-%                                            direction  'down', 'up' or 'choose'
+%                                            direction  'down', 'up', 'choose' or
+%                                                       'whole' (id itself, inside its
+%                                                       range but not a whole number)
 %                                            bound      a value that resolves it, at its
 %                                                       edge: the most it may hold
 %                                                       ('down') or the least ('up');
 %                                                       rounded inward as gbd.ui.fmt
 %                                                       shows it (Round 'down' or 'up')
-%                                                       it still does; NaN for a choice
+%                                                       it still does; NaN otherwise
 %                                            choices    the choices that resolve it
-%                                                       ('choose'); {} otherwise
-%                                An input whose range cannot resolve it, a row of numbers
-%                                behind it and id itself when its range is empty, are left
-%                                out. The edge of another number input is found by
-%                                bisection on copies of reg (reg itself is not changed).
+%                                                       ('choose'), the whole numbers
+%                                                       next to the value within its
+%                                                       range ('whole', numbers); {}
+%                                A value resolves it when id and the input changed are
+%                                clear, both sides of the live range of id are known and
+%                                no input clear before comes into conflict. An input whose
+%                                range cannot resolve it, a row of numbers behind it and id
+%                                itself when its range is empty, are left out. Another
+%                                number input is searched in steps from its value towards
+%                                both ends of its range, then by bisection (on copies of
+%                                reg; reg itself is not changed); the edge nearest to its
+%                                value is given.
 %   reg2 = copy(reg)             an independent copy (matlab.mixin.Copyable)
 %
 %   A number input conflicts when it lies outside its live range (its static [lo, hi]
@@ -261,9 +270,10 @@ classdef Registry < matlab.mixin.Copyable
             C = obj.conflicts();
             c = C(strcmp({C.id}, d.id));
             ids = unique([{d.id}, c.with], 'stable');
+            before = obj.conflictMask();            % in conflict now
             fixes = noFixes();
             for m = 1:numel(ids)
-                fixes = [fixes, obj.fixOf(k, obj.index.(ids{m}))]; %#ok<AGROW>
+                fixes = [fixes, obj.fixOf(k, obj.index.(ids{m}), before)]; %#ok<AGROW>
             end
             P = struct('id', d.id, 'why_tr', why{1}, 'why_en', why{2}, 'fixes', fixes);
         end
@@ -430,16 +440,17 @@ classdef Registry < matlab.mixin.Copyable
             end
         end
 
-        function fx = fixOf(obj, k, j)
+        function fx = fixOf(obj, k, j, before)
             % How input j alone, within its own live range and the others held, resolves
-            % the conflict of input k (explain): a fix, or none.
+            % the conflict of input k (explain; before: the inputs in conflict now): a
+            % fix, or none.
             fx = noFixes();
             d = obj.defs(j);
             x = obj.vals.(d.id);
             if strcmp(d.type, 'choice')
                 ok = {};
                 for c = reshape(d.choices, 1, [])
-                    if ~strcmp(c{1}, x) && obj.resolves(k, j, c{1})
+                    if ~strcmp(c{1}, x) && obj.resolves(k, j, c{1}, before)
                         ok{end+1} = c{1}; %#ok<AGROW>
                     end
                 end
@@ -457,6 +468,20 @@ classdef Registry < matlab.mixin.Copyable
                     fx = fixStruct(d.id, 'down', inward(hi, strictHi, -1), {});
                 elseif any(x < lo | (strictLo & x == lo))
                     fx = fixStruct(d.id, 'up', inward(lo, strictLo, 1), {});
+                elseif obj.whole(k)                 % inside its range, not whole
+                    near = x(x ~= round(x));
+                    c = unique([floor(near), ceil(near)]);
+                    c = c(c >= lo & c <= hi & ~(strictLo & c == lo) & ~(strictHi & c == hi));
+                    if isscalar(x)
+                        c = c(arrayfun(@(v) obj.resolves(k, k, v, before), c));
+                    end
+                    if ~isempty(c)
+                        fx = fixStruct(d.id, 'whole', NaN, num2cell(c));
+                    end
+                    return
+                end
+                if ~isempty(fx) && isscalar(x) && ~obj.resolves(k, k, fx.bound, before)
+                    fx = noFixes();                 % its bound breaks another input
                 end
                 return
             end
@@ -471,17 +496,20 @@ classdef Registry < matlab.mixin.Copyable
             end
             best = [];
             for e = [inward(lo, strictLo, 1), inward(hi, strictHi, -1)]
-                if e == x || ~obj.resolves(k, j, e)
+                if e == x
                     continue
                 end
-                b = obj.edge(k, j, x, e);
+                b = obj.search(k, j, x, e, before);
+                if isempty(b)
+                    continue
+                end
                 if obj.whole(j)                     % the nearest whole number that resolves it
                     if e > x
                         b = ceil(b - 1e-9);
                     else
                         b = floor(b + 1e-9);
                     end
-                    if ~obj.resolves(k, j, b)
+                    if ~obj.resolves(k, j, b, before)
                         continue
                     end
                 end
@@ -494,33 +522,78 @@ classdef Registry < matlab.mixin.Copyable
             end
         end
 
-        function b = edge(obj, k, j, a, b)
+        function b = search(obj, k, j, x, e, before)
+            % The value of input j nearest to its value x towards the end e of its range
+            % at which the conflict of input k goes: steps from x to e, then bisection
+            % between the first step that resolves it and the one before; [] for none. The
+            % steps find a resolving part of the range that does not reach the end.
+            steps = 24;
+            last = x;
+            for i = 1:steps
+                v = x + (e - x) * i / steps;
+                if obj.resolves(k, j, v, before)
+                    b = obj.edge(k, j, last, v, before);
+                    return
+                end
+                last = v;
+            end
+            b = [];
+        end
+
+        function b = edge(obj, k, j, a, b, before)
             % Bisection between a value a of input j that leaves input k in conflict and
-            % a value b that resolves it: the resolving end, moved a little further in
-            % so that it is shown rounded inward as a value that resolves it.
+            % a value b that resolves it: the resolving end. When the value shown for it
+            % (rounded inward as gbd.ui.fmt writes it) does not resolve it, the end moves
+            % a little further in, so that the value shown does.
             for it = 1:80
                 m = (a + b) / 2;
                 if m == a || m == b || abs(b - a) <= 1e-10 * max(abs(b), 1)
                     break
                 end
-                if obj.resolves(k, j, m)
+                if obj.resolves(k, j, m, before)
                     b = m;
                 else
                     a = m;
                 end
             end
+            shown = gbd.ui.parseNum(gbd.ui.fmt(b, 'en', 'Round', directionOf(b - a)), 'en');
             further = b + sign(b - a) * 1e-8 * max(abs(b), 1);
-            if obj.resolves(k, j, further)
+            if ~obj.resolves(k, j, shown, before) && obj.resolves(k, j, further, before)
                 b = further;
             end
         end
 
-        function tf = resolves(obj, k, j, v)
-            % With input j at v and the others held, neither input k nor j itself is in
-            % conflict; on a copy of the registry.
+        function tf = resolves(obj, k, j, v, before)
+            % With input j at v and the others held, on a copy of the registry: neither
+            % input k nor j is in conflict, both sides of the live range of k (a number)
+            % are known, and no input clear now (not in before) comes into conflict. A
+            % change of j reaches other inputs only through their rules.
             t = copy(obj);
             t.set(obj.defs(j).id, v);
-            tf = ~t.violates(k) && ~t.violates(j);
+            tf = false;
+            if t.violates(k) || t.violates(j)
+                return
+            end
+            if strcmp(obj.defs(k).type, 'number')
+                [lo, hi] = boundsRange(t.liveBounds(k));
+                if isnan(lo) || isnan(hi)
+                    return
+                end
+            end
+            for p = find(~before & ~cellfun(@isempty, obj.ruleOf))
+                if t.violates(p)
+                    return
+                end
+            end
+            tf = true;
+        end
+
+        function m = conflictMask(obj)
+            % The inputs in conflict now, by position (violates).
+            m = false(1, numel(obj.defs));
+            for p = find(~strcmp({obj.defs.kind}, 'derived'))
+                m(p) = obj.violates(p);
+            end
         end
 
         function c = numberConflict(obj, k, f)

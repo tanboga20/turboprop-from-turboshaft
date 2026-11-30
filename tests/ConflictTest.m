@@ -312,11 +312,9 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEqual({P.fixes.direction}, {'down', 'up', 'down', 'down'});
             [~, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
             tc.verifyEqual(P.fixes(1).bound, hi);
-            for f = P.fixes
-                shown = gbd.ui.parseNum(gbd.ui.fmt(f.bound, 'en', 'Round', f.direction), 'en');
+            verifyFixesResolve(tc, reg, P);
+            for f = P.fixes                                     % a little beyond: not
                 t = copy(reg);
-                t.set(f.id, shown);
-                tc.verifyEmpty(t.conflicts(), f.id);
                 t.set(f.id, f.bound * (1 + 1e-4 * (2 * strcmp(f.direction, 'down') - 1)));
                 tc.verifyNotEmpty(t.conflicts(), f.id);
             end
@@ -340,6 +338,59 @@ classdef ConflictTest < matlab.unittest.TestCase
             P = reg.explain('n_prop_rpm');
             tc.verifyEqual({P.fixes.id}, {'M_tip_max', 'D_prop_m'});
             tc.verifySubstring(P.why_tr, 'izinli aralık boş');
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testExplainOffersNoFixThatBreaksAnotherInput(tc)
+            % a fix counts only when the live range of the input stays known on both
+            % sides and no input clear before comes into conflict: lowering the tip Mach
+            % limit below V/a leaves the propeller speed unbounded but puts the cruise
+            % speed in conflict, so it is not offered (raising it would need more than 1)
+            reg = studyRegistry();
+            reg.set('V_cruise_kmh', 600);
+            reg.set('n_prop_rpm', 2000);
+            P = reg.explain('n_prop_rpm');
+            tc.verifyFalse(any(strcmp({P.fixes.id}, 'M_tip_max')));
+            tc.verifyTrue(any(strcmp({P.fixes.id}, 'D_prop_m')));
+            verifyFixesResolve(tc, reg, P);
+            % a ratio above the hull of auto with an offset axis (M1): the same direction
+            % of rotation leaves no architecture selectable, so it is not offered; the
+            % output speed resolves it only on part of its range (below it the ratio
+            % falls under the window), which the steps find
+            reg = studyRegistry();
+            reg.set('architecture', 'auto');
+            reg.set('n_prop_rpm', 500);
+            P = reg.explain('n_prop_rpm');
+            tc.verifyEqual({P.fixes.id}, {'n_prop_rpm', 'n_out_rpm'});
+            out = P.fixes(2);
+            tc.verifyEqual(out.direction, 'down');
+            tc.verifyEqual(out.bound, 500 * 37.156, 'AbsTol', 1);     % ≈ 18.578 rpm
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testExplainOffersWholeNumbers(tc)
+            % a value inside its range but not whole: the whole numbers next to it
+            reg = studyRegistry();
+            reg.set('prop_blades', 3.5);
+            P = reg.explain('prop_blades');
+            tc.verifyEqual({P.fixes.direction}, {'whole'});
+            tc.verifyEqual(P.fixes.choices, {3, 4});
+            verifyFixesResolve(tc, reg, P);
+            reg = studyRegistry();
+            reg.set('planet_counts', [3 4.5]);
+            P = reg.explain('planet_counts');
+            tc.verifyEqual({P.fixes.direction}, {'whole'});
+            tc.verifyEqual(P.fixes.choices, {4, 5});
+            for c = P.fixes.choices                             % the element replaced
+                t = copy(reg);
+                t.set('planet_counts', [3 c{1}]);
+                tc.verifyEmpty(t.conflicts());
+            end
+            % and in the window's words, in both languages
+            [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'tr');
+            tc.verifySubstring(html, '→ tam sayı girin: 4 ya da 5');
+            [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'en');
+            tc.verifySubstring(html, '→ enter a whole number: 4 or 5');
         end
 
         function testConflictStructAndMessages(tc)
@@ -571,6 +622,26 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEqual(find(strcmp(ids, 'M_tip_static_max')), find(strcmp(ids, 'M_tip_max')) + 1);
         end
     end
+end
+
+function verifyFixesResolve(tc, reg, P)
+% Each fix of the explanation P of a conflict in the registry reg, entered as shown (a
+% bound rounded inward as gbd.ui.fmt writes it, each choice, each whole number of a
+% scalar input), leaves no conflict and every step complete.
+for f = P.fixes
+    switch f.direction
+        case {'down', 'up'}
+            values = {gbd.ui.parseNum(gbd.ui.fmt(f.bound, 'en', 'Round', f.direction), 'en')};
+        otherwise
+            values = f.choices;
+    end
+    for v = values
+        t = copy(reg);
+        t.set(f.id, v{1});
+        tc.verifyEmpty(t.conflicts(), sprintf('%s = %s', f.id, num2str(v{1})));
+        tc.verifyTrue(all(arrayfun(@(k) t.stepComplete(k), 1:3)), sprintf('%s = %s', f.id, num2str(v{1})));
+    end
+end
 end
 
 function c = conflictOf(reg, id)

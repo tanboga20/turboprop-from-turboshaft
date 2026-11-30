@@ -4,12 +4,13 @@ classdef M4Test < matlab.unittest.TestCase
 %   output torque of about 5.7 kN·m), and times it. The tests cover the window of M4,
 %   computed again from its search ranges and the published limits, and the rest of its
 %   catalog entry; the counts of its tooth-count rules against a recount independent of
-%   the code under test; that run (its time, its trace and texts, the result and the
-%   design key, the blocks each design is built from and its masses and housing against
-%   an independent computation, its description and summary, the cause each planet
-%   count without a design gives in the summary and the window, its drawing and figures);
-%   the first stage of the PT6 turboshaft against the rules; and the runs that stop: no
-%   tooth set with five planets, no valid design and the mass limit.
+%   the code under test; that run (its time, its trace and texts, the trace pinned by a
+%   fixture byte for byte, the result and the design key, the blocks each design is
+%   built from and its masses and housing against an independent computation, its
+%   description and summary, the cause each planet count without a design gives in the
+%   summary and the window, its drawing and figures); the first stage of the PT6
+%   turboshaft against the rules; and the runs that stop: no tooth set with five
+%   planets, no valid design and the mass limit.
 %   No run here stops on the pitch line speed limit of 100 m/s: a search over the
 %   parameter ranges found no valid M4 design above 86 m/s (the planet bearing stops
 %   the faster designs first).
@@ -91,6 +92,23 @@ classdef M4Test < matlab.unittest.TestCase
             ax = drawn(res);
             tc.addTeardown(@close, ancestor(ax, 'figure'));
             tc.verifyNumElements(findobj(ax, 'Tag', 'planet', 'Type', 'surface'), res.R.best.t.N);
+        end
+
+        function testTraceEqualsTheFixture(tc)
+            % the entries of M4 for the coaxial case are those of
+            % tests/fixtures/m4_coaxial_trace.json byte for byte: every text, row name,
+            % value (17 significant digits), unit, source and check, written as the
+            % fixture was (traceFixture)
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            live = fullfile(folder, 'live.json');
+            traceFixture('write', live, res.trace(5:end));
+            pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm4_coaxial_trace.json');
+            % entry by entry first, which names a difference; then the whole text
+            tc.verifyEqual(traceFixture('read', live), traceFixture('read', pinned));
+            tc.verifyTrue(strcmp(fileread(live, 'Encoding', 'UTF-8'), fileread(pinned, 'Encoding', 'UTF-8')), ...
+                'the trace differs from the fixture');
         end
 
         function testResultHoldsTheGroupsAndTheDesignKey(tc)

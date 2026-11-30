@@ -467,6 +467,65 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(e.inputs.source{strcmp(e.inputs.name, 'd_s,1')}, 'iz: stage1');
             tc.verifyEqual(valueOf(e.outputs, 'R_in'), L.inp.R);
         end
+
+        % ---- the steps every architecture run shares
+        function testRecordStopsAtTheFirstFailedEntry(tc)
+            % the entries are built and added in turn; the first one that fails a check
+            % gives the message of its failure (its own, or the one naming its first
+            % failed check), and the entries after it are neither built nor added
+            entry = @(id, value) gbd.trace.entry(id, 'Adım', 'Step', 'y \ge 1', ...
+                gbd.trace.inTable({'x', 1, '–', 'iz: a'}), gbd.trace.outTable({'y', value, '–'}), ...
+                'ISO 6336-2:2019', 'ISO 6336-2:2019', gbd.trace.check('y', value, '>=', 1), '', '');
+            never = @() error('BlocksTest:built', 'an entry after the failed one was built');
+            rec = gbd.trace.Recorder();
+            [ok, tr, en] = gbd.arch.entries.record(rec, {@() entry('a', 2), []; @() entry('b', 3), @() deal('x', 'y')});
+            tc.verifyEqual({ok, tr, en}, {true, '', ''});
+            tc.verifyEqual(rec.ids()', {'a', 'b'});
+            rec = gbd.trace.Recorder();
+            [ok, tr, en] = gbd.arch.entries.record(rec, {@() entry('a', 2), []
+                                                         @() entry('b', 0), @() deal('neden', 'cause')
+                                                         never, []});
+            tc.verifyEqual({ok, tr, en}, {false, 'neden', 'cause'});
+            tc.verifyEqual(rec.ids()', {'a', 'b'});
+            rec = gbd.trace.Recorder();
+            [ok, tr, en] = gbd.arch.entries.record(rec, {@() entry('c', 0), []; never, []});
+            [tr_c, en_c] = gbd.trace.checkMessage(entry('c', 0));
+            tc.verifyEqual({ok, tr, en}, {false, tr_c, en_c});
+            tc.verifyEqual(rec.ids()', {'c'});
+        end
+
+        function testApplyShowsADesignAndNamesIt(tc)
+            % the selection of pick, the design the entries of a run describe and the
+            % source text of its tooth counts: the selected design; when a limit leaves
+            % none, the lightest design of the set that limit received, named after the
+            % limit (the pitch line speed one by the row the run gives, after the stage
+            % entries that check it); the message of an empty selection
+            key = @(m, v, a) struct('mass', m, 'ratio', 6, 'ratio_err', 0, 'hunt', true, 'v', v, ...
+                'v_max', 100, 'offset', a);
+            D = struct('key', {key(60, 50, 120), key(50, 150, 110), key(55, 50, 100)}, 'id', {1, 2, 3});
+            T = gbd.ui.str('tr');
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            [sel, L, source, empty] = gbd.arch.select.apply(D, [1 1 2], 2, lim, 'label_lightest_plv');
+            [best, best_N, keep, why] = gbd.arch.select.pick(D, [1 1 2], lim, 2);
+            tc.verifyEqual(sel, struct('best', best, 'best_N', {best_N}, 'keep', keep, 'why', why));
+            tc.verifyEqual({L.id, source}, {3, T.label_selected});        % the 50 kg design runs too fast
+            [tr, en] = empty();
+            [tr_e, en_e] = gbd.arch.select.emptyMessage(D, why, lim);
+            tc.verifyEqual({tr, en}, {tr_e, en_e});
+            lim.m_max = 40;                                               % the mass limit removes all
+            [~, L, source] = gbd.arch.select.apply(D, [1 1 2], 2, lim, 'label_lightest_plv');
+            tc.verifyEqual({L.id, source}, {2, T.label_lightest});
+            lim.m_max = 100;
+            for plv = {'label_lightest_plv', 'label_lightest_plv_stage1'}  % the speed removes the rest
+                [~, L, source] = gbd.arch.select.apply(D(2), 1, 1, lim, plv{1});
+                tc.verifyEqual({L.id, source}, {2, T.(plv{1})});
+            end
+            tc.verifySubstring(T.label_lightest_plv_stage1, 'iz: stage1)');
+            lim.offset_min = 130;                                         % the offset removes the rest
+            [sel, L, source] = gbd.arch.select.apply(D, [1 1 2], 2, lim, 'label_lightest_plv');
+            tc.verifyEqual(sel.why, struct('mass', 0, 'plv', 1, 'offset', 2));
+            tc.verifyEqual({L.id, source}, {3, T.label_lightest_offset});
+        end
     end
 end
 

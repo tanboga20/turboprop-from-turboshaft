@@ -289,6 +289,42 @@ classdef UiTextTest < matlab.unittest.TestCase
                 {'shafts and propeller flange'});
             tc.verifyError(@() gbd.viz.partTexts(p, 'de'), 'gbd:ui:lang');
         end
+
+        function testSymbolsOfParametersAndTraceSymbols(tc)
+            % one function writes a parameter id or a trace symbol as HTML: the symbol of
+            % a parameter as the trace writes it, typeset; a parameter for a reader with
+            % its label; trace and LaTeX symbols with sub- and superscripts and Greek letters
+            tc.verifyEqual(gbd.ui.symbolHtml('n_prop_rpm'), 'n<sub>prop</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('M_tip_max'), 'M<sub>tip,max</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('D_prop_m'), 'D');
+            tc.verifyEqual(gbd.ui.symbolHtml('omega_out_rads'), 'ω<sub>out</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('axis_layout'), '');          % a choice has none
+            tc.verifyEqual(gbd.ui.symbolHtml('n_prop_rpm', 'tr'), 'Pervane devri (n<sub>prop</sub>)');
+            tc.verifyEqual(gbd.ui.symbolHtml('M_tip_max', 'en'), ...
+                'Maximum propeller tip Mach number (M<sub>tip,max</sub>)');
+            tc.verifyEqual(gbd.ui.symbolHtml('axis_layout', 'en'), 'Propeller axis layout');
+            tc.verifyEqual(gbd.ui.symbolHtml('u_1,min'), 'u<sub>1,min</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('n_hunt_1'), 'n<sub>hunt,1</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('M_{tip,max}'), 'M<sub>tip,max</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('\Delta T'), 'Δ T');
+            tc.verifyEqual(gbd.ui.symbolHtml('\sigma_{H,lim}'), 'σ<sub>H,lim</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('x^2'), 'x<sup>2</sup>');
+            tc.verifyEqual(gbd.ui.symbolHtml('a<b'), 'a&lt;b');
+            % every parameter has a readable name in both languages: no underscore, its
+            % label in front (a symbol in it typeset as well: S_H)
+            defs = gbd.params.definitions();
+            for d = defs
+                for lang = {'tr', 'en'}
+                    s = gbd.ui.symbolHtml(d.id, lang{1});
+                    tc.verifyTrue(startsWith(regexprep(s, '<[^>]*>', ''), ...
+                        strrep(gbd.ui.esc(d.(['label_' lang{1}])), '_', '')), d.id);
+                    tc.verifyFalse(contains(s, '_'), d.id);
+                end
+            end
+            tc.verifyEqual(gbd.ui.symbolHtml('SH_min', 'en'), ...
+                'Minimum pitting safety factor S<sub>H</sub> (S<sub>H,min</sub>)');
+            tc.verifyError(@() gbd.ui.symbolHtml('n_prop_rpm', 'de'), 'gbd:ui:lang');
+        end
     end
 end
 

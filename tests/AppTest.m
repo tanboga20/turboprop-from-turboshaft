@@ -4,7 +4,11 @@ classdef AppTest < matlab.unittest.TestCase
 %   unchanged value that keeps it current, a conflict that turns Compute off, results
 %   marked stale after a driver change, a second Compute during a run, a failed run, the
 %   stop message of an automatic run kept line by line in the card and the language
-%   switch. The others cover the order in which the steps open, the fields
+%   switch. Then the conflict list: each input that can resolve a conflict with the
+%   direction and the bound (a bound entered as shown resolves it), without raw ids, and
+%   its links, which go to the field; the run history (its file, its actions and its
+%   50 entries) and the two reset buttons, which give the fresh window and the study.
+%   The others cover the order in which the steps open, the fields
 %   (unit and live range next to each, derived values read-only with their formula as
 %   the tooltip, the inputs the sizing does not read), a library engine that clears a
 %   typed torque limit, a custom engine sized with the study's fixed assumptions, the
@@ -128,15 +132,308 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(c.msg_en, '1,703.5');
             tc.verifyEqual(c.hi, 1703.51, 'AbsTol', 0.01);
             % shown in red in the panel of its step, in the language of the interface
-            tc.verifySubstring(app.MessageLabels(2).Text, c.msg_tr);
-            tc.verifyTrue(isRed(app.MessageLabels(2).FontColor));
+            text = visibleText(app.ConflictViews(2).HTMLSource);
+            tc.verifySubstring(text, 'Pervane devri (nprop) = 1.750 rpm, uç Mach sınırıyla çelişiyor');
+            tc.verifySubstring(text, '→ düşürün: en çok 1.703,5 rpm');
+            tc.verifySubstring(app.ConflictViews(2).HTMLSource, 'color:#b42318');
+            tc.verifyGreaterThan(app.ConflictViews(2).Parent.RowHeight{app.ConflictViews(2).Layout.Row}, 0);
             setLanguage(app, 'en');
-            tc.verifySubstring(app.MessageLabels(2).Text, c.msg_en);
+            text = visibleText(app.ConflictViews(2).HTMLSource);
+            tc.verifySubstring(text, 'Propeller speed (nprop) = 1,750 rpm: conflicts with the tip Mach limit');
+            tc.verifySubstring(text, '→ decrease it: at most 1,703.5 rpm');
             % fixed: the message goes and Compute opens
             setValue(app, 'n_prop_rpm', 1700);
             tc.verifyEmpty(getConflicts(app));
+            tc.verifyEmpty(visibleText(app.ConflictViews(2).HTMLSource));
+            tc.verifyEqual(app.ConflictViews(2).Parent.RowHeight{app.ConflictViews(2).Layout.Row}, 0);
             tc.verifyEmpty(app.MessageLabels(2).Text);
             tc.verifyTrue(isComputeEnabled(app));
+        end
+
+        % ---- conflicts that say which input to change and how
+        function testConflictSaysWhichInputToChangeAndHow(tc)
+            % the tip Mach limit of a PT6A-like propeller (D 2,362 m at 2.189,4 rpm) at the
+            % study's cruise point: the reason first, then every input that can resolve it
+            % alone within its range with its value, the direction and the bound (a bound
+            % entered as shown resolves it); the cruise speed and altitude, which cannot,
+            % are left out
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'D_prop_m', 2.362);
+            setValue(app, 'n_prop_rpm', 2189.4);
+            C = getConflicts(app);
+            tc.assertEqual({C.id}, {'n_prop_rpm'});
+            html = app.ConflictViews(2).HTMLSource;
+            text = visibleText(html);
+            tc.verifyTrue(startsWith(text, ['Pervane devri (nprop) = 2.189,4 rpm, uç Mach sınırıyla ' ...
+                'çelişiyor (Mtip,max = 0,85; bu devirde seyirde Mtip = 0,9425).']), text);
+            tc.verifySubstring(text, 'Pervane devri (nprop) = 2.189,4 rpm → düşürün: en çok 1.925,6 rpm');
+            fixes = {'D_prop_m', 'ya da Pervane çapı (D) = 2,362 m → düşürün: en çok ', ' m'
+                'M_tip_max', 'ya da Azami pervane uç Mach sayısı (Mtip,max) = 0,85 → yükseltin: en az ', ''
+                'n_cruise_pct', ['ya da Seyirde pervane devri (anma devrinin yüzdesi) (ncr) = 100 % ' ...
+                    '→ düşürün: en çok '], ' %'};
+            for j = 1:size(fixes, 1)
+                tc.verifySubstring(html, sprintf('data-id="%s"', fixes{j, 1}));
+                bound = regexp(text, [regexptranslate('escape', fixes{j, 2}) '([\d.,]+)' ...
+                    regexptranslate('escape', fixes{j, 3})], 'tokens', 'once');
+                tc.assertNotEmpty(bound, fixes{j, 1});
+                old = inputState(app).values.(fixes{j, 1});
+                setValue(app, fixes{j, 1}, gbd.ui.parseNum(bound{1}, 'tr'));     % entered as shown
+                tc.verifyEmpty(getConflicts(app), fixes{j, 1});
+                setValue(app, fixes{j, 1}, old);
+            end
+            for id = {'V_cruise_kmh', 'h_cruise_m'}
+                tc.verifyFalse(contains(html, sprintf('data-id="%s"', id{1})), id{1});
+            end
+            % the status line of the step names the input as readably
+            tc.verifyEqual(char(app.StepStatus(2).Interpreter), 'html');
+            tc.verifyEqual(app.StepStatus(2).Text, ...
+                sprintf(gbd.ui.str('ui_step_conflict', 'tr'), gbd.ui.symbolHtml('n_prop_rpm', 'tr')));
+            verifyNoRawIds(tc, app);
+            setLanguage(app, 'en');
+            text = visibleText(app.ConflictViews(2).HTMLSource);
+            tc.verifySubstring(text, 'Propeller speed (nprop) = 2,189.4 rpm → decrease it: at most 1,925.6 rpm');
+            tc.verifySubstring(text, 'or Propeller diameter (D) = 2.362 m → decrease it: at most ');
+            tc.verifySubstring(text, '(Mtip,max) = 0.85 → increase it: at least ');
+            verifyNoRawIds(tc, app);
+        end
+
+        function testConflictBelowItsMinimumOrOfAChoice(tc)
+            % a value below its minimum is to be increased; a choice names the choices
+            % that resolve it, and so does each choice input behind it that can
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'thrust_N', 50);
+            tc.verifySubstring(visibleText(app.ConflictViews(2).HTMLSource), ...
+                '(Fthrust) = 50 N → yükseltin: en az 100 N');
+            setLanguage(app, 'en');
+            tc.verifySubstring(visibleText(app.ConflictViews(2).HTMLSource), ...
+                '(Fthrust) = 50 N → increase it: at least 100 N');
+            setLanguage(app, 'tr');
+            setValue(app, 'thrust_N', 20000);
+            setValue(app, 'architecture', 'M4');            % M4 needs a coaxial propeller axis
+            html = app.ConflictViews(1).HTMLSource;
+            text = visibleText(html);
+            T = gbd.ui.str('tr');
+            tc.verifySubstring(text, sprintf('Mimari = %s, M4 eş eksen ister; Pervane ekseni yerleşimi = %s ile çelişiyor', ...
+                gbd.arch.genericName('M4', 'tr'), T.choice_axis_layout_offset));
+            tc.verifySubstring(text, sprintf('Mimari = %s → şunlardan birini seçin: %s, %s', ...
+                gbd.arch.genericName('M4', 'tr'), T.choice_architecture_auto, gbd.arch.genericName('M1', 'tr')));
+            tc.verifySubstring(text, sprintf('ya da Pervane ekseni yerleşimi = %s → şunlardan birini seçin: %s, %s', ...
+                T.choice_axis_layout_offset, T.choice_axis_layout_coaxial, T.choice_axis_layout_any));
+            tc.verifyFalse(contains(html, 'data-id="prop_rotation"'));      % no direction resolves it
+            verifyNoRawIds(tc, app);
+            setLanguage(app, 'en');
+            tc.verifySubstring(visibleText(app.ConflictViews(1).HTMLSource), ...
+                sprintf('→ choose one of: %s, %s', gbd.ui.str('choice_architecture_auto', 'en'), ...
+                gbd.arch.genericName('M1', 'en')));
+            verifyNoRawIds(tc, app);
+        end
+
+        function testConflictLinkGoesToTheField(tc)
+            % a click on an input of the conflict list (the event its page sends) shows its
+            % field highlighted with its allowed range for about three seconds; a field in
+            % a locked step is unlocked for the fix
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'D_prop_m', 2.362);
+            setValue(app, 'n_prop_rpm', 2189.4);
+            view = app.ConflictViews(2);
+            tc.verifySubstring(view.HTMLSource, 'sendEventToMATLAB');
+            click(view, 'D_prop_m');
+            tc.verifyEqual(app.Highlighted, 'D_prop_m');
+            tc.verifyEqual(app.Fields.D_prop_m.BackgroundColor, app.HIGHLIGHT_COLOR);
+            tc.verifyEqual(app.Ranges.D_prop_m.BackgroundColor, app.HIGHLIGHT_COLOR);
+            tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
+            click(view, 'n_prop_rpm');                      % the highlight moves
+            tc.verifyEqual(app.Highlighted, 'n_prop_rpm');
+            tc.verifyEqual(app.Fields.D_prop_m.BackgroundColor, [1 1 1]);
+            tc.verifyEqual(app.Ranges.D_prop_m.BackgroundColor, 'none');
+            tc.verifyEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
+            pause(3.5);                                     % about three seconds
+            tc.verifyEmpty(app.Highlighted);
+            tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
+            tc.verifyEqual(app.Ranges.n_prop_rpm.BackgroundColor, 'none');
+            % step 1 incomplete: step 2 locks, its conflict stands; the link unlocks it. The
+            % list stands outside the step's panel, so its links work while it is locked
+            setValue(app, 'P_TO_kW', []);
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'off', 'off'});
+            tc.verifyNotEmpty(visibleText(app.ConflictViews(2).HTMLSource));
+            p = app.ConflictViews(2).Parent;
+            while ~isa(p, 'matlab.ui.Figure')
+                tc.verifyFalse(isa(p, 'matlab.ui.container.Panel'));
+                p = p.Parent;
+            end
+            click(app.ConflictViews(2), 'n_prop_rpm');
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'off'});
+            typeInto(tc, app, 'n_prop_rpm', '1.700');
+            tc.verifyEmpty(getConflicts(app));
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'off', 'off'});   % locked again
+            % the highlight lasts its three seconds through an entry
+            tc.verifyEqual(app.Highlighted, 'n_prop_rpm');
+            tc.verifyEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
+            % an unknown id or another event does nothing
+            click(app.ConflictViews(2), 'no_such_input');
+            view.HTMLEventReceivedFcn(view, struct('HTMLEventName', 'other', 'HTMLEventData', 'D_prop_m'));
+            tc.verifyEqual(app.Highlighted, 'n_prop_rpm');
+            tc.verifyFalse(isRed(app.StatusLabel.FontColor));
+        end
+
+        % ---- the run history
+        function testHistoryKeepsEveryRun(tc)
+            file = fullfile(newFolder(tc), 'history.mat');
+            app = openApp(tc, 'HistoryFile', file);
+            tc.verifyEqual(height(historyTable(app)), 0);
+            enterStudy(app);
+            compute(app);
+            t = historyTable(app);
+            tc.assertEqual(height(t), 1);
+            tc.verifyEqual(t.Properties.VariableNames, {'no', 'time', 'inputs', 'arch', 'teeth', 'N', 'mass', 'state'});
+            tc.verifyEqual(t.no(1), "1");
+            tc.verifyTrue(matches(t.time(1), regexpPattern('\d\d\.\d\d\.\d{4} \d\d:\d\d:\d\d')), t.time(1));
+            tc.verifyEqual(t.inputs(1), "895 kW · 22.000 → 1.700 rpm · i = 12,941");
+            tc.verifyEqual(t.arch(1), "M1 (" + gbd.ui.str('ui_hist_forced', 'tr') + ")");
+            tc.verifyEqual(t.teeth(1), "z₁/z₂ = 31/112 · z_s/z_p/z_r = 39/31/101");
+            tc.verifyEqual([t.N(1), t.mass(1)], ["5", "78,71"]);
+            tc.verifyEqual(t.state(1), string(gbd.ui.str('ui_hist_ok', 'tr')));
+            % a run without a design is kept as well, with its message; newest first
+            setValue(app, 'm_max_kg', 50);
+            compute(app);
+            tc.assertFalse(app.Result.ok);
+            t = historyTable(app);
+            tc.assertEqual(height(t), 2);
+            tc.verifyEqual(t.no', ["2" "1"]);
+            tc.verifyEqual(t.state(1), string(strtrim(extractBefore([app.Result.message newline], newline))));
+            tc.verifyEqual([t.N(1), t.mass(1)], ["—", "—"]);
+            % Load inputs: the inputs of the first run in the fields, the result shown stale
+            loadHistoryInputs(app, 2);
+            tc.verifyEqual(app.Fields.m_max_kg.Value, '100');
+            tc.verifyTrue(resultsStale(app));
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(gbd.ui.str('ui_badge_stale', 'tr')));
+            % Show result of a run of this session: its result in every view, current, no run
+            setValue(app, 'm_max_kg', 60);
+            showHistoryResult(app, 2);
+            tc.verifyEqual(app.RunCount, 2);
+            tc.verifyEqual(app.Fields.m_max_kg.Value, '100');
+            tc.verifyTrue(app.Result.ok);
+            tc.verifyFalse(resultsStale(app));
+            tc.verifySubstring(app.ResultCard.HTMLSource, '78,71 kg');
+            tc.verifyEqual(height(summaryTable(app)), 3);
+            tc.verifyGreaterThanOrEqual(traceNodeCount(app), 12);
+            tc.verifySubstring(app.ViewCaption.Text, '78,71 kg');
+            tc.verifyTrue(isComputeEnabled(app));
+            % English
+            setLanguage(app, 'en');
+            t = historyTable(app);
+            tc.verifyEqual(t.inputs(2), "895 kW · 22,000 → 1,700 rpm · i = 12.941");
+            tc.verifyEqual(t.arch(2), "M1 (" + gbd.ui.str('ui_hist_forced', 'en') + ")");
+            tc.verifyEqual(t.state(1), string(strtrim(extractBefore([app.History(1).summary.message_en newline], newline))));
+            setLanguage(app, 'tr');
+            % the file keeps the inputs and summaries only; a new window reads them and
+            % computes again a run it holds no result of
+            S = load(file);
+            tc.verifyNumElements(S.history, 2);
+            tc.verifyFalse(isfield(S.history, 'result'));
+            other = openApp(tc, 'HistoryFile', file);
+            tc.verifyEqual(historyTable(other), historyTable(app));
+            showHistoryResult(other, 2);
+            tc.verifyEqual(other.RunCount, 1);
+            tc.verifyTrue(other.Result.ok);
+            tc.verifyEqual(other.Result.R.best.mass.total, app.Result.R.best.mass.total, 'AbsTol', 1e-9);
+            tc.verifyEqual(height(historyTable(other)), 3);
+            % Delete, and Clear history after asking (Cancel keeps it)
+            deleteHistoryEntry(other, 1);
+            tc.verifyEqual(historyTable(other).no', ["2" "1"]);
+            other.ConfirmFcn = @(varargin) varargin{5}{2};
+            clearHistory(other);
+            tc.verifyEqual(height(historyTable(other)), 2);
+            other.ConfirmFcn = @(varargin) varargin{5}{1};
+            clearHistory(other);
+            tc.verifyEqual(height(historyTable(other)), 0);
+            S = load(file);
+            tc.verifyEmpty(S.history);
+        end
+
+        function testHistoryButtonsActOnTheSelectedRow(tc)
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            buttons = [app.HistoryLoadButton, app.HistoryShowButton, app.HistoryDeleteButton];
+            tc.verifyEqual(states(buttons, 'Enable'), {'off', 'off', 'off'});
+            tc.verifyEqual(char(app.HistoryClearButton.Enable), 'on');
+            selectRow(app.HistoryTable, 1);
+            tc.verifyEqual(states(buttons, 'Enable'), {'on', 'on', 'on'});
+            setValue(app, 'm_max_kg', 60);
+            press(app.HistoryLoadButton);
+            tc.verifyEqual(app.Fields.m_max_kg.Value, '100');
+            press(app.HistoryDeleteButton);
+            tc.verifyEqual(height(historyTable(app)), 0);
+            tc.verifyEqual(states([buttons, app.HistoryClearButton], 'Enable'), {'off', 'off', 'off', 'off'});
+        end
+
+        function testHistoryKeepsTheLastFiftyAndSurvivesABadFile(tc)
+            folder = newFolder(tc);
+            file = fullfile(folder, 'history.mat');
+            fid = fopen(file, 'w');
+            fwrite(fid, 'not a MAT file');
+            fclose(fid);
+            app = openApp(tc, 'HistoryFile', file);         % unreadable: empty, no error
+            tc.verifyEqual(height(historyTable(app)), 0);
+            enterStudy(app);
+            app.RunFcn = @(reg) gbd.run(struct('bogus', 1));   % a quick run without a design
+            for k = 1:52
+                compute(app);
+            end
+            t = historyTable(app);
+            tc.verifyEqual(height(t), 50);
+            tc.verifyEqual(t.no([1 end])', ["52" "3"]);
+            S = load(file);
+            tc.verifyNumElements(S.history, 50);
+            other = openApp(tc, 'HistoryFile', fullfile(folder, 'none', 'history.mat'));   % missing
+            tc.verifyEqual(height(historyTable(other)), 0);
+        end
+
+        % ---- the reset buttons
+        function testClearAllGivesTheFreshWindow(tc)
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            setValue(app, 'n_prop_rpm', 1750);              % a conflict too
+            app.ConfirmFcn = @(varargin) varargin{5}{2};    % Cancel: nothing changes
+            press(app.ClearAllButton);
+            tc.verifyEqual(inputState(app).values.n_prop_rpm, 1750);
+            tc.verifyNotEmpty(app.Result);
+            app.ConfirmFcn = @(varargin) varargin{5}{1};
+            press(app.ClearAllButton);
+            verifySameInputs(tc, app, openApp(tc));
+            verifyNoResultShown(tc, app);
+            tc.verifyEmpty(app.Result);
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'off', 'off'});
+            tc.verifyEqual(app.PropellerDropDown.Value, '');
+            tc.verifyFalse(isComputeEnabled(app));
+            tc.verifyEqual(height(historyTable(app)), 1);   % the history is kept
+        end
+
+        function testInitialValuesGiveTheStudy(tc)
+            app = openApp(tc);
+            setValue(app, 'P_TO_kW', 500);
+            typeInto(tc, app, 'K_transient', '1,5');
+            press(app.InitialValuesButton);
+            study = openApp(tc);
+            enterStudy(study);
+            verifySameInputs(tc, app, study);
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
+            tc.verifyEqual(app.PropellerDropDown.Value, 'study_pc12');
+            tc.verifyTrue(isComputeEnabled(app));
+            % after a run as well: the result goes, the history stays
+            compute(app);
+            setValue(app, 'm_max_kg', 120);
+            press(app.InitialValuesButton);
+            verifySameInputs(tc, app, study);
+            verifyNoResultShown(tc, app);
+            tc.verifyEqual(height(historyTable(app)), 1);
+            compute(app);                                   % the study's numbers
+            tc.verifyEqual(app.Result.R.best.mass.total, 78.71, 'AbsTol', 0.005);
         end
 
         function testResultsMarkedStaleAfterDriverChange(tc)      % stale until the next run
@@ -477,7 +774,8 @@ classdef AppTest < matlab.unittest.TestCase
             typeInto(tc, app, 'M_tip_static_max', '0,65');              % allows 1.582,1 rpm < 1.700
             C = getConflicts(app);
             tc.verifyEqual({C.id}, {'n_prop_rpm'});
-            tc.verifySubstring(app.MessageLabels(2).Text, C.msg_tr);
+            tc.verifySubstring(visibleText(app.ConflictViews(2).HTMLSource), ...
+                'statik uç Mach sınırıyla çelişiyor (Mtip,0,max = 0,65');
             tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'off'});
             tc.verifyFalse(isComputeEnabled(app));
             typeInto(tc, app, 'n_prop_rpm', '1.500');
@@ -855,9 +1153,10 @@ classdef AppTest < matlab.unittest.TestCase
 
         function testVisibleWindowRun(tc)
             % the visible window: a run shows the progress dialog, which is gone after it;
-            % the window stays usable and closes
+            % the window stays usable and closes; its history goes to a file of the test,
+            % not to the user's
             tc.assumeTrue(logical(feature('ShowFigureWindows')), 'MATLAB cannot show windows here.');
-            app = GearboxDesigner();
+            app = GearboxDesigner('HistoryFile', fullfile(newFolder(tc), 'history.mat'));
             tc.addTeardown(@delete, app);
             tc.verifyEqual(char(app.UIFigure.Visible), 'on');
             enterStudy(app);
@@ -888,10 +1187,60 @@ classdef AppTest < matlab.unittest.TestCase
     end
 end
 
-function app = openApp(tc)
-% A new app window, invisible, closed after the test.
-app = GearboxDesigner('Visible', 'off');
+function app = openApp(tc, varargin)
+% A new app window, invisible, closed after the test; varargin as GearboxDesigner takes
+% it ('HistoryFile').
+app = GearboxDesigner('Visible', 'off', varargin{:});
 tc.addTeardown(@delete, app);
+end
+
+function s = visibleText(html)
+% The text a page of the app shows: no script, style or markup, references decoded.
+s = regexprep(html, '<(script|style)[^>]*>.*?</\1>', '');
+s = regexprep(s, '<[^>]*>', '');
+s = strrep(strrep(strrep(strrep(s, '&lt;', '<'), '&gt;', '>'), '&quot;', '"'), '&#39;', '''');
+s = strtrim(regexprep(strrep(s, '&amp;', '&'), '\s+', ' '));
+end
+
+function verifyNoRawIds(tc, app)
+% No conflict text of the window (the lists under the steps and their status lines)
+% holds a raw id pattern or a parameter id with an underscore (architecture is a word).
+defs = gbd.params.definitions();
+ids = {defs.id};
+ids = ids(contains(ids, '_'));
+for k = 1:3
+    for s = {visibleText(app.ConflictViews(k).HTMLSource), visibleText(app.StepStatus(k).Text)}
+        tc.verifyEmpty(regexp(s{1}, '[a-z]+_[a-z]', 'match'), s{1});
+        tc.verifyEmpty(intersect(regexp(s{1}, '\w+', 'match'), ids), s{1});
+    end
+end
+end
+
+function click(view, id)
+% A click on the link of input id in the conflict list view: the event its page sends.
+view.HTMLEventReceivedFcn(view, struct('HTMLEventName', 'input', 'HTMLEventData', id));
+end
+
+function selectRow(t, r)
+% Selects row r of the table t, as a user does (its callback).
+t.Selection = r;
+t.SelectionChangedFcn(t, struct('Selection', r));
+end
+
+function verifySameInputs(tc, a, b)
+% Two windows hold the same inputs: values and sources, the fields and their tooltips,
+% the open steps, the conflicts and the propeller of the library.
+A = inputState(a);
+B = inputState(b);
+for id = reshape(fieldnames(B.values), 1, [])
+    tc.verifyTrue(isequaln(A.values.(id{1}), B.values.(id{1})), id{1});
+    tc.verifyEqual(A.sources.(id{1}), B.sources.(id{1}), id{1});
+    tc.verifyEqual(a.Fields.(id{1}).Value, b.Fields.(id{1}).Value, id{1});
+    tc.verifyEqual(a.Fields.(id{1}).Tooltip, b.Fields.(id{1}).Tooltip, id{1});
+end
+tc.verifyEqual(states(a.StepPanels, 'Enable'), states(b.StepPanels, 'Enable'));
+tc.verifyEqual(getConflicts(a), getConflicts(b));
+tc.verifyEqual(a.PropellerDropDown.Value, b.PropellerDropDown.Value);
 end
 
 function res = computeAgainThenRun(app, reg, seen)

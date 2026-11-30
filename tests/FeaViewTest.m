@@ -256,8 +256,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
             N = height(D.items);
             app = openApp(tc);
             applyLibrary(app, 'study_t700');                                % no run needed
-            tc.verifyNumElements(app.TabGroup.Children, 5);
-            tc.verifyTrue(app.TabGroup.Children(end) == app.FeaTab);       % fifth and last
+            tc.verifyNumElements(app.TabGroup.Children, 6);
+            tc.verifyTrue(app.TabGroup.Children(end) == app.FeaTab);       % sixth and last, after the history
             tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'tr'));
             verifyIntro(tc, app, 'tr');
             g = app.FeaTree.Parent;

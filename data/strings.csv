@@ -183,6 +183,13 @@ ui_step_locked;Kilitli: önce %d. adımı tamamlayın;Locked: complete step %d f
 ui_step_missing;Eksik girdi: %s;Missing inputs: %s
 ui_step_conflict;Çelişki: %s;Conflict: %s
 ui_step_unknown;Bir sınır hesaplanamıyor: önceki adımdaki çelişkiyi giderin;A bound cannot be computed: fix the conflict of an earlier step
+ui_conflict_lead;%s = %s, %s.;%s = %s: %s.
+ui_fix_down;%s = %s → düşürün: en çok %s;%s = %s → decrease it: at most %s
+ui_fix_up;%s = %s → yükseltin: en az %s;%s = %s → increase it: at least %s
+ui_fix_choose;%s = %s → şunlardan birini seçin: %s;%s = %s → choose one of: %s
+ui_fix_or;ya da;or
+ui_fix_none;Hiçbir girdi tek başına, kendi aralığında çözemiyor: birkaç girdiyi birlikte değiştirin.;No input resolves it alone within its own range: change several inputs together.
+ui_tip_goto;Alana gitmek için tıklayın;Click to go to the field
 ui_tip_source;Kaynak;Source
 ui_tip_formula;Formül;Formula
 ui_tip_derived;Türetilen değer: girdilerden hesaplanır, değiştirilemez;Derived value: computed from the inputs, read-only
@@ -199,6 +206,14 @@ src_library;kütüphane:;library:
 src_script;betik;script
 src_computed;hesap;computed
 ui_compute;Hesapla;Compute
+ui_reset_study;Başlangıç değerleri;Initial values
+ui_reset_blank;Hepsini temizle;Clear all
+ui_tip_reset_study;T700 çalışmasının girdileri: motor ve pervane kütüphaneden, ötekiler çalışmanın değerleri;The inputs of the T700 study: the engine and the propeller from the library, the others the study's values
+ui_tip_reset_blank;Bütün girdiler açılıştaki gibi: boş ya da varsayılan değerinde, 2. ve 3. adım kilitli;Every input as on opening: blank or at its default, steps 2 and 3 locked
+ui_confirm_title;Onay;Confirm
+ui_cancel;Vazgeç;Cancel
+ui_confirm_clear_all;"Bütün girdiler silinsin ve pencere açılıştaki haline dönsün mü? Gösterilen sonuç da kalkar; geçmiş korunur.";"Clear every input and return the window to its opening state? The result shown goes too; the history is kept."
+ui_confirm_clear_history;Geçmişteki bütün hesaplar silinsin mi? Bu geri alınamaz.;Delete every run of the history? This cannot be undone.
 ui_computing;Hesaplanıyor: M1 tasarımları aranıyor…;Computing: searching the M1 designs…
 ui_progress_title;Hesap;Run
 ui_progress_msg;"M1 tasarımları aranıyor; birkaç saniye sürer.";"Searching the M1 designs; this takes a few seconds."
@@ -212,6 +227,24 @@ ui_tab_view;3B görünüm;3-D view
 ui_tab_trace;Hesap izi;Calculation trace
 ui_tab_outputs;Çıktılar;Outputs
 ui_tab_fea;FEA (T700);FEA (T700)
+ui_tab_history;Geçmiş;History
+ui_hist_intro;"Son 50 hesap, en yenisi üstte. Girdileri ve özetleri bu bilgisayarda saklanır; tam sonucu yalnız bu oturumun hesaplarında vardır, daha önceki bir hesap gösterilmek için yeniden hesaplanır.";"The last 50 runs, newest first. Their inputs and summaries are kept on this computer; the full result is held only for the runs of this session, and an earlier run is computed again to be shown."
+ui_hist_col_no;No.;No.
+ui_hist_col_time;Zaman;Time
+ui_hist_col_inputs;Girdiler (güç · devirler · oran);Inputs (power · speeds · ratio)
+ui_hist_col_arch;Mimari;Architecture
+ui_hist_col_teeth;Diş sayıları;Tooth counts
+ui_hist_col_n;N;N
+ui_hist_col_mass;Kütle [kg];Mass [kg]
+ui_hist_col_state;Durum;State
+ui_hist_load;Girdileri yükle;Load inputs
+ui_hist_show;Sonucu göster;Show result
+ui_hist_delete;Sil;Delete
+ui_hist_clear;Geçmişi temizle;Clear history
+ui_hist_ok;Tasarım bulundu;Design found
+ui_hist_failed;Tasarım yok;No design
+ui_hist_forced;zorlanan;forced
+ui_hist_auto;otomatik;automatic
 ui_stale_mark;(eski);(stale)
 ui_card_title;Seçilen tasarım;Selected design
 ui_card_none_title;Henüz hesap yok;No run yet

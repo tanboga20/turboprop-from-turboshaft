@@ -295,6 +295,53 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyFalse(reg.stepComplete(1));
         end
 
+        function testExplainGivesTheInputsThatResolveIt(tc)
+            % the tip Mach conflict of a PT6A-like propeller at the study's cruise point:
+            % the propeller speed down to its live maximum; the tip Mach limit up and the
+            % diameter and the cruise share of the speed down, each to where the conflict
+            % goes, rounded inward as shown it resolves it and a little beyond it does
+            % not; the cruise speed and altitude, which cannot within their ranges, left out
+            reg = studyRegistry();
+            reg.set('D_prop_m', 2.362);
+            reg.set('n_prop_rpm', 2189.4);
+            P = reg.explain('n_prop_rpm');
+            tc.verifyEqual(fieldnames(P)', {'id', 'why_tr', 'why_en', 'fixes'});
+            tc.verifyEqual(P.why_tr, 'uç Mach sınırıyla çelişiyor (M_tip_max = 0,85; bu devirde seyirde M_tip = 0,9425)');
+            tc.verifySubstring(P.why_en, 'conflicts with the tip Mach limit');
+            tc.verifyEqual({P.fixes.id}, {'n_prop_rpm', 'M_tip_max', 'D_prop_m', 'n_cruise_pct'});
+            tc.verifyEqual({P.fixes.direction}, {'down', 'up', 'down', 'down'});
+            [~, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
+            tc.verifyEqual(P.fixes(1).bound, hi);
+            for f = P.fixes
+                shown = gbd.ui.parseNum(gbd.ui.fmt(f.bound, 'en', 'Round', f.direction), 'en');
+                t = copy(reg);
+                t.set(f.id, shown);
+                tc.verifyEmpty(t.conflicts(), f.id);
+                t.set(f.id, f.bound * (1 + 1e-4 * (2 * strcmp(f.direction, 'down') - 1)));
+                tc.verifyNotEmpty(t.conflicts(), f.id);
+            end
+            tc.verifyEqual(reg.value('n_prop_rpm'), 2189.4);  % the registry itself is unchanged
+            tc.verifyEmpty(reg.explain('P_TO_kW'));           % no conflict: nothing to explain
+            % a choice: the choices of it, and of each choice behind it, that resolve it
+            reg = studyRegistry();
+            reg.set('architecture', 'M4');
+            P = reg.explain('architecture');
+            tc.verifyEqual({P.fixes.id}, {'architecture', 'axis_layout'});
+            tc.verifyEqual({P.fixes.direction}, {'choose', 'choose'});
+            tc.verifyEqual(P.fixes(1).choices, {'auto', 'M1'});
+            tc.verifyEqual(P.fixes(2).choices, {'coaxial', 'any'});
+            % an empty range (the tip limit below the hull's lowest speed): the propeller
+            % speed cannot resolve it, the tip limit and the diameter can
+            reg = studyRegistry();
+            reg.set('M_tip_max', 0.5);
+            reg.set('V_cruise_kmh', 500);
+            [lo, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
+            tc.assertGreaterThan(lo, hi);
+            P = reg.explain('n_prop_rpm');
+            tc.verifyEqual({P.fixes.id}, {'M_tip_max', 'D_prop_m'});
+            tc.verifySubstring(P.why_tr, 'izinli aralık boş');
+        end
+
         function testConflictStructAndMessages(tc)
             reg = studyRegistry();
             reg.set('n_prop_rpm', 1750);

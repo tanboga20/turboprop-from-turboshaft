@@ -80,6 +80,20 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(app.ResultCard.HTMLSource, 'ofset'));
             % the study's own architecture keeps the study's assumptions: no notice
             tc.verifyFalse(contains(app.ResultCard.HTMLSource, esc(gbd.ui.str('note_study_fixed', 'tr'))));
+            % the card's safety rows: the lowest gear safety factors and the shaft safety
+            % nearest to its limit (the summary's line); the table under the card holds
+            % the selected design of each group
+            T = gbd.ui.str('tr');
+            tc.verifyEqual(T.sum_safety, 'En düşük dişli emniyet katsayıları');
+            [~, rows] = gbd.report.summaryText(app.Result, 'tr');
+            shaft = rows(strcmp(rows(:, 1), T.sum_shaft_safety), 2);
+            tc.assertNumElements(shaft, 1);
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(T.sum_safety));
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(T.sum_shaft_safety));
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(shaft{1}));
+            tc.verifyEqual(T.ui_table_title, 'Gruplara göre seçilen tasarımlar');
+            tc.verifyEqual(gbd.ui.str('ui_table_title', 'en'), 'Selected designs per group');
+            tc.verifyNumElements(findall(app.UIFigure, 'Type', 'uilabel', 'Text', T.ui_table_title), 1);
         end
 
         function testUnchangedValueKeepsTheResultCurrent(tc)
@@ -367,7 +381,8 @@ classdef AppTest < matlab.unittest.TestCase
         function testCustomEngineKeepsTheStudyAssumptions(tc)
             % an engine other than the T700 study's is sized with the study's fixed load
             % and layout assumptions, and the card and the report say so (the study does
-            % not get the note)
+            % not get the note); an MTOW above the 8,618 kg of CS 23 adds that the
+            % study's gyroscopic manoeuvre is a rule of that code
             app = openApp(tc);
             enterStudy(app);
             compute(app);
@@ -377,19 +392,23 @@ classdef AppTest < matlab.unittest.TestCase
             setValue(app, 'P_TO_kW', 1000);
             setValue(app, 'P_MC_kW', 1000);
             setValue(app, 'n_out_rpm', 21000);
+            setValue(app, 'MTOW_kg', 20000);
             compute(app);
             res = app.Result;
             tc.assertTrue(res.ok, app.StatusLabel.Text);
             b = res.R.best;
             tc.verifyEqual([b.t.z1 b.t.z2 b.t.zs b.t.zp b.t.zr b.t.N], [33 112 44 36 116 5]);
             tc.verifyEqual(b.mass.total, 80.75, 'AbsTol', 0.005);
-            tc.verifySubstring(app.ResultCard.HTMLSource, note('tr'));
-            html = readUtf8(exportReport(app, newFolder(tc)));
-            tc.verifySubstring(extractBefore(html, '<section class="card">'), note('tr'));   % above the summary
-            setLanguage(app, 'en');
-            tc.verifySubstring(app.ResultCard.HTMLSource, note('en'));
-            html = readUtf8(exportReport(app, newFolder(tc)));
-            tc.verifySubstring(extractBefore(html, '<section class="card">'), note('en'));
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                setLanguage(app, L);
+                notice = esc(gbd.lib.studyNotice(res.params, res.arch, L));
+                tc.verifySubstring(notice, note(L), L);
+                tc.verifySubstring(notice, esc(sprintf(gbd.ui.str('note_study_mtow', L), gbd.ui.fmt(20000, L))), L);
+                tc.verifySubstring(app.ResultCard.HTMLSource, ['<div class="notice">' notice '</div>'], L);
+                html = readUtf8(exportReport(app, newFolder(tc)));
+                tc.verifySubstring(extractBefore(html, '<section class="card">'), notice, L);   % above the summary
+            end
         end
 
         function testStubResultShownGenerically(tc)

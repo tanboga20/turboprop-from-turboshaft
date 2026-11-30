@@ -16,11 +16,16 @@ function txt = planetaryTexts(opt)
 %                output shaft drives
 %     sun_tr, sun_en   the sentence of the notes on how the sun is driven ('' for none)
 %     speed      true to end the formula with the check v_sp <= v_max and to define v_sp
-%                in the notes; false to give only its limit, at the end of the notes
+%                in the notes; false to give only its limit, at the end of the notes.
+%                Every new architecture passes true: false exists only to keep the
+%                wording of the planetary stage of M1 (its stage2) that the trace fixture
+%                of M1 holds, and goes when that fixture is next written again on purpose
 %   The notes define every symbol of the formula that legacy planet_stage does not
 %   return, with its file and line, and end with the pitch line speed limit of a spur
-%   stage, 100 m/s (NASA RP-1152, Table 1, PDF p. 9, footnote a); the reference is
-%   gbd.arch.entries.gearReference. txt is the struct of gbd.arch.entries.texts.
+%   stage, 100 m/s (NASA RP-1152, Table 1, PDF p. 9, footnote a); the builder adds the
+%   sentences every stage entry ends with (gbd.arch.entries.planetaryStage). The
+%   reference is gbd.arch.entries.gearReference. txt is the struct of
+%   gbd.arch.entries.texts.
 
 st = opt.stage;
 formula = ['n_s = ' opt.sun_n ',\quad F_{t' st '} = \frac{2000\,' opt.sun_T '}{N\,d_s},\quad ' ...

@@ -15,9 +15,17 @@ function e = critical(id, txt, lead, shafts, prop, in)
 %   running speed of each shaft and of the propeller. Outputs, for each shaft and the
 %   propeller shaft ('prop'): n_crit and n_lim = ncr_margin n_cont_max n. Checks:
 %   n_crit >= n_lim for each.
+%   The notes end with what the model of the propeller shaft leaves out, after the
+%   notes the architecture words: the propeller is a point mass (legacy critical_speed,
+%   'overhung'), its diametral moment of inertia left out, so n_crit,prop is only a
+%   lower bound of the forward synchronous whirl speed.
 
 shafts = [shafts; {'prop', struct('sh', prop.sh, 'n', in.n_prop, 'n_cr', prop.n_cr), ...
     'parametre: n_prop_rpm'}];
+txt.note_tr = strtrim([txt.note_tr ' Pervanenin çapsal atalet momenti dışarıda bırakılır; bu yüzden ' ...
+    'n_crit,prop yalnız ileri senkron whirl hızının alt sınırıdır.']);
+txt.note_en = strtrim([txt.note_en ' The diametral moment of inertia of the propeller is left out, so ' ...
+    'n_crit,prop is only a lower bound of the forward synchronous whirl speed.']);
 dia = cell(0, 4);
 speed = cell(0, 4);
 rows = cell(0, 3);

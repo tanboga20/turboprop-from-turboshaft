@@ -13,7 +13,9 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %     gear      the indices of its pinion and gear in the pitch diameters, e.g. {'1', '2'}
 %     beta      its helix angle [deg], and beta_src the source text of that value
 %     v_max     the limit of its pitch line speed [m/s]
-%     v_max_src the source text of that limit
+%     v_max_src the source text of that limit (gbd.arch.entries.plvSource)
+%     floor     (optional) the tooth count that sizes the stage in the search, a struct
+%               with name ('z_1'), value and min, the smallest of its search range
 %   Inputs after lead: K_tr, the helix angle, alpha_n, psi, the module list, f_ZCa,
 %   K_gamma = 1 (no planets; the source says so in the words of a first stage), Y_M and
 %   the rating factors every stage shares, then v_max. Outputs: the module and face width, the pitch
@@ -21,6 +23,10 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %   tooth forces, the factors and stresses of iso6336_lite and the safeties at the rated
 %   torque and in the static check (,st); index 1 is the pinion, 2 the gear. Checks:
 %   S_H >= SH_min and S_F >= SF_min for both gears, rated and static, and v <= v_max.
+%   The notes end with the sentences every stage entry ends them with: what the rating
+%   leaves out and the basis of its fixed K_v and K_Hβ, and, on the floor of the search
+%   (z the smallest of its range, m_n the smallest module, the safety factors above their
+%   minima), that the search ranges set its size.
 
 st = opt.stage;
 g = s.g;  r = s.r;  rs = s.rs;
@@ -74,5 +80,6 @@ checks = [gbd.trace.check('S_H',      r.S_H,   '>=', in.SH_min)
           gbd.trace.check('S_F,1,st', rs.S_F1, '>=', in.SF_min)
           gbd.trace.check('S_F,2,st', rs.S_F2, '>=', in.SF_min)
           gbd.trace.check(['v_' st],  r.v,     '<=', opt.v_max)];
+txt = stageNotes(txt, in, false, opt, {'m_n', s.mn}, checks);
 e = assemble(id, txt, inputs, outputs, checks);
 end

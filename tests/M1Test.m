@@ -3,13 +3,15 @@ classdef M1Test < matlab.unittest.TestCase
 %   The first four tests cover the search against the legacy run, the study through the
 %   architecture run (its eight entries), the design torque and no tooth set found (the
 %   failure tests also check the English message; each message writes its numbers in
-%   the format of its language, Turkish 6,93 and English 6.93). The others cover the
+%   the format of its language, Turkish 6,933 and English 6.933). The others cover the
 %   ratio window, the stages and the other properties of M1 in the architecture catalog,
 %   the mapping onto the legacy inputs, the trace of a failed run, sets without a valid
-%   design (the most frequent cause named), the mass limit, duplicate planet counts,
-%   malformed inputs, the result fields and design key the run adds, the content of the
-%   study trace, pinned by a fixture, and its texts (shared study run of the class
-%   setup), and the legacy lines its citations point at. The
+%   design (the most frequent cause named with the best value it reaches), the mass
+%   limit (also when the designs it removes run above the pitch line speed limit too),
+%   duplicate planet counts, malformed inputs, the result fields and design key the run
+%   adds, the content of the study trace, pinned by a fixture, and its texts (shared
+%   study run of the class setup), a first stage on the floor of its search ranges, and
+%   the legacy lines its citations point at. The
 %   entries every run starts with and the screening belong to gbd.run (MultiRunTest,
 %   ScreenTest).
 
@@ -202,28 +204,40 @@ classdef M1Test < matlab.unittest.TestCase
 
         function testNoValidDesignNamesTheDominantCause(tc)
             % no tooth set gives a valid design: the message gives each cause with the
-            % number of tooth sets it stops, the most frequent first. The numbers are
-            % counted here by sizing the sets of tooth_sets in turn with size_stage1,
-            % size_stage2 and rgb_layout (causeCounts below).
-            % Safety factors of 4 that no planetary stage reaches (with 3 the search
-            % still finds designs, far above the mass limit), then the gyroscopic moment
-            % of testSetsWithoutValidDesign, which no propeller shaft carries.
+            % number of tooth sets it stops, the most frequent first, the planetary stage
+            % by its criterion (gear safety factors, planet gap, planet bearing life or
+            % its static safety), then the best value the most frequent cause reaches
+            % against its limit. The numbers are counted here by sizing the sets of
+            % tooth_sets in turn, the module loops of size_stage1 and size_stage2 opened
+            % up, then rgb_layout (causeCounts below).
+            % Safety factors of 4 (with 3 the search still finds designs, far above the
+            % mass limit): the planetary gears of most sets reach them only at the larger
+            % modules, at which the planet bearing then misses its life; the gyroscopic
+            % moment of
+            % testSetsWithoutValidDesign, which no propeller shaft carries; the window's
+            % floor of i = 7.0 (n_out_rpm 11900), whose sets all fail on the life of the
+            % planet bearing, the best 2,915 h against 12,000 h.
             S = studyRegistry().toStruct(); S.SH_min = 4; S.SF_min = 4;
             reg = studyRegistry(); reg.set('prop_Ip_kgm2', 5000); reg.set('planet_counts', 3);
-            cases = {S, reg.toStruct()};
-            dominant = {'stage2', 'shaft'};
+            floor7 = studyRegistry(); floor7.set('n_out_rpm', 11900);
+            tc.assertEmpty(floor7.conflicts());
+            cases = {S, reg.toStruct(), floor7.toStruct()};
+            dominant = {'stage2_L10', 'shaft', 'stage2_L10'};
             words = struct( ...
-                'stage1',   'the first stage passes with no module (gear safety factors)', ...
-                'stage2',   'the second stage passes with no module (gear safety factors, planet bearing or planet gap)', ...
-                'shaft',    'a shaft finds no diameter up to the largest one', ...
-                'DN',       'a main bearing exceeds the DN limit', ...
-                'critical', 'a shaft misses the critical speed margin');
+                'stage1_gears', 'the first stage passes with no module (gear safety factors)', ...
+                'stage2_gears', 'the second stage passes with no module (gear safety factors)', ...
+                'stage2_gap',   'the second stage passes with no module (planet gap)', ...
+                'stage2_L10',   'the second stage passes with no module (planet bearing life)', ...
+                'stage2_s0',    'the second stage passes with no module (planet bearing static safety)', ...
+                'shaft',        'a shaft finds no diameter up to the largest one', ...
+                'DN',           'a main bearing exceeds the DN limit', ...
+                'critical',     'a shaft misses the critical speed margin');
             for j = 1:numel(cases)
                 rec = gbd.trace.Recorder();
                 [R, ok, msg, msg_en] = gbd.arch.m1.run(cases{j}, rec);
                 tc.verifyFalse(ok); tc.verifyEmpty(R);
                 tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1));
-                [n, valid] = causeCounts(gbd.arch.m1.toLegacyInputs(cases{j}));
+                [n, best, valid] = causeCounts(gbd.arch.m1.toLegacyInputs(cases{j}));
                 tc.assertEqual(valid, 0);
                 ids = fieldnames(n)';
                 count = cellfun(@(id) n.(id), ids);
@@ -233,11 +247,90 @@ classdef M1Test < matlab.unittest.TestCase
                 parts = arrayfun(@(i) sprintf('%s: %s', words.(ids{i}), gbd.ui.fmt(count(i), 'en')), k, ...
                     'UniformOutput', false);
                 tc.verifySubstring(msg_en, sprintf(['M1: %s tooth sets found, but none gives a valid design. ' ...
-                    'Causes (with the number of sets): %s. Allowed ratio range of M1'], ...
-                    gbd.ui.fmt(sum(count), 'en'), strjoin(parts, '; ')));
+                    'Causes (with the number of sets): %s. Best value of the dominant cause: %s. Allowed ratio ' ...
+                    'range of M1: 6.933 – 37.156.'], gbd.ui.fmt(sum(count), 'en'), strjoin(parts, '; '), ...
+                    readingText(best.(ids{k(1)}), 'en')));
+                tc.verifySubstring(msg, ['Baskın nedenin en iyi değeri: ' readingText(best.(ids{k(1)}), 'tr') '.']);
                 tc.verifySubstring(msg, gbd.ui.fmt(count(k(1)), 'tr'));
-                tc.verifySubstring(msg, '6,93');
+                tc.verifySubstring(msg, '6,933 – 37,156');
                 verifyBilingual(tc, msg, msg_en, 'valid design');
+            end
+            % the window's floor: the best life of the planet bearing over its 24 sets
+            [~, best] = causeCounts(gbd.arch.m1.toLegacyInputs(cases{3}));
+            tc.verifyEqual(best.stage2_L10.value, 2915.01, 'AbsTol', 0.005);
+            tc.verifySubstring(msg, 'L_10,mis = 2.915 h < 12.000 h');
+            tc.verifySubstring(msg_en, 'L_10,mis = 2,915 h < 12,000 h');
+        end
+
+        function testMassLimitRemovesDesignsAboveThePitchLineSpeed(tc)
+            % 6000 kW with a spur first stage and the study's mass limit of 100 kg: the
+            % mass limit removes every valid design, and every one of them runs its first
+            % stage above the 100 m/s of a spur stage too. The run stops at the mass entry
+            % on its check m_total <= m_max with the message of the mass limit, which also
+            % counts the designs the pitch line speed limit would remove; the first
+            % stage of the design shown, the lightest valid one, fails its speed check,
+            % which does not stop the run. The counts are taken here from the search.
+            reg = studyRegistry();
+            reg.set('P_TO_kW', 6000); reg.set('P_MC_kW', 6000); reg.set('stage1_tooth', 'spur');
+            tc.assertEmpty(reg.conflicts());
+            S = reg.toStruct();
+            rec = gbd.trace.Recorder();
+            [R, ok, msg, msg_en] = gbd.arch.m1.run(S, rec);
+            tc.verifyFalse(ok); tc.verifyEmpty(R);
+            tc.verifyEqual(reshape(rec.ids(), 1, []), tc.Ids(1:7));
+            E = rec.entries();
+            e = entryOf(E, 'mass');
+            tc.verifyEqual({e.checks(~[e.checks.pass]).quantity}, {'m_total'});
+            s1 = entryOf(E, 'stage1');
+            tc.verifyEqual({s1.checks(~[s1.checks.pass]).quantity}, {'v_1'});
+            tc.verifyEqual(s1.inputs.source{1}, gbd.ui.str('label_lightest', 'tr'));
+            found = rgb_search(gbd.arch.m1.toLegacyInputs(S));
+            D = found.designs;
+            n = numel(D);
+            above = nnz(arrayfun(@(d) d.s1.r.v > 100 || d.s2.r_sp.v > 100, D));
+            tc.assertEqual(nnz(arrayfun(@(d) d.mass.total > 100, D)), n);
+            tc.verifyEqual([n above], [47 47]);
+            lightest = min(arrayfun(@(d) d.mass.total, D));
+            tc.verifyEqual(msg_en, sprintf(['The mass limit cannot be met: it removed all %d valid designs ' ...
+                '(m_max_kg = 100.00 kg; the lightest valid design is %s kg); %d of them also exceed the pitch ' ...
+                'line speed limit. No valid design is within the limit; raise m_max_kg or change the inputs ' ...
+                '(the mass model is rough, see the mass step).'], n, ...
+                gbd.ui.fmt(lightest, 'en', 'Decimals', 2, 'Round', 'up'), above));
+            tc.verifyEqual(msg, sprintf(['Kütle sınırı sağlanamıyor: sınır %d geçerli tasarımın hepsini eledi ' ...
+                '(m_max_kg = 100,00 kg; en hafif geçerli tasarım %s kg); bunlardan %d tasarım çevre hızı ' ...
+                'sınırını da aşıyor. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da ' ...
+                'girdileri değiştirin (kütle modeli kabadır, mass adımına bakın).'], n, ...
+                gbd.ui.fmt(lightest, 'tr', 'Decimals', 2, 'Round', 'up'), above));
+            verifyBilingual(tc, msg, msg_en, 'pitch line speed limit');
+            verifyTraceTexts(tc, E);
+        end
+
+        function testFirstStageOnTheFloorOfTheSearch(tc)
+            % the study at half its power: the selected design's first stage has the
+            % smallest pinion of its range (z_1 = 25) and the smallest module (m_n = 2 mm)
+            % with its safety factors above their minima, so its note says that the
+            % search ranges set its size; the study's own first stage (z_1 = 31) does not
+            % (testTraceEqualsTheFixture)
+            reg = studyRegistry(); reg.set('P_TO_kW', 447.5); reg.set('P_MC_kW', 447.5);
+            rec = gbd.trace.Recorder();
+            [R, ok, msg] = gbd.arch.m1.run(reg.toStruct(), rec);
+            tc.assertTrue(ok, msg);
+            in = R.in;
+            tc.verifyEqual([R.best.t.z1, R.best.s1.mn], [min(in.z1_range), min(in.modules)]);
+            tc.verifyEqual([R.best.t.z1, R.best.s1.mn], [25 2]);
+            e = entryOf(rec.entries(), 'stage1');
+            tc.verifyTrue(endsWith(e.note_tr, [' Kademe arama aralıklarının tabanındadır: z_1 = 25 aralığının, ' ...
+                'm_n = 2 mm modül listesinin en küçüğüdür ve emniyet katsayıları en düşük değerlerinin ' ...
+                'üstündedir; kademenin boyutunu dayanımı değil arama aralıkları belirler.']), e.note_tr);
+            tc.verifyTrue(endsWith(e.note_en, [' The stage sits on the floor of the search ranges: z_1 = 25 is ' ...
+                'the smallest of its range and m_n = 2 mm the smallest module of the list, while its safety ' ...
+                'factors are above their minima; the search ranges, not its strength, set the size of the ' ...
+                'stage.']), e.note_en);
+            tc.verifyTrue(all([e.checks.pass]));
+            tc.verifyGreaterThan([valueOf(e.outputs, 'S_H'), valueOf(e.outputs, 'S_F,1')], [in.SH_min, in.SF_min]);
+            verifyTraceTexts(tc, e);
+            for note = {entryOf(tc.Study.E, 'stage1').note_tr, entryOf(tc.Study.E, 'stage1').note_en}
+                tc.verifyFalse(contains(note{1}, 'tabanında') || contains(note{1}, 'floor'));
             end
         end
 
@@ -428,25 +521,41 @@ classdef M1Test < matlab.unittest.TestCase
             % The stage entries name the source of their pitch line speed limit: an input
             % row v_max,1 in stage1 and v_max,2 in stage2, a sentence at the end of their
             % notes and NASA RP-1152 at the end of their references and of the reference
-            % of select. Each of these texts must be the fixture's text followed by
-            % exactly the added text below, so the old part stays byte for byte; the
-            % fixture's text then takes its place.
+            % of select. Their notes then name what the simplified rating leaves out
+            % (scuffing, micropitting) and the fixed K_v and K_Hβ with the basis each
+            % holds on, and the note of layout.critical what the propeller model leaves
+            % out (its diametral inertia). Each of these texts must be the fixture's text
+            % followed by exactly the added text below, so the old part stays byte for
+            % byte; the fixture's text then takes its place.
             E = tc.Study.E;
             ref = struct('tr', '; NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (çevre hızı sınırı)', ...
                 'en', '; NASA RP-1152, Table 1, PDF p. 9, footnote a (pitch line speed limit)');
-            added = struct('id', {'stage1', 'stage2', 'select'}, ...
-                'reference_tr', ref.tr, 'reference_en', ref.en, ...
+            rating = struct('tr', [' Kaynak aşınması (scuffing; ISO/TS 6336-20 ve ISO/TS 6336-21) ve mikro ' ...
+                'çukurlaşma derecelendirilmez. K_v = 1,1 sabit bir değerdir: ISO 6336-1 yöntem B''ye göre ' ...
+                'yalnız yaklaşık 4. hassasiyet sınıfında ve tasarlanmış diş başı rahatlatmasıyla tutar; ' ...
+                'rezonans oranı hesaplanmaz. K_Hβ = 1,15 sabit bir değerdir: diş yönü düzeltmesi'], ...
+                'en', [' Scuffing (ISO/TS 6336-20 and ISO/TS 6336-21) and micropitting are not rated. K_v = 1.1 ' ...
+                'is a fixed value: by ISO 6336-1 method B it holds only for about accuracy grade 4 with ' ...
+                'designed tip relief; the resonance ratio is not computed. K_Hβ = 1.15 is a fixed value: it ' ...
+                'assumes lead modification']);
+            added = struct('id', {'stage1', 'stage2', 'select', 'layout.critical'}, ...
+                'reference_tr', {ref.tr, ref.tr, ref.tr, ''}, 'reference_en', {ref.en, ref.en, ref.en, ''}, ...
                 'note_tr', {[' Çevre hızı sınırı v_1 ≤ v_max,1 = 200 m/s helisel kademenindir (düz kademede ' ...
-                    '100 m/s): NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (uçak, yüksek hassasiyet).'], ...
+                    '100 m/s): NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (uçak, yüksek hassasiyet).' ...
+                    rating.tr ' varsayar.'], ...
                     [' Çevre hızı sınırı v_sp ≤ v_max,2 = 100 m/s düz kademenindir (helisel kademede 200 m/s); ' ...
                     'planet kademesi düz dişlidir: NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (uçak, yüksek ' ...
-                    'hassasiyet).'], ''}, ...
+                    'hassasiyet).' rating.tr ' ve kendiliğinden hizalanan planetler varsayar.'], '', ...
+                    [' Pervanenin çapsal atalet momenti dışarıda bırakılır; bu yüzden n_crit,prop yalnız ileri ' ...
+                    'senkron whirl hızının alt sınırıdır.']}, ...
                 'note_en', {[' The pitch line speed limit v_1 ≤ v_max,1 = 200 m/s is that of a helical stage ' ...
                     '(100 m/s for a spur stage): NASA RP-1152, Table 1, PDF p. 9, footnote a (aircraft, high ' ...
-                    'precision).'], ...
+                    'precision).' rating.en '.'], ...
                     [' The pitch line speed limit v_sp ≤ v_max,2 = 100 m/s is that of a spur stage (200 m/s ' ...
                     'for a helical stage); the planetary stage is spur: NASA RP-1152, Table 1, PDF p. 9, ' ...
-                    'footnote a (aircraft, high precision).'], ''});
+                    'footnote a (aircraft, high precision).' rating.en ' and planets that align themselves.'], '', ...
+                    [' The diametral moment of inertia of the propeller is left out, so n_crit,prop is only a ' ...
+                    'lower bound of the forward synchronous whirl speed.']});
             fixture = traceFixture('read', fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json'));
             for a = added
                 k = find(strcmp({E.id}, a.id));
@@ -462,9 +571,10 @@ classdef M1Test < matlab.unittest.TestCase
             k = find(strcmp({E.id}, 'stage1'));
             E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,1'});
             tc.verifyEqual(tc.Study.E(k).inputs.source{end}, 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
+            tc.verifyEqual(tc.Study.E(k).inputs.source{end}, gbd.arch.entries.plvSource());
             k = find(strcmp({E.id}, 'stage2'));
             E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,2'});
-            tc.verifyEqual(tc.Study.E(k).inputs.source{end}, 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
+            tc.verifyEqual(tc.Study.E(k).inputs.source{end}, gbd.arch.entries.plvSource());
             pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json');
             was = entryOf(traceFixture('read', pinned), 'select');
             k = find(strcmp({E.id}, 'select'));
@@ -474,10 +584,23 @@ classdef M1Test < matlab.unittest.TestCase
             end
             now = tc.Study.E(k);
             tc.verifySubstring(now.formula_tex, 'v_{max,j}'); tc.verifySubstring(now.formula_tex, 'offset_{min}');
+            % the sets of the limits are D_m, D_v and D_e, so that K_v stays the symbol of
+            % the dynamic factor of the stage entries
+            tc.verifySubstring(now.formula_tex, 'D_m = \{k:\ m_k \le m_{max}\}');
+            tc.verifySubstring(now.formula_tex, 'D_v = \{k \in D_m:');
+            tc.verifySubstring(now.formula_tex, 'D_e = \{k \in D_v:');
+            for note = {now.formula_tex, now.note_tr, now.note_en}
+                tc.verifyEmpty(regexp(note{1}, 'K_(m|v|e)\>', 'match', 'once'), note{1});
+            end
             for note = {now.note_tr, now.note_en}
                 tc.verifySubstring(note{1}, 'v_max'); tc.verifySubstring(note{1}, 'offset_min');
                 tc.verifySubstring(note{1}, 'NASA RP-1152');
                 tc.verifySubstring(note{1}, 'n_keep = n_within − n_plv − n_offset');
+                tc.verifySubstring(note{1}, '(D_m; m_max_kg)');
+            end
+            % the pitch line speed limits of select cite their source as the stage entries do
+            for row = {'v_max,1', 'v_max,2'}
+                tc.verifyEqual(now.inputs.source{strcmp(now.inputs.name, row{1})}, gbd.arch.entries.plvSource());
             end
             E(k).inputs = withoutRows(tc, E(k).inputs, {'v_max,1', 'v_max,2', 'offset_min'});
             E(k).outputs = withoutRows(tc, E(k).outputs, {'n_keep', 'n_plv', 'n_offset'});
@@ -567,28 +690,197 @@ mkdir(fullfile(f.Folder, 'calc', 'tests'));
 copyfile(fullfile(root, 'legacy', 'tests', 'step13_test_cases.csv'), fullfile(f.Folder, 'calc', 'tests'));
 end
 
-function [n, valid] = causeCounts(in)
-% The tooth sets of in by the first step of the sizing that stops them, and the number
-% of valid designs: each set of tooth_sets through size_stage1, size_stage2 and
-% rgb_layout in turn.
-n = struct('stage1', 0, 'stage2', 0, 'shaft', 0, 'DN', 0, 'critical', 0);
+function [n, best, valid] = causeCounts(in)
+% The tooth sets of in by the first step of the sizing that stops them, the best value
+% each cause reaches against its limit, and the number of valid designs: each set of
+% tooth_sets through the module loops of size_stage1 and size_stage2, opened up here,
+% then rgb_layout. A planetary stage that no module passes is stopped by the post gap
+% when no module leaves it, else by its gear ratings when they pass at no module the post
+% gap allows, else by its planet bearing: by the life or the static safety, whichever
+% is nearer to its limit at the module where the bearing comes nearest. A reading is
+% {name, value, limit, unit, op, shaft} of the check nearest to its limit; the best of a
+% cause is the one nearest to passing over its sets.
+ids = {'stage1_gears', 'stage2_gears', 'stage2_gap', 'stage2_L10', 'stage2_s0', 'shaft', 'DN', 'critical'};
+n = cell2struct(num2cell(zeros(numel(ids), 1)), ids, 1);
+best = cell2struct(cell(numel(ids), 1), ids, 1);
 valid = 0;
+pair = [];
 for t = tooth_sets(in)
-    s1 = size_stage1(t.z1, t.z2, in);
-    if isempty(s1), n.stage1 = n.stage1 + 1; continue, end
-    s2 = size_stage2(t, in);
-    if isempty(s2), n.stage2 = n.stage2 + 1; continue, end
+    if ~isequal(pair, [t.z1, t.z2])
+        pair = [t.z1, t.z2];
+        [s1, r1] = stage1Of(t.z1, t.z2, in);
+    end
+    if isempty(s1)
+        [n, best] = counted(n, best, 'stage1_gears', r1);
+        continue
+    end
+    [s2, cause, r2] = stage2Of(t, in);
+    if isempty(s2)
+        [n, best] = counted(n, best, cause, r2);
+        continue
+    end
     L = rgb_layout(t, s1, s2, in);
-    if isempty(L), n.shaft = n.shaft + 1; continue, end
-    DN_ok = L.inp.roller.DN_ok && L.mid.roller.DN_ok && L.prop.QJ.DN_ok;
-    speeds_ok = L.inp.ncr_ok && L.mid.ncr_ok && L.prop.ncr_ok;
-    if ~DN_ok
-        n.DN = n.DN + 1;
-    elseif ~speeds_ok
-        n.critical = n.critical + 1;
+    if isempty(L)
+        [n, best] = counted(n, best, 'shaft', shaftOf(t, s1, in));
+        continue
+    end
+    DN = [L.inp.roller.DN, L.mid.roller.DN, L.prop.QJ.DN];
+    k = in.ncr_margin * in.n_cont_max;
+    n_lim = k * [L.inp.n, L.mid.n, in.n_prop];
+    n_cr = [L.inp.n_cr, L.mid.n_cr, L.prop.n_cr];
+    if any(DN > in.DN_max)
+        [margin, j] = min(in.DN_max ./ DN);
+        r = struct('name', 'DN', 'value', DN(j), 'limit', in.DN_max, 'unit', 'mm·rpm', 'op', '<=', ...
+            'shaft', shaftCode(j), 'margin', margin);
+        [n, best] = counted(n, best, 'DN', r);
+    elseif any(n_cr < n_lim)
+        [margin, j] = min(n_cr ./ n_lim);
+        r = struct('name', 'n_crit', 'value', n_cr(j), 'limit', n_lim(j), 'unit', 'rpm', 'op', '>=', ...
+            'shaft', shaftCode(j), 'margin', margin);
+        [n, best] = counted(n, best, 'critical', r);
     else
         valid = valid + 1;
     end
+end
+end
+
+function [n, best] = counted(n, best, id, r)
+% One more set stopped by cause id with its reading r, kept when nearest to passing.
+n.(id) = n.(id) + 1;
+if isempty(best.(id)) || r.margin > best.(id).margin
+    best.(id) = r;
+end
+end
+
+function [s1, r] = stage1Of(z1, z2, in)
+% The first stage as size_stage1 sizes it (size_stage1.m:15-29), and when no module
+% passes the reading of its rating nearest to its minimum at the module nearest to
+% passing.
+fs = in.f;  fs.ZNT = in.ZNT_static;  fs.YNT = in.YNT_static;
+[s1, r] = deal([]);
+for mn = in.modules
+    d1 = z1 * mn / cos(deg2rad(in.beta1));
+    b = ceil(in.psi1 * d1);
+    g = gear_geometry(z1, z2, mn, in.beta1, b, false, in.alpha_n);
+    x = iso6336_lite(g, in.T_PT, in.n_PT, in.f);
+    xs = iso6336_lite(g, in.K_over * in.T_PT, in.n_PT, fs);
+    rows = {'S_H', x.S_H, in.SH_min; 'S_F,1', x.S_F1, in.SF_min; 'S_F,2', x.S_F2, in.SF_min; ...
+        'S_H,st', xs.S_H, in.SH_min; 'S_F,1,st', xs.S_F1, in.SF_min; 'S_F,2,st', xs.S_F2, in.SF_min};
+    if all(cell2mat(rows(:, 2)) >= cell2mat(rows(:, 3)))
+        s1 = struct('mn', mn, 'b', b, 'g', g, 'r', x, 'rs', xs);
+        return
+    end
+    r = nearest(r, rows, '–');
+end
+end
+
+function [s2, cause, r] = stage2Of(t, in)
+% The planetary stage as size_stage2 sizes it (size_stage2.m:52-64), and when no module
+% passes its cause and the reading of it.
+Ts = in.T_PT * t.u1;
+ns = in.n_PT / t.u1;
+[s2, gears, bearing] = deal([]);
+tried = false;
+for m = in.modules
+    if m * t.gap < in.post_gap_min, continue, end
+    tried = true;
+    s = planet_stage(t.zs, t.zp, t.zr, t.N, m, ceil(in.psi2 * min(t.zs * m, t.zp * m)), Ts, ns, in);
+    if s.gears_ok && s.bearing_ok
+        [s2, cause, r] = deal(s, '', []);
+        return
+    elseif s.gears_ok
+        bearing = nearest(bearing, {'L_10,mis', s.brg.L10_mission, in.L10_req, 'h'; 's_0', s.brg.s0, in.s0_min, '–'});
+    else
+        rows = cell(0, 3);
+        for mesh = {'sp', s.r_sp, s.rs_sp; 'pr', s.r_pr, s.rs_pr}.'
+            [k, x, xs] = mesh{:};
+            rows = [rows; {['S_H,' k], x.S_H, in.SH_min; ['S_F,1,' k], x.S_F1, in.SF_min; ...
+                ['S_F,2,' k], x.S_F2, in.SF_min; ['S_H,' k ',st'], xs.S_H, in.SH_min; ...
+                ['S_F,1,' k ',st'], xs.S_F1, in.SF_min; ['S_F,2,' k ',st'], xs.S_F2, in.SF_min}]; %#ok<AGROW>
+        end
+        gears = nearest(gears, rows, '–');
+    end
+end
+if ~tried
+    g = max(in.modules) * t.gap;
+    [cause, r] = deal('stage2_gap', struct('name', 'g_post', 'value', g, 'limit', in.post_gap_min, ...
+        'unit', 'mm', 'op', '>=', 'shaft', '', 'margin', g / in.post_gap_min));
+elseif isempty(bearing)
+    [cause, r] = deal('stage2_gears', gears);
+elseif strcmp(bearing.name, 'L_10,mis')
+    [cause, r] = deal('stage2_L10', bearing);
+else
+    [cause, r] = deal('stage2_s0', bearing);
+end
+end
+
+function r = nearest(r, rows, unit)
+% Of the rows {name, value, minimum(, unit)} of one module, the one with the smallest
+% value/minimum, which replaces r when that is larger than r's.
+[margin, k] = min(cell2mat(rows(:, 2)) ./ cell2mat(rows(:, 3)));
+if size(rows, 2) > 3
+    unit = rows{k, 4};
+end
+if isempty(r) || margin > r.margin
+    r = struct('name', rows{k, 1}, 'value', rows{k, 2}, 'limit', rows{k, 3}, 'unit', unit, 'op', '>=', ...
+        'shaft', '', 'margin', margin);
+end
+end
+
+function r = shaftOf(t, s1, in)
+% The first shaft of rgb_layout without a diameter (the input, the intermediate, then
+% the propeller shaft; rgb_layout.m:47-62, 106-114), with its criterion nearest to its
+% limit at the largest diameter tried.
+L1 = s1.b + in.span1_extra;
+x = s1.r;
+gears = {s1.g.d1 / 2, in.T_PT; s1.g.d2 / 2, in.T_PT * t.u1};
+for j = 1:2
+    [rg, T] = gears{j, :};
+    M = sqrt((x.Ft * L1 / 4)^2 + (x.Fr * L1 / 4 + x.Fa * rg / 2)^2) / 1e3;
+    loads = {T, M, x.Fa, in.K_over * T, in.K_over * M, in.K_over * x.Fa};
+    if isempty(size_shaft(loads{:}, in.shaft_d0_stage1, in))
+        r = shaftCriterion(shaft_check(200, 120, loads{:}, in), shaftCode(j), in);
+        return
+    end
+end
+a = in.prop_overhang;
+M_lim = in.m_prop * in.nz_gyro * in.g * a / 1e3 + in.M_gyro;
+M_alt = in.M_1P + in.m_prop * in.g * a / 1e3;
+r = shaftCriterion(shaft_check(200, 120, in.T_prop, M_alt, in.thrust, in.K_over * in.T_prop, M_lim, ...
+    in.thrust, in), 'prop', in);
+end
+
+function r = shaftCriterion(sh, shaft, in)
+% The criterion of a shaft check nearest to its limit (STR-03: n_f >= nf_min, n_y >= 1,
+% n_u >= 1).
+r = nearest([], {'n_f', sh.n_f, in.nf_min; 'n_y', sh.n_yield, 1; 'n_u', sh.n_ult, 1}, '–');
+r.shaft = shaft;
+end
+
+function s = shaftCode(j)
+codes = {'in', 'mid', 'prop'};
+s = codes{j};
+end
+
+function s = readingText(r, lang)
+% A reading as the messages give it: the shaft in words when it has one, the check with
+% its value and its limit, each with its unit, rounded away from each other (below a
+% lower limit the value down and the limit up, above an upper one the other way round).
+words = struct('in', {{'giriş mili', 'input shaft'}}, 'mid', {{'ara mil', 'intermediate shaft'}}, ...
+    'prop', {{'pervane mili', 'propeller shaft'}});
+if strcmp(r.op, '>=')
+    [value, limit, rel] = deal('down', 'up', '<');
+else
+    [value, limit, rel] = deal('up', 'down', '>');
+end
+unit = '';
+if ~strcmp(r.unit, '–')
+    unit = [' ' r.unit];
+end
+s = sprintf('%s = %s%s %s %s%s', r.name, gbd.ui.fmt(r.value, lang, 'Round', value), unit, rel, ...
+    gbd.ui.fmt(r.limit, lang, 'Round', limit), unit);
+if ~isempty(r.shaft)
+    s = [words.(r.shaft){1 + strcmp(lang, 'en')} ', ' s];
 end
 end
 

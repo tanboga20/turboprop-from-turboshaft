@@ -190,6 +190,43 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifyError(@() gbd.ui.str('no_such_text', 'tr'), 'gbd:ui:str');
         end
 
+        function testStudyNoticeNamesEveryFixedAssumption(tc)
+            % the notice on the T700 study's fixed load and layout assumptions names each
+            % with the value the code uses: the 1P moment, the overhang and the accessory
+            % mass of legacy rgb_inputs, the gyroscopic rates of gbd.params.definitions
+            % (M_gyro_Nm) with the load factor of rgb_inputs; the thrust spectrum keeps
+            % only its shape (its levels follow thrust_N, gbd.arch.baseInputs)
+            tr = gbd.ui.str('note_study_fixed', 'tr');
+            en = gbd.ui.str('note_study_fixed', 'en');
+            tc.verifyEqual(tr, ['Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ' ...
+                've yerleşim kabulleri T700 çalışmasınındır ve ölçeklenmez: 1P eğilme momenti (2.000 N·m), ' ...
+                'jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, n_z = 2,5; CS 23.371 tabanı), ' ...
+                'rulman açıklıkları ve pervane konsol boyu (250 mm), görev profili ve itki spektrumunun ' ...
+                'biçimi (seviyeleri thrust_N''yi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). ' ...
+                'Hesap izinde yerleşim ve kütle adımlarına bakın.']);
+            in = rgb_inputs();
+            defs = gbd.params.definitions();
+            gyro = defs(strcmp({defs.id}, 'M_gyro_Nm'));
+            for t = {tr, 'tr'; en, 'en'}.'
+                [s, L] = t{:};
+                tc.verifySubstring(s, sprintf('(%s N·m)', gbd.ui.fmt(in.M_1P, L)), L);
+                tc.verifySubstring(s, sprintf('(%s mm)', gbd.ui.fmt(in.prop_overhang, L)), L);
+                tc.verifySubstring(s, sprintf('(%s kg)', gbd.ui.fmt(in.m_accessory, L)), L);
+                tc.verifySubstring(s, sprintf('n_z = %s;', gbd.ui.fmt(in.nz_gyro, L)), L);
+                tc.verifySubstring(s, 'CS 23.371', L);
+                tc.verifySubstring(s, 'thrust_N', L);
+            end
+            tc.verifySubstring(en, '(2.5 rad/s yaw, 1.0 rad/s pitch, n_z = 2.5; CS 23.371 basis)');
+            tc.verifySubstring(gyro.formula_tex, '\Omega_{yaw} = 2.5,\; \Omega_{pitch} = 1.0\ \mathrm{rad/s}');
+            tc.verifyEqual(in.thrust_spectrum(:, 2).' / in.thrust, [0.9 0.15 0.1], 'AbsTol', 1e-15);
+            tc.verifyEmpty(regexp(en, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+            % the sentence of an aeroplane above CS 23, its MTOW in the format of each language
+            tc.verifyEqual(gbd.ui.str('note_study_mtow', 'tr'), ['Jiroskopik manevra CS 23 (normal ve commuter ' ...
+                'kategorisi, en çok 8.618 kg) uçaklarının kuralıdır; MTOW = %s kg bu sınırın üstünde.']);
+            tc.verifyEqual(gbd.ui.str('note_study_mtow', 'en'), ['The gyroscopic manoeuvre is the rule of CS 23 ' ...
+                'aeroplanes (normal and commuter category, at most 8,618 kg); MTOW = %s kg is above this limit.']);
+        end
+
         function testReportTextsComeFromTheDictionary(tc)
             % the fixed texts of the report outputs live in data/strings.csv only: the
             % report's text table and the lines of the summary
@@ -201,7 +238,9 @@ classdef UiTextTest < matlab.unittest.TestCase
             for t = {'Mimari', 'Architecture', 'Modül', 'Modules', 'kütle', 'emniyet', 'seçilen', ...
                     'planet kademesi', 'Lowest safety factors', 'no design within', 'Lightest mass per', ...
                     'planetary stage', 'Diş sayıları', 'Tooth counts', 'Eksen kaçıklığı', 'Axis offset', ...
-                    'Gruplara', 'per group', 'sıra', 'elendi', 'düştü', 'deneysel', 'experimental'}
+                    'Gruplara', 'per group', 'sıra', 'elendi', 'düştü', 'deneysel', 'experimental', ...
+                    'Lowest gear', 'shaft safety', 'Pervane mili', 'Propeller shaft', 'Giriş mili', ...
+                    'Input shaft', 'Ara mil', 'Intermediate shaft', 'Selected design'}
                 tc.verifyFalse(contains(src, t{1}), t{1});
             end
             tc.verifySubstring(src, 'texts(');

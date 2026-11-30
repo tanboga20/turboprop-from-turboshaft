@@ -12,14 +12,16 @@ function e = select(id, txt, src, D, group, tags, lim, sel, rows, in)
 %   cell: name, value, unit; NaN values when none is selected) and in the legacy-form
 %   inputs (i_target is read).
 %   Inputs: the number of valid designs, m_max, the band of the selection, the target
-%   ratio, the pitch line speed limit of each stage (v_max,k of the design keys: NASA
-%   RP-1152, Table 1, PDF p. 9, footnote a) and, for an architecture with an axis offset
-%   (a key with an offset), offset_min. Outputs: n_within, the designs within m_max;
-%   n_plv and, with an offset, n_offset, the designs the pitch line speed and the offset
-%   then remove (why of pick); n_keep, the designs left; m_min, the lightest of them, and
-%   n_band, those within the band of it; rows; m_total of the selected design; then for
-%   each group its valid designs, those within m_max and m_total of its selected design
-%   (NaN without one). Checks: n_within >= 1, n_keep >= 1 and m_total <= m_min + band.
+%   ratio, the pitch line speed limit of each stage (v_max,k of the design keys, with the
+%   source the stage entries give it, gbd.arch.entries.plvSource) and, for an
+%   architecture with an axis offset (a key with an offset), offset_min. Outputs:
+%   n_within, the designs within m_max; n_plv and, with an offset, n_offset, the designs
+%   the pitch line speed and the offset then remove (why of pick); n_keep, the designs
+%   left; m_min, the lightest of them, and n_band, those within the band of it; rows;
+%   m_total of the selected design; then for each group its valid designs, those within
+%   m_max and m_total of its selected design (NaN without one). Checks: n_within >= 1,
+%   n_keep >= 1 and, when a design is kept, m_total <= m_min + band (without one, the
+%   band has no values to check).
 
 keys = reshape([D.key], 1, []);
 m = [keys.mass];
@@ -35,8 +37,7 @@ inputs = {
     };
 v_max = keys(1).v_max;
 for k = 1:numel(v_max)
-    inputs(end + 1, :) = {sprintf('v_max,%d', k), v_max(k), 'm/s', ...
-        'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)'}; %#ok<AGROW>
+    inputs(end + 1, :) = {sprintf('v_max,%d', k), v_max(k), 'm/s', gbd.arch.entries.plvSource()}; %#ok<AGROW>
 end
 out = {
     'n_within',  nnz(within),   '–'
@@ -65,8 +66,10 @@ for j = 1:numel(tags)
         }];
 end
 checks = [gbd.trace.check('n_within', nnz(within), '>=', 1)
-          gbd.trace.check('n_keep', nnz(keep), '>=', 1)
-          gbd.trace.check('m_total', m_best, '<=', m_min + lim.select_band)];
+          gbd.trace.check('n_keep', nnz(keep), '>=', 1)];
+if any(keep)
+    checks = [checks; gbd.trace.check('m_total', m_best, '<=', m_min + lim.select_band)];
+end
 e = assemble(id, txt, inputs, out, checks);
 end
 

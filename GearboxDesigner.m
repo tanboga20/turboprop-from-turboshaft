@@ -32,10 +32,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   after a run, the result is dropped, and when not even that can be shown the error
 %   alone stands in red under Compute. Middle: tabs with
 %   the summary (a card of the selected design, the lines of gbd.report.summaryText
-%   before its first heading, and the lightest design of each group of the result; when
-%   the inputs or the architecture shown leave the T700 study,
-%   gbd.lib.differsFromStudy(res.params, res.arch), the card says that the study's fixed
-%   load and layout assumptions are not scaled), the 3-D view, the calculation trace (a
+%   before its first heading, and the selected design of each group of the result; when
+%   the inputs or the architecture shown leave the T700 study, the card says that the
+%   study's fixed load and layout assumptions are not scaled, the notice of
+%   gbd.lib.studyNotice(res.params, res.arch, lang), its height following its length),
+%   the 3-D view, the calculation trace (a
 %   tree of the steps and the selected entry rendered as in the HTML report,
 %   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
 %   outputs (MATLAB script, HTML report, figures). Every view shows a result of
@@ -119,7 +120,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         TraceTab
         OutputTab
         ResultCard              % uihtml card of the selected design
-        SummaryTable            % lightest design per planet count
+        SummaryTable            % the selected design of each group (planet count)
         ViewAxes
         ViewCaption
         TraceTree
@@ -191,8 +192,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
-        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 313)   % summary card, pixels (ok: six lines)
-        NOTICE_HEIGHT = 84                  % added to the card by the notice on the study's assumptions
+        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 346)   % summary card, pixels (ok: seven lines)
         FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
     end
 
@@ -1124,11 +1124,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % the T700 study's fixed assumptions, said when the inputs or the
             % architecture shown leave the study
             notice = '';
-            if ~isempty(res) && ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params, res.arch)
-                notice = gbd.ui.str('note_study_fixed', lang);
+            if ~isempty(res) && ~isempty(res.trace)
+                notice = gbd.lib.studyNotice(res.params, res.arch, lang);
             end
             grid = app.ResultCard.Parent;
-            height = app.CARD_HEIGHT.(kind) + app.NOTICE_HEIGHT * ~isempty(notice);
+            height = app.CARD_HEIGHT.(kind) + noticeHeight(app.ResultCard.Position(3), notice);
             if ~isequal(grid.RowHeight{1}, height)
                 grid.RowHeight{1} = height;
             end
@@ -1538,6 +1538,20 @@ if tf
 else
     s = 'off';
 end
+end
+
+function h = noticeHeight(width, notice)
+% The height [pixels] the notice on the study's assumptions adds to a card of the given
+% width (gbd.ui.cardHtml: 12 px text at a line height of 1.45 in a box with 8 px of
+% padding above and below it and 10 px of margin above it), its lines counted at about
+% 6.3 pixels a character over the width its text has, the card's less the paddings of
+% the page, the card and the box; 0 without a notice.
+if isempty(notice)
+    h = 0;
+    return
+end
+lines = ceil(6.3 * numel(notice) / max(width - 2 * (3 + 18 + 10), 200));
+h = ceil(10 + 16 + 17.4 * lines);
 end
 
 function f = messageField(lang)

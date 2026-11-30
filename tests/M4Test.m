@@ -98,13 +98,59 @@ classdef M4Test < matlab.unittest.TestCase
             % the entries of M4 for the coaxial case are those of
             % tests/fixtures/m4_coaxial_trace.json byte for byte: every text, row name,
             % value (17 significant digits), unit, source and check, written as the
-            % fixture was (traceFixture)
+            % fixture was (traceFixture), but for the texts the shared steps have added
+            % or renamed since. The note of stage1 names what the simplified rating
+            % leaves out and the fixed K_v and K_Hβ with the basis each holds on, and the
+            % note of layout.critical what the propeller model leaves out: each must be
+            % the fixture's text followed by exactly the added text below. The formula
+            % and the notes of select name the sets of the limits D_m and D_v, so that
+            % K_v stays the dynamic factor's symbol, and its v_max,1 row cites its
+            % source as the stage entry does: these must differ from the fixture's as
+            % checked here. The fixture's texts then take their places.
             res = tc.Res;
             tc.assertTrue(res.ok, res.message_en);
+            pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm4_coaxial_trace.json');
+            fixture = traceFixture('read', pinned);
+            E = res.trace(5:end);
+            added = struct('id', {'stage1', 'layout.critical'}, ...
+                'note_tr', {[' Kaynak aşınması (scuffing; ISO/TS 6336-20 ve ISO/TS 6336-21) ve mikro ' ...
+                    'çukurlaşma derecelendirilmez. K_v = 1,1 sabit bir değerdir: ISO 6336-1 yöntem B''ye ' ...
+                    'göre yalnız yaklaşık 4. hassasiyet sınıfında ve tasarlanmış diş başı rahatlatmasıyla ' ...
+                    'tutar; rezonans oranı hesaplanmaz. K_Hβ = 1,15 sabit bir değerdir: diş yönü düzeltmesi ' ...
+                    've kendiliğinden hizalanan planetler varsayar.'], ...
+                    [' Pervanenin çapsal atalet momenti dışarıda bırakılır; bu yüzden n_crit,prop yalnız ' ...
+                    'ileri senkron whirl hızının alt sınırıdır.']}, ...
+                'note_en', {[' Scuffing (ISO/TS 6336-20 and ISO/TS 6336-21) and micropitting are not rated. ' ...
+                    'K_v = 1.1 is a fixed value: by ISO 6336-1 method B it holds only for about accuracy grade 4 ' ...
+                    'with designed tip relief; the resonance ratio is not computed. K_Hβ = 1.15 is a fixed value: ' ...
+                    'it assumes lead modification and planets that align themselves.'], ...
+                    [' The diametral moment of inertia of the propeller is left out, so n_crit,prop is only a ' ...
+                    'lower bound of the forward synchronous whirl speed.']});
+            for a = added
+                k = find(strcmp({E.id}, a.id));
+                was = entryOf(fixture, a.id);
+                for f = {'note_tr', 'note_en'}
+                    tc.verifyEqual(E(k).(f{1}), [was.(f{1}) a.(f{1})], [a.id ' ' f{1}]);
+                    E(k).(f{1}) = was.(f{1});
+                end
+            end
+            k = find(strcmp({E.id}, 'select'));
+            was = entryOf(fixture, 'select');
+            now = E(k);
+            tc.verifySubstring(now.formula_tex, 'D_m = \{k:\ m_k \le m_{max}\},\quad D_v = \{k \in D_m:');
+            for f = {'formula_tex', 'note_tr', 'note_en'}
+                tc.verifyNotEqual(now.(f{1}), was.(f{1}), f{1});
+                tc.verifyEmpty(regexp(now.(f{1}), 'K_(m|v)\>', 'match', 'once'), f{1});
+                tc.verifyEqual(regexprep(now.(f{1}), 'D_(m|v)\>', 'K_$1'), was.(f{1}), f{1});   % the names alone
+                E(k).(f{1}) = was.(f{1});
+            end
+            row = strcmp(now.inputs.name, 'v_max,1');
+            tc.verifyEqual(now.inputs.source{row}, gbd.arch.entries.plvSource());
+            tc.verifyEqual(was.inputs(strcmp({was.inputs.name}, 'v_max,1')).source, 'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)');
+            E(k).inputs.source{row} = 'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)';
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             live = fullfile(folder, 'live.json');
-            traceFixture('write', live, res.trace(5:end));
-            pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm4_coaxial_trace.json');
+            traceFixture('write', live, E);
             % entry by entry first, which names a difference; then the whole text
             tc.verifyEqual(traceFixture('read', live), traceFixture('read', pinned));
             tc.verifyTrue(strcmp(fileread(live, 'Encoding', 'UTF-8'), fileread(pinned, 'Encoding', 'UTF-8')), ...
@@ -207,8 +253,9 @@ classdef M4Test < matlab.unittest.TestCase
         function testDescriptionAndSummary(tc)
             % the name and short name from the dictionary, the tooth counts with the
             % planet count after them, the module in the number format of the language,
-            % no axis offset; the summary has no offset line and its lowest safety
-            % factors are those of the stage
+            % no axis offset; the summary has no offset line, its lowest gear safety
+            % factors are those of the stage and its lowest shaft safety one of its two
+            % shafts
             res = tc.Res;
             tc.assertTrue(res.ok, res.message_en);
             L = res.R.best;  t = L.t;
@@ -222,9 +269,10 @@ classdef M4Test < matlab.unittest.TestCase
                 tc.verifyEqual(d.ratio, t.i);
                 tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
                 [~, rows] = gbd.report.summaryText(res, lang{1});
-                tc.verifyEqual(rows(1:6, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, T.sum_mass, ...
-                    T.sum_safety, T.sum_per_group}, lang{1});
+                tc.verifyEqual(rows(1:7, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, T.sum_mass, ...
+                    T.sum_safety, T.sum_shaft_safety, T.sum_per_group}, lang{1});
                 tc.verifyEqual(rows{1, 2}, [d.name ' · ' T.arch_label_experimental], lang{1});
+                tc.verifyTrue(startsWith(rows{6, 2}, {T.sum_shaft_in, T.sum_shaft_prop}), rows{6, 2});
             end
             tc.verifyEqual(gbd.arch.m4.describe(L, 'tr').name, 'M4, eş eksenli tek planet kademesi');
             tc.verifyEqual(gbd.arch.m4.describe(L, 'en').name, 'M4, coaxial single planetary stage');
@@ -347,7 +395,7 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifySubstring(res.message_en, 'planet gap rule'); tc.verifySubstring(res.message_en, 'i = 9.50');
             % the Turkish message with its own numbers; the trace ends at the rules
             tc.verifySubstring(res.message, 'i = 9,50 için M4''te');
-            tc.verifySubstring(res.message, 'M4''ün izinli oran aralığı: 2,57 – 10,00.');
+            tc.verifySubstring(res.message, 'M4''ün izinli oran aralığı: 2,566 – 10,000.');   % inward, three decimals
             tc.verifyEqual(res.trace(end).id, 'teeth.rules');
             tc.verifyEqual(valueOf(res.trace(end).outputs, 'n_gap'), 0);
             tc.verifyFalse(all([res.trace(end).checks.pass]));
@@ -357,7 +405,10 @@ classdef M4Test < matlab.unittest.TestCase
         function testNoValidDesignNamesTheCauses(tc)
             % a gyroscopic moment no propeller shaft up to 200 mm carries: tooth sets
             % exist, valid designs do not; the message counts the sets each cause stops,
-            % which add up to the sets of teeth.rules, and the trace ends there
+            % which add up to the sets of teeth.rules, the planetary stage by its
+            % criterion; the most frequent cause, the propeller shaft (the same for every
+            % set), is named with its criterion nearest to its limit at 200 mm, recounted
+            % here from the shaft's loads; the trace ends at the rules
             S = archCase('M4', 9000, 1500, 'prop_Ip_kgm2', 5000);
             res = gbd.run(S);
             tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
@@ -367,16 +418,38 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifySubstring(res.message_en, sprintf('M4: %d tooth sets found, but none gives a valid design.', n));
             tc.verifySubstring(res.message_en, 'a shaft finds no diameter up to the largest one');
             tc.verifySubstring(res.message, sprintf('M4: %d diş takımı bulundu', n));
-            causes = extractBetween(res.message_en, 'Causes (with the number of sets): ', '. Allowed');
+            causes = extractBetween(res.message_en, 'Causes (with the number of sets): ', '. Best value');
             tc.assertNumElements(causes, 1);
             counts = regexp(causes{1}, ': (\d+)', 'tokens');
             tc.verifyEqual(sum(cellfun(@(c) str2double(c{1}), counts)), n);
+            tc.verifyTrue(startsWith(causes{1}, 'a shaft finds no diameter up to the largest one: '), causes{1});
+            in = gbd.arch.baseInputs(res.params);
+            a = in.prop_overhang;
+            M_lim = in.m_prop * in.nz_gyro * in.g * a / 1e3 + in.M_gyro;
+            M_alt = in.M_1P + in.m_prop * in.g * a / 1e3;
+            sh = shaft_check(200, 120, in.T_prop, M_alt, in.thrust, in.K_over * in.T_prop, M_lim, in.thrust, in);
+            [margin, k] = min([sh.n_f / in.nf_min, sh.n_yield, sh.n_ult]);
+            tc.assertLessThan(margin, 1);
+            names = {'n_f', 'n_y', 'n_u'};
+            values = [sh.n_f, sh.n_yield, sh.n_ult];
+            limits = [in.nf_min, 1, 1];
+            for lang = {'en', 'tr'}
+                L = lang{1};
+                text = sprintf('%s = %s < %s', names{k}, gbd.ui.fmt(values(k), L, 'Round', 'down'), gbd.ui.fmt(limits(k), L));
+                if strcmp(L, 'en')
+                    tc.verifySubstring(res.message_en, ['. Best value of the dominant cause: propeller shaft, ' text '. Allowed']);
+                else
+                    tc.verifySubstring(res.message, ['. Baskın nedenin en iyi değeri: pervane mili, ' text '. İzinli']);
+                end
+            end
         end
 
         function testMassLimitStopsTheRun(tc)
             % a mass limit below the lightest valid design: the selection is left
             % without a design, the entries describe the lightest valid design and the
-            % run stops at the mass entry, its message naming the limit with both masses
+            % run stops at the mass entry, its message (shared with M1) naming the limit
+            % with both masses, the limit rounded down and the lightest up; no design of
+            % the case runs above its pitch line speed limit, so no later limit is named
             lightest = min(arrayfun(@(d) d.mass.total, tc.Res.R.designs));
             m_max = floor(lightest) - 1;
             res = gbd.run(archCase('M4', 9000, 1500, 'm_max_kg', m_max));
@@ -386,11 +459,13 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual(valueOf(e.outputs, 'm_total'), lightest);
             tc.verifyEqual({e.checks(~[e.checks.pass]).quantity}, {'m_total'});
             tc.verifyEqual(entryOf(res.trace, 'stage1').inputs.source{1}, gbd.ui.str('label_lightest', 'tr'));
-            tc.verifySubstring(res.message_en, 'the mass limit removed');
-            tc.verifySubstring(res.message_en, gbd.ui.fmt(m_max, 'en', 'Decimals', 2));
-            tc.verifySubstring(res.message_en, gbd.ui.fmt(lightest, 'en', 'Decimals', 2));
-            tc.verifySubstring(res.message, 'kütle sınırı');
-            tc.verifySubstring(res.message, gbd.ui.fmt(lightest, 'tr', 'Decimals', 2));
+            n = numel(tc.Res.R.designs);
+            tc.verifyEqual(res.message_en, sprintf(['The mass limit cannot be met: it removed all %d valid ' ...
+                'designs (m_max_kg = %s kg; the lightest valid design is %s kg). No valid design is within ' ...
+                'the limit; raise m_max_kg or change the inputs (the mass model is rough, see the mass step).'], ...
+                n, gbd.ui.fmt(m_max, 'en', 'Decimals', 2), gbd.ui.fmt(lightest, 'en', 'Decimals', 2, 'Round', 'up')));
+            tc.verifySubstring(res.message, 'Kütle sınırı sağlanamıyor');
+            tc.verifySubstring(res.message, gbd.ui.fmt(lightest, 'tr', 'Decimals', 2, 'Round', 'up'));
             verifyTraceTexts(tc, res.trace);
         end
     end

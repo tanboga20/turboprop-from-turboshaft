@@ -1,6 +1,6 @@
-function [sel, L, source, empty] = apply(D, group, G, lim, plv)
+function [sel, L, source, empty, speed] = apply(D, group, G, lim, plv)
 %APPLY The selection of an architecture run and the design its trace describes.
-%   [sel, L, source, empty] = gbd.arch.select.apply(D, group, G, lim, plv)
+%   [sel, L, source, empty, speed] = gbd.arch.select.apply(D, group, G, lim, plv)
 %
 %   D holds the valid designs of a run (at least one), each with its key
 %   (gbd.arch.catalog), group(k) the group of design k (1 to G, such as the index of
@@ -22,7 +22,15 @@ function [sel, L, source, empty] = apply(D, group, G, lim, plv)
 %              within both
 %     empty    the message of a run whose selection is left without a design, a
 %              function handle that returns [tr, en] (gbd.arch.select.emptyMessage), for
-%              the entries whose check of a limit fails (gbd.arch.entries.record)
+%              the entries whose check of a limit fails (gbd.arch.entries.record): the
+%              mass entry (m_total <= m_max) and the select entry (n_keep >= 1)
+%     speed    what the stage entries, which check the pitch line speed (v <= v_max),
+%              give gbd.arch.entries.record for a failed check: empty; or false when the
+%              mass limit removed every design. The design shown is then the lightest
+%              valid one, which may run above its pitch line speed limit as well: that
+%              check does not stop the run, which stops at the mass entry on the check
+%              of the limit that removed the designs, with the message of the mass
+%              limit (it counts the designs the later limits remove too)
 %   The architecture runs (gbd.arch.m1.run, gbd.arch.m4.run) select with it.
 
 sel = struct('best', [], 'best_N', [], 'keep', [], 'why', []);
@@ -41,4 +49,8 @@ else
     source = T.label_lightest_offset;
 end
 empty = @() gbd.arch.select.emptyMessage(D, why, lim);
+speed = empty;
+if why.mass == n
+    speed = false;
+end
 end

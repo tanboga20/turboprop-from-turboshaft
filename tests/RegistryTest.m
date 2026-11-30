@@ -46,6 +46,28 @@ classdef RegistryTest < matlab.unittest.TestCase
             tc.verifyEqual(reg.value('M_tip_static'), 0.6984, 'AbsTol', 1e-4);   % 237.66 / 340.29
         end
 
+        function testTwoBladedPropellerDoublesTheGyroscopicMoment(tc)
+            % AMC 23.371: the largest gyroscopic couple of a two-bladed propeller is
+            % 2 I_p ω Ω, that of three or more evenly spaced blades I_p ω Ω; all else equal,
+            % the derived moment doubles from three blades to two and stays from three up
+            reg = studyRegistry();
+            reg.set('prop_blades', 3);
+            three = reg.value('M_gyro_Nm');
+            tc.verifyEqual(three, 15 * 1700 * 2 * pi / 60 * hypot(2.5, 1.0), 'RelTol', 1e-12);
+            reg.set('prop_blades', 2);
+            tc.verifyEqual(reg.value('M_gyro_Nm'), 2 * three, 'RelTol', 1e-15);
+            for blades = [4 5 8]
+                reg.set('prop_blades', blades);
+                tc.verifyEqual(reg.value('M_gyro_Nm'), three, 'RelTol', 1e-15);
+            end
+            defs = gbd.params.definitions();
+            d = defs(strcmp({defs.id}, 'M_gyro_Nm'));
+            tc.verifyEqual(d.depends, {'prop_Ip_kgm2', 'n_prop_rpm', 'prop_blades'});
+            tc.verifyEqual(gbd.ui.texText(d.formula_tex, 'en'), ['M_gyro = k_B I_p ω_prop√(Ω_yaw² + ' ...
+                'Ω_pitch²), Ω_yaw = 2.5, Ω_pitch = 1.0 rad/s, k_B = 2 (B = 2), k_B = 1 (B > 2)']);
+            tc.verifyFalse(any(strcmp(gbd.arch.unusedInputs(), 'prop_blades')));   % it reaches the sizing
+        end
+
         function testDefinitionsTable(tc)
             defs = gbd.params.definitions();
             tc.verifyEqual(fieldnames(defs)', {'id', 'kind', 'step', 'unit', 'label_tr', ...

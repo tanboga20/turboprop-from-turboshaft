@@ -12,7 +12,9 @@ function e = planetaryStage(id, txt, lead, t, s, ns, in, opt)
 %   stage:
 %     stage     its index in the names of its quantities, e.g. '2' (psi_2, b_2, F_t2)
 %     v_max     the limit of its pitch line speed, taken in the sun-planet mesh [m/s]
-%     v_max_src the source text of that limit
+%     v_max_src the source text of that limit (gbd.arch.entries.plvSource)
+%     floor     (optional) the tooth count that sizes the stage in the search, a struct
+%               with name ('z_s'), value and min, the smallest of its search range
 %   Inputs after lead: K_tr, K_gamma of the planet count, psi, the smallest post gap,
 %   the module list, Y_M of the sun and ring and of the planet, the ring material and
 %   its static life factors, the rating factors every stage shares, then v_max. Outputs: the
@@ -23,6 +25,11 @@ function e = planetaryStage(id, txt, lead, t, s, ns, in, opt)
 %   factors and stresses of iso6336_lite and the safeties, rated and static (,st).
 %   Checks: the post gap, S_H >= SH_min and S_F >= SF_min for both gears of both meshes,
 %   rated and static, and v_sp <= v_max.
+%   The notes end with the sentences every stage entry ends them with: what the rating
+%   leaves out and the basis of its fixed K_v and K_Hβ (its planets aligning
+%   themselves), and, on the floor of the search (z the smallest of its range, m the
+%   smallest module, the safety factors above their minima), that the search ranges set
+%   its size.
 
 st = opt.stage;
 inputs = [lead; {
@@ -90,5 +97,6 @@ for j = 1:2
               gbd.trace.check(['S_F,2,' k ',st'],  rs.S_F2, '>=', in.SF_min)]; %#ok<AGROW>
 end
 checks = [checks; gbd.trace.check('v_sp', s.r_sp.v, '<=', opt.v_max)];
+txt = stageNotes(txt, in, true, opt, {'m', s.m}, checks);
 e = assemble(id, txt, inputs, rows, checks);
 end

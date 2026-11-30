@@ -280,15 +280,17 @@ classdef MultiRunTest < matlab.unittest.TestCase
         end
 
         function testInputsTheSizingDoesNotUse(tc)
-            % P_MC_kW, aircraft_type, MTOW_kg, prop_config and prop_blades are required but
-            % no sizing of this version reads them (axis_layout, prop_rotation and
-            % architecture are read by the screening and the run): each changed alone
-            % gives the same legacy inputs, all changed together the same design, and the
-            % note of derived.torque names them
+            % P_MC_kW, aircraft_type, MTOW_kg and prop_config are required but no sizing of
+            % this version reads them (axis_layout, prop_rotation and architecture are
+            % read by the screening and the run; prop_blades by the gyroscopic moment of a
+            % two-bladed propeller): each changed alone gives the same legacy inputs, all
+            % changed together the same design, and the note of derived.torque names them
             ids = gbd.arch.unusedInputs();
-            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config', 'prop_blades'});
+            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config'});
+            e = entryOf(tc.Forced.trace, 'derived.torque');
+            tc.verifyFalse(contains(e.note_tr, 'prop_blades') || contains(e.note_en, 'prop_blades'));
             other = struct('P_MC_kW', 700, 'aircraft_type', 'crewed', 'MTOW_kg', 20000, ...
-                'prop_config', 'tractor', 'prop_blades', 4);
+                'prop_config', 'tractor');
             base = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
             changed = studyRegistry();
             for id = ids

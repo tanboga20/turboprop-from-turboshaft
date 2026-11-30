@@ -78,7 +78,6 @@ srcnote_27;arama (rgb_search): geçerli tasarımlar;search (rgb_search): valid d
 srcnote_28;Tablo 1, PDF s. 9;Table 1, PDF p. 9
 srcnote_29;bölüm 9;chapter 9
 srcnote_30;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Table 7
-srcnote_31;Tablo 1, PDF s. 9, dipnot a;Table 1, PDF p. 9, footnote a
 srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF p. 9, footnote a
 srcnote_33;yüzer güneş mili;floating sun shaft
 srcnote_34;geçerli tasarımlar;valid designs
@@ -148,9 +147,14 @@ sum_teeth;Diş sayıları;Tooth counts
 sum_modules;Modüller;Modules
 sum_offset;Eksen kaçıklığı;Axis offset
 sum_mass;Toplam kütle;Total mass
-sum_safety;En düşük emniyet katsayıları;Lowest safety factors
+sum_safety;En düşük dişli emniyet katsayıları;Lowest gear safety factors
 sum_safety_value;S_H = %s, S_F = %s (seçilen tasarım);S_H = %s, S_F = %s (selected design)
-sum_per_group;Gruplara göre en hafif kütle;Lightest mass per group
+sum_shaft_safety;Sınırına en yakın mil emniyeti;Shaft safety nearest its limit
+sum_shaft_value;%s %s = %s (≥ %s);%s %s = %s (≥ %s)
+sum_shaft_in;Giriş mili;Input shaft
+sum_shaft_mid;Ara mil;Intermediate shaft
+sum_shaft_prop;Pervane mili;Propeller shaft
+sum_per_group;Gruplara göre seçilen tasarım;Selected design per group
 sum_no_set;diş takımı yok;no tooth set
 sum_no_valid;geçerli tasarım yok;no valid design
 sum_no_within;sınırlar içinde tasarım yok;no design within the limits
@@ -214,11 +218,12 @@ ui_card_none_title;Henüz hesap yok;No run yet
 ui_card_none_note;"Üç adımı tamamlayıp Hesapla'ya basın; seçilen tasarım burada görünür.";"Complete the three steps and press Compute; the selected design appears here."
 ui_card_fail_title;Hesap tamamlanmadı;The run did not complete
 ui_card_note;Ön tasarım: kütle modeli kabadır. Her adımın formülü ve kaynağı Hesap izi sekmesinde.;Preliminary design: the mass model is rough. The formula and source of every step are in the Calculation trace tab.
-note_study_fixed;Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ve yerleşim kabulleri (1P eğilme momenti, rulman açıklıkları, görev profili ve itki spektrumu, aksesuar kütlesi) T700 çalışmasınındır ve ölçeklenmez. Hesap izinde yerleşim ve kütle adımlarına bakın.;The inputs or the architecture differ from those of the T700 study (M1), but the fixed load and layout assumptions (1P bending moment, bearing spans, mission and thrust spectrum, accessory mass) are those of the T700 study and are not scaled. See the layout and mass steps of the calculation trace.
+note_study_fixed;"Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ve yerleşim kabulleri T700 çalışmasınındır ve ölçeklenmez: 1P eğilme momenti (2.000 N·m), jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, n_z = 2,5; CS 23.371 tabanı), rulman açıklıkları ve pervane konsol boyu (250 mm), görev profili ve itki spektrumunun biçimi (seviyeleri thrust_N'yi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). Hesap izinde yerleşim ve kütle adımlarına bakın.";"The inputs or the architecture differ from those of the T700 study (M1), but the fixed load and layout assumptions are those of the T700 study and are not scaled: the 1P bending moment (2,000 N·m), the gyroscopic manoeuvre (2.5 rad/s yaw, 1.0 rad/s pitch, n_z = 2.5; CS 23.371 basis), the bearing spans and the propeller overhang (250 mm), the mission profile and the shape of the thrust spectrum (its levels follow thrust_N), the housing wall and the length allowances, the accessory mass (6 kg). See the layout and mass steps of the calculation trace."
+note_study_mtow;"Jiroskopik manevra CS 23 (normal ve commuter kategorisi, en çok 8.618 kg) uçaklarının kuralıdır; MTOW = %s kg bu sınırın üstünde.";"The gyroscopic manoeuvre is the rule of CS 23 aeroplanes (normal and commuter category, at most 8,618 kg); MTOW = %s kg is above this limit."
 ui_badge_current;güncel;current
 ui_badge_stale;eski;stale
 ui_badge_failed;kaldı;failed
-ui_table_title;Gruplara göre en hafif tasarımlar;Lightest designs per group
+ui_table_title;Gruplara göre seçilen tasarımlar;Selected designs per group
 ui_col_group;Grup;Group
 ui_col_teeth;Diş sayıları [–];Tooth counts [–]
 ui_col_modules;Modüller;Modules

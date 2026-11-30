@@ -1,6 +1,7 @@
-function x = gearShaft(loads, Fa, T, n, L, discs, in)
+function [x, top] = gearShaft(loads, Fa, T, n, L, discs, in)
 %GEARSHAFT A shaft with gears between two roller bearings and a QJ: diameter, bearings, critical speed.
 %   x = gbd.arch.layout.gearShaft(loads, Fa, T, n, L, discs, in)
+%   [x, top] = gbd.arch.layout.gearShaft(...)
 %
 %   The shaft lies between two cylindrical roller bearings with the span L [mm]; a
 %   four-point contact ball bearing (QJ), radially free, carries the axial force (the
@@ -29,16 +30,25 @@ function x = gearShaft(loads, Fa, T, n, L, discs, in)
 %   x has the fields of the legacy shaft: M [N·m], R, F_a [N], n [rpm], sh (size_shaft),
 %   roller and QJ (bearing_req), n_cr [rpm] and ncr_ok (n_cr >= ncr_margin n_cont_max n).
 %   With one gear at mid-span x equals that legacy shaft. x is [] when size_shaft finds
-%   no diameter up to shaft_d_max.
+%   no diameter up to shaft_d_max; top is then the legacy shaft_check at the largest
+%   diameter it tried, which a message names (gbd.arch.layout.shaftReading), and []
+%   when a diameter passes.
 
 x = [];
+top = [];
 B = gbd.arch.layout.beam(L, loads);
 s.M = B.M;
 s.R = max(B.R0, B.RL);
 s.F_a = Fa;
 s.n = n;
-s.sh = size_shaft(T, s.M, Fa, in.K_over * T, in.K_over * s.M, in.K_over * Fa, in.shaft_d0_stage1, in);
-if isempty(s.sh), return, end
+limits = {T, s.M, Fa, in.K_over * T, in.K_over * s.M, in.K_over * Fa};
+s.sh = size_shaft(limits{:}, in.shaft_d0_stage1, in);
+if isempty(s.sh)
+    if nargout > 1
+        top = largestCheck(limits, in.shaft_d0_stage1, in);
+    end
+    return
+end
 mis = in.mission;                           % loads follow the torque, speed constant
 zero = zeros(size(mis, 1), 1);
 s.roller = bearing_req('roller', [mis(:, 1), s.R * mis(:, 2), zero], n, in.K_over * s.R, s.sh.d_o, in);

@@ -14,7 +14,8 @@ function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win)
 %   counts(k) is the number of sets that pass rule k after the rules before it.
 %   tr (Turkish) and en (English) give the target ratio, the planet counts, the count of
 %   each rule and the window, with the same numbers in the number format of each
-%   language (gbd.ui.fmt; ratios with two decimals). The Turkish text adds the case
+%   language (gbd.ui.fmt; the target ratio with two decimals, the window with three,
+%   rounded inward as the screening writes windows). The Turkish text adds the case
 %   endings of the code by its last digit (M1'de, M4'te; M1'in, M4'ün).
 
 c = cellfun(@(x) gbd.ui.fmt(x, 'tr'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
@@ -28,8 +29,8 @@ else
     advice = 'Planet sayılarını ya da hedef oranı değiştirin.';
 end
 tr = sprintf(['Hedef oran i = %s için %s''%s bütün diş sayısı kurallarını sağlayan takım yok. ' ...
-    '%s %s takım geçti. %s %s''%s izinli oran aralığı: %s – %s.'], two(i_target, 'tr'), code, loc, ...
-    sets, passed, advice, code, gen, two(win(1), 'tr'), two(win(2), 'tr'));
+    '%s %s takım geçti. %s %s''%s izinli oran aralığı: %s.'], two(i_target, 'tr'), code, loc, ...
+    sets, passed, advice, code, gen, windowText(win, 'tr'));
 
 c = cellfun(@(x) gbd.ui.fmt(x, 'en'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
 p = cellfun(@(r, x) [x ' ' r], reshape(rules.en, 1, []), c, 'UniformOutput', false);
@@ -47,8 +48,8 @@ else
     advice = 'Change the planet counts or the target ratio.';
 end
 en = sprintf(['No tooth set of %s meets every tooth-count rule for the target ratio i = %s. ' ...
-    '%s %s. %s Allowed ratio range of %s: %s – %s.'], code, two(i_target, 'en'), sets, passed, ...
-    advice, code, two(win(1), 'en'), two(win(2), 'en'));
+    '%s %s. %s Allowed ratio range of %s: %s.'], code, two(i_target, 'en'), sets, passed, ...
+    advice, code, windowText(win, 'en'));
 end
 
 function s = list(x, lang)
@@ -56,7 +57,7 @@ s = strjoin(arrayfun(@(v) gbd.ui.fmt(v, lang), reshape(x, 1, []), 'UniformOutput
 end
 
 function s = two(x, lang)
-% A ratio for a message: two decimals in the number format of lang.
+% The target ratio for a message: two decimals in the number format of lang.
 s = gbd.ui.fmt(x, lang, 'Decimals', 2);
 end
 

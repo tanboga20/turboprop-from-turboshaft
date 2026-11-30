@@ -336,10 +336,25 @@ for k = 1:numel(fields)
     catch err
         tr = ['Geçersiz değer (' id '): ' err.message];
         en = ['Invalid value (' id '): ' err.message];
+        if strcmp(err.identifier, 'gbd:params:value')    % the registry words it in Turkish
+            en = sprintf('Invalid value (%s): expected %s.', id, expected(defs(strcmp({defs.id}, id))));
+        end
         return
     end
 end
 reg = candidate;
+end
+
+function s = expected(d)
+% What the input of definition d takes, in English, as the registry says it in Turkish
+% when it refuses a value (gbd:params:value): from the kind of the definition.
+if strcmp(d.type, 'choice')
+    s = ['one of the listed choices: ' strjoin(d.choices, ', ')];
+elseif numel(d.default) > 1                 % the default gives the shape (planet_counts)
+    s = 'a row of finite real numbers';
+else
+    s = 'a finite real number';
+end
 end
 
 function S = sourcesOf(reg, params)

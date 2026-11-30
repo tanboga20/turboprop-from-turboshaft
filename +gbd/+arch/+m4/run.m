@@ -46,7 +46,10 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   describe the selected design; when no design passes the limits they describe the
 %   design pick shows, whose check of the emptying limit fails: m_total <= m_max in mass
 %   (the lightest valid design) or v_sp <= v_max,1 in stage1 (the lightest within the
-%   mass limit). A search over the parameter ranges found no valid design above 86 m/s:
+%   mass limit). The run stops on that check: when the mass limit removed every design,
+%   the speed check of stage1, which the lightest valid design may fail as well, lets
+%   the run go on to the mass entry (gbd.arch.select.apply). A search over the parameter
+%   ranges found no valid design above 86 m/s:
 %   the planet bearing (its centrifugal load at the carrier speed, its life at the
 %   relative speed) stops the faster designs first. The entries are recorded in turn by
 %   gbd.arch.entries.record, their tables and checks built by gbd.arch.entries; their
@@ -77,9 +80,11 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %     - no tooth set meets the rules (gbd.arch.select.noSetMessage: the sets passing
 %       each rule, with the window of M4 in gbd.arch.catalog);
 %     - no set gives a valid design (gbd.arch.select.causes: the sets each cause stops,
-%       the most frequent first);
+%       the most frequent first, and the best value that one reaches against its limit);
 %     - no design within m_max_kg or the pitch line speed limit
-%       (gbd.arch.select.emptyMessage: each limit with the designs it removed);
+%       (gbd.arch.select.emptyMessage: when the mass limit removed every design, the
+%       limit, the lightest mass and the designs the speed limit removes too; else each
+%       limit with the designs it removed);
 %     - any other failed check (named, gbd.trace.checkMessage);
 %     - any error: run never throws, the error text is in the message.
 
@@ -105,17 +110,17 @@ try
     if ~passed
         return
     end
-    [D, causes] = search(sets, in);
+    [D, c] = search(sets, in);
     if isempty(D)
-        [msg, msg_en] = gbd.arch.select.causes('M4', causes, a.window);
+        [msg, msg_en] = gbd.arch.select.causes('M4', c, a.window);
         return
     end
     group = arrayfun(@(d) find(in.N_list == d.t.N), D);
     lim = struct('m_max', in.m_max, 'select_band', in.select_band, 'offset_min', NaN);
-    [sel, L, who, empty] = gbd.arch.select.apply(D, group, numel(in.N_list), lim, ...
+    [sel, L, who, empty, speed] = gbd.arch.select.apply(D, group, numel(in.N_list), lim, ...
         'label_lightest_plv_stage1');
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {
-        @() stageEntry(in, L, who),                 empty
+        @() stageEntry(in, L, who),                 speed
         @() shaftEntry(in, L),                      []
         @() bearingEntry(in, L),                    []
         @() criticalEntry(in, L),                   []
@@ -135,34 +140,54 @@ end
 
 % ---------------------------------------------------------------- the search
 
-function [D, causes] = search(sets, in)
-% The valid designs of the tooth sets, in the order of the sets, and the number of sets
-% each cause stops, each set at the first step it fails (the causes of
-% gbd.arch.select.causes): stage, no module of the list passes; shaft, the quill shaft
-% or the propeller shaft finds no diameter; DN, the propeller shaft bearings above
-% DN_max; critical, a critical speed below its margin.
-causes = struct('stage', 0, 'shaft', 0, 'DN', 0, 'critical', 0);
-prop = gbd.arch.layout.propShaft(in);       % the carrier gives the same shaft to every set
+function [D, c] = search(sets, in)
+% The valid designs of the tooth sets, in the order of the sets, and the count of the
+% causes that stop the others, each set at the first step it fails, with the best value
+% each cause reaches against its limit (gbd.arch.select.countCause, the causes of
+% gbd.arch.select.causes): stage_<criterion>, no module of the list passes the stage
+% (its gear ratings, post gap, planet bearing life or static safety:
+% gbd.arch.stage.planetarySize names it; these sets are sized again for it only when no
+% set gives a valid design, and c is complete then); shaft, the quill shaft or the
+% propeller shaft finds no diameter (its check at the largest diameter); DN, the
+% propeller shaft bearings above DN_max; critical, a critical speed below its margin
+% (the shaft furthest below it).
+c = gbd.arch.select.countCause({'stage_gears', 'stage_gap', 'stage_L10', 'stage_s0', 'shaft', ...
+    'DN', 'critical'});
+[prop, top] = gbd.arch.layout.propShaft(in);   % the carrier gives the same shaft to every set
+k_cr = in.ncr_margin * in.n_cont_max;       % the margin of the critical speeds (DYN-01)
 D = cell(1, 0);
-for t = reshape(sets, 1, [])
+stopped = false(1, numel(sets));            % the sets no module of the stage passes
+for k = 1:numel(sets)
+    t = sets(k);
     s = gbd.arch.stage.planetarySize(t, in.T_PT, in.n_PT, in);
     if isempty(s)
-        causes.stage = causes.stage + 1;
+        stopped(k) = true;
         continue
     end
     m_sun = rgb_mass('sun', in, s.ds, s.b);
-    quill = gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, s.b + quillExtra(), m_sun, in);
-    if isempty(quill) || isempty(prop)
-        causes.shaft = causes.shaft + 1;
+    [quill, qtop] = gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, s.b + quillExtra(), m_sun, in);
+    if isempty(quill)
+        c = gbd.arch.select.countCause(c, 'shaft', gbd.arch.layout.shaftReading(qtop, 'in', in));
+    elseif isempty(prop)
+        c = gbd.arch.select.countCause(c, 'shaft', gbd.arch.layout.shaftReading(top, 'prop', in));
     elseif prop.QJ.DN > in.DN_max           % the three bearings of the shaft share d and n
-        causes.DN = causes.DN + 1;
+        c = gbd.arch.select.countCause(c, 'DN', ...
+            gbd.arch.select.reading({'DN', prop.QJ.DN, '<=', in.DN_max, 'mm·rpm'}, 'prop'));
     elseif ~(quill.ncr_ok && prop.ncr_ok)
-        causes.critical = causes.critical + 1;
+        c = gbd.arch.select.countCause(c, 'critical', gbd.arch.select.reading({
+            'n_crit',  quill.n_cr,  '>=', k_cr * quill.n,   'rpm'
+            'n_crit',  prop.n_cr,   '>=', k_cr * in.n_prop, 'rpm'}, {'in', 'prop'}));
     else
         D{end + 1} = design(t, s, quill, prop, m_sun, in); %#ok<AGROW>
     end
 end
 D = [D{:}];
+if isempty(D)
+    for t = reshape(sets(stopped), 1, [])
+        [~, why] = gbd.arch.stage.planetarySize(t, in.T_PT, in.n_PT, in);
+        c = gbd.arch.select.countCause(c, ['stage_' why.cause], why.reading);
+    end
+end
 end
 
 function L = design(t, s, quill, prop, m_sun, in)
@@ -305,7 +330,9 @@ lead = {
     'T_design',    in.T_PT,      'N·m',  'iz: derived.torque'
     'n_out',       in.n_PT,      'rpm',  'parametre: n_out_rpm'
     };
-opt = struct('stage', '1', 'v_max', L.key.v_max, 'v_max_src', 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
+r = gbd.arch.m4.ranges();
+opt = struct('stage', '1', 'v_max', L.key.v_max, 'v_max_src', gbd.arch.entries.plvSource(), ...
+    'floor', struct('name', 'z_s', 'value', t.zs, 'min', min(r.zs)));
 txt = gbd.arch.entries.planetaryTexts(struct('stage', '1', 'name_tr', 'Planet kademesi', ...
     'name_en', 'Planetary stage', 'sun_n', 'n_{out}', 'sun_T', 'T_{design}', ...
     'sun_tr', ['Güneşi motor çıkış mili yüzer güneş miliyle doğrudan sürer: güneşin torku ' ...
@@ -580,9 +607,9 @@ rows = {
 tags = arrayfun(@(N) sprintf('N=%d', N), in.N_list, 'UniformOutput', false);
 txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve genel)', ...
     'Design selection (for each planet count and overall)', ...
-    ['K_m = \{k:\ m_k \le m_{max}\},\quad K_v = \{k \in K_m:\ v_{sp,k} \le v_{max,1}\},\quad ' ...
-     'n_{within} = |K_m|,\quad n_{plv} = |K_m| - |K_v|,\quad n_{keep} = |K_v|,\quad m_{min} = ' ...
-     '\min_{k \in K_v} m_k,\quad K = \{k \in K_v:\ m_k \le m_{min} + \Delta m\},\quad k^{*} = ' ...
+    ['D_m = \{k:\ m_k \le m_{max}\},\quad D_v = \{k \in D_m:\ v_{sp,k} \le v_{max,1}\},\quad ' ...
+     'n_{within} = |D_m|,\quad n_{plv} = |D_m| - |D_v|,\quad n_{keep} = |D_v|,\quad m_{min} = ' ...
+     '\min_{k \in D_v} m_k,\quad K = \{k \in D_v:\ m_k \le m_{min} + \Delta m\},\quad k^{*} = ' ...
      '\arg\min_{k \in K} \left(1 - h_{sp,k}\,h_{pr,k},\ \left|\frac{i_k}{i_{target}} - 1\right|,' ...
      '\ m_k\right)'], ...
     ['turboprop-from-turboshaft calc/rgb_sizing/run_rgb_sizing.m:113-124 (Faz 1 seçim kuralı: ' ...
@@ -596,27 +623,27 @@ txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve gen
      '(docs/final_report_en.pdf), Section IV.C, p. 17 (lightest design and planet count); ' ...
      'NASA RP-1152, Table 1, PDF p. 9, footnote a (pitch line speed limit)'], ...
     ['Seçimden önce geçerli tasarımlar sırayla iki sınırdan süzülür (gbd.arch.select.pick). ' ...
-     'Kütle sınırı: m_k ≤ m_max (K_m; m_max_kg). Çevre hızı sınırı: v_sp,k ≤ v_max,1 (K_v), ' ...
+     'Kütle sınırı: m_k ≤ m_max (D_m; m_max_kg). Çevre hızı sınırı: v_sp,k ≤ v_max,1 (D_v), ' ...
      'planet kademesinin güneş-planet teması (düz, v_max,1 = 100 m/s; NASA RP-1152, Tablo 1, ' ...
      'PDF s. 9, dipnot a: uçak, yüksek hassasiyet). M4 eş eksenlidir, eksen kaçıklığı yoktur: ' ...
-     'offset_min_mm''yi okumaz. n_within = |K_m| kütle sınırı içindeki tasarım sayısıdır; ' ...
+     'offset_min_mm''yi okumaz. n_within = |D_m| kütle sınırı içindeki tasarım sayısıdır; ' ...
      'n_plv, çevre hızı sınırının kütle sınırından geçenler içinden elediği tasarım sayısıdır; ' ...
      'n_keep = n_within − n_plv kalan tasarım sayısıdır ve en az 1 olmalıdır. Faz 1 seçim ' ...
-     'kuralı (run_rgb_sizing.m:113-124) kalan tasarımlara (K_v) uygulanır; değerler sözlük ' ...
+     'kuralı (run_rgb_sizing.m:113-124) kalan tasarımlara (D_v) uygulanır; değerler sözlük ' ...
      'sırasıyla karşılaştırılır: önce iki planet temasında da hunting (h = 1), sonra en ' ...
      'küçük oran hatası, sonra kütle. k* seçilen tasarımdır: h_sp,k* = h_sp, h_pr,k* = h_pr, ' ...
      'i_k* = i, m_k* = m_total; n_band = |K|; Δi/i = 100 (i/i_target − 1). Aynı kural her ' ...
      'planet sayısı için ayrıca uygulanır (m_total,N=…; sınırlar içinde tasarımı olmayan N ' ...
      'için değer yoktur, tire (—) gösterilir; n_within,N=… yalnız kütle sınırını sayar).'], ...
     ['Before the selection the valid designs pass two limits in turn (gbd.arch.select.pick). ' ...
-     'The mass limit: m_k ≤ m_max (K_m; m_max_kg). The pitch line speed limit: v_sp,k ≤ ' ...
-     'v_max,1 (K_v) in the sun-planet mesh of the planetary stage (spur, v_max,1 = 100 m/s; ' ...
+     'The mass limit: m_k ≤ m_max (D_m; m_max_kg). The pitch line speed limit: v_sp,k ≤ ' ...
+     'v_max,1 (D_v) in the sun-planet mesh of the planetary stage (spur, v_max,1 = 100 m/s; ' ...
      'NASA RP-1152, Table 1, PDF p. 9, footnote a: aircraft, high precision). M4 is coaxial, ' ...
-     'without an axis offset: it does not read offset_min_mm. n_within = |K_m| counts the ' ...
+     'without an axis offset: it does not read offset_min_mm. n_within = |D_m| counts the ' ...
      'designs within the mass limit; n_plv counts the designs that the pitch line speed limit ' ...
      'removes among those within the mass limit; n_keep = n_within − n_plv counts the designs ' ...
      'left and must be at least 1. The Phase 1 selection rule (run_rgb_sizing.m:113-124) is ' ...
-     'applied to the designs left (K_v); the values are compared in lexicographic order: ' ...
+     'applied to the designs left (D_v); the values are compared in lexicographic order: ' ...
      'hunting teeth in both planet meshes first (h = 1), then the smallest ratio error, then ' ...
      'the mass. k* is the selected design: h_sp,k* = h_sp, h_pr,k* = h_pr, i_k* = i, ' ...
      'm_k* = m_total; n_band = |K|; Δi/i = 100 (i/i_target − 1). The same rule is applied for ' ...

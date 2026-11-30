@@ -8,19 +8,23 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   its selected design, in this order: the architecture (the name its description
 %   gives and the word of its label, gbd.arch.label), the tooth counts and the modules
 %   (its description: the describe of the catalog entry of res.arch in res.catalog), the
-%   axis offset when the architecture has one (not NaN), the total mass, and the lowest
-%   S_H and S_F of the design when its trace holds a stage entry: the smallest values of
-%   the '>=' checks of the entries stage1 and stage2 whose quantity starts with S_H or
-%   S_F, at the rated torque (not the static ones, named ',st' at their end). Then a
-%   heading and, for each group of the result (R.groups, such as the planet counts), the
-%   lightest mass of its selected design, or why it has none (gbd.report.emptyGroupText:
-%   no tooth set, no valid design or none within the limits of the selection). An
-%   automatic run adds a heading and a line for each architecture it screened or
-%   searched, in catalog order: its rank and mass, or its state and the reason it was
-%   screened out or failed. When res.ok is false the text is the message of the run in
-%   that language, as the run wrote it. Every number carries its unit; masses and the
-%   offset have two decimals. The texts of the lines come from the dictionary
-%   data/strings.csv (sum_*, arch_label_*, arch_status_*).
+%   axis offset when the architecture has one (not NaN), the total mass, the lowest
+%   gear safety factors S_H and S_F of the design when its trace holds a stage entry
+%   (the smallest values of the '>=' checks of the entries stage1 and stage2 whose
+%   quantity starts with S_H or S_F, at the rated torque, not the static ones, named
+%   ',st' at their end) and the safety of a shaft nearest to its limit when its trace
+%   holds the entry layout.shafts (of its checks n_f, n_y and n_u of each shaft against
+%   n_f,min and 1, the one with the smallest value/limit: the shaft in words, the
+%   safety with two decimals and its limit). Then a heading and, for each group of the
+%   result (R.groups, such as the planet counts), the mass of its selected design
+%   (R.best_N), or why it has none (gbd.report.emptyGroupText: no tooth set, no valid
+%   design or none within the limits of the selection). An automatic run adds a heading
+%   and a line for each architecture it screened or searched, in catalog order: its rank
+%   and mass, or its state and the reason it was screened out or failed. When res.ok is
+%   false the text is the message of the run in that language, as the run wrote it.
+%   Every number carries its unit; masses and the offset have two decimals. The texts of
+%   the lines come from the dictionary data/strings.csv (sum_*, arch_label_*,
+%   arch_status_*).
 %   Numbers are written in the format of lang (gbd.ui.fmt: 78,71 kg in Turkish, 78.71 kg
 %   in English), as the interface shows them; with numbers 'point' they have a decimal
 %   point and no digit grouping in both languages, as in the HTML report and the MATLAB
@@ -51,9 +55,11 @@ if ~res.ok
 end
 if strcmp(numbers, 'point')
     num = @(x, d) sprintf('%.*f', d, x);
+    short = @(x) sprintf('%g', x);
     symbols = 'en';                          % the decimal point of the description
 else
     num = @(x, d) gbd.ui.fmt(x, lang, 'Decimals', d);
+    short = @(x) gbd.ui.fmt(x, lang);
     symbols = lang;
 end
 
@@ -73,6 +79,15 @@ rows(end + 1, :) = {T.sum_mass, sprintf('%s kg', num(R.best.mass.total, 2))};
 [SH, SF] = lowestSafety(res.trace);
 if ~isempty(SH) && ~isempty(SF)
     rows(end + 1, :) = {T.sum_safety, sprintf(T.sum_safety_value, num(SH, 2), num(SF, 2))};
+end
+sh = lowestShaft(res.trace);
+if ~isempty(sh)
+    shaft = sh.shaft;                        % a shaft without a dictionary row by its code
+    if isfield(T, ['sum_shaft_' shaft])
+        shaft = T.(['sum_shaft_' shaft]);
+    end
+    rows(end + 1, :) = {T.sum_shaft_safety, sprintf(T.sum_shaft_value, shaft, sh.name, num(sh.value, 2), ...
+        short(sh.limit))};
 end
 rows(end + 1, :) = {T.sum_per_group, ''};
 for j = 1:numel(R.groups)
@@ -108,6 +123,27 @@ q = {c.quantity};
 rated = strcmp({c.op}, '>=') & ~endsWith(q, ',st');
 SH = min([c(rated & startsWith(q, 'S_H')).value]);
 SF = min([c(rated & startsWith(q, 'S_F')).value]);
+end
+
+function s = lowestShaft(E)
+% The safety of a shaft of the entry layout.shafts of the trace E nearest to its limit:
+% of its '>=' checks n_f,<x>, n_y,<x> and n_u,<x> (x the code of the shaft), the one with
+% the smallest value/limit, as a struct with name ('n_u'), shaft ('prop'), value and
+% limit; [] when the trace holds no such entry.
+s = [];
+e = E(strcmp({E.id}, 'layout.shafts'));
+if isempty(e)
+    return
+end
+c = e(1).checks;
+tok = regexp({c.quantity}, '^(n_[fyu]),(\w+)$', 'tokens', 'once');
+use = find(~cellfun(@isempty, tok) & strcmp({c.op}, '>='));
+if isempty(use)
+    return
+end
+[~, k] = min([c(use).value] ./ [c(use).limit]);
+k = use(k);
+s = struct('name', tok{k}{1}, 'shaft', tok{k}{2}, 'value', c(k).value, 'limit', c(k).limit);
 end
 
 function s = candidateText(c, lang, T, num)

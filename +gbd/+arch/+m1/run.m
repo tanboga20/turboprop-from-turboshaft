@@ -34,7 +34,10 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   design of the set the emptying limit received (pick's shown), whose check of that
 %   limit fails: m_total <= m_max in mass (the lightest valid design), v <= v_max in
 %   stage1 or stage2 (the lightest within the mass limit) or n_keep >= 1 in select (the
-%   lightest within both). The entries are recorded in turn by gbd.arch.entries.record,
+%   lightest within both). The run stops on that check: when the mass limit removed
+%   every design, the speed check of the stage entries, which the lightest valid design
+%   may fail as well, lets the run go on to the mass entry (gbd.arch.select.apply).
+%   The entries are recorded in turn by gbd.arch.entries.record,
 %   their tables and checks built by gbd.arch.entries; their titles, formulas,
 %   references and notes are M1's and stand here, but for those every stage entry
 %   shares: the gear rating reference (gbd.arch.entries.gearReference) and the texts of
@@ -63,16 +66,18 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   centre distance of the first stage [mm]. msg and msg_en are then ''.
 %   Otherwise ok is false, R is [], the trace ends with the entry that stopped the run,
 %   and msg (Turkish) and msg_en (English) say why with the same numbers, each in the
-%   number format of its language (gbd.ui.fmt: Turkish 6,93 and 1.234, English 6.93 and
-%   1,234; ratios and masses with two decimals, check values with five significant
-%   digits):
+%   number format of its language (gbd.ui.fmt: Turkish 2,5 and 1.234, English 2.5 and
+%   1,234; ratios and masses with two decimals, the window with three, check values
+%   with five significant digits):
 %     - no tooth set meets the rules (gbd.arch.select.noSetMessage: the sets passing
 %       each rule, with the allowed ratio range of M1, gbd.arch.m1.ratioRange);
 %     - no set gives a valid design (gbd.arch.select.causes: the sets each cause stops,
-%       the most frequent first; only then the sets are sized once more to count them);
-%     - no valid design within m_max_kg (the limit and the lightest mass);
-%     - no design within the pitch line speed limits or offset_min_mm
-%       (gbd.arch.select.emptyMessage: each limit with the designs it removed);
+%       the most frequent first, and the best value that one reaches against its limit;
+%       only then the sets are sized once more to count them, causeCounts below);
+%     - no design within m_max_kg, the pitch line speed limits or offset_min_mm
+%       (gbd.arch.select.emptyMessage: when the mass limit removed every design, the
+%       limit, the lightest mass and the designs the later limits remove too; else each
+%       limit with the designs it removed);
 %     - any other failed check (named, gbd.trace.checkMessage);
 %     - any error: run never throws, the error text is in the message.
 
@@ -98,20 +103,20 @@ try
         return
     end
     if isempty(found.designs)
-        [msg, msg_en] = gbd.arch.select.causes('M1', causeCounts(in), [lo, hi]);
+        [msg, msg_en] = gbd.arch.select.causes('M1', causeCounts(in, char(S.stage1_tooth)), [lo, hi]);
         return
     end
     D = withKeys(found.designs, in, tooth.v_max);
     group = arrayfun(@(d) find(in.N_list == d.t.N), D);
     lim = struct('m_max', in.m_max, 'select_band', in.select_band, 'offset_min', S.offset_min_mm);
-    [sel, L, who, empty] = gbd.arch.select.apply(D, group, numel(in.N_list), lim, 'label_lightest_plv');
+    [sel, L, who, empty, speed] = gbd.arch.select.apply(D, group, numel(in.N_list), lim, 'label_lightest_plv');
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {
-        @() stage1Entry(in, L, who, tooth),              empty
-        @() stage2Entry(in, L, who),                     empty
+        @() stage1Entry(in, L, who, tooth),              speed
+        @() stage2Entry(in, L, who),                     speed
         @() shaftEntry(in, L),                           []
         @() bearingEntry(in, L, tooth),                  []
         @() criticalEntry(in, L),                        []
-        @() massEntry(in, L, who),                       @() massMessage(L.mass.total, in.m_max)
+        @() massEntry(in, L, who),                       empty
         @() selectEntry(in, D, group, lim, sel, tooth),  empty});
     if passed
         R = result(found, D, sel, in);
@@ -203,7 +208,8 @@ lead = {
     'n_out',       in.n_PT,      'rpm',  'parametre: n_out_rpm'
     };
 opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', in.beta1, ...
-    'beta_src', tooth.beta_src, 'v_max', L.key.v_max(1), 'v_max_src', plvSource());
+    'beta_src', tooth.beta_src, 'v_max', L.key.v_max(1), 'v_max_src', gbd.arch.entries.plvSource(), ...
+    'floor', struct('name', 'z_1', 'value', t.z1, 'min', min(in.z1_range)));
 txt = gbd.arch.entries.texts(['Birinci kademe (kaçık ' tooth.tr '): en küçük uygun modül, temas ve diş dibi emniyeti'], ...
     ['First stage (offset ' tooth.en '): smallest passing module, contact and root safety'], ...
     ['F_{t1} = \frac{2000\,T_{design}}{d_1},\quad b_1 = \lceil \psi_1 d_1 \rceil,\quad ' ...
@@ -245,7 +251,7 @@ lead = {
     'T_design',      in.T_PT,                    'N·m',  'iz: derived.torque'
     'n_out',         in.n_PT,                    'rpm',  'parametre: n_out_rpm'
     };
-opt = struct('stage', '2', 'v_max', L.key.v_max(2), 'v_max_src', plvSource());
+opt = struct('stage', '2', 'v_max', L.key.v_max(2), 'v_max_src', gbd.arch.entries.plvSource());
 txt = gbd.arch.entries.planetaryTexts(struct('stage', '2', 'name_tr', 'İkinci kademe (planet)', ...
     'name_en', 'Second stage (planetary)', 'sun_n', '\frac{n_{out}}{u_1}', 'sun_T', 'T_{design}\,u_1', ...
     'sun_tr', '', 'sun_en', '', 'speed', false));
@@ -531,10 +537,10 @@ rows = {
 tags = arrayfun(@(N) sprintf('N=%d', N), in.N_list, 'UniformOutput', false);
 txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve genel)', ...
     'Design selection (for each planet count and overall)', ...
-    ['K_m = \{k:\ m_k \le m_{max}\},\quad K_v = \{k \in K_m:\ v_{j,k} \le v_{max,j},\ j = 1, 2\},\quad ' ...
-     'K_e = \{k \in K_v:\ a_{1,k} \ge offset_{min}\},\quad n_{within} = |K_m|,\quad n_{plv} = |K_m| - |K_v|,' ...
-     '\quad n_{offset} = |K_v| - |K_e|,\quad n_{keep} = |K_e|,\quad m_{min} = \min_{k \in K_e} m_k,\quad ' ...
-     'K = \{k \in K_e:\ m_k \le m_{min} + \Delta m\},\quad k^{*} = \arg\min_{k \in K} ' ...
+    ['D_m = \{k:\ m_k \le m_{max}\},\quad D_v = \{k \in D_m:\ v_{j,k} \le v_{max,j},\ j = 1, 2\},\quad ' ...
+     'D_e = \{k \in D_v:\ a_{1,k} \ge offset_{min}\},\quad n_{within} = |D_m|,\quad n_{plv} = |D_m| - |D_v|,' ...
+     '\quad n_{offset} = |D_v| - |D_e|,\quad n_{keep} = |D_e|,\quad m_{min} = \min_{k \in D_e} m_k,\quad ' ...
+     'K = \{k \in D_e:\ m_k \le m_{min} + \Delta m\},\quad k^{*} = \arg\min_{k \in K} ' ...
      '\left(1 - h_{sp,k}\,h_{pr,k},\ \left|\frac{i_k}{i_{target}} - 1\right|,\ m_k\right)'], ...
     ['turboprop-from-turboshaft calc/rgb_sizing/run_rgb_sizing.m:113-124 (Faz 1 seçim kuralı: ' ...
      'en hafif tasarımın 0,5 kg yakınında önce iki planet temasında da hunting, sonra oran ' ...
@@ -547,15 +553,15 @@ txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve gen
      '(docs/final_report_en.pdf), Section IV.C, p. 17 (lightest design and planet count)' ...
      '; NASA RP-1152, Table 1, PDF p. 9, footnote a (pitch line speed limit)'], ...
     ['Seçimden önce geçerli tasarımlar sırayla üç sınırdan süzülür (gbd.arch.select.pick). ' ...
-     'Kütle sınırı: m_k ≤ m_max (K_m; m_max_kg). Çevre hızı sınırı: her kademede v_j,k ≤ v_max,j ' ...
-     '(K_v); j = 1 birinci kademe (v_1, ' tooth.select_tr '), j = 2 planet kademesinin ' ...
+     'Kütle sınırı: m_k ≤ m_max (D_m; m_max_kg). Çevre hızı sınırı: her kademede v_j,k ≤ v_max,j ' ...
+     '(D_v); j = 1 birinci kademe (v_1, ' tooth.select_tr '), j = 2 planet kademesinin ' ...
      'güneş-planet teması (v_sp, düz, v_max,2 = 100 m/s); sınırlar NASA RP-1152, Tablo 1, PDF s. 9, ' ...
-     'dipnot a (uçak, yüksek hassasiyet). En küçük eksen kaçıklığı: a_1,k ≥ offset_min (K_e; ' ...
-     'a_1 birinci kademenin eksen aralığı; offset_min_mm verilmediyse uygulanmaz, K_e = K_v). ' ...
-     'n_within = |K_m| kütle sınırı içindeki tasarım sayısıdır; n_plv ve n_offset, çevre hızı ve ' ...
+     'dipnot a (uçak, yüksek hassasiyet). En küçük eksen kaçıklığı: a_1,k ≥ offset_min (D_e; ' ...
+     'a_1 birinci kademenin eksen aralığı; offset_min_mm verilmediyse uygulanmaz, D_e = D_v). ' ...
+     'n_within = |D_m| kütle sınırı içindeki tasarım sayısıdır; n_plv ve n_offset, çevre hızı ve ' ...
      'kaçıklık sınırlarının kendilerinden önceki sınırlardan geçenler içinden elediği tasarım ' ...
      'sayılarıdır; n_keep = n_within − n_plv − n_offset kalan tasarım sayısıdır ve en az 1 ' ...
-     'olmalıdır. Faz 1 seçim kuralı (run_rgb_sizing.m:113-124) kalan tasarımlara (K_e) ' ...
+     'olmalıdır. Faz 1 seçim kuralı (run_rgb_sizing.m:113-124) kalan tasarımlara (D_e) ' ...
      'uygulanır; değerler sözlük sırasıyla karşılaştırılır: önce iki ' ...
      'planet temasında da hunting (h = 1), sonra en küçük oran hatası, sonra kütle. k* ' ...
      'seçilen tasarımdır: h_sp,k* = h_sp, h_pr,k* = h_pr, i_k* = i, m_k* = m_total; ' ...
@@ -563,16 +569,16 @@ txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve gen
      'için ayrıca uygulanır (m_total,N=…; sınırlar içinde tasarımı olmayan N için değer yoktur, ' ...
      'tire (—) gösterilir; n_within,N=… yalnız kütle sınırını sayar).'], ...
     ['Before the selection the valid designs pass three limits in turn (gbd.arch.select.pick). ' ...
-     'The mass limit: m_k ≤ m_max (K_m; m_max_kg). The pitch line speed limit: v_j,k ≤ v_max,j in ' ...
-     'each stage (K_v); j = 1 is the first stage (v_1, ' tooth.select_en '), j = 2 the ' ...
+     'The mass limit: m_k ≤ m_max (D_m; m_max_kg). The pitch line speed limit: v_j,k ≤ v_max,j in ' ...
+     'each stage (D_v); j = 1 is the first stage (v_1, ' tooth.select_en '), j = 2 the ' ...
      'sun-planet mesh of the planetary stage (v_sp, spur, v_max,2 = 100 m/s); the limits are ' ...
      'those of NASA RP-1152, Table 1, PDF p. 9, footnote a (aircraft, high precision). The ' ...
-     'minimum axis offset: a_1,k ≥ offset_min (K_e; a_1 is the centre distance of the first ' ...
-     'stage; not applied when offset_min_mm is not given, K_e = K_v). n_within = |K_m| counts ' ...
+     'minimum axis offset: a_1,k ≥ offset_min (D_e; a_1 is the centre distance of the first ' ...
+     'stage; not applied when offset_min_mm is not given, D_e = D_v). n_within = |D_m| counts ' ...
      'the designs within the mass limit; n_plv and n_offset count the designs that the pitch ' ...
      'line speed and the offset limits remove among those the limits before them leave; ' ...
      'n_keep = n_within − n_plv − n_offset counts the designs left and must be at least 1. The ' ...
-     'Phase 1 selection rule (run_rgb_sizing.m:113-124) is applied to the designs left (K_e); ' ...
+     'Phase 1 selection rule (run_rgb_sizing.m:113-124) is applied to the designs left (D_e); ' ...
      'the values are compared in lexicographic ' ...
      'order: hunting teeth in both planet meshes first (h = 1), then the smallest ratio ' ...
      'error, then the mass. k* is the selected design: h_sp,k* = h_sp, h_pr,k* = h_pr, ' ...
@@ -649,45 +655,83 @@ n = struct('space', n_space, 'ratio', n_ratio, 'hunt', n_hunt, 'assembly', n_ass
     'gap', sum(per_N), 'per_N', per_N);
 end
 
-function c = causeCounts(in)
+function c = causeCounts(in, tooth)
 % The tooth sets of in by the first step of the sizing that stops them, counted for the
-% message when none gives a valid design (the search itself keeps no count): the sets
-% of tooth_sets sized again as rgb_search sizes them. stage1 and stage2: no module
-% passes (size_stage1, size_stage2); shaft: rgb_layout finds no shaft diameter; DN: a
-% main bearing above DN_max; critical: a critical speed below its margin.
-c = struct('stage1', 0, 'stage2', 0, 'shaft', 0, 'DN', 0, 'critical', 0);
+% message when none gives a valid design (the search itself keeps no count), each cause
+% with the best value it reaches against its limit (gbd.arch.select.countCause): the
+% sets of tooth_sets sized again as rgb_search sizes them, the stages by the blocks of
+% that sizing, which say why no module passes (gbd.arch.stage.parallelSize with the
+% first-stage tooth of stage1_tooth, gbd.arch.stage.planetarySize at the sun torque
+% T_design u_1 and speed n_out/u_1). stage1_gears: no module passes the first stage;
+% stage2_<criterion>: none passes the planetary stage (its gear ratings, post gap,
+% planet bearing life or static safety); shaft: rgb_layout finds no shaft diameter (the
+% shaft and its check at the largest diameter, shaftReading); DN: a main bearing above
+% DN_max (the shaft whose bearings are furthest above it); critical: a critical speed
+% below its margin (the shaft furthest below it).
+c = gbd.arch.select.countCause({'stage1_gears', 'stage2_gears', 'stage2_gap', 'stage2_L10', ...
+    'stage2_s0', 'shaft', 'DN', 'critical'});
+k = in.ncr_margin * in.n_cont_max;          % the margin of the critical speeds (DYN-01)
 pair = [];
 for t = tooth_sets(in)
     if ~isequal(pair, [t.z1, t.z2])         % stage 1 depends only on the first-stage pair
         pair = [t.z1, t.z2];
-        s1 = size_stage1(t.z1, t.z2, in);
+        [s1, why1] = gbd.arch.stage.parallelSize(t.z1, t.z2, in.T_PT, in.n_PT, in, tooth);
     end
     if isempty(s1)
-        c.stage1 = c.stage1 + 1;
+        c = gbd.arch.select.countCause(c, 'stage1_gears', why1.reading);
         continue
     end
-    s2 = size_stage2(t, in);
+    [s2, why2] = gbd.arch.stage.planetarySize(t, in.T_PT * t.u1, in.n_PT / t.u1, in);
     if isempty(s2)
-        c.stage2 = c.stage2 + 1;
+        c = gbd.arch.select.countCause(c, ['stage2_' why2.cause], why2.reading);
         continue
     end
     L = rgb_layout(t, s1, s2, in);
     if isempty(L)
-        c.shaft = c.shaft + 1;
+        c = gbd.arch.select.countCause(c, 'shaft', shaftReading(t, s1, in));
     elseif any([L.inp.roller.DN, L.mid.roller.DN, L.prop.QJ.DN] > in.DN_max)
-        c.DN = c.DN + 1;
+        c = gbd.arch.select.countCause(c, 'DN', gbd.arch.select.reading({
+            'DN',  L.inp.roller.DN,  '<=', in.DN_max, 'mm·rpm'
+            'DN',  L.mid.roller.DN,  '<=', in.DN_max, 'mm·rpm'
+            'DN',  L.prop.QJ.DN,     '<=', in.DN_max, 'mm·rpm'}, {'in', 'mid', 'prop'}));
     elseif ~L.checks_ok
-        c.critical = c.critical + 1;
+        c = gbd.arch.select.countCause(c, 'critical', gbd.arch.select.reading({
+            'n_crit',  L.inp.n_cr,   '>=', k * L.inp.n,    'rpm'
+            'n_crit',  L.mid.n_cr,   '>=', k * L.mid.n,    'rpm'
+            'n_crit',  L.prop.n_cr,  '>=', k * in.n_prop,  'rpm'}, {'in', 'mid', 'prop'}));
     end
 end
 end
 
+function r = shaftReading(t, s1, in)
+% The first shaft of M1 that finds no diameter, in the order rgb_layout sizes them (the
+% input, the intermediate, then the propeller shaft; rgb_layout.m:46-62), with its
+% criterion nearest to its limit at the largest diameter tried
+% (gbd.arch.layout.shaftReading): the first-stage shafts by gbd.arch.layout.gearShaft,
+% which gives the shafts of rgb_layout (its gear at mid-span, the disc masses of
+% rgb_layout.m:47-48), the propeller shaft by gbd.arch.layout.propShaft.
+L1 = s1.b + in.span1_extra;
+r1 = s1.r;
+shafts = {'in', s1.g.d1, in.T_PT, in.n_PT, 'pinion'; 'mid', s1.g.d2, in.T_PT * t.u1, in.n_PT / t.u1, 'gear2'};
+for j = 1:2
+    [name, d, T, n, part] = shafts{j, :};
+    loads = struct('x', L1 / 2, 'F1', r1.Ft, 'F2', r1.Fr, 'C1', 0, 'C2', r1.Fa * d / 2 / 1e3);
+    disc = struct('x', L1 / 2, 'm', rgb_mass(part, in, d, s1.b));
+    [x, top] = gbd.arch.layout.gearShaft(loads, r1.Fa, T, n, L1, disc, in);
+    if isempty(x)
+        r = gbd.arch.layout.shaftReading(top, name, in);
+        return
+    end
+end
+[~, top] = gbd.arch.layout.propShaft(in);
+r = gbd.arch.layout.shaftReading(top, 'prop', in);
+end
+
 % ---------------------------------------------------------------- messages
 
-% Each message writes its numbers in the format of its language (gbd.ui.fmt): counts
-% as whole numbers (1.234 and 1,234), ratios and masses with two decimals (two), check
-% values with five significant digits. The messages shared with the other architectures
-% are those of gbd.arch.select (noSetMessage, causes, emptyMessage).
+% The messages of M1 are those it shares with the other architectures, gbd.arch.select
+% (noSetMessage, causes, emptyMessage), each writing its numbers in the format of its
+% language (gbd.ui.fmt).
 
 function r = toothRules()
 % The set and the tooth-count rules of M1 as gbd.arch.select.noSetMessage names them,
@@ -699,27 +743,7 @@ r = struct('set_tr', '(z_1, z_2, z_s, z_p, N)', 'set_en', '(z_1, z_2, z_s, z_p, 
             'the planet gap rule'}});
 end
 
-function [tr, en] = massMessage(m_lightest, m_max)
-tr = sprintf(['Kütle sınırı sağlanamıyor: en hafif geçerli tasarım %s kg, m_max_kg = %s kg. ' ...
-    'Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri ' ...
-    'değiştirin (kütle modeli kabadır, mass adımına bakın).'], two(m_lightest, 'tr'), two(m_max, 'tr'));
-en = sprintf(['The mass limit cannot be met: the lightest valid design is %s kg, ' ...
-    'm_max_kg = %s kg. No valid design is within the limit; raise m_max_kg or change ' ...
-    'the inputs (the mass model is rough, see the mass step).'], two(m_lightest, 'en'), two(m_max, 'en'));
-end
-
-function s = two(x, lang)
-% A ratio or a mass for a message: two decimals in the number format of lang.
-s = gbd.ui.fmt(x, lang, 'Decimals', 2);
-end
-
 % ---------------------------------------------------------------- helpers
-
-function s = plvSource()
-% Source text of the pitch line speed limits of the stage entries (its English is the
-% row srcnote_32 of data/strings.csv).
-s = 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a';
-end
 
 function tooth = toothTexts(spur)
 % What follows the tooth of the first stage, helical or spur (stage1_tooth): its word

@@ -1,58 +1,95 @@
-function [tr, en] = causes(code, counts, win)
+function [tr, en] = causes(code, c, win)
 %CAUSES Why the tooth sets of an architecture give no valid design: each cause with its count.
-%   [tr, en] = gbd.arch.select.causes(code, counts, win)
+%   [tr, en] = gbd.arch.select.causes(code, c, win)
 %
 %   The message of an architecture run whose tooth sets all fail in the sizing. code is
-%   the architecture code ('M1'), win = [lo hi] its ratio window and counts a struct
-%   with one field per cause, holding the number of tooth sets that cause stopped (each
-%   set counted once, at the first step it fails). The causes this function words:
-%     stage1    the first stage passes with no module of the list
-%     stage2    the second stage passes with no module of the list
-%     stage     the stage (of a one-stage architecture) passes with no module
-%     shaft     no shaft diameter up to shaft_d_max
-%     DN        the DN limit of a main bearing
-%     critical  the critical speed margin of a shaft
-%   tr (Turkish) and en (English) give the number of sets, then the causes that stopped
-%   at least one set with their counts, the most frequent first (equal counts in the
-%   order of the fields), and the window; the same numbers in the number format of each
-%   language (gbd.ui.fmt; ratios with two decimals).
+%   the architecture code ('M1'), win = [lo hi] its ratio window and c the count of the
+%   causes (gbd.arch.select.countCause): one field per cause, each with n, the number of
+%   tooth sets that cause stopped (each set counted once, at the first step it fails),
+%   and best, the reading (gbd.arch.select.reading) of the set that came nearest to
+%   passing it. The causes this function words:
+%     <stage>_gears  the stage passes with no module: its gear safety factors (S_H and
+%                    S_F, at the rated torque and in the static check)
+%     <stage>_gap    the planetary stage passes with no module: none leaves the smallest
+%                    post gap between neighbouring planets (g_post)
+%     <stage>_L10    ... the mission life of its planet bearing (L_10,mis)
+%     <stage>_s0     ... the static safety of its planet bearing (s_0)
+%     shaft          a shaft finds no diameter up to the largest one (shaft_d_max)
+%     DN             a main bearing exceeds the DN limit
+%     critical       a shaft misses the critical speed margin
+%   with <stage> stage1 or stage2 (the first or the second stage) or stage (the stage of
+%   a one-stage architecture). tr (Turkish) and en (English) give the number of sets,
+%   then the causes that stopped at least one set with their counts, the most frequent
+%   first (equal counts in the order of the fields), then the best value the most
+%   frequent cause reaches against its limit: the shaft in words when the reading has
+%   one, the check with its value and its limit, each rounded away from the other (the
+%   value down and the limit up below a lower limit, the other way round above an upper
+%   one), so that the value never reads as meeting the limit; then the window, with
+%   three decimals rounded inward as the screening writes windows. The same numbers in
+%   the number format of each language (gbd.ui.fmt).
 %   Error gbd:arch:cause for a field that is none of these causes.
 
-words = struct( ...
-    'stage1',   {{'birinci kademe hiçbir modülle geçmiyor (dişli emniyet katsayıları)', ...
-                  'the first stage passes with no module (gear safety factors)'}}, ...
-    'stage2',   {{'ikinci kademe hiçbir modülle geçmiyor (dişli emniyet katsayıları, planet rulmanı ya da planet boşluğu)', ...
-                  'the second stage passes with no module (gear safety factors, planet bearing or planet gap)'}}, ...
-    'stage',    {{'kademe hiçbir modülle geçmiyor (dişli emniyet katsayıları, planet rulmanı ya da planet boşluğu)', ...
-                  'the stage passes with no module (gear safety factors, planet bearing or planet gap)'}}, ...
-    'shaft',    {{'bir mil için en büyük çapa kadar uygun çap yok', ...
-                  'a shaft finds no diameter up to the largest one'}}, ...
-    'DN',       {{'bir ana rulmanda DN sınırı aşılıyor', 'a main bearing exceeds the DN limit'}}, ...
-    'critical', {{'bir milde kritik hız payı sağlanmıyor', 'a shaft misses the critical speed margin'}});
-ids = reshape(fieldnames(counts), 1, []);
-unknown = setdiff(ids, fieldnames(words));
-if ~isempty(unknown)
-    error('gbd:arch:cause', 'Unknown cause "%s".', unknown{1});
-end
-n = cellfun(@(id) counts.(id), ids);
+ids = reshape(fieldnames(c), 1, []);
+words = cellfun(@causeWords, ids, 'UniformOutput', false);
+n = cellfun(@(id) c.(id).n, ids);
 [~, k] = sort(n, 'descend');                % stable: equal counts keep the field order
 k = k(n(k) > 0);
-part = @(j, lang) sprintf('%s: %s', words.(ids{j}){j_lang(lang)}, gbd.ui.fmt(n(j), lang));
+best = {'', ''};
+if ~isempty(k) && ~isempty(c.(ids{k(1)}).best)
+    r = c.(ids{k(1)}).best;
+    best = {sprintf(' Baskın nedenin en iyi değeri: %s.', readingText(r, 'tr')), ...
+        sprintf(' Best value of the dominant cause: %s.', readingText(r, 'en'))};
+end
+part = @(j, lang) sprintf('%s: %s', words{j}{1 + strcmp(lang, 'en')}, gbd.ui.fmt(n(j), lang));
 tr = sprintf(['%s: %s diş takımı bulundu, ancak hiçbiri geçerli bir tasarım vermedi. Nedenler ' ...
-    '(takım sayısıyla): %s. İzinli oran aralığı (%s): %s – %s.'], code, gbd.ui.fmt(sum(n), 'tr'), ...
-    strjoin(arrayfun(@(j) part(j, 'tr'), k, 'UniformOutput', false), '; '), code, ...
-    two(win(1), 'tr'), two(win(2), 'tr'));
+    '(takım sayısıyla): %s.%s İzinli oran aralığı (%s): %s.'], code, gbd.ui.fmt(sum(n), 'tr'), ...
+    strjoin(arrayfun(@(j) part(j, 'tr'), k, 'UniformOutput', false), '; '), best{1}, code, ...
+    windowText(win, 'tr'));
 en = sprintf(['%s: %s tooth sets found, but none gives a valid design. Causes (with the number ' ...
-    'of sets): %s. Allowed ratio range of %s: %s – %s.'], code, gbd.ui.fmt(sum(n), 'en'), ...
-    strjoin(arrayfun(@(j) part(j, 'en'), k, 'UniformOutput', false), '; '), code, ...
-    two(win(1), 'en'), two(win(2), 'en'));
+    'of sets): %s.%s Allowed ratio range of %s: %s.'], code, gbd.ui.fmt(sum(n), 'en'), ...
+    strjoin(arrayfun(@(j) part(j, 'en'), k, 'UniformOutput', false), '; '), best{2}, code, ...
+    windowText(win, 'en'));
 end
 
-function k = j_lang(lang)
-k = 1 + strcmp(lang, 'en');
+function w = causeWords(id)
+% The words of cause id, {Turkish, English}; error gbd:arch:cause for an unknown one.
+fixed = struct( ...
+    'shaft',    {{'bir mil için en büyük çapa kadar uygun çap yok', 'a shaft finds no diameter up to the largest one'}}, ...
+    'DN',       {{'bir ana rulmanda DN sınırı aşılıyor', 'a main bearing exceeds the DN limit'}}, ...
+    'critical', {{'bir milde kritik hız payı sağlanmıyor', 'a shaft misses the critical speed margin'}});
+stages = struct('stage1', {{'birinci kademe', 'the first stage'}}, ...
+    'stage2', {{'ikinci kademe', 'the second stage'}}, 'stage', {{'kademe', 'the stage'}});
+criteria = struct('gears', {{'dişli emniyet katsayıları', 'gear safety factors'}}, ...
+    'gap', {{'planet boşluğu', 'planet gap'}}, 'L10', {{'planet rulmanı ömrü', 'planet bearing life'}}, ...
+    's0', {{'planet rulmanı statik emniyeti', 'planet bearing static safety'}});
+if isfield(fixed, id)
+    w = fixed.(id);
+    return
+end
+tok = regexp(id, '^(\w+)_(gears|gap|L10|s0)$', 'tokens', 'once');
+if isempty(tok) || ~isfield(stages, tok{1})
+    error('gbd:arch:cause', 'Unknown cause "%s".', id);
+end
+[s, q] = deal(stages.(tok{1}), criteria.(tok{2}));
+w = {sprintf('%s hiçbir modülle geçmiyor (%s)', s{1}, q{1}), sprintf('%s passes with no module (%s)', s{2}, q{2})};
 end
 
-function s = two(x, lang)
-% A ratio for a message: two decimals in the number format of lang.
-s = gbd.ui.fmt(x, lang, 'Decimals', 2);
+function s = readingText(r, lang)
+% A reading as the message gives it, in the language lang.
+shafts = struct('in', {{'giriş mili', 'input shaft'}}, 'mid', {{'ara mil', 'intermediate shaft'}}, ...
+    'prop', {{'pervane mili', 'propeller shaft'}});
+if strcmp(r.op, '>=')
+    [value, limit, rel] = deal('down', 'up', '<');
+else
+    [value, limit, rel] = deal('up', 'down', '>');
+end
+unit = '';
+if ~strcmp(r.unit, '–')
+    unit = [' ' r.unit];
+end
+s = sprintf('%s = %s%s %s %s%s', r.name, gbd.ui.fmt(r.value, lang, 'Round', value), unit, rel, ...
+    gbd.ui.fmt(r.limit, lang, 'Round', limit), unit);
+if ~isempty(r.shaft)
+    s = [shafts.(r.shaft){1 + strcmp(lang, 'en')} ', ' s];
+end
 end

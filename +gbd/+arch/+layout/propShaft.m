@@ -1,6 +1,7 @@
-function prop = propShaft(in)
+function [prop, top] = propShaft(in)
 %PROPSHAFT The propeller shaft driven by a carrier: diameter, bearings, critical speed.
 %   prop = gbd.arch.layout.propShaft(in)
+%   [prop, top] = gbd.arch.layout.propShaft(in)
 %
 %   The propeller shaft block of legacy rgb_layout (rgb_layout.m:53-73), for any
 %   architecture whose last stage is a planetary stage: the carrier delivers pure torque,
@@ -20,7 +21,9 @@ function prop = propShaft(in)
 %   prop has the fields of the legacy shaft (L.prop of rgb_layout): M_lim, M_alt [N·m],
 %   sh (size_shaft), R_out_lim, R_in_lim, R_out_1, R_in_1 [N], QJ, roller_out, roller_in
 %   (bearing_req), n_cr [rpm] and ncr_ok (n_cr >= ncr_margin n_cont_max n_prop). prop is
-%   [] when size_shaft finds no diameter up to shaft_d_max.
+%   [] when size_shaft finds no diameter up to shaft_d_max; top is then the legacy
+%   shaft_check at the largest diameter it tried, which a message names
+%   (gbd.arch.layout.shaftReading), and [] when a diameter passes.
 
 a = in.prop_overhang;
 Lp = in.prop_span;
@@ -28,10 +31,14 @@ Fw1 = in.m_prop * in.g;                     % propeller weight at 1 g
 Fw_lim = in.m_prop * in.nz_gyro * in.g;     % at the LD-05 load factor
 p.M_lim = Fw_lim * a / 1e3 + in.M_gyro;     % at the outer bearing (LD-05)
 p.M_alt = in.M_1P + Fw1 * a / 1e3;          % fatigue: 1P moment and 1 g weight
-p.sh = size_shaft(in.T_prop, p.M_alt, in.thrust, in.K_over * in.T_prop, p.M_lim, ...
-    in.thrust, in.shaft_d0_prop, in);
+limits = {in.T_prop, p.M_alt, in.thrust, in.K_over * in.T_prop, p.M_lim, in.thrust};
+p.sh = size_shaft(limits{:}, in.shaft_d0_prop, in);
+top = [];
 if isempty(p.sh)
     prop = [];
+    if nargout > 1
+        top = largestCheck(limits, in.shaft_d0_prop, in);
+    end
     return
 end
 p.R_out_lim = Fw_lim * (1 + a / Lp) + in.M_gyro * 1e3 / Lp;

@@ -37,23 +37,29 @@ classdef LibraryTest < matlab.unittest.TestCase
         end
 
         function testDifferenceFromTheStudy(tc)
-            % the T700 study's fixed assumptions hold for its library entries only: an
-            % engine other than study_t700, or a value the library fills that differs from
-            % the study's engine or propeller entry, leaves the study
+            % the T700 study's fixed assumptions hold for its own values only: an engine
+            % other than study_t700, a value the library fills that differs from the
+            % study's engine or propeller entry, or a propeller speed or thrust other than
+            % the study's (its 1P moment and spans are those of 1700 rpm and 20 kN) leaves
+            % the study
             S = studyRegistry().toStruct();
             tc.verifyFalse(gbd.lib.differsFromStudy(S));
             tc.verifyFalse(gbd.lib.differsFromStudy(gbd.lib.studyCase()));
             tc.verifyFalse(gbd.lib.differsFromStudy(struct()));      % no values known
             changes = {'engine_id', 'custom'; 'P_TO_kW', 1000; 'n_out_rpm', 21000; ...
                 'T_lim_Nm', 450; 'K_transient', 1.5; 'n_cruise_pct', 95; 'D_prop_m', 2.5; ...
-                'prop_mass_kg', 80; 'prop_Ip_kgm2', 20; 'prop_blades', 4};
+                'prop_mass_kg', 80; 'prop_Ip_kgm2', 20; 'prop_blades', 4; 'n_prop_rpm', 1650; ...
+                'thrust_N', 15000};
             for j = 1:size(changes, 1)
                 C = S;
                 C.(changes{j, 1}) = changes{j, 2};
                 tc.verifyTrue(gbd.lib.differsFromStudy(C), changes{j, 1});
             end
             C = S;
-            C.thrust_N = 15000;                                       % not a library value
+            C.n_prop_rpm = 1700;                                      % the study's own value
+            tc.verifyFalse(gbd.lib.differsFromStudy(C));
+            C.m_max_kg = 120;                                         % no assumption of the study
+            C.MTOW_kg = 6000;
             tc.verifyFalse(gbd.lib.differsFromStudy(C));
             % the study's assumptions are those of its layout, M1: another architecture
             % leaves the study with the study's values too; none named leaves nothing
@@ -63,6 +69,34 @@ classdef LibraryTest < matlab.unittest.TestCase
             tc.verifyTrue(gbd.lib.differsFromStudy(C, "M3"));
             C.engine_id = 'custom';
             tc.verifyTrue(gbd.lib.differsFromStudy(C, 'M1'));
+        end
+
+        function testStudyNotice(tc)
+            % the notice the views show: none while the case keeps the study; the
+            % dictionary text otherwise, and above the 8,618 kg of CS 23 the sentence on
+            % its gyroscopic manoeuvre with the MTOW in the format of the language
+            S = studyRegistry().toStruct();
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                T = gbd.ui.str(L);
+                tc.verifyEqual(gbd.lib.studyNotice(S, 'M1', L), '', L);
+                tc.verifyEqual(gbd.lib.studyNotice(struct(), '', L), '', L);
+                C = S;
+                C.MTOW_kg = 56000;                                    % no difference without the study's values changed
+                tc.verifyEqual(gbd.lib.studyNotice(C, 'M1', L), '', L);
+                tc.verifyEqual(gbd.lib.studyNotice(S, 'M4', L), T.note_study_fixed, L);
+                C.n_prop_rpm = 1104;
+                tc.verifyEqual(gbd.lib.studyNotice(C, 'M1', L), ...
+                    [T.note_study_fixed ' ' sprintf(T.note_study_mtow, gbd.ui.fmt(56000, L))], L);
+                C.MTOW_kg = 8618;                                     % at the limit of CS 23: no sentence
+                tc.verifyEqual(gbd.lib.studyNotice(C, 'M1', L), T.note_study_fixed, L);
+                C.MTOW_kg = 8618.5;
+                tc.verifySubstring(gbd.lib.studyNotice(C, 'M1', L), sprintf(T.note_study_mtow, gbd.ui.fmt(8618.5, L)), L);
+            end
+            C.MTOW_kg = 56000;
+            tc.verifySubstring(gbd.lib.studyNotice(C, 'M1', 'tr'), 'MTOW = 56.000 kg bu sınırın üstünde.');
+            tc.verifySubstring(gbd.lib.studyNotice(C, 'M1', 'en'), 'MTOW = 56,000 kg is above this limit.');
+            tc.verifyError(@() gbd.lib.studyNotice(C, 'M1', 'de'), 'gbd:ui:lang');
         end
         function testPropellerApplied(tc)
             reg = gbd.params.Registry();

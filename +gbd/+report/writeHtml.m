@@ -13,8 +13,8 @@ function file = writeHtml(res, folder, lang)
 %   and an underscore) only, so no image of an earlier run stays next to the new page
 %   and no other file is touched. The page gives the outcome of the run (with a notice
 %   when the inputs or the architecture shown leave the T700 study, whose fixed load
-%   and layout assumptions are not scaled: gbd.lib.differsFromStudy(res.params,
-%   res.arch), note_study_fixed of the dictionary) with its summary
+%   and layout assumptions are not scaled: gbd.lib.studyNotice(res.params, res.arch,
+%   lang)) with its summary
 %   (gbd.report.summaryText), in an automatic run the comparison of its architectures,
 %   the inputs and constraints of the run (each parameter by input step, from
 %   gbd.params.definitions, res.params and res.sources: its label and id, value, unit and
@@ -73,7 +73,7 @@ if ~isempty(E) && ~isfolder(fullfile(folder, 'img'))
 end
 
 hidden = hiddenCandidates(res);
-body = {header(res, T), summary(res, lang, T), comparison(res, hidden, lang, T), ...
+body = {header(res, lang, T), summary(res, lang, T), comparison(res, hidden, lang, T), ...
     parameters(res, lang, T), contents(E, lang, T)};
 for k = 1:numel(E)
     body{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, '')); %#ok<AGROW>
@@ -98,17 +98,21 @@ end
 
 % ---------------------------------------------------------------- page parts
 
-function s = header(res, T)
+function s = header(res, lang, T)
 % The title, the outcome and, when the inputs or the architecture shown leave the T700
 % study, the notice that its fixed load and layout assumptions are not scaled
-% (gbd.lib.differsFromStudy).
+% (gbd.lib.studyNotice).
 if res.ok
     status = sprintf('<p class="status pass">%s</p>', esc(T.html_status_ok));
 else
     status = sprintf('<p class="status fail">%s</p>', esc(T.html_status_fail));
 end
-if ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params, res.arch)
-    status = sprintf('%s\n<p class="notice">%s</p>', status, esc(T.note_study_fixed));
+notice = '';
+if ~isempty(res.trace)
+    notice = gbd.lib.studyNotice(res.params, res.arch, lang);
+end
+if ~isempty(notice)
+    status = sprintf('%s\n<p class="notice">%s</p>', status, esc(notice));
 end
 s = sprintf('<header>\n<p class="kicker">%s</p>\n<h1>%s</h1>\n%s\n</header>\n', ...
     esc(T.html_kicker), esc(T.html_title), status);

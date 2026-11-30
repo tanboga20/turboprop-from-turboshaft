@@ -12,7 +12,8 @@ classdef ReportTest < matlab.unittest.TestCase
 %   notes and no Turkish word or letter (the English trace of the app neither), numbers
 %   with a decimal point and a unit and no decimal comma in the tables, the inputs and
 %   constraints with their sources (a library value with the English source of its row
-%   on the English page), failed runs, the rows of the safety factor figure (the
+%   on the English page), failed runs, the notice of a case that leaves the study (with
+%   the sentence of an aeroplane above CS 23), the rows of the safety factor figure (the
 %   report's unit rule), outputs of an earlier run removed from a reused folder, a
 %   script that sets only the independent parameters (derived values as comments with
 %   their units) and passes checkcode, the 3-D view drawn with the
@@ -445,6 +446,23 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyEqual(numel(dir(fullfile(folder, 'img', '*.png'))), numel(tc.MassLimit.trace));
         end
 
+        function testHtmlNoticeNamesTheFixedAssumptions(tc)
+            % a case that leaves the study gets the notice on the study's fixed load and
+            % layout assumptions above the summary (gbd.lib.studyNotice), with the
+            % sentence on CS 23 when its MTOW is above 8,618 kg; the study gets none
+            res = tc.Study;
+            res.params.prop_blades = 4;                % another propeller: the case leaves the study
+            res.params.MTOW_kg = 20000;
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                head = extractBefore(readUtf8(gbd.report.writeHtml(res, newFolder(tc), L)), '<section class="card">');
+                tc.verifySubstring(head, ['<p class="notice">' esc(gbd.lib.studyNotice(res.params, res.arch, L)) '</p>'], L);
+                tc.verifySubstring(head, esc(gbd.ui.str('note_study_fixed', L)), L);
+                tc.verifySubstring(head, esc(sprintf(gbd.ui.str('note_study_mtow', L), gbd.ui.fmt(20000, L))), L);
+                tc.verifyFalse(contains(readUtf8(fullfile(tc.Out, L, 'index.html')), 'class="notice"'), L);
+            end
+        end
+
         function testHtmlComparesTheArchitectures(tc)
             % an automatic run of two ranked stand-ins, S1 of 52 kg and S2 of 50 kg, shows
             % S2: the page compares the candidates (arch-compare: each code with its
@@ -754,7 +772,7 @@ end
 function w = asciiTurkish()
 % Turkish words of the report texts written without a Turkish letter: none may stand on
 % an English page (the letters themselves are checked apart).
-w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane', 'PDF s.', ...
+w = {'her biri', 'statik', 'Tablo', 'seviye', 'kademede', 'ara mil', 'pervane', 'PDF s.', 'dipnot', ...
     'deneysel', 'Mimari', 'Gruplara', 'elendi', 'Aday', 'otomatik', 'Taslak', 'Durum', 'Etiket'};
 end
 

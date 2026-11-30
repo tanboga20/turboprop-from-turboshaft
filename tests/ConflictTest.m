@@ -150,10 +150,16 @@ classdef ConflictTest < matlab.unittest.TestCase
             c = conflictOf(reg, 'n_prop_rpm');
             tc.verifyEqual(c.hi, 60 * gbd.phys.isa(0) / (pi * 2.67), 'AbsTol', 1e-9);   % 2434.13 rpm
             tc.verifyTrue(any(strcmp(c.with, 'D_prop_m')));
-            % the reason in both languages, the bound of the advice rounded down
-            tc.verifySubstring(c.msg_tr, 'statik uç Mach 1''e ulaşıyor (ses üstü uç hızı)');
+            % the reason in both languages with the static tip Mach number at the speed
+            % entered, as the other tip conflicts give theirs (π 2,67 m 2500 rpm/60 over
+            % a(0) = 340,29 m/s is 1,0271), the bound of the advice rounded down
+            tc.verifyEqual(reg.value('M_tip_static'), 1.0271, 'AbsTol', 5e-5);
+            tc.verifySubstring(c.msg_tr, ['statik uç Mach 1''e ulaşıyor (ses üstü uç hızı; bu devirde ' ...
+                'M_tip_static = ' gbd.ui.fmt(reg.value('M_tip_static'), 'tr') ')']);
+            tc.verifySubstring(c.msg_tr, 'M_tip_static = 1,0271)');
             tc.verifySubstring(c.msg_tr, '2.434,1 rpm');
-            tc.verifySubstring(c.msg_en, 'static tip Mach number reaches 1 (supersonic tip speed)');
+            tc.verifySubstring(c.msg_en, ['static tip Mach number reaches 1 (supersonic tip speed; at this ' ...
+                'speed M_tip_static = 1.0271)']);
             tc.verifySubstring(c.msg_en, '2,434.1 rpm');
             reg.set('n_prop_rpm', 2400); tc.verifyEmpty(reg.conflicts());
         end

@@ -1550,10 +1550,11 @@ end
 end
 
 function t = summaryRows(res, lang)
-% The summary table: one row per group of the result (R.groups: the planet counts of
-% M1), the lightest design within the mass limit (R.best_N) described by its
+% The summary table: one row per group of the result (R.groups, such as the planet
+% counts), the design selected within the limits (R.best_N) described by its
 % architecture (gbd.arch.catalog) in the format of lang, the selected one (R.best)
-% marked. Empty without a successful run.
+% marked; a group without one gives the reason in its state (gbd.report.emptyGroupText).
+% Empty without a successful run.
 names = {'group', 'teeth', 'modules', 'i', 'mass', 'state'};
 t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
     'VariableNames', names);
@@ -1565,7 +1566,7 @@ a = archOf(res);
 for j = 1:numel(R.groups)
     L = R.best_N{j};
     if isempty(L)
-        row = {R.groups(j).label, "", "", "", "", gbd.ui.str('sum_no_design', lang)};
+        row = {R.groups(j).label, "", "", "", "", gbd.report.emptyGroupText(R, j, lang)};
     else
         d = a.describe(L, lang);
         state = "";

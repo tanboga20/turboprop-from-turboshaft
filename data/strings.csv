@@ -151,7 +151,9 @@ sum_mass;Toplam kütle;Total mass
 sum_safety;En düşük emniyet katsayıları;Lowest safety factors
 sum_safety_value;S_H = %s, S_F = %s (seçilen tasarım);S_H = %s, S_F = %s (selected design)
 sum_per_group;Gruplara göre en hafif kütle;Lightest mass per group
-sum_no_design;kütle sınırı içinde tasarım yok;no design within the mass limit
+sum_no_set;diş takımı yok;no tooth set
+sum_no_valid;geçerli tasarım yok;no valid design
+sum_no_within;sınırlar içinde tasarım yok;no design within the limits
 sum_architectures;Mimariler;Architectures
 sum_rank_value;%s. sıra · %s kg;rank %s · %s kg
 ui_title;Turboprop Dişli Kutusu Ön Tasarımı;Turboprop Gearbox Preliminary Design

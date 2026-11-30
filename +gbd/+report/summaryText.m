@@ -12,14 +12,15 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   S_H and S_F of the design when its trace holds a stage entry: the smallest values of
 %   the '>=' checks of the entries stage1 and stage2 whose quantity starts with S_H or
 %   S_F, at the rated torque (not the static ones, named ',st' at their end). Then a
-%   heading and, for each group of the result (R.groups, such as the planet counts of
-%   M1), the lightest mass of its selected design, or that it has none within the mass
-%   limit. An automatic run adds a heading and a line for each architecture it
-%   screened or searched, in catalog order: its rank and mass, or its state and the
-%   reason it was screened out or failed. When res.ok is false the text is the message
-%   of the run in that language, as the run wrote it. Every number carries its unit;
-%   masses and the offset have two decimals. The texts of the lines come from the
-%   dictionary data/strings.csv (sum_*, arch_label_*, arch_status_*).
+%   heading and, for each group of the result (R.groups, such as the planet counts), the
+%   lightest mass of its selected design, or why it has none (gbd.report.emptyGroupText:
+%   no tooth set, no valid design or none within the limits of the selection). An
+%   automatic run adds a heading and a line for each architecture it screened or
+%   searched, in catalog order: its rank and mass, or its state and the reason it was
+%   screened out or failed. When res.ok is false the text is the message of the run in
+%   that language, as the run wrote it. Every number carries its unit; masses and the
+%   offset have two decimals. The texts of the lines come from the dictionary
+%   data/strings.csv (sum_*, arch_label_*, arch_status_*).
 %   Numbers are written in the format of lang (gbd.ui.fmt: 78,71 kg in Turkish, 78.71 kg
 %   in English), as the interface shows them; with numbers 'point' they have a decimal
 %   point and no digit grouping in both languages, as in the HTML report and the MATLAB
@@ -77,7 +78,7 @@ rows(end + 1, :) = {T.sum_per_group, ''};
 for j = 1:numel(R.groups)
     L = R.best_N{j};
     if isempty(L)
-        value = T.sum_no_design;
+        value = gbd.report.emptyGroupText(R, j, lang);
     else
         value = sprintf('%s kg', num(L.mass.total, 2));
     end

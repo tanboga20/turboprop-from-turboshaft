@@ -6,7 +6,8 @@ classdef M4Test < matlab.unittest.TestCase
 %   catalog entry; the counts of its tooth-count rules against a recount independent of
 %   the code under test; that run (its time, its trace and texts, the result and the
 %   design key, the blocks each design is built from and its masses and housing against
-%   an independent computation, its description and summary, its drawing and figures);
+%   an independent computation, its description and summary, the cause each planet
+%   count without a design gives in the summary and the window, its drawing and figures);
 %   the first stage of the PT6 turboshaft against the rules; and the runs that stop: no
 %   tooth set with five planets, no valid design and the mass limit.
 %   No run here stops on the pitch line speed limit of 100 m/s: a search over the
@@ -211,6 +212,43 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual(gbd.arch.m4.describe(L, 'en').name, 'M4, coaxial single planetary stage');
             tc.verifyEqual(gbd.arch.genericName('M4', 'en'), 'M4 · single planetary stage');
             tc.verifyError(@() gbd.arch.m4.describe(L, 'de'), 'gbd:ui:lang');
+        end
+
+        function testGroupRowsNameTheirCause(tc)
+            % a planet count without a selected design says why, in the summary and in
+            % the window's table, in both languages: N = 4 has tooth sets but no valid
+            % design (none of its sets passes with a module of the list), N = 5 has no
+            % tooth set (five planets leave no tip gap at i = 6); N = 3 has the selected
+            % design
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual([res.R.n_sets; res.R.n_designs], [19 5 0; 19 0 0]);
+            words = struct('tr', {{'geçerli tasarım yok', 'diş takımı yok'}}, ...
+                'en', {{'no valid design', 'no tooth set'}});
+            app = GearboxDesigner('Visible', 'off');
+            tc.addTeardown(@delete, app);
+            enterStudy(app);
+            setValue(app, 'axis_layout', 'coaxial');
+            setValue(app, 'architecture', 'M4');
+            setValue(app, 'n_out_rpm', 9000);
+            setValue(app, 'n_prop_rpm', 1500);
+            setValue(app, 'm_max_kg', 1000);
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                T = gbd.ui.str(L);
+                mass = [gbd.ui.fmt(res.R.best.mass.total, L, 'Decimals', 2) ' kg'];
+                [~, rows] = gbd.report.summaryText(res, L);
+                k = find(strcmp(rows(:, 1), T.sum_per_group));
+                tc.verifyEqual(rows(k + 1:end, :), {'  N = 3', mass; '  N = 4', words.(L){1}; ...
+                    '  N = 5', words.(L){2}}, L);
+                setLanguage(app, L);
+                t = summaryTable(app);
+                tc.verifyEqual(t.group', ["N = 3" "N = 4" "N = 5"], L);
+                tc.verifyEqual(t.state', string([{T.ui_row_selected}, words.(L)]), L);
+                tc.verifyEqual(t.mass(2:3)', ["" ""], L);
+            end
         end
 
         function testDrawM4UsesDesignDimensions(tc)

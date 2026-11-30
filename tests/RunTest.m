@@ -192,7 +192,9 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifySubstring(txt, comma(sprintf('%.2f', minSH(b))));
             tc.verifySubstring(txt, comma(sprintf('%.2f', minSF(b))));
             tc.verifySubstring(txt, comma(sprintf('%.2f kg', b.mass.total)));
-            tc.verifyFalse(contains(txt, 'kütle sınırı içinde tasarım yok'));
+            for w = {'diş takımı yok', 'geçerli tasarım yok', 'sınırlar içinde tasarım yok'}   % every group has a design
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
         end
 
         function testSummaryWithDecimalPoint(tc)
@@ -303,8 +305,12 @@ classdef RunTest < matlab.unittest.TestCase
             tc.assertTrue(res.ok);
             tc.assertEmpty(res.R.best_N{1});
             tc.assertGreaterThan(res.R.n_designs(1), 0);
-            tc.verifySubstring(gbd.report.summaryText(res, 'tr'), 'kütle sınırı içinde tasarım yok');
-            tc.verifySubstring(gbd.report.summaryText(res, 'en'), 'no design within the mass limit');
+            % its valid designs are all above the limit: the group says so, not that it
+            % has no design or no tooth set
+            [~, rows] = gbd.report.summaryText(res, 'tr');
+            tc.verifyEqual(rows(strcmp(rows(:, 1), '  N = 3'), 2), {'sınırlar içinde tasarım yok'});
+            [~, rows] = gbd.report.summaryText(res, 'en');
+            tc.verifyEqual(rows(strcmp(rows(:, 1), '  N = 3'), 2), {'no design within the limits'});
             % the notes of the selection name that value as the trace shows it: a dash
             k = find(strcmp({res.trace.id}, 'select'));
             e = res.trace(k);

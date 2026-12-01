@@ -23,10 +23,18 @@ function e = planetaryStage(id, txt, lead, t, s, ns, in, opt)
 %               a sun the engine output shaft drives (T_design, n_out)
 %     sizing    (optional) for a stage sized at another sun torque and speed than those
 %               of its drive, a struct with T and n, the lead rows of that torque and
-%               speed (the second stage of M2, sized once for all its pairs at the upper
-%               end of their ratio band: struct('T', 'T_s2', 'n', 'n_s2'), with ns that
-%               speed); the guide then gives the sun torque and speed as these rows,
+%               speed (the second stage of M2, sized once for all its pairs at their
+%               largest sun torque and speed: struct('T', 'T_s2', 'n', 'n_s2'), with ns
+%               that speed); the guide then gives the sun torque and speed as these rows,
 %               T_s = T_s2 and n_s = n_s2, and the architecture says how they follow
+%     tag       (optional) the stage's number as the rows of the entries two planetary
+%               stages share carry it ('1': L_10,mis,1 of layout.bearings), by which
+%               the reading of its module names its planet bearing; '' or none for a
+%               stage alone
+%     output    (optional) false for a carrier that drives a further stage, not the
+%               propeller (the first stage of M2): the reading of a module its planet
+%               bearing sets then names the speed of the carrier among the levers of the
+%               centrifugal load; true or none for a carrier that is the output
 %   Inputs after lead: K_tr, K_gamma of the planet count, psi, the smallest post gap,
 %   the module list, Y_M of the sun and ring and of the planet, the ring material and
 %   its static life factors, the rating factors every stage shares, then v_max. Outputs:
@@ -45,9 +53,10 @@ function e = planetaryStage(id, txt, lead, t, s, ns, in, opt)
 %   (each defined here, whatever stage comes before), the contact and root stresses and
 %   safety factors of both meshes and the static check with their sources; each of them
 %   with this stage's numbers; the checks with their margins and units, the one that
-%   governs and the module taken; the steps its dimensions feed (layout.bearings, mass,
-%   select); and the fixed assumptions of the rating (gearAssumptions). txt.guide adds
-%   the architecture's own items.
+%   governs, the module taken and what fails at the next smaller module the post gap
+%   allows (gbd.arch.entries.smallerModule); the steps its dimensions feed
+%   (layout.bearings, mass, select); and the fixed assumptions of the rating
+%   (gearAssumptions). txt.guide adds the architecture's own items.
 
 st = opt.stage;
 inputs = [lead; {
@@ -129,7 +138,14 @@ else
 end
 smaller = [];
 if all(isKey(V, torque))
-    smaller = below(t, s, prod(cellfun(@(name) V(name).x, torque)), ns, in);
+    smaller = gbd.arch.entries.smallerModule(t, s, prod(cellfun(@(name) V(name).x, torque)), ns, in, opt.v_max);
+end
+stage = struct('tag', '', 'output', true);   % the stage as the reading of its module names it
+if isfield(opt, 'tag')
+    stage.tag = opt.tag;
+end
+if isfield(opt, 'output')
+    stage.output = opt.output;
 end
 G = cell(1, 2);
 for k = 1:2
@@ -137,30 +153,12 @@ for k = 1:2
     lang = lang{k};
     base = struct('purpose', purpose(lang), 'method', {fill([drive(ratio, sizing, lang), method(lang, in)], names)}, ...
         'design', {design(names, ratio, sizing, t.zs <= t.zp)}, ...
-        'meaning', {gearMeaning(V, checks, in, lang, {'m', s.m, smaller}, floor, 'T_s')}, ...
+        'meaning', {gearMeaning(V, checks, in, lang, {'m', s.m, smaller, stage}, floor, 'T_s')}, ...
         'next', {fill(next(lang), names)}, ...
         'assumptions', {gearAssumptions(V, in, lang, 'planetary', struct('v', 'v_sp', 'm', 'm'))});
     G{k} = guideOf(V, txt, base, lang);
 end
 e = assemble(id, txt, inputs, rows, checks, G{:});
-end
-
-function b = below(t, s, Ts, ns, in)
-% The next smaller module than the stage's that the post gap allows, sized at the
-% stage's sun torque Ts and speed ns as legacy size_stage2 sizes it (planet_stage, face
-% width ceil(psi2 min(d_s, d_p))): its module m, whether its gears pass (gears_ok) and
-% the reading of its planet bearing (bearing: L_10,mis and s_0, the one nearest its
-% limit); [] when no smaller module leaves the post gap.
-b = [];
-smaller = in.modules(in.modules < s.m & in.modules * t.gap >= in.post_gap_min);
-if isempty(smaller)
-    return
-end
-m = smaller(end);
-x = planet_stage(t.zs, t.zp, t.zr, t.N, m, ceil(in.psi2 * min(t.zs * m, t.zp * m)), Ts, ns, in);
-b = struct('m', m, 'gears_ok', x.gears_ok, 'bearing', gbd.arch.select.reading({
-    'L_10,mis',  x.brg.L10_mission,  '>=', in.L10_req, 'h'
-    's_0',       x.brg.s0,           '>=', in.s0_min,  '–'}));
 end
 
 % ---------------------------------------------------------------- the guide

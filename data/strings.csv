@@ -93,6 +93,7 @@ srcnote_37;seçilen çiftin gerçek torku;actual torque of the selected pair
 srcnote_38;n_c, ara mil;n_c, intermediate shaft
 srcnote_39;ara mil torku T_design i_1;intermediate shaft torque T_design i_1
 srcnote_40;pencerenin alt ucundaki devir;speed at the lower end of the window
+srcnote_41;değerlendirilen geçerli tasarımlar;evaluated valid designs
 fig_view_title;%s (seçilen tasarım);%s (selected design)
 fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
 fig_pinion;pinyon;pinion

@@ -31,14 +31,16 @@ function [tr, en] = emptyMessage(D, why, lim, pruned)
 %   it the other way round.
 %   With exactly one valid design the mass message has its own wording: the limit
 %   removed the one valid design, that design's mass, and the later limits it fails
-%   too, without counts.
+%   too, without counts; with one valid design evaluated and pairs pruned, it says that
+%   the limit removed the one valid design evaluated and words the later limits that
+%   design fails as for one valid design.
 %   pruned (optional; gbd.arch.select.apply) is what a pruned search left unevaluated, a
 %   struct with n and noun (gbd.arch.select.causes). With n > 0, D holds the designs the
 %   search evaluated: the counts of the message are said to be over those designs, and
 %   the message names the n left unevaluated and why (the lower bound of the mass of each
-%   lay above the larger of the mass limit and the lightest valid design found so far,
-%   or above the band of its group; gbd.arch.select.prunedSearch). The lightest valid
-%   design is always evaluated, so its mass is that of every valid design.
+%   lay above the larger of the mass limit and the mass of the lightest valid design
+%   found so far, or above the band of its group; gbd.arch.select.prunedSearch). The
+%   lightest valid design is always evaluated, so its mass is that of every valid design.
 %   An architecture run gives it as the message of the checks that these filters fail:
 %   m_total <= m_max of the mass entry, v <= v_max of a stage entry and n_keep >= 1 of
 %   the select entry (gbd.arch.select.apply).
@@ -143,13 +145,14 @@ end
 num = gbd.ui.fmt(pruned.n, lang);
 if strcmp(lang, 'tr')
     s = sprintf(['; %s %s değerlendirilmedi: her birinin kütle alt sınırı kütle sınırının ve o ana dek ' ...
-        'bulunan en hafif geçerli tasarımın büyüğünü ya da grubunun bandını aşıyordu'], num, pruned.noun.tr);
+        'bulunan en hafif geçerli tasarımın kütlesinin büyüğünü ya da grubunun bandını aşıyordu'], num, ...
+        pruned.noun.tr);
 else
     words = {pruned.noun.en, 'were'; pruned.noun.en_one, 'was'};
     k = 1 + (pruned.n == 1);
     s = sprintf(['; %s %s %s not evaluated: the lower bound of the mass of each lay above the larger of ' ...
-        'the mass limit and the lightest valid design found so far, or above the band of its group'], ...
-        num, words{k, 1}, words{k, 2});
+        'the mass limit and the mass of the lightest valid design found so far, or above the band of its ' ...
+        'group'], num, words{k, 1}, words{k, 2});
 end
 end
 
@@ -159,7 +162,8 @@ function s = massMessage(n, m_max, lightest, later, tr, num, pruned)
 % limit and the minimum axis offset remove too (later; a limit left out at 0); in
 % Turkish when tr, else in English, the counts written by num. One valid design has its
 % own wording (oneMassMessage). pruned: the candidates a pruned search left unevaluated
-% ([] for none), whose count and reason follow the counts.
+% ([] for none), whose count and reason follow the counts; one design evaluated keeps
+% the later limits of oneMassMessage (laterOfOne).
 if n == 1 && isempty(pruned)
     s = oneMassMessage(m_max, lightest, later, tr);
     return
@@ -183,6 +187,9 @@ if tr
     too = '';
     if ~isempty(items)
         too = ['; bunlardan ' strjoin(items, ' ve ')];
+    end
+    if n == 1
+        too = laterOfOne(later, true);
     end
     s = sprintf(['Kütle sınırı sağlanamıyor: sınır %s eledi (m_max_kg = %s kg; en hafif geçerli tasarım ' ...
         '%s kg)%s%s. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri ' ...
@@ -208,6 +215,9 @@ too = '';
 if ~isempty(items)
     too = ['; ' strjoin(items, ' and ')];
 end
+if n == 1
+    too = laterOfOne(later, false);
+end
 s = sprintf(['The mass limit cannot be met: it removed %s (m_max_kg = %s kg; the lightest valid ' ...
     'design is %s kg)%s%s. No valid design is within the limit; raise m_max_kg or change the inputs ' ...
     '(the mass model is rough, see the mass step).'], all_, m_max, lightest, too, notEvaluated(pruned, lang));
@@ -217,25 +227,32 @@ function s = oneMassMessage(m_max, mass, later, tr)
 % The message when the mass limit removed the one valid design, of mass mass, with
 % m_max_kg and that mass as text and the later limits (later > 0) the design fails too;
 % in Turkish when tr, else in English.
+too = laterOfOne(later, tr);
 if tr
-    items = {'çevre hızı sınırını da aşıyor', 'en küçük eksen kaçıklığının da altında kalıyor'};
-    too = '';
-    if any(later > 0)
-        too = ['; tasarım ' strjoin(items(later > 0), ' ve ')];
-    end
     s = sprintf(['Kütle sınırı sağlanamıyor: sınır tek geçerli tasarımı eledi (m_max_kg = %s kg; ' ...
         'bu tasarım %s kg)%s. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da ' ...
         'girdileri değiştirin (kütle modeli kabadır, mass adımına bakın).'], m_max, mass, too);
     return
 end
-items = {'exceeds the pitch line speed limit', 'is below the minimum axis offset'};
-too = '';
-if any(later > 0)
-    too = ['; the design also ' strjoin(items(later > 0), ' and ')];
-end
 s = sprintf(['The mass limit cannot be met: it removed the one valid design (m_max_kg = %s kg; ' ...
     'that design is %s kg)%s. No valid design is within the limit; raise m_max_kg or change the ' ...
     'inputs (the mass model is rough, see the mass step).'], m_max, mass, too);
+end
+
+function s = laterOfOne(later, tr)
+% The later limits (later > 0) the one valid design fails too, after a semicolon, in
+% Turkish when tr, else in English; '' when it fails none.
+s = '';
+if ~any(later > 0)
+    return
+end
+if tr
+    items = {'çevre hızı sınırını da aşıyor', 'en küçük eksen kaçıklığının da altında kalıyor'};
+    s = ['; tasarım ' strjoin(items(later > 0), ' ve ')];
+else
+    items = {'exceeds the pitch line speed limit', 'is below the minimum axis offset'};
+    s = ['; the design also ' strjoin(items(later > 0), ' and ')];
+end
 end
 
 function [m_max, lightest] = masses(limit, lightest, lang)

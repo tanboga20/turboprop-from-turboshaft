@@ -92,6 +92,24 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyNumElements(findobj(ax, 'Tag', 'planet', 'Type', 'surface'), res.R.best.t.N);
         end
 
+        function testGuideWordsOfTheRingAndTheSun(tc)
+            % the Turkish teeth.rules method names z_r as the number of the ring's teeth;
+            % the critical method carries the sun at mid-span in the one sentence M2 uses
+            e = entryOf(tc.Res.trace, 'teeth.rules');
+            tc.verifyTrue(startsWith(e.guide_tr.method{1}, ['Takım ve oran: çemberin diş sayısı z_r = z_s + 2·z_p ' ...
+                '(eş eksenli kademe);']), e.guide_tr.method{1});
+            tc.verifyFalse(contains(strjoin(e.guide_tr.method, ' '), 'çemberin dişi'));
+            c = entryOf(tc.Res.trace, 'layout.critical');
+            tc.verifyEqual(c.guide_tr.method{1}, ['Giriş mili (yüzer güneş mili): boyu L_in, güneşin diş genişliğine ' ...
+                'ΔL_in payı eklenerek bulunur. Mil güneşi disk olarak taşır (m_d,in = 0,7·ρ·π·d_s²·b_1/4); güneş ' ...
+                'açıklığın ortasında, en esnek yerde sayılır: milin ucuna yakın gerçek yerine göre ihtiyatlıdır:' ...
+                newline 'L_in = b_1 + ΔL_in']);
+            tc.verifyEqual(c.guide_en.method{1}, ['The input shaft (the floating sun shaft): its length L_in is the ' ...
+                'face width of the sun plus the allowance ΔL_in, and it carries the sun as a disc ' ...
+                '(m_d,in = 0.7·ρ·π·d_s²·b_1/4) at mid-span, the most flexible place: conservative against its real ' ...
+                'place near the end of the shaft:' newline 'L_in = b_1 + ΔL_in']);
+        end
+
         function testDrawnClosesItsFigureOnError(tc)
             % the helper of the tests leaves no hidden figure open when the draw throws
             res = tc.Res;
@@ -119,8 +137,10 @@ classdef M4Test < matlab.unittest.TestCase
             % layout.bearings the gyroscopic load case, and the note of teeth.rules calls 17
             % teeth marginally undercut: each is the fixture's text with the part written
             % below replaced. What the rating and the propeller model leave out are assumptions,
-            % which the guide states, no longer in the notes: the note of layout.critical
-            % is the fixture's again. Each mesh of stage1 adds its limit of the face load factor,
+            % which the guide states, no longer in the notes; the note of layout.critical
+            % says that the sun at mid-span is at the most flexible place, conservative
+            % against its real place: with that part taken out it is the fixture's again.
+            % Each mesh of stage1 adds its limit of the face load factor,
             % K_Hβ,lim,sp and K_Hβ,lim,pr, which are taken out (each must be there). The
             % note of layout.bearings gives the basis of the planet bearing's ratings as it
             % has been checked since, the sentence written below. For their guides
@@ -235,9 +255,20 @@ classdef M4Test < matlab.unittest.TestCase
             E(k).inputs = withoutRows(tc, E(k).inputs, operands);
             k = find(strcmp({E.id}, 'mass'));                  % the propeller shaft's share of m_shafts
             E(k).outputs = withoutRows(tc, E(k).outputs, {'m_shaft,prop'});
-            k = find(strcmp({E.id}, 'layout.critical'));         % its note the fixture's again
+            k = find(strcmp({E.id}, 'layout.critical'));         % the sun at mid-span, conservative
             was = entryOf(fixture, 'layout.critical');
-            tc.verifyEqual({E(k).note_tr, E(k).note_en}, {was.note_tr, was.note_en});
+            span = struct('was_tr', 'güneş m_d,in açıklığın ortasında disk olarak hesaplanır', ...
+                'now_tr', ['güneş m_d,in açıklığın ortasında, en esnek yerde disk olarak hesaplanır (milin ucuna ' ...
+                'yakın gerçek yerine göre ihtiyatlı)'], ...
+                'was_en', 'with the sun m_d,in as a disc at mid-span, the shaft''s own mass', ...
+                'now_en', ['with the sun m_d,in as a disc at mid-span, the most flexible place (conservative against ' ...
+                'its real place near the end of the shaft), the shaft''s own mass']);
+            for lang = {'tr', 'en'}
+                f = ['note_' lang{1}];
+                tc.verifySubstring(was.(f), span.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), span.(['was_' lang{1}]), span.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
             k = find(strcmp({E.id}, 'select'));
             was = entryOf(fixture, 'select');
             now = E(k);

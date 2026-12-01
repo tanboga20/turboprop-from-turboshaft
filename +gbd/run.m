@@ -24,7 +24,9 @@ function res = run(src, varargin)
 %        derived.tip (gbd.arch.sharedEntries on gbd.arch.baseInputs); a failed
 %        check stops the run, the message naming the check (gbd.trace.checkMessage);
 %        once the run shows an architecture (forced, or the first of the ranking), the
-%        part 'next' of derived.torque names its stage entries (sharedEntries 'stages');
+%        part 'next' of derived.torque names its stage entries (sharedEntries 'stages')
+%        and, when its teeth.rules counts pairs of tooth sets (n_pairs), derived.ratio
+%        counts them too (sharedEntries 'pairs');
 %     3. the screening, entry arch.screen (gbd.arch.screen); the run stops when the
 %        forced architecture does not pass, or in an automatic run when none does, with a
 %        message that names the architecture or each of them with its reason, a line
@@ -263,7 +265,9 @@ end
 function res = show(res, rec, c, select)
 % res showing candidate c: its entries after the screening, then the entry select of
 % an automatic run ([] in a forced one). The part 'next' of derived.torque then names
-% the stage entries of c by id and title (gbd.arch.sharedEntries 'stages').
+% the stage entries of c by id and title (gbd.arch.sharedEntries 'stages'), and
+% derived.ratio counts pairs of tooth sets when the entry teeth.rules of c counts pairs
+% (its output n_pairs; gbd.arch.sharedEntries 'pairs').
 for e = reshape(c.trace, 1, [])
     rec.add(e);
 end
@@ -275,6 +279,11 @@ k = find(strcmp({res.trace.id}, 'derived.torque'), 1);
 stages = ~cellfun(@isempty, regexp({res.trace.id}, '^stage\d+$', 'once'));
 if ~isempty(k)
     res.trace(k) = gbd.arch.sharedEntries('stages', res.trace(k), res.trace(stages));
+end
+r = find(strcmp({res.trace.id}, 'derived.ratio'), 1);
+t = find(strcmp({c.trace.id}, 'teeth.rules'), 1);
+if ~isempty(r) && ~isempty(t) && any(strcmp(c.trace(t).outputs.name, 'n_pairs'))
+    res.trace(r) = gbd.arch.sharedEntries('pairs', res.trace(r));
 end
 res.arch = c.code;
 res.R = c.R;

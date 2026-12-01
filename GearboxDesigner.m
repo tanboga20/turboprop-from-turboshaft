@@ -86,11 +86,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   next run. The fifth tab, the history, lists every finished run, newest first, the
 %   last 50 (History): its time, inputs (values and sources) and summary (architecture
 %   and mode, teeth, N, mass, or the message of a run without a design), and for the
-%   runs of this session the result itself. Its actions on the selected row: load the
-%   inputs (the result shown then stale), show the result (in every view at once, its
-%   inputs loaded; a run of an earlier session is computed again), delete, and clear
-%   the history after asking. Its file holds inputs and summaries only; a missing or
-%   unreadable one starts an empty history. Two windows may share one file: before each
+%   runs of this session the result without the valid designs of its search. Its
+%   actions on the selected row: load the inputs (the result shown then stale), show
+%   the result (in every view at once, its inputs loaded; a run of an earlier session is
+%   computed again), delete, and clear the history after asking. Its file holds inputs
+%   and summaries only; a missing or unreadable one starts an empty history, and an
+%   entry of another form is left out. A summary that cannot be made (the description
+%   of the result fails) keeps the row with the mass and the messages, and its error is
+%   shown in red under Compute. Two windows may share one file: before each
 %   write a window reads the file again and merges it with its own list by entry (its
 %   time and a random id written with it), so the runs of the other window stay, and a
 %   run deleted or cleared in one window does not come back from the other. The last tab, FEA (T700), needs no run and
@@ -2214,10 +2217,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % A finished run in the history, newest first: its number, the time, a random
             % id, the inputs (values and sources), its summary and, for this session, res
             % itself without the valid designs of its search (withoutDesigns); the oldest
-            % beyond HISTORY_SIZE go. The runs another window wrote to
-            % the file meanwhile are merged in first, so the number follows theirs. Never
-            % raises: the history does not stop a run (a file that cannot be written is
-            % left as it is).
+            % beyond HISTORY_SIZE go. The runs another window wrote to the file meanwhile
+            % are merged in first, so the number follows theirs. The file does not stop a
+            % run: one that cannot be read or written is left as it is. A summary that
+            % fails (runSummary) keeps the row with what it has, the mass and the
+            % messages, and its error is raised once the row is in, so that compute shows
+            % it in red.
+            [summary, failed] = runSummary(res);
             try
                 syncHistory(app);
                 no = 1;
@@ -2233,7 +2239,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [~, id] = fileparts(tempname);      % random, whatever the state of rng
                 e = struct('no', no, 'time', convertTo(datetime('now'), 'datenum'), 'id', id, ...
                     'inputs', struct('values', values, 'sources', sources), ...
-                    'summary', runSummary(res), 'result', {withoutDesigns(res)});
+                    'summary', summary, 'result', {withoutDesigns(res)});
                 app.History = [e, app.History(1:min(end, app.HISTORY_SIZE - 1))];
                 try
                     saveHistory(app);
@@ -2241,6 +2247,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
                 refreshHistory(app, false);
             catch
+            end
+            if ~isempty(failed)
+                rethrow(failed);
             end
         end
 
@@ -2797,7 +2806,8 @@ function tf = isSummary(s)
 % A run summary whose fields have the types runSummary writes: text rows, ok a logical
 % (or a number that is not NaN), N and mass real numbers, not logical, NaN for none
 % (fields it lacks take their defaults); N may also be the planet counts of several
-% stages as text, '3 + 5'.
+% stages as a text row, '3 + 5'. Anything else, a struct array or a text N of another
+% form among them, is false, never an error.
 tf = isstruct(s) && isscalar(s);
 for f = {'arch', 'mode', 'teeth', 'message_tr', 'message_en'}
     tf = tf && (~isfield(s, f{1}) || (ischar(s.(f{1})) && (isempty(s.(f{1})) || isrow(s.(f{1})))));
@@ -2806,7 +2816,7 @@ if tf && isfield(s, 'ok')
     tf = isscalar(s.ok) && (islogical(s.ok) || (isnumeric(s.ok) && isreal(s.ok) && ~isnan(s.ok)));
 end
 for f = {'N', 'mass'}
-    counts = strcmp(f{1}, 'N') && isfield(s, 'N') && ischar(s.N) ...
+    counts = tf && strcmp(f{1}, 'N') && isfield(s, 'N') && ischar(s.N) && isrow(s.N) ...
         && ~isempty(regexp(s.N, '^\d+( \+ \d+)+$', 'once'));
     tf = tf && (~isfield(s, f{1}) || counts || (isnumeric(s.(f{1})) && isscalar(s.(f{1})) ...
         && isreal(s.(f{1})) && ~isinf(s.(f{1}))));
@@ -2863,27 +2873,35 @@ for f = reshape(fieldnames(s), 1, [])
 end
 end
 
-function s = runSummary(res)
+function [s, err] = runSummary(res)
 % The summary of a run result for the history: its architecture and mode, whether it
 % passed, the mass of its selected design, its tooth counts (the description of its
 % architecture without the planet counts) and its planet count: the count of its one
 % planetary stage as a number, or those of several stages as text ('3 + 5', as the 3-D
 % view writes them), all read from the description (the catalog's describe), its
-% messages. A result without a selected design keeps NaN and ''.
+% messages. A result without a selected design keeps NaN and ''. err is [] or the error
+% that stopped the summary after its messages (the design, its mass or its
+% description): s then keeps what was read before it, and addHistory raises err.
+err = [];
 s = summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
     'message_tr', char(res.message), 'message_en', char(res.message_en)));
-L = designOf(res);
-if isempty(L)
-    return
-end
-s.mass = double(L.mass.total);              % before anything of the architecture
-d = archOf(res).describe(L, 'tr');
-counts = regexp(d.teeth, '·\s*N[₀-₉]* = (\d+)', 'tokens');
-s.teeth = strtrim(regexprep(d.teeth, '\s*·\s*N[₀-₉]* = \d+', ''));
-if isscalar(counts)
-    s.N = str2double(counts{1}{1});
-elseif ~isempty(counts)
-    s.N = strjoin(cellfun(@(c) c{1}, counts, 'UniformOutput', false), ' + ');
+try
+    L = designOf(res);
+    if isempty(L)
+        return
+    end
+    s.mass = double(L.mass.total);          % before anything of the architecture
+    d = archOf(res).describe(L, 'tr');
+    counts = regexp(d.teeth, '·\s*N[₀-₉]* = (\d+)', 'tokens');
+    teeth = strtrim(regexprep(d.teeth, '\s*·\s*N[₀-₉]* = \d+', ''));
+    N = NaN;
+    if isscalar(counts)
+        N = str2double(counts{1}{1});
+    elseif ~isempty(counts)
+        N = strjoin(cellfun(@(c) c{1}, counts, 'UniformOutput', false), ' + ');
+    end
+    [s.teeth, s.N] = deal(teeth, N);
+catch err
 end
 end
 

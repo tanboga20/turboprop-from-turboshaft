@@ -3,11 +3,15 @@ function why = shaftFailure(shafts, prop, ptop, in)
 %   why = gbd.arch.layout.shaftFailure(shafts, prop, ptop, in)
 %
 %   The validity of the shafts of a design with floating sun shafts and a propeller
-%   shaft, in the order the architecture runs check them. shafts is a struct array of
-%   the sun shafts in their order, with the fields name ('in', 'mid': the names of the
-%   readings), x (the gbd.arch.layout.quillShaft output, [] when the shaft finds no
-%   diameter) and top (its second output, the checks at the largest diameter); prop and
-%   ptop the outputs of gbd.arch.layout.propShaft; in the legacy-form inputs. why is {}
+%   shaft, in the order the architecture runs check them. It serves an architecture
+%   whose own shafts float without a bearing in the gearbox (M2, M4): of the bearings,
+%   only those of the propeller shaft are checked for DN. Own shafts on bearings, with
+%   their DN rows (M0, M3), are not in it; they come with the architectures that have
+%   them. shafts is a struct array of the sun shafts in their order, with the fields name
+%   ('in', 'mid': the names of the readings), x (the gbd.arch.layout.quillShaft output, []
+%   when the shaft finds no diameter) and top (its second output, the checks at the
+%   largest diameter); prop and ptop the outputs of gbd.arch.layout.propShaft; in the
+%   legacy-form inputs. why is {}
 %   when the shafts pass, else {cause, reading} for gbd.arch.select.countCause:
 %     shaft     the first sun shaft without a diameter, then the propeller shaft
 %               (gbd.arch.layout.shaftReading of its checks at the largest diameter)

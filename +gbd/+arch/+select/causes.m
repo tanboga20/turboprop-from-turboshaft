@@ -34,8 +34,8 @@ function [tr, en] = causes(code, c, win, noun)
 %   'çift sayısıyla', 'with the number of pairs'); gbd.arch.m2.run counts pairs of the
 %   sets of its two stages. A cause of one stage (<stage>_*) whose count has the field
 %   sets, the distinct sets of that stage it stopped, adds them after its count
-%   ('49,172 (1,925 first-stage sets)'), so that the message meets the counts of the
-%   trace.
+%   ('49,172 (1,896 first-stage sets)'), so that the message meets the counts of the
+%   trace. A total of one is counted in the singular (en_one).
 %   Error gbd:arch:cause for a field that is none of these causes.
 
 if nargin < 4 || isempty(noun)
@@ -59,15 +59,19 @@ tr = sprintf(['%s: %s %s bulundu, ancak hiçbiri geçerli bir tasarım vermedi. 
     '(%s): %s.%s İzinli oran aralığı (%s): %s.'], code, gbd.ui.fmt(sum(n), 'tr'), noun.tr, noun.by_tr, ...
     strjoin(arrayfun(@(j) part(j, 'tr'), k, 'UniformOutput', false), '; '), best{1}, code, ...
     gbd.arch.windowText(win, 'tr'));
+counted = noun.en;
+if sum(n) == 1
+    counted = noun.en_one;
+end
 en = sprintf(['%s: %s %s found, but none gives a valid design. Causes (%s): %s.%s Allowed ratio ' ...
-    'range of %s: %s.'], code, gbd.ui.fmt(sum(n), 'en'), noun.en, noun.by_en, ...
+    'range of %s: %s.'], code, gbd.ui.fmt(sum(n), 'en'), counted, noun.by_en, ...
     strjoin(arrayfun(@(j) part(j, 'en'), k, 'UniformOutput', false), '; '), best{2}, code, ...
     gbd.arch.windowText(win, 'en'));
 end
 
 function s = setsOf(id, x, lang)
 % The distinct sets of one stage a cause stopped, after its count, when the count has
-% them (x.sets): ' (1,925 first-stage sets)', ' (birinci kademenin 1.925 takımı)'.
+% them (x.sets): ' (1,896 first-stage sets)', ' (birinci kademenin 1.896 takımı)'.
 s = '';
 stage = regexp(id, '^stage(\d)_', 'tokens', 'once');
 if ~isfield(x, 'sets') || isempty(stage)

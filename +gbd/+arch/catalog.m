@@ -29,10 +29,10 @@ function [C, types] = catalog()
 %               R is then its result, with the fields arch (its code), in (its
 %               legacy-form inputs), groups (1xG struct: key, a row of numbers, and
 %               label, the same in both languages, such as 'N = 5'), n_sets, n_designs
-%               and n_pruned (1xG: the tooth sets, the valid designs and the candidates
-%               a pruned search left unevaluated, gbd.arch.select.prunedSearch, of each
-%               group), designs (the valid designs), best_N (1xG cell: the
-%               selected design of each group or []) and best (the selected design); each
+%               and n_pruned (1xG: the tooth sets, the evaluated valid designs and the
+%               candidates a pruned search left unevaluated, gbd.arch.select.prunedSearch,
+%               of each group), designs (the evaluated valid designs), best_N (1xG cell:
+%               the selected design of each group or []) and best (the selected design); each
 %               selected design carries its key (fields mass [kg], ratio, ratio_err =
 %               |ratio/i_target - 1|, hunt (hunting teeth in every mesh), v and v_max
 %               (1xS pitch line speed and its limit [m/s]), offset [mm], NaN on a coaxial
@@ -101,11 +101,15 @@ function [C, types] = catalog()
 %   teethFunnel (the funnel and strongest filter of teeth.rules; 'Window', false where
 %   the window filters pairs, not sets), undercut (the undercut limit, the search ranges
 %   below it and the design's teeth), planetaryCounts (the count rows of teeth.rules) and
-%   stepReference (the references of the shafts, bearings, critical speed and mass
-%   steps); in gbd.arch.layout, shaftFailure (the first check the shafts of a design
-%   fail) and boxMass (the mass tail: propeller shaft, its bearings, housing, accessory
-%   drives, misc share and total). The guide of its own entry teeth.rules an architecture writes itself
-%   with gbd.trace.guide (gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m4.run). No builder
+%   stepReference (the references of the shafts, bearings, critical speed and mass steps
+%   of the planetary architectures, M1, M2 and M4); in gbd.arch.layout, shaftFailure
+%   (the first check the shafts of a design fail) and boxMass (the mass tail: propeller
+%   shaft, its bearings, housing, accessory drives, misc share and total), both for an
+%   architecture whose own shafts float without a bearing in the gearbox (M2, M4). The
+%   bearings of own shafts, their DN rows and their mass, and a bearings reference
+%   without the planet bearing come with the architectures that need them (M0, M3).
+%   The guide of its own entry teeth.rules an architecture writes itself with
+%   gbd.trace.guide (gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m4.run). No builder
 %   text can be replaced; a statement a builder cannot derive from its rows comes from
 %   the architecture in these fields. So every architecture gets the six parts of every
 %   shared step from the builders and gives its stage indices, opt.ratio and opt.sizing,

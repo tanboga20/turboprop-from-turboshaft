@@ -2,7 +2,9 @@ function [tr, en] = stepReference(id)
 %STEPREFERENCE The references of a shared step of the architecture runs, in both languages.
 %   [tr, en] = gbd.arch.entries.stepReference(id)
 %
-%   The sources a shared step of every architecture run cites, the same for each:
+%   The sources a shared step of the planetary architecture runs cites (M1, M2 and M4),
+%   the same for each; the reference of layout.bearings cites the planet bearing model,
+%   so an architecture without a planetary stage (M0, M3) needs one of its own.
 %   id is 'layout.shafts', 'layout.bearings', 'layout.critical' or 'mass'; tr and en its
 %   references in Turkish and in English, as the field reference_tr and reference_en of
 %   its entry (gbd.arch.entries.texts). gbd.arch.m1.run, gbd.arch.m2.run and

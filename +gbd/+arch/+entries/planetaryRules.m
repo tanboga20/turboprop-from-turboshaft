@@ -90,14 +90,14 @@ if strcmp(lang, 'tr')
         where = [gbd.ui.upperFirst(words{1}, 'tr') ' kademede ' teeth{1}];
         c = {[where ' profil kaydırması yoktur (x = 0); çemberinin diş sayısı ' rings{1} ' ile bağlıdır, ' ...
             'çembere fazladan diş eklenmez.'], [gbd.ui.upperFirst(gbd.arch.entries.stageName(tags{1}, 'tr', 'loc'), ...
-            'tr') ' planetlerin kavrama fazı değerlendirilmez; hunting diş seçim adımında (select) ele alınır.']};
+            'tr') ' planetlerin kavrama fazı değerlendirilmez; hunting diş, seçim adımında (select) ele alınır.']};
         return
     end
     where = [strjoin(names(1:end - 1), ', ') ' ve ' words{end} ' kademede ' teeth{end}];
     c = {[gbd.ui.upperFirst(where, 'tr') ' profil kaydırması yoktur (x = 0); çemberlerin diş sayıları ' ...
         strjoin(rings(1:end - 1), ', ') ' ve ' rings{end} ' ile bağlıdır, çemberlere fazladan diş eklenmez.'], ...
         [gbd.ui.upperFirst(countWord(numel(tags)), 'tr') ' kademede de planetlerin kavrama fazı değerlendirilmez; ' ...
-        'hunting diş seçim adımında (select) ele alınır.']};
+        'hunting diş, seçim adımında (select) ele alınır.']};
 else
     words = cellfun(@(t) extractBefore(gbd.arch.entries.stageName(t, 'en'), ' stage'), tags, 'UniformOutput', false);
     names = cellfun(@(w, z) [w ' ' z], words, teeth, 'UniformOutput', false);

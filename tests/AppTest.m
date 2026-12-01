@@ -6,8 +6,9 @@ classdef AppTest < matlab.unittest.TestCase
 %   stop message of an automatic run kept line by line in the card and the language
 %   switch. Then the conflict list: each input that can resolve a conflict with the
 %   direction and the bound (a bound entered as shown resolves it), without raw ids, and
-%   its links, which go to the field; the run history (its file, its actions and its
-%   50 entries) and the two reset buttons, which give the fresh window and the study.
+%   its links, which go to the field; the run history (its file, its actions, its 50
+%   entries and a run whose summary fails) and the two reset buttons, which give the
+%   fresh window and the study.
 %   The others cover the order in which the steps open, the fields
 %   (unit and live range next to each, derived values read-only with their formula as
 %   the tooltip, the inputs the sizing does not read), a library engine that clears a
@@ -364,7 +365,9 @@ classdef AppTest < matlab.unittest.TestCase
             % counts of both stages as its 3-D view writes them, its mass, in both
             % languages; a run of M4 keeps the form of one stage (M1's row is pinned in
             % testHistoryKeepsEveryRun). No entry keeps the valid designs of its search,
-            % nor those of the candidates of an automatic run
+            % nor those of the candidates of an automatic run. The three rows go through
+            % the history file: a second window on it shows the same table, the counts of
+            % both runs of M2 as text, in both languages
             file = fullfile(newFolder(tc), 'history.mat');
             app = openApp(tc, 'HistoryFile', file);
             enterStudy(app);
@@ -384,14 +387,19 @@ classdef AppTest < matlab.unittest.TestCase
                 string(gbd.ui.fmt(L.mass.total, 'tr', 'Decimals', 2))]);
             setLanguage(app, 'en');
             t = historyTable(app);
+            tc.verifyEqual(t.teeth(1), string(sprintf('z_s/z_p/z_r = %d/%d/%d · %d/%d/%d', L.t1.zs, L.t1.zp, ...
+                L.t1.zr, L.t2.zs, L.t2.zp, L.t2.zr)));
             tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d + %d', L.t1.N, L.t2.N)), ...
                 string(gbd.ui.fmt(L.mass.total, 'en', 'Decimals', 2))]);
             setLanguage(app, 'tr');
             tc.verifyEmpty(app.History(1).result.R.designs);
+            forced = L;
             % an automatic run: M2 its only candidate at i = 15 on a coaxial axis
             setValue(app, 'architecture', 'auto');
             compute(app);
             tc.assertTrue(app.Result.ok, app.Result.message_en);
+            tc.assertEqual(app.Result.arch, 'M2');
+            auto = app.Result.R.best;
             e = app.History(1).result;
             tc.verifyEmpty(e.R.designs);
             for c = reshape(e.candidates, 1, [])
@@ -411,6 +419,19 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d', L.t.N)), ...
                 string(gbd.ui.fmt(L.mass.total, 'tr', 'Decimals', 2))]);
             tc.verifyEmpty(app.History(1).result.R.designs);
+            % the three runs, newest first: the automatic run and the forced run of M2
+            % read 3 + 5 with their masses; a second window on the file reads the same
+            tc.assertEqual(height(t), 3);
+            tc.verifyEqual(t.N(2:3)', ["3 + 5" "3 + 5"]);
+            tc.verifyEqual(t.mass(2:3)', [string(gbd.ui.fmt(auto.mass.total, 'tr', 'Decimals', 2)), ...
+                string(gbd.ui.fmt(forced.mass.total, 'tr', 'Decimals', 2))]);
+            other = openApp(tc, 'HistoryFile', file);
+            for lang = {'tr', 'en'}
+                setLanguage(app, lang{1});
+                setLanguage(other, lang{1});
+                tc.verifyEqual(historyTable(other), historyTable(app), lang{1});
+            end
+            tc.verifyEqual(historyTable(other).N(2:3)', ["3 + 5" "3 + 5"]);
         end
 
         function testHistoryButtonsActOnTheSelectedRow(tc)
@@ -451,25 +472,55 @@ classdef AppTest < matlab.unittest.TestCase
             other = openApp(tc, 'HistoryFile', fullfile(folder, 'none', 'history.mat'));   % missing
             tc.verifyEqual(height(historyTable(other)), 0);
             % a file that loads but holds a field of another type (text, a logical N or
-            % mass, an ok of NaN): those entries are left out, the window opens with the
-            % others
+            % mass, an ok of NaN), an N that is text but not the planet counts of stages
+            % ('3 +', 'abc', two rows) or a summary that is a struct array: those entries
+            % are left out, the window opens with the others; the counts of two stages as
+            % text ('3 + 5') are kept and shown
             good = struct('arch', 'M1', 'mode', 'forced', 'ok', true, 'teeth', 'z', 'N', 5, ...
                 'mass', 78.71, 'message_tr', '', 'message_en', '');
-            [text, logicalMass, logicalN, nanOk] = deal(good);
+            [text, logicalMass, logicalN, nanOk, counts, partial, letters, rows] = deal(good);
             text.mass = 'abc';
             logicalMass.mass = true;
             logicalN.N = true;
             nanOk.ok = NaN;
+            counts.arch = 'M2';
+            counts.N = '3 + 5';
+            partial.N = '3 +';
+            letters.N = 'abc';
+            rows.N = ['3 + 5'; '4 + 4'];
             inputs = struct('values', struct('P_TO_kW', 895, 'n_out_rpm', 22000, 'n_prop_rpm', 1700), ...
                 'sources', struct());
-            history = struct('no', {11, 10, 9, 8, 7}, 'time', 739000, 'inputs', inputs, ...
-                'summary', {nanOk, logicalN, logicalMass, text, good});
+            history = struct('no', {16, 15, 14, 13, 12, 11, 10, 9, 8, 7}, 'time', 739000, 'inputs', inputs, ...
+                'summary', {[good good], rows, letters, partial, counts, nanOk, logicalN, logicalMass, text, good});
             typed = fullfile(folder, 'typed.mat');
             save(typed, 'history');
             other = openApp(tc, 'HistoryFile', typed);
             t = historyTable(other);
-            tc.verifyEqual(t.no', "7");
-            tc.verifyEqual(t.mass', "78,71");
+            tc.verifyEqual(t.no', ["12" "7"]);
+            tc.verifyEqual(t.N', ["3 + 5" "5"]);
+            tc.verifyEqual(t.mass', ["78,71" "78,71"]);
+        end
+
+        function testHistoryKeepsARunWhoseSummaryFails(tc)
+            % a run whose description raises once the run is done: its row stays in the
+            % history and in its file with the run's mass and messages, without teeth and
+            % planet counts, and the error reaches the status line in red
+            file = fullfile(newFolder(tc), 'history.mat');
+            app = openApp(tc, 'HistoryFile', file);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1', 'mass', 61.5, ...
+                'fail', 'describe')));
+            compute(app);
+            t = historyTable(app);
+            tc.assertEqual(height(t), 1);
+            tc.verifyEqual([t.arch(1), t.teeth(1), t.N(1), t.mass(1)], ["S1 (otomatik)", "—", "—", "61,50"]);
+            tc.verifyEqual(t.state(1), string(gbd.ui.str('ui_hist_ok', 'tr')));
+            verifyErrorStatus(tc, app);
+            tc.verifySubstring(char(app.StatusLabel.Text), 'the description failed');
+            S = load(file);
+            tc.verifyNumElements(S.history, 1);
+            tc.verifyEqual(S.history(1).summary.mass, 61.5);
         end
 
         function testHistoryFileSharedByTwoWindows(tc)

@@ -11,7 +11,8 @@ function C = stubCatalog(spec)
 %     hunt      hunting teeth in every mesh, default false
 %     err       relative ratio error of its design, default 0
 %     fail      '' (default: a design), 'noset' (no tooth set: the run is not ok, message
-%               "takım yok" / "no tooth set") or 'error' (the run raises stub:boom)
+%               "takım yok" / "no tooth set"), 'error' (the run raises stub:boom) or
+%               'describe' (a design, whose describe raises stub:describe)
 %   Every entry carries every catalog field: paths 1, stages 1x0 (no stage, so the
 %   screening writes no published stage limit), reads {} and the handles run, describe
 %   and draw. Without a failure the run writes two valid trace entries with formulas
@@ -41,7 +42,7 @@ for k = 1:numel(spec)
     end
     C(k) = struct('code', s.code, 'axis', s.axis, 'rotation', s.rotation, 'paths', 1, ...
         'stages', noStages, 'window', s.window, 'reads', {{}}, ...
-        'run', @(S, rec) stubRun(S, rec, s), 'describe', @(L, lang) stubDescribe(L, lang, s.code), ...
+        'run', @(S, rec) stubRun(S, rec, s), 'describe', @(L, lang) stubDescribe(L, lang, s), ...
         'draw', @(ax, L) stubDraw(ax, L));
 end
 C = reshape(C, 1, []);
@@ -82,8 +83,13 @@ R = struct('arch', s.code, 'in', struct(), 'groups', struct('key', 1, 'label', '
 ok = true;
 end
 
-function d = stubDescribe(L, lang, code)
-% Fixed texts of a stand-in design (the describe of gbd.arch.catalog).
+function d = stubDescribe(L, lang, s)
+% Fixed texts of a stand-in design (the describe of gbd.arch.catalog); an error for the
+% stand-in s whose describe fails.
+if strcmp(s.fail, 'describe')
+    error('stub:describe', 'the description failed');
+end
+code = s.code;
 if strcmp(lang, 'tr')
     [name, short] = deal(['Taslak ' code], 'taslak mimari');
 else

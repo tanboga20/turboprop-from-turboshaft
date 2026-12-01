@@ -722,6 +722,14 @@ classdef M1Test < matlab.unittest.TestCase
             verifyTraceTexts(tc, tc.Study.E);
         end
 
+        function testRingTeethNamedAsACount(tc)
+            % the Turkish teeth.rules method names z_r as the number of the ring's teeth
+            e = entryOf(tc.Study.E, 'teeth.rules');
+            tc.verifySubstring(e.guide_tr.method{1}, ['eş eksenli planet kademesinde çemberin diş sayısı ' ...
+                'z_r = z_s + 2·z_p''dir;']);
+            tc.verifyFalse(contains(strjoin(e.guide_tr.method, ' '), 'çemberin dişi'));
+        end
+
         function testNumbersInTheFormatOfTheirLanguage(tc)
             % the Turkish notes write decimals with a comma (2,5 m), the English ones with
             % a point (2.5 m)

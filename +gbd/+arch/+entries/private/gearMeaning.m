@@ -9,12 +9,20 @@ function c = gearMeaning(V, checks, in, lang, module, floor, torque)
 %   takes (module = {name, value}) against the list in.modules, every smaller module
 %   failing a criterion; and, when floor is true, that the search ranges set the size of
 %   the stage (stageNotes).
-%   module = {name, value, below} gives, for a planetary stage, the next smaller module
-%   the post gap allows sized at the stage's torque and speed (planetaryStage: a struct
-%   with m, gears_ok and bearing, the reading of its planet bearing's checks), [] when
-%   there is none. When its gears pass there, the planet bearing sets the module: the
-%   texts say so with the bearing's reading and its levers, and name the governing gear
-%   check as the gear check nearest its limit.
+%   module = {name, value, below, stage} gives, for a planetary stage, the next smaller
+%   module the post gap allows sized at the stage's torque and speed
+%   (gbd.arch.entries.smallerModule: m, gears_ok, gear and bearing; [] when there is
+%   none) and the stage (planetaryStage: tag, its number as the rows of the entries two
+%   planetary stages share carry it, '' for none, and output, false for a carrier that
+%   drives a further stage). When the gears pass at that module, the planet bearing sets
+%   the module: the texts say so with the bearing's reading, by the stage's row
+%   (L_10,mis,1 for a stage with a number), and with the levers of the criterion that
+%   fails there, its life (the load rating C, its load and n_p,rel) or its static safety
+%   (the static load rating C_0 and its static load), the speed of the carrier among
+%   them only for a carrier that is not the output; they name the governing gear check
+%   as the gear check nearest its limit. When the gears fail there and the gear check
+%   furthest below its limit is not the check nearest its limit at the stage's module,
+%   the texts name it beside that one.
 
 tr = strcmp(lang, 'tr');
 n = @(x) gbd.ui.fmt(x, lang);
@@ -22,7 +30,12 @@ below = [];
 if numel(module) > 2
     below = module{3};
 end
+stage = struct('tag', '', 'output', true);
+if numel(module) > 3
+    stage = module{4};
+end
 bearing = ~isempty(below) && below.gears_ok;   % the planet bearing sets the module
+q = '';
 [c, k, margin] = gbd.trace.guideChecks(checks, lang, {}, 'Units', V);
 if k > 0
     q = checks(k).quantity;
@@ -71,18 +84,17 @@ if bearing
     else
         value = gbd.ui.fmt(r.value, lang, 'Round', 'down');
     end
-    reading = sprintf('%s = %s%s < %s%s', r.name, value, unit, gbd.ui.fmt(r.limit, lang, 'Round', 'up'), unit);
-    c{end + 1} = sprintf(gbd.ui.byLang(lang, ['%s = %s mm bütün ölçütleri sağlayan ilk modüldür. Planet ' ...
+    symbol = r.name;
+    if ~isempty(stage.tag)
+        symbol = [r.name ',' stage.tag];
+    end
+    reading = sprintf('%s = %s%s < %s%s', symbol, value, unit, gbd.ui.fmt(r.limit, lang, 'Round', 'up'), unit);
+    c{end + 1} = [sprintf(gbd.ui.byLang(lang, ['%s = %s mm bütün ölçütleri sağlayan ilk modüldür. Planet ' ...
         'boşluğunun izin verdiği en yakın küçük modül %s mm''de dişliler geçer ama planet rulmanı geçmez (%s): ' ...
-        'bu kademenin modülünü planet rulmanı (layout.bearings) belirler. Ömrü yük sayısı C ile (daha uzun ya da ' ...
-        'daha büyük makara; daha büyük bir planet buna yer açar) büyür, yükü ve devriyle düşer: daha çok planet ' ...
-        'her rulmanın dişli yükünü, daha düşük bir taşıyıcı devri ve daha hafif bir planet merkezkaç yükünü ' ...
-        'düşürür.'], ['%s = %s mm is the first module that meets every criterion. At the nearest smaller ' ...
-        'module the post gap allows, %s mm, the gears pass but the planet bearing does not (%s): the planet ' ...
-        'bearing (layout.bearings) sets the module of this stage. Its life grows with its load rating C (a ' ...
-        'longer or larger roller, which a larger planet makes room for) and falls with its load and speed: more ' ...
-        'planets lower the gear load on each bearing; a lower carrier speed and a lighter planet lower its ' ...
-        'centrifugal load.']), name, n(m), n(below.m), reading);
+        'bu kademenin modülünü planet rulmanı (layout.bearings) belirler.'], ['%s = %s mm is the first module ' ...
+        'that meets every criterion. At the nearest smaller module the post gap allows, %s mm, the gears pass ' ...
+        'but the planet bearing does not (%s): the planet bearing (layout.bearings) sets the module of this ' ...
+        'stage.']), name, n(m), n(below.m), reading) ' ' levers(r.name, stage, lang)];
 elseif isempty(smaller)
     c{end + 1} = sprintf(gbd.ui.byLang(lang, ['%s = %s mm listenin en küçük modülüdür: kademe bu modülde bütün ' ...
         'ölçütleri sağlar ve daha küçüğüne inemez.'], ['%s = %s mm is the smallest module of the list: ' ...
@@ -92,6 +104,9 @@ else
         'küçük olanlar (en yakını %s mm) en az bir ölçütü sağlamaz.'], ['%s = %s mm is the first module ' ...
         'that meets every criterion: the smaller ones of the list (the nearest %s mm) fail at least one.']), ...
         name, n(m), n(smaller(end)));
+    if ~isempty(below) && ~isempty(below.gear) && ~isempty(q) && ~strcmp(below.gear.name, q)
+        c{end} = [c{end} ' ' failing(below, q, m, lang)];
+    end
 end
 if floor
     c{end + 1} = gbd.ui.byLang(lang, ['Kademe arama aralıklarının tabanındadır: diş sayısı ve modül ' ...
@@ -100,6 +115,58 @@ if floor
         ['The stage sits on the floor of the search ranges: its tooth count and module are the ' ...
         'smallest of their ranges and its safety factors are above their limits; the ranges, not its ' ...
         'strength, set its size, and a lighter stage needs wider ranges.']);
+end
+end
+
+function s = levers(criterion, stage, lang)
+% What moves the criterion of a planet bearing that sets the module of its stage, its
+% life (L_10,mis) or its static safety (s_0); for a carrier that is not the output
+% (stage.output false) also the speed of the carrier, through the centrifugal load, its
+% symbols tagged with the stage's number.
+if strcmp(criterion, 's_0')
+    s = gbd.ui.byLang(lang, ['Statik emniyeti, daha geniş bir dişin (daha uzun makaralar) ya da daha büyük bir ' ...
+        'planetin (daha büyük makaralar) büyüttüğü statik yük sayısı C_0 ile büyür; K_tr·F_gear ve k_os²·F_c''den ' ...
+        'gelen statik yüküyle düşer; daha çok planet her rulmanın dişli yükünü düşürür.'], ['Its static safety ' ...
+        'grows with its static load rating C_0, which a wider face (longer rollers) or a larger planet (larger ' ...
+        'rollers) raises, and falls with its static load, from K_tr·F_gear and k_os²·F_c; more planets lower the ' ...
+        'gear load on each bearing.']);
+else
+    s = gbd.ui.byLang(lang, ['Ömrü, daha geniş bir dişin (daha uzun makaralar) ya da daha büyük bir planetin ' ...
+        '(daha büyük makaralar) büyüttüğü yük sayısı C ile büyür; yükü P ve planetin taşıyıcıya göre devri ' ...
+        'n_p,rel ile düşer; daha çok planet her rulmanın dişli yükünü düşürür.'], ['Its life grows with its load ' ...
+        'rating C, which a wider face (longer rollers) or a larger planet (larger rollers) raises, and falls ' ...
+        'with its load P and with the planet''s speed relative to the carrier n_p,rel; more planets lower the ' ...
+        'gear load on each bearing.']);
+end
+if stage.output
+    return
+end
+t = '';
+if ~isempty(stage.tag)
+    t = [',' stage.tag];
+end
+s = [s ' ' sprintf(gbd.ui.byLang(lang, ['Merkezkaç yükü F_c%s = m_planet%s·r_c%s·ω_c%s² çıkış olmayan bu ' ...
+    'taşıyıcının devriyle büyür: belli bir güneşte oranın bu kademedeki payı büyüdükçe taşıyıcı yavaşlar ama ' ...
+    'daha büyük planet ve r_c%s ile F_c%s büyür (layout.bearings).'], ['Its centrifugal load F_c%s = ' ...
+    'm_planet%s·r_c%s·ω_c%s² grows with the speed of this stage''s carrier, which is not the output: at a given ' ...
+    'sun a larger share of the ratio in this stage slows the carrier but raises F_c%s through the larger planet ' ...
+    'and r_c%s (layout.bearings).']), t, t, t, t, t, t)];
+end
+
+function s = failing(below, q, m, lang)
+% The gear check furthest below its limit at the next smaller module the post gap
+% allows (below.gear), named beside q, the check nearest its limit at the module m.
+r = below.gear;
+reading = sprintf('%s = %s < %s', r.name, gbd.ui.fmt(r.value, lang, 'Round', 'down'), ...
+    gbd.ui.fmt(r.limit, lang, 'Round', 'up'));
+if strcmp(lang, 'tr')
+    s = sprintf(['Planet boşluğunun izin verdiği en yakın küçük modül %s mm''de sınırının en çok altında kalan ' ...
+        'dişli kontrolü, %s mm''de sınırına en yakın kontrol olan %s değil, %s olur (%s).'], ...
+        gbd.ui.fmt(below.m, lang), gbd.ui.fmt(m, lang), q, r.name, reading);
+else
+    s = sprintf(['At %s mm, the nearest smaller module the post gap allows, the gear check furthest below its ' ...
+        'limit is %s (%s), not %s, the check nearest its limit at %s mm.'], gbd.ui.fmt(below.m, lang), r.name, ...
+        reading, q, gbd.ui.fmt(m, lang));
 end
 end
 

@@ -2,6 +2,7 @@ function E = sharedEntries(S, in, stages)
 %SHAREDENTRIES The trace entries every run starts with: torque, ratio and tip Mach number.
 %   E = gbd.arch.sharedEntries(S, in)
 %   e = gbd.arch.sharedEntries('stages', e, stages)
+%   e = gbd.arch.sharedEntries('pairs', e)
 %
 %   S holds the parameter values with the parameter ids as field names
 %   (gbd.params.Registry toStruct), in the legacy-form inputs built from them
@@ -31,9 +32,19 @@ function E = sharedEntries(S, in, stages)
 %   short title, the title before its colon and parenthesis ("stage1 and stage2 (First
 %   stage, Second stage)"), in the singular for one stage. gbd.run does so when it shows
 %   an architecture, forced or ranked first.
+%   The window of derived.ratio bounds the overall ratio of a tooth set; in an
+%   architecture whose teeth.rules pairs the sets of two stages and counts the pairs
+%   (n_pairs: gbd.arch.m2.run) it bounds that of a pair of tooth sets.
+%   e = gbd.arch.sharedEntries('pairs', e) words the entry derived.ratio e so: its note,
+%   the meaning item of the window and its next item on teeth.rules count pairs of tooth
+%   sets. gbd.run does so when it shows such an architecture.
 
 if ischar(S) && strcmp(S, 'stages')
     E = withStages(in, stages);
+    return
+end
+if ischar(S) && strcmp(S, 'pairs')
+    E = withPairs(in);
     return
 end
 auto = strcmp(char(S.architecture), 'auto');
@@ -44,6 +55,20 @@ function e = withStages(e, stages)
 % The entry derived.torque e with the first item of its part 'next' naming stages.
 e.guide_tr.next{1} = stageItem(stages, 'tr');
 e.guide_en.next{1} = stageItem(stages, 'en');
+end
+
+function e = withPairs(e)
+% The entry derived.ratio e of a run whose window bounds pairs of tooth sets: its note,
+% the meaning item of the window and its next item on teeth.rules count pairs.
+V = gbd.trace.guideValues(e.inputs, e.outputs);
+for lang = {'tr', 'en'}
+    e.(['note_' lang{1}]) = ratioNote(lang{1}, true);
+    g = e.(['guide_' lang{1}]);
+    g.meaning{2} = windowMeaning(V, lang{1}, true);
+    k = find(startsWith(g.next, 'teeth.rules'), 1);
+    g.next{k} = teethNext(lang{1}, true);
+    e.(['guide_' lang{1}]) = g;
+end
 end
 
 function s = stageItem(stages, lang)
@@ -162,10 +187,53 @@ e = gbd.trace.entry('derived.ratio', 'Hedef dişli oranı ve oran penceresi', ..
      'tolerance); turboprop-from-turboshaft final report (docs/final_report_en.pdf), Section ' ...
      'IV.C, p. 16, Table 7 (ratio rule); Lynwander, Gear Drive Systems, chapter 9 (planetary ' ...
      'gear trains)'], ...
-    gbd.trace.noChecks(), ...
-    'Bir diş takımının toplam oranı i_low ile i_high arasında olmalıdır (teeth.rules, oran penceresi).', ...
-    'The overall ratio of a tooth set must lie between i_low and i_high (teeth.rules, ratio window).', ...
-    G{:});
+    gbd.trace.noChecks(), ratioNote('tr', false), ratioNote('en', false), G{:});
+end
+
+function s = ratioNote(lang, pairs)
+% The note of derived.ratio in lang: the window bounds the overall ratio of a tooth set,
+% or of a pair of tooth sets when pairs.
+if pairs
+    s = gbd.ui.byLang(lang, ['Bir diş takımı çiftinin toplam oranı i_low ile i_high arasında olmalıdır ' ...
+        '(teeth.rules, oran penceresi).'], ['The overall ratio of a pair of tooth sets must lie between i_low ' ...
+        'and i_high (teeth.rules, ratio window).']);
+else
+    s = gbd.ui.byLang(lang, ['Bir diş takımının toplam oranı i_low ile i_high arasında olmalıdır (teeth.rules, ' ...
+        'oran penceresi).'], 'The overall ratio of a tooth set must lie between i_low and i_high (teeth.rules, ratio window).');
+end
+end
+
+function s = windowMeaning(V, lang, pairs)
+% The meaning item of the window of derived.ratio in lang, for a tooth set or, when
+% pairs, a pair of tooth sets: what it bounds and the propeller speed it allows.
+dn = gbd.ui.fmt(V('n_prop').x * V('i_tol').x, lang);
+if strcmp(lang, 'tr')
+    what = 'Bir takımın';
+    if pairs
+        what = 'Bir takım çiftinin';
+    end
+    s = sprintf(['%s toplam oranı i_low ile i_high arasında olmalıdır; bu, pervane devrinde yaklaşık ±%s ' ...
+        'rpm''lik bir sapmaya karşılık gelir.'], what, dn);
+else
+    what = 'a tooth set';
+    if pairs
+        what = 'a pair of tooth sets';
+    end
+    s = sprintf(['The overall ratio of %s must lie between i_low and i_high; this is a deviation of about ' ...
+        '±%s rpm in the propeller speed.'], what, dn);
+end
+end
+
+function s = teethNext(lang, pairs)
+% The next item of derived.ratio on teeth.rules in lang: the window of the tooth sets
+% or, when pairs, of the pairs of tooth sets.
+if pairs
+    s = gbd.ui.byLang(lang, 'teeth.rules (Diş sayısı kuralları): i_low–i_high, diş takımı çiftlerinin oran penceresidir.', ...
+        'teeth.rules (Tooth-count rules): i_low–i_high is the ratio window of the pairs of tooth sets.');
+else
+    s = gbd.ui.byLang(lang, 'teeth.rules (Diş sayısı kuralları): i_low–i_high, diş takımlarının oran penceresidir.', ...
+        'teeth.rules (Tooth-count rules): i_low–i_high is the ratio window of the tooth sets.');
+end
 end
 
 function e = tipEntry(S)
@@ -340,16 +408,14 @@ items = {{'Hedef oran ve oran penceresi.', 'Target ratio and ratio window.', ...
     {'i_target', 'n_out/n_prop', @(v) v('n_out') / v('n_prop')}, ...
     {'i_low', '(1 − i_tol)·i_target', @(v) (1 - v('i_tol')) * v('i_target')}, ...
     {'i_high', '(1 + i_tol)·i_target', @(v) (1 + v('i_tol')) * v('i_target')}}};
-dn = gbd.ui.fmt(V('n_prop').x * V('i_tol').x, lang);
 if strcmp(lang, 'tr')
     purpose = ['Bu adım hedef dişli oranını ve diş takımı aramasının oran penceresini bulur: motor ' ...
         'çıkış devrini pervane devrine indiren toplam oran ve gereksinimin izin verdiği tolerans.'];
     method = {['Hedef oran devirlerin oranıdır; pencere onun bağıl toleransla iki yanıdır (SYS-02):' newline ...
         'i_target = n_out/n_prop,  i_low = (1 − i_tol)·i_target,  i_high = (1 + i_tol)·i_target']};
-    meaning = {'Bu adımda kontrol yok.', sprintf(['Bir takımın toplam oranı i_low ile i_high arasında ' ...
-        'olmalıdır; bu, pervane devrinde yaklaşık ±%s rpm''lik bir sapmaya karşılık gelir.'], dn)};
+    meaning = {'Bu adımda kontrol yok.', windowMeaning(V, lang, false)};
     next = {'arch.screen (Mimari elemesi): i_target her mimarinin oran penceresiyle karşılaştırılır.'
-        'teeth.rules (Diş sayısı kuralları): i_low–i_high, diş takımlarının oran penceresidir.'
+        teethNext(lang, false)
         'select (Tasarım seçimi): i_target, seçilen tasarımın oran hatasının ölçüsüdür.'};
     if auto
         next{end + 1} = 'arch.select (Mimari seçimi): mimarilerin oran hataları da i_target ile ölçülür.';
@@ -363,10 +429,9 @@ else
     method = {['The target ratio is the ratio of the speeds; the window lies on both sides of it by the ' ...
         'relative tolerance (SYS-02):' newline ...
         'i_target = n_out/n_prop,  i_low = (1 − i_tol)·i_target,  i_high = (1 + i_tol)·i_target']};
-    meaning = {'This step has no checks.', sprintf(['The overall ratio of a tooth set must lie between i_low ' ...
-        'and i_high; this is a deviation of about ±%s rpm in the propeller speed.'], dn)};
+    meaning = {'This step has no checks.', windowMeaning(V, lang, false)};
     next = {'arch.screen (Architecture screening): i_target is compared with the ratio window of each architecture.'
-        'teeth.rules (Tooth-count rules): i_low–i_high is the ratio window of the tooth sets.'
+        teethNext(lang, false)
         'select (Design selection): i_target is the measure of the ratio error of the selected design.'};
     if auto
         next{end + 1} = 'arch.select (Architecture selection): the ratio errors of the architectures are against i_target too.';

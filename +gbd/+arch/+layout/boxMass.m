@@ -2,13 +2,16 @@ function m = boxMass(parts, own, prop, env, in)
 %BOXMASS The mass breakdown of a gearbox design: its parts, its shafts, bearings, housing and the rest.
 %   m = gbd.arch.layout.boxMass(parts, own, prop, env, in)
 %
-%   The tail of the rough mass model (legacy rgb_mass, as rgb_layout sums it) that every
-%   architecture with a propeller shaft and a cylindrical housing shares. parts is a
-%   struct of the architecture's own part masses [kg] (sun, planets, ring, carrier, or
-%   those of two stages), kept in its order; own the masses of its own shafts [kg] (the
-%   input quill shaft, an intermediate shaft), added in turn, [] for none; prop the
-%   propeller shaft of gbd.arch.layout.propShaft (its sh, the size_shaft output), [] for
-%   none; env the housing envelope with a, D_z and L_g [mm]; in the legacy-form inputs.
+%   The tail of the rough mass model (legacy rgb_mass, as rgb_layout sums it) that the
+%   architectures with a propeller shaft, a cylindrical housing and own shafts without a
+%   bearing in the gearbox share (M2, M4): its bearings are those of the propeller shaft
+%   alone. The bearings of own shafts on bearings (M0, M3) are not in it; they come with
+%   the architectures that have them. parts is a struct of the architecture's own part
+%   masses [kg] (sun, planets, ring, carrier, or those of two stages), kept in its order;
+%   own the masses of its own shafts [kg] (the input quill shaft, an intermediate
+%   shaft), added in turn, [] for none; prop the propeller shaft of
+%   gbd.arch.layout.propShaft (its sh, the size_shaft output), [] for none; env the
+%   housing envelope with a, D_z and L_g [mm]; in the legacy-form inputs.
 %   m holds the fields of parts, then
 %     prop_shaft  the propeller shaft with its flange (gbd.arch.layout.propShaftMass)
 %     shafts      the own shafts, then the propeller shaft and its flange

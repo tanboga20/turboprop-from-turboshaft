@@ -12,6 +12,12 @@ html_inputs;Girdiler;Inputs
 html_outputs;Çıktılar;Outputs
 html_checks;Kontroller;Checks
 html_reference;Yöntemin kaynağı:;Reference of the method:
+html_guide_purpose;Amaç;Purpose
+html_guide_method;Yöntem;Method
+html_guide_design;Bu tasarımda;For this design
+html_guide_meaning;Sonuç ne anlama geliyor;What the result means
+html_guide_next;Sonraki adım;Next step
+html_guide_assumptions;Varsayımlar;Assumptions
 html_quantity;Büyüklük;Quantity
 html_value;Değer;Value
 html_unit;Birim;Unit
@@ -81,6 +87,7 @@ srcnote_30;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7;3–5: rgb_inputs.Kgam,
 srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF p. 9, footnote a
 srcnote_33;yüzer güneş mili;floating sun shaft
 srcnote_34;geçerli tasarımlar;valid designs
+srcnote_35;ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML;ISO 6336-5:2016, case-carburised steel, quality grade ML
 fig_view_title;%s (seçilen tasarım);%s (selected design)
 fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
 fig_pinion;pinyon;pinion

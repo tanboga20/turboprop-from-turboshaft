@@ -24,7 +24,7 @@ function in = baseInputs(S)
 %                 limits of the gear_steel grade, case-carburised steel of ISO 6336-5
 %                 (ISO 6336-5:2016, case-carburised steels, quality grades ML and MQ):
 %                 carb_1500 grade MQ, 1500 and 500 MPa (the values of rgb_inputs),
-%                 carb_1300 grade ML, 1300 and 312 MPa
+%                 carb_1300 grade ML, 1300 and 312 MPa (gbd.arch.gearSteels)
 %     m_max     = m_max_kg,  SH_min,  SF_min
 %   Every other field keeps its rgb_inputs value. gbd.run builds the entries every run
 %   starts with from in (gbd.arch.sharedEntries), gbd.arch.rank reads select_band from
@@ -62,14 +62,15 @@ in.Kgam = interp1(base.N_list, base.Kgam, in.N_list);
 
 % Bearing life, gear steel and criteria
 in.L10_req = S.L10_req_h;
-grades = struct('carb_1500', [1500 500], 'carb_1300', [1300 312]);   % [sigma_Hlim sigma_Flim], MPa
+grades = gbd.arch.gearSteels();
 steel = char(S.gear_steel);
-if ~isvarname(steel) || ~isfield(grades, steel)
-    error('gbd:arch:steel', 'gear_steel = %s names no gear steel grade (carb_1500 or carb_1300).', steel);
+k = find(strcmp({grades.id}, steel), 1);
+if isempty(k)
+    error('gbd:arch:steel', 'gear_steel = %s names no gear steel grade (%s).', steel, ...
+        strjoin({grades.id}, ' or '));
 end
-limits = grades.(steel);
-[in.f.sHlim1, in.f.sHlim2] = deal(limits(1));
-[in.f.sFlim1, in.f.sFlim2] = deal(limits(2));
+[in.f.sHlim1, in.f.sHlim2] = deal(grades(k).sHlim);
+[in.f.sFlim1, in.f.sFlim2] = deal(grades(k).sFlim);
 in.m_max = S.m_max_kg;
 in.SH_min = S.SH_min;
 in.SF_min = S.SF_min;

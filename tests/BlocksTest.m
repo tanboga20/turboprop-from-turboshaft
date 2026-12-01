@@ -724,24 +724,17 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual({e.checks(~[e.checks.pass]).quantity}, {'v_sp'});
         end
 
-        function testStageEntriesEndTheirNotesWithWhatTheRatingLeavesOut(tc)
-            % every stage entry ends its notes with the ratings the simplified ISO 6336
-            % leaves out and the fixed K_v and K_Hβ with the basis each holds on (a
-            % planetary stage adds its self-aligning planets), after the notes its
-            % architecture words; a stage on the floor of its search ranges (its tooth
+        function testStageEntriesStateTheirAssumptionsInTheGuide(tc)
+            % a stage entry keeps the notes its architecture words; what the simplified
+            % rating leaves out and the basis of its fixed K_v and K_Hβ are assumptions,
+            % which its guide states (a planetary stage the basis of its K_Hβ in the
+            % torsion of the sun); a stage on the floor of its search ranges (its tooth
             % count the smallest of its range, its module the smallest of the list) with
-            % its safety factors above their minima says that the ranges set its size
+            % its safety factors above their minima says in its notes and in its guide that
+            % the ranges set its size
             in = rgb_inputs(); L = tc.Legacy.best;
             txt = struct('title_tr', 'Kademe', 'title_en', 'Stage', 'formula_tex', 'v \le v_{max}', ...
                 'reference_tr', 'NASA RP-1152', 'reference_en', 'NASA RP-1152', 'note_tr', 'Not.', 'note_en', 'Note.');
-            rating = struct('tr', ['Kaynak aşınması (scuffing; ISO/TS 6336-20 ve ISO/TS 6336-21) ve mikro ' ...
-                'çukurlaşma derecelendirilmez. K_v = 1,1 sabit bir değerdir: ISO 6336-1 yöntem B''ye göre ' ...
-                'yalnız yaklaşık 4. hassasiyet sınıfında ve tasarlanmış diş başı rahatlatmasıyla tutar; ' ...
-                'rezonans oranı hesaplanmaz. K_Hβ = 1,15 sabit bir değerdir: diş yönü düzeltmesi'], ...
-                'en', ['Scuffing (ISO/TS 6336-20 and ISO/TS 6336-21) and micropitting are not rated. K_v = 1.1 ' ...
-                'is a fixed value: by ISO 6336-1 method B it holds only for about accuracy grade 4 with ' ...
-                'designed tip relief; the resonance ratio is not computed. K_Hβ = 1.15 is a fixed value: it ' ...
-                'assumes lead modification']);
             lead = {'z_1', 25, '–', 'iz: select'};
             s = gbd.arch.stage.parallelSize(25, 92, in.T_PT / 2, in.n_PT, in, 'helical');   % half the study's torque
             tc.assertEqual(s.mn, in.modules(1));
@@ -749,34 +742,44 @@ classdef BlocksTest < matlab.unittest.TestCase
             opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', in.beta1, 'beta_src', 'varsayım: rgb_inputs.beta1', ...
                 'v_max', 200, 'v_max_src', gbd.arch.entries.plvSource());
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, half, opt);
-            tc.verifyEqual(e.note_tr, ['Not. ' rating.tr ' varsayar.']);
-            tc.verifyEqual(e.note_en, ['Note. ' rating.en '.']);
+            tc.verifyEqual({e.note_tr, e.note_en}, {'Not.', 'Note.'});
+            tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['K_v = 1,1 ve K_Hα = 1 sabit değerlerdir: ' ...
+                'dişlilerin yaklaşık ISO 1328-1 4. hassasiyet sınıfında, tasarlanmış diş başı rahatlatmasıyla']);
+            tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), 'Yenme (scuffing), mikro çukurlaşma');
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ...
+                'K_Hβ = 1.15 is a fixed value: it assumes a verified contact pattern, or crowning with a helix');
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'Scuffing, micropitting and flank fracture');
             opt.floor = struct('name', 'z_1', 'value', 25, 'min', 25);
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, half, opt);
-            tc.verifyEqual(e.note_tr, ['Not. ' rating.tr ' varsayar. Kademe arama aralıklarının tabanındadır: ' ...
+            tc.verifyEqual(e.note_tr, ['Not. Kademe arama aralıklarının tabanındadır: ' ...
                 'z_1 = 25 aralığının, m_n = 2 mm modül listesinin en küçüğüdür ve emniyet katsayıları en düşük ' ...
                 'değerlerinin üstündedir; kademenin boyutunu dayanımı değil arama aralıkları belirler.']);
-            tc.verifyEqual(e.note_en, ['Note. ' rating.en '. The stage sits on the floor of the search ranges: ' ...
+            tc.verifyEqual(e.note_en, ['Note. The stage sits on the floor of the search ranges: ' ...
                 'z_1 = 25 is the smallest of its range and m_n = 2 mm the smallest module of the list, while ' ...
                 'its safety factors are above their minima; the search ranges, not its strength, set the size ' ...
                 'of the stage.']);
+            tc.verifyTrue(any(contains(e.guide_tr.meaning, 'arama aralıklarının tabanındadır')));
+            tc.verifyTrue(any(contains(e.guide_en.meaning, 'floor of the search ranges')));
             % off the floor: a tooth count above the smallest of its range, a larger
             % module, or a safety factor at its minimum
             opt.floor.min = 24;
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, half, opt);
-            tc.verifyEqual(e.note_tr, ['Not. ' rating.tr ' varsayar.']);
+            tc.verifyEqual(e.note_tr, 'Not.');
+            tc.verifyFalse(any(contains(e.guide_en.meaning, 'floor')));
             opt.floor.min = 25;
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, setfield(half, 'modules', [1.5 half.modules]), opt); %#ok<SFLD>
-            tc.verifyEqual(e.note_en, ['Note. ' rating.en '.']);
+            tc.verifyEqual(e.note_en, 'Note.');
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, setfield(half, 'SH_min', s.r.S_H), opt); %#ok<SFLD>
-            tc.verifyEqual(e.note_en, ['Note. ' rating.en '.']);
-            % a planetary stage: its planets, and its floor by the sun and the module m;
-            % an empty note of the architecture takes the sentences alone
+            tc.verifyEqual(e.note_en, 'Note.');
+            % a planetary stage: the basis of its K_Hβ, and its floor by the sun and the
+            % module m; an empty note of the architecture stays empty off the floor
             txt.note_tr = '';  txt.note_en = '';
             opt = struct('stage', '2', 'v_max', 100, 'v_max_src', gbd.arch.entries.plvSource());
             e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, in, opt);
-            tc.verifyEqual(e.note_tr, [rating.tr ' ve kendiliğinden hizalanan planetler varsayar.']);
-            tc.verifyEqual(e.note_en, [rating.en ' and planets that align themselves.']);
+            tc.verifyEqual({e.note_tr, e.note_en}, {'', ''});
+            tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ...
+                'güneşin burulmasına göre tasarlanmış bir helis (diş yönü) düzeltmesi');
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'a near-ideal contact pattern');
             smallest = setfield(in, 'modules', [L.s2.m, in.modules(in.modules > L.s2.m)]); %#ok<SFLD> its module the smallest
             opt.floor = struct('name', 'z_s', 'value', L.t.zs, 'min', L.t.zs);
             e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, smallest, opt);
@@ -788,17 +791,20 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(e.note_en, 'floor'));
         end
 
-        function testCriticalEntryNamesWhatThePropellerModelLeavesOut(tc)
+        function testCriticalEntryStatesWhatThePropellerModelLeavesOut(tc)
             % the bending critical speed of the propeller shaft leaves out the diametral
-            % inertia of the propeller: the note says what n_crit,prop then bounds
+            % inertia of the propeller: the guide states it among the assumptions of the
+            % model, and the notes keep the architecture's words
             in = rgb_inputs(); L = tc.Legacy.best;
             txt = struct('title_tr', 'Kritik hızlar', 'title_en', 'Critical speeds', 'formula_tex', 'n \ge n_{lim}', ...
                 'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', 'Not.', 'note_en', 'Note.');
             e = gbd.arch.entries.critical('layout.critical', txt, cell(0, 4), cell(0, 3), L.prop, in);
-            tc.verifyEqual(e.note_tr, ['Not. Pervanenin çapsal atalet momenti dışarıda bırakılır; bu yüzden ' ...
-                'n_crit,prop yalnız ileri senkron whirl hızının alt sınırıdır.']);
-            tc.verifyEqual(e.note_en, ['Note. The diametral moment of inertia of the propeller is left out, so ' ...
-                'n_crit,prop is only a lower bound of the forward synchronous whirl speed.']);
+            tc.verifyEqual({e.note_tr, e.note_en}, {'Not.', 'Note.'});
+            tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['Pervanenin çapsal atalet momenti dışarıda ' ...
+                'bırakılır: jiroskopik etki ve yörünge dönmesi (whirl) modellenmez.']);
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ['On flexible bearings the forward critical ' ...
+                'speed is lower.']);
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'DYN-05');
         end
 
         function testBearingEntryWithoutAndWithTwoPlanetaryStages(tc)

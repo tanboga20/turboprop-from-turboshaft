@@ -338,8 +338,10 @@ classdef ReportTest < matlab.unittest.TestCase
             % The tables and the summary of the study pages write their numbers with a
             % decimal point in both languages (the formulas are images): no digits that
             % start a number, then a comma and a digit. The English page has no decimal
-            % comma anywhere; the notes and references of the Turkish page are Turkish
-            % text and write their decimals with a comma, as the footer says. The
+            % comma anywhere (the guide of a step groups the thousands of its English
+            % numbers with a comma, 22,000: a comma before exactly three digits); the notes
+            % and references of the Turkish page are Turkish text and write their decimals
+            % with a comma, as the footer says. The
             % subscripts of a symbol continue its name and are no number: L_10,100 is L10
             % at 100 % torque.
             for lang = {'tr', 'en'}
@@ -351,7 +353,7 @@ classdef ReportTest < matlab.unittest.TestCase
                 tc.verifySubstring(html, '<td>L_10,100</td>');
             end
             en = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
-            hits = regexp(en, '(?<![\w.])\d+,\d+', 'match');
+            hits = regexp(en, '(?<![\w.,])\d+,(?!\d{3}(?![\d]))\d+', 'match');
             tc.verifyEmpty(hits, ['en: ' strjoin(hits, ' | ')]);
             tc.verifySubstring(en, 'within 0.5 kg of the lightest design');       % the select reference
             tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));

@@ -126,6 +126,84 @@ classdef TraceTest < matlab.unittest.TestCase
             tc.verifyEqual(tr, 'derived.tip adımında kontrol geçmedi: M_tip,0 = 1,25, sınır < 1.');
             tc.verifyEqual(en, 'A check failed in step derived.tip: M_tip,0 = 1.25, limit < 1.');
         end
+
+        function testGuidesOptional(tc)
+            % guide_tr / guide_en: the guide of the step, the empty guide when left out;
+            % anything else than the six parts, each a cell row of texts, is refused
+            rec = gbd.trace.Recorder();
+            add(rec, makeEntry('a'));
+            g = gbd.trace.guide('Amaç.', {'Yöntem.'}, {['Hesap.' newline 'x = 1']}, {'Anlam.'}, {'b'}, {'Varsayım.'});
+            e = makeEntry('b');
+            [e.guide_tr, e.guide_en] = deal(g);
+            add(rec, e);
+            E = entries(rec);
+            tc.verifyEqual(E(1).guide_tr, gbd.trace.guide());
+            tc.verifyEqual(fieldnames(E(1).guide_en)', {'purpose', 'method', 'design', 'meaning', 'next', 'assumptions'});
+            tc.verifyEqual(E(2).guide_tr.purpose, {'Amaç.'});
+            tc.verifyEqual(E(2).guide_en.design, {['Hesap.' newline 'x = 1']});
+            e = makeEntry('c');
+            e.guide_tr = struct('purpose', {{'a'}});
+            e.guide_en = gbd.trace.guide();
+            tc.verifyError(@() add(rec, e), 'gbd:trace:field');
+            tc.verifyError(@() gbd.trace.guide('a', 1, {}, {}, {}, {}), 'gbd:trace:guide');
+            % gbd.trace.entry takes them after the notes
+            e = gbd.trace.entry('d', 'Baslik', 'Title', '', gbd.trace.inTable({'P', 1, 'kW', 'user'}), ...
+                gbd.trace.outTable({'T', 2, 'Nm'}), 'Kitap bölüm 1', 'Book ch. 1', gbd.trace.noChecks(), ...
+                '', '', g, g);
+            add(rec, e);
+            E = entries(rec);
+            tc.verifyEqual(E(end).guide_en, g);
+        end
+
+        function testGuideRelationsCarryTheEntryValues(tc)
+            % gbd.trace.guideCalc writes a relation with the values of the entry's rows in
+            % the format of each language, keeps a quantity computed on the way for the
+            % relations after it, leaves out a relation whose symbol has no value, and
+            % leaves out a relation that does not give the value of its row
+            V = gbd.trace.guideValues({'T', 388.483, 'N·m', 'iz: a'; 'β', 15, '°', 'iz: a'}, ...
+                {'d_1', 64.18706, 'mm'; 'F_t1', 2000 * 388.483 / 64.18706, 'N'});
+            items = {{'Kuvvet.', 'Force.', {'F_t1', '2000·T/d_1', @(v) 2000 * v('T') / v('d_1')}, ...
+                {'q', '0.5·F_t1/cos(β), 1', @(v) 0.5 * v('F_t1') / cosd(v('β')), 'N'}, ...
+                {'w', 'q·x_9', @(v) v('q')}}, {'Yok.', 'None.', {'z', 'y_1', @(v) v('y_1')}}};
+            tr = gbd.trace.guideCalc(V, items, 'tr');
+            en = gbd.trace.guideCalc(V, items, 'en');
+            tc.verifyEqual(tr, {['Kuvvet.' newline 'F_t1 = 2000·T/d_1 = 2000·388,48/64,187 = 12.105 N' newline ...
+                'q = 0,5·F_t1/cos(β); 1 = 0,5·12.105/cos(15°); 1 = 6.265,9 N']});
+            tc.verifyEqual(en, {['Force.' newline 'F_t1 = 2000·T/d_1 = 2000·388.48/64.187 = 12,105 N' newline ...
+                'q = 0.5·F_t1/cos(β), 1 = 0.5·12,105/cos(15°), 1 = 6,265.9 N']});
+            tc.verifyTrue(isKey(V, 'q'));
+            bad = {{'Kuvvet.', 'Force.', {'F_t1', '1000·T/d_1', @(v) 1000 * v('T') / v('d_1')}, ...
+                {'F_t1', '2000·T/d_1', @(v) 2000 * v('T') / v('d_1')}}};
+            tc.verifyEqual(gbd.trace.guideCalc(V, bad, 'en'), ...
+                {['Force.' newline 'F_t1 = 2000·T/d_1 = 2000·388.48/64.187 = 12,105 N']});
+        end
+
+        function testGuideChecksGiveTheMargins(tc)
+            % each check with its margin in the format of the language; the governing one
+            checks = [gbd.trace.check('S_H', 1.2369, '>=', 1.2); gbd.trace.check('v_1', 73.9, '<=', 200)
+                      gbd.trace.check('n_gap', 6367, '>=', 1); gbd.trace.check('p', 1, '==', 1)
+                      gbd.trace.check('S_F', 1.4, '>=', 1.5)];
+            [tr, k, m] = gbd.trace.guideChecks(checks, 'tr', {'n_gap'});
+            en = gbd.trace.guideChecks(checks, 'en', {'n_gap'});
+            tc.verifyEqual(tr, {'S_H = 1,2369 ≥ 1,2: pay %3,1', 'v_1 = 73,9 ≤ 200: pay %63', ...
+                'n_gap = 6.367 ≥ 1: sağlanıyor', 'p = 1 (gereken 1): sağlanıyor', 'S_F = 1,4 ≥ 1,5: sağlanmıyor, %6,7 eksik'});
+            tc.verifyEqual(en, {'S_H = 1.2369 ≥ 1.2: margin 3.1 %', 'v_1 = 73.9 ≤ 200: margin 63 %', ...
+                'n_gap = 6,367 ≥ 1: met', 'p = 1 (required 1): met', 'S_F = 1.4 ≥ 1.5: not met, short by 6.7 %'});
+            tc.verifyEqual(k, 5);
+            tc.verifyEqual(m, (1.4 - 1.5) / 1.5, 'RelTol', 1e-12);
+        end
+
+        function testGuideLinesTypeset(tc)
+            % the symbols with an underscore typeset by gbd.ui.symbolHtml, the powers set
+            % as superscripts, the rest escaped; no underscore is left on the page
+            tc.verifyEqual(gbd.ui.typesetHtml('F_t1 = 2000·T_design/d_1 < 5'), ...
+                'F<sub>t1</sub> = 2000·T<sub>design</sub>/d<sub>1</sub> &lt; 5');
+            tc.verifyEqual(gbd.ui.typesetHtml('K_Fβ = K_Hβ^(N_F), (C/P)^(10/3), x^2'), ...
+                'K<sub>Fβ</sub> = K<sub>Hβ</sub><sup>N<sub>F</sub></sup>, (C/P)<sup>10/3</sup>, x<sup>2</sup>');
+            tc.verifyEqual(gbd.ui.typesetHtml('S_H,sp ve n_sets,N=3; d_o⁴'), ...
+                'S<sub>H,sp</sub> ve n<sub>sets,N=3</sub>; d<sub>o</sub>⁴');
+        end
+
     end
 end
 

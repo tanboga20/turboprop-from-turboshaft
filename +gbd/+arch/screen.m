@@ -36,7 +36,8 @@ function [V, e] = screen(S, C)
 %   check is n_pass >= 1 in an automatic run and pass,<code> == 1 for the forced
 %   architecture (0, and the check fails, when the catalog does not hold it). Its note
 %   gives the sources of the rules, the published limits on which they differ and the
-%   choice made.
+%   choice made. Its guide (gbd.trace.guide) reads each architecture's rules with this
+%   design's numbers, the count of those that pass and the assumptions of the screening.
 
 axis_layout = char(S.axis_layout);
 prop_rotation = char(S.prop_rotation);
@@ -178,9 +179,12 @@ else
     end
     checks = gbd.trace.check(['pass,' architecture], p, '==', 1);
 end
+inputs = gbd.trace.inTable(rows);
+outputs = gbd.trace.outTable(out);
+G = {screenGuide(V, inputs, outputs, checks, auto, 'tr'), screenGuide(V, inputs, outputs, checks, auto, 'en')};
 e = gbd.trace.entry('arch.screen', 'Mimari elemesi: pervane ekseni, dönüş yönü ve oran penceresi', ...
     'Architecture screening: propeller axis, direction of rotation and ratio window', tex, ...
-    gbd.trace.inTable(rows), gbd.trace.outTable(out), ...
+    inputs, outputs, ...
     ['gbd.arch.catalog (mimarilerin pervane ekseni, dönüş yönü ve oran penceresi); ' ...
      'NASA RP-1152, Tablo 1, PDF s. 9 (kademe türüne göre anma oran aralığı) ve Tablo 20, ' ...
      'PDF s. 59 (planet kademesinin oran aralığı); Lynwander, Gear Drive Systems, bölüm 9 ' ...
@@ -241,7 +245,131 @@ e = gbd.trace.entry('arch.screen', 'Mimari elemesi: pervane ekseni, dönüş yö
      '(gbd.arch.hull); a ratio between two windows is reported by this screening. In an ' ...
      'automatic run (architecture = auto) every architecture that passes is searched and at ' ...
      'least one must pass; in a forced run only the chosen architecture is a candidate (pass ' ...
-     'is 0 for the others) and it must pass.']);
+     'is 0 for the others) and it must pass.'], G{:});
+end
+
+function g = screenGuide(S, inputs, outputs, checks, auto, lang)
+% The guide of arch.screen in lang: S is the screening of each architecture (V of
+% gbd.arch.screen).
+tr = strcmp(lang, 'tr');
+V = gbd.trace.guideValues(inputs, outputs);
+n = @(x) gbd.ui.fmt(x, lang);
+design = cell(1, 0);
+terms = cell(1, 0);
+for v = reshape(S, 1, [])
+    c = v.code;
+    V(['p_' c]) = struct('x', double(v.pass), 'u', '–');
+    terms{end + 1} = ['p_' c]; %#ok<AGROW>
+    window = sprintf('%s – %s', fixed(v.window(1), lang, 3), fixed(v.window(2), lang, 3));
+    if v.ratio_ok
+        ratio = pick(tr, 'içinde', 'inside it');
+    else
+        ratio = pick(tr, 'dışında', 'outside it');
+    end
+    fits = {pick(tr, 'uygun değil', 'does not fit'), pick(tr, 'uygun', 'fits')};
+    why = cell(1, 0);
+    if ~v.forced_ok
+        why{end + 1} = pick(tr, 'zorlanmış koşuda istenmedi', 'not requested in a forced run'); %#ok<AGROW>
+    end
+    if ~v.axis_ok
+        why{end + 1} = pick(tr, 'pervane ekseni girdiyle uyuşmuyor', 'its propeller axis conflicts with the input'); %#ok<AGROW>
+    end
+    if ~v.rot_ok
+        why{end + 1} = pick(tr, 'dönüş yönü girdiyle uyuşmuyor', 'its direction of rotation conflicts with the input'); %#ok<AGROW>
+    end
+    if ~v.ratio_ok
+        why{end + 1} = pick(tr, 'hedef oran penceresinin dışında', 'the target ratio lies outside its window'); %#ok<AGROW>
+    end
+    if v.pass
+        verdict = pick(tr, 'geçer, aday olur (p = 1)', 'passes and is a candidate (p = 1)');
+    else
+        verdict = [pick(tr, 'geçmez (p = 0): ', 'does not pass (p = 0): ') strjoin(why, '; ')];
+    end
+    design{end + 1} = sprintf(pick(tr, '%s: oran penceresi %s, i_target = %s %s; eksen %s, dönüş yönü %s; %s.', ...
+        '%s: ratio window %s, i_target = %s %s; the axis %s, the direction of rotation %s; %s.'), c, window, ...
+        n(V('i_target').x), ratio, fits{1 + v.axis_ok}, fits{1 + v.rot_ok}, verdict); %#ok<AGROW>
+end
+items = {{'Elemeden geçen mimari sayısı (p_k = pass,k).', 'The number of architectures that pass (p_k = pass,k).', ...
+    {'n_pass', strjoin(terms, ' + '), @(x) sumOf(x, terms)}}};
+design = [design, gbd.trace.guideCalc(V, items, lang)];
+meaning = gbd.trace.guideChecks(checks, lang, {'n_pass'});
+passed = {S([S.pass]).code};
+if isempty(passed)
+    meaning{end + 1} = pick(tr, 'Hiçbir mimari geçmedi: hesap burada durur.', ...
+        'No architecture passed: the run stops here.');
+else
+    meaning{end + 1} = sprintf(pick(tr, 'Aday mimariler: %s. Her biri kendi diş sayısı aramasını yapar.', ...
+        'Candidate architectures: %s. Each runs its own tooth-count search.'), strjoin(passed, ', '));
+end
+if ~auto
+    meaning{end + 1} = pick(tr, ['Zorlanmış koşuda yalnız istenen mimari aranır; öbür mimarilerin ' ...
+        'kuralları bilgi içindir.'], ['In a forced run only the chosen architecture is searched; the ' ...
+        'rules of the others are for information.']);
+end
+if tr
+    purpose = ['Bu adım katalogdaki mimarilerden hangilerinin bu tasarıma uygun olduğunu bulur: pervane ' ...
+        'ekseni (motor eksenine kaçık ya da eş eksenli), pervanenin motor çıkış miline göre dönüş yönü ' ...
+        've hedef oranın mimarinin oran penceresinde olup olmadığı. Geçen mimariler aday olur ve ' ...
+        'sonraki adımlarda kendi diş takımlarıyla aranır.'];
+    method = {
+        ['Oran penceresi: her kademenin oranı, arama aralıklarının verdiği aralıkta (i_s) ve kademe ' ...
+         'türünün yayımlanmış sınırında (i_p) kalır; mimarinin penceresi bu uçların çarpımıdır (NASA ' ...
+         'RP-1152, Tablo 1 ve Tablo 20; Lynwander, Gear Drive Systems, bölüm 9):' newline ...
+         'i_lo,k = Π max(i_s,lo,j; i_p,lo,j),  i_hi,k = Π min(i_s,hi,j; i_p,hi,j)']
+        ['Eksen ve dönüş yönü: girdinin istediği eksen ve yön mimarininkiyle aynı ya da serbest olmalıdır; ' ...
+         'bir dış kavrama dönüşü ters çevirir, çemberi sabit bir planet kademesi çevirmez (Lynwander, ' ...
+         'bölüm 9). Köşeli parantez, içindeki önerme doğruysa 1, değilse 0''dır:' newline ...
+         'p_k = [i_lo,k ≤ i_target ≤ i_hi,k]·[eksen uygun]·[dönüş yönü uygun]']};
+    next = {'teeth.rules (Diş sayısı kuralları): elemeden geçen her mimari kendi diş takımlarını arar.'};
+    assumptions = {
+        ['Planet kademesinin yayımlanmış oran aralığı kaynaklara göre değişir (2–10, 3–9, 4–10); geniş ' ...
+         'aralık kullanılır, çünkü gerçek bir uçak dişli kutusunda 2,83''lük bir planet kademesi vardır.']
+        'Taşıyıcısı sabit (yıldız) bir kademe katalogda yoktur.'
+        ['Planet sayısı 3–5 ile sınırlıdır: yük paylaşım katsayısının tablosu bu aralığı kapsar; asıl ' ...
+         'sınır aramadaki komşu planet boşluğu kuralıdır.']};
+else
+    purpose = ['This step finds which architectures of the catalog suit this design: the propeller axis ' ...
+        '(offset from or coaxial with the engine axis), the direction of rotation of the propeller ' ...
+        'relative to the engine output shaft, and whether the target ratio lies in the ratio window of ' ...
+        'the architecture. Those that pass become candidates and are searched with their own tooth sets ' ...
+        'in the steps after it.'];
+    method = {
+        ['Ratio window: the ratio of each stage stays within the range its search ranges give (i_s) and ' ...
+         'within the published limit of its stage type (i_p); the window of the architecture is the ' ...
+         'product of these ends (NASA RP-1152, Table 1 and Table 20; Lynwander, Gear Drive Systems, ' ...
+         'chapter 9):' newline ...
+         'i_lo,k = Π max(i_s,lo,j, i_p,lo,j),  i_hi,k = Π min(i_s,hi,j, i_p,hi,j)']
+        ['Axis and direction of rotation: the axis and direction the input asks for must be those of the ' ...
+         'architecture, or left free; an external mesh reverses the rotation, a planetary stage with a ' ...
+         'fixed ring does not (Lynwander, chapter 9). A square bracket is 1 when the statement in it ' ...
+         'holds, 0 otherwise:' newline ...
+         'p_k = [i_lo,k ≤ i_target ≤ i_hi,k]·[the axis fits]·[the direction of rotation fits]']};
+    next = {'teeth.rules (Tooth-count rules): each architecture that passes searches its own tooth sets.'};
+    assumptions = {
+        ['The published ratio range of a planetary stage differs between sources (2–10, 3–9, 4–10); the ' ...
+         'wide range is used, as a real aircraft gearbox has a planetary stage of 2.83.']
+        'A stage with a fixed carrier (a star stage) is not in the catalog.'
+        ['The planet count is limited to 3–5: the table of the load sharing factor covers this range; the ' ...
+         'actual limit is the neighbouring planet clearance rule of the search.']};
+end
+g = gbd.trace.guide(purpose, method, design, meaning, next, assumptions);
+end
+
+function x = sumOf(v, names)
+% The sum of the values of names.
+x = 0;
+for k = 1:numel(names)
+    x = x + v(names{k});
+end
+end
+
+function s = pick(tr, a, b)
+% a in Turkish, b in English.
+if tr
+    s = a;
+else
+    s = b;
+end
 end
 
 function name = stageName(st)

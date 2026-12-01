@@ -24,7 +24,13 @@ function verifyTraceTexts(tc, E)
 %       languages: symbols and unit symbols, no Turkish word;
 %     - its English page as the app shows it (gbd.report.entryHtml(e, k, 'en', [],
 %       'lang'), the tags removed with textOf) holds no Turkish letter: every Turkish
-%       source note has its English row (srcnote_* of data/strings.csv).
+%       source note has its English row (srcnote_* of data/strings.csv), and the guide
+%       of the step, which the page shows, is English throughout;
+%     - its guide (gbd.trace.guide), in both languages, names no raw id: every word with
+%       an underscore is a trace symbol of one or two letters and one underscore (F_t1,
+%       σ_H,sp), never a parameter id, file or field name (gear_steel, planet_stage.m,
+%       SH_min), and the HTML of the guide shows no underscore; its numbers are in the
+%       format of its language, as those of the notes.
 %
 %   Shared helper of the tests (not a test itself).
 
@@ -52,6 +58,31 @@ for k = 1:numel(E)
     % the English page holds no Turkish letter
     txt = textOf(gbd.report.entryHtml(e, k, 'en', [], 'lang'));
     tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), e.id);
+    verifyGuideTexts(tc, e, k);
+end
+end
+
+function verifyGuideTexts(tc, e, k)
+% The guide names no raw id, shows no underscore and writes the numbers of its language.
+defs = gbd.params.definitions();
+ids = setdiff({defs.id}, {'i_min'});        % i_min is the symbol of its own parameter
+numbering = '(Şekil|Tablo|denklem|bölüm|Figure|Table|equation|chapter|Section) \d+(\.\d+)+';
+for lang = {'tr', 'en'}
+    g = e.(['guide_' lang{1}]);
+    txt = strjoin(cellfun(@(p) strjoin(g.(p), newline), fieldnames(g)', 'UniformOutput', false), newline);
+    words = regexprep(regexp(txt, '[A-Za-zα-ωΑ-Ω0-9_.]*_[A-Za-zα-ωΑ-Ω0-9_.,=]*', 'match'), '[.,]+$', '');
+    bad = words(cellfun(@(w) numel(strfind(w, '_')) > 1 || any(w == '.') || ...
+        numel(regexprep(w(1:find(w == '_', 1) - 1), '^Δ', '')) > 2 || any(strcmp(w, ids)), words));
+    tc.verifyEmpty(bad, [e.id ' ' lang{1} ': raw ids in the guide']);
+    html = gbd.report.entryHtml(e, k, lang{1}, [], 'lang');
+    part = regexp(html, '<div class="guide">.*?</div>', 'match', 'once');
+    tc.verifyFalse(contains(textOf(part), '_'), [e.id ' ' lang{1} ': an underscore on the page']);
+    plain = regexprep(txt, numbering, '');
+    if strcmp(lang{1}, 'tr')
+        tc.verifyEmpty(regexp(plain, '\d\.(\d{1,2}|\d{4,})(?!\d)', 'match'), [e.id ' tr: a decimal point']);
+    else
+        tc.verifyEmpty(regexp(plain, '\d,(\d{1,2}|\d{4,})(?!\d)', 'match'), [e.id ' en: a decimal comma']);
+    end
 end
 end
 

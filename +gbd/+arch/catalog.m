@@ -56,6 +56,33 @@ function [C, types] = catalog()
 %               stand, any margin from the drawing already added (the views place the
 %               labels at these points and add none); a legend names each part by the
 %               dictionary row fig_<part>, its %s filled from counts (gbd.viz.partTexts)
+%   The trace of a run: every entry an architecture writes carries, beside its tables,
+%   checks, formula, notes and reference, its guide in Turkish and English (guide_tr,
+%   guide_en; gbd.trace.guide), which the trace view and the HTML report show above the
+%   tables. Its six parts, in this order: purpose (what the step finds and why), method
+%   (each relation after a sentence that says what it computes and defines its symbols,
+%   with the standard or source and its place), design (the main relations with this
+%   design's numbers substituted from the entry's own rows: gbd.trace.guideCalc, which
+%   refuses a relation that does not give the row's value), meaning (each check against
+%   its limit with its margin, the one that governs and what moves it:
+%   gbd.trace.guideChecks), next (the later steps it feeds, by title and id, or that it
+%   is the last) and assumptions (its fixed assumptions in plain words). The shared
+%   builders of gbd.arch.entries write the guide of the steps the architectures share
+%   from the rows they build: parallelStage and planetaryStage (any stage; planetaryStage
+%   reads opt.ratio, the lead row of the ratio before it that drives its sun, none for a
+%   sun the engine output shaft drives), shafts, bearings, critical, mass and select. An
+%   architecture adds what is its own through the field guide of its texts
+%   (gbd.arch.entries.texts): sentences after the builder's purpose, its own relations
+%   before the builder's (method and design: its moments, spans, part masses, ratios),
+%   its next steps and assumptions after the builder's, the loads of each of its shafts
+%   (guide.shafts, for gbd.arch.entries.shafts) and the span and disc of each of its
+%   shafts (guide.spans, for gbd.arch.entries.critical); the guide of its own entry
+%   teeth.rules it writes itself with gbd.trace.guide (gbd.arch.m1.run, gbd.arch.m4.run).
+%   So a new architecture (M2, M0, M3) gets the six parts of every shared step from the
+%   builders and gives only these: its stage indices and opt.ratio, its own relations,
+%   next steps and assumptions. A guide text names no raw id: its symbols are those of
+%   the tables (F_t1, σ_H,sp), typeset on the page (gbd.ui.typesetHtml). The tests check
+%   every entry of a trace with verifyGuide and verifyTraceTexts.
 %   The result views (gbd.report.summaryText, gbd.report.figures, gbd.report.writeHtml,
 %   GearboxDesigner) take these two handles from the catalog of the run (res.catalog)
 %   by the code of the shown architecture (res.arch); of a design L they read no field

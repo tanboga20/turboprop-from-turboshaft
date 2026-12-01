@@ -111,13 +111,18 @@ classdef M4Test < matlab.unittest.TestCase
             % the entries of M4 for the coaxial case are those of
             % tests/fixtures/m4_coaxial_trace.json byte for byte: every text, row name,
             % value (17 significant digits), unit, source and check, written as the
-            % fixture was (traceFixture), but for the texts the shared steps have added
-            % or renamed since. The note of stage1 names what the simplified rating
-            % leaves out and the fixed K_v and K_Hβ with the basis each holds on, and the
-            % note of layout.critical what the propeller model leaves out: each must be
-            % the fixture's text followed by exactly the added text below. The formula
-            % and the notes of select name the sets of the limits D_m and D_v, so that
-            % K_v stays the dynamic factor's symbol, and its v_max,1 row cites its
+            % fixture was (traceFixture), but for the texts and rows the shared steps have
+            % added or renamed since. The note of stage1 says that gear_steel chooses both
+            % limits of the sun and the planet, in place of the fixture's sentence that it
+            % changed sigma_Hlim alone; with that sentence replaced it is the fixture's
+            % text. What the rating and the propeller model leave out are assumptions,
+            % which the guide states, no longer in the notes: the note of layout.critical
+            % is the fixture's again. Each mesh of stage1 adds its limit of the face load factor,
+            % K_Hβ,lim,sp and K_Hβ,lim,pr, which are taken out (each must be there). The
+            % note of layout.bearings gives the basis of the planet bearing's ratings as it
+            % has been checked since (gbd.arch.entries.ratingBasis). The
+            % formula and the notes of select name the sets of the limits D_m and D_v, so
+            % that K_v stays the dynamic factor's symbol, and its v_max,1 row cites its
             % source as the stage entry does: these must differ from the fixture's as
             % checked here. The fixture's texts then take their places.
             res = tc.Res;
@@ -125,28 +130,42 @@ classdef M4Test < matlab.unittest.TestCase
             pinned = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm4_coaxial_trace.json');
             fixture = traceFixture('read', pinned);
             E = res.trace(5:end);
-            added = struct('id', {'stage1', 'layout.critical'}, ...
-                'note_tr', {[' Kaynak aşınması (scuffing; ISO/TS 6336-20 ve ISO/TS 6336-21) ve mikro ' ...
-                    'çukurlaşma derecelendirilmez. K_v = 1,1 sabit bir değerdir: ISO 6336-1 yöntem B''ye ' ...
-                    'göre yalnız yaklaşık 4. hassasiyet sınıfında ve tasarlanmış diş başı rahatlatmasıyla ' ...
-                    'tutar; rezonans oranı hesaplanmaz. K_Hβ = 1,15 sabit bir değerdir: diş yönü düzeltmesi ' ...
-                    've kendiliğinden hizalanan planetler varsayar.'], ...
-                    [' Pervanenin çapsal atalet momenti dışarıda bırakılır; bu yüzden n_crit,prop yalnız ' ...
-                    'ileri senkron whirl hızının alt sınırıdır.']}, ...
-                'note_en', {[' Scuffing (ISO/TS 6336-20 and ISO/TS 6336-21) and micropitting are not rated. ' ...
-                    'K_v = 1.1 is a fixed value: by ISO 6336-1 method B it holds only for about accuracy grade 4 ' ...
-                    'with designed tip relief; the resonance ratio is not computed. K_Hβ = 1.15 is a fixed value: ' ...
-                    'it assumes lead modification and planets that align themselves.'], ...
-                    [' The diametral moment of inertia of the propeller is left out, so n_crit,prop is only a ' ...
-                    'lower bound of the forward synchronous whirl speed.']});
-            for a = added
-                k = find(strcmp({E.id}, a.id));
-                was = entryOf(fixture, a.id);
-                for f = {'note_tr', 'note_en'}
-                    tc.verifyEqual(E(k).(f{1}), [was.(f{1}) a.(f{1})], [a.id ' ' f{1}]);
-                    E(k).(f{1}) = was.(f{1});
-                end
+            steel = struct('was_tr', ['gear_steel bu sürümde yalnız σ_Hlim''i değiştirir (güneş ve planet); ' ...
+                'σ_Flim ile çemberin σ_Hlim,ring ve σ_Flim,ring değerleri rgb_inputs''taki gibi kalır.'], ...
+                'now_tr', ['gear_steel güneşin ve planetin σ_Hlim ve σ_Flim değerlerini birlikte seçer (ISO 6336-5, ' ...
+                'sementasyon çeliği, MQ ya da ML sınıfı); çemberin σ_Hlim,ring ve σ_Flim,ring değerleri ' ...
+                'rgb_inputs''taki gibi kalır.'], ...
+                'was_en', ['In this version gear_steel changes only σ_Hlim (sun and planet); σ_Flim and the ' ...
+                'ring''s σ_Hlim,ring and σ_Flim,ring stay those of rgb_inputs.'], ...
+                'now_en', ['gear_steel chooses σ_Hlim and σ_Flim of the sun and the planet together (ISO 6336-5, ' ...
+                'case-carburised steel, grade MQ or ML); the ring''s σ_Hlim,ring and σ_Flim,ring stay those of ' ...
+                'rgb_inputs.']);
+            k = find(strcmp({E.id}, 'stage1'));
+            was = entryOf(fixture, 'stage1');
+            for lang = {'tr', 'en'}
+                f = ['note_' lang{1}];
+                tc.verifySubstring(was.(f), steel.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), steel.(['was_' lang{1}]), steel.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
             end
+            E(k).outputs = withoutRows(tc, E(k).outputs, {'K_Hβ,lim,sp', 'K_Hβ,lim,pr'});
+            k = find(strcmp({E.id}, 'layout.bearings'));        % the basis of the ratings
+            was = entryOf(fixture, 'layout.bearings');
+            basis = struct('was_tr', ['C ve C_0 ISO 281 ve ISO 76''yı izler; f_c = 88, ISO/TR 1281-1:2021 ile ' ...
+                'uyumludur, b_m = 1,1 ve C_0 bağıntısı ise ISO 281:2007 ve ISO 76:2006 metinleriyle henüz ' ...
+                'karşılaştırılmadı (planet_bearing.m:28-32).'], 'was_en', ['C and C_0 follow ISO 281 and ' ...
+                'ISO 76; f_c = 88 agrees with ISO/TR 1281-1:2021, while b_m = 1.1 and the C_0 relation have not ' ...
+                'yet been checked against the texts of ISO 281:2007 and ISO 76:2006 (planet_bearing.m:28-32).']);
+            for lang = {'tr', 'en'}
+                f = ['note_' lang{1}];
+                tc.verifySubstring(was.(f), basis.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), basis.(['was_' lang{1}]), ...
+                    gbd.arch.entries.ratingBasis(lang{1})), f);
+                E(k).(f) = was.(f);
+            end
+            k = find(strcmp({E.id}, 'layout.critical'));         % its note the fixture's again
+            was = entryOf(fixture, 'layout.critical');
+            tc.verifyEqual({E(k).note_tr, E(k).note_en}, {was.note_tr, was.note_en});
             k = find(strcmp({E.id}, 'select'));
             was = entryOf(fixture, 'select');
             now = E(k);
@@ -516,4 +535,13 @@ function src = was_(fixture, id, name)
 % The source of the input row name of the entry id of a trace fixture.
 e = entryOf(fixture, id);
 src = e.inputs(strcmp({e.inputs.name}, name)).source;
+end
+
+function T = withoutRows(tc, T, names)
+% The table T without its rows of the given names, each of which must be there once.
+for n = names
+    k = find(strcmp(T.name, n{1}));
+    tc.verifyNumElements(k, 1, n{1});
+    T(k, :) = [];
+end
 end

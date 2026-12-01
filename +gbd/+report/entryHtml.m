@@ -9,7 +9,9 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   the id of the entry, after prefix when one is given (default ''): the report gives
 %   the entries of a candidate it does not show the prefix 'cand-<code>-', as the
 %   candidates of a run hold the same entry ids. The section holds the
-%   title, the formula image, the note (symbol definitions and caveats), the inputs
+%   title, the formula image, the guide of the step (gbd.trace.guide: its six parts,
+%   each under its heading, html_guide_* of the dictionary; an entry with the empty
+%   guide has none), the note (symbol definitions and caveats), the inputs
 %   (quantity, value, unit, source) and outputs (quantity, value, unit), the checks
 %   (value, condition, limit, unit, pass or fail) and the reference of the method. The
 %   HTML report (gbd.report.writeHtml) has one section per entry; the app shows the
@@ -18,7 +20,10 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   to the page or a data URI) and width (pixels shown), or [] for none.
 %   lang, 'tr' or 'en', picks the title, the note and the reference (title_tr, note_tr
 %   and reference_tr, or the _en ones), written as the entry holds them, with numbers in
-%   the format of their language, and the fixed texts (html_* of the dictionary,
+%   the format of their language, the guide (guide_tr or guide_en: its purpose as
+%   paragraphs, the other parts as lists; the first line of an item as prose, each further
+%   line a relation on its own line; symbols typeset by gbd.ui.typesetHtml), and the
+%   fixed texts (html_* of the dictionary,
 %   gbd.ui.str). Sources are citations and stay as written, except that English
 %   translates the Turkish source prefixes, design labels, notes and the words of a
 %   parameter not given of the trace (label_*, prefix_*, srcnote_*, src_not_given). A
@@ -61,6 +66,7 @@ if ~isempty(img)
     parts{end + 1} = sprintf('<div class="formula"><img src="%s" width="%d" alt="%s"></div>\n', ...
         img.src, img.width, esc([T.html_formula ': ' e.(['title_' lang])]));
 end
+parts{end + 1} = guideHtml(e.(['guide_' lang]), T);
 note = e.(['note_' lang]);
 if ~isempty(strtrim(note))
     parts{end + 1} = sprintf('<p class="note"><span class="label">%s</span> %s</p>\n', esc(T.html_note), esc(note));
@@ -167,5 +173,11 @@ s = [ ...
     '.badge.pass{background:#e3f6ea;color:#16794a}.badge.fail{background:#fdecea;color:#b42318}' newline ...
     'tr.fail td{background:#fff6f5}' newline ...
     '.muted{color:#5b6675;margin:4px 0}' newline ...
-    '.ref{margin:14px 0 0;font-size:13.5px;color:#3b4654}' newline];
+    '.ref{margin:14px 0 0;font-size:13.5px;color:#3b4654}' newline ...
+    '.guide{margin:8px 0 4px;font-size:13.5px}' newline ...
+    '.guide h4{font-size:13.5px;margin:12px 0 3px;color:#1b3b63}' newline ...
+    '.guide p{margin:3px 0}.guide ul{margin:2px 0 4px;padding-left:20px}.guide li{margin:3px 0}' newline ...
+    '.guide .rel{display:block;margin:1px 0 1px 10px;font-family:"Cambria Math","Times New Roman",serif;' ...
+    'font-size:14px;color:#1d2733;overflow-wrap:anywhere}' newline ...
+    '.guide sub,.guide sup{font-size:72%;line-height:0}' newline];
 end

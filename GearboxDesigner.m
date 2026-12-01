@@ -2246,8 +2246,11 @@ try
                 && all(isfield(e.inputs, {'values', 'sources'})) && isstruct(e.inputs.values) ...
                 && isscalar(e.inputs.values) && isstruct(e.inputs.sources) ...
                 && isscalar(e.inputs.sources) && isSummary(e.summary)
-            H(end + 1) = struct('no', double(e.no), 'time', double(e.time), 'inputs', e.inputs, ...
-                'summary', summaryWith(e.summary), 'result', []); %#ok<AGROW>
+            entry = struct('no', double(e.no), 'time', double(e.time), 'inputs', e.inputs, ...
+                'summary', summaryWith(e.summary), 'result', []);
+            if rendersInBoth(entry)
+                H(end + 1) = entry; %#ok<AGROW>
+            end
         end
     end
     H = H(1:min(end, n));
@@ -2257,15 +2260,31 @@ end
 end
 
 function tf = isSummary(s)
-% A run summary whose fields have the types runSummary writes: text rows, a logical or
-% numeric ok, real numbers N and mass (fields it lacks take their defaults).
+% A run summary whose fields have the types runSummary writes: text rows, ok a logical
+% (or a number that is not NaN), N and mass real numbers, not logical, NaN for none
+% (fields it lacks take their defaults).
 tf = isstruct(s) && isscalar(s);
 for f = {'arch', 'mode', 'teeth', 'message_tr', 'message_en'}
     tf = tf && (~isfield(s, f{1}) || (ischar(s.(f{1})) && (isempty(s.(f{1})) || isrow(s.(f{1})))));
 end
-for f = {'ok', 'N', 'mass'}
-    tf = tf && (~isfield(s, f{1}) || ((isnumeric(s.(f{1})) || islogical(s.(f{1}))) ...
-        && isscalar(s.(f{1})) && isreal(s.(f{1}))));
+if tf && isfield(s, 'ok')
+    tf = isscalar(s.ok) && (islogical(s.ok) || (isnumeric(s.ok) && isreal(s.ok) && ~isnan(s.ok)));
+end
+for f = {'N', 'mass'}
+    tf = tf && (~isfield(s, f{1}) || (isnumeric(s.(f{1})) && isscalar(s.(f{1})) ...
+        && isreal(s.(f{1})) && ~isinf(s.(f{1}))));
+end
+end
+
+function tf = rendersInBoth(e)
+% The history entry e makes a row of the table in both languages (historyRows), so an
+% entry kept never stops the window from opening.
+try
+    historyRows(e, 'tr');
+    historyRows(e, 'en');
+    tf = true;
+catch
+    tf = false;
 end
 end
 

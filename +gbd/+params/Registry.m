@@ -61,18 +61,24 @@ classdef Registry < matlab.mixin.Copyable
 %                                                       shows it (Round 'down' or 'up')
 %                                                       it still does; NaN otherwise
 %                                            choices    the choices that resolve it
-%                                                       ('choose'), the whole numbers
-%                                                       next to the value within its
-%                                                       range ('whole', numbers); {}
+%                                                       ('choose'); for 'whole' a struct
+%                                                       array, one per value that is not
+%                                                       whole (value) with the whole
+%                                                       numbers next to it within the
+%                                                       range (numbers); {} otherwise
 %                                A value resolves it when id and the input changed are
-%                                clear, both sides of the live range of id are known and
-%                                no input clear before comes into conflict. An input whose
-%                                range cannot resolve it, a row of numbers behind it and id
-%                                itself when its range is empty, are left out. Another
-%                                number input is searched in steps from its value towards
-%                                both ends of its range, then by bisection (on copies of
-%                                reg; reg itself is not changed); the edge nearest to its
-%                                value is given.
+%                                clear, a side of the live range of id known before stays
+%                                known and no input clear before comes into conflict. An
+%                                input whose range cannot resolve it, a row of numbers
+%                                behind it and id itself when its range is empty, are left
+%                                out. Another number input is searched in steps from its
+%                                value towards both ends of its range, then by bisection
+%                                (on copies of reg; reg itself is not changed); the edge
+%                                nearest to its value is given. The edge of id's own range
+%                                (rounded inward to a whole number where one is needed) is
+%                                given when it resolves it, else the value nearest to it
+%                                inside the range that does. The reasons of a choice rule
+%                                that computes its list leave out what to choose or change.
 %   reg2 = copy(reg)             an independent copy (matlab.mixin.Copyable)
 %
 %   A number input conflicts when it lies outside its live range (its static [lo, hi]
@@ -245,6 +251,8 @@ classdef Registry < matlab.mixin.Copyable
                 r = obj.refusingRule(k);
                 rule = obj.rules(r);
                 if isa(rule.allowed, 'function_handle')
+                    % its reason without what to choose or change: the fixes say that
+                    [f.tr.advice, f.en.advice] = deal(false);
                     why = {rule.reason_tr(obj.vals, f.tr), rule.reason_en(obj.vals, f.en)};
                 else
                     why = {rule.reason_tr, rule.reason_en};
@@ -461,28 +469,7 @@ classdef Registry < matlab.mixin.Copyable
             end
             [lo, hi, strictLo, strictHi] = boundsRange(obj.liveBounds(j));
             if j == k                               % its own live range
-                if isnan(lo) || isnan(hi) || emptyRange(lo, hi, strictLo, strictHi)
-                    return
-                end
-                if any(x > hi | (strictHi & x == hi))
-                    fx = fixStruct(d.id, 'down', inward(hi, strictHi, -1), {});
-                elseif any(x < lo | (strictLo & x == lo))
-                    fx = fixStruct(d.id, 'up', inward(lo, strictLo, 1), {});
-                elseif obj.whole(k)                 % inside its range, not whole
-                    near = x(x ~= round(x));
-                    c = unique([floor(near), ceil(near)]);
-                    c = c(c >= lo & c <= hi & ~(strictLo & c == lo) & ~(strictHi & c == hi));
-                    if isscalar(x)
-                        c = c(arrayfun(@(v) obj.resolves(k, k, v, before), c));
-                    end
-                    if ~isempty(c)
-                        fx = fixStruct(d.id, 'whole', NaN, num2cell(c));
-                    end
-                    return
-                end
-                if ~isempty(fx) && isscalar(x) && ~obj.resolves(k, k, fx.bound, before)
-                    fx = noFixes();                 % its bound breaks another input
-                end
+                fx = obj.ownFix(k, lo, hi, strictLo, strictHi, before);
                 return
             end
             if ~isscalar(x)                         % a row of numbers is left out
@@ -519,6 +506,86 @@ classdef Registry < matlab.mixin.Copyable
             end
             if ~isempty(best)
                 fx = fixStruct(d.id, directionOf(best - x), best, {});
+            end
+        end
+
+        function fx = ownFix(obj, k, lo, hi, strictLo, strictHi, before)
+            % How input k itself resolves its conflict, its live range [lo, hi] (a side
+            % NaN while unknown, which then does not count): down to the most or up to
+            % the least the range allows, rounded inward to a whole number where one is
+            % needed; when that edge puts another input into conflict, the value nearest
+            % to it inside the range that does not (steps and bisection, as for the
+            % other inputs). Inside its range but not whole: the whole numbers next to
+            % each value that is not. A row of numbers gets its edge as it is.
+            fx = noFixes();
+            d = obj.defs(k);
+            x = obj.vals.(d.id);
+            if emptyRange(lo, hi, strictLo, strictHi)
+                return
+            end
+            if ~isnan(hi) && any(x > hi | (strictHi & x == hi))
+                [direction, b, far] = deal('down', inward(hi, strictHi, -1), lo);
+                far(isnan(far)) = d.lo;
+            elseif ~isnan(lo) && any(x < lo | (strictLo & x == lo))
+                [direction, b, far] = deal('up', inward(lo, strictLo, 1), hi);
+                far(isnan(far)) = d.hi;
+            else
+                if obj.whole(k) && any(x ~= round(x))
+                    fx = obj.wholeFix(k, lo, hi, strictLo, strictHi, before);
+                end
+                return
+            end
+            if ~isscalar(x)
+                fx = fixStruct(d.id, direction, b, {});
+                return
+            end
+            b = obj.wholeInward(k, b, direction);
+            if ~obj.resolves(k, k, b, before)       % the edge breaks another input
+                b = obj.search(k, k, b, far, before);
+                if isempty(b)
+                    return
+                end
+                b = obj.wholeInward(k, b, direction);
+                if ~obj.resolves(k, k, b, before)
+                    return
+                end
+            end
+            fx = fixStruct(d.id, direction, b, {});
+        end
+
+        function fx = wholeFix(obj, k, lo, hi, strictLo, strictHi, before)
+            % The whole numbers next to each value of input k that is not whole, within
+            % its live range (a NaN side does not count); for a single number only
+            % those that resolve the conflict. A fix 'whole' whose choices name each value
+            % and its whole numbers; none when a value has none.
+            fx = noFixes();
+            d = obj.defs(k);
+            x = obj.vals.(d.id);
+            choices = struct('value', {}, 'numbers', {});
+            for v = unique(x(x ~= round(x)))
+                c = [floor(v), ceil(v)];
+                c = c((isnan(lo) | c >= lo) & (isnan(hi) | c <= hi) ...
+                    & ~(strictLo & c == lo) & ~(strictHi & c == hi));
+                if isscalar(x)
+                    c = c(arrayfun(@(n) obj.resolves(k, k, n, before), c));
+                end
+                if isempty(c)
+                    return
+                end
+                choices(end + 1) = struct('value', v, 'numbers', c); %#ok<AGROW>
+            end
+            fx = fixStruct(d.id, 'whole', NaN, choices);
+        end
+
+        function b = wholeInward(obj, k, b, direction)
+            % A bound of input k rounded inward to a whole number where k must be whole:
+            % down for an upper bound ('down'), up for a lower one.
+            if obj.whole(k)
+                if strcmp(direction, 'down')
+                    b = floor(b + 1e-9);
+                else
+                    b = ceil(b - 1e-9);
+                end
             end
         end
 
@@ -565,9 +632,9 @@ classdef Registry < matlab.mixin.Copyable
 
         function tf = resolves(obj, k, j, v, before)
             % With input j at v and the others held, on a copy of the registry: neither
-            % input k nor j is in conflict, both sides of the live range of k (a number)
-            % are known, and no input clear now (not in before) comes into conflict. A
-            % change of j reaches other inputs only through their rules.
+            % input k nor j is in conflict, a side of the live range of k (a number) that
+            % is known now stays known, and no input clear now (not in before) comes into
+            % conflict. A change of j reaches other inputs only through their rules.
             t = copy(obj);
             t.set(obj.defs(j).id, v);
             tf = false;
@@ -575,8 +642,9 @@ classdef Registry < matlab.mixin.Copyable
                 return
             end
             if strcmp(obj.defs(k).type, 'number')
-                [lo, hi] = boundsRange(t.liveBounds(k));
-                if isnan(lo) || isnan(hi)
+                [lo, hi] = boundsRange(obj.liveBounds(k));
+                [loNew, hiNew] = boundsRange(t.liveBounds(k));
+                if (~isnan(lo) && isnan(loNew)) || (~isnan(hi) && isnan(hiNew))
                     return
                 end
             end

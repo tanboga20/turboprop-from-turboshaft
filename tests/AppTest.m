@@ -246,12 +246,16 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.Ranges.D_prop_m.BackgroundColor, app.HIGHLIGHT_COLOR);
             tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
             click(view, 'n_prop_rpm');                      % the highlight moves
+            started = tic;
             tc.verifyEqual(app.Highlighted, 'n_prop_rpm');
             tc.verifyEqual(app.Fields.D_prop_m.BackgroundColor, [1 1 1]);
             tc.verifyEqual(app.Ranges.D_prop_m.BackgroundColor, 'none');
             tc.verifyEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
-            pause(3.5);                                     % about three seconds
+            while ~isempty(app.Highlighted) && toc(started) < 8     % about three seconds
+                pause(0.1);
+            end
             tc.verifyEmpty(app.Highlighted);
+            tc.verifyGreaterThan(toc(started), 2.5);
             tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
             tc.verifyEqual(app.Ranges.n_prop_rpm.BackgroundColor, 'none');
             % step 1 incomplete: step 2 locks, its conflict stands; the link unlocks it. The
@@ -391,15 +395,20 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyNumElements(S.history, 50);
             other = openApp(tc, 'HistoryFile', fullfile(folder, 'none', 'history.mat'));   % missing
             tc.verifyEqual(height(historyTable(other)), 0);
-            % a file that loads but holds a field of another type: that entry is left out,
-            % the window opens with the others
+            % a file that loads but holds a field of another type (text, a logical N or
+            % mass, an ok of NaN): those entries are left out, the window opens with the
+            % others
             good = struct('arch', 'M1', 'mode', 'forced', 'ok', true, 'teeth', 'z', 'N', 5, ...
                 'mass', 78.71, 'message_tr', '', 'message_en', '');
-            bad = good;
-            bad.mass = 'abc';
+            [text, logicalMass, logicalN, nanOk] = deal(good);
+            text.mass = 'abc';
+            logicalMass.mass = true;
+            logicalN.N = true;
+            nanOk.ok = NaN;
             inputs = struct('values', struct('P_TO_kW', 895, 'n_out_rpm', 22000, 'n_prop_rpm', 1700), ...
                 'sources', struct());
-            history = struct('no', {8, 7}, 'time', 739000, 'inputs', inputs, 'summary', {bad, good});
+            history = struct('no', {11, 10, 9, 8, 7}, 'time', 739000, 'inputs', inputs, ...
+                'summary', {nanOk, logicalN, logicalMass, text, good});
             typed = fullfile(folder, 'typed.mat');
             save(typed, 'history');
             other = openApp(tc, 'HistoryFile', typed);

@@ -188,6 +188,8 @@ ui_fix_down;%s = %s → düşürün: en çok %s;%s = %s → decrease it: at most
 ui_fix_up;%s = %s → yükseltin: en az %s;%s = %s → increase it: at least %s
 ui_fix_choose;%s = %s → şunlardan birini seçin: %s;%s = %s → choose one of: %s
 ui_fix_whole;%s = %s → tam sayı girin: %s;%s = %s → enter a whole number: %s
+ui_fix_whole_row;%s = %s → %s;%s = %s → %s
+ui_fix_replace;%s yerine %s girin;replace %s with %s
 ui_fix_or;ya da;or
 ui_fix_none;Hiçbir girdi tek başına, kendi aralığında çözemiyor: birkaç girdiyi birlikte değiştirin.;No input resolves it alone within its own range: change several inputs together.
 ui_tip_goto;Alana gitmek için tıklayın;Click to go to the field

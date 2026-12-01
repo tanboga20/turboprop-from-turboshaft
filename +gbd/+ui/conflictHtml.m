@@ -49,10 +49,18 @@ for m = 1:numel(C)
             case 'choose'
                 names = cellfun(@(c) choiceName(f.id, c, lang), f.choices, 'UniformOutput', false);
                 items{j} = sprintf(gbd.ui.esc(T.ui_fix_choose), name, value, gbd.ui.esc(strjoin(names, ', ')));
-            case 'whole'                        % the whole numbers next to the value
-                numbers = cellfun(@(c) gbd.ui.fmt(c, lang), f.choices, 'UniformOutput', false);
-                items{j} = sprintf(gbd.ui.esc(T.ui_fix_whole), name, value, ...
-                    gbd.ui.esc(orList(numbers, T.ui_fix_or)));
+            case 'whole'                        % the whole numbers next to each value
+                numbers = @(n) orList(arrayfun(@(m) gbd.ui.fmt(m, lang), n, 'UniformOutput', false), ...
+                    T.ui_fix_or);
+                if isscalar(reg.value(f.id))
+                    items{j} = sprintf(gbd.ui.esc(T.ui_fix_whole), name, value, ...
+                        gbd.ui.esc(numbers(f.choices.numbers)));
+                else                            % a row: which element to replace, with what
+                    parts = arrayfun(@(c) sprintf(T.ui_fix_replace, gbd.ui.fmt(c.value, lang), ...
+                        numbers(c.numbers)), f.choices, 'UniformOutput', false);
+                    items{j} = sprintf(gbd.ui.esc(T.ui_fix_whole_row), name, value, ...
+                        gbd.ui.esc(strjoin(parts, '; ')));
+                end
             otherwise                           % 'down' or 'up', the bound rounded inward
                 bound = [gbd.ui.fmt(f.bound, lang, 'Round', f.direction) unitText(e.unit)];
                 items{j} = sprintf(gbd.ui.esc(T.(['ui_fix_' f.direction])), name, value, gbd.ui.esc(bound));

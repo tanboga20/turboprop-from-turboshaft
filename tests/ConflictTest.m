@@ -369,28 +369,140 @@ classdef ConflictTest < matlab.unittest.TestCase
         end
 
         function testExplainOffersWholeNumbers(tc)
-            % a value inside its range but not whole: the whole numbers next to it
+            % a value inside its range but not whole: the whole numbers next to it; in a
+            % row, each element that is not whole with the whole numbers to replace it by
             reg = studyRegistry();
             reg.set('prop_blades', 3.5);
             P = reg.explain('prop_blades');
             tc.verifyEqual({P.fixes.direction}, {'whole'});
-            tc.verifyEqual(P.fixes.choices, {3, 4});
+            tc.verifyEqual(P.fixes.choices, struct('value', 3.5, 'numbers', [3 4]));
             verifyFixesResolve(tc, reg, P);
+            [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'tr');
+            tc.verifySubstring(html, '→ tam sayı girin: 3 ya da 4');
+            [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'en');
+            tc.verifySubstring(html, '→ enter a whole number: 3 or 4');
             reg = studyRegistry();
             reg.set('planet_counts', [3 4.5]);
             P = reg.explain('planet_counts');
             tc.verifyEqual({P.fixes.direction}, {'whole'});
-            tc.verifyEqual(P.fixes.choices, {4, 5});
-            for c = P.fixes.choices                             % the element replaced
-                t = copy(reg);
-                t.set('planet_counts', [3 c{1}]);
-                tc.verifyEmpty(t.conflicts());
-            end
-            % and in the window's words, in both languages
+            tc.verifyEqual(P.fixes.choices, struct('value', 4.5, 'numbers', [4 5]));
+            verifyFixesResolve(tc, reg, P);
             [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'tr');
-            tc.verifySubstring(html, '→ tam sayı girin: 4 ya da 5');
+            tc.verifySubstring(html, '→ 4,5 yerine 4 ya da 5 girin');
             [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'en');
-            tc.verifySubstring(html, '→ enter a whole number: 4 or 5');
+            tc.verifySubstring(html, '→ replace 4.5 with 4 or 5');
+            reg.set('planet_counts', [3.5 4.5]);                % never one merged list
+            P = reg.explain('planet_counts');
+            tc.verifyEqual(P.fixes.choices, struct('value', {3.5, 4.5}, 'numbers', {[3 4], [4 5]}));
+            verifyFixesResolve(tc, reg, P);
+            [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'tr');
+            tc.verifySubstring(html, '→ 3,5 yerine 3 ya da 4 girin; 4,5 yerine 4 ya da 5 girin');
+            [html, ~] = gbd.ui.conflictHtml(reg, reg.conflicts(), 'en');
+            tc.verifySubstring(html, '→ replace 3.5 with 3 or 4; replace 4.5 with 4 or 5');
+            % a whole-number input whose live bound is not whole: the bound rounded inward
+            reg = gbd.params.Registry([toyInput('a', 0, 20), toyInput('b', 0, 20)], ...
+                [toyWhole('b'), toyBound('b', '<=', {'a'}, @(v) v.a)]);
+            reg.set('a', 7.5);
+            reg.set('b', 9);
+            P = reg.explain('b');
+            own = P.fixes(strcmp({P.fixes.id}, 'b'));
+            tc.assertNumElements(own, 1);
+            tc.verifyEqual(own.direction, 'down');
+            tc.verifyEqual(own.bound, 7);
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testExplainSearchesTheInputsOwnRange(tc)
+            % the edge of the input's own range puts another input into conflict: the
+            % value nearest to it inside the range that does not. A cruise speed above
+            % the tip Mach limit (V < 3.6 M_tip,max a, about 854 km/h) at 1.200 rpm: near
+            % the edge the propeller speed would break its tip limit, so the speed goes
+            % down to about 604 km/h, where nothing is in conflict
+            reg = studyRegistry();
+            reg.set('M_tip_max', 0.75);
+            reg.set('n_prop_rpm', 1200);
+            reg.set('V_cruise_kmh', 900);
+            tc.assertEqual({reg.conflicts().id}, {'V_cruise_kmh'});
+            P = reg.explain('V_cruise_kmh');
+            f = P.fixes(strcmp({P.fixes.id}, 'V_cruise_kmh'));
+            tc.assertNumElements(f, 1);
+            tc.verifyEqual(f.direction, 'down');
+            tc.verifyEqual(f.bound, 604, 'AbsTol', 2);
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testExplainWhenAnotherSideIsUnknown(tc)
+            % a side of the range already unknown (the diameter above its static range
+            % leaves the tip limit unknown) does not keep a fix from counting: the
+            % propeller speed up to the hull's lowest speed still resolves its conflict
+            reg = studyRegistry();
+            reg.set('architecture', 'auto');
+            reg.set('n_prop_rpm', 500);
+            reg.set('D_prop_m', 7);
+            [lo, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
+            tc.assertEqual(lo, 22000 / 37.156, 'RelTol', 1e-12);
+            tc.assertTrue(isnan(hi));
+            P = reg.explain('n_prop_rpm');
+            own = P.fixes(strcmp({P.fixes.id}, 'n_prop_rpm'));
+            tc.assertNumElements(own, 1);
+            tc.verifyEqual(own.direction, 'up');
+            tc.verifyEqual(gbd.ui.fmt(own.bound, 'tr', 'Round', 'up'), '592,1');
+            for f = P.fixes                         % its own conflict goes, nothing new comes
+                v = gbd.ui.parseNum(gbd.ui.fmt(f.bound, 'en', 'Round', f.direction), 'en');
+                t = copy(reg);
+                t.set(f.id, v);
+                tc.verifyEqual({t.conflicts().id}, {'D_prop_m'}, f.id);
+                t.set('D_prop_m', 2.67);            % the advice holds once D is fixed too
+                tc.verifyEmpty(t.conflicts(), f.id);
+            end
+        end
+
+        function testResolvesKeepsOtherInputsClear(tc)
+            % alone decisive: a value that resolves the conflict but puts an input clear
+            % before into conflict (c >= a) does not count, while the range of the input
+            % in conflict (b <= a) stays known
+            reg = gbd.params.Registry([toyInput('a', 0, 10), toyInput('b', 0, 10), toyInput('c', 0, 10)], ...
+                [toyBound('b', '<=', {'a'}, @(v) v.a), toyBound('c', '>=', {'a'}, @(v) v.a)]);
+            reg.set('a', 2);
+            reg.set('b', 5);
+            reg.set('c', 3);
+            tc.assertEqual({reg.conflicts().id}, {'b'});
+            P = reg.explain('b');
+            tc.verifyEqual({P.fixes.id}, {'b'});                % a up to 5 would break c
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testResolvesKeepsKnownSidesKnown(tc)
+            % alone decisive: a value that leaves the bound of the input in conflict
+            % unknown (d = 10 - a cannot be computed above a = 5) does not count, though
+            % no other input comes into conflict
+            reg = gbd.params.Registry([toyInput('a', 2, 10), toyInput('b', 0, 20), ...
+                toyDerived('d', {'a'}, @(v) 10 - v.a + 0 ./ (v.a <= 5))], ...
+                toyBound('b', '<=', {'d'}, @(v) v.d));
+            reg.set('a', 2);
+            reg.set('b', 9);
+            tc.assertEqual({reg.conflicts().id}, {'b'});
+            P = reg.explain('b');
+            tc.verifyEqual({P.fixes.id}, {'b'});                % a above 5 hides the bound
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testExplainChoiceReasonWithoutAdvice(tc)
+            % the reason of a choice that computes its list says what conflicts, not what
+            % to choose: the fixes say that, so the two never disagree (here M4 or auto
+            % would put the propeller speed outside its window). The message of the
+            % conflict keeps its advice.
+            reg = studyRegistry();
+            reg.set('axis_layout', 'coaxial');
+            reg.set('prop_rotation', 'same');
+            P = reg.explain('architecture');
+            tc.verifyFalse(contains(P.why_tr, 'seçin'), P.why_tr);
+            tc.verifyFalse(contains(P.why_en, 'Choose'), P.why_en);
+            tc.verifyTrue(startsWith(P.why_tr, 'M1 '), P.why_tr);
+            tc.verifyFalse(any(strcmp({P.fixes.id}, 'architecture')));
+            verifyFixesResolve(tc, reg, P);
+            c = conflictOf(reg, 'architecture');
+            tc.verifySubstring(c.msg_tr, 'Otomatik ya da şunlardan birini seçin: M4');
         end
 
         function testConflictStructAndMessages(tc)
@@ -626,12 +738,31 @@ end
 
 function verifyFixesResolve(tc, reg, P)
 % Each fix of the explanation P of a conflict in the registry reg, entered as shown (a
-% bound rounded inward as gbd.ui.fmt writes it, each choice, each whole number of a
-% scalar input), leaves no conflict and every step complete.
+% bound rounded inward as gbd.ui.fmt writes it, each choice, each whole number; in a row
+% each element replaced by each of its whole numbers), leaves no conflict and every
+% step complete (step 1 alone for a registry of other definitions).
+steps = 1:3;
+if ~isfield(reg.toStruct(), 'P_TO_kW')
+    steps = 1;
+end
 for f = P.fixes
     switch f.direction
         case {'down', 'up'}
             values = {gbd.ui.parseNum(gbd.ui.fmt(f.bound, 'en', 'Round', f.direction), 'en')};
+        case 'whole'
+            x = reg.value(f.id);
+            base = x;
+            for c = f.choices
+                base(x == c.value) = c.numbers(1);
+            end
+            values = {};
+            for c = f.choices
+                for n = c.numbers
+                    row = base;
+                    row(x == c.value) = n;
+                    values{end + 1} = row; %#ok<AGROW>
+                end
+            end
         otherwise
             values = f.choices;
     end
@@ -639,9 +770,36 @@ for f = P.fixes
         t = copy(reg);
         t.set(f.id, v{1});
         tc.verifyEmpty(t.conflicts(), sprintf('%s = %s', f.id, num2str(v{1})));
-        tc.verifyTrue(all(arrayfun(@(k) t.stepComplete(k), 1:3)), sprintf('%s = %s', f.id, num2str(v{1})));
+        tc.verifyTrue(all(arrayfun(@(k) t.stepComplete(k), steps)), sprintf('%s = %s', f.id, num2str(v{1})));
     end
 end
+end
+
+function e = toyInput(id, lo, hi)
+% A number input of step 1 for a registry of other definitions (gbd.params.Registry(defs,
+% rules)), with the fields of gbd.params.definitions; it starts unfilled.
+e = struct('id', id, 'kind', 'driver', 'step', 1, 'unit', '–', 'label_tr', id, 'label_en', id, ...
+    'type', 'number', 'choices', {{}}, 'default', {[]}, 'lo', lo, 'hi', hi, 'depends', {{}}, ...
+    'formula_tex', '', 'compute', []);
+end
+
+function e = toyDerived(id, depends, compute)
+% A derived value of step 1 for a registry of other definitions.
+e = toyInput(id, [], []);
+[e.kind, e.depends, e.formula_tex, e.compute] = deal('derived', depends, id, compute);
+end
+
+function r = toyBound(id, op, depends, bound)
+% A bound rule for a registry of other definitions, with a plain reason.
+reason = @(v, f) 'bound';
+r = struct('id', id, 'kind', 'bound', 'op', op, 'depends', {depends}, 'bound', bound, ...
+    'allowed', {{}}, 'reason_tr', reason, 'reason_en', reason);
+end
+
+function r = toyWhole(id)
+% A whole-number rule for a registry of other definitions.
+r = toyBound(id, '', {}, []);
+[r.kind, r.reason_tr, r.reason_en] = deal('whole', '', '');
 end
 
 function c = conflictOf(reg, id)

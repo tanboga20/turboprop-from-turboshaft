@@ -47,7 +47,8 @@ function [defs, rules] = definitions()
 %                  for a choice rule that computes its allowed list, f.num(x) giving a
 %                  number and f.val(id) a value with its unit, both in the number format
 %                  of the text's language f.lang (gbd.ui.fmt); for such a choice rule the
-%                  text is all that follows the value, what to choose or change included.
+%                  text is all that follows the value, what to choose or change included
+%                  (left out when f.advice is false: Registry.explain).
 %                  Text for a choice rule with a fixed list, after which the registry
 %                  names the choices to choose from; '' for a whole number (the registry
 %                  words it)
@@ -361,19 +362,26 @@ end
 
 function s = architectureReason(v, f)
 % Why the architecture does not fit the propeller axis and rotation asked for, then what
-% to choose or change, in the language of f. A forced architecture names itself and
-% each property that does not match ("M1 kaçık eksen ister; axis_layout = coaxial ile
+% to choose or change, in the language of f; without the latter when f.advice is false
+% (Registry.explain, whose fixes say what to change). A forced architecture names itself
+% and each property that does not match ("M1 kaçık eksen ister; axis_layout = coaxial ile
 % çelişiyor"); auto, which conflicts only when no architecture is selectable, names the
 % axis and the rotation asked for.
 tr = strcmp(f.lang, 'tr');
+advise = ~isfield(f, 'advice') || f.advice;
 codes = gbd.arch.selectable(v.axis_layout, v.prop_rotation);
 if strcmp(v.architecture, 'auto')
     if tr
-        s = sprintf(['axis_layout = %s ve prop_rotation = %s ile seçilebilir mimari yok; ' ...
-            'axis_layout ya da prop_rotation değiştirin'], v.axis_layout, v.prop_rotation);
+        s = sprintf('axis_layout = %s ve prop_rotation = %s ile seçilebilir mimari yok', ...
+            v.axis_layout, v.prop_rotation);
+        advice = '; axis_layout ya da prop_rotation değiştirin';
     else
-        s = sprintf(['no architecture is selectable with axis_layout = %s and prop_rotation = %s; ' ...
-            'change axis_layout or prop_rotation'], v.axis_layout, v.prop_rotation);
+        s = sprintf('no architecture is selectable with axis_layout = %s and prop_rotation = %s', ...
+            v.axis_layout, v.prop_rotation);
+        advice = '; change axis_layout or prop_rotation';
+    end
+    if advise
+        s = [s advice];
     end
     return
 end
@@ -391,14 +399,18 @@ if ~any(strcmp(v.prop_rotation, {'any', a.rotation}))
 end
 if tr
     s = sprintf('%s %s; %s ile çelişiyor', a.code, strjoin(does, ' ve '), strjoin(asked, ' ve '));
-    if isempty(codes)
+    if ~advise
+        return
+    elseif isempty(codes)
         s = [s '. axis_layout ya da prop_rotation değiştirin'];
     else
         s = sprintf('%s. Otomatik ya da şunlardan birini seçin: %s', s, strjoin(codes, ', '));
     end
 else
     s = sprintf('%s %s; conflicts with %s', a.code, strjoin(does, ' and '), strjoin(asked, ' and '));
-    if isempty(codes)
+    if ~advise
+        return
+    elseif isempty(codes)
         s = [s '. Change axis_layout or prop_rotation'];
     else
         s = sprintf('%s. Choose automatic or one of these: %s', s, strjoin(codes, ', '));

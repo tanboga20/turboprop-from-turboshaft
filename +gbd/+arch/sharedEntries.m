@@ -1,6 +1,7 @@
-function E = sharedEntries(S, in)
+function E = sharedEntries(S, in, stages)
 %SHAREDENTRIES The trace entries every run starts with: torque, ratio and tip Mach number.
 %   E = gbd.arch.sharedEntries(S, in)
+%   e = gbd.arch.sharedEntries('stages', e, stages)
 %
 %   S holds the parameter values with the parameter ids as field names
 %   (gbd.params.Registry toStruct), in the legacy-form inputs built from them
@@ -21,9 +22,58 @@ function E = sharedEntries(S, in)
 %   result means (its checks with their margins), the steps it feeds and its assumptions.
 %   The steps an entry feeds are those whose rows cite it; arch.select, the ranking of an
 %   automatic run, only when S.architecture is 'auto'.
+%   The stage entries derived.torque feeds are those of the architecture the run shows,
+%   which a run knows only once it shows one (after the ranking of an automatic run).
+%   Built here, the first item of its part 'next' names the stage steps without ids;
+%   e = gbd.arch.sharedEntries('stages', e, stages) completes it: e is the entry
+%   derived.torque, stages the stage entries of the architecture shown (stage1, stage2,
+%   ...: their ids and titles are read), and the item then names each by its id and its
+%   short title, the title before its colon and parenthesis ("stage1 and stage2 (First
+%   stage, Second stage)"), in the singular for one stage. gbd.run does so when it shows
+%   an architecture, forced or ranked first.
 
+if ischar(S) && strcmp(S, 'stages')
+    E = withStages(in, stages);
+    return
+end
 auto = strcmp(char(S.architecture), 'auto');
 E = [torqueEntry(S, in), ratioEntry(in, auto), tipEntry(S)];
+end
+
+function e = withStages(e, stages)
+% The entry derived.torque e with the first item of its part 'next' naming stages.
+e.guide_tr.next{1} = stageItem(stages, 'tr');
+e.guide_en.next{1} = stageItem(stages, 'en');
+end
+
+function s = stageItem(stages, lang)
+% The item of the part 'next' of derived.torque on the stage steps: by id and short
+% title when the stage entries are known, without ids before.
+stages = reshape(stages, 1, []);
+if isempty(stages)
+    s = gbd.ui.byLang(lang, ['Kademe adımları: T_design kademelerin boyutlandırma torkudur, K_tr statik ' ...
+        'kontrolün katsayısıdır.'], ['The stage steps: T_design is the sizing torque of the stages, K_tr the ' ...
+        'factor of the static check.']);
+    return
+end
+ids = {stages.id};
+titles = arrayfun(@(e) shortTitle(e.(['title_' lang])), stages, 'UniformOutput', false);
+word = gbd.ui.byLang(lang, 've', 'and');
+if isscalar(stages)
+    s = sprintf(gbd.ui.byLang(lang, ['%s (%s): T_design kademenin boyutlandırma torkudur, K_tr statik ' ...
+        'kontrolünün katsayısıdır.'], ['%s (%s): T_design is the sizing torque of the stage, K_tr the factor ' ...
+        'of its static check.']), ids{1}, titles{1});
+else
+    s = sprintf(gbd.ui.byLang(lang, ['%s (%s): T_design kademelerin boyutlandırma torkudur, K_tr statik ' ...
+        'kontrolün katsayısıdır.'], ['%s (%s): T_design is the sizing torque of the stages, K_tr the factor ' ...
+        'of the static check.']), listText(ids, word), strjoin(titles, ', '));
+end
+end
+
+function t = shortTitle(title)
+% The title of an entry before its colon, without the parenthesis that ends it:
+% 'First stage' of 'First stage (offset helical): smallest passing module, ...'.
+t = strtrim(regexprep(strtok(title, ':'), '\s*\([^()]*\)\s*$', ''));
 end
 
 function e = torqueEntry(S, in)
@@ -69,8 +119,7 @@ note_tr = [note_tr sprintf(' %s bu sürümde boyutlandırmaya girmez; sonraki a�
 note_en = [note_en sprintf(' %s do not enter the sizing in this version; later stages use them.', ...
     listText(unused, 'and'))];
 V = gbd.trace.guideValues(inputs, outputs);
-stages = stageIds(S);
-G = {torqueGuide(V, stages, 'tr'), torqueGuide(V, stages, 'en')};
+G = {torqueGuide(V, 'tr'), torqueGuide(V, 'en')};
 e = gbd.trace.entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervane mili torku', ...
     'Design torque, design power and propeller shaft torque', ...
     ['\omega_{out} = \frac{2\pi\,n_{out}}{60},\quad \omega_{prop} = \frac{2\pi\,n_{prop}}{60},\quad ' ...
@@ -169,31 +218,6 @@ e = gbd.trace.entry('derived.tip', 'Pervane uç Mach sayısı (seyirde ve statik
      'well when it is given.'], G{:});
 end
 
-function ids = stageIds(S)
-% The ids of the stage entries of the architecture a forced run shows (stage1, stage2,
-% ... by the stages of its catalog entry); {} in an automatic run, whose shown
-% architecture is not known yet.
-ids = {};
-code = char(S.architecture);
-C = gbd.arch.catalog();
-k = find(strcmp({C.code}, code), 1);
-if ~isempty(k)
-    ids = arrayfun(@(j) sprintf('stage%d', j), 1:numel(C(k).stages), 'UniformOutput', false);
-end
-end
-
-function s = stageText(ids, lang)
-% The stage steps as the part 'next' of derived.torque names them.
-if isempty(ids)
-    s = gbd.ui.byLang(lang, 'Kademe adımları (stage1 ve sonrakiler)', 'The stage steps (stage1 and those after it)');
-elseif isscalar(ids)
-    s = sprintf(gbd.ui.byLang(lang, '%s (Kademe adımı)', '%s (The stage step)'), ids{1});
-else
-    s = sprintf(gbd.ui.byLang(lang, '%s (Kademe adımları)', '%s (The stage steps)'), ...
-        listText(ids, gbd.ui.byLang(lang, 've', 'and')));
-end
-end
-
 function s = givenSource(id, x)
 % Source text of an optional parameter, saying so when it is not given (NaN) in the
 % words of the dictionary (src_not_given; the English page translates them).
@@ -214,7 +238,7 @@ end
 
 % ---------------------------------------------------------------- the guides
 
-function g = torqueGuide(V, stages, lang)
+function g = torqueGuide(V, lang)
 % The guide of derived.torque in lang.
 n = @(name) gbd.ui.fmt(V(name).x, lang);
 given = ~isnan(V('T_lim').x);
@@ -260,8 +284,7 @@ if strcmp(lang, 'tr')
         'katıdır: %s N·m; bu yüzden en büyük torku pervane mili ve son kademe taşır.'], ...
         gbd.ui.fmt(V('n_out').x / V('n_prop').x, lang), n('T_prop,design'))};
     next = {
-        [stageText(stages, 'tr') ': T_design kademelerin boyutlandırma torkudur, K_tr statik ' ...
-         'kontrolün katsayısıdır.']
+        stageItem([], 'tr')
         ['layout.shafts (Miller): T_design ve T_prop,design millerin torkudur; K_tr ile sınır yükteki ' ...
          'torkları verir.']};
     assumptions = {
@@ -297,8 +320,7 @@ else
         'times the design torque: %s N·m; this is why the propeller shaft and the last stage carry the ' ...
         'largest torque.'], gbd.ui.fmt(V('n_out').x / V('n_prop').x, lang), n('T_prop,design'))};
     next = {
-        [stageText(stages, 'en') ': T_design is the sizing torque of the stages, K_tr the factor of ' ...
-         'the static check.']
+        stageItem([], 'en')
         ['layout.shafts (Shafts): T_design and T_prop,design are the torques of the shafts; with K_tr they ' ...
          'give the torques at limit load.']};
     assumptions = {

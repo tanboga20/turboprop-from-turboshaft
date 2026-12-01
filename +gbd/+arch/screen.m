@@ -22,7 +22,8 @@ function [V, e] = screen(S, C)
 %   (architecture = M1)"); otherwise each failed rule in turn, joined by '; ': what k
 %   needs against the input ("kaçık eksen ister, axis_layout = coaxial ile çelişiyor")
 %   and the target ratio against the window ("hedef oran 12,94, penceresi 2,000 – 8,000
-%   dışında": the ratio with two decimals, the window with three), the two languages with
+%   dışında": the ratio with two decimals, the window with three rounded inward, its lower
+%   end up and its upper end down, as the guide writes it), the two languages with
 %   the same numbers, each in its number format (gbd.ui.fmt).
 %   e is the trace entry arch.screen: its inputs are i_target, the three parameters and,
 %   for each stage type of the catalog's architectures (stages of gbd.arch.catalog), its
@@ -89,9 +90,9 @@ if ~v.rot_ok
 end
 if ~v.ratio_ok
     tr{end + 1} = sprintf('hedef oran %s, penceresi %s – %s dışında', fixed(i_target, 'tr', 2), ...
-        fixed(a.window(1), 'tr', 3), fixed(a.window(2), 'tr', 3));
+        fixed(a.window(1), 'tr', 3, 'up'), fixed(a.window(2), 'tr', 3, 'down'));
     en{end + 1} = sprintf('target ratio %s, outside its window %s – %s', fixed(i_target, 'en', 2), ...
-        fixed(a.window(1), 'en', 3), fixed(a.window(2), 'en', 3));
+        fixed(a.window(1), 'en', 3, 'up'), fixed(a.window(2), 'en', 3, 'down'));
 end
 tr = strjoin(tr, '; ');
 en = strjoin(en, '; ');
@@ -116,9 +117,14 @@ switch [what ' ' value]
 end
 end
 
-function s = fixed(x, lang, d)
-% x with d decimals in the number format of lang.
-s = gbd.ui.fmt(x, lang, 'Decimals', d);
+function s = fixed(x, lang, d, way)
+% x with d decimals in the number format of lang; way ('up' or 'down') rounds it that
+% way, a window end inward.
+if nargin < 4
+    s = gbd.ui.fmt(x, lang, 'Decimals', d);
+else
+    s = gbd.ui.fmt(x, lang, 'Decimals', d, 'Round', way);
+end
 end
 
 % ---------------------------------------------------------------- trace entry

@@ -23,6 +23,8 @@ function res = run(src, varargin)
 %     2. the entries every run starts with, derived.torque, derived.ratio and
 %        derived.tip (gbd.arch.sharedEntries on gbd.arch.baseInputs); a failed
 %        check stops the run, the message naming the check (gbd.trace.checkMessage);
+%        once the run shows an architecture (forced, or the first of the ranking), the
+%        part 'next' of derived.torque names its stage entries (sharedEntries 'stages');
 %     3. the screening, entry arch.screen (gbd.arch.screen); the run stops when the
 %        forced architecture does not pass, or in an automatic run when none does, with a
 %        message that names the architecture or each of them with its reason, a line
@@ -260,7 +262,8 @@ end
 
 function res = show(res, rec, c, select)
 % res showing candidate c: its entries after the screening, then the entry select of
-% an automatic run ([] in a forced one).
+% an automatic run ([] in a forced one). The part 'next' of derived.torque then names
+% the stage entries of c by id and title (gbd.arch.sharedEntries 'stages').
 for e = reshape(c.trace, 1, [])
     rec.add(e);
 end
@@ -268,6 +271,11 @@ if ~isempty(select)
     rec.add(select);
 end
 res.trace = rec.entries();
+k = find(strcmp({res.trace.id}, 'derived.torque'), 1);
+stages = ~cellfun(@isempty, regexp({res.trace.id}, '^stage\d+$', 'once'));
+if ~isempty(k)
+    res.trace(k) = gbd.arch.sharedEntries('stages', res.trace(k), res.trace(stages));
+end
 res.arch = c.code;
 res.R = c.R;
 res.ok = ~isempty(c.R) && all(arrayfun(@(e) all([e.checks.pass]), res.trace));

@@ -115,7 +115,10 @@ classdef M4Test < matlab.unittest.TestCase
             % added or renamed since. The note of stage1 says that gear_steel chooses both
             % limits of the sun and the planet, in place of the fixture's sentence that it
             % changed sigma_Hlim alone; with that sentence replaced it is the fixture's
-            % text. What the rating and the propeller model leave out are assumptions,
+            % text. The reference of stage1 names the root stress model, that of
+            % layout.bearings the gyroscopic load case, and the note of teeth.rules calls 17
+            % teeth marginally undercut: each is the fixture's text with the part written
+            % below replaced. What the rating and the propeller model leave out are assumptions,
             % which the guide states, no longer in the notes: the note of layout.critical
             % is the fixture's again. Each mesh of stage1 adds its limit of the face load factor,
             % K_Hβ,lim,sp and K_Hβ,lim,pr, which are taken out (each must be there). The
@@ -150,7 +153,39 @@ classdef M4Test < matlab.unittest.TestCase
                 tc.verifyEqual(E(k).(f), strrep(was.(f), steel.(['was_' lang{1}]), steel.(['now_' lang{1}])), f);
                 E(k).(f) = was.(f);
             end
+            % its reference names the root stress model as its guide does: the root
+            % relation of the DIN 3990-3 method C type with the factors it takes from
+            % ISO 6336-3:2019, in place of the fixture's ISO 6336-3:2019 alone
+            root = struct('was_tr', 'ISO 6336-3:2019, diş dibi gerilmesi (σ_F)', ...
+                'now_tr', ['diş dibi gerilmesi (σ_F): DIN 3990-3 yöntem C türünden bir model (Y_FS·Y_ε, yük ' ...
+                'diş ucunda) ve ISO 6336-3:2019 katsayıları (Y_β, Y_NT, Y_M)'], ...
+                'was_en', 'ISO 6336-3:2019, tooth root stress (σ_F)', ...
+                'now_en', ['tooth root stress (σ_F): a model of the DIN 3990-3 method C type (Y_FS·Y_ε, load at ' ...
+                'the tooth tip) with the factors of ISO 6336-3:2019 (Y_β, Y_NT, Y_M)']);
+            for lang = {'tr', 'en'}
+                f = ['reference_' lang{1}];
+                tc.verifySubstring(was.(f), root.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), root.(['was_' lang{1}]), root.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
             E(k).outputs = withoutRows(tc, E(k).outputs, {'K_Hβ,lim,sp', 'K_Hβ,lim,pr'});
+            % the note of teeth.rules says that 17 teeth, the lower end of the sun's and
+            % the planet's ranges, are marginally undercut, in place of the fixture's
+            % "the undercut limit"
+            k = find(strcmp({E.id}, 'teeth.rules'));
+            was = entryOf(fixture, 'teeth.rules');
+            limit = struct('was_tr', 'α_n = 20° ve profil kaydırmasız (x = 0) dişte alttan kesilme sınırı (Dudley', ...
+                'now_tr', ['α_n = 20° ve profil kaydırmasız (x = 0) düz dişte alttan kesilme sınırı 2/sin²α_n = ' ...
+                '17,1 diştir, 17 diş bu sınırdadır (Dudley'], ...
+                'was_en', 'the undercut limit of a tooth at α_n = 20° without profile shift (x = 0) (Dudley', ...
+                'now_en', ['at α_n = 20° without profile shift (x = 0) a spur gear is free of undercut from ' ...
+                '2/sin²α_n = 17.1 teeth on, so 17 teeth are marginally undercut (Dudley']);
+            for lang = {'tr', 'en'}
+                f = ['note_' lang{1}];
+                tc.verifySubstring(was.(f), limit.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), limit.(['was_' lang{1}]), limit.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
             k = find(strcmp({E.id}, 'layout.bearings'));        % the basis of the ratings
             was = entryOf(fixture, 'layout.bearings');
             basis = struct('now_tr', ['C ve C_0 ISO 281 ve ISO 76''yı izler; b_m = 1,1 ISO 281:2007 Tablo 6 ile aynıdır; f_c = 88, ' ...
@@ -174,9 +209,29 @@ classdef M4Test < matlab.unittest.TestCase
                 tc.verifyEqual(E(k).(f), strrep(was.(f), basis.(['was_' lang{1}]), basis.(['now_' lang{1}])), f);
                 E(k).(f) = was.(f);
             end
-            % the operands of the propeller shaft reactions, added for its guide
-            E(k).inputs = withoutRows(tc, E(k).inputs, {'m_p', 'g', 'n_z', 'M_gyro', 'M_1P', 'a_p', 'L_p', ...
-                'F_thrust'});
+            % its reference names the gyroscopic load case the propeller reactions take
+            gyro = struct('was_tr', 'SYS-04 (%110 geçici hız)', 'now_tr', 'SYS-04 (%110 geçici hız), LD-05 (jiroskopik yük)', ...
+                'was_en', 'SYS-04 (110 % transient speed)', 'now_en', ['SYS-04 (110 % transient speed), LD-05 ' ...
+                '(gyroscopic load)']);
+            for lang = {'tr', 'en'}
+                f = ['reference_' lang{1}];
+                tc.verifySubstring(was.(f), gyro.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), gyro.(['was_' lang{1}]), gyro.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
+            % the operands of the propeller shaft reactions, added for its guide: each the
+            % row of the same name of layout.shafts, value and source, where that has one
+            operands = {'m_p', 'g', 'n_z', 'M_gyro', 'M_1P', 'a_p', 'L_p', 'F_thrust'};
+            shafts = entryOf(E, 'layout.shafts').inputs;
+            for name = operands
+                j = find(strcmp(shafts.name, name{1}));
+                if ~isempty(j)
+                    i = strcmp(E(k).inputs.name, name{1});
+                    tc.verifyEqual({E(k).inputs.value{i}, E(k).inputs.source{i}}, ...
+                        {shafts.value{j}, shafts.source{j}}, name{1});
+                end
+            end
+            E(k).inputs = withoutRows(tc, E(k).inputs, operands);
             k = find(strcmp({E.id}, 'mass'));                  % the propeller shaft's share of m_shafts
             E(k).outputs = withoutRows(tc, E(k).outputs, {'m_shaft,prop'});
             k = find(strcmp({E.id}, 'layout.critical'));         % its note the fixture's again
@@ -193,7 +248,7 @@ classdef M4Test < matlab.unittest.TestCase
                 E(k).(f{1}) = was.(f{1});
             end
             row = strcmp(now.inputs.name, 'v_max,1');
-            tc.verifyEqual(now.inputs.source{row}, gbd.arch.entries.plvSource());
+            tc.verifyEqual(now.inputs.source{row}, 'NASA RP-1152, Tablo 1, PDF s. 9, dipnot a');
             tc.verifyEqual(was.inputs(strcmp({was.inputs.name}, 'v_max,1')).source, 'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)');
             E(k).inputs.source{row} = 'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)';
             % L_in of the mass entry names the rows of layout.critical it is the sum of
@@ -272,8 +327,9 @@ classdef M4Test < matlab.unittest.TestCase
             % every part mass and the housing envelope of the selected design, from its
             % main dimensions with the formulas of the rough mass model written out here:
             % the parts of the planetary stage, the quill shaft (L.quill.L long) and the
-            % propeller shaft with its flange, two rollers and a QJ on the propeller
-            % shaft only, a cylindrical housing around the one axis
+            % propeller shaft with its flange (its share kept apart as prop_shaft, which the
+            % mass entry shows), two rollers and a QJ on the propeller shaft only, a
+            % cylindrical housing around the one axis
             res = tc.Res;
             tc.assertTrue(res.ok, res.message_en);
             L = res.R.best;
@@ -292,6 +348,7 @@ classdef M4Test < matlab.unittest.TestCase
             m.carrier = 2 * 0.55 * disc(d_c, t_c) + L.t.N * tube(s.brg.d_pin, 0.5 * s.brg.d_pin, s.b + 2 * t_c);
             m.shafts = tube(q.d_o, q.d_i, L.quill.L) + tube(p.d_o, p.d_i, in.prop_span + 0.5 * in.prop_overhang + 50) ...
                 + 0.7 * disc(2 * p.d_o, 20);
+            m.prop_shaft = tube(p.d_o, p.d_i, in.prop_span + 0.5 * in.prop_overhang + 50) + 0.7 * disc(2 * p.d_o, 20);
             m.bearings = 2 * bearing(p.d_o, 1) + bearing(p.d_o, 1.2);
             D_z = D_h + 30;
             L_g = (s.b + 2 * t_c + 30) + 200;

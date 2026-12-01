@@ -211,9 +211,14 @@ classdef MultiRunTest < matlab.unittest.TestCase
                 tc.verifyTrue(all([e.checks.pass]), e.id);
                 tc.verifyNotEmpty(e.note_tr, e.id);
             end
-            % the same entries as gbd.arch.sharedEntries gives for the study
+            % the same entries as gbd.arch.sharedEntries gives for the study, the stage
+            % steps of derived.torque completed with the stage entries of the run
             S = tc.Forced.params;
-            tc.verifyEqual(gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S)), E);
+            want = gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S));
+            stages = tc.Forced.trace(~cellfun(@isempty, regexp({tc.Forced.trace.id}, '^stage\d+$', 'once')));
+            tc.verifyEqual({stages.id}, {'stage1', 'stage2'});
+            want(1) = gbd.arch.sharedEntries('stages', want(1), stages);
+            tc.verifyEqual(want, E);
             verifyTraceTexts(tc, E);
         end
 

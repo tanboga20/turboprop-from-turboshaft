@@ -6,15 +6,18 @@ function verifyGuide(tc, E)
 %       meaning, next and assumptions in this order, none empty, each item a text;
 %     - the numbers of its part 'design' are the entry's: in each relation (a line after
 %       the first of an item, "lead = expression = substituted = result unit") the
-%       result of a lead that names a row of the entry is that row's value as the guide
-%       writes it (gbd.trace.guideNumber), and every number of a substituted part is the
+%       result of a lead that names a row of the entry is, as text, that row's value with
+%       its unit as the guide writes it (gbd.trace.guideNumber, the unit attached), and
+%       every number of a substituted part is the
 %       value of a row or of a check, the result of a relation before it or a number the
 %       relation writes in its symbols (a constant such as 2000); numbers are compared
 %       by value, so a thousands separator the English leaves out in the arguments of a
 %       function, or a power of ten (7.85·10⁻⁶), reads as the number it is;
-%     - its part 'next' names only later entries of E: every id it names (an id with a
-%       dot, stage<k>, or mass or select written as "mass (" or "select (", as an id is
-%       followed by its title) is the id of an entry after it; it names at least one, or
+%     - its part 'next' names only later entries of E: every id it names (an id of the
+%       known prefixes derived, arch, layout or teeth, stage<k>, mass or select written as
+%       "mass (" or "select (", as an id is followed by its title, and any other token of
+%       the form word.word that is the id of an entry of E; an id may end a sentence) is
+%       the id of an entry after it; it names at least one, or
 %       says that the step is the last ("son adım", "last step"), which only the last
 %       entry of its run may say: the last entry of E, or select when arch.select follows
 %       it (the end of an architecture run in an automatic run);
@@ -39,7 +42,7 @@ for k = 1:numel(E)
         end
         verifyNumbers(tc, e, g.design, lang{1}, what);
         txt = strjoin(g.next, ' ');
-        named = namedIds(txt);
+        named = namedIds(txt, ids);
         stray = named(~ismember(named, ids(k + 1:end)));
         tc.verifyEmpty(stray, [what ': names no later entry ' strjoin(stray, ', ') ': ' txt]);
         last = contains(txt, {'son adım', 'last step'});
@@ -59,17 +62,21 @@ for j = 1:numel(E)
         end
         for lang = {'tr', 'en'}
             txt = strjoin(E(i).(['guide_' lang{1}]).next, ' ');
-            tc.verifyTrue(ismember(E(j).id, namedIds(txt)), sprintf('%s %s: next names %s, which cites it', ...
+            tc.verifyTrue(ismember(E(j).id, namedIds(txt, ids)), sprintf('%s %s: next names %s, which cites it', ...
                 E(i).id, lang{1}, E(j).id));
         end
     end
 end
 end
 
-function ids = namedIds(txt)
-% The entry ids a part 'next' names.
-ids = regexp(txt, '(?<![\w.])((derived|arch|layout|teeth)\.\w+|stage\d+)(?![\w.])', 'match');
-ids = unique([ids, regexp(txt, '(?<![\w.])(mass|select)(?= \()', 'match')]);
+function named = namedIds(txt, ids)
+% The entry ids a part 'next' names: the ids of the known forms, and any other token of
+% the form word.word that is one of ids (the ids of the entries checked). An id may be
+% followed by the period that ends its sentence.
+named = regexp(txt, '(?<![\w.])((derived|arch|layout|teeth)\.\w+|stage\d+)(?!\w|\.\w)', 'match');
+named = [named, regexp(txt, '(?<![\w.])(mass|select)(?= \()', 'match')];
+other = regexp(txt, '(?<![\w.])[a-z]+\.[a-z]\w*(?!\w|\.\w)', 'match');
+named = unique([named, other(ismember(other, ids))]);
 end
 
 function verifyNumbers(tc, e, design, lang, what)
@@ -98,7 +105,8 @@ for item = design
         end
         k = find(strcmp(rows(:, 1), seg{1}), 1, 'last');
         if ~isempty(k) && (isnumeric(rows{k, 2}) || islogical(rows{k, 2})) && isscalar(rows{k, 2})
-            tc.verifyEqual(result(1), shown(rows{k, 2}, rows{k, 3}, lang), 'RelTol', 1e-12, [what ': ' s]);
+            tc.verifyEqual(seg{end}, gbd.trace.guideNumber(double(rows{k, 2}), lang, 'Unit', rows{k, 3}, ...
+                'Attach', true), [what ': ' s]);
         end
         constants = [];
         for j = 2:numel(seg) - 1

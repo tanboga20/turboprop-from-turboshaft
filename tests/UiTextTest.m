@@ -1,8 +1,19 @@
 classdef UiTextTest < matlab.unittest.TestCase
 %UITEXTTEST Texts of the interface: number formats of its two languages (gbd.ui.fmt and
-%   its inverse gbd.ui.parseNum) and the dictionary data/strings.csv (gbd.ui.str).
+%   its inverse gbd.ui.parseNum), the Turkish capital of a text (gbd.ui.upperFirst) and
+%   the dictionary data/strings.csv (gbd.ui.str).
 
     methods (Test)
+        % ---- gbd.ui.upperFirst
+        function testTurkishCapitals(tc)
+            % the first letter in capitals, the Turkish way in Turkish: i → İ, ı → I
+            tc.verifyEqual(gbd.ui.upperFirst('iç kavrama', 'tr'), 'İç kavrama');
+            tc.verifyEqual(gbd.ui.upperFirst('ılık yağ', 'tr'), 'Ilık yağ');
+            tc.verifyEqual(gbd.ui.upperFirst('güneş-planet', 'tr'), 'Güneş-planet');
+            tc.verifyEqual(gbd.ui.upperFirst('internal mesh', 'en'), 'Internal mesh');
+            tc.verifyEqual(gbd.ui.upperFirst('', 'tr'), '');
+        end
+
         % ---- gbd.ui.fmt
         function testLanguageFormats(tc)
             tc.verifyEqual(gbd.ui.fmt(1703.5135, 'tr'), '1.703,5');

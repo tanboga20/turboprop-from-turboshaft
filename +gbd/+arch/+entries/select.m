@@ -22,17 +22,22 @@ function e = select(id, txt, src, D, group, tags, lim, sel, rows, in)
 %   m_max and m_total of its selected design (NaN without one). Checks: n_within >= 1,
 %   n_keep >= 1 and, when a design is kept, m_total <= m_min + band (without one, the
 %   band has no values to check).
-%   The guide (gbd.trace.guide) reads the step: the limits that apply (the offset only
-%   for an architecture with an axis offset, one pitch line speed limit per stage), the
+%   The guide (gbd.trace.guide) reads the step: the limits that apply (the offset filter
+%   only when an offset limit is given, one pitch line speed limit per stage), the
 %   counts they leave and the band with their numbers, why the selected design and not
-%   the lightest one and what moves the choice, the design of each group when there are
-%   two or more, the end of the run, and the fixed assumptions of the rule. What the
-%   rows cannot tell comes from the architecture in txt.guide:
+%   the lightest one and what decided it (the band with the hunting key or with the ratio
+%   error), the design of each group when there are two or more, the end of the run, and
+%   the fixed assumptions of the rule. What the rows cannot tell comes from the
+%   architecture in txt.guide:
 %     hunt    the meshes whose hunting teeth the architecture names, a struct array with
-%             symbol (the row of its flag, 'h_sp'; '' for a mesh with no row), tr and en
-%             (its name, 'güneş-planet', 'sun-planet') and role: 'preference' for a mesh
-%             the selection rule prefers, 'rule' for one the tooth-count rules require
-%             (teeth.rules); without it the guide names no mesh
+%             symbol (the row of its flag, 'h_sp': a preferred mesh must have one, error
+%             gbd:arch:hunt; '' for a rule mesh with no row), tr and en (its name,
+%             'güneş-planet', 'sun-planet') and role: 'preference' for a mesh the
+%             selection rule prefers, 'rule' for one the tooth-count rules require
+%             (teeth.rules), stated with or without a preferred mesh; with only rule
+%             meshes every design meets them and the hunting key is left out of the
+%             rule; without hunt the guide names no mesh and calls the key the hunting
+%             flag of the design key
 %     ranked  true when an automatic run ranks the selected design among those of the
 %             other architectures (arch.select follows); false or none when the run
 %             shows it
@@ -88,6 +93,7 @@ if any(keep)
 end
 V = gbd.trace.guideValues(inputs, out);
 offset = any(~isnan([keys.offset]));
+limited = offset && ~isnan(lim.offset_min);    % an offset limit is given and applies
 hunt = struct('symbol', {}, 'tr', {}, 'en', {}, 'role', {});
 ranked = false;
 if isfield(txt, 'guide') && isstruct(txt.guide)
@@ -98,12 +104,15 @@ if isfield(txt, 'guide') && isstruct(txt.guide)
         ranked = txt.guide.ranked;
     end
 end
+if any(strcmp({hunt.role}, 'preference') & cellfun(@isempty, {hunt.symbol}))
+    error('gbd:arch:hunt', 'A preferred hunting mesh needs the symbol of its row (txt.guide.hunt).');
+end
 stages = numel(keys(1).v_max);
 G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
-    base = struct('purpose', purpose(offset, stages, hunt, lang), 'method', {method(offset, hunt, lang)}, ...
+    base = struct('purpose', purpose(limited, stages, hunt, lang), 'method', {method(offset, limited, hunt, lang)}, ...
         'design', {design(offset)}, 'meaning', {meaning(V, checks, keys, keep, sel, tags, hunt, lang)}, ...
         'next', {next(ranked, lang)}, 'assumptions', {assumptions(V, hunt, lang)});
     G{k} = guideOf(V, txt, base, lang);
@@ -152,62 +161,74 @@ else
 end
 end
 
-function c = purpose(offset, stages, hunt, lang)
+function c = purpose(limited, stages, hunt, lang)
 limits = gbd.ui.byLang(lang, 'kütle sınırı ve kademenin çevre hızı sınırı', ...
     'the mass limit and the pitch line speed limit of the stage');
 if stages > 1
     limits = gbd.ui.byLang(lang, 'kütle sınırı ve kademelerin çevre hızı sınırları', ...
         'the mass limit and the pitch line speed limits of the stages');
 end
-if offset
+if limited
     limits = [limits gbd.ui.byLang(lang, ' ile en küçük eksen kaçıklığı', ' and the smallest axis offset')];
 end
 h = preferred(hunt);
-if isempty(h)
-    first = gbd.ui.byLang(lang, 'hunting diş (mimarinin tercih ettiği kavramalarda)', ...
-        'hunting teeth (in the meshes the architecture prefers)');
+if ~isempty(h)
+    rule = sprintf(gbd.ui.byLang(lang, 'önce %s hunting diş, sonra küçük oran hatası, sonra düşük kütle', ...
+        'hunting teeth in %s first, then a small ratio error, then a low mass'), meshes(h, lang));
+elseif ~isempty(hunt)
+    rule = gbd.ui.byLang(lang, 'önce küçük oran hatası, sonra düşük kütle', 'a small ratio error first, then a low mass');
 else
-    first = sprintf(gbd.ui.byLang(lang, '%s hunting diş', 'hunting teeth in %s'), meshes(h, lang));
+    rule = gbd.ui.byLang(lang, 'önce tasarım anahtarının hunting bayrağı, sonra küçük oran hatası, sonra düşük kütle', ...
+        'the hunting flag of the design key first, then a small ratio error, then a low mass');
 end
 c = sprintf(gbd.ui.byLang(lang, ['Bu adım geçerli tasarımlar arasından birini seçer. Önce %s uygulanır; kalanlardan ' ...
     'en hafifine en çok Δm uzak olanlar eşit hafif sayılır ve aralarında önceki projenin kuralı uygulanır: ' ...
-    'önce %s, sonra küçük oran hatası, sonra düşük kütle. Seçilen tasarım önceki adımların anlattığı ' ...
-    'tasarımdır.'], ['This step selects one of the valid designs. First %s are applied; those within Δm ' ...
-    'of the lightest of the rest count as equally light, and the rule of the earlier project is applied ' ...
-    'among them: %s first, then a small ratio error, then a low mass. The selected design is the one the ' ...
-    'steps before describe.']), limits, first);
+    '%s. Seçilen tasarım önceki adımların anlattığı tasarımdır.'], ['This step selects one of the valid ' ...
+    'designs. First %s are applied; those within Δm of the lightest of the rest count as equally light, and ' ...
+    'the rule of the earlier project is applied among them: %s. The selected design is the one the steps ' ...
+    'before describe.']), limits, rule);
 end
 
-function c = method(offset, hunt, lang)
+function c = method(offset, limited, hunt, lang)
 tr = strcmp(lang, 'tr');
 sets = 'D_m = {k: m_k ≤ m_max},  D_v = {k ∈ D_m: v_j,k ≤ v_max,j},  n_keep = |D_v|';
-if offset
+if limited
     sets = ['D_m = {k: m_k ≤ m_max},  D_v = {k ∈ D_m: v_j,k ≤ v_max,j},  D_e = {k ∈ D_v: a_1,k ≥ ' ...
         'a_1,min},  n_keep = |D_e|'];
     limits = gbd.ui.byLang(lang, ['(n_within kütle sınırı içindekiler, n_plv ve n_offset çevre hızı ve ' ...
-        'kaçıklık sınırlarının elediği tasarımlar; a_1,k tasarımın eksen kaçıklığı, a_1,min verildiyse en ' ...
-        'küçük eksen kaçıklığı)'], ['(n_within those within the mass limit, n_plv and n_offset the designs ' ...
-        'the pitch line speed and offset limits remove; a_1,k the axis offset of a design, a_1,min the ' ...
-        'smallest axis offset, when given)']);
+        'kaçıklık sınırlarının elediği tasarımlar; a_1,k tasarımın eksen kaçıklığı, a_1,min en küçük eksen ' ...
+        'kaçıklığı)'], ['(n_within those within the mass limit, n_plv and n_offset the designs the pitch line ' ...
+        'speed and offset limits remove; a_1,k the axis offset of a design, a_1,min the smallest axis ' ...
+        'offset)']);
+elseif offset
+    limits = gbd.ui.byLang(lang, ['(n_within kütle sınırı içindekiler, n_plv çevre hızı sınırının elediği ' ...
+        'tasarımlar; en küçük eksen kaçıklığı verilmediğinden kaçıklık sınırı uygulanmaz, n_offset = 0)'], ...
+        ['(n_within those within the mass limit, n_plv the designs the pitch line speed limit removes; no ' ...
+        'smallest axis offset is given, so no offset limit applies, n_offset = 0)']);
 else
     limits = gbd.ui.byLang(lang, ['(n_within kütle sınırı içindekiler, n_plv çevre hızı sınırının elediği ' ...
         'tasarımlar)'], ['(n_within those within the mass limit, n_plv the designs the pitch line speed ' ...
         'limit removes)']);
 end
 h = preferred(hunt);
-if isempty(h)
-    flag = '1 − h_k';
-    define = gbd.ui.byLang(lang, 'h_k tasarımın mimarisinin tercih ettiği hunting dişi, 1 evet', ...
-        'h_k the hunting teeth its architecture prefers, 1 yes');
-else
+sep = gbd.ui.byLang(lang, '; ', ', ');
+if ~isempty(h)
     sym = cellfun(@(x) [x ',k'], {h.symbol}, 'UniformOutput', false);
-    flag = ['1 − ' strjoin(sym, '·')];
+    key = ['1 − ' strjoin(sym, '·') sep];
     each = arrayfun(@(x) sprintf(gbd.ui.byLang(lang, '%s %s kavramasında', '%s in the %s mesh'), x.symbol, ...
         gbd.ui.byLang(lang, x.tr, x.en)), h, 'UniformOutput', false);
     define = sprintf(gbd.ui.byLang(lang, 'hunting diş: %s; 1 evet', 'hunting teeth: %s; 1 yes'), strjoin(each, ', '));
+elseif ~isempty(hunt)
+    key = '';
+    define = gbd.ui.byLang(lang, ['hunting dişi kural olan kavramaları her tasarım sağladığından hunting ' ...
+        'anahtarı tasarımları ayırmaz'], ['every design meets the hunting rule of its meshes, so the hunting ' ...
+        'key does not separate them']);
+else
+    key = ['1 − h_k' sep];
+    define = gbd.ui.byLang(lang, 'h_k tasarım anahtarının hunting bayrağı, 1 evet', ...
+        'h_k the hunting flag of the design key, 1 yes');
 end
-sep = gbd.ui.byLang(lang, '; ', ', ');
-rule = ['K = {k: m_k ≤ m_min + Δm},  k* = arg min (' flag sep '|i_k/i_target − 1|' sep 'm_k), k ∈ K'];
+rule = ['K = {k: m_k ≤ m_min + Δm},  k* = arg min (' key '|i_k/i_target − 1|' sep 'm_k), k ∈ K'];
 if tr
     c = {
         ['Sınırlar sırayla uygulanır; her biri, kendinden öncekilerden geçen tasarımları süzer ' limits ':' ...
@@ -255,35 +276,45 @@ pct = @(x) gbd.ui.fmt(100 * x, lang, 'Significant', 2);
 h = preferred(hunt);
 where = strrep(strrep(meshes(h, lang), 'ikisinde de', 'ikisinde birden'), 'hepsinde', 'hepsinde birden');
 if isempty(where)
-    where = gbd.ui.byLang(lang, 'mimarinin tercih ettiği kavramalarda', 'the meshes the architecture prefers');
+    where = gbd.ui.byLang(lang, 'tasarım anahtarının saydığı kavramalarda', 'the meshes its design key counts');
 end
+band = n(V('Δm').x);
 if best.mass == light.mass
     c{end + 1} = sprintf(gbd.ui.byLang(lang, 'Seçilen tasarım en hafif tasarımdır (m_total = m_min = %s kg).', ...
         'The selected design is the lightest one (m_total = m_min = %s kg).'), n(best.mass));
-elseif best.hunt && ~light.hunt && strcmp(lang, 'tr')
-    c{end + 1} = sprintf(['Seçilen tasarım (%s kg) en hafif tasarımdan (%s kg) %s kg ağırdır, ama bant ' ...
-        'içindedir: en hafif tasarımda %s hunting diş yoktur, seçilende vardır; aynı diş çiftleri sürekli ' ...
-        'karşılaşmaz ve aşınma dişlere yayılır.'], n(best.mass), n(light.mass), ...
-        gbd.ui.fmt(best.mass - light.mass, lang, 'Decimals', 2), where);
 elseif best.hunt && ~light.hunt
-    c{end + 1} = sprintf(['The selected design (%s kg) is %s kg heavier than the lightest one (%s kg) ' ...
-        'but within the band: the lightest does not have hunting teeth in %s, the selected one has; the ' ...
-        'same tooth pairs do not keep meeting and wear spreads over the teeth.'], n(best.mass), ...
-        gbd.ui.fmt(best.mass - light.mass, lang, 'Decimals', 2), n(light.mass), where);
-elseif strcmp(lang, 'tr')
-    c{end + 1} = sprintf(['Seçilen tasarım (%s kg) en hafif tasarımdan (%s kg) ağırdır, ama bant ' ...
-        'içindedir ve oran hatası daha küçüktür: %%%s yerine %%%s.'], n(best.mass), n(light.mass), ...
-        pct(best.ratio_err), pct(light.ratio_err));
+    if strcmp(lang, 'tr')
+        c{end + 1} = sprintf(['Seçilen tasarım (%s kg) en hafif tasarımdan (%s kg) %s kg ağırdır, ama bant ' ...
+            'içindedir: en hafif tasarımda %s hunting diş yoktur, seçilende vardır; aynı diş çiftleri sürekli ' ...
+            'karşılaşmaz ve aşınma dişlere yayılır.'], n(best.mass), n(light.mass), ...
+            gbd.ui.fmt(best.mass - light.mass, lang, 'Decimals', 2), where);
+    else
+        c{end + 1} = sprintf(['The selected design (%s kg) is %s kg heavier than the lightest one (%s kg) ' ...
+            'but within the band: the lightest does not have hunting teeth in %s, the selected one has; the ' ...
+            'same tooth pairs do not keep meeting and wear spreads over the teeth.'], n(best.mass), ...
+            gbd.ui.fmt(best.mass - light.mass, lang, 'Decimals', 2), n(light.mass), where);
+    end
+    if isempty(h)
+        decider = gbd.ui.byLang(lang, 'hunting bayrağı', 'the hunting flag');
+    else
+        decider = gbd.ui.byLang(lang, 'hunting tercihi', 'the hunting preference');
+    end
+    c{end + 1} = sprintf(gbd.ui.byLang(lang, ['Seçimi bant Δm = %s kg ve %s belirler: bant daraldıkça seçilen ' ...
+        'tasarım en hafif tasarıma yaklaşır.'], ['The band Δm = %s kg and %s decide the choice: as the band ' ...
+        'narrows, the selected design approaches the lightest one.']), band, decider);
 else
-    c{end + 1} = sprintf(['The selected design (%s kg) is heavier than the lightest one (%s kg) but ' ...
-        'within the band, with a smaller ratio error: %s %% instead of %s %%.'], n(best.mass), ...
-        n(light.mass), pct(best.ratio_err), pct(light.ratio_err));
-end
-if best.mass ~= light.mass
-    c{end + 1} = sprintf(gbd.ui.byLang(lang, ['Seçimi bant Δm = %s kg ve hunting tercihi belirler: bant ' ...
-        'daraldıkça seçilen tasarım en hafif tasarıma yaklaşır.'], ['The band Δm = %s kg and the hunting ' ...
-        'preference decide the choice: as the band narrows, the selected design approaches the lightest one.']), ...
-        n(V('Δm').x));
+    if strcmp(lang, 'tr')
+        c{end + 1} = sprintf(['Seçilen tasarım (%s kg) en hafif tasarımdan (%s kg) ağırdır, ama bant ' ...
+            'içindedir ve oran hatası daha küçüktür: %%%s yerine %%%s.'], n(best.mass), n(light.mass), ...
+            pct(best.ratio_err), pct(light.ratio_err));
+    else
+        c{end + 1} = sprintf(['The selected design (%s kg) is heavier than the lightest one (%s kg) but ' ...
+            'within the band, with a smaller ratio error: %s %% instead of %s %%.'], n(best.mass), ...
+            n(light.mass), pct(best.ratio_err), pct(light.ratio_err));
+    end
+    c{end + 1} = sprintf(gbd.ui.byLang(lang, ['Seçimi bant Δm = %s kg ve oran hatası belirler: bant daraldıkça ' ...
+        'seçilen tasarım en hafif tasarıma yaklaşır.'], ['The band Δm = %s kg and the ratio error decide the ' ...
+        'choice: as the band narrows, the selected design approaches the lightest one.']), band);
 end
 groups = cell(1, 0);
 for k = 1:numel(tags)
@@ -317,6 +348,7 @@ n = @(name) gbd.ui.fmt(V(name).x, lang);
 c = {sprintf(gbd.ui.byLang(lang, ['Δm = %s kg''lık bant önceki projenin seçim kuralıdır: bu yakınlıktaki tasarımlar ' ...
     'kaba kütle modelinde eşit hafif sayılır.'], ['The band Δm = %s kg is the selection rule of the ' ...
     'earlier project: designs this close count as equally light in the rough mass model.']), n('Δm'))};
+parts = cell(1, 0);
 h = preferred(hunt);
 if ~isempty(h)
     names = gbd.ui.byLang(lang, {h.tr}, {h.en});
@@ -326,16 +358,20 @@ if ~isempty(h)
         where = sprintf(gbd.ui.byLang(lang, '%s kavramalarında', 'the %s meshes'), ...
             joined(names, gbd.ui.byLang(lang, 've', 'and')));
     end
-    s = sprintf(gbd.ui.byLang(lang, '%s hunting diş bir kural değil, bir tercihtir', ...
+    parts{end + 1} = sprintf(gbd.ui.byLang(lang, '%s hunting diş bir kural değil, bir tercihtir', ...
         'Hunting teeth in %s are a preference, not a rule'), where);
-    if strcmp(lang, 'tr')
-        s(1) = upper(s(1));
+end
+rules = hunt(strcmp({hunt.role}, 'rule'));
+for r = reshape(rules, 1, [])
+    if isempty(parts)
+        parts{end + 1} = sprintf(gbd.ui.byLang(lang, '%s kavramasında hunting diş bir kuraldır (diş sayısı kuralları)', ...
+            'Hunting teeth in the %s mesh are a rule (tooth-count rules)'), gbd.ui.byLang(lang, r.tr, r.en)); %#ok<AGROW>
+    else
+        parts{end + 1} = sprintf(gbd.ui.byLang(lang, '%s kavramasında ise bir kuraldır (diş sayısı kuralları)', ...
+            'in the %s mesh they are a rule (tooth-count rules)'), gbd.ui.byLang(lang, r.tr, r.en)); %#ok<AGROW>
     end
-    rules = hunt(strcmp({hunt.role}, 'rule'));
-    for r = reshape(rules, 1, [])
-        s = [s sprintf(gbd.ui.byLang(lang, '; %s kavramasında ise bir kuraldır (diş sayısı kuralları)', ...
-            '; in the %s mesh they are a rule (tooth-count rules)'), gbd.ui.byLang(lang, r.tr, r.en))]; %#ok<AGROW>
-    end
-    c{end + 1} = [s '.'];
+end
+if ~isempty(parts)
+    c{end + 1} = [gbd.ui.upperFirst(strjoin(parts, '; '), lang) '.'];
 end
 end

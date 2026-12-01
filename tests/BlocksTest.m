@@ -825,6 +825,13 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(numel(unique(e.outputs.name)), height(e.outputs));
             tc.verifyEqual(e.inputs.source{strcmp(e.inputs.name, 'd_s,1')}, 'iz: stage1');
             tc.verifyEqual(valueOf(e.outputs, 'R_in'), L.inp.R);
+            % the roller ratio of each stage's planet bearing, each bearing its own stage
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ['(L_w,1/D_w,1 = 6.4, L_w,2/D_w,2 = 6.4 in ' ...
+                'these bearings)']);
+            tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['(bu rulmanlarda L_w,1/D_w,1 = 6,4; ' ...
+                'L_w,2/D_w,2 = 6,4)']);
+            tc.verifySubstring(strjoin(e.guide_en.next, ' '), ['The criteria of each planet bearing have already ' ...
+                'entered the module choice of its planetary stage.']);
         end
 
         function testSharedGuidesSayOnlyWhatTheyAreGiven(tc)
@@ -861,11 +868,22 @@ classdef BlocksTest < matlab.unittest.TestCase
                     end
                 end
             end
+            % the bearings without a gear shaft say nothing of a gear shaft's reactions
+            for lang = {'tr', 'en'}
+                g = E(1).(['guide_' lang{1}]);
+                words = strjoin(cellfun(@(p) strjoin(g.(p), ' '), fieldnames(g)', 'UniformOutput', false), ' ');
+                for w = {'gear shaft', 'dişli mil', 'R_x', 'K_tr·R', 'F_a,x'}
+                    tc.verifyFalse(contains(words, w{1}), [lang{1} ': ' w{1}]);
+                end
+            end
             % the selection of one stage names one pitch line speed limit; without the
-            % hunting meshes of an architecture it names none; one group gives no group
-            % sentence, a heavier design within the band its lever
+            % hunting meshes of an architecture it names none, and the hunting flag of the
+            % design key decides; one group gives no group sentence, a heavier design
+            % within the band its lever
             tc.verifySubstring(E(2).guide_en.purpose{1}, 'the pitch line speed limit of the stage');
-            tc.verifySubstring(strjoin(E(2).guide_en.meaning, ' '), 'The band Δm = 0.5 kg and the hunting preference');
+            tc.verifySubstring(strjoin(E(2).guide_en.meaning, ' '), ['The band Δm = 0.5 kg and the hunting flag ' ...
+                'decide the choice']);
+            tc.verifyFalse(contains(strjoin(E(2).guide_en.meaning, ' '), 'hunting preference'));
             tc.verifySubstring(strjoin(E(2).guide_en.next, ' '), 'This is the last step of the run');
             % the hunting meshes the architecture names, each with its role
             txt.guide = struct('hunt', struct('symbol', {'', 'h_sp'}, 'tr', {'birinci kademe', 'güneş-planet'}, ...
@@ -876,6 +894,165 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifySubstring(strjoin(e.guide_en.method, ' '), 'arg min (1 − h_sp,k, |i_k/i_target − 1|, m_k)');
             tc.verifySubstring(strjoin(e.guide_tr.method, ' '), 'arg min (1 − h_sp,k; |i_k/i_target − 1|; m_k)');
             tc.verifySubstring(strjoin(e.guide_en.next, ' '), 'arch.select (Architecture selection)');
+        end
+
+        function testSelectionSaysWhatDecided(tc)
+            % the lever of the selection names what decided: the hunting preference when a
+            % preferred mesh separates the designs, the ratio error when it does; a rule
+            % mesh alone gives the method no hunting key and states the rule; a preferred
+            % mesh needs its symbol; the offset filter only with an offset limit
+            in = rgb_inputs();
+            txt = struct('title_tr', 'Seçim', 'title_en', 'Selection', 'formula_tex', 'x \le 1', ...
+                'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
+            key = @(m, hunt, err, a) struct('mass', m, 'ratio', 12.9, 'ratio_err', err, 'hunt', hunt, 'v', 40, ...
+                'v_max', 100, 'offset', a);
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            prefer = struct('symbol', 'h_sp', 'tr', 'güneş-planet', 'en', 'sun-planet', 'role', 'preference');
+            txt.guide = struct('hunt', prefer);
+            lever = @(e, lang) e.(['guide_' lang]).meaning(contains(e.(['guide_' lang]).meaning, ...
+                {'The band Δm', 'Seçimi bant'}));
+            % the hunting branch
+            e = selectOf(struct('key', {key(50, false, 0.001, NaN), key(50.3, true, 0.001, NaN)}), lim, txt, in);
+            tc.verifyEqual(lever(e, 'en'), {['The band Δm = 0.5 kg and the hunting preference decide the choice: ' ...
+                'as the band narrows, the selected design approaches the lightest one.']});
+            tc.verifyEqual(lever(e, 'tr'), {['Seçimi bant Δm = 0,5 kg ve hunting tercihi belirler: bant daraldıkça ' ...
+                'seçilen tasarım en hafif tasarıma yaklaşır.']});
+            % the ratio branch: both have hunting teeth, the heavier the smaller ratio error
+            e = selectOf(struct('key', {key(50, true, 0.004, NaN), key(50.3, true, 0.001, NaN)}), lim, txt, in);
+            tc.verifyEqual(lever(e, 'en'), {['The band Δm = 0.5 kg and the ratio error decide the choice: as the ' ...
+                'band narrows, the selected design approaches the lightest one.']});
+            tc.verifyEqual(lever(e, 'tr'), {['Seçimi bant Δm = 0,5 kg ve oran hatası belirler: bant daraldıkça ' ...
+                'seçilen tasarım en hafif tasarıma yaklaşır.']});
+            tc.verifySubstring(strjoin(e.guide_en.meaning, ' '), 'with a smaller ratio error: 0.1 % instead of 0.4 %');
+            % a rule mesh alone: one parallel stage with hunting teeth as a rule
+            txt.guide = struct('hunt', struct('symbol', '', 'tr', 'birinci kademe', 'en', 'first-stage', 'role', 'rule'));
+            e = selectOf(struct('key', {key(50, true, 0.002, NaN), key(50.3, true, 0.001, NaN)}), lim, txt, in);
+            method = strjoin(e.guide_en.method, ' ');
+            tc.verifySubstring(method, ['every design meets the hunting rule of its meshes, so the hunting key does ' ...
+                'not separate them']);
+            tc.verifySubstring(method, 'k* = arg min (|i_k/i_target − 1|, m_k), k ∈ K');
+            tc.verifyFalse(contains(method, {'1 − ,k', '1 − h'}));
+            tc.verifySubstring(strjoin(e.guide_tr.method, ' '), 'k* = arg min (|i_k/i_target − 1|; m_k), k ∈ K');
+            tc.verifySubstring(e.guide_en.purpose{1}, 'a small ratio error first, then a low mass');
+            tc.verifyEqual(e.guide_en.assumptions(end), {'Hunting teeth in the first-stage mesh are a rule (tooth-count rules).'});
+            tc.verifyEqual(e.guide_tr.assumptions(end), {'Birinci kademe kavramasında hunting diş bir kuraldır (diş sayısı kuralları).'});
+            tc.verifyFalse(contains(strjoin(e.guide_en.meaning, ' '), 'hunting'));
+            % a preferred mesh without the symbol of its row
+            txt.guide = struct('hunt', setfield(prefer, 'symbol', '')); %#ok<SFLD>
+            tc.verifyError(@() selectOf(struct('key', {key(50, true, 0.001, NaN)}), lim, txt, in), 'gbd:arch:hunt');
+            % an axis offset: the offset filter only when its limit is given
+            txt.guide = struct('hunt', prefer);
+            D = struct('key', {key(50, true, 0.001, 120), key(50.3, true, 0.001, 140)});
+            e = selectOf(D, lim, txt, in);
+            method = strjoin(e.guide_en.method, ' ');
+            tc.verifySubstring(method, 'no smallest axis offset is given, so no offset limit applies, n_offset = 0');
+            tc.verifyFalse(contains([method e.guide_en.purpose{1}], {'D_e', 'a_1,min'}));
+            lim.offset_min = 100;
+            e = selectOf(D, lim, txt, in);
+            tc.verifySubstring(strjoin(e.guide_en.method, ' '), 'D_e = {k ∈ D_v: a_1,k ≥ a_1,min}');
+            tc.verifySubstring(e.guide_en.purpose{1}, 'and the smallest axis offset');
+        end
+
+        function testMassEntryWithTwoTaggedPlanetaryStages(tc)
+            % the parts of two planetary stages carry their stage tags (m_ring,2): each is
+            % known by its name before the tag, so the method names the gears, the ring
+            % and the carrier and the reading what drives each heaviest part, its tag kept;
+            % the share m_shaft,prop is no part, and the breakdown of gbd.report.figures
+            % keeps every tagged part and sums to m_total
+            in = rgb_inputs();
+            in.m_max = 200;
+            txt = struct('title_tr', 'Kütle', 'title_en', 'Mass', 'formula_tex', 'm \le m_{max}', ...
+                'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
+            txt.guide = struct('envelope', 'ring', 'propShaft', [gbd.trace.check('n_f,prop', 1.8, '>=', 1.5), ...
+                gbd.trace.check('n_y,prop', 3, '>=', 1), gbd.trace.check('n_u,prop', 4, '>=', 1)]);
+            parts = {'m_sun,1', 1.9, 'kg'; 'm_planets,1', 5, 'kg'; 'm_ring,1', 5.5, 'kg'; 'm_carrier,1', 7.5, 'kg'
+                'm_sun,2', 4, 'kg'; 'm_planets,2', 9, 'kg'; 'm_ring,2', 15.5, 'kg'; 'm_carrier,2', 16, 'kg'};
+            sub = sum([parts{:, 2}]) + 15 + 7 + 14 + 6;
+            m = struct('shafts', 15, 'prop_shaft', 12, 'bearings', 7, 'housing', 14, 'accessory', 6, ...
+                'misc', 0.1 * sub, 'total', 1.1 * sub);
+            e = gbd.arch.entries.mass('mass', txt, {'d_s,1', 80, 'mm', 'iz: stage1'}, parts, m, ...
+                {'D_z', 300, 'mm'}, in);
+            method = strjoin(e.guide_en.method, ' ');
+            for w = {'the gears as a share of a solid cylinder', 'the ring with a rim of 3.5 modules', ...
+                    'the carrier as two plates and N pins'}
+                tc.verifySubstring(method, w{1});
+            end
+            reading = strjoin(e.guide_en.meaning, ' ');
+            tc.verifySubstring(reading, ['The three heaviest parts: m_carrier,2 = 16 kg (14 %); m_ring,2 = ' ...
+                '15.5 kg (13 %); m_shafts = 15 kg (13 %).']);
+            tc.verifySubstring(reading, 'm_carrier,2 grows with the planet circle ((d_s + 2·d_p)²)');
+            tc.verifySubstring(reading, 'm_ring,2 grows with the ring diameter d_r and the face width');
+            tc.verifySubstring(reading, 'Its diameter is set by the fatigue check n_f,prop (margin 20 %)');
+            tc.verifySubstring(strjoin(e.guide_tr.meaning, ' '), 'm_carrier,2 planet dairesiyle');
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'The drive spline of the sun');
+            res = struct('trace', e, 'R', [], 'mode', 'forced', 'candidates', [], 'ok', true);
+            [~, shown] = gbd.report.figures(res);
+            names = {shown.mass_breakdown.name};
+            tc.verifyTrue(all(ismember(parts(:, 1), names)), strjoin(names, ', '));
+            tc.verifyFalse(any(strcmp(names, 'm_shaft,prop')));
+            tc.verifyEqual(sum([shown.mass_breakdown.mass]), m.total, 'RelTol', 1e-12);
+            tc.verifyEqual(gbd.arch.entries.massShares(), {'m_shaft,prop'});
+        end
+
+        function testBearingReadingWhenThePlanetBearingFails(tc)
+            % a planet bearing that fails its life even with the mission profile says so,
+            % in both languages
+            in = rgb_inputs(); L = tc.Legacy.best;
+            in.L10_req = 1e9;
+            txt = struct('title_tr', 'Rulmanlar', 'title_en', 'Bearings', 'formula_tex', 'DN \le DN_{max}', ...
+                'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
+            one = struct('t', L.t, 's', L.s2, 'stage', '2', 'id', 'stage2', 'tag', '');
+            e = gbd.arch.entries.bearings('layout.bearings', txt, one, cell(0, 4), {'in', L.inp}, L.prop, in);
+            tc.verifySubstring(strjoin(e.guide_en.meaning, ' '), ['h is below L_10,req = 1,000,000,000 h: the ' ...
+                'planet bearing fails even with the mission profile (A-05).']);
+            tc.verifySubstring(strjoin(e.guide_tr.meaning, ' '), ['h değerinin altındadır: planet rulmanı görev ' ...
+                'profiliyle (A-05) de geçmez.']);
+        end
+
+        function testStaticCheckGoverningNamesItsTorque(tc)
+            % with a large K_tr the static check governs: the reading names the short-time
+            % torque of the stage, K_tr·T_design for a parallel and K_tr·T_s for a
+            % planetary stage
+            in = rgb_inputs(); L = tc.Legacy.best;
+            in.K_over = 4;
+            txt = struct('title_tr', 'Kademe', 'title_en', 'Stage', 'formula_tex', 'v \le v_{max}', ...
+                'reference_tr', 'NASA RP-1152', 'reference_en', 'NASA RP-1152', 'note_tr', '', 'note_en', '');
+            lead = {'z_1', L.t.z1, '–', 'iz: select'};
+            s = gbd.arch.stage.parallelSize(L.t.z1, L.t.z2, in.T_PT, in.n_PT, in, 'helical');
+            opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', in.beta1, 'beta_src', 'varsayım: rgb_inputs.beta1', ...
+                'v_max', 200, 'v_max_src', gbd.arch.entries.plvSource());
+            e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt);
+            tc.verifyTrue(any(startsWith(e.guide_en.meaning, ['The check that governs is S_H,st (margin 15 %): the ' ...
+                'static check at the short-time torque K_tr·T_design; '])), strjoin(e.guide_en.meaning, newline));
+            tc.verifyTrue(any(startsWith(e.guide_tr.meaning, ['Belirleyici kontrol S_H,st (pay %15): kısa süreli ' ...
+                'tork K_tr·T_design ile statik kontrol; '])));
+            Ts = in.T_PT * L.t.u1;  ns = in.n_PT / L.t.u1;
+            s2 = gbd.arch.stage.planetarySize(L.t, Ts, ns, in);
+            opt = struct('stage', '2', 'v_max', 100, 'v_max_src', gbd.arch.entries.plvSource());
+            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, s2, ns, in, opt);
+            tc.verifyTrue(any(startsWith(e.guide_en.meaning, ['The check that governs is S_H,sp,st (margin 12 %): ' ...
+                'the static check at the short-time torque K_tr·T_s; '])), strjoin(e.guide_en.meaning, newline));
+            tc.verifyTrue(any(startsWith(e.guide_tr.meaning, ['Belirleyici kontrol S_H,sp,st (pay %12): kısa ' ...
+                'süreli tork K_tr·T_s ile statik kontrol; '])));
+        end
+
+        function testTeethFunnelWithAnEmptyStep(tc)
+            % a rule that leaves no set: no division by zero, the strongest filter at 0 %
+            V = gbd.trace.guideValues({'i_target', 12.94, '–', 'iz: derived.ratio'; 'i_tol', 0.02, '–', 'varsayım'}, ...
+                {'n_space', 1000, '–'; 'n_ratio', 0, '–'; 'n_gap', 0, '–'; 'n_sets,N=3', 0, '–'});
+            steps = struct('name', {'n_space', 'n_ratio', 'n_gap'}, 'symbol', {'n_space', 'n_ratio', 'n_gap'}, ...
+                'tr', {'', 'oran penceresi', 'planet boşluğu kuralı'}, 'en', {'', 'the ratio window', ...
+                'the planet gap rule'}, 'lever_tr', {'', 'i_tol onu gevşetir', 'c_min onu değiştirir'}, ...
+                'lever_en', {'', 'i_tol loosens it', 'c_min moves it'});
+            for lang = {'tr', 'en'}
+                [design, meaning] = gbd.arch.entries.teethFunnel(V, steps, lang{1});
+                tc.verifyFalse(contains(strjoin([design, meaning], ' '), {'NaN', 'Inf'}), lang{1});
+            end
+            [design, meaning] = gbd.arch.entries.teethFunnel(V, steps, 'en');
+            tc.verifySubstring(design{1}, 'The ratio window leaves n_ratio = 0 sets (0 %); the planet gap rule n_gap = 0 (0 %).');
+            tc.verifyEqual(meaning, {'The strongest filter is the ratio window: it leaves 0 % of the sets before it; i_tol loosens it.'});
+            [~, meaning] = gbd.arch.entries.teethFunnel(V, steps, 'tr');
+            tc.verifyEqual(meaning, {'En güçlü süzgeç: oran penceresi (önündeki takımların %0 kadarını bırakır); i_tol onu gevşetir.'});
         end
 
         % ---- the steps every architecture run shares
@@ -957,6 +1134,15 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual({L.id, source}, {3, T.label_lightest_offset});
         end
     end
+end
+
+function e = selectOf(D, lim, txt, in)
+% The select entry of the designs D, one group, with the limits lim and the texts txt.
+group = ones(1, numel(D));
+[best, best_N, keep, why] = gbd.arch.select.pick(D, group, lim, 1);
+sel = struct('best', best, 'best_N', {best_N}, 'keep', keep, 'why', why);
+e = gbd.arch.entries.select('select', txt, 'geçerli tasarımlar', D, group, {'N=1'}, lim, sel, ...
+    {'z_1', 30, '–'; 'z_2', 100, '–'}, in);
 end
 
 function r = bestGearReading(t, Ts, ns, in)

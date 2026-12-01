@@ -34,12 +34,18 @@ function out = guideCalc(V, items, lang)
 %   pins the relations each entry of the study and of the coaxial case shows (a wrong f
 %   leaves its line out) and evaluates the substituted part of every line against its
 %   result (a wrong expression computes another number).
+%   An item of its labels alone, {label_tr, label_en}, is a sentence of the part that
+%   says where values come from that no relation here computes; it is kept as it is.
 %   out is a 1xn cell row of the items: the label, then each line after a newline.
 
 tr = strcmp(lang, 'tr');
 out = cell(1, 0);
 for k = 1:numel(items)
     it = items{k};
+    if numel(it) == 2                       % a sentence alone: no relation to substitute
+        out{end + 1} = it{2 - tr}; %#ok<AGROW>
+        continue
+    end
     lines = cell(1, 0);
     for j = 3:numel(it)
         s = lineText(V, it{j}, lang, tr);

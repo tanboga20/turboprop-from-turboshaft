@@ -4,7 +4,8 @@ function r = ranges()
 %
 %   r.zs = 17:60, the sun teeth, and r.zp = 17:70, the planet teeth; the ring has
 %   zr = zs + 2 zp teeth (no profile shift). At least 17 teeth on the sun and the
-%   planet: the undercut limit at alpha_n = 20 deg and no profile shift (Dudley's
+%   planet: a spur gear without profile shift is free of undercut from 2/sin^2(alpha_n) =
+%   17.1 teeth on at alpha_n = 20 deg, so 17 teeth are marginally undercut (Dudley's
 %   Handbook of Practical Gear Design and Manufacture, 4th edition, chapter 9). The
 %   upper ends, 60 and 70, are an assumption of the app (70 is also the upper end of
 %   the planets of M1, legacy rgb_inputs.zp_range).

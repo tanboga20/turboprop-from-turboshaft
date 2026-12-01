@@ -17,15 +17,21 @@ function e = mass(id, txt, lead, parts, m, env, in)
 %   bearings, housing, accessory drives, misc parts and the total, then env. Check:
 %   m_total <= m_max.
 %   The guide (gbd.trace.guide) reads the step: the parts the model has, as the parts
-%   rows name them (gears, a ring, a carrier only when the architecture gives their rows);
-%   the sum of the parts, the misc share and the total with their numbers; the margin to
-%   m_max; the three heaviest parts, each with what drives its mass (the housing its
-%   envelope, the shafts the propeller shaft's share and its loads, the carrier the
-%   planet circle, face width and pin, a gear its diameter and face width); the step after
+%   rows name them (gears, a ring, a carrier only when the architecture gives their rows),
+%   a part known by its name before a stage tag (m_ring,2 is a ring); the sum of the
+%   parts, the misc share and the total with their numbers; the margin to m_max; the
+%   three heaviest parts, each with what drives its mass (a gear its diameter and face
+%   width, the carrier the planet circle, face width and pin, the housing its envelope,
+%   the shafts the propeller shaft's share and the check that sizes it); the step after
 %   it and the fixed assumptions of the rough model. The architecture gives, in
 %   txt.guide, the relations of its own part masses and housing (method and design;
-%   gbd.arch.entries.planetaryMass gives those of a planetary stage).
-
+%   gbd.arch.entries.planetaryMass gives those of a planetary stage) and two data fields:
+%     envelope   what sets the envelope diameter D_z of the housing: 'ring' (the outer
+%                diameter of the ring, D_h) or 'gear' (the tip of the largest gear);
+%                without it the reading names D_z alone
+%     propShaft  the checks of the propeller shaft (gbd.arch.entries.shaftChecks of
+%                layout.shafts): the one that governs is the one the reading names as
+%                sizing the propeller shaft, with the loads it takes
 inputs = [lead; {
     'ρ',            in.rho_steel,       'kg/mm³',  'varsayım: rgb_inputs.rho_steel'
     'ρ_al',         in.rho_al,          'kg/mm³',  'varsayım: rgb_inputs.rho_al (A357 döküm gövde)'
@@ -49,12 +55,20 @@ outputs = [parts; shaftRows; {
 checks = gbd.trace.check('m_total', m.total, '<=', in.m_max);
 V = gbd.trace.guideValues(inputs, outputs);
 names = [reshape(parts(:, 1), 1, []), {'m_shafts', 'm_bearings', 'm_housing', 'm_accessory'}];
+data = struct('envelope', '', 'propShaft', gbd.trace.noChecks());
+if isfield(txt, 'guide') && isstruct(txt.guide)
+    for f = reshape(fieldnames(data), 1, [])
+        if isfield(txt.guide, f{1})
+            data.(f{1}) = txt.guide.(f{1});
+        end
+    end
+end
 G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
     base = struct('purpose', purpose(lang), 'method', {method(names, lang)}, ...
-        'design', {design(names)}, 'meaning', {meaning(V, checks, names, lang)}, ...
+        'design', {design(names)}, 'meaning', {meaning(V, checks, names, data, lang)}, ...
         'next', {next(lang)}, 'assumptions', {assumptions(V, names, lang)});
     G{k} = guideOf(V, txt, base, lang);
 end
@@ -72,7 +86,7 @@ c = gbd.ui.byLang(lang, ['Bu adım tasarımın kuru kütlesini ana ölçülerind
 end
 
 function c = method(names, lang)
-has = @(x) any(strcmp(names, x));
+has = @(x) any(strcmp(baseName(names), x));
 parts = cell(1, 0);
 if any(cellfun(has, {'m_pinion', 'm_gear', 'm_sun', 'm_planets'}))
     parts{end + 1} = gbd.ui.byLang(lang, ['dişliler dolu silindirin bir payı (disk gövdesi (ağ), hafifletme ' ...
@@ -103,7 +117,7 @@ d = {{'Toplam.', 'Total.', ...
     {'m_total', [strjoin(names, ' + ') ' + m_misc'], @(v) sumOf(v) + v('m_misc')}}};
 end
 
-function c = meaning(V, checks, names, lang)
+function c = meaning(V, checks, names, data, lang)
 n = @(x) gbd.ui.fmt(x, lang);
 c = gbd.trace.guideChecks(checks, lang, {}, 'Units', V);
 names = names(cellfun(@(x) isKey(V, x), names));
@@ -116,57 +130,112 @@ total = V('m_total').x;
 top = order(1:min(3, numel(order)));
 parts = arrayfun(@(k) sprintf('%s = %s kg (%s)', names{k}, n(m(k)), share(100 * m(k) / total, lang)), ...
     top, 'UniformOutput', false);
-drivers = arrayfun(@(k) driver(V, names{k}, lang), top, 'UniformOutput', false);
-c{end + 1} = sprintf(gbd.ui.byLang(lang, 'En ağır üç parça: %s. Kütleyi düşürmek için en çok bunlara bakılır: %s.', ...
-    'The three heaviest parts: %s. These are where mass is saved first: %s.'), strjoin(parts, '; '), ...
-    strjoin(drivers, '; '));
+drivers = arrayfun(@(k) driver(V, names{k}, data, lang), top, 'UniformOutput', false);
+c{end + 1} = [sprintf(gbd.ui.byLang(lang, 'En ağır üç parça: %s. Kütleyi düşürmek için en çok bunlara bakılır.', ...
+    'The three heaviest parts: %s. These are where mass is saved first.'), strjoin(parts, '; ')) ...
+    sprintf(' %s.', drivers{:})];
 end
 
-function s = driver(V, name, lang)
-% What drives the mass of part name, as a clause of the reading of the heaviest parts.
-n = @(x) gbd.ui.fmt(x, lang);
-switch name
+function b = baseName(name)
+% The name of a part before its stage tag: m_ring of m_ring,2 (planetaryMass); a cell of
+% names gives a cell.
+if iscell(name)
+    b = cellfun(@baseName, name, 'UniformOutput', false);
+else
+    b = strtok(name, ',');
+end
+end
+
+function s = driver(V, name, data, lang)
+% What drives the mass of part name, as a sentence of the reading of the heaviest
+% parts; the part named as the row names it, with its stage tag.
+switch baseName(name)
     case 'm_housing'
-        offset = '';
-        if isKey(V, 'a_1')
-            offset = gbd.ui.byLang(lang, ', eksen aralığı a_1', ', the centre distance a_1');
+        sets = '';
+        if strcmp(data.envelope, 'ring')
+            sets = gbd.ui.byLang(lang, 'çemberin dış çapının (D_h) belirlediği ', ', which the outer diameter of the ring (D_h) sets');
+        elseif strcmp(data.envelope, 'gear')
+            sets = gbd.ui.byLang(lang, 'en büyük dişlinin diş başı çapının belirlediği ', ...
+                ', which the tip diameter of the largest gear sets');
         end
-        largest = gbd.ui.byLang(lang, 'en büyük dişli', 'the largest gear');
-        if isKey(V, 'm_ring')
-            largest = gbd.ui.byLang(lang, 'en büyük dişli ya da çember', 'the largest gear or the ring');
-        end
-        s = sprintf(gbd.ui.byLang(lang, ['m_housing zarfıyla büyür: zarf çapı D_z (%s)%s ve boy L_g (diş ' ...
-            'genişlikleri ve sabit bölgeler)'], ['m_housing grows with its envelope: the envelope diameter D_z ' ...
-            '(%s)%s and the length L_g (the face widths and the fixed zones)']), largest, offset);
-    case 'm_shafts'
-        if isKey(V, 'm_shaft,prop')
-            p = V('m_shaft,prop').x;
-            s = sprintf(gbd.ui.byLang(lang, ['m_shafts''ın m_shaft,prop = %s kg''ı (%s) pervane mili ve ' ...
-                'flanşıdır; pervane milini kademeler değil pervane yükleri (M_1P, M_gyro, m_p) ile sabit ' ...
-                'açıklık L_p ve konsol a_p boyutlandırır'], ['m_shaft,prop = %s kg of m_shafts (%s) is the ' ...
-                'propeller shaft and its flange, which the propeller loads (M_1P, M_gyro, m_p) and the fixed ' ...
-                'span L_p and overhang a_p size, not the stages']), n(p), share(100 * p / V('m_shafts').x, lang));
+        if strcmp(lang, 'tr')
+            offset = '';
+            if isKey(V, 'a_1')
+                offset = ', eksen aralığı a_1';
+            end
+            s = sprintf('%s, %szarf çapı D_z%s ve boy L_g (diş genişlikleri ve sabit bölgeler) ile büyür', ...
+                name, sets, offset);
         else
-            s = gbd.ui.byLang(lang, 'm_shafts mil çaplarıyla ve boylarıyla büyür', ...
-                'm_shafts grows with the shaft diameters and lengths');
+            items = {['the envelope diameter D_z' sets]};
+            if isKey(V, 'a_1')
+                items{end + 1} = 'the centre distance a_1';
+            end
+            if ~isempty(sets) && isscalar(items)
+                items{1} = [items{1} ','];   % the clause closed before the last item
+            end
+            s = sprintf('%s grows with %s and the length L_g (the face widths and the fixed zones)', name, ...
+                strjoin(items, ', '));
         end
+    case 'm_shafts'
+        s = shaftDriver(V, name, data.propShaft, lang);
     case 'm_carrier'
-        s = gbd.ui.byLang(lang, ['m_carrier planet dairesiyle ((d_s + 2·d_p)²), diş genişliğiyle (plaka ' ...
-            't_c = 0,25·b) ve planet rulmanının belirlediği pim çapı d_pin ile büyür'], ['m_carrier grows ' ...
-            'with the planet circle ((d_s + 2·d_p)²), the face width (plate t_c = 0.25·b) and the pin diameter ' ...
-            'd_pin the planet bearing sets']);
+        s = sprintf(gbd.ui.byLang(lang, ['%s planet dairesiyle ((d_s + 2·d_p)²), diş genişliğiyle (plaka ' ...
+            't_c = 0,25·b) ve planet rulmanının belirlediği pim çapı d_pin ile büyür'], ['%s grows with the ' ...
+            'planet circle ((d_s + 2·d_p)²), the face width (plate t_c = 0.25·b) and the pin diameter d_pin ' ...
+            'the planet bearing sets']), name);
     case 'm_ring'
-        s = gbd.ui.byLang(lang, 'm_ring çember çapı d_r ve diş genişliğiyle büyür', ...
-            'm_ring grows with the ring diameter d_r and the face width');
+        s = sprintf(gbd.ui.byLang(lang, '%s çember çapı d_r ve diş genişliğiyle büyür', ...
+            '%s grows with the ring diameter d_r and the face width'), name);
     case {'m_pinion', 'm_gear', 'm_sun', 'm_planets'}
         s = sprintf(gbd.ui.byLang(lang, '%s dişli çapının karesi ve diş genişliğiyle büyür', ...
             '%s grows with the square of the gear diameter and with the face width'), name);
     case 'm_bearings'
-        s = gbd.ui.byLang(lang, 'm_bearings mil deliklerinden gelir', 'm_bearings follows from the shaft bores');
+        s = sprintf(gbd.ui.byLang(lang, '%s mil deliklerinden gelir', '%s follows from the shaft bores'), name);
     case 'm_accessory'
-        s = gbd.ui.byLang(lang, 'm_accessory sabittir, motorla ölçeklenmez', 'm_accessory is fixed and does not scale');
+        s = sprintf(gbd.ui.byLang(lang, '%s sabittir, motorla ölçeklenmez', '%s is fixed and does not scale'), name);
     otherwise
         s = name;
+end
+end
+
+function s = shaftDriver(V, name, checks, lang)
+% The shafts' sentence: the propeller shaft's share and the check of layout.shafts that
+% sizes it, with the loads that check takes.
+n = @(x) gbd.ui.fmt(x, lang);
+if ~isKey(V, 'm_shaft,prop')
+    s = sprintf(gbd.ui.byLang(lang, '%s mil çaplarıyla ve boylarıyla büyür', ...
+        '%s grows with the shaft diameters and lengths'), name);
+    return
+end
+p = V('m_shaft,prop').x;
+part = share(100 * p / V(name).x, lang);
+if strcmp(lang, 'tr')
+    s = sprintf('m_shaft,prop = %s kg (%s içinde %s) pervane mili ve flanşıdır', n(p), name, part);
+else
+    s = sprintf('m_shaft,prop = %s kg of %s (%s) is the propeller shaft and its flange', n(p), name, part);
+end
+[~, k, margin] = gbd.trace.guideChecks(checks, lang);
+if k == 0
+    s = [s gbd.ui.byLang(lang, '; çapını kademeler değil layout.shafts adımının kontrolleri belirler', ...
+        '; the checks of layout.shafts, not the stages, set its diameter')];
+    return
+end
+q = checks(k).quantity;
+pct = gbd.ui.fmt(100 * margin, lang, 'Significant', 2);
+if startsWith(q, 'n_f')
+    s = [s sprintf(gbd.ui.byLang(lang, ['. Çapını yorulma kontrolü %s belirler (pay %%%s): M_1P ve m_p·g·a_p kaynaklı ' ...
+        'eğilme ile pervane mili torku T_prop,design = 1000·P_design/ω_prop, sabit açıklık L_p ve konsol a_p ' ...
+        'üzerinde; kademeler onu boyutlandırmaz, M_gyro ise yalnız sınır yük kontrolüne girer'], ['. Its ' ...
+        'diameter is set by the fatigue check %s (margin %s %%): the bending from M_1P and m_p·g·a_p and the ' ...
+        'torque T_prop,design = 1000·P_design/ω_prop over the fixed span L_p and overhang a_p; the stages do ' ...
+        'not size it, and M_gyro enters only its limit-load check']), q, pct)];
+else
+    s = [s sprintf(gbd.ui.byLang(lang, ['. Çapını sınır yük kontrolü %s belirler (pay %%%s): sınır momenti ' ...
+        'M_lim,prop = n_z·m_p·g·a_p/1000 + M_gyro, tork K_tr·T_prop,design ve itki F_thrust, sabit açıklık ' ...
+        'L_p ve konsol a_p üzerinde; kademeler onu boyutlandırmaz'], ['. Its diameter is set by the ' ...
+        'limit-load check %s (margin %s %%): the limit moment M_lim,prop = n_z·m_p·g·a_p/1000 + M_gyro, the ' ...
+        'torque K_tr·T_prop,design and the thrust F_thrust over the fixed span L_p and overhang a_p; the ' ...
+        'stages do not size it']), q, pct)];
 end
 end
 
@@ -185,7 +254,7 @@ end
 
 function c = assumptions(V, names, lang)
 n = @(name) gbd.ui.fmt(V(name).x, lang);
-if any(strcmp(names, 'm_sun'))
+if any(strcmp(baseName(names), 'm_sun'))
     detail = gbd.ui.byLang(lang, ['Güneşin tahrik yivi (spline), rulman oturağı çentikleri ve pervane flanşının ' ...
         'ayrıntısı kütlede yoktur.'], ['The drive spline of the sun, the notches of the bearing seats and the ' ...
         'detail of the propeller flange are not in the mass.']);

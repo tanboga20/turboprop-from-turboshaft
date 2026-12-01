@@ -29,7 +29,7 @@ for k = 2:numel(steps)
     s = steps(k);
     rule = gbd.ui.byLang(lang, s.tr, s.en);
     if k == 2
-        rule(1) = upper(rule(1));
+        rule = gbd.ui.upperFirst(rule, lang);
         parts{k - 1} = sprintf(gbd.ui.byLang(lang, '%s %s = %s takım bırakır (%%%s)', ...
             '%s leaves %s = %s sets (%s %%)'), rule, s.symbol, n(s.name), pct(k - 1));
     else

@@ -3,9 +3,10 @@ function s = byLang(lang, tr, en)
 %   s = gbd.ui.byLang(lang, tr, en)
 %
 %   The guides of the calculation trace are written in both languages from one place:
-%   the builders of gbd.arch.entries, the screening (gbd.arch.screen) and the ranking
-%   (gbd.arch.rank) pick each text with it. tr and en may be of any type (a text, a
-%   cell of texts).
+%   the builders and helpers of gbd.arch.entries, the shared entries
+%   (gbd.arch.sharedEntries), the screening (gbd.arch.screen), the ranking
+%   (gbd.arch.rank) and the check readings (gbd.trace.guideChecks) pick each text with
+%   it. tr and en may be of any type (a text, a cell of texts).
 
 if strcmp(lang, 'tr')
     s = tr;

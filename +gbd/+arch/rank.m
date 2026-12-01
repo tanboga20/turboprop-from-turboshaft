@@ -127,14 +127,18 @@ first = find(place == 1, 1);
 if ~isempty(first)
     code = cands(first).code;
     k = nnz(near);
-    meaning{end + 1} = sprintf(gbd.ui.byLang(lang, ['Gösterilen mimari: %s. Bant içinde %d aday var; bant ' ...
-        'içindekiler arasında önce bütün kavramalarında hunting diş olan, sonra oran hatası küçük olan, ' ...
-        'sonra hafif olan öne geçer.'], ['The architecture shown is %s. %d %s within the band; among them ' ...
-        'hunting teeth in every mesh come first, then the smaller ratio error, then the lower mass.']), ...
-        code, k, plural(k, 'candidate lies', 'candidates lie'));
+    if tr
+        meaning{end + 1} = sprintf(['Gösterilen mimari: %s. Bant içinde %d aday var; bant içindekiler ' ...
+            'arasında önce bütün kavramalarında hunting diş olan, sonra oran hatası küçük olan, sonra hafif ' ...
+            'olan öne geçer.'], code, k);
+    else
+        meaning{end + 1} = sprintf(['The architecture shown is %s. %d %s within the band; among them ' ...
+            'hunting teeth in every mesh come first, then the smaller ratio error, then the lower mass.'], ...
+            code, k, plural(k, 'candidate lies', 'candidates lie'));
+    end
     second = find(place == 2, 1);
     if ~isempty(second)
-        meaning{end + 1} = why(cands, first, second, near, V, lang); %#ok<AGROW>
+        meaning{end + 1} = why(cands, first, second, near, V, lang);
     end
 end
 if tr
@@ -143,8 +147,8 @@ if tr
     method = {['En hafif kütlenin Δm yakınındakiler eşit hafif sayılır ve önce gelir; aralarında değerler ' ...
         'sözlük sırasıyla karşılaştırılır (turboprop-from-turboshaft, Faz 1 seçim kuralı), öbürleri ' ...
         'kütleye göre izler:' newline ...
-        'm_min = min(m_total,k),  K = {k: m_total,k ≤ m_min + Δm},  k* = arg min (1 − h_k, ' ...
-        '|i_k/i_target − 1|, m_total,k), k ∈ K']};
+        'm_min = min(m_total,k),  K = {k: m_total,k ≤ m_min + Δm},  k* = arg min (1 − h_k; ' ...
+        '|i_k/i_target − 1|; m_total,k), k ∈ K']};
     next = {['Bu, koşunun son adımıdır: birinci gelen mimarinin tasarımı gösterilir; öbür adayların hesap ' ...
         'izleri raporda ayrıca yer alır.']};
     assumptions = {
@@ -184,13 +188,18 @@ end
 
 function s = why(cands, a, b, near, V, lang)
 % Why candidate a is shown before candidate b, the second of the ranking, with the
-% values of their keys.
+% values of their keys: outside the band by mass; within it by hunting teeth, then by
+% the ratio error |i/i_target − 1|, then by mass. Two ratio errors that print alike are
+% not called different: the mass decides the sentence, or, when the mass does not favour
+% a, the sentence says that the ranking compared the unrounded errors.
 n = @(x) gbd.ui.fmt(x, lang);
 pct = @(x) gbd.trace.guideNumber(x, lang, 'Unit', '%', 'Attach', true);
 A = cands(a).code;  B = cands(b).code;
 ma = V(['m_total,' A]).x;  mb = V(['m_total,' B]).x;
 d = gbd.ui.fmt(abs(mb - ma), lang, 'Decimals', 2);
 tr = strcmp(lang, 'tr');
+ea = abs(V(['Δi/i,' A]).x);  eb = abs(V(['Δi/i,' B]).x);   % |i/i_target − 1|, as the ranking compares
+same = ea == eb || strcmp(pct(ea), pct(eb));              % equal, or equal as printed
 if ~near(b) && tr
     s = sprintf(['%s, sonraki adaydan %s kg hafiftir (%s: %s kg); sonraki aday bandın dışındadır ve bant ' ...
         'dışındaki adaylar kütleye göre sıralanır.'], A, d, B, n(mb));
@@ -203,18 +212,29 @@ elseif V(['h,' A]).x > V(['h,' B]).x && tr
 elseif V(['h,' A]).x > V(['h,' B]).x
     s = sprintf(['%s and %s are both within the band; %s has hunting teeth in every mesh and %s has not, ' ...
         'so %s comes first (a mass difference of %s kg).'], A, B, A, B, A, d);
-elseif V(['Δi/i,' A]).x ~= V(['Δi/i,' B]).x && tr
+elseif ~same && tr
     s = sprintf(['İki aday da bant içindedir (%s ve %s) ve hunting dişleri aynıdır; oran hatası %s adayında ' ...
-        'daha küçüktür: %s yerine %s.'], A, B, A, pct(V(['Δi/i,' B]).x), pct(V(['Δi/i,' A]).x));
-elseif V(['Δi/i,' A]).x ~= V(['Δi/i,' B]).x
+        'daha küçüktür: %s yerine %s.'], A, B, A, pct(eb), pct(ea));
+elseif ~same
     s = sprintf(['%s and %s are both within the band with the same hunting teeth; the ratio error of %s is ' ...
-        'smaller: %s instead of %s.'], A, B, A, pct(V(['Δi/i,' A]).x), pct(V(['Δi/i,' B]).x));
-elseif tr
+        'smaller: %s instead of %s.'], A, B, A, pct(ea), pct(eb));
+elseif ma < mb && tr
     s = sprintf(['İki aday da bant içindedir (%s ve %s), hunting dişleri ve oran hataları aynıdır; %s adayı ' ...
-        'daha hafiftir (%s kg yerine %s kg).'], A, B, A, n(ma), n(mb));
-else
+        'daha hafiftir (%s kg yerine %s kg).'], A, B, A, n(mb), n(ma));
+elseif ma < mb
     s = sprintf(['%s and %s are both within the band with the same hunting teeth and ratio error; %s is ' ...
         'lighter (%s kg instead of %s kg).'], A, B, A, n(ma), n(mb));
+elseif ea == eb
+    s = sprintf(gbd.ui.byLang(lang, ['İki aday da bant içindedir (%s ve %s); hunting dişleri, oran hataları ve ' ...
+        'kütleleri aynıdır (%s kg); sıralama onları bu sırada tutar.'], ['%s and %s are both within the band ' ...
+        'with the same hunting teeth, ratio error and mass (%s kg); the ranking keeps them in this order.']), ...
+        A, B, n(ma));
+else
+    s = sprintf(gbd.ui.byLang(lang, ['İki aday da bant içindedir (%s ve %s) ve hunting dişleri aynıdır; oran ' ...
+        'hataları yazılan basamaklarda aynıdır (%s); sıralama yuvarlanmamış değerleri karşılaştırır, %s adayınınki ' ...
+        'daha küçüktür.'], ['%s and %s are both within the band with the same hunting teeth and, to the printed ' ...
+        'digits, the same ratio error (%s); the ranking compares the unrounded values, and that of %s is ' ...
+        'smaller.']), A, B, pct(ea), A);
 end
 end
 

@@ -533,7 +533,10 @@ classdef M1Test < matlab.unittest.TestCase
             % planet bearing's ratings as it has been checked since, the sentence written
             % below, in place of the fixture's sentence. For their guides layout.bearings
             % adds the operands of the propeller shaft reactions as input rows and mass the
-            % propeller shaft's share of the shafts, m_shaft,prop, taken out in turn.
+            % propeller shaft's share of the shafts, m_shaft,prop, and the module m_n of the
+            % first stage, taken out in turn. The references of the stages name the root
+            % stress model and that of layout.bearings the gyroscopic load case: each is the
+            % fixture's text with the part written below replaced.
             E = tc.Study.E;
             ref = struct('tr', '; NASA RP-1152, Tablo 1, PDF s. 9, dipnot a (çevre hızı sınırı)', ...
                 'en', '; NASA RP-1152, Table 1, PDF p. 9, footnote a (pitch line speed limit)');
@@ -568,6 +571,15 @@ classdef M1Test < matlab.unittest.TestCase
                     'carb_1300: grade ML, 1300 and 312 MPa).'], ['gear_steel chooses σ_Hlim and σ_Flim of the ' ...
                     'sun and the planet together (ISO 6336-5, case-carburised steel, grade MQ or ML); the ' ...
                     'ring''s σ_Hlim,ring and σ_Flim,ring stay those of rgb_inputs.']});
+            % The references of the stages name the root stress model as their guides do:
+            % the root relation of the DIN 3990-3 method C type with the factors it takes
+            % from ISO 6336-3:2019, in place of the fixture's ISO 6336-3:2019 alone.
+            root = struct('was_tr', 'ISO 6336-3:2019, diş dibi gerilmesi (σ_F)', ...
+                'now_tr', ['diş dibi gerilmesi (σ_F): DIN 3990-3 yöntem C türünden bir model (Y_FS·Y_ε, yük ' ...
+                'diş ucunda) ve ISO 6336-3:2019 katsayıları (Y_β, Y_NT, Y_M)'], ...
+                'was_en', 'ISO 6336-3:2019, tooth root stress (σ_F)', ...
+                'now_en', ['tooth root stress (σ_F): a model of the DIN 3990-3 method C type (Y_FS·Y_ε, load at ' ...
+                'the tooth tip) with the factors of ISO 6336-3:2019 (Y_β, Y_NT, Y_M)']);
             fixture = traceFixture('read', fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'm1_study_trace.json'));
             for a = added
                 k = find(strcmp({E.id}, a.id));
@@ -579,6 +591,9 @@ classdef M1Test < matlab.unittest.TestCase
                         tc.verifySubstring(was.(['note_' lang{1}]), c.(['was_' lang{1}]), a.id);
                         was.(['note_' lang{1}]) = strrep(was.(['note_' lang{1}]), c.(['was_' lang{1}]), ...
                             c.(['now_' lang{1}]));
+                        f = ['reference_' lang{1}];               % the root stress model
+                        tc.verifySubstring(was.(f), root.(['was_' lang{1}]), a.id);
+                        was.(f) = strrep(was.(f), root.(['was_' lang{1}]), root.(['now_' lang{1}]));
                     end
                 end
                 for f = {'reference_tr', 'reference_en', 'note_tr', 'note_en'}
@@ -612,11 +627,36 @@ classdef M1Test < matlab.unittest.TestCase
                 tc.verifyEqual(E(k).(f), strrep(was.(f), basis.(['was_' lang{1}]), basis.(['now_' lang{1}])), f);
                 E(k).(f) = was.(f);
             end
-            % the operands of the propeller shaft reactions, added for its guide
-            E(k).inputs = withoutRows(tc, E(k).inputs, {'m_p', 'g', 'n_z', 'M_gyro', 'M_1P', 'a_p', 'L_p', ...
-                'F_thrust'});
+            % its reference names the gyroscopic load case the propeller reactions take
+            gyro = struct('was_tr', 'SYS-04 (%110 geçici hız)', 'now_tr', 'SYS-04 (%110 geçici hız), LD-05 (jiroskopik yük)', ...
+                'was_en', 'SYS-04 (110 % transient speed)', 'now_en', ['SYS-04 (110 % transient speed), LD-05 ' ...
+                '(gyroscopic load)']);
+            for lang = {'tr', 'en'}
+                f = ['reference_' lang{1}];
+                tc.verifySubstring(was.(f), gyro.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), gyro.(['was_' lang{1}]), gyro.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
+            % the operands of the propeller shaft reactions, added for its guide: each the
+            % row of the same name of layout.shafts, value and source, where that has one
+            operands = {'m_p', 'g', 'n_z', 'M_gyro', 'M_1P', 'a_p', 'L_p', 'F_thrust'};
+            shafts = entryOf(E, 'layout.shafts').inputs;
+            for name = operands
+                j = find(strcmp(shafts.name, name{1}));
+                if ~isempty(j)
+                    i = strcmp(E(k).inputs.name, name{1});
+                    tc.verifyEqual({E(k).inputs.value{i}, E(k).inputs.source{i}}, ...
+                        {shafts.value{j}, shafts.source{j}}, name{1});
+                end
+            end
+            E(k).inputs = withoutRows(tc, E(k).inputs, operands);
             k = find(strcmp({E.id}, 'mass'));                  % the propeller shaft's share of m_shafts
             E(k).outputs = withoutRows(tc, E(k).outputs, {'m_shaft,prop'});
+            % and the module of the first stage, for the housing's envelope D_z
+            i = strcmp(E(k).inputs.name, 'm_n');
+            tc.verifyEqual({E(k).inputs.value{i}, E(k).inputs.source{i}}, ...
+                {valueOf(entryOf(E, 'stage1').outputs, 'm_n'), 'iz: stage1'});
+            E(k).inputs = withoutRows(tc, E(k).inputs, {'m_n'});
             k = find(strcmp({E.id}, 'layout.critical'));         % its note the fixture's again
             was = entryOf(fixture, 'layout.critical');
             tc.verifyEqual({E(k).note_tr, E(k).note_en}, {was.note_tr, was.note_en});

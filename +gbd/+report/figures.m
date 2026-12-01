@@ -261,16 +261,17 @@ end
 
 function parts = massRows(e, T)
 % The parts of the mass entry e ([] when there is none): its outputs m_* in kg but the
-% total and the shares of a part (a name with a comma, m_shaft,prop of m_shafts), in
-% trace order, with their label; the housing, accessory drives and misc parts are the
-% rough estimates.
+% total and the shares of a part (gbd.arch.entries.massShares: m_shaft,prop of
+% m_shafts), in trace order, with their label; the housing, accessory drives and misc
+% parts are the rough estimates.
 parts = struct('name', {}, 'label', {}, 'mass', {}, 'rough', {});
 if isempty(e)
     return
 end
 for k = 1:height(e.outputs)
     name = e.outputs.name{k};
-    if startsWith(name, 'm_') && ~strcmp(name, 'm_total') && ~contains(name, ',') && strcmp(e.outputs.unit{k}, 'kg')
+    if startsWith(name, 'm_') && ~any(strcmp(name, [{'m_total'}, gbd.arch.entries.massShares()])) ...
+            && strcmp(e.outputs.unit{k}, 'kg')
         label = name;
         if isfield(T, ['part_' name])
             label = T.(['part_' name]);

@@ -362,7 +362,8 @@ classdef ReportTest < matlab.unittest.TestCase
             words = regexprep([guides{:}], '<sub>.*?</sub>', ' ');           % subscripts name, not number
             numbers = regexp(words, '(?<![\w.,])\d+(,\d+)+(\.\d+)?(?![\d,])', 'match');
             tc.verifyNotEmpty(numbers);                                      % 22,000 rpm and the like
-            bad = numbers(cellfun(@isempty, regexp(numbers, '^\d{1,3}(,\d{3})+(\.\d+)?$', 'once')));
+            % thousands groups of three, the first never starting with 0 (0,850 is no number)
+            bad = numbers(cellfun(@isempty, regexp(numbers, '^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$', 'once')));
             tc.verifyEmpty(bad, ['en guide: ' strjoin(bad, ' | ')]);
             tc.verifySubstring(en, 'within 0.5 kg of the lightest design');       % the select reference
             tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));

@@ -7,7 +7,7 @@ function verifyTraceTexts(tc, E)
 %     - every part of its reference (between '; '), in both languages, names a document
 %       a reader can find: the public files of the earlier project
 %       turboprop-from-turboshaft (its final report with section and page, its code
-%       paths, its requirements v1 and assumptions v1), a standard (ISO, ICAO), a book
+%       paths, its requirements v1 and assumptions v1), a standard (ISO, DIN, ICAO), a book
 %       (Lynwander, Gudmundsson, Shigley, Dudley), NASA RP-1152, an SAE paper number,
 %       ASME 84-GT-257, a type certificate data sheet (EASA or FAA TCDS), a US patent
 %       number or the app's own code (gbd.params.definitions, gbd.arch.catalog); never
@@ -30,7 +30,8 @@ function verifyTraceTexts(tc, E)
 %       an underscore is a trace symbol of one or two letters and one underscore (F_t1,
 %       σ_H,sp), never a parameter id, file or field name (gear_steel, planet_stage.m,
 %       SH_min), and the HTML of the guide shows no underscore; its numbers are in the
-%       format of its language, as those of the notes, and its English holds no common
+%       format of its language, as those of the notes, with no thousands group after a
+%       lone 0 (0,850 in English is a decimal comma), and its English holds no common
 %       Turkish word written in ASCII letters (ve, ile, kademe, sementasyon, pay, ...).
 %
 %   Shared helper of the tests (not a test itself).
@@ -81,8 +82,11 @@ for lang = {'tr', 'en'}
     plain = regexprep(regexprep(txt, numbering, ''), gbd.trace.symbolPattern(), ' ');   % no subscript digits
     if strcmp(lang{1}, 'tr')
         tc.verifyEmpty(regexp(plain, '\d\.(\d{1,2}|\d{4,})(?!\d)', 'match'), [e.id ' tr: a decimal point']);
+        % a thousands group never follows a lone 0 (0.850 is no number)
+        tc.verifyEmpty(regexp(plain, '(?<![\d.,])0\.\d{3}(?!\d)', 'match'), [e.id ' tr: a decimal point']);
     else
         tc.verifyEmpty(regexp(plain, '\d,(\d{1,2}|\d{4,})(?!\d)', 'match'), [e.id ' en: a decimal comma']);
+        tc.verifyEmpty(regexp(plain, '(?<![\d.,])0,\d{3}(?!\d)', 'match'), [e.id ' en: a decimal comma']);
         % no Turkish word the letter check misses, as it is written in ASCII letters
         words = regexp(txt, ['\<(ve|ile|bir|icin|olarak|degil|kademe\w*|sementasyon\w*|sinif\w*|pay|eksik|' ...
             'dis|disli\w*|mil|milin|rulman\w*|kutle\w*)\>'], 'match');
@@ -112,7 +116,7 @@ end
 function verifyReferences(tc, E)
 % Every part of every reference names a document a reader can find; the requirement and
 % assumption ids an entry uses are named in its reference with their document.
-docs = ['turboprop-from-turboshaft |ISO \d|ICAO|gbd\.params\.definitions|gbd\.arch\.catalog|' ...
+docs = ['turboprop-from-turboshaft |ISO \d|DIN \d|ICAO|gbd\.params\.definitions|gbd\.arch\.catalog|' ...
     'Lynwander, Gear Drive Systems|Gudmundsson, General Aviation Aircraft Design|' ...
     'Shigley''s Mechanical Engineering Design|' ...
     'Dudley''s Handbook of Practical Gear Design and Manufacture|NASA RP-1152|SAE \d{6}|' ...

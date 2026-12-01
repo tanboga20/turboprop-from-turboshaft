@@ -20,7 +20,7 @@ function e = bearings(id, txt, planets, tail, shafts, prop, in)
 %   the thrust spectrum; with a planetary stage the roller ratios of the planet bearing
 %   and, for each stage, its geometry and loads from its entry; then tail; then the
 %   operands of the propeller shaft reactions (m_p, g, n_z, M_gyro, M_1P, a_p, L_p and
-%   the largest thrust F_thrust). Outputs: for each planetary stage the planet bearing
+%   the limit thrust F_thrust). Outputs: for each planetary stage the planet bearing
 %   (geometry, ratings, loads, lives, s_0, DN); the larger roller reaction of each shaft
 %   and the four reactions of the propeller shaft; for each main bearing
 %   ('<shaft>,roller', '<shaft>,QJ', 'prop,QJ', 'prop,outer', 'prop,inner') the life
@@ -132,7 +132,7 @@ end
 inputs = [inputs; {                         % the operands of the propeller shaft reactions
     'm_p',       in.m_prop,          'kg',    'parametre: prop_mass_kg'
     'g',         in.g,               'm/s²',  'varsayım: rgb_inputs.g'
-    'n_z',       in.nz_gyro,         '–',     'varsayım: rgb_inputs.nz_gyro'
+    'n_z',       in.nz_gyro,         '–',     'varsayım: rgb_inputs.nz_gyro (LD-05)'
     'M_gyro',    in.M_gyro,          'N·m',   'parametre: M_gyro_Nm'
     'M_1P',      in.M_1P,            'N·m',   'varsayım: rgb_inputs.M_1P'
     'a_p',       in.prop_overhang,   'mm',    'varsayım: rgb_inputs.prop_overhang'
@@ -309,24 +309,27 @@ end
 steps = cell(1, 0);
 if gear && tr
     steps{end + 1} = ['dişli millerinde makaralının yükü daha yüklü rulmanın tepkisi R_x, QJ''ninki eksenel ' ...
-        'kuvvet F_a,x''tir (1,07·F_a,x); ikisi de görev profilinin tork paylarıyla ölçeklenir (t_j,b = t_j); ' ...
+        'kuvvet F_a,x''tir (1,07·F_a,x: yalnız eksenel yük taşıyan bir QJ''nin eşdeğer yükü, önceki ' ...
+        'projenin rulman hesabındaki katalog kuralı); ikisi de görev profilinin tork paylarıyla ölçeklenir (t_j,b = t_j); ' ...
         'P_0,b makaralıda K_tr·R_x, QJ''de K_tr·F_a,x''tir'];
 elseif gear
     steps{end + 1} = ['on the gear shafts the roller carries the reaction R_x of the more heavily loaded ' ...
-        'bearing and the QJ the axial force F_a,x (1.07·F_a,x); both scale with the torque shares of the ' ...
-        'mission (t_j,b = t_j); P_0,b is K_tr·R_x on the roller and K_tr·F_a,x on the QJ'];
+        'bearing and the QJ the axial force F_a,x (1.07·F_a,x: the equivalent load of a QJ that carries ' ...
+        'axial load alone, the catalogue rule of the earlier project''s bearing calculation); both scale ' ...
+        'with the torque shares of the mission (t_j,b = t_j); P_0,b is K_tr·R_x on the roller and ' ...
+        'K_tr·F_a,x on the QJ'];
 end
 if tr
     steps{end + 1} = ['pervane makaralılarının yükü 1P momentli 1 g tepkisidir (tek adım), P_0,b sınır ' ...
         'yükteki tepkileridir (R_prop,outer,lim, R_prop,inner,lim); pervane QJ''si itki spektrumunu taşır ' ...
-        '(1,07·F_thrust,j, zaman payları t_Fj), P_0,b en büyük itki F_thrust''tır'];
+        '(1,07·F_thrust,j; zaman payları t_Fj), P_0,b sınır itkisidir: F_thrust, iki yönde de (LD-03, LD-04)'];
     c{end + 1} = ['Yük adımları: ' strjoin(steps, '; ') '. DN delik çapı ile devrin aşırı hızdaki ' ...
         'çarpımıdır:' newline 'DN_x = d_o,x·n_x·k_os ≤ DN_max'];
 else
     steps{end + 1} = ['the propeller rollers carry their 1 g reaction with the 1P moment (one step), and ' ...
         'P_0,b is their reaction at limit load (R_prop,outer,lim, R_prop,inner,lim); the propeller QJ ' ...
-        'carries the thrust spectrum (1.07·F_thrust,j, time shares t_Fj), and P_0,b is the largest ' ...
-        'thrust F_thrust'];
+        'carries the thrust spectrum (1.07·F_thrust,j, time shares t_Fj), and P_0,b is the limit thrust ' ...
+        'F_thrust, in either direction (LD-03, LD-04)'];
     c{end + 1} = ['Load steps: ' strjoin(steps, '; ') '. DN is the bore times the speed at overspeed:' ...
         newline 'DN_x = d_o,x·n_x·k_os ≤ DN_max'];
 end
@@ -527,8 +530,10 @@ end
 
 function c = next(planets, lang)
 if isempty(planets)
-    c = {gbd.ui.byLang(lang, 'mass (Kütle dökümü): ana rulmanların kütlesi mil çaplarından gelir.', ...
-        'mass (Mass breakdown): the masses of the main bearings follow from the shaft diameters.')};
+    c = {gbd.ui.byLang(lang, ['mass (Kütle dökümü): bu adımın satırları ona girmez; ana rulmanların kütlesi ' ...
+        'Miller adımının mil çaplarından gelir; bu adımın kontrolleri tasarımın geçerliliğine girer.'], ...
+        ['mass (Mass breakdown): no row of this step enters it; the masses of the main bearings follow from the ' ...
+        'shaft diameters of the shafts step; the checks of this step enter the validity of the design.'])};
     return
 end
 c = {gbd.ui.byLang(lang, ['mass (Kütle dökümü): d_pin taşıyıcı pimlerinin kütlesine girer; ana rulmanların ' ...
@@ -536,20 +541,35 @@ c = {gbd.ui.byLang(lang, ['mass (Kütle dökümü): d_pin taşıyıcı pimlerini
     'girmiştir.'], ['mass (Mass breakdown): d_pin enters the mass of the carrier pins; the masses of the ' ...
     'main bearings follow from the shaft diameters. The criteria of the planet bearing have already ' ...
     'entered the module choice of the planetary stage.'])};
+if numel(planets) > 1                       % each stage's planet bearing, its own stage
+    c = strrep(strrep(c, 'Planet rulmanının ölçütleri planet kademesinin', ...
+        'Her planet rulmanının ölçütleri kendi planet kademesinin'), ...
+        'The criteria of the planet bearing have already entered the module choice of the planetary stage', ...
+        'The criteria of each planet bearing have already entered the module choice of its planetary stage');
+end
 end
 
 function c = assumptions(V, planets, lang)
 n = @(x) gbd.ui.fmt(x, lang);
 c = cell(1, 0);
 if ~isempty(planets)
-    t = '';
-    if ~isempty(planets(1).tag)
-        t = [',' planets(1).tag];
+    ratios = cell(1, 0);
+    for p = reshape(planets, 1, [])
+        t = '';
+        if ~isempty(p.tag)
+            t = [',' p.tag];
+        end
+        if all(isKey(V, {['L_w' t], ['D_w' t]}))
+            ratios{end + 1} = sprintf('L_w%s/D_w%s = %s', t, t, gbd.ui.fmt(V(['L_w' t]).x / V(['D_w' t]).x, ...
+                lang, 'Significant', 2)); %#ok<AGROW>
+        end
     end
     ratio = '';
-    if all(isKey(V, {['L_w' t], ['D_w' t]}))
-        ratio = sprintf(gbd.ui.byLang(lang, ' (bu rulmanda L_w/D_w = %s)', ' (L_w/D_w = %s in this bearing)'), ...
-            gbd.ui.fmt(V(['L_w' t]).x / V(['D_w' t]).x, lang, 'Significant', 2));
+    if isscalar(ratios)
+        ratio = sprintf(gbd.ui.byLang(lang, ' (bu rulmanda %s)', ' (%s in this bearing)'), ratios{1});
+    elseif ~isempty(ratios)
+        ratio = sprintf(gbd.ui.byLang(lang, ' (bu rulmanlarda %s)', ' (%s in these bearings)'), ...
+            strjoin(ratios, gbd.ui.byLang(lang, '; ', ', ')));
     end
     c = {
         gbd.ui.byLang(lang, ['Planet rulmanının ömrü ISO 281 temel anma ömrüdür ve ideal bir yük dağılımı varsayar: ' ...
@@ -568,7 +588,9 @@ if ~isempty(planets)
             'set) is shorter.'])
         gbd.ui.byLang(lang, ['Ömür düzeltme katsayısı a_ISO = 1 alınır: bu ancak yağ sıcaklığı en çok yaklaşık ' ...
             '100 °C iken anlamlıdır.'], ['The life modification factor is a_ISO = 1: this is meaningful only ' ...
-            'with an oil temperature of up to about 100 °C.'])};
+            'with an oil temperature of up to about 100 °C.'])
+        gbd.ui.byLang(lang, ['Planet rulmanının DN değeri (DN_planet) gösterilir ama DN_max ile denetlenmez.'], ...
+            ['The DN value of the planet bearing (DN_planet) is shown but not checked against DN_max.'])};
     c = reshape(c, 1, []);
 end
 c = [c, {

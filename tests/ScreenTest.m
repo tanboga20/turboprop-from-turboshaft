@@ -5,7 +5,8 @@ classdef ScreenTest < matlab.unittest.TestCase
 %   cover the screening entry of the study (windows, sources, texts), a forced
 %   architecture screened out by gbd.run, a ratio outside the window of M1, a coaxial
 %   propeller axis (M1 screened out, M4 in), the direction of rotation and the request
-%   of a forced run, the published limit rows of the stages (none without stages) with
+%   of a forced run, a window written rounded inward in the reason, the published limit
+%   rows of the stages (none without stages) with
 %   the English sources of every stage, and the count of an automatic screening.
 %   The parameter model holds the rules of the screening for the real catalog, so the
 %   cases it refuses (a ratio outside every window, an axis no architecture gives) reach
@@ -85,6 +86,17 @@ classdef ScreenTest < matlab.unittest.TestCase
             tc.verifyEqual([valueOf(e.outputs, 'i_lo,M4'), valueOf(e.outputs, 'i_hi,M4')], [2.566 10]);
             tc.verifyEqual(valueOf(e.outputs, 'n_pass'), 1);
             tc.verifyTrue(all([e.checks.pass]));
+        end
+
+        function testReasonWritesTheWindowRoundedInward(tc)
+            % a window whose ends have more than three decimals is written rounded inward,
+            % its lower end up and its upper end down, in the reason as in the guide
+            C = stubCatalog(struct('code', {'M1', 'W'}, 'window', {[2 100], [2.0004 7.9996]}));
+            S = studyRegistry().toStruct(); S.architecture = 'auto';
+            [V, e] = gbd.arch.screen(S, C);
+            tc.verifyEqual(V(2).reason_tr, 'hedef oran 12,94, penceresi 2,001 – 7,999 dışında');
+            tc.verifyEqual(V(2).reason_en, 'target ratio 12.94, outside its window 2.001 – 7.999');
+            tc.verifySubstring(strjoin([e.guide_tr.design, e.guide_tr.meaning], ' '), '2,001 – 7,999');
         end
 
         function testRotationAndRequest(tc)

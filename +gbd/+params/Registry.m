@@ -515,7 +515,8 @@ classdef Registry < matlab.mixin.Copyable
             % the least the range allows, rounded inward to a whole number where one is
             % needed; when that edge puts another input into conflict, the value nearest
             % to it inside the range that does not (steps and bisection, as for the
-            % other inputs). Inside its range but not whole: the whole numbers next to
+            % other inputs; over the whole numbers for an input that must be whole,
+            % wholeSearch). Inside its range but not whole: the whole numbers next to
             % each value that is not. A row of numbers gets its edge as it is.
             fx = noFixes();
             d = obj.defs(k);
@@ -541,7 +542,11 @@ classdef Registry < matlab.mixin.Copyable
             end
             b = obj.wholeInward(k, b, direction);
             if ~obj.resolves(k, k, b, before)       % the edge breaks another input
-                b = obj.search(k, k, b, far, before);
+                if obj.whole(k)
+                    b = obj.wholeSearch(k, b, far, before);
+                else
+                    b = obj.search(k, k, b, far, before);
+                end
                 if isempty(b)
                     return
                 end
@@ -603,6 +608,42 @@ classdef Registry < matlab.mixin.Copyable
                     return
                 end
                 last = v;
+            end
+            b = [];
+        end
+
+        function b = wholeSearch(obj, k, x, e, before)
+            % The whole number of input k nearest to the whole number x towards the end
+            % e of its range (rounded inward to a whole number) at which its conflict
+            % goes: whole steps from x to e, every whole number while there are at most
+            % as many as steps, then bisection over the whole numbers between the first
+            % step that resolves it and the one before; [] for none. search would try
+            % values that are not whole, which a whole input never resolves with.
+            steps = 24;
+            d = sign(e - x);
+            n = floor(abs(e - x) + 1e-9);
+            if ~isfinite(n)
+                n = 1e6;
+            end
+            last = 0;
+            for i = 1:steps
+                j = ceil(n * i / steps);
+                if j == last
+                    continue
+                end
+                if obj.resolves(k, k, x + d * j, before)
+                    while j - last > 1
+                        m = floor((last + j) / 2);
+                        if obj.resolves(k, k, x + d * m, before)
+                            j = m;
+                        else
+                            last = m;
+                        end
+                    end
+                    b = x + d * j;
+                    return
+                end
+                last = j;
             end
             b = [];
         end

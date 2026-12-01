@@ -23,10 +23,14 @@ function [tr, en] = emptyMessage(D, why, lim)
 %              [m/s]: the design nearest to the limit
 %     offset   the largest axis offset among the designs within the mass and pitch line
 %              speed limits [mm] (two decimals) beside offset_min_mm
-%   m_max_kg and the lightest mass have two decimals, rounded apart so that their order
-%   reads right: below the lightest mass the limit is rounded down and the lightest up
-%   (78,5195 against 78,51973 reads 78,51 against 78,52), at or above it the other way
-%   round.
+%   m_max_kg and the lightest mass have two decimals, rounded to the nearest (a typed
+%   78.511 reads 78,51). Only when the two would then read equal are they rounded apart,
+%   so that their order reads right: below the lightest mass the limit is rounded down
+%   and the lightest up (78,5195 against 78,51973 reads 78,51 against 78,52), at or above
+%   it the other way round.
+%   With exactly one valid design the mass message has its own wording: the limit
+%   removed the one valid design, that design's mass, and the later limits it fails
+%   too, without counts.
 %   An architecture run gives it as the message of the checks that these filters fail:
 %   m_total <= m_max of the mass entry, v <= v_max of a stage entry and n_keep >= 1 of
 %   the select entry (gbd.arch.select.apply).
@@ -59,7 +63,6 @@ en = message('en');
 
     function s = message(lang)
         num = @(x) gbd.ui.fmt(x, lang);
-        two = @(x) gbd.ui.fmt(x, lang, 'Decimals', 2);
         [m_max, lightest] = masses(lim.m_max, min([keys.mass]), lang);
         tr_ = strcmp(lang, 'tr');
         if why.mass == n
@@ -80,22 +83,24 @@ en = message('en');
             if tr_
                 parts{end + 1} = sprintf(['çevre hızı sınırı %s tasarımı eledi (kütle sınırı içinde bu sınırın ' ...
                     'eledikleri arasında sınıra en yakın olanında v = %s m/s, v_max = %s m/s, v/v_max = %s)'], ...
-                    num(why.plv), num(v), num(v_max), two(r_min));
+                    num(why.plv), num(v), num(v_max), gbd.ui.fmt(r_min, lang, 'Decimals', 2));
             else
                 parts{end + 1} = sprintf(['the pitch line speed limit removed %s (among the designs ' ...
                     'within the mass limit that it removed, the nearest to it has v = %s m/s, v_max = %s m/s, ' ...
-                    'v/v_max = %s)'], num(why.plv), num(v), num(v_max), two(r_min));
+                    'v/v_max = %s)'], num(why.plv), num(v), num(v_max), gbd.ui.fmt(r_min, lang, 'Decimals', 2));
             end
         end
         if why.offset > 0
             if tr_
                 parts{end + 1} = sprintf(['en küçük eksen kaçıklığı %s tasarımı eledi (offset_min_mm = %s mm; ' ...
                     'kütle ve çevre hızı sınırları içindeki tasarımlarda en büyük eksen kaçıklığı %s mm)'], ...
-                    num(why.offset), two(lim.offset_min), two(a_max));
+                    num(why.offset), gbd.ui.fmt(lim.offset_min, lang, 'Decimals', 2), ...
+                    gbd.ui.fmt(a_max, lang, 'Decimals', 2));
             else
                 parts{end + 1} = sprintf(['the minimum axis offset removed %s (offset_min_mm = %s mm; ' ...
                     'the largest axis offset among the designs within the mass and pitch line speed ' ...
-                    'limits is %s mm)'], num(why.offset), two(lim.offset_min), two(a_max));
+                    'limits is %s mm)'], num(why.offset), gbd.ui.fmt(lim.offset_min, lang, 'Decimals', 2), ...
+                    gbd.ui.fmt(a_max, lang, 'Decimals', 2));
             end
         end
         if tr_
@@ -112,12 +117,14 @@ function s = massMessage(n, m_max, lightest, later, tr, num)
 % The message when the mass limit removed all n valid designs, with m_max_kg and the
 % lightest mass as text and the numbers of these designs that the pitch line speed
 % limit and the minimum axis offset remove too (later; a limit left out at 0); in
-% Turkish when tr, else in English, the counts written by num.
+% Turkish when tr, else in English, the counts written by num. One valid design has its
+% own wording (oneMassMessage).
+if n == 1
+    s = oneMassMessage(m_max, lightest, later, tr);
+    return
+end
 if tr
     all_ = sprintf('%s geçerli tasarımın hepsini', num(n));
-    if n == 1
-        all_ = 'tek geçerli tasarımı';
-    end
     items = {};
     if later(1) > 0
         items{end + 1} = sprintf('%s tasarım çevre hızı sınırını da aşıyor', num(later(1)));
@@ -135,9 +142,6 @@ if tr
     return
 end
 all_ = sprintf('all %s valid designs', num(n));
-if n == 1
-    all_ = 'the one valid design';
-end
 items = {};
 verb = {'exceeds', 'exceed'; 'is', 'are'};
 if later(1) > 0
@@ -157,10 +161,42 @@ s = sprintf(['The mass limit cannot be met: it removed %s (m_max_kg = %s kg; the
     '(the mass model is rough, see the mass step).'], all_, m_max, lightest, too);
 end
 
+function s = oneMassMessage(m_max, mass, later, tr)
+% The message when the mass limit removed the one valid design, of mass mass, with
+% m_max_kg and that mass as text and the later limits (later > 0) the design fails too;
+% in Turkish when tr, else in English.
+if tr
+    items = {'çevre hızı sınırını da aşıyor', 'en küçük eksen kaçıklığının da altında kalıyor'};
+    too = '';
+    if any(later > 0)
+        too = ['; tasarım ' strjoin(items(later > 0), ' ve ')];
+    end
+    s = sprintf(['Kütle sınırı sağlanamıyor: sınır tek geçerli tasarımı eledi (m_max_kg = %s kg; ' ...
+        'bu tasarım %s kg)%s. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da ' ...
+        'girdileri değiştirin (kütle modeli kabadır, mass adımına bakın).'], m_max, mass, too);
+    return
+end
+items = {'exceeds the pitch line speed limit', 'is below the minimum axis offset'};
+too = '';
+if any(later > 0)
+    too = ['; the design also ' strjoin(items(later > 0), ' and ')];
+end
+s = sprintf(['The mass limit cannot be met: it removed the one valid design (m_max_kg = %s kg; ' ...
+    'that design is %s kg)%s. No valid design is within the limit; raise m_max_kg or change the ' ...
+    'inputs (the mass model is rough, see the mass step).'], m_max, mass, too);
+end
+
 function [m_max, lightest] = masses(limit, lightest, lang)
-% m_max_kg and the lightest valid mass with two decimals in the format of lang, rounded
-% apart in the order they stand: a limit below the lightest down and the lightest up,
-% else the limit up and the lightest down.
+% m_max_kg and the lightest valid mass with two decimals in the format of lang, each
+% rounded to the nearest; when the two would then read equal, rounded apart in the
+% order they stand: a limit below the lightest down and the lightest up, else the limit
+% up and the lightest down.
+m_max = gbd.ui.fmt(limit, lang, 'Decimals', 2);
+shown = gbd.ui.fmt(lightest, lang, 'Decimals', 2);
+if ~strcmp(m_max, shown)
+    lightest = shown;
+    return
+end
 direction = {'up', 'down'};
 if limit < lightest
     direction = fliplr(direction);

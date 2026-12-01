@@ -15,7 +15,7 @@ function p = drawM4(ax, L)
 %     carrier   two transparent plates of diameter d_s + 2 d_p and thickness 0.25 b_1
 %               and N planet pins of diameter d_pin (the carrier of the mass model,
 %               rgb_mass 'carrier'; L.s.brg.d_pin)
-%     shaft     the input shaft, the quill shaft of the run, b_1 + 60 mm long and ending
+%     shaft     the input shaft, the quill shaft of the run, L.quill.L long and ending
 %               at the far face of the sun (d_o of L.quill.sh), and the propeller shaft
 %               from the carrier (L.prop.sh) with the propeller flange of the mass model
 %               (diameter 2 d_o, 20 mm thick)
@@ -47,7 +47,7 @@ rc = (s.ds + s.dp) / 2;                 % planet centre radius
 xPlateA = 15;                           % carrier zone b_1 + 2 t_c + 30
 xPlanets = xPlateA + tc;
 xPlateB = xPlanets + b;
-xInput = xPlanets + b - (b + 60);       % the free end of the input shaft
+xInput = xPlanets + b - L.quill.L;      % the free end of the input shaft
 xFlange = L.env.L_g + 30;               % outside the housing
 
 C = struct('sun', [0.90 0.70 0.30], 'planet', [0.40 0.62 0.88], 'ring', [0.70 0.72 0.78], ...

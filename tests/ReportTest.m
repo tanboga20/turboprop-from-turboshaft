@@ -449,7 +449,8 @@ classdef ReportTest < matlab.unittest.TestCase
         function testHtmlNoticeNamesTheFixedAssumptions(tc)
             % a case that leaves the study gets the notice on the study's fixed load and
             % layout assumptions above the summary (gbd.lib.studyNotice), with the
-            % sentence on CS 23 when its MTOW is above 8,618 kg; the study gets none
+            % sentence on CS 23 when its MTOW is above 8,618 kg; the study gets none, and
+            % the study with only a larger MTOW gets that sentence alone
             res = tc.Study;
             res.params.prop_blades = 4;                % another propeller: the case leaves the study
             res.params.MTOW_kg = 20000;
@@ -460,6 +461,16 @@ classdef ReportTest < matlab.unittest.TestCase
                 tc.verifySubstring(head, esc(gbd.ui.str('note_study_fixed', L)), L);
                 tc.verifySubstring(head, esc(sprintf(gbd.ui.str('note_study_mtow', L), gbd.ui.fmt(20000, L))), L);
                 tc.verifyFalse(contains(readUtf8(fullfile(tc.Out, L, 'index.html')), 'class="notice"'), L);
+            end
+            % the study with only its MTOW above that of CS 23: the sentence on CS 23 alone
+            res = tc.Study;
+            res.params.MTOW_kg = 56000;
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                head = extractBefore(readUtf8(gbd.report.writeHtml(res, newFolder(tc), L)), '<section class="card">');
+                tc.verifySubstring(head, ['<p class="notice">' ...
+                    esc(sprintf(gbd.ui.str('note_study_mtow', L), gbd.ui.fmt(56000, L))) '</p>'], L);
+                tc.verifyFalse(contains(head, esc(gbd.ui.str('note_study_fixed', L))), L);
             end
         end
 
@@ -620,6 +631,19 @@ classdef ReportTest < matlab.unittest.TestCase
                 tc.verifyEqual([r.value, r.limit, r.pass], [c.value, c.limit, c.pass], r.quantity);
                 tc.verifyEqual(c.op, '>=', r.quantity);
             end
+            % each stage is headed as its trace entry is titled, the shafts and bearings
+            % by their dictionary rows
+            T = gbd.ui.str('tr');
+            for r = rows
+                e = tc.Study.trace(strcmp({tc.Study.trace.id}, r.group));
+                if startsWith(r.group, 'stage')
+                    tc.verifyEqual(r.heading, extractBefore(e.title_tr, ':'), r.group);
+                else
+                    tc.verifyEqual(r.heading, T.(['group_' strrep(r.group, '.', '_')]), r.group);
+                end
+            end
+            tc.verifyEqual(unique({rows.heading}, 'stable'), {'Birinci kademe (kaçık helisel)', ...
+                'İkinci kademe (planet)', T.group_layout_shafts, T.group_layout_bearings});
             % the mass figure draws the parts of the mass entry, which add up to the total
             parts = shown.mass_breakdown;
             tc.verifyEqual(sum([parts.mass]), tc.Study.R.best.mass.total, 'AbsTol', 1e-9);

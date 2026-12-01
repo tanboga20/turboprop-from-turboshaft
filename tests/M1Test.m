@@ -151,9 +151,9 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual(in.N_list, [3 5]);
             tc.verifyEqual(in.Kgam, [1.00 1.19]);
             tc.verifyEqual([in.f.sHlim1, in.f.sHlim2], [1300, 1300]);
+            tc.verifyEqual([in.f.sFlim1, in.f.sFlim2], [312, 312]);     % the ML grade of carb_1300
             tc.verifyEqual([in.L10_req, in.m_max, in.SH_min, in.SF_min], [20000, 90, 1.3, 1.6]);
             % every other value stays that of rgb_inputs
-            tc.verifyEqual(in.f.sFlim1, base.f.sFlim1);
             tc.verifyEqual(in.ring_sHlim, base.ring_sHlim);
             tc.verifyEqual(in.modules, base.modules);
             tc.verifyEqual(in.select_band, base.select_band);
@@ -295,12 +295,12 @@ classdef M1Test < matlab.unittest.TestCase
                 '(m_max_kg = 100.00 kg; the lightest valid design is %s kg); %d of them also exceed the pitch ' ...
                 'line speed limit. No valid design is within the limit; raise m_max_kg or change the inputs ' ...
                 '(the mass model is rough, see the mass step).'], n, ...
-                gbd.ui.fmt(lightest, 'en', 'Decimals', 2, 'Round', 'up'), above));
+                gbd.ui.fmt(lightest, 'en', 'Decimals', 2), above));
             tc.verifyEqual(msg, sprintf(['Kütle sınırı sağlanamıyor: sınır %d geçerli tasarımın hepsini eledi ' ...
                 '(m_max_kg = 100,00 kg; en hafif geçerli tasarım %s kg); bunlardan %d tasarım çevre hızı ' ...
                 'sınırını da aşıyor. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da ' ...
                 'girdileri değiştirin (kütle modeli kabadır, mass adımına bakın).'], n, ...
-                gbd.ui.fmt(lightest, 'tr', 'Decimals', 2, 'Round', 'up'), above));
+                gbd.ui.fmt(lightest, 'tr', 'Decimals', 2), above));
             verifyBilingual(tc, msg, msg_en, 'pitch line speed limit');
             verifyTraceTexts(tc, E);
         end
@@ -775,7 +775,7 @@ end
 end
 
 function [s2, cause, r] = stage2Of(t, in)
-% The planetary stage as size_stage2 sizes it (size_stage2.m:52-64), and when no module
+% The planetary stage as size_stage2 sizes it (size_stage2.m:20-29), and when no module
 % passes its cause and the reading of it.
 Ts = in.T_PT * t.u1;
 ns = in.n_PT / t.u1;

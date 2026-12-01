@@ -15,7 +15,8 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   ',st' at their end) and the safety of a shaft nearest to its limit when its trace
 %   holds the entry layout.shafts (of its checks n_f, n_y and n_u of each shaft against
 %   n_f,min and 1, the one with the smallest value/limit: the shaft in words, the
-%   safety with two decimals and its limit). Then a heading and, for each group of the
+%   safety with three decimals, so that a value just above its limit does not read as
+%   the limit, and its limit). Then a heading and, for each group of the
 %   result (R.groups, such as the planet counts), the mass of its selected design
 %   (R.best_N), or why it has none (gbd.report.emptyGroupText: no tooth set, no valid
 %   design or none within the limits of the selection). An automatic run adds a heading
@@ -86,7 +87,7 @@ if ~isempty(sh)
     if isfield(T, ['sum_shaft_' shaft])
         shaft = T.(['sum_shaft_' shaft]);
     end
-    rows(end + 1, :) = {T.sum_shaft_safety, sprintf(T.sum_shaft_value, shaft, sh.name, num(sh.value, 2), ...
+    rows(end + 1, :) = {T.sum_shaft_safety, sprintf(T.sum_shaft_value, shaft, sh.name, num(sh.value, 3), ...
         short(sh.limit))};
 end
 rows(end + 1, :) = {T.sum_per_group, ''};

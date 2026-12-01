@@ -27,9 +27,9 @@ function d = describe(L, lang)
 
 T = gbd.ui.str(lang);
 t = L.t;
-two = @(x) gbd.ui.fmt(x, lang, 'Decimals', 2);
 teeth = sprintf('z₁/z₂ = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', t.z1, t.z2, t.zs, t.zp, t.zr, t.N);
-modules = sprintf('m_n = %s mm · m = %s mm', two(L.s1.mn), two(L.s2.m));
+modules = sprintf('m_n = %s mm · m = %s mm', gbd.ui.fmt(L.s1.mn, lang, 'Decimals', 2), ...
+    gbd.ui.fmt(L.s2.m, lang, 'Decimals', 2));
 if L.s1.g.beta == 0
     [name, short] = deal(T.arch_M1_name_spur, T.arch_M1_short_spur);
 else

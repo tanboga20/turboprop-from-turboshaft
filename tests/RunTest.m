@@ -266,7 +266,7 @@ classdef RunTest < matlab.unittest.TestCase
                 comma(sprintf('%.2f', minSF(b)))));
             [name, shaft, value, limit] = lowestShaft(b, res.R.in);
             tc.verifyEqual(rows{7, 2}, sprintf(T.sum_shaft_value, T.(['sum_shaft_' shaft]), name, ...
-                comma(sprintf('%.2f', value)), comma(sprintf('%g', limit))));
+                comma(sprintf('%.3f', value)), comma(sprintf('%g', limit))));
             tc.verifyEqual(rows(9:end, 1)', {'  N = 3', '  N = 4', '  N = 5'});
             tc.verifyFalse(any(strcmp(rows(:, 1), T.sum_architectures)));     % a forced run
             % the heading names the selected design of each group
@@ -336,11 +336,17 @@ classdef RunTest < matlab.unittest.TestCase
                 [~, rows] = gbd.report.summaryText(res, L);
                 row = rows(strcmp(rows(:, 1), T.sum_shaft_safety), 2);
                 tc.verifyEqual(row, {sprintf(T.sum_shaft_value, T.sum_shaft_in, 'n_f', ...
-                    gbd.ui.fmt(value('n_f,in'), L, 'Decimals', 2), gbd.ui.fmt(1.5, L))}, L);
+                    gbd.ui.fmt(value('n_f,in'), L, 'Decimals', 3), gbd.ui.fmt(1.5, L))}, L);
                 tc.verifyTrue(gbd.lib.differsFromStudy(res.params, res.arch), L);
                 tc.verifyEqual(gbd.lib.studyNotice(res.params, res.arch, L), ...
                     [T.note_study_fixed ' ' sprintf(T.note_study_mtow, gbd.ui.fmt(56000, L))], L);
             end
+            % the shaft safety has three decimals, so a value just above its limit does
+            % not read as the limit (1,004 against 1 would read 1,00 with two)
+            [~, rows] = gbd.report.summaryText(res, 'tr');
+            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'tr')), 2}, '1,557');
+            [~, rows] = gbd.report.summaryText(res, 'en', 'point');
+            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'en')), 2}, '1.557');
             tc.verifySubstring(gbd.lib.studyNotice(res.params, res.arch, 'tr'), 'MTOW = 56.000 kg bu sınırın üstünde.');
             tc.verifySubstring(gbd.lib.studyNotice(res.params, res.arch, 'en'), 'MTOW = 56,000 kg is above this limit.');
         end
@@ -400,6 +406,34 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifySubstring(e.note_tr, 'tire (—)');
             tc.verifySubstring(e.note_en, 'a dash (—)');
             tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), '<td>m_total,N=3</td><td class="num">—</td>');
+        end
+
+        function testGearSteelGradeSetsBothFatigueLimits(tc)
+            % each gear steel choice is a grade of ISO 6336-5 with its own contact and
+            % bending fatigue limits: carb_1500 MQ (1,500 and 500 MPa, those of
+            % rgb_inputs), carb_1300 ML (1,300 and 312 MPa). The study with carb_1300
+            % keeps its design, whose stage-1 pinion then has S_F,1 of about 1.87 (it
+            % was about 3.00 with the 500 MPa of the other grade)
+            S = tc.Reg.toStruct();
+            in = gbd.arch.baseInputs(S);
+            tc.verifyEqual([in.f.sHlim1, in.f.sHlim2, in.f.sFlim1, in.f.sFlim2], [1500 1500 500 500]);
+            S.gear_steel = 'carb_1300';
+            in = gbd.arch.baseInputs(S);
+            tc.verifyEqual([in.f.sHlim1, in.f.sHlim2, in.f.sFlim1, in.f.sFlim2], [1300 1300 312 312]);
+            res = gbd.run(S);
+            tc.assertTrue(res.ok, res.message_en);
+            e = entryOf(res.trace, 'stage1');
+            tc.verifyEqual(valueOf(e.outputs, 'S_F,1'), 1.87, 'AbsTol', 0.01);
+            tc.verifyEqual(valueOf(e.inputs, 'σ_Flim'), 312);
+            % the names of the choices give the grade and both limits
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1300', 'tr'), ...
+                'Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 MPa)');
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1300', 'en'), ...
+                'Carburized steel, ML (σHlim 1,300, σFlim 312 MPa)');
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1500', 'tr'), ...
+                'Sementasyon çeliği, MQ (σHlim 1.500, σFlim 500 MPa)');
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1500', 'en'), ...
+                'Carburized steel, MQ (σHlim 1,500, σFlim 500 MPa)');
         end
 
         function testInvalidLanguage(tc)

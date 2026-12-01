@@ -70,7 +70,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   inputs (the result shown then stale), show the result (in every view at once, its
 %   inputs loaded; a run of an earlier session is computed again), delete, and clear
 %   the history after asking. Its file holds inputs and summaries only; a missing or
-%   unreadable one starts an empty history. The last tab, FEA (T700), needs no run and
+%   unreadable one starts an empty history. Two windows may share one file: before each
+%   write a window reads the file again and merges it with its own list by entry (its
+%   time and a random id written with it), so the runs of the other window stay, and a
+%   run deleted or cleared in one window does not come back from the other. The last tab, FEA (T700), needs no run and
 %   is never stale: for the engine study_t700 it shows the audited finite-element
 %   results of the earlier project's T700
 %   example (gbd.fea; its detailed design, not the app's preliminary design, as the
@@ -131,8 +134,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   FeaDetail too), as are Lang, Result (the last gbd.run result that was shown, [] before
 %   the first run or after a result was dropped), RunCount (gbd.run calls),
 %   ProgressDialog (the progress dialog while a run is going on in a visible window),
-%   History (the entries of the history, newest first: no, time as a datenum, inputs
-%   with values and sources, summary, result) and Highlighted (the id of the field
+%   History (the entries of the history, newest first: no, time as a datenum, a random
+%   id, inputs with values and sources, summary, result) and Highlighted (the id of the field
 %   highlighted from a conflict, '' when none).
 %   The hidden RunFcn (default @gbd.run) is what compute runs with the registry,
 %   FolderFcn (default @uigetdir) what "Seç…" asks the output folder with, and
@@ -232,6 +235,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % item (gbd.fea.figureImage), kept for the session
         StepsGrid               % the scrollable grid of the three steps
         HistoryFile = ''        % the file of the history, '' for none
+        HistorySynced = {}      % keys of the entries of the file when this window last
+                                % read or wrote it (historyKeys)
         HighlightTimer = []     % ends the highlight of a field
         UnlockedStep = 0        % a locked step opened from a conflict, while the
         UnlockedRevision = NaN  % inputs are those it was opened with
@@ -272,6 +277,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.HistoryFile = defaultHistoryFile();     % the user's, for a visible window
             end
             app.History = readHistory(app.HistoryFile, app.HISTORY_SIZE);
+            app.HistorySynced = historyKeys(app.History);
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
             app.Engines = gbd.lib.engines();
@@ -460,6 +466,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     || ~confirmed(app, 'ui_confirm_clear_history', 'ui_hist_clear')
                 return
             end
+            syncHistory(app);                       % every run of the file goes too
             app.History = emptyHistory();
             saveHistory(app);
             refreshHistory(app, false);
@@ -1857,11 +1864,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ history
     methods (Access = private)
         function addHistory(app, res)
-            % A finished run in the history, newest first: its number, the time, the
-            % inputs (values and sources), its summary and, for this session, res itself;
-            % the oldest beyond HISTORY_SIZE go. Never raises: the history does not stop
-            % a run (a file that cannot be written is left as it is).
+            % A finished run in the history, newest first: its number, the time, a random
+            % id, the inputs (values and sources), its summary and, for this session, res
+            % itself; the oldest beyond HISTORY_SIZE go. The runs another window wrote to
+            % the file meanwhile are merged in first, so the number follows theirs. Never
+            % raises: the history does not stop a run (a file that cannot be written is
+            % left as it is).
             try
+                syncHistory(app);
                 no = 1;
                 if ~isempty(app.History)
                     no = max([app.History.no]) + 1;
@@ -1872,21 +1882,38 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     sources.(d.id) = app.Reg.source(d.id);
                 end
                 values = rmfield(values, {app.Defs(strcmp({app.Defs.kind}, 'derived')).id});
-                e = struct('no', no, 'time', convertTo(datetime('now'), 'datenum'), ...
+                [~, id] = fileparts(tempname);      % random, whatever the state of rng
+                e = struct('no', no, 'time', convertTo(datetime('now'), 'datenum'), 'id', id, ...
                     'inputs', struct('values', values, 'sources', sources), ...
                     'summary', runSummary(res), 'result', {res});
                 app.History = [e, app.History(1:min(end, app.HISTORY_SIZE - 1))];
+                try
+                    saveHistory(app);
+                catch
+                end
                 refreshHistory(app, false);
-                saveHistory(app);
             catch
             end
         end
 
-        function saveHistory(app)
-            % The history in its file, without the results; nothing without a file. An
-            % error of the file goes to the caller.
+        function syncHistory(app)
+            % The history merged with its file as it is now (mergeHistory): the runs
+            % another window added come in, those it deleted go; nothing without a file.
             if ~isempty(app.HistoryFile)
+                F = readHistory(app.HistoryFile, Inf);
+                app.History = mergeHistory(app.History, F, app.HistorySynced, app.HISTORY_SIZE);
+                app.HistorySynced = historyKeys(F);
+            end
+        end
+
+        function saveHistory(app)
+            % The history merged with its file just before the write (syncHistory), then
+            % written without the results; nothing without a file. An error of the file
+            % goes to the caller.
+            if ~isempty(app.HistoryFile)
+                syncHistory(app);
                 writeHistory(app.HistoryFile, app.History);
+                app.HistorySynced = historyKeys(app.History);
             end
         end
 
@@ -2212,7 +2239,30 @@ end
 
 function H = emptyHistory()
 % A history without runs: the fields of its entries.
-H = reshape(struct('no', {}, 'time', {}, 'inputs', {}, 'summary', {}, 'result', {}), 1, 0);
+H = reshape(struct('no', {}, 'time', {}, 'id', {}, 'inputs', {}, 'summary', {}, 'result', {}), 1, 0);
+end
+
+function k = historyKeys(H)
+% The identity of each entry of the history H: its time (17 significant digits, as the
+% file gives the double back) and its id.
+k = arrayfun(@(e) sprintf('%.17g|%s', e.time, e.id), H, 'UniformOutput', false);
+end
+
+function M = mergeHistory(H, F, synced, n)
+% The history H of a window merged with F, the entries its file holds now, synced the
+% keys the file held when the window last read or wrote it: an entry of H that was in
+% the file then and is not now was deleted by another window and goes; an entry of F
+% that H lacks and that was not in the file then was added by another window and comes
+% in (one that was there then was deleted by this window and stays out). The newest n
+% by time, newest first; an entry of H keeps its result.
+kH = historyKeys(H);
+kF = historyKeys(F);
+M = [H(~(ismember(kH, synced) & ~ismember(kH, kF))), F(~ismember(kF, kH) & ~ismember(kF, synced))];
+[~, order] = sort([M.time], 'descend');
+M = M(order(1:min(end, n)));
+if isempty(M)
+    M = emptyHistory();
+end
 end
 
 function file = defaultHistoryFile()
@@ -2246,7 +2296,11 @@ try
                 && all(isfield(e.inputs, {'values', 'sources'})) && isstruct(e.inputs.values) ...
                 && isscalar(e.inputs.values) && isstruct(e.inputs.sources) ...
                 && isscalar(e.inputs.sources) && isSummary(e.summary)
-            entry = struct('no', double(e.no), 'time', double(e.time), 'inputs', e.inputs, ...
+            id = '';                        % a file written before entries had ids
+            if isfield(e, 'id') && ischar(e.id) && (isempty(e.id) || isrow(e.id))
+                id = e.id;
+            end
+            entry = struct('no', double(e.no), 'time', double(e.time), 'id', id, 'inputs', e.inputs, ...
                 'summary', summaryWith(e.summary), 'result', []);
             if rendersInBoth(entry)
                 H(end + 1) = entry; %#ok<AGROW>

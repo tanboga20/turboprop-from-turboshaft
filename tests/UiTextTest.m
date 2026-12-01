@@ -219,12 +219,31 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifySubstring(en, '(2.5 rad/s yaw, 1.0 rad/s pitch, n_z = 2.5; CS 23.371 basis)');
             tc.verifySubstring(gyro.formula_tex, '\Omega_{yaw} = 2.5,\; \Omega_{pitch} = 1.0\ \mathrm{rad/s}');
             tc.verifyEqual(in.thrust_spectrum(:, 2).' / in.thrust, [0.9 0.15 0.1], 'AbsTol', 1e-15);
+            % the inputs of a run keep that shape and scale its levels with thrust_N
+            S = studyRegistry().toStruct();
+            S.thrust_N = 10000;
+            b = gbd.arch.baseInputs(S);
+            tc.verifyEqual(b.thrust, 10000);
+            tc.verifyEqual(b.thrust_spectrum(:, 1), in.thrust_spectrum(:, 1));
+            tc.verifyEqual(b.thrust_spectrum(:, 2).', [9000 1500 1000], 'RelTol', 1e-15);
             tc.verifyEmpty(regexp(en, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
             % the sentence of an aeroplane above CS 23, its MTOW in the format of each language
             tc.verifyEqual(gbd.ui.str('note_study_mtow', 'tr'), ['Jiroskopik manevra CS 23 (normal ve commuter ' ...
                 'kategorisi, en çok 8.618 kg) uçaklarının kuralıdır; MTOW = %s kg bu sınırın üstünde.']);
             tc.verifyEqual(gbd.ui.str('note_study_mtow', 'en'), ['The gyroscopic manoeuvre is the rule of CS 23 ' ...
                 'aeroplanes (normal and commuter category, at most 8,618 kg); MTOW = %s kg is above this limit.']);
+        end
+
+        function testMessagesWriteTwoDecimalsWithFmt(tc)
+            % the messages and descriptions write two decimals with gbd.ui.fmt itself
+            % (its option Decimals), without a helper of their own for it
+            root = fileparts(fileparts(mfilename('fullpath')));
+            files = dir(fullfile(root, '+gbd', '**', '*.m'));
+            for f = reshape(files, 1, [])
+                src = fileread(fullfile(f.folder, f.name));
+                tc.verifyEmpty(regexp(src, '(function\s+\w+\s*=\s*two\s*\(|\<two\s*=\s*@)', 'match', 'once'), ...
+                    fullfile(f.folder, f.name));
+            end
         end
 
         function testReportTextsComeFromTheDictionary(tc)

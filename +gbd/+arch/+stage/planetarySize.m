@@ -14,7 +14,7 @@ function [s, why] = planetarySize(set, Ts, ns, in)
 %   s is the size_stage2 output (legacy planet_stage); [] when no module passes.
 %   why is [] when a module passes; otherwise it says why none does, for the message of
 %   a run without a valid design (gbd.arch.select.causes), the modules tried again as
-%   size_stage2 tries them (size_stage2.m:52-64): a struct with cause, the first of
+%   size_stage2 tries them (size_stage2.m:20-29): a struct with cause, the first of
 %   these that holds, and reading, the best value of it reached (gbd.arch.select.reading,
 %   the names of the stage and bearing entries):
 %     gap    no module leaves post_gap_min: the post gap g_post of the largest module

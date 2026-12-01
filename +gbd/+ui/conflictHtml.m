@@ -12,8 +12,11 @@ function [html, lines] = conflictHtml(reg, C, lang, P)
 %       with its value and what to do: decrease it to at most a bound, increase it to
 %       at least one (rounded inward, so a value entered as shown resolves it), choose
 %       one of the choices named, or enter one of the whole numbers named (a value
-%       that must be whole); joined with "ya da" / "or". A line says so when no input
-%       can alone.
+%       that must be whole: ui_fix_whole); for a row of numbers that must be whole, each
+%       element that is not whole with the whole numbers to replace it with
+%       (ui_fix_whole_row, its parts ui_fix_replace: "replace 3.5 with 3 or 4; replace
+%       4.5 with 4 or 5"); joined with "ya da" / "or". A line says so when no input can
+%       alone.
 %   A link is <a href="#" data-id="<id>">; the page of the app sends that id to MATLAB
 %   when it is clicked. lines holds the text of each line of the list without its markup
 %   (the app sizes the list from it). '' and {} without conflicts.

@@ -74,7 +74,8 @@ classdef LibraryTest < matlab.unittest.TestCase
         function testStudyNotice(tc)
             % the notice the views show: none while the case keeps the study; the
             % dictionary text otherwise, and above the 8,618 kg of CS 23 the sentence on
-            % its gyroscopic manoeuvre with the MTOW in the format of the language
+            % its gyroscopic manoeuvre with the MTOW in the format of the language, after
+            % that text or alone when every other input is the study's
             S = studyRegistry().toStruct();
             for lang = {'tr', 'en'}
                 L = lang{1};
@@ -82,8 +83,9 @@ classdef LibraryTest < matlab.unittest.TestCase
                 tc.verifyEqual(gbd.lib.studyNotice(S, 'M1', L), '', L);
                 tc.verifyEqual(gbd.lib.studyNotice(struct(), '', L), '', L);
                 C = S;
-                C.MTOW_kg = 56000;                                    % no difference without the study's values changed
-                tc.verifyEqual(gbd.lib.studyNotice(C, 'M1', L), '', L);
+                C.MTOW_kg = 56000;                                    % the study's values else: the sentence alone
+                tc.verifyEqual(gbd.lib.studyNotice(C, 'M1', L), sprintf(T.note_study_mtow, gbd.ui.fmt(56000, L)), L);
+                tc.verifyEqual(gbd.lib.studyNotice(C, '', L), sprintf(T.note_study_mtow, gbd.ui.fmt(56000, L)), L);
                 tc.verifyEqual(gbd.lib.studyNotice(S, 'M4', L), T.note_study_fixed, L);
                 C.n_prop_rpm = 1104;
                 tc.verifyEqual(gbd.lib.studyNotice(C, 'M1', L), ...

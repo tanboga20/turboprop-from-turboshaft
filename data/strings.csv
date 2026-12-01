@@ -328,8 +328,8 @@ choice_prop_rotation_any;Fark etmez;Either
 choice_architecture_auto;Otomatik (elemeden geçen her mimari);Automatic (every architecture that passes the screening)
 choice_prop_config_tractor;Çekici;Tractor
 choice_prop_config_pusher;İtici;Pusher
-choice_gear_steel_carb_1500;Sementasyon çeliği, σHlim 1.500 MPa;Carburized steel, σHlim 1,500 MPa
-choice_gear_steel_carb_1300;Sementasyon çeliği, σHlim 1.300 MPa;Carburized steel, σHlim 1,300 MPa
+choice_gear_steel_carb_1500;Sementasyon çeliği, MQ (σHlim 1.500, σFlim 500 MPa);Carburized steel, MQ (σHlim 1,500, σFlim 500 MPa)
+choice_gear_steel_carb_1300;Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 MPa);Carburized steel, ML (σHlim 1,300, σFlim 312 MPa)
 choice_stage1_tooth_helical;Helisel (β = 15°);Helical (β = 15°)
 choice_stage1_tooth_spur;Düz (β = 0°);Spur (β = 0°)
 choice_objective_min_mass;En düşük kütle;Minimum mass

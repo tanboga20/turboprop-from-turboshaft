@@ -342,8 +342,8 @@ classdef ConflictTest < matlab.unittest.TestCase
         end
 
         function testExplainOffersNoFixThatBreaksAnotherInput(tc)
-            % a fix counts only when the live range of the input stays known on both
-            % sides and no input clear before comes into conflict: lowering the tip Mach
+            % a fix counts only when a side of the live range of the input known before
+            % stays known and no input clear before comes into conflict: lowering the tip Mach
             % limit below V/a leaves the propeller speed unbounded but puts the cruise
             % speed in conflict, so it is not offered (raising it would need more than 1)
             reg = studyRegistry();
@@ -409,6 +409,26 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.assertNumElements(own, 1);
             tc.verifyEqual(own.direction, 'down');
             tc.verifyEqual(own.bound, 7);
+            verifyFixesResolve(tc, reg, P);
+        end
+
+        function testOwnRangeSearchOfAWholeNumberInput(tc)
+            % a whole-number input whose own edge puts another input into conflict: the
+            % search inward from the edge tries whole numbers, so it finds the whole
+            % number nearest to the edge that resolves it (b <= a = 7.5: the edge is 7,
+            % where c <= 4 |b - 7.5| = 2 breaks c = 6; at 6 the bound of c is 6)
+            reg = gbd.params.Registry([toyInput('a', 0, 20), toyInput('b', 0, 20), toyInput('c', 0, 20)], ...
+                [toyWhole('b'), toyBound('b', '<=', {'a'}, @(v) v.a), ...
+                 toyBound('c', '<=', {'b'}, @(v) 4 * abs(v.b - 7.5))]);
+            reg.set('a', 7.5);
+            reg.set('b', 9);
+            reg.set('c', 6);
+            tc.assertEqual({reg.conflicts().id}, {'b'});
+            P = reg.explain('b');
+            own = P.fixes(strcmp({P.fixes.id}, 'b'));
+            tc.assertNumElements(own, 1);
+            tc.verifyEqual(own.direction, 'down');
+            tc.verifyEqual(own.bound, 6);
             verifyFixesResolve(tc, reg, P);
         end
 
@@ -485,6 +505,14 @@ classdef ConflictTest < matlab.unittest.TestCase
             P = reg.explain('b');
             tc.verifyEqual({P.fixes.id}, {'b'});                % a above 5 hides the bound
             verifyFixesResolve(tc, reg, P);
+        end
+
+        function testConflictHtmlHelpNamesTheRowForm(tc)
+            % the help of conflictHtml describes the fix of a row that must hold whole
+            % numbers: each element to replace with its whole numbers
+            h = regexprep(help('gbd.ui.conflictHtml'), '\s+', ' ');
+            tc.verifySubstring(h, 'ui_fix_whole_row');
+            tc.verifySubstring(h, 'each element that is not whole');
         end
 
         function testExplainChoiceReasonWithoutAdvice(tc)

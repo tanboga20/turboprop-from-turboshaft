@@ -61,8 +61,8 @@ classdef BlocksTest < matlab.unittest.TestCase
             in = rgb_inputs();
             [T, n, L, m_disc] = deal(900, 8000, 180, 2.5);
             x = gbd.arch.layout.quillShaft(T, n, L, m_disc, in);
-            tc.verifyEqual(fieldnames(x)', {'M', 'F_a', 'n', 'sh', 'n_cr', 'ncr_ok'});
-            tc.verifyEqual([x.M, x.F_a, x.n], [0, 0, n]);
+            tc.verifyEqual(fieldnames(x)', {'M', 'F_a', 'n', 'L', 'sh', 'n_cr', 'ncr_ok'});
+            tc.verifyEqual([x.M, x.F_a, x.n, x.L], [0, 0, n, L]);
             tc.verifyEqual(x.sh, size_shaft(T, 0, 0, in.K_over * T, 0, 0, in.shaft_d0_stage1, in));
             tc.verifyEqual(x.sh.sigma_a, 0);                           % no alternating bending
             [d_o, d_i] = deal(x.sh.d_o, x.sh.d_i);
@@ -141,12 +141,30 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyTrue(isequaln(s, size_stage1(31, 112, spur)));
             tc.verifyEqual([s.g.beta, s.r.Fa], [0 0]);
             tc.verifyError(@() gbd.arch.stage.parallelSize(31, 112, in.T_PT, in.n_PT, in, 'bevel'), 'gbd:arch:tooth');
+            % one function gives the helix angle of the first-stage tooth choice
+            tc.verifyEqual(gbd.arch.stage.helixAngle('helical'), in.beta1);
+            tc.verifyEqual(gbd.arch.stage.helixAngle("spur"), 0);
+            tc.verifyError(@() gbd.arch.stage.helixAngle('bevel'), 'gbd:arch:tooth');
+            for f = {'+m1/toLegacyInputs.m', '+stage/parallelSize.m'}
+                src = fileread(fullfile(fileparts(fileparts(mfilename('fullpath'))), '+gbd', '+arch', f{1}));
+                tc.verifySubstring(src, 'gbd.arch.stage.helixAngle(', f{1});
+                tc.verifyFalse(contains(src, 'gbd:arch:tooth'''), f{1});      % no error of its own
+            end
             % the planetary stage of the study: 39/31/101, N = 5, at the sun torque and speed
             set = gbd.arch.stage.planetarySets(struct('zs', 39, 'zp', 31), [2 10], 5, in.tip_clear_min);
             tc.assertNumElements(set, 1);
             s = gbd.arch.stage.planetarySize(set, in.T_PT * L.t.u1, in.n_PT / L.t.u1, in);
             tc.verifyTrue(isequaln(s, size_stage2(L.t, in)));
             tc.verifyTrue(isequaln(s, L.s2));
+            % the module loop of size_stage2 the help cites stands at those lines
+            lines = splitlines(fileread(which('size_stage2')));
+            tc.verifyEqual(strtrim(lines([20 29]))', {'for m = in.modules', 'end'});
+            root = fileparts(fileparts(mfilename('fullpath')));
+            for f = {fullfile('+gbd', '+arch', '+stage', 'planetarySize.m'), fullfile('tests', 'M1Test.m')}
+                src = fileread(fullfile(root, f{1}));
+                tc.verifySubstring(src, 'size_stage2.m:20-29', f{1});
+                tc.verifyFalse(contains(src, ['size_stage2.m:' '52-64']), f{1});
+            end
         end
 
         function testPlanetarySetsCountIndependently(tc)
@@ -287,11 +305,35 @@ classdef BlocksTest < matlab.unittest.TestCase
             [~, en] = gbd.arch.select.emptyMessage(D1, why, lim);
             tc.verifySubstring(en, '(m_max_kg = 40.00 kg; the lightest valid design is 60.00 kg); 2 of them also exceed');
             tc.verifyFalse(contains(en, 'offset'));             % a later limit that removes none is left out
-            % one design only, which a later limit removes as well
+            % one design only, which a later limit removes as well: its own wording, with
+            % no count and no lightest among one
             [~, ~, ~, why] = gbd.arch.select.pick(D(2), 1, lim, 1);
             [tr, en] = gbd.arch.select.emptyMessage(D(2), why, lim);
-            tc.verifySubstring(en, 'it removed the one valid design (m_max_kg = 40.00 kg; the lightest valid design is 120.00 kg); 1 of them also exceeds');
-            tc.verifySubstring(tr, 'sınır tek geçerli tasarımı eledi (m_max_kg = 40,00 kg; en hafif geçerli tasarım 120,00 kg); bunlardan 1 tasarım');
+            tc.verifyEqual(en, ['The mass limit cannot be met: it removed the one valid design ' ...
+                '(m_max_kg = 40.00 kg; that design is 120.00 kg); the design also exceeds the pitch ' ...
+                'line speed limit. No valid design is within the limit; raise m_max_kg or change the ' ...
+                'inputs (the mass model is rough, see the mass step).']);
+            tc.verifyEqual(tr, ['Kütle sınırı sağlanamıyor: sınır tek geçerli tasarımı eledi ' ...
+                '(m_max_kg = 40,00 kg; bu tasarım 120,00 kg); tasarım çevre hızı sınırını da aşıyor. ' ...
+                'Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri ' ...
+                'değiştirin (kütle modeli kabadır, mass adımına bakın).']);
+            lim.offset_min = 500;
+            [~, ~, ~, why] = gbd.arch.select.pick(D(2), 1, lim, 1);
+            [tr, en] = gbd.arch.select.emptyMessage(D(2), why, lim);
+            tc.verifySubstring(en, ['; the design also exceeds the pitch line speed limit and is below ' ...
+                'the minimum axis offset. ']);
+            tc.verifySubstring(tr, ['; tasarım çevre hızı sınırını da aşıyor ve en küçük eksen kaçıklığının ' ...
+                'da altında kalıyor. ']);
+            for t = {tr, en}
+                tc.verifyFalse(contains(t{1}, ' 1 ') || contains(t{1}, 'lightest') || contains(t{1}, 'en hafif'), t{1});
+            end
+            % one design within the later limits: nothing after the masses
+            [~, ~, ~, why] = gbd.arch.select.pick(D(1), 1, struct('m_max', 40, 'select_band', 0.5, ...
+                'offset_min', NaN), 1);
+            [tr, en] = gbd.arch.select.emptyMessage(D(1), why, struct('m_max', 40, 'select_band', 0.5, ...
+                'offset_min', NaN));
+            tc.verifySubstring(en, 'that design is 50.00 kg). No valid design');
+            tc.verifySubstring(tr, 'bu tasarım 50,00 kg). Sınırın altında');
             % no design at all
             [best, best_N, keep, why, shown] = gbd.arch.select.pick(D([]), [], lim, 2);
             tc.verifyEmpty(best); tc.verifyEqual(best_N, {[], []}); tc.verifyEqual(keep, false(1, 0));
@@ -312,11 +354,12 @@ classdef BlocksTest < matlab.unittest.TestCase
         end
 
         function testMassMessageTellsTheLimitFromTheLightest(tc)
-            % two decimals that keep the limit and the lightest mass apart: m_max_kg =
-            % 78.5195 kg below the lightest design of 78.51973 kg reads 78,51 against
-            % 78,52 (the limit rounded down, the lightest up), not 78,52 against 78,52;
-            % a limit above the lightest is rounded up and the lightest down, so that the
-            % lightest never reads above a limit it meets
+            % two decimals that keep the limit and the lightest mass apart where the
+            % nearest values would read equal: m_max_kg = 78.5195 kg below the lightest
+            % design of 78.51973 kg reads 78,51 against 78,52 (the limit rounded down,
+            % the lightest up), not 78,52 against 78,52; a limit above the lightest is
+            % rounded up and the lightest down, so that the lightest never reads above a
+            % limit it meets. Values that read apart anyway are rounded to the nearest
             key = @(m, v) struct('mass', m, 'ratio', 10, 'ratio_err', 0, 'hunt', true, 'v', v, ...
                 'v_max', 100, 'offset', NaN);
             D = struct('key', {key(78.51973, 50), key(80.2, 50)});
@@ -335,6 +378,22 @@ classdef BlocksTest < matlab.unittest.TestCase
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
             tc.verifySubstring(tr, 'kütle sınırı 1 tasarımı eledi (m_max_kg = 78,52 kg; en hafif geçerli tasarım 78,51 kg)');
             tc.verifySubstring(en, 'the mass limit removed 1 (m_max_kg = 78.52 kg; the lightest valid design is 78.51 kg)');
+            % two values that read apart anyway are rounded to the nearest: a typed limit
+            % of 78.511 kg above the lightest design of 78 kg reads 78,51, not 78,52
+            D = struct('key', {key(78, 150), key(80.2, 50)});
+            lim.m_max = 78.511;
+            [~, ~, ~, why] = gbd.arch.select.pick(D, [1 1], lim);
+            tc.assertEqual({why.mass, why.plv}, {1, 1});
+            [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
+            tc.verifySubstring(tr, '(m_max_kg = 78,51 kg; en hafif geçerli tasarım 78,00 kg)');
+            tc.verifySubstring(en, '(m_max_kg = 78.51 kg; the lightest valid design is 78.00 kg)');
+            % and below every design: 40.006 against 80.204 kg reads 40,01 against 80,20
+            D = struct('key', {key(80.204, 50), key(81, 50)});
+            lim.m_max = 40.006;
+            [~, ~, ~, why] = gbd.arch.select.pick(D, [1 1], lim);
+            [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
+            tc.verifySubstring(tr, '(m_max_kg = 40,01 kg; en hafif geçerli tasarım 80,20 kg)');
+            tc.verifySubstring(en, '(m_max_kg = 40.01 kg; the lightest valid design is 80.20 kg)');
         end
 
         function testOffsetLimitPassesADesignWithoutOffset(tc)

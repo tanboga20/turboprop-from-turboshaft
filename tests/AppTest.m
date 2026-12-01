@@ -256,6 +256,7 @@ classdef AppTest < matlab.unittest.TestCase
             end
             tc.verifyEmpty(app.Highlighted);
             tc.verifyGreaterThan(toc(started), 2.5);
+            tc.verifyLessThan(toc(started), 5);                     % the wait is generous, the highlight is not
             tc.verifyNotEqual(app.Fields.n_prop_rpm.BackgroundColor, app.HIGHLIGHT_COLOR);
             tc.verifyEqual(app.Ranges.n_prop_rpm.BackgroundColor, 'none');
             % step 1 incomplete: step 2 locks, its conflict stands; the link unlocks it. The
@@ -415,6 +416,46 @@ classdef AppTest < matlab.unittest.TestCase
             t = historyTable(other);
             tc.verifyEqual(t.no', "7");
             tc.verifyEqual(t.mass', "78,71");
+        end
+
+        function testHistoryFileSharedByTwoWindows(tc)
+            % two windows on one history file keep each other's runs: before each write a
+            % window reads the file again and merges by entry (its time and a random id
+            % written with it), the newest first; a run one window deletes does not come
+            % back from the other
+            file = fullfile(newFolder(tc), 'history.mat');
+            a = openApp(tc, 'HistoryFile', file);
+            b = openApp(tc, 'HistoryFile', file);
+            for app = [a, b]
+                enterStudy(app);
+                app.RunFcn = @(reg) gbd.run(struct('bogus', 1));   % a quick run without a design
+            end
+            compute(a);
+            compute(b);
+            compute(a);
+            S = load(file);
+            tc.verifyNumElements(S.history, 3);
+            tc.verifyTrue(all(cellfun(@(x) ischar(x) && ~isempty(x), {S.history.id})));
+            tc.verifyNumElements(unique({S.history.id}), 3);
+            tc.verifyTrue(issorted([S.history.time], 'descend'));
+            tc.verifyEqual(height(historyTable(a)), 3);
+            tc.verifyEqual(historyTable(openApp(tc, 'HistoryFile', file)), historyTable(a));
+            % the run of b deleted in a stays deleted when b writes again
+            own = find(strcmp({a.History.id}, b.History(1).id));
+            tc.assertNumElements(own, 1);
+            deleteHistoryEntry(a, own);
+            compute(b);
+            S = load(file);
+            tc.verifyNumElements(S.history, 3);
+            tc.verifyEqual(sort({S.history.id}), sort([{b.History(1).id}, {a.History.id}]));
+            tc.verifyEqual(height(historyTable(b)), 3);
+            % Clear history in one window clears the file; the other does not refill it
+            a.ConfirmFcn = @(varargin) varargin{5}{1};
+            clearHistory(a);
+            compute(b);
+            S = load(file);
+            tc.verifyNumElements(S.history, 1);
+            tc.verifyEqual(S.history.id, b.History(1).id);
         end
 
         % ---- the reset buttons
@@ -730,6 +771,25 @@ classdef AppTest < matlab.unittest.TestCase
                 html = readUtf8(exportReport(app, newFolder(tc)));
                 tc.verifySubstring(extractBefore(html, '<section class="card">'), notice, L);   % above the summary
             end
+        end
+
+        function testCardShowsALongNoticeWhole(tc)
+            % a long notice (the study's fixed assumptions and the sentence on CS 23) in a
+            % narrow window: the card's row grows by the notice's estimated height and
+            % the card's page scrolls, so no text is cut off where the estimate is short
+            app = openApp(tc);
+            app.UIFigure.Position(3:4) = [900 700];
+            enterStudy(app);
+            setValue(app, 'prop_blades', 4);
+            setValue(app, 'MTOW_kg', 20000);
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            card = app.ResultCard.HTMLSource;
+            tc.verifySubstring(card, esc(gbd.ui.str('note_study_fixed', 'tr')));
+            tc.verifySubstring(card, esc(sprintf(gbd.ui.str('note_study_mtow', 'tr'), gbd.ui.fmt(20000, 'tr'))));
+            tc.verifyMatches(card, 'body\{[^}]*overflow-y:auto');
+            tc.verifyMatches(card, 'html,body\{height:100%');
+            tc.verifyGreaterThan(app.ResultCard.Parent.RowHeight{1}, 346 + 100);   % the card of a run, 346 px
         end
 
         function testStubResultShownGenerically(tc)

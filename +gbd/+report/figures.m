@@ -20,7 +20,10 @@ function [files, shown] = figures(res, folder, lang)
 %                         does not write, such as stage2 of a one-stage architecture,
 %                         is left out), each against its minimum: their '>=' checks
 %                         whose quantity is dimensionless ('–' by the unit rule the
-%                         HTML report labels the checks with, unitOf)
+%                         HTML report labels the checks with, unitOf); each stage under
+%                         the heading its trace entry's title begins with (the text
+%                         before its colon, in lang: 'Planet kademesi' for the one stage
+%                         of M4), the shafts and bearings under their dictionary rows
 %     architectures.png   only in an automatic run with a ranked candidate: the total
 %                         mass of the selected design of each ranked candidate as a
 %                         bar, in the order of the ranking, the shown one marked, the
@@ -41,7 +44,7 @@ function [files, shown] = figures(res, folder, lang)
 %   as the app offers its Figures button by it.
 %   files lists the files written (cell row of paths). shown holds the data drawn:
 %   shown.mass_breakdown (name, label, mass in kg, rough), shown.safety_factors
-%   (group, quantity, value, limit, pass) and shown.architectures (code, short name,
+%   (group, heading, quantity, value, limit, pass) and shown.architectures (code, short name,
 %   mass in kg, near: within the band; the ranked candidates in their order), each empty
 %   when its figure is not written. Numbers have a decimal point and carry their unit;
 %   the fixed texts come from the texts table of gbd.report (fig_*, part_*, group_*).
@@ -52,7 +55,7 @@ end
 lang = checkLang(lang);
 T = texts(lang);
 names = {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png', 'architectures.png'};
-shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res), ...
+shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res, lang, T), ...
     'architectures', rankedRows(res, lang));
 drawn = [~isempty(res.R) && isfield(res.R, 'best') && ~isempty(res.R.best), ...
     ~isempty(shown.mass_breakdown), ~isempty(shown.safety_factors), ~isempty(shown.architectures)];
@@ -178,7 +181,7 @@ for k = 1:n
         'VerticalAlignment', 'middle', 'FontSize', 10);
 end
 for g = 1:numel(groups)
-    text(ax, 0, heads(g), T.(['group_' strrep(groups{g}, '.', '_')]), 'FontWeight', 'bold', ...
+    text(ax, 0, heads(g), rows(find(strcmp({rows.group}, groups{g}), 1)).heading, 'FontWeight', 'bold', ...
         'FontSize', 11, 'VerticalAlignment', 'middle', 'HorizontalAlignment', 'left');
 end
 set(ax, 'YDir', 'reverse', 'YTick', y, 'YTickLabel', {rows.quantity}, 'TickLabelInterpreter', 'none', ...
@@ -277,19 +280,26 @@ for k = 1:height(e.outputs)
 end
 end
 
-function rows = safetyRows(res)
+function rows = safetyRows(res, lang, T)
 % The '>=' checks of the stage, shaft and bearing entries whose quantity is
-% dimensionless (unitOf gives '–'), in trace order.
-rows = struct('group', {}, 'quantity', {}, 'value', {}, 'limit', {}, 'pass', {});
+% dimensionless (unitOf gives '–'), in trace order, each with the heading of its group:
+% a stage the beginning of its entry's title in lang (up to its colon), as the trace
+% names the stage, the shafts and bearings their dictionary rows (group_*).
+rows = struct('group', {}, 'heading', {}, 'quantity', {}, 'value', {}, 'limit', {}, 'pass', {});
 for id = {'stage1', 'stage2', 'layout.shafts', 'layout.bearings'}
     e = traceEntry(res, id{1});
     if isempty(e)
         continue
     end
+    heading = T.(['group_' strrep(id{1}, '.', '_')]);
+    title = e.(['title_' lang]);
+    if startsWith(id{1}, 'stage') && contains(title, ':')
+        heading = extractBefore(title, ':');
+    end
     for c = reshape(e.checks, 1, [])
         if strcmp(c.op, '>=') && strcmp(unitOf(e, c.quantity), '–')
-            rows(end + 1) = struct('group', id{1}, 'quantity', c.quantity, 'value', c.value, ...
-                'limit', c.limit, 'pass', c.pass); %#ok<AGROW>
+            rows(end + 1) = struct('group', id{1}, 'heading', heading, 'quantity', c.quantity, ...
+                'value', c.value, 'limit', c.limit, 'pass', c.pass); %#ok<AGROW>
         end
     end
 end

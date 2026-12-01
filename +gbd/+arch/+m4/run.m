@@ -48,10 +48,10 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   (the lightest valid design) or v_sp <= v_max,1 in stage1 (the lightest within the
 %   mass limit). The run stops on that check: when the mass limit removed every design,
 %   the speed check of stage1, which the lightest valid design may fail as well, lets
-%   the run go on to the mass entry (gbd.arch.select.apply). A search over the parameter
-%   ranges found no valid design above 86 m/s:
-%   the planet bearing (its centrifugal load at the carrier speed, its life at the
-%   relative speed) stops the faster designs first. The entries are recorded in turn by
+%   the run go on to the mass entry (gbd.arch.select.apply). The
+%   planet bearing (its centrifugal load at the carrier speed, its life at the relative
+%   speed) may stop a fast design before the pitch line speed limit; no case of the
+%   tests stops on that limit. The entries are recorded in turn by
 %   gbd.arch.entries.record, their tables and checks built by gbd.arch.entries; their
 %   titles, formulas, references and notes are M4's and stand here, but for those every
 %   stage entry shares: the gear rating reference (gbd.arch.entries.gearReference) and
@@ -198,7 +198,7 @@ mass.planets = t.N * s.m_planet;
 [mass.ring, D_h] = rgb_mass('ring', in, s.dr, s.m, s.b);
 [mass.carrier, t_c] = rgb_mass('carrier', in, s.ds, s.dp, s.brg.d_pin, t.N, s.b);
 d_pr = prop.sh.d_o;
-mass.shafts = rgb_mass('shaft', in, quill.sh.d_o, quill.sh.d_i, s.b + quillExtra()) ...
+mass.shafts = rgb_mass('shaft', in, quill.sh.d_o, quill.sh.d_i, quill.L) ...
     + rgb_mass('shaft', in, d_pr, prop.sh.d_i, in.prop_span + 0.5 * in.prop_overhang + 50) ...
     + rgb_mass('flange', in, d_pr);
 mass.bearings = 2 * rgb_mass('bearing', in, d_pr, 1) + rgb_mass('bearing', in, d_pr, 1.2);
@@ -235,7 +235,8 @@ end
 
 function x = quillExtra()
 % The length of the input shaft beyond the face width of the sun [mm]: L_in = b_1 + 60,
-% an assumption of the app (the quill shaft from the engine output shaft to the sun).
+% an assumption of the app (the quill shaft from the engine output shaft to the sun). The
+% design keeps the length it gives (L.quill.L), which its drawing and the tests read.
 x = 60;
 end
 
@@ -527,7 +528,7 @@ lead = {
     'd_pin',        s.brg.d_pin,        'mm',      'iz: layout.bearings'
     'd_o,in',       L.quill.sh.d_o,     'mm',      'iz: layout.shafts'
     'd_o,prop',     L.prop.sh.d_o,      'mm',      'iz: layout.shafts'
-    'L_in',         s.b + quillExtra(), 'mm',      'iz: layout.critical'
+    'L_in',         L.quill.L,          'mm',      'iz: layout.critical (b_1 + ΔL_in)'
     };
 parts = {
     'm_sun',        m.sun,        'kg'

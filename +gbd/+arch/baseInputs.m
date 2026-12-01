@@ -20,8 +20,11 @@ function in = baseInputs(S)
 %                 count would be searched twice); Kgam = interp1([3 4 5],
 %                 [1.00 1.15 1.19], N_list) (the K_gamma table of rgb_inputs)
 %     L10_req   = L10_req_h
-%     f.sHlim1 = f.sHlim2 = the contact fatigue limit in the gear_steel id
-%                 (carb_1500: 1500 MPa, carb_1300: 1300 MPa)
+%     f.sHlim1 = f.sHlim2 and f.sFlim1 = f.sFlim2, the contact and bending fatigue
+%                 limits of the gear_steel grade, case-carburised steel of ISO 6336-5
+%                 (ISO 6336-5:2016, case-carburised steels, quality grades ML and MQ):
+%                 carb_1500 grade MQ, 1500 and 500 MPa (the values of rgb_inputs),
+%                 carb_1300 grade ML, 1300 and 312 MPa
 %     m_max     = m_max_kg,  SH_min,  SF_min
 %   Every other field keeps its rgb_inputs value. gbd.run builds the entries every run
 %   starts with from in (gbd.arch.sharedEntries), gbd.arch.rank reads select_band from
@@ -32,7 +35,7 @@ function in = baseInputs(S)
 %   The derived values T_design_Nm and M_gyro_Nm are used as S holds them, so S must
 %   come from one registry (its derived values agree with its inputs); the ratio and
 %   the torques computed here follow from the speeds and T_design_Nm in S.
-%   Error gbd:arch:steel when gear_steel names no contact fatigue limit.
+%   Error gbd:arch:steel when gear_steel names no grade of this list.
 
 base = rgb_inputs();
 in = rmfield(base, {'z1_range', 'u1_range', 'zs_range', 'zp_range'});
@@ -59,13 +62,14 @@ in.Kgam = interp1(base.N_list, base.Kgam, in.N_list);
 
 % Bearing life, gear steel and criteria
 in.L10_req = S.L10_req_h;
-tok = regexp(char(S.gear_steel), '^carb_(\d+)$', 'tokens', 'once');
-if isempty(tok)
-    error('gbd:arch:steel', 'gear_steel = %s names no contact fatigue limit (carb_1500 or carb_1300).', ...
-        char(S.gear_steel));
+grades = struct('carb_1500', [1500 500], 'carb_1300', [1300 312]);   % [sigma_Hlim sigma_Flim], MPa
+steel = char(S.gear_steel);
+if ~isvarname(steel) || ~isfield(grades, steel)
+    error('gbd:arch:steel', 'gear_steel = %s names no gear steel grade (carb_1500 or carb_1300).', steel);
 end
-in.f.sHlim1 = str2double(tok{1});
-in.f.sHlim2 = in.f.sHlim1;
+limits = grades.(steel);
+[in.f.sHlim1, in.f.sHlim2] = deal(limits(1));
+[in.f.sFlim1, in.f.sFlim2] = deal(limits(2));
 in.m_max = S.m_max_kg;
 in.SH_min = S.SH_min;
 in.SF_min = S.SF_min;

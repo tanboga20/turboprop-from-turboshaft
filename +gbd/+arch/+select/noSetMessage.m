@@ -29,7 +29,7 @@ else
     advice = 'Planet sayılarını ya da hedef oranı değiştirin.';
 end
 tr = sprintf(['Hedef oran i = %s için %s''%s bütün diş sayısı kurallarını sağlayan takım yok. ' ...
-    '%s %s takım geçti. %s %s''%s izinli oran aralığı: %s.'], two(i_target, 'tr'), code, loc, ...
+    '%s %s takım geçti. %s %s''%s izinli oran aralığı: %s.'], gbd.ui.fmt(i_target, 'tr', 'Decimals', 2), code, loc, ...
     sets, passed, advice, code, gen, windowText(win, 'tr'));
 
 c = cellfun(@(x) gbd.ui.fmt(x, 'en'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
@@ -48,17 +48,12 @@ else
     advice = 'Change the planet counts or the target ratio.';
 end
 en = sprintf(['No tooth set of %s meets every tooth-count rule for the target ratio i = %s. ' ...
-    '%s %s. %s Allowed ratio range of %s: %s.'], code, two(i_target, 'en'), sets, passed, ...
+    '%s %s. %s Allowed ratio range of %s: %s.'], code, gbd.ui.fmt(i_target, 'en', 'Decimals', 2), sets, passed, ...
     advice, code, windowText(win, 'en'));
 end
 
 function s = list(x, lang)
 s = strjoin(arrayfun(@(v) gbd.ui.fmt(v, lang), reshape(x, 1, []), 'UniformOutput', false), ', ');
-end
-
-function s = two(x, lang)
-% The target ratio for a message: two decimals in the number format of lang.
-s = gbd.ui.fmt(x, lang, 'Decimals', 2);
 end
 
 function [loc, gen] = endings(code)

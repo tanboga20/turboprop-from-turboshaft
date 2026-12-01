@@ -11,9 +11,7 @@ classdef M4Test < matlab.unittest.TestCase
 %   summary and the window, its drawing and figures); the first stage of the PT6
 %   turboshaft against the rules; and the runs that stop: no tooth set with five
 %   planets, no valid design and the mass limit.
-%   No run here stops on the pitch line speed limit of 100 m/s: a search over the
-%   parameter ranges found no valid M4 design above 86 m/s (the planet bearing stops
-%   the faster designs first).
+%   No run here stops on the pitch line speed limit of 100 m/s.
 
     properties
         Res     % gbd.run(archCase('M4', 9000, 1500)): the coaxial case, a forced M4 run
@@ -94,6 +92,21 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyNumElements(findobj(ax, 'Tag', 'planet', 'Type', 'surface'), res.R.best.t.N);
         end
 
+        function testDrawnClosesItsFigureOnError(tc)
+            % the helper of the tests leaves no hidden figure open when the draw throws
+            res = tc.Res;
+            k = strcmp({res.catalog.code}, res.arch);
+            res.catalog(k).draw = @(ax, L) error('test:draw', 'no drawing');
+            before = findall(groot, 'Type', 'figure');
+            tc.verifyError(@() drawn(res), 'test:draw');
+            tc.verifyEqual(numel(findall(groot, 'Type', 'figure')), numel(before));
+            % the help of M4 makes no claim about a search the repository does not hold
+            root = fileparts(fileparts(mfilename('fullpath')));
+            for f = {fullfile('+gbd', '+arch', '+m4', 'run.m'), fullfile('tests', 'M4Test.m')}
+                tc.verifyFalse(contains(fileread(fullfile(root, f{1})), ['86' ' m/s']), f{1});
+            end
+        end
+
         function testTraceEqualsTheFixture(tc)
             % the entries of M4 for the coaxial case are those of
             % tests/fixtures/m4_coaxial_trace.json byte for byte: every text, row name,
@@ -148,6 +161,14 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual(now.inputs.source{row}, gbd.arch.entries.plvSource());
             tc.verifyEqual(was.inputs(strcmp({was.inputs.name}, 'v_max,1')).source, 'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)');
             E(k).inputs.source{row} = 'NASA RP-1152 (Tablo 1, PDF s. 9, dipnot a)';
+            % L_in of the mass entry names the rows of layout.critical it is the sum of
+            k = find(strcmp({E.id}, 'mass'));
+            row = strcmp(E(k).inputs.name, 'L_in');
+            tc.verifyEqual(E(k).inputs.source{row}, 'iz: layout.critical (b_1 + ΔL_in)');
+            critical = entryOf(E, 'layout.critical').inputs;
+            tc.verifyEqual(E(k).inputs.value{row}, valueOf(critical, 'b_1') + valueOf(critical, 'ΔL_in'));
+            tc.verifyEqual(was_(fixture, 'mass', 'L_in'), 'iz: layout.critical');
+            E(k).inputs.source{row} = 'iz: layout.critical';
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             live = fullfile(folder, 'live.json');
             traceFixture('write', live, E);
@@ -205,7 +226,9 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual(L.t, set);
             tc.verifyTrue(isequaln(L.s, gbd.arch.stage.planetarySize(set, in.T_PT, in.n_PT, in)));
             m_sun = rgb_mass('sun', in, L.s.ds, L.s.b);
-            tc.verifyEqual(L.quill, gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, L.s.b + 60, m_sun, in));
+            tc.verifyEqual(L.quill.L - L.s.b, 60);                   % the quill allowance of the app
+            tc.verifyEqual(L.quill, gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, L.quill.L, m_sun, in));
+            tc.verifyEqual(valueOf(entryOf(res.trace, 'mass').inputs, 'L_in'), L.quill.L);
             tc.verifyEqual(L.prop, gbd.arch.layout.propShaft(in));
             tc.verifyEqual([in.T_PT, in.n_PT], [res.params.T_design_Nm, 9000]);
         end
@@ -213,7 +236,7 @@ classdef M4Test < matlab.unittest.TestCase
         function testMassAndHousingEqualAnIndependentComputation(tc)
             % every part mass and the housing envelope of the selected design, from its
             % main dimensions with the formulas of the rough mass model written out here:
-            % the parts of the planetary stage, the quill shaft (b + 60 mm long) and the
+            % the parts of the planetary stage, the quill shaft (L.quill.L long) and the
             % propeller shaft with its flange, two rollers and a QJ on the propeller
             % shaft only, a cylindrical housing around the one axis
             res = tc.Res;
@@ -232,7 +255,7 @@ classdef M4Test < matlab.unittest.TestCase
             m.planets = L.t.N * s.m_planet;
             m.ring = 1.3 * rho * pi / 4 * (D_h^2 - (s.dr - 2 * s.m)^2) * s.b;
             m.carrier = 2 * 0.55 * disc(d_c, t_c) + L.t.N * tube(s.brg.d_pin, 0.5 * s.brg.d_pin, s.b + 2 * t_c);
-            m.shafts = tube(q.d_o, q.d_i, s.b + 60) + tube(p.d_o, p.d_i, in.prop_span + 0.5 * in.prop_overhang + 50) ...
+            m.shafts = tube(q.d_o, q.d_i, L.quill.L) + tube(p.d_o, p.d_i, in.prop_span + 0.5 * in.prop_overhang + 50) ...
                 + 0.7 * disc(2 * p.d_o, 20);
             m.bearings = 2 * bearing(p.d_o, 1) + bearing(p.d_o, 1.2);
             D_z = D_h + 30;
@@ -336,7 +359,17 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual(arrayfun(@(h) h.Tag, p.h, 'UniformOutput', false), p.parts);
             tc.verifyEqual(p.counts.planet, sprintf('%d', L.t.N));
             x_sun = 15 + 0.25 * s.b;                            % the planets' face, past the first carrier plate
-            tc.verifyEqual(p.input, [x_sun - 60, 0, L.env.D_h / 2 + 8], 'AbsTol', 1e-9);
+            tc.verifyEqual(p.input, [x_sun + s.b - L.quill.L, 0, L.env.D_h / 2 + 8], 'AbsTol', 1e-9);
+            % the input shaft is drawn as long as the design's quill shaft
+            shaftStart = @(a) min(arrayfun(@(h) min(h.XData(:)), findobj(a, 'Tag', 'shaft', 'Type', 'surface')));
+            tc.verifyEqual(shaftStart(ax), x_sun + s.b - L.quill.L, 'AbsTol', 1e-9);
+            longer = L;
+            longer.quill.L = L.quill.L + 40;
+            ax2 = axes(figure('Visible', 'off'));
+            tc.addTeardown(@close, ancestor(ax2, 'figure'));
+            q = gbd.viz.drawM4(ax2, longer);
+            tc.verifyEqual(q.input(1), p.input(1) - 40, 'AbsTol', 1e-9);
+            tc.verifyEqual(shaftStart(ax2), shaftStart(ax) - 40, 'AbsTol', 1e-9);
             tc.verifyEqual(p.output, [L.env.L_g + 40, 0, -L.prop.sh.d_o - 15], 'AbsTol', 1e-9);
             sun = findobj(ax, 'Tag', 'sun', 'Type', 'surface');
             tc.assertNumElements(sun, 1);
@@ -375,6 +408,14 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual({shown.mass_breakdown.name}, {'m_sun', 'm_planets', 'm_ring', 'm_carrier', ...
                 'm_shafts', 'm_bearings', 'm_housing', 'm_accessory', 'm_misc'});
             tc.verifyEqual(unique({shown.safety_factors.group}, 'stable'), {'stage1', 'layout.shafts', 'layout.bearings'});
+            % the heading of the one stage is that of its trace entry, as in the trace
+            for lang = {'tr', 'en'}
+                [~, shown] = gbd.report.figures(res, fullfile(folder, ['h' lang{1}]), lang{1});
+                rows = shown.safety_factors(strcmp({shown.safety_factors.group}, 'stage1'));
+                tc.verifyEqual(unique({rows.heading}), {extractBefore(entryOf(res.trace, 'stage1').(['title_' lang{1}]), ':')}, lang{1});
+            end
+            tc.verifyEqual(extractBefore(entryOf(res.trace, 'stage1').title_tr, ':'), 'Planet kademesi');
+            tc.verifyEqual(extractBefore(entryOf(res.trace, 'stage1').title_en, ':'), 'Planetary stage');
             for lang = {'tr', 'en'}
                 html = fileread(gbd.report.writeHtml(res, fullfile(folder, lang{1}), lang{1}), 'Encoding', 'UTF-8');
                 tc.verifySubstring(html, gbd.ui.str('arch_M4_name', lang{1}), lang{1});
@@ -448,7 +489,7 @@ classdef M4Test < matlab.unittest.TestCase
             % a mass limit below the lightest valid design: the selection is left
             % without a design, the entries describe the lightest valid design and the
             % run stops at the mass entry, its message (shared with M1) naming the limit
-            % with both masses, the limit rounded down and the lightest up; no design of
+            % with both masses, rounded to the nearest as they read apart; no design of
             % the case runs above its pitch line speed limit, so no later limit is named
             lightest = min(arrayfun(@(d) d.mass.total, tc.Res.R.designs));
             m_max = floor(lightest) - 1;
@@ -463,10 +504,16 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifyEqual(res.message_en, sprintf(['The mass limit cannot be met: it removed all %d valid ' ...
                 'designs (m_max_kg = %s kg; the lightest valid design is %s kg). No valid design is within ' ...
                 'the limit; raise m_max_kg or change the inputs (the mass model is rough, see the mass step).'], ...
-                n, gbd.ui.fmt(m_max, 'en', 'Decimals', 2), gbd.ui.fmt(lightest, 'en', 'Decimals', 2, 'Round', 'up')));
+                n, gbd.ui.fmt(m_max, 'en', 'Decimals', 2), gbd.ui.fmt(lightest, 'en', 'Decimals', 2)));
             tc.verifySubstring(res.message, 'Kütle sınırı sağlanamıyor');
-            tc.verifySubstring(res.message, gbd.ui.fmt(lightest, 'tr', 'Decimals', 2, 'Round', 'up'));
+            tc.verifySubstring(res.message, gbd.ui.fmt(lightest, 'tr', 'Decimals', 2));
             verifyTraceTexts(tc, res.trace);
         end
     end
+end
+
+function src = was_(fixture, id, name)
+% The source of the input row name of the entry id of a trace fixture.
+e = entryOf(fixture, id);
+src = e.inputs(strcmp({e.inputs.name}, name)).source;
 end

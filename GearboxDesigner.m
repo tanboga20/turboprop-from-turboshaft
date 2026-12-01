@@ -47,10 +47,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   after a run, the result is dropped, and when not even that can be shown the error
 %   alone stands in red under Compute. Middle: tabs with
 %   the summary (a card of the selected design, the lines of gbd.report.summaryText
-%   before its first heading, and the selected design of each group of the result; when
-%   the inputs or the architecture shown leave the T700 study, the card says that the
-%   study's fixed load and layout assumptions are not scaled, the notice of
-%   gbd.lib.studyNotice(res.params, res.arch, lang), its height following its length),
+%   before its first heading, and the selected design of each group of the result; the
+%   card shows the notice of gbd.lib.studyNotice(res.params, res.arch, lang): the study's
+%   fixed load and layout assumptions, not scaled, when the case leaves the T700 study,
+%   and the CS 23 sentence when MTOW_kg is above 8,618 kg; its height follows an estimate
+%   of its length and it scrolls when its content is taller),
 %   the 3-D view, the calculation trace (a
 %   tree of the steps and the selected entry rendered as in the HTML report,
 %   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
@@ -1534,8 +1535,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             else
                 kind = 'failed';
             end
-            % the T700 study's fixed assumptions, said when the inputs or the
-            % architecture shown leave the study
+            % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
+            % case leaves the T700 study, the CS 23 sentence when MTOW_kg is above
+            % 8,618 kg
             notice = '';
             if ~isempty(res) && ~isempty(res.trace)
                 notice = gbd.lib.studyNotice(res.params, res.arch, lang);
@@ -1896,22 +1898,36 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
         end
 
-        function syncHistory(app)
+        function writable = syncHistory(app)
             % The history merged with its file as it is now (mergeHistory): the runs
-            % another window added come in, those it deleted go; nothing without a file.
-            if ~isempty(app.HistoryFile)
-                F = readHistory(app.HistoryFile, Inf);
-                app.History = mergeHistory(app.History, F, app.HistorySynced, app.HISTORY_SIZE);
-                app.HistorySynced = historyKeys(F);
+            % another window added come in, those it deleted go. Only a file that was
+            % read counts: a missing file leaves the window's list whole, and so does a
+            % file that exists but cannot be read (another window in the middle of a
+            % write, a damaged file), whose missing entries are no deletions. writable
+            % says whether the file may be written now: not over a file that could not
+            % be read once this window has read entries from it (the next write tries
+            % again); a file unreadable since the window opened it is written over, as
+            % the window knows none of its runs. Nothing without a file.
+            writable = true;
+            if isempty(app.HistoryFile)
+                return
+            end
+            [F, state] = readHistory(app.HistoryFile, Inf);
+            switch state
+                case 'read'
+                    app.History = mergeHistory(app.History, F, app.HistorySynced, app.HISTORY_SIZE);
+                    app.HistorySynced = historyKeys(F);
+                case 'failed'
+                    writable = isempty(app.HistorySynced);
             end
         end
 
         function saveHistory(app)
             % The history merged with its file just before the write (syncHistory), then
-            % written without the results; nothing without a file. An error of the file
-            % goes to the caller.
-            if ~isempty(app.HistoryFile)
-                syncHistory(app);
+            % written without the results, unless the file could not be read
+            % (syncHistory); nothing without a file. An error of the file goes to the
+            % caller.
+            if ~isempty(app.HistoryFile) && syncHistory(app)
                 writeHistory(app.HistoryFile, app.History);
                 app.HistorySynced = historyKeys(app.History);
             end
@@ -2275,15 +2291,19 @@ end
 file = fullfile(base, 'GearboxDesigner', 'history.mat');
 end
 
-function H = readHistory(file, n)
+function [H, state] = readHistory(file, n)
 % The history in file, its first n entries (the newest), without results; an empty
 % history when there is no file or it cannot be read. An entry that is not one, or
 % whose summary holds a field of another type than runSummary writes, is left out, so
-% no file keeps the window from opening.
+% no file keeps the window from opening. state says which: 'read' (the file was read,
+% entries left out or not), 'missing' (no file) or 'failed' (a file that does not load
+% or holds no history), so that a failed read is never taken for an empty history.
 H = emptyHistory();
+state = 'missing';
 if isempty(file) || ~isfile(file)
     return
 end
+state = 'failed';
 try
     S = load(file, 'history');
     h = S.history;
@@ -2308,8 +2328,10 @@ try
         end
     end
     H = H(1:min(end, n));
+    state = 'read';
 catch
     H = emptyHistory();
+    state = 'failed';
 end
 end
 
@@ -2344,12 +2366,29 @@ end
 
 function writeHistory(file, H)
 % The history H in file (a MAT file), its inputs and summaries without the results.
-history = rmfield(H, 'result');
+% Written to a temporary file in the same folder that then replaces file, so another
+% window reading file finds the old history or the new one, never half of it.
+history = rmfield(H, 'result'); %#ok<NASGU> saved by name
 folder = fileparts(file);
-if ~isempty(folder) && ~isfolder(folder)
+if isempty(folder)
+    folder = pwd;
+end
+if ~isfolder(folder)
     mkdir(folder);
 end
-save(file, 'history', '-v7');
+part = [tempname(folder) '.mat'];
+try
+    save(part, 'history', '-v7');
+    [moved, msg] = movefile(part, file, 'f');
+    if ~moved
+        error('gbd:app:history', 'The history could not be written to %s: %s', file, msg);
+    end
+catch err
+    if isfile(part)
+        delete(part);
+    end
+    rethrow(err);
+end
 end
 
 function s = summaryWith(fields)

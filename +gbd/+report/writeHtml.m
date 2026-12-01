@@ -11,10 +11,10 @@ function file = writeHtml(res, folder, lang)
 %   index.html and its own images (img/NN_<id>.png or img/<code>_NN_<id>.png: two digits,
 %   an underscore and a trace entry id, after a code in lower-case letters and digits
 %   and an underscore) only, so no image of an earlier run stays next to the new page
-%   and no other file is touched. The page gives the outcome of the run (with a notice
-%   when the inputs or the architecture shown leave the T700 study, whose fixed load
-%   and layout assumptions are not scaled: gbd.lib.studyNotice(res.params, res.arch,
-%   lang)) with its summary
+%   and no other file is touched. The page gives the outcome of the run (with the notice
+%   of gbd.lib.studyNotice(res.params, res.arch, lang): the study's fixed load and layout
+%   assumptions, not scaled, when the case leaves the T700 study, and the CS 23 sentence
+%   when MTOW_kg is above 8,618 kg) with its summary
 %   (gbd.report.summaryText), in an automatic run the comparison of its architectures,
 %   the inputs and constraints of the run (each parameter by input step, from
 %   gbd.params.definitions, res.params and res.sources: its label and id, value, unit and
@@ -99,9 +99,9 @@ end
 % ---------------------------------------------------------------- page parts
 
 function s = header(res, lang, T)
-% The title, the outcome and, when the inputs or the architecture shown leave the T700
-% study, the notice that its fixed load and layout assumptions are not scaled
-% (gbd.lib.studyNotice).
+% The title, the outcome and the notice of gbd.lib.studyNotice when it has one: the
+% study's fixed load and layout assumptions, not scaled, when the case leaves the T700
+% study, and the CS 23 sentence when MTOW_kg is above 8,618 kg.
 if res.ok
     status = sprintf('<p class="status pass">%s</p>', esc(T.html_status_ok));
 else

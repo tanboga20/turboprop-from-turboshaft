@@ -458,6 +458,39 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(S.history.id, b.History(1).id);
         end
 
+        function testHistoryKeepsItsRunsWhenTheFileCannotBeRead(tc)
+            % a file that cannot be read once the window has read it (damaged, or caught
+            % in the middle of another window's write) is no deletion: the window keeps
+            % its runs, does not write over the file and writes again, merged, once the
+            % file reads again
+            folder = newFolder(tc);
+            file = fullfile(folder, 'history.mat');
+            app = openApp(tc, 'HistoryFile', file);
+            enterStudy(app);
+            app.RunFcn = @(reg) gbd.run(struct('bogus', 1));   % a quick run without a design
+            compute(app);
+            compute(app);
+            good = fullfile(folder, 'good.mat');
+            copyfile(file, good);
+            fid = fopen(file, 'w');
+            fwrite(fid, 'not a MAT file');
+            fclose(fid);
+            compute(app);
+            tc.verifyEqual(height(historyTable(app)), 3);
+            tc.verifyEqual(fileread(file), 'not a MAT file');     % not written over, not emptied
+            % a second window opened on the damaged file starts empty and keeps its runs
+            other = openApp(tc, 'HistoryFile', file);
+            tc.verifyEqual(height(historyTable(other)), 0);
+            % the file reads again: the next write merges the window's runs into it
+            copyfile(good, file);
+            compute(app);
+            S = load(file);
+            tc.verifyNumElements(S.history, 4);
+            tc.verifyEqual(sort({S.history.id}), sort({app.History.id}));
+            tc.verifyEqual(height(historyTable(app)), 4);
+            tc.verifyEmpty(dir(fullfile(folder, 'tp*')));         % no temporary file left
+        end
+
         % ---- the reset buttons
         function testClearAllGivesTheFreshWindow(tc)
             app = openApp(tc);

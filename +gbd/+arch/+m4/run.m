@@ -50,8 +50,8 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   the speed check of stage1, which the lightest valid design may fail as well, lets
 %   the run go on to the mass entry (gbd.arch.select.apply). The
 %   planet bearing (its centrifugal load at the carrier speed, its life at the relative
-%   speed) may stop a fast design before the pitch line speed limit; no case of the
-%   tests stops on that limit. The entries are recorded in turn by
+%   speed) may stop a fast design before the pitch line speed limit. The entries are
+%   recorded in turn by
 %   gbd.arch.entries.record, their tables and checks built by gbd.arch.entries; their
 %   titles, formulas, references and notes are M4's and stand here, but for those every
 %   stage entry shares: the gear rating reference (gbd.arch.entries.gearReference) and

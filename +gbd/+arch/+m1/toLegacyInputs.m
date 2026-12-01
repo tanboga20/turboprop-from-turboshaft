@@ -9,9 +9,8 @@ function in = toLegacyInputs(S)
 %   lists them), with the tooth-count search ranges of M1 from rgb_inputs: z1_range,
 %   u1_range, zs_range and zp_range, and the helix angle of the first stage from
 %   stage1_tooth (gbd.arch.stage.helixAngle): 'helical' gives rgb_inputs.beta1 (15 deg),
-%   'spur' 0. A
-%   spur first stage changes nothing else: its other factors are those of the helical
-%   stage (rgb_inputs), as the trace of M1 says. Its fields stand in the order of
+%   'spur' gives 0. A spur first stage changes nothing else: its other factors are those
+%   of the helical stage (rgb_inputs), as the trace of M1 says. Its fields stand in the order of
 %   rgb_inputs. With the values of the turboprop-from-turboshaft study, in equals
 %   rgb_inputs() exactly.
 %   Errors: gbd:arch:steel when gear_steel names no gear steel grade,

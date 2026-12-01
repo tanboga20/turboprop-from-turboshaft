@@ -644,6 +644,17 @@ classdef ReportTest < matlab.unittest.TestCase
             end
             tc.verifyEqual(unique({rows.heading}, 'stable'), {'Birinci kademe (kaçık helisel)', ...
                 'İkinci kademe (planet)', T.group_layout_shafts, T.group_layout_bearings});
+            % and in English, from the English titles
+            [~, shown] = gbd.report.figures(tc.Study, newFolder(tc), 'en');
+            E = gbd.ui.str('en');
+            for r = shown.safety_factors
+                if startsWith(r.group, 'stage')
+                    e = tc.Study.trace(strcmp({tc.Study.trace.id}, r.group));
+                    tc.verifyEqual(r.heading, extractBefore(e.title_en, ':'), r.group);
+                end
+            end
+            tc.verifyEqual(unique({shown.safety_factors.heading}, 'stable'), {'First stage (offset helical)', ...
+                'Second stage (planetary)', E.group_layout_shafts, E.group_layout_bearings});
             % the mass figure draws the parts of the mass entry, which add up to the total
             parts = shown.mass_breakdown;
             tc.verifyEqual(sum([parts.mass]), tc.Study.R.best.mass.total, 'AbsTol', 1e-9);

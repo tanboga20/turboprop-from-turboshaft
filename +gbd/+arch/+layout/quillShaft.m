@@ -13,10 +13,10 @@ function [x, top] = quillShaft(T, n, L, m_disc, in)
 %       speed: both ends simply supported, the sun as a disc at mid-span (stiffness
 %       48 E I/L^3), the shaft's own mass added by Dunkerley's formula.
 %   x has the fields M = 0 [N·m], F_a = 0 [N], n [rpm], L [mm] (its length, as given),
-%   sh (size_shaft), n_cr [rpm] and ncr_ok (n_cr >= ncr_margin n_cont_max n). x is [] when size_shaft finds no diameter
-%   up to shaft_d_max; top is then the legacy shaft_check at the largest diameter it
-%   tried, which a message names (gbd.arch.layout.shaftReading), and [] when a diameter
-%   passes.
+%   sh (size_shaft), n_cr [rpm] and ncr_ok (n_cr >= ncr_margin n_cont_max n). x is []
+%   when size_shaft finds no diameter up to shaft_d_max; top is then the legacy
+%   shaft_check at the largest diameter it tried, which a message names
+%   (gbd.arch.layout.shaftReading), and [] when a diameter passes.
 
 x = [];
 top = [];

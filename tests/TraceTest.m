@@ -202,6 +202,54 @@ classdef TraceTest < matlab.unittest.TestCase
                 'K<sub>Fβ</sub> = K<sub>Hβ</sub><sup>N<sub>F</sub></sup>, (C/P)<sup>10/3</sup>, x<sup>2</sup>');
             tc.verifyEqual(gbd.ui.typesetHtml('S_H,sp ve n_sets,N=3; d_o⁴'), ...
                 'S<sub>H,sp</sub> ve n<sub>sets,N=3</sub>; d<sub>o</sub>⁴');
+            % a power with its sign, and a caret with no power after it, which stays
+            tc.verifyEqual(gbd.ui.typesetHtml('10^−6, x^-1, y^ = 2'), ...
+                ['10<sup>−6</sup>, x<sup>-1</sup>, y' gbd.ui.esc('^') ' = 2']);
+            tc.verifyEqual(gbd.ui.typesetHtml('z^−'), ['z' gbd.ui.esc('^') '−']);
+        end
+
+        function testGuideNumbersAndUnits(tc)
+            % the numbers of a guide: five significant digits, a small value as a power of
+            % ten, the noise of a percent difference as 0; the unit attached as the
+            % language writes it; English keeps no thousands separator in the arguments of
+            % a function, Turkish separates them with '; '
+            tc.verifyEqual(gbd.trace.guideNumber(7.85e-6, 'tr'), '7,85·10⁻⁶');
+            tc.verifyEqual(gbd.trace.guideNumber(2.68e-6, 'en'), '2.68·10⁻⁶');
+            tc.verifyEqual(gbd.trace.guideNumber(9.99996e-5, 'en'), '1·10⁻⁴');
+            tc.verifyEqual(gbd.trace.guideNumber(2.2e-14, 'en', 'Unit', '%', 'Attach', true), '0 %');
+            tc.verifyEqual(gbd.trace.guideNumber(0.21806, 'tr', 'Unit', '%', 'Attach', true), '%0,21806');
+            tc.verifyEqual(gbd.trace.guideNumber(15, 'en', 'Unit', '°', 'Attach', true), '15°');
+            tc.verifyEqual(gbd.trace.guideNumber(1240, 'en', 'Plain', true), '1240');
+            tc.verifyEqual(gbd.trace.guideNumber(1240, 'tr', 'Plain', true), '1.240');
+            V = gbd.trace.guideValues({'S_ut', 1240, 'MPa', 'iz: a'; 'ρ', 7.85e-6, 'kg/mm³', 'iz: a'}, ...
+                {'S_e', 620, 'MPa'; 'w', 7.85e-6 * 1240, 'kg'});
+            items = {{'Sınır.', 'Limit.', {'S_e', 'min(0.5·S_ut, 700)', @(v) min(0.5 * v('S_ut'), 700)}, ...
+                {'w', 'ρ·S_ut', @(v) v('ρ') * v('S_ut')}, {'q', '25·w/w', @(v) 25 * v('w') / v('w'), '%'}}};
+            tc.verifyEqual(gbd.trace.guideCalc(V, items, 'en'), {['Limit.' newline ...
+                'S_e = min(0.5·S_ut, 700) = min(0.5·1240, 700) = 620 MPa' newline ...
+                'w = ρ·S_ut = 7.85·10⁻⁶·1,240 = 0.009734 kg' newline 'q = 25·w/w = 25·0.009734/0.009734 = 25 %']});
+            tc.verifyEqual(gbd.trace.guideCalc(V, items, 'tr'), {['Sınır.' newline ...
+                'S_e = min(0,5·S_ut; 700) = min(0,5·1.240; 700) = 620 MPa' newline ...
+                'w = ρ·S_ut = 7,85·10⁻⁶·1.240 = 0,009734 kg' newline 'q = 25·w/w = 25·0,009734/0,009734 = %25']});
+        end
+
+        function testGuideChecksCarryUnitsAndLifeInLoad(tc)
+            % with the rows of the entry the values and limits carry their units; a life
+            % check is compared by its margin in load, (L/L_req)^(1/p) − 1, and gives both
+            V = gbd.trace.guideValues({'L_10,req', 12000, 'h', 'p: x'; 'DN_max', 2e6, 'mm·rpm', 'p: x'}, ...
+                {'L_10,mis', 20286, 'h'; 'DN_in', 968000, 'mm·rpm'});
+            checks = [gbd.trace.check('L_10,mis', 20286, '>=', 12000); gbd.trace.check('DN_in', 968000, '<=', 2e6)];
+            [en, k, m] = gbd.trace.guideChecks(checks, 'en', {}, 'Units', V, 'Lives', {'L_10,mis', 10/3});
+            tr = gbd.trace.guideChecks(checks, 'tr', {}, 'Units', V, 'Lives', {'L_10,mis', 10/3});
+            tc.verifyEqual(en, {'L_10,mis = 20,286 h ≥ 12,000 h: margin 69 % (17 % in load)', ...
+                'DN_in = 968,000 mm·rpm ≤ 2,000,000 mm·rpm: margin 52 %'});
+            tc.verifyEqual(tr, {'L_10,mis = 20.286 h ≥ 12.000 h: pay %69 (yükte %17)', ...
+                'DN_in = 968.000 mm·rpm ≤ 2.000.000 mm·rpm: pay %52'});
+            tc.verifyEqual(k, 1);
+            tc.verifyEqual(m, (20286 / 12000)^(3/10) - 1, 'RelTol', 1e-12);
+            % without the life rule the hours margin, 69 %, would not govern over DN's 52 %
+            [~, k] = gbd.trace.guideChecks(checks, 'en', {}, 'Units', V);
+            tc.verifyEqual(k, 2);
         end
 
     end

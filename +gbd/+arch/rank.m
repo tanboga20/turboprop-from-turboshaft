@@ -106,33 +106,36 @@ tr = strcmp(lang, 'tr');
 V = gbd.trace.guideValues(inputs, outputs);
 n = @(x) gbd.ui.fmt(x, lang);
 design = cell(1, 0);
+pct = @(x) gbd.trace.guideNumber(x, lang, 'Unit', '%', 'Attach', true);
 for k = 1:numel(cands)
     c = cands(k).code;
     if isnan(place(k))
-        design{end + 1} = sprintf(pick(tr, '%s: sıralanmadı (tasarım vermedi ya da elendi).', ...
+        design{end + 1} = sprintf(gbd.ui.byLang(lang, '%s: sıralanmadı (tasarım vermedi ya da elendi).', ...
             '%s: not ranked (gave no design or was screened out).'), c); %#ok<AGROW>
         continue
     end
-    yes = {pick(tr, 'yok', 'no'), pick(tr, 'var', 'yes')};
-    if tr
-        design{end + 1} = sprintf('%s: m_total = %s kg, hunting %s, Δi/i = %%%s; sıra %d.', c, ...
-            n(V(['m_total,' c]).x), yes{1 + V(['h,' c]).x}, n(V(['Δi/i,' c]).x), place(k)); %#ok<AGROW>
-    else
-        design{end + 1} = sprintf('%s: m_total = %s kg, hunting teeth %s, Δi/i = %s %%; rank %d.', c, ...
-            n(V(['m_total,' c]).x), yes{1 + V(['h,' c]).x}, n(V(['Δi/i,' c]).x), place(k)); %#ok<AGROW>
-    end
+    yes = {gbd.ui.byLang(lang, 'yok', 'no'), gbd.ui.byLang(lang, 'var', 'yes')};
+    design{end + 1} = sprintf(gbd.ui.byLang(lang, '%s: m_total = %s kg, hunting %s, Δi/i = %s; sıra %d.', ...
+        '%s: m_total = %s kg, hunting teeth %s, Δi/i = %s; rank %d.'), c, n(V(['m_total,' c]).x), ...
+        yes{1 + V(['h,' c]).x}, pct(V(['Δi/i,' c]).x), place(k)); %#ok<AGROW>
 end
 design = [design, gbd.trace.guideCalc(V, {{'Eşit hafif sayılan bandın üstü.', ...
     'The top of the band of equally light candidates.', ...
     {'m_band', 'm_min + Δm', @(v) v('m_min') + v('Δm'), 'kg'}}}, lang)];
-meaning = gbd.trace.guideChecks(checks, lang, {'n_ranked'});
+meaning = gbd.trace.guideChecks(checks, lang, {'n_ranked'}, 'Units', V);
 first = find(place == 1, 1);
 if ~isempty(first)
-    meaning{end + 1} = sprintf(pick(tr, ['Gösterilen mimari %s''dir. Bant içinde %d aday var; bant içindekiler ' ...
-        'arasında önce bütün kavramalarında hunting diş olan, sonra oran hatası küçük olan, sonra hafif ' ...
-        'olan öne geçer.'], ['The architecture shown is %s. %d candidates lie within the band; among ' ...
-        'them hunting teeth in every mesh come first, then the smaller ratio error, then the lower ' ...
-        'mass.']), cands(first).code, nnz(near));
+    code = cands(first).code;
+    k = nnz(near);
+    meaning{end + 1} = sprintf(gbd.ui.byLang(lang, ['Gösterilen mimari: %s. Bant içinde %d aday var; bant ' ...
+        'içindekiler arasında önce bütün kavramalarında hunting diş olan, sonra oran hatası küçük olan, ' ...
+        'sonra hafif olan öne geçer.'], ['The architecture shown is %s. %d %s within the band; among them ' ...
+        'hunting teeth in every mesh come first, then the smaller ratio error, then the lower mass.']), ...
+        code, k, plural(k, 'candidate lies', 'candidates lie'));
+    second = find(place == 2, 1);
+    if ~isempty(second)
+        meaning{end + 1} = why(cands, first, second, near, V, lang); %#ok<AGROW>
+    end
 end
 if tr
     purpose = ['Bu adım otomatik koşuda tasarım veren mimarileri sıralar ve birinciyi gösterir: her ' ...
@@ -169,12 +172,49 @@ end
 g = gbd.trace.guide(purpose, method, design, meaning, next, assumptions);
 end
 
-function s = pick(tr, a, b)
-% a in Turkish, b in English.
-if tr
-    s = a;
+
+function s = plural(k, one, many)
+% The English words for a count k: one for 1, many otherwise.
+if k == 1
+    s = one;
 else
-    s = b;
+    s = many;
+end
+end
+
+function s = why(cands, a, b, near, V, lang)
+% Why candidate a is shown before candidate b, the second of the ranking, with the
+% values of their keys.
+n = @(x) gbd.ui.fmt(x, lang);
+pct = @(x) gbd.trace.guideNumber(x, lang, 'Unit', '%', 'Attach', true);
+A = cands(a).code;  B = cands(b).code;
+ma = V(['m_total,' A]).x;  mb = V(['m_total,' B]).x;
+d = gbd.ui.fmt(abs(mb - ma), lang, 'Decimals', 2);
+tr = strcmp(lang, 'tr');
+if ~near(b) && tr
+    s = sprintf(['%s, sonraki adaydan %s kg hafiftir (%s: %s kg); sonraki aday bandın dışındadır ve bant ' ...
+        'dışındaki adaylar kütleye göre sıralanır.'], A, d, B, n(mb));
+elseif ~near(b)
+    s = sprintf(['%s is %s kg lighter than the next candidate %s (%s kg), which lies outside the band: the ' ...
+        'candidates outside it are ranked by mass.'], A, d, B, n(mb));
+elseif V(['h,' A]).x > V(['h,' B]).x && tr
+    s = sprintf(['İki aday da bant içindedir (%s ve %s); bütün kavramalarda hunting diş %s adayında vardır, ' ...
+        '%s adayında yoktur, bu yüzden %s öne geçer (kütle farkı %s kg).'], A, B, A, B, A, d);
+elseif V(['h,' A]).x > V(['h,' B]).x
+    s = sprintf(['%s and %s are both within the band; %s has hunting teeth in every mesh and %s has not, ' ...
+        'so %s comes first (a mass difference of %s kg).'], A, B, A, B, A, d);
+elseif V(['Δi/i,' A]).x ~= V(['Δi/i,' B]).x && tr
+    s = sprintf(['İki aday da bant içindedir (%s ve %s) ve hunting dişleri aynıdır; oran hatası %s adayında ' ...
+        'daha küçüktür: %s yerine %s.'], A, B, A, pct(V(['Δi/i,' B]).x), pct(V(['Δi/i,' A]).x));
+elseif V(['Δi/i,' A]).x ~= V(['Δi/i,' B]).x
+    s = sprintf(['%s and %s are both within the band with the same hunting teeth; the ratio error of %s is ' ...
+        'smaller: %s instead of %s.'], A, B, A, pct(V(['Δi/i,' A]).x), pct(V(['Δi/i,' B]).x));
+elseif tr
+    s = sprintf(['İki aday da bant içindedir (%s ve %s), hunting dişleri ve oran hataları aynıdır; %s adayı ' ...
+        'daha hafiftir (%s kg yerine %s kg).'], A, B, A, n(ma), n(mb));
+else
+    s = sprintf(['%s and %s are both within the band with the same hunting teeth and ratio error; %s is ' ...
+        'lighter (%s kg instead of %s kg).'], A, B, A, n(ma), n(mb));
 end
 end
 

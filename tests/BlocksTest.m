@@ -744,7 +744,7 @@ classdef BlocksTest < matlab.unittest.TestCase
             e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, half, opt);
             tc.verifyEqual({e.note_tr, e.note_en}, {'Not.', 'Note.'});
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['K_v = 1,1 ve K_Hα = 1 sabit değerlerdir: ' ...
-                'dişlilerin yaklaşık ISO 1328-1 4. hassasiyet sınıfında, tasarlanmış diş başı rahatlatmasıyla']);
+                'dişlilerin yaklaşık ISO 1328-1 4. hassasiyet sınıfında, tasarlanmış diş başı düzeltmesiyle (tip relief)']);
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), 'Yenme (scuffing), mikro çukurlaşma');
             tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ...
                 'K_Hβ = 1.15 is a fixed value: it assumes a verified contact pattern, or crowning with a helix');
@@ -802,7 +802,7 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual({e.note_tr, e.note_en}, {'Not.', 'Note.'});
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['Pervanenin çapsal atalet momenti dışarıda ' ...
                 'bırakılır: jiroskopik etki ve yörünge dönmesi (whirl) modellenmez.']);
-            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ['On flexible bearings the forward critical ' ...
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ['on flexible bearings the forward critical ' ...
                 'speed is lower.']);
             tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'DYN-05');
         end
@@ -825,6 +825,57 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(numel(unique(e.outputs.name)), height(e.outputs));
             tc.verifyEqual(e.inputs.source{strcmp(e.inputs.name, 'd_s,1')}, 'iz: stage1');
             tc.verifyEqual(valueOf(e.outputs, 'R_in'), L.inp.R);
+        end
+
+        function testSharedGuidesSayOnlyWhatTheyAreGiven(tc)
+            % a builder's guide says only what follows from what it is given: the bearings
+            % without a planetary stage or a gear shaft, the selection of one parallel stage
+            % without an axis offset and the mass without planetary parts name no planet,
+            % carrier, ring, sun, offset or first stage, in any part, in either language
+            in = rgb_inputs(); L = tc.Legacy.best;
+            txt = struct('title_tr', 'Adım', 'title_en', 'Step', 'formula_tex', 'x \le 1', ...
+                'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
+            none = struct('t', {}, 's', {}, 'stage', {}, 'id', {}, 'tag', {});
+            E = gbd.arch.entries.bearings('layout.bearings', txt, none, cell(0, 4), cell(0, 2), L.prop, in);
+            key = @(m, hunt) struct('mass', m, 'ratio', 12.9, 'ratio_err', 0.001, 'hunt', hunt, 'v', 40, ...
+                'v_max', 100, 'offset', NaN);
+            D = struct('key', {key(50, false), key(50.3, true), key(53, true)});
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            [best, best_N, keep, why] = gbd.arch.select.pick(D, [1 1 1], lim, 1);
+            sel = struct('best', best, 'best_N', {best_N}, 'keep', keep, 'why', why);
+            rows = {'z_1', 30, '–'; 'z_2', 100, '–'};
+            E(2) = gbd.arch.entries.select('select', txt, 'geçerli tasarımlar', D, [1 1 1], {'N=1'}, lim, sel, rows, in);
+            parts = {'m_pinion', 0.99, 'kg'; 'm_gear', 7.8, 'kg'};
+            m = struct('shafts', 15, 'bearings', 7, 'housing', 15, 'accessory', 6, 'misc', 5.2, 'total', 57);
+            E(3) = gbd.arch.entries.mass('mass', txt, {'d_1', 64, 'mm', 'iz: stage1'}, parts, m, ...
+                {'a_1', 148, 'mm'}, in);
+            banned = struct('tr', {{'planet', 'taşıyıcı', 'çember', 'güneş', 'kaçıklı', 'birinci kademe', ...
+                'pimi', 'pimler', 'gruplar arasındaki'}}, 'en', {{'\<planet', '\<carrier', '\<rings?\>', ...
+                '\<sun\>', '\<offset', 'first.stage', '\<pins?\>', 'between groups'}});
+            for e = E
+                for lang = {'tr', 'en'}
+                    g = e.(['guide_' lang{1}]);
+                    words = lower(strjoin(cellfun(@(p) strjoin(g.(p), ' '), fieldnames(g)', 'UniformOutput', false), ' '));
+                    for w = banned.(lang{1})
+                        tc.verifyEmpty(regexp(words, w{1}, 'match', 'once'), [e.id ' ' lang{1} ': ' w{1}]);
+                    end
+                end
+            end
+            % the selection of one stage names one pitch line speed limit; without the
+            % hunting meshes of an architecture it names none; one group gives no group
+            % sentence, a heavier design within the band its lever
+            tc.verifySubstring(E(2).guide_en.purpose{1}, 'the pitch line speed limit of the stage');
+            tc.verifySubstring(strjoin(E(2).guide_en.meaning, ' '), 'The band Δm = 0.5 kg and the hunting preference');
+            tc.verifySubstring(strjoin(E(2).guide_en.next, ' '), 'This is the last step of the run');
+            % the hunting meshes the architecture names, each with its role
+            txt.guide = struct('hunt', struct('symbol', {'', 'h_sp'}, 'tr', {'birinci kademe', 'güneş-planet'}, ...
+                'en', {'first-stage', 'sun-planet'}, 'role', {'rule', 'preference'}), 'ranked', true);
+            e = gbd.arch.entries.select('select', txt, 'geçerli tasarımlar', D, [1 1 1], {'N=1'}, lim, sel, rows, in);
+            tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), ['Hunting teeth in the sun-planet mesh are a ' ...
+                'preference, not a rule; in the first-stage mesh they are a rule (tooth-count rules).']);
+            tc.verifySubstring(strjoin(e.guide_en.method, ' '), 'arg min (1 − h_sp,k, |i_k/i_target − 1|, m_k)');
+            tc.verifySubstring(strjoin(e.guide_tr.method, ' '), 'arg min (1 − h_sp,k; |i_k/i_target − 1|; m_k)');
+            tc.verifySubstring(strjoin(e.guide_en.next, ' '), 'arch.select (Architecture selection)');
         end
 
         % ---- the steps every architecture run shares

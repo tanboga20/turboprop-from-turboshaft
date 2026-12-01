@@ -429,11 +429,11 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1300', 'tr'), ...
                 'Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 MPa)');
             tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1300', 'en'), ...
-                'Carburized steel, ML (σHlim 1,300, σFlim 312 MPa)');
+                'Case-carburised steel, ML (σHlim 1,300, σFlim 312 MPa)');
             tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1500', 'tr'), ...
                 'Sementasyon çeliği, MQ (σHlim 1.500, σFlim 500 MPa)');
             tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1500', 'en'), ...
-                'Carburized steel, MQ (σHlim 1,500, σFlim 500 MPa)');
+                'Case-carburised steel, MQ (σHlim 1,500, σFlim 500 MPa)');
         end
 
         function testInvalidLanguage(tc)

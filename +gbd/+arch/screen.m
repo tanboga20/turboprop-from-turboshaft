@@ -260,49 +260,51 @@ for v = reshape(S, 1, [])
     c = v.code;
     V(['p_' c]) = struct('x', double(v.pass), 'u', '–');
     terms{end + 1} = ['p_' c]; %#ok<AGROW>
-    window = sprintf('%s – %s', fixed(v.window(1), lang, 3), fixed(v.window(2), lang, 3));
+    window = sprintf('%s – %s', gbd.ui.fmt(v.window(1), lang, 'Decimals', 3, 'Round', 'up'), ...
+        gbd.ui.fmt(v.window(2), lang, 'Decimals', 3, 'Round', 'down'));    % rounded inward
     if v.ratio_ok
-        ratio = pick(tr, 'içinde', 'inside it');
+        ratio = gbd.ui.byLang(lang, 'içinde', 'inside it');
     else
-        ratio = pick(tr, 'dışında', 'outside it');
+        ratio = gbd.ui.byLang(lang, 'dışında', 'outside it');
     end
-    fits = {pick(tr, 'uygun değil', 'does not fit'), pick(tr, 'uygun', 'fits')};
+    fits = {gbd.ui.byLang(lang, 'uygun değil', 'does not fit'), gbd.ui.byLang(lang, 'uygun', 'fits')};
     why = cell(1, 0);
     if ~v.forced_ok
-        why{end + 1} = pick(tr, 'zorlanmış koşuda istenmedi', 'not requested in a forced run'); %#ok<AGROW>
+        why{end + 1} = gbd.ui.byLang(lang, 'zorlanmış koşuda istenmedi', 'not requested in a forced run'); %#ok<AGROW>
     end
     if ~v.axis_ok
-        why{end + 1} = pick(tr, 'pervane ekseni girdiyle uyuşmuyor', 'its propeller axis conflicts with the input'); %#ok<AGROW>
+        why{end + 1} = gbd.ui.byLang(lang, 'pervane ekseni girdiyle uyuşmuyor', 'its propeller axis conflicts with the input'); %#ok<AGROW>
     end
     if ~v.rot_ok
-        why{end + 1} = pick(tr, 'dönüş yönü girdiyle uyuşmuyor', 'its direction of rotation conflicts with the input'); %#ok<AGROW>
+        why{end + 1} = gbd.ui.byLang(lang, 'dönüş yönü girdiyle uyuşmuyor', 'its direction of rotation conflicts with the input'); %#ok<AGROW>
     end
     if ~v.ratio_ok
-        why{end + 1} = pick(tr, 'hedef oran penceresinin dışında', 'the target ratio lies outside its window'); %#ok<AGROW>
+        why{end + 1} = gbd.ui.byLang(lang, 'hedef oran penceresinin dışında', 'the target ratio lies outside its window'); %#ok<AGROW>
     end
     if v.pass
-        verdict = pick(tr, 'geçer, aday olur (p = 1)', 'passes and is a candidate (p = 1)');
+        verdict = gbd.ui.byLang(lang, 'geçer, aday olur (p = 1)', 'passes and is a candidate (p = 1)');
     else
-        verdict = [pick(tr, 'geçmez (p = 0): ', 'does not pass (p = 0): ') strjoin(why, '; ')];
+        verdict = [gbd.ui.byLang(lang, 'geçmez (p = 0): ', 'does not pass (p = 0): ') strjoin(why, '; ')];
     end
-    design{end + 1} = sprintf(pick(tr, '%s: oran penceresi %s, i_target = %s %s; eksen %s, dönüş yönü %s; %s.', ...
+    design{end + 1} = sprintf(gbd.ui.byLang(lang, '%s: oran penceresi %s; i_target = %s %s; eksen %s; dönüş yönü %s; %s.', ...
         '%s: ratio window %s, i_target = %s %s; the axis %s, the direction of rotation %s; %s.'), c, window, ...
         n(V('i_target').x), ratio, fits{1 + v.axis_ok}, fits{1 + v.rot_ok}, verdict); %#ok<AGROW>
 end
-items = {{'Elemeden geçen mimari sayısı (p_k = pass,k).', 'The number of architectures that pass (p_k = pass,k).', ...
+items = {{'Elemeden geçen mimari sayısı (p_k, mimari k''nin pass,k satırı).', ...
+    'The number of architectures that pass (p_k, the row pass,k of architecture k).', ...
     {'n_pass', strjoin(terms, ' + '), @(x) sumOf(x, terms)}}};
 design = [design, gbd.trace.guideCalc(V, items, lang)];
-meaning = gbd.trace.guideChecks(checks, lang, {'n_pass'});
+meaning = gbd.trace.guideChecks(checks, lang, {'n_pass'}, 'Units', V);
 passed = {S([S.pass]).code};
 if isempty(passed)
-    meaning{end + 1} = pick(tr, 'Hiçbir mimari geçmedi: hesap burada durur.', ...
+    meaning{end + 1} = gbd.ui.byLang(lang, 'Hiçbir mimari geçmedi: hesap burada durur.', ...
         'No architecture passed: the run stops here.');
 else
-    meaning{end + 1} = sprintf(pick(tr, 'Aday mimariler: %s. Her biri kendi diş sayısı aramasını yapar.', ...
+    meaning{end + 1} = sprintf(gbd.ui.byLang(lang, 'Aday mimariler: %s. Her biri kendi diş sayısı aramasını yapar.', ...
         'Candidate architectures: %s. Each runs its own tooth-count search.'), strjoin(passed, ', '));
 end
 if ~auto
-    meaning{end + 1} = pick(tr, ['Zorlanmış koşuda yalnız istenen mimari aranır; öbür mimarilerin ' ...
+    meaning{end + 1} = gbd.ui.byLang(lang, ['Zorlanmış koşuda yalnız istenen mimari aranır; öbür mimarilerin ' ...
         'kuralları bilgi içindir.'], ['In a forced run only the chosen architecture is searched; the ' ...
         'rules of the others are for information.']);
 end
@@ -319,14 +321,18 @@ if tr
         ['Eksen ve dönüş yönü: girdinin istediği eksen ve yön mimarininkiyle aynı ya da serbest olmalıdır; ' ...
          'bir dış kavrama dönüşü ters çevirir, çemberi sabit bir planet kademesi çevirmez (Lynwander, ' ...
          'bölüm 9). Köşeli parantez, içindeki önerme doğruysa 1, değilse 0''dır:' newline ...
-         'p_k = [i_lo,k ≤ i_target ≤ i_hi,k]·[eksen uygun]·[dönüş yönü uygun]']};
+         'p_k = [i_lo,k ≤ i_target ≤ i_hi,k]·[eksen uygun]·[dönüş yönü uygun]  (tabloda pass,k)']};
     next = {'teeth.rules (Diş sayısı kuralları): elemeden geçen her mimari kendi diş takımlarını arar.'};
+    if auto
+        next{end + 1} = ['arch.select (Mimari seçimi): n_pass, sıralamaya girebilecek aday sayısıdır; ' ...
+            'tasarım veren adaylar sıralanır.'];
+    end
     assumptions = {
         ['Planet kademesinin yayımlanmış oran aralığı kaynaklara göre değişir (2–10, 3–9, 4–10); geniş ' ...
          'aralık kullanılır, çünkü gerçek bir uçak dişli kutusunda 2,83''lük bir planet kademesi vardır.']
         'Taşıyıcısı sabit (yıldız) bir kademe katalogda yoktur.'
         ['Planet sayısı 3–5 ile sınırlıdır: yük paylaşım katsayısının tablosu bu aralığı kapsar; asıl ' ...
-         'sınır aramadaki komşu planet boşluğu kuralıdır.']};
+         'sınır aramadaki planet boşluğu kuralıdır.']};
 else
     purpose = ['This step finds which architectures of the catalog suit this design: the propeller axis ' ...
         '(offset from or coaxial with the engine axis), the direction of rotation of the propeller ' ...
@@ -343,14 +349,18 @@ else
          'architecture, or left free; an external mesh reverses the rotation, a planetary stage with a ' ...
          'fixed ring does not (Lynwander, chapter 9). A square bracket is 1 when the statement in it ' ...
          'holds, 0 otherwise:' newline ...
-         'p_k = [i_lo,k ≤ i_target ≤ i_hi,k]·[the axis fits]·[the direction of rotation fits]']};
+         'p_k = [i_lo,k ≤ i_target ≤ i_hi,k]·[the axis fits]·[the direction of rotation fits]  (the row pass,k)']};
     next = {'teeth.rules (Tooth-count rules): each architecture that passes searches its own tooth sets.'};
+    if auto
+        next{end + 1} = ['arch.select (Architecture selection): n_pass is the number of candidates that can ' ...
+            'enter the ranking; those that give a design are ranked.'];
+    end
     assumptions = {
         ['The published ratio range of a planetary stage differs between sources (2–10, 3–9, 4–10); the ' ...
          'wide range is used, as a real aircraft gearbox has a planetary stage of 2.83.']
         'A stage with a fixed carrier (a star stage) is not in the catalog.'
         ['The planet count is limited to 3–5: the table of the load sharing factor covers this range; the ' ...
-         'actual limit is the neighbouring planet clearance rule of the search.']};
+         'actual limit is the planet gap rule of the search.']};
 end
 g = gbd.trace.guide(purpose, method, design, meaning, next, assumptions);
 end
@@ -363,14 +373,6 @@ for k = 1:numel(names)
 end
 end
 
-function s = pick(tr, a, b)
-% a in Turkish, b in English.
-if tr
-    s = a;
-else
-    s = b;
-end
-end
 
 function name = stageName(st)
 % The input row of a stage type: the ratio of a parallel stage by its teeth, of a

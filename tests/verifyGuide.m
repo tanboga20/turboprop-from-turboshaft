@@ -6,12 +6,21 @@ function verifyGuide(tc, E)
 %       meaning, next and assumptions in this order, none empty, each item a text;
 %     - the numbers of its part 'design' are the entry's: in each relation (a line after
 %       the first of an item, "lead = expression = substituted = result unit") the
-%       result of a lead that names a row of the entry is that row's value in the number
-%       format of the language (gbd.ui.fmt), and every number of a substituted part is
-%       the value of a row or of a check, the result of a relation before it or a
-%       number the relation writes in its symbols (a constant such as 2000);
-%     - its part 'next' names the id of an entry after it in E, or says that the step
-%       is the last ("son adım", "last step").
+%       result of a lead that names a row of the entry is that row's value as the guide
+%       writes it (gbd.trace.guideNumber), and every number of a substituted part is the
+%       value of a row or of a check, the result of a relation before it or a number the
+%       relation writes in its symbols (a constant such as 2000); numbers are compared
+%       by value, so a thousands separator the English leaves out in the arguments of a
+%       function, or a power of ten (7.85·10⁻⁶), reads as the number it is;
+%     - its part 'next' names only later entries of E: every id it names (an id with a
+%       dot, stage<k>, or mass or select written as "mass (" or "select (", as an id is
+%       followed by its title) is the id of an entry after it; it names at least one, or
+%       says that the step is the last ("son adım", "last step"), which only the last
+%       entry of its run may say: the last entry of E, or select when arch.select follows
+%       it (the end of an architecture run in an automatic run);
+%     - every entry whose input rows cite an earlier entry ("iz: <id>" in a source) is
+%       named in the part 'next' of that entry, so the data flow the sources state is the
+%       one the guides read.
 %
 %   Shared helper of the tests (not a test itself).
 
@@ -30,22 +39,48 @@ for k = 1:numel(E)
         end
         verifyNumbers(tc, e, g.design, lang{1}, what);
         txt = strjoin(g.next, ' ');
-        named = cellfun(@(id) ~isempty(regexp(txt, ['(?<![\w.])' regexptranslate('escape', id) '(?![\w.])'], ...
-            'once')), ids(k + 1:end));
-        tc.verifyTrue(any(named) || contains(txt, {'son adım', 'last step'}), [what ': ' txt]);
+        named = namedIds(txt);
+        stray = named(~ismember(named, ids(k + 1:end)));
+        tc.verifyEmpty(stray, [what ': names no later entry ' strjoin(stray, ', ') ': ' txt]);
+        last = contains(txt, {'son adım', 'last step'});
+        endsRun = k == numel(E) || (strcmp(e.id, 'select') && strcmp(ids{k + 1}, 'arch.select'));
+        tc.verifyTrue(~last || endsRun, [what ': only the last entry of its run is the last step: ' txt]);
+        tc.verifyTrue(~isempty(named) || last, [what ': ' txt]);
+    end
+end
+% the flow the sources state is the one the next parts read
+for j = 1:numel(E)
+    cited = regexp(strjoin(E(j).inputs.source', ' '), 'iz: ([\w.]+)', 'tokens');
+    cited = unique(cellfun(@(c) c{1}, cited, 'UniformOutput', false));
+    for c = reshape(cited, 1, [])
+        i = find(strcmp(ids(1:j - 1), c{1}), 1);
+        if isempty(i)
+            continue                             % a later entry (select names the design)
+        end
+        for lang = {'tr', 'en'}
+            txt = strjoin(E(i).(['guide_' lang{1}]).next, ' ');
+            tc.verifyTrue(ismember(E(j).id, namedIds(txt)), sprintf('%s %s: next names %s, which cites it', ...
+                E(i).id, lang{1}, E(j).id));
+        end
     end
 end
 end
 
+function ids = namedIds(txt)
+% The entry ids a part 'next' names.
+ids = regexp(txt, '(?<![\w.])((derived|arch|layout|teeth)\.\w+|stage\d+)(?![\w.])', 'match');
+ids = unique([ids, regexp(txt, '(?<![\w.])(mass|select)(?= \()', 'match')]);
+end
+
 function verifyNumbers(tc, e, design, lang, what)
 % The numbers of the relations of the part 'design' are those of the entry.
-rows = [e.inputs.name, e.inputs.value; e.outputs.name, e.outputs.value];
-known = {};
+rows = [e.inputs.name, e.inputs.value, e.inputs.unit; e.outputs.name, e.outputs.value, e.outputs.unit];
+known = [];
 for r = 1:size(rows, 1)
-    known = [known, numberTexts(rows{r, 2}, lang)]; %#ok<AGROW>
+    known = [known, shown(rows{r, 2}, rows{r, 3}, lang)]; %#ok<AGROW>
 end
 for c = reshape(e.checks, 1, [])
-    known = [known, numberTexts(c.value, lang), numberTexts(c.limit, lang)]; %#ok<AGROW>
+    known = [known, shown(c.value, '', lang), shown(c.limit, '', lang)]; %#ok<AGROW>
 end
 for item = design
     lines = strsplit(item{1}, newline);
@@ -62,43 +97,72 @@ for item = design
             continue
         end
         k = find(strcmp(rows(:, 1), seg{1}), 1, 'last');
-        if ~isempty(k) && (isnumeric(rows{k, 2}) || islogical(rows{k, 2}))
-            tc.verifyEqual(result{1}, gbd.ui.fmt(double(rows{k, 2}), lang), [what ': ' s]);
+        if ~isempty(k) && (isnumeric(rows{k, 2}) || islogical(rows{k, 2})) && isscalar(rows{k, 2})
+            tc.verifyEqual(result(1), shown(rows{k, 2}, rows{k, 3}, lang), 'RelTol', 1e-12, [what ': ' s]);
         end
-        constants = {};
+        constants = [];
         for j = 2:numel(seg) - 1
             if hasSymbol(seg{j})
                 constants = [constants, numbersIn(seg{j}, lang)]; %#ok<AGROW>
             end
         end
+        pool = [known, constants];
         for j = 2:numel(seg) - 1
             if ~hasSymbol(seg{j})
                 x = numbersIn(seg{j}, lang);
-                unknown = x(~ismember(x, [known, constants]));
+                unknown = x(arrayfun(@(y) ~any(abs(pool - y) <= 1e-12 * max(1, abs(y))), x));
                 tc.verifyEmpty(unknown, [what ': ' s]);
             end
         end
-        known{end + 1} = result{1}; %#ok<AGROW>
+        known(end + 1) = result(1); %#ok<AGROW>
     end
 end
 end
 
-function c = numberTexts(x, lang)
-% Each number of a value in the format of lang; none for a text.
-c = {};
-if (isnumeric(x) || islogical(x)) && ~isempty(x)
-    c = arrayfun(@(v) gbd.ui.fmt(double(v), lang), x(:)', 'UniformOutput', false);
+function x = shown(v, unit, lang)
+% The values of v as the guide writes them (gbd.trace.guideNumber), read back; none for
+% a text.
+x = [];
+if (isnumeric(v) || islogical(v)) && ~isempty(v)
+    v = double(v(:)');
+    v = v(isfinite(v));
+    x = arrayfun(@(y) numbersIn(gbd.trace.guideNumber(y, lang, 'Unit', unit), lang), v);
 end
 end
 
 function x = numbersIn(s, lang)
 % The numbers of a text in the format of lang, the symbols (and the digits of their
-% subscripts) left out.
+% subscripts) left out; a mantissa times a power of ten (7,85·10⁻⁶) is one number.
 s = regexprep(s, gbd.trace.symbolPattern(), ' ');
 if strcmp(lang, 'tr')
-    x = regexp(s, '-?\d+(?:\.\d{3})*(?:,\d+)?', 'match');
+    num = '-?\d+(?:\.\d{3})*(?:,\d+)?';
 else
-    x = regexp(s, '-?\d+(?:,\d{3})*(?:\.\d+)?', 'match');
+    num = '-?\d+(?:,\d{3})*(?:\.\d+)?';
+end
+tok = regexp(s, ['(' num ')(·10[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?'], 'tokens');
+x = zeros(1, numel(tok));
+for k = 1:numel(tok)
+    m = tok{k}{1};
+    if strcmp(lang, 'tr')
+        m = strrep(strrep(m, '.', ''), ',', '.');
+    else
+        m = strrep(m, ',', '');
+    end
+    x(k) = str2double(m);
+    if numel(tok{k}) > 1 && ~isempty(tok{k}{2})
+        x(k) = x(k) * 10^tenPower(tok{k}{2});
+    end
+end
+end
+
+function p = tenPower(s)
+% The power of ten written in superscript characters after '·10'.
+s = extractAfter(s, '·10');
+digits = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+v = arrayfun(@(c) find(digits == c, 1) - 1, s(s ~= '⁻'));
+p = polyval(v, 10);
+if any(s == '⁻')
+    p = -p;
 end
 end
 

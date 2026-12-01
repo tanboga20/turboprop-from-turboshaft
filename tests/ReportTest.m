@@ -338,10 +338,11 @@ classdef ReportTest < matlab.unittest.TestCase
             % The tables and the summary of the study pages write their numbers with a
             % decimal point in both languages (the formulas are images): no digits that
             % start a number, then a comma and a digit. The English page has no decimal
-            % comma anywhere (the guide of a step groups the thousands of its English
-            % numbers with a comma, 22,000: a comma before exactly three digits); the notes
-            % and references of the Turkish page are Turkish text and write their decimals
-            % with a comma, as the footer says. The
+            % comma anywhere outside the guides of its steps; a guide groups the thousands of
+            % its English numbers with a comma (22,000), so in a guide every number with a
+            % comma is whole groups of three digits after the first (1,240,000.5), and no
+            % other. The notes and references of the Turkish page are Turkish text and write
+            % their decimals with a comma, as the footer says. The
             % subscripts of a symbol continue its name and are no number: L_10,100 is L10
             % at 100 % torque.
             for lang = {'tr', 'en'}
@@ -353,8 +354,16 @@ classdef ReportTest < matlab.unittest.TestCase
                 tc.verifySubstring(html, '<td>L_10,100</td>');
             end
             en = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
-            hits = regexp(en, '(?<![\w.,])\d+,(?!\d{3}(?![\d]))\d+', 'match');
+            guides = regexp(en, '<div class="guide">.*?</div>', 'match');
+            tc.assertNotEmpty(guides);
+            page = regexprep(en, '<div class="guide">.*?</div>', '');
+            hits = regexp(page, '(?<![\w.,])\d+,\d+', 'match');
             tc.verifyEmpty(hits, ['en: ' strjoin(hits, ' | ')]);
+            words = regexprep([guides{:}], '<sub>.*?</sub>', ' ');           % subscripts name, not number
+            numbers = regexp(words, '(?<![\w.,])\d+(,\d+)+(\.\d+)?(?![\d,])', 'match');
+            tc.verifyNotEmpty(numbers);                                      % 22,000 rpm and the like
+            bad = numbers(cellfun(@isempty, regexp(numbers, '^\d{1,3}(,\d{3})+(\.\d+)?$', 'once')));
+            tc.verifyEmpty(bad, ['en guide: ' strjoin(bad, ' | ')]);
             tc.verifySubstring(en, 'within 0.5 kg of the lightest design');       % the select reference
             tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
             tc.verifySubstring(tr, 'en hafif tasarımın 0,5 kg yakınında');

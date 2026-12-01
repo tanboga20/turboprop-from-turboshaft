@@ -30,7 +30,8 @@ function verifyTraceTexts(tc, E)
 %       an underscore is a trace symbol of one or two letters and one underscore (F_t1,
 %       σ_H,sp), never a parameter id, file or field name (gear_steel, planet_stage.m,
 %       SH_min), and the HTML of the guide shows no underscore; its numbers are in the
-%       format of its language, as those of the notes.
+%       format of its language, as those of the notes, and its English holds no common
+%       Turkish word written in ASCII letters (ve, ile, kademe, sementasyon, pay, ...).
 %
 %   Shared helper of the tests (not a test itself).
 
@@ -77,11 +78,15 @@ for lang = {'tr', 'en'}
     html = gbd.report.entryHtml(e, k, lang{1}, [], 'lang');
     part = regexp(html, '<div class="guide">.*?</div>', 'match', 'once');
     tc.verifyFalse(contains(textOf(part), '_'), [e.id ' ' lang{1} ': an underscore on the page']);
-    plain = regexprep(txt, numbering, '');
+    plain = regexprep(regexprep(txt, numbering, ''), gbd.trace.symbolPattern(), ' ');   % no subscript digits
     if strcmp(lang{1}, 'tr')
         tc.verifyEmpty(regexp(plain, '\d\.(\d{1,2}|\d{4,})(?!\d)', 'match'), [e.id ' tr: a decimal point']);
     else
         tc.verifyEmpty(regexp(plain, '\d,(\d{1,2}|\d{4,})(?!\d)', 'match'), [e.id ' en: a decimal comma']);
+        % no Turkish word the letter check misses, as it is written in ASCII letters
+        words = regexp(txt, ['\<(ve|ile|bir|icin|olarak|degil|kademe\w*|sementasyon\w*|sinif\w*|pay|eksik|' ...
+            'dis|disli\w*|mil|milin|rulman\w*|kutle\w*)\>'], 'match');
+        tc.verifyEmpty(words, [e.id ' en: Turkish words in the guide: ' strjoin(words, ', ')]);
     end
 end
 end

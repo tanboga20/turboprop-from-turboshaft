@@ -15,19 +15,25 @@ function out = guideCalc(V, items, lang)
 %                 a symbol of V, e.g. @(v) 2000 * v('T_design') / v('d_1')
 %   A number of the expression is written with a decimal point; Turkish writes it with a
 %   comma. Each symbol of the expression that V holds is replaced by its value in the number
-%   format of lang ('tr' or 'en'; gbd.ui.fmt, five significant digits), a value in
-%   degrees followed by °, a negative one in parentheses. The line reads
+%   format of lang ('tr' or 'en'; gbd.trace.guideNumber, five significant digits), a value
+%   in degrees followed by °, a negative one in parentheses; in English a value in the
+%   argument list of a function (min, max, sin, ...) is written without its thousands
+%   separator, so that the comma between the arguments stays unambiguous. The line reads
 %     lead = expression = substituted = result unit
 %   the result being the value of the row lead, or f(v) for a quantity computed on the
 %   way, which V then holds for the lines after it; the substituted part is left out
-%   when it reads as the result. For a row, f(v) must give the row's value within a
-%   relative 1e-9: a relation whose numbers would not compute the value shown (the rows
-%   of values entered by hand against the parameter model) is left out, never shown. A
-%   line is also left out when V lacks a symbol of its expression that has an
-%   underscore, when an operand is not one number, or when its result is not one finite
-%   number (no design selected); an item left without a line is left out too. The tests
-%   pin the relations of the study's and of the coaxial case's entries (GuideTest), so
-%   a relation written wrong shows as one left out.
+%   when it reads as the result. The result is written by gbd.trace.guideNumber with its
+%   unit attached (%0,22 in Turkish, 0.22 % in English). For a row, f(v) must give the
+%   row's value within a relative 1e-9: a relation whose numbers would not compute the
+%   value shown (the rows of values entered by hand against the parameter model) is left
+%   out, never shown. A line is also left out when V lacks a symbol of its expression
+%   that has an underscore, when an operand is not one number, or when its result is not
+%   one finite number (no design selected); an item left without a line is left out too.
+%   The expression and f are written independently: f decides whether the line is
+%   shown, the expression is what the reader follows. The tests check both: GuideTest
+%   pins the relations each entry of the study and of the coaxial case shows (a wrong f
+%   leaves its line out) and evaluates the substituted part of every line against its
+%   result (a wrong expression computes another number).
 %   out is a 1xn cell row of the items: the label, then each line after a newline.
 
 tr = strcmp(lang, 'tr');
@@ -83,32 +89,44 @@ else
     end
     V(lead) = struct('x', y, 'u', unit);
 end
+args = inArguments(expr);
 sub = expr;
 for i = numel(tok):-1:1
     if known(i)
-        sub = [sub(1:at(i) - 1) numText(V(tok{i}), lang) sub(to(i) + 1:end)];
+        sub = [sub(1:at(i) - 1) numText(V(tok{i}), lang, args(at(i))) sub(to(i) + 1:end)];
     end
 end
-res = gbd.ui.fmt(y, lang);
-if strcmp(unit, '°')
-    res = [res '°'];
-elseif ~isempty(unit) && ~strcmp(unit, '–')
-    res = [res ' ' unit];
-end
-if any(known) && ~strcmp(sub, gbd.ui.fmt(y, lang))
+res = gbd.trace.guideNumber(y, lang, 'Unit', unit, 'Attach', true);
+if any(known) && ~strcmp(sub, gbd.trace.guideNumber(y, lang, 'Unit', unit))
     s = [lead ' = ' expr ' = ' sub ' = ' res];
 else
     s = [lead ' = ' expr ' = ' res];
 end
 end
 
-function s = numText(r, lang)
-% A value in a substituted relation.
-s = gbd.ui.fmt(r.x, lang);
+function s = numText(r, lang, plain)
+% A value in a substituted relation; plain: in the argument list of a function.
+s = gbd.trace.guideNumber(r.x, lang, 'Unit', r.u, 'Plain', plain);
 if strcmp(r.u, '°')
     s = [s '°'];
 end
 if r.x < 0
     s = ['(' s ')'];
+end
+end
+
+function in = inArguments(expr)
+% For each character of expr, whether it lies in the argument list of a function: in
+% parentheses that follow a name of letters (min(…), max(…), cos(…)).
+in = false(1, numel(expr));
+stack = false(1, 0);
+for j = 1:numel(expr)
+    c = expr(j);
+    if c == '('
+        stack(end + 1) = j > 1 && any(lower(expr(j - 1)) == 'a':'z'); %#ok<AGROW>
+    elseif c == ')' && ~isempty(stack)
+        stack(end) = [];
+    end
+    in(j) = any(stack);
 end
 end

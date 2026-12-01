@@ -1,9 +1,11 @@
-function c = gearAssumptions(V, in, lang, kind, speed)
+function c = gearAssumptions(V, in, lang, kind, names)
 %GEARASSUMPTIONS The fixed assumptions of the rating of a gear stage, as its guide states them.
-%   c = gearAssumptions(V, in, lang, kind, speed) is a cell row of texts in lang ('tr' or
+%   c = gearAssumptions(V, in, lang, kind, names) is a cell row of texts in lang ('tr' or
 %   'en'), the numbers in its format, for a stage of kind 'parallel' or 'planetary' whose
 %   rows V holds (gbd.trace.guideValues) and which was rated with the legacy-form inputs
-%   in. speed names the stage's pitch line speed row (v_1, v_sp). In turn:
+%   in. names names the stage's rows: v its pitch line speed (v_1, v_sp), m its module
+%   (m_n, m) and, for a parallel stage, n the speed of its pinion and z1, z2 its tooth
+%   counts (n_out, z_1, z_2), from which the load cycles of an event follow. In turn:
 %     - K_v and K_Hα fixed: about accuracy grade 4 of ISO 1328-1 with designed tip relief;
 %       the resonance ratio not computed;
 %     - K_Hβ fixed: a verified contact pattern, or crowning with a helix correction (a
@@ -16,14 +18,20 @@ function c = gearAssumptions(V, in, lang, kind, speed)
 %       and a flexible ring rim), the gears rated for 10^10 cycles;
 %     - Z_L·Z_v·Z_R lumped; the selection is sensitive to it;
 %     - the root model: DIN 3990-3 method C type, ISO 53 A basic rack, x = 0, no notch;
-%       the material conditions of the grade (gbd.arch.gearSteels); the ring as a rack
-%       with a rim of at least 3.5 modules and Z_B = 1 of the planet in the internal mesh;
-%     - the static life factors hold up to 10^3 cycles, while one LD-01 event (20 s) is
-%       n·20/60 cycles of each gear of this stage;
+%       Z_W = Z_X = 1 and Y_δrelT = Y_RrelT = Y_X = 1, valid for a root roughness of
+%       about Rz 10 µm and a module up to 5 mm (optimistic above, about 3.6 % at 8 mm);
+%       the specific sliding at the root not limited (ζ > 3 accepted); the material
+%       conditions of the grade (gbd.arch.gearSteels); the ring as a rack with a rim of at
+%       least 3.5 modules and Z_B = 1 of the planet in the internal mesh;
+%     - Y_NT,st (and the ring's Y_NT,st,ring) hold up to 10^3 cycles, Z_NT,st up to
+%       10^5, while one LD-01 event (20 s) gives each gear of this stage its load cycles:
+%       n·20/60 for the pinion and n·z_1/z_2·20/60 for the gear; N·(n_s − n_c)·20/60
+%       for the sun, n_p,rel·20/60 for the planet and N·n_c·20/60 for the ring;
 %     - scuffing, micropitting and flank fracture not rated, the pitch line speed limit
-%       no lubrication check, the torques lossless;
-%     - a planetary stage: the ring cut with a full addendum, its start of active profile
-%       not checked;
+%       not a lubrication check, the torques lossless;
+%     - a planetary stage: the ring cut with a full addendum, its tip below the root
+%       form circle of the planet, the planet's start of active profile not checked;
+%       the post gap g_post,min a rule of the earlier project, not of a standard;
 %     - the grade of the gear steel and the limits it gives.
 
 tr = strcmp(lang, 'tr');
@@ -40,7 +48,7 @@ if tr
         tail = 'planet kademesinin rezonans oranı denetlenmez.';
     end
     c{end + 1} = sprintf(['K_v = %s ve K_Hα = %s sabit değerlerdir: dişlilerin yaklaşık ISO 1328-1 ' ...
-        '4. hassasiyet sınıfında, tasarlanmış diş başı rahatlatmasıyla üretildiği varsayılır (ISO ' ...
+        '4. hassasiyet sınıfında, tasarlanmış diş başı düzeltmesiyle (tip relief) üretildiği varsayılır (ISO ' ...
         '6336-1 yöntem B bu değerleri ancak böyle bir dişlide verir); %s'], n(in.f.Kv), n(in.f.KHa), tail);
 else
     tail = 'the resonance ratio of the stage is not computed.';
@@ -59,7 +67,7 @@ else
     lim = {'K_Hβ,lim'};
 end
 lim = lim(cellfun(@(k) isKey(V, k), lim));
-vals = strjoin(cellfun(@(k) n(x(k)), lim, 'UniformOutput', false), byLang(lang, ' ve ', ' and '));
+vals = strjoin(cellfun(@(k) n(x(k)), lim, 'UniformOutput', false), gbd.ui.byLang(lang, ' ve ', ' and '));
 if planetary && tr
     s = sprintf(['K_Hβ = %s sabit bir değerdir: güneşin burulmasına göre tasarlanmış bir helis (diş ' ...
         'yönü) düzeltmesi, ideale yakın bir temas izi ve birkaç µm''lik pim eğikliği varsayar.'], n(in.f.KHb));
@@ -99,7 +107,7 @@ if ~planetary && isKey(V, 'f_ZCa')
             n(x('f_ZCa')));
     end
     if isKey(V, 'ε_β') && x('ε_β') == 0
-        s = [s byLang(lang, ' Düz dişlide (ε_β = 0) etkisizdir: Z_B ve Z_D tek çift temas noktalarından gelir.', ...
+        s = [s gbd.ui.byLang(lang, ' Düz dişlide (ε_β = 0) etkisizdir: Z_B ve Z_D tek çift temas noktalarından gelir.', ...
             ' It has no effect on a spur stage (ε_β = 0): Z_B and Z_D come from the points of single pair contact.')];
     end
     c{end + 1} = s;
@@ -108,7 +116,7 @@ end
 % K_A, K_γ, life
 if tr
     s = sprintf(['K_A = %s tasarım torku T_design''a uygulanır: görev profili dışındaki yükler için bir ' ...
-        'paydır (dişlilere görev profili uygulanmaz). Dişliler 10¹⁰ çevrimde derecelendirilir: Z_NT = ' ...
+        'paydır (dişlilere görev profili uygulanmaz). Dişliler 10¹⁰ çevrime göre hesaplanır: Z_NT = ' ...
         '%s, Y_NT = %s.'], n(in.f.KA), n(in.f.ZNT), n(in.f.YNT));
 else
     s = sprintf(['K_A = %s is applied to the design torque T_design: a margin for the loads outside the ' ...
@@ -116,36 +124,48 @@ else
         'cycles: Z_NT = %s, Y_NT = %s.'], n(in.f.KA), n(in.f.ZNT), n(in.f.YNT));
 end
 if planetary && isKey(V, 'K_γ')
-    s = [s sprintf(byLang(lang, ' K_γ = %s (AGMA 6123-C16 Tablo 7, seviye 3) yüzer bir güneş ve esnek bir çember jantı ister.', ...
+    s = [s sprintf(gbd.ui.byLang(lang, ' K_γ = %s (AGMA 6123-C16 Tablo 7, seviye 3) yüzer bir güneş ve esnek bir çember jantı ister.', ...
         ' K_γ = %s (AGMA 6123-C16 Table 7, level 3) requires a floating sun and a flexible ring rim.'), n(x('K_γ')))];
 end
 c{end + 1} = s;
 
 % Z_L Z_v Z_R
-c{end + 1} = sprintf(byLang(lang, ['Z_L·Z_v·Z_R = Z_LvR = %s toplu bir kabuldür: yağdan, çevre hızından ve ' ...
+c{end + 1} = sprintf(gbd.ui.byLang(lang, ['Z_L·Z_v·Z_R = Z_LvR = %s toplu bir kabuldür: yağdan, çevre hızından ve ' ...
     'yanak pürüzlülüğünden hesaplanmaz; seçilen tasarım bu değere duyarlıdır.'], ...
     ['Z_L·Z_v·Z_R = Z_LvR = %s is one lumped assumption: it is not computed from the oil, the pitch ' ...
     'line speed and the flank roughness; the selected design is sensitive to it.']), n(in.f.ZLvR));
 
 % the root model and the material
+m = names.m;
+module = '';
+if isKey(V, m)
+    module = sprintf(gbd.ui.byLang(lang, '; bu kademede %s = %s mm', '; %s = %s mm in this stage'), m, n(x(m)));
+end
 core = '';
 if strcmp(grade, 'MQ')
-    core = byLang(lang, ' (çekirdek sertliği en az 30 HRC)', ' (a core hardness of at least 30 HRC)');
+    core = gbd.ui.byLang(lang, ' (çekirdek sertliği en az 30 HRC)', ' (a core hardness of at least 30 HRC)');
 end
 if tr
     s = sprintf(['Diş dibi modeli DIN 3990-3 yöntem C türünden, yükün diş ucuna geldiği bir modeldir ' ...
-        '(Y_FS·Y_ε): ISO 53 A temel kremayeri (h_aP = 1·m_n, h_fP = 1,25·m_n, ρ_fP = 0,38·m_n), profil ' ...
-        'kaydırması yok (x = 0), taşlama çentiği yok. Malzeme koşulları ISO 6336-5''in sementasyon ' ...
-        'çeliği (Eh) %s sınıfınınkidir%s.'], grade, core);
+        '(Y_FS·Y_ε): ISO 53 A temel kremayeri (h_aP = 1·%s, h_fP = 1,25·%s, ρ_fP = 0,38·%s), profil ' ...
+        'kaydırması yok (x = 0), taşlama çentiği yok. Z_W = Z_X = 1 ve Y_δrelT = Y_RrelT = Y_X = 1 ' ...
+        'alınır: bu, diş dibi pürüzlülüğü yaklaşık Rz 10 µm ve modül en çok 5 mm iken geçerlidir; 5 mm''nin ' ...
+        'üstünde Y_X 1''in altına düşer ve diş dibi hesabı iyimser kalır (8 mm''de yaklaşık %%3,6)%s. Diş ' ...
+        'dibindeki özgül kayma ζ sınırlanmaz: ζ > 3 olan tasarımlar da kabul edilir. Malzeme koşulları ' ...
+        'ISO 6336-5''in sementasyon çeliği (Eh) %s sınıfınınkidir%s.'], m, m, m, module, grade, core);
     if planetary
         s = [s ' Çember kremayere yakın bir dişli olarak (z = 400) ve en az 3,5 modüllük bir jantla ' ...
             'hesaplanır; iç kavramada planetin Z_B''si 1 alınır.'];
     end
 else
     s = sprintf(['The root model is of the DIN 3990-3 method C type, with the load at the tooth tip ' ...
-        '(Y_FS·Y_ε): the ISO 53 A basic rack (h_aP = 1·m_n, h_fP = 1.25·m_n, ρ_fP = 0.38·m_n), no ' ...
-        'profile shift (x = 0), no grinding notch. The material conditions are those of grade %s of ' ...
-        'case-carburised steel (Eh) in ISO 6336-5%s.'], grade, core);
+        '(Y_FS·Y_ε): the ISO 53 A basic rack (h_aP = 1·%s, h_fP = 1.25·%s, ρ_fP = 0.38·%s), no ' ...
+        'profile shift (x = 0), no grinding notch. Z_W = Z_X = 1 and Y_δrelT = Y_RrelT = Y_X = 1 are ' ...
+        'taken: this holds for a root roughness of about Rz 10 µm and a module up to 5 mm; above 5 mm ' ...
+        'Y_X falls below 1 and the root rating is optimistic (about 3.6 %% at 8 mm)%s. The specific ' ...
+        'sliding at the root ζ is not limited: designs with ζ > 3 are accepted. The material ' ...
+        'conditions are those of grade %s of case-carburised steel (Eh) in ISO 6336-5%s.'], m, m, m, ...
+        module, grade, core);
     if planetary
         s = [s ' The ring is taken as a gear close to a rack (z = 400) with a rim of at least 3.5 ' ...
             'modules; the planet takes Z_B = 1 in the internal mesh.'];
@@ -154,55 +174,72 @@ end
 c{end + 1} = s;
 
 % the static check against the cycles of one LD-01 event
-cyc = eventCycles(V, kind, lang);
-if ~isempty(cyc)
-    c{end + 1} = sprintf(byLang(lang, ['Statik kontroldeki Y_NT,st = %s (Z_NT,st = %s) en çok 10³ çevrime ' ...
-        'kadar geçerlidir; oysa bir LD-01 olayı (20 s) bu kademede %s çevrimdir (n·20/60).'], ...
-        ['The static check''s Y_NT,st = %s (Z_NT,st = %s) holds up to 10³ cycles, while one LD-01 ' ...
-        'event (20 s) is %s in this stage (n·20/60).']), n(in.YNT_static), n(in.ZNT_static), cyc);
+[cyc, rule] = eventCycles(V, kind, names, lang);
+ring = '';
+if planetary
+    ring = sprintf(gbd.ui.byLang(lang, ' (ve çemberin Y_NT,st,ring = %s)', ' (and the ring''s Y_NT,st,ring = %s)'), ...
+        n(in.ring_YNT_static));
 end
+static = sprintf(gbd.ui.byLang(lang, ['Statik kontroldeki Y_NT,st = %s%s en çok 10³ çevrimde geçerlidir, ' ...
+    'Z_NT,st = %s ise 10⁵ çevrime kadar.'], ['The static check''s Y_NT,st = %s%s holds up to 10³ cycles, ' ...
+    'Z_NT,st = %s up to 10⁵.']), n(in.YNT_static), ring, n(in.ZNT_static));
+if ~isempty(cyc)
+    static = [static sprintf(gbd.ui.byLang(lang, ' Bir LD-01 olayı (20 s) bu kademede %s çevrimdir (%s).', ...
+        ' One LD-01 event (20 s) is %s in this stage (%s).'), cyc, rule)];
+end
+c{end + 1} = static;
 
 % what is not rated
 v = '';
-if isKey(V, speed)
-    v = sprintf(byLang(lang, '; bu kademede %s = %s m/s', '; %s = %s m/s in this stage'), speed, n(x(speed)));
+if isKey(V, names.v)
+    v = sprintf(gbd.ui.byLang(lang, '; bu kademede %s = %s m/s', '; %s = %s m/s in this stage'), names.v, n(x(names.v)));
 end
-c{end + 1} = sprintf(byLang(lang, ['Yenme (scuffing), mikro çukurlaşma ve yanak kırılması derecelendirilmez. ' ...
+c{end + 1} = sprintf(gbd.ui.byLang(lang, ['Yenme (scuffing), mikro çukurlaşma ve yanak kırılması hesaplanmaz. ' ...
     'Çevre hızı yüksek olduğunda (74–94 m/s mertebesinde%s) yenme belirleyici olabilir; çevre hızı ' ...
     'sınırı bir yağlama denetimi değildir. Torklar kayıpsızdır (verim 1).'], ...
     ['Scuffing, micropitting and flank fracture are not rated. At a high pitch line speed (of the ' ...
-    'order of 74–94 m/s%s) scuffing can govern; the pitch line speed limit is no lubrication check. ' ...
+    'order of 74–94 m/s%s) scuffing can govern; the pitch line speed limit is not a lubrication check. ' ...
     'The torques are lossless (efficiency 1).']), v);
 
-% the ring addendum
+% the ring addendum and the post gap
 if planetary
-    c{end + 1} = byLang(lang, ['Çember tam diş başı yüksekliğiyle (diş başı çapı d_r − 2·m) kesilir ve aktif ' ...
-        'profil başlangıcı denetlenmez: planetin diş başıyla girişim yapabilir; ayrıntılı tasarım ' ...
-        'çember diş başını kısaltır (önceki projede 0,1·m_n).'], ...
-        ['The ring is cut with a full addendum (tip diameter d_r − 2·m) and its start of active profile ' ...
-        'is not checked: it may interfere with the planet tip; the detail design shortens the ring ' ...
-        'addendum (by 0.1·m_n in the earlier project).']);
+    c{end + 1} = gbd.ui.byLang(lang, ['Çember tam diş başı yüksekliğiyle (diş başı çapı d_r − 2·m) kesilir; ' ...
+        'diş başı planetin diş dibi form dairesinin altına, diş dibi yuvarlatmasına iner ve planetin aktif ' ...
+        'profil başlangıcı denetlenmez; ayrıntılı tasarım çember diş başını kısaltır (önceki projede 0,1·m).'], ...
+        ['The ring is cut with a full addendum (tip diameter d_r − 2·m); its tip reaches below the root ' ...
+        'form circle of the planet, into its fillet, and the planet''s start of active profile is not ' ...
+        'checked; the detail design shortens the ring addendum (by 0.1·m in the earlier project).']);
+    if isKey(V, 'g_post,min')
+        c{end + 1} = sprintf(gbd.ui.byLang(lang, ['En küçük direk boşluğu g_post,min = %s mm önceki projenin ' ...
+            'kendi kuralıdır, bir standarttan gelmez: komşu planetlerin diş başları arasında taşıyıcı ' ...
+            'direğine yer bırakır; ağır planet sayılarını eler ve seçilen tasarım ona duyarlıdır.'], ...
+            ['The smallest post gap g_post,min = %s mm is a rule of the earlier project, not of a ' ...
+            'standard: it leaves room for the carrier post between the tips of neighbouring planets; it ' ...
+            'removes designs, and the selected design is sensitive to it.']), n(x('g_post,min')));
+    end
 end
 
 % the gear steel
 if ~isempty(grade)
     if planetary
-        who = byLang(lang, 'güneş ve planetler bu değerleri alır; nitrürlenmiş çember kendi değerlerini (σ_Hlim,ring, σ_Flim,ring) korur', ...
+        who = gbd.ui.byLang(lang, 'güneş ve planetler bu değerleri alır; nitrürlenmiş çember kendi değerlerini (σ_Hlim,ring, σ_Flim,ring) korur', ...
             'the sun and the planets take these values; the nitrided ring keeps its own (σ_Hlim,ring, σ_Flim,ring)');
     else
-        who = byLang(lang, 'kademenin iki dişlisi bu değerleri alır', 'both gears of the stage take these values');
+        who = gbd.ui.byLang(lang, 'kademenin iki dişlisi bu değerleri alır', 'both gears of the stage take these values');
     end
-    c{end + 1} = sprintf(byLang(lang, ['Dişli çeliği seçimi malzemenin kalite sınıfını belirler: σ_Hlim = %s ve ' ...
+    c{end + 1} = sprintf(gbd.ui.byLang(lang, ['Dişli çeliği seçimi malzemenin kalite sınıfını belirler: σ_Hlim = %s ve ' ...
         'σ_Flim = %s MPa (sementasyon çeliği, ISO 6336-5:2016, %s sınıfı); %s.'], ...
         ['The gear steel choice sets the quality grade of the material: σ_Hlim = %s and σ_Flim = %s MPa ' ...
         '(case-carburised steel, ISO 6336-5:2016, grade %s); %s.']), n(in.f.sHlim1), n(in.f.sFlim1), grade, who);
 end
 end
 
-function s = eventCycles(V, kind, lang)
-% The load cycles of each gear of the stage in one LD-01 event of 20 s, as a text; ''
-% when the rows of the speeds are missing.
+function [s, rule] = eventCycles(V, kind, names, lang)
+% The load cycles of each gear of the stage in one LD-01 event of 20 s, as a text, and
+% the rule that counts them (the meshes of a gear in one turn times its speed relative
+% to the mesh times 20/60 min); '' when the rows of the speeds are missing.
 s = '';
+rule = '';
 x = @(name) V(name).x;
 n = @(c) gbd.ui.fmt(round(c), lang);
 t = 20 / 60;                                % minutes of one event
@@ -212,13 +249,19 @@ if strcmp(kind, 'planetary')
     end
     N = x('N');
     c = [N * (x('n_s') - x('n_c')), x('n_p,rel'), N * x('n_c')] * t;
-    s = sprintf(byLang(lang, 'güneşte %s, planette %s, çemberde %s', '%s load cycles of the sun, %s of the planet and %s of the ring'), ...
-        n(c(1)), n(c(2)), n(c(3)));
+    s = sprintf(gbd.ui.byLang(lang, 'güneşte %s, planette %s, çemberde %s', ...
+        '%s load cycles of the sun, %s of the planet and %s of the ring'), n(c(1)), n(c(2)), n(c(3)));
+    rule = gbd.ui.byLang(lang, ['yük çevrimi = bir turdaki kavrama sayısı × göreli devir × 20/60: güneşte ' ...
+        'N·(n_s − n_c), planette n_p,rel, çemberde N·n_c'], ['load cycles = meshes in one turn × ' ...
+        'relative speed × 20/60: the sun N·(n_s − n_c), the planet n_p,rel, the ring N·n_c']);
 else
-    if ~all(isKey(V, {'n_out', 'z_1', 'z_2'}))
+    if ~all(isfield(names, {'n', 'z1', 'z2'})) || ~all(isKey(V, {names.n, names.z1, names.z2}))
         return
     end
-    c = x('n_out') * [1, x('z_1') / x('z_2')] * t;
-    s = sprintf(byLang(lang, 'pinyonda %s, çarkta %s', '%s load cycles of the pinion and %s of the gear'), n(c(1)), n(c(2)));
+    c = x(names.n) * [1, x(names.z1) / x(names.z2)] * t;
+    s = sprintf(gbd.ui.byLang(lang, 'pinyonda %s, çarkta %s', '%s load cycles of the pinion and %s of the gear'), ...
+        n(c(1)), n(c(2)));
+    rule = sprintf(gbd.ui.byLang(lang, 'pinyonda %s·20/60, çarkta %s·%s/%s·20/60', ...
+        'the pinion %s·20/60, the gear %s·%s/%s·20/60'), names.n, names.n, names.z1, names.z2);
 end
 end

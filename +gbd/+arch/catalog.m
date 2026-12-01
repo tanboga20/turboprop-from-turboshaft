@@ -68,21 +68,36 @@ function [C, types] = catalog()
 %   gbd.trace.guideChecks), next (the later steps it feeds, by title and id, or that it
 %   is the last) and assumptions (its fixed assumptions in plain words). The shared
 %   builders of gbd.arch.entries write the guide of the steps the architectures share
-%   from the rows they build: parallelStage and planetaryStage (any stage; planetaryStage
+%   from the rows they are given and say only what follows from them: parallelStage and
+%   planetaryStage (any stage, each defining the rating factors it uses; planetaryStage
 %   reads opt.ratio, the lead row of the ratio before it that drives its sun, none for a
-%   sun the engine output shaft drives), shafts, bearings, critical, mass and select. An
-%   architecture adds what is its own through the field guide of its texts
-%   (gbd.arch.entries.texts): sentences after the builder's purpose, its own relations
-%   before the builder's (method and design: its moments, spans, part masses, ratios),
-%   its next steps and assumptions after the builder's, the loads of each of its shafts
-%   (guide.shafts, for gbd.arch.entries.shafts) and the span and disc of each of its
-%   shafts (guide.spans, for gbd.arch.entries.critical); the guide of its own entry
-%   teeth.rules it writes itself with gbd.trace.guide (gbd.arch.m1.run, gbd.arch.m4.run).
-%   So a new architecture (M2, M0, M3) gets the six parts of every shared step from the
-%   builders and gives only these: its stage indices and opt.ratio, its own relations,
-%   next steps and assumptions. A guide text names no raw id: its symbols are those of
-%   the tables (F_t1, σ_H,sp), typeset on the page (gbd.ui.typesetHtml). The tests check
-%   every entry of a trace with verifyGuide and verifyTraceTexts.
+%   sun the engine output shaft drives), shafts, bearings (planet-bearing text only for
+%   the planetary stages given, gear-shaft text only for the gear shafts given), critical
+%   (no part 'next' of its own: which later step reads its rows is the architecture's
+%   to say), mass (part texts only for the parts given) and select (the offset limit only
+%   for keys with an offset, one speed limit per stage, the group reading only for two or
+%   more groups). An architecture adds what is its own through the field guide of its
+%   texts (gbd.arch.entries.texts), whose fields are, each optional: purpose_tr/en
+%   (after the builder's purpose), method_tr/en and design (before the builder's: its own
+%   relations, its moments, spans and part masses), meaning_tr/en, next_tr/en and
+%   assumptions_tr/en (after the builder's), and the data some builders read: shafts (the
+%   loads of each of its shafts, gbd.arch.entries.shafts), spans (the span and disc of
+%   each of its shafts, gbd.arch.entries.critical), hunt (the meshes whose hunting teeth
+%   it names, each a rule or a preference, gbd.arch.entries.select) and ranked (true when
+%   an automatic run ranks its selected design, so that select names arch.select). Shared
+%   helpers give the items several architectures need: gbd.arch.entries.planetaryMass
+%   (the part masses of a planetary stage), ratioItems (the ratios of the selected
+%   design), teethFunnel (the funnel and strongest filter of teeth.rules) and undercut
+%   (the undercut limit, the search ranges below it and the design's teeth). The guide of
+%   its own entry teeth.rules an architecture writes itself with gbd.trace.guide
+%   (gbd.arch.m1.run, gbd.arch.m4.run). No builder text can be replaced; a statement a
+%   builder cannot derive from its rows comes from the architecture in these fields. So
+%   a new architecture (M2, M0, M3) gets the six parts of every shared step from the
+%   builders and gives its stage indices and opt.ratio, its own relations, meaning, next
+%   steps (those of layout.critical among them) and assumptions, and the data above. A
+%   guide text names no raw id: its symbols are those of the tables (F_t1, σ_H,sp),
+%   typeset on the page (gbd.ui.typesetHtml). The tests check every entry of a trace with
+%   verifyGuide (the next steps against the sources' flow among them) and verifyTraceTexts.
 %   The result views (gbd.report.summaryText, gbd.report.figures, gbd.report.writeHtml,
 %   GearboxDesigner) take these two handles from the catalog of the run (res.catalog)
 %   by the code of the shown architecture (res.arch); of a design L they read no field

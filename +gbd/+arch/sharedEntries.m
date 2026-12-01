@@ -19,8 +19,11 @@ function E = sharedEntries(S, in)
 %   (gbd.arch.unusedInputs). Each entry carries its guide (gbd.trace.guide) in both
 %   languages: purpose, relations, this design's numbers (gbd.trace.guideCalc), what the
 %   result means (its checks with their margins), the steps it feeds and its assumptions.
+%   The steps an entry feeds are those whose rows cite it; arch.select, the ranking of an
+%   automatic run, only when S.architecture is 'auto'.
 
-E = [torqueEntry(S, in), ratioEntry(in), tipEntry(S)];
+auto = strcmp(char(S.architecture), 'auto');
+E = [torqueEntry(S, in), ratioEntry(in, auto), tipEntry(S)];
 end
 
 function e = torqueEntry(S, in)
@@ -66,7 +69,8 @@ note_tr = [note_tr sprintf(' %s bu sürümde boyutlandırmaya girmez; sonraki a�
 note_en = [note_en sprintf(' %s do not enter the sizing in this version; later stages use them.', ...
     listText(unused, 'and'))];
 V = gbd.trace.guideValues(inputs, outputs);
-G = {torqueGuide(V, 'tr'), torqueGuide(V, 'en')};
+stages = stageIds(S);
+G = {torqueGuide(V, stages, 'tr'), torqueGuide(V, stages, 'en')};
 e = gbd.trace.entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervane mili torku', ...
     'Design torque, design power and propeller shaft torque', ...
     ['\omega_{out} = \frac{2\pi\,n_{out}}{60},\quad \omega_{prop} = \frac{2\pi\,n_{prop}}{60},\quad ' ...
@@ -84,7 +88,7 @@ e = gbd.trace.entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervan
     gbd.trace.noChecks(), note_tr, note_en, G{:});
 end
 
-function e = ratioEntry(in)
+function e = ratioEntry(in, auto)
 inputs = gbd.trace.inTable({
     'n_out',   in.n_PT,    'rpm',  'parametre: n_out_rpm'
     'n_prop',  in.n_prop,  'rpm',  'parametre: n_prop_rpm'
@@ -96,7 +100,7 @@ outputs = gbd.trace.outTable({
     'i_high',    (1 + in.i_tol) * in.i_target,  '–'
     });
 V = gbd.trace.guideValues(inputs, outputs);
-G = {ratioGuide(V, 'tr'), ratioGuide(V, 'en')};
+G = {ratioGuide(V, auto, 'tr'), ratioGuide(V, auto, 'en')};
 e = gbd.trace.entry('derived.ratio', 'Hedef dişli oranı ve oran penceresi', ...
     'Target gear ratio and ratio window', ...
     ['i_{target} = \frac{n_{out}}{n_{prop}},\quad i_{low} = (1 - i_{tol})\,i_{target},\quad ' ...
@@ -165,6 +169,31 @@ e = gbd.trace.entry('derived.tip', 'Pervane uç Mach sayısı (seyirde ve statik
      'well when it is given.'], G{:});
 end
 
+function ids = stageIds(S)
+% The ids of the stage entries of the architecture a forced run shows (stage1, stage2,
+% ... by the stages of its catalog entry); {} in an automatic run, whose shown
+% architecture is not known yet.
+ids = {};
+code = char(S.architecture);
+C = gbd.arch.catalog();
+k = find(strcmp({C.code}, code), 1);
+if ~isempty(k)
+    ids = arrayfun(@(j) sprintf('stage%d', j), 1:numel(C(k).stages), 'UniformOutput', false);
+end
+end
+
+function s = stageText(ids, lang)
+% The stage steps as the part 'next' of derived.torque names them.
+if isempty(ids)
+    s = gbd.ui.byLang(lang, 'Kademe adımları (stage1 ve sonrakiler)', 'The stage steps (stage1 and those after it)');
+elseif isscalar(ids)
+    s = sprintf(gbd.ui.byLang(lang, '%s (Kademe adımı)', '%s (The stage step)'), ids{1});
+else
+    s = sprintf(gbd.ui.byLang(lang, '%s (Kademe adımları)', '%s (The stage steps)'), ...
+        listText(ids, gbd.ui.byLang(lang, 've', 'and')));
+end
+end
+
 function s = givenSource(id, x)
 % Source text of an optional parameter, saying so when it is not given (NaN) in the
 % words of the dictionary (src_not_given; the English page translates them).
@@ -185,7 +214,7 @@ end
 
 % ---------------------------------------------------------------- the guides
 
-function g = torqueGuide(V, lang)
+function g = torqueGuide(V, stages, lang)
 % The guide of derived.torque in lang.
 n = @(name) gbd.ui.fmt(V(name).x, lang);
 given = ~isnan(V('T_lim').x);
@@ -218,7 +247,8 @@ if strcmp(lang, 'tr')
          'T_design = max(T_TO; T_lim),  P_design = T_design·ω_out/1000']
         ['Pervane mili torku, tasarım gücünün pervane devrindeki torkudur (kayıpsız aktarım):' newline ...
          'T_prop,design = 1000·P_design/ω_prop']
-        ['Kısa süreli tork, geçici tork katsayısı K_tr ile (LD-01: %137,5 tork, 20 s):' newline ...
+        ['Kısa süreli tork, geçici tork katsayısı K_tr ile (LD-01: %137,5 tork, 20 s); statik ' ...
+         'kontrollere ve millerin sınır yüküne girer:' newline ...
          'T_tr = K_tr·T_design,  T_prop,tr = K_tr·T_prop,design']};
     if given
         why = sprintf('T_lim = %s N·m verildiği için T_design kalkış torku ile bu sınırın büyüğüdür: %s N·m.', ...
@@ -230,7 +260,7 @@ if strcmp(lang, 'tr')
         'katıdır: %s N·m; bu yüzden en büyük torku pervane mili ve son kademe taşır.'], ...
         gbd.ui.fmt(V('n_out').x / V('n_prop').x, lang), n('T_prop,design'))};
     next = {
-        ['stage1 ve sonraki kademe adımları: T_design kademelerin boyutlandırma torkudur, K_tr statik ' ...
+        [stageText(stages, 'tr') ': T_design kademelerin boyutlandırma torkudur, K_tr statik ' ...
          'kontrolün katsayısıdır.']
         ['layout.shafts (Miller): T_design ve T_prop,design millerin torkudur; K_tr ile sınır yükteki ' ...
          'torkları verir.']};
@@ -238,14 +268,12 @@ if strcmp(lang, 'tr')
         ['Torklar kayıpsızdır: dişli ve rulman kayıpları ihmal edilir (verim 1); pervane mili torku bu ' ...
          'yüzden biraz yüksek, yani tutucudur.']
         ['Tasarım torku sürekli çalışmanın torkudur: dişliler bu torkta 10¹⁰ çevrime göre ' ...
-         'derecelendirilir; görev profili (A-05) yalnız rulman ömrüne uygulanır.']
-        sprintf(['K_tr = %s, LD-01''in geçici torkudur (20 s); statik kontrollere ve millerin sınır yüküne ' ...
-         'girer.'], n('K_tr'))
+         'hesaplanır; görev profili (A-05) yalnız rulman ömrüne uygulanır.']
         'Devirler sabittir: %110 aşırı hız yalnız rulmanların statik emniyetine ve DN değerine girer.'};
 else
     purpose = ['This step finds the torques the run uses: the take-off torque T_TO from the take-off ' ...
-        'power and output speed of the engine; from it and, when given, the torque limit of the engine ' ...
-        'the design torque T_design; the propeller shaft torque and the short-time (transient) torques. ' ...
+        'power and output speed of the engine; then the design torque T_design from it and, when given, ' ...
+        'the engine torque limit; the propeller shaft torque and the short-time (transient) torques. ' ...
         'The gears, shafts and bearings are sized with T_design; the transient torques are those of the ' ...
         'static checks and of the limit load.'];
     method = {
@@ -256,7 +284,8 @@ else
          'T_design = max(T_TO, T_lim),  P_design = T_design·ω_out/1000']
         ['The propeller shaft torque is the torque of the design power at the propeller speed (lossless ' ...
          'transmission):' newline 'T_prop,design = 1000·P_design/ω_prop']
-        ['The short-time torque, with the transient torque factor K_tr (LD-01: 137.5 % torque, 20 s):' newline ...
+        ['The short-time torque, with the transient torque factor K_tr (LD-01: 137.5 % torque, 20 s); it ' ...
+         'enters the static checks and the limit load of the shafts:' newline ...
          'T_tr = K_tr·T_design,  T_prop,tr = K_tr·T_prop,design']};
     if given
         why = sprintf(['As T_lim = %s N·m is given, T_design is the larger of the take-off torque and this ' ...
@@ -268,8 +297,8 @@ else
         'times the design torque: %s N·m; this is why the propeller shaft and the last stage carry the ' ...
         'largest torque.'], gbd.ui.fmt(V('n_out').x / V('n_prop').x, lang), n('T_prop,design'))};
     next = {
-        ['stage1 and the stage steps after it: T_design is the sizing torque of the stages, K_tr the ' ...
-         'factor of the static check.']
+        [stageText(stages, 'en') ': T_design is the sizing torque of the stages, K_tr the factor of ' ...
+         'the static check.']
         ['layout.shafts (Shafts): T_design and T_prop,design are the torques of the shafts; with K_tr they ' ...
          'give the torques at limit load.']};
     assumptions = {
@@ -277,14 +306,12 @@ else
          'shaft torque is therefore slightly high, that is conservative.']
         ['The design torque is the torque of continuous running: the gears are rated at it for 10¹⁰ ' ...
          'cycles; the mission profile (A-05) is applied to the bearing life only.']
-        sprintf(['K_tr = %s is the transient torque of LD-01 (20 s); it enters the static checks and the ' ...
-         'limit load of the shafts.'], n('K_tr'))
         'The speeds are constant: the 110 % overspeed enters only the static safety and the DN value of the bearings.'};
 end
 g = gbd.trace.guide(purpose, method, gbd.trace.guideCalc(V, items, lang), meaning, next, assumptions);
 end
 
-function g = ratioGuide(V, lang)
+function g = ratioGuide(V, auto, lang)
 % The guide of derived.ratio in lang.
 n = @(name) gbd.ui.fmt(V(name).x, lang);
 items = {{'Hedef oran ve oran penceresi.', 'Target ratio and ratio window.', ...
@@ -300,7 +327,11 @@ if strcmp(lang, 'tr')
     meaning = {'Bu adımda kontrol yok.', sprintf(['Bir takımın toplam oranı i_low ile i_high arasında ' ...
         'olmalıdır; bu, pervane devrinde yaklaşık ±%s rpm''lik bir sapmaya karşılık gelir.'], dn)};
     next = {'arch.screen (Mimari elemesi): i_target her mimarinin oran penceresiyle karşılaştırılır.'
-        'teeth.rules (Diş sayısı kuralları): i_low–i_high, diş takımlarının oran penceresidir.'};
+        'teeth.rules (Diş sayısı kuralları): i_low–i_high, diş takımlarının oran penceresidir.'
+        'select (Tasarım seçimi): i_target, seçilen tasarımın oran hatasının ölçüsüdür.'};
+    if auto
+        next{end + 1} = 'arch.select (Mimari seçimi): mimarilerin oran hataları da i_target ile ölçülür.';
+    end
     assumptions = {sprintf(['Tolerans i_tol = %s gereksinimin (SYS-02) değeridir; devirler sabit çalışma ' ...
         'noktalarıdır ve dişli kutusunun tek, sabit bir oranı vardır.'], n('i_tol'))};
 else
@@ -313,7 +344,11 @@ else
     meaning = {'This step has no checks.', sprintf(['The overall ratio of a tooth set must lie between i_low ' ...
         'and i_high; this is a deviation of about ±%s rpm in the propeller speed.'], dn)};
     next = {'arch.screen (Architecture screening): i_target is compared with the ratio window of each architecture.'
-        'teeth.rules (Tooth-count rules): i_low–i_high is the ratio window of the tooth sets.'};
+        'teeth.rules (Tooth-count rules): i_low–i_high is the ratio window of the tooth sets.'
+        'select (Design selection): i_target is the measure of the ratio error of the selected design.'};
+    if auto
+        next{end + 1} = 'arch.select (Architecture selection): the ratio errors of the architectures are against i_target too.';
+    end
     assumptions = {sprintf(['The tolerance i_tol = %s is the value of the requirement (SYS-02); the speeds ' ...
         'are fixed operating points and the gearbox has one fixed ratio.'], n('i_tol'))};
 end
@@ -330,7 +365,7 @@ items = {{'Uç Mach sayıları, en yüksek pervane devri ve en küçük oran.', 
     {'n_prop,max', '60·√((M_tip,max·a)² − (V_cruise/3.6)²)/(π·D·n_cr/100)', ...
      @(v) 60 * sqrt((v('M_tip,max') * v('a'))^2 - (v('V_cruise') / 3.6)^2) / (pi * v('D') * v('n_cr') / 100)}, ...
     {'i_min', 'n_out/n_prop,max', @(v) v('n_out') / v('n_prop,max')}}};
-[meaning, k, margin] = gbd.trace.guideChecks(checks, lang);
+[meaning, k, margin] = gbd.trace.guideChecks(checks, lang, {}, 'Units', V);
 pct = gbd.ui.fmt(100 * margin, lang, 'Significant', 2);
 if strcmp(lang, 'tr')
     purpose = ['Bu adım pervane ucunun Mach sayısını seyirde ve yerde (statik) bulur ve sınırlarıyla ' ...
@@ -345,13 +380,18 @@ if strcmp(lang, 'tr')
         ['En yüksek pervane devri, seyirde M_tip = M_tip,max yapan devirdir; en küçük oran motor çıkış ' ...
          'devrinin bu devre oranıdır:' newline ...
          'n_prop,max = 60·√((M_tip,max·a)² − (V_cruise/3,6)²)/(π·D·n_cr/100),  i_min = n_out/n_prop,max']};
-    if k > 0
-        meaning{end + 1} = sprintf(['Belirleyici kontrol %s (pay %%%s): pervane devri n_prop,max''ı ' ...
+    if k > 0 && strcmp(checks(k).quantity, 'M_tip,0')
+        meaning{end + 1} = sprintf(['Belirleyici kontrol M_tip,0 (pay %%%s): yerdeki (statik) uç hızı ' ...
+            'sınırına en yakındır; daha düşük bir pervane devri n_prop ya da daha küçük bir çap D onu ' ...
+            'düşürür.'], pct);
+    elseif k > 0
+        meaning{end + 1} = sprintf(['Belirleyici kontrol %s (pay %%%s): seyirde pervane devri n_prop,max''ı ' ...
             'aşamaz; daha düşük bir pervane devri (daha büyük oran) ya da daha küçük bir çap uç Mach ' ...
             'sayısını düşürür.'], checks(k).quantity, pct);
     end
-    next = {['arch.screen (Mimari elemesi): mimariler bu pervane devrinin verdiği hedef orana göre elenir. ' ...
-        'i_min, parametre modelinin pervane devrine koyduğu üst sınırın karşılığıdır; boyutlandırmaya girmez.']};
+    next = {['arch.screen (Mimari elemesi): koşu ona ancak bu kontroller sağlanınca geçer; bu adımın ' ...
+        'çıktıları sonraki hesaplara girmez. i_min, parametre modelinin pervane devrine koyduğu üst ' ...
+        'sınırın karşılığıdır.']};
     assumptions = {
         'Atmosfer ISA''dır (standart gün); seyir hızı ve irtifası tek bir tasarım noktasıdır.'
         ['Statik uç Mach sayısının 1''in altında kalması her zaman denetlenir; ayrı bir statik sınır ' ...
@@ -371,14 +411,18 @@ else
         ['The highest propeller speed is the one at which M_tip = M_tip,max in cruise; the smallest ratio ' ...
          'is the engine output speed over it:' newline ...
          'n_prop,max = 60·√((M_tip,max·a)² − (V_cruise/3.6)²)/(π·D·n_cr/100),  i_min = n_out/n_prop,max']};
-    if k > 0
-        meaning{end + 1} = sprintf(['The check that governs is %s (margin %s %%): the propeller speed cannot ' ...
-            'exceed n_prop,max; a lower propeller speed (a larger ratio) or a smaller diameter lowers the ' ...
-            'tip Mach number.'], checks(k).quantity, pct);
+    if k > 0 && strcmp(checks(k).quantity, 'M_tip,0')
+        meaning{end + 1} = sprintf(['The check that governs is M_tip,0 (margin %s %%): the static tip speed ' ...
+            'on the ground is nearest its limit; a lower propeller speed n_prop or a smaller diameter D ' ...
+            'lowers it.'], pct);
+    elseif k > 0
+        meaning{end + 1} = sprintf(['The check that governs is %s (margin %s %%): in cruise the propeller ' ...
+            'speed cannot exceed n_prop,max; a lower propeller speed (a larger ratio) or a smaller diameter ' ...
+            'lowers the tip Mach number.'], checks(k).quantity, pct);
     end
-    next = {['arch.screen (Architecture screening): the architectures are screened by the target ratio this ' ...
-        'propeller speed gives. i_min matches the upper limit the parameter model puts on the propeller ' ...
-        'speed; it does not enter the sizing.']};
+    next = {['arch.screen (Architecture screening): the run goes on to it only when these checks hold; the ' ...
+        'outputs of this step enter no later calculation. i_min matches the upper limit the parameter ' ...
+        'model puts on the propeller speed.']};
     assumptions = {
         'The atmosphere is the ISA (standard day); the cruise speed and altitude are one design point.'
         'The static tip Mach number staying below 1 is always checked, and a separate static limit when it is given.'};

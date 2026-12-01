@@ -6,9 +6,11 @@ function html = typesetHtml(text)
 %   in trace symbols. Every symbol with an underscore (gbd.trace.symbolPattern: F_t1,
 %   σ_H,sp, n_sets,N=3) is written by gbd.ui.symbolHtml, its subscript set lower
 %   (F<sub>t1</sub>); a power written ^(…) or ^x is set as a superscript, its content
-%   typeset in turn ((C/P_100)^(10/3), K_Hβ^(N_F)); superscript characters (d_o⁴, 10⁶)
-%   stay as they are. Every other character is escaped (gbd.ui.esc), so the HTML shows no
-%   underscore of a symbol. gbd.report.entryHtml writes the guide of an entry with it.
+%   typeset in turn ((C/P_100)^(10/3), K_Hβ^(N_F), 10^−6 with its sign); a caret with no
+%   power after it, or with an unclosed parenthesis, stays as written; superscript
+%   characters (d_o⁴, 10⁶) stay as they are. Every other character is escaped
+%   (gbd.ui.esc), so the HTML shows no underscore of a symbol. gbd.report.entryHtml
+%   writes the guide of an entry with it.
 
 text = char(text);
 k = find(text == '^', 1);
@@ -35,7 +37,11 @@ if ~isempty(rest) && rest(1) == '('
     power = rest(2:stop - 1);
     rest = rest(stop + 1:end);
 else
-    power = regexp(rest, '^[^\s·/+\-−=(),;:]*', 'match', 'once');
+    power = regexp(rest, '^[−-]?[^\s·/+\-−=(),;:]*', 'match', 'once');
+    if isempty(regexprep(power, '^[−-]', ''))     % no power after the caret: as written
+        html = [before gbd.ui.esc('^') gbd.ui.typesetHtml(rest)];
+        return
+    end
     rest = rest(numel(power) + 1:end);
 end
 html = [before '<sup>' gbd.ui.typesetHtml(power) '</sup>' gbd.ui.typesetHtml(rest)];

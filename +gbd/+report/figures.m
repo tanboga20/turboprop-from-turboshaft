@@ -262,8 +262,9 @@ end
 function parts = massRows(e, T)
 % The parts of the mass entry e ([] when there is none): its outputs m_* in kg but the
 % total and the shares of a part (gbd.arch.entries.massShares: m_shaft,prop of
-% m_shafts), in trace order, with their label; the housing, accessory drives and misc
-% parts are the rough estimates.
+% m_shafts), in trace order, with their label (that of its name before a stage tag, the
+% tagged name after it: "Güneş dişlisi (m_sun,2)"); the housing, accessory drives and
+% misc parts are the rough estimates.
 parts = struct('name', {}, 'label', {}, 'mass', {}, 'rough', {});
 if isempty(e)
     return
@@ -273,8 +274,12 @@ for k = 1:height(e.outputs)
     if startsWith(name, 'm_') && ~any(strcmp(name, [{'m_total'}, gbd.arch.entries.massShares()])) ...
             && strcmp(e.outputs.unit{k}, 'kg')
         label = name;
-        if isfield(T, ['part_' name])
-            label = T.(['part_' name]);
+        base = strtok(name, ',');                    % a part of a tagged stage: m_sun,2
+        if isfield(T, ['part_' base])
+            label = T.(['part_' base]);
+            if ~strcmp(base, name)
+                label = sprintf('%s (%s)', label, name);
+            end
         end
         parts(end + 1) = struct('name', name, 'label', label, 'mass', e.outputs.value{k}, ...
             'rough', any(strcmp(name, {'m_housing', 'm_accessory', 'm_misc'}))); %#ok<AGROW>

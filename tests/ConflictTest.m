@@ -106,6 +106,10 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifySubstring(c.msg_en, ['i = 12.94, outside the ratio window of the forced architecture (M4), ' ...
                 '2.566 – 10.000']);
             tc.verifyFalse(contains(c.msg_tr, 'seçilebilir'));
+            % the window written rounded inward, as the screening writes it
+            lo = gbd.ui.fmt(gbd.arch.hull('M4', 'offset', 'any', 'lo'), 'tr', 'Decimals', 3, 'Round', 'up');
+            hi = gbd.ui.fmt(gbd.arch.hull('M4', 'offset', 'any', 'hi'), 'tr', 'Decimals', 3, 'Round', 'down');
+            tc.verifySubstring(c.msg_tr, sprintf('oran penceresi %s – %s dışında', lo, hi));
         end
 
         function testSelectableArchitecturesAndTheirChoices(tc)

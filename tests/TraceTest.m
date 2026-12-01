@@ -159,7 +159,8 @@ classdef TraceTest < matlab.unittest.TestCase
             % gbd.trace.guideCalc writes a relation with the values of the entry's rows in
             % the format of each language, keeps a quantity computed on the way for the
             % relations after it, leaves out a relation whose symbol has no value, and
-            % leaves out a relation that does not give the value of its row
+            % leaves out a relation that does not give the value of its row; it keeps a
+            % sentence item marked as one and leaves out a heading without a line
             V = gbd.trace.guideValues({'T', 388.483, 'N·m', 'iz: a'; 'β', 15, '°', 'iz: a'}, ...
                 {'d_1', 64.18706, 'mm'; 'F_t1', 2000 * 388.483 / 64.18706, 'N'});
             items = {{'Kuvvet.', 'Force.', {'F_t1', '2000·T/d_1', @(v) 2000 * v('T') / v('d_1')}, ...
@@ -176,6 +177,12 @@ classdef TraceTest < matlab.unittest.TestCase
                 {'F_t1', '2000·T/d_1', @(v) 2000 * v('T') / v('d_1')}}};
             tc.verifyEqual(gbd.trace.guideCalc(V, bad, 'en'), ...
                 {['Force.' newline 'F_t1 = 2000·T/d_1 = 2000·388.48/64.187 = 12,105 N']});
+            % a sentence marked as one (a struct of tr and en) is kept as written; a
+            % heading of its labels alone, without a line, is left out
+            items = {struct('tr', 'Değerler adımdan gelir.', 'en', 'The values come from the step.'), ...
+                {'Başlık.', 'Heading.'}, {'Yok.', 'None.', {'z', 'y_1', @(v) v('y_1')}}};
+            tc.verifyEqual(gbd.trace.guideCalc(V, items, 'tr'), {'Değerler adımdan gelir.'});
+            tc.verifyEqual(gbd.trace.guideCalc(V, items, 'en'), {'The values come from the step.'});
         end
 
         function testGuideChecksGiveTheMargins(tc)

@@ -27,11 +27,18 @@ function e = mass(id, txt, lead, parts, m, env, in)
 %   txt.guide, the relations of its own part masses and housing (method and design;
 %   gbd.arch.entries.planetaryMass gives those of a planetary stage) and two data fields:
 %     envelope   what sets the envelope diameter D_z of the housing: 'ring' (the outer
-%                diameter of the ring, D_h) or 'gear' (the tip of the largest gear);
+%                diameter of the ring, D_h), the symbol of the outer diameter of a
+%                tagged ring ('D_h,2'), or 'gear' (the tip of the largest gear);
 %                without it the reading names D_z alone
 %     propShaft  the checks of the propeller shaft (gbd.arch.entries.shaftChecks of
 %                layout.shafts): the one that governs is the one the reading names as
-%                sizing the propeller shaft, with the loads it takes
+%                sizing the propeller shaft, with the loads it takes (the fatigue check:
+%                the fully reversed moment M_1P + m_p·g·a_p/1000 at the outer bearing,
+%                the torque T_prop,design and the thrust F_thrust; the limit-load
+%                checks: M_lim,prop with M_gyro, K_tr·T_prop,design and F_thrust; legacy
+%                rgb_layout and shaft_check). Required when m has prop_shaft: error
+%                gbd:arch:propShaft without it
+%   The share rows (m_shaft,prop) are those gbd.arch.entries.massShares lists.
 inputs = [lead; {
     'ρ',            in.rho_steel,       'kg/mm³',  'varsayım: rgb_inputs.rho_steel'
     'ρ_al',         in.rho_al,          'kg/mm³',  'varsayım: rgb_inputs.rho_al (A357 döküm gövde)'
@@ -41,9 +48,10 @@ inputs = [lead; {
     's_misc',       in.misc_share,      '–',       'varsayım: rgb_inputs.misc_share'
     'm_max',        in.m_max,           'kg',      'parametre: m_max_kg (SYS-06)'
     }];
+shares = gbd.arch.entries.massShares();     % shares{1}: the propeller shaft's, m.prop_shaft
 shaftRows = {'m_shafts', m.shafts, 'kg'};
 if isfield(m, 'prop_shaft')
-    shaftRows(end + 1, :) = {'m_shaft,prop', m.prop_shaft, 'kg'};
+    shaftRows(end + 1, :) = {shares{1}, m.prop_shaft, 'kg'};
 end
 outputs = [parts; shaftRows; {
     'm_bearings',   m.bearings,   'kg'
@@ -55,13 +63,17 @@ outputs = [parts; shaftRows; {
 checks = gbd.trace.check('m_total', m.total, '<=', in.m_max);
 V = gbd.trace.guideValues(inputs, outputs);
 names = [reshape(parts(:, 1), 1, []), {'m_shafts', 'm_bearings', 'm_housing', 'm_accessory'}];
-data = struct('envelope', '', 'propShaft', gbd.trace.noChecks());
+data = struct('envelope', '', 'propShaft', gbd.trace.noChecks(), 'share', shares{1});
 if isfield(txt, 'guide') && isstruct(txt.guide)
-    for f = reshape(fieldnames(data), 1, [])
+    for f = {'envelope', 'propShaft'}
         if isfield(txt.guide, f{1})
             data.(f{1}) = txt.guide.(f{1});
         end
     end
+end
+if isfield(m, 'prop_shaft') && isempty(data.propShaft)
+    error('gbd:arch:propShaft', ['The mass entry with the propeller shaft''s share needs the checks of ' ...
+        'that shaft (txt.guide.propShaft, gbd.arch.entries.shaftChecks).']);
 end
 G = cell(1, 2);
 for k = 1:2
@@ -152,8 +164,13 @@ function s = driver(V, name, data, lang)
 switch baseName(name)
     case 'm_housing'
         sets = '';
-        if strcmp(data.envelope, 'ring')
-            sets = gbd.ui.byLang(lang, 'çemberin dış çapının (D_h) belirlediği ', ', which the outer diameter of the ring (D_h) sets');
+        if strcmp(data.envelope, 'ring') || startsWith(data.envelope, 'D_h')
+            ring = data.envelope;
+            if strcmp(ring, 'ring')
+                ring = 'D_h';
+            end
+            sets = sprintf(gbd.ui.byLang(lang, 'çemberin dış çapının (%s) belirlediği ', ...
+                ', which the outer diameter of the ring (%s) sets'), ring);
         elseif strcmp(data.envelope, 'gear')
             sets = gbd.ui.byLang(lang, 'en büyük dişlinin diş başı çapının belirlediği ', ...
                 ', which the tip diameter of the largest gear sets');
@@ -177,7 +194,7 @@ switch baseName(name)
                 strjoin(items, ', '));
         end
     case 'm_shafts'
-        s = shaftDriver(V, name, data.propShaft, lang);
+        s = shaftDriver(V, name, data.propShaft, data.share, lang);
     case 'm_carrier'
         s = sprintf(gbd.ui.byLang(lang, ['%s planet dairesiyle ((d_s + 2·d_p)²), diş genişliğiyle (plaka ' ...
             't_c = 0,25·b) ve planet rulmanının belirlediği pim çapı d_pin ile büyür'], ['%s grows with the ' ...
@@ -198,44 +215,40 @@ switch baseName(name)
 end
 end
 
-function s = shaftDriver(V, name, checks, lang)
-% The shafts' sentence: the propeller shaft's share and the check of layout.shafts that
-% sizes it, with the loads that check takes.
+function s = shaftDriver(V, name, checks, prop, lang)
+% The shafts' sentence: the propeller shaft's share prop (a row of
+% gbd.arch.entries.massShares) and the check of layout.shafts that sizes it, with the
+% loads that check takes (legacy rgb_layout and shaft_check).
 n = @(x) gbd.ui.fmt(x, lang);
-if ~isKey(V, 'm_shaft,prop')
+if ~isKey(V, prop)
     s = sprintf(gbd.ui.byLang(lang, '%s mil çaplarıyla ve boylarıyla büyür', ...
         '%s grows with the shaft diameters and lengths'), name);
     return
 end
-p = V('m_shaft,prop').x;
+p = V(prop).x;
 part = share(100 * p / V(name).x, lang);
 if strcmp(lang, 'tr')
-    s = sprintf('m_shaft,prop = %s kg (%s içinde %s) pervane mili ve flanşıdır', n(p), name, part);
+    s = sprintf('%s = %s kg (%s içinde %s) pervane mili ve flanşıdır', prop, n(p), name, part);
 else
-    s = sprintf('m_shaft,prop = %s kg of %s (%s) is the propeller shaft and its flange', n(p), name, part);
+    s = sprintf('%s = %s kg of %s (%s) is the propeller shaft and its flange', prop, n(p), name, part);
 end
 [~, k, margin] = gbd.trace.guideChecks(checks, lang);
-if k == 0
-    s = [s gbd.ui.byLang(lang, '; çapını kademeler değil layout.shafts adımının kontrolleri belirler', ...
-        '; the checks of layout.shafts, not the stages, set its diameter')];
-    return
-end
 q = checks(k).quantity;
 pct = gbd.ui.fmt(100 * margin, lang, 'Significant', 2);
 if startsWith(q, 'n_f')
-    s = [s sprintf(gbd.ui.byLang(lang, ['. Çapını yorulma kontrolü %s belirler (pay %%%s): M_1P ve m_p·g·a_p kaynaklı ' ...
-        'eğilme ile pervane mili torku T_prop,design = 1000·P_design/ω_prop, sabit açıklık L_p ve konsol a_p ' ...
-        'üzerinde; kademeler onu boyutlandırmaz, M_gyro ise yalnız sınır yük kontrolüne girer'], ['. Its ' ...
-        'diameter is set by the fatigue check %s (margin %s %%): the bending from M_1P and m_p·g·a_p and the ' ...
-        'torque T_prop,design = 1000·P_design/ω_prop over the fixed span L_p and overhang a_p; the stages do ' ...
-        'not size it, and M_gyro enters only its limit-load check']), q, pct)];
+    s = [s sprintf(gbd.ui.byLang(lang, ['. Çapını yorulma kontrolü %s belirler (pay %%%s): dış rulmandaki tam ' ...
+        'değişken eğilme momenti M_1P + m_p·g·a_p/1000, pervane mili torku T_prop,design ve itki F_thrust ' ...
+        '(eksenel ortalama gerilme); kademeler onu boyutlandırmaz, M_gyro ise yalnız sınır yük kontrollerine ' ...
+        'girer'], ['. Its diameter is set by the fatigue check %s (margin %s %%): the fully reversed bending ' ...
+        'moment M_1P + m_p·g·a_p/1000 at the outer bearing, the torque T_prop,design and the thrust F_thrust ' ...
+        '(an axial mean stress); the stages do not size it, and M_gyro enters only its limit-load checks']), ...
+        q, pct)];
 else
-    s = [s sprintf(gbd.ui.byLang(lang, ['. Çapını sınır yük kontrolü %s belirler (pay %%%s): sınır momenti ' ...
-        'M_lim,prop = n_z·m_p·g·a_p/1000 + M_gyro, tork K_tr·T_prop,design ve itki F_thrust, sabit açıklık ' ...
-        'L_p ve konsol a_p üzerinde; kademeler onu boyutlandırmaz'], ['. Its diameter is set by the ' ...
-        'limit-load check %s (margin %s %%): the limit moment M_lim,prop = n_z·m_p·g·a_p/1000 + M_gyro, the ' ...
-        'torque K_tr·T_prop,design and the thrust F_thrust over the fixed span L_p and overhang a_p; the ' ...
-        'stages do not size it']), q, pct)];
+    s = [s sprintf(gbd.ui.byLang(lang, ['. Çapını sınır yük kontrolü %s belirler (pay %%%s): dış rulmandaki ' ...
+        'sınır momenti M_lim,prop = n_z·m_p·g·a_p/1000 + M_gyro, sınır tork K_tr·T_prop,design ve itki ' ...
+        'F_thrust; kademeler onu boyutlandırmaz'], ['. Its diameter is set by the limit-load check %s (margin ' ...
+        '%s %%): the limit moment M_lim,prop = n_z·m_p·g·a_p/1000 + M_gyro at the outer bearing, the limit ' ...
+        'torque K_tr·T_prop,design and the thrust F_thrust; the stages do not size it']), q, pct)];
 end
 end
 

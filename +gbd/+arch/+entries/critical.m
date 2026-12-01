@@ -22,15 +22,16 @@ function e = critical(id, txt, lead, shafts, prop, in)
 %   assumptions: the translational mode on rigid bearings (the forward critical speed
 %   lower on flexible bearings), a disc or the propeller as a point mass, the diametral
 %   inertia of the propeller left out (no gyroscopic effect, no whirl model; with it the
-%   first mode can fall to about half n_crit,prop), the backward whirl of DYN-05 and the torsional
-%   vibration of DYN-02 not checked. Its part 'next' is the architecture's own
+%   first mode can fall to about half n_crit,prop), the backward whirl of DYN-05 and the
+%   torsional vibration of DYN-02 not checked. Its part 'next' is the architecture's own
 %   (txt.guide.next_tr, next_en): which later step, if any, reads a row of this one
-%   depends on the architecture. The architecture gives, in txt.guide.spans, the span
-%   and the disc of each of its own shafts, a struct array with name (as in shafts), L
-%   (the symbol of its span, e.g. 'L_1'), disc (the row of its disc mass, e.g.
-%   'm_d,in') and support, what holds its ends ('bearings', or 'splines' for a floating
-%   shaft held by the splines at its ends), and in txt.guide.design the relation of each
-%   span ({'L_1', 'b_1 + ΔL_1', f, 'mm'}, gbd.trace.guideCalc).
+%   depends on the architecture. The architecture gives, in txt.guide.spans, the span and
+%   the disc of each of its own shafts, a struct array with name (as in shafts), L (the
+%   symbol of its span, e.g. 'L_1'), disc (the row of its disc mass, e.g. 'm_d,in') and
+%   support, what holds its ends ('bearings', or 'splines' for a floating shaft held by
+%   the splines at its ends; without the field no support is named, and any other value is
+%   error gbd:arch:support), and in txt.guide.design the relation of each span ({'L_1',
+%   'b_1 + ΔL_1', f, 'mm'}, gbd.trace.guideCalc).
 
 shafts = [shafts; {'prop', struct('sh', prop.sh, 'n', in.n_prop, 'n_cr', prop.n_cr), ...
     'parametre: n_prop_rpm'}];
@@ -66,7 +67,12 @@ if isfield(txt, 'guide') && isfield(txt.guide, 'spans')
 end
 supports = {};
 if isfield(spans, 'support')
-    supports = unique({spans.support});
+    given = {spans.support};
+    if ~all(cellfun(@(x) ischar(x) && any(strcmp(x, {'bearings', 'splines'})), given))
+        error('gbd:arch:support', ['The support of each span (txt.guide.spans) is ''bearings'' or ' ...
+            '''splines''.']);
+    end
+    supports = unique(given);
 end
 G = cell(1, 2);
 for k = 1:2

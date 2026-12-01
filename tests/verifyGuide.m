@@ -13,11 +13,11 @@ function verifyGuide(tc, E)
 %       relation writes in its symbols (a constant such as 2000); numbers are compared
 %       by value, so a thousands separator the English leaves out in the arguments of a
 %       function, or a power of ten (7.85·10⁻⁶), reads as the number it is;
-%     - its part 'next' names only later entries of E: every id it names (an id of the
-%       known prefixes derived, arch, layout or teeth, stage<k>, mass or select written as
-%       "mass (" or "select (", as an id is followed by its title, and any other token of
-%       the form word.word that is the id of an entry of E; an id may end a sentence) is
-%       the id of an entry after it; it names at least one, or
+%     - its part 'next' names only later entries of E: every id it names (stage<k>, mass
+%       or select written as "mass (" or "select (", as an id is followed by its title,
+%       and every token of the form word.word, a mistyped id such as layuot.shafts
+%       included; an id may end a sentence) is the id of an entry after it; it names at
+%       least one, or
 %       says that the step is the last ("son adım", "last step"), which only the last
 %       entry of its run may say: the last entry of E, or select when arch.select follows
 %       it (the end of an architecture run in an automatic run);
@@ -69,14 +69,13 @@ for j = 1:numel(E)
 end
 end
 
-function named = namedIds(txt, ids)
-% The entry ids a part 'next' names: the ids of the known forms, and any other token of
-% the form word.word that is one of ids (the ids of the entries checked). An id may be
-% followed by the period that ends its sentence.
-named = regexp(txt, '(?<![\w.])((derived|arch|layout|teeth)\.\w+|stage\d+)(?!\w|\.\w)', 'match');
-named = [named, regexp(txt, '(?<![\w.])(mass|select)(?= \()', 'match')];
-other = regexp(txt, '(?<![\w.])[a-z]+\.[a-z]\w*(?!\w|\.\w)', 'match');
-named = unique([named, other(ismember(other, ids))]);
+function named = namedIds(txt, ~)
+% The entry ids a part 'next' names: stage<k>, mass and select before their title, and
+% every token of the form word.word, which is an entry id or a mistyped one, never a
+% word of the text (the guides write no other such token). An id may be followed by the
+% period that ends its sentence.
+named = regexp(txt, '(?<![\w.])(stage\d+|[a-z]+\.[a-z]\w*)(?!\w|\.\w)', 'match');
+named = unique([named, regexp(txt, '(?<![\w.])(mass|select)(?= \()', 'match')]);
 end
 
 function verifyNumbers(tc, e, design, lang, what)

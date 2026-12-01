@@ -29,13 +29,19 @@ function c = gearAssumptions(V, in, lang, kind, names)
 %       10^5, while one LD-01 event (20 s) gives each gear of this stage its load cycles:
 %       n·20/60 for the pinion and n·z_1/z_2·20/60 for the gear; N·(n_s − n_c)·20/60
 %       for the sun, n_p,rel·20/60 for the planet and N·n_c·20/60 for the ring; above
-%       10^3 cycles the static root check is optimistic, Z_NT,st still holds;
+%       10^3 cycles the static root check is optimistic, Z_NT,st still holds. A planetary
+%       stage's cycles read its own rows N, n_s, n_c and n_p,rel: one it does not find (a
+%       renamed or tagged row) is error gbd:arch:cycles; a parallel stage's read the rows
+%       n, z1 and z2 of names, which its architecture gives as lead rows, and without them
+%       the sentence of the cycles is left out;
 %     - scuffing, micropitting and flank fracture not rated, the pitch line speed limit
 %       not a lubrication check, the torques lossless;
 %     - a planetary stage: the ring cut with a full addendum, its tip below the root
 %       form circle of the planet, the planet's start of active profile not checked;
-%       the post gap g_post,min a rule of the earlier project, not of a standard, which
-%       tightens as N grows and removes the higher planet counts and the larger planets;
+%       the post gap g_post,min a rule of the earlier project, not of a standard: the
+%       sizing skips each module with a smaller gap (legacy size_stage2), so more or
+%       larger planets need a larger, heavier module, and a set no module passes is
+%       removed;
 %     - the grade of the gear steel and the limits it gives.
 
 tr = strcmp(lang, 'tr');
@@ -225,12 +231,16 @@ if planetary
     if isKey(V, 'g_post,min')
         c{end + 1} = sprintf(gbd.ui.byLang(lang, ['En küçük direk boşluğu g_post,min = %s mm önceki projenin ' ...
             'kendi kuralıdır, bir standarttan gelmez: komşu planetlerin diş başları arasında taşıyıcı ' ...
-            'direğine yer bırakır. N büyüdükçe sin(π/N) küçüldüğünden kural sıkılaşır: yüksek planet ' ...
-            'sayılarını ve büyük planetleri eler; seçilen tasarım ona duyarlıdır.'], ...
+            'direğine yer bırakır. N büyüdükçe sin(π/N) küçülür ve modül cinsinden boşluk daralır; ' ...
+            'boyutlandırma, boşluğun bu değerin altında kaldığı her modülü atlar. Bu yüzden daha çok ya da ' ...
+            'daha büyük planetli bir takım daha büyük, daha ağır bir modül ister ve listenin hiçbir modülü ' ...
+            'geçmezse elenir; seçilen tasarım ona duyarlıdır.'], ...
             ['The smallest post gap g_post,min = %s mm is a rule of the earlier project, not of a ' ...
             'standard: it leaves room for the carrier post between the tips of neighbouring planets. As N ' ...
-            'grows, sin(π/N) falls and the rule tightens: it removes the higher planet counts and the larger ' ...
-            'planets; the selected design is sensitive to it.']), n(x('g_post,min')));
+            'grows, sin(π/N) falls and the gap in modules shrinks; the sizing skips every module at which the ' ...
+            'gap is below this value. So a set with more or larger planets needs a larger, heavier module and ' ...
+            'is removed when no module of the list passes; the selected design is sensitive to it.']), ...
+            n(x('g_post,min')));
     end
 end
 
@@ -251,8 +261,9 @@ end
 
 function [s, rule, most] = eventCycles(V, kind, names, lang)
 % The load cycles of each gear of the stage in one LD-01 event of 20 s, as a text, the
-% relation of each gear that gives them, and the most of them; '' (and 0) when the rows
-% of the speeds are missing.
+% relation of each gear that gives them, and the most of them. A planetary stage's own
+% row it does not find is error gbd:arch:cycles; a parallel stage without the lead rows
+% of its speed and teeth gives '' (and 0).
 s = '';
 rule = '';
 most = 0;
@@ -260,9 +271,7 @@ x = @(name) V(name).x;
 n = @(c) gbd.ui.fmt(round(c), lang);
 t = 20 / 60;                                % minutes of one event
 if strcmp(kind, 'planetary')
-    if ~all(isKey(V, {'N', 'n_s', 'n_c', 'n_p,rel'}))
-        return
-    end
+    needRows(V, {'N', 'n_s', 'n_c', 'n_p,rel'});
     N = x('N');
     c = [N * (x('n_s') - x('n_c')), x('n_p,rel'), N * x('n_c')] * t;
     s = sprintf(gbd.ui.byLang(lang, 'güneşte %s, planette %s, çemberde %s', ...
@@ -272,7 +281,7 @@ if strcmp(kind, 'planetary')
     most = max(c);
 else
     if ~all(isfield(names, {'n', 'z1', 'z2'})) || ~all(isKey(V, {names.n, names.z1, names.z2}))
-        return
+        return                              % the architecture gives no speed or tooth rows
     end
     c = x(names.n) * [1, x(names.z1) / x(names.z2)] * t;
     most = max(c);
@@ -280,5 +289,13 @@ else
         n(c(1)), n(c(2)));
     rule = sprintf(gbd.ui.byLang(lang, 'pinyonda %s·20/60, çarkta %s·%s/%s·20/60', ...
         'the pinion %s·20/60, the gear %s·%s/%s·20/60'), names.n, names.n, names.z1, names.z2);
+end
+end
+
+function needRows(V, rows)
+% Error gbd:arch:cycles naming the rows of rows V does not hold.
+missing = rows(~isKey(V, rows));
+if ~isempty(missing)
+    error('gbd:arch:cycles', 'The load cycles of the stage need the rows %s.', strjoin(missing, ', '));
 end
 end

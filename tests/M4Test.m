@@ -220,11 +220,12 @@ classdef M4Test < matlab.unittest.TestCase
                 E(k).(f) = was.(f);
             end
             % the operands of the propeller shaft reactions, added for its guide: each the
-            % row of the same name of layout.shafts, value and source, where that has one
+            % row of the same name of layout.shafts, value and source (each must be there)
             operands = {'m_p', 'g', 'n_z', 'M_gyro', 'M_1P', 'a_p', 'L_p', 'F_thrust'};
             shafts = entryOf(E, 'layout.shafts').inputs;
             for name = operands
                 j = find(strcmp(shafts.name, name{1}));
+                tc.verifyNotEmpty(j, ['layout.shafts lacks ' name{1}]);
                 if ~isempty(j)
                     i = strcmp(E(k).inputs.name, name{1});
                     tc.verifyEqual({E(k).inputs.value{i}, E(k).inputs.source{i}}, ...

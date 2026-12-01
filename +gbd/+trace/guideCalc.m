@@ -27,12 +27,14 @@ function out = guideCalc(V, items, lang)
 %   row's value within a relative 1e-9: a relation whose numbers would not compute the
 %   value shown (the rows of values entered by hand against the parameter model) is left
 %   out, never shown. A line is also left out when V lacks a symbol of its expression
-%   that has an underscore, when an operand is not one number, or when its result is not
-%   one finite number (no design selected); an item left without a line is left out too.
+%   that has a subscript or the tag of a stage (F_t1, N,2), when an operand is not one
+%   number, or when its result is not one finite number (no design selected); an item
+%   left without a line is left out too.
 %   The expression and f are written independently: f decides whether the line is
 %   shown, the expression is what the reader follows. The tests check both: GuideTest
-%   pins the relations each entry of the study and of the coaxial case shows (a wrong f
-%   leaves its line out) and evaluates the substituted part of every line against its
+%   pins the relations each entry of the study, of the coaxial case and of the case of
+%   M2 shows (a wrong f leaves its line out) and evaluates the substituted part of every
+%   line against its
 %   result (a wrong expression computes another number).
 %   A sentence of the part that says where values come from that no relation here
 %   computes is an item marked as one: a struct with the fields tr and en, struct('tr',
@@ -74,7 +76,7 @@ if tr                                       % the Turkish signs, each as long as
 end
 [tok, at, to] = regexp(expr, gbd.trace.symbolPattern(), 'match', 'start', 'end');
 known = cellfun(@(t) isKey(V, t), tok);
-if any(~known & contains(tok, '_')) || any(cellfun(@(t) ~isscalar(V(t).x), tok(known)))
+if any(~known & contains(tok, {'_', ','})) || any(cellfun(@(t) ~isscalar(V(t).x), tok(known)))
     return
 end
 v = @(name) V(name).x;

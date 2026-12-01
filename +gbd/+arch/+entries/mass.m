@@ -38,6 +38,12 @@ function e = mass(id, txt, lead, parts, m, env, in)
 %                checks: M_lim,prop with M_gyro, K_tr·T_prop,design and F_thrust; legacy
 %                rgb_layout and shaft_check). Required when m has prop_shaft: error
 %                gbd:arch:propShaft without it
+%     faces      the face width of each tagged planetary stage, a struct array with tag
+%                ('2') and b (its symbol, 'b_2'), the field face of
+%                gbd.arch.entries.planetaryMass: the reading of a tagged carrier names its
+%                plate t_c,2 = 0.25·b_2; without the element of its tag it names the plate
+%                alone. The reading of a tagged carrier or ring names the symbols of its
+%                stage (d_s,2, d_p,2, d_pin,2, d_r,2)
 %   The share rows (m_shaft,prop) are those gbd.arch.entries.massShares lists.
 inputs = [lead; {
     'ρ',            in.rho_steel,       'kg/mm³',  'varsayım: rgb_inputs.rho_steel'
@@ -63,9 +69,10 @@ outputs = [parts; shaftRows; {
 checks = gbd.trace.check('m_total', m.total, '<=', in.m_max);
 V = gbd.trace.guideValues(inputs, outputs);
 names = [reshape(parts(:, 1), 1, []), {'m_shafts', 'm_bearings', 'm_housing', 'm_accessory'}];
-data = struct('envelope', '', 'propShaft', gbd.trace.noChecks(), 'share', shares{1});
+data = struct('envelope', '', 'propShaft', gbd.trace.noChecks(), 'share', shares{1}, ...
+    'faces', struct('tag', {}, 'b', {}));
 if isfield(txt, 'guide') && isstruct(txt.guide)
-    for f = {'envelope', 'propShaft'}
+    for f = {'envelope', 'propShaft', 'faces'}
         if isfield(txt.guide, f{1})
             data.(f{1}) = txt.guide.(f{1});
         end
@@ -160,7 +167,10 @@ end
 
 function s = driver(V, name, data, lang)
 % What drives the mass of part name, as a sentence of the reading of the heaviest
-% parts; the part named as the row names it, with its stage tag.
+% parts; the part named as the row names it, with its stage tag, and the dimensions of a
+% tagged stage by their tagged symbols (d_s,2; b_2 from data.faces).
+[~, tag] = strtok(name, ',');               % ',2' of m_ring,2; '' for an untagged part
+w = @(symbol) [symbol tag];
 switch baseName(name)
     case 'm_housing'
         sets = '';
@@ -196,13 +206,21 @@ switch baseName(name)
     case 'm_shafts'
         s = shaftDriver(V, name, data.propShaft, data.share, lang);
     case 'm_carrier'
-        s = sprintf(gbd.ui.byLang(lang, ['%s planet dairesiyle ((d_s + 2·d_p)²), diş genişliğiyle (plaka ' ...
-            't_c = 0,25·b) ve planet rulmanının belirlediği pim çapı d_pin ile büyür'], ['%s grows with the ' ...
-            'planet circle ((d_s + 2·d_p)²), the face width (plate t_c = 0.25·b) and the pin diameter d_pin ' ...
-            'the planet bearing sets']), name);
+        plate = [w('t_c') gbd.ui.byLang(lang, ' = 0,25·b', ' = 0.25·b')];
+        if ~isempty(tag)
+            k = strcmp({data.faces.tag}, tag(2:end));
+            plate = w('t_c');
+            if any(k)
+                plate = [plate gbd.ui.byLang(lang, ' = 0,25·', ' = 0.25·') data.faces(find(k, 1)).b];
+            end
+        end
+        s = sprintf(gbd.ui.byLang(lang, ['%s planet dairesiyle ((%s + 2·%s)²), diş genişliğiyle (plaka ' ...
+            '%s) ve planet rulmanının belirlediği pim çapı %s ile büyür'], ['%s grows with the planet circle ' ...
+            '((%s + 2·%s)²), the face width (plate %s) and the pin diameter %s the planet bearing sets']), ...
+            name, w('d_s'), w('d_p'), plate, w('d_pin'));
     case 'm_ring'
-        s = sprintf(gbd.ui.byLang(lang, '%s çember çapı d_r ve diş genişliğiyle büyür', ...
-            '%s grows with the ring diameter d_r and the face width'), name);
+        s = sprintf(gbd.ui.byLang(lang, '%s çember çapı %s ve diş genişliğiyle büyür', ...
+            '%s grows with the ring diameter %s and the face width'), name, w('d_r'));
     case {'m_pinion', 'm_gear', 'm_sun', 'm_planets'}
         s = sprintf(gbd.ui.byLang(lang, '%s dişli çapının karesi ve diş genişliğiyle büyür', ...
             '%s grows with the square of the gear diameter and with the face width'), name);

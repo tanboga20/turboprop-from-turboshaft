@@ -27,9 +27,10 @@ classdef ViewControlTest < matlab.unittest.TestCase
 %   the parts. The layout keeps the header out of the grid of the axes, which sits in a
 %   borderless panel. The hint shows only with a drawing and follows the language.
 %   One hidden window, shared by the tests, shows the M4 case
-%   (archCase('M4', 9000, 1500)) at the start of each test; the study and a failed M4
-%   run (no tooth set with five planets) are drawn where a test says so. The three
-%   cases are run once for the class.
+%   (archCase('M4', 9000, 1500)) at the start of each test; the study, an M2 design (its
+%   two planetary stages, the lower-speed case of M2Test) and a failed M4 run (no tooth
+%   set with five planets) are drawn where a test says so. The four cases are run once
+%   for the class.
 %   The projection checks use R2023b internals: InteractionContainer.Enabled,
 %   matlab.graphics.chart.internal.convertDataSpaceCoordsToViewerCoords and
 %   matlab.graphics.internal.getSpatialTransforms.
@@ -38,21 +39,24 @@ classdef ViewControlTest < matlab.unittest.TestCase
         App         % the hidden window, shared by the tests
         M4          % gbd.run(archCase('M4', 9000, 1500))
         Study       % gbd.run(gbd.lib.studyCase())
+        M2          % the lower-speed case of M2 (M2Test): two planetary stages on the axis
         Failed      % gbd.run(archCase('M4', 14250, 1500, 'planet_counts', 5)): no design
         Frame       % the window's own ViewFrameFcn
         Clock       % the window's own ViewClockFcn
     end
 
     properties (TestParameter)
-        design = {'M4', 'study'}
+        design = {'M4', 'study', 'M2'}
     end
 
     methods (TestClassSetup)
         function openWindow(tc)
             tc.M4 = gbd.run(archCase('M4', 9000, 1500));
             tc.Study = gbd.run(gbd.lib.studyCase());
+            tc.M2 = gbd.run(archCase('M2', 15000, 1000, 'P_TO_kW', 559.3, 'P_MC_kW', 559.3, 'D_prop_m', 2.362, ...
+                'n_cruise_pct', 85));
             tc.Failed = gbd.run(archCase('M4', 14250, 1500, 'planet_counts', 5));
-            tc.assertTrue(tc.M4.ok && tc.Study.ok && ~tc.Failed.ok);
+            tc.assertTrue(tc.M4.ok && tc.Study.ok && tc.M2.ok && ~tc.Failed.ok);
             tc.App = GearboxDesigner('Visible', 'off');
             tc.addTeardown(@delete, tc.App);
             tc.Frame = tc.App.ViewFrameFcn;
@@ -293,6 +297,8 @@ classdef ViewControlTest < matlab.unittest.TestCase
             app = tc.App;
             if strcmp(design, 'study')
                 show(app, tc.Study);
+            elseif strcmp(design, 'M2')
+                show(app, tc.M2);
             end
             ax = app.ViewAxes;
             g = app.VIEW_GAIN;

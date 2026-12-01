@@ -6,7 +6,9 @@ function html = symbolHtml(name, lang)
 %   D), '' for an input without one (the choices, MTOW_kg, offset_min_mm). Any other
 %   name is read as a trace symbol: the text after its first underscore is its
 %   subscript, a further underscore a comma (u_1,min: u<sub>1,min</sub>; n_hunt_1:
-%   n<sub>hunt,1</sub>); a LaTeX symbol has its subscripts and superscripts in braces or
+%   n<sub>hunt,1</sub>); a symbol without an underscore, with the tag of a stage after a
+%   comma, has that tag as its subscript (N,2: N<sub>2</sub>, the planet count of the
+%   second stage); a LaTeX symbol has its subscripts and superscripts in braces or
 %   of one character (M_{tip,max}, x^2); Greek letters are characters in both (\Delta:
 %   Δ, \omega_{out}: ω<sub>out</sub>).
 %   html = gbd.ui.symbolHtml(id, lang) names parameter id for a reader in lang ('tr' or
@@ -85,6 +87,9 @@ if tex
     return
 end
 k = find(s == '_', 1);
+if isempty(k) && ~isempty(regexp(s, '^[^,]+(,\d+)+$', 'once'))   % a stage tag: N,2
+    k = find(s == ',', 1);
+end
 if ~isempty(k)
     s = [s(1:k - 1) '<sub>' strrep(s(k + 1:end), '_', ',') '</sub>'];
 end

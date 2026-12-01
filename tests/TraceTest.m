@@ -215,6 +215,31 @@ classdef TraceTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.typesetHtml('z^−'), ['z' gbd.ui.esc('^') '−']);
         end
 
+        function testTaggedSymbolIsOneSymbol(tc)
+            % the planet count or module of a stage tagged after a comma (N,2, m,1), as two
+            % planetary stages that share an entry write them, is one symbol: matched whole
+            % by gbd.trace.symbolPattern, substituted whole by gbd.trace.guideCalc, its tag
+            % set as a subscript on the page; a decimal comma or a list after a word is
+            % none, and an unknown tagged symbol leaves its line out
+            p = gbd.trace.symbolPattern();
+            tc.verifyEqual(regexp('m_planets,2 = N,2·m_planet,2 + m,1', p, 'match'), ...
+                {'m_planets,2', 'N,2', 'm_planet,2', 'm,1'});
+            tc.verifyEqual(regexp('N = 3,5; (N, 2); N,2x', p, 'match'), {'N', 'N', 'N'});
+            V = gbd.trace.guideValues({'N,2', 5, '–', 'iz: a'; 'm_planet,2', 1.25, 'kg', 'iz: a'}, ...
+                {'m_planets,2', 6.25, 'kg'});
+            items = {{'Planetler.', 'Planets.', {'m_planets,2', 'N,2·m_planet,2', @(v) v('N,2') * v('m_planet,2')}}};
+            tc.verifyEqual(gbd.trace.guideCalc(V, items, 'en'), ...
+                {['Planets.' newline 'm_planets,2 = N,2·m_planet,2 = 5·1.25 = 6.25 kg']});
+            tc.verifyEqual(gbd.trace.guideCalc(V, items, 'tr'), ...
+                {['Planetler.' newline 'm_planets,2 = N,2·m_planet,2 = 5·1,25 = 6,25 kg']});
+            none = {{'Planetler.', 'Planets.', {'m_x', 'N,3·m_planet,2', @(v) v('N,3') * v('m_planet,2'), 'kg'}}};
+            tc.verifyEmpty(gbd.trace.guideCalc(V, none, 'en'));
+            tc.verifyEqual(gbd.ui.typesetHtml('m_planets,2 = N,2·m_planet,2'), ...
+                'm<sub>planets,2</sub> = N<sub>2</sub>·m<sub>planet,2</sub>');
+            tc.verifyEqual(gbd.ui.symbolHtml('N,2'), 'N<sub>2</sub>');
+            tc.verifyEqual(gbd.ui.typesetHtml('N = 3,5 ve N, 2'), 'N = 3,5 ve N, 2');
+        end
+
         function testGuideNumbersAndUnits(tc)
             % the numbers of a guide: five significant digits, a small value as a power of
             % ten, the noise of a percent difference as 0; the unit attached as the

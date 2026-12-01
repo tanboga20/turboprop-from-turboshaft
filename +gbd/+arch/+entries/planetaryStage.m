@@ -21,6 +21,12 @@ function e = planetaryStage(id, txt, lead, t, s, ns, in, opt)
 %     ratio     (optional) the lead row of the ratio of the stage before it, which drives
 %               the sun ('u_1': sun torque T_design u_1, speed n_out/u_1); '' or none for
 %               a sun the engine output shaft drives (T_design, n_out)
+%     sizing    (optional) for a stage sized at another sun torque and speed than those
+%               of its drive, a struct with T and n, the lead rows of that torque and
+%               speed (the second stage of M2, sized once for all its pairs at the upper
+%               end of their ratio band: struct('T', 'T_s2', 'n', 'n_s2'), with ns that
+%               speed); the guide then gives the sun torque and speed as these rows,
+%               T_s = T_s2 and n_s = n_s2, and the architecture says how they follow
 %   Inputs after lead: K_tr, K_gamma of the planet count, psi, the smallest post gap,
 %   the module list, Y_M of the sun and ring and of the planet, the ring material and
 %   its static life factors, the rating factors every stage shares, then v_max. Outputs:
@@ -117,13 +123,17 @@ ratio = '';
 if isfield(opt, 'ratio')
     ratio = opt.ratio;
 end
+sizing = [];
+if isfield(opt, 'sizing')
+    sizing = opt.sizing;
+end
 names = struct('F', ['F_t' st], 'b', ['b_' st], 'psi', ['ψ_' st], 'vmax', ['v_max,' st]);
 G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
-    base = struct('purpose', purpose(lang), 'method', {fill([drive(ratio, lang), method(lang, in)], names)}, ...
-        'design', {design(names, ratio, t.zs <= t.zp)}, ...
+    base = struct('purpose', purpose(lang), 'method', {fill([drive(ratio, sizing, lang), method(lang, in)], names)}, ...
+        'design', {design(names, ratio, sizing, t.zs <= t.zp)}, ...
         'meaning', {gearMeaning(V, checks, in, lang, {'m', s.m}, floor, 'T_s')}, ...
         'next', {fill(next(lang), names)}, ...
         'assumptions', {gearAssumptions(V, in, lang, 'planetary', struct('v', 'v_sp', 'm', 'm'))});
@@ -150,9 +160,20 @@ c = gbd.ui.byLang(lang, ['Bu adım planet kademesinin modülünü ve diş geniş
     'sets the diameter and the mass of the stage.']);
 end
 
-function c = drive(ratio, lang)
-% The method item of the sun's torque and speed.
-if isempty(ratio)
+function c = drive(ratio, sizing, lang)
+% The method item of the sun's torque and speed: those of its drive, or those of the
+% lead rows sizing names when the stage is sized at others.
+if ~isempty(sizing)
+    if isempty(ratio)
+        before = gbd.ui.byLang(lang, 'Güneşi motor çıkış mili sürer', 'The engine output shaft drives the sun');
+    else
+        before = sprintf(gbd.ui.byLang(lang, 'Güneşi önceki kademe sürer (oranı %s)', ...
+            'The stage before drives the sun (its ratio %s)'), ratio);
+    end
+    c = {sprintf(gbd.ui.byLang(lang, ['%s; kademe, girdilerindeki %s torku ve %s devriyle boyutlandırılır:' ...
+        newline 'T_s = %s,  n_s = %s'], ['%s; the stage is sized at the torque %s and the speed %s of its ' ...
+        'inputs:' newline 'T_s = %s,  n_s = %s']), before, sizing.T, sizing.n, sizing.T, sizing.n)};
+elseif isempty(ratio)
     c = {gbd.ui.byLang(lang, ['Güneşi motor çıkış mili doğrudan sürer: güneşin torku tasarım torku, devri motor ' ...
         'çıkış devridir:' newline 'T_s = T_design,  n_s = n_out'], ['The engine output shaft drives the ' ...
         'sun directly: the sun torque is the design torque, its speed the engine output speed:' newline ...
@@ -206,7 +227,7 @@ if strcmp(lang, 'tr')
          'K_Hβ''nın her kavramada S_H''yi tam S_H,min''e indiren değeri K_Hβ,lim,j''dir:' newline ...
          'S_H,sp = σ_Hlim·Z_NT·Z_LvR/(max(Z_B,sp; Z_D,sp)·σ_H,sp),  S_H,pr = min(σ_Hlim; ' ...
          'σ_Hlim,ring)·Z_NT·Z_LvR/σ_H,pr,  K_Hβ,lim,j = K_Hβ·(S_H,j/S_H,min)²']
-        ['Diş dibi gerilmesi: bu modelin birleşik katsayısı Y_FS ile; çemberin Y_FS katsayısı kremayere ' ...
+        ['Diş dibi gerilmesi: DIN 3990-3 yöntem C türü modelin birleşik katsayısı Y_FS ile; çemberin Y_FS katsayısı kremayere ' ...
          'yakın bir dişli gibi z = 400 ile hesaplanır (Y_β: ISO 6336-3:2019, madde 8; K_Fβ: ' ...
          'ISO 6336-1:2019):' newline ...
          'σ_F,k,j = {F}/({b}·m)·Y_FS,k,j·Y_ε,j·Y_β,j·K_A·K_γ·K_v·K_Fβ,j·K_Fα,  K_Fβ,j = K_Hβ^(N_F)']
@@ -267,7 +288,7 @@ else
          '(σ_Hlim,ring); the K_Hβ that brings S_H of a mesh down to S_H,min is K_Hβ,lim,j:' newline ...
          'S_H,sp = σ_Hlim·Z_NT·Z_LvR/(max(Z_B,sp, Z_D,sp)·σ_H,sp),  S_H,pr = min(σ_Hlim, ' ...
          'σ_Hlim,ring)·Z_NT·Z_LvR/σ_H,pr,  K_Hβ,lim,j = K_Hβ·(S_H,j/S_H,min)²']
-        ['Tooth root stress: with the combined factor Y_FS of that model; the ring''s Y_FS is taken as ' ...
+        ['Tooth root stress: with the combined factor Y_FS of the DIN 3990-3 method C type model; the ring''s Y_FS is taken as ' ...
          'that of a gear close to a rack, z = 400 (Y_β: ISO 6336-3:2019, clause 8; K_Fβ: ' ...
          'ISO 6336-1:2019):' newline ...
          'σ_F,k,j = {F}/({b}·m)·Y_FS,k,j·Y_ε,j·Y_β,j·K_A·K_γ·K_v·K_Fβ,j·K_Fα,  K_Fβ,j = K_Hβ^(N_F)']
@@ -290,11 +311,13 @@ end
 c = reshape(c, 1, []);
 end
 
-function d = design(n, ratio, sunFirst)
+function d = design(n, ratio, sizing, sunFirst)
 % The relations of the stage with its numbers (gbd.trace.guideCalc). sunFirst: the sun
 % is gear 1 of the sun-planet mesh (z_s <= z_p), so its Y_M is that of gear 1.
 F = n.F;  b = n.b;
-if isempty(ratio)
+if ~isempty(sizing)
+    sun = {{'T_s', sizing.T, @(v) v(sizing.T), 'N·m'}, {'n_s', sizing.n, @(v) v(sizing.n)}};
+elseif isempty(ratio)
     sun = {{'T_s', 'T_design', @(v) v('T_design'), 'N·m'}, {'n_s', 'n_out', @(v) v('n_out')}};
 else
     sun = {{'T_s', ['T_design·' ratio], @(v) v('T_design') * v(ratio), 'N·m'}, ...

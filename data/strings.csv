@@ -88,6 +88,10 @@ srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF 
 srcnote_33;yüzer güneş mili;floating sun shaft
 srcnote_34;geçerli tasarımlar;valid designs
 srcnote_35;ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML;ISO 6336-5:2016, case-carburised steel, quality grade ML
+srcnote_36;bandın üst ucu;upper end of the band
+srcnote_37;seçilen çiftin gerçek torku;real torque of the selected pair
+srcnote_38;n_c, ara mil;n_c, intermediate shaft
+srcnote_39;ara mil torku T_design i_1;intermediate shaft torque T_design i_1
 fig_view_title;%s (seçilen tasarım);%s (selected design)
 fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
 fig_pinion;pinyon;pinion
@@ -346,6 +350,8 @@ arch_M1_name;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset hel
 arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
 arch_M1_name_spur;M1, kaçık düz birinci kademe + planet kademesi;M1, offset spur first stage + planetary stage
 arch_M1_short_spur;kaçık düz birinci kademe + planet;offset spur first stage + planetary
+arch_M2_name;M2, eş eksenli iki planet kademesi;M2, coaxial two planetary stages
+arch_M2_short;iki planet kademesi;two planetary stages
 arch_M4_name;M4, eş eksenli tek planet kademesi;M4, coaxial single planetary stage
 arch_M4_short;tek planet kademesi;single planetary stage
 arch_label_validated;doğrulanmış;validated

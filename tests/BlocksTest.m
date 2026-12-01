@@ -1003,15 +1003,19 @@ classdef BlocksTest < matlab.unittest.TestCase
         function testMassEntryWithTwoTaggedPlanetaryStages(tc)
             % the parts of two planetary stages carry their stage tags (m_ring,2): each is
             % known by its name before the tag, so the method names the gears, the ring
-            % and the carrier and the reading what drives each heaviest part, its tag kept;
-            % the share m_shaft,prop is no part, and the breakdown of gbd.report.figures
-            % keeps every tagged part and sums to m_total
+            % and the carrier and the reading what drives each heaviest part, its tag kept,
+            % with the symbols of its stage (d_s,2, d_pin,2, the plate t_c,2 of the face
+            % width b_2 the architecture names); the share m_shaft,prop is no part, and the
+            % breakdown of gbd.report.figures keeps every tagged part, sums to m_total and
+            % ticks each part with the label of its name before the tag and its tagged name
+            % once
             in = rgb_inputs();
             in.m_max = 200;
             txt = struct('title_tr', 'Kütle', 'title_en', 'Mass', 'formula_tex', 'm \le m_{max}', ...
                 'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
             txt.guide = struct('envelope', 'ring', 'propShaft', [gbd.trace.check('n_f,prop', 1.8, '>=', 1.5), ...
-                gbd.trace.check('n_y,prop', 3, '>=', 1), gbd.trace.check('n_u,prop', 4, '>=', 1)]);
+                gbd.trace.check('n_y,prop', 3, '>=', 1), gbd.trace.check('n_u,prop', 4, '>=', 1)], ...
+                'faces', [gbd.arch.entries.planetaryMass('b_1', '1').face, gbd.arch.entries.planetaryMass('b_2', '2').face]);
             parts = {'m_sun,1', 1.9, 'kg'; 'm_planets,1', 5, 'kg'; 'm_ring,1', 5.5, 'kg'; 'm_carrier,1', 7.5, 'kg'
                 'm_sun,2', 4, 'kg'; 'm_planets,2', 9, 'kg'; 'm_ring,2', 15.5, 'kg'; 'm_carrier,2', 16, 'kg'};
             sub = sum([parts{:, 2}]) + 15 + 7 + 14 + 6;
@@ -1027,11 +1031,22 @@ classdef BlocksTest < matlab.unittest.TestCase
             reading = strjoin(e.guide_en.meaning, ' ');
             tc.verifySubstring(reading, ['The three heaviest parts: m_carrier,2 = 16 kg (14 %); m_ring,2 = ' ...
                 '15.5 kg (13 %); m_shafts = 15 kg (13 %).']);
-            tc.verifySubstring(reading, 'm_carrier,2 grows with the planet circle ((d_s + 2·d_p)²)');
-            tc.verifySubstring(reading, 'm_ring,2 grows with the ring diameter d_r and the face width');
+            tc.verifySubstring(reading, ['m_carrier,2 grows with the planet circle ((d_s,2 + 2·d_p,2)²), the face ' ...
+                'width (plate t_c,2 = 0.25·b_2) and the pin diameter d_pin,2 the planet bearing sets']);
+            tc.verifySubstring(reading, 'm_ring,2 grows with the ring diameter d_r,2 and the face width');
             tc.verifySubstring(reading, 'Its diameter is set by the fatigue check n_f,prop (margin 20 %)');
-            tc.verifySubstring(strjoin(e.guide_tr.meaning, ' '), 'm_carrier,2 planet dairesiyle');
+            tc.verifySubstring(strjoin(e.guide_tr.meaning, ' '), ['m_carrier,2 planet dairesiyle ((d_s,2 + ' ...
+                '2·d_p,2)²), diş genişliğiyle (plaka t_c,2 = 0,25·b_2) ve planet rulmanının belirlediği pim çapı ' ...
+                'd_pin,2 ile büyür']);
+            tc.verifySubstring(strjoin(e.guide_tr.meaning, ' '), 'm_ring,2 çember çapı d_r,2 ve diş genişliğiyle büyür');
+            tc.verifyEmpty(regexp(reading, '\<(d_pin|d_s|d_p|d_r|t_c)(?![,\w])', 'match'), reading);
             tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'The drive spline of the sun');
+            % without the face width of its stage the carrier names its plate alone
+            alone = rmfield(txt, 'guide');
+            alone.guide = rmfield(txt.guide, 'faces');
+            e2 = gbd.arch.entries.mass('mass', alone, {'d_s,1', 80, 'mm', 'iz: stage1'}, parts, m, ...
+                {'D_z', 300, 'mm'}, in);
+            tc.verifySubstring(strjoin(e2.guide_en.meaning, ' '), 'the face width (plate t_c,2) and the pin diameter d_pin,2');
             res = struct('trace', e, 'R', [], 'mode', 'forced', 'candidates', [], 'ok', true);
             [~, shown] = gbd.report.figures(res);
             names = {shown.mass_breakdown.name};
@@ -1039,10 +1054,16 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyFalse(any(strcmp(names, 'm_shaft,prop')));
             tc.verifyEqual(sum([shown.mass_breakdown.mass]), m.total, 'RelTol', 1e-12);
             tc.verifyEqual(gbd.arch.entries.massShares(), {'m_shaft,prop'});
-            % each part labelled by its name before the tag, the tagged name after it
+            % each part labelled by its name before the tag; the drawn tick, label and
+            % tagged name, names it once
             labels = {shown.mass_breakdown.label};
-            tc.verifyFalse(any(strcmp(labels, names)), strjoin(labels, ', '));
-            tc.verifyTrue(any(strcmp(labels, 'Güneş dişlisi (m_sun,2)')), strjoin(labels, ', '));
+            tc.verifyEqual(labels(strcmp(names, 'm_sun,2')), {'Güneş dişlisi'});
+            tc.verifyEqual(labels(strcmp(names, 'm_sun,1')), {'Güneş dişlisi'});
+            ticks = drawnMassTicks(tc, res);
+            tc.verifyEqual(ticks(strcmp(names, 'm_sun,2')), {'Güneş dişlisi (m_sun,2)'}, strjoin(ticks, ' | '));
+            tc.verifyEqual(ticks(strcmp(names, 'm_carrier,1')), {'Taşıyıcı (m_carrier,1)'}, strjoin(ticks, ' | '));
+            tc.verifyEqual(ticks(strcmp(names, 'm_shafts')), {'Miller ve pervane flanşı (m_shafts)'});
+            tc.verifyTrue(all(cellfun(@(t, n) numel(strfind(t, n)) == 1, ticks, names)), strjoin(ticks, ' | '));
             % the outer diameter of a tagged ring sets the envelope
             txt.guide.envelope = 'D_h,2';
             [m.shafts, m.housing] = deal(17, 16.5);   % the shafts and the housing among the heaviest
@@ -1080,18 +1101,27 @@ classdef BlocksTest < matlab.unittest.TestCase
 
         function testTwoTaggedPlanetaryStagesInTheirRulesAndBearings(tc)
             % the tooth-count rules of two tagged planetary stages carry the tag in every
-            % symbol, N included, and name their stage; the bearings name each stage's pin
-            % and DN row
+            % symbol, N included, and name their stage by its sun and planet teeth, with no
+            % slash that would read as a quotient; the bearings name each stage's pin and
+            % DN row, and each bearing's relations by its step and tag
             for lang = {'tr', 'en'}
                 g = gbd.arch.entries.planetaryRules(lang{1}, '2');
                 method = strjoin(g.method, ' ');
                 tc.verifySubstring(method, '(z_s,2 + z_r,2)/N,2');
                 tc.verifySubstring(method, '(z_s,2 + z_p,2)·sin(π/N,2) − (z_p,2 + 2) ≥ c_min');
                 tc.verifyEmpty(regexp(method, 'N(?!,2)\>', 'match', 'once'), lang{1});
-                tc.verifyTrue(all(contains(g.assumptions, 'z_s,2/z_p,2')), lang{1});
+                tc.verifyFalse(any(contains(g.assumptions, 'z_s,2/z_p,2')), lang{1});
+                tc.verifyTrue(all(contains(g.assumptions, gbd.ui.byLang(lang{1}, 'z_s,2 ve z_p,2 dişli planet kademesi', ...
+                    'planetary stage with the teeth z_s,2 and z_p,2'))), lang{1});
                 g = gbd.arch.entries.planetaryRules(lang{1});
                 tc.verifyFalse(any(contains([g.method, g.assumptions], ',2')), lang{1});
             end
+            tc.verifyEqual(gbd.arch.entries.planetaryRules('en', '1').assumptions{1}, ['The planetary stage with ' ...
+                'the teeth z_s,1 and z_p,1 has no profile shift (x = 0); its ring tooth count is tied by ' ...
+                'z_r,1 = z_s,1 + 2·z_p,1, no extra tooth is added to the ring.']);
+            tc.verifyEqual(gbd.arch.entries.planetaryRules('tr', '1').assumptions{2}, ['z_s,1 ve z_p,1 dişli ' ...
+                'planet kademesinin planet kavramalarında (güneş-planet, planet-çember) hunting diş kural değil, ' ...
+                'seçimin tercihidir (select); planetlerin kavrama fazı değerlendirilmez.']);
             in = rgb_inputs(); L = tc.Legacy.best;
             txt = struct('title_tr', 'Rulmanlar', 'title_en', 'Bearings', 'formula_tex', 'DN \le DN_{max}', ...
                 'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
@@ -1103,6 +1133,150 @@ classdef BlocksTest < matlab.unittest.TestCase
                 '(DN_planet,1 and DN_planet,2) are shown but not checked against DN_max.']);
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['Planet rulmanlarının DN değerleri ' ...
                 '(DN_planet,1 ve DN_planet,2) gösterilir ama DN_max ile denetlenmez.']);
+            heads = cellfun(@(c) extractBefore(c, newline), e.guide_en.design, 'UniformOutput', false);
+            tc.verifyEqual(heads(1:4), {'Planet bearing (stage1; tag ,1): geometry and load ratings.', ...
+                'Planet bearing (stage1; tag ,1): loads, life, static safety and DN.', ...
+                'Planet bearing (stage2; tag ,2): geometry and load ratings.', ...
+                'Planet bearing (stage2; tag ,2): loads, life, static safety and DN.'});
+            tc.verifyTrue(startsWith(e.guide_tr.design{3}, 'Planet rulmanı (stage2; etiket ,2): geometri ve yük sayıları.'));
+        end
+
+        function testPlanetaryMassOfATaggedStage(tc)
+            % the part masses of a tagged planetary stage name the planet count with its
+            % tag, in the prose as in the relations, the stage by its tag and its face width;
+            % an untagged stage keeps N and the plain names
+            for lang = {'tr', 'en'}
+                g = gbd.arch.entries.planetaryMass('b_2', '2');
+                method = g.(['method_' lang{1}]){1};
+                prose = extractBefore(method, newline);
+                tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 'makaralarıyla N,2 planet', 'the planets as N,2 planets'));
+                tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 've N,2 pim', 'and N,2 pins'));
+                tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 'Planet kademesinin (etiket ,2) parçaları', ...
+                    'The parts of the planetary stage (tag ,2)'));
+                tc.verifyEmpty(regexp(method, '\<N(?!,2)\>', 'match', 'once'), method);
+                g = gbd.arch.entries.planetaryMass('b_1');
+                prose = extractBefore(g.(['method_' lang{1}]){1}, newline);
+                tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 'makaralarıyla N planet', 'the planets as N planets'));
+                tc.verifyFalse(contains(g.(['method_' lang{1}]){1}, {'(etiket ', '(tag '}), lang{1});
+            end
+            g = gbd.arch.entries.planetaryMass('b_2', '2');
+            tc.verifyEqual(g.face, struct('tag', '2', 'b', 'b_2'));
+            tc.verifyEqual(g.design{2}, 'Planetary stage (tag ,2): sun, planets, ring and carrier.');
+            tc.verifyEqual(g.design{4}{2}, 'N,2·m_planet,2');
+        end
+
+        function testStageEntryNeedsTheRowsOfItsCycles(tc)
+            % the load cycles of a planetary stage's static check read its own rows N, n_s,
+            % n_c and n_p,rel (gearAssumptions): a stage entry without the row N, or with a
+            % tagged N,2 in its place, is error gbd:arch:cycles naming the row
+            in = rgb_inputs(); L = tc.Legacy.best;
+            txt = struct('title_tr', 'Kademe', 'title_en', 'Stage', 'formula_tex', 'v \le v_{max}', ...
+                'reference_tr', 'NASA RP-1152', 'reference_en', 'NASA RP-1152', 'note_tr', '', 'note_en', '');
+            opt = struct('stage', '2', 'v_max', 100, 'v_max_src', gbd.arch.entries.plvSource());
+            lead = {'z_1', L.t.z1, '–', 'iz: select'};
+            build = @(rows) gbd.arch.entries.planetaryStage('stage2', txt, rows, L.t, L.s2, L.mid.n, in, opt);
+            e = build([lead; {'N', L.t.N, '–', 'iz: select'}]);       % with its row: built
+            tc.verifyEqual(valueOf(e.inputs, 'N'), L.t.N);
+            tc.verifyError(@() build(lead), 'gbd:arch:cycles');
+            tc.verifyError(@() build([lead; {'N,2', L.t.N, '–', 'iz: select'}]), 'gbd:arch:cycles');
+            try
+                build([lead; {'N,2', L.t.N, '–', 'iz: select'}]);
+            catch err
+                tc.verifySubstring(err.message, 'N');
+                tc.verifyFalse(contains(err.message, 'n_c'), err.message);
+            end
+        end
+
+        function testStageSizedAtOtherValuesThanItsDrive(tc)
+            % a planetary stage sized at a sun torque and speed of its lead rows other than
+            % those of its drive (opt.sizing): its guide gives T_s and n_s as these rows,
+            % and its force and speeds follow from them; its drive stays named
+            in = rgb_inputs(); L = tc.Legacy.best;
+            txt = struct('title_tr', 'Kademe', 'title_en', 'Stage', 'formula_tex', 'v \le v_{max}', ...
+                'reference_tr', 'NASA RP-1152', 'reference_en', 'NASA RP-1152', 'note_tr', '', 'note_en', '');
+            [T, ns] = deal(1.004 * in.T_PT * L.t.u1, 1.006 * L.mid.n);   % above those of the drive
+            s = gbd.arch.stage.planetarySize(L.t, T, ns, in);
+            tc.assertNotEmpty(s);
+            lead = {'z_s', L.t.zs, '–', 'iz: select'; 'z_p', L.t.zp, '–', 'iz: select'; 'z_r', L.t.zr, '–', 'iz: select'
+                'N', L.t.N, '–', 'iz: select'; 'u_1', L.t.u1, '–', 'iz: select'; 'T_design', in.T_PT, 'N·m', 'iz: select'
+                'n_out', in.n_PT, 'rpm', 'iz: select'; 'T_s2', T, 'N·m', 'iz: select'; 'n_s2', ns, 'rpm', 'iz: select'};
+            opt = struct('stage', '2', 'v_max', 100, 'v_max_src', gbd.arch.entries.plvSource(), 'ratio', 'u_1', ...
+                'sizing', struct('T', 'T_s2', 'n', 'n_s2'));
+            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, s, ns, in, opt);
+            design = strjoin(e.guide_en.design, newline);
+            tc.verifySubstring(design, [newline 'T_s = T_s2 = ']);
+            tc.verifySubstring(design, [newline 'n_s = n_s2 = ']);
+            tc.verifySubstring(design, [newline 'F_t2 = 2000·T_s/(N·d_s) = 2000·']);
+            tc.verifySubstring(design, [newline 'n_c = n_s/(1 + z_r/z_s) = ']);
+            tc.verifyFalse(contains(design, 'T_design·u_1'));
+            method = strjoin(e.guide_en.method, newline);
+            tc.verifySubstring(method, ['The stage before drives the sun (its ratio u_1); the stage is sized at ' ...
+                'the torque T_s2 and the speed n_s2 of its inputs:' newline 'T_s = T_s2,  n_s = n_s2']);
+            tc.verifySubstring(strjoin(e.guide_tr.method, newline), ['Güneşi önceki kademe sürer (oranı u_1); ' ...
+                'kademe, girdilerindeki T_s2 torku ve n_s2 devriyle boyutlandırılır:']);
+            % without it, the stage at its drive's torque and speed, as before
+            opt = rmfield(opt, 'sizing');
+            e = gbd.arch.entries.planetaryStage('stage2', txt, lead, L.t, L.s2, L.mid.n, in, opt);
+            tc.verifySubstring(strjoin(e.guide_en.design, newline), [newline 'T_s = T_design·u_1 = ']);
+        end
+
+        function testSelectionReadsTheGroupsOfTwoPlanetCounts(tc)
+            % a group named by two planet counts, 'N1=3,N2=5' in the names of its rows, is
+            % read with a space after its comma: 'N1 = 3, N2 = 5'
+            in = rgb_inputs();
+            txt = struct('title_tr', 'Seçim', 'title_en', 'Selection', 'formula_tex', 'x \le 1', ...
+                'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
+            key = @(m) struct('mass', m, 'ratio', 12.9, 'ratio_err', 0.001, 'hunt', true, 'v', [40 40], ...
+                'v_max', [100 100], 'offset', NaN);
+            D = struct('key', {key(50), key(53)});
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            [best, best_N, keep, why] = gbd.arch.select.pick(D, [1 2], lim, 2);
+            sel = struct('best', best, 'best_N', {best_N}, 'keep', keep, 'why', why);
+            e = gbd.arch.entries.select('select', txt, 'geçerli tasarımlar', D, [1 2], {'N1=3,N2=4', 'N1=3,N2=5'}, ...
+                lim, sel, {'z_s,1', 30, '–'}, in);
+            tc.verifySubstring(strjoin(e.guide_en.meaning, ' '), ['The selected design of each group: ' ...
+                'N1 = 3, N2 = 4: 50 kg; N1 = 3, N2 = 5: 53 kg.']);
+            tc.verifyEqual(valueOf(e.outputs, 'm_total,N1=3,N2=5'), 53);
+        end
+
+        function testPrunedSearchIsExact(tc)
+            % stand-in candidates with a lower bound of their mass, in two groups: the
+            % pruned search evaluates them in ascending bound and leaves out those that can
+            % change neither the selection, nor a group's selection, nor the lightest valid
+            % design; pick then selects as from every valid design. Without pruning every
+            % candidate is evaluated
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            mass = [60 52 50.3 50 51 70 55 80 49.9];
+            LB = mass - [5 1 0.1 0.2 1 20 3 10 3];                    % below each mass
+            gp = [1 1 1 1 2 2 2 2 1];
+            hunt = logical([1 0 1 0 1 1 0 1 0]);
+            valid = [true true true true true true true true false];   % the last gives no design
+            evaluate = @(k) standIn(k, mass, hunt, valid);
+            [D0, g0, p0] = gbd.arch.select.prunedSearch(LB, gp, 2, evaluate, lim, false);
+            tc.verifyEqual(p0, [0 0]);
+            tc.verifyEqual([D0.id], find(valid));                     % every valid one, in the order of k
+            tc.verifyEqual(g0, gp(valid));
+            [D, g, n_pruned] = gbd.arch.select.prunedSearch(LB, gp, 2, evaluate, lim, true);
+            % in ascending bound: 9 (no design), 4 (50 kg, its group's lightest), 5 (51 kg,
+            % its group's), 6 and 3, whose bounds lie within the band of their groups; then
+            % 2, 7, 1 and 8, whose bounds exceed the lightest of their group by more than
+            % the band: pruned
+            tc.verifyEqual([D.id], [3 4 5 6]);
+            tc.verifyEqual(g, gp([D.id]));
+            tc.verifyEqual(n_pruned, [2 2]);
+            [b0, bN0] = gbd.arch.select.pick(D0, g0, lim, 2);
+            [b, bN] = gbd.arch.select.pick(D, g, lim, 2);
+            tc.verifyEqual(b.id, b0.id);
+            tc.verifyEqual(b.id, 3);                                  % hunting teeth within the band
+            tc.verifyEqual(cellfun(@(x) x.id, bN), cellfun(@(x) x.id, bN0));
+            % a mass limit below every design: the lightest valid design is still evaluated,
+            % the candidates above it are pruned
+            lim.m_max = 10;
+            [D, g, n_pruned] = gbd.arch.select.prunedSearch(LB, gp, 2, evaluate, lim, true);
+            [~, ~, ~, ~, shown] = gbd.arch.select.pick(D, g, lim, 2);
+            tc.verifyEqual(D(shown).id, 4);                           % 50 kg, the lightest valid
+            tc.verifyEqual([D.id], [4 5 6]);
+            tc.verifyEqual(n_pruned, [3 2]);
         end
 
         function testUndercutGroupsRangesByStartAndLimit(tc)
@@ -1310,6 +1484,38 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual({L.id, source}, {3, T.label_lightest_offset});
         end
     end
+end
+
+function L = standIn(k, mass, hunt, valid)
+% A stand-in design of candidate k for gbd.arch.select.prunedSearch: its id and its key,
+% or [] when the candidate gives no valid design.
+L = [];
+if valid(k)
+    L = struct('id', k, 'key', struct('mass', mass(k), 'ratio', 8, 'ratio_err', 0.001, 'hunt', hunt(k), ...
+        'v', 40, 'v_max', 100, 'offset', NaN));
+end
+end
+
+function ticks = drawnMassTicks(tc, res)
+% The tick labels of the mass figure as gbd.report.figures draws them into a temporary
+% folder, read from its axes when the figure closes (a default DeleteFcn of the axes,
+% restored afterwards); a cell row in the order of the parts.
+seen = containers.Map({'ticks'}, {{}});
+old = get(groot, 'defaultAxesDeleteFcn');
+set(groot, 'defaultAxesDeleteFcn', @(ax, ~) keepTicks(seen, ax));
+restore = onCleanup(@() set(groot, 'defaultAxesDeleteFcn', old));
+folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+gbd.report.figures(res, folder);
+clear restore
+ticks = seen('ticks');
+end
+
+function keepTicks(seen, ax)
+% The tick labels of the axes ax with text, kept in seen (a handle the caller reads).
+labels = cellstr(get(ax, 'YTickLabel'));
+if ~isempty(labels) && ~all(cellfun(@isempty, labels))
+    seen('ticks') = reshape(labels, 1, []); %#ok<NASGU> a handle: the caller reads it
+end
 end
 
 function e = selectOf(D, lim, txt, in)

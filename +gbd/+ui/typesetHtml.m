@@ -4,8 +4,9 @@ function html = typesetHtml(text)
 %
 %   text is one line of an item of a trace guide (gbd.trace.guide): prose or a relation
 %   in trace symbols. Every symbol with an underscore (gbd.trace.symbolPattern: F_t1,
-%   σ_H,sp, n_sets,N=3) is written by gbd.ui.symbolHtml, its subscript set lower
-%   (F<sub>t1</sub>); a power written ^(…) or ^x is set as a superscript, its content
+%   σ_H,sp, n_sets,N=3) or with the tag of a stage (N,2) is written by
+%   gbd.ui.symbolHtml, its subscript or tag set lower (F<sub>t1</sub>, N<sub>2</sub>);
+%   a power written ^(…) or ^x is set as a superscript, its content
 %   typeset in turn ((C/P_100)^(10/3), K_Hβ^(N_F), 10^−6 with its sign); a caret with no
 %   power after it, or with an unclosed parenthesis, stays as written; superscript
 %   characters (d_o⁴, 10⁶) stay as they are. Every other character is escaped
@@ -48,12 +49,12 @@ html = [before '<sup>' gbd.ui.typesetHtml(power) '</sup>' gbd.ui.typesetHtml(res
 end
 
 function html = symbols(text)
-% The symbols with an underscore typeset, the rest escaped.
+% The symbols with an underscore or a stage tag typeset, the rest escaped.
 [tok, at, to] = regexp(text, gbd.trace.symbolPattern(), 'match', 'start', 'end');
 html = '';
 from = 1;
 for i = 1:numel(tok)
-    if ~contains(tok{i}, '_')
+    if ~contains(tok{i}, {'_', ','})
         continue
     end
     html = [html gbd.ui.esc(text(from:at(i) - 1)) gbd.ui.symbolHtml(tok{i})]; %#ok<AGROW>

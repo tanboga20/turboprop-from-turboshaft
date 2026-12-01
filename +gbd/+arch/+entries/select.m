@@ -343,8 +343,8 @@ end
 groups = cell(1, 0);
 for k = 1:numel(tags)
     name = ['m_total,' tags{k}];
-    if isKey(V, name) && ~isnan(V(name).x)
-        groups{end + 1} = sprintf('%s: %s kg', strrep(tags{k}, '=', ' = '), n(V(name).x)); %#ok<AGROW>
+    if isKey(V, name) && ~isnan(V(name).x)         % the tag read: 'N1=3,N2=5' as 'N1 = 3, N2 = 5'
+        groups{end + 1} = sprintf('%s: %s kg', strrep(strrep(tags{k}, ',', ', '), '=', ' = '), n(V(name).x)); %#ok<AGROW>
     end
 end
 if numel(groups) > 1

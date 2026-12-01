@@ -25,7 +25,8 @@ function p = drawM4(ax, L)
 %   planets in the first zone (15 mm from each end), the propeller bearings in the
 %   second and the flange outside the housing; the input shaft enters the housing from
 %   the engine side. The parts are drawn by the private functions of gbd.viz that every
-%   drawing shares (gearPatch, ringPatch, cylinderX; setView sets the camera).
+%   drawing shares (planetaryParts draws the stage, as for each stage of gbd.viz.drawM2,
+%   with gearPatch, ringPatch and cylinderX; setView sets the camera).
 %
 %   p, as the drawing of every architecture gives it (gbd.arch.catalog), holds
 %     parts    the part ids in legend order: sun, planet, ring, carrier, shaft
@@ -41,7 +42,6 @@ function p = drawM4(ax, L)
 t = L.t;  s = L.s;
 b = s.b;
 tc = 0.25 * b;                          % carrier plate thickness (rgb_mass 'carrier')
-rc = (s.ds + s.dp) / 2;                 % planet centre radius
 
 % axial positions [mm], from the input wall of the housing
 xPlateA = 15;                           % carrier zone b_1 + 2 t_c + 30
@@ -56,18 +56,7 @@ C = struct('sun', [0.90 0.70 0.30], 'planet', [0.40 0.62 0.88], 'ring', [0.70 0.
 cla(ax);
 hold(ax, 'on');
 h = gobjects(1, 5);                     % one object of each part, in the order of parts
-h(1) = gearPatch(ax, [0, 0], xPlanets, s.ds / 2, s.m, t.zs, b, 0, C.sun, 'sun');
-for k = 0:t.N - 1
-    th = pi / 2 + pi / t.N + 2 * pi * k / t.N;
-    planet = gearPatch(ax, rc * [cos(th), sin(th)], xPlanets, s.dp / 2, s.m, t.zp, b, 0, C.planet, 'planet');
-    cylinderX(ax, rc * [cos(th), sin(th)], xPlateA, xPlateB + tc, s.brg.d_pin / 2, C.shaft, 1, 'carrier');
-    if k == 0
-        h(2) = planet;
-    end
-end
-h(3) = ringPatch(ax, xPlanets, s.dr / 2, s.m, t.zr, b, L.env.D_h / 2, C.ring, 'ring');
-h(4) = cylinderX(ax, [0, 0], xPlateA, xPlateA + tc, (s.ds + 2 * s.dp) / 2, C.carrier, 0.35, 'carrier');
-cylinderX(ax, [0, 0], xPlateB, xPlateB + tc, (s.ds + 2 * s.dp) / 2, C.carrier, 0.35, 'carrier');
+h(1:4) = planetaryParts(ax, t, s, xPlateA, L.env.D_h, C);
 cylinderX(ax, [0, 0], xInput, xPlanets + b, L.quill.sh.d_o / 2, C.shaft, 1, 'shaft');
 h(5) = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
 cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');

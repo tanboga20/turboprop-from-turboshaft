@@ -29,7 +29,9 @@ function [C, types] = catalog()
 %               R is then its result, with the fields arch (its code), in (its
 %               legacy-form inputs), groups (1xG struct: key, a row of numbers, and
 %               label, the same in both languages, such as 'N = 5'), n_sets, n_designs
-%               and n_pruned (1xG), designs (the valid designs), best_N (1xG cell: the
+%               and n_pruned (1xG: the tooth sets, the valid designs and the candidates
+%               a pruned search left unevaluated, gbd.arch.select.prunedSearch, of each
+%               group), designs (the valid designs), best_N (1xG cell: the
 %               selected design of each group or []) and best (the selected design); each
 %               selected design carries its key (fields mass [kg], ratio, ratio_err =
 %               |ratio/i_target - 1|, hunt (hunting teeth in every mesh), v and v_max
@@ -71,8 +73,10 @@ function [C, types] = catalog()
 %   from the rows they are given and say only what follows from them: parallelStage and
 %   planetaryStage (any stage, each defining the rating factors it uses; planetaryStage
 %   reads opt.ratio, the lead row of the ratio before it that drives its sun, none for a
-%   sun the engine output shaft drives), shafts, bearings (planet-bearing text only for
-%   the planetary stages given, gear-shaft text only for the gear shafts given), critical
+%   sun the engine output shaft drives, and opt.sizing, the lead rows of the torque and
+%   speed a stage is sized at when they are not those of its drive), shafts, bearings
+%   (planet-bearing text only for the planetary stages given, each by its tag when two
+%   share the entry, gear-shaft text only for the gear shafts given), critical
 %   (no part 'next' of its own: which later step reads its rows is the architecture's
 %   to say), mass (part texts only for the parts given) and select (the offset limit only
 %   for keys with an offset, one speed limit per stage, the group reading only for two or
@@ -84,17 +88,23 @@ function [C, types] = catalog()
 %   loads of each of its shafts, gbd.arch.entries.shafts), spans (the span and disc of
 %   each of its shafts, gbd.arch.entries.critical), hunt (the meshes whose hunting teeth
 %   it names, each a rule or a preference, gbd.arch.entries.select) and ranked (true when
-%   an automatic run ranks its selected design, so that select names arch.select). Shared
+%   an automatic run ranks its selected design, so that select names arch.select), and
+%   for mass envelope (what sets D_z), propShaft (the checks of the propeller shaft) and
+%   faces (the face width of each tagged planetary stage). Two planetary stages that
+%   share an entry (layout.bearings, mass, select) keep their rows apart by the tag of
+%   each (d_pin,2, m_sun,2, N,2); a stage entry keeps its own rows untagged. Shared
 %   helpers give the items several architectures need: gbd.arch.entries.planetaryMass
-%   (the part masses of a planetary stage), ratioItems (the ratios of the selected
-%   design), teethFunnel (the funnel and strongest filter of teeth.rules) and undercut
-%   (the undercut limit, the search ranges below it and the design's teeth). The guide of
-%   its own entry teeth.rules an architecture writes itself with gbd.trace.guide
-%   (gbd.arch.m1.run, gbd.arch.m4.run). No builder text can be replaced; a statement a
-%   builder cannot derive from its rows comes from the architecture in these fields. So
-%   a new architecture (M2, M0, M3) gets the six parts of every shared step from the
-%   builders and gives its stage indices and opt.ratio, its own relations, meaning, next
-%   steps (those of layout.critical among them) and assumptions, and the data above. A
+%   (the part masses of a planetary stage, once for each tagged stage),
+%   planetaryRules (the tooth-count rules of a planetary stage, likewise), ratioItems
+%   (the ratios of the selected design), teethFunnel (the funnel and strongest filter of
+%   teeth.rules) and undercut (the undercut limit, the search ranges below it and the
+%   design's teeth). The guide of its own entry teeth.rules an architecture writes itself
+%   with gbd.trace.guide (gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m4.run). No builder
+%   text can be replaced; a statement a builder cannot derive from its rows comes from
+%   the architecture in these fields. So every architecture gets the six parts of every
+%   shared step from the builders and gives its stage indices, opt.ratio and opt.sizing,
+%   its own relations, meaning, next steps (those of layout.critical among them) and
+%   assumptions, and the data above. A
 %   guide text names no raw id: its symbols are those of the tables (F_t1, σ_H,sp),
 %   typeset on the page (gbd.ui.typesetHtml). The tests check every entry of a trace with
 %   verifyGuide (the next steps against the sources' flow among them) and verifyTraceTexts.
@@ -133,6 +143,23 @@ function [C, types] = catalog()
 %   and, as an architecture with an offset axis, offset_min_mm. Its description is
 %   gbd.arch.m1.describe, its drawing gbd.viz.drawM1.
 %
+%   M2, two planetary stages in series (each with sun input, fixed ring, carrier output)
+%   on the axis of the engine output shaft, the gearbox type of the PT6A: that shaft
+%   drives the first sun through a floating quill shaft, the first carrier drives the
+%   second sun through the floating intermediate shaft, and the second carrier drives
+%   the propeller shaft, so the propeller axis is coaxial; each stage with its fixed ring
+%   keeps the direction of rotation, and the propeller turns the same way as the engine
+%   output shaft (Lynwander, Gear Drive Systems, chapter 9). Its two stages are of the
+%   planetary stage type, each with the ranges of M4 (gbd.arch.m2.ranges: zs 17 to 60,
+%   zp 17 to 70), 2.5667 to 10 within the published limits: its window is the product
+%   of the two, (2 + 2 x 17/60)^2 = 6.5878 rounded outward to 6.587, to 10 x 10 = 100
+%   (M2Test computes it again). It reads planet_counts, which both stages take. Its planet
+%   bearings are cylindrical roller bearings only (a journal planet bearing is not in
+%   this version): at a high input speed their life can leave no first stage (the run
+%   names that cause). Its run is gbd.arch.m2.run (the pairs of the two stages'
+%   tooth sets, gbd.arch.m2.pairs, searched by gbd.arch.select.prunedSearch), its
+%   description gbd.arch.m2.describe, its drawing gbd.viz.drawM2.
+%
 %   M4, a single planetary stage (sun input, fixed ring, carrier output) on the axis of
 %   the engine output shaft: that shaft drives the sun through a floating quill shaft and
 %   the carrier drives the propeller shaft, so the propeller axis is coaxial, and the
@@ -148,14 +175,14 @@ function [C, types] = catalog()
 persistent cache stageTypes
 if isempty(cache)
     stageTypes = typesOfStages();
-    cache = struct('code', {'M1', 'M4'}, 'axis', {'offset', 'coaxial'}, ...
-        'rotation', {'opposite', 'same'}, 'paths', {1, 1}, ...
-        'stages', {m1Stages(stageTypes), m4Stages(stageTypes)}, ...
-        'window', {[6.933 37.156], [2.566 10]}, ...
-        'reads', {{'planet_counts', 'stage1_tooth', 'offset_min_mm'}, {'planet_counts'}}, ...
-        'run', {@gbd.arch.m1.run, @gbd.arch.m4.run}, ...
-        'describe', {@gbd.arch.m1.describe, @gbd.arch.m4.describe}, ...
-        'draw', {@gbd.viz.drawM1, @gbd.viz.drawM4});
+    cache = struct('code', {'M1', 'M2', 'M4'}, 'axis', {'offset', 'coaxial', 'coaxial'}, ...
+        'rotation', {'opposite', 'same', 'same'}, 'paths', {1, 1, 1}, ...
+        'stages', {m1Stages(stageTypes), m2Stages(stageTypes), m4Stages(stageTypes)}, ...
+        'window', {[6.933 37.156], [6.587 100], [2.566 10]}, ...
+        'reads', {{'planet_counts', 'stage1_tooth', 'offset_min_mm'}, {'planet_counts'}, {'planet_counts'}}, ...
+        'run', {@gbd.arch.m1.run, @gbd.arch.m2.run, @gbd.arch.m4.run}, ...
+        'describe', {@gbd.arch.m1.describe, @gbd.arch.m2.describe, @gbd.arch.m4.describe}, ...
+        'draw', {@gbd.viz.drawM1, @gbd.viz.drawM2, @gbd.viz.drawM4});
 end
 C = cache;
 types = stageTypes;
@@ -181,6 +208,12 @@ s = struct('kind', {'parallel', planetary.kind}, 'tooth', {'input', planetary.to
     'search', {[2.6 3.8], [2 + 2 * 15 / 45, 2 + 2 * 70 / 18]}, ...
     'published', {limits, planetary.published}, ...
     'ref_tr', {parallel(1).ref_tr, planetary.ref_tr}, 'ref_en', {parallel(1).ref_en, planetary.ref_en});
+end
+
+function s = m2Stages(T)
+% The two stages of M2: each the stage of M4, a planetary stage over the same search
+% ranges (gbd.arch.m2.ranges takes those of gbd.arch.m4.ranges).
+s = repmat(m4Stages(T), 1, 2);
 end
 
 function s = m4Stages(T)

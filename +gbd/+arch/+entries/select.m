@@ -46,6 +46,11 @@ function e = select(id, txt, src, D, group, tags, lim, sel, rows, in)
 %     ranked  true when an automatic run ranks the selected design among those of the
 %             other architectures (arch.select follows); false or none when the run
 %             shows it
+%     meshes  (optional) the preferred meshes named together, a struct with tr and en
+%             ('dört planet kavramasının (…) hepsinde', 'all four planet meshes (…)'),
+%             in place of the list of their names, for an architecture with many
+%     groups  (optional) the groups read in the meaning, a cellstr in the order of tags
+%             ('N,1 = 3, N,2 = 5'), in place of the tag read as it stands ('N1 = 3, N2 = 5')
 %   and txt.guide adds the architecture's own items (the relations of its ratios,
 %   gbd.arch.entries.ratioItems).
 
@@ -101,12 +106,20 @@ offset = any(~isnan([keys.offset]));
 limited = offset && ~isnan(lim.offset_min);    % an offset limit is given and applies
 hunt = struct('symbol', {}, 'tr', {}, 'en', {}, 'role', {});
 ranked = false;
+phrase = [];
+labels = cellfun(@(t) strrep(strrep(t, ',', ', '), '=', ' = '), tags, 'UniformOutput', false);
 if isfield(txt, 'guide') && isstruct(txt.guide)
     if isfield(txt.guide, 'hunt')
         hunt = txt.guide.hunt;
     end
     if isfield(txt.guide, 'ranked')
         ranked = txt.guide.ranked;
+    end
+    if isfield(txt.guide, 'meshes')
+        phrase = txt.guide.meshes;
+    end
+    if isfield(txt.guide, 'groups')
+        labels = txt.guide.groups;
     end
 end
 if any(strcmp({hunt.role}, 'preference') & cellfun(@isempty, {hunt.symbol}))
@@ -124,10 +137,10 @@ G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
-    base = struct('purpose', purpose(limited, stages, hunt, split, lang), ...
+    base = struct('purpose', purpose(limited, stages, hunt, split, phrase, lang), ...
         'method', {method(offset, limited, hunt, split, lang)}, 'design', {design(offset)}, ...
-        'meaning', {meaning(V, checks, keys, keep, sel, tags, hunt, lang)}, ...
-        'next', {next(ranked, lang)}, 'assumptions', {assumptions(V, hunt, lang)});
+        'meaning', {meaning(V, checks, keys, keep, sel, tags, labels, hunt, phrase, lang)}, ...
+        'next', {next(ranked, lang)}, 'assumptions', {assumptions(V, hunt, phrase, lang)});
     G{k} = guideOf(V, txt, base, lang);
 end
 e = assemble(id, txt, inputs, out, checks, G{:});
@@ -148,10 +161,13 @@ function h = preferred(hunt)
 h = hunt(strcmp({hunt.role}, 'preference'));
 end
 
-function s = meshes(h, lang)
-% The meshes h by name: 'the sun-planet and the planet-ring meshes'.
+function s = meshes(h, lang, phrase)
+% The meshes h by name: 'the sun-planet and the planet-ring meshes'; phrase, when given,
+% names them together.
 names = gbd.ui.byLang(lang, {h.tr}, {h.en});
-if isempty(names)
+if ~isempty(phrase) && ~isempty(names)
+    s = gbd.ui.byLang(lang, phrase.tr, phrase.en);
+elseif isempty(names)
     s = '';
 elseif isscalar(names)
     s = sprintf(gbd.ui.byLang(lang, '%s kavramasında', 'the %s mesh'), names{1});
@@ -174,7 +190,7 @@ else
 end
 end
 
-function c = purpose(limited, stages, hunt, split, lang)
+function c = purpose(limited, stages, hunt, split, phrase, lang)
 limits = gbd.ui.byLang(lang, 'kütle sınırı ve kademenin çevre hızı sınırı', ...
     'the mass limit and the pitch line speed limit of the stage');
 if stages > 1
@@ -187,7 +203,7 @@ end
 h = preferred(hunt);
 if ~isempty(h)
     rule = sprintf(gbd.ui.byLang(lang, 'önce %s hunting diş, sonra küçük oran hatası, sonra düşük kütle', ...
-        'hunting teeth in %s first, then a small ratio error, then a low mass'), meshes(h, lang));
+        'hunting teeth in %s first, then a small ratio error, then a low mass'), meshes(h, lang, phrase));
 elseif split
     rule = gbd.ui.byLang(lang, 'önce tasarım anahtarının hunting bayrağı, sonra küçük oran hatası, sonra düşük kütle', ...
         'the hunting flag of the design key first, then a small ratio error, then a low mass');
@@ -275,7 +291,7 @@ d = {{'Sınırlardan kalan tasarımlar ve bant.', 'Designs left by the limits, a
     {'m_band', 'm_min + Δm', @(v) v('m_min') + v('Δm'), 'kg'}}};
 end
 
-function c = meaning(V, checks, keys, keep, sel, tags, hunt, lang)
+function c = meaning(V, checks, keys, keep, sel, tags, labels, hunt, phrase, lang)
 n = @(x) gbd.ui.fmt(x, lang);
 c = gbd.trace.guideChecks(checks, lang, {'n_within', 'n_keep'}, 'Units', V);
 if isempty(sel.best) || ~any(keep)
@@ -291,7 +307,7 @@ light = keys(idx(j));
 best = sel.best.key;
 pct = @(x) gbd.trace.guideNumber(100 * x, lang, 'Unit', '%', 'Attach', true);   % as the design part
 h = preferred(hunt);
-where = strrep(strrep(meshes(h, lang), 'ikisinde de', 'ikisinde birden'), 'hepsinde', 'hepsinde birden');
+where = strrep(strrep(meshes(h, lang, phrase), 'ikisinde de', 'ikisinde birden'), 'hepsinde', 'hepsinde birden');
 if isempty(where)
     where = gbd.ui.byLang(lang, 'tasarım anahtarının saydığı kavramalarda', 'the meshes its design key counts');
 end
@@ -343,8 +359,8 @@ end
 groups = cell(1, 0);
 for k = 1:numel(tags)
     name = ['m_total,' tags{k}];
-    if isKey(V, name) && ~isnan(V(name).x)         % the tag read: 'N1=3,N2=5' as 'N1 = 3, N2 = 5'
-        groups{end + 1} = sprintf('%s: %s kg', strrep(strrep(tags{k}, ',', ', '), '=', ' = '), n(V(name).x)); %#ok<AGROW>
+    if isKey(V, name) && ~isnan(V(name).x)         % the group as labels reads it ('N = 3')
+        groups{end + 1} = sprintf('%s: %s kg', labels{k}, n(V(name).x)); %#ok<AGROW>
     end
 end
 if numel(groups) > 1
@@ -367,7 +383,7 @@ else
 end
 end
 
-function c = assumptions(V, hunt, lang)
+function c = assumptions(V, hunt, phrase, lang)
 n = @(name) gbd.ui.fmt(V(name).x, lang);
 c = {sprintf(gbd.ui.byLang(lang, ['Δm = %s kg''lık bant önceki projenin seçim kuralıdır: bu yakınlıktaki tasarımlar ' ...
     'kaba kütle modelinde eşit hafif sayılır.'], ['The band Δm = %s kg is the selection rule of the ' ...
@@ -376,7 +392,9 @@ parts = cell(1, 0);
 h = preferred(hunt);
 if ~isempty(h)
     names = gbd.ui.byLang(lang, {h.tr}, {h.en});
-    if isscalar(names)
+    if ~isempty(phrase)
+        where = gbd.ui.byLang(lang, phrase.tr, phrase.en);
+    elseif isscalar(names)
         where = sprintf(gbd.ui.byLang(lang, '%s kavramasında', 'the %s mesh'), names{1});
     else
         where = sprintf(gbd.ui.byLang(lang, '%s kavramalarında', 'the %s meshes'), ...

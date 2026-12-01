@@ -332,18 +332,17 @@ end
 
 function s = hullReason(v, f)
 % Why the ratio of the propeller speed is outside the ratio hull, in the language of f:
-% the ratio (two decimals), the architectures behind the hull and the hull (three
-% decimals, as the windows of gbd.arch.catalog are given, rounded inward as the
-% screening writes windows: the lower end up, the upper end down). With auto the hull is that
+% the ratio (two decimals), the architectures behind the hull and the hull as the
+% screening writes windows (gbd.arch.windowText: three decimals rounded inward, a whole
+% end without them). With auto the hull is that
 % of the selectable architectures ("i = 133,33, seçilebilir mimarilerin (M1, M2, M4) oran
-% pencerelerinin zarfı 2,566 – 100,000 dışında"); a forced architecture is named as the
+% pencerelerinin zarfı 2,566 – 100 dışında"); a forced architecture is named as the
 % forced one with its own window, whether or not the axis and rotation asked for make it
-% selectable ("i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10,000 dışında").
+% selectable ("i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10 dışında").
 i = gbd.ui.fmt(v.n_out_rpm / v.n_prop_rpm, f.lang, 'Decimals', 2);
-lo = gbd.ui.fmt(gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'lo'), f.lang, 'Decimals', 3, ...
-    'Round', 'up');
-hi = gbd.ui.fmt(gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'hi'), f.lang, 'Decimals', 3, ...
-    'Round', 'down');
+window = gbd.arch.windowText([gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'lo'), ...
+    gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'hi')], f.lang);
+[lo, hi] = deal(extractBefore(window, ' – '), extractAfter(window, ' – '));
 tr = strcmp(f.lang, 'tr');
 if ~strcmp(v.architecture, 'auto')
     if tr

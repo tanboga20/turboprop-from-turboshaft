@@ -508,7 +508,7 @@ classdef BlocksTest < matlab.unittest.TestCase
                 'tr', {{'oran penceresinden', 'planet boşluğu kuralından'}}, ...
                 'en', {{'the ratio window', 'the planet gap rule'}});
             [tr, en] = gbd.arch.select.noSetMessage('M4', 9.5, [3 4], rules, [12 0], [2.566 10]);
-            tc.verifySubstring(tr, 'i = 9,50 için M4''te'); tc.verifySubstring(tr, 'M4''ün izinli oran aralığı: 2,566 – 10,000.');
+            tc.verifySubstring(tr, 'i = 9,50 için M4''te'); tc.verifySubstring(tr, 'M4''ün izinli oran aralığı: 2,566 – 10.');
             tc.verifySubstring(tr, 'Planet sayıları 3, 4;');
             tc.verifySubstring(en, '12 pass the ratio window and 0 the planet gap rule.');
             % an architecture without planets names none
@@ -561,7 +561,7 @@ classdef BlocksTest < matlab.unittest.TestCase
             [tr, en] = gbd.arch.select.causes('M4', c, [2.566 10]);
             tc.verifySubstring(en, 'a shaft finds no diameter up to the largest one: 1. Best value of the dominant cause: propeller shaft, n_u = 0.5666 < 1.');
             tc.verifySubstring(tr, 'bir mil için en büyük çapa kadar uygun çap yok: 1. Baskın nedenin en iyi değeri: pervane mili, n_u = 0,5666 < 1.');
-            tc.verifySubstring(en, 'Allowed ratio range of M4: 2.566 – 10.000.');
+            tc.verifyTrue(endsWith(en, 'Allowed ratio range of M4: 2.566 – 10.'), en);
             c = gbd.arch.select.countCause(c, 'stage_L10', gbd.arch.select.reading({'L_10,mis', 11999.7, '>=', 12000, 'h'}));
             c = gbd.arch.select.countCause(c, 'stage_L10', gbd.arch.select.reading({'L_10,mis', 9000, '>=', 12000, 'h'}));
             [~, en] = gbd.arch.select.causes('M4', c, [2.566 10]);
@@ -1100,28 +1100,37 @@ classdef BlocksTest < matlab.unittest.TestCase
         end
 
         function testTwoTaggedPlanetaryStagesInTheirRulesAndBearings(tc)
-            % the tooth-count rules of two tagged planetary stages carry the tag in every
-            % symbol, N included, and name their stage by its sun and planet teeth, with no
-            % slash that would read as a quotient; the bearings name each stage's pin and
-            % DN row, and each bearing's relations by its step and tag
+            % the tooth-count rules of two planetary stages in one call: each rule once, in
+            % plain symbols, applied to both stages; each assumption once, naming both
+            % stages in words with their tagged teeth (the stage number as a subscript), no
+            % slash that would read as a quotient, no raw id and no word for the tag; the
+            % bearings name each stage's pin and DN row, and each bearing's relations by its
+            % stage in words
             for lang = {'tr', 'en'}
-                g = gbd.arch.entries.planetaryRules(lang{1}, '2');
+                g = gbd.arch.entries.planetaryRules(lang{1}, {'1', '2'});
+                tc.verifyNumElements(g.method, 2);
+                tc.verifyNumElements(g.assumptions, 2);
                 method = strjoin(g.method, ' ');
-                tc.verifySubstring(method, '(z_s,2 + z_r,2)/N,2');
-                tc.verifySubstring(method, '(z_s,2 + z_p,2)·sin(π/N,2) − (z_p,2 + 2) ≥ c_min');
-                tc.verifyEmpty(regexp(method, 'N(?!,2)\>', 'match', 'once'), lang{1});
-                tc.verifyFalse(any(contains(g.assumptions, 'z_s,2/z_p,2')), lang{1});
-                tc.verifyTrue(all(contains(g.assumptions, gbd.ui.byLang(lang{1}, 'z_s,2 ve z_p,2 dişli planet kademesi', ...
-                    'planetary stage with the teeth z_s,2 and z_p,2'))), lang{1});
-                g = gbd.arch.entries.planetaryRules(lang{1});
-                tc.verifyFalse(any(contains([g.method, g.assumptions], ',2')), lang{1});
+                tc.verifySubstring(method, '(z_s + z_r)/N');
+                tc.verifySubstring(method, '(z_s + z_p)·sin(π/N) − (z_p + 2) ≥ c_min');
+                tc.verifySubstring(method, gbd.ui.byLang(lang{1}, 'iki kademeye de uygulanır', 'applied to both stages'));
+                tc.verifyFalse(contains(method, {',1', ',2'}), lang{1});
+                tc.verifyFalse(any(contains(g.assumptions, {'/z_p', 'etiket', ' tag', 'stage1', 'stage2'})), lang{1});
+                g0 = gbd.arch.entries.planetaryRules(lang{1});
+                tc.verifyFalse(any(contains([g0.method, g0.assumptions], {',1', ',2', 'kademe', 'stage'})), lang{1});
             end
-            tc.verifyEqual(gbd.arch.entries.planetaryRules('en', '1').assumptions{1}, ['The planetary stage with ' ...
-                'the teeth z_s,1 and z_p,1 has no profile shift (x = 0); its ring tooth count is tied by ' ...
-                'z_r,1 = z_s,1 + 2·z_p,1, no extra tooth is added to the ring.']);
-            tc.verifyEqual(gbd.arch.entries.planetaryRules('tr', '1').assumptions{2}, ['z_s,1 ve z_p,1 dişli ' ...
-                'planet kademesinin planet kavramalarında (güneş-planet, planet-çember) hunting diş kural değil, ' ...
-                'seçimin tercihidir (select); planetlerin kavrama fazı değerlendirilmez.']);
+            g = gbd.arch.entries.planetaryRules('tr', {'1', '2'});
+            tc.verifyEqual(g.assumptions{1}, ['Birinci (z_s,1, z_p,1) ve ikinci kademede (z_s,2, z_p,2) profil ' ...
+                'kaydırması yoktur (x = 0); çemberlerin diş sayıları z_r,1 = z_s,1 + 2·z_p,1 ve z_r,2 = ' ...
+                'z_s,2 + 2·z_p,2 ile bağlıdır, çemberlere fazladan diş eklenmez.']);
+            tc.verifyEqual(g.assumptions{2}, ['İki kademede de planetlerin kavrama fazı değerlendirilmez; ' ...
+                'hunting diş seçim adımında (select) ele alınır.']);
+            g = gbd.arch.entries.planetaryRules('en', {'1', '2'});
+            tc.verifyEqual(g.assumptions{1}, ['The first (z_s,1, z_p,1) and the second stage (z_s,2, z_p,2) have ' ...
+                'no profile shift (x = 0); the ring tooth counts are tied by z_r,1 = z_s,1 + 2·z_p,1 and ' ...
+                'z_r,2 = z_s,2 + 2·z_p,2, no extra tooth is added to the rings.']);
+            tc.verifyEqual(g.assumptions{2}, ['The mesh phasing of the planets is not assessed in either stage; ' ...
+                'hunting teeth are dealt with in the selection (select).']);
             in = rgb_inputs(); L = tc.Legacy.best;
             txt = struct('title_tr', 'Rulmanlar', 'title_en', 'Bearings', 'formula_tex', 'DN \le DN_{max}', ...
                 'reference_tr', 'ISO 281:2007', 'reference_en', 'ISO 281:2007', 'note_tr', '', 'note_en', '');
@@ -1134,16 +1143,25 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), ['Planet rulmanlarının DN değerleri ' ...
                 '(DN_planet,1 ve DN_planet,2) gösterilir ama DN_max ile denetlenmez.']);
             heads = cellfun(@(c) extractBefore(c, newline), e.guide_en.design, 'UniformOutput', false);
-            tc.verifyEqual(heads(1:4), {'Planet bearing (stage1; tag ,1): geometry and load ratings.', ...
-                'Planet bearing (stage1; tag ,1): loads, life, static safety and DN.', ...
-                'Planet bearing (stage2; tag ,2): geometry and load ratings.', ...
-                'Planet bearing (stage2; tag ,2): loads, life, static safety and DN.'});
-            tc.verifyTrue(startsWith(e.guide_tr.design{3}, 'Planet rulmanı (stage2; etiket ,2): geometri ve yük sayıları.'));
+            tc.verifyEqual(heads(1:4), {'Planet bearing of the first stage: geometry and load ratings.', ...
+                'Planet bearing of the first stage: loads, life, static safety and DN.', ...
+                'Planet bearing of the second stage: geometry and load ratings.', ...
+                'Planet bearing of the second stage: loads, life, static safety and DN.'});
+            tc.verifyTrue(startsWith(e.guide_tr.design{3}, 'İkinci kademenin planet rulmanı: geometri ve yük sayıları.'));
+            tc.verifyFalse(any(contains([e.guide_tr.design, e.guide_en.design], {'etiket', 'tag ,'})));
+            % both bearings pass only thanks to the mission profile: one sentence names both
+            full = e.guide_en.meaning(contains(e.guide_en.meaning, 'At full torque'));
+            if ~isempty(full)
+                tc.verifyNumElements(full, 1);
+                tc.verifySubstring(full{1}, 'L_10,100,1 = ');
+                tc.verifySubstring(full{1}, 'L_10,100,2 = ');
+                tc.verifySubstring(full{1}, 'both planet bearings pass only thanks to the mission profile (A-05)');
+            end
         end
 
         function testPlanetaryMassOfATaggedStage(tc)
             % the part masses of a tagged planetary stage name the planet count with its
-            % tag, in the prose as in the relations, the stage by its tag and its face width;
+            % tag, in the prose as in the relations, the stage in words and its face width;
             % an untagged stage keeps N and the plain names
             for lang = {'tr', 'en'}
                 g = gbd.arch.entries.planetaryMass('b_2', '2');
@@ -1151,18 +1169,22 @@ classdef BlocksTest < matlab.unittest.TestCase
                 prose = extractBefore(method, newline);
                 tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 'makaralarıyla N,2 planet', 'the planets as N,2 planets'));
                 tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 've N,2 pim', 'and N,2 pins'));
-                tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 'Planet kademesinin (etiket ,2) parçaları', ...
-                    'The parts of the planetary stage (tag ,2)'));
+                tc.verifyTrue(startsWith(prose, gbd.ui.byLang(lang{1}, 'İkinci kademenin parçaları: ', ...
+                    'The parts of the second stage: ')), prose);
+                tc.verifyFalse(contains(method, {'etiket', '(tag '}), lang{1});
                 tc.verifyEmpty(regexp(method, '\<N(?!,2)\>', 'match', 'once'), method);
                 g = gbd.arch.entries.planetaryMass('b_1');
                 prose = extractBefore(g.(['method_' lang{1}]){1}, newline);
                 tc.verifySubstring(prose, gbd.ui.byLang(lang{1}, 'makaralarıyla N planet', 'the planets as N planets'));
-                tc.verifyFalse(contains(g.(['method_' lang{1}]){1}, {'(etiket ', '(tag '}), lang{1});
+                tc.verifyTrue(startsWith(prose, gbd.ui.byLang(lang{1}, 'Planet kademesinin parçaları: ', ...
+                    'The parts of the planetary stage: ')), prose);
             end
             g = gbd.arch.entries.planetaryMass('b_2', '2');
             tc.verifyEqual(g.face, struct('tag', '2', 'b', 'b_2'));
-            tc.verifyEqual(g.design{2}, 'Planetary stage (tag ,2): sun, planets, ring and carrier.');
+            tc.verifyEqual(g.design{2}, 'Second stage: sun, planets, ring and carrier.');
+            tc.verifyEqual(g.design{1}, 'İkinci kademe: güneş, planetler, çember ve taşıyıcı.');
             tc.verifyEqual(g.design{4}{2}, 'N,2·m_planet,2');
+            tc.verifyEqual(gbd.arch.entries.planetaryMass('b_2').design{2}, 'Planetary stage: sun, planets, ring and carrier.');
         end
 
         function testStageEntryNeedsTheRowsOfItsCycles(tc)
@@ -1277,6 +1299,187 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(D(shown).id, 4);                           % 50 kg, the lightest valid
             tc.verifyEqual([D.id], [4 5 6]);
             tc.verifyEqual(n_pruned, [3 2]);
+        end
+
+        function testPrunedSearchKeepsEachGroupsSelection(tc)
+            % the bound of the band is each group's own, and only a design that passes
+            % pick's filters sets it. (a) a group whose lightest design lies more than the
+            % band above the other group's best is still evaluated and selected (a bound
+            % shared by the groups would prune it); (b) a group whose lightest valid design
+            % fails the pitch line speed limit still has its heavier designs evaluated within
+            % the band of a design that passes (a bound set by every valid design would
+            % prune the hunting design the rule selects). Each against the search without
+            % pruning
+            lim = struct('m_max', 100, 'select_band', 0.5, 'offset_min', NaN);
+            % (a) group 1: 50 kg; group 2: 55 kg and 56 kg, both above 50 + 0.5
+            mass = [50 55 56];
+            evaluate = @(k) standIn(k, mass, false(1, 3), true(1, 3));
+            [D0, g0] = gbd.arch.select.prunedSearch(mass - 1, [1 2 2], 2, evaluate, lim, false);
+            [D, g, n_pruned] = gbd.arch.select.prunedSearch(mass - 1, [1 2 2], 2, evaluate, lim, true);
+            tc.verifyEqual([D.id], [1 2 3]);                          % 56 kg: bound 55 within 55 + 0.5
+            tc.verifyEqual(n_pruned, [0 0]);
+            [~, bN0] = gbd.arch.select.pick(D0, g0, lim, 2);
+            [~, bN] = gbd.arch.select.pick(D, g, lim, 2);
+            tc.verifyEqual(cellfun(@(x) x.id, bN), cellfun(@(x) x.id, bN0));
+            tc.verifyEqual(bN{2}.id, 2);
+            % (b) one group: 50 kg above the speed limit, 50.4 kg, and 50.8 kg with hunting
+            % teeth: the band is that of 50.4 kg (50.9 kg), so the hunting design is evaluated
+            % and selected
+            mass = [50 50.4 50.8];
+            LB = [49 49.5 50.7];
+            evaluate = @(k) standIn(k, mass, [false false true], true(1, 3), [150 40 40]);
+            D0 = gbd.arch.select.prunedSearch(LB, [1 1 1], 1, evaluate, lim, false);
+            [D, ~, n_pruned] = gbd.arch.select.prunedSearch(LB, [1 1 1], 1, evaluate, lim, true);
+            tc.verifyEqual([D.id], [1 2 3]);
+            tc.verifyEqual(n_pruned, 0);
+            b0 = gbd.arch.select.pick(D0, ones(1, 3), lim, 1);
+            b = gbd.arch.select.pick(D, ones(1, numel(D)), lim, 1);
+            tc.verifyEqual([b.id, b0.id], [3 3]);
+        end
+
+        function testWindowWrittenInwardWithWholeEndsBare(tc)
+            % a window with three decimals rounded inward (the lower end up, the upper end
+            % down), in the number format of each language; a whole end without decimals
+            tc.verifyEqual(gbd.arch.windowText([6.587 100], 'tr'), '6,587 – 100');
+            tc.verifyEqual(gbd.arch.windowText([6.587 100], 'en'), '6.587 – 100');
+            tc.verifyEqual(gbd.arch.windowText([2.566 10], 'tr'), '2,566 – 10');
+            tc.verifyEqual(gbd.arch.windowText([6.93349 37.15649], 'en'), '6.934 – 37.156');
+            tc.verifyEqual(gbd.arch.windowText([2 9.99999], 'en'), '2 – 9.999');
+        end
+
+        function testMessagesCountTheirOwnUnit(tc)
+            % a two-stage search counts pairs of tooth sets: the messages say so, and a
+            % cause of one stage adds the distinct sets of that stage it stopped
+            noun = struct('tr', 'takım çifti', 'en', 'pairs of tooth sets', 'en_one', 'pair of tooth sets', ...
+                'by_tr', 'çift sayısıyla', 'by_en', 'with the number of pairs');
+            c = gbd.arch.select.countCause({'stage1_L10', 'stage1_gap'});
+            for k = 1:5
+                c = gbd.arch.select.countCause(c, 'stage1_L10', ...
+                    gbd.arch.select.reading({'L_10,mis,1', 500 + k, '>=', 12000, 'h'}));
+            end
+            c = gbd.arch.select.countCause(c, 'stage1_gap', gbd.arch.select.reading({'g_post', 12.6, '>=', 15, 'mm'}));
+            c.stage1_L10.sets = 2;
+            c.stage1_gap.sets = 1;
+            [tr, en] = gbd.arch.select.causes('M2', c, [6.587 100], noun);
+            tc.verifyEqual(en, ['M2: 6 pairs of tooth sets found, but none gives a valid design. Causes (with the ' ...
+                'number of pairs): the first stage passes with no module (planet bearing life): 5 (2 first-stage ' ...
+                'sets); the first stage passes with no module (planet gap): 1 (1 first-stage set). Best value of ' ...
+                'the dominant cause: L_10,mis,1 = 505 h < 12,000 h. Allowed ratio range of M2: 6.587 – 100.']);
+            tc.verifyEqual(tr, ['M2: 6 takım çifti bulundu, ancak hiçbiri geçerli bir tasarım vermedi. Nedenler ' ...
+                '(çift sayısıyla): birinci kademe hiçbir modülle geçmiyor (planet rulmanı ömrü): 5 (birinci ' ...
+                'kademenin 2 takımı); birinci kademe hiçbir modülle geçmiyor (planet boşluğu): 1 (birinci kademenin ' ...
+                '1 takımı). Baskın nedenin en iyi değeri: L_10,mis,1 = 505 h < 12.000 h. İzinli oran aralığı (M2): ' ...
+                '6,587 – 100.']);
+            % no pair: the sets that pass each rule of a stage, then the pairs
+            rules = struct('set_tr', '(z_s, z_p, N)', 'set_en', '(z_s, z_p, N)', ...
+                'tr', {{'kademe oran aralığından', 'planet boşluğu kuralından', 'toplam oran penceresinden'}}, ...
+                'en', {{'the stage ratio range', 'the planet gap rule', 'the overall ratio window'}});
+            [tr, en] = gbd.arch.select.noSetMessage('M2', 99, 5, rules, [1234 269 0], [6.587 100], noun);
+            tc.verifyEqual(tr, ['Hedef oran i = 99,00 için M2''de bütün diş sayısı kurallarını sağlayan takım çifti ' ...
+                'yok. Planet sayıları 5; her planet sayısı için ayrı sayılan (z_s, z_p, N) takımlarından kademe ' ...
+                'oran aralığından 1.234, planet boşluğu kuralından 269 takım geçti; bunlardan toplam oran ' ...
+                'penceresinden 0 takım çifti geçti. Planet sayılarını ya da hedef oranı değiştirin. M2''nin izinli ' ...
+                'oran aralığı: 6,587 – 100.']);
+            tc.verifyEqual(en, ['No pair of tooth sets of M2 meets every tooth-count rule for the target ratio ' ...
+                'i = 99.00. Planet counts 5; of the (z_s, z_p, N) sets, counted once for each planet count, 1,234 ' ...
+                'pass the stage ratio range and 269 the planet gap rule; of these, 0 pairs of tooth sets pass the ' ...
+                'overall ratio window. Change the planet counts or the target ratio. Allowed ratio range of M2: ' ...
+                '6.587 – 100.']);
+        end
+
+        function testEmptyMessageNamesThePairsNotEvaluated(tc)
+            % with pruning, the counts of the message are over the designs evaluated, and
+            % the message names the pairs left unevaluated and why
+            lim = struct('m_max', 10, 'select_band', 0.5, 'offset_min', NaN);
+            D = arrayfun(@(k) standIn(k, [60 52 50], false(1, 3), true(1, 3)), 1:3);
+            noun = struct('tr', 'takım çifti', 'en', 'pairs of tooth sets', 'en_one', 'pair of tooth sets', ...
+                'by_tr', 'çift sayısıyla', 'by_en', 'with the number of pairs');
+            [~, ~, ~, empty] = gbd.arch.select.apply(D, ones(1, 3), 1, lim, 'label_lightest_plv', ...
+                struct('n', 17, 'noun', noun));
+            [tr, en] = empty();
+            tc.verifySubstring(en, 'it removed all 3 valid designs evaluated (m_max_kg = 10.00 kg; the lightest valid design is 50.00 kg)');
+            tc.verifySubstring(en, ['17 pairs of tooth sets were not evaluated: the lower bound of the mass of each ' ...
+                'lay above the larger of the mass limit and the lightest valid design found so far, or above the ' ...
+                'band of its group']);
+            tc.verifySubstring(tr, 'sınır değerlendirilen 3 geçerli tasarımın hepsini eledi (m_max_kg = 10,00 kg; en hafif geçerli tasarım 50,00 kg)');
+            tc.verifySubstring(tr, ['17 takım çifti değerlendirilmedi: her birinin kütle alt sınırı kütle sınırının ' ...
+                've o ana dek bulunan en hafif geçerli tasarımın büyüğünü ya da grubunun bandını aşıyordu']);
+            % without pruning (or none pruned) the message is that of every valid design
+            [~, ~, ~, empty] = gbd.arch.select.apply(D, ones(1, 3), 1, lim, 'label_lightest_plv');
+            [tr0, en0] = empty();
+            [~, ~, ~, empty] = gbd.arch.select.apply(D, ones(1, 3), 1, lim, 'label_lightest_plv', ...
+                struct('n', 0, 'noun', noun));
+            [tr, en] = empty();
+            tc.verifyEqual({tr, en}, {tr0, en0});
+            tc.verifySubstring(en0, 'it removed all 3 valid designs (m_max_kg');
+        end
+
+        function testFunnelWithTheWindowOnThePairs(tc)
+            % a funnel whose sets are not filtered by the ratio window: its set item has the
+            % sets that pass by planet count, without the window
+            V = gbd.trace.guideValues({'i_target', 15, '–', 'iz: a'; 'i_tol', 0.005, '–', 'iz: a'}, ...
+                {'n_space', 100, '–'; 'n_gap', 30, '–'; 'n_sets,N=3', 20, '–'; 'n_sets,N=4', 10, '–'});
+            steps = struct('name', {'n_space', 'n_gap'}, 'symbol', {'n_space', 'n_gap'}, 'tr', {'', 'boşluk'}, ...
+                'en', {'', 'the gap'}, 'lever_tr', {'', 'c_min'}, 'lever_en', {'', 'c_min'});
+            design = gbd.arch.entries.teethFunnel(V, steps, 'en', 'Window', false);
+            tc.verifyEqual(design{2}, ['The sets that pass, by planet count.' newline ...
+                'n_gap = n_sets,N=3 + n_sets,N=4 = 20 + 10 = 30']);
+            design = gbd.arch.entries.teethFunnel(V, steps, 'tr', 'Window', false);
+            tc.verifyTrue(startsWith(design{2}, 'Geçen takımlar, planet sayısına göre.'));
+            design = gbd.arch.entries.teethFunnel(V, steps, 'en');      % the default keeps the window
+            tc.verifyTrue(startsWith(design{2}, ['Ratio window and the sets that pass.' newline 'i_low']));
+        end
+
+        function testSharedBlocksOfAnArchitecture(tc)
+            % the blocks two planetary architectures share: the count rows of teeth.rules,
+            % the references of the shared steps (those of the study's trace), the first
+            % failing check of the shafts of a design, and the mass tail of the rough model
+            in = rgb_inputs();
+            counts = struct('space', 100, 'window', 50, 'published', 40, 'assembly', 30, 'gap', 20);
+            sets = struct('N', {3, 3, 4});
+            rows = gbd.arch.entries.planetaryCounts(counts, sets, [3 4 5]);
+            tc.verifyEqual(rows, {'n_space', 100, '–'; 'n_ratio', 50, '–'; 'n_published', 40, '–'; ...
+                'n_assembly', 30, '–'; 'n_gap', 20, '–'; 'n_sets,N=3', 2, '–'; 'n_sets,N=4', 1, '–'; ...
+                'n_sets,N=5', 0, '–'});
+            E = gbd.run(gbd.lib.studyCase()).trace;
+            for id = {'layout.shafts', 'layout.bearings', 'layout.critical', 'mass'}
+                [tr, en] = gbd.arch.entries.stepReference(id{1});
+                tc.verifyEqual({tr, en}, {entryOf(E, id{1}).reference_tr, entryOf(E, id{1}).reference_en}, id{1});
+            end
+            tc.verifyError(@() gbd.arch.entries.stepReference('select'), 'gbd:arch:step');
+            % the shafts in order: the first without a diameter, then DN, then the margins
+            ok = struct('n_cr', 9000, 'n', 1000, 'ncr_ok', true);
+            prop = struct('QJ', struct('DN', 1e6), 'n_cr', 5000, 'ncr_ok', true);
+            top = struct('n_f', 1, 'n_yield', 0.9, 'n_ult', 2);
+            tc.verifyEmpty(gbd.arch.layout.shaftFailure(struct('name', {'in', 'mid'}, 'x', {ok, ok}, ...
+                'top', {[], []}), prop, [], in));
+            why = gbd.arch.layout.shaftFailure(struct('name', {'in', 'mid'}, 'x', {ok, []}, 'top', {[], top}), ...
+                prop, [], in);
+            tc.verifyEqual(why{1}, 'shaft');
+            tc.verifyEqual(why{2}.shaft, 'mid');
+            why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', ok, 'top', []), ...
+                setfield(prop, 'QJ', struct('DN', 3e6)), [], in); %#ok<SFLD>
+            tc.verifyEqual([why(1), {why{2}.value}], {'DN', 3e6});
+            slow = setfield(ok, 'ncr_ok', false); %#ok<SFLD>
+            why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', slow, 'top', []), prop, [], in);
+            tc.verifyEqual(why{1}, 'critical');
+            % the mass tail: the propeller shaft and flange, its three bearings, the housing,
+            % the accessory drives and the misc share on the subtotal, in that order
+            parts = struct('a', 3, 'b', 4);
+            sh = struct('d_o', 60, 'd_i', 40);
+            env = struct('a', 0, 'D_z', 300, 'L_g', 400);
+            m = gbd.arch.layout.boxMass(parts, [1.5 0.5], struct('sh', sh), env, in);
+            [p, s, f] = gbd.arch.layout.propShaftMass(sh, in);
+            bearings = 2 * rgb_mass('bearing', in, 60, 1) + rgb_mass('bearing', in, 60, 1.2);
+            housing = rgb_mass('housing', in, 0, 300, 400);
+            sub = 3 + 4 + (1.5 + 0.5 + s + f) + bearings + housing + in.m_accessory;
+            tc.verifyEqual(fieldnames(m)', {'a', 'b', 'prop_shaft', 'shafts', 'bearings', 'housing', ...
+                'accessory', 'misc', 'total'});
+            tc.verifyEqual([m.prop_shaft, m.shafts, m.bearings, m.housing, m.misc, m.total], ...
+                [p, 1.5 + 0.5 + s + f, bearings, housing, in.misc_share * sub, sub * (1 + in.misc_share)], ...
+                'RelTol', 1e-15);
+            lb = gbd.arch.layout.boxMass(parts, [], struct('sh', sh), env, in);
+            tc.verifyEqual(m.total - lb.total, (1 + in.misc_share) * 2, 'AbsTol', 1e-12);
         end
 
         function testUndercutGroupsRangesByStartAndLimit(tc)
@@ -1486,13 +1689,17 @@ classdef BlocksTest < matlab.unittest.TestCase
     end
 end
 
-function L = standIn(k, mass, hunt, valid)
-% A stand-in design of candidate k for gbd.arch.select.prunedSearch: its id and its key,
-% or [] when the candidate gives no valid design.
+function L = standIn(k, mass, hunt, valid, v)
+% A stand-in design of candidate k for gbd.arch.select.prunedSearch: its id and its key
+% (pitch line speed v(k), 40 m/s when v is left out, against 100 m/s), or [] when the
+% candidate gives no valid design.
 L = [];
+if nargin < 5
+    v = 40 * ones(size(mass));
+end
 if valid(k)
     L = struct('id', k, 'key', struct('mass', mass(k), 'ratio', 8, 'ratio_err', 0.001, 'hunt', hunt(k), ...
-        'v', 40, 'v_max', 100, 'offset', NaN));
+        'v', v(k), 'v_max', 100, 'offset', NaN));
 end
 end
 

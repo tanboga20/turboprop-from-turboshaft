@@ -89,10 +89,10 @@ if ~v.rot_ok
     en{end + 1} = sprintf('%s, which conflicts with prop_rotation = %s', t{2}, prop_rotation);
 end
 if ~v.ratio_ok
-    tr{end + 1} = sprintf('hedef oran %s, penceresi %s – %s dışında', fixed(i_target, 'tr', 2), ...
-        fixed(a.window(1), 'tr', 3, 'up'), fixed(a.window(2), 'tr', 3, 'down'));
-    en{end + 1} = sprintf('target ratio %s, outside its window %s – %s', fixed(i_target, 'en', 2), ...
-        fixed(a.window(1), 'en', 3, 'up'), fixed(a.window(2), 'en', 3, 'down'));
+    tr{end + 1} = sprintf('hedef oran %s, penceresi %s dışında', fixed(i_target, 'tr', 2), ...
+        gbd.arch.windowText(a.window, 'tr'));
+    en{end + 1} = sprintf('target ratio %s, outside its window %s', fixed(i_target, 'en', 2), ...
+        gbd.arch.windowText(a.window, 'en'));
 end
 tr = strjoin(tr, '; ');
 en = strjoin(en, '; ');
@@ -266,8 +266,7 @@ for v = reshape(S, 1, [])
     c = v.code;
     V(['p_' c]) = struct('x', double(v.pass), 'u', '–');
     terms{end + 1} = ['p_' c]; %#ok<AGROW>
-    window = sprintf('%s – %s', gbd.ui.fmt(v.window(1), lang, 'Decimals', 3, 'Round', 'up'), ...
-        gbd.ui.fmt(v.window(2), lang, 'Decimals', 3, 'Round', 'down'));    % rounded inward
+    window = gbd.arch.windowText(v.window, lang);                     % rounded inward
     if v.ratio_ok
         ratio = gbd.ui.byLang(lang, 'içinde', 'inside it');
     else

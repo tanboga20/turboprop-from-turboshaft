@@ -2213,7 +2213,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function addHistory(app, res)
             % A finished run in the history, newest first: its number, the time, a random
             % id, the inputs (values and sources), its summary and, for this session, res
-            % itself; the oldest beyond HISTORY_SIZE go. The runs another window wrote to
+            % itself without the valid designs of its search (withoutDesigns); the oldest
+            % beyond HISTORY_SIZE go. The runs another window wrote to
             % the file meanwhile are merged in first, so the number follows theirs. Never
             % raises: the history does not stop a run (a file that cannot be written is
             % left as it is).
@@ -2232,7 +2233,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [~, id] = fileparts(tempname);      % random, whatever the state of rng
                 e = struct('no', no, 'time', convertTo(datetime('now'), 'datenum'), 'id', id, ...
                     'inputs', struct('values', values, 'sources', sources), ...
-                    'summary', runSummary(res), 'result', {res});
+                    'summary', runSummary(res), 'result', {withoutDesigns(res)});
                 app.History = [e, app.History(1:min(end, app.HISTORY_SIZE - 1))];
                 try
                     saveHistory(app);
@@ -2795,7 +2796,8 @@ end
 function tf = isSummary(s)
 % A run summary whose fields have the types runSummary writes: text rows, ok a logical
 % (or a number that is not NaN), N and mass real numbers, not logical, NaN for none
-% (fields it lacks take their defaults).
+% (fields it lacks take their defaults); N may also be the planet counts of several
+% stages as text, '3 + 5'.
 tf = isstruct(s) && isscalar(s);
 for f = {'arch', 'mode', 'teeth', 'message_tr', 'message_en'}
     tf = tf && (~isfield(s, f{1}) || (ischar(s.(f{1})) && (isempty(s.(f{1})) || isrow(s.(f{1})))));
@@ -2804,7 +2806,9 @@ if tf && isfield(s, 'ok')
     tf = isscalar(s.ok) && (islogical(s.ok) || (isnumeric(s.ok) && isreal(s.ok) && ~isnan(s.ok)));
 end
 for f = {'N', 'mass'}
-    tf = tf && (~isfield(s, f{1}) || (isnumeric(s.(f{1})) && isscalar(s.(f{1})) ...
+    counts = strcmp(f{1}, 'N') && isfield(s, 'N') && ischar(s.N) ...
+        && ~isempty(regexp(s.N, '^\d+( \+ \d+)+$', 'once'));
+    tf = tf && (~isfield(s, f{1}) || counts || (isnumeric(s.(f{1})) && isscalar(s.(f{1})) ...
         && isreal(s.(f{1})) && ~isinf(s.(f{1}))));
 end
 end
@@ -2861,20 +2865,41 @@ end
 
 function s = runSummary(res)
 % The summary of a run result for the history: its architecture and mode, whether it
-% passed, the tooth counts (the description of its architecture, without the planet
-% count), the planet count and the mass of its selected design, its messages.
-s = summaryWith(struct());
-try
-    s = summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
-        'message_tr', char(res.message), 'message_en', char(res.message_en)));
-    L = designOf(res);
-    if ~isempty(L)
-        d = archOf(res).describe(L, 'tr');
-        s.teeth = regexprep(d.teeth, '\s*·\s*N = \d+$', '');
-        s.N = double(L.t.N);
-        s.mass = double(L.mass.total);
+% passed, the mass of its selected design, its tooth counts (the description of its
+% architecture without the planet counts) and its planet count: the count of its one
+% planetary stage as a number, or those of several stages as text ('3 + 5', as the 3-D
+% view writes them), all read from the description (the catalog's describe), its
+% messages. A result without a selected design keeps NaN and ''.
+s = summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
+    'message_tr', char(res.message), 'message_en', char(res.message_en)));
+L = designOf(res);
+if isempty(L)
+    return
+end
+s.mass = double(L.mass.total);              % before anything of the architecture
+d = archOf(res).describe(L, 'tr');
+counts = regexp(d.teeth, '·\s*N[₀-₉]* = (\d+)', 'tokens');
+s.teeth = strtrim(regexprep(d.teeth, '\s*·\s*N[₀-₉]* = \d+', ''));
+if isscalar(counts)
+    s.N = str2double(counts{1}{1});
+elseif ~isempty(counts)
+    s.N = strjoin(cellfun(@(c) c{1}, counts, 'UniformOutput', false), ' + ');
+end
+end
+
+function res = withoutDesigns(res)
+% A run result without the valid designs of its search (R.designs, and those of the
+% candidates of an automatic run), which nothing reads after the run and which can hold
+% hundreds of megabytes; its selected designs (best, best_N) stay.
+if isfield(res, 'R') && isstruct(res.R) && isfield(res.R, 'designs')
+    res.R.designs = [];
+end
+if isfield(res, 'candidates') && isstruct(res.candidates) && isfield(res.candidates, 'R')
+    for k = 1:numel(res.candidates)
+        if isstruct(res.candidates(k).R) && isfield(res.candidates(k).R, 'designs')
+            res.candidates(k).R.designs = [];
+        end
     end
-catch                                       % a result without these fields: what it has
 end
 end
 
@@ -2907,7 +2932,9 @@ for e = H
     if ~isempty(s.teeth)
         teeth = s.teeth;
     end
-    if isfinite(s.N)
+    if ischar(s.N) || isstring(s.N)              % the counts of several stages: '3 + 5'
+        N = char(s.N);
+    elseif isfinite(s.N)
         N = sprintf('%d', s.N);
     end
     if isfinite(s.mass)

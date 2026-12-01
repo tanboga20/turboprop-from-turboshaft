@@ -77,7 +77,6 @@ rows = {
     ['F_t' st],  s.Ft_mesh,   'N'
     'v_sp',      s.r_sp.v,    'm/s'
     };
-checks = gbd.trace.check('g_post', s.gap, '>=', in.post_gap_min);
 mesh = {'sp', s.g_sp, s.r_sp, s.rs_sp; 'pr', s.g_pr, s.r_pr, s.rs_pr};
 for j = 1:2
     [k, g, r, rs] = mesh{j, :};
@@ -107,15 +106,8 @@ for j = 1:2
         ['S_F,1,' k ',st'],  rs.S_F1,      '–'
         ['S_F,2,' k ',st'],  rs.S_F2,      '–'
         }];
-    checks = [checks
-              gbd.trace.check(['S_H,' k],          r.S_H,   '>=', in.SH_min)
-              gbd.trace.check(['S_F,1,' k],        r.S_F1,  '>=', in.SF_min)
-              gbd.trace.check(['S_F,2,' k],        r.S_F2,  '>=', in.SF_min)
-              gbd.trace.check(['S_H,' k ',st'],    rs.S_H,  '>=', in.SH_min)
-              gbd.trace.check(['S_F,1,' k ',st'],  rs.S_F1, '>=', in.SF_min)
-              gbd.trace.check(['S_F,2,' k ',st'],  rs.S_F2, '>=', in.SF_min)]; %#ok<AGROW>
 end
-checks = [checks; gbd.trace.check('v_sp', s.r_sp.v, '<=', opt.v_max)];
+checks = gbd.arch.entries.planetaryChecks(s, in, opt.v_max);
 [txt, floor] = stageNotes(txt, in, opt, {'m', s.m}, checks);
 V = gbd.trace.guideValues(inputs, rows);
 V('K_Fα') = V('K_Hα');                      % the transverse factor of the root stress (iso6336_lite)
@@ -128,18 +120,47 @@ if isfield(opt, 'sizing')
     sizing = opt.sizing;
 end
 names = struct('F', ['F_t' st], 'b', ['b_' st], 'psi', ['ψ_' st], 'vmax', ['v_max,' st]);
+if ~isempty(sizing)                         % the rows of the sun torque the stage is sized at
+    torque = {sizing.T};
+elseif ~isempty(ratio)
+    torque = {'T_design', ratio};
+else
+    torque = {'T_design'};
+end
+smaller = [];
+if all(isKey(V, torque))
+    smaller = below(t, s, prod(cellfun(@(name) V(name).x, torque)), ns, in);
+end
 G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
     base = struct('purpose', purpose(lang), 'method', {fill([drive(ratio, sizing, lang), method(lang, in)], names)}, ...
         'design', {design(names, ratio, sizing, t.zs <= t.zp)}, ...
-        'meaning', {gearMeaning(V, checks, in, lang, {'m', s.m}, floor, 'T_s')}, ...
+        'meaning', {gearMeaning(V, checks, in, lang, {'m', s.m, smaller}, floor, 'T_s')}, ...
         'next', {fill(next(lang), names)}, ...
         'assumptions', {gearAssumptions(V, in, lang, 'planetary', struct('v', 'v_sp', 'm', 'm'))});
     G{k} = guideOf(V, txt, base, lang);
 end
 e = assemble(id, txt, inputs, rows, checks, G{:});
+end
+
+function b = below(t, s, Ts, ns, in)
+% The next smaller module than the stage's that the post gap allows, sized at the
+% stage's sun torque Ts and speed ns as legacy size_stage2 sizes it (planet_stage, face
+% width ceil(psi2 min(d_s, d_p))): its module m, whether its gears pass (gears_ok) and
+% the reading of its planet bearing (bearing: L_10,mis and s_0, the one nearest its
+% limit); [] when no smaller module leaves the post gap.
+b = [];
+smaller = in.modules(in.modules < s.m & in.modules * t.gap >= in.post_gap_min);
+if isempty(smaller)
+    return
+end
+m = smaller(end);
+x = planet_stage(t.zs, t.zp, t.zr, t.N, m, ceil(in.psi2 * min(t.zs * m, t.zp * m)), Ts, ns, in);
+b = struct('m', m, 'gears_ok', x.gears_ok, 'bearing', gbd.arch.select.reading({
+    'L_10,mis',  x.brg.L10_mission,  '>=', in.L10_req, 'h'
+    's_0',       x.brg.s0,           '>=', in.s0_min,  '–'}));
 end
 
 % ---------------------------------------------------------------- the guide

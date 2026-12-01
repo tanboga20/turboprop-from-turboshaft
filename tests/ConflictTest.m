@@ -60,7 +60,7 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEmpty(reg.conflicts());                           % the study's i = 12.94: in M2's window
             reg.set('n_out_rpm', 33000); reg.set('n_prop_rpm', 300);   % i = 110 > 100
             c = conflictOf(reg, 'n_prop_rpm');
-            tc.verifySubstring(c.msg_tr, 'seçilebilir mimarilerin (M2, M4) oran pencerelerinin zarfı 2,566 – 100,000');
+            tc.verifySubstring(c.msg_tr, 'seçilebilir mimarilerin (M2, M4) oran pencerelerinin zarfı 2,566 – 100 dışında');
             reg.set('n_out_rpm', 9000); reg.set('n_prop_rpm', 1700);   % i = 5.29, inside the window of M4
             tc.verifyEmpty(reg.conflicts());
         end
@@ -104,14 +104,16 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg.set('prop_rotation', 'any'); reg.set('axis_layout', 'offset');
             c = conflictOf(reg, 'n_prop_rpm');                         % the study's i = 12.94
             tc.verifyEqual(c.lo, 22000 / 10, 'RelTol', 1e-12);
-            tc.verifySubstring(c.msg_tr, 'i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10,000 dışında');
+            tc.verifySubstring(c.msg_tr, 'i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10 dışında');
             tc.verifySubstring(c.msg_en, ['i = 12.94, outside the ratio window of the forced architecture (M4), ' ...
-                '2.566 – 10.000']);
+                '2.566 – 10']);
+            tc.verifyFalse(contains(c.msg_en, '10.000'), c.msg_en);    % a whole end without decimals
             tc.verifyFalse(contains(c.msg_tr, 'seçilebilir'));
-            % the window written rounded inward, as the screening writes it
-            lo = gbd.ui.fmt(gbd.arch.hull('M4', 'offset', 'any', 'lo'), 'tr', 'Decimals', 3, 'Round', 'up');
-            hi = gbd.ui.fmt(gbd.arch.hull('M4', 'offset', 'any', 'hi'), 'tr', 'Decimals', 3, 'Round', 'down');
-            tc.verifySubstring(c.msg_tr, sprintf('oran penceresi %s – %s dışında', lo, hi));
+            % the window written rounded inward, as the screening writes it, a whole end bare
+            window = gbd.arch.windowText([gbd.arch.hull('M4', 'offset', 'any', 'lo'), ...
+                gbd.arch.hull('M4', 'offset', 'any', 'hi')], 'tr');
+            tc.verifyEqual(window, '2,566 – 10');
+            tc.verifySubstring(c.msg_tr, sprintf('oran penceresi %s dışında', window));
         end
 
         function testSelectableArchitecturesAndTheirChoices(tc)
@@ -690,9 +692,10 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg.set('n_prop_rpm', 300);                                % i = 133.33
             c = conflictOf(reg, 'n_prop_rpm');
             tc.verifySubstring(c.msg_tr, ['i = 133,33, seçilebilir mimarilerin (M1, M2, M4) oran pencerelerinin ' ...
-                'zarfı 2,566 – 100,000 dışında']);
+                'zarfı 2,566 – 100 dışında']);
             tc.verifySubstring(c.msg_en, ['i = 133.33, outside the hull of the ratio windows of the selectable ' ...
-                'architectures (M1, M2, M4), 2.566 – 100.000']);
+                'architectures (M1, M2, M4), 2.566 – 100']);
+            tc.verifyFalse(contains(c.msg_en, '100.000'), c.msg_en);
             tc.verifyEqual(c.lo, 40000 / 100, 'RelTol', 1e-12);
             tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'lo'), 6.933);
             tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'hi'), 37.156);

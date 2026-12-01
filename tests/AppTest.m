@@ -359,6 +359,60 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEmpty(S.history);
         end
 
+        function testHistoryRowsOfTheArchitectures(tc)
+            % a run of M2 in the history: its teeth without the planet counts, the planet
+            % counts of both stages as its 3-D view writes them, its mass, in both
+            % languages; a run of M4 keeps the form of one stage (M1's row is pinned in
+            % testHistoryKeepsEveryRun). No entry keeps the valid designs of its search,
+            % nor those of the candidates of an automatic run
+            file = fullfile(newFolder(tc), 'history.mat');
+            app = openApp(tc, 'HistoryFile', file);
+            enterStudy(app);
+            values = {'architecture', 'M2'; 'axis_layout', 'coaxial'; 'm_max_kg', 1000; 'P_TO_kW', 559.3; ...
+                'P_MC_kW', 559.3; 'D_prop_m', 2.362; 'n_cruise_pct', 85; 'n_out_rpm', 15000; 'n_prop_rpm', 1000};
+            for k = 1:size(values, 1)
+                setValue(app, values{k, :});
+            end
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.Result.message_en);
+            L = app.Result.R.best;
+            t = historyTable(app);
+            tc.assertEqual(height(t), 1);
+            tc.verifyEqual(t.teeth(1), string(sprintf('z_s/z_p/z_r = %d/%d/%d · %d/%d/%d', L.t1.zs, L.t1.zp, ...
+                L.t1.zr, L.t2.zs, L.t2.zp, L.t2.zr)));
+            tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d + %d', L.t1.N, L.t2.N)), ...
+                string(gbd.ui.fmt(L.mass.total, 'tr', 'Decimals', 2))]);
+            setLanguage(app, 'en');
+            t = historyTable(app);
+            tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d + %d', L.t1.N, L.t2.N)), ...
+                string(gbd.ui.fmt(L.mass.total, 'en', 'Decimals', 2))]);
+            setLanguage(app, 'tr');
+            tc.verifyEmpty(app.History(1).result.R.designs);
+            % an automatic run: M2 its only candidate at i = 15 on a coaxial axis
+            setValue(app, 'architecture', 'auto');
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.Result.message_en);
+            e = app.History(1).result;
+            tc.verifyEmpty(e.R.designs);
+            for c = reshape(e.candidates, 1, [])
+                if isstruct(c.R)
+                    tc.verifyEmpty(c.R.designs, c.code);
+                end
+            end
+            % M4: one stage, one planet count
+            setValue(app, 'architecture', 'M4');
+            setValue(app, 'n_out_rpm', 9000);
+            setValue(app, 'n_prop_rpm', 1500);
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.Result.message_en);
+            L = app.Result.R.best;
+            t = historyTable(app);
+            tc.verifyEqual(t.teeth(1), string(sprintf('z_s/z_p/z_r = %d/%d/%d', L.t.zs, L.t.zp, L.t.zr)));
+            tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d', L.t.N)), ...
+                string(gbd.ui.fmt(L.mass.total, 'tr', 'Decimals', 2))]);
+            tc.verifyEmpty(app.History(1).result.R.designs);
+        end
+
         function testHistoryButtonsActOnTheSelectedRow(tc)
             app = openApp(tc);
             enterStudy(app);

@@ -8,14 +8,18 @@ classdef M2Test < matlab.unittest.TestCase
 %   against the search without pruning; the run with a mass limit below every design;
 %   the PT6A-like run, which stops on the life of the first stage's roller planet
 %   bearings (a journal planet bearing is not in this version); the lower-speed run (its
-%   time, its trace, its guides and texts, the second stage sized at the upper end of
-%   the band), its result and design key, the blocks each design is built from, its
-%   masses and housing against an independent computation, its description and
-%   summary, its drawing and figures; a run without a pair of tooth sets.
+%   time, its trace, its guides and texts, the second stage sized at the largest sun
+%   torque and speed of its pairs), its result and design key, the blocks each design is
+%   built from, its masses and housing against an independent computation, the lower
+%   bound of the pruning against every design, the pruned search against the search
+%   without pruning over several groups, the reading of a stage whose module the planet
+%   bearing sets, its description and summary, its drawing and figures; a run without a
+%   pair of tooth sets.
 
     properties
         Res     % gbd.run(lowSpeedCase()): a forced M2 run whose roller planet bearings pass
         Time    % its run time [s]
+        Full    % the result of the same case's search without pruning (gbd.arch.m2.run, 'Prune', false)
     end
 
     methods (TestClassSetup)
@@ -23,6 +27,7 @@ classdef M2Test < matlab.unittest.TestCase
             t0 = tic;
             tc.Res = gbd.run(lowSpeedCase());
             tc.Time = toc(t0);
+            tc.Full = gbd.arch.m2.run(lowSpeedCase(), gbd.trace.Recorder(), 'Prune', false);
         end
     end
 
@@ -166,6 +171,29 @@ classdef M2Test < matlab.unittest.TestCase
             tc.verifySubstring(res.message, gbd.ui.fmt(m, 'tr', 'Decimals', 2));
             tc.verifySubstring(res.message_en, 'The mass limit cannot be met');
             tc.verifyEqual(entryOf(res.trace, 'stage1').inputs.source{1}, gbd.ui.str('label_lightest', 'tr'));
+            % its counts are over the designs evaluated, and it names the pairs left
+            % unevaluated and why, in both languages: together they are the candidates of
+            % the search without pruning (here every candidate gives a valid design)
+            [~, ~, ~, full] = gbd.arch.m2.run(S, gbd.trace.Recorder(), 'Prune', false);
+            count = @(x) str2double(strrep(x, ',', ''));
+            all_ = regexp(full, 'it removed all ([\d,]+) valid designs \(', 'tokens', 'once');   % without pruning
+            tc.assertNumElements(all_, 1, full);
+            ev = regexp(res.message_en, 'it removed all ([\d,]+) valid designs evaluated', 'tokens', 'once');
+            if isempty(ev) && contains(res.message_en, 'it removed the one valid design evaluated')
+                ev = {'1'};
+            end
+            pr = regexp(res.message_en, '([\d,]+) pairs of tooth sets were not evaluated: the lower bound', 'tokens', 'once');
+            tc.assertNumElements([ev, pr], 2, res.message_en);
+            tc.verifyGreaterThan(count(pr{1}), 0);
+            tc.verifyEqual(count(ev{1}) + count(pr{1}), count(all_{1}));
+            if count(ev{1}) == 1
+                tc.verifySubstring(res.message, 'sınır değerlendirilen tek geçerli tasarımı eledi');
+            else
+                tc.verifySubstring(res.message, sprintf('sınır değerlendirilen %s geçerli tasarımın hepsini eledi', ...
+                    gbd.ui.fmt(count(ev{1}), 'tr')));
+            end
+            tc.verifySubstring(res.message, sprintf('%s takım çifti değerlendirilmedi: her birinin kütle alt sınırı', ...
+                gbd.ui.fmt(count(pr{1}), 'tr')));
             verifyTraceTexts(tc, res.trace);
         end
 
@@ -175,33 +203,45 @@ classdef M2Test < matlab.unittest.TestCase
             % the first stage turn fast on a fast carrier and the centrifugal load leaves
             % no first-stage set whose roller planet bearing reaches L10_req (a journal
             % planet bearing is not in this version). The run gives no design and names
-            % the planet bearing life of the first stage as the dominant cause, its best
-            % value below the required life, in both languages
+            % the planet bearing life of the first stage as the dominant cause, by its row
+            % L_10,mis,1, its best value below the required life, in both languages; the
+            % message counts pairs of tooth sets, as the trace does, and the first-stage
+            % sets behind each cause, which together are the first-stage sets of the pairs
             S = archCase('M2', 33000, 2200, 'P_TO_kW', 559.3, 'P_MC_kW', 559.3, 'D_prop_m', 2.362, ...
                 'n_cruise_pct', 85);
             t0 = tic; res = gbd.run(S); tc.verifyLessThan(toc(t0), 60);   % twice the M2 budget (30 s)
             tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
             tc.verifyEqual(res.trace(end).id, 'teeth.rules');
             n = valueOf(res.trace(end).outputs, 'n_pairs');
-            tc.verifySubstring(res.message_en, sprintf('M2: %s tooth sets found, but none gives a valid design.', ...
-                gbd.ui.fmt(n, 'en')));
-            causes = extractBetween(res.message_en, 'Causes (with the number of sets): ', '. Best value');
+            tc.verifySubstring(res.message_en, sprintf(['M2: %s pairs of tooth sets found, but none gives a ' ...
+                'valid design.'], gbd.ui.fmt(n, 'en')));
+            tc.verifySubstring(res.message, sprintf('M2: %s takım çifti bulundu, ancak', gbd.ui.fmt(n, 'tr')));
+            causes = extractBetween(res.message_en, 'Causes (with the number of pairs): ', '. Best value');
             tc.assertNumElements(causes, 1);
             tc.verifyTrue(startsWith(causes{1}, 'the first stage passes with no module (planet bearing life): '), ...
                 causes{1});
-            counts = regexp(causes{1}, ': ([\d,]+)', 'tokens');
-            tc.verifyEqual(sum(cellfun(@(c) str2double(strrep(c{1}, ',', '')), counts)), n);
-            L10 = regexp(res.message_en, 'Best value of the dominant cause: L_10,mis = ([\d,.]+) h < ([\d,]+) h\.', ...
+            count = @(x) str2double(strrep(x, ',', ''));
+            pairs = regexp(causes{1}, ': ([\d,]+) \(', 'tokens');
+            tc.verifyEqual(sum(cellfun(@(c) count(c{1}), pairs)), n);
+            sets = regexp(causes{1}, '\(([\d,]+) first-stage sets?\)', 'tokens');
+            tc.assertNumElements(sets, numel(pairs));
+            in = gbd.arch.baseInputs(res.params);
+            r = gbd.arch.m2.ranges();
+            all1 = gbd.arch.stage.planetarySets(r, r.win, in.N_list, r.c_min);
+            P = gbd.arch.m2.pairs(all1, all1, in.i_target, in.i_tol);
+            tc.verifyEqual(sum(cellfun(@(c) count(c{1}), sets)), numel(unique(P(:, 1))));
+            L10 = regexp(res.message_en, 'Best value of the dominant cause: L_10,mis,1 = ([\d,.]+) h < ([\d,]+) h\.', ...
                 'tokens', 'once');
             tc.assertNumElements(L10, 2, res.message_en);
-            [best, limit] = deal(str2double(strrep(L10{1}, ',', '')), str2double(strrep(L10{2}, ',', '')));
+            [best, limit] = deal(count(L10{1}), count(L10{2}));
             tc.verifyEqual(limit, res.params.L10_req_h);
             tc.verifyLessThan(best, limit);
-            tc.verifySubstring(res.message, 'birinci kademe hiçbir modülle geçmiyor (planet rulmanı ömrü): ');
-            tc.verifyTrue(startsWith(extractAfter(res.message, 'Nedenler (takım sayısıyla): '), ...
-                'birinci kademe hiçbir modülle geçmiyor (planet rulmanı ömrü)'), res.message);
-            tc.verifySubstring(res.message, ['Baskın nedenin en iyi değeri: L_10,mis = ' ...
+            tc.verifyTrue(startsWith(extractAfter(res.message, 'Nedenler (çift sayısıyla): '), ...
+                'birinci kademe hiçbir modülle geçmiyor (planet rulmanı ömrü): '), res.message);
+            tc.verifySubstring(res.message, 'birinci kademenin ');
+            tc.verifySubstring(res.message, ['Baskın nedenin en iyi değeri: L_10,mis,1 = ' ...
                 gbd.ui.fmt(best, 'tr', 'Round', 'down') ' h < 12.000 h.']);
+            tc.verifySubstring(res.message_en, 'Allowed ratio range of M2: 6.587 – 100.');
             verifyTraceTexts(tc, res.trace);
         end
 
@@ -210,15 +250,16 @@ classdef M2Test < matlab.unittest.TestCase
             % and the power of the PT6A kept, at about half its input speed, where the
             % roller planet bearings of the first stage pass in a part of its sets (none
             % does at 33,000 rpm). A design, nine groups (N1, N2); the second stage sized
-            % at the upper end of the band, its torque at least that of the selected pair;
-            % the trace's texts and guides
+            % at the largest sun torque and speed of its pairs (the torque at the upper end
+            % of the ratio window, the speed at its lower end), its torque at least that of
+            % the selected pair; the trace's texts and guides
             res = tc.Res;
             tc.verifyLessThan(tc.Time, 60);                        % twice the M2 budget (30 s)
             tc.verifyTrue(res.ok, res.message_en); tc.verifyNumElements(res.R.groups, 9);
             tc.verifyEqual({res.mode, res.arch}, {'forced', 'M2'});
             tc.verifyEqual({res.trace(5:end).id}, {'teeth.rules', 'stage1', 'stage2', 'layout.shafts', ...
                 'layout.bearings', 'layout.critical', 'mass', 'select'});
-            s2 = entryOf(res.trace, 'stage2');                     % the upper end of the band
+            s2 = entryOf(res.trace, 'stage2');
             T = res.params.T_design_Nm;
             tc.verifyEqual(valueOf(s2.inputs, 'T_s2'), T * 15 * 1.005 / res.R.best.t2.i, 'RelTol', 1e-12);
             tc.verifyEqual(valueOf(s2.inputs, 'n_s2'), 15000 * res.R.best.t2.i / (15 * 0.995), 'RelTol', 1e-12);
@@ -228,6 +269,104 @@ classdef M2Test < matlab.unittest.TestCase
             tc.verifyEqual(valueOf(s2.outputs, 'n_s'), valueOf(s2.inputs, 'n_s2'));
             verifyTraceTexts(tc, res.trace);
             verifyGuide(tc, res.trace);
+        end
+
+        function testSecondStageBoundsEachResultByItsRelation(tc)
+            % the second stage is sized at the largest sun torque and speed of its pairs:
+            % torque and speed at most (1 + i_tol)/(1 − i_tol) times the selected pair's,
+            % and each result conservative by what its relation gives, in the assumptions
+            % of stage2 and of layout.bearings; the meaning sizes the selected design's
+            % second stage again at its own pair's torque and speed (same module and face
+            % width) and prints its planet bearing life and governing check at both loads
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;  in = res.R.in;
+            s2 = entryOf(res.trace, 'stage2');
+            b = entryOf(res.trace, 'layout.bearings');
+            tc.verifyTrue(any(strcmp(s2.guide_en.assumptions, ['The stage is sized at the largest sun torque ' ...
+                'and speed of its pairs, not at those of the selected pair: T_s2 and n_s2 are at most (1 + i_tol)/' ...
+                '(1 − i_tol) = 1.0101 times the pair''s own. Each result is conservative by what its relation ' ...
+                'gives: S_H (with T^(−1/2)) by about 0.5 %; S_F and the static safeties of the gears (with T^(−1)) ' ...
+                'and v_sp (with n) by about 1 %; the static safety s_0 of the planet bearing, whose load holds the ' ...
+                'centrifugal load F_c ∝ n_c², by up to about 2 % where F_c dominates; the planet bearing life (with ' ...
+                'P^(−10/3), 1/n_p,rel and F_c ∝ n_c²) by about 3.4 % from the torque alone and up to about 8 % ' ...
+                'where the centrifugal load dominates. A set near a limit can therefore take the next module, or ' ...
+                'drop out, at this sizing point where its own pair would pass.'])), strjoin(s2.guide_en.assumptions, newline));
+            tc.verifyTrue(any(startsWith(s2.guide_tr.assumptions, ['Kademe seçilen çiftin değil, çiftlerinin en ' ...
+                'büyük güneş torku ve devriyle boyutlanır: T_s2 ve n_s2 çiftin kendi değerlerinin en çok ' ...
+                '(1 + i_tol)/(1 − i_tol) = 1,0101 katıdır. Her sonuç kendi bağıntısının verdiği kadar ' ...
+                'ihtiyatlıdır: S_H (T^(−1/2) ile) yaklaşık %0,5;'])), strjoin(s2.guide_tr.assumptions, newline));
+            tc.verifyTrue(any(contains(s2.guide_tr.assumptions, ['planet rulmanının ömrü (P^(−10/3), 1/n_p,rel ve ' ...
+                'n_c² ile büyüyen F_c ile) yalnız torktan yaklaşık %3,4, merkezkaç yükünün baskın olduğu yerde ' ...
+                'en çok yaklaşık %8'])));
+            tc.verifyTrue(any(strcmp(b.guide_en.assumptions, ['The planet bearing of the second stage is rated at ' ...
+                'the largest sun torque and speed of its pairs (stage2): its load and speeds are at most about 1 % ' ...
+                'above the selected pair''s, so its life is about 3.4 % shorter from the torque alone (up to about ' ...
+                '8 % where the centrifugal load dominates) and its s_0 up to about 2 % lower.'])), ...
+                strjoin(b.guide_en.assumptions, newline));
+            tc.verifyTrue(any(startsWith(b.guide_tr.assumptions, ['İkinci kademenin planet rulmanı çiftlerinin en ' ...
+                'büyük güneş torku ve devriyle (stage2) değerlendirilir: yükü ve devirleri seçilen çiftinkilerin ' ...
+                'en çok yaklaşık %1 üstündedir'])));
+            % the selected design's second stage at its own pair's torque and speed
+            t = L.t2;
+            own = planet_stage(t.zs, t.zp, t.zr, t.N, L.s2.m, L.s2.b, in.T_PT * L.t1.i, in.n_PT / L.t1.i, in);
+            tc.verifyGreaterThan(own.brg.L10_mission, L.s2.brg.L10_mission);
+            tc.verifyGreaterThan(own.r_sp.S_H, L.s2.r_sp.S_H);
+            en = strjoin(s2.guide_en.meaning, newline);
+            tc.verifySubstring(en, sprintf(['Sized again at the pair''s own torque T_s2,i1 and speed n_out/i_1, ' ...
+                'with the same module and face width, the stage gives L_10,mis,2 = %s h against %s h at its sizing ' ...
+                'point, and S_H,sp, its governing check, %s against %s: conservative in both torque and speed.'], ...
+                gbd.ui.fmt(own.brg.L10_mission, 'en'), gbd.ui.fmt(L.s2.brg.L10_mission, 'en'), ...
+                gbd.ui.fmt(own.r_sp.S_H, 'en', 'Significant', 5), gbd.ui.fmt(L.s2.r_sp.S_H, 'en', 'Significant', 5)));
+            tr = strjoin(s2.guide_tr.meaning, newline);
+            tc.verifySubstring(tr, sprintf('kademede L_10,mis,2 = %s h olur (boyutlandırma noktasında %s h)', ...
+                gbd.ui.fmt(own.brg.L10_mission, 'tr'), gbd.ui.fmt(L.s2.brg.L10_mission, 'tr')));
+            tc.verifySubstring(tr, 'iki yönden de (tork ve devir) ihtiyatlıdır');
+            % the window and the band: 'pencere/window' names the ratio range, 'bant/band'
+            % only the selection band Δm
+            texts = allTexts(res.trace(5:end));
+            tc.verifyFalse(contains(texts, {'upper end of the band', 'bandın üst uc', 'ratio band', 'oran bandı'}));
+        end
+
+        function testStepsSayWhatTheyAssumeAndWhatMovesThem(tc)
+            % the select step names the groups without a valid design and why; the
+            % bearings step reads the centrifugal load of a stage where it is comparable
+            % to the gear load at the step that does most of the damage, with its levers;
+            % the critical step says that the first carrier floats and that each sun is
+            % taken at mid-span, the conservative place; the mass step reads the lower
+            % bound against the mass with the same decimals
+            res = tc.Res;
+            tc.assertTrue(res.ok, res.message_en);
+            sel = entryOf(res.trace, 'select');
+            tc.verifyTrue(any(contains(sel.guide_en.meaning, ['have no valid design: their first stage passes ' ...
+                'with no module'])), strjoin(sel.guide_en.meaning, newline));
+            tc.verifyTrue(any(contains(sel.guide_en.meaning, 'N,1 = 5, N,2 = 3')));
+            tc.verifyTrue(any(contains(sel.guide_tr.meaning, 'geçerli tasarım yok: birinci kademeleri hiçbir modülle geçmiyor')));
+            tc.verifyFalse(contains(strjoin([sel.guide_en.meaning, sel.guide_tr.meaning], ' '), 'N1 = '));
+            b = entryOf(res.trace, 'layout.bearings');
+            item = b.guide_en.meaning(contains(b.guide_en.meaning, 'centrifugal load F_c,1'));
+            tc.assertNumElements(item, 1, strjoin(b.guide_en.meaning, newline));
+            tc.verifySubstring(item{1}, 'more planets lower only the gear load');
+            tc.verifySubstring(item{1}, 'the carrier speed n_out/i_1');
+            tc.verifyFalse(any(contains(b.guide_en.meaning, 'centrifugal load F_c,2')));
+            tc.verifyEqual(nnz(contains(b.guide_en.meaning, 'At full torque')), ...
+                min(1, nnz(contains(b.guide_en.meaning, 'At full torque'))));
+            c = entryOf(res.trace, 'layout.critical');
+            tc.verifyTrue(any(strcmp(c.guide_en.assumptions, ['The first carrier floats: its planets centre it in ' ...
+                'the fixed ring; its output spline counts as a simple support, and no carrier bearing enters the ' ...
+                'loads or the mass.'])), strjoin(c.guide_en.assumptions, newline));
+            tc.verifyTrue(any(contains(c.guide_en.method, ['at mid-span, the most flexible place: conservative ' ...
+                'against its real place near the end of the shaft'])));
+            m = entryOf(res.trace, 'mass');
+            lb = regexp(strjoin(m.guide_en.meaning, ' '), 'LB = ([\d.]+) kg ≤ m_total = ([\d.]+) kg: the ([\d.]+) kg', ...
+                'tokens', 'once');
+            tc.assertNumElements(lb, 3);
+            tc.verifyEqual(cellfun(@(x) numel(extractAfter(x, '.')), lb), [3 3 3]);
+            tc.verifySubstring(strjoin(m.guide_en.meaning, ' '), ['a pair whose LB is above a limit cannot meet ' ...
+                'it: its mass is above it too']);
+            tc.verifySubstring(strjoin(m.guide_tr.meaning, ' '), ['LB''si bir sınırı aşan çiftin kütlesi de o ' ...
+                'sınırı aşar; böyle bir çift o sınırın içinde kalamaz']);
+            tc.verifySubstring(m.note_en, 'until the full-box mass model of a later version of the app');
         end
 
         function testResultHoldsTheGroupsAndTheDesignKey(tc)
@@ -254,7 +393,7 @@ classdef M2Test < matlab.unittest.TestCase
             for j = 1:numel(designs)
                 L = designs{j};
                 tc.verifyEqual(sort(fieldnames(L))', sort({'t1', 't2', 's1', 's2', 'quill', 'inter', 'prop', ...
-                    'mass', 'env', 'key'}));
+                    'mass', 'env', 'key', 'bound'}));
                 k = L.key;
                 tc.verifyEqual(fieldnames(k)', {'mass', 'ratio', 'ratio_err', 'hunt', 'v', 'v_max', 'offset'});
                 tc.verifyEqual(k.mass, L.mass.total);
@@ -365,14 +504,77 @@ classdef M2Test < matlab.unittest.TestCase
             tc.verifyEqual([L.env.a, L.env.D_h1, L.env.D_h2, L.env.D_z, L.env.L_g], [0, D_h, D_z, L_g], 'RelTol', 1e-12);
             e = entryOf(res.trace, 'mass');
             tc.verifyEqual(valueOf(e.outputs, 'm_total'), m.total, 'RelTol', 1e-12);
-            % the lower bound of the pruning, the parts of both stages and the accessory
-            % drives with the misc share, below the mass; the guide gives it
-            LB = (1 + in.misc_share) * (stages + in.m_accessory);
-            tc.verifyLessThan(LB, m.total);
+            % the lower bound of the pruning: every mass known before a pair is evaluated,
+            % the parts of both stages, the propeller shaft and its bearings, the housing
+            % and the accessory drives, with the misc share; only the input and
+            % intermediate shafts are left out. The design keeps it, the guide gives it
+            LB = (1 + in.misc_share) * (stages + prop + m.bearings + m.housing + m.accessory);
+            tc.verifyEqual(L.bound, LB, 'RelTol', 1e-12);
+            tc.verifyEqual(m.total - LB, (1 + in.misc_share) * (tube(q.d_o, q.d_i, L.quill.L) + ...
+                tube(x.d_o, x.d_i, L.inter.L)), 'RelTol', 1e-9);
             tc.verifyTrue(any(contains(e.guide_en.design, ['LB = (1 + s_misc)·(m_stage,1 + m_stage,2 + ' ...
-                'm_accessory) = (1 + 0.1)·'])), strjoin(e.guide_en.design, newline));
-            tc.verifyTrue(any(contains(e.guide_en.meaning, ['LB = ' gbd.ui.fmt(LB, 'en') ' kg ≤ m_total = ' ...
-                gbd.ui.fmt(m.total, 'en') ' kg'])), strjoin(e.guide_en.meaning, newline));
+                'm_shaft,prop + m_bearings + m_housing + m_accessory) = (1 + 0.1)·'])), strjoin(e.guide_en.design, newline));
+            tc.verifyTrue(any(contains(e.guide_en.meaning, ['LB = ' gbd.ui.fmt(LB, 'en', 'Decimals', 3) ...
+                ' kg ≤ m_total = ' gbd.ui.fmt(m.total, 'en', 'Decimals', 3) ' kg'])), strjoin(e.guide_en.meaning, newline));
+        end
+
+        function testLowerBoundIsBelowEveryDesignByItsTwoShafts(tc)
+            % the lower bound of every evaluated design of the search without pruning: never
+            % above its mass, and below it by the input and intermediate shafts with the
+            % misc share, to rounding
+            D = tc.Full.designs;
+            in = tc.Full.in;
+            tc.assertNotEmpty(D);
+            shaft = @(x) rgb_mass('shaft', in, x.sh.d_o, x.sh.d_i, x.L);
+            total = arrayfun(@(d) d.mass.total, D);
+            bound = [D.bound];
+            gap = arrayfun(@(d) (1 + in.misc_share) * (shaft(d.quill) + shaft(d.inter)), D);
+            tc.verifyTrue(all(bound <= total));
+            tc.verifyEqual(total - bound, gap, 'AbsTol', 1e-9);
+        end
+
+        function testPrunedSearchEqualsTheFullSearchOverTheGroups(tc)
+            % the lower-speed case over its nine groups: the pruned search selects the
+            % same design, overall and in each group, from the same pairs, and it prunes in
+            % at least two groups
+            a = tc.Full;  b = tc.Res.R;
+            tc.assertNotEmpty(a.best);
+            tc.verifyEqual(b.best.key, a.best.key);
+            tc.verifyEqual(cellfun(@massOrNaN, b.best_N), cellfun(@massOrNaN, a.best_N), 'AbsTol', 1e-12);
+            tc.verifyEqual(b.n_sets, a.n_sets);
+            tc.verifyEqual(sum(a.n_pruned), 0);
+            tc.verifyGreaterThanOrEqual(nnz(b.n_pruned > 0), 2);
+            tc.verifyTrue(all(b.n_designs <= a.n_designs));
+            tc.verifyTrue(all(a.n_designs - b.n_designs <= b.n_pruned));     % a pruned pair might be invalid
+        end
+
+        function testPlanetBearingSetsTheModuleOfAStage(tc)
+            % in the pruning case the first stage (60/27/114, N = 3) takes m = 2.75 mm: at
+            % 2.5 mm its gears pass but its planet bearing does not, so the reading names
+            % the planet bearing as what sets the module, and S_H,sp only as the gear check
+            % nearest its limit; the second stage, whose module a gear check sets, keeps
+            % that check as the one that governs
+            res = gbd.run(archCase('M2', 5000, 625, 'planet_counts', 3));
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual([res.R.best.t1.zs, res.R.best.t1.zp, res.R.best.s1.m], [60 27 2.75]);
+            e = entryOf(res.trace, 'stage1');
+            en = strjoin(e.guide_en.meaning, newline);
+            tr = strjoin(e.guide_tr.meaning, newline);
+            tc.verifySubstring(en, ['At the nearest smaller module the post gap allows, 2.5 mm, the gears pass but ' ...
+                'the planet bearing does not (L_10,mis = 9,051 h < 12,000 h): the planet bearing (layout.bearings) ' ...
+                'sets the module of this stage.']);
+            tc.verifySubstring(en, 'The gear check nearest its limit is S_H,sp');
+            tc.verifyFalse(contains(en, 'The check that governs is'));
+            tc.verifySubstring(tr, ['Planet boşluğunun izin verdiği en yakın küçük modül 2,5 mm''de dişliler geçer ' ...
+                'ama planet rulmanı geçmez (L_10,mis = 9.051 h < 12.000 h): bu kademenin modülünü planet rulmanı ' ...
+                '(layout.bearings) belirler.']);
+            tc.verifySubstring(tr, 'Sınırına en yakın dişli kontrolü S_H,sp');
+            e = entryOf(res.trace, 'stage2');
+            en = strjoin(e.guide_en.meaning, newline);
+            if res.R.best.s2.m > min(res.R.in.modules)
+                tc.verifySubstring(en, 'The check that governs is');
+                tc.verifyFalse(contains(en, 'the planet bearing (layout.bearings) sets the module'));
+            end
         end
 
         function testDescriptionAndSummary(tc)
@@ -403,7 +605,7 @@ classdef M2Test < matlab.unittest.TestCase
                 tc.verifyEqual(strtrim(rows(k + 1:end, 1))', {res.R.groups.label}, lang{1});
             end
             tc.verifyEqual(gbd.arch.m2.describe(L, 'tr').name, 'M2, eş eksenli iki planet kademesi');
-            tc.verifyEqual(gbd.arch.m2.describe(L, 'en').name, 'M2, coaxial two planetary stages');
+            tc.verifyEqual(gbd.arch.m2.describe(L, 'en').name, 'M2, two coaxial planetary stages');
             tc.verifyEqual(gbd.arch.genericName('M2', 'en'), 'M2 · two planetary stages');
             tc.verifyError(@() gbd.arch.m2.describe(L, 'de'), 'gbd:ui:lang');
         end
@@ -512,13 +714,14 @@ classdef M2Test < matlab.unittest.TestCase
             tc.verifyEqual(valueOf(e.outputs, 'n_pairs'), 0);
             tc.verifyFalse(all([e.checks.pass]));
             tc.verifyGreaterThan(valueOf(e.outputs, 'n_gap'), 0);
-            tc.verifySubstring(res.message_en, 'No tooth set of M2 meets every tooth-count rule for the target ratio i = 50.00.');
-            tc.verifySubstring(res.message_en, sprintf('%s the planet gap rule and 0 the overall ratio window as pairs of the two stages', ...
-                gbd.ui.fmt(valueOf(e.outputs, 'n_gap'), 'en')));
-            tc.verifySubstring(res.message_en, 'Allowed ratio range of M2: 6.587 – 100.000.');
-            tc.verifySubstring(res.message, 'i = 50,00 için M2''de');
-            tc.verifySubstring(res.message, 'iki kademenin çiftlerinde toplam oran penceresinden 0 takım geçti');
-            tc.verifySubstring(res.message, 'M2''nin izinli oran aralığı: 6,587 – 100,000.');
+            tc.verifySubstring(res.message_en, ['No pair of tooth sets of M2 meets every tooth-count rule for the ' ...
+                'target ratio i = 50.00.']);
+            tc.verifySubstring(res.message_en, sprintf(['%s the planet gap rule; of these, 0 pairs of tooth sets pass ' ...
+                'the overall ratio window.'], gbd.ui.fmt(valueOf(e.outputs, 'n_gap'), 'en')));
+            tc.verifySubstring(res.message_en, 'Allowed ratio range of M2: 6.587 – 100.');
+            tc.verifySubstring(res.message, 'i = 50,00 için M2''de bütün diş sayısı kurallarını sağlayan takım çifti yok.');
+            tc.verifySubstring(res.message, 'takım geçti; bunlardan toplam oran penceresinden 0 takım çifti geçti');
+            tc.verifySubstring(res.message, 'M2''nin izinli oran aralığı: 6,587 – 100.');
             verifyTraceTexts(tc, res.trace);
         end
     end
@@ -534,6 +737,21 @@ function S = lowSpeedCase()
 % check that governs its bearings, while the run stays short (the more sets pass at a
 % lower speed, the more pairs the search evaluates).
 S = archCase('M2', 15000, 1000, 'P_TO_kW', 559.3, 'P_MC_kW', 559.3, 'D_prop_m', 2.362, 'n_cruise_pct', 85);
+end
+
+function s = allTexts(E)
+% Every text of the entries E: the notes, every part of both guides and the sources of
+% the inputs, one per line.
+c = cell(1, 0);
+for e = reshape(E, 1, [])
+    c = [c, {e.note_tr, e.note_en}, reshape(e.inputs.source, 1, [])]; %#ok<AGROW>
+    for g = {e.guide_tr, e.guide_en}
+        for f = reshape(fieldnames(g{1}), 1, [])
+            c = [c, reshape(cellstr(g{1}.(f{1})), 1, [])]; %#ok<AGROW>
+        end
+    end
+end
+s = strjoin(c, newline);
 end
 
 function m = massOrNaN(L)

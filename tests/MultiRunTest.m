@@ -181,13 +181,13 @@ classdef MultiRunTest < matlab.unittest.TestCase
             % stand-in windows [2 8] and [14 37]; the study's i = 12.94 lies between
             % them (the hull of the real M1 accepts it)
             res = gbd.run(autoStudy(), 'Catalog', stubCatalog(struct('code', {'A','B'}, 'window', {[2 8], [14 37]})));
-            tc.verifyFalse(res.ok); tc.verifySubstring(res.message, '2,000 – 8,000');
-            tc.verifySubstring(res.message, '14,000 – 37,000'); tc.verifySubstring(res.message_en, '14.000 – 37.000');
+            tc.verifyFalse(res.ok); tc.verifySubstring(res.message, 'penceresi 2 – 8 dışında');   % whole ends bare
+            tc.verifySubstring(res.message, 'penceresi 14 – 37 dışında'); tc.verifySubstring(res.message_en, 'window 14 – 37');
             tc.verifyFalse(entryOf(res.trace, 'arch.screen').checks(end).pass);
             % the screening stops the run: no candidate runs, no selection
             tc.verifyEqual(res.trace(end).id, 'arch.screen');
-            tc.verifySubstring(res.message, '- A: hedef oran 12,94, penceresi 2,000 – 8,000 dışında');
-            tc.verifySubstring(res.message_en, '- B: target ratio 12.94, outside its window 14.000 – 37.000');
+            tc.verifySubstring(res.message, '- A: hedef oran 12,94, penceresi 2 – 8 dışında');
+            tc.verifySubstring(res.message_en, '- B: target ratio 12.94, outside its window 14 – 37');
             tc.verifyEqual({res.candidates.status}, {'screened', 'screened'});
         end
 

@@ -1,6 +1,7 @@
-function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win)
+function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win, noun)
 %NOSETMESSAGE Why an architecture finds no tooth set: the sets passing each rule in turn.
 %   [tr, en] = gbd.arch.select.noSetMessage(code, i_target, N_list, rules, counts, win)
+%   [tr, en] = gbd.arch.select.noSetMessage(code, i_target, N_list, rules, counts, win, noun)
 %
 %   The message of an architecture run when no tooth set meets every tooth-count rule.
 %   code is the architecture code ('M1'), i_target the target ratio, N_list the planet
@@ -14,13 +15,27 @@ function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win)
 %   counts(k) is the number of sets that pass rule k after the rules before it.
 %   tr (Turkish) and en (English) give the target ratio, the planet counts, the count of
 %   each rule and the window, with the same numbers in the number format of each
-%   language (gbd.ui.fmt; the target ratio with two decimals, the window with three,
-%   rounded inward as the screening writes windows). The Turkish text adds the case
-%   endings of the code by its last digit (M1'de, M4'te; M1'in, M4'ün).
+%   language (gbd.ui.fmt; the target ratio with two decimals, the window as the screening
+%   writes it, gbd.arch.windowText). The Turkish text adds the case endings of the code
+%   by its last digit (M1'de, M4'te; M1'in, M4'ün).
+%   noun (optional, as for gbd.arch.select.causes) says that the last rule pairs the
+%   sets of two stages and that its count counts pairs: the message then says that no
+%   pair of sets meets the rules, gives the sets passing each rule of a stage and then
+%   the pairs ('of these, 0 pairs of tooth sets pass the overall ratio window';
+%   gbd.arch.m2.run).
 
+pairs = nargin > 6 && ~isempty(noun);
 c = cellfun(@(x) gbd.ui.fmt(x, 'tr'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
-passed = strjoin(cellfun(@(r, x) [r ' ' x], reshape(rules.tr, 1, []), c, 'UniformOutput', false), ', ');
 [loc, gen] = endings(code);
+if pairs
+    passed = [strjoin(cellfun(@(r, x) [r ' ' x], reshape(rules.tr(1:end - 1), 1, []), c(1:end - 1), ...
+        'UniformOutput', false), ', ') ' takım geçti; bunlardan ' rules.tr{end} ' ' c{end} ' ' noun.tr];
+    what = noun.tr;
+else
+    passed = [strjoin(cellfun(@(r, x) [r ' ' x], reshape(rules.tr, 1, []), c, 'UniformOutput', false), ', ') ...
+        ' takım'];
+    what = 'takım';
+end
 if isempty(N_list)
     [sets, advice] = deal(sprintf('%s takımlarından', rules.set_tr), 'Hedef oranı değiştirin.');
 else
@@ -28,17 +43,27 @@ else
         list(N_list, 'tr'), rules.set_tr);
     advice = 'Planet sayılarını ya da hedef oranı değiştirin.';
 end
-tr = sprintf(['Hedef oran i = %s için %s''%s bütün diş sayısı kurallarını sağlayan takım yok. ' ...
-    '%s %s takım geçti. %s %s''%s izinli oran aralığı: %s.'], gbd.ui.fmt(i_target, 'tr', 'Decimals', 2), code, loc, ...
-    sets, passed, advice, code, gen, windowText(win, 'tr'));
+tr = sprintf(['Hedef oran i = %s için %s''%s bütün diş sayısı kurallarını sağlayan %s yok. ' ...
+    '%s %s geçti. %s %s''%s izinli oran aralığı: %s.'], gbd.ui.fmt(i_target, 'tr', 'Decimals', 2), code, loc, ...
+    what, sets, passed, advice, code, gen, gbd.arch.windowText(win, 'tr'));
 
 c = cellfun(@(x) gbd.ui.fmt(x, 'en'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
-p = cellfun(@(r, x) [x ' ' r], reshape(rules.en, 1, []), c, 'UniformOutput', false);
+last = numel(c);
+if pairs
+    last = last - 1;
+end
+p = cellfun(@(r, x) [x ' ' r], reshape(rules.en(1:last), 1, []), c(1:last), 'UniformOutput', false);
 p{1} = [c{1} ' pass ' rules.en{1}];
 if numel(p) > 1
     passed = [strjoin(p(1:end - 1), ', ') ' and ' p{end}];
 else
     passed = p{1};
+end
+what = 'tooth set';
+if pairs
+    plural = {noun.en, noun.en_one};
+    passed = sprintf('%s; of these, %s %s pass %s', passed, c{end}, plural{1 + (counts(end) == 1)}, rules.en{end});
+    what = noun.en_one;
 end
 if isempty(N_list)
     [sets, advice] = deal(sprintf('Of the %s sets,', rules.set_en), 'Change the target ratio.');
@@ -47,9 +72,9 @@ else
         list(N_list, 'en'), rules.set_en);
     advice = 'Change the planet counts or the target ratio.';
 end
-en = sprintf(['No tooth set of %s meets every tooth-count rule for the target ratio i = %s. ' ...
-    '%s %s. %s Allowed ratio range of %s: %s.'], code, gbd.ui.fmt(i_target, 'en', 'Decimals', 2), sets, passed, ...
-    advice, code, windowText(win, 'en'));
+en = sprintf(['No %s of %s meets every tooth-count rule for the target ratio i = %s. ' ...
+    '%s %s. %s Allowed ratio range of %s: %s.'], what, code, gbd.ui.fmt(i_target, 'en', 'Decimals', 2), sets, ...
+    passed, advice, code, gbd.arch.windowText(win, 'en'));
 end
 
 function s = list(x, lang)

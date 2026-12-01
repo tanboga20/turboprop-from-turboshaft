@@ -1,6 +1,7 @@
-function [sel, L, source, empty, speed] = apply(D, group, G, lim, plv)
+function [sel, L, source, empty, speed] = apply(D, group, G, lim, plv, pruned)
 %APPLY The selection of an architecture run and the design its trace describes.
 %   [sel, L, source, empty, speed] = gbd.arch.select.apply(D, group, G, lim, plv)
+%   [sel, L, source, empty, speed] = gbd.arch.select.apply(D, group, G, lim, plv, pruned)
 %
 %   D holds the valid designs of a run (at least one), each with its key
 %   (gbd.arch.catalog), group(k) the group of design k (1 to G, such as the index of
@@ -31,7 +32,12 @@ function [sel, L, source, empty, speed] = apply(D, group, G, lim, plv)
 %              check does not stop the run, which stops at the mass entry on the check
 %              of the limit that removed the designs, with the message of the mass
 %              limit (it counts the designs the later limits remove too)
-%   The architecture runs (gbd.arch.m1.run, gbd.arch.m4.run) select with it.
+%   pruned (optional) is what a pruned search left unevaluated (gbd.arch.select.prunedSearch),
+%   a struct with n, their number, and noun, what it counts (as for
+%   gbd.arch.select.causes): D then holds the designs evaluated, and the message of empty
+%   says so and names them (gbd.arch.select.emptyMessage); without it, or with n = 0, D
+%   is every valid design.
+%   The architecture runs (gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m4.run) select with it.
 
 sel = struct('best', [], 'best_N', [], 'keep', [], 'why', []);
 [sel.best, sel.best_N, sel.keep, sel.why, shown] = gbd.arch.select.pick(D, group, lim, G);
@@ -48,7 +54,10 @@ elseif why.mass + why.plv == n
 else
     source = T.label_lightest_offset;
 end
-empty = @() gbd.arch.select.emptyMessage(D, why, lim);
+if nargin < 6
+    pruned = [];
+end
+empty = @() gbd.arch.select.emptyMessage(D, why, lim, pruned);
 speed = empty;
 if why.mass == n
     speed = false;

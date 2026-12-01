@@ -92,13 +92,19 @@ function [C, types] = catalog()
 %   for mass envelope (what sets D_z), propShaft (the checks of the propeller shaft) and
 %   faces (the face width of each tagged planetary stage). Two planetary stages that
 %   share an entry (layout.bearings, mass, select) keep their rows apart by the tag of
-%   each (d_pin,2, m_sun,2, N,2); a stage entry keeps its own rows untagged. Shared
-%   helpers give the items several architectures need: gbd.arch.entries.planetaryMass
-%   (the part masses of a planetary stage, once for each tagged stage),
-%   planetaryRules (the tooth-count rules of a planetary stage, likewise), ratioItems
-%   (the ratios of the selected design), teethFunnel (the funnel and strongest filter of
-%   teeth.rules) and undercut (the undercut limit, the search ranges below it and the
-%   design's teeth). The guide of its own entry teeth.rules an architecture writes itself
+%   each, the stage number written as a subscript (d_pin,2, m_sun,2, N,2), and their
+%   texts name each stage in words (gbd.arch.entries.stageName); a stage entry keeps its
+%   own rows untagged. Shared helpers give the items several architectures need:
+%   gbd.arch.entries.planetaryMass (the part masses of a planetary stage, once for each
+%   tagged stage), planetaryRules (the tooth-count rules of the planetary stages, once,
+%   with the tags of all of them), ratioItems (the ratios of the selected design),
+%   teethFunnel (the funnel and strongest filter of teeth.rules; 'Window', false where
+%   the window filters pairs, not sets), undercut (the undercut limit, the search ranges
+%   below it and the design's teeth), planetaryCounts (the count rows of teeth.rules) and
+%   stepReference (the references of the shafts, bearings, critical speed and mass
+%   steps); in gbd.arch.layout, shaftFailure (the first check the shafts of a design
+%   fail) and boxMass (the mass tail: propeller shaft, its bearings, housing, accessory
+%   drives, misc share and total). The guide of its own entry teeth.rules an architecture writes itself
 %   with gbd.trace.guide (gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m4.run). No builder
 %   text can be replaced; a statement a builder cannot derive from its rows comes from
 %   the architecture in these fields. So every architecture gets the six parts of every
@@ -155,10 +161,12 @@ function [C, types] = catalog()
 %   of the two, (2 + 2 x 17/60)^2 = 6.5878 rounded outward to 6.587, to 10 x 10 = 100
 %   (M2Test computes it again). It reads planet_counts, which both stages take. Its planet
 %   bearings are cylindrical roller bearings only (a journal planet bearing is not in
-%   this version): at a high input speed their life can leave no first stage (the run
-%   names that cause). Its run is gbd.arch.m2.run (the pairs of the two stages'
-%   tooth sets, gbd.arch.m2.pairs, searched by gbd.arch.select.prunedSearch), its
-%   description gbd.arch.m2.describe, its drawing gbd.viz.drawM2.
+%   this version): at a high input speed their life can leave no first stage (in the
+%   PT6A-like case, 33,000 rpm, 559.3 kW and i = 15, it does; the run names that cause).
+%   Its run is gbd.arch.m2.run (the pairs of the two stages' tooth sets, gbd.arch.m2.pairs,
+%   searched by gbd.arch.select.prunedSearch with the lower bound of every mass known
+%   before a pair is evaluated), its description gbd.arch.m2.describe, its drawing
+%   gbd.viz.drawM2.
 %
 %   M4, a single planetary stage (sun input, fixed ring, carrier output) on the axis of
 %   the engine output shaft: that shaft drives the sun through a floating quill shaft and

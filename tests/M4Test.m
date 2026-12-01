@@ -529,7 +529,7 @@ classdef M4Test < matlab.unittest.TestCase
             tc.verifySubstring(res.message_en, 'planet gap rule'); tc.verifySubstring(res.message_en, 'i = 9.50');
             % the Turkish message with its own numbers; the trace ends at the rules
             tc.verifySubstring(res.message, 'i = 9,50 için M4''te');
-            tc.verifySubstring(res.message, 'M4''ün izinli oran aralığı: 2,566 – 10,000.');   % inward, three decimals
+            tc.verifySubstring(res.message, 'M4''ün izinli oran aralığı: 2,566 – 10.');   % inward; a whole end bare
             tc.verifyEqual(res.trace(end).id, 'teeth.rules');
             tc.verifyEqual(valueOf(res.trace(end).outputs, 'n_gap'), 0);
             tc.verifyFalse(all([res.trace(end).checks.pass]));

@@ -1,6 +1,7 @@
-function [tr, en] = emptyMessage(D, why, lim)
+function [tr, en] = emptyMessage(D, why, lim, pruned)
 %EMPTYMESSAGE Why no valid design passes the limits of the selection, with the numbers.
 %   [tr, en] = gbd.arch.select.emptyMessage(D, why, lim)
+%   [tr, en] = gbd.arch.select.emptyMessage(D, why, lim, pruned)
 %
 %   The message of a run whose selection is left without a design
 %   (gbd.arch.select.pick: D the valid designs with their keys, why the number each
@@ -31,10 +32,20 @@ function [tr, en] = emptyMessage(D, why, lim)
 %   With exactly one valid design the mass message has its own wording: the limit
 %   removed the one valid design, that design's mass, and the later limits it fails
 %   too, without counts.
+%   pruned (optional; gbd.arch.select.apply) is what a pruned search left unevaluated, a
+%   struct with n and noun (gbd.arch.select.causes). With n > 0, D holds the designs the
+%   search evaluated: the counts of the message are said to be over those designs, and
+%   the message names the n left unevaluated and why (the lower bound of the mass of each
+%   lay above the larger of the mass limit and the lightest valid design found so far,
+%   or above the band of its group; gbd.arch.select.prunedSearch). The lightest valid
+%   design is always evaluated, so its mass is that of every valid design.
 %   An architecture run gives it as the message of the checks that these filters fail:
 %   m_total <= m_max of the mass entry, v <= v_max of a stage entry and n_keep >= 1 of
 %   the select entry (gbd.arch.select.apply).
 
+if nargin < 4 || isempty(pruned) || pruned.n == 0
+    pruned = [];
+end
 keys = reshape([D.key], 1, []);
 n = numel(keys);
 % the worst stage of each design; then, among the designs within the mass limit that
@@ -66,7 +77,7 @@ en = message('en');
         [m_max, lightest] = masses(lim.m_max, min([keys.mass]), lang);
         tr_ = strcmp(lang, 'tr');
         if why.mass == n
-            s = massMessage(n, m_max, lightest, later, tr_, num);
+            s = massMessage(n, m_max, lightest, later, tr_, num, pruned);
             return
         end
         parts = {};
@@ -104,27 +115,64 @@ en = message('en');
             end
         end
         if tr_
-            s = sprintf(['Seçim sınırlarından geçen tasarım yok: %s geçerli tasarımdan %s. ' ...
-                'Tasarımları eleyen sınırı gevşetin ya da girdileri değiştirin.'], num(n), strjoin(parts, '; '));
+            s = sprintf(['Seçim sınırlarından geçen tasarım yok: %s%s geçerli tasarımdan %s%s. ' ...
+                'Tasarımları eleyen sınırı gevşetin ya da girdileri değiştirin.'], evaluated(pruned, 'tr'), ...
+                num(n), strjoin(parts, '; '), notEvaluated(pruned, 'tr'));
         else
-            s = sprintf(['No design passes the limits of the selection: of %s valid designs, %s. ' ...
-                'Relax the limit that removes them or change the inputs.'], num(n), strjoin(parts, '; '));
+            s = sprintf(['No design passes the limits of the selection: of %s valid designs%s, %s%s. ' ...
+                'Relax the limit that removes them or change the inputs.'], num(n), evaluated(pruned, 'en'), ...
+                strjoin(parts, '; '), notEvaluated(pruned, 'en'));
         end
     end
 end
 
-function s = massMessage(n, m_max, lightest, later, tr, num)
+function s = evaluated(pruned, lang)
+% The word that makes a count one of the designs evaluated, when a search pruned.
+s = '';
+if ~isempty(pruned)
+    s = gbd.ui.byLang(lang, 'değerlendirilen ', ' evaluated');
+end
+end
+
+function s = notEvaluated(pruned, lang)
+% The candidates a pruned search left unevaluated, and why, after a semicolon.
+s = '';
+if isempty(pruned)
+    return
+end
+num = gbd.ui.fmt(pruned.n, lang);
+if strcmp(lang, 'tr')
+    s = sprintf(['; %s %s değerlendirilmedi: her birinin kütle alt sınırı kütle sınırının ve o ana dek ' ...
+        'bulunan en hafif geçerli tasarımın büyüğünü ya da grubunun bandını aşıyordu'], num, pruned.noun.tr);
+else
+    words = {pruned.noun.en, 'were'; pruned.noun.en_one, 'was'};
+    k = 1 + (pruned.n == 1);
+    s = sprintf(['; %s %s %s not evaluated: the lower bound of the mass of each lay above the larger of ' ...
+        'the mass limit and the lightest valid design found so far, or above the band of its group'], ...
+        num, words{k, 1}, words{k, 2});
+end
+end
+
+function s = massMessage(n, m_max, lightest, later, tr, num, pruned)
 % The message when the mass limit removed all n valid designs, with m_max_kg and the
 % lightest mass as text and the numbers of these designs that the pitch line speed
 % limit and the minimum axis offset remove too (later; a limit left out at 0); in
 % Turkish when tr, else in English, the counts written by num. One valid design has its
-% own wording (oneMassMessage).
-if n == 1
+% own wording (oneMassMessage). pruned: the candidates a pruned search left unevaluated
+% ([] for none), whose count and reason follow the counts.
+if n == 1 && isempty(pruned)
     s = oneMassMessage(m_max, lightest, later, tr);
     return
 end
+lang = 'en';
 if tr
-    all_ = sprintf('%s geçerli tasarımın hepsini', num(n));
+    lang = 'tr';
+end
+if tr
+    all_ = sprintf('%s%s geçerli tasarımın hepsini', evaluated(pruned, 'tr'), num(n));
+    if n == 1
+        all_ = 'değerlendirilen tek geçerli tasarımı';
+    end
     items = {};
     if later(1) > 0
         items{end + 1} = sprintf('%s tasarım çevre hızı sınırını da aşıyor', num(later(1)));
@@ -137,11 +185,15 @@ if tr
         too = ['; bunlardan ' strjoin(items, ' ve ')];
     end
     s = sprintf(['Kütle sınırı sağlanamıyor: sınır %s eledi (m_max_kg = %s kg; en hafif geçerli tasarım ' ...
-        '%s kg)%s. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri ' ...
-        'değiştirin (kütle modeli kabadır, mass adımına bakın).'], all_, m_max, lightest, too);
+        '%s kg)%s%s. Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri ' ...
+        'değiştirin (kütle modeli kabadır, mass adımına bakın).'], all_, m_max, lightest, too, ...
+        notEvaluated(pruned, lang));
     return
 end
-all_ = sprintf('all %s valid designs', num(n));
+all_ = sprintf('all %s valid designs%s', num(n), evaluated(pruned, 'en'));
+if n == 1
+    all_ = sprintf('the one valid design%s', evaluated(pruned, 'en'));
+end
 items = {};
 verb = {'exceeds', 'exceed'; 'is', 'are'};
 if later(1) > 0
@@ -157,8 +209,8 @@ if ~isempty(items)
     too = ['; ' strjoin(items, ' and ')];
 end
 s = sprintf(['The mass limit cannot be met: it removed %s (m_max_kg = %s kg; the lightest valid ' ...
-    'design is %s kg)%s. No valid design is within the limit; raise m_max_kg or change the inputs ' ...
-    '(the mass model is rough, see the mass step).'], all_, m_max, lightest, too);
+    'design is %s kg)%s%s. No valid design is within the limit; raise m_max_kg or change the inputs ' ...
+    '(the mass model is rough, see the mass step).'], all_, m_max, lightest, too, notEvaluated(pruned, lang));
 end
 
 function s = oneMassMessage(m_max, mass, later, tr)

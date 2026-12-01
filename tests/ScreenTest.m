@@ -42,7 +42,7 @@ classdef ScreenTest < matlab.unittest.TestCase
             tc.verifyFalse(res.ok); tc.verifyEqual(res.trace(end).id, 'arch.screen'); tc.verifyNumElements(res.trace, 4);
             c = res.trace(end).checks(end);
             tc.verifyEqual(c.quantity, 'pass,M1'); tc.verifyFalse(c.pass);
-            tc.verifySubstring(res.message, '14,000 – 37,000'); tc.verifySubstring(res.message_en, '12.94');
+            tc.verifySubstring(res.message, 'penceresi 14 – 37 dışında'); tc.verifySubstring(res.message_en, '12.94');
             % the forced architecture names itself and its reason; no design, no candidate run
             tc.verifySubstring(res.message, '- M1: '); tc.verifySubstring(res.message_en, '- M1: ');
             tc.verifyEmpty(res.R); tc.verifyEqual(res.arch, '');
@@ -160,7 +160,7 @@ classdef ScreenTest < matlab.unittest.TestCase
             [V, e] = gbd.arch.screen(S, C);
             tc.verifyEqual({V.code}, {'A', 'B', 'C'});
             tc.verifyEqual([V.pass], [false false true]); tc.verifyEqual({V.window}, {[2 8], [14 37], [10 20]});
-            tc.verifyEqual(V(1).reason_tr, 'hedef oran 12,94, penceresi 2,000 – 8,000 dışında');
+            tc.verifyEqual(V(1).reason_tr, 'hedef oran 12,94, penceresi 2 – 8 dışında');        % whole ends bare
             tc.verifyEqual(valueOf(e.outputs, 'n_pass'), 1);
             tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['i_lo,' c]), {V.code}), [2 14 10]);
             tc.verifyEqual(cellfun(@(c) valueOf(e.outputs, ['pass,' c]), {V.code}), [0 0 1]);

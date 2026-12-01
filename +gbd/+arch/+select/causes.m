@@ -1,6 +1,7 @@
-function [tr, en] = causes(code, c, win)
+function [tr, en] = causes(code, c, win, noun)
 %CAUSES Why the tooth sets of an architecture give no valid design: each cause with its count.
 %   [tr, en] = gbd.arch.select.causes(code, c, win)
+%   [tr, en] = gbd.arch.select.causes(code, c, win, noun)
 %
 %   The message of an architecture run whose tooth sets all fail in the sizing. code is
 %   the architecture code ('M1'), win = [lo hi] its ratio window and c the count of the
@@ -24,11 +25,23 @@ function [tr, en] = causes(code, c, win)
 %   frequent cause reaches against its limit: the shaft in words when the reading has
 %   one, the check with its value and its limit, each rounded away from the other (the
 %   value down and the limit up below a lower limit, the other way round above an upper
-%   one), so that the value never reads as meeting the limit; then the window, with
-%   three decimals rounded inward as the screening writes windows. The same numbers in
-%   the number format of each language (gbd.ui.fmt).
+%   one), so that the value never reads as meeting the limit; then the window as the
+%   screening writes it (gbd.arch.windowText). The same numbers in the number format of
+%   each language (gbd.ui.fmt).
+%   noun (optional) names what the counts count when they are not tooth sets: a struct
+%   with tr (Turkish, 'takım çifti'), en and en_one (English, plural and singular: 'pairs
+%   of tooth sets', 'pair of tooth sets'), by_tr and by_en (the heading of the counts:
+%   'çift sayısıyla', 'with the number of pairs'); gbd.arch.m2.run counts pairs of the
+%   sets of its two stages. A cause of one stage (<stage>_*) whose count has the field
+%   sets, the distinct sets of that stage it stopped, adds them after its count
+%   ('49,172 (1,925 first-stage sets)'), so that the message meets the counts of the
+%   trace.
 %   Error gbd:arch:cause for a field that is none of these causes.
 
+if nargin < 4 || isempty(noun)
+    noun = struct('tr', 'diş takımı', 'en', 'tooth sets', 'en_one', 'tooth set', 'by_tr', 'takım sayısıyla', ...
+        'by_en', 'with the number of sets');
+end
 ids = reshape(fieldnames(c), 1, []);
 words = cellfun(@causeWords, ids, 'UniformOutput', false);
 n = cellfun(@(id) c.(id).n, ids);
@@ -40,15 +53,33 @@ if ~isempty(k) && ~isempty(c.(ids{k(1)}).best)
     best = {sprintf(' Baskın nedenin en iyi değeri: %s.', readingText(r, 'tr')), ...
         sprintf(' Best value of the dominant cause: %s.', readingText(r, 'en'))};
 end
-part = @(j, lang) sprintf('%s: %s', words{j}{1 + strcmp(lang, 'en')}, gbd.ui.fmt(n(j), lang));
-tr = sprintf(['%s: %s diş takımı bulundu, ancak hiçbiri geçerli bir tasarım vermedi. Nedenler ' ...
-    '(takım sayısıyla): %s.%s İzinli oran aralığı (%s): %s.'], code, gbd.ui.fmt(sum(n), 'tr'), ...
+part = @(j, lang) sprintf('%s: %s%s', words{j}{1 + strcmp(lang, 'en')}, gbd.ui.fmt(n(j), lang), ...
+    setsOf(ids{j}, c.(ids{j}), lang));
+tr = sprintf(['%s: %s %s bulundu, ancak hiçbiri geçerli bir tasarım vermedi. Nedenler ' ...
+    '(%s): %s.%s İzinli oran aralığı (%s): %s.'], code, gbd.ui.fmt(sum(n), 'tr'), noun.tr, noun.by_tr, ...
     strjoin(arrayfun(@(j) part(j, 'tr'), k, 'UniformOutput', false), '; '), best{1}, code, ...
-    windowText(win, 'tr'));
-en = sprintf(['%s: %s tooth sets found, but none gives a valid design. Causes (with the number ' ...
-    'of sets): %s.%s Allowed ratio range of %s: %s.'], code, gbd.ui.fmt(sum(n), 'en'), ...
+    gbd.arch.windowText(win, 'tr'));
+en = sprintf(['%s: %s %s found, but none gives a valid design. Causes (%s): %s.%s Allowed ratio ' ...
+    'range of %s: %s.'], code, gbd.ui.fmt(sum(n), 'en'), noun.en, noun.by_en, ...
     strjoin(arrayfun(@(j) part(j, 'en'), k, 'UniformOutput', false), '; '), best{2}, code, ...
-    windowText(win, 'en'));
+    gbd.arch.windowText(win, 'en'));
+end
+
+function s = setsOf(id, x, lang)
+% The distinct sets of one stage a cause stopped, after its count, when the count has
+% them (x.sets): ' (1,925 first-stage sets)', ' (birinci kademenin 1.925 takımı)'.
+s = '';
+stage = regexp(id, '^stage(\d)_', 'tokens', 'once');
+if ~isfield(x, 'sets') || isempty(stage)
+    return
+end
+if strcmp(lang, 'tr')
+    s = sprintf(' (%s %s takımı)', gbd.arch.entries.stageName(stage{1}, 'tr', 'gen'), gbd.ui.fmt(x.sets, 'tr'));
+else
+    one = {' sets', ' set'};
+    s = sprintf(' (%s %s-stage%s)', gbd.ui.fmt(x.sets, 'en'), extractBefore(gbd.arch.entries.stageName(stage{1}, ...
+        'en'), ' stage'), one{1 + (x.sets == 1)});
+end
 end
 
 function w = causeWords(id)

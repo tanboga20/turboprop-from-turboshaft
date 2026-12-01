@@ -277,6 +277,8 @@ ui_row_selected;seçilen;selected
 ui_view_caption;%s  ·  toplam kütle %s kg;%s  ·  total mass %s kg
 ui_view_none;Seçilen tasarım hesaptan sonra burada üç boyutlu görünür.;The selected design appears here in 3-D after a run.
 ui_view_failed;Hesap tamamlanmadı: çizilecek bir tasarım yok.;The run did not complete: there is no design to draw.
+ui_view_hint;Sol tuş: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Çift tık: sıfırla;Left button: rotate · Wheel: zoom · Right button: pan · Double-click: reset
+ui_view_reset;Görünümü sıfırla;Reset view
 ui_trace_none;Hesap izi hesaptan sonra burada görünür: her adım formülü, girdileri, çıktıları, kontrolleri ve yönteminin kaynağıyla.;The calculation trace appears here after a run: every step with its formula, inputs, outputs, checks and the reference of its method.
 ui_out_intro;"Çıktılar son hesaptan yazılır: rapor ve görseller arayüzün dilinde, MATLAB betiği Türkçe. Betikte ve raporun tablolarıyla özetinde ondalık ayırıcı noktadır; rapordaki notlar ve kaynaklar ile başarısız bir hesabın mesajı kendi dilinin sayı biçimindedir.";"The outputs are written from the last run: the report and the figures in the language of the interface, the MATLAB script in Turkish. Numbers in the script and in the tables and summary of the report use a decimal point; the notes and references of the report and the message of a failed run keep the number format of their language."
 ui_out_folder;Klasör;Folder

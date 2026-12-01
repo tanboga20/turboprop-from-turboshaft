@@ -306,6 +306,17 @@ classdef UiTextTest < matlab.unittest.TestCase
                 'z = 1   |   toplam kütle 2.00 kg');
         end
 
+        function testControlsOfTheView(tc)
+            % the mouse actions of the 3-D view in one line under its caption, and the
+            % button that gives its default view again, in both languages
+            tc.verifyEqual(gbd.ui.str('ui_view_hint', 'tr'), ...
+                'Sol tuş: döndür · Tekerlek: yakınlaştır · Sağ tuş: kaydır · Çift tık: sıfırla');
+            tc.verifyEqual(gbd.ui.str('ui_view_hint', 'en'), ...
+                'Left button: rotate · Wheel: zoom · Right button: pan · Double-click: reset');
+            tc.verifyEqual(gbd.ui.str('ui_view_reset', 'tr'), 'Görünümü sıfırla');
+            tc.verifyEqual(gbd.ui.str('ui_view_reset', 'en'), 'Reset view');
+        end
+
         function testLegendOfADrawing(tc)
             % one function writes the legend of a drawing for the 3-D view of the app and
             % for its figure: the row fig_<part> of each part in the language, its %s

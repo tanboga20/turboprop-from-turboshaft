@@ -32,6 +32,11 @@ function G = geometry(p)
 %                   starts inside the base circle (involute interference) [mm]
 %     dNf1, dNf2    start of active profile diameters [mm]
 %     dFf1, dFf2    root form diameters the rack generates [mm]
+%     s_an1, s_an2  normal tooth thickness at the tip circle, below 0 for a pointed tooth;
+%                   NaN for a tip circle inside the base circle [mm]
+%     d_pt1, d_pt2  the tip diameter at which the tooth is pointed (its flanks meet): the
+%                   largest tip of an external gear, the smallest of the ring; NaN where
+%                   there is none [mm]
 %   The second gear's x_min2, g_f2, dNf2 and dFf2 are NaN in an internal pair (the
 %   ring is cut by a pinion cutter, and its start of contact is its tip).
 %
@@ -58,6 +63,11 @@ function G = geometry(p)
 %     dFf = sqrt((d sin(alpha_t) - 2 mn (hfP - x - rhofP (1 - sin(alpha_n)))/
 %       sin(alpha_t))^2 + db^2) (256), NaN for an undercut gear (x < x_min), where it
 %       does not hold
+%     tip thickness s_at = da (psi + inv(alpha_t) - inv(alpha_at)), psi = (pi/2 + 2 x
+%       tan(alpha_n))/z, cos(alpha_at) = db/da (43), (44); for the ring, whose tooth
+%       thins towards its tip, s_at = da (psi - inv(alpha_t) + inv(alpha_at)), its psi
+%       with the shift of the ISO 21771 sign, -x2; s_an = s_at cos(beta_a), tan(beta_a) =
+%       da/d tan(beta) (16), (53)
 %   alpha_wt is NaN where the pair has none: aw with a cos(alpha_t)/aw outside (0, 1),
 %   or shifts whose involute is not above zero; the quantities that follow it are NaN
 %   too. At zero shift without aw and tips the fields of gear_geometry agree with it to
@@ -130,6 +140,16 @@ if ~p.internal
     dFf2 = formDiameter(d2, db2, p.x2, p, alpha_t, alpha_n);
 end
 
+% tooth thickness at the tip; s * x2 is the ring's shift with the sign of ISO 21771
+psi1 = (pi / 2 + 2 * p.x1 * tan(alpha_n)) / p.z1;
+psi2 = (pi / 2 + 2 * s * p.x2 * tan(alpha_n)) / p.z2;
+[s_an1, d_pt1] = tipThickness(da1, db1, d1, psi1 + inv_t, beta, 1);
+if p.internal
+    [s_an2, d_pt2] = tipThickness(da2, db2, d2, inv_t - psi2, beta, -1);
+else
+    [s_an2, d_pt2] = tipThickness(da2, db2, d2, psi2 + inv_t, beta, 1);
+end
+
 G = struct('z1', p.z1, 'z2', p.z2, 'mn', mn, 'b', p.b, 'internal', p.internal, ...
     'beta', beta, 'alpha_t', alpha_t, 'beta_b', beta_b, 'mt', mt, ...
     'd1', d1, 'd2', d2, 'db1', db1, 'db2', db2, 'da1', da1, 'da2', da2, ...
@@ -137,7 +157,22 @@ G = struct('z1', p.z1, 'z2', p.z2, 'mn', mn, 'b', p.b, 'internal', p.internal, .
     'x1', p.x1, 'x2', p.x2, 'alpha_wt', alpha_wt, 'aw', aw, 'y', y, 'xsum_aw', xsum_aw, ...
     'dw1', dw1, 'dw2', dw2, 'df1', df1, 'df2', df2, 'eps_gamma', eps_alpha + eps_beta, ...
     'x_min1', x_min1, 'x_min2', x_min2, 'g_f1', g_f1, 'g_f2', g_f2, ...
-    'dNf1', dNf1, 'dNf2', dNf2, 'dFf1', dFf1, 'dFf2', dFf2);
+    'dNf1', dNf1, 'dNf2', dNf2, 'dFf1', dFf1, 'dFf2', dFf2, ...
+    's_an1', s_an1, 's_an2', s_an2, 'd_pt1', d_pt1, 'd_pt2', d_pt2);
+end
+
+function [s_an, d_pt] = tipThickness(da, db, d, c, beta, sense)
+% Normal tooth thickness at the tip circle da and the tip diameter at which the flanks
+% meet. External gear (sense 1): s_at = da (c - inv(alpha_at)) with c = psi +
+% inv(alpha_t), pointed above d_pt; ring (sense -1): s_at = da (inv(alpha_at) - c) with c
+% = inv(alpha_t) - psi, pointed below d_pt. NaN for a tip inside the base circle.
+s_an = NaN;
+if da >= db
+    alpha_at = acos(db / da);
+    s_at = da * sense * (c - (tan(alpha_at) - alpha_at));
+    s_an = s_at * cos(atan(da / d * tan(beta)));
+end
+d_pt = db / cos(inverseInvolute(c));
 end
 
 function dFf = formDiameter(d, db, x, p, alpha_t, alpha_n)

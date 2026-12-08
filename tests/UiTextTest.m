@@ -375,7 +375,7 @@ classdef UiTextTest < matlab.unittest.TestCase
             % an automatic run over stand-ins, S1 of 52 kg and S2 of 50 kg ranked, S3
             % screened out by its coaxial axis: one row per candidate in catalog order,
             % every word from the dictionary in the language (no raw status, axis or
-            % rotation id), the short name of a design's description or of the code (a
+            % rotation id; the reason names an input by its label), the short name of a design's description or of the code (a
             % dash for a code without one), numbers in the format of the language, Δm
             % against the selected design, which is the highlighted row; the detail of a
             % row is its code with the candidate's state as the summary writes it
@@ -408,9 +408,16 @@ classdef UiTextTest < matlab.unittest.TestCase
                 tc.verifyEqual(detail', ["S1: " + sprintf(T.sum_rank_value, '2', two(52)), ...
                     "S2: " + sprintf(T.sum_rank_value, '1', two(50)), ...
                     "S3: " + sprintf('%s (%s)', T.arch_status_screened, t.reason(3))], L);
-                for v = {'status', 'axis', 'rotation', 'label'}
+                for v = {'status', 'axis', 'rotation', 'label', 'reason'}
                     tc.verifyFalse(any(contains(t.(v{1}), '_')), [L ' ' v{1}]);
                 end
+                tc.verifyFalse(any(contains(detail, '_')), [L ' detail']);
+                % the screened-out axis names the input by its label and the value asked
+                % for by the name of its choice, in the language of the table
+                defs = gbd.params.definitions();
+                axis = defs(strcmp({defs.id}, 'axis_layout'));
+                tc.verifySubstring(t.reason(3), sprintf('%s = %s', axis.(['label_' L]), ...
+                    T.choice_axis_layout_offset), L);
             end
             tc.verifyTrue(all(matches(gbd.ui.architectureRows(res, 'tr').mass(1:2), regexpPattern('\d+,\d\d'))));
             tc.verifyTrue(all(matches(gbd.ui.architectureRows(res, 'en').mass(1:2), regexpPattern('\d+\.\d\d'))));

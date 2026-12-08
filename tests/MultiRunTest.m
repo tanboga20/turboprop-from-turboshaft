@@ -134,9 +134,11 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifySubstring(res.trace(end).note_tr, '- A:'); tc.verifySubstring(res.trace(end).note_tr, '- B:');
             tc.verifySubstring(res.trace(end).note_en, '- A:');
             % each reason in both languages
-            tc.verifySubstring(res.trace(end).note_tr, '- A: eş eksen ister, axis_layout = offset ile çelişiyor');
+            tc.verifySubstring(res.trace(end).note_tr, ...
+                '- A: eş eksen ister, Pervane ekseni yerleşimi = Kaçık (motor eksenine paralel) ile çelişiyor');
             tc.verifySubstring(res.trace(end).note_en, '- B: no tooth set');
-            tc.verifyEqual({res.candidates(1:2).reason_tr}, {'eş eksen ister, axis_layout = offset ile çelişiyor', 'takım yok'});
+            tc.verifyEqual({res.candidates(1:2).reason_tr}, ...
+                {'eş eksen ister, Pervane ekseni yerleşimi = Kaçık (motor eksenine paralel) ile çelişiyor', 'takım yok'});
             tc.verifyEqual(res.candidates(3).reason_tr, '');
         end
 
@@ -246,8 +248,8 @@ classdef MultiRunTest < matlab.unittest.TestCase
             res = gbd.run(gbd.lib.studyCase(), 'Catalog', C);
             tc.verifyTrue(res.ok); tc.verifyEqual(res.mode, 'forced'); tc.verifyEqual(res.arch, 'M1');
             tc.verifyEqual({res.candidates.status}, {'ranked', 'not_requested'});
-            tc.verifySubstring(res.candidates(2).reason_tr, 'architecture = M1');
-            tc.verifySubstring(res.candidates(2).reason_en, 'architecture = M1');
+            tc.verifySubstring(res.candidates(2).reason_tr, ['Mimari = ' gbd.arch.genericName('M1', 'tr')]);
+            tc.verifySubstring(res.candidates(2).reason_en, ['Architecture = ' gbd.arch.genericName('M1', 'en')]);
             tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen', ...
                 'teeth.rules','select'});
             tc.verifyEqual(res.R.best.key.mass, 50);

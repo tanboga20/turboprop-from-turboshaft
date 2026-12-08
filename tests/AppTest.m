@@ -794,6 +794,7 @@ classdef AppTest < matlab.unittest.TestCase
             selectRow(app.ArchitectureTable, 3);
             tc.verifyEqual(app.ArchitectureDetail.Text, ...
                 ['S3: ' gbd.report.candidateText(res.candidates(3), 'tr')]);
+            verifyNoRawIdShown(tc, [t.reason; string(app.ArchitectureDetail.Text)]);
             setLanguage(app, 'en');
             t = architectureTable(app);
             tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'en'));
@@ -802,6 +803,8 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(t.reason(3), string(res.candidates(3).reason_en));
             tc.verifyEqual(highlightedRows(app), 2);
             tc.verifyEqual(app.ArchitectureDetail.Text, gbd.ui.str('ui_arch_pick', 'en'));
+            selectRow(app.ArchitectureTable, 3);
+            verifyNoRawIdShown(tc, [t.reason; string(app.ArchitectureDetail.Text)]);
         end
 
         function testForcedRunShowsItsArchitectureOnly(tc)
@@ -1722,6 +1725,21 @@ for k = 1:3
         tc.verifyEmpty(regexp(s{1}, '[a-z]+_[a-z]', 'match'), s{1});
         tc.verifyEmpty(intersect(regexp(s{1}, '\w+', 'match'), ids), s{1});
     end
+end
+end
+
+function verifyNoRawIdShown(tc, texts)
+% No text of texts (the reasons of the table of the architectures and the line under it)
+% holds a parameter id, a raw id pattern with an underscore or a choice id after "= ":
+% an input is named by its label and its value by the name of its choice (an
+% architecture by its code, which the window shows as its name).
+defs = gbd.params.definitions();
+choices = unique([defs(strcmp({defs.type}, 'choice') & ~strcmp({defs.id}, 'architecture')).choices]);
+for s = reshape(cellstr(texts), 1, [])
+    tc.verifyEmpty(regexp(s{1}, '[a-z]+_[a-z]', 'match'), s{1});
+    tc.verifyEmpty(intersect(regexp(s{1}, '\w+', 'match'), {defs.id}), s{1});
+    values = regexp(s{1}, '= (\w+)', 'tokens');
+    tc.verifyEmpty(intersect([{}, values{:}], choices), s{1});
 end
 end
 

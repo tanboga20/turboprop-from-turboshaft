@@ -19,12 +19,17 @@ function [V, e] = screen(S, C)
 %   V is a 1xK struct array in catalog order with the fields code, pass, axis_ok, rot_ok,
 %   ratio_ok, forced_ok (logical), window and reason_tr, reason_en: why k does not pass,
 %   '' when it does. A forced run names only the request ("zorlanmış koşuda istenmedi
-%   (architecture = M1)"); otherwise each failed rule in turn, joined by '; ': what k
-%   needs against the input ("kaçık eksen ister, axis_layout = coaxial ile çelişiyor")
-%   and the target ratio against the window ("hedef oran 12,94, penceresi 2,000 – 8,000
-%   dışında": the ratio with two decimals, the window with three rounded inward, its lower
-%   end up and its upper end down, as the guide writes it), the two languages with
-%   the same numbers, each in its number format (gbd.ui.fmt).
+%   (Mimari = M1 · kaçık birinci kademe + planet)"); otherwise each failed rule in turn,
+%   joined by '; ': what k needs against the input ("kaçık eksen ister, Pervane ekseni
+%   yerleşimi = Eş eksenli ile çelişiyor") and the target ratio against the window
+%   ("hedef oran 12,94, penceresi 2,000 – 8,000 dışında": the ratio with two decimals,
+%   the window with three rounded inward, its lower end up and its upper end down, as
+%   the guide writes it), the two languages with the same numbers, each in its number
+%   format (gbd.ui.fmt). An input is named as the window names it, never by its id: its
+%   label (gbd.params.definitions) and its value by the name of its choice (the
+%   dictionary row choice_<id>_<value>; an architecture by gbd.arch.genericName, a code
+%   without a short name by the code alone), so the reasons read the same in the
+%   window, the report and the trace.
 %   e is the trace entry arch.screen: its inputs are i_target, the three parameters and,
 %   for each stage type of the catalog's architectures (stages of gbd.arch.catalog), its
 %   published ratio limits with their source, then planet_counts with the limit of the
@@ -45,6 +50,7 @@ prop_rotation = char(S.prop_rotation);
 architecture = char(S.architecture);
 i_target = S.n_out_rpm / S.n_prop_rpm;
 auto = strcmp(architecture, 'auto');
+defs = gbd.params.definitions();
 V = struct('code', {}, 'pass', {}, 'axis_ok', {}, 'rot_ok', {}, 'ratio_ok', {}, ...
     'forced_ok', {}, 'window', {}, 'reason_tr', {}, 'reason_en', {});
 for k = 1:numel(C)
@@ -56,7 +62,7 @@ for k = 1:numel(C)
     v = struct('code', a.code, 'pass', axis_ok && rot_ok && ratio_ok && forced_ok, ...
         'axis_ok', axis_ok, 'rot_ok', rot_ok, 'ratio_ok', ratio_ok, 'forced_ok', forced_ok, ...
         'window', a.window, 'reason_tr', '', 'reason_en', '');
-    [v.reason_tr, v.reason_en] = reasons(v, a, axis_layout, prop_rotation, architecture, i_target);
+    [v.reason_tr, v.reason_en] = reasons(v, a, S, i_target, defs);
     V(k) = v;
 end
 V = reshape(V, 1, []);
@@ -65,28 +71,30 @@ end
 
 % ---------------------------------------------------------------- reasons
 
-function [tr, en] = reasons(v, a, axis_layout, prop_rotation, architecture, i_target)
-% Why architecture a (screened as v) does not pass, in Turkish and English; '' when it does.
+function [tr, en] = reasons(v, a, S, i_target, defs)
+% Why architecture a (screened as v) does not pass, in Turkish and English; '' when it
+% does. S holds the inputs, defs the parameter definitions that name them.
 tr = '';
 en = '';
 if v.pass
     return
 elseif ~v.forced_ok
-    tr = sprintf('zorlanmış koşuda istenmedi (architecture = %s)', architecture);
-    en = sprintf('not requested in a forced run (architecture = %s)', architecture);
+    tr = sprintf('zorlanmış koşuda istenmedi (%s)', setting(defs, 'architecture', S.architecture, 'tr'));
+    en = sprintf('not requested in a forced run (%s)', setting(defs, 'architecture', S.architecture, 'en'));
     return
 end
 tr = {};
 en = {};
 if ~v.axis_ok
     t = needs('axis', a.axis);
-    tr{end + 1} = sprintf('%s, axis_layout = %s ile çelişiyor', t{1}, axis_layout);
-    en{end + 1} = sprintf('%s, which conflicts with axis_layout = %s', t{2}, axis_layout);
+    tr{end + 1} = sprintf('%s, %s ile çelişiyor', t{1}, setting(defs, 'axis_layout', S.axis_layout, 'tr'));
+    en{end + 1} = sprintf('%s, which conflicts with %s', t{2}, setting(defs, 'axis_layout', S.axis_layout, 'en'));
 end
 if ~v.rot_ok
     t = needs('rotation', a.rotation);
-    tr{end + 1} = sprintf('%s, prop_rotation = %s ile çelişiyor', t{1}, prop_rotation);
-    en{end + 1} = sprintf('%s, which conflicts with prop_rotation = %s', t{2}, prop_rotation);
+    tr{end + 1} = sprintf('%s, %s ile çelişiyor', t{1}, setting(defs, 'prop_rotation', S.prop_rotation, 'tr'));
+    en{end + 1} = sprintf('%s, which conflicts with %s', t{2}, ...
+        setting(defs, 'prop_rotation', S.prop_rotation, 'en'));
 end
 if ~v.ratio_ok
     tr{end + 1} = sprintf('hedef oran %s, penceresi %s dışında', fixed(i_target, 'tr', 2), ...
@@ -96,6 +104,25 @@ if ~v.ratio_ok
 end
 tr = strjoin(tr, '; ');
 en = strjoin(en, '; ');
+end
+
+function s = setting(defs, id, value, lang)
+% The input id and its value as the window names them, '<label> = <choice>': its label
+% in lang (defs, gbd.params.definitions) and the name of its choice, the dictionary row
+% choice_<id>_<value> (an architecture code by gbd.arch.genericName, its code alone
+% when it has no short name).
+d = defs(strcmp({defs.id}, id));
+value = char(value);
+T = gbd.ui.str(lang);
+if isfield(T, ['choice_' id '_' value])
+    name = T.(['choice_' id '_' value]);
+else
+    [name, short] = gbd.arch.genericName(value, lang);
+    if strcmp(short, '—')
+        name = value;
+    end
+end
+s = sprintf('%s = %s', d.(['label_' lang]), name);
 end
 
 function t = needs(what, value)

@@ -1,0 +1,273 @@
+id;tr;en
+planetary_sec_teeth;Dişler;Teeth
+planetary_sec_load;Yük;Load
+planetary_sec_material;Malzeme ve ömür;Material and life
+planetary_sec_bearing;Planet rulmanı;Planet bearing
+planetary_sec_criteria;Ölçütler;Criteria
+planetary_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+planetary_col_share;Süre payı;Share of the time
+planetary_col_torque;Anma torkunun payı;Share of the rated torque
+planetary_in_zs;Güneşin diş sayısı;Number of teeth of the sun
+planetary_src_zs;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).;A sample value (the app's assumption: the page opens filled in).
+planetary_in_zp;Planetin diş sayısı;Number of teeth of a planet
+planetary_src_zp;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).;A sample value (the app's assumption: the page opens filled in).
+planetary_in_zr;Halkanın diş sayısı;Number of teeth of the ring
+planetary_src_zr;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın). Eş eksenli bir kademede güneşin diş sayısı artı planetinkinin iki katı.;A sample value (the app's assumption: the page opens filled in). In a coaxial stage the teeth of the sun plus twice those of a planet.
+planetary_in_Np;Planet sayısı;Number of planets
+planetary_src_Np;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın). Planetler taşıyıcıda eşit aralıklıdır.;A sample value (the app's assumption: the page opens filled in). The planets are evenly spaced on the carrier.
+planetary_in_m_mm;Modül;Module
+planetary_src_m_mm;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın). Üç dişlinin modülü aynıdır.;A sample value (the app's assumption: the page opens filled in). The three gears share the module.
+planetary_in_b_mm;Diş genişliği;Face width
+planetary_src_b_mm;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın). İki kavramada da aynı, tasarımdaki gibi.;A sample value (the app's assumption: the page opens filled in). The same in both meshes, as in the design.
+planetary_in_alphan_deg;Kavrama açısı;Pressure angle
+planetary_src_alphan_deg;ISO 53:1998, Tablo 2: A profilinin kavrama açısı 20°. Dişler düz ve kaydırmasız, tasarımdaki gibi.;ISO 53:1998, Table 2: the pressure angle of profile A, 20°. The teeth are spur and unshifted, as in the design.
+planetary_in_Ts_Nm;Güneşin torku;Torque of the sun
+planetary_src_Ts_Nm;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın). Bütün planetlere giden anma torku.;A sample value (the app's assumption: the page opens filled in). The rated torque that goes to all the planets.
+planetary_in_ns_rpm;Güneşin devri;Speed of the sun
+planetary_src_ns_rpm;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın). Halka sabit, taşıyıcı çıkıştadır.;A sample value (the app's assumption: the page opens filled in). The ring is fixed, the carrier is the output.
+planetary_in_Kgam;Planetler arası yük paylaşım katsayısı;Load sharing factor between planets
+planetary_src_Kgam;Boşsa tasarımın tablosu: 3, 4 ve 5 planette 1,00, 1,15 ve 1,19 (tasarım bu değerleri AGMA 6123-C16'dan alır, bu araç o belgeyi kullanmaz). Başka bir planet sayısında bir değer girilmelidir.;When empty, the design's table: 1.00, 1.15 and 1.19 for 3, 4 and 5 planets (the design takes them from AGMA 6123-C16, this tool does not use that document). Another number of planets needs a value.
+planetary_in_Kst;Statik denetimin tork katsayısı;Torque factor of the static check
+planetary_src_Kst;Tasarımın gereksinimi: 20 s süren geçici tork, anma torkunun 1,375 katı. Dişlilerin ve planet rulmanının statik denetimi bu torkla yapılır.;The requirement of the design: a transient torque of 1.375 times the rated torque for 20 s. The gears and the planet bearing are checked statically at this torque.
+planetary_in_KA;Uygulama katsayısı;Application factor
+planetary_src_KA;ISO 6336-1:2019, Tablo 4: düzgün çalışan tahrik eden makine (gaz türbini, Tablo 5) ve hafif darbeli tahrik edilen makine (pervane) için 1,25, tasarımla aynı.;ISO 6336-1:2019, Table 4: 1.25 for a driving machine of uniform operation (gas turbine, Table 5) and a driven machine with light shocks (the propeller), as in the design.
+planetary_in_Kv;Dinamik katsayı;Dynamic factor
+planetary_src_Kv;Tasarımın değeri 1,1 (uygulamanın varsayımı: ISO 6336-1'in yöntemleri bu araçta hesaplanmaz).;The value of the design, 1.1 (the app's assumption: the methods of ISO 6336-1 are not computed in this tool).
+planetary_in_KHb;Temas için yüz yük katsayısı;Face load factor for contact
+planetary_src_KHb;Tasarımın değeri 1,15 (uygulamanın varsayımı: ISO 6336-1'in yöntemleri bu araçta hesaplanmaz).;The value of the design, 1.15 (the app's assumption: the methods of ISO 6336-1 are not computed in this tool).
+planetary_in_KHa;Temas için alın yük katsayısı;Transverse load factor for contact
+planetary_src_KHa;Tasarımın değeri 1 (uygulamanın varsayımı: ISO 6336-1'in yöntemleri bu araçta hesaplanmaz).;The value of the design, 1 (the app's assumption: the methods of ISO 6336-1 are not computed in this tool).
+planetary_in_mission;Görev tayfı;Mission
+planetary_src_mission;Tasarımın görev tayfı, sabit devirde: sürenin 1/30'u anma torkunda, 28/30'u yüzde 50, 1/30'u yüzde 30 torkta. Süre payları toplamlarına bölünür, tork payı anma torkunun yüzdesidir.;The design's mission, at constant speed: 1/30 of the time at the rated torque, 28/30 at 50 per cent and 1/30 at 30 per cent of it. The time shares are divided by their sum, the torque share is a per cent of the rated torque.
+planetary_in_ZE;Esneklik katsayısı;Elasticity factor
+planetary_src_ZE;ISO 6336-2:2019, Tablo 4: çelik–çelik 189,8 √MPa.;ISO 6336-2:2019, Table 4: steel on steel, 189.8 √MPa.
+planetary_in_sHlim_MPa;Güneşin ve planetin temas dayanım sınırı;Contact endurance limit of the sun and planets
+planetary_src_sHlim_MPa;ISO 6336-5:2016, Tablo 1 ve Şekil 9: sementasyon çeliği, MQ kalitesi, 1500 MPa (tasarımla aynı).;ISO 6336-5:2016, Table 1 and Figure 9: case-carburized steel, quality MQ, 1500 MPa (as in the design).
+planetary_in_sFlim_MPa;Güneşin ve planetin eğilme dayanım sınırı;Bending endurance limit of the sun and planets
+planetary_src_sFlim_MPa;ISO 6336-5:2016, Tablo 1 ve Şekil 10: sementasyon çeliği MQ, çekirdek sertliği en az 30 HRC, 500 MPa (tasarımla aynı).;ISO 6336-5:2016, Table 1 and Figure 10: case-carburized steel MQ, core hardness at least 30 HRC, 500 MPa (as in the design).
+planetary_in_sHlimR_MPa;Halkanın temas dayanım sınırı;Contact endurance limit of the ring
+planetary_src_sHlimR_MPa;ISO 6336-5:2016, Tablo 1 ve Şekil 13a: nitrürleme çeliği, MQ kalitesi, 1250 MPa (tasarımın nitrürlenmiş halkası).;ISO 6336-5:2016, Table 1 and Figure 13a: nitriding steel, quality MQ, 1250 MPa (the nitrided ring of the design).
+planetary_in_sFlimR_MPa;Halkanın eğilme dayanım sınırı;Bending endurance limit of the ring
+planetary_src_sFlimR_MPa;ISO 6336-5:2016, Tablo 1 ve Şekil 14a: nitrürleme çeliği, MQ kalitesi, 420 MPa (tasarımın nitrürlenmiş halkası).;ISO 6336-5:2016, Table 1 and Figure 14a: nitriding steel, quality MQ, 420 MPa (the nitrided ring of the design).
+planetary_in_ZNT;Temas ömür katsayısı;Life factor for contact
+planetary_src_ZNT;Tasarımın varsayımı 0,85: uzun ömür (ISO 6336-2:2019, Tablo 5: 10¹⁰ yük döngüsünde 0,85 ile 1 arası). Üç dişliye de uygulanır.;The design's assumption 0.85: long life (ISO 6336-2:2019, Table 5: between 0.85 and 1 at 10¹⁰ load cycles). It applies to the three gears.
+planetary_in_YNT;Eğilme ömür katsayısı;Life factor for bending
+planetary_src_YNT;Tasarımın varsayımı 0,85: uzun ömür (ISO 6336-3:2019, Tablo 3: 10¹⁰ yük döngüsünde 0,85 ile 1 arası). Üç dişliye de uygulanır.;The design's assumption 0.85: long life (ISO 6336-3:2019, Table 3: between 0.85 and 1 at 10¹⁰ load cycles). It applies to the three gears.
+planetary_in_ZNTst;Güneşin ve planetin statik temas ömür katsayısı;Static life factor for contact of the sun and planets
+planetary_src_ZNTst;ISO 6336-2:2019, Tablo 5: sementasyon çeliğinde statik ömür 1,6 (tasarımla aynı).;ISO 6336-2:2019, Table 5: static life of case-carburized steel, 1.6 (as in the design).
+planetary_in_YNTst;Güneşin ve planetin statik eğilme ömür katsayısı;Static life factor for bending of the sun and planets
+planetary_src_YNTst;ISO 6336-3:2019, Tablo 3: sementasyon çeliğinde statik ömür 2,5 (tasarımla aynı).;ISO 6336-3:2019, Table 3: static life of case-carburized steel, 2.5 (as in the design).
+planetary_in_ZNTstR;Halkanın statik temas ömür katsayısı;Static life factor for contact of the ring
+planetary_src_ZNTstR;ISO 6336-2:2019, Tablo 5: nitrürlenmiş çelikte statik ömür 1,3 (tasarımın halkası).;ISO 6336-2:2019, Table 5: static life of nitrided steel, 1.3 (the ring of the design).
+planetary_in_YNTstR;Halkanın statik eğilme ömür katsayısı;Static life factor for bending of the ring
+planetary_src_YNTstR;ISO 6336-3:2019, Tablo 3: nitrürlenmiş çelikte statik ömür 1,6 (tasarımın halkası).;ISO 6336-3:2019, Table 3: static life of nitrided steel, 1.6 (the ring of the design).
+planetary_in_YMp;Planetin ortalama gerilme katsayısı;Mean stress factor of a planet
+planetary_src_YMp;Planet dişi iki yönde eğilir, bir yanıyla güneşe, öbür yanıyla halkaya basar: tasarım 0,7 alır (ISO 6336-3:2019, Ek B, B.1'in notu: ISO 6336-5'in sınırları tam ters yüklemede 0,7 ile çarpılır). Tek yönde eğilen güneşte ve halkada 1.;A planet tooth bends both ways, one flank against the sun, the other against the ring: the design takes 0.7 (ISO 6336-3:2019, Annex B, note to B.1: the limits of ISO 6336-5 are multiplied by 0.7 for fully reversed loading). 1 for the sun and the ring, which bend one way.
+planetary_in_ZLvR;Yağlama, hız ve pürüzlülük katsayısı;Lubricant, velocity and roughness factor
+planetary_src_ZLvR;Tasarımın varsayımı 0,95 (uygulamanın varsayımı: ZL, Zv ve ZR ayrı ayrı hesaplanmaz).;The design's assumption 0.95 (the app's assumption: ZL, Zv and ZR are not computed one by one).
+planetary_in_fZCa;Helisel çiftte tek çift temas düzeltmesi;Single pair contact correction of a helical pair
+planetary_src_fZCa;ISO 6336-2:2019, Tablo 3: en iyi diş yanağı düzeltmeleriyle 1, tasarımın değeri. Düz planet dişlerinde etkisi yoktur (atlama oranı 0).;ISO 6336-2:2019, Table 3: 1 with optimised flank modifications, the value of the design. It has no effect on spur planet teeth (overlap ratio 0).
+planetary_in_brgDw;Makara çapının dış bilezik çapına oranı;Roller diameter over the outer race diameter
+planetary_src_brgDw;Tasarımın planet rulmanı modeli: 0,138, planet deliği dış bileziktir (turboprop-from-turboshaft final raporu, IV.C, s. 16). Bu oranla makara çapı makara bölüm dairesinin 0,16'sı olur: ISO 281:2007, Tablo 7 burada fc'yi 88'e yakın verir.;The planet bearing model of the design: 0.138, the planet bore is the outer race (turboprop-from-turboshaft final report, IV.C, p. 16). With it the roller diameter is 0.16 of the roller pitch diameter: there ISO 281:2007, Table 7 gives fc close to 88.
+planetary_in_brgPitch;Makara aralığının makara çapına oranı;Roller pitch over the roller diameter
+planetary_src_brgPitch;Tasarımın planet rulmanı modeli: 1,2, makaralar arasında kafes payı.;The planet bearing model of the design: 1.2, room for the cage between the rollers.
+planetary_in_brgLw;Makara boyunun diş genişliğine oranı;Roller length over the face width
+planetary_src_brgLw;Tasarımın planet rulmanı modeli: 0,8.;The planet bearing model of the design: 0.8.
+planetary_in_rim;Planet çemberinin kalınlığı (modül olarak);Rim thickness of a planet (in modules)
+planetary_src_rim;Tasarımın planet rulmanı modeli: taban dairesinin altında 3 modül çember. Dış bilezik çapı planetin bölüm dairesi çapından 2,5 modül (ISO 53:1998, Tablo 2: diş dibi 1,25 modül) ve iki çember kalınlığı eksiktir.;The planet bearing model of the design: a rim of 3 modules below the root circle. The outer race diameter is the reference diameter of the planet less 2.5 modules (ISO 53:1998, Table 2: dedendum 1.25 modules) and two rim thicknesses.
+planetary_in_mplanet_kg;Planetin ve makaralarının kütlesi;Mass of a planet and its rollers
+planetary_src_mplanet_kg;Boşsa tasarımın yolundan: planetin çemberi ve makaraları, çeliğin yoğunluğu 7,85 g/cm³ (tasarımın değeri). Girilirse merkezkaç yükü bu kütleyle hesaplanır.;When empty, by the design's path: the rim of the planet and its rollers, steel of density 7.85 g/cm³ (the design's value). When given, the centrifugal load takes this mass.
+planetary_in_SHmin;En küçük çukurlaşma güvenliği;Minimum pitting safety
+planetary_src_SHmin;Tasarımın gereksinimi: en büyük sürekli torkta 1,2.;The requirement of the design: 1.2 at the maximum continuous torque.
+planetary_in_SFmin;En küçük eğilme güvenliği;Minimum bending safety
+planetary_src_SFmin;Tasarımın gereksinimi: 1,5.;The requirement of the design: 1.5.
+planetary_in_L10req_h;Planet rulmanının gereken ömrü;Required life of the planet bearing
+planetary_src_L10req_h;Tasarımın gereksinimi: görev tayfı boyunca 12.000 h.;The requirement of the design: 12,000 h over the mission.
+planetary_in_s0min;Planet rulmanının en küçük statik güvenliği;Minimum static safety of the planet bearing
+planetary_src_s0min;Tasarımın gereksinimi: sınır yükte 2.;The requirement of the design: 2 at the limit load.
+planetary_in_kos;Aşırı hız katsayısı;Overspeed factor
+planetary_src_kos;Tasarımın gereksinimi: 20 s süren yüzde 110 devir. Planet rulmanının statik denetiminde merkezkaç yükü bu devirle hesaplanır.;The requirement of the design: 110 per cent speed for 20 s. The static check of the planet bearing takes the centrifugal load at this speed.
+planetary_in_cmin;Komşu planet uçları arasındaki en küçük açıklık (modül olarak);Least clearance between the tips of neighbouring planets (in modules)
+planetary_src_cmin;Tasarımın varsayımı: 1 modül. Dudley, (22.4), s. 1077: komşu planetlerin uç daireleri birbirine değmemelidir, açıklığın payı tasarımındır.;The design's assumption: 1 module. Dudley, (22.4), p. 1077: the tip circles of neighbouring planets must not touch, the size of the clearance is the design's.
+planetary_in_gpostmin_mm;Taşıyıcı direği için en küçük açıklık;Least gap for the carrier post
+planetary_src_gpostmin_mm;Tasarımın değeri 15 mm: 11 mm'lik taşıyıcı direği ve iki yanında 2'şer mm (turboprop-from-turboshaft final raporu, IV.C, Tablo 7, s. 16).;The design's value, 15 mm: an 11 mm carrier post with 2 mm on each side (turboprop-from-turboshaft final report, IV.C, Table 7, p. 16).
+planetary_in_vmax_ms;En büyük çevre hızı;Maximum pitch line velocity
+planetary_src_vmax_ms;NASA RP-1152, Tablo 1, dipnot a (düz dişli, PDF s. 9): 100 m/s. Güneş–planet kavramasının taşıyıcıya göre çevre hızına uygulanır.;NASA RP-1152, Table 1, footnote a (spur gears, PDF p. 9): 100 m/s. It applies to the pitch line velocity of the sun–planet mesh relative to the carrier.
+planetary_mesh_sp;güneş–planet;sun–planet
+planetary_mesh_pr;planet–halka;planet–ring
+planetary_gear_sun;güneş;sun
+planetary_gear_planet;planet;planet
+planetary_gear_ring;halka;ring
+planetary_name_sun;Güneş;The sun
+planetary_name_planet;Planet;The planet
+planetary_or;ya da;or
+planetary_r_n_c;Taşıyıcının devri;Speed of the carrier
+planetary_r_i;Kademenin oranı;Ratio of the stage
+planetary_r_n_p_rel;Planetin taşıyıcıya göre devri;Speed of a planet relative to the carrier
+planetary_r_n_p_abs;Planetin mutlak devri;Absolute speed of a planet
+planetary_r_asm_q;Montaj bölümü;Assembly quotient
+planetary_r_coax_d;Eş eksenlilik farkı (diş);Coaxiality difference (teeth)
+planetary_r_a;Merkez mesafesi;Centre distance
+planetary_r_d_s;Güneşin taksimat dairesi çapı;Reference diameter of the sun
+planetary_r_d_p;Planetin taksimat dairesi çapı;Reference diameter of a planet
+planetary_r_d_r;Halkanın taksimat dairesi çapı;Reference diameter of the ring
+planetary_r_d_ap;Planetin uç çapı;Tip diameter of a planet
+planetary_r_gap;Komşu planet uçları arasındaki açıklık;Clearance between the tips of neighbouring planets
+planetary_r_Kgam_used;Kullanılan yük paylaşım katsayısı;Load sharing factor used
+planetary_r_F_t;Planet başına teğetsel kuvvet;Tangential force per planet
+planetary_r_v_sp;Güneş–planet çevre hızı;Pitch line velocity of the sun–planet mesh
+planetary_r_eps_alpha;Kavrama oranı, %s kavraması;Transverse contact ratio, %s mesh
+planetary_r_Z_H;Bölge katsayısı, %s kavraması;Zone factor, %s mesh
+planetary_r_Z_eps;Kavrama oranı katsayısı, %s kavraması;Contact ratio factor, %s mesh
+planetary_r_Z_BD;Tek çift temas katsayısı (%s), %s kavraması;Single pair contact factor (%s), %s mesh
+planetary_r_sigma_H;Temas gerilmesi, %s kavraması;Contact stress, %s mesh
+planetary_r_S_H;Çukurlaşma güvenliği, %s kavraması;Pitting safety, %s mesh
+planetary_r_K_Fbeta;Eğilme için yüz yük katsayısı, %s kavraması;Face load factor for bending, %s mesh
+planetary_r_Y_eps;Eğilmede kavrama oranı katsayısı, %s kavraması;Contact ratio factor for bending, %s mesh
+planetary_r_Y_FS;Form ve gerilme düzeltme katsayısı (%s), %s kavraması;Form and stress correction factor (%s), %s mesh
+planetary_r_sigma_F;Diş dibi gerilmesi (%s), %s kavraması;Tooth root stress (%s), %s mesh
+planetary_r_S_F;Eğilme güvenliği (%s), %s kavraması;Bending safety (%s), %s mesh
+planetary_r_S_H_st;Statik çukurlaşma güvenliği, %s kavraması;Static pitting safety, %s mesh
+planetary_r_S_F_st;Statik eğilme güvenliği (%s), %s kavraması;Static bending safety (%s), %s mesh
+planetary_r_D_or;Rulmanın dış bilezik çapı (planet deliği);Outer race diameter of the bearing (the planet bore)
+planetary_r_D_w;Makara çapı;Roller diameter
+planetary_r_D_pw;Makaraların bölüm dairesi çapı;Pitch diameter of the roller set
+planetary_r_Z_w;Makara sayısı;Number of rollers
+planetary_r_L_w;Makara boyu;Roller length
+planetary_r_d_pin;Pim çapı;Pin diameter
+planetary_r_C;Dinamik yük sayısı;Basic dynamic load rating
+planetary_r_C0;Statik yük sayısı;Basic static load rating
+planetary_r_F_gear;Rulmana gelen dişli yükü;Gear load on the bearing
+planetary_r_F_c;Planetin merkezkaç yükü;Centrifugal load of a planet
+planetary_r_P100;Anma torkunda rulman yükü;Bearing load at the rated torque
+planetary_r_L10_100;Anma torkunda temel ömür;Basic life at the rated torque
+planetary_r_L10_mis;Görev tayfı boyunca ömür;Life over the mission
+planetary_r_s0;Planet rulmanının statik güvenliği;Static safety of the planet bearing
+planetary_r_DN;Pim çapı ile aşırı hızdaki bağıl devrin çarpımı;Pin diameter times the relative speed at overspeed
+planetary_r_m_planet;Planetin ve makaralarının kütlesi;Mass of a planet and its rollers
+planetary_m_n_c;nc = ns/(1 + zr/zs), halka sabit;nc = ns/(1 + zr/zs), ring fixed
+planetary_m_i;i = ns/nc = 1 + zr/zs;i = ns/nc = 1 + zr/zs
+planetary_m_n_p_rel;np,rel = (ns − nc) zs/zp;np,rel = (ns − nc) zs/zp
+planetary_m_n_p_abs;np = nc − np,rel, eksi işaret güneşe ters dönüş;np = nc − np,rel, a minus sign turning against the sun
+planetary_m_asm_q;(zs + zr)/N, tamsayı olmalı;(zs + zr)/N, a whole number
+planetary_m_coax_d;zr − zs − 2 zp, sıfır olmalı;zr − zs − 2 zp, zero
+planetary_m_a;a = m (zs + zp)/2;a = m (zs + zp)/2
+planetary_m_d;d = z m;d = z m
+planetary_m_d_ap;dap = m (zp + 2);dap = m (zp + 2)
+planetary_m_gap;g = 2 a sin(π/N) − dap;g = 2 a sin(π/N) − dap
+planetary_m_Kgam_used;girilen, boşsa tasarımın tablosu;as entered, else the design's table
+planetary_m_F_t;Ft = 2000 Ts/(N ds), Kγ katılmadan;Ft = 2000 Ts/(N ds), without Kγ
+planetary_m_v_sp;vsp = π ds (ns − nc)/60000, taşıyıcıya göre;vsp = π ds (ns − nc)/60000, relative to the carrier
+planetary_m_eps_alpha;εα = gα/(π m cos α), gα = √(ra₁² − rb₁²) ± √(ra₂² − rb₂²) ∓ a sin α;εα = gα/(π m cos α), gα = √(ra₁² − rb₁²) ± √(ra₂² − rb₂²) ∓ a sin α
+planetary_m_Z_H;ZH = √(2/(cos α sin α));ZH = √(2/(cos α sin α))
+planetary_m_Z_eps;Zε = √((4 − εα)/3);Zε = √((4 − εα)/3)
+planetary_m_Z_BD;dış düz çiftte M₁, M₂ ya da 1, iç çiftte 1;M₁, M₂ or 1 in an external spur pair, 1 in an internal pair
+planetary_m_sigma_H;σH = ZH ZE Zε √(Ft (u ± 1)/(d₁ b u)) √(KA Kγ Kv KHβ KHα);σH = ZH ZE Zε √(Ft (u ± 1)/(d₁ b u)) √(KA Kγ Kv KHβ KHα)
+planetary_m_S_H;SH = σHlim ZNT ZLvR/(ZB,D σH), iki dişlinin küçüğü;SH = σHlim ZNT ZLvR/(ZB,D σH), the smaller of the two gears
+planetary_m_K_Fbeta;KFβ = KHβ^NF, NF = (b/h)²/(1 + b/h + (b/h)²), h = 2,25 m;KFβ = KHβ^NF, NF = (b/h)²/(1 + b/h + (b/h)²), h = 2.25 m
+planetary_m_Y_eps;Yε = 0,25 + 0,75/εα;Yε = 0.25 + 0.75/εα
+planetary_m_Y_FS;YFS = 3,47 + 13,2/z, halkada z = 400;YFS = 3.47 + 13.2/z, z = 400 for the ring
+planetary_m_sigma_F;σF = Ft/(b m) YFS Yε KA Kγ Kv KFβ KHα;σF = Ft/(b m) YFS Yε KA Kγ Kv KFβ KHα
+planetary_m_S_F;SF = 2 σFlim YNT YM/σF;SF = 2 σFlim YNT YM/σF
+planetary_m_S_H_st;Kst Ts ve statik ömür katsayılarıyla SH;SH at Kst Ts with the static life factors
+planetary_m_S_F_st;Kst Ts ve statik ömür katsayılarıyla SF;SF at Kst Ts with the static life factors
+planetary_m_D_or;Dor = dp − m (2,5 + 2 hrim/m);Dor = dp − m (2.5 + 2 hrim/m)
+planetary_m_D_w;Dw = (Dw/Dor) Dor;Dw = (Dw/Dor) Dor
+planetary_m_D_pw;Dpw = Dor − Dw;Dpw = Dor − Dw
+planetary_m_Z_w;Z = ⌊π Dpw/((pw/Dw) Dw)⌋;Z = ⌊π Dpw/((pw/Dw) Dw)⌋
+planetary_m_L_w;Lw = (Lw/b) b;Lw = (Lw/b) b
+planetary_m_d_pin;dpin = Dpw − Dw;dpin = Dpw − Dw
+planetary_m_C;C = 1,1 · 88 Lw^(7/9) Z^(3/4) Dw^(29/27);C = 1.1 · 88 Lw^(7/9) Z^(3/4) Dw^(29/27)
+planetary_m_C0;C0 = 44 (1 − Dw/Dpw) Z Lw Dw;C0 = 44 (1 − Dw/Dpw) Z Lw Dw
+planetary_m_F_gear;Fgear = 2 Kγ Ft, iki kavramanın kuvvetleri pimde toplanır;Fgear = 2 Kγ Ft, the forces of the two meshes add on the pin
+planetary_m_F_c;Fc = mp rc ωc², rc = (ds + dp)/2;Fc = mp rc ωc², rc = (ds + dp)/2
+planetary_m_P100;P = √(Fgear² + Fc²), merkezkaç yükü dişli yüküne dik;P = √(Fgear² + Fc²), the centrifugal load at right angles to the gear load
+planetary_m_L10_100;L10 = (C/P)^(10/3) 10⁶/(60 np,rel);L10 = (C/P)^(10/3) 10⁶/(60 np,rel)
+planetary_m_L10_mis;Palmgren–Miner: 1/L10,mis = Σ ti/L10,i, her adımda dişli yükü tork payıyla;Palmgren–Miner: 1/L10,mis = Σ ti/L10,i, the gear load of each step scaled by its torque share
+planetary_m_s0;s0 = C0/√((Kst Fgear)² + (kos² Fc)²);s0 = C0/√((Kst Fgear)² + (kos² Fc)²)
+planetary_m_DN;DN = dpin np,rel kos;DN = dpin np,rel kos
+planetary_m_m_planet;girilen, boşsa ρ π/4 (dp² − Dor²) b artı makaralar;as entered, else ρ π/4 (dp² − Dor²) b plus the rollers
+planetary_chk_assembly;Montaj koşulu;Assembly condition
+planetary_chk_coaxial;Eş eksenlilik;Coaxiality
+planetary_chk_neighbour;Komşu planet uçları arasındaki açıklık;Clearance between the tips of neighbouring planets
+planetary_chk_post_gap;Taşıyıcı direği için açıklık;Gap for the carrier post
+planetary_chk_undercut_s;Güneşte alttan kesilme;Undercut of the sun
+planetary_chk_undercut_p;Planette alttan kesilme;Undercut of a planet
+planetary_chk_v_sp;Güneş–planet çevre hızı;Pitch line velocity of the sun–planet mesh
+planetary_chk_L10_mis;Planet rulmanının görev ömrü;Life of the planet bearing over the mission
+planetary_chk_s0;Planet rulmanının statik güvenliği;Static safety of the planet bearing
+planetary_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+planetary_reason_coaxial;Eş eksenlilik sağlanmadı: halkanın diş sayısı güneşinkine planetinkinin iki katı eklenerek bulunur.;Coaxiality is not met: the ring has the teeth of the sun plus twice those of a planet.
+planetary_reason_kgam;%s gerekli: tasarımın tablosu yalnız 3, 4 ve 5 planeti kapsar.;%s is needed: the design's table covers 3, 4 and 5 planets only.
+planetary_reason_fit;Planet rulmanı planetin içine sığmıyor: uyarıya bakın.;The planet bearing does not fit inside the planet: see the warning.
+planetary_reason_nan;Bir katsayı bağıntısının geçerli olduğu aralığın dışında kaldı.;A factor fell outside the range where its relation holds.
+planetary_reason_assembly;Gereken: (zs + zr)/N tamsayı (değer %s).;Required: (zs + zr)/N a whole number (value %s).
+planetary_reason_coaxial_rule;Gereken: zr − zs − 2 zp = 0 (değer %s).;Required: zr − zs − 2 zp = 0 (value %s).
+planetary_assembly_msg;Montaj koşulu sağlanmıyor: (zs + zr)/N = %s tamsayı değil, eşit aralıklı planetler güneşe ve halkaya aynı anda oturmaz.;The assembly condition is not met: (zs + zr)/N = %s is not a whole number, so evenly spaced planets cannot engage the sun and the ring at once.
+planetary_assembly_action;%s: %s yapın (planet sayısı, güneşin ve halkanın diş sayılarının toplamı olan %s sayısını tam bölmeli).;%s: set it to %s (it must divide %s, the teeth of the sun plus those of the ring).
+planetary_assembly_none_action;%s: %s ile %s arasındaki hiçbir sayı %s toplamını tam bölmez, güneşin ve halkanın diş sayılarını değiştirin.;%s: no number between %s and %s divides the sum %s, change the teeth of the sun and the ring.
+planetary_coaxial_msg;Güneş, planetler ve halka eş eksenli değil: halkanın %s dişi var, güneş artı iki planet %s diş eder.;The sun, planets and ring are not coaxial: the ring has %s teeth, the sun plus two planets make %s.
+planetary_coaxial_up_action;%s: artırın, %s olsun (güneşin diş sayısı artı planetinkinin iki katı).;%s: increase it to %s (the teeth of the sun plus twice those of a planet).
+planetary_coaxial_down_action;%s: azaltın, %s olsun (güneşin diş sayısı artı planetinkinin iki katı).;%s: decrease it to %s (the teeth of the sun plus twice those of a planet).
+planetary_neighbour_msg;Komşu planetlerin uçları arasındaki açıklık %s mm, en az %s mm gerekir (uç açıklığı ve taşıyıcı direği).;The clearance between the tips of neighbouring planets is %s mm, at least %s mm is needed (tip clearance and carrier post).
+planetary_neighbour_action;%s: azaltın, örneğin %s yapın.;%s: decrease it, for example to %s.
+planetary_neighbour_none_action;%s: iki planette bile açıklık yetmez, güneşin diş sayısını artırın ya da planetinkini azaltın.;%s: even two planets lack the clearance, increase the teeth of the sun or decrease those of the planet.
+planetary_kgam_needed_msg;Yük paylaşım katsayısı boş: tasarımın tablosu yalnız 3, 4 ve 5 planeti kapsar, %s planet için bir değer gerekir.;The load sharing factor is empty: the design's table covers 3, 4 and 5 planets only, %s planets need a value.
+planetary_kgam_needed_action;%s: %s ile %s arasında bir değer girin.;%s: enter a value between %s and %s.
+planetary_undercut_msg;%s alttan kesiliyor: %s diş, kaydırmasız düz dişlide en az %s gerekir.;%s is undercut: %s teeth, an unshifted spur gear needs at least %s.
+planetary_undercut_action;%s: artırın, en az %s.;%s: increase it to at least %s.
+planetary_bearing_life_msg;Planet rulmanının görev ömrü %s h, en az %s h gerekir.;The life of the planet bearing over the mission is %s h, at least %s h is needed.
+planetary_bearing_life_action;%s: artırın, en çok %s mm (makara boyu diş genişliğiyle büyür), ya da modülü artırın.;%s: increase it, to at most %s mm (the rollers grow with the face width), or increase the module.
+planetary_bearing_fit_msg;Planet rulmanı planetin içine sığmıyor: dış bilezik çapı %s mm çıkıyor.;The planet bearing does not fit inside the planet: its outer race diameter comes out at %s mm.
+planetary_bearing_fit_action;%s: artırın, en az %s, ya da çember kalınlığını azaltın.;%s: increase it to at least %s, or decrease the rim thickness.
+planetary_integer_msg;%s bir tamsayı olmalı.;%s must be a whole number.
+planetary_integer_action;%s: %s ile %s arasında bir tamsayı girin.;%s: enter a whole number between %s and %s.
+planetary_mission_msg;Görev tayfının süre payları toplamı sıfır.;The time shares of the mission add up to zero.
+planetary_mission_action;%s: en az bir satıra sıfırdan büyük bir süre payı girin.;%s: enter a time share above zero in at least one row.
+planetary_headline;Dayanım payı: en küçük S/Smin (rulman ömrü dahil);Strength margin: the smallest S/Smin (bearing life included)
+planetary_summary;Dayanım payı %s: çukurlaşma güvenliği güneş–planet kavramasında %s, planet–halka kavramasında %s, planet rulmanının görev ömrü %s h.;Strength margin %s: pitting safety %s in the sun–planet mesh and %s in the planet–ring mesh, life of the planet bearing over the mission %s h.
+planetary_summary_none;Dayanım payı hesaplanamadı: %s;The strength margin could not be computed: %s
+planetary_fig_title;Yerleşim;Layout
+planetary_fig_sun;Güneş;Sun
+planetary_fig_planet;Planetler;Planets
+planetary_fig_ring;Halka;Ring
+planetary_fig_gap;g = %s mm;g = %s mm
+planetary_fig_xlabel;mm (düz: taksimat dairesi, kesikli: uç dairesi);mm (solid: reference circle, dashed: tip circle)
+planetary_howto_1;Planet kademesinin dişlerini, yükünü, malzemesini, planet rulmanını ve ölçütlerini sırayla girin, Hesapla'ya basın. Güneş giriştir, halka sabittir, taşıyıcı çıkıştır.;Enter the teeth, load, material, planet bearing and criteria of the planetary stage in turn and press Compute. The sun is the input, the ring is fixed and the carrier is the output.
+planetary_howto_2;Önce dişlerin bir kademe kurup kurmadığına bakılır: eş eksenlilik (halka, güneş artı iki planet), montaj koşulu ((zs + zr)/N tamsayı) ve komşu planetlerin uçları arasındaki açıklık. Çizim kademeyi ve bu açıklığı gösterir.;First the tool checks that the teeth make a stage: coaxiality (the ring is the sun plus two planets), the assembly condition ((zs + zr)/N a whole number) and the clearance between the tips of neighbouring planets. The drawing shows the stage and this clearance.
+planetary_howto_3;Sonra Willis bağıntısıyla taşıyıcının ve planetin devirleri, planet başına kuvvet ve iki kavramanın dayanımı tasarımın sadeleştirilmiş ISO 6336 yöntemiyle hesaplanır. Yük, planetler arası yük paylaşım katsayısıyla artırılır.;Then the speeds of the carrier and the planets follow from the Willis relation, and the force per planet and the strength of both meshes from the design's simplified ISO 6336 method. The load is raised by the load sharing factor between planets.
+planetary_howto_4;Planet rulmanı planetin içindeki silindirik makaralı rulmandır, planet deliği dış bileziktir. Onu iki kavramanın kuvvetleri ve planetin merkezkaç yükü yükler. Ömrü görev tayfı boyunca, statik güvenliği geçici torkta ve aşırı hızda bulunur.;The planet bearing is the cylindrical roller bearing inside the planet, whose bore is the outer race. The forces of both meshes and the centrifugal load of the planet load it. Its life is found over the mission, its static safety at the transient torque and the overspeed.
+planetary_howto_5;Ana sonuç dayanım payıdır: on iki dişli güvenliğinin S/Smin oranlarının ve rulman ömrünün gereken ömre oranının en küçüğü. 1'in altı kabul edilmez.;The main result is the strength margin: the smallest of the ratios S/Smin of the twelve gear safeties and of the bearing life over the required life. Below 1 is not accepted.
+planetary_howto_6;Tasarımdan al, gösterilen tasarımın planet kademelerini sunar: her biri tasarımın değerleriyle gelir ve sonuçları tasarımın hesap iziyle aynıdır.;Take from the design offers the planetary stages of the shown design: each comes with the design's values, and its results equal the design's calculation trace.
+planetary_sources_1;Planet dişli dizileri, montaj, eş eksenlilik ve komşuluk koşulları: Dudley's Handbook of Practical Gear Design and Manufacture, Bölüm 22, (22.1), (22.2) ve (22.4), s. 1076–1077.;Planetary gear trains, the assembly, coaxiality and adjacency conditions: Dudley's Handbook of Practical Gear Design and Manufacture, Chapter 22, (22.1), (22.2) and (22.4), pp. 1076–1077.
+planetary_sources_2;Hızlar, yükler ve montaj koşulu: Lynwander, Gear Drive Systems (1983), Bölüm 9: (9.1)–(9.3), s. 297–298, montaj s. 312–313, planet rulmanının yükleri s. 320–322 ve Şekil 9.19.;Speeds, loads and the assembly condition: Lynwander, Gear Drive Systems (1983), Chapter 9: (9.1)–(9.3), pp. 297–298, assembly pp. 312–313, the loads of the planet bearing pp. 320–322 and Figure 9.19.
+planetary_sources_3;Dayanım: BS ISO 6336-1:2019, BS ISO 6336-2:2019 ve BS ISO 6336-3:2019, tasarımın sadeleştirilmiş biçimiyle, malzeme sınırları BS ISO 6336-5:2016, Tablo 1. Diş dibi tasarımın yaklaşımıyla, DIN 3990-3 yöntem C türü (turboprop-from-turboshaft final raporu, IV.C, s. 16–17).;Strength: BS ISO 6336-1:2019, BS ISO 6336-2:2019 and BS ISO 6336-3:2019 in the design's simplified form, material limits BS ISO 6336-5:2016, Table 1. The tooth root by the design's approach, DIN 3990-3 method C type (turboprop-from-turboshaft final report, IV.C, pp. 16–17).
+planetary_sources_4;Temel kremayer: BS ISO 53:1998, Tablo 2 (A profili). Alttan kesilme sınırı: Dudley, 9.1.2, s. 484.;Basic rack: BS ISO 53:1998, Table 2 (profile A). Undercut limit: Dudley, 9.1.2, p. 484.
+planetary_sources_5;Planet rulmanı: BS ISO 281:2007, 7.1.1 (13), Tablo 6 ve 7, 7.3.1 (16), ve BS ISO 76:2006, 7.1.1 (12), 9.1 (19). Model ISO/TR 1281-1'e göre kurulmuştur (turboprop-from-turboshaft final raporu, IV.C, s. 16).;Planet bearing: BS ISO 281:2007, 7.1.1 (13), Tables 6 and 7, 7.3.1 (16), and BS ISO 76:2006, 7.1.1 (12), 9.1 (19). The model follows ISO/TR 1281-1 (turboprop-from-turboshaft final report, IV.C, p. 16).
+planetary_sources_6;Yük paylaşım katsayısının varsayılan tablosu (3, 4 ve 5 planette 1,00, 1,15 ve 1,19) tasarımındır: tasarım onu AGMA 6123-C16'dan alır, bu araç o belgeyi kullanmaz.;The default table of the load sharing factor (1.00, 1.15 and 1.19 for 3, 4 and 5 planets) is the design's: the design takes it from AGMA 6123-C16, this tool does not use that document.
+planetary_sources_7;Çevre hızı sınırı: NASA RP-1152, Tablo 1, dipnot a (PDF s. 9). Taşıyıcı direği açıklığı ve montaj kuralları: turboprop-from-turboshaft final raporu, IV.C, Tablo 7, s. 16.;Pitch line velocity limit: NASA RP-1152, Table 1, footnote a (PDF p. 9). Gap for the carrier post and the assembly rules: turboprop-from-turboshaft final report, IV.C, Table 7, p. 16.
+planetary_formula_1;n_c = \frac{n_s}{1 + z_r/z_s},\quad n_{p,rel} = (n_s - n_c)\,\frac{z_s}{z_p};n_c = \frac{n_s}{1 + z_r/z_s},\quad n_{p,rel} = (n_s - n_c)\,\frac{z_s}{z_p}
+planetary_formula_2;z_r = z_s + 2 z_p,\quad \frac{z_s + z_r}{N} \in \{1, 2, 3, \ldots\};z_r = z_s + 2 z_p,\quad \frac{z_s + z_r}{N} \in \{1, 2, 3, \ldots\}
+planetary_formula_3;g = 2a\sin\frac{\pi}{N} - d_{ap} \ge \max(c_{min}\,m,\ g_{post,min}),\quad a = \frac{m\,(z_s + z_p)}{2};g = 2a\sin\frac{\pi}{N} - d_{ap} \ge \max(c_{min}\,m,\ g_{post,min}),\quad a = \frac{m\,(z_s + z_p)}{2}
+planetary_formula_4;F_t = \frac{2000\,T_s}{N\,d_s},\quad v_{sp} = \frac{\pi\,d_s\,(n_s - n_c)}{60000};F_t = \frac{2000\,T_s}{N\,d_s},\quad v_{sp} = \frac{\pi\,d_s\,(n_s - n_c)}{60000}
+planetary_formula_5;\sigma_H = Z_H Z_E Z_\varepsilon \sqrt{\frac{F_t}{d_1 b}\,\frac{u \pm 1}{u}\,K_A K_\gamma K_v K_{H\beta} K_{H\alpha}},\quad S_H = \frac{\sigma_{Hlim} Z_{NT} Z_{LvR}}{Z_{B,D}\,\sigma_H};\sigma_H = Z_H Z_E Z_\varepsilon \sqrt{\frac{F_t}{d_1 b}\,\frac{u \pm 1}{u}\,K_A K_\gamma K_v K_{H\beta} K_{H\alpha}},\quad S_H = \frac{\sigma_{Hlim} Z_{NT} Z_{LvR}}{Z_{B,D}\,\sigma_H}
+planetary_formula_6;\sigma_F = \frac{F_t}{b\,m}\,Y_{FS} Y_\varepsilon K_A K_\gamma K_v K_{F\beta} K_{H\alpha},\quad S_F = \frac{2\,\sigma_{Flim} Y_{NT} Y_M}{\sigma_F};\sigma_F = \frac{F_t}{b\,m}\,Y_{FS} Y_\varepsilon K_A K_\gamma K_v K_{F\beta} K_{H\alpha},\quad S_F = \frac{2\,\sigma_{Flim} Y_{NT} Y_M}{\sigma_F}
+planetary_formula_7;C = 1{,}1 \cdot 88\,L_w^{7/9} Z^{3/4} D_w^{29/27},\quad C_0 = 44\left(1 - \frac{D_w}{D_{pw}}\right) Z L_w D_w;C = 1.1 \cdot 88\,L_w^{7/9} Z^{3/4} D_w^{29/27},\quad C_0 = 44\left(1 - \frac{D_w}{D_{pw}}\right) Z L_w D_w
+planetary_formula_8;P = \sqrt{(2 K_\gamma F_t)^2 + (m_p r_c \omega_c^2)^2},\quad L_{10} = \left(\frac{C}{P}\right)^{10/3} \frac{10^6}{60\,n_{p,rel}};P = \sqrt{(2 K_\gamma F_t)^2 + (m_p r_c \omega_c^2)^2},\quad L_{10} = \left(\frac{C}{P}\right)^{10/3} \frac{10^6}{60\,n_{p,rel}}
+planetary_formula_9;s_0 = \frac{C_0}{\sqrt{(K_{st} F_{gear})^2 + (k_{os}^2 F_c)^2}};s_0 = \frac{C_0}{\sqrt{(K_{st} F_{gear})^2 + (k_{os}^2 F_c)^2}}
+planetary_scope_1;Basit planet kademesi: güneş girişte, N eşit aralıklı planet, sabit halka, taşıyıcı çıkışta. Dişler düz, kaydırmasız ve ISO 53 A temel kremayeriyle kesilmiştir.;A simple planetary stage: the sun is the input, N evenly spaced planets, a fixed ring, the carrier is the output. The teeth are spur, unshifted and cut by the ISO 53 A basic rack.
+planetary_scope_2;Dayanım tasarımın sadeleştirilmiş ISO 6336 yöntemiyledir: Kv, KHβ ve KHα girdidir, diş dibi YFS yaklaşımıyla hesaplanır. Halka, tasarımdaki gibi tam diş başı yüksekliğiyle kesilir (uç çapı dr − 2m). Halka ucunun planet dişinin taban yuvarlatmasına girip girmediği, profil kaydırma ve ISO 6336-3 B yöntemi Dişli çifti aracında hesaplanır.;The strength follows the design's simplified ISO 6336 method: Kv, KHβ and KHα are inputs, the tooth root follows the YFS approach. The ring is cut with a full addendum (tip diameter dr − 2m), as the design does. Whether the ring's tip meets the root fillet of the planet tooth, the profile shift and Method B of ISO 6336-3 are computed in the gear pair tool.
+planetary_scope_3;Yük paylaşım katsayısı girdi ya da tasarımın tablosudur: taşıyıcının esnekliği, planet konum hataları ve yüzer güneşin etkisi hesaplanmaz.;The load sharing factor is an input or the design's table: the flexibility of the carrier, the position errors of the planets and the effect of the floating sun are not computed.
+planetary_scope_4;Planet rulmanı tasarımın modelidir: planet deliği dış bilezik olan tek sıra silindirik makaralı rulman, fc = 88 sabit (varsayılan oranlarda makara çapı makara bölüm dairesinin 0,16'sı). Ömür sabit devirde, görev tayfının tork payları Palmgren–Miner kuralıyla toplanarak bulunur, merkezkaç yükü dişli yüküne diktir.;The planet bearing is the design's model: a single row cylindrical roller bearing whose outer race is the planet bore, with fc = 88 fixed (at the default ratios the roller diameter is 0.16 of the roller pitch diameter). The life is found at constant speed, the torque shares of the mission added by the Palmgren–Miner rule, the centrifugal load at right angles to the gear load.
+planetary_scope_5;Sayfada olmayan iki değer tasarımdan gelir: çeliğin yoğunluğu 7,85 g/cm³ (planetin kütlesi boşken) ve güneşle halkanın ortalama gerilme katsayısı 1 (tek yönde eğilme).;Two values not on the page come from the design: the density of steel, 7.85 g/cm³ (when the mass of the planet is empty), and the mean stress factor of the sun and the ring, 1 (bending one way).
+planetary_scope_6;Alttan kesilme sınırı kaydırmasız düz dişli içindir: en az ⌊2/sin²αn⌋ diş, 20°'de 17 (17 dişte sınırda). Kaymalı planet yatakları, çift helisel ve profil kaydırmalı planetler kapsam dışındadır.;The undercut limit is that of an unshifted spur gear: at least ⌊2/sin²αn⌋ teeth, 17 at 20° (marginal at 17 teeth). Plain planet bearings, double helical and profile-shifted planets are outside the scope.
+planetary_cov_1_item;Montaj koşulu, eş eksenlilik, komşu planet açıklığı, Willis hızları;Assembly condition, coaxiality, clearance between neighbouring planets, Willis speeds
+planetary_cov_2_item;Planetler arası yük paylaşımı;Load sharing between planets
+planetary_cov_2_reason;Kγ girdi ya da tasarımın tablosudur: taşıyıcının esnekliği ve planet konum hataları hesaplanmaz.;Kγ is an input or the design's table: the flexibility of the carrier and the position errors of the planets are not computed.
+planetary_cov_3_item;İki kavramanın dayanımı (ISO 6336);Strength of both meshes (ISO 6336)
+planetary_cov_3_reason;Tasarımın sadeleştirilmiş yöntemi: profil kaydırma ve ISO 6336-3 B yöntemi Dişli çifti aracındadır.;The design's simplified method: the profile shift and Method B of ISO 6336-3 are in the gear pair tool.
+planetary_cov_4_item;Planet deliği dış bilezik olan silindirik makaralı planet rulmanı;Cylindrical roller planet bearing with the planet bore as its outer race
+planetary_cov_5_item;Başka planet yatakları (kaymalı yatak);Other planet bearings (plain bearings)
+planetary_cov_5_reason;Kaymalı planet yatağı Kaymalı yatak aracında ayrıca hesaplanır.;A plain planet bearing is computed separately in the plain bearing tool.
+planetary_cov_6_item;Profil kaydırmalı ve çift helisel planet dişlileri;Profile-shifted and double helical planet gears
+planetary_cov_6_reason;Kademe kaydırmasız düz dişlerle kurulur: kaydırmalı bir kavrama Dişli çifti aracında hesaplanır.;The stage is built with unshifted spur teeth: a shifted mesh is computed in the gear pair tool.

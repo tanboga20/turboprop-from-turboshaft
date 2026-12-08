@@ -76,6 +76,8 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             end
             % the least tip thickness for a material: ISO 21771-1:2024, 9.10 gives no value
             tc.verifySubstring(C(5).reason_en, '9.10');
+            % a pair outside ISO 6336-1:2019, Clause 1 is not rated, without backlash too
+            tc.verifySubstring(C(2).reason_en, 'no backlash');
         end
 
         function testSymbolsAndCitations(tc)
@@ -249,6 +251,19 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(rowValue(out, 'dFf1'), 34.24100, 'AbsTol', 1e-5);
             tc.verifyEqual(checkOf(out, 'root_form1').state, 'pass');
             tc.verifyEqual(checkOf(out, 'undercut1').state, 'pass');
+            % 8/30, x 0.55/1.4: the pinion is not undercut and the shift sum is positive,
+            % so a larger x1 raises its root form circle faster than the contact even
+            % with g_f1 < 0; the advice is the gear's tip, to the limit of (82)
+            out = computeWith(S, struct('z1', 8, 'z2', 30, 'mn_mm', 3, 'beta_deg', 0, ...
+                'x1', 0.55, 'x2', 1.4));
+            tc.verifyGreaterThanOrEqual(0.55, rowValue(out, 'x_min1'));
+            tc.verifyLessThan(rowValue(out, 'g_f1'), 0);
+            w = onlyWarning(tc, out, 'gearpair_interference', 'da2_mm', 'warning');
+            tc.verifyFalse(contains(w.action_en, 'increase the shift'));
+            tc.verifyFalse(contains(w.action_tr, 'kaydırmayı artırın'));
+            T = rowValue(out, 'aw') * sind(rowValue(out, 'alpha_wt'));
+            gFf1 = sqrt(rowValue(out, 'dFf1')^2 - rowValue(out, 'db1')^2) / 2;
+            verifyAction(tc, w, 'decrease', sqrt((2 * (T - gFf1))^2 + rowValue(out, 'db2')^2), 'down');
         end
 
         function testBacklash(tc)
@@ -292,6 +307,14 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(rowValue(out, 'jn'), ...
                 (0.1 - 2 * 3 * tand(20) * 0.3) * cosd(at) * cosd(bb) / cosd(15), 'AbsTol', 1e-9);
             tc.verifyLessThan(rowValue(out, 'jn'), 0);
+            % no backlash: ISO 6336-1:2019, Clause 1 leaves the pair out
+            for id = {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}
+                c = checkOf(out, id{1});
+                tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                tc.verifySubstring(c.reason_en, 'without backlash', id{1});
+            end
+            tc.verifyFalse(any(strcmp({out.warnings.code}, 'gearpair_no_backlash')), ...
+                'the shift sum warning is the remedy');
             w = onlyWarning(tc, out, 'gearpair_shift_sum', 'x1', 'warning');
             verifyAction(tc, w, 'decrease', 0, 'down');
             aw0 = rowValue(computeWith(S, struct('x1', 0.3, 'x2', 0)), 'aw');
@@ -323,6 +346,24 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             out = computeWith(S, base);
             tc.verifyEqual(checkOf(out, 'backlash').state, 'finding');
             tc.verifyEqual(out.headline.state, 'finding');
+            % nominal teeth at the centre distance of their shifts: zero backlash, outside
+            % ISO 6336 too; the pinion's deviation below 0 gives it backlash
+            out = computeWith(S, struct('Asn1_mm', 0, 'Asn2_mm', 0));
+            tc.verifyEqual(rowValue(out, 'jn'), 0, 'AbsTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'S_H').state, 'not_evaluated');
+            tc.verifySubstring(checkOf(out, 'S_H').reason_en, 'without backlash');
+            w = onlyWarning(tc, out, 'gearpair_no_backlash', 'Asn1_mm', 'warning');
+            verifyAction(tc, w, 'decrease', 0, 'down');
+            % 0.2 mm closer: j_wt is linear in A_sn1 with the slope d_w1/(z1 m_n) at a_w + A_a,
+            % d_w1 = d1 (a - 0.2)/a for the unshifted pair, z1 m_n = d1 cos(beta)
+            out = computeWith(S, struct('Asn1_mm', -0.05, 'Asn2_mm', -0.05, 'Aa_mm', -0.2));
+            jt = rowValue(out, 'jt');
+            tc.verifyLessThan(jt, 0);
+            tc.verifyEqual(checkOf(out, 'S_F1').state, 'not_evaluated');
+            a = rowValue(out, 'a');
+            w = onlyWarning(tc, out, 'gearpair_no_backlash', 'Asn1_mm', 'warning');
+            verifyAction(tc, w, 'decrease', -0.05 + jt * cosd(15) * a / (a - 0.2), 'down');
+            tc.verifySubstring(w.msg_en, gbd.ui.fmt(rowValue(out, 'jn'), 'en'));
             % a limit without the thickness deviations: not evaluated, and why
             out = computeWith(S, struct('jmin_mm', 0.05));
             c = checkOf(out, 'backlash');
@@ -420,6 +461,30 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             fixed = gbd.calc.gearpair.compute(in);
             tc.verifyEqual(checkOf(fixed, 'root_form1').state, 'pass');
             tc.verifyFalse(any(strcmp({fixed.warnings.code}, 'gearpair_interference')));
+            % the set has no a_w: a larger x2 also moves the working centre distance, and
+            % clears the overlap only from about x2 0.40, with a_w about 79.6 mm instead
+            % of 78.75 mm; the action says so, x2 rounded the safe way
+            x2 = fzero(@(x) marginAt(S, sets(3), x), [0, 0.8]);
+            tc.verifyEqual(x2, 0.40, 'AbsTol', 0.01);
+            in = withSet(S, sets(3));
+            in.x2 = gbd.ui.parseNum(gbd.ui.fmt(x2, 'en', 'Round', 'up'), 'en');
+            shifted = gbd.calc.gearpair.compute(in);
+            tc.verifyEqual(checkOf(shifted, 'root_form1').state, 'pass');
+            aw = rowValue(shifted, 'aw');
+            tc.verifyEqual(aw, 79.6, 'AbsTol', 0.05);
+            for lang = {'tr', 'en'}
+                action = w.(['action_' lang{1}]);
+                tc.verifySubstring(action, gbd.ui.fmt(x2, lang{1}, 'Round', 'up'));
+                tc.verifySubstring(action, gbd.ui.fmt(aw, lang{1}));
+            end
+            tc.verifyFalse(contains(w.action_en, 'same tip'));
+            % with a_w given a larger x2 moves only the ring's tip, to the same limit
+            in = withSet(S, sets(3));
+            in.aw_mm = rowValue(out, 'aw');
+            w = onlyWarning(tc, gbd.calc.gearpair.compute(in), 'gearpair_interference', ...
+                'da2_mm', 'warning');
+            verifyAction(tc, w, 'increase', dNa2, 'up');
+            tc.verifySubstring(w.action_en, 'same tip');
             % the first stage also its overlap ratio, speed and forces
             out = gbd.calc.gearpair.compute(withSet(S, sets(1)));
             extra = {'eps_beta', 'ε_β'; 'v', 'v_1'; 'Ft', 'F_t1'; 'Fr', 'F_r1'; 'Fa', 'F_a1'};
@@ -584,6 +649,14 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             onlyWarning(tc, out, 'gearpair_no_load', 'T1_Nm', 'info');
         end
     end
+end
+
+function m = marginAt(S, set, x2)
+% d_Nf1 - d_Ff1 of the design input set with the ring's shift x2.
+in = withSet(S, set);
+in.x2 = x2;
+out = gbd.calc.gearpair.compute(in);
+m = rowValue(out, 'dNf1') - rowValue(out, 'dFf1');
 end
 
 function out = computeWith(S, changes)

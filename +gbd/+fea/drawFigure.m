@@ -1,5 +1,5 @@
 function [file, info] = drawFigure(id, D, lang, file)
-%DRAWFIGURE A figure of the FEA (T700) tab drawn from the data files of the set.
+%DRAWFIGURE A figure of the FEA (T700) tool drawn from the data files of the set.
 %   [file, info] = gbd.fea.drawFigure(id, D, lang, file)
 %
 %   Draws the figure of item id, 'FE-06' or 'FE-10', into the PNG file as the drawing

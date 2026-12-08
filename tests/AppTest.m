@@ -273,8 +273,9 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'off', 'off'});
             tc.verifyNotEmpty(visibleText(app.ConflictViews(2).HTMLSource));
             p = app.ConflictViews(2).Parent;
-            while ~isa(p, 'matlab.ui.Figure')                % (the page's own panel never locks)
-                tc.verifyFalse(any(p == app.StepPanels));
+            page = pageRoot(app, 'design.engine');             % the one panel around it, which never locks
+            while ~isa(p, 'matlab.ui.Figure')
+                tc.verifyFalse(isa(p, 'matlab.ui.container.Panel') && p ~= page);
                 p = p.Parent;
             end
             click(app.ConflictViews(2), 'n_prop_rpm');
@@ -325,7 +326,9 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.ResultCard.HTMLSource, esc(gbd.ui.str('ui_badge_stale', 'tr')));
             % Show result of a run of this session: its result in every view, current, no run
             setValue(app, 'm_max_kg', 60);
+            openTool(app, 'design.history');
             showHistoryResult(app, 2);
+            tc.verifyEqual(currentTool(app), 'design.result');
             tc.verifyEqual(app.RunCount, 2);
             tc.verifyEqual(app.Fields.m_max_kg.Value, '100');
             tc.verifyTrue(app.Result.ok);
@@ -349,7 +352,9 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(isfield(S.history, 'result'));
             other = openApp(tc, 'HistoryFile', file);
             tc.verifyEqual(historyTable(other), historyTable(app));
+            openTool(other, 'design.history');                 % shown from the history's page
             showHistoryResult(other, 2);
+            tc.verifyEqual(currentTool(other), 'design.result');
             tc.verifyEqual(other.RunCount, 1);
             tc.verifyTrue(other.Result.ok);
             tc.verifyEqual(other.Result.R.best.mass.total, app.Result.R.best.mass.total, 'AbsTol', 1e-9);
@@ -1724,7 +1729,7 @@ classdef AppTest < matlab.unittest.TestCase
         end
 
         function testOutputButtonsAndFolderChoice(tc)
-            % the buttons of the Outputs tab: "Seç…" asks for the folder (FolderFcn stands
+            % the buttons of the Report page: "Seç…" asks for the folder (FolderFcn stands
             % in for uigetdir), a button writes there and says so; what cannot be written
             % is shown in red under the buttons, never as a dialog
             app = openApp(tc);

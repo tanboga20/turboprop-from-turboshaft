@@ -2,7 +2,7 @@ function v = architectureView(parent)
 %ARCHITECTUREVIEW The comparison of the architectures of a run, as a component.
 %   v = gbd.ui.architectureView(parent)
 %
-%   Builds in the container parent (a tab, a panel or a grid layout) a sentence on how a
+%   Builds in the container parent (a panel or a grid layout) a sentence on how a
 %   run screens, searches and ranks the architectures, the table of
 %   gbd.ui.architectureRows and, under it, the full state of the selected row. v is a
 %   struct with its components, grid, intro, table and detail, and the function
@@ -13,8 +13,8 @@ function v = architectureView(parent)
 %   (res []) or that the run stopped before it screened the architectures. A row the
 %   user selects shows its code and the state of its candidate under the table, as the
 %   summary writes it (gbd.report.candidateText), the reason whole. The window hosts it
-%   in its tab of the architectures and calls update for every result it shows and on a
-%   language switch. The component starts with update([], 'tr').
+%   on the page of its Architecture comparison tool and calls update for every result it
+%   shows and on a language switch. The component starts with update([], 'tr').
 %   Error gbd:ui:lang from update for a language other than 'tr' and 'en'.
 
 g = uigridlayout(parent, [3 1], 'RowHeight', {'fit', '1x', 'fit'}, 'Padding', [14 12 14 12], ...

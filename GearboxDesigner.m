@@ -23,12 +23,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   button shows the search in place of the menu (a collapsed menu opens while it
 %   shows): the tools whose title, summary or keywords in the language of the interface
 %   hold the text typed, the case and the dotted and dotless i of Turkish folded
-%   (gbd.tools.search), a line each; Enter opens the first one (R2023b also takes the
-%   field losing the focus for Enter: a click on another line then opens that line's
-%   tool), a click a line's tool, Esc closes the search and changes nothing else. The
-%   content area shows the title and summary of the open tool (PageTitle) over its
-%   page; every page stands in a borderless panel in the one cell of the area, only the
-%   open tool's visible. Today's pages (HOSTED) are built with the window, as its code
+%   (gbd.tools.search), a line each, the list following every key typed. Only an
+%   explicit act opens a tool from it: a click on a line, or Enter on the line chosen in
+%   the list with the arrow keys (where the window gets the key). Enter in the field
+%   and the field losing the focus open nothing (R2023b tells them apart by no event).
+%   Ctrl+K or the search button again, or Esc (where the window gets the key), closes
+%   the search and changes nothing else. The content area shows the title and summary
+%   of the open tool (PageTitle) over its page; every page stands in a borderless panel
+%   in the one cell of the area, only the open tool's visible. Today's pages (HOSTED) are built with the window, as its code
 %   reaches their components at any time (their classes call hostPage); any other page
 %   at its first opening, a calculator's as gbd.tools.CalcPage, any other by the build
 %   of its entry, and kept. Opening a tool tells the page left (shown(P, false)) and
@@ -40,7 +42,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   stale mark in the menu and in the page title. The status bar names the state of the
 %   job: "Hazır", during a run "Hesaplanıyor: M2 aranıyor (2/3)…" (the progress of
 %   gbd.run), then "Son sonuç: 14:32" (the time of ClockFcn) or, in red, "Son hesap
-%   başarısız"; a page's text (setStatus) or error (reportError) stands until the next
+%   başarısız", and "Hazır" again when "Başlangıç değerleri" or "Hepsini temizle" drops
+%   the result; a page's text (setStatus) or error (reportError) stands until the next
 %   event of the job. The slots other tools add follow it at the right (addStatusSlot).
 %
 %   The engine's page (design.engine), a column of ENGINE_WIDTH pixels: the three input
@@ -141,8 +144,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   runs of this session the result without the valid designs of its search. Its
 %   actions on the selected row: load the inputs (the result shown then stale), show
 %   the result (in every view at once, its inputs loaded; a run of an earlier session is
-%   computed again), delete, and clear the history after asking. Its file holds inputs
-%   and summaries only; a missing or unreadable one starts an empty history, and an
+%   computed again; the Design result tool then opens), delete, and clear the history
+%   after asking. Its file holds inputs and summaries only; a missing or unreadable one starts an empty history, and an
 %   entry of another form is left out. A summary that cannot be made (the description
 %   of the result fails) keeps the row with the mass and the messages, and its error is
 %   shown in red under Compute. Two windows may share one file: before each
@@ -225,15 +228,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     h = pageRoot(app, id)         page when it is not yet built
 %     ids = toolIds(app, group)     the tools of group in menu order
 %     ids = builtTools(app)         the tools whose page is built, in menu order
-%     shortcut(app, keys)           'ctrl+k', 'ctrl+b' or 'escape'; others do nothing
+%     shortcut(app, keys)           'ctrl+k', 'ctrl+b', 'escape' or 'return'; others
+%                                   do nothing
 %     ids = searchTools(app, text)  opens the search with text: the tools it lists
-%     openSearchResult(app, k)      opens the k-th tool the search lists
+%     openSearchResult(app, k)      opens the k-th tool the search lists (a click on
+%                                   its line)
 %     tf = isMenuCollapsed(app)
 %     addStatusSlot(app, key, 'Action', fcn)    a slot of the status bar: a button
 %     setStatusSlot(app, key, text, tone, tip)  calling fcn() (a label without
 %     removeStatusSlot(app, key)    Action), its text in tone ('info', 'ok' or 'error')
 %                                   with its tooltip; gbd:shell:slot for a key added
-%                                   twice or unknown (StatusSlots holds them by key)
+%                                   twice, unknown or no valid name (isvarname);
+%                                   StatusSlots holds them by key
 %   The context API, what a page reaches the window by (as StubContext.API lists it):
 %   language, designResult, designStale, toolInputs and setToolInputs, toolResult and
 %   setToolResult (by tool id, [] before any), setStatus(app, text, tone),
@@ -272,7 +278,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         Header                  % uihtml: the title bar
         LanguageDropDown
         MenuButton              % the title bar's button that collapses the menu (Ctrl+B)
-        SearchButton            % the title bar's button that opens the search (Ctrl+K)
+        SearchButton            % the title bar's button that opens or closes the search (Ctrl+K)
         Menu                    % uitree: a node per group, under it a node per tool
         SearchField             % the text of the search, over the list of its tools
         SearchList              % the tools found, in place of the menu while searching
@@ -314,6 +320,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ReportButton
         FiguresButton
         OutputStatus            % the message of the outputs on the report's page
+        ScriptFolderField       % the output folder and the message on the script's page
+        ScriptFolderButton
+        ScriptStatus
         FeaIntro               % the sentences above the FEA tree: frame, source, reproduction
         FeaTree
         FeaDetail               % uihtml: the selected FEA item or the results not shown
@@ -420,9 +429,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % language, and its tone
         ResultVersion = 0       % counts the results shown and dropped
         DesignSeen = [0 0]      % ResultVersion and staleness the pages were last told of
-        ScriptFolderField       % the output folder and the message on the script's page
-        ScriptFolderButton
-        ScriptStatus
     end
 
     properties (Constant, Access = private)
@@ -673,14 +679,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function showHistoryResult(app, r)
             % Run r of the history in every result view at once, its inputs loaded: the
             % result it keeps (a run of this session), current as its inputs are again;
-            % a run of an earlier session is computed again.
+            % a run of an earlier session is computed again. Either way the Design result
+            % tool opens when there is a design to show.
             if app.Busy
                 return
             end
             e = app.History(r);
             loadHistoryInputs(app, r);
-            if isempty(e.result)
+            if isempty(e.result)                    % computed again: its design shown
                 compute(app);
+                if ~isempty(app.Result) && app.Result.ok && ~resultsStale(app)
+                    openTool(app, 'design.result');
+                end
                 return
             end
             res = e.result;
@@ -910,17 +920,26 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function shortcut(app, keys)
-            % The keys of a shortcut: 'ctrl+k' opens the search, empty; 'ctrl+b'
-            % collapses or expands the menu (closing the search); 'escape' closes the
-            % search and changes nothing else. Other keys do nothing.
+            % The keys of a shortcut: 'ctrl+k' opens the search, empty, and closes it
+            % when it shows, changing nothing else (the search button is the same);
+            % 'ctrl+b' collapses or expands the menu (closing the search); 'escape'
+            % closes the search and changes nothing else; 'return', while the search
+            % shows, opens the line chosen in its list (none chosen: nothing). Other
+            % keys do nothing.
             switch lower(char(keys))
                 case 'ctrl+k'
-                    searchTools(app, '');
+                    if app.SearchOpen
+                        closeSearch(app);
+                    else
+                        searchTools(app, '');
+                    end
                 case 'ctrl+b'
                     app.MenuOpen = ~app.MenuOpen;
                     closeSearch(app);
                 case 'escape'
                     closeSearch(app);
+                case 'return'
+                    openChosenResult(app);
             end
         end
 
@@ -1353,10 +1372,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.SideGrid = side;
             app.SearchField = place(uieditfield(side, 'text', 'Visible', 'off', ...
                 'ValueChangingFcn', @(~, e) onSearchTyped(app, e.Value), ...
-                'ValueChangedFcn', @(~, e) onSearchEntered(app, e.Value)), 1, 1);
+                'ValueChangedFcn', @(~, e) onSearchTyped(app, e.Value)), 1, 1);
             bindText(app, app.SearchField, 'Placeholder', 'shell_search_placeholder');
             app.SearchList = place(uilistbox(side, 'Items', {}, 'Visible', 'off', 'FontSize', 12.5, ...
-                'ValueChangedFcn', @(~, e) onSearchPicked(app, e.Value)), 2, 1);
+                'ClickedFcn', @(~, e) onSearchClicked(app, e)), 2, 1);
             buildMenu(app, side);
             content = uigridlayout(app.Body, [2 1], 'RowHeight', {'fit', '1x'}, 'Padding', [0 0 0 0], ...
                 'RowSpacing', 0, 'BackgroundColor', app.BG);
@@ -1833,12 +1852,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function onKey(app, event)
-            % A key of the window: Ctrl with a letter, or Esc, to the shortcuts.
+            % A key of the window: Ctrl with a letter, Esc or Enter, to the shortcuts.
             mods = cellstr(event.Modifier);
             if isequal(mods, {'control'})
                 keys = ['ctrl+' lower(char(event.Key))];
-            elseif isempty(event.Modifier) && strcmp(event.Key, 'escape')
-                keys = 'escape';
+            elseif isempty(event.Modifier) && any(strcmp(event.Key, {'escape', 'return'}))
+                keys = char(event.Key);
             else
                 return
             end
@@ -1907,37 +1926,37 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     'UniformOutput', false);
                 set(list, 'Items', items, 'ItemsData', ids, 'Enable', 'on');
             end
-            list.Value = {};                        % a click on any line is a change
+            list.Value = {};                        % no line chosen
         end
 
         function onSearchTyped(app, text)
-            fillSearch(app, text);
+            % The text of the search field changed: each key typed, Enter, or the field
+            % losing the focus after a change (R2023b tells these last two apart by no
+            % event); the list follows the text and nothing opens.
+            if app.SearchOpen
+                fillSearch(app, text);
+            end
         end
 
-        function onSearchEntered(app, text)
-            % Enter in the search field (R2023b calls this also when the field loses the
-            % focus): the first tool found opens.
-            if app.SearchOpen
+        function onSearchClicked(app, event)
+            % A click on the list of the search: the tool of the line clicked opens; a
+            % click beside the lines opens nothing.
+            k = event.InteractionInformation.Item;
+            if ~isempty(k)
                 try
-                    ids = fillSearch(app, text);
-                    if ~isempty(ids)
-                        openTool(app, ids{1});
-                    end
+                    openSearchResult(app, k);
                 catch err
                     reportError(app, err);
                 end
             end
         end
 
-        function onSearchPicked(app, id)
-            % A line of the search clicked: its tool opens (also right after the field,
-            % losing the focus to this click, opened the first one).
-            if ~isempty(id)
-                try
-                    openTool(app, char(id));
-                catch err
-                    reportError(app, err);
-                end
+        function openChosenResult(app)
+            % Enter while the search shows: the line chosen in its list (with the arrow
+            % keys) opens; none chosen, nothing.
+            id = app.SearchList.Value;
+            if app.SearchOpen && ischar(id) && ~isempty(id)
+                openTool(app, id);
             end
         end
 
@@ -2282,12 +2301,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function resetInputs(app)
             % Every input as in a fresh window, its source too; no result shown, no note,
-            % no highlight, no error; the history stays.
+            % no highlight, no error, the status bar "Hazır" again; the history stays.
             dropResult(app);
             app.RunError = '';
             app.RunErrorKind = '';
             app.OutputMessage = [];
             refreshOutputMessage(app);
+            setJobStatus(app, @(lang) gbd.ui.str('shell_status_ready', lang), 'info');
             endHighlight(app);
             app.UnlockedStep = 0;
             restoreInputs(app, struct(), struct());

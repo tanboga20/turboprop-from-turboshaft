@@ -1,7 +1,7 @@
 id;tr;en
 shell_menu;Menüyü daralt ya da aç (Ctrl+B);Collapse or expand the menu (Ctrl+B)
 shell_search;Ara (Ctrl+K);Search (Ctrl+K)
-shell_search_tip;Araçları adlarında, özetlerinde ve anahtar sözcüklerinde arayın. Enter ilk bulunanı açar, Esc aramayı kapatır.;Search the tools by their names, summaries and keywords. Enter opens the first one found, Esc closes the search.
+shell_search_tip;Araçları adlarında, özetlerinde ve anahtar sözcüklerinde arayın. Bir satıra tıklayınca o araç açılır. Bu düğmeye ya da Ctrl+K'ye yeniden basınca arama hiçbir şeyi değiştirmeden kapanır.;Search the tools by their names, summaries and keywords. A click on a line opens its tool. Press this button or Ctrl+K again to close the search without changing anything.
 shell_search_placeholder;Araç ara…;Search the tools…
 shell_search_none;Eşleşen araç yok;No tool matches
 shell_status_ready;Hazır;Ready

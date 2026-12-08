@@ -4,7 +4,9 @@ classdef ShellTest < matlab.unittest.TestCase
 %   and summary, the engine page first and the design result after a run started
 %   there, the menu collapsed with Ctrl+B or its button, the Ctrl+K search over the
 %   titles, summaries and keywords in the language of the interface (case and the
-%   dotted and dotless i of Turkish folded; Esc changes nothing), the status bar with
+%   dotted and dotless i of Turkish folded; only a click on a line, or Enter on a line
+%   chosen, opens a tool; Esc, Ctrl+K or the search button again changes nothing), the
+%   pages told when they are shown, relabelled or the design changes, the status bar with
 %   the state of the job and the slots other tools fill, the stale marks on the menu and
 %   the page title, the context API the pages reach the window by, and a calculator page
 %   built at its first opening from the menu. Each test opens its own hidden window.
@@ -93,23 +95,24 @@ classdef ShellTest < matlab.unittest.TestCase
         end
 
         function testComparisonReasonHasRoom(tc)
-            % the comparison of the architectures fills its page: at the default size of
-            % the window its reason column keeps what its fixed columns leave, room for
-            % a reason to be read
+            % the comparison of the architectures fills its page: in a window of 1440 x
+            % 800 pixels (the default size on a large screen), whatever the screen, its
+            % reason column keeps what its fixed columns leave, room for a reason to be
+            % read
             app = openShell(tc);
+            app.UIFigure.Position(3:4) = [1440 800];
             openTool(app, 'design.arch');
             t = app.ArchitectureTable;
-            box = getpixelposition(t, true);
-            wait = tic;                                 % the layout of a window comes late:
-            while box(3) == 300 && toc(wait) < 30       % till then a table is 300 px wide
-                drawnow;
-                pause(0.2);
-                box = getpixelposition(t, true);
-            end
             widths = t.ColumnWidth;
             tc.assertEqual(widths{end}, 'auto');                                       % the reason
             fixed = sum([widths{cellfun(@isnumeric, widths)}]);
-            tc.verifyGreaterThan(box(3) - fixed, 240);
+            room = @() getpixelposition(t, true) * [0; 0; 1; 0] - fixed;
+            wait = tic;                                 % the layout of a hidden window
+            while room() <= 240 && toc(wait) < 30       % comes late
+                drawnow;
+                pause(0.2);
+            end
+            tc.verifyGreaterThan(room(), 240);
         end
 
         function testRunFromTheEngineOpensTheResult(tc)
@@ -217,36 +220,70 @@ classdef ShellTest < matlab.unittest.TestCase
             shortcut(app, 'ctrl+b');                                                      % a collapsed menu opens for the search, then collapses
             searchTools(app, 'geç'); tc.verifyFalse(isMenuCollapsed(app));
             shortcut(app, 'escape'); tc.verifyTrue(isMenuCollapsed(app));
+            searchTools(app, 'geç'); shortcut(app, 'ctrl+k'); tc.verifyTrue(isMenuCollapsed(app));
             shortcut(app, 'ctrl+b');
-            % Enter in the field opens the first tool found; a click on a line its tool
+            % Ctrl+K and the search button open an empty search and, pressed again, close
+            % it changing nothing; nothing found says so
             setLanguage(app, 'tr');
-            ids = searchTools(app, 'geçmiş');
-            tc.verifyEqual(ids{1}, 'design.history');
-            f = app.SearchField;
-            f.ValueChangedFcn(f, struct('Value', 'geçmiş'));
-            tc.verifyEqual(currentTool(app), 'design.history');
-            tc.verifyEqual(char(app.SearchField.Visible), 'off');
-            ids = searchTools(app, 'sonuç');
-            tc.assertGreaterThan(find(strcmp(ids, 'design.fea')), 1);
-            list = app.SearchList;
-            list.Value = 'design.fea';
-            list.ValueChangedFcn(list, struct('Value', 'design.fea'));
-            tc.verifyEqual(currentTool(app), 'design.fea');
-            % Ctrl+K and the search button open an empty search; nothing found says so
             shortcut(app, 'ctrl+k');
             tc.verifyEqual(char(app.SearchField.Visible), 'on');
             tc.verifyEqual(app.SearchField.Value, '');
             tc.verifyEqual(app.SearchList.ItemsData, toolIdsOf(app));
-            shortcut(app, 'escape');
+            searchTools(app, 'geçmiş');
+            shortcut(app, 'ctrl+k');
+            tc.verifyEqual(currentTool(app), 'design.trace');
+            tc.verifyEqual(char(app.SearchField.Visible), 'off');
+            tc.verifyEqual(char(app.Menu.Visible), 'on');
             press(app.SearchButton);
             tc.verifyEqual(char(app.SearchField.Visible), 'on');
             tc.verifyEmpty(searchTools(app, 'kanat'));
             tc.verifyEqual(app.SearchList.Items, {gbd.ui.str('shell_search_none', 'tr')});
             tc.verifyEqual(char(app.SearchList.Enable), 'off');
             openSearchResult(app, 1);                                                     % nothing to open
+            tc.verifyEqual(currentTool(app), 'design.trace');
+            press(app.SearchButton);
+            tc.verifyEqual(char(app.SearchField.Visible), 'off');
+            tc.verifyEqual(char(app.Menu.Visible), 'on');
+            tc.verifyEqual(currentTool(app), 'design.trace');
+        end
+
+        function testSearchOpensAToolOnlyWhenAsked(tc)
+            % typing and a change of the field (Enter, or the focus leaving it) only fill
+            % the list; a click on a line opens its tool, a click beside the lines
+            % nothing; Enter opens the line chosen in the list, nothing when none is
+            app = openShell(tc);
+            T = gbd.tools.catalog();
+            searchTools(app, 'geç');
+            f = app.SearchField;
+            f.ValueChangingFcn(f, struct('Value', 'geçmiş'));                             % a key typed
+            tc.verifyEqual(app.SearchList.ItemsData, gbd.tools.search(T, 'geçmiş', 'tr'));
+            f.ValueChangedFcn(f, struct('Value', 'sonuç'));                               % Enter, or the focus gone
+            ids = gbd.tools.search(T, 'sonuç', 'tr');
+            tc.verifyEqual(app.SearchList.ItemsData, ids);
+            tc.verifyEqual(currentTool(app), 'design.engine');
+            tc.verifyEqual(char(app.SearchList.Visible), 'on');                           % still searching
+            shortcut(app, 'return');                                                      % no line chosen
+            tc.verifyEqual(currentTool(app), 'design.engine');
+            tc.verifyEqual(char(app.SearchList.Visible), 'on');
+            list = app.SearchList;
+            k = find(strcmp(ids, 'design.fea'));
+            tc.assertGreaterThan(k, 1);
+            list.ClickedFcn(list, clickOn([]));                                           % beside the lines
+            tc.verifyEqual(currentTool(app), 'design.engine');
+            list.ClickedFcn(list, clickOn(k));
             tc.verifyEqual(currentTool(app), 'design.fea');
-            shortcut(app, 'escape');
-            tc.verifyEqual(currentTool(app), 'design.fea');
+            tc.verifyEqual(char(app.SearchList.Visible), 'off');
+            tc.verifyEqual(char(app.Menu.Visible), 'on');
+            % a line chosen with the arrow keys, then Enter
+            ids = searchTools(app, 'sonuç');
+            other = ids(~strcmp(ids, 'design.fea'));
+            tc.assertNotEmpty(other);
+            list.Value = other{end};
+            shortcut(app, 'return');
+            tc.verifyEqual(currentTool(app), other{end});
+            tc.verifyEqual(char(app.SearchList.Visible), 'off');
+            shortcut(app, 'return');                                                      % no search: nothing
+            tc.verifyEqual(currentTool(app), other{end});
         end
 
         function testStatusBarFollowsTheJob(tc)
@@ -286,6 +323,18 @@ classdef ShellTest < matlab.unittest.TestCase
             app.RunFcn = stubRun(struct('code', 'S1'));
             compute(app);
             tc.verifyEqual(app.StatusBar.Text, 'Son sonuç: 09:05');
+            % a reset that drops the result: ready again
+            app.ConfirmFcn = @(varargin) varargin{5}{1};                                 % yes
+            clearAll(app);
+            tc.verifyEmpty(app.Result);
+            tc.verifyEqual(app.StatusBar.Text, 'Hazır');
+            tc.verifyFalse(isRed(app.StatusBar.FontColor));
+            setStatus(app, 'Bilgi', 'info');
+            loadInitialValues(app);
+            tc.verifyEqual(app.StatusBar.Text, 'Hazır');
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.StatusBar.Text, 'Ready');
+            setLanguage(app, 'tr');
             % an unexpected error of a page: red, kept for the error report
             err = MException('stub:page', 'sayfa çizilemedi');
             reportError(app, err);
@@ -432,9 +481,11 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(chooseOutputFolder(app), 'C:\out');
             tc.verifyEqual(outputFolder(app), 'C:\out');
             tc.verifyEqual(app.OutputFolderField.Value, 'C:\out');
+            tc.verifyEqual(app.ScriptFolderField.Value, 'C:\out');                     % the script's page too
             app.FolderFcn = @(start, title) 0;                        % given up: the folder stays
             tc.verifyEqual(chooseOutputFolder(app), '');
             tc.verifyEqual(outputFolder(app), 'C:\out');
+            tc.verifyEqual(app.ScriptFolderField.Value, 'C:\out');
             showOutputMessage(app, 'Yazıldı: a.xlsx', 'ok');
             tc.verifyEqual(app.OutputStatus.Text, 'Yazıldı: a.xlsx');
             tc.verifyEqual(app.OutputStatus.FontColor, gbd.tools.Page.GREEN);
@@ -447,6 +498,42 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(app.Highlighted, 'D_prop_m');
             setLanguage(app, 'en');
             tc.verifyEqual(language(app), 'en');
+        end
+
+        function testPagesHearTheShell(tc)
+            % a page built from its catalog entry hears the shell: shown(P, true) when its
+            % tool opens, shown(P, false) when another opens in its place, nothing when
+            % its own opens again; relabel at a language switch; designChanged once when
+            % a result arrives and once when it goes stale, not at a change that keeps it
+            % stale nor before any result
+            app = openShell(tc, 'Tools', [gbd.tools.catalog(), recordingEntry()]);
+            openTool(app, 'calc.rec');
+            P = toolPage(app, 'calc.rec');
+            tc.assertClass(P, 'RecordingPage');
+            tc.verifyEqual(P.Calls, {'shown:1'});
+            P.Calls = {};
+            openTool(app, 'calc.rec');
+            tc.verifyEmpty(P.Calls);
+            openTool(app, 'design.trace');
+            tc.verifyEqual(P.Calls, {'shown:0'});
+            P.Calls = {};
+            setLanguage(app, 'en');
+            tc.verifyEqual(P.Calls, {'relabel'});
+            setLanguage(app, 'tr');
+            P.Calls = {};
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            tc.verifyEmpty(P.Calls);                                                      % no result yet
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            compute(app);
+            tc.assertTrue(~isempty(app.Result) && app.Result.ok, app.StatusLabel.Text);
+            tc.verifyEqual(P.Calls, {'designChanged'});
+            P.Calls = {};
+            setValue(app, 'D_prop_m', 3.0);                                               % stale
+            tc.verifyEqual(P.Calls, {'designChanged'});
+            P.Calls = {};
+            setValue(app, 'D_prop_m', 3.1);                                               % stale still
+            tc.verifyEmpty(P.Calls);
         end
 
         function testCalcPageOpensFromTheMenu(tc)
@@ -555,6 +642,20 @@ function answer = confirmWith(seen, text, options)
 % A confirmation that notes its text and answers its first option.
 seen('confirm') = text; %#ok<NASGU> a handle: the test reads it
 answer = options{find(strcmp(options, 'Options'), 1) + 1}{1};
+end
+
+function e = recordingEntry()
+% A catalog entry whose page notes the calls of the shell (RecordingPage).
+e = stubEntry();
+e.id = 'calc.rec';
+e.title_tr = 'Kayıt sayfası';
+e.title_en = 'Recording page';
+e.build = @(parent, ctx) RecordingPage(parent, ctx, 'calc.rec');
+end
+
+function event = clickOn(k)
+% The event of a click on the list of the search: on line k, [] beside the lines.
+event = struct('InteractionInformation', struct('Item', k));
 end
 
 function e = stubEntry()

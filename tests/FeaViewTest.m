@@ -258,7 +258,11 @@ classdef FeaViewTest < matlab.unittest.TestCase
             applyLibrary(app, 'study_t700');                                % no run needed
             T = gbd.tools.catalog();
             ids = toolIds(app, 'design');
-            tc.verifyEqual(ids, {T(strcmp({T.group}, 'design')).id});      % every design tool hosted
+            tc.verifyEqual(ids, {T(strcmp({T.group}, 'design')).id});      % the menu as the catalog
+            hosted = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
+                'design.trace', 'design.history', 'design.fea'};            % today's design pages
+            tc.verifyEqual(numel(intersect(ids, hosted)), 7);
+            tc.verifyTrue(all(ismember(hosted, builtTools(app))));          % each built with the window
             tc.verifyEqual(ids(end - 1:end), {'design.history', 'design.fea'});    % last, after the history
             tc.verifyEqual(toolTitle(app, 'design.fea'), gbd.ui.str('tool_design_fea_title', 'tr'));
             verifyIntro(tc, app, 'tr');

@@ -19,7 +19,7 @@ function verifyTraceTexts(tc, E)
 %     - its notes are text in both languages or in neither, and the Turkish note and
 %       reference write decimals with a comma (2,5 m), the English ones with a point
 %       (2.5 m); the number of a figure, table, equation, chapter or section of a book
-%       (Şekil 9.33) is no decimal;
+%       (Şekil 9.33) is no decimal, nor is a US patent number (US 4,312,244);
 %     - the quantity names, check names and units of its tables read the same in both
 %       languages: symbols and unit symbols, no Turkish word;
 %     - its English page as the app shows it (gbd.report.entryHtml(e, k, 'en', [],
@@ -45,11 +45,12 @@ for k = 1:numel(E)
     tc.verifyTrue(ischar(e.note_tr) && ischar(e.note_en), e.id);
     tc.verifyEqual(isempty(e.note_tr), isempty(e.note_en), e.id);
     numbering = '(Şekil|Tablo|denklem|bölüm|Figure|Table|equation|chapter|Section) \d+(\.\d+)+';
+    patent = 'US \d,\d{3},\d{3}';           % a US patent number groups its digits in both languages
     for t = {e.note_tr, e.reference_tr}
         tc.verifyEmpty(regexp(regexprep(t{1}, numbering, ''), '\d\.\d', 'match'), [e.id ': ' t{1}]);
     end
     for t = {e.note_en, e.reference_en}
-        tc.verifyEmpty(regexp(t{1}, '\d,\d', 'match'), [e.id ': ' t{1}]);
+        tc.verifyEmpty(regexp(regexprep(t{1}, patent, ''), '\d,\d', 'match'), [e.id ': ' t{1}]);
     end
     % names and units in no language
     cells = [e.inputs.name; e.outputs.name; reshape({e.checks.quantity}, [], 1); ...

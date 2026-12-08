@@ -369,3 +369,16 @@ arch_label_experimental;deneysel;experimental
 arch_status_ranked;sıralandı;ranked
 arch_status_failed;düştü;failed
 arch_status_screened;elendi;screened out
+arch_M3_name;M3, iki yollu kaçık bileşik dişli;M3, offset compound gearbox with two paths
+arch_M3_short;iki yollu bileşik dişli;two-path compound gearbox
+fig_idler_gear;ara mil çarkları (2);idler gears (2)
+fig_idler_pinion;ara mil pinyonları (2);idler pinions (2)
+srcnote_43;iki güç yolu, eşit paylaşım;two power paths, equal sharing
+srcnote_44;iki güç yolu, eşit paylaşım, yüzer giriş pinyonu: US 4,312,244;two power paths, equal sharing, floating input pinion: US 4,312,244
+srcnote_45;M3: düz kademeler;M3: spur stages
+srcnote_46;ara mil çarkı ile pinyonu arası;between the idler gear and its pinion
+srcnote_47;n_out/u_1, ara mil;n_out/u_1, idler shaft
+part_m_pinion_1;Giriş pinyonu;Input pinion
+part_m_gear_2;Ara mil çarkları (2);Idler gears (2)
+part_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)
+part_m_gear_4;Çıkış çarkı (pervane milinde);Output gear (on the propeller shaft)

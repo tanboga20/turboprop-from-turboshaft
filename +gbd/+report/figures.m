@@ -262,10 +262,11 @@ end
 function parts = massRows(e, T)
 % The parts of the mass entry e ([] when there is none): its outputs m_* in kg but the
 % total and the shares of a part (gbd.arch.entries.massShares: m_shaft,prop of
-% m_shafts), in trace order, with their label, that of the name before a stage tag
-% ("Güneş dişlisi" for m_sun and m_sun,2), which the figure writes with the name after
-% it ("Güneş dişlisi (m_sun,2)"); the housing, accessory drives and misc parts are the
-% rough estimates.
+% m_shafts), in trace order, with their label: the row of the name itself when the
+% dictionary has one (part_m_gear_4 for m_gear,4: the output gear of M3), else that of
+% the name before a stage tag ("Güneş dişlisi" for m_sun and m_sun,2), which the figure
+% writes with the name after it ("Güneş dişlisi (m_sun,2)"); the housing, accessory
+% drives and misc parts are the rough estimates.
 parts = struct('name', {}, 'label', {}, 'mass', {}, 'rough', {});
 if isempty(e)
     return
@@ -275,9 +276,12 @@ for k = 1:height(e.outputs)
     if startsWith(name, 'm_') && ~any(strcmp(name, [{'m_total'}, gbd.arch.entries.massShares()])) ...
             && strcmp(e.outputs.unit{k}, 'kg')
         label = name;
-        base = strtok(name, ',');                    % a part of a tagged stage: m_sun,2
-        if isfield(T, ['part_' base])
-            label = T.(['part_' base]);
+        own = ['part_' strrep(name, ',', '_')];      % a part with a row of its own: m_gear,4
+        base = ['part_' strtok(name, ',')];          % a part of a tagged stage: m_sun,2
+        if isfield(T, own)
+            label = T.(own);
+        elseif isfield(T, base)
+            label = T.(base);
         end
         parts(end + 1) = struct('name', name, 'label', label, 'mass', e.outputs.value{k}, ...
             'rough', any(strcmp(name, {'m_housing', 'm_accessory', 'm_misc'}))); %#ok<AGROW>

@@ -236,13 +236,26 @@ if ratable && strcmp(in.root_method, 'design')
         shift = 'x2';
     end
 end
+% under Method B the ring of an internal pair keeps the design's approach: the same rule
+% holds for the ring's shift
+ringShift = ratable && internal && strcmp(in.root_method, 'iso_b') && in.x2 ~= 0;
 whyF = whyStrength;
 if isempty(whyF) && ~isempty(shift)
     whyF = say('gearpair_reason_shift');
 end
+whyF2 = whyF;
+if isempty(whyF2) && ringShift
+    whyF2 = say('gearpair_reason_shift');
+end
 if ratable
     if ~isempty(shift)
         for name = {'Y_FS1', 'Y_FS2', 'sigma_F1', 'sigma_F2', 'S_F1', 'S_F2'}
+            r.(name{1}) = NaN;
+            rs.(name{1}) = NaN;
+        end
+    end
+    if ringShift
+        for name = {'Y_FS2', 'sigma_F2', 'S_F2'}
             r.(name{1}) = NaN;
             rs.(name{1}) = NaN;
         end
@@ -273,10 +286,10 @@ nanWhy = say('gearpair_reason_nan');
 checks = [
     check('S_H', values.S_H, SHmin, '–', 'min', pick(whyStrength, nanWhy))
     check('S_F1', values.S_F1, SFmin, '–', 'min', pick(whyF, nanWhy))
-    check('S_F2', values.S_F2, SFmin, '–', 'min', pick(whyF, nanWhy))
+    check('S_F2', values.S_F2, SFmin, '–', 'min', pick(whyF2, nanWhy))
     check('S_H_st', values.S_H_st, SHmin, '–', 'min', pick(whyStrength, nanWhy))
     check('S_F1_st', values.S_F1_st, SFmin, '–', 'min', pick(whyF, nanWhy))
-    check('S_F2_st', values.S_F2_st, SFmin, '–', 'min', pick(whyF, nanWhy))
+    check('S_F2_st', values.S_F2_st, SFmin, '–', 'min', pick(whyF2, nanWhy))
     ].';
 vmax = NaN;
 if isempty(whySpeed)
@@ -335,7 +348,10 @@ if ~built
     G = [];
 end
 warnings = [warnings, resultWarnings(in, G, R)];
-if ratable && internal && strcmp(in.root_method, 'iso_b')
+if ringShift
+    % the ring's shift under the design's approach: its root is not rated
+    warnings(end + 1) = warnOf('gearpair_ring_root_shift', 'x2', 'warning', {}, {label.x2});
+elseif ratable && internal && strcmp(in.root_method, 'iso_b')
     % Method B covers the external gears only: the ring keeps the design's approach
     warnings(end + 1) = warnOf('gearpair_ring_root_design', 'root_method', 'info', {}, ...
         {label.root_method});

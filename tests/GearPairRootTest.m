@@ -172,6 +172,49 @@ classdef GearPairRootTest < matlab.unittest.TestCase
             tc.verifyFalse(any(strcmp({out.warnings.code}, 'gearpair_ring_root_design')));
         end
 
+        function testShiftedRingIsNotRatedByTheDesignApproximation(tc)
+            % the planet-ring mesh with x2 0.2 under iso_b: the ring keeps the design's
+            % approach, which leaves the profile shift out, so the ring's root checks are not
+            % evaluated (the rule of the design's method); the planet stays rated by Method B.
+            % x2 0.2 alone brings the ring's tip onto the planet's fillet (interference, its
+            % action asks for d_a2 of at least 223.84 mm): the ring's tip is entered as 224 mm
+            S = gbd.calc.gearpair.spec();
+            sets = gbd.calc.gearpair.designSets(designCase('M1'));
+            in = withSet(S, sets(3));
+            in.root_method = 'iso_b';
+            in.x2 = 0.2;
+            in.da2_mm = 224;
+            out = gbd.calc.gearpair.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyFalse(any(strcmp({out.warnings.code}, 'gearpair_interference')));
+            for id = {'S_F2', 'S_F2_st'}
+                c = checkOf(out, id{1});
+                tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                tc.verifySubstring(c.reason_en, 'leaves the profile shift out', id{1});
+                tc.verifySubstring(c.reason_tr, 'profil kaydırmayı içermez', id{1});
+            end
+            for id = {'S_F1', 'S_F1_st', 'S_H'}
+                tc.verifyNotEqual(checkOf(out, id{1}).state, 'not_evaluated', id{1});
+            end
+            tc.verifyTrue(isnan(rowValue(out, 'S_F2')));
+            tc.verifyTrue(isnan(rowValue(out, 'sigma_F2')));
+            tc.verifyTrue(isfinite(rowValue(out, 'S_F1')));
+            % the warning on x2, with its direction
+            w = warningsOn(out, 'x2');
+            w = w(strcmp({w.code}, 'gearpair_ring_root_shift'));
+            tc.verifyNumElements(w, 1);
+            tc.verifyEqual(w(1).severity, 'warning');
+            tc.verifySubstring(w(1).action_en, 'to 0');
+            tc.verifySubstring(w(1).action_tr, '0 yapın');
+            % no "no change is needed" note, no underscores on screen
+            tc.verifyFalse(any(strcmp({out.warnings.code}, 'gearpair_ring_root_design')));
+            for k = 1:numel(out.warnings)
+                tc.verifyFalse(contains(out.warnings(k).action_en, 'no change is needed'));
+                tc.verifyFalse(contains([out.warnings(k).msg_tr, out.warnings(k).action_tr, ...
+                    out.warnings(k).msg_en, out.warnings(k).action_en], '_'));
+            end
+        end
+
         function testBasicsWithTheMethodChoice(tc)
             % the other method on bad input: no throw, a warning on the field; the default
             % 'iso_b' is covered by the basics of GearPairCalcTest

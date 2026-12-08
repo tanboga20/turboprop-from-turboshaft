@@ -19,8 +19,14 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %               with name ('z_1'), value and min, the smallest of its search range
 %     torque, speed  (optional) the names of the lead rows of the pinion torque and speed,
 %               'T_design' and 'n_out' by default
+%     paths     (optional) the number of power paths the torque of the stage takes, as the
+%               architecture has them (gbd.arch.catalog, paths): with one path the source of
+%               K_gamma and the item of the contact stress say that there is no load to
+%               share; without it they keep the words of a first stage before a planetary
+%               stage (M1: no planets in the first stage). A count other than one is error
+%               gbd:arch:paths: the load sharing of several paths is not worded here
 %   Inputs after lead: K_tr, the helix angle, alpha_n, psi, the module list, f_ZCa,
-%   K_gamma = 1 (no planets; the source says so in the words of a first stage), Y_M and
+%   K_gamma = 1 (its source as opt.paths gives it), Y_M and
 %   the rating factors every stage shares, then v_max. Outputs: the module and face width,
 %   the pitch diameters and the centre distance, the contact ratios, the pitch line speed,
 %   the tooth forces, the factors and stresses of iso6336_lite, the limit K_Hβ,lim of the
@@ -47,7 +53,7 @@ inputs = [lead; {
     ['ψ_' st],     in.psi1,      '–',    'varsayım: rgb_inputs.psi1'
     '{m_n}',       in.modules,   'mm',   'varsayım: rgb_inputs.modules (ISO 54)'
     'f_ZCa',       in.f.fZCa,    '–',    'varsayım: rgb_inputs.f.fZCa (ISO 6336-2:2019 Tablo 3)'
-    'K_γ',         in.f.Kgam,    '–',    'varsayım: rgb_inputs.f.Kgam (birinci kademede planet yok)'
+    'K_γ',         in.f.Kgam,    '–',    kgamSource(opt)
     'Y_M',         in.f.YM1,     '–',    'varsayım: rgb_inputs.f.YM1'}
     ratingRows(in)
     {['v_max,' st], opt.v_max, 'm/s', opt.v_max_src}];
@@ -99,7 +105,7 @@ G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
-    base = struct('purpose', purpose(V, names, lang), 'method', {fill(method(lang, in), names)}, ...
+    base = struct('purpose', purpose(V, names, lang), 'method', {fill(method(lang, in, opt), names)}, ...
         'design', {design(names)}, ...
         'meaning', {gearMeaning(V, checks, in, lang, {'m_n', s.mn}, floor, names.T)}, ...
         'next', {fill(next(lang), names)}, ...
@@ -129,6 +135,37 @@ if isfield(s, f) && ~isempty(s.(f))
 end
 end
 
+function s = kgamSource(opt)
+% The source of the row K_γ: one power path when the architecture names the paths of the
+% stage (opt.paths), else the words of a first stage before a planetary stage (M1).
+s = 'varsayım: rgb_inputs.f.Kgam (birinci kademede planet yok)';
+if hasPaths(opt)
+    s = 'varsayım: rgb_inputs.f.Kgam (tek güç yolu)';
+end
+end
+
+function tf = hasPaths(opt)
+% Whether the architecture names the power paths of the stage; error gbd:arch:paths for a
+% count other than one, whose load sharing this builder does not word.
+tf = isfield(opt, 'paths') && ~isempty(opt.paths);
+if tf && ~isequal(opt.paths, 1)
+    error('gbd:arch:paths', ['The parallel stage builder words the load sharing of one power path; ' ...
+        'a stage of %g paths needs its own.'], opt.paths);
+end
+end
+
+function s = sharing(opt, in, lang)
+% The load sharing factor in the item of the contact stress, as the stage has it.
+if hasPaths(opt)
+    s = sprintf(gbd.ui.byLang(lang, ['planetler ya da güç yolları arasındaki yük paylaşımı (K_γ; tek güç ' ...
+        'yolunda paylaşılacak yük yoktur, %s)'], ['load sharing between planets or power paths (K_γ; with one ' ...
+        'power path there is no load to share, %s)']), gbd.ui.fmt(in.f.Kgam, lang));
+else
+    s = gbd.ui.byLang(lang, 'planetler arası yük paylaşımı (K_γ, burada 1)', ...
+        'load sharing between planets (K_γ, here 1)');
+end
+end
+
 function c = purpose(V, n, lang)
 teeth = '';
 if isKey(V, n.z1) && isKey(V, n.z2)
@@ -146,8 +183,9 @@ c = sprintf(gbd.ui.byLang(lang, ['Bu adım kademenin modülünü ve diş genişl
     'mass; the forces and dimensions of this step size the shafts, the bearings and the housing.']), teeth);
 end
 
-function c = method(lang, in)
+function c = method(lang, in, opt)
 ka = gbd.ui.fmt(in.f.KHa, lang);
+share = sharing(opt, in, lang);
 if strcmp(lang, 'tr')
     c = {
         ['Geometri: profil kaydırmasız (x = 0) bir dış dişli çiftinde bölüm çapı diş sayısı ile alın ' ...
@@ -162,7 +200,7 @@ if strcmp(lang, 'tr')
          '{v} = π·{d1}·{n}/60000 ≤ {vmax}']
         ['Temas gerilmesi: yuvarlanma noktasındaki Hertz basıncıdır. Bölge katsayısı Z_H, elastiklik ' ...
          'katsayısı Z_E, kavrama oranı katsayısı Z_ε ve helis katsayısı Z_β nominal gerilmeyi verir; ' ...
-         'uygulama (K_A), planetler arası yük paylaşımı (K_γ, burada 1), dinamik (K_v), yüz (K_Hβ) ve ' ...
+         'uygulama (K_A), ' share ', dinamik (K_v), yüz (K_Hβ) ve ' ...
          'alın (K_Hα) yük katsayıları yükü büyütür (ISO 6336-2:2019, temas gerilmesi; dış temasta oran ' ...
          'terimi ({z1} + {z2})/{z2}):' newline ...
          'σ_H = Z_H·Z_E·Z_ε·Z_β·√({F}/({d1}·{b})·({z1} + {z2})/{z2}·K_A·K_γ·K_v·K_Hβ·K_Hα)']
@@ -205,7 +243,7 @@ else
          '{v} = π·{d1}·{n}/60000 ≤ {vmax}']
         ['Contact stress: the Hertzian pressure at the pitch point. The zone factor Z_H, the elasticity ' ...
          'factor Z_E, the contact ratio factor Z_ε and the helix factor Z_β give the nominal stress; the ' ...
-         'application (K_A), load sharing between planets (K_γ, here 1), dynamic (K_v), face (K_Hβ) and ' ...
+         'application (K_A), ' share ', dynamic (K_v), face (K_Hβ) and ' ...
          'transverse (K_Hα) load factors raise the load (ISO 6336-2:2019, contact stress; the ratio term ' ...
          'of an external mesh ({z1} + {z2})/{z2}):' newline ...
          'σ_H = Z_H·Z_E·Z_ε·Z_β·√({F}/({d1}·{b})·({z1} + {z2})/{z2}·K_A·K_γ·K_v·K_Hβ·K_Hα)']

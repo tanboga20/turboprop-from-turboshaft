@@ -153,12 +153,14 @@ classdef M1SpurTest < matlab.unittest.TestCase
         function testScreeningShowsTheSpurStage(tc)
             % the first stage of M1 takes its tooth from stage1_tooth: the screening of
             % the spur run shows the published limits of a spur parallel stage, 1 to 5,
-            % with their source; the window of M1 holds for either tooth
+            % with their source, beside those of the helical stage of M0; the window of M1
+            % holds for either tooth
             e = entryOf(tc.Spur.trace, 'arch.screen');
             tc.verifyEqual(e.inputs.name', {'i_target', 'axis_layout', 'prop_rotation', 'architecture', ...
-                'i_parallel,spur', 'i_planetary', 'planet_counts'});
+                'i_parallel,helical', 'i_parallel,spur', 'i_planetary', 'planet_counts'});
             tc.verifyEqual(valueOf(e.inputs, 'i_parallel,spur'), [1 5]);
-            tc.verifyEqual(e.inputs.source{5}, 'NASA RP-1152 (Tablo 1, PDF s. 9)');
+            tc.verifyEqual(valueOf(e.inputs, 'i_parallel,helical'), [1 10]);
+            tc.verifyEqual(e.inputs.source{strcmp(e.inputs.name, 'i_parallel,spur')}, 'NASA RP-1152 (Tablo 1, PDF s. 9)');
             tc.verifyEqual([valueOf(e.outputs, 'i_lo,M1'), valueOf(e.outputs, 'i_hi,M1')], [6.933 37.156]);
             tc.verifyTrue(all([e.checks.pass]));
         end

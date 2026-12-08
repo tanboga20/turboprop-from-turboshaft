@@ -1536,6 +1536,139 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(m.total - lb.total, (1 + in.misc_share) * 2, 'AbsTol', 1e-12);
         end
 
+        function testBlocksOfShaftsOnBearings(tc)
+            % the blocks an architecture with own shafts on bearings uses (M0): the DN of
+            % those shafts among the failing checks, the masses of their bearings, the
+            % bearings reference without the planet bearing; and the propeller shaft that
+            % carries a gear, which without the gear's forces and with a vanishing gear disc
+            % is the carrier-driven shaft of the same inputs
+            in = gbd.arch.baseInputs(studyRegistry().toStruct());
+            ok = struct('n_cr', 9000, 'n', 1000, 'ncr_ok', true, 'roller', struct('DN', 1e6));
+            prop = struct('QJ', struct('DN', 1e6), 'n_cr', 5000, 'ncr_ok', true);
+            tc.verifyEmpty(gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', ok, 'top', []), prop, [], in));
+            fast = setfield(ok, 'roller', struct('DN', 2.5e6)); %#ok<SFLD>
+            why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', fast, 'top', []), prop, [], in);
+            tc.verifyEqual({why{1}, why{2}.shaft, why{2}.value, why{2}.limit}, {'DN', 'in', 2.5e6, in.DN_max});
+            why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', fast, 'top', []), ...
+                setfield(prop, 'QJ', struct('DN', 3e6)), [], in); %#ok<SFLD>
+            tc.verifyEqual({why{2}.shaft, why{2}.value}, {'prop', 3e6});   % the one furthest above the limit
+            % the bearings of each own shaft on bearings first: two rollers and a QJ of width 1
+            parts = struct('pinion', 3, 'gear', 4);
+            sh = struct('d_o', 60, 'd_i', 36);
+            env = struct('a', 150, 'D_z', 300, 'L_g', 400);
+            m = gbd.arch.layout.boxMass(parts, 1.5, struct('sh', sh), env, in, 45);
+            m0 = gbd.arch.layout.boxMass(parts, 1.5, struct('sh', sh), env, in);
+            tc.verifyEqual(m.bearings - m0.bearings, 3 * rgb_mass('bearing', in, 45, 1), 'RelTol', 1e-12);
+            tc.verifyEqual(m0, gbd.arch.layout.boxMass(parts, 1.5, struct('sh', sh), env, in, []));
+            % the bearings reference of an architecture without planets
+            [tr, en] = gbd.arch.entries.stepReference('layout.bearings', 'parallel');
+            tc.verifyFalse(contains([tr en], {'planet', 'gezegen'}));
+            tc.verifySubstring(en, 'bearing_req.m and rgb_layout.m');
+            for id = {'layout.shafts', 'layout.critical', 'mass'}
+                [a, b] = gbd.arch.entries.stepReference(id{1}, 'parallel');
+                [c, d] = gbd.arch.entries.stepReference(id{1});
+                tc.verifyEqual({a, b}, {c, d}, id{1});
+            end
+            tc.verifyError(@() gbd.arch.entries.stepReference('mass', 'spur'), 'gbd:arch:kind');
+            % the gear-driven propeller shaft against the carrier-driven one
+            none = struct('F1', 0, 'F2', 0, 'C1', 0, 'C2', 0);
+            [x, top] = gbd.arch.layout.gearPropShaft(none, 0, 1e-12, in);
+            p = gbd.arch.layout.propShaft(in);
+            tc.verifyEmpty(top);
+            for f = {'M_lim', 'M_alt', 'R_out_lim', 'R_in_lim', 'R_out_1', 'R_in_1'}
+                tc.verifyEqual(x.(f{1}), p.(f{1}), 'RelTol', 1e-12, f{1});
+            end
+            tc.verifyEqual(x.sh, p.sh);
+            tc.verifyEqual([x.QJ.P_eq, x.QJ.C_req, x.QJ.C0_req], [p.QJ.P_eq, p.QJ.C_req, p.QJ.C0_req], 'RelTol', 1e-12);
+            for b = {'roller_out', 'roller_in'}
+                tc.verifyEqual([x.(b{1}).P_eq, x.(b{1}).C_req, x.(b{1}).C0_req], ...
+                    [p.(b{1}).P_eq, p.(b{1}).C_req, p.(b{1}).C0_req], 'RelTol', 1e-12, b{1});
+            end
+            tc.verifyEqual(x.n_cr, p.n_cr, 'RelTol', 1e-6);
+            tc.verifyEqual(sort(fieldnames(x))', sort([fieldnames(p)', {'gear'}]));
+            % a shaft no diameter carries gives its check at the largest diameter
+            huge = struct('F1', 5e6, 'F2', 0, 'C1', 0, 'C2', 0);
+            [x, top] = gbd.arch.layout.gearPropShaft(huge, 0, 10, in);
+            tc.verifyEmpty(x);
+            tc.verifyLessThan(min([top.n_f / in.nf_min, top.n_yield, top.n_ult]), 1);
+            % the QJ takes the thrust and the gear's axial force step by step only when the
+            % mission and the thrust spectrum share their time shares
+            other = in;
+            other.thrust_spectrum(:, 1) = [0.1; 0.8; 0.1];
+            tc.verifyError(@() gbd.arch.layout.gearPropShaft(none, 0, 10, other), 'gbd:arch:spectrum');
+            % the critical speeds of a propeller shaft that carries a gear need its disc
+            gear = struct('F1', 1e4, 'F2', 4e3, 'C1', 0, 'C2', 500);
+            x = gbd.arch.layout.gearPropShaft(gear, 3e3, 20, in);
+            txt = gbd.arch.entries.texts('Kritik', 'Critical', 'n \ge n_{lim}', 'NASA RP-1152', 'NASA RP-1152', '', '');
+            tc.verifyError(@() gbd.arch.entries.critical('layout.critical', txt, cell(0, 4), cell(0, 3), x, in), ...
+                'gbd:arch:disc');
+            e = gbd.arch.entries.critical('layout.critical', txt, {'m_d,prop', 20, 'kg', 'rgb_mass(''gear2'')'}, ...
+                cell(0, 3), x, in);
+            tc.verifyTrue(any(contains(e.guide_en.design, 'ω_crit,prop = 1/√(1/ω_p,prop² + 1/ω_d,prop²) = ')));
+            tc.verifyTrue(any(contains(e.guide_en.design, [newline 'n_crit,prop = 60·ω_crit,prop/(2·π) = '])));
+            % the mass reading of a propeller shaft that carries a gear, sized by a limit-load
+            % check (a stand-in: the shaft of M0's runs is sized in fatigue): the gear's
+            % forces at limit load with the propeller's, never that the stages do not size it
+            txt = gbd.arch.entries.texts('Kütle', 'Mass', 'm \le m_{max}', 'ISO 281:2007', 'ISO 281:2007', '', '');
+            txt.guide = struct('envelope', 'gear', 'propGear', true, 'propShaft', [ ...
+                gbd.trace.check('n_f,prop', 1.8, '>=', 1.5), gbd.trace.check('n_y,prop', 1.1, '>=', 1), ...
+                gbd.trace.check('n_u,prop', 4, '>=', 1)]);
+            sub = 3 + 4 + 15 + 7 + 14 + 6;
+            m = struct('shafts', 15, 'prop_shaft', 12, 'bearings', 7, 'housing', 14, 'accessory', 6, ...
+                'misc', 0.1 * sub, 'total', 1.1 * sub);
+            e = gbd.arch.entries.mass('mass', txt, {'d_1', 80, 'mm', 'iz: stage1'}, ...
+                {'m_pinion', 3, 'kg'; 'm_gear', 4, 'kg'}, m, {'D_z', 300, 'mm'}, in);
+            tc.verifySubstring(strjoin(e.guide_en.meaning, ' '), ['Its diameter is set by the limit-load check ' ...
+                'n_y,prop (margin 10 %): the limit moment M_lim,prop at its most loaded section, from K_tr times the ' ...
+                'forces of the gear it carries and n_z times the propeller weight with M_gyro; the limit torque ' ...
+                'K_tr·T_prop,design and the thrust with the gear''s axial force at limit load F_thrust + ' ...
+                'K_tr·F_a,gear. The gear brings the forces of the stage onto this shaft']);
+            tc.verifySubstring(strjoin(e.guide_tr.meaning, ' '), ['Çapını sınır yük kontrolü n_y,prop belirler ' ...
+                '(pay %10): en yüklü kesitindeki sınır momenti M_lim,prop']);
+            tc.verifyFalse(contains(strjoin([e.guide_en.meaning, e.guide_tr.meaning], ' '), ...
+                {'do not size it', 'boyutlandırmaz'}));
+        end
+
+        function testParallelStageWordsItsPowerPaths(tc)
+            % K_γ of a parallel stage: in the words of a first stage before a planetary stage
+            % when the architecture names no power paths (M1), of one power path when it
+            % names one; several paths are not worded by this builder
+            in = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
+            s = gbd.arch.stage.parallelSize(31, 112, in.T_PT, in.n_PT, in, 'helical');
+            txt = gbd.arch.entries.texts('Kademe', 'Stage', 'v \le v_{max}', 'NASA RP-1152', 'NASA RP-1152', '', '');
+            lead = {'z_1', 31, '–', 'iz: select'; 'z_2', 112, '–', 'iz: select'};
+            opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', 15, 'beta_src', 'varsayım: rgb_inputs.beta1', ...
+                'v_max', 200, 'v_max_src', gbd.arch.entries.plvSource());
+            source = @(e) e.inputs.source{strcmp(e.inputs.name, 'K_γ')};
+            e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt);
+            tc.verifyEqual(source(e), 'varsayım: rgb_inputs.f.Kgam (birinci kademede planet yok)');
+            tc.verifySubstring(strjoin(e.guide_en.method, ' '), 'load sharing between planets (K_γ, here 1)');
+            opt.paths = 1;
+            e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt);
+            tc.verifyEqual(source(e), 'varsayım: rgb_inputs.f.Kgam (tek güç yolu)');
+            tc.verifySubstring(strjoin(e.guide_en.method, ' '), ['load sharing between planets or power paths ' ...
+                '(K_γ; with one power path there is no load to share, 1)']);
+            tc.verifySubstring(strjoin(e.guide_tr.method, ' '), 'tek güç yolunda paylaşılacak yük yoktur, 1)');
+            opt.paths = 2;
+            tc.verifyError(@() gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt), 'gbd:arch:paths');
+        end
+
+        function testTeethFunnelWithoutPlanetCounts(tc)
+            % a funnel of sets without planet counts (M0): its last count is the sets that
+            % pass, and the item of the part 'design' is the ratio window alone
+            V = gbd.trace.guideValues(gbd.trace.inTable({'i_target', 3.04, '–', 'iz: derived.ratio'; ...
+                'i_tol', 0.005, '–', 'varsayım: rgb_inputs.i_tol'}), ...
+                gbd.trace.outTable({'n_space', 100, '–'; 'n_hunt', 60, '–'; 'n_ratio', 3, '–'}));
+            steps = struct('name', {'n_space', 'n_hunt', 'n_ratio'}, 'symbol', {'n_space', 'n_hunt', 'n_ratio'}, ...
+                'tr', {'', 'hunting kuralı', 'oran penceresi'}, 'en', {'', 'the hunting rule', 'the ratio window'}, ...
+                'lever_tr', {'', 'a', 'b'}, 'lever_en', {'', 'a', 'b'});
+            design = gbd.arch.entries.teethFunnel(V, steps, 'en');
+            tc.verifyEqual(numel(design), 2);
+            tc.verifyEqual(strsplit(design{2}, newline), {'Ratio window.', ...
+                'i_low = (1 − i_tol)·i_target = (1 − 0.005)·3.04 = 3.0248', ...
+                'i_high = (1 + i_tol)·i_target = (1 + 0.005)·3.04 = 3.0552'});
+        end
+
         function testUndercutGroupsRangesByStartAndLimit(tc)
             % the limit of each helix angle with its source; the low ranges grouped by their
             % start and largest undercut count, three names joined; the design's teeth

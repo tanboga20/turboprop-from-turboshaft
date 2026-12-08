@@ -94,6 +94,7 @@ srcnote_38;n_c, ara mil;n_c, intermediate shaft
 srcnote_39;ara mil torku T_design i_1;intermediate shaft torque T_design i_1
 srcnote_40;pencerenin alt ucundaki devir;speed at the lower end of the window
 srcnote_41;değerlendirilen geçerli tasarımlar;evaluated valid designs
+srcnote_42;tek güç yolu;one power path
 fig_view_title;%s (seçilen tasarım);%s (selected design)
 fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
 fig_pinion;pinyon;pinion
@@ -348,6 +349,8 @@ choice_gear_steel_carb_1300;Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 M
 choice_stage1_tooth_helical;Helisel (β = 15°);Helical (β = 15°)
 choice_stage1_tooth_spur;Düz (β = 0°);Spur (β = 0°)
 choice_objective_min_mass;En düşük kütle;Minimum mass
+arch_M0_name;M0, tek kaçık helisel kademe;M0, single offset helical stage
+arch_M0_short;kaçık helisel kademe;offset helical stage
 arch_M1_name;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset helical first stage + planetary stage
 arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
 arch_M1_name_spur;M1, kaçık düz birinci kademe + planet kademesi;M1, offset spur first stage + planetary stage

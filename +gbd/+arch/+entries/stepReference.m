@@ -1,16 +1,38 @@
-function [tr, en] = stepReference(id)
+function [tr, en] = stepReference(id, kind)
 %STEPREFERENCE The references of a shared step of the architecture runs, in both languages.
 %   [tr, en] = gbd.arch.entries.stepReference(id)
+%   [tr, en] = gbd.arch.entries.stepReference(id, 'parallel')
 %
-%   The sources a shared step of the planetary architecture runs cites (M1, M2 and M4),
-%   the same for each; the reference of layout.bearings cites the planet bearing model,
-%   so an architecture without a planetary stage (M0, M3) needs one of its own.
-%   id is 'layout.shafts', 'layout.bearings', 'layout.critical' or 'mass'; tr and en its
+%   The sources a shared step of the architecture runs cites, the same for each. id is
+%   'layout.shafts', 'layout.bearings', 'layout.critical' or 'mass'; tr and en its
 %   references in Turkish and in English, as the field reference_tr and reference_en of
-%   its entry (gbd.arch.entries.texts). gbd.arch.m1.run, gbd.arch.m2.run and
-%   gbd.arch.m4.run take them from here.
-%   Error gbd:arch:step for another id.
+%   its entry (gbd.arch.entries.texts). The reference of layout.bearings of the planetary
+%   architectures (M1, M2, M4) cites the planet bearing model; kind 'parallel' gives that
+%   of an architecture without a planetary stage (M0), which cites the model of the main
+%   bearings alone (legacy bearing_req and rgb_layout). kind 'planetary' (default) and
+%   'parallel' give the same references of the other steps. gbd.arch.m0.run,
+%   gbd.arch.m1.run, gbd.arch.m2.run and gbd.arch.m4.run take them from here.
+%   Errors: gbd:arch:step for another id, gbd:arch:kind for another kind.
 
+if nargin < 2
+    kind = 'planetary';
+end
+if ~any(strcmp(kind, {'planetary', 'parallel'}))
+    error('gbd:arch:kind', 'The kind of a step reference is ''planetary'' or ''parallel'', not "%s".', kind);
+end
+if strcmp(id, 'layout.bearings') && strcmp(kind, 'parallel')
+    tr = ['ISO 281:2007, temel dinamik yük sayısı ve anma ömrü (L10 = (C/P)^p); ISO 76:2006, ' ...
+         'temel statik yük sayısı (C_0, s_0); turboprop-from-turboshaft calc/rgb_sizing/bearing_req.m ' ...
+         've rgb_layout.m (ana rulmanların yükleri, gereken yük sayıları ve DN); turboprop-from-turboshaft ' ...
+         'gereksinimler v1, STR-02 (rulman ömrü ve s_0), SYS-04 (%110 geçici hız), LD-05 (jiroskopik yük); ' ...
+         'turboprop-from-turboshaft varsayımlar v1, A-05 (görev profili)'];
+    en = ['ISO 281:2007, basic dynamic load rating and rating life (L10 = (C/P)^p); ISO 76:2006, ' ...
+         'basic static load rating (C_0, s_0); turboprop-from-turboshaft calc/rgb_sizing/bearing_req.m ' ...
+         'and rgb_layout.m (loads, required ratings and DN of the main bearings); turboprop-from-turboshaft ' ...
+         'requirements v1, STR-02 (bearing life and s_0), SYS-04 (110 % transient speed), LD-05 (gyroscopic ' ...
+         'load); turboprop-from-turboshaft assumptions v1, A-05 (mission profile)'];
+    return
+end
 switch id
     case 'layout.shafts'
         tr = ['Budynas ve Nisbett, Shigley''s Mechanical Engineering Design, 10. baskı (Goodman ' ...

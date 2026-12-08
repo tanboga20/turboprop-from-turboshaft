@@ -13,7 +13,8 @@ function item = ratioItems(stages)
 %   A design of one stage names its ratio i (u = 'i'); with more stages i is the product
 %   of their ratios. item is an item of gbd.trace.guideCalc: the ring tooth counts first,
 %   then the stage ratios, the overall ratio and Δi/i = 100·(i/i_target − 1), the numbers
-%   from the rows of the entry. gbd.arch.m1.run and gbd.arch.m4.run give it in txt.guide.
+%   from the rows of the entry. gbd.arch.m0.run, gbd.arch.m1.run and gbd.arch.m4.run give
+%   it in txt.guide.
 
 item = {'Seçilen tasarımın oranları.', 'Ratios of the selected design.'};
 for s = reshape(stages, 1, [])

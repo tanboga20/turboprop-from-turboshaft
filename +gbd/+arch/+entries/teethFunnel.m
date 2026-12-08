@@ -17,11 +17,13 @@ function [design, meaning] = teethFunnel(V, steps, lang, opts)
 %   the sum of the sets of each planet count (gbd.trace.guideCalc); meaning the reading
 %   of the strongest filter, the rule that leaves the smallest share, with its lever. A
 %   count after an empty step is a share of none: its share is written against one set,
-%   never as a division by zero. 'Window', false leaves the ratio window out of the item
+%   never as a division by zero. An architecture without planet counts (no n_sets,N=…
+%   rows: M0) has no sum: the funnel's last count is its sets, and the item is the ratio
+%   window alone. 'Window', false leaves the ratio window out of the item
 %   of the sets, for a funnel whose sets the window does not filter (the stage sets of
 %   gbd.arch.m2.run, whose pairs it filters): the item is then the sets that pass, by
-%   planet count. gbd.arch.m1.run, gbd.arch.m2.run and gbd.arch.m4.run build their guides
-%   of teeth.rules with it.
+%   planet count. gbd.arch.m0.run, gbd.arch.m1.run, gbd.arch.m2.run and gbd.arch.m4.run
+%   build their guides of teeth.rules with it.
 
 arguments
     V
@@ -53,13 +55,20 @@ keys = V.keys();
 sets = keys(startsWith(keys, 'n_sets,N='));
 [~, order] = sort(cellfun(@(k) str2double(extractAfter(k, 'N=')), sets));
 sets = sets(order);
-total = {steps(end).name, strjoin(sets, ' + '), @(v) sum(cellfun(@(c) v(c), sets))};
-if opts.Window
-    items = {{'Oran penceresi ve geçen takımlar.', 'Ratio window and the sets that pass.', ...
+total = {{steps(end).name, strjoin(sets, ' + '), @(v) sum(cellfun(@(c) v(c), sets))}};
+if isempty(sets)                            % no planet counts: the funnel's last count is the sets
+    total = {};
+end
+if opts.Window && isempty(sets)
+    items = {{'Oran penceresi.', 'Ratio window.', ...
         {'i_low', '(1 − i_tol)·i_target', @(v) (1 - v('i_tol')) * v('i_target')}, ...
-        {'i_high', '(1 + i_tol)·i_target', @(v) (1 + v('i_tol')) * v('i_target')}, total}};
+        {'i_high', '(1 + i_tol)·i_target', @(v) (1 + v('i_tol')) * v('i_target')}}};
+elseif opts.Window
+    items = {[{'Oran penceresi ve geçen takımlar.', 'Ratio window and the sets that pass.', ...
+        {'i_low', '(1 − i_tol)·i_target', @(v) (1 - v('i_tol')) * v('i_target')}, ...
+        {'i_high', '(1 + i_tol)·i_target', @(v) (1 + v('i_tol')) * v('i_target')}}, total]};
 else
-    items = {{'Geçen takımlar, planet sayısına göre.', 'The sets that pass, by planet count.', total}};
+    items = {[{'Geçen takımlar, planet sayısına göre.', 'The sets that pass, by planet count.'}, total]};
 end
 design = [{funnel}, gbd.trace.guideCalc(V, items, lang)];
 [~, worst] = min(share);

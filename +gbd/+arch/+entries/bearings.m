@@ -36,8 +36,16 @@ function e = bearings(id, txt, planets, tail, shafts, prop, in)
 %   each bearing, and DN of the main bearings, each with its numbers; the margins with
 %   their units, a life compared by its margin in load (gbd.trace.guideChecks), and what
 %   moves the one that governs; the step the pin and the shaft diameters feed (mass);
-%   and the fixed assumptions of the bearing models. txt.guide adds the architecture's
-%   own items.
+%   and the fixed assumptions of the bearing models. A propeller shaft that carries a gear
+%   (prop.gear, gbd.arch.layout.gearPropShaft) adds the output rows of the gear's share,
+%   R_gear,1 and R_gear,2 (its reaction at each bearing in the two planes at the rated
+%   torque) and F_a,gear (its axial force), before the propeller shaft reactions; its
+%   reactions, the load steps of its rollers (each step of the mission, the gear's share
+%   tau_j times) and of its QJ (1.07 (F_thrust,j + tau_j F_a,gear)) and the static load
+%   of its QJ (F_thrust + K_tr F_a,gear) are then those of that block, each with its
+%   relation, and an assumption says how the planes and directions are taken; the
+%   relations of the gear's rows in its own symbols are the architecture's
+%   (txt.guide.design). txt.guide adds the architecture's own items.
 
 inputs = {
     'L_10,req',        in.L10_req,                    'h',       'parametre: L10_req_h'
@@ -107,6 +115,14 @@ for j = 1:size(shafts, 1)
     main = [main; {[name ',roller'], x.roller; [name ',QJ'], x.QJ}]; %#ok<AGROW>
     DN(end + 1, :) = {name, x.roller.DN}; %#ok<AGROW>
 end
+gearProp = isfield(prop, 'gear');           % a propeller shaft that carries a gear
+if gearProp
+    rows = [rows; {
+        'R_gear,1',      prop.gear.R1,    'N'
+        'R_gear,2',      prop.gear.R2,    'N'
+        'F_a,gear',      prop.gear.Fa,    'N'
+        }];
+end
 rows = [rows; {
     'R_prop,outer,lim',  prop.R_out_lim,  'N'
     'R_prop,inner,lim',  prop.R_in_lim,   'N'
@@ -140,15 +156,15 @@ inputs = [inputs; {                         % the operands of the propeller shaf
     'F_thrust',  in.thrust,          'N',     'parametre: thrust_N'
     }];
 V = gbd.trace.guideValues(inputs, rows);
-aliases(V, planets, main, shafts);
+aliases(V, planets, main, shafts, gearProp);
 gear = size(shafts, 1) > 0;
 G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
-    base = struct('purpose', purpose(planets, lang), 'method', {method(planets, gear, lang)}, ...
-        'design', {design(V, planets, main, DN, in)}, 'meaning', {meaning(V, checks, planets, in, lang)}, ...
-        'next', {next(planets, lang)}, 'assumptions', {assumptions(V, planets, lang)});
+    base = struct('purpose', purpose(planets, lang), 'method', {method(planets, gear, gearProp, lang)}, ...
+        'design', {design(V, planets, main, DN, in, gearProp)}, 'meaning', {meaning(V, checks, planets, in, lang)}, ...
+        'next', {next(planets, lang)}, 'assumptions', {assumptions(V, planets, gearProp, lang)});
     G{k} = guideOf(V, txt, base, lang);
 end
 e = assemble(id, txt, inputs, rows, checks, G{:});
@@ -156,11 +172,12 @@ end
 
 % ---------------------------------------------------------------- the guide
 
-function aliases(V, planets, main, shafts)
+function aliases(V, planets, main, shafts, gearProp)
 % The symbols of the relations that stand for an input ratio or an element of a row:
 % c_w, c_p, c_L (the roller ratios), t_j and τ_j (the mission steps), t_Fj (the time
-% shares of the thrust spectrum), P_j,b (the load steps of main bearing b), p_b (its
-% life exponent) and F_a,x (the axial force on gear shaft x, from its gear).
+% shares of the thrust spectrum), F_thrust,j (its thrusts, for a propeller shaft that
+% carries a gear), P_j,b (the load steps of main bearing b), p_b (its life exponent) and
+% F_a,x (the axial force on gear shaft x, from its gear).
 put = @(name, x, u) V.isKey(name) || isempty(x) || assign(V, name, x, u);
 put('c_w', valueOf(V, 'D_w/D_or'), '–');
 put('c_p', valueOf(V, 'p_w/D_w'), '–');
@@ -176,6 +193,9 @@ end
 th = valueOf(V, '(t, F_thrust)_j');
 for j = 1:size(th, 1)
     put(sprintf('t_F%d', j), th(j, 1), '–');
+    if gearProp
+        put(sprintf('F_thrust,%d', j), th(j, 2), 'N');
+    end
 end
 for j = 1:size(main, 1)
     k = main{j, 1};
@@ -222,7 +242,7 @@ c = [gbd.ui.byLang(lang, ['Bu adım rulmanları denetler. Planet rulmanı planet
     'finds its load ratings, its life over the mission profile, its static safety and its DN value. ']) main];
 end
 
-function c = method(planets, gear, lang)
+function c = method(planets, gear, gearProp, lang)
 tr = strcmp(lang, 'tr');
 c = cell(1, 0);
 if ~isempty(planets) && tr
@@ -283,6 +303,16 @@ if tr
         'F_w = n_z·m_p·g ve M = M_gyro (jiroskopik moment); görev profilinde 1P momentli 1 g yükü, ' ...
         'F_w = m_p·g ve M = M_1P:' newline ...
         'R_prop,outer = F_w·(1 + a_p/L_p) + 1000·M/L_p,  R_prop,inner = F_w·a_p/L_p + 1000·M/L_p'];
+    if gearProp
+        c{end} = ['Pervane mili tepkileri: çark rulmanların ortasındadır; her rulmanda çarkın payı birinci ' ...
+            'düzlemde R_gear,1, ikinci düzlemde R_gear,2''dir (anma torkunda). Pervane dış rulmandan a_p kadar ' ...
+            'taşar, rulmanların açıklığı L_p''dir; pervanenin ağırlığı F_w ve rulmandaki moment M ikinci ' ...
+            'düzlemde ve çarkın payıyla aynı yönde alınır (ihtiyatlı). Çarkın payı torkla ölçeklenir: k sınır ' ...
+            'yükte K_tr, 1 g''de 1, görev profilinin bir adımında τ_j''dir. Sınır yükte (LD-05) F_w = n_z·m_p·g ' ...
+            've M = M_gyro (jiroskopik moment); görev profilinde 1P momentli 1 g yükü, F_w = m_p·g ve M = M_1P:' ...
+            newline 'R_prop,outer = √((k·R_gear,1)² + (k·R_gear,2 + F_w·(1 + a_p/L_p) + 1000·M/L_p)²),  ' ...
+            'R_prop,inner = √((k·R_gear,1)² + (k·R_gear,2 + F_w·a_p/L_p + 1000·M/L_p)²)'];
+    end
     c{end + 1} = ['Ana rulmanlar: bir milde iki silindirik makaralı rulman ve eksenel yükü taşıyan, radyal ' ...
         'yönde serbest bir dört noktadan temaslı bilyalı rulman (QJ) vardır; x milin adı, n_x devri, d_o,x ' ...
         'rulmanların deliğidir. Eşdeğer yük, yük adımlarının (P_j,b, zaman payı t_j,b) ömür üssü p_b ile ' ...
@@ -297,6 +327,17 @@ else
         'reactions. At limit load (LD-05) F_w = n_z·m_p·g and M = M_gyro (the gyroscopic moment); in the ' ...
         'mission the 1 g load with the 1P moment, F_w = m_p·g and M = M_1P:' newline ...
         'R_prop,outer = F_w·(1 + a_p/L_p) + 1000·M/L_p,  R_prop,inner = F_w·a_p/L_p + 1000·M/L_p'];
+    if gearProp
+        c{end} = ['Propeller shaft reactions: the gear sits midway between the bearings, and its share at ' ...
+            'each bearing is R_gear,1 in the first plane and R_gear,2 in the second (at the rated torque). The ' ...
+            'propeller overhangs the outer bearing by a_p, the bearings are L_p apart; the propeller weight F_w ' ...
+            'and the moment M at the bearing are taken in the second plane and in the same direction as the ' ...
+            'gear''s share (conservative). The gear''s share scales with the torque: k is K_tr at limit load, 1 ' ...
+            'at 1 g and τ_j in a step of the mission. At limit load (LD-05) F_w = n_z·m_p·g and M = M_gyro (the ' ...
+            'gyroscopic moment); in the mission the 1 g load with the 1P moment, F_w = m_p·g and M = M_1P:' ...
+            newline 'R_prop,outer = √((k·R_gear,1)² + (k·R_gear,2 + F_w·(1 + a_p/L_p) + 1000·M/L_p)²),  ' ...
+            'R_prop,inner = √((k·R_gear,1)² + (k·R_gear,2 + F_w·a_p/L_p + 1000·M/L_p)²)'];
+    end
     c{end + 1} = ['Main bearings: a shaft has two cylindrical roller bearings and a four-point contact ball ' ...
         'bearing (QJ), radially free, for the axial load; x is the shaft, n_x its speed, d_o,x the bore of ' ...
         'its bearings. The equivalent load is the mean of the load steps (P_j,b, time share t_j,b) with the ' ...
@@ -330,7 +371,33 @@ else
     qj = [gbd.ui.byLang(lang, '1,07·F_thrust,j: ', '1.07·F_thrust,j: ') why107 '; ' ...
         gbd.ui.byLang(lang, 'zaman payları t_Fj', 'time shares t_Fj')];
 end
-if tr
+if tr && gearProp
+    if gear
+        qj = '1,07·(F_thrust,j + τ_j·F_a,gear); zaman payları t_Fj = t_j';
+    else
+        qj = ['1,07·(F_thrust,j + τ_j·F_a,gear): ' why107 '; zaman payları t_Fj = t_j'];
+    end
+    steps{end + 1} = ['pervane makaralılarının yükü görev profilinin her adımında çarkın τ_j katı payı ve ' ...
+        'pervanenin 1P momentli 1 g yüküyle tepkileridir (t_j,b = t_j), P_0,b sınır yükteki tepkileridir ' ...
+        '(R_prop,outer,lim, R_prop,inner,lim); pervane QJ''si itki spektrumunu ve çarkın eksenel kuvvetini ' ...
+        'birlikte taşır (' qj '), P_0,b sınır itkisi ile çarkın sınır yükteki eksenel kuvvetidir: ' ...
+        'F_thrust + K_tr·F_a,gear (LD-03, LD-04)'];
+    c{end + 1} = ['Yük adımları: ' strjoin(steps, '; ') '. DN delik çapı ile devrin aşırı hızdaki ' ...
+        'çarpımıdır:' newline 'DN_x = d_o,x·n_x·k_os ≤ DN_max'];
+elseif gearProp
+    if gear
+        qj = '1.07·(F_thrust,j + τ_j·F_a,gear), time shares t_Fj = t_j';
+    else
+        qj = ['1.07·(F_thrust,j + τ_j·F_a,gear): ' why107 '; time shares t_Fj = t_j'];
+    end
+    steps{end + 1} = ['the propeller rollers carry, in each step of the mission, their reaction with τ_j times ' ...
+        'the gear''s share and the 1 g propeller load with the 1P moment (t_j,b = t_j), and P_0,b is their ' ...
+        'reaction at limit load (R_prop,outer,lim, R_prop,inner,lim); the propeller QJ carries the thrust ' ...
+        'spectrum and the gear''s axial force together (' qj '), and P_0,b is the limit thrust with the gear''s ' ...
+        'axial force at limit load, F_thrust + K_tr·F_a,gear (LD-03, LD-04)'];
+    c{end + 1} = ['Load steps: ' strjoin(steps, '; ') '. DN is the bore times the speed at overspeed:' ...
+        newline 'DN_x = d_o,x·n_x·k_os ≤ DN_max'];
+elseif tr
     steps{end + 1} = ['pervane makaralılarının yükü 1P momentli 1 g tepkisidir (tek adım), P_0,b sınır ' ...
         'yükteki tepkileridir (R_prop,outer,lim, R_prop,inner,lim); pervane QJ''si itki spektrumunu taşır ' ...
         '(' qj '), P_0,b sınır itkisidir: F_thrust, iki yönde de (LD-03, LD-04)'];
@@ -346,7 +413,7 @@ else
 end
 end
 
-function d = design(V, planets, main, DN, in)
+function d = design(V, planets, main, DN, in, gearProp)
 % The relations of each planet bearing, of the propeller shaft reactions and of the main
 % bearings with their numbers.
 d = cell(1, 0);
@@ -413,6 +480,20 @@ d{end + 1} = {'Pervane mili tepkileri: sınır yükte ve 1P momentli 1 g''de.', 
      @(v) v('F_w,1g') * (1 + v('a_p') / v('L_p')) + v('M_1P') * 1e3 / v('L_p')}, ...
     {'R_prop,inner,1g', 'F_w,1g·a_p/L_p + 1000·M_1P/L_p', ...
      @(v) v('F_w,1g') * v('a_p') / v('L_p') + v('M_1P') * 1e3 / v('L_p')}};
+if gearProp                                 % with the gear's share, k = K_tr and 1
+    d{end} = {'Pervane mili tepkileri: sınır yükte ve 1P momentli 1 g''de, çarkın payıyla.', ...
+        'Propeller shaft reactions: at limit load and at 1 g with the 1P moment, with the gear''s share.', ...
+        {'F_w,lim', 'n_z·m_p·g', @(v) v('n_z') * v('m_p') * v('g'), 'N'}, ...
+        {'R_prop,outer,lim', '√((K_tr·R_gear,1)² + (K_tr·R_gear,2 + F_w,lim·(1 + a_p/L_p) + 1000·M_gyro/L_p)²)', ...
+         @(v) gearReaction(v, v('K_tr'), v('F_w,lim') * (1 + v('a_p') / v('L_p')) + v('M_gyro') * 1e3 / v('L_p'))}, ...
+        {'R_prop,inner,lim', '√((K_tr·R_gear,1)² + (K_tr·R_gear,2 + F_w,lim·a_p/L_p + 1000·M_gyro/L_p)²)', ...
+         @(v) gearReaction(v, v('K_tr'), v('F_w,lim') * v('a_p') / v('L_p') + v('M_gyro') * 1e3 / v('L_p'))}, ...
+        {'F_w,1g', 'm_p·g', @(v) v('m_p') * v('g'), 'N'}, ...
+        {'R_prop,outer,1g', '√(R_gear,1² + (R_gear,2 + F_w,1g·(1 + a_p/L_p) + 1000·M_1P/L_p)²)', ...
+         @(v) gearReaction(v, 1, v('F_w,1g') * (1 + v('a_p') / v('L_p')) + v('M_1P') * 1e3 / v('L_p'))}, ...
+        {'R_prop,inner,1g', '√(R_gear,1² + (R_gear,2 + F_w,1g·a_p/L_p + 1000·M_1P/L_p)²)', ...
+         @(v) gearReaction(v, 1, v('F_w,1g') * v('a_p') / v('L_p') + v('M_1P') * 1e3 / v('L_p'))}};
+end
 reqs = {'Ana rulmanlar: eşdeğer yük ve gereken yük sayıları.', ...
     'Main bearings: equivalent load and required ratings.'};
 for j = 1:size(main, 1)
@@ -424,7 +505,10 @@ for j = 1:size(main, 1)
     end
     shares = timeShares(k, numel(P));
     p = ['p_' k];
-    if any(strcmp(k, {'prop,outer', 'prop,inner'}))
+    if gearProp && startsWith(k, 'prop,')
+        reqs = [reqs, gearSteps(k, numel(P))]; %#ok<AGROW>
+    end
+    if any(strcmp(k, {'prop,outer', 'prop,inner'})) && ~gearProp
         R = ['R_prop,' k(6:end) ',1g'];
         eq = {['P_eq,' k], R, @(v) v(R)};
     elseif numel(P) == 1
@@ -442,6 +526,10 @@ for j = 1:size(main, 1)
             reqs{end + 1} = {['C_0,req,' k], ['s_0,min·' R], @(v) v('s_0,min') * v(R)}; %#ok<AGROW>
         case 'prop,QJ'
             reqs{end + 1} = {['C_0,req,' k], 's_0,min·F_thrust', @(v) v('s_0,min') * v('F_thrust')}; %#ok<AGROW>
+            if gearProp
+                reqs{end} = {['C_0,req,' k], 's_0,min·(F_thrust + K_tr·F_a,gear)', ...
+                    @(v) v('s_0,min') * (v('F_thrust') + v('K_tr') * v('F_a,gear'))};
+            end
         case [x ',roller']
             reqs{end + 1} = {['C_0,req,' k], ['s_0,min·K_tr·R_' x], @(v) v('s_0,min') * v('K_tr') * v(['R_' x])}; %#ok<AGROW>
         case [x ',QJ']
@@ -456,6 +544,34 @@ for j = 1:size(DN, 1)
     dn{end + 1} = {['DN_' x], ['d_o,' x '·n_' x '·k_os'], @(v) v(['d_o,' x]) * v(['n_' x]) * v('k_os')}; %#ok<AGROW>
 end
 d{end + 1} = dn;
+end
+
+function x = gearReaction(v, k, P)
+% A bearing reaction of a propeller shaft that carries a gear: k times the gear's share
+% in its two planes, the propeller's contribution P in the second.
+x = hypot(k * v('R_gear,1'), k * v('R_gear,2') + P);
+end
+
+function c = gearSteps(k, n)
+% The relations of the n load steps of the propeller bearing k of a shaft that carries a
+% gear: a roller with tau_j times the gear's share and the 1 g load with the 1P moment,
+% the QJ with the thrust of the spectrum and tau_j times the gear's axial force.
+c = cell(1, n);
+for j = 1:n
+    P = sprintf('P_%d,%s', j, k);
+    tau = sprintf('τ_%d', j);
+    switch k
+        case 'prop,QJ'
+            th = sprintf('F_thrust,%d', j);
+            c{j} = {P, ['1.07·(' th ' + ' tau '·F_a,gear)'], @(v) 1.07 * (v(th) + v(tau) * v('F_a,gear'))};
+        case 'prop,outer'
+            c{j} = {P, ['√((' tau '·R_gear,1)² + (' tau '·R_gear,2 + F_w,1g·(1 + a_p/L_p) + 1000·M_1P/L_p)²)'], ...
+                @(v) gearReaction(v, v(tau), v('F_w,1g') * (1 + v('a_p') / v('L_p')) + v('M_1P') * 1e3 / v('L_p'))};
+        otherwise
+            c{j} = {P, ['√((' tau '·R_gear,1)² + (' tau '·R_gear,2 + F_w,1g·a_p/L_p + 1000·M_1P/L_p)²)'], ...
+                @(v) gearReaction(v, v(tau), v('F_w,1g') * v('a_p') / v('L_p') + v('M_1P') * 1e3 / v('L_p'))};
+    end
+end
 end
 
 function s = timeShares(k, n)
@@ -603,7 +719,7 @@ if ~isempty(p.tag)
 end
 end
 
-function c = assumptions(V, planets, lang)
+function c = assumptions(V, planets, gearProp, lang)
 n = @(x) gbd.ui.fmt(x, lang);
 c = cell(1, 0);
 if ~isempty(planets)
@@ -655,4 +771,14 @@ c = [c, {
         'no bearing is chosen, and whether one of that bore exists is not checked.'])
     sprintf(gbd.ui.byLang(lang, ['DN_max = %s mm·rpm havacılık rulmanları ve jet yağlama için bir sınırdır.'], ...
         ['DN_max = %s mm·rpm is a limit for aircraft bearings with jet lubrication.']), n(V('DN_max').x))}'];
+if gearProp
+    c{end + 1} = gbd.ui.byLang(lang, ['Pervane milindeki çarkın tepkilerdeki payı görev profilinin her adımında ' ...
+        'torkla ölçeklenir, pervanenin 1 g yükü ve 1P momenti her adımda aynıdır. Pervanenin yükleri çarkın ' ...
+        'ayırma kuvvetinin düzleminde ve onunla aynı yönde, itki çarkın eksenel kuvvetiyle aynı yönde alınır ' ...
+        '(ihtiyatlı); görev profilinin ve itki spektrumunun zaman payları aynıdır.'], ['The share of the gear on ' ...
+        'the propeller shaft in the reactions scales with the torque in each step of the mission, while the ' ...
+        'propeller''s 1 g load and 1P moment are the same in every step. The propeller loads are taken in the ' ...
+        'plane of the gear''s separating force and in its direction, the thrust in the direction of the gear''s ' ...
+        'axial force (conservative); the mission and the thrust spectrum have the same time shares.']);
+end
 end

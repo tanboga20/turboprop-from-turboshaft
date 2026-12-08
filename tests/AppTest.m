@@ -218,16 +218,17 @@ classdef AppTest < matlab.unittest.TestCase
             T = gbd.ui.str('tr');
             tc.verifySubstring(text, sprintf('Mimari = %s, M4 eş eksen ister; Pervane ekseni yerleşimi = %s ile çelişiyor', ...
                 gbd.arch.genericName('M4', 'tr'), T.choice_axis_layout_offset));
-            tc.verifySubstring(text, sprintf('Mimari = %s → şunlardan birini seçin: %s, %s', ...
-                gbd.arch.genericName('M4', 'tr'), T.choice_architecture_auto, gbd.arch.genericName('M1', 'tr')));
+            tc.verifySubstring(text, sprintf('Mimari = %s → şunlardan birini seçin: %s, %s, %s', ...
+                gbd.arch.genericName('M4', 'tr'), T.choice_architecture_auto, gbd.arch.genericName('M0', 'tr'), ...
+                gbd.arch.genericName('M1', 'tr')));
             tc.verifySubstring(text, sprintf('ya da Pervane ekseni yerleşimi = %s → şunlardan birini seçin: %s, %s', ...
                 T.choice_axis_layout_offset, T.choice_axis_layout_coaxial, T.choice_axis_layout_any));
             tc.verifyFalse(contains(html, 'data-id="prop_rotation"'));      % no direction resolves it
             verifyNoRawIds(tc, app);
             setLanguage(app, 'en');
             tc.verifySubstring(visibleText(app.ConflictViews(1).HTMLSource), ...
-                sprintf('→ choose one of: %s, %s', gbd.ui.str('choice_architecture_auto', 'en'), ...
-                gbd.arch.genericName('M1', 'en')));
+                sprintf('→ choose one of: %s, %s, %s', gbd.ui.str('choice_architecture_auto', 'en'), ...
+                gbd.arch.genericName('M0', 'en'), gbd.arch.genericName('M1', 'en')));
             verifyNoRawIds(tc, app);
         end
 
@@ -763,12 +764,14 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.Header.HTMLSource, 'Every step with its formula, unit and source');
             tc.verifySubstring(app.Header.HTMLSource, 'Architecture: automatic');
             verifyArchitectureItems(tc, app, 'en');
-            tc.verifyEqual(app.Fields.architecture.Items{3}, 'M1 · offset first stage + planetary');
+            tc.verifyEqual(app.Fields.architecture.Items(3:4), {'M0 · offset helical stage', ...
+                'M1 · offset first stage + planetary'});
             tc.verifyEqual(app.Fields.stage1_tooth.Items, {'— choose —', 'Helical (β = 15°)', 'Spur (β = 0°)'});
             setLanguage(app, 'tr');
             tc.verifySubstring(app.StepPanels(1).Title, 'Adım 1');
             verifyArchitectureItems(tc, app, 'tr');
-            tc.verifyEqual(app.Fields.architecture.Items{3}, 'M1 · kaçık birinci kademe + planet');
+            tc.verifyEqual(app.Fields.architecture.Items(3:4), {'M0 · kaçık helisel kademe', ...
+                'M1 · kaçık birinci kademe + planet'});
             % the tooth of the first stage of M1, helical by default
             tc.verifyEqual(app.Fields.stage1_tooth.Items, {'— seçin —', 'Helisel (β = 15°)', 'Düz (β = 0°)'});
             tc.verifyEqual(app.Fields.stage1_tooth.Value, 'helical');

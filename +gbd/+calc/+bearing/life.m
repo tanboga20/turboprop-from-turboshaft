@@ -93,7 +93,11 @@ damage(P == 0 | t == 0) = 0;
 Lnm_h = 1 / sum(damage);
 
 % static safety and the design's requirements
-P0 = max(ty.X0 * L.Fr0 + ty.Y0 * L.Fa0, L.Fr0);
+P0 = ty.X0 * L.Fr0 + ty.Y0 * L.Fa0;
+if P0 < L.Fr0
+    % not max(): a static load that is NaN stays NaN
+    P0 = L.Fr0;
+end
 s0 = b.C0 / P0;
 C_req = P_eq * (L.L10req * 60 * L.n / 1e6)^(1 / p);
 C0_req = L.s0min * P0;

@@ -1,0 +1,663 @@
+function out = compute(in)
+%COMPUTE The rolling bearing calculator: ISO 281 rating life with a_ISO, static safety
+%   after ISO 76 and the catalogue selector.
+%   out = gbd.calc.bearing.compute(in) follows the calculator contract
+%   (gbd.calc.validateOut) for the inputs in of gbd.calc.bearing.spec.
+%
+%   Check mode: the bearing entered (C, C0, Cu, f0, d, D, n_lim) under the duty, by
+%   gbd.calc.bearing.life. An empty Cu takes the rough estimate of ISO 281:2007, B.3.3,
+%   (B.18) to (B.21) (an info warning gives its value); an empty n_lim leaves the speed
+%   check out. Selector mode: gbd.calc.bearing.select tries every catalogue bearing of
+%   the type (C, C0, Cu, f0, D and n_lim of the page are not used); the result shows the
+%   lightest that fits, or the nearest one when none fits, and one row per candidate
+%   with what it fails and by how much. e_C is the lower value of the cleanliness class
+%   for the bearing's pitch diameter (ISO 281:2007, Table 13); the oil's viscosity is
+%   nuop_cSt, or the Walther fit of nu40 and nu100 at Top_C (ASTM D341).
+%
+%   Checks: life (L_nm at least L10req_h; not evaluated below kappa 0.1, where a_ISO is
+%   not defined), static (s0 at least s0min), speed (n kos at most n_lim, in the check
+%   mode only with n_lim given), DN (at most DNmax), axial (a cylindrical roller bearing:
+%   no axial load, in the duty or the static load), candidates (selector: at least one
+%   bearing fits). Every warning sits on the field to change and says which way, its
+%   numbers rounded the safe way (gbd.ui.fmt 'Round'). The headline is L_nm: of the
+%   bearing entered, or of the lightest bearing that fits; with none, 0 fitting
+%   candidates. Every text comes from data/strings/bearing.csv.
+
+S = gbd.calc.bearing.spec();
+F = gbd.calc.bearing.factors();
+T = gbd.calc.bearing.catalog();
+label = struct();
+for d = S.inputs
+    label.(d.id) = {d.label_tr, d.label_en};
+end
+
+% ---------------------------------------------------------------- inputs of the mode
+BASE = {'brg_mode', 'brg_type'};
+[warnings, bad] = gbd.calc.shared.checkInputs(in, S, BASE);
+modeOk = ~any(strcmp(bad, 'brg_mode'));
+typeOk = ~any(strcmp(bad, 'brg_type'));
+check = modeOk && strcmp(char(in.brg_mode), 'check');
+type = '';
+if typeOk
+    type = char(in.brg_type);
+end
+COMMON = {'d_mm', 'load_spectrum', 'n_rpm', 'Fr0_N', 'Fa0_N', 'kos', 'L10req_h', 's0min', ...
+    'reliability', 'DNmax', 'nu40_cSt', 'nu100_cSt', 'Top_C', 'nuop_cSt', 'cleanliness'};
+OWN = {'C_N', 'C0_N', 'Cu_N', 'D_mm', 'nlim_rpm'};
+if strcmp(type, 'deep_groove')
+    OWN{end + 1} = 'f0';
+end
+if check
+    ids = [COMMON, OWN];
+else
+    ids = [COMMON, {'Dmax_mm', 'Bmax_mm'}];
+end
+[w, more] = gbd.calc.shared.checkInputs(in, S, ids);
+warnings = [warnings, w];
+bad = [bad, more];
+
+% the load spectrum: its columns and time shares
+spectrum = [1, NaN, NaN];
+if ~any(strcmp(bad, 'load_spectrum'))
+    t = in.load_spectrum;
+    if ~all(ismember({'share_pct', 'Fr_N', 'Fa_N'}, t.Properties.VariableNames))
+        warnings(end + 1) = gbd.calc.warn('calc_input_table', 'load_spectrum', 'warning', ...
+            say('calc_input_table', label.load_spectrum), ...
+            say('calc_input_table_action', label.load_spectrum));
+        bad{end + 1} = 'load_spectrum';
+    elseif abs(sum(t.share_pct) - 100) > 0.01
+        way = 'up';
+        if sum(t.share_pct) > 100
+            way = 'down';
+        end
+        warnings(end + 1) = gbd.calc.warn('bearing_spectrum_sum', 'load_spectrum', 'warning', ...
+            say('bearing_spectrum_sum_msg', sum(t.share_pct)), ...
+            say(['bearing_spectrum_sum_' way '_action'], label.load_spectrum, 100));
+        bad{end + 1} = 'load_spectrum';
+    else
+        spectrum = [t.share_pct / 100, t.Fr_N, t.Fa_N];
+    end
+end
+
+% the oil's viscosity at its operating temperature
+nuGiven = isfield(in, 'nuop_cSt') && ~isempty(in.nuop_cSt);
+OIL = {'nu40_cSt', 'nu100_cSt', 'Top_C'};
+if nuGiven
+    OIL = {'nuop_cSt'};
+end
+nu = NaN;
+if ~any(ismember(OIL, bad))
+    if nuGiven
+        nu = in.nuop_cSt;
+    else
+        nu = gbd.calc.shared.walther(in.nu40_cSt, in.nu100_cSt, in.Top_C);
+        if isnan(nu)
+            warnings(end + 1) = gbd.calc.warn('bearing_oil_pair', 'nu40_cSt', 'warning', ...
+                say('bearing_oil_pair_msg', in.nu40_cSt, in.nu100_cSt), ...
+                say('bearing_oil_pair_action', label.nu40_cSt, in.nu100_cSt));
+            bad{end + 1} = 'nu40_cSt';
+        end
+    end
+end
+
+v = @(id) valueOf(in, id, bad);
+rel = NaN;
+a1 = NaN;
+if ~any(strcmp(bad, 'reliability'))
+    rel = str2double(extractAfter(char(in.reliability), 1));
+    a1 = F.a1.a1(F.a1.reliability_pct == rel);
+end
+L = struct('spectrum', spectrum, 'n', v('n_rpm'), 'Fr0', v('Fr0_N'), 'Fa0', v('Fa0_N'), ...
+    'kos', v('kos'), 'L10req', v('L10req_h'), 's0min', v('s0min'), 'a1', a1, 'ec', NaN, 'nu', nu);
+cls = '';
+if ~any(strcmp(bad, 'cleanliness'))
+    cls = char(in.cleanliness);
+end
+
+% the inputs each check needs
+LIFE = [BASE, {'load_spectrum', 'n_rpm', 'd_mm', 'L10req_h', 'reliability', 'cleanliness'}, OIL];
+STATIC = [BASE, {'Fr0_N', 'Fa0_N', 's0min'}];
+SPEED = [BASE, {'n_rpm', 'kos'}];
+DNIDS = [BASE, {'d_mm', 'n_rpm', 'kos', 'DNmax'}];
+AXIAL = [BASE, {'load_spectrum', 'Fa0_N'}];
+if check
+    LIFE = [LIFE, OWN(~strcmp(OWN, 'nlim_rpm'))];
+    STATIC = [STATIC, {'C0_N'}];
+    SPEED = [SPEED, {'nlim_rpm'}];
+end
+whySel = inputReason(bad, unique([LIFE, STATIC, SPEED, {'Dmax_mm', 'Bmax_mm'}], 'stable'), label);
+
+% ---------------------------------------------------------------- the bearing
+r = [];
+b = [];
+row = [];
+cands = [];
+nearest = [];
+shown = [];
+ran = false;
+estimated = false;
+if modeOk && typeOk
+    kind = char(F.types.kind(F.types.type == type));
+    if check
+        b = struct('type', type, 'C', v('C_N'), 'C0', v('C0_N'), 'Pu', v('Cu_N'), 'f0', v('f0'), ...
+            'd', v('d_mm'), 'D', v('D_mm'), 'n_lim', v('nlim_rpm'));
+        estimated = isempty(in.Cu_N);
+        if estimated
+            b.Pu = cuEstimate(kind, b.C0, (b.d + b.D) / 2);
+        end
+        L.ec = ecOf(F, cls, (b.d + b.D) / 2);
+        r = gbd.calc.bearing.life(b, L);
+    elseif isempty(whySel)
+        ran = true;
+        req = struct('type', type, 'd', in.d_mm, 'Dmax', in.Dmax_mm, 'Bmax', in.Bmax_mm, ...
+            'cleanliness', cls);
+        [cands, nearest] = gbd.calc.bearing.select(L, req, T, F);
+        if any([cands.pass])
+            shown = 1;
+        else
+            shown = nearest;
+        end
+        if ~isempty(shown)
+            row = T(T.designation == cands(shown).designation, :);
+            b = struct('type', type, 'C', row.C, 'C0', row.C0, 'Pu', row.Pu, 'f0', row.f0, ...
+                'd', row.d, 'D', row.D, 'n_lim', row.n_lim);
+            L.ec = ecOf(F, cls, (b.d + b.D) / 2);
+        else
+            % no bearing of the bore: the duty alone
+            b = struct('type', type, 'C', NaN, 'C0', NaN, 'Pu', NaN, 'f0', NaN, 'd', in.d_mm, ...
+                'D', NaN, 'n_lim', NaN);
+        end
+        r = gbd.calc.bearing.life(b, L);
+    end
+end
+
+% ---------------------------------------------------------------- rows
+rows = gbd.calc.row();
+if ~isempty(r)
+    ctx = struct('type', type, 'kind', kind, 'F', F, 'b', b, 'nu', nu, 'nuGiven', nuGiven, ...
+        'in', in, 'rel', rel, 'ec', L.ec, 'check', check, 'estimated', estimated, 'row', row);
+    rows = resultRows(r, ctx);
+    if ran && isempty(shown)
+        ids = {rows.id};
+        keep = ismember(ids, {'P_eq', 'X', 'Y', 'e', 'nu', 'P0', 'C_req', 'C0_req', 'DN'}) ...
+            | ~cellfun(@isempty, regexp(ids, '^P_\d+$', 'once'));
+        % a deep groove bearing's load factors need the bearing: those rows are NaN
+        known = arrayfun(@(x) ~all(isnan(x.value)), rows);
+        rows = rows(keep & known);
+    end
+end
+if ran
+    rows = [rows, candidateRows(cands, T, in, L)];
+end
+
+% ---------------------------------------------------------------- checks
+noBore = {};
+if ran && isempty(shown)
+    noBore = say('bearing_reason_nobore', in.d_mm);
+end
+if check
+    whyLife = inputReason(bad, LIFE, label);
+    whyStatic = inputReason(bad, STATIC, label);
+    whySpeed = inputReason(bad, SPEED, label);
+else
+    whyLife = pick(whySel, noBore);
+    whyStatic = whyLife;
+    whySpeed = whyLife;
+end
+if ~modeOk || ~typeOk
+    whyLife = inputReason(bad, BASE, label);
+    whyStatic = whyLife;
+    whySpeed = whyLife;
+end
+lifeValue = NaN;
+if isempty(whyLife)
+    lifeValue = r.Lnm_h;
+    if isnan(lifeValue)
+        if r.kappa < 0.1
+            whyLife = say('bearing_reason_kappa', r.kappa);
+        else
+            whyLife = say('bearing_reason_nan');
+        end
+    end
+end
+checks = check_('life', lifeValue, L.L10req, 'h', 'min', whyLife);
+if isempty(whyStatic)
+    checks(end + 1) = check_('static', r.s0, L.s0min, '–', 'min', whyStatic);
+else
+    checks(end + 1) = check_('static', NaN, NaN, '–', 'min', whyStatic);
+end
+if ~check || ~isempty(in.nlim_rpm)
+    if isempty(whySpeed)
+        checks(end + 1) = check_('speed', r.n_need, b.n_lim, 'rpm', 'max', whySpeed);
+    else
+        checks(end + 1) = check_('speed', NaN, NaN, 'rpm', 'max', whySpeed);
+    end
+end
+whyDN = inputReason(bad, DNIDS, label);
+checks(end + 1) = check_('DN', v('d_mm') * L.n * L.kos, v('DNmax'), 'mm·rpm', 'max', whyDN);
+roller = strcmp(type, 'cyl_roller');
+if roller
+    whyAxial = inputReason(bad, AXIAL, label);
+    checks(end + 1) = check_('axial', max([spectrum(:, 3); L.Fa0]), 0, 'N', 'max', whyAxial);
+end
+npass = 0;
+if ~check
+    whyCands = whySel;
+    if ~modeOk || ~typeOk
+        whyCands = inputReason(bad, BASE, label);
+    end
+    count = NaN;
+    if ran
+        npass = sum([cands.pass]);
+        count = npass;
+        if npass == 0 && ~isempty(nearest) && isnan(cands(nearest).Lnm_h)
+            whyCands = say('bearing_reason_kappa_cands');
+            count = NaN;
+        end
+    end
+    checks(end + 1) = check_('candidates', count, 1, '–', 'min', whyCands);
+end
+
+% ---------------------------------------------------------------- warnings on the result
+if check && estimated && isfinite(b.Pu)
+    warnings(end + 1) = gbd.calc.warn('bearing_cu_estimated', 'Cu_N', 'info', ...
+        say('bearing_cu_estimated_msg', b.Pu), say('bearing_cu_estimated_action', label.Cu_N));
+end
+if strcmp(type, 'four_point')
+    warnings(end + 1) = gbd.calc.warn('bearing_qj_design_p0', 'Fa0_N', 'info', ...
+        say('bearing_qj_design_p0_msg'), say('bearing_qj_design_p0_action', label.Fa0_N));
+end
+if ~isempty(r) && ~isempty(b) && isfinite(r.kappa) && r.kappa < 0.1
+    msg = say('bearing_kappa_low_msg', r.kappa, nu, r.nu1);
+    if nuGiven
+        warnings(end + 1) = gbd.calc.warn('bearing_kappa_low', 'nuop_cSt', 'warning', msg, ...
+            say('bearing_kappa_low_nu_action', label.nuop_cSt, rounded(0.1 * r.nu1, 'up')));
+    else
+        Tmax = waltherT(in.nu40_cSt, in.nu100_cSt, 0.1 * r.nu1);
+        warnings(end + 1) = gbd.calc.warn('bearing_kappa_low', 'Top_C', 'warning', msg, ...
+            say('bearing_kappa_low_action', label.Top_C, rounded(Tmax, 'down'), ...
+            rounded(0.1 * r.nu1, 'up')));
+    end
+end
+lifeCheck = checks(1);
+if check && strcmp(lifeCheck.state, 'finding')
+    p = F.types.p(F.types.type == type);
+    warnings(end + 1) = gbd.calc.warn('bearing_life_short', 'L10req_h', 'warning', ...
+        say('bearing_life_short_msg', lifeValue, L.L10req), ...
+        say('bearing_life_short_action', label.L10req_h, rounded(lifeValue, 'down'), ...
+        rounded(b.C * (L.L10req / lifeValue)^(1 / p), 'up')));
+end
+if roller && isempty(whyAxial)
+    if any(spectrum(:, 3) > 0)
+        warnings(end + 1) = gbd.calc.warn('bearing_roller_axial', 'load_spectrum', 'warning', ...
+            say('bearing_roller_axial_msg', max(spectrum(:, 3))), ...
+            say('bearing_roller_axial_action', label.load_spectrum, 0));
+    end
+    if L.Fa0 > 0
+        warnings(end + 1) = gbd.calc.warn('bearing_roller_axial', 'Fa0_N', 'warning', ...
+            say('bearing_roller_axial_msg', L.Fa0), say('bearing_roller_axial_action', label.Fa0_N, 0));
+    end
+end
+if ran && npass == 0 && isempty(whyCands)
+    warnings(end + 1) = noFit(cands, nearest, T, in, L, label);
+end
+
+% ---------------------------------------------------------------- headline and summary
+name = lifeName(rel);
+if check
+    head = say('bearing_headline_check', name);
+    value = lifeValue;
+    unit = 'h';
+elseif ran && npass > 0
+    head = say('bearing_headline_select', cands(1).designation, name);
+    value = cands(1).Lnm_h;
+    unit = 'h';
+elseif ran
+    head = say('bearing_headline_nofit');
+    value = 0;
+    unit = '';
+else
+    head = say('bearing_headline_open', name);
+    value = NaN;
+    unit = 'h';
+end
+out.headline = gbd.calc.shared.headline(head, value, unit, checks);
+if check && ~isnan(lifeValue)
+    t = say('bearing_summary_check', name, lifeValue, L.L10req, r.L10h, r.s0);
+elseif ran && npass > 0
+    c = cands(1);
+    t = say('bearing_summary_select', c.designation, c.mass, name, c.Lnm_h, L.L10req, ...
+        numel(cands), npass);
+elseif ran && ~isempty(nearest)
+    c = cands(nearest);
+    t = say('bearing_summary_nofit', numel(cands), c.designation, ...
+        reasonText(c, T(T.designation == c.designation, :), in, L));
+elseif ran
+    t = say('bearing_summary_nobore', in.d_mm);
+else
+    first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
+    t = say('bearing_summary_none', {first.reason_tr, first.reason_en});
+end
+out.summary_tr = t{1};
+out.summary_en = t{2};
+out.rows = rows;
+out.checks = checks;
+out.warnings = warnings;
+out.figures = {};
+if ran && any(isfinite([cands.Lnm_h]) & [cands.Lnm_h] > 0)
+    out.figures = {@(ax, lang) drawCandidates(ax, lang, cands, L.L10req)};
+end
+end
+
+% ---------------------------------------------------------------- rows
+
+function R = resultRows(r, c)
+% The rows of the life result r of the bearing c.b of type c.type.
+F = c.F;
+ty = F.types(F.types.type == c.type, :);
+deep = strcmp(c.type, 'deep_groove');
+roller = strcmp(c.kind, 'roller');
+if deep
+    factorSrc = srcOf(F.xy.source_url(1), F.xy.read_date(1));
+else
+    factorSrc = srcOf(ty.source_url, ty.read_date);
+end
+if roller
+    pSrc = ['ISO 281:2007, (15); ' factorSrc];
+else
+    pSrc = ['ISO 281:2007, (3); ' factorSrc];
+end
+if deep
+    mX = say('bearing_m_X_deep');
+    mY = say('bearing_m_Y_deep');
+    mE = say('bearing_m_e_deep');
+elseif roller
+    mX = say('bearing_m_xy_roller');
+    mY = mX;
+    mE = say('bearing_m_e_roller');
+else
+    mX = say('bearing_m_xy_type', ty.e, ty.X1, ty.Y1, ty.X2, ty.Y2);
+    mY = mX;
+    mE = say('bearing_m_e_type');
+end
+if c.nuGiven
+    mNu = say('bearing_m_nu_given');
+    srcNu = 'ISO 281:2007, 9.3.3.3';
+else
+    mNu = say('bearing_m_nu_walther', c.in.nu40_cSt, c.in.nu100_cSt, c.in.Top_C);
+    srcNu = 'ASTM D341 (Walther)';
+end
+if strcmp(c.type, 'four_point')
+    mP0 = say('bearing_m_P0_qj');
+else
+    mP0 = say('bearing_m_P0', ty.X0, ty.Y0);
+end
+if roller
+    srcP0 = 'ISO 76:2006, (13)–(15)';
+    srcA = 'ISO 281:2007, 9.3.3.4, (34)–(36)';
+else
+    srcP0 = 'ISO 76:2006, (5), (6), Table 2';
+    srcA = 'ISO 281:2007, 9.3.3.4, (31)–(33)';
+end
+if ~c.check
+    % the shown bearing's catalogue row (none: the duty alone, without this row)
+    mCu = say('bearing_m_Cu_catalogue');
+    srcCu = 'ISO 281:2007, (26)';
+    if ~isempty(c.row)
+        srcCu = srcOf(c.row.source_url, c.row.read_date);
+    end
+elseif c.estimated
+    mCu = say(['bearing_m_Cu_estimate_' c.kind]);
+    srcCu = 'ISO 281:2007, B.3.3, (B.18)–(B.21)';
+else
+    mCu = say('bearing_m_Cu_given');
+    srcCu = 'ISO 281:2007, (26)';
+end
+ecSrc = srcOf(F.ec.source_url(1), F.ec.read_date(1));
+a1Src = srcOf(F.a1.source_url(1), F.a1.read_date(1));
+life = 'ISO 281:2007, (4), (16)';
+miner = 'ISO 281:2007, (23); Lynwander, Gear Drive Systems, p. 170';
+Dpw = (c.b.d + c.b.D) / 2;
+
+R = gbd.calc.row();
+for j = 1:numel(r.P)
+    R(end + 1) = gbd.calc.row(sprintf('P_%d', j), say('bearing_r_P', j), sprintf('P_{%d}', j), ...
+        r.P(j), 'N', say('bearing_m_P'), pSrc); %#ok<AGROW>
+end
+list = {
+    'P_eq',   'P_{eq}',          r.P_eq,       'N',      say('bearing_m_P_eq'),        'Lynwander, Gear Drive Systems, p. 170'
+    'X',      'X',               r.X.',        '–',      mX,                           pSrc
+    'Y',      'Y',               r.Y.',        '–',      mY,                           pSrc
+    'e',      'e',               r.e.',        '–',      mE,                           pSrc
+    'L10',    'L_{10}',          r.L10,        '10⁶',    say('bearing_m_L10'),         life
+    'L10h',   'L_{10h}',         r.L10h,       'h',      say('bearing_m_L10h'),        life
+    'nu',     '\nu',             c.nu,         'mm²/s',  mNu,                          srcNu
+    'nu1',    '\nu_1',           r.nu1,        'mm²/s',  say('bearing_m_nu1', Dpw),    'ISO 281:2007, 9.3.3.3, (28), (29)'
+    'kappa',  '\kappa',          r.kappa,      '–',      say('bearing_m_kappa'),       'ISO 281:2007, (27)'
+    'x',      'e_C C_u/P',       r.x.',        '–',      say('bearing_m_x', c.ec),     ['ISO 281:2007, (26); ' ecSrc]
+    'aISO',   'a_{ISO}',         r.aISO.',     '–',      say(['bearing_m_aISO_' c.kind]), srcA
+    'a1',     'a_1',             r.a1,         '–',      say('bearing_m_a1', c.rel),   a1Src
+    'Lnm_h',  'L_{nm}',          r.Lnm_h,      'h',      say('bearing_m_Lnm'),         miner
+    'P0',     'P_0',             r.P0,         'N',      mP0,                          srcP0
+    's0',     's_0',             r.s0,         '–',      say('bearing_m_s0'),          'ISO 76:2006, (19)'
+    'C_req',  'C_{req}',         r.C_req,      'N',      say('bearing_m_C_req'),       life
+    'C0_req', 'C_{0,req}',       r.C0_req,     'N',      say('bearing_m_C0_req'),      'ISO 76:2006, (19)'
+    'DN',     'DN',              r.DN,         'mm·rpm', say('bearing_m_DN'),          'Lynwander, Gear Drive Systems, p. 145'
+    'Cu',     'C_u',             c.b.Pu,       'N',      mCu,                          srcCu
+    };
+for k = 1:size(list, 1)
+    [id, symbol, value, unit, method, source] = list{k, :};
+    R(end + 1) = gbd.calc.row(id, say(['bearing_r_' id]), symbol, value, unit, method, source); %#ok<AGROW>
+end
+end
+
+function R = candidateRows(cands, T, in, L)
+% One row per candidate of the selector: its modified life, what it fails and by how
+% much, and the catalogue page it was read from.
+R = gbd.calc.row();
+ids = matlab.lang.makeUniqueStrings(arrayfun(@(c) ['cand_' regexprep(c.designation, ...
+    '[^A-Za-z0-9]', '')], cands, 'UniformOutput', false));
+for k = 1:numel(cands)
+    c = cands(k);
+    t = T(T.designation == c.designation, :);
+    R(end + 1) = gbd.calc.row(ids{k}, say('bearing_r_cand', c.designation, c.mass), 'L_{nm}', ...
+        c.Lnm_h, 'h', reasonText(c, t, in, L), srcOf(t.source_url, t.read_date)); %#ok<AGROW>
+end
+end
+
+function t = reasonText(c, row, in, L)
+% What the candidate c (catalogue row row) fails, with its numbers, {tr, en}; 'fits'
+% when it fails nothing.
+parts = {};
+for reason = reshape(c.reasons, 1, [])
+    switch reason{1}
+        case 'bore'
+            parts{end + 1} = say('bearing_why_bore', row.d, in.d_mm); %#ok<AGROW>
+        case 'envelope'
+            if ~isempty(in.Dmax_mm) && row.D > in.Dmax_mm
+                parts{end + 1} = say('bearing_why_envelope_D', row.D, in.Dmax_mm); %#ok<AGROW>
+            end
+            if ~isempty(in.Bmax_mm) && row.B > in.Bmax_mm
+                parts{end + 1} = say('bearing_why_envelope_B', row.B, in.Bmax_mm); %#ok<AGROW>
+            end
+        case 'life'
+            if isnan(c.Lnm_h)
+                parts{end + 1} = say('bearing_why_kappa'); %#ok<AGROW>
+            else
+                parts{end + 1} = say('bearing_why_life', c.Lnm_h, L.L10req); %#ok<AGROW>
+            end
+        case 'static'
+            parts{end + 1} = say('bearing_why_static', c.s0, L.s0min); %#ok<AGROW>
+        case 'speed'
+            parts{end + 1} = say('bearing_why_speed', c.n_need, c.n_lim); %#ok<AGROW>
+    end
+end
+if isempty(parts)
+    t = say('bearing_fits');
+    return
+end
+t = {strjoin(cellfun(@(p) p{1}, parts, 'UniformOutput', false), '; '), ...
+    strjoin(cellfun(@(p) p{2}, parts, 'UniformOutput', false), '; ')};
+end
+
+% ---------------------------------------------------------------- checks and warnings
+
+function c = check_(id, value, limit, unit, sense, why)
+% The check id of value against limit; why ({tr, en}) when it cannot be evaluated, and
+% then neither value nor limit is shown.
+if ~isempty(why)
+    value = NaN;
+    limit = NaN;
+end
+c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why);
+end
+
+function w = noFit(cands, nearest, T, in, L, label)
+% The warning that no bearing fits: the nearest candidate, what it fails and its worst
+% ratio, on the field of that worst criterion; without a bearing of the bore, the bores
+% of the catalogue next to it.
+if isempty(nearest)
+    bores = unique(T.d(T.type == string(in.brg_type)));
+    lower = max(bores(bores < in.d_mm));
+    upper = min(bores(bores > in.d_mm));
+    msg = say('bearing_no_fit_bore_msg', in.d_mm);
+    if ~isempty(lower) && ~isempty(upper)
+        action = say('bearing_no_fit_bore_action', label.d_mm, lower, upper);
+    else
+        action = say('bearing_no_fit_bore1_action', label.d_mm, [lower, upper]);
+    end
+    w = gbd.calc.warn('bearing_no_fit', 'd_mm', 'warning', msg, action);
+    return
+end
+c = cands(nearest);
+t = T(T.designation == c.designation, :);
+D = 0;
+B = 0;
+if ~isempty(in.Dmax_mm)
+    D = t.D / in.Dmax_mm;
+end
+if ~isempty(in.Bmax_mm)
+    B = t.B / in.Bmax_mm;
+end
+ratio = struct('envelope', max(D, B), 'life', L.L10req / c.Lnm_h, 'static', L.s0min / c.s0, ...
+    'speed', c.n_need / c.n_lim);
+[~, k] = max(cellfun(@(x) ratio.(x), c.reasons));
+msg = say('bearing_no_fit_msg', c.designation, reasonText(c, t, in, L), c.excess);
+switch c.reasons{k}
+    case 'speed'
+        field = 'n_rpm';
+        action = say('bearing_no_fit_speed_action', label.n_rpm, rounded(c.n_lim / in.kos, 'down'), ...
+            c.n_lim);
+    case 'life'
+        field = 'L10req_h';
+        action = say('bearing_no_fit_life_action', label.L10req_h, rounded(c.Lnm_h, 'down'));
+    case 'static'
+        field = 's0min';
+        action = say('bearing_no_fit_static_action', label.s0min, rounded(c.s0, 'down'));
+    otherwise
+        field = 'Dmax_mm';
+        size_ = t.D;
+        if B > D
+            field = 'Bmax_mm';
+            size_ = t.B;
+        end
+        action = say('bearing_no_fit_envelope_action', label.(field), size_);
+end
+w = gbd.calc.warn('bearing_no_fit', field, 'warning', msg, action);
+end
+
+function why = inputReason(bad, ids, label)
+% The reason, {tr, en}, of a check that needs the inputs ids while those of them in bad
+% are invalid, naming their labels; {} when none of them is.
+names = unique(bad(ismember(bad, ids)), 'stable');
+why = {};
+if isempty(names)
+    return
+end
+tr = cellfun(@(id) label.(id){1}, names, 'UniformOutput', false);
+en = cellfun(@(id) label.(id){2}, names, 'UniformOutput', false);
+why = say('bearing_reason_inputs', {strjoin(tr, ', '), strjoin(en, ', ')});
+end
+
+function why = pick(first, fallback)
+% first when it is given, otherwise fallback.
+why = first;
+if isempty(why)
+    why = fallback;
+end
+end
+
+% ---------------------------------------------------------------- values
+
+function x = valueOf(in, id, bad)
+% The number of input id; NaN when it is invalid, empty or missing.
+x = NaN;
+if ~any(strcmp(bad, id)) && isfield(in, id) && ~isempty(in.(id))
+    x = double(in.(id));
+end
+end
+
+function Cu = cuEstimate(kind, C0, Dpw)
+% The rough estimate of the fatigue load limit, ISO 281:2007, B.3.3, (B.18) to (B.21).
+if strcmp(kind, 'ball')
+    Cu = C0 / 22;
+    if Dpw > 100
+        Cu = Cu * (100 / Dpw)^0.5;
+    end
+else
+    Cu = C0 / 8.2;
+    if Dpw > 100
+        Cu = Cu * (100 / Dpw)^0.3;
+    end
+end
+end
+
+function ec = ecOf(F, cls, Dpw)
+% e_C: the lower value of the cleanliness class cls for the pitch diameter Dpw, below
+% 100 mm or from 100 mm (ISO 281:2007, Table 13); NaN for no class or no diameter.
+ec = NaN;
+row = F.ec(F.ec.class == string(cls), :);
+if height(row) ~= 1 || isnan(Dpw)
+    return
+end
+ec = row.ec_small_lo;
+if Dpw >= 100
+    ec = row.ec_large_lo;
+end
+end
+
+function T = waltherT(nu40, nu100, nu)
+% The temperature [°C] at which the oil of gbd.calc.shared.walther has the viscosity
+% nu: the same two-point fit of ASTM D341 solved for T.
+Y = @(x) log10(log10(x + 0.7));
+X = @(t) log10(t + 273.15);
+B = (Y(nu40) - Y(nu100)) / (X(100) - X(40));
+A = Y(nu40) + B * X(40);
+T = 10^((A - Y(nu)) / B) - 273.15;
+end
+
+function s = lifeName(rel)
+% The name of the modified life for a reliability of rel %: L₁₀ₘ at 90 %, L₄ₘ at 96 %;
+% Lₙₘ when the reliability is not known.
+if isnan(rel)
+    s = ['L' char(8345) char(8344)];
+    return
+end
+digits = num2str(100 - rel);
+s = ['L' char(8320 + (digits - '0')) char(8344)];
+end
+
+function s = srcOf(url, date)
+% A source: the page and the date it was read.
+s = sprintf('%s (%s)', char(url), char(date));
+end
+
+function t = say(key, varargin)
+% The dictionary text key in both languages with its arguments (gbd.calc.shared.say).
+t = gbd.calc.shared.say(key, varargin{:});
+end
+
+function t = rounded(x, direction)
+% x in the number format of each language, rounded the safe way, {tr, en}.
+t = {gbd.ui.fmt(x, 'tr', 'Round', direction), gbd.ui.fmt(x, 'en', 'Round', direction)};
+end

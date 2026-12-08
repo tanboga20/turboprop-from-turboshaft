@@ -1,11 +1,13 @@
 function T = catalog()
 %CATALOG The rolling bearing catalogue (data/bearings.csv) as a table.
-%   T = gbd.calc.bearing.catalog() has one row per bearing: seven series of fifteen
-%   bores (30 to 100 mm), read from the public product pages of the manufacturer. The
-%   columns, in order:
+%   T = gbd.calc.bearing.catalog() has one row per bearing: seven kinds of bearing in
+%   fifteen bores each (30 to 100 mm), read from the public product pages of the
+%   manufacturers. The columns, in order:
 %     designation  the manufacturer's designation (string)
-%     series       "62", "63", "NU 2 ECP", "NU 3 ECP", "QJ 2 N2MA", "QJ 3 N2MA",
-%                  "72 BECBP" (string)
+%     series       "62", "63", "NU 2 ECP", "NU 3 ECP", "72 BECBP" (string); the
+%                  four-point bearings of diameter series 2 and 3 are "QJ 2 N2MA" and
+%                  "QJ 3 N2MA" when the outer ring has two locating slots (N2 in the
+%                  designation) and "QJ 2 MPA" and "QJ 3 MPA" when it has none
 %     type         "deep_groove", "cyl_roller", "four_point" or "angular_40" (string);
 %                  its load factors are in gbd.calc.bearing.factors().types
 %     d, D, B      bore, outside diameter and width [mm]
@@ -17,6 +19,8 @@ function T = catalog()
 %                  other types
 %     source_url   the page the row was read from (string)
 %     read_date    the date it was read, yyyy-MM-dd (string)
+%   Within a series the ratings need not rise with the bore: a series may mix grades
+%   (X-life and standard four-point bearings, e.g. QJ218-XL has a higher Pu than QJ219).
 %   The file is read once and kept for the MATLAB session ('clear functions' reads it
 %   again).
 

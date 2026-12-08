@@ -1,7 +1,8 @@
 function F = factors()
 %FACTORS The life and load factor tables of rolling bearings, from manufacturer pages.
-%   F = gbd.calc.bearing.factors() is a struct of four tables; each row carries the page
-%   it was read from (source_url) and the date (read_date, yyyy-MM-dd), both strings.
+%   F = gbd.calc.bearing.factors() is a struct of four tables; each row carries the
+%   pages its values were read from (source_url; several pages separated by " | ") and
+%   the date (read_date, yyyy-MM-dd), both strings.
 %     F.types  data/bearing_types.csv, one row per bearing type of the catalogue:
 %              type  "deep_groove", "cyl_roller", "angular_40" or "four_point"
 %              p     life exponent (3 for ball, 10/3 for roller bearings)

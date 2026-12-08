@@ -1,26 +1,35 @@
 classdef BearingCatalogTest < matlab.unittest.TestCase
 %BEARINGCATALOGTEST The bearing catalogue (gbd.calc.bearing.catalog) and the life
-%   factor tables (gbd.calc.bearing.factors): seven series of fifteen bores read from
-%   manufacturer pages, every row with its source and read date, the dimensions against
-%   ISO 15 and the factors against ISO 281 and ISO 76 (a few check values only).
+%   factor tables (gbd.calc.bearing.factors): seven kinds of bearing in fifteen bores
+%   each, read from manufacturer pages, every row with its sources and read date, the
+%   dimensions against ISO 15 and the factors against ISO 281 and ISO 76 (a few check
+%   values only).
 
     methods (Test)
         function testCatalogRowsAndSeries(tc)
             T = gbd.calc.bearing.catalog();
             tc.verifyEqual(height(T), 105);
-            series = ["62", "63", "NU 2 ECP", "NU 3 ECP", "QJ 2 N2MA", "QJ 3 N2MA", "72 BECBP"];
-            types = ["deep_groove", "deep_groove", "cyl_roller", "cyl_roller", ...
-                "four_point", "four_point", "angular_40"];
-            tc.verifyEqual(sort(unique(T.series))', sort(series));
-            for k = 1:numel(series)
-                S = T(T.series == series(k), :);
+            % each group holds fifteen bores; a four-point group is split by its outer
+            % ring: N2 (two locating slots) or MPA (no slots)
+            groups = {"62", "deep_groove"; "63", "deep_groove";
+                "NU 2 ECP", "cyl_roller"; "NU 3 ECP", "cyl_roller";
+                ["QJ 2 N2MA", "QJ 2 MPA"], "four_point"; ["QJ 3 N2MA", "QJ 3 MPA"], "four_point";
+                "72 BECBP", "angular_40"};
+            tc.verifyEqual(sort(unique(T.series))', sort([groups{:, 1}]));
+            for k = 1:size(groups, 1)
+                S = T(ismember(T.series, groups{k, 1}), :);
+                name = strjoin(groups{k, 1}, ' + ');
                 % name the missing bores, not only the count
                 missing = setdiff(30:5:100, S.d);
                 tc.verifyEmpty(missing, sprintf('series %s lacks bores %s mm', ...
-                    series(k), mat2str(missing)));
-                tc.verifyEqual(height(S), 15, sprintf('series %s', series(k)));
-                tc.verifyEqual(unique(S.type), types(k), sprintf('series %s', series(k)));
+                    name, mat2str(missing)));
+                tc.verifyEqual(height(S), 15, sprintf('series %s', name));
+                tc.verifyEqual(unique(S.type), groups{k, 2}, sprintf('series %s', name));
             end
+            % the series label says what the designation is: slotted or not
+            qj = T.type == "four_point";
+            tc.verifyEqual(contains(T.designation(qj), "-N2-"), endsWith(T.series(qj), "N2MA"), ...
+                'a four-point series label disagrees with its designation');
             tc.verifyEqual(numel(unique(T.designation)), height(T), 'designations repeat');
             tc.verifyTrue(all(T.D > T.d), 'D > d');
             tc.verifyTrue(all(T.B > 0 & T.C > 0 & T.C0 > 0), 'B, C, C0 > 0');
@@ -33,29 +42,37 @@ classdef BearingCatalogTest < matlab.unittest.TestCase
         end
 
         function testEveryRowHasASource(tc)
+            % a row drawn from several pages lists them all, separated by " | "
             F = gbd.calc.bearing.factors();
             tables = {gbd.calc.bearing.catalog(), F.types, F.xy, F.a1, F.ec};
             names = {'catalog', 'types', 'xy', 'a1', 'ec'};
             today = datetime('today');
             for k = 1:numel(tables)
                 T = tables{k};
-                tc.verifyTrue(all(startsWith(T.source_url, "https://")), names{k});
+                for r = 1:height(T)
+                    parts = strsplit(T.source_url(r), " | ");
+                    tc.verifyTrue(all(startsWith(parts, "https://")) && ~any(contains(parts, " ")), ...
+                        sprintf('%s row %d: %s', names{k}, r, T.source_url(r)));
+                end
                 d = datetime(T.read_date, 'InputFormat', 'yyyy-MM-dd');
                 tc.verifyFalse(any(isnat(d)), names{k});
                 tc.verifyTrue(all(d <= today), names{k});
             end
+            % the types rows that draw on several pages
+            tc.verifyEqual(numel(strsplit(F.types.source_url(F.types.type == "angular_40"), " | ")), 4);
         end
 
         function testDimensionsAgreeWithIso15(tc)
             % ISO 15:2017, Table 6 (diameter series 2, PDF s. 23) and Table 7 (diameter
-            % series 3, PDF s. 25-26), dimension series 02 and 03
+            % series 3, PDF s. 25-26), dimension series 02 and 03; one bearing of each
+            % kind per bore
             T = gbd.calc.bearing.catalog();
-            s02 = ["62", "NU 2 ECP", "QJ 2 N2MA", "72 BECBP"];
-            s03 = ["63", "NU 3 ECP", "QJ 3 N2MA"];
-            ref = {s02, 40, [80 18]; s03, 40, [90 23]; s02, 75, [130 25]; s03, 75, [160 37]};
+            s02 = ["62", "NU 2 ECP", "QJ 2 N2MA", "QJ 2 MPA", "72 BECBP"];
+            s03 = ["63", "NU 3 ECP", "QJ 3 N2MA", "QJ 3 MPA"];
+            ref = {s02, 40, [80 18], 4; s03, 40, [90 23], 3; s02, 75, [130 25], 4; s03, 75, [160 37], 3};
             for k = 1:size(ref, 1)
                 R = T(ismember(T.series, ref{k, 1}) & T.d == ref{k, 2}, :);
-                tc.verifyEqual(height(R), numel(ref{k, 1}));
+                tc.verifyEqual(height(R), ref{k, 4});
                 tc.verifyEqual([R.D R.B], repmat(ref{k, 3}, height(R), 1), ...
                     sprintf('bore %d', ref{k, 2}));
             end
@@ -96,8 +113,6 @@ classdef BearingCatalogTest < matlab.unittest.TestCase
             tc.verifyEqual(string(T.Properties.VariableNames), ["designation", "series", ...
                 "type", "d", "D", "B", "C", "C0", "Pu", "mass", "n_ref", "n_lim", "f0", ...
                 "source_url", "read_date"]);
-            tc.verifyClass(T.designation, 'string');
-            tc.verifyClass(T.read_date, 'string');
             F = gbd.calc.bearing.factors();
             tc.verifyEqual(string(fieldnames(F))', ["types", "xy", "a1", "ec"]);
             tc.verifyEqual(string(F.types.Properties.VariableNames), ["type", "p", "e", ...
@@ -108,6 +123,18 @@ classdef BearingCatalogTest < matlab.unittest.TestCase
                 ["reliability_pct", "a1", "source_url", "read_date"]);
             tc.verifyEqual(string(F.ec.Properties.VariableNames), ["class", "ec_small_lo", ...
                 "ec_small_hi", "ec_large_lo", "ec_large_hi", "source_url", "read_date"]);
+            % text columns are string, numbers double
+            text = {T, ["designation", "series", "type", "source_url", "read_date"];
+                F.types, ["type", "kind", "source_url", "read_date"];
+                F.xy, ["source_url", "read_date"]; F.a1, ["source_url", "read_date"];
+                F.ec, ["class", "source_url", "read_date"]};
+            numeric = ["C", "p", "f0FaC0", "a1", "ec_small_lo"];
+            for k = 1:size(text, 1)
+                for v = text{k, 2}
+                    tc.verifyClass(text{k, 1}.(v), 'string', v);
+                end
+                tc.verifyClass(text{k, 1}.(numeric(k)), 'double', numeric(k));
+            end
             % the second call gives the same tables without reading the files again
             % (isequaln: f0 and e hold NaN)
             tc.verifyTrue(isequaln(gbd.calc.bearing.catalog(), T));

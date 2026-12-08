@@ -24,7 +24,9 @@ function P = parts(res)
 %                legacy iso6336_lite, K_gamma included), f_st (the same with the static
 %                life factors), K_st (the static load factor), SH_min, SF_min, v_max
 %                [m/s]; ref.g, ref.r, ref.rs: the stored geometry, rating and static
-%                rating
+%                rating. A mesh of M3 is one of the two alike meshes of its stage, at
+%                the torque of one path; the rows of its second stage name the gears 3
+%                and 4 (S_F,3 and S_F,4: gears 1 and 2 of the part)
 %     planetary  zs zp zr N m b, Ts [N·m] and ns [rpm] (the sun torque and speed the
 %                stage was sized at, Ts = Ft d_s N/2000 and ns = n_c (1 + zr/zs) from the
 %                stored stage), Kgam; ref: the legacy planet_stage output (bearing brg
@@ -38,15 +40,26 @@ function P = parts(res)
 %                [kg]); ref.sh (the shaft_check output), ref.n_cr (the stored critical
 %                speed) and ref.n_lim (its limit, ncr_margin n_cont_max n) [rpm]; legacy
 %                critical_speed gives ref.n_cr again from crit.
-%                A propeller shaft that also carries a gear at mid-span (M0): the stored
-%                critical speed sums the overhung propeller and the gear disc by
+%                A propeller shaft that also carries a gear at mid-span (M0, M3): the
+%                stored critical speed sums the overhung propeller and the gear disc by
 %                Dunkerley's formula (gbd.arch.layout.gearPropShaft). crit keeps the
 %                overhung model with the gear moved to the propeller's place, m_d =
 %                m_p + m_gear L_p³/(16 a_p² (L_p + a_p)), which gives that sum for any
 %                section. F_r stays the propeller weight m_p g at the overhang: the
 %                gear's mesh force at mid-span is outside the one-load model of the part
 %                (a deflection from F_r leaves it out); its bending moments are in M_alt
-%                and M_lim
+%                and M_lim.
+%                The input shaft of M3 meshes with both idlers at ±α from the line of
+%                centres: F_r is their resultant, 2|cos α| sqrt(Ft² + Fr²). One part
+%                stands for its two alike idler shafts, sized at the more heavily loaded
+%                one at the torque of one path: its stored critical speed sums its gear
+%                at x_2 and its pinion at x_3 by Dunkerley's formula
+%                (gbd.arch.layout.gearShaft); crit keeps one disc at mid-span, m_d =
+%                Σ m_k 16 x_k² (L − x_k)²/L⁴, which gives that sum for any section; F_r
+%                is the larger of its two mesh forces, the other outside the one-load
+%                model (its bending moments are in M_alt and M_lim).
+%                The m_d of these propeller and idler shafts is an equivalent mass of the
+%                critical speed model, not the mass of a part
 %     bearings   type ('roller' or 'QJ'), F (its duty spectrum [t F_r F_a], rows of time
 %                share and loads [N]), n [rpm], P0 [N] (the static load), d [mm] (the
 %                bore, the shaft's outer diameter); ref: the legacy bearing_req output
@@ -54,8 +67,8 @@ function P = parts(res)
 %   1e-9 (gear_geometry, iso6336_lite, planet_stage, shaft_check, bearing_req).
 %   Keys: a parallel stage 'stageK' (tag ''), a planetary stage 'stageK' with the meshes
 %   'stageK_sp' (sun-planet, tag 'sp') and 'stageK_pr' (planet-ring, tag 'pr'), a shaft
-%   by its field of the design ('inp', 'mid', 'quill', 'inter', 'prop'; tags 'in',
-%   'mid', 'prop'), a bearing '<shaft>_<bearing>' ('inp_roller' tag 'in,roller',
+%   by its field of the design ('inp', 'mid', 'idler', 'quill', 'inter', 'prop'; tags
+%   'in', 'mid', 'prop'), a bearing '<shaft>_<bearing>' ('inp_roller' tag 'in,roller',
 %   'inp_QJ' 'in,QJ', 'prop_QJ' 'prop,QJ', 'prop_roller_out' 'prop,outer',
 %   'prop_roller_in' 'prop,inner').
 
@@ -74,6 +87,8 @@ switch res.arch
         [meshes, planetary, shafts, bearings] = m1(L, in);
     case 'M2'
         [meshes, planetary, shafts, bearings] = m2(L, in);
+    case 'M3'
+        [meshes, planetary, shafts, bearings] = m3(L, in);
     case 'M4'
         [meshes, planetary, shafts, bearings] = m4(L, in);
     otherwise
@@ -128,6 +143,38 @@ quill = quillParts('quill', 'in', L.quill, in.T_PT, rgb_mass('sun', in, L.s1.ds,
 inter = quillParts('inter', 'mid', L.inter, in.T_PT * L.t1.i, rgb_mass('sun', in, L.s2.ds, L.s2.b), in);
 [prop, bearings] = propParts(L.prop, in);
 shafts = [quill, inter, prop];
+end
+
+function [meshes, planetary, shafts, bearings] = m3(L, in)
+% M3: two offset spur stages over two alike idler paths (gbd.arch.m3.run: inputShaft,
+% idlerShaft, propellerShaft). A mesh part is one of the two alike meshes of its stage and
+% the idler shaft part one of the two alike idler shafts, each at the loads of one path.
+s1 = L.s1;
+s2 = L.s2;
+beta = gbd.arch.stage.helixAngle('spur');
+meshes = [parallelMesh('stage1', '1', s1, beta, L.key.v_max(1), in), ...
+    parallelMesh('stage2', '2', s2, beta, L.key.v_max(2), in)];
+planetary = emptyOf('planetary');
+% the input pinion meshes with both idlers, at ±α from the line of centres: the
+% resultant of the two meshes is 2|cos α| times one
+k = 2 * abs(cos(L.g.alpha));
+both = struct('Ft', k * s1.r.Ft, 'Fr', k * s1.r.Fr);
+[inp, inpBearings] = gearShaftParts('inp', 'in', L.inp, in.T_PT, L.inp.L, ...
+    rgb_mass('pinion', in, s1.g.d1, s1.b), both, in);
+% the idler shaft: its gear at x_2 and its pinion at x_3 moved to one disc at mid-span,
+% m_d = sum of m_k 16 x_k^2 (L - x_k)^2/L^4, which gives the Dunkerley sum of gearShaft
+% for any section; its transverse load the larger of its two mesh forces
+q = L.idler;
+m = [rgb_mass('gear2', in, s1.g.d2, s1.b), rgb_mass('pinion', in, s2.g.d1, s2.b)];
+m_d = sum(m .* 16 .* q.x.^2 .* (q.L - q.x).^2) / q.L^4;
+r = s1.r;
+if hypot(s2.r.Ft, s2.r.Fr) > hypot(s1.r.Ft, s1.r.Fr)
+    r = s2.r;
+end
+[idler, idlerBearings] = gearShaftParts('idler', 'mid', q, in.T_PT * L.t.u1 / 2, q.L, m_d, r, in);
+[prop, propBearings] = propParts(L.prop, in, rgb_mass('gear2', in, s2.g.d2, s2.b));
+shafts = [inp, idler, prop];
+bearings = [inpBearings, idlerBearings, propBearings];
 end
 
 function [meshes, planetary, shafts, bearings] = m4(L, in)

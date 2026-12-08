@@ -27,6 +27,50 @@ classdef PartsTest < matlab.unittest.TestCase
             tc.verifyEqual(P.planetary.Ts, res.R.in.T_PT * 112 / 31, 'RelTol', 1e-12);
         end
 
+        function testOffsetCompoundParts(tc)
+            % M3: a mesh of each spur stage, the input, idler and propeller shafts and their
+            % seven bearings. The rows of the second stage name its gears 3 and 4. The input
+            % shaft carries the resultant of its two meshes, the idler shaft the larger of
+            % its two; the idler's gear and pinion are one disc of its critical speed model,
+            % which gives their Dunkerley sum (gbd.arch.layout.gearShaft) for any section.
+            res = designCase('M3');
+            P = gbd.arch.parts(res);
+            L = res.R.best;
+            in = res.R.in;
+            tc.verifyEqual({P.meshes.key}, {'stage1', 'stage2'});
+            tc.verifyEqual({P.meshes.entry}, {'stage1', 'stage2'});
+            tc.verifyEqual({P.meshes.tag}, {'', ''});
+            tc.verifyEmpty(P.planetary);
+            tc.verifyEqual({P.shafts.key}, {'inp', 'idler', 'prop'});
+            tc.verifyEqual({P.shafts.tag}, {'in', 'mid', 'prop'});
+            tc.verifyEqual({P.bearings.key}, {'inp_roller', 'inp_QJ', 'idler_roller', 'idler_QJ', ...
+                'prop_QJ', 'prop_roller_out', 'prop_roller_in'});
+            tc.verifyEqual({P.bearings.tag}, {'in,roller', 'in,QJ', 'mid,roller', 'mid,QJ', ...
+                'prop,QJ', 'prop,outer', 'prop,inner'});
+            tc.verifySubstring(P.meshes(1).label_tr, sprintf('%d/%d', L.t.z1, L.t.z2));
+            tc.verifySubstring(P.meshes(2).label_en, sprintf('%d/%d', L.t.z3, L.t.z4));
+            tc.verifyEqual(P.meshes(1).T1, in.T_PT / 2, 'RelTol', 1e-12);       % one path
+            for j = 1:2
+                name = sprintf('S_F,%d', j + 2);
+                tc.verifyEqual(traceValue(res, 'stage2', name), P.meshes(2).ref.r.(sprintf('S_F%d', j)), ...
+                    'RelTol', 1e-12, name);
+                tc.verifyEqual(traceValue(res, 'stage2', [name ',st']), ...
+                    P.meshes(2).ref.rs.(sprintf('S_F%d', j)), 'RelTol', 1e-12, [name ',st']);
+            end
+            F = [hypot(L.s1.r.Ft, L.s1.r.Fr), hypot(L.s2.r.Ft, L.s2.r.Fr)];
+            tc.verifyEqual(P.shafts(1).F_r, 2 * abs(cos(L.g.alpha)) * F(1), 'RelTol', 1e-12);
+            x = P.shafts(2);
+            tc.verifyEqual(x.F_r, max(F), 'RelTol', 1e-12);
+            tc.verifyEqual([x.T, x.n], [in.T_PT * L.t.u1 / 2, in.n_PT / L.t.u1], 'RelTol', 1e-12);
+            tc.verifyEqual([x.crit.L, x.crit.x], [L.idler.L, L.idler.L / 2]);
+            m = [rgb_mass('gear2', in, L.s1.g.d2, L.s1.b), rgb_mass('pinion', in, L.s2.g.d1, L.s2.b)];
+            tc.verifyEqual(twoDiscs(x.d_o, x.d_i, x.crit.L, L.idler.x, m, in), x.ref.n_cr, 'RelTol', 1e-9);
+            for d = x.d_o * [1.1, 1.5]
+                tc.verifyEqual(critical_speed('simply_supported', d, x.d_i, x.crit.L, x.crit.m_d, [], in), ...
+                    twoDiscs(d, x.d_i, x.crit.L, L.idler.x, m, in), 'RelTol', 1e-9, sprintf('d_o %g mm', d));
+            end
+        end
+
         function testRecomputedPartsEqualTheStoredDesign(tc)
             C = gbd.arch.catalog();
             for code = {C.code}
@@ -113,8 +157,10 @@ function verifyTagInTrace(tc, res, kind, e, what)
 % the tag added to its name, holds the value the part stored.
 switch kind
     case 'meshes'
+        % rows that name no gear: the second stage of M3 names its gears 3 and 4
+        % (testOffsetCompoundParts)
         tc.verifyEqual(traceValue(res, e.entry, traceName('S_H', e.tag)), e.ref.r.S_H, 'RelTol', 1e-12, what);
-        tc.verifyEqual(traceValue(res, e.entry, traceName('S_F,1,st', e.tag)), e.ref.rs.S_F1, ...
+        tc.verifyEqual(traceValue(res, e.entry, traceName('S_H,st', e.tag)), e.ref.rs.S_H, ...
             'RelTol', 1e-12, what);
     case 'shafts'
         tc.verifyEqual(traceValue(res, e.entry, traceName('d_o', e.tag)), e.d_o, 'RelTol', 1e-12, what);
@@ -122,6 +168,16 @@ switch kind
     case 'bearings'
         tc.verifyEqual(traceValue(res, e.entry, traceName('p', e.tag)), e.ref.p, 'RelTol', 1e-12, what);
 end
+end
+
+function n = twoDiscs(d_o, d_i, L, x, m, in)
+% The first bending critical speed [rpm] of a shaft of span L [mm] between rigid bearings
+% with discs of masses m [kg] at x [mm]: each disc with the stiffness 3 E I L/(x² (L − x)²)
+% and the shaft's own mass (legacy critical_speed without a disc) by Dunkerley's formula.
+I = pi / 64 * (d_o^4 - d_i^4);
+w_s = critical_speed('simply_supported', d_o, d_i, L, 0, [], in) * 2 * pi / 60;
+k = 3 * in.shaft_E * I * L ./ (x.^2 .* (L - x).^2) * 1e3;
+n = 60 / (2 * pi) / sqrt(1 / w_s^2 + sum(m ./ k));
 end
 
 function verifyNumbers(tc, actual, expected, what)

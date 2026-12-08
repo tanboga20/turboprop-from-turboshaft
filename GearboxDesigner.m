@@ -306,10 +306,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistoryClearButton
         ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
         ArchitectureDetail      % the whole state of the row selected in it
-        ViewAxes
-        ViewCaption
-        ViewHint                % the mouse actions of the 3-D view, under its caption
-        ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
         OutputFolderField
         OutputFolderButton
         ScriptButton
@@ -335,6 +331,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
         % (toolPage) when it is not yet built
         ResultCard              % uihtml: the card of the selected design (design.result)
         SummaryTable            % the selected design of each group (planet count)
+        ViewAxes                % the 3-D view (design.view): the axes of its drawing
+        ViewCaption             % the line of the design drawn and its mass
+        ViewHint                % the mouse actions, under the caption
+        ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
         TraceTree               % the trace (design.trace): a node per trace entry
         TraceDetail             % uihtml: the selected trace entry
     end
@@ -363,14 +363,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % of the trace, pixels (texImage)
         HIGHLIGHT_COLOR = [1 0.925 0.608]   % a field shown from a conflict (#ffec9b)
         HISTORY_SIZE = 50       % runs the history keeps
-        VIEW_GAIN = 0.4         % rotation of the 3-D view, degrees per pixel of drag
-        VIEW_ZOOM = 1.15        % zoom of the 3-D view per wheel step, on the view angle
-        VIEW_ZOOM_TIME = 0.1    % a wheel event this long after the last one, seconds,
-                                % makes a whole step; a sooner one the part dt/0.1
-        VIEW_ZOOM_RANGE = [0.1 3]   % view angle of the 3-D view, times the fitted one
-        VIEW_ELEVATION = 89     % largest elevation of the 3-D view either way, degrees
-        VIEW_DOUBLE_CLICK = [0.5 4] % a second left press within these seconds and pixels
-                                % of a first one that dragged no farther: a double-click
+        % the mouse control of the 3-D view (gbd.tools.design.ViewPage)
+        VIEW_GAIN = gbd.tools.design.ViewPage.VIEW_GAIN
+        VIEW_ZOOM = gbd.tools.design.ViewPage.VIEW_ZOOM
+        VIEW_ZOOM_TIME = gbd.tools.design.ViewPage.VIEW_ZOOM_TIME
+        VIEW_ZOOM_RANGE = gbd.tools.design.ViewPage.VIEW_ZOOM_RANGE
+        VIEW_ELEVATION = gbd.tools.design.ViewPage.VIEW_ELEVATION
+        VIEW_DOUBLE_CLICK = gbd.tools.design.ViewPage.VIEW_DOUBLE_CLICK
     end
 
     properties (Access = private)
@@ -392,17 +391,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % when the next callback goes through
         Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
         OutputFolder = ''
-        ViewLegend = []         % legend and labels of the 3-D view
-        ViewLabels = gobjects(1, 0)
-        ViewParts = []          % the parts and counts of the drawing in the 3-D view
-        ViewOverlay             % transparent 2-D axes over the 3-D view holding its legend
-        ViewCam = []            % the camera of the drawing shown (fittedCamera), [] for none
-        ViewDrag = []           % the drag going on: mode, start pixel, camera at its
-                                % start, world units per pixel; [] for none
-        ViewBusy = false        % a frame of a drag is being drawn
-        ViewWheelTime = -Inf    % time of the last wheel event over the 3-D view
-        ViewLastPress = []      % the last left press on the 3-D view: time, pixel and
-                                % how far its drag went; [] after any other press
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
         FeaShown = {}           % the {engine_id, Lang} the FEA page was built for
         FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
@@ -449,18 +437,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
         FEA_TREE_WIDTH = 320                % tree column of the FEA page, pixels
-        VIEW_MARGIN = 1.04                  % room around the sphere of a fitted 3-D view
-        VIEW_DISTANCE = 20                  % camera of the 3-D view, sphere radii away
         STATUS_BG = [0.910 0.925 0.945]     % the status bar
         MENU_WIDTH = 260                    % the menu column, pixels (0 collapsed)
         ENGINE_WIDTH = 560                  % the column of the input steps, pixels
         GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
-        HOSTED = {'design.engine', 'design.arch', 'design.view', ...
+        HOSTED = {'design.engine', 'design.arch', ...
             'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages built with the window (hostPage)
-        RESULT_PAGES = {'design.result', 'design.trace'}    % the pages that show the
-                                % design result, in the order they render it, built at
-                                % their first opening or the first result
+        RESULT_PAGES = {'design.result', 'design.view', 'design.trace'}  % the pages
+                                % that show the design result, in the order they render
+                                % it, built at their first opening or the first result
         STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
             'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
         START_TOOL = 'design.engine'
@@ -865,20 +851,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function resetView(app)
-            % "Görünümü sıfırla": the drawing shown from its default view, as fitted when
-            % it was drawn (fittedCamera); nothing without a drawing.
-            if isempty(app.ViewCam)
-                return
+            % "Görünümü sıfırla" of the 3-D view; nothing before its page is built.
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.resetView();
             end
-            endViewDrag(app);
-            app.ViewLastPress = [];
-            c = app.ViewCam;
-            c.az = c.home(1);
-            c.el = c.home(2);
-            c.angle = c.fit;
-            c.pan = [0 0];
-            app.ViewCam = c;
-            applyViewCamera(app);
         end
     end
 
@@ -1120,9 +1097,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~strcmp(e.id, app.Current)
                 P = toolPage(app, e.id);
                 if ~isempty(app.Current)
-                    if strcmp(app.Current, 'design.view')
-                        endViewDrag(app);
-                    end
                     Q = app.Pages(app.Current);
                     Q.Root.Visible = 'off';
                     shown(Q, false);
@@ -1214,8 +1188,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     buildEnginePage(app, root);
                 case 'design.arch'
                     buildArchPage(app, root);
-                case 'design.view'
-                    buildViewPage(app, root);
                 case 'design.history'
                     buildHistoryPage(app, root);
                 case 'design.fea'
@@ -1252,6 +1224,22 @@ classdef GearboxDesigner < matlab.apps.AppBase
             h = toolPage(app, 'design.result').SummaryTable;
         end
 
+        function h = get.ViewAxes(app)
+            h = toolPage(app, 'design.view').ViewAxes;
+        end
+
+        function h = get.ViewCaption(app)
+            h = toolPage(app, 'design.view').ViewCaption;
+        end
+
+        function h = get.ViewHint(app)
+            h = toolPage(app, 'design.view').ViewHint;
+        end
+
+        function h = get.ViewResetButton(app)
+            h = toolPage(app, 'design.view').ViewResetButton;
+        end
+
         function h = get.TraceTree(app)
             h = toolPage(app, 'design.trace').TraceTree;
         end
@@ -1264,112 +1252,34 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ mouse of the 3-D view
     methods (Hidden)
         function viewPress(app, pos, kind)
-            % A button pressed at pos (figure pixels) with the SelectionType kind. Over
-            % the 3-D view, its tool open and a drawing shown: 'normal' (left button)
-            % starts a rotation, 'alt' (right button) and 'extend' (shift + left, middle
-            % button) a pan, a double-click resets the view. R2023b gives 'open' only to
-            % a second press on the very same pixel within 400 ms, so a second left
-            % press within VIEW_DOUBLE_CLICK seconds and pixels of a first one whose
-            % drag went no farther is a double-click too. Elsewhere nothing, so the
-            % other pages and controls keep their mouse. A press ends a drag whose
-            % release never came.
-            endViewDrag(app);
-            last = app.ViewLastPress;
-            app.ViewLastPress = [];
-            if ~overView(app, pos)
-                return
+            % The mouse handlers of the 3-D view, as the figure calls them, passed to its
+            % page (gbd.tools.design.ViewPage), which acts only while its tool is open;
+            % nothing before the page is built.
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewPress(pos, kind);
             end
-            kind = char(kind);
-            if strcmp(kind, 'normal')
-                t = app.ViewClockFcn();
-                near = app.VIEW_DOUBLE_CLICK;
-                if ~isempty(last) && t - last.time <= near(1) && norm(pos(1:2) - last.pos) <= near(2) ...
-                        && last.travel <= near(2)
-                    resetView(app);
-                    return
-                end
-                app.ViewLastPress = struct('time', t, 'pos', pos(1:2), 'travel', 0);
-            elseif strcmp(kind, 'open')
-                resetView(app);
-                return
-            end
-            mode = 'pan';
-            if strcmp(kind, 'normal')
-                mode = 'rotate';
-            end
-            [~, scale] = viewPixel(app, pos);
-            app.ViewDrag = struct('mode', mode, 'start', pos(1:2), 'cam', app.ViewCam, 'scale', scale);
-            app.UIFigure.WindowButtonMotionFcn = @(f, ~) viewMove(app, f.CurrentPoint);
         end
 
         function viewMove(app, pos)
-            % The pointer at pos during a drag (the figure passes its latest position):
-            % the camera of the whole drag from its start to pos, then a frame. An event
-            % that arrives while a frame is drawn is dropped, not queued: the next one,
-            % or the release, carries the whole drag again. The frame may close the
-            % window: then nothing is left to do.
-            if isempty(app.ViewDrag) || app.ViewBusy
-                return
-            end
-            app.ViewBusy = true;
-            try
-                dragTo(app, pos);
-                app.ViewFrameFcn();
-            catch err
-                if isvalid(app)
-                    app.ViewBusy = false;
-                end
-                rethrow(err);
-            end
-            if isvalid(app)
-                app.ViewBusy = false;
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewMove(pos);
             end
         end
 
         function viewRelease(app, pos)
-            % The button released at pos: the drag ends there, drawn even when its last
-            % motion event was dropped.
-            if isempty(app.ViewDrag)
-                return
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewRelease(pos);
             end
-            dragTo(app, pos);
-            endViewDrag(app);
-            app.ViewFrameFcn();
         end
 
         function viewScroll(app, pos, count)
-            % A wheel event at pos over the 3-D view. R2023b sends count = ±1 for every
-            % browser wheel event, whatever its size, and merges the events that wait,
-            % so the step follows the time since the last event, not a count of notches:
-            % an event VIEW_ZOOM_TIME or more after the last one (a notch of a wheel
-            % turned notch by notch) multiplies the view angle by VIEW_ZOOM^count, a
-            % sooner one by the part dt/VIEW_ZOOM_TIME of that step, so a fast spin or a
-            % touchpad zooms smoothly, at most about VIEW_ZOOM^10 a second. count < 0,
-            % the wheel turned away from the user, zooms in; the angle stays within
-            % VIEW_ZOOM_RANGE times the fitted one. It zooms toward the cursor: the
-            % point under it keeps its pixel, the pan taking the shift. No event is
-            % dropped; a drag going on goes on from here.
-            if ~overView(app, pos) || count == 0
-                return
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewScroll(pos, count);
             end
-            t = app.ViewClockFcn();
-            share = min(max((t - app.ViewWheelTime) / app.VIEW_ZOOM_TIME, 0), 1);
-            app.ViewWheelTime = t;
-            c = app.ViewCam;
-            angle = min(max(c.angle * app.VIEW_ZOOM ^ (count * share), app.VIEW_ZOOM_RANGE(1) * c.fit), ...
-                app.VIEW_ZOOM_RANGE(2) * c.fit);
-            ratio = tand(angle / 2) / tand(c.angle / 2);
-            [offset, scale] = viewPixel(app, pos);
-            c.pan = c.pan + offset * scale * (1 - ratio);
-            c.angle = angle;
-            app.ViewCam = c;
-            if ~isempty(app.ViewDrag)
-                app.ViewDrag.start = pos(1:2);
-                app.ViewDrag.cam = c;
-                app.ViewDrag.scale = scale * ratio;
-            end
-            applyViewCamera(app);
-            app.ViewFrameFcn();
         end
     end
 
@@ -1382,6 +1292,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
             fig.CloseRequestFcn = @(~, ~) delete(app);
             fig.WindowKeyPressFcn = @(~, e) onKey(app, e);
+            % the mouse of the 3-D view: its page acts on it only (viewPress)
+            fig.WindowButtonDownFcn = @(f, ~) viewPress(app, f.CurrentPoint, f.SelectionType);
+            fig.WindowButtonUpFcn = @(f, ~) viewRelease(app, f.CurrentPoint);
+            fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
             app.UIFigure = fig;
             bindText(app, fig, 'Name', 'ui_title');
             main = uigridlayout(fig, [3 1], 'RowHeight', {56, '1x', 24}, 'Padding', [0 0 0 0], ...
@@ -1639,44 +1553,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.ArchView = gbd.ui.architectureView(root);
             app.ArchitectureTable = app.ArchView.table;
             app.ArchitectureDetail = app.ArchView.detail;
-        end
-
-        function buildViewPage(app, root)
-            % The 3-D view: its caption, the line of its mouse actions with the reset
-            % button, then a borderless panel holding the axes and, over it in the same
-            % cell, the transparent axes of its legend. The figure's mouse callbacks act
-            % on the view only (viewPress). Two quirks of R2023b set this layout: a
-            % second 'fit' row above a uiaxes in one grid is drawn in the middle of the
-            % axes, so the caption and the line share one grid in the 'fit' row; and a
-            % zoomed or panned drawing paints over the whole grid of its axes, so the
-            % axes sit in a panel, which keeps the drawing in its cell.
-            g = uigridlayout(root, [2 1], 'RowHeight', {'fit', '1x'}, ...
-                'Padding', [14 10 14 6], 'RowSpacing', 4, 'BackgroundColor', app.WHITE);
-            head = place(uigridlayout(g, [2 2], 'RowHeight', {'fit', 'fit'}, ...
-                'ColumnWidth', {'1x', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 4, ...
-                'ColumnSpacing', 10, 'BackgroundColor', app.WHITE), 1, 1);
-            app.ViewCaption = place(uilabel(head, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
-                'FontColor', app.MUTED), 1, [1 2]);
-            app.ViewHint = place(uilabel(head, 'FontSize', 11.5, 'FontColor', app.FAINT, ...
-                'WordWrap', 'on', 'Visible', 'off'), 2, 1);    % shown with a drawing
-            bindText(app, app.ViewHint, 'Text', 'ui_view_hint');
-            app.ViewResetButton = place(uibutton(head, 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) resetView(app)), 2, 2);
-            bindText(app, app.ViewResetButton, 'Text', 'ui_view_reset');
-            panel = place(uipanel(g, 'BorderType', 'none', 'BackgroundColor', app.WHITE), 2, 1);
-            cell = uigridlayout(panel, [1 1], 'Padding', [0 0 0 0], 'BackgroundColor', app.WHITE);
-            app.ViewAxes = place(uiaxes(cell), 1, 1);
-            app.ViewOverlay = place(uiaxes(cell, 'Color', 'none', 'HitTest', 'off', ...
-                'PickableParts', 'none'), 1, 1);
-            for ax = [app.ViewAxes, app.ViewOverlay]
-                ax.Toolbar.Visible = 'off';
-                disableDefaultInteractivity(ax);    % the app's own mouse control instead
-                axis(ax, 'off');
-            end
-            fig = app.UIFigure;
-            fig.WindowButtonDownFcn = @(f, ~) viewPress(app, f.CurrentPoint, f.SelectionType);
-            fig.WindowButtonUpFcn = @(f, ~) viewRelease(app, f.CurrentPoint);
-            fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
         end
 
         function buildReportPage(app, root)
@@ -2511,7 +2387,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             for j = 1:size(buttons, 1)
                 setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
             end
-            labelView(app, app.Result, stale);
             refreshHeader(app);
             seen = [app.ResultVersion, stale];
             if ~isequal(seen, app.DesignSeen)
@@ -2681,7 +2556,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % Every view of the result res as just run (not stale): the card, the table,
             % the comparison of the architectures, the 3-D view and the trace; [] for none.
             app.ArchView.update(res, app.Lang);
-            drawView(app, res);
             stale = ~isempty(res) && res.revision ~= app.Reg.revision();
             for id = app.RESULT_PAGES
                 if isKey(app.Pages, id{1})
@@ -2699,211 +2573,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.ArchitectureTable.Selection = selected(1);
                 app.ArchitectureTable.SelectionChangedFcn(app.ArchitectureTable, []);
             end
-            labelView(app, app.Result, resultsStale(app));
-        end
-
-        function drawView(app, res)
-            % The 3-D view of the selected design of res, drawn by the draw of its
-            % architecture (gbd.arch.catalog), with a legend of its parts and the
-            % directions of the power flow at the points the drawing gives, seen through
-            % its fitted camera (fittedCamera), which the mouse then moves (viewPress).
-            % Every redraw starts from automatic camera modes: without a design the axes
-            % is as a fresh one, so its message stands in the middle whatever the last
-            % drawing's camera was. The hint line and the reset button go with a drawing.
-            ax = app.ViewAxes;
-            delete(app.ViewLegend);
-            app.ViewLegend = [];
-            cla(app.ViewOverlay);
-            app.ViewLabels = gobjects(1, 0);
-            app.ViewParts = [];
-            endViewDrag(app);
-            app.ViewCam = [];
-            app.ViewLastPress = [];
-            app.ViewWheelTime = -Inf;
-            cla(ax);
-            set(ax, 'CameraPositionMode', 'auto', 'CameraTargetMode', 'auto', ...
-                'CameraUpVectorMode', 'auto', 'CameraViewAngleMode', 'auto');
-            L = designOf(res);
-            if isempty(L)
-                set(ax, 'XLimMode', 'auto', 'YLimMode', 'auto', 'ZLimMode', 'auto', ...
-                    'DataAspectRatioMode', 'auto', 'PlotBoxAspectRatioMode', 'auto');
-                view(ax, 2);
-                axis(ax, 'off');
-                app.ViewLabels = text(ax, 0.5, 0.5, '', 'Units', 'normalized', 'FontSize', 13, ...
-                    'Color', app.FAINT, 'HorizontalAlignment', 'center');
-            else
-                a = gbd.arch.byCode(res.catalog, res.arch);
-                p = a.draw(ax, L);                  % sets its own view and lights
-                lights = lightsOf(ax);              % before the limits move its camera
-                axis(ax, 'tight');
-                app.ViewParts = struct('parts', {p.parts}, 'counts', p.counts);
-                % the legend in the overlay: in the 3-D axes it is drawn again at every
-                % change of the camera, a third of the cost of a frame of the study; it
-                % takes no mouse (no menu, no item clicks), so a drag may start on it
-                app.ViewLegend = legend(app.ViewOverlay, legendProxies(app.ViewOverlay, p.h), ...
-                    repmat({''}, 1, numel(p.h)), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
-                set(app.ViewLegend, 'PickableParts', 'none', 'HitTest', 'off', 'ItemHitFcn', '', ...
-                    'ContextMenu', []);
-                gray = [0.35 0.38 0.44];
-                app.ViewLabels = [ ...
-                    text(ax, p.input(1), p.input(2), p.input(3), '', 'HorizontalAlignment', 'center', ...
-                        'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray), ...
-                    text(ax, p.output(1), p.output(2), p.output(3), '', 'HorizontalAlignment', 'center', ...
-                        'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray)];
-                ax.DataAspectRatio = ax.DataAspectRatio;    % kept as drawn: the camera's space
-                app.ViewCam = fittedCamera(app, lights);
-                applyViewCamera(app);
-            end
-            setIf(app.ViewResetButton, 'Enable', onOff(~isempty(app.ViewCam)));
-            setIf(app.ViewHint, 'Visible', onOff(~isempty(app.ViewCam)));
-            labelView(app, res, false);             % a result just drawn is not stale
-        end
-
-        function c = fittedCamera(app, lights)
-            % The default camera of the drawing just made in the 3-D view, from the
-            % drawing alone. In the camera's space (data units divided by the data
-            % aspect ratio), the smallest sphere around every point drawn, the anchors
-            % of the labels included (enclosingSphere), gives the centre the camera
-            % turns about and looks at. The camera looks from the drawing's own view
-            % (its elevation within ±VIEW_ELEVATION), VIEW_DISTANCE radii away, with the
-            % view angle at which the sphere with VIEW_MARGIN room fills the smaller
-            % side of the axes (an orthographic view angle spans that side, whatever
-            % the aspect). The size of the axes plays no part, so a drawing made while
-            % its page is hidden, or the axes not laid out, fits as one made in view; no
-            % part leaves the view at any orientation. lights (lightsOf) are the
-            % drawing's lights where they stand to its own camera; applyViewCamera keeps
-            % them there, so they move with the camera.
-            ax = app.ViewAxes;
-            dar = ax.DataAspectRatio;
-            [centre, r] = enclosingSphere(drawnPoints(ax) ./ dar);
-            if ~(r > 0)
-                r = 1;
-            end
-            v = ax.View;
-            home = [v(1), min(max(v(2), -app.VIEW_ELEVATION), app.VIEW_ELEVATION)];
-            fit = 2 * atand(app.VIEW_MARGIN / app.VIEW_DISTANCE);
-            c = struct('centre', centre, 'dar', dar, 'dist', app.VIEW_DISTANCE * r, 'fit', fit, ...
-                'home', home, 'az', home(1), 'el', home(2), 'angle', fit, 'pan', [0 0], ...
-                'lights', lights);
-        end
-
-        function applyViewCamera(app)
-            % The camera of ViewCam on the axes: its target the drawing's centre moved by
-            % the pan (along the right and the up of the screen), the camera dist away
-            % from it along the view (az, el), z up; all in the camera's space (data
-            % units divided by the data aspect ratio). Each light keeps where it stands
-            % to the camera: the headlight at the camera, as in CAD viewers, so a turned
-            % drawing is lit as at rest.
-            c = app.ViewCam;
-            [back, right, up] = viewBasis(c.az, c.el);
-            target = c.centre + c.pan(1) * right + c.pan(2) * up;
-            set(app.ViewAxes, 'CameraTarget', target .* c.dar, ...
-                'CameraPosition', (target + c.dist * back) .* c.dar, ...
-                'CameraUpVector', [0 0 1], 'CameraViewAngle', c.angle);
-            for k = 1:numel(c.lights)
-                q = c.lights(k).q;
-                w = q(1) * right + q(2) * up + q(3) * back;
-                if c.lights(k).local
-                    w = target + c.dist * w;
-                end
-                c.lights(k).h.Position = w .* c.dar;
-            end
-        end
-
-        function dragTo(app, pos)
-            % The camera of the drag going on with the pointer at pos: the camera at its
-            % start turned (rotate) by VIEW_GAIN degrees per pixel of the way from the
-            % start, or moved in the view plane (pan) so that the drawing follows the
-            % pointer; the view angle as it is. At ±VIEW_ELEVATION the elevation stops
-            % and the drag goes on from there, so the way back turns the view at once.
-            % A rotation notes how far it went from its press (a double-click's first
-            % press may not drag).
-            d = app.ViewDrag;
-            c = app.ViewCam;
-            way = pos(1:2) - d.start;
-            if strcmp(d.mode, 'rotate')
-                c.az = d.cam.az - app.VIEW_GAIN * way(1);
-                c.el = d.cam.el - app.VIEW_GAIN * way(2);
-                if abs(c.el) > app.VIEW_ELEVATION
-                    c.el = sign(c.el) * app.VIEW_ELEVATION;
-                    app.ViewDrag.cam.el = c.el;
-                    app.ViewDrag.start(2) = pos(2);
-                end
-                if ~isempty(app.ViewLastPress)
-                    app.ViewLastPress.travel = max(app.ViewLastPress.travel, ...
-                        norm(pos(1:2) - app.ViewLastPress.pos));
-                end
-            else
-                c.pan = d.cam.pan - d.scale * way;
-            end
-            app.ViewCam = c;
-            applyViewCamera(app);
-        end
-
-        function endViewDrag(app)
-            % No drag: the figure no longer calls the motion handler.
-            app.ViewDrag = [];
-            fig = app.UIFigure;
-            if ~isempty(fig) && isvalid(fig) && ~isempty(fig.WindowButtonMotionFcn)
-                fig.WindowButtonMotionFcn = '';
-            end
-        end
-
-        function tf = overView(app, pos)
-            % pos (figure pixels) lies over the 3-D view, its tool open and a drawing
-            % shown.
-            tf = ~isempty(app.ViewCam) && strcmp(app.Current, 'design.view');
-            if tf
-                p = getpixelposition(app.ViewAxes, true);
-                tf = all(pos(1:2) >= p(1:2) & pos(1:2) <= p(1:2) + p(3:4));
-            end
-        end
-
-        function [offset, scale] = viewPixel(app, pos)
-            % The offset of pos (figure pixels) from the centre of the camera's viewport
-            % (the axes' InnerPosition), in pixels, and the world units per pixel of the
-            % camera now (its view angle spans the smaller side of the viewport).
-            ax = app.ViewAxes;
-            box = getpixelposition(ax, true);
-            inner = ax.InnerPosition;
-            outer = ax.Position;
-            offset = pos(1:2) - (box(1:2) + inner(1:2) - outer(1:2) + inner(3:4) / 2);
-            c = app.ViewCam;
-            scale = 2 * c.dist * tand(c.angle / 2) / min(inner(3:4));
-        end
-
-        function labelView(app, res, stale)
-            % Caption, legend and labels of the 3-D view of res in the language of the
-            % interface; no caption when res has no design or none is drawn. The caption
-            % is the line of the design's description (gbd.arch.catalog) and its mass,
-            % the legend the text of each part drawn (gbd.viz.partTexts).
-            lang = app.Lang;
-            T = gbd.ui.str(lang);
-            L = designOf(res);
-            if isempty(L) || isempty(app.ViewLegend)
-                setIf(app.ViewCaption, 'Text', '');
-                if isempty(app.ViewLegend) && ~isempty(app.ViewLabels)
-                    hint = T.ui_view_none;
-                    if ~isempty(res)
-                        hint = T.ui_view_failed;            % a run without a design
-                    end
-                    setIf(app.ViewLabels(1), 'String', hint);
-                end
-                return
-            end
-            a = gbd.arch.byCode(res.catalog, res.arch);
-            d = a.describe(L, lang);
-            caption = sprintf(T.ui_view_caption, d.line, gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
-            color = app.MUTED;
-            if stale
-                caption = [T.ui_stale_mark ' ' caption];
-                color = app.AMBER;
-            end
-            setIf(app.ViewCaption, 'Text', caption);
-            setIf(app.ViewCaption, 'FontColor', color);
-            setIf(app.ViewLegend, 'String', gbd.viz.partTexts(app.ViewParts, lang));
-            setIf(app.ViewLabels(1), 'String', T.fig_from_turbine);
-            setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
         end
 
         function onLanguageChosen(app, lang)
@@ -3321,118 +2990,6 @@ function L = designOf(res)
 L = [];
 if ~isempty(res) && ~isempty(res.R) && isfield(res.R, 'best')
     L = res.R.best;
-end
-end
-
-function P = drawnPoints(ax)
-% Every point drawn in ax (n x 3, data units): the vertices of its surfaces, patches and
-% lines and the anchors of its texts placed in data units; none with a NaN.
-P = zeros(0, 3);
-for h = reshape(findobj(ax, 'Type', 'surface'), 1, [])
-    [x, y, z] = deal(h.XData, h.YData, h.ZData);
-    if isvector(x) && ~isequal(size(x), size(z))
-        [x, y] = meshgrid(x, y);
-    end
-    P = [P; x(:), y(:), z(:)]; %#ok<AGROW>
-end
-for h = reshape(findobj(ax, 'Type', 'patch'), 1, [])
-    V = h.Vertices;
-    V(:, end + 1:3) = 0;
-    P = [P; V]; %#ok<AGROW>
-end
-for h = reshape(findobj(ax, 'Type', 'line'), 1, [])
-    z = h.ZData;
-    if isempty(z)
-        z = zeros(size(h.XData));
-    end
-    P = [P; h.XData(:), h.YData(:), z(:)]; %#ok<AGROW>
-end
-for h = reshape(findobj(ax, 'Type', 'text'), 1, [])
-    if strcmp(h.Units, 'data')
-        q = h.Position;
-        q(end + 1:3) = 0;
-        P = [P; q]; %#ok<AGROW>
-    end
-end
-P = P(all(isfinite(P), 2), :);
-end
-
-function [back, right, up] = viewBasis(az, el)
-% Unit vectors of the view (az, el) of MATLAB (view) in the camera's space: from the
-% target toward the camera, and the right and the up of the screen.
-back = [sind(az) * cosd(el), -cosd(az) * cosd(el), sind(el)];
-right = [cosd(az), sind(az), 0];
-up = cross(right, -back);
-end
-
-function [c, r] = enclosingSphere(P)
-% The smallest sphere around the points P (n x 3): its centre c and radius r. The search
-% (fminsearch from the middle of their box, run again from where it stopped) looks at the
-% vertices of their convex hull only, or at all points when no hull can be made; r is
-% then the largest distance from c to any point, so the sphere holds every point
-% whatever the search reached.
-c = [0 0 0];
-r = 0;
-if isempty(P)
-    return
-end
-c = (min(P, [], 1) + max(P, [], 1)) / 2;
-H = P;
-try
-    H = P(unique(convhulln(P)), :);
-catch                                       % flat, or too few points: all of them
-end
-far = @(x) max(sum((H - x) .^ 2, 2));
-s = sqrt(far(c));
-if s > 0
-    opts = optimset('Display', 'off', 'TolX', 1e-7 * s, 'TolFun', 1e-10 * s ^ 2, ...
-        'MaxFunEvals', 4000, 'MaxIter', 4000);
-    for pass = 1:3
-        c = fminsearch(far, c, opts);
-    end
-end
-r = sqrt(max(sum((P - c) .^ 2, 2)));
-end
-
-function L = lightsOf(ax)
-% The lights of ax where they stand to its camera, in the camera's space (data units
-% divided by the data aspect ratio): for each its handle, whether it is local, and q, its
-% offset from the camera's target along the right, the up and the back of the screen in
-% units of the camera's distance (a local light; the headlight is [0 0 1]), or its
-% direction along them (a light at infinity).
-dar = ax.DataAspectRatio;
-target = ax.CameraTarget ./ dar;
-dist = norm(ax.CameraPosition ./ dar - target);
-v = ax.View;
-[back, right, up] = viewBasis(v(1), v(2));
-L = struct('h', {}, 'local', {}, 'q', {});
-for h = reshape(findobj(ax, 'Type', 'light'), 1, [])
-    w = h.Position ./ dar;
-    local = strcmp(h.Style, 'local');
-    if local
-        w = (w - target) / dist;
-    else
-        w = w / norm(w);
-    end
-    L(end + 1) = struct('h', h, 'local', local, 'q', [w * right.', w * up.', w * back.']); %#ok<AGROW>
-end
-end
-
-function h = legendProxies(ax, parts)
-% Copies of the objects parts in ax, without data: a legend of them shows the parts as
-% they are drawn, and is not drawn again when the camera of the parts' axes moves.
-h = gobjects(size(parts));
-for k = 1:numel(parts)
-    h(k) = copyobj(parts(k), ax);
-    switch h(k).Type
-        case 'patch'
-            set(h(k), 'Faces', [], 'Vertices', []);
-        case 'surface'
-            set(h(k), 'XData', nan(2), 'YData', nan(2), 'ZData', nan(2), 'CData', nan(2));
-        otherwise
-            set(h(k), 'XData', NaN, 'YData', NaN, 'ZData', NaN);
-    end
-    h(k).Tag = '';
 end
 end
 

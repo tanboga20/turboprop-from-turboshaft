@@ -1,0 +1,28 @@
+id;tr;en
+calc_input_missing;%s girilmemiş ya da bir sayı değil.;%s is not given or is not a number.
+calc_input_missing_action;%s: %s ile %s arasında bir değer girin.;%s: enter a value between %s and %s.
+calc_input_missing_any;%s: bir sayı girin.;%s: enter a number.
+calc_input_missing_min;%s: en az %s olan bir değer girin.;%s: enter a value of at least %s.
+calc_input_missing_max;%s: en çok %s olan bir değer girin.;%s: enter a value of at most %s.
+calc_input_low;%s izinli aralığın altında (en az %s).;%s is below its allowed range (at least %s).
+calc_input_low_action;%s: değeri artırın (en az %s).;%s: increase the value (at least %s).
+calc_input_high;%s izinli aralığın üstünde (en çok %s).;%s is above its allowed range (at most %s).
+calc_input_high_action;%s: değeri azaltın (en çok %s).;%s: decrease the value (at most %s).
+calc_input_choice;%s için seçilen değer listede yok.;The value chosen for %s is not in its list.
+calc_input_choice_action;%s: listeden bir değer seçin.;%s: choose a value from the list.
+calc_input_table;%s tablosu boş ya da boş, sayı olmayan veya negatif bir hücre tutuyor.;The table %s is empty or holds an empty, non-numeric or negative cell.
+calc_input_table_action;%s: her hücreye sıfır ya da daha büyük bir sayı girin.;%s: enter zero or a larger number in every cell.
+calc_reason_min;Gereken: değer ≥ sınır (değer %s, sınır %s).;Required: value ≥ limit (value %s, limit %s).
+calc_reason_max;Gereken: değer ≤ sınır (değer %s, sınır %s).;Required: value ≤ limit (value %s, limit %s).
+calc_part_mesh;%s. kademe: %s (%s);Stage %s: %s (%s)
+calc_part_pair;pinyon–çark;pinion–gear
+calc_part_pair_sp;güneş–planet;sun–planet
+calc_part_pair_pr;planet–halka;planet–ring
+calc_part_planetary;%s. kademe: güneş–planet–halka (%s), %s planet;Stage %s: sun–planet–ring (%s), %s planets
+calc_part_shaft_in;giriş mili;input shaft
+calc_part_shaft_mid;ara mil;intermediate shaft
+calc_part_shaft_prop;pervane mili;propeller shaft
+calc_part_bearing_roller;%s makaralı rulmanı;%s roller bearing
+calc_part_bearing_QJ;%s dört noktalı bilyalı rulmanı (QJ);%s four-point contact ball bearing (QJ)
+calc_part_bearing_outer;%s dış makaralı rulmanı;%s outer roller bearing
+calc_part_bearing_inner;%s iç makaralı rulmanı;%s inner roller bearing

@@ -312,8 +312,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ViewCaption
         ViewHint                % the mouse actions of the 3-D view, under its caption
         ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
-        TraceTree
-        TraceDetail             % uihtml: the selected trace entry
         OutputFolderField
         OutputFolderButton
         ScriptButton
@@ -332,6 +330,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ProgressDialog = []     % the progress dialog while a run is going on, else []
         History = []            % the run history, newest first (struct array)
         Highlighted = ''        % id of the field highlighted from a conflict, '' for none
+    end
+
+    properties (Dependent, SetAccess = private)
+        % the components of the pages of the design result: reading one builds its page
+        % (toolPage) when it is not yet built
+        TraceTree               % the trace (design.trace): a node per trace entry
+        TraceDetail             % uihtml: the selected trace entry
     end
 
     properties (SetAccess = private, Hidden)
@@ -354,7 +359,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
     end
 
     properties (Constant)
-        FORMULA_WIDTH = 480     % widest formula line of the trace view, pixels (texImage)
+        FORMULA_WIDTH = gbd.tools.design.TracePage.FORMULA_WIDTH    % widest formula line
+                                % of the trace, pixels (texImage)
         HIGHLIGHT_COLOR = [1 0.925 0.608]   % a field shown from a conflict (#ffec9b)
         HISTORY_SIZE = 50       % runs the history keeps
         VIEW_GAIN = 0.4         % rotation of the 3-D view, degrees per pixel of drag
@@ -385,8 +391,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         RunErrorKind = ''       % 'compute' or 'callback'; a callback's error also goes
                                 % when the next callback goes through
         Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
-        Formulas = struct('tr', {{}}, 'en', {{}})  % formula images per language (data
-                                % URI, width) of each trace entry, until the next run
         OutputFolder = ''
         ViewLegend = []         % legend and labels of the 3-D view
         ViewLabels = gobjects(1, 0)
@@ -452,8 +456,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ENGINE_WIDTH = 560                  % the column of the input steps, pixels
         GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
         HOSTED = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
-            'design.trace', 'design.history', 'design.fea', 'reports.report', ...
+            'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages built with the window (hostPage)
+        RESULT_PAGES = {'design.trace'}     % the pages that show the design result, in
+                                % the order they render it, built at the first result
         STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
             'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
         START_TOOL = 'design.engine'
@@ -475,9 +481,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if isempty(T)
                 T = gbd.tools.catalog();
             end
-            missing = setdiff(app.HOSTED, {T.id}, 'stable');
+            missing = setdiff([app.HOSTED, app.RESULT_PAGES], {T.id}, 'stable');
             if ~isempty(missing)
-                error('gbd:shell:tool', 'Tools lacks %s, whose pages the window hosts.', ...
+                error('gbd:shell:tool', 'Tools lacks %s, whose pages the window needs.', ...
                     strjoin(missing, ', '));
             end
             app.Tools = menuOrder(T, app.GROUPS);
@@ -749,11 +755,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refreshHistory(app, true);
             refresh(app);                           % the notes under the steps too
             relabelResults(app);
+            for id = app.RESULT_PAGES               % the result's texts: an error (a formula
+                if isKey(app.Pages, id{1})          % that cannot be drawn) goes to the caller
+                    relabel(app.Pages(id{1}));
+                end
+            end
             refreshOutputMessage(app);
             refreshStatus(app);
-            for P = values(app.Pages)               % the pages of their own: their texts
+            for id = setdiff(keys(app.Pages), app.RESULT_PAGES)     % the other pages
                 try
-                    relabel(P{1});
+                    relabel(app.Pages(id{1}));
                 catch err
                     reportError(app, err);
                 end
@@ -778,12 +789,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function n = traceNodeCount(app)
-            n = numel(findall(app.TraceTree, 'Type', 'uitreenode'));
+            P = toolPage(app, 'design.trace');
+            n = P.traceNodeCount();
         end
 
         function showTraceStep(app, k)
-            if ~isempty(app.Result)
-                showEntry(app, app.Result, k);
+            % Trace entry k of the result shown; nothing without a result.
+            P = builtPage(app, 'design.trace');
+            if ~isempty(P)
+                P.showTraceStep(k);
             end
         end
 
@@ -814,7 +828,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     section = gbd.fea.itemHtml(app.Fea.items(k, :), lang, app.FeaFigures.(lang){k});
                 end
                 if isequal(app.FeaTree.SelectedNodes, node)
-                    app.FeaDetail.HTMLSource = tracePage(section);
+                    app.FeaDetail.HTMLSource = gbd.tools.design.TracePage.pageHtml(section);
                 end
             catch err
                 if isequal(app.FeaTree.SelectedNodes, node)
@@ -1202,8 +1216,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     buildResultPage(app, root);
                 case 'design.view'
                     buildViewPage(app, root);
-                case 'design.trace'
-                    buildTracePage(app, root);
                 case 'design.history'
                     buildHistoryPage(app, root);
                 case 'design.fea'
@@ -1215,6 +1227,29 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 otherwise
                     error('gbd:shell:tool', 'The window hosts no page of the tool %s.', P.Id);
             end
+        end
+
+        function pageCallback(app, fcn)
+            % A callback of a page of the design result (a step chosen in the trace
+            % tree): fcn run; its error is the red status line under Compute, not an
+            % error of the callback, until this or another callback goes through.
+            try
+                fcn();
+                clearCallbackError(app);
+            catch err
+                showCallbackError(app, err);
+            end
+        end
+    end
+
+    % ================================================================ the pages' components
+    methods
+        function h = get.TraceTree(app)
+            h = toolPage(app, 'design.trace').TraceTree;
+        end
+
+        function h = get.TraceDetail(app)
+            h = toolPage(app, 'design.trace').TraceDetail;
         end
     end
 
@@ -1651,14 +1686,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
         end
 
-        function buildTracePage(app, root)
-            g = uigridlayout(root, [1 2], 'ColumnWidth', {250, '1x'}, ...
-                'Padding', [10 10 10 10], 'ColumnSpacing', 10, 'BackgroundColor', app.BG);
-            app.TraceTree = uitree(g, 'FontSize', 12.5, ...
-                'SelectionChangedFcn', @(~, e) onTraceSelected(app, e));
-            app.TraceDetail = uihtml(g);
-        end
-
         function buildReportPage(app, root)
             % The report's page: the outputs' sentence, the output folder, the HTML
             % report and the figures, the message of the outputs (OutputStatus). The
@@ -1781,6 +1808,31 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             if isempty(e)
                 error('gbd:shell:tool', 'There is no tool %s.', name);
+            end
+        end
+
+        function P = builtPage(app, id)
+            % The page of tool id when it is built; [] when it is not (none is built).
+            P = [];
+            if isKey(app.Pages, id)
+                P = app.Pages(id);
+            end
+        end
+
+        function ensureResultPages(app)
+            % The pages that show the design result (RESULT_PAGES), each built when it
+            % is not yet (toolPage), so that a result shown reaches every one of them;
+            % when one was built, the window is laid out before the result is drawn, so
+            % its components have the size of the window.
+            built = false;
+            for id = app.RESULT_PAGES
+                if ~isKey(app.Pages, id{1})
+                    toolPage(app, id{1});
+                    built = true;
+                end
+            end
+            if built
+                drawnow;
             end
         end
 
@@ -2558,17 +2610,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function showResult(app, res)
-            % Shows res in every result view, then takes it as the result. When it cannot
-            % be shown, every view shows the last result again, with its formula images
-            % (nothing before the first run; nothing either when even that fails, the
-            % last result then dropped), so no view shows a result the others do not;
-            % the error goes on to compute.
-            kept = app.Formulas;
-            app.Formulas = struct('tr', {{}}, 'en', {{}});
+            % Shows res in every result view, then takes it as the result; the pages of
+            % the result are built first when they are not yet (ensureResultPages). When
+            % it cannot be shown, every view shows the last result again (nothing before
+            % the first run; nothing either when even that fails, the last result then
+            % dropped), so no view shows a result the others do not; the error goes on
+            % to compute.
+            ensureResultPages(app);
             try
                 renderResults(app, res);
             catch err
-                app.Formulas = kept;
                 try
                     renderResults(app, app.Result);
                 catch
@@ -2584,7 +2635,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % No result: every result view as before the first run.
             app.Result = [];
             app.ResultVersion = app.ResultVersion + 1;
-            app.Formulas = struct('tr', {{}}, 'en', {{}});
             renderResults(app, []);
         end
 
@@ -2643,13 +2693,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
             styleSelectedRow(app);
             app.ArchView.update(res, app.Lang);
             drawView(app, res);
-            renderTrace(app, res);
+            stale = ~isempty(res) && res.revision ~= app.Reg.revision();
+            for id = app.RESULT_PAGES
+                if isKey(app.Pages, id{1})
+                    render(app.Pages(id{1}), res, stale);
+                end
+            end
         end
 
         function relabelResults(app)
-            % The result's texts in the language of the interface (setLanguage). Each
-            % tree node finds its trace entry by its NodeData; the row selected in the
-            % comparison of the architectures stays selected.
+            % The result's texts in the language of the interface (setLanguage); the row
+            % selected in the comparison of the architectures stays selected.
             app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
             styleSelectedRow(app);
             selected = app.ArchitectureTable.Selection;     % the row the user selected
@@ -2659,17 +2713,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.ArchitectureTable.SelectionChangedFcn(app.ArchitectureTable, []);
             end
             labelView(app, app.Result, resultsStale(app));
-            nodes = app.TraceTree.Children;
-            for node = reshape(nodes, 1, [])
-                node.Text = nodeText(app.Result.trace(node.NodeData), node.NodeData, app.Lang);
-            end
-            if isempty(nodes)
-                app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
-            elseif isempty(app.TraceTree.SelectedNodes)
-                showEntry(app, app.Result, nodes(1).NodeData);
-            else
-                showEntry(app, app.Result, app.TraceTree.SelectedNodes(1).NodeData);
-            end
         end
 
         function renderCard(app, res, stale)
@@ -2932,68 +2975,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
         end
 
-        function renderTrace(app, res)
-            % One tree node per trace entry of res, its number in NodeData, failed ones in
-            % red; the first failed entry (or the first one) is shown.
-            clearTrace(app);
-            if isempty(res) || isempty(res.trace)
-                return
-            end
-            E = res.trace;
-            nodes = gobjects(1, numel(E));
-            for k = 1:numel(E)
-                nodes(k) = uitreenode(app.TraceTree, 'Text', nodeText(E(k), k, app.Lang), 'NodeData', k);
-            end
-            failed = arrayfun(@(e) ~all([e.checks.pass]), E);
-            if any(failed)
-                addStyle(app.TraceTree, uistyle('FontColor', app.RED), 'node', nodes(failed));
-            end
-            first = find(failed, 1);
-            if isempty(first)
-                first = 1;
-            end
-            showEntry(app, res, first);
-        end
-
-        function clearTrace(app)
-            % No trace: no nodes, the placeholder in the detail.
-            delete(app.TraceTree.Children);
-            removeStyle(app.TraceTree);
-            app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
-        end
-
-        function showEntry(app, res, k)
-            % Trace entry k of res in the detail, its node (NodeData k) selected; nothing
-            % when no node stands for it.
-            nodes = app.TraceTree.Children;
-            if isempty(nodes)                       % (an empty list has no NodeData)
-                return
-            end
-            node = nodes([nodes.NodeData] == k);
-            if isempty(node)
-                return
-            end
-            app.TraceTree.SelectedNodes = node;
-            e = res.trace(k);
-            section = gbd.report.entryHtml(e, k, app.Lang, formulaImage(app, e, k), 'lang');
-            app.TraceDetail.HTMLSource = tracePage(section);
-        end
-
-        function onTraceSelected(app, event)
-            % A step chosen in the trace tree; an error while showing it (a formula that
-            % cannot be drawn) is the red status line, not an error of the callback, until
-            % this callback or that of the language goes through.
-            if isempty(event.SelectedNodes)
-                return
-            end
-            try
-                showTraceStep(app, event.SelectedNodes(1).NodeData);
-                clearCallbackError(app);
-            catch err
-                showCallbackError(app, err);
-            end
-        end
-
         function onLanguageChosen(app, lang)
             % The language drop-down; an error while the views take the language (a
             % formula of the shown trace step that cannot be drawn) is the red status line,
@@ -3004,32 +2985,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             catch err
                 showCallbackError(app, err);
             end
-        end
-
-        function img = formulaImage(app, e, k)
-            % The formula image of trace entry e (number k) in the language of the
-            % interface as a data URI: gbd.report.texImage of the formula with the
-            % language's decimals (gbd.ui.texLocal), kept per language until the next run;
-            % [] when the entry has no formula.
-            lang = app.Lang;
-            if numel(app.Formulas.(lang)) >= k && ~isempty(app.Formulas.(lang){k})
-                img = app.Formulas.(lang){k};
-                return
-            end
-            img = [];
-            if isempty(strtrim(e.formula_tex))
-                return
-            end
-            file = [tempname '.png'];
-            cleaner = onCleanup(@() deleteIfThere(file));
-            gbd.report.texImage(gbd.ui.texLocal(e.formula_tex, lang), file, app.FORMULA_WIDTH);
-            fid = fopen(file, 'r');
-            bytes = fread(fid, Inf, '*uint8');
-            fclose(fid);
-            info = imfinfo(file);
-            img = struct('src', ['data:image/png;base64,' matlab.net.base64encode(bytes)], ...
-                'width', round(info.Width / 2));
-            app.Formulas.(lang){k} = img;
         end
     end
 
@@ -3323,8 +3278,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     app.FeaDetail.HTMLSource = feaErrorPage(app.Fea.message, app.Lang, app.RED);
                 else                                % the note names the engine to choose
                     name = app.Engines.(['name_' app.Lang])(app.Engines.id == "study_t700");
-                    app.FeaDetail.HTMLSource = tracePage(placeholder( ...
-                        sprintf(gbd.ui.str('ui_fea_other', app.Lang), char(name))));
+                    app.FeaDetail.HTMLSource = notePage(sprintf(gbd.ui.str('ui_fea_other', app.Lang), ...
+                        char(name)));
                 end
             catch err
                 app.FeaDetail.HTMLSource = feaErrorPage(err.message, app.Lang, app.RED);
@@ -3468,40 +3423,15 @@ for a = reshape(C, 1, [])
 end
 end
 
-function s = nodeText(e, k, lang)
-% A trace tree node: the verdict of its checks, its number and the head of its title
-% (up to the first ':', '(' or ','); the detail shows the whole title.
-if isempty(e.checks)
-    mark = '·';
-elseif all([e.checks.pass])
-    mark = '✓';
-else
-    mark = '✗';
-end
-s = sprintf('%s  %d. %s', mark, k, regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''));
-end
-
-function html = tracePage(section)
-% The page of the trace view: the sections' style sheet (gbd.report.entryHtml), with
-% the card padding of the narrower panel.
-html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
-    'body{margin:0;padding:2px 4px 10px;background:#f4f6f9;color:#1d2733;' ...
-    'font:14px/1.5 "Segoe UI",Arial,sans-serif}' gbd.report.entryHtml('css') ...
-    '.card{margin:0;padding:14px 16px}</style></head><body>' section '</body></html>'];
-end
-
-function s = placeholder(text, color)
-% A card of one muted line; in color (RGB) when given.
-style = '';
-if nargin > 1
-    style = sprintf(' style="color:#%02x%02x%02x"', round(255 * color));
-end
-s = ['<section class="card"><p class="muted"' style '>' gbd.ui.esc(text) '</p></section>'];
+function html = notePage(varargin)
+% A page of the FEA detail holding one muted line, in the look of the trace's detail
+% (gbd.tools.design.TracePage): notePage(text) or notePage(text, color), color RGB.
+html = gbd.tools.design.TracePage.pageHtml(gbd.tools.design.TracePage.placeholderHtml(varargin{:}));
 end
 
 function html = feaErrorPage(message, lang, color)
 % The FEA detail of an error: its message after ui_fea_error, in color.
-html = tracePage(placeholder(sprintf(gbd.ui.str('ui_fea_error', lang), message), color));
+html = notePage(sprintf(gbd.ui.str('ui_fea_error', lang), message), color);
 end
 
 function html = headerHtml(lang, badge)
@@ -3635,12 +3565,6 @@ for k = 1:numel(parts)
             set(h(k), 'XData', NaN, 'YData', NaN, 'ZData', NaN);
     end
     h(k).Tag = '';
-end
-end
-
-function deleteIfThere(file)
-if isfile(file)
-    delete(file);
 end
 end
 

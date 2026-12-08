@@ -63,7 +63,7 @@ defs = {
     'YMp',         'Y_{M,p}',           '–',      'number', 0.7,     0.5,   1,     mat
     'ZLvR',        'Z_{LvR}',           '–',      'number', 0.95,    0.5,   1.2,   mat
     'fZCa',        'f_{ZCa}',           '–',      'number', 1,       1,     1.5,   mat
-    'brgDw',       'D_w/D_{or}',        '–',      'number', 0.138,   0.05,  0.3,   brg
+    'brgDw',       'D_w/D_{or}',        '–',      'number', 0.138,   0.05,  0.23,  brg
     'brgPitch',    'p_w/D_w',           '–',      'number', 1.2,     1,     2,     brg
     'brgLw',       'L_w/b',             '–',      'number', 0.8,     0.2,   1,     brg
     'rim',         'h_{rim}/m',         '–',      'number', 3,       1,     6,     brg

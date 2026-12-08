@@ -8,26 +8,34 @@ function out = compute(in)
 %   carrier the output, spur teeth without profile shift. The conditions of the teeth
 %   come first: assembly ((z_s + z_r)/N a whole number), coaxiality (z_r = z_s + 2 z_p),
 %   the clearance between the tips of neighbouring planets g = 2a sin(π/N) − d_ap against
-%   c_min·m and g_post,min, and undercut (z at least ⌊2/sin²α_n⌋, 17 at 20°). The Willis
+%   c_min·m and g_post,min, undercut (z at least ⌊2/sin²α_n⌋, 17 at 20°) and the ring's
+%   tip circle outside its base circle (d_a,r = m(z_r − 2) ≥ d_b,r = m z_r cos α_n, the
+%   involute starts at the base circle; z_r ≥ 34 at 20°). The Willis
 %   speeds follow: n_c = n_s/i, i = 1 + z_r/z_s, n_p,rel = (n_s − n_c) z_s/z_p,
 %   n_p = n_c − n_p,rel. The two meshes and the planet bearing are the design's own:
 %   legacy planet_stage with gbd.calc.planetary.legacyInputs of the inputs (both meshes
 %   rated by iso6336_lite, rated and static, K_gamma on the load, the planet bearing by
 %   planet_bearing); a planet mass given (mplanet_kg) sizes the bearing again with it.
+%   The legacy bearing model fixes the load rating factor f_c at 88; here f_c follows the
+%   roller diameter ratio γ = D_w/D_pw by ISO/TR 1281-1:2021, (34), with λν = 0.83 of its
+%   Table 2 (the relation ISO 281:2007, Table 7 is built from), so C scales by f_c/88 and
+%   both lives by (f_c/88)^(10/3); an info warning on brgDw gives the two ratios.
 %   A stage that is not coaxial, or whose load sharing factor is empty at a planet count
 %   the design's table does not hold, is not rated: its strength and bearing checks are
 %   not evaluated and say why; a bearing that does not fit inside the planet (outer race
-%   diameter zero or below) is not evaluated either.
+%   diameter zero or below) is not evaluated either, nor is the planet-ring mesh when
+%   the ring's tip circle lies inside its base circle. No row carries a complex value.
 %
-%   Checks: assembly, coaxial, neighbour, post_gap, undercut_s, undercut_p; S_H, S_F1,
-%   S_F2 of the sun-planet (_sp) and planet-ring (_pr) meshes and of their static checks
-%   (_st) against SHmin and SFmin; v_sp (at most vmax_ms); L10_mis (at least L10req_h)
+%   Checks: assembly, coaxial, neighbour, post_gap, undercut_s, undercut_p, ring_tip;
+%   S_H, S_F1, S_F2 of the sun-planet (_sp) and planet-ring (_pr) meshes and of their
+%   static checks (_st) against SHmin and SFmin; v_sp (at most vmax_ms); L10_mis (at least L10req_h)
 %   and s0 (at least s0min) of the planet bearing. Gear 1 of the sun-planet mesh is the
 %   smaller of sun and planet, gear 1 of the planet-ring mesh the planet. A check whose
 %   inputs are not valid is not evaluated and names them. The headline is the strength
 %   margin, the smallest of the twelve ratios S/S_min and L_10,mis/L_10,req (NaN while
-%   one of them is not evaluated). Every warning sits on the field to change and says
-%   which way. Every text comes from data/strings/planetary.csv.
+%   one of them is not evaluated). Every finding has a warning on the field to change
+%   that says which way; the bearing life advice follows the load that governs it.
+%   Every text comes from data/strings/planetary.csv.
 
 S = gbd.calc.planetary.spec();
 [warnings, bad] = gbd.calc.shared.checkInputs(in, S);
@@ -50,7 +58,11 @@ end
 % the time shares of the mission add up to more than zero
 if ~any(strcmp(bad, 'mission'))
     t = in.mission;
-    if ~all(ismember({'share_pct', 'torque_pct'}, t.Properties.VariableNames)) || sum(t.share_pct) <= 0
+    if ~all(ismember({'share_pct', 'torque_pct'}, t.Properties.VariableNames))
+        warnings(end + 1) = gbd.calc.warn('planetary_mission', 'mission', 'warning', ...
+            say('planetary_mission_columns_msg'), say('planetary_mission_columns_action', label.mission));
+        bad{end + 1} = 'mission';
+    elseif sum(t.share_pct) <= 0
         warnings(end + 1) = warnOf('planetary_mission', 'mission', 'warning', {}, {label.mission});
         bad{end + 1} = 'mission';
     end
@@ -93,6 +105,11 @@ i = 1 + zr / zs;
 nc = p.ns_rpm / i;
 nrel = (p.ns_rpm - nc) * zs / zp;
 zlim = floor(2 / sind(p.alphan_deg)^2);
+% the ring is cut with a full addendum: its tip circle has to lie outside its base
+% circle, where the involute starts (z_r − 2 > z_r cos α_n)
+dar = m * (zr - 2);
+dbr = m * zr * cosd(p.alphan_deg);
+zrmin = floor(2 / (1 - cosd(p.alphan_deg))) + 1;
 
 % the stage is rated when it is coaxial and has its load sharing factor
 kgamNeeded = ~any(strcmp(bad, 'Kgam')) && isempty(p.Kgam) && isnan(L.Kgam);
@@ -114,7 +131,13 @@ if isempty(why([GEO, {'rim'}])) && Dor <= 0
         {label.zp, floor(2.5 + 2 * p.rim) + 1});
     fitWhy = say('planetary_reason_fit');
 end
+% the planet-ring mesh has an involute only with the ring's tip outside its base circle
+ringWhy = {};
+if isempty(why({'zr', 'm_mm', 'alphan_deg'})) && dar < dbr
+    ringWhy = say('planetary_reason_ring_tip');
+end
 gate = @(w) pick(w, stageWhy);
+gateRing = @(w) pick(gate(w), ringWhy);
 gateBrg = @(w) pick(pick(w, stageWhy), fitWhy);
 
 % ---------------------------------------------------------------- the design's stage
@@ -132,6 +155,14 @@ if isempty(why(GEO)) && coaxial && ~isnan(L.Kgam)
         brg = planet_bearing(dp, m, p.b_mm, Ftb, p.mplanet_kg, (ds + dp) / 2, s.n_c, s.n_p_rel, L);
         mp = p.mplanet_kg;
     end
+    % f_c at the bearing's own γ in place of the legacy model's flat 88: C ∝ f_c and
+    % L_10 ∝ C^(10/3), at 100 % torque and over the mission alike
+    brg.gamma = brg.D_w / brg.D_pw;
+    brg.fc = rollerFc(brg.gamma);
+    k = brg.fc / 88;
+    brg.C = brg.C * k;
+    brg.L10_100 = brg.L10_100 * k^(10/3);
+    brg.L10_mission = brg.L10_mission * k^(10/3);
     brg = realOrNaN(brg);
 end
 
@@ -155,11 +186,20 @@ if isempty(why(GEO))
         row('d_s', 'd_s', ds, 'mm', 'd', [iso '(1)']), row('d_p', 'd_p', dp, 'mm', 'd', [iso '(1)']), ...
         row('d_r', 'd_r', zr * m, 'mm', 'd', [iso '(1)']), ...
         row('d_ap', 'd_{ap}', dap, 'mm', 'd_ap', [iso '(36); ISO 53:1998']), ...
-        row('gap', 'g', gap, 'mm', 'gap', [dudley '(22.4), 1077'])];
+        row('gap', 'g', gap, 'mm', 'gap', [dudley '(22.4), 1077']), ...
+        row('d_ar', 'd_{ar}', dar, 'mm', 'd_ar', [iso '(36); ISO 53:1998'])];
+    if isempty(why({'alphan_deg'}))
+        rows(end + 1) = row('d_br', 'd_{br}', dbr, 'mm', 'd_br', [iso '4.4.2, (6)']);
+    end
 end
 if isempty(why({'Np', 'Kgam'})) && ~isnan(L.Kgam)
-    rows(end + 1) = row('Kgam_used', 'K_\gamma', L.Kgam, '–', 'Kgam_used', ...
-        'turboprop-from-turboshaft, Kγ (N = 3, 4, 5)');
+    if isempty(p.Kgam)
+        rows(end + 1) = row('Kgam_used', 'K_\gamma', L.Kgam, '–', 'Kgam_table', ...
+            'turboprop-from-turboshaft, Kγ (N = 3, 4, 5)');
+    else
+        rows(end + 1) = row('Kgam_used', 'K_\gamma', L.Kgam, '–', 'Kgam_entered', ...
+            'ISO 6336-1:2019, 4.2.1');
+    end
 end
 if isempty(why({'zs', 'm_mm', 'Np', 'Ts_Nm'}))
     rows(end + 1) = row('F_t', 'F_t', 2000 * p.Ts_Nm / (N * ds), 'N', 'F_t', ...
@@ -171,9 +211,9 @@ if isempty(why({'zs', 'zr', 'm_mm', 'ns_rpm'}))
 end
 names = gearNames(zs <= zp);
 if ~isempty(s) && isempty(gate(why([RATE, LIFE])))
-    geo = {s.g_sp, s.g_pr};
-    for j = 1:2
-        rows = [rows, meshRows(geo{j}, R{j, 1}, R{j, 2}, names(j, :))]; %#ok<AGROW>
+    rows = [rows, meshRows(s.g_sp, R{1, 1}, R{1, 2}, names(1, :))];
+    if isempty(ringWhy)
+        rows = [rows, meshRows(s.g_pr, R{2, 1}, R{2, 2}, names(2, :))];
     end
 end
 if ~isempty(s) && isempty(gateBrg(why([BRG, {'Kst', 'kos'}])))
@@ -202,13 +242,16 @@ checks(end + 1) = limit('undercut_s', say('planetary_chk_undercut_s'), zs, zlim,
     why({'zs', 'alphan_deg'}));
 checks(end + 1) = limit('undercut_p', say('planetary_chk_undercut_p'), zp, zlim, '–', 'min', ...
     why({'zp', 'alphan_deg'}));
-whyH = gate(why([RATE, {'ZNT', 'SHmin'}]));
-whyF = gate(why([RATE, {'YNT', 'SFmin'}]));
-whyHst = gate(why([RATE, {'Kst', 'ZNTst', 'ZNTstR', 'SHmin'}]));
-whyFst = gate(why([RATE, {'Kst', 'YNTst', 'YNTstR', 'SFmin'}]));
+checks(end + 1) = limit('ring_tip', say('planetary_chk_ring_tip'), dar, dbr, 'mm', 'min', ...
+    why({'zr', 'm_mm', 'alphan_deg'}));
 tags = {'sp', 'pr'};
+gates = {gate, gateRing};
 for j = 1:2
     t = tags{j};
+    whyH = gates{j}(why([RATE, {'ZNT', 'SHmin'}]));
+    whyF = gates{j}(why([RATE, {'YNT', 'SFmin'}]));
+    whyHst = gates{j}(why([RATE, {'Kst', 'ZNTst', 'ZNTstR', 'SHmin'}]));
+    whyFst = gates{j}(why([RATE, {'Kst', 'YNTst', 'YNTstR', 'SFmin'}]));
     mesh = say(['planetary_mesh_' t]);
     [r, rs] = R{j, :};
     checks = [checks, ...
@@ -230,18 +273,14 @@ checks(end + 1) = limit('s0', say('planetary_chk_s0'), brg.s0, p.s0min, '–', '
 state = @(id) checks(strcmp({checks.id}, id)).state;
 
 % ---------------------------------------------------------------- warnings on the result
-% fixing coaxiality changes the teeth, so the assembly advice waits for it
+% fixing coaxiality changes the teeth, so the assembly advice waits for it; a coaxial
+% stage has z_s + z_r = 2 (z_s + z_p), so two planets always assemble
 if strcmp(state('assembly'), 'finding') && ~strcmp(state('coaxial'), 'finding')
     total = zs + zr;
     n = range.Np(1):range.Np(2);
-    fits = n(mod(total, n) == 0);
-    if isempty(fits)
-        action = say('planetary_assembly_none_action', label.Np, range.Np(1), range.Np(2), total);
-    else
-        action = say('planetary_assembly_action', label.Np, listOf(fits), total);
-    end
     warnings(end + 1) = gbd.calc.warn('planetary_assembly', 'Np', 'warning', ...
-        say('planetary_assembly_msg', q), action);
+        say('planetary_assembly_msg', q), ...
+        say('planetary_assembly_action', label.Np, listOf(n(mod(total, n) == 0)), total));
 end
 if strcmp(state('coaxial'), 'finding')
     target = zs + 2 * zp;
@@ -269,6 +308,11 @@ if any(strcmp({G.state}, 'finding'))
     warnings(end + 1) = gbd.calc.warn('planetary_neighbour', 'Np', 'warning', ...
         say('planetary_neighbour_msg', gap, need), action);
 end
+% like the assembly advice, the ring's advice waits for coaxiality
+if strcmp(state('ring_tip'), 'finding') && ~strcmp(state('coaxial'), 'finding')
+    warnings(end + 1) = warnOf('planetary_ring_tip', 'zr', 'warning', {dar, dbr}, ...
+        {label.zr, zrmin, p.alphan_deg});
+end
 U = {'undercut_s', 'zs', zs, 'planetary_name_sun'; 'undercut_p', 'zp', zp, 'planetary_name_planet'};
 for k = 1:2
     if strcmp(state(U{k, 1}), 'finding')
@@ -276,9 +320,43 @@ for k = 1:2
             {say(U{k, 4}), U{k, 3}, zlim}, {label.(U{k, 2}), zlim}); %#ok<AGROW>
     end
 end
+S12 = checks(ismember({checks.id}, strengthIds()) & strcmp({checks.state}, 'finding'));
+if ~isempty(S12)
+    [~, worst] = min([S12.value] ./ [S12.limit]);
+    c = S12(worst);
+    warnings(end + 1) = warnOf('planetary_strength', 'b_mm', 'warning', ...
+        {{c.label_tr, c.label_en}, c.value, c.limit}, {label.b_mm, range.b_mm(2)});
+end
+if strcmp(state('v_sp'), 'finding')
+    % the pitch line velocity is proportional to the module at given teeth and speed;
+    % the advice rounds down to 0.01 mm, so the module it names passes
+    warnings(end + 1) = warnOf('planetary_v_sp', 'm_mm', 'warning', {vsp, p.vmax_ms}, ...
+        {label.m_mm, floor(100 * m * p.vmax_ms / vsp) / 100});
+end
 if strcmp(state('L10_mis'), 'finding')
-    warnings(end + 1) = warnOf('planetary_bearing_life', 'b_mm', 'warning', ...
-        {brg.L10_mission, p.L10req_h}, {label.b_mm, range.b_mm(2)});
+    % d ln L/d ln b = (10/3)(7/9 − Σ w_j F_c²/P_j²) when the planet's mass grows with b
+    % (C ∝ L_w^(7/9) ∝ b^(7/9), F_c ∝ m_p ∝ b), w_j the share of mission step j in the
+    % damage; a given mass keeps F_c and a wider face then always helps
+    P = hypot(brg.F_gear * L.mission(:, 2), brg.F_c);
+    share = L.mission(:, 1) .* P.^(10/3);
+    share = share / sum(share);
+    slope = 10/3 * (7/9 - isempty(p.mplanet_kg) * sum(share .* brg.F_c^2 ./ P.^2));
+    if slope > 0
+        warnings(end + 1) = warnOf('planetary_bearing_life', 'b_mm', 'warning', ...
+            {brg.L10_mission, p.L10req_h}, {label.b_mm, range.b_mm(2)});
+    else
+        warnings(end + 1) = warnOf('planetary_bearing_centrifugal', 'mplanet_kg', 'warning', ...
+            {brg.L10_mission, p.L10req_h, brg.F_c, brg.F_gear}, {label.mplanet_kg, mp, label.ns_rpm});
+    end
+end
+if strcmp(state('s0'), 'finding')
+    % C0 ∝ L_w ∝ b; a centrifugal load that grows with b too never outgrows it
+    warnings(end + 1) = warnOf('planetary_s0', 'b_mm', 'warning', {brg.s0, p.s0min}, ...
+        {label.b_mm, range.b_mm(2)});
+end
+if any(strcmp({rows.id}, 'fc'))
+    warnings(end + 1) = warnOf('planetary_fc_design', 'brgDw', 'info', ...
+        {brg.gamma, brg.fc, brg.fc / 88, (brg.fc / 88)^(10/3)}, {});
 end
 
 % ---------------------------------------------------------------- headline and summary
@@ -298,6 +376,11 @@ else
 end
 out.summary_tr = t{1};
 out.summary_en = t{2};
+for k = 1:numel(rows)
+    if ~isreal(rows(k).value)
+        rows(k).value = NaN;               % never a complex value on the page
+    end
+end
 out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
@@ -374,6 +457,8 @@ list = {
     'D_or',     'D_{or}',       b.D_or,         'mm',     model
     'D_w',      'D_w',          b.D_w,          'mm',     model
     'D_pw',     'D_{pw}',       b.D_pw,         'mm',     model
+    'gamma_brg', '\gamma',     b.gamma,        '–',      'ISO 281:2007, 7.1.1, Table 7'
+    'fc',       'f_c',          b.fc,           '–',      'ISO/TR 1281-1:2021, 6.5, (34), Table 2'
     'Z_w',      'Z',            b.Z,            '–',      model
     'L_w',      'L_w',          b.L_w,          'mm',     model
     'd_pin',    'd_{pin}',      b.d_pin,        'mm',     model
@@ -492,6 +577,15 @@ end
 function t = say(key, varargin)
 % The dictionary text key in both languages with its arguments (gbd.calc.shared.say).
 t = gbd.calc.shared.say(key, varargin{:});
+end
+
+function fc = rollerFc(gamma)
+% The load rating factor f_c of a radial roller bearing at γ = D_we cos α/D_pw:
+% ISO/TR 1281-1:2021, 6.5, (34), with 0.483 B_1 = 551.13373 (C in newtons) and
+% λν = 0.83 (its Table 2), the relation ISO 281:2007, Table 7 is computed from.
+q = (1 - gamma) ./ (1 + gamma);
+fc = 551.13373 * 0.377 * 0.83 * gamma.^(2/9) .* (1 - gamma).^(29/27) ./ (1 + gamma).^(1/4) ...
+    .* (1 + (1.04 * q.^(143/108)).^(9/2)).^(-2/9);
 end
 
 function r = realOrNaN(r)

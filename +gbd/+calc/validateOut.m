@@ -20,6 +20,8 @@ function validateOut(out, S)
 %     - each warning has the fields of gbd.calc.warn, its severity 'info', 'warning' or
 %       'error', its message and action filled in both languages and, when S is given,
 %       its field '' or the id of an input of S;
+%     - a headline in state 'pass' has no check in state 'finding' and no warning of
+%       severity 'error' (a check that is not evaluated gives its own reason);
 %     - figures is a cell of function handles (empty allowed).
 
 for f = {'headline', 'summary_tr', 'summary_en', 'rows', 'checks', 'warnings', 'figures'}
@@ -113,6 +115,11 @@ for k = 1:numel(W)
     if nargin > 1 && ~isempty(w.field) && ~any(strcmp(w.field, inputs))
         fail('warnings(%d) %s: the field ''%s'' is no input of the page.', k, textOf(w.code), w.field);
     end
+end
+
+if strcmp(h.state, 'pass') && (any(strcmp({C.state}, 'finding')) || any(strcmp({W.severity}, 'error')))
+    fail(['headline.state: a headline that passes has no check in state ''finding'' and no ' ...
+        'warning of severity ''error''.']);
 end
 
 if ~iscell(out.figures) || ~all(cellfun(@(f) isa(f, 'function_handle'), out.figures))

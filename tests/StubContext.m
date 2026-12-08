@@ -7,7 +7,8 @@ classdef StubContext < handle
 %     Result        the design result shown (designResult), [] for none
 %     Stale         the inputs changed after that result (designStale), false
 %     Inputs, Results   containers.Map of each tool's inputs and last result by tool id
-%                   (toolInputs / setToolInputs, toolResult / setToolResult)
+%                   (toolInputs / setToolInputs, toolResult / setToolResult); a tool's
+%                   result is that of its inputs: a page clears it when an input changes
 %     Status        the last setStatus call, struct text and tone; [] before one
 %     Errors        cell of the MException objects reportError was given
 %     Clipboard     the last text copyText was given, ''

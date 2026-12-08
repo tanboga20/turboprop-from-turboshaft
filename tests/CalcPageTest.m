@@ -4,8 +4,10 @@ classdef CalcPageTest < matlab.unittest.TestCase
 %   its inputs by section with typeset symbols, units and tooltips; the headline,
 %   summary and tables of a result; a check that cannot be evaluated never shown as
 %   passed; a warning that goes to its field; a stale result; values taken from a
-%   design; reset; the language switch; the panels; the inputs kept in the context; a
-%   number the field cannot read; the drawing tabs and an error of compute.
+%   design; reset; the language switch; the panels; the inputs kept in the context, whose
+%   result is always that of its inputs (cleared by an input change, taken with a
+%   project's inputs); a number the field cannot read; the drawing tabs and an error of
+%   compute.
 
     methods (Test)
         function testPageShowsSpecInputsBySection(tc)
@@ -149,7 +151,6 @@ classdef CalcPageTest < matlab.unittest.TestCase
             tc.verifyEqual(W{k, 1}, gbd.ui.str('page_severity_warning', 'tr'));
             before = P.Fields.d_mm.BackgroundColor;
             goToWarning(P, k);
-            started = tic;
             tc.verifyEqual(P.Highlighted, 'd_mm');
             tc.verifyEqual(P.Fields.d_mm.BackgroundColor, P.HIGHLIGHT_COLOR);
             tc.verifyNotEqual(P.Fields.n_rpm.BackgroundColor, P.HIGHLIGHT_COLOR);
@@ -159,13 +160,15 @@ classdef CalcPageTest < matlab.unittest.TestCase
             goToWarning(P, other);
             tc.verifyEqual(P.Highlighted, 'd_mm');
             tc.verifyEqual(P.Fields.d_mm.BackgroundColor, P.HIGHLIGHT_COLOR);
-            % the highlight ends by its timer after about three seconds
-            while ~isempty(P.Highlighted) && toc(started) < 8
-                pause(0.1);
-            end
+            % the highlight ends by its single-shot timer after three seconds: the
+            % timer's callback is run here rather than waited for
+            t = timerfindall('Tag', 'gbd.tools.CalcPage.highlight');
+            tc.assertNumElements(t, 1);
+            tc.verifyEqual(t.StartDelay, 3);
+            tc.verifyEqual(char(t.ExecutionMode), 'singleShot');
+            t.TimerFcn(t, []);
+            stop(t);                                            % its StopFcn deletes it
             tc.verifyEmpty(P.Highlighted);
-            tc.verifyGreaterThan(toc(started), 2.5);
-            tc.verifyLessThan(toc(started), 5);
             tc.verifyEqual(P.Fields.d_mm.BackgroundColor, before);
             % a click on the row is the same as goToWarning
             click(P.Warnings, k);
@@ -386,7 +389,7 @@ classdef CalcPageTest < matlab.unittest.TestCase
             tc.verifyEqual(Q.Fields.gear_steel.Value, 'carb_1300');
             tc.verifyEqual(Q.Out.headline, P.Out.headline);
             tc.verifyEqual(Q.Summary.Text, P.Out.summary_tr);
-            % a project's inputs: set, no result, nothing written to the context
+            % inputs other than the context's: set, no result, nothing written to it
             S = gbd.calc.defaults(stubcalc.spec());
             S.d_mm = 80;
             setInputs(Q, S);
@@ -396,6 +399,61 @@ classdef CalcPageTest < matlab.unittest.TestCase
             tc.verifyEqual(ctx.Inputs('calc.stub').d_mm, 72);
             tc.verifyEqual(Q.Sources.d_mm, gbd.ui.str('src_user', 'tr'));
             tc.verifyEqual(Q.Sources.n_rpm, gbd.ui.str('src_default', 'tr'));
+        end
+
+        function testInputChangeClearsTheContextResult(tc)
+            % the context's result is always that of the context's inputs: an input
+            % change clears it, while the page keeps showing its own result as stale
+            ctx = StubContext();
+            P = openPage(tc, ctx);
+            compute(P);
+            tc.assertNotEmpty(ctx.Results('calc.stub'));
+            setInput(P, 'd_mm', 70);
+            tc.verifyTrue(P.Stale);
+            tc.verifyNotEmpty(P.Out);
+            tc.verifyEmpty(ctx.Results('calc.stub'));
+            % a page built again from the context shows no result, not the old one as fresh
+            Q = openPage(tc, ctx);
+            tc.verifyEqual(Q.In.d_mm, 70);
+            tc.verifyEmpty(Q.Out);
+            tc.verifyFalse(Q.Stale);
+            tc.verifyEqual(Q.Headline.Text, gbd.ui.str('page_no_result', 'tr'));
+            % values taken from a design clear it too
+            compute(P);
+            tc.assertNotEmpty(ctx.Results('calc.stub'));
+            ctx.Result = stubResult();
+            designChanged(P);
+            takeFromDesign(P, 1);
+            tc.verifyTrue(P.Stale);
+            tc.verifyEmpty(ctx.Results('calc.stub'));
+        end
+
+        function testProjectInputsTakeTheContextResult(tc)
+            % a project opened: the shell writes each tool's inputs and their result to
+            % the context, then gives the inputs to the pages already built
+            ctx = StubContext();
+            P = openPage(tc, ctx);
+            S = gbd.calc.defaults(stubcalc.spec());
+            S.d_mm = 80;
+            out = stubcalc.compute(S);
+            setToolInputs(ctx, 'calc.stub', S);
+            setToolResult(ctx, 'calc.stub', out);
+            setInputs(P, S);
+            tc.verifyEqual(P.In.d_mm, 80);
+            tc.assertNotEmpty(P.Out);
+            tc.verifyEqual(P.Out.headline, out.headline);
+            tc.verifyFalse(P.Stale);
+            tc.verifySubstring(P.Headline.Text, [gbd.ui.fmt(out.headline.value, 'tr') ' MPa']);
+            tc.verifyEqual(P.Summary.Text, out.summary_tr);
+            tc.verifySize(P.ResultsTable.Data, [numel(out.rows) 5]);
+            % a page built afterwards shows the same
+            Q = openPage(tc, ctx);
+            tc.verifyEqual(Q.Out.headline, P.Out.headline);
+            % inputs that are not the context's take no result
+            S.d_mm = 90;
+            setInputs(P, S);
+            tc.verifyEmpty(P.Out);
+            tc.verifyEqual(P.Headline.Text, gbd.ui.str('page_no_result', 'tr'));
         end
 
         function testUnparsableNumberRefusedAtTheField(tc)

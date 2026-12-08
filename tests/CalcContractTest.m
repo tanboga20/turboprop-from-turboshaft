@@ -55,7 +55,25 @@ classdef CalcContractTest < matlab.unittest.TestCase
             T = S; T.inputs(k('gear_steel')).choices{end + 1} = 'no_such_steel';
             bad(end + 1, :) = {T, {'gear_steel', 'choices', 'choice_gear_steel_no_such_steel'}};
             T = S; T.inputs(k('P_kW')).default = 6000;
-            bad(end + 1, :) = {T, {'P_kW', 'default'}};
+            bad(end + 1, :) = {T, {'P_kW', 'default', 'above hi'}};
+            T = S; T.inputs(k('P_kW')).default = 0.01;
+            bad(end + 1, :) = {T, {'P_kW', 'default', 'below lo'}};
+            T = S; T.inputs(k('d_mm')).default = []; T.inputs(k('d_mm')).lo = 600;
+            bad(end + 1, :) = {T, {'d_mm', 'lo', 'above hi'}};
+            T = S; T.inputs(k('d_mm')).id = '2d';
+            bad(end + 1, :) = {T, {'Input 3', 'id', 'MATLAB name'}};
+            T = S; T.inputs(k('gear_steel')).default = 'carb_9999';
+            bad(end + 1, :) = {T, {'gear_steel', 'default', 'one of its values'}};
+            T = S; t = T.inputs(k('spectrum')).default;
+            t.Properties.VariableUnits = {};
+            T.inputs(k('spectrum')).default = t;
+            bad(end + 1, :) = {T, {'spectrum', 'VariableUnits'}};
+            T = S; T.panels.formulas_tr{1} = '$T = 9549.297\,\frac{P}{n}$';
+            bad(end + 1, :) = {T, {'formulas_tr', 'without $'}};
+            T = S; T.coverage(1).state = 'full';
+            bad(end + 1, :) = {T, {'coverage(1)', 'state'}};
+            T = S; T.notes = 'a part of no meaning';
+            bad(end + 1, :) = {T, {'notes'}};
             T = S; t = T.inputs(k('spectrum')).default;
             t = rmprop(t, 'label_en');
             T.inputs(k('spectrum')).default = t;
@@ -113,36 +131,86 @@ classdef CalcContractTest < matlab.unittest.TestCase
         end
 
         function testValidateOutRejects(tc)
+            % each fault raises gbd:calc:out with a message that names the part and the
+            % field (the words below come from that rule's message only)
             S = stubcalc.spec();
             good = stubcalc.compute(gbd.calc.defaults(S));
             bad = {};
             out = good; out.checks(1).state = 'not_evaluated'; out.checks(1).reason_en = '';
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'checks(1)', 'reason_en'}};
             out = good; out.checks(1).state = 'ok';
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'checks(1)', 'state must be'}};
             out = good; out.warnings = gbd.calc.warn('w', 'd_mm', 'severe', {'a', 'b'}, {'c', 'd'});
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'warnings(1)', 'severity'}};
             out = good; out.warnings = gbd.calc.warn('w', 'd_mm', 'warning', {'a', 'b'}, {'c', ''});
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'warnings(1)', 'action_en'}};
             out = good; out.headline.value = NaN;
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'headline.value', 'not NaN'}};
             out = good; out.headline.state = 'passed';
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'headline.state', 'not_evaluated'}};
             out = good; out.summary_en = '';
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'summary_en'}};
             out = good; out.rows(1).source = '';
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'rows(1)', 'source'}};
             out = good; out.rows(1).label_tr = 'Tork_değeri';
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'rows(1)', 'underscore'}};
             out = good; out.checks(2).id = out.checks(1).id;
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'checks(2)', 'twice'}};
             out = good; out.figures = {'tau'};
-            bad{end + 1} = out;
+            bad(end + 1, :) = {out, {'figures'}};
             out = rmfield(good, 'figures');
-            bad{end + 1} = out;
-            for j = 1:numel(bad)
-                tc.verifyError(@() gbd.calc.validateOut(bad{j}, S), 'gbd:calc:out', sprintf('case %d', j));
+            bad(end + 1, :) = {out, {'figures'}};
+            out = good; out.headline = rmfield(out.headline, 'unit');
+            bad(end + 1, :) = {out, {'headline', 'unit', 'missing'}};
+            out = good; out.rows = rmfield(out.rows, 'method_en');
+            bad(end + 1, :) = {out, {'rows', 'method_en', 'missing'}};
+            out = good; out.checks = rmfield(out.checks, 'limit');
+            bad(end + 1, :) = {out, {'checks', 'limit', 'missing'}};
+            out = good; out.warnings = rmfield(out.warnings, 'action_tr');
+            bad(end + 1, :) = {out, {'warnings', 'action_tr', 'missing'}};
+            out = good; out.headline.value = '119,65';
+            bad(end + 1, :) = {out, {'headline.value', 'real number'}};
+            out = good; out.headline.value = [119.65 120];
+            bad(end + 1, :) = {out, {'headline.value', 'real number'}};
+            out = good; out.headline.unit = 1;
+            bad(end + 1, :) = {out, {'headline.unit'}};
+            out = good; out.rows(1).symbol = '';
+            bad(end + 1, :) = {out, {'rows(1)', 'symbol'}};
+            out = good; out.rows(1).label_en = '';
+            bad(end + 1, :) = {out, {'rows(1)', 'label_en', 'filled'}};
+            out = good; out.checks(1).label_en = 'Torsional_stress';
+            bad(end + 1, :) = {out, {'checks(1)', 'without underscore'}};
+            out = good; out.checks(1).label_tr = '';
+            bad(end + 1, :) = {out, {'checks(1)', 'label_tr'}};
+            out = good; out.headline.label_en = 'Equivalent_stress';
+            bad(end + 1, :) = {out, {'headline.label_tr', 'without underscore'}};
+            out = good; out.headline.label_tr = '';
+            bad(end + 1, :) = {out, {'headline.label_tr', 'filled'}};
+            out = good; out.warnings(1).field = 5;
+            bad(end + 1, :) = {out, {'warnings(1)', 'input id'}};
+            % a headline that passes: no check with a finding, no warning of severity error
+            out = good; out.checks(2).state = 'finding';
+            bad(end + 1, :) = {out, {'headline.state', 'passes'}};
+            out = good; out.warnings(1).severity = 'error';
+            bad(end + 1, :) = {out, {'headline.state', 'passes'}};
+            for j = 1:size(bad, 1)
+                err = verifyThrows(tc, @() gbd.calc.validateOut(bad{j, 1}, S), 'gbd:calc:out');
+                for word = bad{j, 2}
+                    tc.verifySubstring(err, word{1}, sprintf('case %d: %s', j, strjoin(bad{j, 2}, ' ')));
+                end
             end
+            % a check that is not evaluated states its own reason: the headline may pass
+            out = good;
+            out.checks(2).state = 'not_evaluated';
+            out.checks(2).reason_tr = 'Neden.';
+            out.checks(2).reason_en = 'Why.';
+            tc.verifyWarningFree(@() gbd.calc.validateOut(out, S));
+            % a finding or an error is allowed when the headline does not pass
+            out = good;
+            out.headline.state = 'finding';
+            out.checks(2).state = 'finding';
+            out.warnings(1).severity = 'error';
+            tc.verifyWarningFree(@() gbd.calc.validateOut(out, S));
             % a field that is no input of the page fails only when the page is given
             out = good;
             out.warnings = gbd.calc.warn('w', 'diameter', 'warning', {'a', 'b'}, {'c', 'd'});
@@ -165,7 +233,7 @@ classdef CalcContractTest < matlab.unittest.TestCase
             for id = {'P_kW', 'n_rpm', 'd_mm'}
                 for bad = {[], NaN, -1, 1e9}
                     in = gbd.calc.defaults(S); in.(id{1}) = bad{1};
-                    out = stubcalc.compute(in);                                    % fırlatmaz
+                    out = stubcalc.compute(in);                                    % never throws
                     gbd.calc.validateOut(out, S);
                     w = out.warnings(strcmp({out.warnings.field}, id{1}));
                     tc.verifyNotEmpty(w, id{1});

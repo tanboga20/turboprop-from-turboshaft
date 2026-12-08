@@ -20,16 +20,21 @@ classdef CalcPage < gbd.tools.Page
 %   Assumptions and scope), the warnings (a click shows the field), the checks and the
 %   coverage.
 %
-%   The inputs and the last result live in the context: every change of an input writes
-%   setToolInputs, compute writes setToolResult, and a page built again reads both. A
+%   The inputs and the last result live in the context, and the context's result is
+%   always that of the context's inputs: every change of an input writes setToolInputs
+%   and clears the context's result (the page itself keeps showing its result as stale
+%   until the next compute), compute writes setToolResult, and a page built again reads
+%   both. A
 %   number the field cannot read is refused there with a red message and never reaches
 %   compute; a blank field is []. An error of compute or of a drawing is shown in red
 %   and given to reportError; nothing escapes a callback.
 %
 %   Methods, besides those of gbd.tools.Page:
 %     setInput(P, id, v)     a number, or text in the page's language; a choice; a table
-%     setInputs(P, S)        the inputs of a project: set, the result cleared, the
-%                            context not written (the shell does that)
+%     setInputs(P, S)        the inputs of a project: set, with the context's result
+%                            when S is the context's inputs (the shell computes a
+%                            project's results), with none otherwise; the context is
+%                            not written (the shell does that)
 %     compute(P)             computes with the inputs and shows the result
 %     takeFromDesign(P, k)   the values of input set k of the shown design
 %     reset(P)               every input back to its default, after a confirmation
@@ -165,7 +170,8 @@ classdef CalcPage < gbd.tools.Page
             P.Highlighted = id;
             P.HighlightBack = h.BackgroundColor;
             h.BackgroundColor = P.HIGHLIGHT_COLOR;
-            P.HighlightTimer = timer('StartDelay', 3, 'ExecutionMode', 'singleShot', ...
+            P.HighlightTimer = timer('Tag', 'gbd.tools.CalcPage.highlight', 'StartDelay', 3, ...
+                'ExecutionMode', 'singleShot', ...
                 'TimerFcn', @(~, ~) highlightEnded(P), 'StopFcn', @(t, ~) delete(t));
             start(P.HighlightTimer);
         end
@@ -195,10 +201,14 @@ classdef CalcPage < gbd.tools.Page
         end
 
         function setInputs(P, S)
-            % The inputs of a project: those S holds, the defaults for the rest; the
-            % result cleared. The shell writes them to the context itself.
+            % The inputs of a project: those S holds, the defaults for the rest. The
+            % result is the context's when S is the context's inputs, none otherwise.
+            % The shell writes the inputs and their result to the context itself.
             takeInputs(P, S);
             P.Out = [];
+            if isequal(S, toolInputs(P.Ctx, P.Id))
+                P.Out = toolResult(P.Ctx, P.Id);
+            end
             P.Stale = false;
             P.MessageFcn = [];
             lang = language(P.Ctx);
@@ -574,10 +584,14 @@ classdef CalcPage < gbd.tools.Page
         end
 
         function changed(P)
-            % An input changed: the result stale, the inputs kept in the context.
+            % An input changed: the result shown stale, the inputs kept in the context
+            % and the context's result cleared, as it is no longer that of its inputs.
             P.Stale = ~isempty(P.Out);
             showHeadline(P, language(P.Ctx));
             setToolInputs(P.Ctx, P.Id, P.In);
+            if ~isempty(toolResult(P.Ctx, P.Id))
+                setToolResult(P.Ctx, P.Id, []);
+            end
         end
 
         function k = chosenSet(P)

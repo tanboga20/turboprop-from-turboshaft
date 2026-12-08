@@ -11,7 +11,10 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %   design they belong to (z_<gear>), the torque and the speed of the pinion. opt names
 %   the stage:
 %     stage     its index in the names of its quantities, e.g. '1' (b_1, a_1, v_1, F_t1)
-%     gear      the indices of its pinion and gear in the pitch diameters, e.g. {'1', '2'}
+%     gear      the indices of its pinion and gear, e.g. {'1', '2'}: of the pitch diameters
+%               and tooth counts (d_1, z_2) and of the rows of each gear's root stress,
+%               form factor and safety (Y_FS,1, σ_F,2, S_F,1,st; {'3', '4'} gives Y_FS,3,
+%               σ_F,4, S_F,3,st), with their checks and the words of the guide
 %     beta      its helix angle [deg], and beta_src the source text of that value
 %     v_max     the limit of its pitch line speed [m/s]
 %     v_max_src the source text of that limit (gbd.arch.entries.plvSource)
@@ -22,18 +25,20 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %     paths     (optional) the number of power paths the torque of the stage takes, as the
 %               architecture has them (gbd.arch.catalog, paths): with one path the source of
 %               K_gamma and the item of the contact stress say that there is no load to
-%               share; without it they keep the words of a first stage before a planetary
-%               stage (M1: no planets in the first stage). A count other than one is error
-%               gbd:arch:paths: the load sharing of several paths is not worded here
+%               share; with two (M3) that the two paths share it equally, the input pinion
+%               floating between them (US 4,312,244), an assumption of the app, the torque
+%               of the stage being that of one path; without it they keep the words of a
+%               first stage before a planetary stage (M1: no planets in the first stage).
+%               Another count is error gbd:arch:paths: its load sharing is not worded here
 %   Inputs after lead: K_tr, the helix angle, alpha_n, psi, the module list, f_ZCa,
 %   K_gamma = 1 (its source as opt.paths gives it), Y_M and
 %   the rating factors every stage shares, then v_max. Outputs: the module and face width,
 %   the pitch diameters and the centre distance, the contact ratios, the pitch line speed,
 %   the tooth forces, the factors and stresses of iso6336_lite, the limit K_Hβ,lim of the
 %   face load factor (the K_Hβ at which S_H would equal S_H,min: K_Hβ (S_H/S_H,min)^2) and
-%   the safeties at the rated torque and in the static check (,st); index 1 is the
-%   pinion, 2 the gear. Checks: S_H >= SH_min and S_F >= SF_min for both gears, rated and
-%   static, and v <= v_max. On the floor of the search (z the smallest of its range, m_n
+%   the safeties at the rated torque and in the static check (,st); the first index of
+%   opt.gear is the pinion, the second the gear. Checks: S_H >= SH_min and S_F >= SF_min
+%   for both gears, rated and static, and v <= v_max. On the floor of the search (z the smallest of its range, m_n
 %   the smallest module, the safety factors above their minima) the notes end with the
 %   sentence that the search ranges set its size.
 %   The guide (gbd.trace.guide) reads the step from these rows: its purpose; the
@@ -45,6 +50,7 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %   the architecture's own items.
 
 st = opt.stage;
+[k1, k2] = opt.gear{:};                     % the gears of the stage in the names of their rows
 g = s.g;  r = s.r;  rs = s.rs;
 inputs = [lead; {
     'K_tr',        in.K_over,    '–',    'parametre: K_transient (statik kontrol)'
@@ -80,23 +86,23 @@ outputs = {
     'K_Fβ',                r.K_Fbeta,    '–'
     'Y_ε',                 r.Y_eps,      '–'
     'Y_β',                 r.Y_beta,     '–'
-    'Y_FS,1',              r.Y_FS1,      '–'
-    'Y_FS,2',              r.Y_FS2,      '–'
-    'σ_F,1',               r.sigma_F1,   'MPa'
-    'σ_F,2',               r.sigma_F2,   'MPa'
-    'S_F,1',               r.S_F1,       '–'
-    'S_F,2',               r.S_F2,       '–'
+    ['Y_FS,' k1],          r.Y_FS1,      '–'
+    ['Y_FS,' k2],          r.Y_FS2,      '–'
+    ['σ_F,' k1],           r.sigma_F1,   'MPa'
+    ['σ_F,' k2],           r.sigma_F2,   'MPa'
+    ['S_F,' k1],           r.S_F1,       '–'
+    ['S_F,' k2],           r.S_F2,       '–'
     'S_H,st',              rs.S_H,       '–'
-    'S_F,1,st',            rs.S_F1,      '–'
-    'S_F,2,st',            rs.S_F2,      '–'
+    ['S_F,' k1 ',st'],     rs.S_F1,      '–'
+    ['S_F,' k2 ',st'],     rs.S_F2,      '–'
     };
-checks = [gbd.trace.check('S_H',      r.S_H,   '>=', in.SH_min)
-          gbd.trace.check('S_F,1',    r.S_F1,  '>=', in.SF_min)
-          gbd.trace.check('S_F,2',    r.S_F2,  '>=', in.SF_min)
-          gbd.trace.check('S_H,st',   rs.S_H,  '>=', in.SH_min)
-          gbd.trace.check('S_F,1,st', rs.S_F1, '>=', in.SF_min)
-          gbd.trace.check('S_F,2,st', rs.S_F2, '>=', in.SF_min)
-          gbd.trace.check(['v_' st],  r.v,     '<=', opt.v_max)];
+checks = [gbd.trace.check('S_H',              r.S_H,   '>=', in.SH_min)
+          gbd.trace.check(['S_F,' k1],        r.S_F1,  '>=', in.SF_min)
+          gbd.trace.check(['S_F,' k2],        r.S_F2,  '>=', in.SF_min)
+          gbd.trace.check('S_H,st',           rs.S_H,  '>=', in.SH_min)
+          gbd.trace.check(['S_F,' k1 ',st'],  rs.S_F1, '>=', in.SF_min)
+          gbd.trace.check(['S_F,' k2 ',st'],  rs.S_F2, '>=', in.SF_min)
+          gbd.trace.check(['v_' st],          r.v,     '<=', opt.v_max)];
 [txt, floor] = stageNotes(txt, in, opt, {'m_n', s.mn}, checks);
 V = gbd.trace.guideValues(inputs, outputs);
 V('K_Fα') = V('K_Hα');                      % the transverse factor of the root stress (iso6336_lite)
@@ -124,7 +130,7 @@ n = struct('F', ['F_t' st], 'Fr', ['F_r' st], 'Fa', ['F_a' st], 'b', ['b_' st], 
     'd1', ['d_' opt.gear{1}], 'd2', ['d_' opt.gear{2}], 'z1', ['z_' opt.gear{1}], ...
     'z2', ['z_' opt.gear{2}], 'a', ['a_' st], 'v', ['v_' st], 'B', ['β_' st], 'psi', ['ψ_' st], ...
     'vmax', ['v_max,' st], 'T', field(opt, 'torque', 'T_design'), 'n', field(opt, 'speed', 'n_out'), ...
-    'm', 'm_n');
+    'm', 'm_n', 'k1', opt.gear{1}, 'k2', opt.gear{2});
 end
 
 function x = field(s, f, default)
@@ -136,33 +142,49 @@ end
 end
 
 function s = kgamSource(opt)
-% The source of the row K_γ: one power path when the architecture names the paths of the
-% stage (opt.paths), else the words of a first stage before a planetary stage (M1).
+% The source of the row K_γ as the power paths of the stage give it (opt.paths): one path,
+% two paths sharing the load equally (an assumption of the app), or, with no paths named,
+% the words of a first stage before a planetary stage (M1).
 s = 'varsayım: rgb_inputs.f.Kgam (birinci kademede planet yok)';
-if hasPaths(opt)
-    s = 'varsayım: rgb_inputs.f.Kgam (tek güç yolu)';
+switch paths(opt)
+    case 1
+        s = 'varsayım: rgb_inputs.f.Kgam (tek güç yolu)';
+    case 2
+        s = 'uygulamanın varsayımı: rgb_inputs.f.Kgam (iki güç yolu, eşit paylaşım)';
 end
 end
 
-function tf = hasPaths(opt)
-% Whether the architecture names the power paths of the stage; error gbd:arch:paths for a
-% count other than one, whose load sharing this builder does not word.
-tf = isfield(opt, 'paths') && ~isempty(opt.paths);
-if tf && ~isequal(opt.paths, 1)
-    error('gbd:arch:paths', ['The parallel stage builder words the load sharing of one power path; ' ...
-        'a stage of %g paths needs its own.'], opt.paths);
+function p = paths(opt)
+% The power paths the architecture names for the stage, 0 when it names none; error
+% gbd:arch:paths for a count other than one or two, whose load sharing this builder does
+% not word.
+p = 0;
+if isfield(opt, 'paths') && ~isempty(opt.paths)
+    p = opt.paths;
+end
+if ~(isnumeric(p) && isscalar(p) && any(p == [0 1 2]))
+    error('gbd:arch:paths', ['The parallel stage builder words the load sharing of one or two power ' ...
+        'paths; a stage of %g paths needs its own.'], p);
 end
 end
 
 function s = sharing(opt, in, lang)
 % The load sharing factor in the item of the contact stress, as the stage has it.
-if hasPaths(opt)
-    s = sprintf(gbd.ui.byLang(lang, ['planetler ya da güç yolları arasındaki yük paylaşımı (K_γ; tek güç ' ...
-        'yolunda paylaşılacak yük yoktur, %s)'], ['load sharing between planets or power paths (K_γ; with one ' ...
-        'power path there is no load to share, %s)']), gbd.ui.fmt(in.f.Kgam, lang));
-else
-    s = gbd.ui.byLang(lang, 'planetler arası yük paylaşımı (K_γ, burada 1)', ...
-        'load sharing between planets (K_γ, here 1)');
+switch paths(opt)
+    case 1
+        s = sprintf(gbd.ui.byLang(lang, ['planetler ya da güç yolları arasındaki yük paylaşımı (K_γ; tek güç ' ...
+            'yolunda paylaşılacak yük yoktur, %s)'], ['load sharing between planets or power paths (K_γ; with one ' ...
+            'power path there is no load to share, %s)']), gbd.ui.fmt(in.f.Kgam, lang));
+    case 2
+        s = sprintf(gbd.ui.byLang(lang, ['planetler ya da güç yolları arasındaki yük paylaşımı (K_γ; iki güç ' ...
+            'yolu yükü eşit paylaşır, giriş pinyonu aralarında yüzer: US 4,312,244, uygulamanın varsayımı; ' ...
+            'kademenin torku bir yolun torkudur, %s)'], ['load sharing between planets or power paths (K_γ; ' ...
+            'the two power paths share the load equally, the input pinion floating between them: ' ...
+            'US 4,312,244, an assumption of the app; the torque of the stage is that of one path, %s)']), ...
+            gbd.ui.fmt(in.f.Kgam, lang));
+    otherwise
+        s = gbd.ui.byLang(lang, 'planetler arası yük paylaşımı (K_γ, burada 1)', ...
+            'load sharing between planets (K_γ, here 1)');
 end
 end
 
@@ -212,6 +234,9 @@ if strcmp(lang, 'tr')
          'S_H,min''e indiren değeri, kabul edilen K_Hβ''nın ne kadar payı olduğunu gösterir:' newline ...
          'K_Hβ,lim = K_Hβ·(S_H/S_H,min)²']
         ['Diş dibi gerilmesi: DIN 3990-3 yöntem C türünden, yükün diş ucuna geldiği eğilme (Y_FS·Y_ε). ' ...
+         'Y_FS, diş formu katsayısı Y_F ile gerilme düzeltme katsayısı Y_S''nin çarpımıdır: dişi ucundan ' ...
+         'yüklenen bir konsol gibi alıp nominal gerilmeyi ({F}/({b}·m_n)) diş dibi kavisindeki en büyük ' ...
+         'gerilmeye çevirir; diş sayısı azaldıkça diş dibi incelir ve Y_FS büyür. ' ...
          'Bu modelin birleşik form ve gerilme düzeltme katsayısı Y_FS,k = 3,47 + 13,2/z_n (z_n sanal diş ' ...
          'sayısı) ve kavrama oranı katsayısı Y_ε, helis katsayısı Y_β (ISO 6336-3:2019, madde 8) ve yüz ' ...
          'yük katsayısı K_Fβ = K_Hβ^(N_F) (ISO 6336-1:2019) ile; N_F = (b/h)²/(1 + b/h + (b/h)²), ' ...
@@ -219,7 +244,7 @@ if strcmp(lang, 'tr')
          'σ_F,k = {F}/({b}·m_n)·Y_FS,k·Y_ε·Y_β·K_A·K_γ·K_v·K_Fβ·K_Fα']
         ['Diş dibi emniyeti: eğilme dayanımı σ_Flim (ISO 6336-5:2016), referans deney dişlisinin ' ...
          'gerilme düzeltme katsayısı Y_ST = 2, ömür katsayısı Y_NT (ISO 6336-3:2019) ve ortalama gerilme ' ...
-         'etki katsayısı Y_M (ISO 6336-3:2019, Ek B) ile; k = 1 pinyon, k = 2 çark:' newline ...
+         'etki katsayısı Y_M (ISO 6336-3:2019, Ek B) ile; k = {k1} pinyon, k = {k2} çark:' newline ...
          'S_F,k = 2·σ_Flim·Y_NT·Y_M/σ_F,k ≥ S_F,min']
         ['Statik kontrol (LD-01): aynı hesap kısa süreli tork K_tr·{T} ile tekrarlanır; σ_H √K_tr, σ_F ' ...
          'K_tr katına çıkar ve ömür katsayıları statik değerlerini alır (Z_NT,st, Y_NT,st):' newline ...
@@ -255,7 +280,10 @@ else
          'S_H,min shows how much room the K_Hβ assumed leaves:' newline ...
          'K_Hβ,lim = K_Hβ·(S_H/S_H,min)²']
         ['Tooth root stress: bending of the DIN 3990-3 method C type, with the load at the tooth tip ' ...
-         '(Y_FS·Y_ε). With the combined form and stress correction factor Y_FS,k = 3.47 + 13.2/z_n (z_n the ' ...
+         '(Y_FS·Y_ε). Y_FS is the product of the tooth form factor Y_F and the stress correction factor ' ...
+         'Y_S: it takes the tooth as a cantilever loaded at its tip and turns the nominal stress ' ...
+         '({F}/({b}·m_n)) into the largest stress at the root fillet; the fewer the teeth, the thinner the ' ...
+         'root and the larger Y_FS. With the combined form and stress correction factor Y_FS,k = 3.47 + 13.2/z_n (z_n the ' ...
          'virtual tooth count) and the contact ratio factor Y_ε of that model, the helix factor Y_β (ISO ' ...
          '6336-3:2019, clause 8) and the face load factor K_Fβ = K_Hβ^(N_F) (ISO 6336-1:2019); ' ...
          'N_F = (b/h)²/(1 + b/h + (b/h)²), h = 2.25·m_n the tooth depth. The transverse load factor is ' ...
@@ -263,7 +291,7 @@ else
          'σ_F,k = {F}/({b}·m_n)·Y_FS,k·Y_ε·Y_β·K_A·K_γ·K_v·K_Fβ·K_Fα']
         ['Tooth root safety: the bending strength σ_Flim (ISO 6336-5:2016) with the stress correction ' ...
          'factor of the reference test gear Y_ST = 2, the life factor Y_NT (ISO 6336-3:2019) and the ' ...
-         'mean stress influence factor Y_M (ISO 6336-3:2019, Annex B); k = 1 the pinion, k = 2 the ' ...
+         'mean stress influence factor Y_M (ISO 6336-3:2019, Annex B); k = {k1} the pinion, k = {k2} the ' ...
          'gear:' newline ...
          'S_F,k = 2·σ_Flim·Y_NT·Y_M/σ_F,k ≥ S_F,min']
         ['Static check (LD-01): the same rating at the short-time torque K_tr·{T}; σ_H grows by √K_tr, ' ...
@@ -281,6 +309,8 @@ function d = design(n)
 % The relations of the stage with its numbers (gbd.trace.guideCalc).
 F = n.F;  b = n.b;  d1 = n.d1;  d2 = n.d2;  z1 = n.z1;  z2 = n.z2;  B = n.B;
 K = '·K_A·K_γ·K_v';
+[Y1, Y2, s1, s2, S1, S2] = deal(['Y_FS,' n.k1], ['Y_FS,' n.k2], ['σ_F,' n.k1], ['σ_F,' n.k2], ...
+    ['S_F,' n.k1], ['S_F,' n.k2]);
 d = {
     {'Geometri: bölüm çapları, eksen aralığı ve diş genişliği.', ...
      'Geometry: pitch diameters, centre distance and face width.', ...
@@ -307,17 +337,17 @@ d = {
      {'N_F', ['(' b '/h)²/(1 + ' b '/h + (' b '/h)²)'], ...
       @(v) (v(b) / v('h'))^2 / (1 + v(b) / v('h') + (v(b) / v('h'))^2), '–'}, ...
      {'K_Fβ', 'K_Hβ^(N_F)', @(v) v('K_Hβ')^v('N_F')}, ...
-     {'σ_F,1', [F '/(' b '·m_n)·Y_FS,1·Y_ε·Y_β' K '·K_Fβ·K_Fα'], @(v) rootStress(v, F, b, 'Y_FS,1')}, ...
-     {'σ_F,2', [F '/(' b '·m_n)·Y_FS,2·Y_ε·Y_β' K '·K_Fβ·K_Fα'], @(v) rootStress(v, F, b, 'Y_FS,2')}, ...
-     {'S_F,1', '2·σ_Flim·Y_NT·Y_M/σ_F,1', @(v) 2 * v('σ_Flim') * v('Y_NT') * v('Y_M') / v('σ_F,1')}, ...
-     {'S_F,2', '2·σ_Flim·Y_NT·Y_M/σ_F,2', @(v) 2 * v('σ_Flim') * v('Y_NT') * v('Y_M') / v('σ_F,2')}}
+     {s1, [F '/(' b '·m_n)·' Y1 '·Y_ε·Y_β' K '·K_Fβ·K_Fα'], @(v) rootStress(v, F, b, Y1)}, ...
+     {s2, [F '/(' b '·m_n)·' Y2 '·Y_ε·Y_β' K '·K_Fβ·K_Fα'], @(v) rootStress(v, F, b, Y2)}, ...
+     {S1, ['2·σ_Flim·Y_NT·Y_M/' s1], @(v) 2 * v('σ_Flim') * v('Y_NT') * v('Y_M') / v(s1)}, ...
+     {S2, ['2·σ_Flim·Y_NT·Y_M/' s2], @(v) 2 * v('σ_Flim') * v('Y_NT') * v('Y_M') / v(s2)}}
     {['Statik kontrol: kısa süreli tork K_tr·' n.T ' altında.'], ['Static check: under the short-time torque K_tr·' n.T '.'], ...
      {'S_H,st', 'σ_Hlim·Z_NT,st·Z_LvR/(max(Z_B, Z_D)·σ_H·√K_tr)', ...
       @(v) v('σ_Hlim') * v('Z_NT,st') * v('Z_LvR') / (max(v('Z_B'), v('Z_D')) * v('σ_H') * sqrt(v('K_tr')))}, ...
-     {'S_F,1,st', '2·σ_Flim·Y_NT,st·Y_M/(K_tr·σ_F,1)', ...
-      @(v) 2 * v('σ_Flim') * v('Y_NT,st') * v('Y_M') / (v('K_tr') * v('σ_F,1'))}, ...
-     {'S_F,2,st', '2·σ_Flim·Y_NT,st·Y_M/(K_tr·σ_F,2)', ...
-      @(v) 2 * v('σ_Flim') * v('Y_NT,st') * v('Y_M') / (v('K_tr') * v('σ_F,2'))}}};
+     {[S1 ',st'], ['2·σ_Flim·Y_NT,st·Y_M/(K_tr·' s1 ')'], ...
+      @(v) 2 * v('σ_Flim') * v('Y_NT,st') * v('Y_M') / (v('K_tr') * v(s1))}, ...
+     {[S2 ',st'], ['2·σ_Flim·Y_NT,st·Y_M/(K_tr·' s2 ')'], ...
+      @(v) 2 * v('σ_Flim') * v('Y_NT,st') * v('Y_M') / (v('K_tr') * v(s2))}}};
 d = reshape(d, 1, []);
 end
 

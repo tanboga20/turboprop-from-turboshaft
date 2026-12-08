@@ -392,3 +392,6 @@ arch_axis_offset;kaçık;offset
 arch_axis_coaxial;eş eksenli;coaxial
 arch_rotation_opposite;ters;opposite
 arch_rotation_same;aynı;same
+ui_example;Örnek;Example
+ui_tip_example;Seçilen örneğin değerlerini ve kaynaklarını üç adıma girer;Enters the values and sources of the chosen example into the three steps
+src_example;örnek:;example:

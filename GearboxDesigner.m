@@ -31,6 +31,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   (gbd.arch.unusedInputs), and an input that architectures of the catalog read names
 %   them in its tooltip, from their reads ("yalnız M1", "M1, M2, M4"). Entering the
 %   value an input already holds changes nothing, so a result stays current.
+%   At the start of step 1 the list of examples (gbd.lib.examples: those with a name, by
+%   their name in the language of the interface) enters the example chosen as
+%   gbd.lib.applyExample does: every input of the three steps with its value and source,
+%   the propeller list naming its propeller; a value changed after it takes the user's
+%   source. The reset buttons and inputs loaded from the history set the list back to
+%   its prompt.
 %   Beside Compute, "Başlangıç değerleri" enters the T700 study (gbd.lib.studyCase: the
 %   engine study_t700 and the propeller study_pc12 from the library, then the other
 %   inputs, as a user would) and "Hepsini temizle", after asking, returns every input
@@ -125,6 +131,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   of the engine (gbd.lib.applyEngine; none for
 %                                   'custom') and, when given, of the propeller
 %                                   (gbd.lib.applyPropeller)
+%     applyExample(app, id)         enters the example id as the list of examples does
+%                                   (gbd.lib.applyExample) and names it and its
+%                                   propeller in the two lists
 %     compute(app)                  runs gbd.run; returns at once while a run is going
 %                                   on or when Compute is off
 %     C = getConflicts(app)         Registry.conflicts
@@ -203,6 +212,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         Units = struct()        % id -> unit label of each number parameter
         Ranges = struct()       % id -> live range label of each number input
         PropellerDropDown       % propeller library (not a parameter)
+        ExampleDropDown         % example library (not a parameter)
         StatusLabel             % state of the run, under the Compute button
         ComputeButton
         InitialValuesButton     % "Başlangıç değerleri": the T700 study
@@ -280,6 +290,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         Defs                    % gbd.params.definitions
         Engines                 % gbd.lib.engines
         Propellers              % gbd.lib.propellers
+        Examples                % gbd.lib.examples
         StepGrids               % 1x3 grid of each step panel
         MessageRows = [0 0 0]   % row of the message label in each step grid
         Notes = {[], [], []}    % per step, a note on an entry its field cannot take:
@@ -368,6 +379,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             app.Propellers = gbd.lib.propellers();
             app.ReadBy = readBy(gbd.arch.catalog());
+            app.Examples = gbd.lib.examples();
             createComponents(app);
             registerApp(app, app.UIFigure);
             refresh(app);
@@ -408,6 +420,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 gbd.lib.applyPropeller(app.Reg, propId);
                 app.PropellerDropDown.Value = char(propId);
             end
+            app.Notes = {[], [], []};
+            refresh(app);
+        end
+
+        function applyExample(app, id)
+            gbd.lib.applyExample(app.Reg, id, app.Examples);
+            X = app.Examples(app.Examples.example == string(id), :);
+            app.ExampleDropDown.Value = char(id);
+            app.PropellerDropDown.Value = X.typed{X.param == "propeller_id"};
             app.Notes = {[], [], []};
             refresh(app);
         end
@@ -510,6 +531,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             e = app.History(r);
             restoreInputs(app, e.inputs.values, e.inputs.sources);
             setIf(app.PropellerDropDown, 'Value', '');
+            setIf(app.ExampleDropDown, 'Value', '');
             app.Notes = {[], [], []};
             refresh(app);
         end
@@ -906,12 +928,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
                 r = r + 1;
                 if strcmp(d.id, 'engine_id')
-                    % the library pickers, with room for the entries' names
-                    lib = place(uigridlayout(g, [2 2], 'ColumnWidth', {'fit', '1x'}, ...
-                        'RowHeight', {'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 6, ...
+                    % the example and library pickers, with room for the entries' names
+                    lib = place(uigridlayout(g, [3 2], 'ColumnWidth', {'fit', '1x'}, ...
+                        'RowHeight', {'fit', 'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 6, ...
                         'ColumnSpacing', 12, 'BackgroundColor', app.WHITE), r, [1 4]);
-                    inputRow(app, lib, 1, d, 2);
-                    propellerRow(app, lib, 2);
+                    exampleRow(app, lib, 1);
+                    inputRow(app, lib, 2, d, 2);
+                    propellerRow(app, lib, 3);
                 else
                     inputRow(app, g, r, d, [2 4]);
                 end
@@ -963,6 +986,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 bindText(app, app.Ranges.(d.id), 'Tooltip', 'ui_tip_range');
             end
             app.Fields.(d.id) = h;
+        end
+
+        function exampleRow(app, g, r)
+            % The example library: a choice of the interface, not a parameter.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
+            bindText(app, label, 'Text', 'ui_example');
+            named = app.Examples.example(app.Examples.param == "name_tr");
+            app.ExampleDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(named)'], ...
+                'Items', exampleItems(app, 'tr'), 'Value', '', ...
+                'ValueChangedFcn', @(src, ~) onExampleChosen(app, src.Value)), r, 2);
+            bind(app, app.ExampleDropDown, 'Items', @(lang) exampleItems(app, lang));
+            bindText(app, app.ExampleDropDown, 'Tooltip', 'ui_tip_example');
         end
 
         function propellerRow(app, g, r)
@@ -1222,6 +1257,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refresh(app);
         end
 
+        function onExampleChosen(app, value)
+            if ~isempty(value)
+                applyExample(app, value);
+            end
+        end
+
         function onPropellerChosen(app, value)
             if any(app.Propellers.id == value)
                 gbd.lib.applyPropeller(app.Reg, value);
@@ -1478,6 +1519,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.UnlockedStep = 0;
             restoreInputs(app, struct(), struct());
             setIf(app.PropellerDropDown, 'Value', '');
+            setIf(app.ExampleDropDown, 'Value', '');
             app.Notes = {[], [], []};
         end
 
@@ -1517,8 +1559,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function s = sourceLabel(app, src)
-            % The source of a value in the language: the registry's words and the
-            % library prefix through the dictionary rows src_*; citations as written.
+            % The source of a value in the language: the registry's words through the
+            % dictionary rows src_*; a library or an example value, "<prefix> <id>
+            % (<source>)", with the prefix of the language (src_library, src_example)
+            % and, in English, the English source of its row (source_en of the engines,
+            % the propellers or the examples); any other citation as written.
             lang = app.Lang;
             if isempty(src)
                 s = gbd.ui.str('src_none', lang);
@@ -1530,10 +1575,21 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     return
                 end
             end
-            prefix = gbd.ui.str('src_library', 'tr');
             s = src;
-            if startsWith(src, prefix)
-                s = [gbd.ui.str('src_library', lang) src(numel(prefix) + 1:end)];
+            rows = {'src_library', app.Engines.id, app.Engines.source, app.Engines.source_en
+                'src_library', app.Propellers.id, app.Propellers.source, app.Propellers.source_en
+                'src_example', app.Examples.example, app.Examples.source, app.Examples.source_en};
+            for j = 1:size(rows, 1)
+                prefix = gbd.ui.str(rows{j, 1}, 'tr');
+                if ~startsWith(src, prefix)
+                    continue
+                end
+                s = [gbd.ui.str(rows{j, 1}, lang) src(numel(prefix) + 1:end)];
+                k = find(prefix + " " + rows{j, 2} + " (" + rows{j, 3} + ")" == string(src), 1);
+                if ~strcmp(lang, 'tr') && ~isempty(k) && strlength(rows{j, 4}(k)) > 0
+                    s = sprintf('%s %s (%s)', gbd.ui.str(rows{j, 1}, lang), rows{j, 2}(k), rows{j, 4}(k));
+                    return
+                end
             end
         end
 
@@ -1585,6 +1641,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
             end
             items = [{gbd.ui.str('ui_choose', lang)}, items];
+        end
+
+        function items = exampleItems(app, lang)
+            X = app.Examples;
+            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(X.value(X.param == "name_" + lang))'];
         end
 
         function items = propellerItems(app, lang)

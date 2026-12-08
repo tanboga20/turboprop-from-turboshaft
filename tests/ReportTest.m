@@ -13,8 +13,8 @@ classdef ReportTest < matlab.unittest.TestCase
 %   text, the entry notes, the English report with its translated source prefixes and
 %   notes and no Turkish word or letter (the English trace of the app neither), numbers
 %   with a decimal point and a unit and no decimal comma in the tables, the inputs and
-%   constraints with their sources (a library value with the English source of its row
-%   on the English page), failed runs, the notice of a case that leaves the study (with
+%   constraints with their sources (a library value and a value of an example with the
+%   English source of its row on the English page), failed runs, the notice of a case that leaves the study (with
 %   the sentence of an aeroplane above CS 23), the rows of the safety factor figure (the
 %   report's unit rule), outputs of an earlier run removed from a reused folder, a
 %   script that sets only the independent parameters (derived values as comments with
@@ -434,6 +434,37 @@ classdef ReportTest < matlab.unittest.TestCase
                 '(turboprop-from-turboshaft requirements v1, SYS-01, SYS-02 and LD-01)</td>']);
             tc.verifySubstring(rowOf(sec, 'D_prop_m'), ['<td class="src">library: study_pc12 ' ...
                 '(turboprop-from-turboshaft assumption A-04 (Hartzell Pilatus catalogue; Ip estimated))</td>']);
+        end
+
+        function testExampleSourcesInEnglish(tc)
+            % a value of an example reads "örnek: <id> (<source>)" on the Turkish page and
+            % "example: <id> (<source_en>)" with the English source of its row on the
+            % English page, a library value of it with the English source of its library
+            % row; the English page holds no Turkish letter and no Turkish word of the
+            % report texts (a stand-in run of the example ct7_9)
+            reg = gbd.params.Registry();
+            gbd.lib.applyExample(reg, "ct7_9");
+            res = gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')));
+            tc.assertTrue(res.ok, res.message);
+            X = gbd.lib.examples();
+            row = X(X.example == "ct7_9" & X.param == "axis_layout", :);
+            E = gbd.lib.engines();
+            engine = E(E.id == "ct7_9", :);
+            pages = struct('tr', {{['örnek: ct7_9 (' char(row.source) ')'], ...
+                ['kütüphane: ct7_9 (' char(engine.source) ')']}}, ...
+                'en', {{['example: ct7_9 (' char(row.source_en) ')'], ...
+                ['library: ct7_9 (' char(engine.source_en) ')']}});
+            for lang = {'tr', 'en'}
+                html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), lang{1}));
+                sec = inputsSection(html);
+                tc.verifySubstring(rowOf(sec, 'axis_layout'), ['<td class="src">' esc(pages.(lang{1}){1}) '</td>'], lang{1});
+                tc.verifySubstring(rowOf(sec, 'P_TO_kW'), ['<td class="src">' esc(pages.(lang{1}){2}) '</td>'], lang{1});
+            end
+            txt = textOf(html);                                     % the English page
+            tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+            for w = asciiTurkish()
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
         end
 
         function testHtmlFailedRun(tc)

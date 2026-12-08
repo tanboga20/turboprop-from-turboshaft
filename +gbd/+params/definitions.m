@@ -68,7 +68,7 @@ function [defs, rules] = definitions()
 
 defs = [
     % ---- Step 1: design drivers
-    pick(1, 'engine_id', 'Motor', 'Engine', {'study_t700', 'custom'}, [])
+    pick(1, 'engine_id', 'Motor', 'Engine', {'study_t700', 'pt6a_1971', 't56_a1', 'ct7_9', 'custom'}, [])
     num(1, 'P_TO_kW', 'kW', 'Kalkış gücü', 'Take-off power', [], 50, 12000)
     num(1, 'P_MC_kW', 'kW', 'Azami sürekli güç', 'Maximum continuous power', [], 50, 12000)
     num(1, 'n_out_rpm', 'rpm', 'Motor çıkış mili anma devri', ...

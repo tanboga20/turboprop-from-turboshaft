@@ -109,7 +109,7 @@ text(ax, p.input(1), p.input(2), p.input(3), T.fig_from_turbine, 'HorizontalAlig
     'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray);
 text(ax, p.output(1), p.output(2), p.output(3), T.fig_to_propeller, 'HorizontalAlignment', 'center', ...
     'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray);
-exportgraphics(fig, file, 'Resolution', 150);
+gbd.io.writeAtomic(file, @(tmp) exportgraphics(fig, tmp, 'Resolution', 150));
 end
 
 function file = massBreakdown(parts, e, ok, file, T)
@@ -149,7 +149,7 @@ title(ax, sprintf(T.fig_mass_title, total, limitText), 'FontWeight', 'normal', '
 subtitle(ax, {designNote(ok, T), T.fig_mass_note}, 'FontSize', 10.5, 'Color', [0.35 0.38 0.44]);
 legend(ax, h(isgraphics(h)), words(isgraphics(h)), 'Location', 'southeast', 'Box', 'off');
 hold(ax, 'off');
-exportgraphics(fig, file, 'Resolution', 150);
+gbd.io.writeAtomic(file, @(tmp) exportgraphics(fig, tmp, 'Resolution', 150));
 end
 
 function file = safetyFactors(rows, ok, file, T)
@@ -196,7 +196,7 @@ legend(ax, h(isgraphics(h)), words(isgraphics(h)), 'Location', 'northeast', 'Box
 title(ax, T.fig_safety_title, 'FontWeight', 'normal', 'FontSize', 13);
 subtitle(ax, designNote(ok, T), 'FontSize', 10.5, 'Color', [0.35 0.38 0.44]);
 hold(ax, 'off');
-exportgraphics(fig, file, 'Resolution', 150);
+gbd.io.writeAtomic(file, @(tmp) exportgraphics(fig, tmp, 'Resolution', 150));
 end
 
 function file = architectures(rows, res, file, T, lang)
@@ -243,7 +243,7 @@ legend(ax, h(isgraphics(h)), words(isgraphics(h)), 'Location', 'eastoutside', 'B
 title(ax, T.fig_arch_title, 'FontWeight', 'normal', 'FontSize', 13);
 subtitle(ax, notes, 'FontSize', 10, 'Color', [0.35 0.38 0.44], 'Interpreter', 'none');
 hold(ax, 'off');
-exportgraphics(fig, file, 'Resolution', 150);
+gbd.io.writeAtomic(file, @(tmp) exportgraphics(fig, tmp, 'Resolution', 150));
 end
 
 % ---------------------------------------------------------------- data

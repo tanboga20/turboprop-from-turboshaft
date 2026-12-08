@@ -1,0 +1,269 @@
+function file = writeWorkbook(file, res, calcs, lang)
+%WRITEWORKBOOK The Excel workbook of a design and of the calculators with a result.
+%   file = gbd.report.writeWorkbook(file, res, calcs, lang) writes the .xlsx file (Excel
+%   need not be installed: writecell with UseExcel false, through gbd.io.writeAtomic, so
+%   an earlier workbook is replaced whole) and returns its path. res is a result of
+%   gbd.run, or [] for none; calcs a struct array with the fields entry (the catalog
+%   entry of a calculator, gbd.tools.catalog), spec (its page definition), in (its
+%   inputs) and out (their result), one per calculator to write, or empty; lang 'tr' or
+%   'en'. The sheets, named in lang, in this order:
+%     Özet / Summary            the lines of gbd.report.summaryText(res, lang)
+%     Girdiler / Inputs         the inputs and derived values of the run by input step
+%                               (gbd.params.definitions, res.params, res.sources):
+%                               label, value, unit and source (a derived value marked
+%                               computed with its formula as text, a choice by the name
+%                               of its value)
+%     Mimariler / Architectures the comparison of the architectures, one row each
+%                               (gbd.ui.architectureRows: a forced run has its own row
+%                               only), its rank and masses as numbers
+%     Kademeler / Stages        the trace entries stage1 and stage2
+%     Miller / Shafts           layout.shafts and layout.critical
+%     Rulmanlar / Bearings      layout.bearings
+%     Kütle / Mass              mass
+%     İz / Trace                one row per trace entry: its place, title, formula as
+%                               text (gbd.ui.texText), outputs and reference
+%   then one sheet per calculator, the cells of gbd.report.calcSheet. A trace entry is
+%   shown as its title, then its inputs (quantity, value, unit, source), outputs
+%   (quantity, value, unit) and checks (check, value, condition, limit, unit, result),
+%   each under its heading. Numbers are number cells (double); a vector, which no cell
+%   holds as a number, is text in the number format of lang. Without a design result
+%   each design sheet holds the one line that says so; a sheet whose entries the trace
+%   does not hold (a run that stopped before them) the line that says that.
+%   A calculator's sheet is named by its title in lang: the characters a sheet name
+%   cannot hold ([ ] : * ? / \) left out, at most 31 characters, a name already taken
+%   numbered ' (2)', ' (3)', ...
+%   Error gbd:report:lang for a language other than 'tr' and 'en'; gbd:io:write when
+%   the file cannot be written.
+
+lang = checkLang(lang);
+T = texts(lang);
+file = char(file);
+keys = {'export_sheet_summary', 'export_sheet_inputs', 'export_sheet_arch', 'export_sheet_stages', ...
+    'export_sheet_shafts', 'export_sheet_bearings', 'export_sheet_mass', 'export_sheet_trace'};
+names = cellfun(@(k) T.(k), keys, 'UniformOutput', false);
+if isempty(res)
+    cells = repmat({{T.export_wb_no_design}}, 1, numel(keys));
+else
+    cells = {summaryCells(res, lang), inputCells(res, lang, T), archCells(res, lang, T), ...
+        entryCells(res, {'stage1', 'stage2'}, lang, T), ...
+        entryCells(res, {'layout.shafts', 'layout.critical'}, lang, T), ...
+        entryCells(res, {'layout.bearings'}, lang, T), entryCells(res, {'mass'}, lang, T), ...
+        traceCells(res, lang, T)};
+end
+for k = 1:numel(calcs)
+    c = calcs(k);
+    names{end + 1} = sheetName(c.entry.(['title_' lang]), names); %#ok<AGROW>
+    cells{end + 1} = gbd.report.calcSheet(c.entry, c.spec, c.in, c.out, lang); %#ok<AGROW>
+end
+gbd.io.writeAtomic(file, @(tmp) writeSheets(tmp, names, cells));
+end
+
+% ---------------------------------------------------------------- design sheets
+
+function C = summaryCells(res, lang)
+lines = splitlines(gbd.report.summaryText(res, lang));
+C = reshape(lines, [], 1);
+end
+
+function C = inputCells(res, lang, T)
+% The parameters of the run by input step: label, value, unit, source.
+P = res.params;
+if ~isstruct(P) || isempty(fieldnames(P))
+    C = {T.export_wb_none_here};
+    return
+end
+src = struct();
+if isfield(res, 'sources') && isstruct(res.sources)
+    src = res.sources;
+end
+defs = gbd.params.definitions();
+rows = {};
+for k = 1:3
+    D = defs([defs.step] == k & isfield(P, {defs.id}));
+    if isempty(D)
+        continue
+    end
+    if ~isempty(rows)
+        rows{end + 1} = {}; %#ok<AGROW>
+    end
+    rows = [rows, {{T.(sprintf('ui_step%d', k))}, {T.html_parameter, T.html_value, T.html_unit, ...
+        T.html_source}}]; %#ok<AGROW>
+    for d = reshape(D, 1, [])
+        v = P.(d.id);
+        if ischar(v) || isstring(v)
+            value = choiceName(d.id, char(v), T);
+        elseif isempty(v)
+            value = '—';                                % an input not filled
+        else
+            value = cellValue(v, lang);
+        end
+        if strcmp(d.kind, 'derived')
+            from = [T.src_computed ': ' gbd.ui.texText(d.formula_tex, lang)];
+        elseif isfield(src, d.id) && ~isempty(src.(d.id))
+            from = sourceText(src.(d.id), lang);
+        else
+            from = T.src_none;
+        end
+        rows{end + 1} = {d.(['label_' lang]), value, d.unit, from}; %#ok<AGROW>
+    end
+end
+C = rowsToCells(rows);
+end
+
+function C = archCells(res, lang, T)
+% The comparison of the architectures: the column headings of the app's table, one row
+% per candidate, rank and masses as numbers.
+t = gbd.ui.architectureRows(res, lang);
+if height(t) == 0
+    C = {T.export_wb_none_here};
+    return
+end
+keys = {'code', 'name', 'axis', 'rotation', 'status', 'rank', 'mass', 'dm', 'label', 'reason'};
+C = cell(height(t) + 1, numel(keys));
+C(1, :) = cellfun(@(k) T.(['ui_arch_col_' k]), keys, 'UniformOutput', false);
+for i = 1:height(t)
+    for j = 1:numel(keys)
+        s = char(t.(keys{j})(i));
+        if any(strcmp(keys{j}, {'rank', 'mass', 'dm'}))
+            C{i + 1, j} = gbd.ui.parseNum(s, lang);         % [] when it has none
+        else
+            C{i + 1, j} = s;
+        end
+    end
+end
+end
+
+function C = entryCells(res, ids, lang, T)
+% The trace entries ids, one block each, in trace order.
+rows = {};
+E = [];
+if ~isempty(res.trace)
+    E = res.trace(ismember({res.trace.id}, ids));
+end
+for e = reshape(E, 1, [])
+    if ~isempty(rows)
+        rows{end + 1} = {}; %#ok<AGROW>
+    end
+    rows{end + 1} = {e.(['title_' lang])}; %#ok<AGROW>
+    rows = [rows, {{T.html_inputs}, {T.html_quantity, T.html_value, T.html_unit, T.html_source}}]; %#ok<AGROW>
+    for k = 1:height(e.inputs)
+        rows{end + 1} = {e.inputs.name{k}, cellValue(e.inputs.value{k}, lang), e.inputs.unit{k}, ...
+            sourceText(e.inputs.source{k}, lang)}; %#ok<AGROW>
+    end
+    rows = [rows, {{T.html_outputs}, {T.html_quantity, T.html_value, T.html_unit}}]; %#ok<AGROW>
+    for k = 1:height(e.outputs)
+        rows{end + 1} = {e.outputs.name{k}, cellValue(e.outputs.value{k}, lang), e.outputs.unit{k}}; %#ok<AGROW>
+    end
+    rows = [rows, {{T.html_checks}, {T.html_check, T.html_value, T.html_condition, T.html_limit, ...
+        T.html_unit, T.html_result}}]; %#ok<AGROW>
+    for c = reshape(e.checks, 1, [])
+        word = T.html_fail;
+        if c.pass
+            word = T.html_pass;
+        end
+        rows{end + 1} = {c.quantity, cellValue(c.value, lang), opSign(c.op), cellValue(c.limit, lang), ...
+            unitOf(e, c.quantity), word}; %#ok<AGROW>
+    end
+end
+if isempty(rows)
+    C = {T.export_wb_none_here};
+else
+    C = rowsToCells(rows);
+end
+end
+
+function C = traceCells(res, lang, T)
+% One row per trace entry: its place, title, formula as text, outputs, reference.
+if isempty(res.trace)
+    C = {T.export_wb_none_here};
+    return
+end
+E = reshape(res.trace, 1, []);
+C = cell(numel(E) + 1, 5);
+C(1, :) = {T.export_col_order, T.export_col_title, T.html_formula, T.html_outputs, T.html_source};
+for k = 1:numel(E)
+    e = E(k);
+    outputs = cell(1, height(e.outputs));
+    for j = 1:height(e.outputs)
+        outputs{j} = strtrim(sprintf('%s = %s %s', e.outputs.name{j}, valueText(e.outputs.value{j}, lang), ...
+            e.outputs.unit{j}));
+    end
+    C(k + 1, :) = {k, e.(['title_' lang]), gbd.ui.texText(e.formula_tex, lang), strjoin(outputs, '; '), ...
+        e.(['reference_' lang])};
+end
+end
+
+% ---------------------------------------------------------------- helpers
+
+function writeSheets(file, names, cells)
+% Each sheet into the workbook file, in order.
+for k = 1:numel(names)
+    writecell(cells{k}, file, 'Sheet', names{k}, 'UseExcel', false);
+end
+end
+
+function name = sheetName(title, taken)
+% A sheet name of title: without [ ] : * ? / \, at most 31 characters, numbered when
+% taken (Excel compares sheet names without case).
+base = strtrim(regexprep(char(title), '[\[\]:*?/\\]', ''));
+name = base(1:min(end, 31));
+n = 1;
+while any(strcmpi(name, taken))
+    n = n + 1;
+    tag = sprintf(' (%d)', n);
+    name = [strtrim(base(1:min(end, 31 - numel(tag)))) tag];
+end
+end
+
+function C = rowsToCells(rows)
+% Rows of differing length as one cell array, the short rows ending in empty cells.
+C = cell(numel(rows), max(cellfun(@numel, rows)));
+for r = 1:numel(rows)
+    C(r, 1:numel(rows{r})) = rows{r};
+end
+end
+
+function c = cellValue(v, lang)
+% A value of the trace or of the run as a cell: a number as a number ([] when it is not
+% known), a vector as text in the number format of lang, a text as it is.
+if ischar(v) || isstring(v)
+    c = char(v);
+elseif (isnumeric(v) || islogical(v)) && isscalar(v)
+    if isnan(v)
+        c = [];
+    else
+        c = double(v);
+    end
+elseif (isnumeric(v) || islogical(v)) && ~isempty(v)
+    c = gbd.ui.fmt(double(v), lang);
+else
+    c = [];
+end
+end
+
+function s = valueText(v, lang)
+% A value of the trace as text in the number format of lang; a dash when not known.
+if ischar(v) || isstring(v)
+    s = char(v);
+elseif (isnumeric(v) || islogical(v)) && ~isempty(v) && ~all(isnan(v))
+    s = gbd.ui.fmt(double(v), lang);
+else
+    s = '—';
+end
+end
+
+function s = choiceName(id, value, T)
+% The name of value of the choice id, from the dictionary (choice_<id>_<value>); the
+% value itself when the dictionary does not name it.
+key = ['choice_' id '_' value];
+s = value;
+if isvarname(key) && isfield(T, key)
+    s = T.(key);
+end
+end
+
+function s = opSign(op)
+% The operator of a check as a sign.
+signs = {'>=', '≥'; '<=', '≤'; '==', '='; '<', '<'; '>', '>'};
+s = signs{strcmp(signs(:, 1), op), 2};
+end

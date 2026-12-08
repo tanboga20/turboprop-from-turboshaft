@@ -89,7 +89,12 @@ html = [sprintf(['<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-
     lang, esc(T.html_title), css(), gbd.report.entryHtml('css')), [body{:}], ...
     sprintf('</main>\n</body>\n</html>\n')];
 
-fid = fopen(file, 'w', 'n', 'UTF-8');
+gbd.io.writeAtomic(file, @(tmp) writeUtf8(tmp, html, file));
+end
+
+function writeUtf8(tmp, html, file)
+% The page into tmp as UTF-8 (gbd.io.writeAtomic puts it in place as file).
+fid = fopen(tmp, 'w', 'n', 'UTF-8');
 if fid < 0
     error('gbd:report:file', 'Cannot write %s.', file);
 end
@@ -275,7 +280,8 @@ name = sprintf('%02d_%s.png', k, regexprep(e.id, '\W', '_'));
 if ~isempty(code)
     name = [code '_' name];
 end
-png = gbd.report.texImage(e.formula_tex, fullfile(folder, 'img', name));
+png = fullfile(folder, 'img', name);
+gbd.io.writeAtomic(png, @(tmp) gbd.report.texImage(e.formula_tex, tmp));
 info = imfinfo(png);
 img = struct('src', ['img/' name], 'width', round(info.Width / 2));
 end

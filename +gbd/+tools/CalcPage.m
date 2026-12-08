@@ -14,11 +14,12 @@ classdef CalcPage < gbd.tools.Page
 %   nothing from a design), Reset and the message line of the page.
 %   Right: the headline (large; green when it passes, red for a finding, amber when it
 %   is not evaluated, faint behind the stale mark once an input changed), the one-line
-%   summary, the export buttons (off until they are bound), the drawings in tabs (hidden
-%   when there are none), the results table, the four panels (How to use, open at
-%   first; Where the values come from; Formulas, drawn as images when first opened;
-%   Assumptions and scope), the warnings (a click shows the field), the checks and the
-%   coverage.
+%   summary, the export buttons (Copy the result, CSV, Excel, PDF: off while there is no
+%   result or it is stale, their tooltip then saying why and to compute), the drawings
+%   in tabs (hidden when there are none), the results table, the four panels (How to
+%   use, open at first; Where the values come from; Formulas, drawn as images when first
+%   opened; Assumptions and scope), the warnings (a click shows the field), the checks
+%   and the coverage.
 %
 %   The inputs and the last result live in the context, and the context's result is
 %   always that of the context's inputs: every change of an input writes setToolInputs
@@ -41,6 +42,22 @@ classdef CalcPage < gbd.tools.Page
 %     goToWarning(P, k)      shows the field of warning k
 %     togglePanel(P, name)   opens or closes panel name (howto, sources, formulas, scope)
 %     tf = isPanelOpen(P, name)
+%   and the exports of the result, in the language of the interface:
+%     text = copyResult(P)          the main result (label, value, unit, state), the
+%                                   summary and the rows of the results table, their
+%                                   cells separated by tabs, to the clipboard (copyText)
+%     file = exportCsv(P, file)     the calculation sheet as CSV (gbd.report.writeCalcCsv)
+%     file = exportExcel(P, file)   the calculation sheet as a workbook of one sheet, named
+%                                   after the tool (gbd.report.calcSheet)
+%     [file, ok] = exportPdf(P, file)   the calculation sheet (gbd.report.calcHtml)
+%                                   printed by the context (printPdf); when it cannot be,
+%                                   the page itself is written in its place, file with
+%                                   the extension .html, and the message says why (ok
+%                                   false, file the HTML)
+%   Without file the context asks for one (askSaveFile; '' when given up). Without a
+%   result, or with a stale one, each is refused: nothing is written and the message
+%   line says why and to compute first; file is then ''. A file that cannot be written
+%   is a red message naming it; nothing is thrown.
 
     properties (SetAccess = private)
         Spec                % the page definition, spec() of the calculator
@@ -296,6 +313,86 @@ classdef CalcPage < gbd.tools.Page
         function tf = isPanelOpen(P, name)
             tf = P.Open.(name);
         end
+
+        function text = copyResult(P)
+            % The main result, the summary and the rows of the results table, their
+            % cells separated by tabs, to the clipboard; '' when refused.
+            text = '';
+            if refused(P)
+                return
+            end
+            lang = language(P.Ctx);
+            h = P.Out.headline;
+            tab = char(9);
+            lines = {strjoin({h.(['label_' lang]), numberText(h.value, lang), h.unit, ...
+                gbd.ui.str(['page_state_' h.state], lang)}, tab), P.Out.(['summary_' lang])};
+            R = resultRows(P.Out.rows, lang);
+            for k = 1:size(R, 1)
+                lines{end + 1} = strjoin(R(k, :), tab); %#ok<AGROW>
+            end
+            text = strjoin(lines, newline);
+            copyText(P.Ctx, text);
+            say(P, @(l) gbd.ui.str('export_copied', l), P.GREEN);
+        end
+
+        function file = exportCsv(P, file)
+            % The calculation sheet as CSV to file (asked for when not given); '' when
+            % refused, given up or not written.
+            if nargin < 2
+                file = '';
+            end
+            file = export(P, file, '.csv', @(f, lang) gbd.report.writeCalcCsv(f, P.Entry, P.Spec, ...
+                P.In, P.Out, lang));
+        end
+
+        function file = exportExcel(P, file)
+            % The calculation sheet as a workbook of one sheet named after the tool.
+            if nargin < 2
+                file = '';
+            end
+            file = export(P, file, '.xlsx', @(f, lang) gbd.io.writeAtomic(f, @(tmp) writecell( ...
+                gbd.report.calcSheet(P.Entry, P.Spec, P.In, P.Out, lang), tmp, ...
+                'Sheet', sheetName(P.Entry.(['title_' lang])), 'UseExcel', false)));
+        end
+
+        function [file, ok] = exportPdf(P, file)
+            % The calculation sheet printed to PDF by the context; its HTML in its place,
+            % file with the extension .html, when it cannot be (ok false, the message
+            % saying why).
+            ok = false;
+            if nargin < 2
+                file = '';
+            end
+            file = target(P, file, '.pdf');
+            if isempty(file)
+                return
+            end
+            lang = language(P.Ctx);
+            page = [tempname '.html'];
+            cleaner = onCleanup(@() deleteIfThere(page));
+            try
+                html = gbd.report.calcHtml(P.Entry, P.Spec, P.In, P.Out, lang);
+                writeUtf8(page, html);
+                [ok, why] = printPdf(P.Ctx, page, file);
+                if ~ok
+                    [folder, name] = fileparts(file);
+                    file = fullfile(folder, [name '.html']);
+                    gbd.io.writeAtomic(file, @(tmp) writeUtf8(tmp, html));
+                end
+            catch err
+                exportFailed(P, file, err);
+                [file, ok] = deal('', false);
+                return
+            end
+            if ok
+                written(P, file);
+                return
+            end
+            if ~any(strcmp(why, {'no_edge', 'timeout', 'failed'}))
+                why = 'failed';
+            end
+            say(P, @(l) sprintf(gbd.ui.str(['export_pdf_' why], l), file), P.AMBER);
+        end
     end
 
     % ================================================================ building
@@ -390,8 +487,10 @@ classdef CalcPage < gbd.tools.Page
             exports = uigridlayout(g, [1 5], 'ColumnWidth', {'fit', 'fit', 'fit', 'fit', '1x'}, ...
                 'Padding', [0 0 0 0], 'BackgroundColor', P.WHITE);
             place(exports, r, 1);
+            actions = struct('copy', @() copyResult(P), 'csv', @() exportCsv(P), ...
+                'excel', @() exportExcel(P), 'pdf', @() exportPdf(P));
             for b = {'copy', 'csv', 'excel', 'pdf'}
-                P.Buttons.(b{1}) = button(P, exports, ['page_' b{1}], '', []);
+                P.Buttons.(b{1}) = button(P, exports, ['page_' b{1}], '', actions.(b{1}));
                 P.Buttons.(b{1}).Enable = 'off';
             end
             r = r + 1;
@@ -660,7 +759,9 @@ classdef CalcPage < gbd.tools.Page
 
         function showHeadline(P, lang)
             % The main result: its label and value (or state), colored by its state;
-            % faint behind the stale mark once an input changed.
+            % faint behind the stale mark once an input changed. The export buttons
+            % follow it.
+            showExports(P, lang);
             h = P.Headline;
             if isempty(P.Out)
                 h.Text = gbd.ui.str('page_no_result', lang);
@@ -682,6 +783,21 @@ classdef CalcPage < gbd.tools.Page
             end
             h.Text = text;
             h.FontColor = color;
+        end
+
+        function showExports(P, lang)
+            % The export buttons on with a fresh result, their tooltips saying what they
+            % write; off without one, their tooltips saying why and to compute.
+            key = exportBlock(P);
+            for b = {'copy', 'csv', 'excel', 'pdf'}
+                h = P.Buttons.(b{1});
+                h.Enable = matlab.lang.OnOffSwitchState(isempty(key));
+                if isempty(key)
+                    h.Tooltip = gbd.ui.str(['export_tip_' b{1}], lang);
+                else
+                    h.Tooltip = gbd.ui.str(key, lang);
+                end
+            end
         end
 
         function drawFigures(P, figures, lang)
@@ -737,6 +853,84 @@ classdef CalcPage < gbd.tools.Page
             else
                 P.Message.Text = P.MessageFcn(language(P.Ctx));
             end
+        end
+    end
+
+    % ================================================================ exports
+    methods (Access = private)
+        function key = exportBlock(P)
+            % Why the result cannot be exported now, as a dictionary id; '' when it can.
+            key = '';
+            if isempty(P.Out)
+                key = 'export_need_compute';
+            elseif P.Stale
+                key = 'export_need_fresh';
+            end
+        end
+
+        function tf = refused(P)
+            % Whether an export is refused now; the message then says why.
+            key = exportBlock(P);
+            tf = ~isempty(key);
+            if tf
+                say(P, @(l) gbd.ui.str(key, l), P.RED);
+            end
+        end
+
+        function file = target(P, file, ext)
+            % The file of an export: file, or the one the context asks for (named after
+            % the tool, with ext); '' when refused or given up.
+            if refused(P)
+                file = '';
+                return
+            end
+            if isempty(file)
+                name = extractAfter(P.Id, '.');
+                if isempty(name)
+                    name = P.Id;
+                end
+                file = askSaveFile(P.Ctx, ext, [name ext]);
+            end
+            file = char(file);
+        end
+
+        function file = export(P, file, ext, write)
+            % An export written by write(file, lang) to its target; '' when refused,
+            % given up or not written (the message says why).
+            file = target(P, file, ext);
+            if isempty(file)
+                return
+            end
+            try
+                write(file, language(P.Ctx));
+            catch err
+                exportFailed(P, file, err);
+                file = '';
+                return
+            end
+            written(P, file);
+        end
+
+        function written(P, file)
+            say(P, @(l) sprintf(gbd.ui.str('export_written', l), file), P.GREEN);
+        end
+
+        function exportFailed(P, file, err)
+            % A file that could not be written is said in red, naming it; any other
+            % error is unexpected and goes to reportError too.
+            if strcmp(err.identifier, 'gbd:io:write')
+                say(P, @(l) sprintf(gbd.ui.str('export_write_failed', l), file), P.RED);
+            else
+                say(P, @(l) sprintf(gbd.ui.str('export_error', l), err.message), P.RED);
+                reportError(P.Ctx, err);
+            end
+        end
+
+        function say(P, text, color)
+            % The message line: text @(lang), in color.
+            P.MessageFcn = text;
+            P.Message.FontColor = color;
+            showMessage(P);
         end
     end
 
@@ -969,4 +1163,20 @@ function deleteIfThere(file)
 if isfile(file)
     delete(file);
 end
+end
+
+function name = sheetName(title)
+% The name of the one sheet of a tool's workbook: its title without the characters a
+% sheet name cannot hold ([ ] : * ? / \), at most 31 characters.
+name = strtrim(regexprep(char(title), '[\[\]:*?/\\]', ''));
+name = name(1:min(end, 31));
+end
+
+function writeUtf8(file, text)
+fid = fopen(file, 'w', 'n', 'UTF-8');
+if fid < 0
+    error('gbd:io:write', 'Cannot write %s.', file);
+end
+closer = onCleanup(@() fclose(fid));
+fprintf(fid, '%s', text);
 end

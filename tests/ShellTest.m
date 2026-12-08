@@ -5,16 +5,21 @@ classdef ShellTest < matlab.unittest.TestCase
 %   there, the menu collapsed with Ctrl+B or its button, the Ctrl+K search over the
 %   titles, summaries and keywords in the language of the interface (case and the
 %   dotted and dotless i of Turkish folded; only a click on a line, or Enter on a line
-%   chosen, opens a tool; Esc, Ctrl+K or the search button again changes nothing), the
-%   pages told when they are shown, relabelled or the design changes, the status bar with
-%   the state of the job and the slots other tools fill, the stale marks on the menu and
-%   the page title, the context API the pages reach the window by, and a calculator page
-%   built at its first opening from the menu. Each test opens its own hidden window.
+%   chosen while the search shows, opens a tool; Esc, Ctrl+K or the search button again
+%   closes it, the line chosen cleared, and changes nothing else), the pages told when
+%   they are shown, relabelled or the design changes, the pages of the design result
+%   built at their first opening or at the first result, the mouse of the 3-D view
+%   reaching its page only while its tool is open, the status bar with the state of the
+%   job (a result shown from the history with its own time) and the slots other tools
+%   fill, the stale marks on the menu and the page title, the context API the pages
+%   reach the window by, and a calculator page built at its first opening from the
+%   menu. Each test opens its own hidden window.
 
     properties (Constant)
-        % today's pages, built with the window
-        HOSTED = {'design.engine', 'design.arch', 'design.result', 'design.view', 'design.trace', ...
-            'design.history', 'design.fea', 'reports.report', 'reports.script'}
+        % the pages built with the window
+        HOSTED = {'design.engine', 'design.history', 'design.fea', 'reports.report', 'reports.script'}
+        % the pages that show the design result, built at their first opening or result
+        RESULT = {'design.arch', 'design.result', 'design.view', 'design.trace'}
         % the tools whose page shows a result of the design: marked when it is stale
         STALE = {'design.arch', 'design.result', 'design.view', 'design.trace', 'reports.report', ...
             'reports.excel', 'reports.script'}
@@ -78,8 +83,9 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(currentTool(app), 'design.engine');
             tc.verifyEqual(char(pageRoot(app, 'design.engine').Visible), 'on');
             tc.verifyEqual(app.Menu.SelectedNodes.NodeData, 'design.engine');
-            % today's pages are built with the window, each in its own borderless panel
-            % in the one cell of the content area
+            % the pages of the inputs, the history, the FEA and the outputs are built with
+            % the window, each in its own borderless panel in the one cell of the content
+            % area
             tc.verifyEqual(builtTools(app), tc.HOSTED);
             cells = cellfun(@(id) pageRoot(app, id).Layout, tc.HOSTED, 'UniformOutput', false);
             tc.verifyTrue(all(cellfun(@(L) isequal([L.Row, L.Column], [1 1]), cells)));
@@ -92,6 +98,78 @@ classdef ShellTest < matlab.unittest.TestCase
                 tc.verifyEqual(P.Id, id{1});
                 tc.verifyEqual(char(P.Root.BorderType), 'none', id{1});
             end
+        end
+
+        function testResultPagesBuiltAtTheFirstResultOrOpen(tc)
+            % the four pages that show the design result are not built with the window:
+            % one at its first opening, every one of them at the first result the window
+            % shows; a first result that cannot be shown is not taken, and no result page
+            % shows it, the error in red under Compute
+            app = openShell(tc);
+            result = tc.RESULT;
+            tc.verifyEmpty(intersect(builtTools(app), result));               % not with the window
+            openTool(app, 'design.trace');
+            tc.verifyEqual(intersect(builtTools(app), result), {'design.trace'});
+            tc.verifySubstring(app.TraceDetail.HTMLSource, gbd.ui.esc(gbd.ui.str('ui_trace_none', 'tr')));
+            enterStudy(app);
+            app.RunFcn = @(reg) undrawable(gbd.run(reg));                    % tests/undrawable.m
+            compute(app);                                                    % the first result cannot be shown
+            tc.verifyEqual(sort(intersect(builtTools(app), result)), sort(result));
+            tc.verifyEmpty(app.Result);
+            tc.verifyEmpty(app.TraceTree.Children);                          % no result page shows it
+            tc.verifyEqual(height(summaryTable(app)), 0);
+            tc.verifyEqual(height(architectureTable(app)), 0);
+            tc.verifyEmpty(findobj(app.ViewAxes, 'Type', 'surface'));
+            tc.verifySubstring(app.ResultCard.HTMLSource, gbd.ui.esc(gbd.ui.str('ui_card_none_title', 'tr')));
+            tc.verifySubstring(app.StatusLabel.Text, 'notacommand');
+            tc.verifyTrue(isRed(app.StatusLabel.FontColor));
+        end
+
+        function testViewHandlersIgnoreEventsOfAnotherTool(tc)
+            % the window's mouse handlers reach the page of the 3-D view only: before it
+            % is built they do nothing and build nothing; with a drawing shown and the
+            % design result open, a press, a drag, a release, the wheel and a
+            % double-click over the place of the axes leave its camera as it is; with the
+            % 3-D view open, the same drag turns it
+            app = openShell(tc);
+            at = [600 400];
+            for kind = {'normal', 'alt', 'open'}
+                viewPress(app, at, kind{1});
+                viewMove(app, at + [60 20]);
+                viewRelease(app, at + [60 20]);
+            end
+            viewScroll(app, at, -1);
+            resetView(app);
+            tc.verifyFalse(ismember('design.view', builtTools(app)));
+            tc.verifyEmpty(app.UIFigure.WindowButtonMotionFcn);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            openTool(app, 'design.view');
+            compute(app);
+            tc.assertTrue(~isempty(app.Result) && app.Result.ok, app.StatusLabel.Text);
+            drawnow;
+            ax = app.ViewAxes;
+            tc.assertNotEmpty(findobj(ax, 'Type', 'surface'));
+            p = getpixelposition(ax, true);
+            c = p(1:2) + p(3:4) / 2;
+            before = cameraOf(ax);
+            openTool(app, 'design.result');
+            viewPress(app, c, 'normal');
+            viewMove(app, c + [60 20]);
+            viewRelease(app, c + [60 20]);
+            viewPress(app, c, 'alt');
+            viewMove(app, c + [30 30]);
+            viewRelease(app, c + [30 30]);
+            viewScroll(app, c, -1);
+            viewPress(app, c, 'open');
+            tc.verifyEqual(cameraOf(ax), before);
+            tc.verifyEmpty(app.UIFigure.WindowButtonMotionFcn);
+            openTool(app, 'design.view');
+            viewPress(app, c, 'normal');
+            viewMove(app, c + [60 20]);
+            viewRelease(app, c + [60 20]);
+            tc.verifyNotEqual(cameraOf(ax).position, before.position);
         end
 
         function testComparisonReasonHasRoom(tc)
@@ -286,6 +364,42 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(currentTool(app), other{end});
         end
 
+        function testEnterOpensTheChosenLineOnlyWhileSearching(tc)
+            % the window cannot tell where an Enter was typed: through its key handler
+            % Enter opens the line chosen in the search's list only while the search
+            % shows, and closing the search (Esc, Ctrl+K, its button, a tool opened)
+            % clears the line chosen, so an Enter typed later in another field (an
+            % engine input) opens nothing
+            app = openShell(tc);
+            fig = app.UIFigure;
+            key = @(k, mods) fig.WindowKeyPressFcn(fig, struct('Character', '', 'Modifier', {mods}, 'Key', k));
+            ids = searchTools(app, 'iz');
+            tc.assertTrue(ismember('design.trace', ids));
+            app.SearchList.Value = 'design.trace';                                       % chosen with the arrow keys
+            key('escape', {});
+            tc.verifyEmpty(app.SearchList.Value);
+            key('return', {});                                                            % Enter in an engine field
+            tc.verifyEqual(currentTool(app), 'design.engine');
+            closers = {@() key('k', {'control'}), @() press(app.SearchButton), ...
+                @() click(app.Menu, menuNode(app, 'design.history'))};
+            for k = 1:numel(closers)
+                searchTools(app, 'iz');
+                app.SearchList.Value = 'design.trace';
+                closers{k}();
+                tc.verifyEqual(char(app.SearchList.Visible), 'off', sprintf('closer %d', k));
+                tc.verifyEmpty(app.SearchList.Value, sprintf('closer %d', k));
+                key('return', {});
+                tc.verifyNotEqual(currentTool(app), 'design.trace', sprintf('closer %d', k));
+            end
+            % while the search shows, Enter through the key handler opens the line chosen
+            searchTools(app, 'iz');
+            app.SearchList.Value = 'design.trace';
+            key('return', {});
+            tc.verifyEqual(currentTool(app), 'design.trace');
+            tc.verifyEqual(char(app.SearchList.Visible), 'off');
+            tc.verifyEmpty(app.SearchList.Value);
+        end
+
         function testStatusBarFollowsTheJob(tc)
             app = openShell(tc);
             tc.verifyEqual(app.StatusBar.Text, 'Hazır');
@@ -340,6 +454,39 @@ classdef ShellTest < matlab.unittest.TestCase
             reportError(app, err);
             tc.verifyEqual(app.LastError, err);
             tc.verifySubstring(app.StatusBar.Text, 'sayfa çizilemedi');
+            tc.verifyTrue(isRed(app.StatusBar.FontColor));
+        end
+
+        function testStatusBarGivesTheTimeOfAHistoryResult(tc)
+            % a result shown from the history (a run of this session, not computed again)
+            % gives the time of its own run in the status bar, not that of the last run,
+            % in both languages; a run without a design shown from it gives the failure,
+            % without a time
+            app = openShell(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            later = datetime('now') + hours(5);                     % another hour than the runs'
+            app.ClockFcn = @() later;
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            compute(app);
+            app.RunFcn = stubRun(struct('code', 'S1', 'fail', 'noset'));
+            compute(app);
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            compute(app);
+            tc.assertNumElements(app.History, 3);
+            tc.assertEqual(app.StatusBar.Text, sprintf(gbd.ui.str('shell_status_last', 'tr'), char(later, 'HH:mm')));
+            showHistoryResult(app, 3);                              % the first run
+            tc.assertTrue(~isempty(app.Result) && app.Result.ok, app.StatusLabel.Text);
+            tc.verifyEqual(app.RunCount, 3);                        % shown, not computed again
+            time = char(datetime(app.History(3).time, 'ConvertFrom', 'datenum'), 'HH:mm');
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('shell_status_last', 'tr'), time));
+            tc.verifyFalse(isRed(app.StatusBar.FontColor));
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('shell_status_last', 'en'), time));
+            setLanguage(app, 'tr');
+            showHistoryResult(app, 2);                              % the run without a design
+            tc.assertFalse(app.Result.ok);
+            tc.verifyEqual(app.StatusBar.Text, gbd.ui.str('shell_status_failed', 'tr'));
             tc.verifyTrue(isRed(app.StatusBar.FontColor));
         end
 
@@ -537,7 +684,7 @@ classdef ShellTest < matlab.unittest.TestCase
         end
 
         function testCalcPageOpensFromTheMenu(tc)
-            app = openShell(tc, 'Tools', [gbd.tools.catalog(), stubEntry()]);
+            app = openShell(tc, 'Tools', [gbd.tools.catalog(), stubcalc.entry()]);
             groups = app.Menu.Children;
             calc = groups(strcmp({groups.NodeData}, 'calc'));
             tc.assertNumElements(calc, 1);
@@ -645,8 +792,9 @@ answer = options{find(strcmp(options, 'Options'), 1) + 1}{1};
 end
 
 function e = recordingEntry()
-% A catalog entry whose page notes the calls of the shell (RecordingPage).
-e = stubEntry();
+% A catalog entry whose page notes the calls of the shell (RecordingPage): the stand-in
+% calculator's entry with a page of its own.
+e = stubcalc.entry();
 e.id = 'calc.rec';
 e.title_tr = 'Kayıt sayfası';
 e.title_en = 'Recording page';
@@ -658,12 +806,10 @@ function event = clickOn(k)
 event = struct('InteractionInformation', struct('Item', k));
 end
 
-function e = stubEntry()
-% A catalog entry of the stand-in calculator (tests/+stubcalc).
-e = struct('id', 'calc.stub', 'group', 'calc', 'title_tr', 'Taslak mil', 'title_en', 'Stand-in shaft', ...
-    'summary_tr', 'Taslak burulma hesabı.', 'summary_en', 'Stand-in torsion calculation.', ...
-    'keywords_tr', {{'mil'}}, 'keywords_en', {{'shaft'}}, 'calc', @stubcalc.spec, 'build', [], ...
-    'compute', @stubcalc.compute);
+function s = cameraOf(ax)
+% The camera of the axes ax.
+s = struct('position', ax.CameraPosition, 'target', ax.CameraTarget, 'angle', ax.CameraViewAngle, ...
+    'up', ax.CameraUpVector);
 end
 
 function s = onOff(tf)

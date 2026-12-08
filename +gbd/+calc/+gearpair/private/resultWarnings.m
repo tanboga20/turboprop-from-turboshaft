@@ -5,13 +5,16 @@ function W = resultWarnings(in, G, R)
 %   built) and R with the fields label (the input labels by id, {tr, en}), internal,
 %   clash (1x2: the mate's tip meets the root of gear k below its involute), epsLow,
 %   pointed (1x2), tight (the given shifts too thick for the given a_w), aw0 (the centre
-%   distance of the given shifts), shift (the field of the first shift the design's root
-%   method leaves out, or ''), checks, v, vmax and d1 (the pitch line velocity, its limit
-%   and the pinion's reference diameter) and noLoad.
+%   distance of the given shifts), noBacklash (j_bn not above zero), shift (the field of
+%   the first shift the design's root method leaves out, or ''), checks, v, vmax and d1
+%   (the pitch line velocity, its limit and the pinion's reference diameter), noLoad,
+%   pair (the geometry inputs, gbd.calc.gearpair.geometry) and x2max (the upper bound of
+%   x2).
 %   Limits: the mate's active tip diameter that keeps clear of a root form circle,
 %   ISO 21771-1:2024, (82) and (89); the tip diameter for eps_alpha = 1, (94) and (113);
 %   the ring's tip at its base circle, (36); the tip diameter where the flanks meet, (43);
-%   the shift sum a_w takes, (77).
+%   the shift sum a_w takes, (77); the pinion's thickness deviation of zero backlash,
+%   ISO 21771-2:2025, (219)-(226).
 
 label = R.label;
 W = gbd.calc.warn();
@@ -44,7 +47,8 @@ end
 end
 
 function W = geometryWarnings(in, G, R)
-% Undercut, interference, contact ratio, the ring's tip, pointed tips, the shift sum.
+% Undercut, interference, contact ratio, the ring's tip, pointed tips, the shift sum, no
+% backlash.
 label = R.label;
 internal = R.internal;
 W = gbd.calc.warn();
@@ -74,24 +78,37 @@ if any(R.clash)
     end
     msg = {say(sprintf('gearpair_name%d', k))};
     if internal
-        % the ring's tip larger: a shorter ring tooth
+        % the ring's tip larger: a shorter ring tooth. Left empty, the tip follows x2:
+        % with a_w given x2 moves the tip alone, to the same limit; without it x2 moves
+        % a_w too, and the shift that clears the overlap is searched for
         dNa = sqrt((2 * (T + gFf))^2 + db(2)^2);
-        W(end + 1) = warnOf('gearpair_interference', 'da2_mm', 'warning', msg, ...
-            {label.da2_mm, rounded(dNa, 'up')}, 'gearpair_interference_action_ring');
+        action = {label.da2_mm, rounded(dNa, 'up')};
+        key = 'gearpair_interference_action_ring_tip';
+        if isempty(in.da2_mm) && ~isempty(in.aw_mm)
+            key = 'gearpair_interference_action_ring';
+        elseif isempty(in.da2_mm)
+            [x2, aw] = ringShiftClearing(R.pair, R.x2max);
+            if isfinite(x2)
+                key = 'gearpair_interference_action_ring_free';
+                action = [action, {rounded(x2, 'up'), aw}];
+            end
+        end
+        W(end + 1) = warnOf('gearpair_interference', 'da2_mm', 'warning', msg, action, key);
     else
         dNa = sqrt((2 * max(T - gFf, 0))^2 + db(m)^2);
-        if isempty(in.aw_mm) && G.(sprintf('g_f%d', k)) < 0
-            % the contact starts before the base tangent point of k: a larger shift of k
-            % moves it out
+        if isempty(in.aw_mm) && (in.(sprintf('x%d', k)) < G.(sprintf('x_min%d', k)) ...
+                || in.x1 + in.x2 < 0)
+            % a larger shift of k helps only while k is undercut (its root form circle
+            % stays at the base circle) or while the shift sum is negative: the root form
+            % circle rises with d(g_Ff)/dx = m_n/sin(alpha_t), the contact with d(g_f)/dx
+            % = m_n sin(alpha_t)/sin^2(alpha_wt), the faster one while alpha_wt < alpha_t
             field = sprintf('x%d', k);
             W(end + 1) = warnOf('gearpair_interference', field, 'warning', msg, ...
                 {label.(field), say(sprintf('gearpair_tip%d', m), rounded(dNa, 'down'))});
         else
-            % with a_w given the shift does not move the contact; above the base tangent
-            % point a larger shift of k raises its root form circle faster than the
-            % contact while the shift sum is positive (d(g_Ff)/dx = m_n/sin(alpha_t)
-            % against d(g_f)/dx = m_n sin(alpha_t)/sin^2(alpha_wt)): the mate's tip, which
-            % acts in every case
+            % with a_w given the shift does not move the contact, and otherwise a larger
+            % shift raises the root form circle faster than the contact: the mate's tip,
+            % which acts in every case
             field = sprintf('da%d_mm', m);
             W(end + 1) = warnOf('gearpair_interference', field, 'warning', msg, ...
                 {label.(field), rounded(dNa, 'down')}, 'gearpair_act_down_mm');
@@ -182,4 +199,48 @@ if R.tight
             {label.x1, rounded(limit, 'down')}, 'gearpair_act_down');
     end
 end
+
+if R.noBacklash && ~R.tight
+    % j_wt is linear in A_sn1, with the slope -d_w1/(z1 m_n) (ISO 21771-2:2025, (219)):
+    % the pinion's deviation of zero backlash, which the tight shift sum's own warning
+    % replaces
+    [jt, jn] = backlash(G, in.Asn1_mm, in.Asn2_mm, in.Aa_mm);
+    slope = jt - backlash(G, in.Asn1_mm - 1, in.Asn2_mm, in.Aa_mm);
+    W(end + 1) = warnOf('gearpair_no_backlash', 'Asn1_mm', 'warning', {jn}, ...
+        {label.Asn1_mm, rounded(in.Asn1_mm - jt / slope, 'down')});
+end
+end
+
+function [x2, aw] = ringShiftClearing(p, x2max)
+% The ring's shift (the sign of the KHK Gear Technical Reference) from which the pinion's
+% root form circle keeps clear of the ring's tip with the working centre distance free,
+% and that distance at the shift as shown, rounded up; NaN when no shift up to x2max
+% clears it.
+x2 = NaN;
+aw = NaN;
+grid = unique([p.x2:0.05:x2max, x2max]);
+gap = arrayfun(@(x) clearance(p, x), grid);
+at = find(gap >= 0, 1);
+if isempty(at) || at == 1 || ~(gap(at - 1) < 0)
+    return
+end
+root = fzero(@(x) clearance(p, x), grid([at - 1, at]));
+p.x2 = gbd.ui.parseNum(gbd.ui.fmt(root, 'en', 'Round', 'up'), 'en');
+if clearance(p, p.x2) >= 0
+    x2 = root;
+    G = gbd.calc.gearpair.geometry(p);
+    aw = G.aw;
+end
+end
+
+function c = clearance(p, x2)
+% g_f1 - g_Ff1 of the pair p with the ring's shift x2: below 0 the ring's tip meets the
+% pinion's root below its involute.
+p.x2 = x2;
+G = gbd.calc.gearpair.geometry(p);
+gFf = 0;
+if isfinite(G.dFf1)
+    gFf = sqrt(max(G.dFf1^2 - G.db1^2, 0)) / 2;
+end
+c = G.g_f1 - gFf;
 end

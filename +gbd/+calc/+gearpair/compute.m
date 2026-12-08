@@ -13,8 +13,10 @@ function out = compute(in)
 %   static check rates again at Kst·T1 with the static life factors (ZNTst, YNTst; gear
 %   2's own as ZNT2, YNT2, as the design does for its ring).
 %   ISO 6336-1:2019, Clause 1 leaves out pairs with a contact ratio below 1, pointed
-%   teeth and tips that meet the mate's root fillet (g_f < 0 or dNf < dFf): their six
-%   strength checks are not evaluated and say so, the rating rows stay for information.
+%   teeth, tips that meet the mate's root fillet (g_f < 0 or dNf < dFf) and meshes
+%   without backlash (shifts too thick for a given a_w, or j_bn of at most 1e-9 mm from
+%   the deviations): their six strength checks are not evaluated and say so, the rating
+%   rows stay for information.
 %   With no torque every safety is unbounded: not evaluated either. The design's root
 %   method leaves the profile shift out: with a shift its four bending checks are not
 %   evaluated and their rows hold NaN.
@@ -89,8 +91,62 @@ if ~isempty(G)
     rows = geometryRows(G, internal);
 end
 
+% the given shifts against the shift sum a given working centre distance takes: thicker
+% teeth than a_w takes cannot be assembled (an internal pair's x2 - x1 below it)
+tight = false;
+aw0 = NaN;
+shiftCheck = [];
+if ~isempty(in.aw_mm) && ~any(strcmp(bad, 'aw_mm'))
+    sense = 'max';
+    given = NaN;
+    xsum = NaN;
+    if built
+        xsum = round(G.xsum_aw, 9);
+        given = in.x2 + (1 - 2 * internal) * in.x1;
+        if internal
+            sense = 'min';
+            given = in.x2 - in.x1;
+        end
+        if abs(given - xsum) <= 1e-4
+            given = xsum;
+        end
+        G0 = gbd.calc.gearpair.geometry(pairOf(in, internal, []));
+        aw0 = G0.aw;
+    end
+    shiftCheck = check('shift_sum', given, xsum, '–', sense, whyGeo);
+    tight = strcmp(shiftCheck.state, 'finding');
+end
+
+% ---------------------------------------------------------------- backlash
+given = [~isempty(in.Asn1_mm), ~isempty(in.Asn2_mm)];
+whyJ = whyBack;
+if isempty(whyJ) && ~built
+    whyJ = whyGeo;
+end
+if isempty(whyJ) && ~all(given)
+    whyJ = say('gearpair_reason_backlash');
+    if any(given)
+        empty = 'Asn2_mm';
+        if given(2)
+            empty = 'Asn1_mm';
+        end
+        warnings(end + 1) = warnOf('gearpair_backlash_inputs', empty, 'info', {}, {label.(empty)});
+    end
+end
+jn = NaN;
+backRows = gbd.calc.row();
+if isempty(whyJ)
+    [jt, jn] = backlash(G, in.Asn1_mm, in.Asn2_mm, in.Aa_mm);
+    backRows = [row('jt', 'j_{wt}', jt, 'mm', 'jt', 'ISO 21771-2:2025, (215)–(226)'), ...
+        row('jn', 'j_{bn}', jn, 'mm', 'jn', 'ISO 21771-1:2024, (124), (126)')];
+    if isnan(jn)
+        whyJ = say('gearpair_reason_nan');
+    end
+end
+
 % conditions outside ISO 6336 (ISO 6336-1:2019, Clause 1): a contact ratio below 1,
-% pointed teeth, a tip that meets the mate's root below its involute (interference)
+% pointed teeth, a tip that meets the mate's root below its involute (interference), no
+% backlash (a backlash below a nanometre counts as none)
 clash = [false, false];
 pointed = [false, false];
 if built
@@ -101,7 +157,8 @@ if built
     pointed = [G.s_an1 < 0, G.s_an2 < 0];
 end
 epsLow = built && G.eps_alpha < 1;
-outside = any(clash) || epsLow || any(pointed);
+noBacklash = jn <= 1e-9;
+outside = any(clash) || epsLow || any(pointed) || tight || noBacklash;
 ratable = isempty(whyRate);
 noLoad = ratable && in.T1_Nm == 0;
 whyStrength = whyRate;
@@ -247,57 +304,11 @@ tipWhy = pick(whyGeo, say('gearpair_reason_notip'));
 checks(end + 1) = check('pointed1', geo.s_an1, 0, 'mm', 'min', tipWhy);
 checks(end + 1) = check('pointed2', geo.s_an2, 0, 'mm', 'min', tipWhy);
 
-% the given shifts against the shift sum a given working centre distance takes: thicker
-% teeth than a_w takes cannot be assembled (an internal pair's x2 - x1 below it)
-tight = false;
-aw0 = NaN;
-if ~isempty(in.aw_mm) && ~any(strcmp(bad, 'aw_mm'))
-    sense = 'max';
-    given = NaN;
-    xsum = NaN;
-    if built
-        xsum = round(G.xsum_aw, 9);
-        given = in.x2 + (1 - 2 * internal) * in.x1;
-        if internal
-            sense = 'min';
-            given = in.x2 - in.x1;
-        end
-        if abs(given - xsum) <= 1e-4
-            given = xsum;
-        end
-        G0 = gbd.calc.gearpair.geometry(pairOf(in, internal, []));
-        aw0 = G0.aw;
-    end
-    c = check('shift_sum', given, xsum, '–', sense, whyGeo);
-    tight = strcmp(c.state, 'finding');
-    checks(end + 1) = c;
+% the shift sum check and the backlash rows, computed before the rating
+if ~isempty(shiftCheck)
+    checks(end + 1) = shiftCheck;
 end
-
-% ---------------------------------------------------------------- backlash
-given = [~isempty(in.Asn1_mm), ~isempty(in.Asn2_mm)];
-whyJ = whyBack;
-if isempty(whyJ) && ~built
-    whyJ = whyGeo;
-end
-if isempty(whyJ) && ~all(given)
-    whyJ = say('gearpair_reason_backlash');
-    if any(given)
-        empty = 'Asn2_mm';
-        if given(2)
-            empty = 'Asn1_mm';
-        end
-        warnings(end + 1) = warnOf('gearpair_backlash_inputs', empty, 'info', {}, {label.(empty)});
-    end
-end
-jn = NaN;
-if isempty(whyJ)
-    [jt, jn] = backlash(G, in.Asn1_mm, in.Asn2_mm, in.Aa_mm);
-    rows(end + 1) = row('jt', 'j_{wt}', jt, 'mm', 'jt', 'ISO 21771-2:2025, (215)–(226)');
-    rows(end + 1) = row('jn', 'j_{bn}', jn, 'mm', 'jn', 'ISO 21771-1:2024, (124), (126)');
-    if isnan(jn)
-        whyJ = say('gearpair_reason_nan');
-    end
-end
+rows = [rows, backRows];
 if ~isempty(in.jmin_mm)
     if any(strcmp(bad, 'jmin_mm'))
         checks(end + 1) = check('backlash', NaN, NaN, 'mm', 'min', whyLimit);
@@ -307,9 +318,11 @@ if ~isempty(in.jmin_mm)
 end
 
 % ---------------------------------------------------------------- warnings on the result
+shiftInput = S.inputs(strcmp({S.inputs.id}, 'x2'));
 R = struct('label', label, 'internal', internal, 'clash', clash, 'epsLow', epsLow, ...
-    'pointed', pointed, 'tight', tight, 'aw0', aw0, 'shift', shift, 'checks', checks, ...
-    'v', v, 'vmax', vmax, 'd1', d1, 'noLoad', noLoad);
+    'pointed', pointed, 'tight', tight, 'aw0', aw0, 'noBacklash', noBacklash, ...
+    'shift', shift, 'checks', checks, 'v', v, 'vmax', vmax, 'd1', d1, 'noLoad', noLoad, ...
+    'pair', pairOf(in, internal), 'x2max', shiftInput.hi);
 if ~built
     G = [];
 end

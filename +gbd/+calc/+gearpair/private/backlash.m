@@ -11,7 +11,8 @@ function [jwt, jbn] = backlash(G, Asn1, Asn2, Aa)
 %   taken with the sign of ISO 21771. So a shift sum other than the one a_w takes (with a
 %   given a_w) counts as thicker or thinner teeth, and the larger centre distance lowers
 %   the backlash of an internal pair (13.3, Note 3). NaN where the centre distance has no
-%   working pressure angle.
+%   working pressure angle; a backlash within 1e-12 mm of zero is zero (the rounding of
+%   the involute functions).
 s = 1 - 2 * G.internal;
 jwt = NaN;
 jbn = NaN;
@@ -29,5 +30,8 @@ sn2 = G.mn * (pi / 2 + 2 * s * G.x2 * tan(alpha_n)) + Asn2;
 swt1 = dw1 * (sn1 / (G.z1 * G.mn) + inv(G.alpha_t) - inv(alpha_wt));
 swt2 = dw2 * (sn2 / (G.z2 * G.mn) + s * (inv(G.alpha_t) - inv(alpha_wt)));
 jwt = pi * dw1 / G.z1 - swt1 - swt2;
+if abs(jwt) < 1e-12
+    jwt = 0;
+end
 jbn = jwt * cos(alpha_wt) * cos(G.beta_b);
 end

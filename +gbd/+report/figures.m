@@ -55,8 +55,12 @@ end
 lang = checkLang(lang);
 T = texts(lang);
 names = {'gearbox_3d.png', 'mass_breakdown.png', 'safety_factors.png', 'architectures.png'};
-shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T), 'safety_factors', safetyRows(res, lang, T), ...
-    'architectures', rankedRows(res, lang));
+code = '';                                      % the architecture shown, for its own part rows
+if isfield(res, 'arch')
+    code = char(res.arch);
+end
+shown = struct('mass_breakdown', massRows(traceEntry(res, 'mass'), T, code), ...
+    'safety_factors', safetyRows(res, lang, T), 'architectures', rankedRows(res, lang));
 drawn = [~isempty(res.R) && isfield(res.R, 'best') && ~isempty(res.R.best), ...
     ~isempty(shown.mass_breakdown), ~isempty(shown.safety_factors), ~isempty(shown.architectures)];
 if nargin < 2
@@ -259,13 +263,14 @@ if ~isempty(res.trace)
 end
 end
 
-function parts = massRows(e, T)
+function parts = massRows(e, T, code)
 % The parts of the mass entry e ([] when there is none): its outputs m_* in kg but the
 % total and the shares of a part (gbd.arch.entries.massShares: m_shaft,prop of
-% m_shafts), in trace order, with their label, that of the name before a stage tag
-% ("Güneş dişlisi" for m_sun and m_sun,2), which the figure writes with the name after
-% it ("Güneş dişlisi (m_sun,2)"); the housing, accessory drives and misc parts are the
-% rough estimates.
+% m_shafts), in trace order, with their label: the row of the name in the architecture
+% code when the dictionary has one (part_M3_m_gear_4 for m_gear,4 of M3: its output
+% gear), else that of the name before a stage tag ("Güneş dişlisi" for m_sun and
+% m_sun,2), which the figure writes with the name after it ("Güneş dişlisi (m_sun,2)");
+% the housing, accessory drives and misc parts are the rough estimates.
 parts = struct('name', {}, 'label', {}, 'mass', {}, 'rough', {});
 if isempty(e)
     return
@@ -275,9 +280,12 @@ for k = 1:height(e.outputs)
     if startsWith(name, 'm_') && ~any(strcmp(name, [{'m_total'}, gbd.arch.entries.massShares()])) ...
             && strcmp(e.outputs.unit{k}, 'kg')
         label = name;
-        base = strtok(name, ',');                    % a part of a tagged stage: m_sun,2
-        if isfield(T, ['part_' base])
-            label = T.(['part_' base]);
+        own = ['part_' code '_' strrep(name, ',', '_')];  % a row of the architecture: M3, m_gear,4
+        base = ['part_' strtok(name, ',')];          % a part of a tagged stage: m_sun,2
+        if isfield(T, own)
+            label = T.(own);
+        elseif isfield(T, base)
+            label = T.(base);
         end
         parts(end + 1) = struct('name', name, 'label', label, 'mass', e.outputs.value{k}, ...
             'rough', any(strcmp(name, {'m_housing', 'm_accessory', 'm_misc'}))); %#ok<AGROW>

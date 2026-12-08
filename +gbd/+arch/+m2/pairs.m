@@ -12,7 +12,8 @@ function P = pairs(S1, S2, i_t, i_tol)
 %   once, and each first-stage set finds the range of its partners by binary search
 %   (its bounds i_t (1 -/+ i_tol)/i1 widened by a relative 1e-12, so that no partner is
 %   lost to rounding); each partner of that range is then kept by the condition itself,
-%   so P holds exactly the pairs of the condition.
+%   so P holds exactly the pairs of the condition. gbd.arch.m3.run pairs the sets of its
+%   two parallel stages with it too (each set with its stage ratio i).
 
 i1 = reshape([S1.i], [], 1);
 i2 = reshape([S2.i], [], 1);

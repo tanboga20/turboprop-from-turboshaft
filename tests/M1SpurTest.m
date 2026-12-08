@@ -31,13 +31,16 @@ classdef M1SpurTest < matlab.unittest.TestCase
         function runTheFastSpurCase(tc)
             % the study with a spur first stage at 35000 rpm and a propeller of 1.6 m at
             % 2700 rpm (i = 12.96, no conflict), an automatic run: every design within
-            % the mass limit runs its first stage above 100 m/s
+            % the mass limit runs its first stage above 100 m/s. The propeller turns
+            % against the engine, so M1 is the one candidate (M3, which turns it the
+            % same way, gives a design at this ratio)
             S = gbd.lib.studyCase();
             S.stage1_tooth = 'spur';
             S.architecture = 'auto';
             S.n_out_rpm = 35000;
             S.D_prop_m = 1.6;
             S.n_prop_rpm = 2700;
+            S.prop_rotation = 'opposite';
             t = tic;
             tc.Fast = gbd.run(S);
             tc.FastTime = toc(t);

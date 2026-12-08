@@ -335,8 +335,8 @@ function s = hullReason(v, f)
 % the ratio (two decimals), the architectures behind the hull and the hull as the
 % screening writes windows (gbd.arch.windowText: three decimals rounded inward, a whole
 % end without them). With auto the hull is that
-% of the selectable architectures ("i = 133,33, seçilebilir mimarilerin (M0, M1, M2, M4)
-% oran pencerelerinin zarfı 2 – 100 dışında"); a forced architecture is named as the
+% of the selectable architectures ("i = 133,33, seçilebilir mimarilerin (M0, M1, M2, M3,
+% M4) oran pencerelerinin zarfı 2 – 100 dışında"); a forced architecture is named as the
 % forced one with its own window, whether or not the axis and rotation asked for make it
 % selectable ("i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10 dışında").
 i = gbd.ui.fmt(v.n_out_rpm / v.n_prop_rpm, f.lang, 'Decimals', 2);

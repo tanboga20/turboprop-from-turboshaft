@@ -74,7 +74,7 @@ classdef M0Test < matlab.unittest.TestCase
             tc.verifyEqual(m0.reads, {'offset_min_mm'});
             tc.verifyEqual(cellfun(@func2str, {m0.run, m0.describe, m0.draw}, 'UniformOutput', false), ...
                 {'gbd.arch.m0.run', 'gbd.arch.m0.describe', 'gbd.viz.drawM0'});
-            tc.verifyEqual({C.code}, {'M0', 'M1', 'M2', 'M4'});
+            tc.verifyEqual({C.code}, {'M0', 'M1', 'M2', 'M3', 'M4'});
         end
 
         % ---- the offset case

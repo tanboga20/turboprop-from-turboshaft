@@ -51,6 +51,9 @@ function e = select(id, txt, src, D, group, tags, lim, sel, rows, in)
 %             in place of the list of their names, for an architecture with many
 %     groups  (optional) the groups read in the meaning, a cellstr in the order of tags
 %             ('N,1 = 3, N,2 = 5'), in place of the tag read as it stands ('N1 = 3, N2 = 5')
+%     offset  (optional) the symbol of the axis offset of a design in the relations of
+%             the offset limit, 'a_1' by default (the centre distance of an offset first
+%             stage: a_1,k, a_1,min); 'e' gives e_k and e_min
 %   and txt.guide adds the architecture's own items (the relations of its ratios,
 %   gbd.arch.entries.ratioItems).
 
@@ -107,6 +110,7 @@ limited = offset && ~isnan(lim.offset_min);    % an offset limit is given and ap
 hunt = struct('symbol', {}, 'tr', {}, 'en', {}, 'role', {});
 ranked = false;
 phrase = [];
+sym = 'a_1';
 labels = cellfun(@(t) strrep(strrep(t, ',', ', '), '=', ' = '), tags, 'UniformOutput', false);
 if isfield(txt, 'guide') && isstruct(txt.guide)
     if isfield(txt.guide, 'hunt')
@@ -120,6 +124,9 @@ if isfield(txt, 'guide') && isstruct(txt.guide)
     end
     if isfield(txt.guide, 'groups')
         labels = txt.guide.groups;
+    end
+    if isfield(txt.guide, 'offset')
+        sym = txt.guide.offset;
     end
 end
 if any(strcmp({hunt.role}, 'preference') & cellfun(@isempty, {hunt.symbol}))
@@ -138,7 +145,7 @@ for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
     base = struct('purpose', purpose(limited, stages, hunt, split, phrase, lang), ...
-        'method', {method(offset, limited, hunt, split, lang)}, 'design', {design(offset)}, ...
+        'method', {method(offset, limited, hunt, split, sym, lang)}, 'design', {design(offset)}, ...
         'meaning', {meaning(V, checks, keys, keep, sel, tags, labels, hunt, phrase, lang)}, ...
         'next', {next(ranked, lang)}, 'assumptions', {assumptions(V, hunt, phrase, lang)});
     G{k} = guideOf(V, txt, base, lang);
@@ -218,16 +225,17 @@ c = sprintf(gbd.ui.byLang(lang, ['Bu adım geçerli tasarımlar arasından birin
     'before describe.']), limits, rule);
 end
 
-function c = method(offset, limited, hunt, split, lang)
+function c = method(offset, limited, hunt, split, sym, lang)
 tr = strcmp(lang, 'tr');
 sets = 'D_m = {k: m_k ≤ m_max},  D_v = {k ∈ D_m: v_j,k ≤ v_max,j},  n_keep = |D_v|';
 if limited
-    sets = ['D_m = {k: m_k ≤ m_max},  D_v = {k ∈ D_m: v_j,k ≤ v_max,j},  D_e = {k ∈ D_v: a_1,k ≥ ' ...
-        'a_1,min},  n_keep = |D_e|'];
+    [ok, lo] = deal(subscript(sym, 'k'), subscript(sym, 'min'));    % a_1,k and a_1,min; e_k and e_min
+    sets = ['D_m = {k: m_k ≤ m_max},  D_v = {k ∈ D_m: v_j,k ≤ v_max,j},  D_e = {k ∈ D_v: ' ok ' ≥ ' ...
+        lo '},  n_keep = |D_e|'];
     limits = gbd.ui.byLang(lang, ['(n_within kütle sınırı içindekiler, n_plv ve n_offset çevre hızı ve ' ...
-        'kaçıklık sınırlarının elediği tasarımlar; a_1,k tasarımın eksen kaçıklığı, a_1,min en küçük eksen ' ...
+        'kaçıklık sınırlarının elediği tasarımlar; ' ok ' tasarımın eksen kaçıklığı, ' lo ' en küçük eksen ' ...
         'kaçıklığı)'], ['(n_within those within the mass limit, n_plv and n_offset the designs the pitch line ' ...
-        'speed and offset limits remove; a_1,k the axis offset of a design, a_1,min the smallest axis ' ...
+        'speed and offset limits remove; ' ok ' the axis offset of a design, ' lo ' the smallest axis ' ...
         'offset)']);
 elseif offset
     limits = gbd.ui.byLang(lang, ['(n_within kütle sınırı içindekiler, n_plv çevre hızı sınırının elediği ' ...
@@ -278,6 +286,15 @@ else
          'Phase 1 selection rule; ' define '):' newline rule]};
 end
 c = reshape(c, 1, []);
+end
+
+function s = subscript(sym, x)
+% The symbol sym with the index x added to its subscript: a_1,k of a_1, e_k of e.
+if contains(sym, '_')
+    s = [sym ',' x];
+else
+    s = [sym '_' x];
+end
 end
 
 function d = design(offset)

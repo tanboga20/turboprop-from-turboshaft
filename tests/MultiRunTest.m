@@ -2,7 +2,7 @@ classdef MultiRunTest < matlab.unittest.TestCase
 %MULTIRUNTEST The run over the architectures of a catalog, gbd.run, and its shared entries.
 %   The class setup runs the study once (forced to M1) and times it. The tests cover that
 %   run and its trace, the automatic run of the study (the selection added), the ranking
-%   of real architectures run together (M1, M2 and M4 at a ratio all three windows hold),
+%   of real architectures run together (M1, M2, M3 and M4 at a ratio all four windows hold),
 %   the ranking of stand-in candidates within the selection band, candidates that drop out for
 %   different reasons (screened out, no tooth set, an error) and none left, a ratio
 %   between the windows, the progress calls (and a progress function that raises), the
@@ -65,26 +65,26 @@ classdef MultiRunTest < matlab.unittest.TestCase
         end
 
         function testRealArchitecturesRankedTogether(tc)
-            % the real catalog, any axis and rotation, a ratio inside the windows of M1, M2
-            % and M4 (i = 8 at 6,000 rpm, where the roller planet bearings of M2's first
-            % stage pass): the three are screened in and run, those that give a design are
+            % the real catalog, any axis and rotation, a ratio inside the windows of M1, M2,
+            % M3 and M4 (i = 8 at 6,000 rpm, where the roller planet bearings of M2's first
+            % stage pass): the four are screened in and run, those that give a design are
             % ranked by the rule of the selection over their selected designs (hunting
             % teeth in every mesh first within the band, then the ratio error, then the
             % mass: gbd.arch.select.order), and the first is shown, its entries followed by
             % arch.select. At this low speed the torque is high and the lightest design of
-            % each is above the study's 100 kg (M1 about 143 kg, M2 about 136 kg, M4 about
-            % 204 kg), so the mass limit is 250 kg
+            % each is above the study's 100 kg (M1 about 143 kg, M2 about 136 kg, M3 about
+            % 167 kg, M4 about 204 kg), so the mass limit is 250 kg
             S = gbd.lib.studyCase();
             [S.architecture, S.axis_layout, S.prop_rotation] = deal('auto', 'any', 'any');
             [S.n_out_rpm, S.n_prop_rpm] = deal(6000, 750);                % i = 8
             S.m_max_kg = 250;
             t0 = tic;
             res = gbd.run(S);
-            tc.verifyLessThan(toc(t0), 2 * (25 + 30 + 3));               % twice the budgets of M1, M2 and M4
+            tc.verifyLessThan(toc(t0), 2 * (25 + 30 + 30 + 3));          % twice the budgets of M1, M2, M3 and M4
             tc.assertTrue(res.ok, res.message_en);
             C = gbd.arch.catalog();
             passed = arrayfun(@(a) a.window(1) <= 8 && 8 <= a.window(2), C);
-            tc.verifyEqual({C(passed).code}, {'M1', 'M2', 'M4'});
+            tc.verifyEqual({C(passed).code}, {'M1', 'M2', 'M3', 'M4'});
             tc.verifyTrue(all(ismember({res.candidates(passed).status}, {'ranked', 'failed'})));
             ranked = res.candidates(strcmp({res.candidates.status}, 'ranked'));
             tc.assertGreaterThanOrEqual(numel(ranked), 2, strjoin({res.candidates.reason_en}, ' | '));

@@ -68,7 +68,7 @@ classdef M2Test < matlab.unittest.TestCase
             m2 = C(strcmp({C.code}, 'M2'));
             tc.assertNumElements(m2, 1);
             tc.verifyEqual({m2.axis, m2.rotation, m2.paths}, {'coaxial', 'same', 1});
-            tc.verifyEqual({C.code}, {'M0', 'M1', 'M2', 'M4'});        % code order
+            tc.verifyEqual({C.code}, {'M0', 'M1', 'M2', 'M3', 'M4'});  % code order
             planetary = types(strcmp({types.kind}, 'planetary'));
             for k = 1:2
                 tc.verifyEqual(rmfield(m2.stages(k), 'search'), planetary);

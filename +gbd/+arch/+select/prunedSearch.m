@@ -30,7 +30,7 @@ function [D, g, n_pruned] = prunedSearch(LB, gp, G, evaluate, lim, prune)
 %   group of each and n_pruned (1xG) the candidates of each group pruned. A count over
 %   D (the valid designs, those a filter removes) is a count over the designs
 %   evaluated. With prune false nothing is pruned and D holds every valid design.
-%   gbd.arch.m2.run searches with it.
+%   gbd.arch.m2.run and gbd.arch.m3.run search with it.
 
 LB = reshape(LB, 1, []);
 gp = reshape(gp, 1, []);

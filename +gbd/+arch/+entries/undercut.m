@@ -22,7 +22,7 @@ function c = undercut(lang, alpha, ranges, design)
 %   and the same largest undercut count in one sentence, their names joined "a, b and c")
 %   and that the search still accepts them; and whether the design's teeth are
 %   undercut. teeth.rules states the limit and the ranges (gbd.arch.m0.run,
-%   gbd.arch.m1.run, gbd.arch.m4.run), a stage entry the design.
+%   gbd.arch.m1.run, gbd.arch.m3.run, gbd.arch.m4.run), a stage entry the design.
 
 f = @(x) gbd.ui.fmt(x, lang);
 tr = strcmp(lang, 'tr');

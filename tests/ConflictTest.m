@@ -86,9 +86,9 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg = studyRegistry(); reg.set('architecture', 'M4');      % the study: offset, rotation any
             c = conflictOf(reg, 'architecture');
             tc.verifyEqual(c.msg_tr, ['architecture = M4, M4 eş eksen ister; axis_layout = offset ile ' ...
-                'çelişiyor. Otomatik ya da şunlardan birini seçin: M0, M1.']);
+                'çelişiyor. Otomatik ya da şunlardan birini seçin: M0, M1, M3.']);
             tc.verifyEqual(c.msg_en, ['architecture = M4: M4 needs a coaxial propeller axis; conflicts with ' ...
-                'axis_layout = offset. Choose automatic or one of these: M0, M1.']);
+                'axis_layout = offset. Choose automatic or one of these: M0, M1, M3.']);
             tc.verifyEqual(c.with, {'axis_layout', 'prop_rotation'});
             reg.set('axis_layout', 'coaxial'); reg.set('prop_rotation', 'opposite');
             c = conflictOf(reg, 'architecture');
@@ -334,7 +334,7 @@ classdef ConflictTest < matlab.unittest.TestCase
             P = reg.explain('architecture');
             tc.verifyEqual({P.fixes.id}, {'architecture', 'axis_layout'});
             tc.verifyEqual({P.fixes.direction}, {'choose', 'choose'});
-            tc.verifyEqual(P.fixes(1).choices, {'auto', 'M0', 'M1'});
+            tc.verifyEqual(P.fixes(1).choices, {'auto', 'M0', 'M1', 'M3'});
             tc.verifyEqual(P.fixes(2).choices, {'coaxial', 'any'});
             % an empty range (the tip limit below the hull's lowest speed): the propeller
             % speed cannot resolve it, the tip limit and the diameter can
@@ -593,12 +593,12 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifySubstring(c.msg_en, ['M1 needs an offset propeller axis and turns the propeller ' ...
                 'opposite to the engine output shaft; conflicts with axis_layout = coaxial and ' ...
                 'prop_rotation = same']);
-            reg.set('axis_layout', 'offset');                 % the rotation alone
+            reg.set('axis_layout', 'offset');                 % the rotation alone; M3 turns it the same way
             c = conflictOf(reg, 'architecture');
             tc.verifySubstring(c.msg_tr, ['M1 pervaneyi motor çıkış miline göre ters döndürür; ' ...
-                'prop_rotation = same ile çelişiyor. axis_layout ya da prop_rotation değiştirin.']);
+                'prop_rotation = same ile çelişiyor. Otomatik ya da şunlardan birini seçin: M3.']);
             tc.verifySubstring(c.msg_en, ['M1 turns the propeller opposite to the engine output shaft; ' ...
-                'conflicts with prop_rotation = same. Change axis_layout or prop_rotation.']);
+                'conflicts with prop_rotation = same. Choose automatic or one of these: M3.']);
             reg.set('axis_layout', 'coaxial');                % auto: nothing to select
             reg.set('prop_rotation', 'opposite');
             reg.set('architecture', 'auto');
@@ -680,9 +680,9 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEqual(C.hi, 22000 / 6.933, 'RelTol', 1e-12);
             tc.verifySubstring(C.msg_tr, 'i = 6,29, zorlanan mimarinin (M1) oran penceresi 6,933 – 37,156 dışında');
             % auto: the hull of the selectable architectures, with the study's offset axis
-            % M0 and M1, from the upper end of M1 to the lower end of M0 (2, which would
+            % M0, M1 and M3, from the upper end of M1 to the lower end of M0 (2, which would
             % allow 11,000 rpm: the tip limit of 5552 rpm bounds the speed first), with
-            % either axis M0, M1, M2 and M4: from the lower end of M0 to the upper end of M2
+            % either axis M0 to M4: from the lower end of M0 to the upper end of M2
             reg.set('architecture', 'auto');
             [lo, hi] = gbd.params.rangeOf(reg, 'n_prop_rpm');
             tc.verifyEqual(lo, 22000 / 37.156, 'RelTol', 1e-12);
@@ -694,10 +694,10 @@ classdef ConflictTest < matlab.unittest.TestCase
             reg.set('n_out_rpm', 40000);
             reg.set('n_prop_rpm', 300);                                % i = 133.33
             c = conflictOf(reg, 'n_prop_rpm');
-            tc.verifySubstring(c.msg_tr, ['i = 133,33, seçilebilir mimarilerin (M0, M1, M2, M4) oran ' ...
+            tc.verifySubstring(c.msg_tr, ['i = 133,33, seçilebilir mimarilerin (M0, M1, M2, M3, M4) oran ' ...
                 'pencerelerinin zarfı 2 – 100 dışında']);
             tc.verifySubstring(c.msg_en, ['i = 133.33, outside the hull of the ratio windows of the selectable ' ...
-                'architectures (M0, M1, M2, M4), 2 – 100']);
+                'architectures (M0, M1, M2, M3, M4), 2 – 100']);
             tc.verifyFalse(contains(c.msg_en, '100.000'), c.msg_en);
             tc.verifyEqual(c.lo, 40000 / 100, 'RelTol', 1e-12);
             tc.verifyEqual(gbd.arch.hull('auto', 'offset', 'any', 'lo'), 2);           % M0's lower end

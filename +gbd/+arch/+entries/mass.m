@@ -28,8 +28,10 @@ function e = mass(id, txt, lead, parts, m, env, in)
 %   gbd.arch.entries.planetaryMass gives those of a planetary stage) and two data fields:
 %     envelope   what sets the envelope diameter D_z of the housing: 'ring' (the outer
 %                diameter of the ring, D_h), the symbol of the outer diameter of a
-%                tagged ring ('D_h,2'), or 'gear' (the tip of the largest gear);
-%                without it the reading names D_z alone
+%                tagged ring ('D_h,2'), 'gear' (the tip of the largest gear) or
+%                'idlers' (the tips of the idler gears and pinions of M3 on either side
+%                of the plane of the axes, 2·y + max(d_a2, d_a3)); without it the
+%                reading names D_z alone
 %     propShaft  the checks of the propeller shaft (gbd.arch.entries.shaftChecks of
 %                layout.shafts): the one that governs is the one the reading names as
 %                sizing the propeller shaft, with the loads it takes (the fatigue check:
@@ -192,11 +194,18 @@ switch baseName(name)
         elseif strcmp(data.envelope, 'gear')
             sets = gbd.ui.byLang(lang, 'en büyük dişlinin diş başı çapının belirlediği ', ...
                 ', which the tip diameter of the largest gear sets');
+        elseif strcmp(data.envelope, 'idlers')
+            sets = gbd.ui.byLang(lang, ['eksenlerin düzleminin iki yanında y uzaklıktaki ara mil ' ...
+                'dişlilerinin diş başlarının (2·y + max(d_a2, d_a3)) belirlediği '], [', which the tips of ' ...
+                'the idler gears and pinions at y on either side of the plane of the axes set (2·y + ' ...
+                'max(d_a2, d_a3))']);
         end
         if strcmp(lang, 'tr')
             offset = '';
             if isKey(V, 'a_1')
                 offset = ', eksen aralığı a_1';
+            elseif isKey(V, 'e')                     % the axis offset of M3
+                offset = ', eksen kaçıklığı e';
             end
             s = sprintf('%s, %szarf çapı D_z%s ve boy L_g (diş genişlikleri ve sabit bölgeler) ile büyür', ...
                 name, sets, offset);
@@ -204,6 +213,8 @@ switch baseName(name)
             items = {['the envelope diameter D_z' sets]};
             if isKey(V, 'a_1')
                 items{end + 1} = 'the centre distance a_1';
+            elseif isKey(V, 'e')
+                items{end + 1} = 'the axis offset e';
             end
             if ~isempty(sets) && isscalar(items)
                 items{1} = [items{1} ','];   % the clause closed before the last item

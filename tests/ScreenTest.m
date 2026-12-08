@@ -136,21 +136,24 @@ classdef ScreenTest < matlab.unittest.TestCase
         function testPublishedLimitsOfTheStages(tc)
             % one input row per stage type of the catalog with its published ratio limits
             % and its source (the planetary stage of M4 is of the type of M1's second
-            % stage: one row for both), and the planet counts with their limit when a
-            % planetary stage is there; the English page names the source of every stage
-            % of the catalog in English. A catalog without stages (the stand-ins) has no
-            % such row
+            % stage: one row for both; the two spur stages of M3 give one row), and the
+            % planet counts with their limit when a planetary stage is there; the English
+            % page names the source of every stage of the catalog in English. A catalog
+            % without stages (the stand-ins) has no such row
             C = gbd.arch.catalog();
             M1 = C(strcmp({C.code}, 'M1'));
+            M3 = C(strcmp({C.code}, 'M3'));
             [~, e] = gbd.arch.screen(studyRegistry().toStruct(), C);
             tc.verifyEqual(e.inputs.name', {'i_target', 'axis_layout', 'prop_rotation', 'architecture', ...
-                'i_parallel,helical', 'i_planetary', 'planet_counts'});
+                'i_parallel,helical', 'i_planetary', 'i_parallel,spur', 'planet_counts'});
             tc.verifyEqual(valueOf(e.inputs, 'i_parallel,helical'), [1 10]);
             tc.verifyEqual(valueOf(e.inputs, 'i_planetary'), [2 10]);
+            tc.verifyEqual(valueOf(e.inputs, 'i_parallel,spur'), [1 5]);
             tc.verifyEqual(valueOf(e.inputs, 'planet_counts'), [3 4 5]);
             src = e.inputs.source;
             tc.verifyEqual(src(5:6)', {M1.stages.ref_tr});
-            tc.verifySubstring(src{7}, 'AGMA 6123-C16 Tablo 7');
+            tc.verifyEqual(src(7), {M3.stages(1).ref_tr});
+            tc.verifySubstring(src{8}, 'AGMA 6123-C16 Tablo 7');
             txt = textOf(gbd.report.entryHtml(e, 4, 'en', [], 'lang'));
             stages = [C.stages];
             tc.verifyGreaterThan(numel(stages), numel(M1.stages));     % not M1's stages alone

@@ -5,8 +5,9 @@ function why = shaftFailure(shafts, prop, ptop, in)
 %   The validity of the own shafts of a design and of its propeller shaft, in the order
 %   the architecture runs check them. An own shaft floats without a bearing in the
 %   gearbox (the sun shafts of M2 and M4) or runs on two rollers and a QJ (the pinion
-%   shaft of M0, a gear shaft of legacy rgb_layout). shafts is a struct array of the own
-%   shafts in their order, with the fields name ('in', 'mid': the names of the
+%   shaft of M0, the input and idler shafts of M3, a gear shaft of legacy rgb_layout).
+%   shafts is a struct array of the own shafts in their order, with the fields name
+%   ('in', 'mid': the names of the
 %   readings), x (the gbd.arch.layout.quillShaft or gbd.arch.layout.gearShaft output, []
 %   when the shaft finds no diameter) and top (its second output, the checks at the
 %   largest diameter); prop and ptop the outputs of gbd.arch.layout.propShaft or
@@ -23,7 +24,8 @@ function why = shaftFailure(shafts, prop, ptop, in)
 %     critical  a critical speed below its margin k_cr n, k_cr = ncr_margin n_cont_max
 %               (DYN-01): the reading of every shaft, the one furthest below its margin
 %               named (gbd.arch.select.reading)
-%   gbd.arch.m0.run, gbd.arch.m2.run and gbd.arch.m4.run check their candidates with it.
+%   gbd.arch.m0.run, gbd.arch.m2.run, gbd.arch.m3.run and gbd.arch.m4.run check their
+%   candidates with it.
 
 why = {};
 for s = reshape(shafts, 1, [])

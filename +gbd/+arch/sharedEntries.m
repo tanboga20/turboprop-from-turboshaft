@@ -34,7 +34,7 @@ function E = sharedEntries(S, in, stages)
 %   an architecture, forced or ranked first.
 %   The window of derived.ratio bounds the overall ratio of a tooth set; in an
 %   architecture whose teeth.rules pairs the sets of two stages and counts the pairs
-%   (n_pairs: gbd.arch.m2.run) it bounds that of a pair of tooth sets.
+%   (n_pairs: gbd.arch.m2.run, gbd.arch.m3.run) it bounds that of a pair of tooth sets.
 %   e = gbd.arch.sharedEntries('pairs', e) words the entry derived.ratio e so: its note,
 %   the meaning item of the window and its next item on teeth.rules count pairs of tooth
 %   sets. gbd.run does so when it shows such an architecture.

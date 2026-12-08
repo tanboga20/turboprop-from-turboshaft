@@ -145,7 +145,7 @@ end
 R = [];
 ok = false;
 try
-    prune = pruneOption(varargin{:});
+    prune = gbd.arch.select.pruneOption('gbd.arch.m2.run', varargin{:});
     in = gbd.arch.baseInputs(S);
     a = entryOfM2();
     r = gbd.arch.m2.ranges();
@@ -156,7 +156,7 @@ try
     if isempty(P)
         [~, msg, msg_en] = gbd.arch.entries.record(rec, {teeth, ...
             @() gbd.arch.select.noSetMessage('M2', in.i_target, in.N_list, toothRules(), ...
-            [counts.window, counts.published, counts.assembly, counts.gap, 0], a.window, pairNoun())});
+            [counts.window, counts.published, counts.assembly, counts.gap, 0], a.window, gbd.arch.select.pairNoun())});
         return
     end
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {teeth, []});
@@ -166,12 +166,12 @@ try
     lim = struct('m_max', in.m_max, 'select_band', in.select_band, 'offset_min', NaN);
     [D, group, n_pruned, c, stops] = search(sets, P, gp, in, lim, prune);
     if isempty(D)
-        [msg, msg_en] = gbd.arch.select.causes('M2', c, a.window, pairNoun());
+        [msg, msg_en] = gbd.arch.select.causes('M2', c, a.window, gbd.arch.select.pairNoun());
         return
     end
     G = numel(in.N_list)^2;
     [sel, L, who, empty, speed] = gbd.arch.select.apply(D, group, G, lim, 'label_lightest_plv', ...
-        struct('n', sum(n_pruned), 'noun', pairNoun()));
+        struct('n', sum(n_pruned), 'noun', gbd.arch.select.pairNoun()));
     auto = strcmp(char(S.architecture), 'auto');   % arch.select ranks the selected design
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {
         @() stage1Entry(in, L, who),                                   speed
@@ -191,15 +191,6 @@ catch err
     msg = sprintf('M2 hesabı tamamlanamadı: %s', err.message);
     msg_en = sprintf('The M2 calculation could not be completed: %s', err.message);
 end
-end
-
-function prune = pruneOption(varargin)
-% The option 'Prune' of the run, true unless the tests ask for every candidate.
-p = inputParser;
-p.FunctionName = 'gbd.arch.m2.run';
-p.addParameter('Prune', true, @(x) isscalar(x) && (islogical(x) || isnumeric(x)));
-p.parse(varargin{:});
-prune = logical(p.Results.Prune);
 end
 
 % ---------------------------------------------------------------- the search
@@ -226,7 +217,7 @@ end
 ok1 = ~cellfun(@isempty, s1);
 s2 = cell(1, n);
 for k = reshape(unique(P(ok1(P(:, 1)), 2)), 1, [])
-    [T, ns] = sizingPoint(in, sets(k).i);
+    [T, ns] = gbd.arch.stage.sizingPoint(in, sets(k).i);
     s2{k} = gbd.arch.stage.planetarySize(sets(k), T, ns, in);
 end
 ok2 = ~cellfun(@isempty, s2);
@@ -255,40 +246,8 @@ if ~isempty(D)
 end
 ids = {'stage1_gears', 'stage1_gap', 'stage1_L10', 'stage1_s0', 'stage2_gears', 'stage2_gap', 'stage2_L10', ...
     'stage2_s0', 'shaft', 'DN', 'critical'};
-c = gbd.arch.select.countCause(ids);
-hit = cell2struct(repmat({false(1, n)}, numel(ids), 1), ids, 1);   % the sets of a stage each cause stopped
-w1 = cell(1, n);
-w2 = cell(1, n);
-at = zeros(1, size(P, 1));
-at(cand) = 1:numel(cand);
-for p = 1:size(P, 1)
-    [k1, k2] = deal(P(p, 1), P(p, 2));
-    if ~ok1(k1)
-        if isempty(w1{k1})
-            [~, w1{k1}] = gbd.arch.stage.planetarySize(sets(k1), in.T_PT, in.n_PT, in);
-            w1{k1}.reading = ofStage(w1{k1}.reading, '1');
-        end
-        id = ['stage1_' w1{k1}.cause];
-        c = gbd.arch.select.countCause(c, id, w1{k1}.reading);
-        hit.(id)(k1) = true;
-    elseif ~ok2(k2)
-        if isempty(w2{k2})
-            [T, ns] = sizingPoint(in, sets(k2).i);
-            [~, w2{k2}] = gbd.arch.stage.planetarySize(sets(k2), T, ns, in);
-            w2{k2}.reading = ofStage(w2{k2}.reading, '2');
-        end
-        id = ['stage2_' w2{k2}.cause];
-        c = gbd.arch.select.countCause(c, id, w2{k2}.reading);
-        hit.(id)(k2) = true;
-    else
-        c = gbd.arch.select.countCause(c, why{at(p)}{:});
-    end
-end
-for id = ids(startsWith(ids, 'stage'))
-    if c.(id{1}).n > 0
-        c.(id{1}).sets = nnz(hit.(id{1}));
-    end
-end
+c = gbd.arch.select.pairCauses(ids, P, {ok1, ok2}, {@(k) stageWhy(sets(k), in, 1), @(k) stageWhy(sets(k), in, 2)}, ...
+    cand, why);
 
     function x = bound(j1, j2)
         % The lower bound LB of the mass of the pair (j1, j2): its design's mass without
@@ -335,6 +294,18 @@ for q = 1:numel(cand)
         s(gp(cand(q)), 2 + find(strcmp(why{q}{1}, {'shaft', 'DN', 'critical'}))) = true;
     end
 end
+end
+
+function w = stageWhy(t, in, stage)
+% Why set t passes as the planetary stage stage (1 or 2) with no module, at the torque and
+% speed the search sizes it at (gbd.arch.stage.planetarySize), its reading named as the
+% rows of that stage.
+[T, ns] = deal(in.T_PT, in.n_PT);
+if stage == 2
+    [T, ns] = gbd.arch.stage.sizingPoint(in, t.i);
+end
+[~, w] = gbd.arch.stage.planetarySize(t, T, ns, in);
+w.reading = ofStage(w.reading, sprintf('%d', stage));
 end
 
 function r = ofStage(r, tag)
@@ -407,22 +378,6 @@ N = [sets.N];
 [~, a] = ismember(N(P(:, 1)), N_list);
 [~, b] = ismember(N(P(:, 2)), N_list);
 gp = reshape((a - 1) * numel(N_list) + b, 1, []);
-end
-
-function [T, n] = sizingPoint(in, i2)
-% The torque [N·m] and speed [rpm] the second stage of ratio i2 is sized at: the largest
-% sun torque and speed of its pairs, the torque at the upper end of the ratio window
-% (i_1 = i_target (1 + i_tol)/i2), the speed at its lower end (n_out/i_1 with
-% i_1 = i_target (1 - i_tol)/i2).
-T = in.T_PT * in.i_target * (1 + in.i_tol) / i2;
-n = in.n_PT * i2 / (in.i_target * (1 - in.i_tol));
-end
-
-function n = pairNoun()
-% What the messages of M2 count: pairs of the tooth sets of its two stages
-% (gbd.arch.select.causes, noSetMessage, emptyMessage).
-n = struct('tr', 'takım çifti', 'en', 'pairs of tooth sets', 'en_one', 'pair of tooth sets', ...
-    'by_tr', 'çift sayısıyla', 'by_en', 'with the number of pairs');
 end
 
 function a = entryOfM2()
@@ -576,7 +531,7 @@ end
 
 function e = stage2Entry(in, L, who)
 t = L.t2;
-[T, ns] = sizingPoint(in, t.i);
+[T, ns] = gbd.arch.stage.sizingPoint(in, t.i);
 lead = {
     'z_s',         t.zs,               '–',    who
     'z_p',         t.zp,               '–',    who
@@ -1001,7 +956,7 @@ function r = toothRules()
 % The set and the tooth-count rules of M2 as gbd.arch.select.noSetMessage names them,
 % in the order they are applied: the rules of a stage (gbd.arch.stage.planetarySets),
 % then the pairing of the two stages within the ratio window (gbd.arch.m2.pairs), whose
-% count counts pairs (pairNoun).
+% count counts pairs (gbd.arch.select.pairNoun).
 r = struct('set_tr', '(z_s, z_p, N)', 'set_en', '(z_s, z_p, N)', ...
     'tr', {{'kademe oran aralığından', 'yayımlanmış oran sınırından', 'montaj kuralından', ...
             'planet boşluğu kuralından', 'toplam oran penceresinden'}}, ...
@@ -1057,7 +1012,7 @@ switch id
             {'T_s2', 'T_design·i_target·(1 + i_tol)/i_2', @(v) v('T_design') * v('i_target') * (1 + v('i_tol')) / v('i_2')}, ...
             {'n_s2', 'n_out·i_2/(i_target·(1 − i_tol))', @(v) v('n_out') * v('i_2') / (v('i_target') * (1 - v('i_tol')))}, ...
             {'T_s2,i1', 'T_design·i_1', @(v) v('T_design') * v('i_1')}}};
-        [T, ns] = sizingPoint(in, L.t2.i);
+        [T, ns] = gbd.arch.stage.sizingPoint(in, L.t2.i);
         x = T / (in.T_PT * L.t1.i);                 % against the selected pair
         y = ns / (in.n_PT / L.t1.i);
         top = (1 + in.i_tol) / (1 - in.i_tol);

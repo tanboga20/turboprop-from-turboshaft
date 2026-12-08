@@ -595,6 +595,54 @@ classdef BlocksTest < matlab.unittest.TestCase
                 'gbd:arch:cause');
         end
 
+        function testCausesOfTheOffsetLayout(tc)
+            % the causes of M3's layout: offset_min_mm above the largest offset its rules
+            % reach names the input by its label with its value, rounded up, and that
+            % offset, the best of its pairs rounded down, as the value to decrease it to
+            % (the dictionary row cause_offset), whichever cause is the most frequent, and
+            % no best value of its own; an idler's tip nearer than c_min to a shaft
+            % reads as the shaft in words and the nearer clearance
+            noun = struct('tr', 'takım çifti', 'en', 'pairs of tooth sets', 'en_one', 'pair of tooth sets', ...
+                'by_tr', 'çift sayısıyla', 'by_en', 'with the number of pairs');
+            defs = gbd.params.definitions();
+            d = defs(strcmp({defs.id}, 'offset_min_mm'));
+            c = gbd.arch.select.countCause({'layout', 'offset', 'tip'});
+            c = gbd.arch.select.countCause(c, 'offset', gbd.arch.select.reading({'e', 512.3456, '>=', 700, 'mm'}));
+            c = gbd.arch.select.countCause(c, 'offset', gbd.arch.select.reading({'e', 699.999, '>=', 700, 'mm'}));
+            c = gbd.arch.select.countCause(c, 'layout');
+            [tr, en] = gbd.arch.select.causes('M3', c, [4 25], noun);
+            tc.verifyEqual(en, ['M3: 3 pairs of tooth sets found, but none gives a valid design. Causes (with the ' ...
+                'number of pairs): the axis offsets that meet the clearance, angle and phasing rules lie below ' ...
+                'offset_min_mm: 2; no axis offset meets the clearance, angle and phasing rules: 1. ' d.label_en ...
+                ', offset_min_mm = 700.00 mm → decrease it: at most 699.99 mm (the largest axis offset that ' ...
+                'meets the clearance, angle and phasing rules). Allowed ratio range of M3: 4 – 25.']);
+            tc.verifyEqual(tr, ['M3: 3 takım çifti bulundu, ancak hiçbiri geçerli bir tasarım vermedi. Nedenler ' ...
+                '(çift sayısıyla): boşluk, açı ve fazlama kurallarını sağlayan eksen kaçıklıkları ' ...
+                'offset_min_mm''nin altında: 2; boşluk, açı ve fazlama kurallarını sağlayan bir eksen kaçıklığı ' ...
+                'yok: 1. ' d.label_tr ', offset_min_mm = 700,00 mm → düşürün: en çok 699,99 mm (boşluk, açı ve ' ...
+                'fazlama kurallarını sağlayan en büyük eksen kaçıklığı). İzinli oran aralığı (M3): 4 – 25.']);
+            % another cause the most frequent: its best value, then the advice
+            for k = 1:3
+                c = gbd.arch.select.countCause(c, 'tip', gbd.arch.select.reading({'c_2,prop', 0.5 + k / 10, ...
+                    '>=', 1, '–'; 'c_3,in', 1.4, '>=', 1, '–'}, {'prop'; 'in'}));
+            end
+            [tr, en] = gbd.arch.select.causes('M3', c, [4 25], noun);
+            tc.verifySubstring(en, ['the axis offsets that meet the clearance, angle and phasing rules lie below ' ...
+                'offset_min_mm: 2; no axis offset meets the clearance, angle and phasing rules: 1. Best value of ' ...
+                'the dominant cause: propeller shaft, c_2,prop = 0.8 < 1. ' d.label_en ', offset_min_mm = 700.00 mm']);
+            tc.verifySubstring(en, ['Causes (with the number of pairs): an idler''s tip comes nearer than ' ...
+                'c_min to a shaft that passes it: 3;']);
+            tc.verifySubstring(tr, ['bir ara mil dişlisinin diş başıyla yanından geçen mil arasında c_min boşluk ' ...
+                'kalmıyor: 3;']);
+            tc.verifySubstring(tr, 'Baskın nedenin en iyi değeri: pervane mili, c_2,prop = 0,8 < 1. ');
+            % the pinion's clearance the nearer one: the input shaft
+            c = gbd.arch.select.countCause({'tip'});
+            c = gbd.arch.select.countCause(c, 'tip', gbd.arch.select.reading({'c_2,prop', 1.6, '>=', 1, '–'; ...
+                'c_3,in', 0.25, '>=', 1, '–'}, {'prop'; 'in'}));
+            [~, en] = gbd.arch.select.causes('M3', c, [4 25], noun);
+            tc.verifySubstring(en, 'Best value of the dominant cause: input shaft, c_3,in = 0.25 < 1.');
+        end
+
         function testReadingIsTheCheckNearestItsLimit(tc)
             % of the checks given, the one with the smallest margin: value/limit for a
             % lower limit, limit/value for an upper one; the first of equal ones; a shaft
@@ -1632,7 +1680,9 @@ classdef BlocksTest < matlab.unittest.TestCase
         function testParallelStageWordsItsPowerPaths(tc)
             % K_γ of a parallel stage: in the words of a first stage before a planetary stage
             % when the architecture names no power paths (M1), of one power path when it
-            % names one; several paths are not worded by this builder
+            % names one, of two paths sharing the load equally when it names two (M3), whose
+            % stage then feeds its shafts the torque of the paths through them and the housing
+            % only through the axis offset; more paths are not worded by this builder
             in = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
             s = gbd.arch.stage.parallelSize(31, 112, in.T_PT, in.n_PT, in, 'helical');
             txt = gbd.arch.entries.texts('Kademe', 'Stage', 'v \le v_{max}', 'NASA RP-1152', 'NASA RP-1152', '', '');
@@ -1650,6 +1700,20 @@ classdef BlocksTest < matlab.unittest.TestCase
                 '(K_γ; with one power path there is no load to share, 1)']);
             tc.verifySubstring(strjoin(e.guide_tr.method, ' '), 'tek güç yolunda paylaşılacak yük yoktur, 1)');
             opt.paths = 2;
+            e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt);
+            tc.verifyEqual(source(e), 'uygulamanın varsayımı: rgb_inputs.f.Kgam (iki güç yolu, eşit paylaşım)');
+            tc.verifySubstring(strjoin(e.guide_en.method, ' '), ['(K_γ; the app assumes that the two power ' ...
+                'paths share the load equally, the input pinion floating between them: US 4,312,244; the split ' ...
+                'is exactly equal when the idlers face each other across the pinion, and a K_γ above 1 covers an ' ...
+                'unequal split; the torque of the stage is that of one path, 1)']);
+            tc.verifySubstring(strjoin(e.guide_tr.method, ' '), ['uygulama iki güç yolunun yükü eşit ' ...
+                'paylaştığını varsayar, giriş pinyonu aralarında yüzer']);
+            next = strjoin(e.guide_en.next, ' ');
+            tc.verifySubstring(next, 'the torque of each shaft is that of the power paths through it.');
+            tc.verifySubstring(next, 'mass (Mass breakdown): d_1, d_2 and b_1 give the gear masses.');
+            tc.verifyFalse(contains(next, 'the section of the housing'), next);
+            tc.verifySubstring(strjoin(e.guide_tr.next, ' '), 'her milin torku içinden geçen güç yollarınınkidir.');
+            opt.paths = 3;
             tc.verifyError(@() gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt), 'gbd:arch:paths');
         end
 

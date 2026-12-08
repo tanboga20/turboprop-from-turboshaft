@@ -20,10 +20,14 @@ function r = rate(G, T1, n1, f, root)
 %       (ISO 6336-2:2019, (16))
 %     M1, M2 with tan(alpha_wt) and the tip diameters of G (ISO 6336-2:2019, (17),
 %       (18)); helical pairs with eps_beta >= 1 take sqrt(f_ZCa) (19), 0 < eps_beta < 1
-%       interpolate, internal pairs take 1, as iso6336_lite does.
-%   At zero shift alpha_wt is alpha_t and r equals iso6336_lite(gear_geometry(...)) to
-%   rounding. A square root of a negative number (a contact ratio or a single pair
-%   factor outside its relation) gives NaN, never a complex number.
+%       interpolate. In an internal pair Z_D = 1 (ISO 6336-2:2019, 6.3) and Z_B = 1, the
+%       design's assumption for the pinion (iso6336_lite does the same).
+%     K_Fbeta with the tooth depth h = (d_a - d_f)/2 of the deeper tooth and b/h at
+%       least 3 (ISO 6336-1:2019, (72)); iso6336_lite takes 2.25 mn and no bound.
+%   At zero shift on the standard rack (h = 2.25 mn) with b/h of at least 3, alpha_wt is
+%   alpha_t and r equals iso6336_lite(gear_geometry(...)) to rounding. A square root of a
+%   negative number (a contact ratio or a single pair factor outside its relation) gives
+%   NaN, never a complex number.
 %   Error gbd:calc:gearpair:root for a root method other than 'design' (a programming
 %   error).
 
@@ -77,10 +81,11 @@ if isnan(S_H1) || isnan(S_H2)
     S_H = NaN;
 end
 
-% face load factor for bending from K_Hbeta (ISO 6336-1:2019, (71), (72)), tooth depth
-% 2.25 mn as in the design
-h = 2.25 * G.mn;
-N_F = (G.b / h)^2 / (1 + G.b / h + (G.b / h)^2);
+% face load factor for bending from K_Hbeta (ISO 6336-1:2019, (71), (72)): b/h the
+% smaller of the two gears', so with the deeper tooth h = (d_a - d_f)/2, and at least 3
+h = max(abs(G.da1 - G.df1), abs(G.df2 - G.da2)) / 2;
+bh = max(G.b / h, 3);
+N_F = bh^2 / (1 + bh + bh^2);
 K_Fbeta = f.KHb ^ N_F;
 
 % bending factors

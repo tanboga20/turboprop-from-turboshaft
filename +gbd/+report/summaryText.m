@@ -7,8 +7,12 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   For a successful run, of whichever architecture it shows (res.arch), the lines of
 %   its selected design, in this order: the architecture (the name its description
 %   gives and the word of its label, gbd.arch.label), the tooth counts and the modules
-%   (its description: the describe of the catalog entry of res.arch in res.catalog), the
-%   axis offset when the architecture has one (not NaN), the total mass, the lowest
+%   (its description: the describe of the catalog entry of res.arch in res.catalog), for
+%   a set without hunting teeth where hunting is a preference (a description with the
+%   field hunt, gbd.arch.m0.describe) the line of hunting teeth (the greatest common
+%   divisor of the tooth counts and the nearest hunting ratios with the propeller speed
+%   each gives), the axis offset when the architecture has one (not NaN), the total
+%   mass, the lowest
 %   gear safety factors S_H and S_F of the design when its trace holds a stage entry
 %   (the smallest values of the '>=' checks of the entries stage1 and stage2 whose
 %   quantity starts with S_H or S_F, at the rated torque, not the static ones, named
@@ -73,6 +77,9 @@ rows = {
     T.sum_architecture,  [d.name ' · ' T.(['arch_label_' label.label])]
     T.sum_teeth,         s.teeth
     T.sum_modules,       s.modules};
+if isfield(d, 'hunt') && ~d.hunt.hunts               % a set without hunting teeth (M0)
+    rows(end + 1, :) = {T.sum_hunt, huntText(d.hunt, T, short)};
+end
 if ~isnan(d.offset)
     rows(end + 1, :) = {T.sum_offset, sprintf('%s mm', num(d.offset, 2))};
 end
@@ -110,6 +117,20 @@ lines = strcat(rows(:, 1), {': '}, rows(:, 2));
 heading = cellfun(@isempty, rows(:, 2));
 lines(heading) = strcat(rows(heading, 1), ':');
 txt = strjoin(lines, newline);
+end
+
+function s = huntText(h, T, short)
+% The line of a set without hunting teeth: the greatest common divisor of its tooth
+% counts and the nearest hunting ratios with the propeller speed each gives, those of
+% the side that has one when the search ranges hold none on the other.
+s = sprintf(T.sum_hunt_none, sprintf('%d', h.divisor));
+k = find(~isnan(h.near));
+part = arrayfun(@(j) sprintf(T.sum_hunt_ratio, short(h.near(j)), short(h.speed(j))), k, 'UniformOutput', false);
+if numel(part) == 2
+    s = [s ' · ' sprintf(T.sum_hunt_near2, part{:})];
+elseif isscalar(part)
+    s = [s ' · ' sprintf(T.sum_hunt_near1, part{1})];
+end
 end
 
 function [SH, SF] = lowestSafety(E)

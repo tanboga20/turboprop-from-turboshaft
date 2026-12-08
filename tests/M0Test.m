@@ -1,34 +1,40 @@
 classdef M0Test < matlab.unittest.TestCase
 %M0TEST M0, the single offset helical stage: its catalog entry, its tooth sets, its run and its views.
-%   The class setup runs the offset case once, archCase('M0', 4560, 1500) (i = 3.04, an
-%   input torque of about 1.9 kN·m), and times it. An integer ratio such as 3 has no tooth
-%   set: within i_target (1 ± i_tol) and z1 up to 40 its only gear count is z2 = 3 z1,
-%   which shares the divisor z1, and hunting teeth are a rule of M0 (a test pins it); at
-%   the same propeller speed the case turns the input at 4560 rpm, where many sets pass.
+%   The class setup runs the offset case once, archCase('M0', 4500, 1500) (i = 3, an
+%   input torque of about 1.9 kN·m), and times it, and the hunting case
+%   archCase('M0', 4560, 1500) (i = 3.04). At an integer ratio such as 3 no tooth set of
+%   the window hunts: within i_target (1 ± i_tol) and z1 up to 40 its only gear count is
+%   z2 = 3 z1, which shares the divisor z1. Hunting teeth are a preference of M0, so the
+%   offset case takes a set without them, and the trace and the summary name the nearest
+%   hunting ratios with the propeller speed each gives; at 4560 rpm hunting sets lie
+%   within the window, and the selection prefers them.
 %   The tests cover the window of M0, computed again from its search ranges and the
 %   published limits, and the rest of its catalog entry; the counts and the sets of its
-%   tooth-count rules against a recount independent of the code under test; that run (its
-%   time, its trace and its guides, the drawing of its two gears), the result and the
-%   design key, the blocks each design is built from, its masses and housing against an
-%   independent computation, the propeller shaft that carries the gear (its bearing
-%   reactions and largest moments from equilibrium written out here, its QJ loaded by the
-%   thrust and the gear's axial force), its description, summary and drawing; the runs
-%   that stop: no tooth set at an integer ratio and at the lower end of its window, no
-%   valid design, the mass limit and the smallest axis offset; and the ratio between the
-%   windows of M0 and M1 that no architecture turning the propeller opposite to the
-%   engine reaches.
+%   tooth-count rules and the nearest hunting ratios against a recount independent of the
+%   code under test; that run (its time, its trace and its guides, the drawing of its two
+%   gears), the result and the design key, the set without hunting teeth at i = 3 and the
+%   hunting set preferred at 3.04, the blocks each design is built from, its masses and
+%   housing against an independent computation, the propeller shaft that carries the gear
+%   (its bearing reactions and largest moments from equilibrium written out here and
+%   added to the propeller's in the worst direction, its QJ loaded by the thrust and the
+%   gear's axial force), its description, summary and drawing; the runs that stop: no
+%   tooth set just above the lower end of its window, no valid design, the mass limit and
+%   the smallest axis offset; and the ratio between the windows of M0 and M1 that no
+%   architecture turning the propeller opposite to the engine reaches.
 
     properties
-        Res     % gbd.run(archCase('M0', 4560, 1500)): the offset case, a forced M0 run
+        Res     % gbd.run(archCase('M0', 4500, 1500)): the offset case, a forced M0 run
         Time    % its run time [s]
+        Hunt    % gbd.run(archCase('M0', 4560, 1500)): the hunting case, a ratio with hunting sets
     end
 
     methods (TestClassSetup)
         function runTheOffsetCase(tc)
-            S = archCase('M0', 4560, 1500);                     % i = 3.04; input torque about 1.9 kN·m
+            S = archCase('M0', 4500, 1500);                     % i = 3; input torque about 1.9 kN·m
             t0 = tic;
             tc.Res = gbd.run(S);
             tc.Time = toc(t0);
+            tc.Hunt = gbd.run(archCase('M0', 4560, 1500));      % i = 3.04
         end
     end
 
@@ -74,42 +80,58 @@ classdef M0Test < matlab.unittest.TestCase
         % ---- the offset case
         function testCountsEqualAnIndependentRecount(tc)
             % the (z1, z2) sets recounted here with nested loops over the ranges of M0 (z1
-            % 17 to 40, z2 from 2 z1 to 4 z1), each rule applied in turn: hunting teeth
-            % (no common divisor, found by trial division), then the ratio window
-            % i_target (1 ± i_tol); the counts after each rule equal those of teeth.rules,
-            % and the sets left, set for set and in order, those of the run (every set of
-            % this case gives a valid design, so the designs list them)
-            res = tc.Res;
-            tc.assertTrue(res.ok, res.message_en);
-            in = res.R.in;
-            n = [0 0 0];
-            list = zeros(0, 2);
-            for z1 = 17:40
-                for z2 = 2 * z1 : 4 * z1
-                    n(1) = n(1) + 1;
-                    common = false;
-                    for k = 2:z1
-                        common = common || (mod(z1, k) == 0 && mod(z2, k) == 0);
+            % 17 to 40, z2 from 2 z1 to 4 z1), in the offset case and in the hunting case:
+            % the ratio window i_target (1 ± i_tol) is the one rule, and the sets within it
+            % are counted with and without hunting teeth (no common divisor, found by trial
+            % division), which no longer remove a set; the counts equal those of
+            % teeth.rules, and the sets, set for set, in order and with their hunting flag,
+            % those of the run (every set of both cases gives a valid design, so the
+            % designs list them); the nearest hunting ratios of the ranges below and above
+            % the target, and the propeller speed each gives at the engine output speed,
+            % equal the rows of teeth.rules and the field near of every set
+            for res = {tc.Res, tc.Hunt}
+                res = res{1}; %#ok<FXSET>
+                tc.assertTrue(res.ok, res.message_en);
+                in = res.R.in;
+                n = [0 0 0];
+                list = zeros(0, 3);
+                [lo, hi] = deal(-Inf, Inf);
+                for z1 = 17:40
+                    for z2 = 2 * z1 : 4 * z1
+                        n(1) = n(1) + 1;
+                        common = false;
+                        for k = 2:z1
+                            common = common || (mod(z1, k) == 0 && mod(z2, k) == 0);
+                        end
+                        u = z2 / z1;
+                        if ~common && u < in.i_target
+                            lo = max(lo, u);
+                        elseif ~common && u > in.i_target
+                            hi = min(hi, u);
+                        end
+                        if u < in.i_target * (1 - in.i_tol) || u > in.i_target * (1 + in.i_tol)
+                            continue
+                        end
+                        n(2) = n(2) + 1;
+                        n(3) = n(3) + ~common;
+                        list(end + 1, :) = [z1, z2, ~common]; %#ok<AGROW>
                     end
-                    if common
-                        continue
-                    end
-                    n(2) = n(2) + 1;
-                    u = z2 / z1;
-                    if u < in.i_target * (1 - in.i_tol) || u > in.i_target * (1 + in.i_tol)
-                        continue
-                    end
-                    n(3) = n(3) + 1;
-                    list(end + 1, :) = [z1, z2]; %#ok<AGROW>
                 end
+                what = sprintf('i = %g', in.i_target);
+                out = entryOf(res.trace, 'teeth.rules').outputs;
+                tc.verifyEqual(cellfun(@(id) valueOf(out, id), {'n_space', 'n_ratio', 'n_hunt'}), n, what);
+                tc.verifyEqual(cellfun(@(id) valueOf(out, id), {'i_hunt,lo', 'i_hunt,hi'}), [lo, hi], what);
+                tc.verifyEqual(cellfun(@(id) valueOf(out, id), {'n_prop,lo', 'n_prop,hi'}), in.n_PT ./ [lo, hi], ...
+                    'RelTol', 1e-12, what);
+                tc.verifyEqual(res.R.n_sets, n(2), what);
+                tc.assertEqual(res.R.n_designs, res.R.n_sets, what);
+                t = [res.R.designs.t];
+                tc.verifyEqual([[t.z1]', [t.z2]', [t.hunt]'], list, what);
+                tc.verifyEqual(vertcat(t.near), repmat([lo, hi], numel(t), 1), what);
+                tc.verifyGreaterThan(n(2), 0, what);
             end
-            out = entryOf(res.trace, 'teeth.rules').outputs;
-            tc.verifyEqual(cellfun(@(id) valueOf(out, id), {'n_space', 'n_hunt', 'n_ratio'}), n);
-            tc.verifyEqual(res.R.n_sets, n(3));
-            tc.assertEqual(res.R.n_designs, res.R.n_sets);
-            t = [res.R.designs.t];
-            tc.verifyEqual([[t.z1]', [t.z2]'], list);
-            tc.verifyGreaterThan(n(3), 0);
+            tc.verifyEqual(valueOf(entryOf(tc.Res.trace, 'teeth.rules').outputs, 'n_hunt'), 0);
+            tc.verifyGreaterThan(valueOf(entryOf(tc.Hunt.trace, 'teeth.rules').outputs, 'n_hunt'), 0);
         end
 
         function testOffsetRun(tc)
@@ -133,32 +155,125 @@ classdef M0Test < matlab.unittest.TestCase
         function testResultHoldsTheGroupAndTheDesignKey(tc)
             % the fields of an architecture result: one group ('—', M0 has no planets),
             % nothing pruned, the valid designs; the selected design with the fields of an
-            % M0 design and its key: the ratio z2/z1, hunting teeth (a rule of the sets), the
-            % pitch line speed of the stage against the limit of a helical stage and the
-            % centre distance as the axis offset; the selection within the band of the
-            % lightest
+            % M0 design and its key: the ratio z2/z1, hunting teeth (the flag of the set, a
+            % preference of the selection), the pitch line speed of the stage against the
+            % limit of a helical stage and the centre distance as the axis offset; the
+            % selection within the band of the lightest
+            for res = {tc.Res, tc.Hunt}
+                res = res{1}; %#ok<FXSET>
+                tc.assertTrue(res.ok, res.message_en);
+                R = res.R;
+                tc.verifyEqual(R.arch, 'M0');
+                tc.verifyEqual(R.in, gbd.arch.baseInputs(res.params));
+                tc.verifyEqual({R.groups.key, R.groups.label}, {1, '—'});
+                tc.verifyEqual([R.n_pruned, R.n_designs], [0, numel(R.designs)]);
+                tc.verifyEqual(R.best_N, {R.best});
+                L = R.best;
+                tc.verifyEqual(sort(fieldnames(L))', sort({'t', 's', 'inp', 'prop', 'mass', 'env', 'key'}));
+                tc.verifyEqual(fieldnames(L.t)', {'z1', 'z2', 'u', 'hunt', 'near'});
+                k = L.key;
+                tc.verifyEqual(fieldnames(k)', {'mass', 'ratio', 'ratio_err', 'hunt', 'v', 'v_max', 'offset'});
+                tc.verifyEqual(k.mass, L.mass.total);
+                tc.verifyEqual(k.ratio, L.t.z2 / L.t.z1, 'RelTol', 1e-15);
+                tc.verifyEqual(k.ratio_err, abs(k.ratio / R.in.i_target - 1), 'RelTol', 1e-12);
+                tc.verifyEqual(k.hunt, gcd(L.t.z1, L.t.z2) == 1);
+                tc.verifyEqual(k.hunt, L.t.hunt);
+                tc.verifyEqual([k.v, k.v_max], [L.s.r.v, 200]);
+                tc.verifyEqual(k.offset, L.s.g.a);
+                m = arrayfun(@(d) d.mass.total, R.designs);
+                tc.verifyLessThanOrEqual(L.mass.total, min(m) + R.in.select_band);
+            end
+            tc.verifyFalse(tc.Res.R.best.key.hunt);
+            tc.verifyTrue(tc.Hunt.R.best.key.hunt);
+        end
+
+        function testIntegerRatioTakesASetWithoutHuntingTeeth(tc)
+            % i = 3: within i_target (1 ± i_tol) the gear count of a pinion of 17 to 40 teeth
+            % is z2 = 3 z1 alone (z2 = 3 z1 ± 1 is 1/z1 away, above 3 i_tol for z1 below 67),
+            % which shares the divisor z1. Hunting teeth are a preference of M0, so the run
+            % takes the lightest of these sets, which all have the same ratio; the nearest
+            % hunting ratios are 119/40 below the target and 121/40 above it, and teeth.rules,
+            % select and the summary say that the set does not hunt and name them with the
+            % propeller speed each gives at 4500 rpm, in the number format of each language
             res = tc.Res;
             tc.assertTrue(res.ok, res.message_en);
             R = res.R;
-            tc.verifyEqual(R.arch, 'M0');
-            tc.verifyEqual(R.in, gbd.arch.baseInputs(res.params));
-            tc.verifyEqual({R.groups.key, R.groups.label}, {1, '—'});
-            tc.verifyEqual([R.n_pruned, R.n_designs], [0, numel(R.designs)]);
-            tc.verifyEqual(R.best_N, {R.best});
             L = R.best;
-            tc.verifyEqual(sort(fieldnames(L))', sort({'t', 's', 'inp', 'prop', 'mass', 'env', 'key'}));
-            tc.verifyEqual(fieldnames(L.t)', {'z1', 'z2', 'u', 'hunt'});
-            k = L.key;
-            tc.verifyEqual(fieldnames(k)', {'mass', 'ratio', 'ratio_err', 'hunt', 'v', 'v_max', 'offset'});
-            tc.verifyEqual(k.mass, L.mass.total);
-            tc.verifyEqual(k.ratio, L.t.z2 / L.t.z1, 'RelTol', 1e-15);
-            tc.verifyEqual(k.ratio_err, abs(k.ratio / R.in.i_target - 1), 'RelTol', 1e-12);
-            tc.verifyTrue(k.hunt);
-            tc.verifyEqual(gcd(L.t.z1, L.t.z2), 1);
-            tc.verifyEqual([k.v, k.v_max], [L.s.r.v, 200]);
-            tc.verifyEqual(k.offset, L.s.g.a);
+            tc.verifyFalse(any(arrayfun(@(d) d.key.hunt, R.designs)));
+            tc.verifyEqual(arrayfun(@(d) d.t.z2 / d.t.z1, R.designs), 3 * ones(1, numel(R.designs)));
+            tc.verifyEqual(L.mass.total, min(arrayfun(@(d) d.mass.total, R.designs)));
+            near = [119, 121] / 40;
+            speed = 4500 ./ near;
+            for lang = {'tr', 'en'}
+                f = @(x) gbd.ui.fmt(x, lang{1});
+                T = gbd.ui.str(lang{1});
+                teeth = strjoin(entryOf(res.trace, 'teeth.rules').(['guide_' lang{1}]).meaning, ' ');
+                sel = strjoin(entryOf(res.trace, 'select').(['guide_' lang{1}]).meaning, ' ');
+                [~, rows] = gbd.report.summaryText(res, lang{1});
+                hunt = rows(strcmp(rows(:, 1), T.sum_hunt), 2);
+                tc.assertNumElements(hunt, 1, lang{1});
+                if strcmp(lang{1}, 'tr')
+                    tc.verifySubstring(teeth, sprintf(['Oran penceresindeki takımların hiçbiri hunting değildir ' ...
+                        '(n_ratio = %d takımdan n_hunt = 0): M0''da hunting diş bir kural değil, tercihtir; seçim ' ...
+                        'hunting olmayan takımlar arasından yapılır (select). En yakın hunting oranları hedefin ' ...
+                        'altında i_hunt,lo = %s, üstünde i_hunt,hi = %s; n_out = %s rpm iken pervane devirleri ' ...
+                        'n_prop,lo = %s rpm ve n_prop,hi = %s rpm olur: hedef oran bunlardan birinde olursa ' ...
+                        'penceresinde hunting bir takım bulunur.'], R.n_sets, f(near(1)), f(near(2)), f(4500), ...
+                        f(speed(1)), f(speed(2))));
+                    tc.verifySubstring(sel, sprintf(['Seçilen takım z_1/z_2 = %d/%d hunting değildir (en büyük ' ...
+                        'ortak bölen: %d); oran penceresinde hunting takım yoktur (teeth.rules). En yakın hunting ' ...
+                        'oranları %s ve %s; n_out = %s rpm iken pervane devirleri %s rpm ve %s rpm olur.'], ...
+                        L.t.z1, L.t.z2, L.t.z1, f(near(1)), f(near(2)), f(4500), f(speed(1)), f(speed(2))));
+                    tc.verifyEqual(hunt{1}, sprintf(['yok (z₁ ile z₂''nin en büyük ortak böleni: %d) · en yakın ' ...
+                        'hunting oranları i = %s (pervane %s rpm) ve i = %s (pervane %s rpm)'], L.t.z1, f(near(1)), ...
+                        f(speed(1)), f(near(2)), f(speed(2))));
+                else
+                    tc.verifySubstring(teeth, sprintf(['No set of the ratio window hunts (n_hunt = 0 of n_ratio = %d ' ...
+                        'sets): hunting teeth are a preference of M0, not a rule, so the selection takes a set ' ...
+                        'without them (select). The nearest hunting ratios are i_hunt,lo = %s below the target and ' ...
+                        'i_hunt,hi = %s above it; at n_out = %s rpm they give the propeller speeds n_prop,lo = %s rpm ' ...
+                        'and n_prop,hi = %s rpm: a target ratio at one of them has a hunting set within its window.'], ...
+                        R.n_sets, f(near(1)), f(near(2)), f(4500), f(speed(1)), f(speed(2))));
+                    tc.verifySubstring(sel, sprintf(['The selected set z_1/z_2 = %d/%d does not hunt (greatest ' ...
+                        'common divisor %d); no set of the ratio window hunts (teeth.rules). The nearest hunting ' ...
+                        'ratios, %s and %s, give the propeller speeds %s rpm and %s rpm at n_out = %s rpm.'], ...
+                        L.t.z1, L.t.z2, L.t.z1, f(near(1)), f(near(2)), f(speed(1)), f(speed(2)), f(4500)));
+                    tc.verifyEqual(hunt{1}, sprintf(['none (greatest common divisor of z₁ and z₂: %d) · nearest ' ...
+                        'hunting ratios i = %s (propeller %s rpm) and i = %s (propeller %s rpm)'], L.t.z1, ...
+                        f(near(1)), f(speed(1)), f(near(2)), f(speed(2))));
+                end
+            end
+            tc.verifySubstring(gbd.report.summaryText(res, 'en', 'point'), ...
+                'i = 2.975 (propeller 1512.61 rpm) and i = 3.025 (propeller 1487.6 rpm)');
+        end
+
+        function testHuntingSetPreferred(tc)
+            % i = 3.04: sets with and without hunting teeth lie within the window; the
+            % selection takes a set with them, over a lighter one without them when there
+            % is one (within the band of the lightest), and neither the trace nor the
+            % summary says that the selected set does not hunt
+            res = tc.Hunt;
+            tc.assertTrue(res.ok, res.message_en);
+            R = res.R;
+            L = R.best;
+            hunt = arrayfun(@(d) d.key.hunt, R.designs);
             m = arrayfun(@(d) d.mass.total, R.designs);
-            tc.verifyLessThanOrEqual(L.mass.total, min(m) + R.in.select_band);
+            tc.assertTrue(any(hunt) && any(~hunt));
+            tc.verifyTrue(L.key.hunt);
+            lighter = ~hunt & m < L.mass.total;
+            if any(lighter)
+                tc.verifyLessThanOrEqual(L.mass.total, min(m) + R.in.select_band);
+            end
+            for lang = {'tr', 'en'}
+                T = gbd.ui.str(lang{1});
+                [~, rows] = gbd.report.summaryText(res, lang{1});
+                tc.verifyFalse(any(strcmp(rows(:, 1), T.sum_hunt)), lang{1});
+                sel = strjoin(entryOf(res.trace, 'select').(['guide_' lang{1}]).meaning, ' ');
+                tc.verifyFalse(contains(sel, {'does not hunt', 'hunting değildir'}), lang{1});
+                teeth = strjoin(entryOf(res.trace, 'teeth.rules').(['guide_' lang{1}]).meaning, ' ');
+                tc.verifySubstring(teeth, gbd.ui.byLang(lang{1}, 'seçim onları bandı içinde yeğler (select)', ...
+                    'the selection prefers them within its band (select)'));
+            end
         end
 
         function testDesignIsBuiltFromTheBlocks(tc)
@@ -180,7 +295,7 @@ classdef M0Test < matlab.unittest.TestCase
             tc.verifyEqual(L.inp, gbd.arch.layout.gearShaft(loads, r.Fa, in.T_PT, in.n_PT, L1, disc, in));
             gear = struct('F1', r.Ft, 'F2', r.Fr, 'C1', 0, 'C2', r.Fa * s.g.d2 / 2e3);
             tc.verifyEqual(L.prop, gbd.arch.layout.gearPropShaft(gear, r.Fa, rgb_mass('gear2', in, s.g.d2, s.b), in));
-            tc.verifyEqual([in.T_PT, in.n_PT], [res.params.T_design_Nm, 4560]);
+            tc.verifyEqual([in.T_PT, in.n_PT], [res.params.T_design_Nm, 4500]);
             st = entryOf(res.trace, 'stage1').inputs;
             tc.verifyEqual(st.source{strcmp(st.name, 'K_γ')}, 'varsayım: rgb_inputs.f.Kgam (tek güç yolu)');
             tc.verifySubstring(textOf(gbd.report.entryHtml(entryOf(res.trace, 'stage1'), 6, 'en', [], 'lang')), ...
@@ -230,13 +345,14 @@ classdef M0Test < matlab.unittest.TestCase
             % equilibrium of each load written out here: the inner bearing at x = 0, the
             % outer at x = L_p, the gear at L_p/2 (its tangential force in the first plane,
             % its separating force and the couple of its axial force at its pitch radius in
-            % the second), the propeller weight and its moment at x = L_p + a_p; each
-            % reaction from the moments about the other bearing. In the second plane the
-            % gear's and the propeller's shares add (the propeller loads in the plane of the
-            % separating force, in its direction, the couple on its more loaded side), at
-            % limit load (K_tr times the gear's forces, n_z times the weight, M_gyro) and at
-            % the rated torque and 1 g (M_1P); the load steps of the rollers take tau_j
-            % times the gear's forces at 1 g
+            % the second, the couple on its more loaded side), the propeller weight and its
+            % moment at x = L_p + a_p; each reaction from the moments about the other
+            % bearing. The propeller's reaction and moment add to the resultant of the
+            % gear's two planes by magnitude, the worst direction, since neither the
+            % orientation of the gearbox nor the plane of the 1P or gyroscopic moment is
+            % known: at limit load (K_tr times the gear's forces, n_z times the weight,
+            % M_gyro) and at the rated torque and 1 g (M_1P); the load steps of the rollers
+            % take tau_j times the gear's forces at 1 g
             res = tc.Res;
             tc.assertTrue(res.ok, res.message_en);
             L = res.R.best;  in = res.R.in;  r = L.s.r;  d2 = L.s.g.d2;
@@ -260,14 +376,14 @@ classdef M0Test < matlab.unittest.TestCase
                 % the propeller alone: R_out L_p = F_w (L_p + a_p) + 1000 M, R_in = R_out − F_w
                 pOut = (Fw * (Lp + a) + 1e3 * M) / Lp;
                 pIn = pOut - Fw;
-                R_out = hypot(k * out1, k * out2 + abs(pOut));
-                R_in = hypot(k * in1, k * in2 + abs(pIn));
+                R_out = sqrt((k * out1)^2 + (k * out2)^2) + abs(pOut);
+                R_in = sqrt((k * in1)^2 + (k * in2)^2) + abs(pIn);
                 tc.verifyEqual([L.prop.(['R_out_' case_{1}]), L.prop.(['R_in_' case_{1}])], [R_out, R_in], ...
                     'RelTol', 1e-12, case_{1});
                 % the largest moment: at the gear (the propeller's half there) or at the
                 % outer bearing (the propeller's whole, the gear's none)
                 Mp = abs(pIn) * Lp;
-                M_max = max(hypot(k * Mg1, k * Mg2 + Mp / 2), Mp) / 1e3;
+                M_max = max(sqrt((k * Mg1)^2 + (k * Mg2)^2) + Mp / 2, Mp) / 1e3;
                 if strcmp(case_{1}, 'lim')
                     tc.verifyEqual(L.prop.M_lim, M_max, 'RelTol', 1e-12);
                 else
@@ -277,8 +393,8 @@ classdef M0Test < matlab.unittest.TestCase
             Fw = in.m_prop * in.g;
             pOut = (Fw * (Lp + a) + 1e3 * in.M_1P) / Lp;
             tau = in.mission(:, 2);
-            tc.verifyEqual(L.prop.roller_out.P, hypot(tau * out1, tau * out2 + pOut), 'RelTol', 1e-12);
-            tc.verifyEqual(L.prop.roller_in.P, hypot(tau * in1, tau * in2 + abs(pOut - Fw)), 'RelTol', 1e-12);
+            tc.verifyEqual(L.prop.roller_out.P, sqrt((tau * out1).^2 + (tau * out2).^2) + pOut, 'RelTol', 1e-12);
+            tc.verifyEqual(L.prop.roller_in.P, sqrt((tau * in1).^2 + (tau * in2).^2) + abs(pOut - Fw), 'RelTol', 1e-12);
             % the trace shows the same numbers
             e = entryOf(res.trace, 'layout.bearings');
             tc.verifyEqual(valueOf(e.outputs, 'R_prop,outer,lim'), L.prop.R_out_lim);
@@ -307,18 +423,39 @@ classdef M0Test < matlab.unittest.TestCase
 
         function testGuideOfTheGearDrivenPropellerShaft(tc)
             % the shared steps read the propeller shaft as one that carries the gear: its
-            % moments at the gear or at the outer bearing, its reactions with the gear's
-            % share, its critical speed with the gear disc, and the mass reading names the
-            % gear's loads instead of saying that the stages do not size it
+            % moments at the gear or at the outer bearing and its reactions, the
+            % propeller's added to the resultant of the gear's two planes by magnitude, its
+            % critical speed with the gear disc; the three steps name that sum as the bound
+            % it is, independent of the plane, and none places the propeller loads in the
+            % plane of the separating force; the mass reading names the gear's loads instead
+            % of saying that the stages do not size it
             res = tc.Res;
             tc.assertTrue(res.ok, res.message_en);
             g = @(id, lang, p) strjoin(entryOf(res.trace, id).(['guide_' lang]).(p), newline);
             tc.verifySubstring(g('layout.shafts', 'en', 'design'), ...
-                'M_alt,prop = max(√(M_gear,1² + (M_gear,2 + (m_p·g·a_p/1000 + M_1P)/2)²), m_p·g·a_p/1000 + M_1P) = ');
+                'M_alt,prop = max(√(M_gear,1² + M_gear,2²) + (m_p·g·a_p/1000 + M_1P)/2, m_p·g·a_p/1000 + M_1P) = ');
+            tc.verifySubstring(g('layout.shafts', 'en', 'design'), ['M_lim,prop = max(K_tr·√(M_gear,1² + ' ...
+                'M_gear,2²) + (n_z·m_p·g·a_p/1000 + M_gyro)/2, n_z·m_p·g·a_p/1000 + M_gyro) = ']);
             tc.verifySubstring(g('layout.shafts', 'en', 'design'), 'σ_m,prop = √(((F_thrust + F_a,gear)/A_prop)² + ');
-            tc.verifySubstring(g('layout.bearings', 'en', 'design'), ...
-                'R_prop,outer,lim = √((K_tr·R_gear,1)² + (K_tr·R_gear,2 + F_w,lim·(1 + a_p/L_p) + 1000·M_gyro/L_p)²) = ');
+            tc.verifySubstring(g('layout.bearings', 'en', 'design'), ['R_prop,outer,lim = K_tr·√(R_gear,1² + ' ...
+                'R_gear,2²) + F_w,lim·(1 + a_p/L_p) + 1000·M_gyro/L_p = ']);
+            tc.verifySubstring(g('layout.bearings', 'en', 'design'), ['P_1,prop,inner = τ_1·√(R_gear,1² + ' ...
+                'R_gear,2²) + F_w,1g·a_p/L_p + 1000·M_1P/L_p = ']);
             tc.verifySubstring(g('layout.critical', 'en', 'design'), 'ω_crit,prop = 1/√(1/ω_p,prop² + 1/ω_d,prop²) = ');
+            for id = {'layout.shafts', 'layout.bearings', 'layout.critical'}
+                e = entryOf(res.trace, id{1});
+                for lang = {'tr', 'en'}
+                    guide = strjoin(struct2cell(structfun(@(p) strjoin(p, newline), e.(['guide_' lang{1}]), ...
+                        'UniformOutput', false)), newline);
+                    tc.verifySubstring(guide, gbd.ui.byLang(lang{1}, ...
+                        'en elverişsiz yönde toplam: düzlemden bağımsız üst sınır', ...
+                        'worst-direction sum: an upper bound independent of the plane'), [id{1} ' ' lang{1}]);
+                    tc.verifyFalse(contains([guide e.(['note_' lang{1}])], {'ayırma kuvvetinin düzleminde', ...
+                        'plane of the separating force', 'plane of the gear''s separating force', ...
+                        'same direction as the gear', 'çarkınkilerle aynı yönde', 'çarkın payıyla aynı yönde', ...
+                        '(ihtiyatlı)', '(conservative)', 'conservative within'}), [id{1} ' ' lang{1}]);
+                end
+            end
             for lang = {'en', 'tr'}
                 tc.verifyFalse(contains(g('layout.critical', lang{1}, 'method'), {'nokta kütle taşıyan bir kiriştir', ...
                     'carrying a point mass at its end'}), lang{1});
@@ -332,32 +469,48 @@ classdef M0Test < matlab.unittest.TestCase
                 'both have at least 16 teeth, free of undercut.'], res.R.best.t.z1, res.R.best.t.z2));
             tc.verifySubstring(g('teeth.rules', 'en', 'assumptions'), ['A helical gear (β = 15°) is judged by the ' ...
                 'spur gear of its transverse section']);
-            tc.verifySubstring(g('select', 'en', 'assumptions'), 'Hunting teeth in the pinion-gear mesh are a rule');
+            tc.verifySubstring(g('select', 'en', 'assumptions'), ['Hunting teeth in the pinion-gear mesh are a ' ...
+                'preference, not a rule']);
+            tc.verifySubstring(g('select', 'en', 'method'), 'hunting teeth: h_1 in the pinion-gear mesh; 1 yes');
         end
 
         % ---- the views
         function testDescriptionAndSummary(tc)
             % the name and short name from the dictionary, the tooth counts as the first
             % stage of M1 writes them, the normal module in the number format of the
-            % language, the centre distance as the axis offset; the summary shows the
-            % offset, the lowest gear safety factors of the stage and the one group
-            res = tc.Res;
-            tc.assertTrue(res.ok, res.message_en);
-            L = res.R.best;  t = L.t;
-            for lang = {'tr', 'en'}
-                T = gbd.ui.str(lang{1});
-                d = gbd.arch.m0.describe(L, lang{1});
-                tc.verifyEqual({d.name, d.short}, {T.arch_M0_name, T.arch_M0_short}, lang{1});
-                tc.verifyEqual(d.teeth, sprintf('z₁/z₂ = %d/%d', t.z1, t.z2));
-                tc.verifyEqual(d.modules, ['m_n = ' gbd.ui.fmt(L.s.mn, lang{1}, 'Decimals', 2) ' mm']);
-                tc.verifyEqual([d.offset, d.ratio], [L.s.g.a, t.u]);
-                tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
-                [~, rows] = gbd.report.summaryText(res, lang{1});
-                tc.verifyEqual(rows(1:8, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, T.sum_offset, ...
-                    T.sum_mass, T.sum_safety, T.sum_shaft_safety, T.sum_per_group}, lang{1});
-                tc.verifyEqual(rows{1, 2}, [d.name ' · ' T.arch_label_experimental], lang{1});
-                tc.verifyEqual(rows(9, :), {'  —', [gbd.ui.fmt(L.mass.total, lang{1}, 'Decimals', 2) ' kg']}, lang{1});
+            % language, the centre distance as the axis offset, the hunting teeth of the set
+            % (its flag, the greatest common divisor of its tooth counts, the nearest
+            % hunting ratios and the propeller speed each gives at the pinion's speed); the
+            % summary shows the line of hunting teeth after the modules only for a set
+            % without them, then the offset, the lowest gear safety factors of the stage
+            % and the one group
+            for res = {tc.Res, tc.Hunt}
+                res = res{1}; %#ok<FXSET>
+                tc.assertTrue(res.ok, res.message_en);
+                L = res.R.best;  t = L.t;
+                for lang = {'tr', 'en'}
+                    T = gbd.ui.str(lang{1});
+                    d = gbd.arch.m0.describe(L, lang{1});
+                    tc.verifyEqual({d.name, d.short}, {T.arch_M0_name, T.arch_M0_short}, lang{1});
+                    tc.verifyEqual(d.teeth, sprintf('z₁/z₂ = %d/%d', t.z1, t.z2));
+                    tc.verifyEqual(d.modules, ['m_n = ' gbd.ui.fmt(L.s.mn, lang{1}, 'Decimals', 2) ' mm']);
+                    tc.verifyEqual([d.offset, d.ratio], [L.s.g.a, t.u]);
+                    tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
+                    tc.verifyEqual(d.hunt, struct('hunts', t.hunt, 'divisor', gcd(t.z1, t.z2), 'near', t.near, ...
+                        'speed', res.R.in.n_PT ./ t.near));
+                    [~, rows] = gbd.report.summaryText(res, lang{1});
+                    names = {T.sum_architecture, T.sum_teeth, T.sum_modules, T.sum_hunt, T.sum_offset, ...
+                        T.sum_mass, T.sum_safety, T.sum_shaft_safety, T.sum_per_group};
+                    if t.hunt
+                        names(4) = [];
+                    end
+                    tc.verifyEqual(rows(1:numel(names), 1)', names, lang{1});
+                    tc.verifyEqual(rows{1, 2}, [d.name ' · ' T.arch_label_experimental], lang{1});
+                    tc.verifyEqual(rows(numel(names) + 1, :), ...
+                        {'  —', [gbd.ui.fmt(L.mass.total, lang{1}, 'Decimals', 2) ' kg']}, lang{1});
+                end
             end
+            L = tc.Res.R.best;
             tc.verifySubstring(gbd.arch.m0.describe(L, 'tr').modules, ',');
             tc.verifyEqual(gbd.arch.m0.describe(L, 'en').name, 'M0, single offset helical stage');
             tc.verifyEqual(gbd.arch.genericName('M0', 'tr'), 'M0 · kaçık helisel kademe');
@@ -392,38 +545,33 @@ classdef M0Test < matlab.unittest.TestCase
         end
 
         % ---- the runs that stop
-        function testNoHuntingSetAtAnIntegerRatio(tc)
-            % i = 3: within i_target (1 ± i_tol) the gear count of a pinion of 17 to 40 teeth
-            % is z2 = 3 z1 alone (z2 = 3 z1 ± 1 is 1/z1 away, above 3 i_tol for z1 below 67),
-            % which shares the divisor z1; the hunting rule leaves sets, the ratio window
-            % none of them
-            res = gbd.run(archCase('M0', 4500, 1500));
+        function testNoSetJustAboveTheLowerEndOfTheWindow(tc)
+            % i = 3019/1500 = 2.0127, just above the lower end of the window: within
+            % i_target (1 ± i_tol) lies no ratio z2/z1 of the ranges, as 2 is below it and
+            % 2 + 1/z1 above it for z1 up to 40 (the next ratio above 2); the message counts
+            % the sets of the window and gives the window as the screening writes it; the
+            % trace ends at the rules, whose guide names the nearest hunting ratio above the
+            % target and shows the propeller speed of that one alone (none lies below it:
+            % the search ranges start at 2)
+            res = gbd.run(archCase('M0', 3019, 1500));
             tc.verifyFalse(res.ok);
             tc.verifyEqual(res.trace(end).id, 'teeth.rules');
             out = res.trace(end).outputs;
-            tc.verifyEqual(valueOf(out, 'n_ratio'), 0);
-            tc.verifyGreaterThan(valueOf(out, 'n_hunt'), 0);
-            tc.verifySubstring(res.message_en, 'target ratio i = 3.00');
-            tc.verifySubstring(res.message_en, 'pass the hunting rule and 0 the ratio window');
-            tc.verifySubstring(res.message, 'hunting kuralından');
-        end
-
-        function testNoSetAtTheLowerEndOfTheWindow(tc)
-            % i = 2, the lower end of the window: a set within i_target (1 ± i_tol) has
-            % z2 = 2 z1, which shares the divisor z1, or z2 = 2 z1 + 1, whose ratio
-            % 2 + 1/z1 is above the window for z1 up to 40; the message counts the sets of
-            % each rule and gives the window as the screening writes it; the trace ends at
-            % the rules
-            res = gbd.run(archCase('M0', 3000, 1500));
-            tc.verifyFalse(res.ok);
-            tc.verifyEqual(res.trace(end).id, 'teeth.rules');
-            out = res.trace(end).outputs;
-            tc.verifyEqual(valueOf(out, 'n_ratio'), 0);
-            tc.verifyEqual(res.message_en, sprintf(['No tooth set of M0 meets every tooth-count rule for the ' ...
-                'target ratio i = 2.00. Of the (z_1, z_2) sets, %s pass the hunting rule and 0 the ratio window. ' ...
-                'Change the target ratio. Allowed ratio range of M0: 2 – 4.'], gbd.ui.fmt(valueOf(out, 'n_hunt'), 'en')));
-            tc.verifySubstring(res.message, 'i = 2,00 için M0''da');
+            tc.verifyEqual(cellfun(@(id) valueOf(out, id), {'n_ratio', 'n_hunt'}), [0 0]);
+            tc.verifyEqual(valueOf(out, 'i_hunt,lo'), NaN);
+            tc.verifyEqual(valueOf(out, 'i_hunt,hi'), 81 / 40);
+            tc.verifyEqual(res.message_en, ['No tooth set of M0 meets every tooth-count rule for the ' ...
+                'target ratio i = 2.01. Of the (z_1, z_2) sets, 0 pass the ratio window. ' ...
+                'Change the target ratio. Allowed ratio range of M0: 2 – 4.']);
+            tc.verifySubstring(res.message, 'i = 2,01 için M0''da');
+            tc.verifySubstring(res.message, 'oran penceresinden 0 takım geçti.');
             tc.verifySubstring(res.message, 'M0''ın izinli oran aralığı: 2 – 4.');
+            tc.verifySubstring(strjoin(res.trace(end).guide_en.meaning, ' '), sprintf(['The nearest hunting ratio ' ...
+                'is i_hunt,hi = 2.025 above the target (none lies below it in the search ranges); at n_out = ' ...
+                '3,019 rpm it gives the propeller speed n_prop,hi = %s rpm'], gbd.ui.fmt(3019 / 2.025, 'en')));
+            design = strjoin(res.trace(end).guide_en.design, newline);
+            tc.verifySubstring(design, 'n_prop,hi = n_out/i_hunt,hi = ');
+            tc.verifyFalse(contains(design, 'n_prop,lo'));
             verifyTraceTexts(tc, res.trace);
         end
 
@@ -433,7 +581,7 @@ classdef M0Test < matlab.unittest.TestCase
             % which add up to the sets of teeth.rules, the most frequent first with its best
             % value, here the propeller shaft (the gear's forces differ from set to set, so
             % its best reading is that of one of them); the trace ends at the rules
-            res = gbd.run(archCase('M0', 4560, 1500, 'prop_Ip_kgm2', 5000));
+            res = gbd.run(archCase('M0', 4500, 1500, 'prop_Ip_kgm2', 5000));
             tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
             tc.verifyEqual(res.trace(end).id, 'teeth.rules');
             n = valueOf(res.trace(end).outputs, 'n_ratio');
@@ -454,7 +602,7 @@ classdef M0Test < matlab.unittest.TestCase
             % lightest valid design and the run stops at the mass entry with the message of
             % the mass limit (shared with the other architectures)
             lightest = min(arrayfun(@(d) d.mass.total, tc.Res.R.designs));
-            res = gbd.run(archCase('M0', 4560, 1500, 'm_max_kg', floor(lightest) - 1));
+            res = gbd.run(archCase('M0', 4500, 1500, 'm_max_kg', floor(lightest) - 1));
             tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
             tc.verifyEqual(res.trace(end).id, 'mass');
             tc.verifyEqual(valueOf(res.trace(end).outputs, 'm_total'), lightest);
@@ -468,7 +616,7 @@ classdef M0Test < matlab.unittest.TestCase
             % every design leaves none; the entries describe the lightest within the other
             % limits, whose offset select checks, and the run stops at select (n_keep >= 1)
             a = arrayfun(@(d) d.key.offset, tc.Res.R.designs);
-            res = gbd.run(archCase('M0', 4560, 1500, 'offset_min_mm', ceil(max(a)) + 10));
+            res = gbd.run(archCase('M0', 4500, 1500, 'offset_min_mm', ceil(max(a)) + 10));
             tc.verifyFalse(res.ok);
             tc.verifyEqual(res.trace(end).id, 'select');
             e = res.trace(end);

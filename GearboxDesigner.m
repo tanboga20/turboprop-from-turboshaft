@@ -1756,8 +1756,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~isempty(res) && ~isempty(res.trace)
                 notice = gbd.lib.studyNotice(res.params, res.arch, lang);
             end
+            rows = cell(0, 2);
+            if ~isempty(res) && res.ok
+                % the lines of the selected design: those before the first heading
+                [~, rows] = gbd.report.summaryText(res, lang);
+                heading = find(cellfun(@isempty, rows(:, 2)), 1);
+                if ~isempty(heading)
+                    rows = rows(1:heading - 1, :);
+                end
+            end
             grid = app.ResultCard.Parent;
-            height = app.CARD_HEIGHT.(kind) + noticeHeight(app.ResultCard.Position(3), notice);
+            width = app.ResultCard.Position(3);
+            height = app.CARD_HEIGHT.(kind) + noticeHeight(width, notice) + rowsHeight(width, rows);
             if ~isequal(grid.RowHeight{1}, height)
                 grid.RowHeight{1} = height;
             end
@@ -1772,12 +1782,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
                 end
                 if res.ok
-                    % the lines of the selected design: those before the first heading
-                    [~, rows] = gbd.report.summaryText(res, lang);
-                    heading = find(cellfun(@isempty, rows(:, 2)), 1);
-                    if ~isempty(heading)
-                        rows = rows(1:heading - 1, :);
-                    end
                     html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_title', lang), 'Badge', badge, ...
                         'Rows', rows, 'Notice', notice, 'Note', gbd.ui.str('ui_card_note', lang));
                 else
@@ -2449,6 +2453,20 @@ if isempty(notice)
 end
 lines = ceil(6.3 * numel(notice) / max(width - 2 * (3 + 18 + 10), 200));
 h = ceil(10 + 16 + 17.4 * lines);
+end
+
+function h = rowsHeight(width, rows)
+% The height [pixels] the lines of a card add beyond the seven of CARD_HEIGHT.ok (the
+% line of hunting teeth of an M0 set without them is an eighth): each about 15 px
+% (gbd.ui.cardHtml: 7 px of padding above and below and a 1 px border) and 17 px for
+% each line of its 13 px text, the name and the value counted at about 6.9 pixels a
+% character over the width the text has, the card's less the paddings of the page and
+% the card; 0 for seven lines or fewer.
+h = 0;
+for k = 8:size(rows, 1)
+    lines = ceil(6.9 * (numel(rows{k, 1}) + numel(rows{k, 2}) + 3) / max(width - 2 * (3 + 18), 200));
+    h = h + 15 + 17 * lines;
+end
 end
 
 function f = messageField(lang)

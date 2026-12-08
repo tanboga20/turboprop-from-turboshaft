@@ -154,9 +154,11 @@ function [C, types] = catalog()
 %   (gbd.arch.m0.ranges: z1 17 to 40, u = z2/z1 from 2 to 4), within the published limits
 %   1 to 10: its window is 2 to 4 (M0Test computes it again). The range is an assumption
 %   of the app: one stage for an engine whose output shaft turns at 2 to 4 times the
-%   propeller speed, an engine with a reduction of its own. Hunting teeth are a rule of
-%   its tooth sets, as on the first stage of M1, so within the ratio tolerance an integer
-%   ratio has no set (its only gear count z2 = i z1 shares the divisor z1). It reads
+%   propeller speed, an engine with a reduction of its own. Hunting teeth are a
+%   preference of its selection, not a rule as on the first stage of M1: within the ratio
+%   tolerance an integer ratio has only sets without them (its only gear count z2 = i z1
+%   shares the divisor z1), and the selection then takes one of those, the trace and the
+%   summary naming the nearest hunting ratios with the propeller speed each gives. It reads
 %   offset_min_mm, as an architecture with an offset axis; without planets it does not
 %   read planet_counts. Its run is gbd.arch.m0.run, its description gbd.arch.m0.describe,
 %   its drawing gbd.viz.drawM0.

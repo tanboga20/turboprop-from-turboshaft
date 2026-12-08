@@ -20,8 +20,9 @@ function e = critical(id, txt, lead, shafts, prop, in)
 %   and of the overhung propeller with their numbers (for a propeller shaft that carries
 %   a gear, prop.gear of gbd.arch.layout.gearPropShaft, the overhung propeller and the
 %   gear disc at mid-span combined by Dunkerley's formula, the disc being the row
-%   m_d,prop that the architecture gives in lead: error gbd:arch:disc without it), the
-%   margins with their units and
+%   m_d,prop that the architecture gives in lead: error gbd:arch:disc without it; its
+%   assumptions then say that its diameter comes from loads summed in the worst
+%   direction, an upper bound independent of the plane), the margins with their units and
 %   that the propeller's margin is that of the translational mode, and the fixed
 %   assumptions: the translational mode on rigid bearings (the forward critical speed
 %   lower on flexible bearings), a disc or the propeller as a point mass, the diametral
@@ -255,6 +256,15 @@ if gear
         'ortasında çarkı nokta kütle olarak taşıyan bir kiriştir.'], ['the propeller shaft is a beam carrying ' ...
         'the propeller at its end and the gear at mid-span as point masses, its own mass neglected.']);
 end
+bound = cell(1, 0);
+if gear
+    bound = {gbd.ui.byLang(lang, ['Pervane milinin çapı layout.shafts adımındandır: orada pervanenin yükleri ' ...
+        'çarkınkilere büyüklükleriyle eklenir (en elverişsiz yönde toplam: düzlemden bağımsız üst sınır). Kritik ' ...
+        'hız yüklerin yönüne bağlı değildir; bu üst sınırın verdiği çapla hesaplanır.'], ['The diameter of the ' ...
+        'propeller shaft comes from layout.shafts, where the propeller''s loads add to the gear''s by magnitude ' ...
+        '(worst-direction sum: an upper bound independent of the plane). The critical speed does not depend on ' ...
+        'the direction of the loads; it is computed with the diameter this bound gives.'])};
+end
 c = {
     [gbd.ui.byLang(lang, ['Model, rijit yataklarda öteleme modudur: yataklar ve gövde sonsuz rijittir; esnek ' ...
         'yataklarda ileri kritik hız daha düşüktür. Diskli millerde disk nokta kütledir ve milin yayılı ' ...
@@ -272,5 +282,5 @@ c = {
     gbd.ui.byLang(lang, ['Pervane milinin dengesizlikle uyarılan geri yörünge dönmesi (DYN-05) ve burulma ' ...
         'titreşimi (DYN-02) denetlenmez.'], ['The backward whirl of the propeller shaft excited by ' ...
         'unbalance (DYN-05) and the torsional vibration (DYN-02) are not checked.'])};
-c = reshape(c, 1, []);
+c = [reshape(c, 1, []), bound];
 end

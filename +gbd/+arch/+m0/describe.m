@@ -16,12 +16,19 @@ function d = describe(L, lang)
 %     offset   the axis offset, the centre distance a of the stage [mm]
 %     ratio    the ratio i = z2/z1 of the design [–]
 %     line     teeth and modules on one line, joined by ' · '
+%     hunt     the hunting teeth of the set, a preference of M0: a struct with hunts
+%              (true when gcd(z1, z2) = 1), divisor (gcd(z1, z2)), near (the nearest
+%              hunting ratios of the search ranges below and above the target, NaN where
+%              they hold none) and speed (the propeller speed each gives at the speed of
+%              the pinion, the engine output speed [rpm]); the summary shows it for a set
+%              without hunting teeth
 %   Error gbd:ui:lang for a language other than 'tr' and 'en'.
 
 T = gbd.ui.str(lang);
 t = L.t;
 teeth = sprintf('z₁/z₂ = %d/%d', t.z1, t.z2);
 modules = sprintf('m_n = %s mm', gbd.ui.fmt(L.s.mn, lang, 'Decimals', 2));
+hunt = struct('hunts', t.hunt, 'divisor', gcd(t.z1, t.z2), 'near', t.near, 'speed', L.inp.n ./ t.near);
 d = struct('name', T.arch_M0_name, 'short', T.arch_M0_short, 'teeth', teeth, 'modules', modules, ...
-    'offset', L.s.g.a, 'ratio', t.u, 'line', [teeth ' · ' modules]);
+    'offset', L.s.g.a, 'ratio', t.u, 'line', [teeth ' · ' modules], 'hunt', hunt);
 end

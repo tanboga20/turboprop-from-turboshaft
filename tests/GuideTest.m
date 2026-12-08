@@ -4,7 +4,7 @@ classdef GuideTest < matlab.unittest.TestCase
 %   coaxial case of M4 (archCase('M4', 9000, 1500)), the lower-speed case of M2 (the
 %   PT6A's power and ratio at 15,000 rpm, where its roller planet bearings pass; forced,
 %   and automatic on a coaxial axis, where M2 is the one candidate of the real catalog),
-%   the offset case of M0 (archCase('M0', 4560, 1500); forced, and automatic on its
+%   the offset case of M0 (archCase('M0', 4500, 1500); forced, and automatic on its
 %   offset axis, where M0 is the one candidate of the real catalog), the study as an
 %   automatic run over two stand-in architectures, for the entry arch.select, and the
 %   study as an automatic run over the real catalog. The tests check
@@ -38,8 +38,8 @@ classdef GuideTest < matlab.unittest.TestCase
             two = {'M2', 15000, 1000, 'P_TO_kW', 559.3, 'P_MC_kW', 559.3, 'D_prop_m', 2.362, 'n_cruise_pct', 85};
             tc.Two = gbd.run(archCase(two{:}));
             tc.TwoAuto = gbd.run(archCase(two{:}, 'architecture', 'auto'));
-            tc.Offset = gbd.run(archCase('M0', 4560, 1500));
-            tc.OffsetAuto = gbd.run(archCase('M0', 4560, 1500, 'architecture', 'auto'));
+            tc.Offset = gbd.run(archCase('M0', 4500, 1500));
+            tc.OffsetAuto = gbd.run(archCase('M0', 4500, 1500, 'architecture', 'auto'));
             S = gbd.lib.studyCase();
             S.architecture = 'auto';
             tc.Auto = gbd.run(S, 'Catalog', stubCatalog(struct('code', {'S1', 'S2'}, 'mass', {52, 50})));
@@ -172,7 +172,7 @@ classdef GuideTest < matlab.unittest.TestCase
                     'm_stage,1 | m_stage,2 | LB | m_misc | m_total']
                 'select', ['z_r,1 | z_r,2 | i_1 | i_2 | i | Δi/i | n_keep | m_band']}
                 tc.Offset, {
-                'teeth.rules', ['i_low | i_high']
+                'teeth.rules', ['i_low | i_high | n_prop,lo | n_prop,hi']
                 'stage1', ['d_1 | d_2 | a_1 | b_1 | v_1 | F_t1 | F_r1 | F_a1 | σ_H | S_H | ' ...
                     'K_Hβ,lim | h | N_F | K_Fβ | σ_F,1 | σ_F,2 | S_F,1 | S_F,2 | S_H,st | ' ...
                     'S_F,1,st | S_F,2,st']

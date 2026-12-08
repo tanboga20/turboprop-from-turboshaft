@@ -22,14 +22,16 @@ function [x, top] = gearPropShaft(loads, Fa, m_gear, in)
 %   moment M there: at limit load F_w = nz_gyro m_prop g and M = M_gyro (LD-05, the
 %   gyroscopic moment), at 1 g F_w = m_prop g and M = M_1P (the steady 1P moment of the
 %   fatigue and life cases).
-%   The two planes. The first plane holds the gear's F1 and C1 alone. The second holds
-%   the gear's F2 and C2 and the propeller's F_w and M: the propeller loads are taken in
-%   the plane of the separating force (the engine and the pinion above or below the
-%   propeller axis, as on offset turboprops, so that the propeller weight lies in that
-%   plane) and, with the couples, in the same direction as the gear's (conservative within
-%   that plane): at each bearing and at each section the magnitudes of the gear's and the
-%   propeller's contributions add, whether the pinion is above or below the propeller axis
-%   and whatever the hand of the helix. With the gear at mid-span:
+%   The planes. The first plane holds the gear's F1 and C1, the second its F2 and C2, and
+%   the gear's share at a bearing or at its section is the resultant of the two. The
+%   propeller's loads add to that resultant by magnitude, at each bearing and at each
+%   section: a worst-direction sum, an upper bound independent of the plane. Neither the
+%   orientation of the gearbox (the pinion above, below or beside the propeller axis,
+%   which sets the plane of the weight) nor the plane of the 1P or gyroscopic moment
+%   (which the flight condition sets) is an input, and loads placed in one plane can
+%   fall below that bound; legacy rgb_layout adds the propeller's loads in the same way
+%   on the carrier-driven shaft. The hand of the helix is not known either, so in each
+%   plane the gear's couple adds to its force. With the gear at mid-span:
 %     the gear at each bearing     R_g1 = |F1|/2 + 1000 |C1|/L_p,
 %                                  R_g2 = |F2|/2 + 1000 |C2|/L_p           [N]
 %     the gear at its section      M_g1 = (|F1| L_p/4 + 500 |C1|)/1000,
@@ -39,19 +41,20 @@ function [x, top] = gearPropShaft(loads, Fa, m_gear, in)
 %     the propeller's moment       M_p = F_w a_p/1000 + M at the outer bearing, half of
 %                                  it at the gear (zero at the inner bearing)  [N·m]
 %   and for a case with the gear factor k (1, K_over or tau_j):
-%     R_out = sqrt((k R_g1)^2 + (k R_g2 + F_w (1 + a_p/L_p) + 1000 M/L_p)^2)
-%     R_in  = sqrt((k R_g1)^2 + (k R_g2 + F_w a_p/L_p + 1000 M/L_p)^2)
-%     M_max = max(sqrt((k M_g1)^2 + (k M_g2 + M_p/2)^2), M_p)
-%   the largest bending moment over the bearings, the gear and the propeller (each plane
-%   linear between them, so the largest lies at the gear or at the outer bearing).
+%     R_out = k sqrt(R_g1^2 + R_g2^2) + F_w (1 + a_p/L_p) + 1000 M/L_p
+%     R_in  = k sqrt(R_g1^2 + R_g2^2) + F_w a_p/L_p + 1000 M/L_p
+%     M_max = max(k sqrt(M_g1^2 + M_g2^2) + M_p/2, M_p)
+%   the largest bending moment over the bearings, the gear and the propeller (the
+%   gear's resultant and the propeller's moment each grow linearly from a bearing to the
+%   gear, so their sum is largest at the gear or at the outer bearing).
 %   Steps:
 %     - moments: M_alt = M_max at the rated torque and 1 g (fatigue: the steady moment,
 %       which the rotating shaft sees as fully reversed bending), M_lim = M_max at limit
 %       load (k = K_over, nz_gyro, M_gyro);
 %     - legacy size_shaft from shaft_d0_prop on: fatigue with T_prop, M_alt and the
 %       axial force thrust + Fa, limit load with K_over T_prop, M_lim and thrust +
-%       K_over Fa (the thrust and the gear's axial force in the same direction,
-%       conservative; the thrust is the design thrust in both, as on the carrier-driven
+%       K_over Fa (the thrust and the gear's axial force in the same direction, the
+%       worst one; the thrust is the design thrust in both, as on the carrier-driven
 %       shaft);
 %     - reactions R_out_lim, R_in_lim at limit load and R_out_1, R_in_1 at the rated
 %       torque and 1 g;
@@ -125,14 +128,16 @@ end
 function M = largestMoment(g, k, Fw, Mp, a)
 % The largest bending moment [N·m] with the gear's forces k times their rated value and
 % the propeller's weight Fw [N] and moment Mp [N·m]: at the outer bearing the propeller's
-% M_p alone, at the gear the gear's moment with half of M_p in the second plane.
+% M_p alone, at the gear the resultant of the gear's moments with half of M_p added by
+% magnitude (the worst direction).
 Mout = Fw * a / 1e3 + Mp;
-M = max(hypot(k * g.M1, k * g.M2 + Mout / 2), Mout);
+M = max(k * hypot(g.M1, g.M2) + Mout / 2, Mout);
 end
 
 function [Rout, Rin] = reactions(g, k, Fw, M, a, Lp)
 % The outer and inner bearing reactions [N] with the gear's forces k times their rated
-% value (k may be a column of factors) and the propeller's weight Fw [N] and moment M [N·m].
-Rout = hypot(k * g.R1, k * g.R2 + Fw * (1 + a / Lp) + M * 1e3 / Lp);
-Rin = hypot(k * g.R1, k * g.R2 + Fw * a / Lp + M * 1e3 / Lp);
+% value (k may be a column of factors) and the propeller's weight Fw [N] and moment M
+% [N·m], added to the resultant of the gear's share by magnitude (the worst direction).
+Rout = k * hypot(g.R1, g.R2) + (Fw * (1 + a / Lp) + M * 1e3 / Lp);
+Rin = k * hypot(g.R1, g.R2) + (Fw * a / Lp + M * 1e3 / Lp);
 end

@@ -160,6 +160,11 @@ sum_architecture;Mimari;Architecture
 sum_teeth;Diş sayıları;Tooth counts
 sum_modules;Modüller;Modules
 sum_offset;Eksen kaçıklığı;Axis offset
+sum_hunt;Hunting diş;Hunting teeth
+sum_hunt_none;yok (z₁ ile z₂'nin en büyük ortak böleni: %s);none (greatest common divisor of z₁ and z₂: %s)
+sum_hunt_near1;en yakın hunting oranı %s;nearest hunting ratio %s
+sum_hunt_near2;en yakın hunting oranları %s ve %s;nearest hunting ratios %s and %s
+sum_hunt_ratio;i = %s (pervane %s rpm);i = %s (propeller %s rpm)
 sum_mass;Toplam kütle;Total mass
 sum_safety;En düşük dişli emniyet katsayıları;Lowest gear safety factors
 sum_safety_value;S_H = %s, S_F = %s (seçilen tasarım);S_H = %s, S_F = %s (selected design)

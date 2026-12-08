@@ -675,11 +675,28 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
             tc.verifyEmpty(getConflicts(app));
             tc.verifyTrue(isComputeEnabled(app));
-            % the source in the tooltip names the example in the language of the interface
-            tip = @() strjoin(cellstr(app.Fields.axis_layout.Tooltip), ' ');
-            tc.verifySubstring(tip(), 'örnek: ct7_9 (');
+            % the source in the tooltip names the example, or the library row it took, in
+            % the language of the interface: in English the English source of its row, so
+            % no tooltip of an input shows a Turkish sentence
+            E = gbd.lib.engines();
+            P = gbd.lib.propellers();
+            row = X(X.example == "ct7_9" & X.param == "axis_layout", :);
+            tip = @(id) strjoin(cellstr(app.Fields.(id).Tooltip), newline);
+            tc.verifySubstring(tip('axis_layout'), sprintf('%s: örnek: ct7_9 (%s)', ...
+                gbd.ui.str('ui_tip_source', 'tr'), row.source));
+            tc.verifySubstring(tip('P_TO_kW'), sprintf('%s: kütüphane: ct7_9 (%s)', ...
+                gbd.ui.str('ui_tip_source', 'tr'), E.source(E.id == "ct7_9")));
             setLanguage(app, 'en');
-            tc.verifySubstring(tip(), 'example: ct7_9 (');
+            tc.verifySubstring(tip('axis_layout'), sprintf('%s: example: ct7_9 (%s)', ...
+                gbd.ui.str('ui_tip_source', 'en'), row.source_en));
+            tc.verifySubstring(tip('P_TO_kW'), sprintf('%s: library: ct7_9 (%s)', ...
+                gbd.ui.str('ui_tip_source', 'en'), E.source_en(E.id == "ct7_9")));
+            tc.verifySubstring(tip('D_prop_m'), sprintf('%s: library: hc_e5b5_e12902 (%s)', ...
+                gbd.ui.str('ui_tip_source', 'en'), P.source_en(P.id == "hc_e5b5_e12902")));
+            defs = gbd.params.definitions();
+            for d = defs(~strcmp({defs.kind}, 'derived'))
+                tc.verifyEmpty(regexp(tip(d.id), '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), d.id);
+            end
             setLanguage(app, 'tr');
             app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
             compute(app);

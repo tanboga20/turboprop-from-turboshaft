@@ -1509,9 +1509,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function s = sourceLabel(app, src)
-            % The source of a value in the language: the registry's words and the
-            % library and example prefixes through the dictionary rows src_*; citations
-            % as written.
+            % The source of a value in the language: the registry's words through the
+            % dictionary rows src_*; a library or an example value, "<prefix> <id>
+            % (<source>)", with the prefix of the language (src_library, src_example)
+            % and, in English, the English source of its row (source_en of the engines,
+            % the propellers or the examples); any other citation as written.
             lang = app.Lang;
             if isempty(src)
                 s = gbd.ui.str('src_none', lang);
@@ -1524,10 +1526,19 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
             end
             s = src;
-            for id = {'src_library', 'src_example'}
-                prefix = gbd.ui.str(id{1}, 'tr');
-                if startsWith(src, prefix)
-                    s = [gbd.ui.str(id{1}, lang) src(numel(prefix) + 1:end)];
+            rows = {'src_library', app.Engines.id, app.Engines.source, app.Engines.source_en
+                'src_library', app.Propellers.id, app.Propellers.source, app.Propellers.source_en
+                'src_example', app.Examples.example, app.Examples.source, app.Examples.source_en};
+            for j = 1:size(rows, 1)
+                prefix = gbd.ui.str(rows{j, 1}, 'tr');
+                if ~startsWith(src, prefix)
+                    continue
+                end
+                s = [gbd.ui.str(rows{j, 1}, lang) src(numel(prefix) + 1:end)];
+                k = find(prefix + " " + rows{j, 2} + " (" + rows{j, 3} + ")" == string(src), 1);
+                if ~strcmp(lang, 'tr') && ~isempty(k) && strlength(rows{j, 4}(k)) > 0
+                    s = sprintf('%s %s (%s)', gbd.ui.str(rows{j, 1}, lang), rows{j, 2}(k), rows{j, 4}(k));
+                    return
                 end
             end
         end

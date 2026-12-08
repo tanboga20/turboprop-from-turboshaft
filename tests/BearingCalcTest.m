@@ -376,6 +376,30 @@ classdef BearingCalcTest < matlab.unittest.TestCase
             % one result row per candidate
             ids = {out.rows.id};
             tc.verifyEqual(sum(startsWith(ids, 'cand_')), numel(cands));
+
+            % a DN limit the speed exceeds too: the action leads with the speed that meets
+            % both limits, not with an aviation-grade bearing, and the note is left out
+            slow = in;
+            slow.DNmax = 4e5;
+            out = gbd.calc.bearing.compute(slow);
+            gbd.calc.validateOut(out, S);
+            tc.verifyEqual(checkOf(out, 'DN').state, 'finding');
+            speed = checkOf(out, 'speed');
+            tc.verifyEqual(speed.state, 'finding');
+            tc.verifyFalse(contains(speed.reason_en, note{2}));
+            W = warningsOn(out, 'n_rpm');
+            w = W(strcmp({W.code}, 'bearing_no_fit'));
+            tc.verifyNumElements(w, 1);
+            nDN = slow.DNmax / (slow.d_mm * slow.kos);
+            tc.verifyLessThan(nDN, near.n_lim / slow.kos, 'The DN limit is the lower one here.');
+            n = S.inputs(strcmp({S.inputs.id}, 'n_rpm'));
+            tc.verifyTrue(startsWith(w.action_tr, [n.label_tr ': azaltın']), w.action_tr);
+            tc.verifyTrue(startsWith(w.action_en, [n.label_en ': decrease']), w.action_en);
+            tc.verifySubstring(w.action_tr, gbd.ui.fmt(nDN, 'tr', 'Round', 'down'));
+            tc.verifySubstring(w.action_en, gbd.ui.fmt(nDN, 'en', 'Round', 'down'));
+            tc.verifyFalse(contains(w.action_tr, 'avacılık'), w.action_tr);
+            tc.verifyFalse(contains(w.action_en, 'aviation'), w.action_en);
+            tc.verifyFalse(contains(w.msg_en, note{2}));
         end
 
         function testPassingCandidatesRankedByMass(tc)

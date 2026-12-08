@@ -237,7 +237,8 @@ whyDN = inputReason(bad, DNIDS, label);
 checks(end + 1) = check_('DN', v('d_mm') * L.n * L.kos, v('DNmax'), 'mm·rpm', 'max', whyDN);
 % The catalogue's limiting speed is the maker's for a standard bearing, the design's DN
 % limit one for an aviation-grade bearing: when only the first fails, say which governs.
-dnPass = strcmp(checks(end).state, 'pass');
+dnState = checks(end).state;
+dnPass = strcmp(dnState, 'pass');
 iSpeed = find(strcmp({checks.id}, 'speed'));
 if dnPass && ~isempty(iSpeed) && strcmp(checks(iSpeed).state, 'finding')
     note = say('bearing_speed_dn_note');
@@ -312,7 +313,7 @@ end
 % the selection is judged when the candidates check is evaluated
 judged = ran && isempty(whyCands);
 if judged && npass == 0
-    warnings(end + 1) = noFit(cands, nearest, T, in, L, label, dnPass);
+    warnings(end + 1) = noFit(cands, nearest, T, in, L, label, dnState);
 end
 
 % ---------------------------------------------------------------- headline and summary
@@ -455,7 +456,7 @@ list = {
     's0',     's_0',             r.s0,         '–',      say('bearing_m_s0'),          'ISO 76:2006, (19)'
     'C_req',  'C_{req}',         r.C_req,      'N',      say('bearing_m_C_req'),       life
     'C0_req', 'C_{0,req}',       r.C0_req,     'N',      say('bearing_m_C0_req'),      'ISO 76:2006, (19)'
-    'DN',     'DN',              r.DN,         'mm·rpm', say('bearing_m_DN'),          'Lynwander, Gear Drive Systems, p. 145'
+    'DN',     'DN',              r.DN,         'mm·rpm', say('bearing_m_DN'),          'Lynwander, Gear Drive Systems, p. 146'
     'Cu',     'C_u',             c.b.Pu,       'N',      mCu,                          srcCu
     };
 for k = 1:size(list, 1)
@@ -525,11 +526,13 @@ end
 c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why);
 end
 
-function w = noFit(cands, nearest, T, in, L, label, dnPass)
+function w = noFit(cands, nearest, T, in, L, label, dnState)
 % The warning that no bearing fits: the nearest candidate, what it fails and its worst
 % ratio, on the field of that worst criterion; without a bearing of the bore, the bores
-% of the catalogue next to it. The action leads with the change of the bearing; dnPass
-% (the design's DN check passes) adds which speed limit governs.
+% of the catalogue next to it. The action leads with the change of the bearing. For the
+% speed it follows dnState, the state of the design's DN check: when DN passes, an
+% aviation-grade bearing comes first and the message says which limit governs; when DN
+% fails too, the speed that meets both limits; otherwise a lower speed first.
 bores = unique(T.d(T.type == string(in.brg_type)));
 lower = max(bores(bores < in.d_mm));
 upper = min(bores(bores > in.d_mm));
@@ -566,10 +569,20 @@ end
 switch c.reasons{k}
     case 'speed'
         field = 'n_rpm';
-        action = say('bearing_no_fit_speed_action', c.n_lim, label.n_rpm, ...
-            rounded(c.n_lim / in.kos, 'down'));
-        if dnPass
-            msg = joined(msg, say('bearing_speed_dn_note'));
+        nMax = c.n_lim / in.kos;
+        switch dnState
+            case 'pass'
+                action = say('bearing_no_fit_speed_action', c.n_lim, label.n_rpm, ...
+                    rounded(nMax, 'down'));
+                msg = joined(msg, say('bearing_speed_dn_note'));
+            case 'finding'
+                % DN = d n kos: the speed at which both limits hold
+                nMax = min(nMax, in.DNmax / (in.d_mm * in.kos));
+                action = say('bearing_no_fit_speed_dn_action', label.n_rpm, ...
+                    rounded(nMax, 'down'), c.n_lim, in.DNmax);
+            otherwise
+                action = say('bearing_no_fit_speed_n_action', label.n_rpm, ...
+                    rounded(nMax, 'down'), c.n_lim);
         end
     case 'life'
         field = 'L10req_h';

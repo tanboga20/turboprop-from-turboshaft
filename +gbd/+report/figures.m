@@ -94,7 +94,7 @@ function file = gearbox3d(res, file, T, lang)
 % line in lang 'en' holds symbols and numbers only and so writes the decimal point of
 % every figure.
 L = res.R.best;
-a = archOf(res, res.arch);
+a = gbd.arch.byCode(res.catalog, res.arch);
 d = a.describe(L, lang);
 [fig, cleanup] = newFigure([1280 860]); %#ok<ASGLU> closes the figure
 lay = tiledlayout(fig, 1, 1, 'Padding', 'tight');
@@ -321,18 +321,13 @@ end
 C = res.candidates([res.candidates.rank] >= 1);      % NaN: not ranked
 [~, order] = sort([C.rank]);
 for c = reshape(C(order), 1, [])
-    a = archOf(res, c.code);
+    a = gbd.arch.byCode(res.catalog, c.code);
     d = a.describe(c.R.best, lang);
     rows(end + 1) = struct('code', c.code, 'short', d.short, 'mass', c.mass, 'near', c.near); %#ok<AGROW>
 end
 end
 
 % ---------------------------------------------------------------- helpers
-
-function a = archOf(res, code)
-% The entry of the architecture code in the catalog of the run res.
-a = res.catalog(strcmp({res.catalog.code}, code));
-end
 
 function lines = wrapped(s, n, indent)
 % The text s in lines of at most n characters where its words allow, broken between

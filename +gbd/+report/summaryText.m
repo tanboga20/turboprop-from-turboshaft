@@ -6,8 +6,9 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %
 %   For a successful run, of whichever architecture it shows (res.arch), the lines of
 %   its selected design, in this order: the architecture (the name its description
-%   gives and the word of its label, gbd.arch.label), the tooth counts and the modules
-%   (its description: the describe of the catalog entry of res.arch in res.catalog), the
+%   gives and the word of its label, gbd.arch.labelWord), the tooth counts and the
+%   modules (its description: the describe of the catalog entry of res.arch in
+%   res.catalog, gbd.arch.byCode), the
 %   axis offset when the architecture has one (not NaN), the total mass, the lowest
 %   gear safety factors S_H and S_F of the design when its trace holds a stage entry
 %   (the smallest values of the '>=' checks of the entries stage1 and stage2 whose
@@ -21,7 +22,8 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   (R.best_N), or why it has none (gbd.report.emptyGroupText: no tooth set, no valid
 %   design or none within the limits of the selection). An automatic run adds a heading
 %   and a line for each architecture it screened or searched, in catalog order: its rank
-%   and mass, or its state and the reason it was screened out or failed. When res.ok is
+%   and mass, or its state and the reason it was screened out or failed
+%   (gbd.report.candidateText, which the other views share). When res.ok is
 %   false the text is the message of the run in that language, as the run wrote it.
 %   Every number carries its unit; masses and the offset have two decimals. The texts of
 %   the lines come from the dictionary data/strings.csv (sum_*, arch_label_*,
@@ -65,12 +67,11 @@ else
 end
 
 R = res.R;
-a = res.catalog(strcmp({res.catalog.code}, res.arch));
+a = gbd.arch.byCode(res.catalog, res.arch);
 d = a.describe(R.best, lang);
 s = a.describe(R.best, symbols);
-label = gbd.arch.label(res.arch);
 rows = {
-    T.sum_architecture,  [d.name ' · ' T.(['arch_label_' label.label])]
+    T.sum_architecture,  [d.name ' · ' gbd.arch.labelWord(res.arch, lang)]
     T.sum_teeth,         s.teeth
     T.sum_modules,       s.modules};
 if ~isnan(d.offset)
@@ -103,7 +104,7 @@ end
 if strcmp(res.mode, 'auto')
     rows(end + 1, :) = {T.sum_architectures, ''};
     for c = reshape(res.candidates(~strcmp({res.candidates.status}, 'not_requested')), 1, [])
-        rows(end + 1, :) = {['  ' c.code], candidateText(c, lang, T, num)}; %#ok<AGROW>
+        rows(end + 1, :) = {['  ' c.code], gbd.report.candidateText(c, lang, numbers)}; %#ok<AGROW>
     end
 end
 lines = strcat(rows(:, 1), {': '}, rows(:, 2));
@@ -145,18 +146,4 @@ end
 [~, k] = min([c(use).value] ./ [c(use).limit]);
 k = use(k);
 s = struct('name', tok{k}{1}, 'shaft', tok{k}{2}, 'value', c(k).value, 'limit', c(k).limit);
-end
-
-function s = candidateText(c, lang, T, num)
-% The line of candidate c of an automatic run: its rank and mass when ranked, else its
-% state with the reason in parentheses.
-if strcmp(c.status, 'ranked')
-    s = sprintf(T.sum_rank_value, sprintf('%d', c.rank), num(c.mass, 2));
-    return
-end
-s = T.(['arch_status_' c.status]);
-reason = c.(['reason_' lang]);
-if ~isempty(reason)
-    s = sprintf('%s (%s)', s, reason);
-end
 end

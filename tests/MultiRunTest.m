@@ -5,7 +5,8 @@ classdef MultiRunTest < matlab.unittest.TestCase
 %   of real architectures run together (M1, M2 and M4 at a ratio all three windows hold),
 %   the ranking of stand-in candidates within the selection band, candidates that drop out for
 %   different reasons (screened out, no tooth set, an error) and none left, a ratio
-%   between the windows, the progress calls, the candidates a forced run does not
+%   between the windows, the progress calls (and a progress function that raises), the
+%   lookup of a catalog entry by its code, the candidates a forced run does not
 %   request, the stand-ins' views, the shared entries every run starts with (their
 %   values, texts and checks: the static tip Mach number always below one, a failed check
 %   that would stop the run), the notes on a torque limit and on the inputs no sizing of
@@ -201,6 +202,44 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyEqual(seen('calls'), {'A', 1, 2; 'C', 2, 2});
         end
 
+        function testProgressThatRaisesStopsTheRun(tc)
+            % the run does not guard its progress function: one that raises stops the run
+            % as an unexpected error does. A candidate that ran keeps its result; the
+            % one whose call raised and those after it are marked as not run, with a
+            % reason in each language; the screened one keeps its state
+            C = stubCatalog(struct('code', {'A', 'B', 'C', 'D'}, 'window', {[2 100], [2 8], [2 100], [2 100]}));
+            res = gbd.run(autoStudy(), 'Catalog', C, 'Progress', @(code, k, K) raiseAt(k, 2));
+            tc.verifyFalse(res.ok);
+            tc.verifyEqual(res.message, 'Beklenmeyen hata: progress stopped');
+            tc.verifyEqual(res.message_en, 'Unexpected error: progress stopped');
+            tc.verifyEqual(res.arch, '');
+            tc.verifyEqual({res.candidates.status}, {'ranked', 'screened', 'not_run', 'not_run'});
+            tc.verifyEqual(res.candidates(1).mass, 50);
+            tc.verifyNotEmpty(res.candidates(1).R);
+            for k = 3:4
+                c = res.candidates(k);
+                tc.verifyEqual({c.reason_tr, c.reason_en}, {'hesap, bu aday koşmadan beklenmeyen bir hatayla durdu', ...
+                    'the run stopped on an unexpected error before this candidate ran'}, c.code);
+                tc.verifyEmpty(c.R, c.code);
+                tc.verifyTrue(isnan(c.mass) && isnan(c.rank), c.code);
+                tc.verifyEmpty(c.trace, c.code);
+            end
+        end
+
+        function testCatalogEntryByCode(tc)
+            % one lookup finds the entry of a code in a catalog, the real one or a run's;
+            % a code the catalog does not hold is a named error
+            C = gbd.arch.catalog();
+            for k = 1:numel(C)
+                tc.verifyEqual(gbd.arch.byCode(C, C(k).code), C(k), C(k).code);
+            end
+            tc.verifyEqual(gbd.arch.byCode(C, "M1").code, 'M1');
+            S = stubCatalog(struct('code', {'A', 'B'}));
+            tc.verifyEqual(gbd.arch.byCode(S, 'B').code, 'B');
+            tc.verifyError(@() gbd.arch.byCode(C, 'X9'), 'gbd:arch:unknown');
+            tc.verifyError(@() gbd.arch.byCode(S, 'M1'), 'gbd:arch:unknown');
+        end
+
         function testForcedRunLeavesTheOthersUnrequested(tc)
             % the study forces M1: only it is screened in and run, there is no selection
             C = stubCatalog(struct('code', {'M1', 'S2'}));
@@ -373,6 +412,13 @@ end
 function note(seen, code, k, K)
 % A progress call of gbd.run, recorded in seen (a containers.Map, so the caller sees it).
 seen('calls') = [seen('calls'); {code, k, K}]; %#ok<NASGU> a handle: the caller reads it
+end
+
+function raiseAt(k, stop)
+% A progress function of gbd.run that raises at its call number stop.
+if k == stop
+    error('test:progress', 'progress stopped');
+end
 end
 
 function [R, ok, msg, msg_en] = withoutKeyField(run, S, rec, field)

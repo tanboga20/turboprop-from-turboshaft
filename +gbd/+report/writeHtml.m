@@ -35,11 +35,12 @@ function file = writeHtml(res, folder, lang)
 %   one row per candidate in catalog order with its code, name (its description's,
 %   gbd.arch.catalog; for a candidate that gave no design, gbd.arch.genericName: code
 %   and short name, no variant), state, rank, mass of its selected design, the mass
-%   above the lightest ranked one (Δm), label (gbd.arch.label) and the reason it was
-%   screened out or failed. Each candidate the run searched but does not show (one
-%   ranked below the first, or one whose run failed) gets a section of its own trace
-%   after the shown entries (cand-<code>, its code in the comparison a link to it): its
-%   state, then its entries rendered the same way, their section ids prefixed
+%   above the lightest ranked one (Δm), label (gbd.arch.labelWord) and the reason it
+%   was screened out, failed or did not run. Each candidate the run searched but does
+%   not show (one ranked below the first, or one whose run failed) gets a section of its
+%   own trace after the shown entries (cand-<code>, its code in the comparison a link to
+%   it): its state as the summary writes it (gbd.report.candidateText, masses with a
+%   decimal point), then its entries rendered the same way, their section ids prefixed
 %   'cand-<code>-' (the candidates write the same entry ids), so the steps of a failed
 %   candidate stay visible.
 %
@@ -154,7 +155,7 @@ for k = 1:numel(C)
         '<td class="num">%s</td><td class="num">%s</td><td class="unit">kg</td><td>%s</td><td>%s</td></tr>\n'], ...
         shown, code, esc(nameOf(c, res, lang)), esc(T.(['arch_status_' c.status])), ...
         numHtml(c.rank, @pointText), numHtml(c.mass, @pointText), numHtml(c.mass - m_min, @pointText), ...
-        esc(T.(['arch_label_' gbd.arch.label(c.code).label])), esc(c.(['reason_' lang])));
+        esc(gbd.arch.labelWord(c.code, lang)), esc(c.(['reason_' lang])));
 end
 s = sprintf(['<section class="card" id="arch-compare">\n<h2>%s</h2>\n<table>\n%s\n<tbody>\n%s' ...
     '</tbody>\n</table>\n<p class="muted">%s</p>\n</section>\n'], esc(T.html_compare), head, ...
@@ -167,8 +168,7 @@ function s = nameOf(c, res, lang)
 % (gbd.arch.genericName: '<code> · <short>', as the architecture choice of the app
 % reads, a dash for a code without that row).
 if ~isempty(c.R)
-    a = res.catalog(strcmp({res.catalog.code}, c.code));
-    s = a.describe(c.R.best, lang).name;
+    s = gbd.arch.byCode(res.catalog, c.code).describe(c.R.best, lang).name;
 else
     s = gbd.arch.genericName(c.code, lang);
 end
@@ -183,16 +183,12 @@ C = reshape(C, 1, []);
 end
 
 function s = candidateSection(c, lang, T, folder)
-% The section of candidate c, which the page does not show: its state, then its own
-% trace entries with the ids of their sections prefixed and its own formula images.
+% The section of candidate c, which the page does not show: its state as the summary
+% writes it, then its own trace entries with the ids of their sections prefixed and its
+% own formula images.
 E = reshape(c.trace, 1, []);
-if strcmp(c.status, 'ranked')
-    state = sprintf(T.sum_rank_value, sprintf('%d', c.rank), sprintf('%.2f', c.mass));
-else
-    state = c.(['reason_' lang]);
-end
-parts = {sprintf('<section id="cand-%s">\n<div class="card">\n<h2>%s</h2>\n<p class="muted">%s: %s</p>\n</div>\n', ...
-    esc(c.code), esc(sprintf(T.html_cand_title, c.code)), esc(T.(['arch_status_' c.status])), esc(state))};
+parts = {sprintf('<section id="cand-%s">\n<div class="card">\n<h2>%s</h2>\n<p class="muted">%s</p>\n</div>\n', ...
+    esc(c.code), esc(sprintf(T.html_cand_title, c.code)), esc(gbd.report.candidateText(c, lang, 'point')))};
 for k = 1:numel(E)
     parts{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, lower(c.code)), ...
         'point', 'IdPrefix', ['cand-' c.code '-']); %#ok<AGROW>

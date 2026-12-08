@@ -217,8 +217,7 @@ end
 function a = entryOfM4()
 % The catalog entry of M4: its window (the allowed range of the messages) and its stage
 % (the published upper limit of the stage ratio and its source).
-C = gbd.arch.catalog();
-a = C(strcmp({C.code}, 'M4'));
+a = gbd.arch.byCode(gbd.arch.catalog(), 'M4');
 end
 
 function x = quillExtra()

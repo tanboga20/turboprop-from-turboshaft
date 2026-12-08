@@ -13,7 +13,9 @@ function res = run(src, varargin)
 %     'Catalog'   the architectures the run screens and searches (gbd.arch.catalog by
 %                 default; the tests give stand-ins)
 %     'Progress'  a function f(code, k, K), called before the run of each candidate: the
-%                 k-th of the K architectures that passed the screening
+%                 k-th of the K architectures that passed the screening. The run does
+%                 not guard it: an error it raises stops the run as any unexpected
+%                 error does (below), which lets a caller stop a long run
 %
 %   The input architecture makes the run automatic ('auto': every architecture of the
 %   catalog that passes the screening is searched, the best is shown) or forced (a code:
@@ -68,10 +70,12 @@ function res = run(src, varargin)
 %                   code       architecture code
 %                   status     'screened' (removed by the screening), 'not_requested'
 %                              (another architecture is forced), 'failed' (its run gave
-%                              no design or raised an error) or 'ranked' (its run gave a
-%                              design: the forced one, or ranked by gbd.arch.rank)
-%                   reason_tr, reason_en   why it is screened out, not requested or
-%                              failed, in each language; '' when ranked
+%                              no design or raised an error), 'ranked' (its run gave a
+%                              design: the forced one, or ranked by gbd.arch.rank) or
+%                              'not_run' (an unexpected error stopped the run before it
+%                              ran)
+%                   reason_tr, reason_en   why it is screened out, not requested,
+%                              failed or not run, in each language; '' when ranked
 %                   mass       mass of its selected design (R.best.key.mass) [kg]; NaN
 %                              without a design
 %                   rank       its place, 1 the shown one; NaN when not ranked
@@ -84,7 +88,9 @@ function res = run(src, varargin)
 %   in this order, for: bad options, a src that is neither a registry nor a struct,
 %   unknown fields of a struct, a value a registry refuses, conflicts between parameters
 %   or a blank required input of steps 1-3. Any unexpected error gives ok = false with its
-%   text in the message ("Beklenmeyen hata: ...") and the trace so far.
+%   text in the message ("Beklenmeyen hata: ...") and the trace so far; the candidates
+%   that had not run by then are 'not_run', those that ran keep their status (a ranked
+%   one without its rank, as the ranking did not run).
 
 rec = gbd.trace.Recorder();
 res = struct('ok', false, 'message', '', 'message_en', '', 'params', struct(), ...
@@ -174,6 +180,11 @@ catch err
     res.trace = rec.entries();
     res.message = ['Beklenmeyen hata: ' err.message];
     res.message_en = ['Unexpected error: ' err.message];
+    for k = find(cellfun(@isempty, {res.candidates.status}))
+        res.candidates(k).status = 'not_run';
+        res.candidates(k).reason_tr = 'hesap, bu aday koşmadan beklenmeyen bir hatayla durdu';
+        res.candidates(k).reason_en = 'the run stopped on an unexpected error before this candidate ran';
+    end
 end
 end
 

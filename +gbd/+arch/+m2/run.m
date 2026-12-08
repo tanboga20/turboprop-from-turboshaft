@@ -428,8 +428,7 @@ end
 function a = entryOfM2()
 % The catalog entry of M2: its window (the allowed range of the messages) and its stages
 % (the published upper limit of a stage ratio and its source).
-C = gbd.arch.catalog();
-a = C(strcmp({C.code}, 'M2'));
+a = gbd.arch.byCode(gbd.arch.catalog(), 'M2');
 end
 
 function x = quillExtra()

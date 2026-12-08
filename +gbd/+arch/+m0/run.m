@@ -254,8 +254,7 @@ end
 function a = entryOfM0()
 % The catalog entry of M0: its window (the allowed range of the messages), its power
 % paths and its stage.
-C = gbd.arch.catalog();
-a = C(strcmp({C.code}, 'M0'));
+a = gbd.arch.byCode(gbd.arch.catalog(), 'M0');
 end
 
 function v = vMax()

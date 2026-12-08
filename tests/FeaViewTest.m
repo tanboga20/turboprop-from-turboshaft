@@ -2,7 +2,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
 %FEAVIEWTEST The FEA (T700) view: the audited finite-element results of the earlier
 %   project's T700 example (data/fea_t700, read by gbd.fea.load), their cards, the list
 %   of the results not shown, the two figures drawn from the set's data files, the
-%   number format of the values (gbd.ui.fmtNumbers) and the fifth tab of the app.
+%   number format of the values (gbd.ui.fmtNumbers) and the last tab of the app.
 %   The set is checked against the MD5 table of its KAYNAK.md; the error paths run on
 %   broken copies of it in a temporary folder. Expected numbers are written by hand.
 %   Each app test opens its own hidden window and closes it.
@@ -256,8 +256,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
             N = height(D.items);
             app = openApp(tc);
             applyLibrary(app, 'study_t700');                                % no run needed
-            tc.verifyNumElements(app.TabGroup.Children, 6);
-            tc.verifyTrue(app.TabGroup.Children(end) == app.FeaTab);       % sixth and last, after the history
+            tc.verifyNumElements(app.TabGroup.Children, 7);
+            tc.verifyTrue(app.TabGroup.Children(end) == app.FeaTab);       % seventh and last, after the history
             tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'tr'));
             verifyIntro(tc, app, 'tr');
             g = app.FeaTree.Parent;

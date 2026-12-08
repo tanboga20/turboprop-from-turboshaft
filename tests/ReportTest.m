@@ -4,8 +4,10 @@ classdef ReportTest < matlab.unittest.TestCase
 %   The first four tests cover the script that reproduces the study (its first line
 %   naming the architecture and the kind of run), its decimal point, every step in the
 %   report and the figures. The report of an automatic run compares the architectures
-%   and shows the trace of each candidate it does not show (a failed one too), and only
-%   an automatic run has the figure of the architectures. The others cover formulas rendered by
+%   and shows the trace of each candidate it does not show (a failed one too, and the
+%   candidates of a run its progress function stopped), and only an automatic run has
+%   the figure of the architectures; its footer says the same in both languages. The
+%   others cover formulas rendered by
 %   MATLAB's LaTeX interpreter without warnings or refusals (split into lines when too
 %   wide, too long or refused, never shown as raw LaTeX), a UTF-8 report with escaped
 %   text, the entry notes, the English report with its translated source prefixes and
@@ -516,6 +518,9 @@ classdef ReportTest < matlab.unittest.TestCase
                 end
                 tc.verifySubstring(cmp, '<a href="#cand-S1">S1</a>');
                 tc.verifySubstring(html, 'id="cand-S1"');
+                % its state as the summary writes it, the mass with a decimal point
+                tc.verifySubstring(html, sprintf('<p class="muted">%s</p>', ...
+                    esc(sprintf(gbd.ui.str('sum_rank_value', L), '2', '52.00'))), L);
                 tc.verifyFalse(contains(html, 'id="cand-S2"'));
                 for id = {'teeth.rules', 'select'}
                     tc.verifySubstring(html, ['id="cand-S1-' id{1} '"']);
@@ -564,12 +569,63 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifySubstring(cmp, '<td>M1 · kaçık birinci kademe + planet</td>');
             tc.verifyFalse(contains(cmp, 'helisel'));
             tc.verifySubstring(html, 'id="cand-M1"');
+            tc.verifySubstring(html, sprintf('<p class="muted">%s (%s)</p>', ...
+                esc(gbd.ui.str('arch_status_failed', 'tr')), esc(res.candidates.reason_tr)));
             for e = reshape(res.candidates.trace, 1, [])
                 tc.verifySubstring(html, ['id="cand-M1-' e.id '"']);
             end
             tc.verifyTrue(isfile(fullfile(folder, 'img', 'm1_01_teeth_rules.png')));
             gbd.report.writeHtml(tc.NoSet, folder);
             tc.verifyFalse(isfile(fullfile(folder, 'img', 'm1_01_teeth_rules.png')));
+        end
+
+        function testHtmlOfARunStoppedByItsProgress(tc)
+            % a progress function that raises stops an automatic run with an unexpected
+            % error: the page is written in both languages with the message, and the
+            % comparison names the candidates that did not run by their state and reason
+            % beside the one the screening removed
+            C = stubCatalog(struct('code', {'S1', 'S2', 'S3'}, 'axis', {'offset', 'offset', 'coaxial'}));
+            S = gbd.lib.studyCase();
+            S.architecture = 'auto';
+            res = gbd.run(S, 'Catalog', C, 'Progress', @(code, k, K) error('test:progress', 'progress failed'));
+            tc.assertFalse(res.ok);
+            tc.assertEqual({res.candidates.status}, {'not_run', 'not_run', 'screened'});
+            fields = struct('tr', 'message', 'en', 'message_en');
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), L));
+                tc.verifySubstring(html, esc(res.(fields.(L))), L);
+                cmp = regexp(html, '<section class="card" id="arch-compare">.*?</section>', 'match', 'once');
+                tc.assertNotEmpty(cmp, L);
+                for c = reshape(res.candidates, 1, [])
+                    row = regexp(cmp, ['<tr[^>]*><td>' c.code '</td>.*?</tr>'], 'match', 'once');
+                    tc.assertNotEmpty(row, [L ' ' c.code]);
+                    tc.verifySubstring(row, ['<td>' esc(gbd.ui.str(['arch_status_' c.status], L)) '</td>'], ...
+                        [L ' ' c.code]);
+                    tc.verifySubstring(row, ['<td>' esc(c.(['reason_' L])) '</td>'], [L ' ' c.code]);
+                end
+            end
+        end
+
+        function testFooterSaysTheSameInBothLanguages(tc)
+            % the footer of the page says in both languages which numbers have a decimal
+            % point and which keep the number format of the run's language, as the run
+            % wrote them: the notes, the sources, the reasons of the candidates and the
+            % message of a failed run
+            tr = gbd.ui.str('html_footer', 'tr');
+            en = gbd.ui.str('html_footer', 'en');
+            for w = {'salt okunur', 'ondalık ayırıcı noktadır', 'notlar', 'kaynaklar', ...
+                    'adayların gerekçeleri', 'başarısız bir hesabın mesajı', 'hesabın yazdığı gibi', ...
+                    'Türkçe sayı biçimindedir (2,5; 1.703,5)'}
+                tc.verifySubstring(tr, w{1});
+            end
+            for w = {'read-only', 'use a decimal point', 'the notes', 'the sources', ...
+                    'the reasons of the candidates', 'the message of a failed run', 'as the run wrote them', ...
+                    'English number format (2.5; a comma between thousands)'}
+                tc.verifySubstring(en, w{1});
+            end
+            html = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
+            tc.verifySubstring(html, ['<footer>' esc(en) '</footer>']);
         end
 
         function testInvalidLanguage(tc)

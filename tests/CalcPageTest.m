@@ -249,7 +249,7 @@ classdef CalcPageTest < matlab.unittest.TestCase
             tc.verifySubstring(strjoin(cellstr(P.Buttons.fromDesign.Tooltip)), ...
                 gbd.ui.str('page_tip_from_design_failed', 'tr'));
             % one set: no list
-            entry = stubEntry();
+            entry = stubcalc.entry();
             entry.calc = @() withFromDesign(@(r) firstSet(r));
             ctx.Result = res;
             P = openPage(tc, ctx, entry);
@@ -522,7 +522,7 @@ classdef CalcPageTest < matlab.unittest.TestCase
 
         function testProgrammingErrorOfComputeShownInRed(tc)
             ctx = StubContext();
-            entry = stubEntry();
+            entry = stubcalc.entry();
             entry.compute = @boom;
             P = openPage(tc, ctx, entry);
             compute(P);
@@ -543,21 +543,13 @@ function P = openPage(tc, ctx, entry)
 % The page of entry (the stand-in calculator by default) in a hidden window, closed
 % after the test.
 if nargin < 3
-    entry = stubEntry();
+    entry = stubcalc.entry();
 end
 fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
 tc.addTeardown(@() delete(fig));
 g = uigridlayout(fig, [1 1], 'Padding', [0 0 0 0]);
 panel = uipanel(g, 'BorderType', 'none');
 P = gbd.tools.CalcPage(panel, ctx, entry);
-end
-
-function e = stubEntry()
-% A catalog entry of the stand-in calculator.
-e = struct('id', 'calc.stub', 'group', 'calc', 'title_tr', 'Taslak mil', 'title_en', 'Stand-in shaft', ...
-    'summary_tr', 'Taslak burulma hesabı.', 'summary_en', 'Stand-in torsion calculation.', ...
-    'keywords_tr', {{'mil'}}, 'keywords_en', {{'shaft'}}, 'calc', @stubcalc.spec, 'build', [], ...
-    'compute', @stubcalc.compute);
 end
 
 function out = boom(~) %#ok<STOUT>

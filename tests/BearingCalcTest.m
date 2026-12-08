@@ -92,6 +92,71 @@ classdef BearingCalcTest < matlab.unittest.TestCase
             directed(tc, w, 'azaltın', 'decrease', []);
         end
 
+        function testNoFitLeadsWithABiggerBearing(tc)
+            % A life no bearing of the bore reaches: the action first names the next bore of
+            % the catalogue (or another type), then relaxing the requirement.
+            S = gbd.calc.bearing.spec();
+            in = gbd.calc.defaults(S);
+            in.L10req_h = 1e6;
+            out = gbd.calc.bearing.compute(in);
+            gbd.calc.validateOut(out, S);
+            w = theWarning(tc, out, 'L10req_h', 'bearing_no_fit', 'warning');
+            T = gbd.calc.bearing.catalog();
+            bores = unique(T.d(T.type == string(in.brg_type)));
+            next = min(bores(bores > in.d_mm));
+            d = S.inputs(strcmp({S.inputs.id}, 'd_mm'));
+            tc.verifyTrue(startsWith(w.action_tr, d.label_tr), w.action_tr);
+            tc.verifyTrue(startsWith(w.action_en, d.label_en), w.action_en);
+            tc.verifySubstring(w.action_tr, [gbd.ui.fmt(next, 'tr') ' mm']);
+            tc.verifySubstring(w.action_en, [gbd.ui.fmt(next, 'en') ' mm']);
+            directed(tc, w, 'artırın', 'increase', []);
+            directed(tc, w, 'azaltın', 'decrease', []);
+            tc.verifyLessThan(strfind(w.action_tr, 'artırın'), strfind(w.action_tr, 'azaltın'));
+            tc.verifyLessThan(strfind(w.action_en, 'increase'), strfind(w.action_en, 'decrease'));
+        end
+
+        function testNoRatedLifeLeavesTheSelectionOpen(tc)
+            % An oil too thin at 200 °C: kappa < 0.1, no candidate's life can be rated, so
+            % the page does not say that no bearing fits.
+            S = gbd.calc.bearing.spec();
+            in = gbd.calc.defaults(S);
+            in.Top_C = 200;
+            out = gbd.calc.bearing.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyEqual(checkOf(out, 'candidates').state, 'not_evaluated');
+            tc.verifyTrue(isnan(out.headline.value));
+            tc.verifyNotEqual(out.headline.state, 'pass');
+            % the open headline: the life of the lightest bearing that fits, no value
+            tc.verifyTrue(startsWith(out.headline.label_tr, ...
+                extractBefore(gbd.ui.str('bearing_headline_open', 'tr'), '%s')), out.headline.label_tr);
+            tc.verifyTrue(startsWith(out.headline.label_en, ...
+                extractBefore(gbd.ui.str('bearing_headline_open', 'en'), '%s')), out.headline.label_en);
+            life = checkOf(out, 'life');
+            tc.verifyEqual(life.state, 'not_evaluated');
+            tc.verifySubstring(out.summary_tr, life.reason_tr);
+            tc.verifySubstring(out.summary_en, life.reason_en);
+            tc.verifyEmpty(warningsOn(out, 'n_rpm'));
+            tc.verifyFalse(any(strcmp({out.warnings.code}, 'bearing_no_fit')));
+        end
+
+        function testRowSymbolsTypeset(tc)
+            % a symbol with several subscripts is written in TeX, so each typesets whole
+            S = gbd.calc.bearing.spec();
+            in = gbd.calc.defaults(S);
+            in.brg_mode = 'check';
+            out = gbd.calc.bearing.compute(in);
+            x = out.rows(strcmp({out.rows.id}, 'x'));
+            tc.verifyEqual(gbd.ui.symbolHtml(x.symbol), 'e<sub>C</sub> C<sub>u</sub>/P');
+            for r = reshape(out.rows, 1, [])
+                tex = any(r.symbol == '{') || any(r.symbol == '\');
+                if ~tex
+                    % a plain symbol: one subscript after its one underscore
+                    tc.verifyLessThanOrEqual(sum(r.symbol == '_'), 1, r.id);
+                    tc.verifyFalse(any(r.symbol == ' '), r.id);
+                end
+            end
+        end
+
         function testNumbersFollowTheLanguage(tc)
             S = gbd.calc.bearing.spec();
             out = gbd.calc.bearing.compute(gbd.calc.defaults(S));
@@ -254,11 +319,23 @@ classdef BearingCalcTest < matlab.unittest.TestCase
             out = gbd.calc.bearing.compute(in);
             gbd.calc.validateOut(out, S);
             tc.verifyEqual(out.headline.value, 0);
+            tc.verifyEqual(out.headline.unit, '–');
             tc.verifyEqual(out.headline.state, 'finding');
             tc.verifyEqual(checkOf(out, 'candidates').state, 'finding');
             dn = checkOf(out, 'DN');
             tc.verifyEqual(dn.state, 'pass');
             tc.verifyEqual(dn.value, 968000, 'RelTol', 1e-12);
+            % the catalogue's limiting speed fails while the design's DN passes: the page
+            % says the first is the maker's for a standard bearing, the second governs an
+            % aviation-grade bearing with jet lubrication
+            note = gbd.calc.shared.say('bearing_speed_dn_note');
+            speed = checkOf(out, 'speed');
+            tc.verifyEqual(speed.state, 'finding');
+            tc.verifySubstring(speed.reason_tr, note{1});
+            tc.verifySubstring(speed.reason_en, note{2});
+            tc.verifySubstring(note{1}, 'havacılık sınıfı');
+            tc.verifySubstring(note{2}, 'aviation-grade');
+            tc.verifySubstring(note{2}, 'Lynwander');
 
             [L, req] = loadsOf(in);
             T = gbd.calc.bearing.catalog();
@@ -290,6 +367,11 @@ classdef BearingCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(w.action_tr, gbd.ui.fmt(nMax, 'tr', 'Round', 'down'));
             tc.verifySubstring(w.action_en, gbd.ui.fmt(nMax, 'en', 'Round', 'down'));
             directed(tc, w, 'azaltın', 'decrease', []);
+            tc.verifySubstring(w.msg_tr, note{1});
+            tc.verifySubstring(w.msg_en, note{2});
+            % the action leads with the aviation-grade bearing, then a lower speed
+            tc.verifyTrue(startsWith(w.action_tr, 'Havacılık sınıfı'), w.action_tr);
+            tc.verifyTrue(startsWith(w.action_en, 'Use a special aviation-grade bearing'), w.action_en);
 
             % one result row per candidate
             ids = {out.rows.id};

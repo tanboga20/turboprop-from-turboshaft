@@ -235,6 +235,15 @@ if ~check || ~isempty(in.nlim_rpm)
 end
 whyDN = inputReason(bad, DNIDS, label);
 checks(end + 1) = check_('DN', v('d_mm') * L.n * L.kos, v('DNmax'), 'mm·rpm', 'max', whyDN);
+% The catalogue's limiting speed is the maker's for a standard bearing, the design's DN
+% limit one for an aviation-grade bearing: when only the first fails, say which governs.
+dnPass = strcmp(checks(end).state, 'pass');
+iSpeed = find(strcmp({checks.id}, 'speed'));
+if dnPass && ~isempty(iSpeed) && strcmp(checks(iSpeed).state, 'finding')
+    note = say('bearing_speed_dn_note');
+    checks(iSpeed).reason_tr = [checks(iSpeed).reason_tr ' ' note{1}];
+    checks(iSpeed).reason_en = [checks(iSpeed).reason_en ' ' note{2}];
+end
 roller = strcmp(type, 'cyl_roller');
 if roller
     whyAxial = inputReason(bad, AXIAL, label);
@@ -250,7 +259,9 @@ if ~check
     if ran
         npass = sum([cands.pass]);
         count = npass;
-        if npass == 0 && ~isempty(nearest) && isnan(cands(nearest).Lnm_h)
+        % the nearest one is the bearing shown: r is its life
+        if npass == 0 && ~isempty(nearest) && isnan(cands(nearest).Lnm_h) ...
+                && isfinite(r.kappa) && r.kappa < 0.1
             whyCands = say('bearing_reason_kappa_cands');
             count = NaN;
         end
@@ -298,8 +309,10 @@ if roller && isempty(whyAxial)
             say('bearing_roller_axial_msg', L.Fa0), say('bearing_roller_axial_action', label.Fa0_N, 0));
     end
 end
-if ran && npass == 0 && isempty(whyCands)
-    warnings(end + 1) = noFit(cands, nearest, T, in, L, label);
+% the selection is judged when the candidates check is evaluated
+judged = ran && isempty(whyCands);
+if judged && npass == 0
+    warnings(end + 1) = noFit(cands, nearest, T, in, L, label, dnPass);
 end
 
 % ---------------------------------------------------------------- headline and summary
@@ -312,10 +325,10 @@ elseif ran && npass > 0
     head = say('bearing_headline_select', cands(1).designation, name);
     value = cands(1).Lnm_h;
     unit = 'h';
-elseif ran
+elseif judged
     head = say('bearing_headline_nofit');
     value = 0;
-    unit = '';
+    unit = '–';
 else
     head = say('bearing_headline_open', name);
     value = NaN;
@@ -328,11 +341,11 @@ elseif ran && npass > 0
     c = cands(1);
     t = say('bearing_summary_select', c.designation, c.mass, name, c.Lnm_h, L.L10req, ...
         numel(cands), npass);
-elseif ran && ~isempty(nearest)
+elseif judged && ~isempty(nearest)
     c = cands(nearest);
     t = say('bearing_summary_nofit', numel(cands), c.designation, ...
         reasonText(c, T(T.designation == c.designation, :), in, L));
-elseif ran
+elseif judged
     t = say('bearing_summary_nobore', in.d_mm);
 else
     first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
@@ -434,7 +447,7 @@ list = {
     'nu',     '\nu',             c.nu,         'mm²/s',  mNu,                          srcNu
     'nu1',    '\nu_1',           r.nu1,        'mm²/s',  say('bearing_m_nu1', Dpw),    'ISO 281:2007, 9.3.3.3, (28), (29)'
     'kappa',  '\kappa',          r.kappa,      '–',      say('bearing_m_kappa'),       'ISO 281:2007, (27)'
-    'x',      'e_C C_u/P',       r.x.',        '–',      say('bearing_m_x', c.ec),     ['ISO 281:2007, (26); ' ecSrc]
+    'x',      'e_{C} C_{u}/P',   r.x.',        '–',      say('bearing_m_x', c.ec),     ['ISO 281:2007, (26); ' ecSrc]
     'aISO',   'a_{ISO}',         r.aISO.',     '–',      say(['bearing_m_aISO_' c.kind]), srcA
     'a1',     'a_1',             r.a1,         '–',      say('bearing_m_a1', c.rel),   a1Src
     'Lnm_h',  'L_{nm}',          r.Lnm_h,      'h',      say('bearing_m_Lnm'),         miner
@@ -512,14 +525,15 @@ end
 c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why);
 end
 
-function w = noFit(cands, nearest, T, in, L, label)
+function w = noFit(cands, nearest, T, in, L, label, dnPass)
 % The warning that no bearing fits: the nearest candidate, what it fails and its worst
 % ratio, on the field of that worst criterion; without a bearing of the bore, the bores
-% of the catalogue next to it.
+% of the catalogue next to it. The action leads with the change of the bearing; dnPass
+% (the design's DN check passes) adds which speed limit governs.
+bores = unique(T.d(T.type == string(in.brg_type)));
+lower = max(bores(bores < in.d_mm));
+upper = min(bores(bores > in.d_mm));
 if isempty(nearest)
-    bores = unique(T.d(T.type == string(in.brg_type)));
-    lower = max(bores(bores < in.d_mm));
-    upper = min(bores(bores > in.d_mm));
     msg = say('bearing_no_fit_bore_msg', in.d_mm);
     if ~isempty(lower) && ~isempty(upper)
         action = say('bearing_no_fit_bore_action', label.d_mm, lower, upper);
@@ -543,17 +557,28 @@ ratio = struct('envelope', max(D, B), 'life', L.L10req / c.Lnm_h, 'static', L.s0
     'speed', c.n_need / c.n_lim);
 [~, k] = max(cellfun(@(x) ratio.(x), c.reasons));
 msg = say('bearing_no_fit_msg', c.designation, reasonText(c, t, in, L), c.excess);
+% a weak bearing: first a bigger bearing (the next bore of the catalogue) or another type
+if isempty(upper)
+    bigger = say('bearing_no_fit_other');
+else
+    bigger = say('bearing_no_fit_bigger', label.d_mm, upper);
+end
 switch c.reasons{k}
     case 'speed'
         field = 'n_rpm';
-        action = say('bearing_no_fit_speed_action', label.n_rpm, rounded(c.n_lim / in.kos, 'down'), ...
-            c.n_lim);
+        action = say('bearing_no_fit_speed_action', c.n_lim, label.n_rpm, ...
+            rounded(c.n_lim / in.kos, 'down'));
+        if dnPass
+            msg = joined(msg, say('bearing_speed_dn_note'));
+        end
     case 'life'
         field = 'L10req_h';
-        action = say('bearing_no_fit_life_action', label.L10req_h, rounded(c.Lnm_h, 'down'));
+        action = joined(bigger, ...
+            say('bearing_no_fit_life_action', label.L10req_h, rounded(c.Lnm_h, 'down')));
     case 'static'
         field = 's0min';
-        action = say('bearing_no_fit_static_action', label.s0min, rounded(c.s0, 'down'));
+        action = joined(bigger, ...
+            say('bearing_no_fit_static_action', label.s0min, rounded(c.s0, 'down')));
     otherwise
         field = 'Dmax_mm';
         size_ = t.D;
@@ -564,6 +589,11 @@ switch c.reasons{k}
         action = say('bearing_no_fit_envelope_action', label.(field), size_);
 end
 w = gbd.calc.warn('bearing_no_fit', field, 'warning', msg, action);
+end
+
+function t = joined(a, b)
+% The two texts a and b ({tr, en}) one after the other, in each language.
+t = {[a{1} ' ' b{1}], [a{2} ' ' b{2}]};
 end
 
 function why = inputReason(bad, ids, label)

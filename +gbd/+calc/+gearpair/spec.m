@@ -2,7 +2,7 @@ function S = spec()
 %SPEC The page definition of the gear pair calculator.
 %   S = gbd.calc.gearpair.spec() follows the calculator contract (gbd.calc.validateSpec):
 %   the inputs of a cylindrical involute gear pair in five sections (geometry, load,
-%   material and life, criteria, backlash), the four panels, the nine coverage items
+%   material and life, criteria, backlash), the four panels, the ten coverage items
 %   and fromDesign, gbd.calc.gearpair.designSets (one input set per mesh of a design).
 %   Every text comes from data/strings/gearpair.csv: the label of input <id> is
 %   gearpair_in_<id>, its source gearpair_src_<id> followed, for a number, by the note
@@ -12,9 +12,10 @@ function S = spec()
 %   The defaults: a helical external pair of the design's first stage kind, 25/80 teeth,
 %   module 3 mm, 15 deg, 60 mm wide, unshifted, on the standard basic rack of ISO 53:1998,
 %   Table 2 (Annex A, Table A.1, profile A: 20 deg, 1, 1.25, 0.38 modules), 400 N·m at
-%   20000 rpm, with the design's rating factors and limits (legacy rgb_inputs); the
-%   optional inputs (working centre distance, tip diameters, tooth thickness deviations,
-%   least backlash) empty.
+%   20000 rpm, with the design's rating factors and limits (legacy rgb_inputs), the tooth
+%   root by Method B of ISO 6336-3:2019 ('iso_b'; 'design' is the design's approach,
+%   which designSets takes); the optional inputs (working centre distance, tip diameters,
+%   tooth thickness deviations, least backlash) empty.
 
 geo = texts('gearpair_sec_geometry');
 loads = texts('gearpair_sec_load');
@@ -67,7 +68,7 @@ defs = {
     'SHmin',       'S_{H,min}',        '–',    'number', {}, 1.2,   0.5,   5,     crit
     'SFmin',       'S_{F,min}',        '–',    'number', {}, 1.5,   0.5,   5,     crit
     'vmax_ms',     'v_{max}',          'm/s',  'number', {}, 200,   1,     400,   crit
-    'root_method', '–',                '–',    'choice', {'design'}, 'design', [], [], crit
+    'root_method', '–',                '–',    'choice', {'design', 'iso_b'}, 'iso_b', [], [], crit
     'Asn1_mm',     'A_{sn1}',          'mm',   'number', {}, [],    -1,    0,     back
     'Asn2_mm',     'A_{sn2}',          'mm',   'number', {}, [],    -1,    0,     back
     'Aa_mm',       'A_a',              'mm',   'number', {}, 0,     -1,    1,     back
@@ -99,7 +100,7 @@ for name = {'howto', 'sources', 'formula', 'scope'}
 end
 
 states = {'supported', 'partial', 'partial', 'supported', 'partial', 'unsupported', ...
-    'supported', 'unsupported', 'unsupported'};
+    'supported', 'unsupported', 'unsupported', 'partial'};
 coverage = cell(1, numel(states));
 for k = 1:numel(states)
     item = texts(sprintf('gearpair_cov_%d_item', k));

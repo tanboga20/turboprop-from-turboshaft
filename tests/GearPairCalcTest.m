@@ -67,10 +67,10 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             S = gbd.calc.gearpair.spec();
             C = S.coverage;
             tc.verifyEqual({C.state}, {'supported', 'partial', 'partial', 'supported', ...
-                'partial', 'unsupported', 'supported', 'unsupported', 'unsupported'});
+                'partial', 'unsupported', 'supported', 'unsupported', 'unsupported', 'partial'});
             items = {'profil kaydırma', 'temas gerilmesi', 'Diş dibi', 'alttan kesilme', ...
                 'Uç kalınlığı', 'ikincil girişim', 'Diş boşluğu', 'uç kısaltması', ...
-                'mikro çukurlaşma'};
+                'mikro çukurlaşma', 'iç dişlinin diş dibi'};
             for k = 1:numel(items)
                 tc.verifySubstring(C(k).item_tr, items{k});
             end
@@ -96,7 +96,7 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             d = S.inputs(strcmp({S.inputs.id}, 'vmax_ms'));
             tc.verifySubstring(d.source_en, '100 m/s');
             % Y_eps belongs to the design's root model, as Y_FS does
-            out = computeWith(S, struct());
+            out = computeWith(S, struct('root_method', 'design'));
             src = @(o, id) o.rows(strcmp({o.rows.id}, id)).source;
             tc.verifyEqual(src(out, 'Y_eps'), src(out, 'Y_FS1'));
             tc.verifySubstring(src(out, 'Z_B'), 'ISO 6336-2:2019, (17)');
@@ -373,6 +373,49 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             out = computeWith(S, struct('Asn1_mm', -0.05));
             onlyWarning(tc, out, 'gearpair_backlash_inputs', 'Asn2_mm', 'info');
             tc.verifyFalse(any(strcmp({out.rows.id}, 'jt')));
+        end
+
+        function testTightShiftSumWithBacklashFromTheDeviations(tc)
+            % the default pair with x1 0.01 at a_w = a: the nominal teeth are 0.01 too
+            % thick for a_w (the shift sum check stays a finding), but the deviations
+            % -0.05/-0.05 leave j_bn about +0.073 mm (ISO 21771-2:2025, (215)-(226)), so
+            % the pair has backlash and ISO 6336-1:2019, Clause 1 does not leave it out
+            S = gbd.calc.gearpair.spec();
+            a = (25 + 80) * 3 / (2 * cosd(15));
+            out = computeWith(S, struct('x1', 0.01, 'aw_mm', a, 'Asn1_mm', -0.05, ...
+                'Asn2_mm', -0.05));
+            gbd.calc.validateOut(out, S);
+            tc.verifyEqual(checkOf(out, 'shift_sum').state, 'finding');
+            at = atand(tand(20) / cosd(15));
+            bb = atand(tand(15) * cosd(at));
+            jn = (0.1 - 2 * 3 * tand(20) * 0.01) * cosd(at) * cosd(bb) / cosd(15);
+            tc.verifyEqual(rowValue(out, 'jn'), jn, 'AbsTol', 1e-9);
+            tc.verifyEqual(jn, 0.073, 'AbsTol', 1e-3);
+            for id = {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}
+                tc.verifyEqual(checkOf(out, id{1}).state, 'pass', id{1});
+            end
+            % without the deviations the backlash is not known: the tight sum leaves the
+            % pair out
+            out = computeWith(S, struct('x1', 0.01, 'aw_mm', a));
+            c = checkOf(out, 'S_H');
+            tc.verifyEqual(c.state, 'not_evaluated');
+            tc.verifySubstring(c.reason_en, 'without backlash');
+        end
+
+        function testThicknessDeviationsAreTheUpperOnes(tc)
+            % the least backlash comes from the thickest teeth: the deviations the backlash
+            % and its check take are the upper ones, in both languages
+            S = gbd.calc.gearpair.spec();
+            for id = {'Asn1_mm', 'Asn2_mm'}
+                d = S.inputs(strcmp({S.inputs.id}, id{1}));
+                tc.verifySubstring(d.label_tr, 'üst sapması', id{1});
+                tc.verifySubstring(d.label_en, 'Upper', id{1});
+                tc.verifyFalse(contains(d.label_tr, 'alt sapma'), id{1});
+                tc.verifyFalse(contains(lower(d.label_en), 'lower'), id{1});
+            end
+            c = checkOf(computeWith(S, struct('jmin_mm', 0.05)), 'backlash');
+            tc.verifySubstring(c.reason_tr, 'üst sapması');
+            tc.verifySubstring(c.reason_en, 'upper');
         end
 
         function testOwnPathEqualsTheDesignPathAtZeroShift(tc)

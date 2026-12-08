@@ -92,11 +92,11 @@ gearpair_src_SFmin;Tasarımın gereksinimi: 1,5.;The requirement of the design: 
 gearpair_in_vmax_ms;En büyük çevre hızı;Maximum pitch line velocity
 gearpair_src_vmax_ms;NASA RP-1152, Tablo 1, dipnot a (helisel dişli, PDF s. 9): 200 m/s. Aynı tablo düz dişliye 100 m/s verir: düz bir çiftte 100 m/s girin.;NASA RP-1152, Table 1, footnote a (helical gears, PDF p. 9): 200 m/s. The same table gives spur gears 100 m/s: a spur pair takes 100 m/s.
 gearpair_in_root_method;Diş dibi yöntemi;Tooth root method
-gearpair_src_root_method;"Tasarımın yaklaşımı: YFS = 3,47 + 13,2/zn ve Yε, yük diş ucunda (DIN 3990-3 yöntem C türü); profil kaydırmayı içermez.";"The design's approach: YFS = 3.47 + 13.2/zn with Yε, load at the tooth tip (DIN 3990-3 method C type); it leaves the profile shift out."
-gearpair_in_Asn1_mm;Pinyonun diş kalınlığı alt sapması;Lower tooth thickness deviation of the pinion
-gearpair_src_Asn1_mm;Normal düzlemde, sıfır ya da negatif. Boşsa diş boşluğu hesaplanmaz.;In the normal plane, zero or negative. When empty, the backlash is not computed.
-gearpair_in_Asn2_mm;Çarkın diş kalınlığı alt sapması;Lower tooth thickness deviation of the gear
-gearpair_src_Asn2_mm;Normal düzlemde, sıfır ya da negatif. Boşsa diş boşluğu hesaplanmaz.;In the normal plane, zero or negative. When empty, the backlash is not computed.
+gearpair_src_root_method;"B yöntemi (varsayılan): ISO 6336-3:2019, 6.2 ve 7.2; kritik kesit 30° teğetlerinde, yük tek çift kavramanın dış noktasında, profil kaydırmayı içerir. Tasarımın yaklaşımı: YFS = 3,47 + 13,2/zn ve Yε, yük diş ucunda (DIN 3990-3 yöntem C türü); profil kaydırmayı içermez. Tasarımdan al tasarımın yaklaşımını seçer, böylece iz değerleri çıkar.";"Method B (the default): ISO 6336-3:2019, 6.2 and 7.2; the critical section at the 30° tangents, the load at the outer point of single pair contact; it takes the profile shift into account. The design's approach: YFS = 3.47 + 13.2/zn with Yε, load at the tooth tip (DIN 3990-3 method C type); it leaves the profile shift out. Take from the design chooses the design's approach, so that the trace values come out."
+gearpair_in_Asn1_mm;Pinyonun diş kalınlığı üst sapması;Upper tooth thickness deviation of the pinion
+gearpair_src_Asn1_mm;Normal düzlemde, sıfır ya da negatif: üst sapma, en kalın diş ve en küçük diş boşluğu. Boşsa diş boşluğu hesaplanmaz.;In the normal plane, zero or negative: the upper deviation, the thickest tooth and the least backlash. When empty, the backlash is not computed.
+gearpair_in_Asn2_mm;Çarkın diş kalınlığı üst sapması;Upper tooth thickness deviation of the gear
+gearpair_src_Asn2_mm;Normal düzlemde, sıfır ya da negatif: üst sapma, en kalın diş ve en küçük diş boşluğu. Boşsa diş boşluğu hesaplanmaz.;In the normal plane, zero or negative: the upper deviation, the thickest tooth and the least backlash. When empty, the backlash is not computed.
 gearpair_in_Aa_mm;Merkez mesafesi sapması;Centre distance deviation
 gearpair_src_Aa_mm;Çalışma merkez mesafesinin sapması. Varsayılan 0: tam mesafe (uygulamanın varsayımı).;The deviation of the working centre distance. The default 0: the exact distance (the app's assumption).
 gearpair_in_jmin_mm;En küçük normal diş boşluğu;Minimum normal backlash
@@ -104,6 +104,7 @@ gearpair_src_jmin_mm;"Boşsa diş boşluğu kontrolü listelenmez; değer sonuç
 choice_pair_type_external;Dış çift;External pair
 choice_pair_type_internal;İç çift (pinyon ve halka);Internal pair (pinion and ring)
 choice_root_method_design;Tasarımın yaklaşımı (YFS);The design's approach (YFS)
+choice_root_method_iso_b;ISO 6336-3:2019 B yöntemi;Method B of ISO 6336-3:2019
 gearpair_r_d1;Pinyonun taksimat dairesi çapı;Reference diameter of the pinion
 gearpair_r_d2;Çarkın taksimat dairesi çapı;Reference diameter of the gear
 gearpair_r_db1;Pinyonun temel dairesi çapı;Base diameter of the pinion
@@ -156,6 +157,22 @@ gearpair_r_S_F2;Çarkın eğilme güvenliği;Bending safety of the gear
 gearpair_r_S_H_st;Statik çukurlaşma güvenliği;Static pitting safety
 gearpair_r_S_F1_st;Pinyonun statik eğilme güvenliği;Static bending safety of the pinion
 gearpair_r_S_F2_st;Çarkın statik eğilme güvenliği;Static bending safety of the gear
+gearpair_r_eps_alphan;Sanal alın kavrama oranı;Virtual transverse contact ratio
+gearpair_r_f_eps;Yük dağılımı etki katsayısı;Load distribution influence factor
+gearpair_r_s_Fn1;Pinyonun diş dibi kritik kesit kalınlığı;Tooth root normal chord of the pinion
+gearpair_r_s_Fn2;Çarkın diş dibi kritik kesit kalınlığı;Tooth root normal chord of the gear
+gearpair_r_rho_F1;Pinyonun kritik kesitteki diş dibi yuvarlatma yarıçapı;Root fillet radius of the pinion at the critical section
+gearpair_r_rho_F2;Çarkın kritik kesitteki diş dibi yuvarlatma yarıçapı;Root fillet radius of the gear at the critical section
+gearpair_r_h_Fe1;Pinyonun eğilme momenti kolu;Bending moment arm of the pinion
+gearpair_r_h_Fe2;Çarkın eğilme momenti kolu;Bending moment arm of the gear
+gearpair_r_alpha_Fen1;Pinyonda yük doğrultusu açısı;Load direction angle of the pinion
+gearpair_r_alpha_Fen2;Çarkta yük doğrultusu açısı;Load direction angle of the gear
+gearpair_r_Y_F1;Pinyonun diş form katsayısı;Tooth form factor of the pinion
+gearpair_r_Y_F2;Çarkın diş form katsayısı;Tooth form factor of the gear
+gearpair_r_Y_S1;Pinyonun gerilme düzeltme katsayısı;Stress correction factor of the pinion
+gearpair_r_Y_S2;Çarkın gerilme düzeltme katsayısı;Stress correction factor of the gear
+gearpair_r_Y_B;Jant kalınlığı katsayısı;Rim thickness factor
+gearpair_r_Y_DT;Derin diş katsayısı;Deep tooth factor
 gearpair_r_jt;Çalışma yuvarlanma dairesinde çevresel diş boşluğu;Circumferential backlash on the working pitch circle
 gearpair_r_s_an1;Pinyonun uçtaki normal diş kalınlığı;Normal tooth thickness at the tip of the pinion
 gearpair_r_s_an2;Çarkın uçtaki normal diş kalınlığı;Normal tooth thickness at the tip of the gear
@@ -199,6 +216,17 @@ gearpair_m_sigma_F;σF = Ft/(b mₙ) YFS Yε Yβ KA Kγ Kv KFβ KHα;σF = Ft/(b
 gearpair_m_S_F;SF = 2 σFlim YNT YM/σF;SF = 2 σFlim YNT YM/σF
 gearpair_m_S_H_st;Kst T₁ ve ZNT,st ile SH;SH with Kst T₁ and ZNT,st
 gearpair_m_S_F_st;Kst T₁ ve YNT,st ile SF;SF with Kst T₁ and YNT,st
+gearpair_m_eps_alphan;εαn = εα/cos²βb, sin βb = sin β cos αn;εαn = εα/cos²βb, sin βb = sin β cos αn
+gearpair_m_f_eps;"εβ ≥ 1 iken εαn^−0,5; 0 < εβ < 1 iken (1 − εβ + εβ/εαn)^0,5, εαn ≥ 2 ise ((1 − εβ)/2 + εβ/εαn)^0,5; düz çiftte 1, εαn ≥ 2 ise 0,7";"εαn^−0.5 for εβ ≥ 1; (1 − εβ + εβ/εαn)^0.5 for 0 < εβ < 1, ((1 − εβ)/2 + εβ/εαn)^0.5 for εαn ≥ 2; 1 for a spur pair, 0.7 for εαn ≥ 2"
+gearpair_m_s_Fn;30° teğetlerinin değme noktaları arasında: sFn/mₙ = zn sin(π/3 − ϑ) + √3 (G/cos ϑ − ρfP/mₙ), ϑ = 2G/zn tan ϑ − H yinelemeyle;between the contact points of the 30° tangents: sFn/mₙ = zn sin(π/3 − ϑ) + √3 (G/cos ϑ − ρfP/mₙ), ϑ = 2G/zn tan ϑ − H by iteration
+gearpair_m_rho_F;ρF/mₙ = ρfP/mₙ + 2G²/(cos ϑ (zn cos²ϑ − 2G));ρF/mₙ = ρfP/mₙ + 2G²/(cos ϑ (zn cos²ϑ − 2G))
+gearpair_m_h_Fe;yük tek çift kavramanın dış noktasında: hFe/mₙ = ((cos γe − sin γe tan αFen) den/mₙ − zn cos(π/3 − ϑ) − G/cos ϑ + ρfP/mₙ)/2;load at the outer point of single pair contact: hFe/mₙ = ((cos γe − sin γe tan αFen) den/mₙ − zn cos(π/3 − ϑ) − G/cos ϑ + ρfP/mₙ)/2
+gearpair_m_alpha_Fen;αFen = αen − γe, cos αen = dbn/den;αFen = αen − γe, cos αen = dbn/den
+gearpair_m_Y_F;YF = (6 hFe/mₙ cos αFen)/((sFn/mₙ)² cos αn) fε;YF = (6 hFe/mₙ cos αFen)/((sFn/mₙ)² cos αn) fε
+gearpair_m_Y_S;YS = (1,2 + 0,13 L) qs^(1/(1,21 + 2,3/L)), L = sFn/hFe, qs = sFn/(2 ρF), 1 ≤ qs < 8;YS = (1.2 + 0.13 L) qs^(1/(1.21 + 2.3/L)), L = sFn/hFe, qs = sFn/(2 ρF), 1 ≤ qs < 8
+gearpair_m_Y_B;1: uygulamanın varsayımı, dolu jant (sR/ht ≥ 1,2);1: the app's assumption, a solid rim (sR/ht ≥ 1.2)
+gearpair_m_Y_DT;"1: uygulamanın varsayımı (εαn ≤ 2,05 ya da ISO tolerans sınıfı 4'ün üstü; daha hassas bir dişlide YDT gerilmeyi yalnız azaltır)";"1: the app's assumption (εαn ≤ 2.05 or an ISO tolerance class above 4; for a more accurate gear YDT only lowers the stress)"
+gearpair_m_sigma_F_B;σF = Ft/(b mₙ) YF YS Yβ YB YDT KA Kγ Kv KFβ KHα;σF = Ft/(b mₙ) YF YS Yβ YB YDT KA Kγ Kv KFβ KHα
 gearpair_m_jt;"aw + Aa mesafesinde jwt = π dw₁/z₁ − swt₁ − swt₂, swt = dw (sn/(z mₙ) + inv αt − inv αwt), sn = mₙ (π/2 + 2 x tan αn) + Asn; halkada x ISO 21771'in işaretiyle, evolvent terimleri ters işaretli";"at aw + Aa, jwt = π dw₁/z₁ − swt₁ − swt₂, swt = dw (sn/(z mₙ) + inv αt − inv αwt), sn = mₙ (π/2 + 2 x tan αn) + Asn; for a ring x with the sign of ISO 21771, the involute terms of opposite sign"
 gearpair_m_jn;jbn = jwt cos αwt cos βb;jbn = jwt cos αwt cos βb
 gearpair_m_s_an;"san = da ((π/2 + 2 x tan αn)/z + inv αt − inv αat) cos βa, cos αat = db/da, tan βa = (da/d) tan β; halkada x ISO 21771'in işaretiyle, evolvent terimleri ters işaretli";"san = da ((π/2 + 2 x tan αn)/z + inv αt − inv αat) cos βa, cos αat = db/da, tan βa = (da/d) tan β; for a ring x with the sign of ISO 21771, the involute terms of opposite sign"
@@ -230,13 +258,17 @@ gearpair_reason_shift;Tasarımın YFS yaklaşımı profil kaydırmayı içermez.
 gearpair_reason_nan;Bir katsayı bağıntısının geçerli olduğu aralığın dışında kaldı.;A factor fell outside the range where its relation holds.
 gearpair_reason_noform;Alttan kesilmiş dişte taban biçim çapı bu bağıntıyla bulunmaz.;The root form diameter of an undercut tooth does not follow from this relation.
 gearpair_reason_nostart;Kavrama, temel dairesinin teğet noktasından önce başlıyor: etkin profil başlangıcı yok.;The contact starts before the tangent point of the base circle: there is no start of active profile.
-gearpair_reason_backlash;Diş boşluğu için iki dişlinin de diş kalınlığı alt sapması gerekir.;The backlash needs the lower tooth thickness deviations of both gears.
+gearpair_reason_backlash;Diş boşluğu için iki dişlinin de diş kalınlığı üst sapması gerekir.;The backlash needs the upper tooth thickness deviations of both gears.
 gearpair_gear1;Pinyon;The pinion
 gearpair_gear2;Çark;The gear
 gearpair_name1;pinyon;pinion
 gearpair_name2;çark;gear
 gearpair_root_design_shift_msg;Tasarımın YFS yaklaşımı profil kaydırmayı içermez: diş dibi güvenlikleri değerlendirilmedi.;The design's YFS approach leaves the profile shift out: the bending safeties are not evaluated.
-gearpair_root_design_shift_action;%s: kaydırmayı 0 yapın, ya da diş dibini ISO 6336-3:2019 B yöntemiyle hesaplayın.;%s: set the shift to 0, or rate the tooth root by Method B of ISO 6336-3:2019.
+gearpair_root_design_shift_action;%s: kaydırmayı 0 yapın, ya da diş dibi yöntemi olarak ISO 6336-3:2019 B yöntemini seçin.;%s: set the shift to 0, or choose Method B of ISO 6336-3:2019 as the tooth root method.
+gearpair_ring_root_design_msg;"İç çiftte B yöntemi yalnız pinyona uygulanır; halkanın diş dibi tasarımın yaklaşımıyla hesaplanır (YFS = 3,47 + 13,2/zn, z = 400, Yε ile).";"In an internal pair Method B applies to the pinion only; the root of the ring is rated by the design's approach (YFS = 3.47 + 13.2/zn, z = 400, with Yε)."
+gearpair_ring_root_design_action;"%s: değiştirmeniz gerekmez; halkanın diş dibini ISO 6336-3:2019, 6.2.5'in iç dişli bağıntılarıyla ayrıca denetleyin.";"%s: no change is needed; check the root of the ring separately by the internal gear relations of ISO 6336-3:2019, 6.2.5."
+gearpair_ring_root_shift_msg;"İç çiftte halkanın diş dibi tasarımın YFS yaklaşımıyla hesaplanır ve bu yaklaşım profil kaydırmayı içermez: halkanın diş dibi güvenlikleri değerlendirilmedi; pinyon B yöntemiyle hesaplanır.";"In an internal pair the root of the ring is rated by the design's YFS approach, which leaves the profile shift out: the bending safeties of the ring are not evaluated; the pinion is rated by Method B."
+gearpair_ring_root_shift_action;"%s: halkanın diş dibinin tasarımın yaklaşımıyla hesaplanması için kaydırmayı 0 yapın; kaydırmalı halkanın diş dibini ISO 6336-3:2019, 6.2.5'in iç dişli bağıntılarıyla ayrıca denetleyin.";"%s: set it to 0 for a rating of the ring's root by the design's approach; check the root of a shifted ring separately by the internal gear relations of ISO 6336-3:2019, 6.2.5."
 gearpair_undercut_msg;%s alttan kesiliyor: kaydırma %s, alttan kesilmesiz en küçük kaydırma %s.;%s is undercut: shift %s, least shift without undercut %s.
 gearpair_undercut_action;%s: kaydırmayı artırın, en az %s, ya da diş sayısını artırın.;%s: increase the shift to at least %s, or increase the number of teeth.
 gearpair_interference_msg;Girişim: karşı dişin ucu, %s dişinin evolventinin altına iniyor (gf < 0 ya da dNf < dFf).;Interference: the tip of the mate reaches below the involute of the %s tooth (gf < 0 or dNf < dFf).
@@ -286,11 +318,11 @@ gearpair_howto_1;Çiftin geometrisini, yükünü, malzemesini ve ölçütlerini 
 gearpair_howto_2;Tasarımdan al, gösterilen tasarımın kavramalarını sunar: her biri o kavramanın değerleriyle gelir.;Take from the design offers the meshes of the shown design, each with its own values.
 gearpair_howto_3;Ana sonuç dayanım payıdır, altı güvenliğin en küçük S/Smin oranı: 1'in altı kabul edilmez.;The main result is the strength margin, the smallest ratio S/Smin of the six safeties: below 1 is not accepted.
 gearpair_howto_4;Alttan kesilme, girişim, uç kalınlığı, montaj ve diş boşluğu kontrolleri çiftin üretilip çalışabileceğini söyler.;The undercut, interference, tip thickness, assembly and backlash checks tell whether the pair can be made and run.
-gearpair_howto_5;Kaydırmalı bir çiftte diş dibi güvenlikleri tasarımın yaklaşımıyla değerlendirilmez.;In a shifted pair the bending safeties are not evaluated by the design's approach.
+gearpair_howto_5;"Diş dibi varsayılan olarak ISO 6336-3:2019 B yöntemiyle hesaplanır ve profil kaydırmayı içerir. Tasarımdan al tasarımın yaklaşımını seçer, böylece iz değerleri çıkar; o yaklaşım kaydırmalı bir çiftte diş dibini değerlendirmez.";"The tooth root is rated by Method B of ISO 6336-3:2019 by default, which takes the profile shift into account. Take from the design chooses the design's approach, so that the trace values come out; that approach does not rate the root of a shifted pair."
 gearpair_sources_1;Geometri: BS ISO 21771-1:2024 ve BS ISO 21771-2:2025, bağıntı numaralarıyla.;Geometry: BS ISO 21771-1:2024 and BS ISO 21771-2:2025, by formula number.
 gearpair_sources_2;"Temel kremayer: BS ISO 53:1998, Tablo 2 (standart temel kremayer; Ek A, Tablo A.1, A profili).";"Basic rack: BS ISO 53:1998, Table 2 (standard basic rack; Annex A, Table A.1, profile A)."
 gearpair_sources_3;"Değerlendirme: BS ISO 6336-1:2019, BS ISO 6336-2:2019 ve BS ISO 6336-3:2019; malzeme sınırları BS ISO 6336-5:2016.";"Rating: BS ISO 6336-1:2019, BS ISO 6336-2:2019 and BS ISO 6336-3:2019; material limits BS ISO 6336-5:2016."
-gearpair_sources_4;"Diş dibi: tasarımın yaklaşımı, DIN 3990-3 yöntem C türü; turboprop-from-turboshaft final raporu, IV.C, s. 16–17.";"Tooth root: the design's approach, DIN 3990-3 method C type; turboprop-from-turboshaft final report, IV.C, pp. 16–17."
+gearpair_sources_4;"Diş dibi: BS ISO 6336-3:2019, B yöntemi (6.2, 7.2, 8.3); tasarımın yaklaşımı, DIN 3990-3 yöntem C türü, turboprop-from-turboshaft final raporu, IV.C, s. 16–17.";"Tooth root: BS ISO 6336-3:2019, Method B (6.2, 7.2, 8.3); the design's approach, DIN 3990-3 method C type, turboprop-from-turboshaft final report, IV.C, pp. 16–17."
 gearpair_sources_5;Çevre hızı sınırı: NASA RP-1152, Tablo 1, dipnot a (PDF s. 9).;Pitch line velocity limit: NASA RP-1152, Table 1, footnote a (PDF p. 9).
 gearpair_sources_6;Bağımsız denetim: PD ISO/TR 6336-30:2022, Örnek 1, ve KHK Gear Technical Reference, “Calculation of Gear Dimensions” sayfası, Tablo 4.1, 4.3, 4.6 ve 4.9 (khkgears.net, okuma 2026-12-08).;Independent checks: PD ISO/TR 6336-30:2022, Example 1, and the KHK Gear Technical Reference, page “Calculation of Gear Dimensions”, Tables 4.1, 4.3, 4.6 and 4.9 (khkgears.net, read 2026-12-08).
 gearpair_formula_1;\mathrm{inv}\,\alpha_{wt} = \mathrm{inv}\,\alpha_t + 2\tan\alpha_n\,\frac{x_2 \pm x_1}{z_2 \pm z_1};\mathrm{inv}\,\alpha_{wt} = \mathrm{inv}\,\alpha_t + 2\tan\alpha_n\,\frac{x_2 \pm x_1}{z_2 \pm z_1}
@@ -303,15 +335,18 @@ gearpair_formula_7;\sigma_F = \frac{F_t}{b\,m_n}\,Y_{FS} Y_\varepsilon Y_\beta K
 gearpair_formula_8;S_F = \frac{2\,\sigma_{Flim} Y_{NT} Y_M}{\sigma_F};S_F = \frac{2\,\sigma_{Flim} Y_{NT} Y_M}{\sigma_F}
 gearpair_formula_9;x_{min} = h_{fP}^* - \rho_{fP}^*\,(1 - \sin\alpha_n) - \frac{z\,\sin^2\alpha_t}{2\cos\beta};x_{min} = h_{fP}^* - \rho_{fP}^*\,(1 - \sin\alpha_n) - \frac{z\,\sin^2\alpha_t}{2\cos\beta}
 gearpair_formula_10;j_{wt} = \frac{\pi d_{w1}}{z_1} - s_{wt1} - s_{wt2},\quad s_{wt} = d_w\,(\frac{s_n}{z\,m_n} + \mathrm{inv}\,\alpha_t - \mathrm{inv}\,\alpha_{wt}),\quad j_{bn} = j_{wt}\cos\alpha_{wt}\cos\beta_b;j_{wt} = \frac{\pi d_{w1}}{z_1} - s_{wt1} - s_{wt2},\quad s_{wt} = d_w\,(\frac{s_n}{z\,m_n} + \mathrm{inv}\,\alpha_t - \mathrm{inv}\,\alpha_{wt}),\quad j_{bn} = j_{wt}\cos\alpha_{wt}\cos\beta_b
+gearpair_formula_11;\sigma_F = \frac{F_t}{b\,m_n}\,Y_F Y_S Y_\beta Y_B Y_{DT} K_A K_\gamma K_v K_{F\beta} K_{H\alpha};\sigma_F = \frac{F_t}{b\,m_n}\,Y_F Y_S Y_\beta Y_B Y_{DT} K_A K_\gamma K_v K_{F\beta} K_{H\alpha}
+gearpair_formula_12;Y_F = \frac{6\,(h_{Fe}/m_n)\cos\alpha_{Fen}}{(s_{Fn}/m_n)^2\cos\alpha_n}\,f_\varepsilon;Y_F = \frac{6\,(h_{Fe}/m_n)\cos\alpha_{Fen}}{(s_{Fn}/m_n)^2\cos\alpha_n}\,f_\varepsilon
+gearpair_formula_13;Y_S = (1{,}2 + 0{,}13\,L)\,q_s^{1/(1{,}21 + 2{,}3/L)},\quad L = \frac{s_{Fn}}{h_{Fe}},\quad q_s = \frac{s_{Fn}}{2\rho_F};Y_S = (1.2 + 0.13\,L)\,q_s^{1/(1.21 + 2.3/L)},\quad L = \frac{s_{Fn}}{h_{Fe}},\quad q_s = \frac{s_{Fn}}{2\rho_F}
 gearpair_scope_1;"Dış ve iç, düz ve helisel silindirik evolvent dişli çifti, profil kaydırmalı; uç çapları ve çalışma merkez mesafesi girilebilir.";"External and internal, spur and helical cylindrical involute gear pairs with profile shift; the tip diameters and the working centre distance can be entered."
-gearpair_scope_2;"Temas ve diş dibi gerilmesi ISO 6336'nın sadeleştirilmiş biçimiyle: Kv, KHβ ve KHα girdidir; diş dibi tasarımın YFS yaklaşımıyla ve yalnız kaydırmasız çiftte. İç çiftte pinyon ZB = 1 alır, tasarımın varsayımı.";"Contact and tooth root stress by ISO 6336 in simplified form: Kv, KHβ and KHα are inputs; the tooth root by the design's YFS approach and for unshifted pairs only. In an internal pair the pinion takes ZB = 1, the design's assumption."
+gearpair_scope_2;"Temas ve diş dibi gerilmesi ISO 6336'nın sadeleştirilmiş biçimiyle: Kv, KHβ ve KHα girdidir. Diş dibi ISO 6336-3:2019 B yöntemiyle (dış dişliler; YB = YDT = 1, göreli katsayılar 1) ya da tasarımın YFS yaklaşımıyla (yalnız kaydırmasız çiftte). İç çiftte halka tasarımın yaklaşımını korur; pinyon ZB = 1 alır, tasarımın varsayımı.";"Contact and tooth root stress by ISO 6336 in simplified form: Kv, KHβ and KHα are inputs. The tooth root by Method B of ISO 6336-3:2019 (external gears; YB = YDT = 1, the relative factors 1) or by the design's YFS approach (unshifted pairs only). In an internal pair the ring keeps the design's approach; the pinion takes ZB = 1, the design's assumption."
 gearpair_scope_3;Kavrama oranı 1'in altında olan, sivri dişli, girişimli ya da diş boşluğu olmayan bir çiftin dayanımı değerlendirilmez (ISO 6336-1:2019, Madde 1).;The strength of a pair with a contact ratio below 1, with pointed teeth, with interference or without backlash is not rated (ISO 6336-1:2019, Clause 1).
 gearpair_scope_4;İç dişlide ikincil girişim, ısıl ve yük altında boşluk değişimi, uç kısaltması, ömür katsayılarının yük döngüsünden hesabı, kazıma ve mikro çukurlaşma kapsam dışındadır.;Secondary interference of internal gears, the change of backlash with temperature and load, tip shortening, life factors from load cycles, scuffing and micropitting are outside the scope.
 gearpair_cov_1_item;Dış ve iç, düz ve helisel çift geometrisi, profil kaydırma;Geometry of external and internal, spur and helical pairs, profile shift
 gearpair_cov_2_item;ISO 6336-2 temas gerilmesi;ISO 6336-2 contact stress
 gearpair_cov_2_reason;"Kv, KHβ ve KHα girdi olarak alınır; ISO 6336-1'in yöntemleri yok. ISO 6336-1:2019, Madde 1'in dışında kalan çift (kavrama oranı 1'in altında, sivri diş, girişim, diş boşluğu yok) değerlendirilmez.";"Kv, KHβ and KHα are taken as inputs; the methods of ISO 6336-1 are not included. A pair that ISO 6336-1:2019, Clause 1 leaves out (a contact ratio below 1, pointed teeth, interference, no backlash) is not rated."
-gearpair_cov_3_item;Diş dibi gerilmesi: tasarımın YFS yaklaşımı, kaydırmasız;Tooth root stress: the design's YFS approach, unshifted
-gearpair_cov_3_reason;Profil kaydırmayı içermez: kaydırmalı çiftte diş dibi değerlendirilmez.;It leaves the profile shift out: the root of a shifted pair is not rated.
+gearpair_cov_3_item;Diş dibi gerilmesi: ISO 6336-3:2019 B yöntemi ve tasarımın YFS yaklaşımı;Tooth root stress: Method B of ISO 6336-3:2019 and the design's YFS approach
+gearpair_cov_3_reason;"B yöntemi: hob ya da kremayer kesiciyle protüberanssız üretilen dış dişli; girilen x üretim kaydırması sayılır (ölçülmüş diş yoksa diş kalınlığı toleransının en küçük üretim kaydırması xE,min'i x olarak girin). YB = YDT = 1 (uygulamanın varsayımı: dolu jant, εαn ≤ 2,05 ya da ISO tolerans sınıfı 4'ün üstü); YδrelT, YRrelT ve YX 1 (tasarımla aynı varsayım). Tasarımın yaklaşımı profil kaydırmayı içermez: o yöntemle kaydırmalı çiftte diş dibi değerlendirilmez.";"Method B: an external gear generated by a hob or a rack type cutter without protuberance; the entered x counts as the generating profile shift (without a measured tooth, enter the smallest generating shift of the tooth thickness tolerance, xE,min, as x). YB = YDT = 1 (the app's assumption: a solid rim, εαn ≤ 2.05 or an ISO tolerance class above 4); YδrelT, YRrelT and YX 1 (the same assumption as the design). The design's approach leaves the profile shift out: with it the root of a shifted pair is not rated."
 gearpair_cov_4_item;Kremayerle üretimde alttan kesilme ve evolvent girişimi;Undercut in generation by a rack, and involute interference
 gearpair_cov_5_item;Uç kalınlığı;Tip thickness
 gearpair_cov_5_reason;"Sivri uç (san < 0) denetlenir; malzemeye ve ısıl işleme göre en küçük uç kalınlığı denetlenmez, çünkü ISO 21771-1:2024, 9.10 bunun için bir değer vermez.";"A pointed tip (san < 0) is checked; a least tip thickness for the material and heat treatment is not, because ISO 21771-1:2024, 9.10 gives no value for it."
@@ -322,3 +357,5 @@ gearpair_cov_8_item;Isıl ve yük altında boşluk değişimi, uç kısaltması;
 gearpair_cov_8_reason;"Sıcaklık, yük altında şekil değişimi ve uç kısaltması hesaba katılmaz; kısaltılmış bir uç, uç çapı olarak girilebilir.";"Temperature, deflection under load and tip shortening are not taken into account; a shortened tip can be entered as the tip diameter."
 gearpair_cov_9_item;ZNT ve YNT'nin yük döngüsünden hesabı, kazıma, mikro çukurlaşma;Life factors ZNT and YNT from load cycles, scuffing, micropitting
 gearpair_cov_9_reason;"Ömür katsayıları girdidir; kazıma ve mikro çukurlaşma hesaplanmaz.";"The life factors are inputs; scuffing and micropitting are not computed."
+gearpair_cov_10_item;Halka: iç dişlinin diş dibi;Ring: the tooth root of the internal gear
+gearpair_cov_10_reason;ISO 6336-3:2019, 6.2.5'in pinyon kesiciyle üretilen iç dişli bağıntıları yok: halka tasarımın yaklaşımını korur (YFS = 3,47 + 13,2/zn, z = 400, Yε ile), pinyon B yöntemiyle hesaplanır.;The relations of ISO 6336-3:2019, 6.2.5 for internal gears generated by a pinion cutter are not included: the ring keeps the design's approach (YFS = 3.47 + 13.2/zn, z = 400, with Yε), the pinion is rated by Method B.

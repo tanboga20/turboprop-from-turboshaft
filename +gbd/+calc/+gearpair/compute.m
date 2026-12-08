@@ -9,14 +9,17 @@ function out = compute(in)
 %   ratio come from it. Rating: on the design's path (root method 'design', no shift, no
 %   working centre distance or tip diameters, the standard rack depth of 1 + 1.25
 %   modules, b at least three tooth depths) legacy iso6336_lite(gear_geometry(...)), the
-%   design's own rating; on every other pair gbd.calc.gearpair.rate(geometry(...)). The
-%   static check rates again at Kst·T1 with the static life factors (ZNTst, YNTst; gear
-%   2's own as ZNT2, YNT2, as the design does for its ring).
+%   design's own rating; on every other pair gbd.calc.gearpair.rate(geometry(...)), with
+%   the root method of root_method: 'iso_b' (the default) Method B of ISO 6336-3:2019
+%   for every external gear with the basic rack of the inputs as the tool's, the ring of
+%   an internal pair by the design's approach (an info note on root_method says so), or
+%   'design'. The static check rates again at Kst·T1 with the static life factors (ZNTst,
+%   YNTst; gear 2's own as ZNT2, YNT2, as the design does for its ring).
 %   ISO 6336-1:2019, Clause 1 leaves out pairs with a contact ratio below 1, pointed
 %   teeth, tips that meet the mate's root fillet (g_f < 0 or dNf < dFf) and meshes
-%   without backlash (shifts too thick for a given a_w, or j_bn of at most 1e-9 mm from
-%   the deviations): their six strength checks are not evaluated and say so, the rating
-%   rows stay for information.
+%   without backlash (j_bn of at most 1e-9 mm from the deviations, or, when the
+%   deviations are not given, shifts too thick for a given a_w): their six strength
+%   checks are not evaluated and say so, the rating rows stay for information.
 %   With no torque every safety is unbounded: not evaluated either. The design's root
 %   method leaves the profile shift out: with a shift its four bending checks are not
 %   evaluated and their rows hold NaN.
@@ -146,7 +149,8 @@ end
 
 % conditions outside ISO 6336 (ISO 6336-1:2019, Clause 1): a contact ratio below 1,
 % pointed teeth, a tip that meets the mate's root below its involute (interference), no
-% backlash (a backlash below a nanometre counts as none)
+% backlash (a backlash below a nanometre counts as none; without the deviations, shifts
+% too thick for the given a_w)
 clash = [false, false];
 pointed = [false, false];
 if built
@@ -158,7 +162,7 @@ if built
 end
 epsLow = built && G.eps_alpha < 1;
 noBacklash = jn <= 1e-9;
-outside = any(clash) || epsLow || any(pointed) || tight || noBacklash;
+outside = any(clash) || epsLow || any(pointed) || (tight && isnan(jn)) || noBacklash;
 ratable = isempty(whyRate);
 noLoad = ratable && in.T1_Nm == 0;
 whyStrength = whyRate;
@@ -193,8 +197,12 @@ if ratable
         r = iso6336_lite(g, in.T1_Nm, n1, f);
         rs = iso6336_lite(g, in.Kst * in.T1_Nm, n1, fs);
     else
-        r = gbd.calc.gearpair.rate(G, in.T1_Nm, n1, f, in.root_method);
-        rs = gbd.calc.gearpair.rate(G, in.Kst * in.T1_Nm, n1, fs, in.root_method);
+        % the basic rack of the inputs is the tool's (Method B, ISO 6336-3:2019, 6.2.1 d))
+        Gr = G;
+        Gr.hfP = in.hfP;
+        Gr.rhofP = in.rhofP;
+        r = gbd.calc.gearpair.rate(Gr, in.T1_Nm, n1, f, in.root_method);
+        rs = gbd.calc.gearpair.rate(Gr, in.Kst * in.T1_Nm, n1, fs, in.root_method);
     end
     r = realOrNaN(r);
     rs = realOrNaN(rs);
@@ -228,13 +236,26 @@ if ratable && strcmp(in.root_method, 'design')
         shift = 'x2';
     end
 end
+% under Method B the ring of an internal pair keeps the design's approach: the same rule
+% holds for the ring's shift
+ringShift = ratable && internal && strcmp(in.root_method, 'iso_b') && in.x2 ~= 0;
 whyF = whyStrength;
 if isempty(whyF) && ~isempty(shift)
     whyF = say('gearpair_reason_shift');
 end
+whyF2 = whyF;
+if isempty(whyF2) && ringShift
+    whyF2 = say('gearpair_reason_shift');
+end
 if ratable
     if ~isempty(shift)
         for name = {'Y_FS1', 'Y_FS2', 'sigma_F1', 'sigma_F2', 'S_F1', 'S_F2'}
+            r.(name{1}) = NaN;
+            rs.(name{1}) = NaN;
+        end
+    end
+    if ringShift
+        for name = {'Y_FS2', 'sigma_F2', 'S_F2'}
             r.(name{1}) = NaN;
             rs.(name{1}) = NaN;
         end
@@ -265,10 +286,10 @@ nanWhy = say('gearpair_reason_nan');
 checks = [
     check('S_H', values.S_H, SHmin, '–', 'min', pick(whyStrength, nanWhy))
     check('S_F1', values.S_F1, SFmin, '–', 'min', pick(whyF, nanWhy))
-    check('S_F2', values.S_F2, SFmin, '–', 'min', pick(whyF, nanWhy))
+    check('S_F2', values.S_F2, SFmin, '–', 'min', pick(whyF2, nanWhy))
     check('S_H_st', values.S_H_st, SHmin, '–', 'min', pick(whyStrength, nanWhy))
     check('S_F1_st', values.S_F1_st, SFmin, '–', 'min', pick(whyF, nanWhy))
-    check('S_F2_st', values.S_F2_st, SFmin, '–', 'min', pick(whyF, nanWhy))
+    check('S_F2_st', values.S_F2_st, SFmin, '–', 'min', pick(whyF2, nanWhy))
     ].';
 vmax = NaN;
 if isempty(whySpeed)
@@ -327,6 +348,14 @@ if ~built
     G = [];
 end
 warnings = [warnings, resultWarnings(in, G, R)];
+if ringShift
+    % the ring's shift under the design's approach: its root is not rated
+    warnings(end + 1) = warnOf('gearpair_ring_root_shift', 'x2', 'warning', {}, {label.x2});
+elseif ratable && internal && strcmp(in.root_method, 'iso_b')
+    % Method B covers the external gears only: the ring keeps the design's approach
+    warnings(end + 1) = warnOf('gearpair_ring_root_design', 'root_method', 'info', {}, ...
+        {label.root_method});
+end
 
 % ---------------------------------------------------------------- headline and summary
 [~, at] = ismember({'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}, {checks.id});

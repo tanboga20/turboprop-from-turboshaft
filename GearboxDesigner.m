@@ -3,8 +3,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
 %   hidden (tests), GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
 %   folder (gbd.fea.load; tests), GearboxDesigner(..., 'Tools', T) lists the tools of T in
-%   place of gbd.tools.catalog() (tests; T holds the tools of HOSTED, else gbd:shell:tool)
-%   and GearboxDesigner(..., 'HistoryFile', file) keeps the
+%   place of gbd.tools.catalog() (tests; T holds the tools of HOSTED and RESULT_PAGES,
+%   else gbd:shell:tool) and GearboxDesigner(..., 'HistoryFile', file) keeps the
 %   run history in file ('' keeps it in memory only). Without it a visible window keeps
 %   it in the user's file, <LOCALAPPDATA>/GearboxDesigner/history.mat (under tempdir when
 %   that folder is not set), and a hidden one in memory only, so tests and the self-test
@@ -28,23 +28,28 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   the list with the arrow keys (where the window gets the key). Enter in the field
 %   and the field losing the focus open nothing (R2023b tells them apart by no event).
 %   Ctrl+K or the search button again, or Esc (where the window gets the key), closes
-%   the search and changes nothing else. The content area shows the title and summary
-%   of the open tool (PageTitle) over its page; every page stands in a borderless panel
-%   in the one cell of the area, only the open tool's visible. Today's pages (HOSTED) are built with the window, as its code
-%   reaches their components at any time (their classes call hostPage); any other page
-%   at its first opening, a calculator's as gbd.tools.CalcPage, any other by the build
-%   of its entry, and kept. Opening a tool tells the page left (shown(P, false)) and
-%   the one opened (shown(P, true)); a language switch relabels every page built, and a
-%   design result shown, dropped or gone stale is told to each (designChanged). The
-%   window opens on the engine and mission (design.engine); a run started there that
-%   gives a design opens the design result, one started on another tool leaves that
-%   tool open. While a result is stale, the tools that show it (STALE_TOOLS) carry the
-%   stale mark in the menu and in the page title. The status bar names the state of the
-%   job: "Hazır", during a run "Hesaplanıyor: M2 aranıyor (2/3)…" (the progress of
-%   gbd.run), then "Son sonuç: 14:32" (the time of ClockFcn) or, in red, "Son hesap
-%   başarısız", and "Hazır" again when "Başlangıç değerleri" or "Hepsini temizle" drops
-%   the result; a page's text (setStatus) or error (reportError) stands until the next
-%   event of the job. The slots other tools add follow it at the right (addStatusSlot).
+%   the search, the line chosen in its list cleared (as a tool opened does), and changes
+%   nothing else. The content area shows the title and summary of the open tool
+%   (PageTitle) over its page; every page stands in a borderless panel in the one cell
+%   of the area, only the open tool's visible. The pages of the inputs, the history,
+%   the FEA and the outputs (HOSTED) are built with the window, as its code reaches
+%   their components at any time (their classes call hostPage); the pages that show
+%   the design result (RESULT_PAGES) at their first opening or at the first result the
+%   window shows, whichever comes first; any other page at its first opening, a
+%   calculator's as gbd.tools.CalcPage, any other by the build of its entry, and kept.
+%   Opening a tool tells the page left (shown(P, false)) and the one opened (shown(P,
+%   true)); a language switch relabels every page built, and a design result shown,
+%   dropped or gone stale is told to each (designChanged). The window opens on the
+%   engine and mission (design.engine); a run started there that gives a design opens
+%   the design result, one started on another tool leaves that tool open. While a
+%   result is stale, the tools that show it (STALE_TOOLS) carry the stale mark in the
+%   menu and in the page title. The status bar names the state of the job: "Hazır",
+%   during a run "Hesaplanıyor: M2 aranıyor (2/3)…" (the progress of gbd.run), then
+%   "Son sonuç: 14:32" (the time of ClockFcn; for a result shown from the history, the
+%   time of its run) or, in red, "Son hesap başarısız", and "Hazır" again when
+%   "Başlangıç değerleri" or "Hepsini temizle" drops the result; a page's text
+%   (setStatus) or error (reportError) stands until the next event of the job. The
+%   slots other tools add follow it at the right (addStatusSlot).
 %
 %   The engine's page (design.engine), a column of ENGINE_WIDTH pixels: the three input
 %   steps of the parameter model (gbd.params.Registry): 1 design
@@ -92,61 +97,34 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   before the first run; none either when even that cannot be shown, the last result
 %   then dropped), so no view shows a result the others do not; when the views fail
 %   after a run, the result is dropped, and when not even that can be shown the error
-%   alone stands in red under Compute. The other pages of the design: the design
-%   result (design.result: a card of the selected design, the lines of gbd.report.summaryText
-%   before its first heading, and the selected design of each group of the result; the
-%   card shows the notice of gbd.lib.studyNotice(res.params, res.arch, lang): the study's
-%   fixed load and layout assumptions, not scaled, when the case leaves the T700 study,
-%   and the CS 23 sentence when MTOW_kg is above 8,618 kg; its height follows an estimate
-%   of its content, its rows, notice and note at the width of the card, and it scrolls
-%   when its content is taller), the comparison of the architectures
-%   (design.arch, gbd.ui.architectureView: one row per candidate of the run in catalog order, its
-%   axis, rotation, state, rank, mass, Δm against the selected design, label and
-%   reason, the row of the selected design highlighted, a forced run's architecture
-%   alone; the whole state of a row the user selects under the table, the row
-%   kept over a language switch), the 3-D view (design.view), the calculation trace
-%   (design.trace: a
-%   tree of the steps and the selected entry rendered as in the HTML report,
-%   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
-%   outputs (reports.report: HTML report and figures; reports.script: MATLAB script;
-%   both show the output folder and the message of the outputs). Every view shows a result of
-%   whichever architecture it holds (res.arch) through the describe and the draw of its
-%   entry in the catalog of the run (res.catalog, gbd.arch.catalog, found by
-%   gbd.arch.byCode): the tooth counts
-%   and modules of the card and of the table, the caption of the 3-D view, its drawing
-%   with a legend of its parts and the labels of the power flow at the points the
-%   drawing gives. The 3-D view has its own mouse control in place of the default
-%   interactions of its axes, over the axes and while a drawing is shown: a left drag
-%   rotates the camera around the drawing's centre by VIEW_GAIN degrees per pixel of
-%   the drag from where it started (azimuth with the horizontal drag, elevation with
-%   the vertical one; the near side follows the pointer; at ±VIEW_ELEVATION the
-%   elevation stops and the drag goes on from there), a right drag (shift + left and
-%   the middle button too) pans so that the drawing follows the pointer, the wheel
-%   zooms toward the cursor (away from the user in) and a double-click or "Görünümü
-%   sıfırla" gives the default view again, as a new design does: the drawing's own view
-%   (35, 18 for M1 and M4), the smallest sphere around everything drawn filling the
-%   smaller side of the axes, so no part leaves the view at any orientation. R2023b
-%   sends ±1 for every browser wheel event, so a wheel event zooms by VIEW_ZOOM on the
-%   view angle when it comes VIEW_ZOOM_TIME or more after the last one, by a part of it
-%   when sooner, between VIEW_ZOOM_RANGE times the fitted angle. A double-click is
-%   also a second left press within VIEW_DOUBLE_CLICK seconds and pixels of a first one
-%   that did not drag. Rotating and panning keep the view angle and the camera's
-%   distance, so the drawing keeps its size; the lights keep their place to the camera.
-%   A motion event that arrives while a frame is drawn is dropped, the release drawing
-%   the last position; the line under the caption names these actions while a drawing
-%   is shown. The badge of the title bar names the architecture
-%   input ("Mimari: otomatik") until a result with a design is shown, then the short
-%   name of its architecture and the word of its label (gbd.arch.labelWord). After a
-%   run, any change of the inputs (Registry.revision) marks the results stale until the
-%   next run. The history (design.history) lists every finished run, newest first, the
-%   last 50 (History): its time, inputs (values and sources) and summary (architecture
-%   and mode, teeth, N, mass, or the message of a run without a design), and for the
-%   runs of this session the result without the valid designs of its search. Its
-%   actions on the selected row: load the inputs (the result shown then stale), show
-%   the result (in every view at once, its inputs loaded; a run of an earlier session is
-%   computed again; the Design result tool then opens), delete, and clear the history
-%   after asking. Its file holds inputs and summaries only; a missing or unreadable one starts an empty history, and an
-%   entry of another form is left out. A summary that cannot be made (the description
+%   alone stands in red under Compute. The pages that show the design result, each its
+%   own class of gbd.tools.design: the design result (design.result, ResultPage: a card
+%   of the selected design and the selected design of each group of the result), the
+%   comparison of the architectures (design.arch, ArchPage, gbd.ui.architectureView: one
+%   row per candidate of the run, the row the user selects kept over a language
+%   switch), the 3-D view (design.view, ViewPage: the drawing of the selected design
+%   with its own mouse control, which the figure's mouse callbacks reach through the
+%   hooks below) and the calculation trace (design.trace, TracePage: a tree of the steps
+%   and the selected entry rendered as in the HTML report). A result shown is drawn on
+%   each of them (render; showResult builds those not yet built first,
+%   ensureResultPages); each shows a result of whichever architecture it holds
+%   (res.arch) through the describe and the draw of its entry in the catalog of the run
+%   (res.catalog, gbd.arch.catalog, found by gbd.arch.byCode). The outputs
+%   (reports.report: HTML report and figures; reports.script: MATLAB script) both show
+%   the output folder and the message of the outputs. The badge of the title bar names
+%   the architecture input ("Mimari: otomatik") until a result with a design is shown,
+%   then the short name of its architecture and the word of its label
+%   (gbd.arch.labelWord). After a run, any change of the inputs (Registry.revision)
+%   marks the results stale until the next run. The history (design.history) lists every
+%   finished run, newest first, the last 50 (History): its time, inputs (values and
+%   sources) and summary (architecture and mode, teeth, N, mass, or the message of a run
+%   without a design), and for the runs of this session the result without the valid
+%   designs of its search. Its actions on the selected row: load the inputs (the result
+%   shown then stale), show the result (in every view at once, its inputs loaded; a run
+%   of an earlier session is computed again; the Design result tool then opens), delete,
+%   and clear the history after asking. Its file holds inputs and summaries only; a
+%   missing or unreadable one starts an empty history, and an entry of another form is
+%   left out. A summary that cannot be made (the description
 %   of the result fails) keeps the row with the mass and the messages, and its error is
 %   shown in red under Compute. Two windows may share one file: before each
 %   write a window reads the file again and merges it with its own list by entry (its
@@ -188,12 +166,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     resetView(app)                "Görünümü sıfırla": the default view of the drawing
 %                                   shown (nothing without one)
 %     viewPress(app, pos, kind)     hidden: the mouse handlers of the 3-D view, as the
-%     viewMove(app, pos)            figure calls them; pos the pointer [x y] in figure
-%     viewRelease(app, pos)         pixels, kind its SelectionType ('normal' rotates,
-%     viewScroll(app, pos, count)   'alt' and 'extend' pan, 'open' resets), count the
-%                                   wheel's VerticalScrollCount (±1 in R2023b)
+%     viewMove(app, pos)            figure calls them, passed to its page, which acts
+%     viewRelease(app, pos)         only while its tool is open; pos the pointer [x y]
+%     viewScroll(app, pos, count)   in figure pixels, kind its SelectionType ('normal'
+%                                   rotates, 'alt' and 'extend' pan, 'open' resets),
+%                                   count the wheel's VerticalScrollCount (±1 in
+%                                   R2023b)
 %     n = traceNodeCount(app)       nodes of the trace tree (one per trace entry)
 %     showTraceStep(app, k)         shows trace entry k
+%   The hooks of the result pages build their page when it is not yet built;
+%   resetView, the mouse handlers and showTraceStep do nothing instead.
 %     n = feaNodeCount(app)         nodes of the FEA tree: N items and the results not
 %                                   shown for study_t700 with its set read, else 0
 %     showFeaItem(app, k)           shows FEA item k (1..N) or, for 0, the results not
@@ -248,13 +230,20 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   openTool, currentTool, goToInput(app, id) (the engine's page opened, the field of
 %   input id shown as a conflict's link shows it), [ok, why] = printPdf(app, htmlFile,
 %   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone).
-%   The hidden hostPage(app, P) builds a page of today's window in its panel.
+%   The hidden hostPage(app, P) builds a page of HOSTED in its panel, and the hidden
+%   pageCallback(app, fcn) runs fcn for a callback of a result page (a trace step
+%   chosen): its error is the red status line under Compute, as one of the language
+%   drop-down, until this or another such callback goes through.
 %   The components are read-only properties (FeaIntro, FeaTree and FeaDetail of the FEA
-%   page too, ArchitectureTable and ArchitectureDetail of the comparison, and the
-%   shell's MenuButton, SearchButton, Menu, SearchField, SearchList, PageTitle,
-%   StatusBar and StatusSlots), as are Lang, LastError (the last unexpected error, of a
-%   page, a run or a callback), Result (the last gbd.run result that was shown, []
-%   before the first run or after a result was dropped), RunCount (gbd.run calls),
+%   page too, and the shell's MenuButton, SearchButton, Menu, SearchField, SearchList,
+%   PageTitle, StatusBar and StatusSlots); those of the result pages are dependent
+%   ones, reading one builds its page when it is not yet built: ArchView,
+%   ArchitectureTable and ArchitectureDetail of the comparison, ResultCard and
+%   SummaryTable of the design result, ViewAxes, ViewCaption, ViewHint and
+%   ViewResetButton of the 3-D view, TraceTree and TraceDetail of the trace. So are
+%   Lang, LastError (the last unexpected error, of a page, a run or a callback),
+%   Result (the last gbd.run result that was shown, [] before the first run or after a
+%   result was dropped), RunCount (gbd.run calls),
 %   ProgressDialog (the progress dialog while a run is going on in a visible window),
 %   the hidden ProgressLog (the codes the progress of the last run named, in order),
 %   History (the entries of the history, newest first: no, time as a datenum, a random
@@ -269,9 +258,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   of a result from, and ClipboardFcn (clipboard), SaveFileFcn (uiputfile), OpenFileFcn
 %   (uigetfile) and PdfFcn (gbd.report.printPdf) what copyText, askSaveFile, askOpenFile
 %   and printPdf act through: tests replace them.
-%   FORMULA_WIDTH is the widest formula line of the trace view, HIGHLIGHT_COLOR the
-%   color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME, VIEW_ZOOM_RANGE,
-%   VIEW_ELEVATION and VIEW_DOUBLE_CLICK the mouse control of the 3-D view.
+%   FORMULA_WIDTH is the widest formula line of the trace (TracePage's), HIGHLIGHT_COLOR
+%   the color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME,
+%   VIEW_ZOOM_RANGE, VIEW_ELEVATION and VIEW_DOUBLE_CLICK those of the mouse control of
+%   the 3-D view (ViewPage's).
 
     properties (SetAccess = private)
         UIFigure
@@ -304,16 +294,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistoryShowButton
         HistoryDeleteButton
         HistoryClearButton
-        ResultCard              % uihtml card of the selected design
-        SummaryTable            % the selected design of each group (planet count)
-        ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
-        ArchitectureDetail      % the whole state of the row selected in it
-        ViewAxes
-        ViewCaption
-        ViewHint                % the mouse actions of the 3-D view, under its caption
-        ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
-        TraceTree
-        TraceDetail             % uihtml: the selected trace entry
         OutputFolderField
         OutputFolderButton
         ScriptButton
@@ -332,6 +312,23 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ProgressDialog = []     % the progress dialog while a run is going on, else []
         History = []            % the run history, newest first (struct array)
         Highlighted = ''        % id of the field highlighted from a conflict, '' for none
+    end
+
+    properties (Dependent, SetAccess = private)
+        % the components of the pages of the design result: reading one builds its page
+        % (toolPage) when it is not yet built
+        ArchView                % the comparison of the architectures (design.arch):
+                                % gbd.ui.architectureView, its components and update
+        ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
+        ArchitectureDetail      % the whole state of the row selected in it
+        ResultCard              % uihtml: the card of the selected design (design.result)
+        SummaryTable            % the selected design of each group (planet count)
+        ViewAxes                % the 3-D view (design.view): the axes of its drawing
+        ViewCaption             % the line of the design drawn and its mass
+        ViewHint                % the mouse actions, under the caption
+        ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
+        TraceTree               % the trace (design.trace): a node per trace entry
+        TraceDetail             % uihtml: the selected trace entry
     end
 
     properties (SetAccess = private, Hidden)
@@ -354,17 +351,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
     end
 
     properties (Constant)
-        FORMULA_WIDTH = 480     % widest formula line of the trace view, pixels (texImage)
+        FORMULA_WIDTH = gbd.tools.design.TracePage.FORMULA_WIDTH    % widest formula line
+                                % of the trace, pixels (texImage)
         HIGHLIGHT_COLOR = [1 0.925 0.608]   % a field shown from a conflict (#ffec9b)
         HISTORY_SIZE = 50       % runs the history keeps
-        VIEW_GAIN = 0.4         % rotation of the 3-D view, degrees per pixel of drag
-        VIEW_ZOOM = 1.15        % zoom of the 3-D view per wheel step, on the view angle
-        VIEW_ZOOM_TIME = 0.1    % a wheel event this long after the last one, seconds,
-                                % makes a whole step; a sooner one the part dt/0.1
-        VIEW_ZOOM_RANGE = [0.1 3]   % view angle of the 3-D view, times the fitted one
-        VIEW_ELEVATION = 89     % largest elevation of the 3-D view either way, degrees
-        VIEW_DOUBLE_CLICK = [0.5 4] % a second left press within these seconds and pixels
-                                % of a first one that dragged no farther: a double-click
+        % the mouse control of the 3-D view (gbd.tools.design.ViewPage)
+        VIEW_GAIN = gbd.tools.design.ViewPage.VIEW_GAIN
+        VIEW_ZOOM = gbd.tools.design.ViewPage.VIEW_ZOOM
+        VIEW_ZOOM_TIME = gbd.tools.design.ViewPage.VIEW_ZOOM_TIME
+        VIEW_ZOOM_RANGE = gbd.tools.design.ViewPage.VIEW_ZOOM_RANGE
+        VIEW_ELEVATION = gbd.tools.design.ViewPage.VIEW_ELEVATION
+        VIEW_DOUBLE_CLICK = gbd.tools.design.ViewPage.VIEW_DOUBLE_CLICK
     end
 
     properties (Access = private)
@@ -385,20 +382,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         RunErrorKind = ''       % 'compute' or 'callback'; a callback's error also goes
                                 % when the next callback goes through
         Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
-        Formulas = struct('tr', {{}}, 'en', {{}})  % formula images per language (data
-                                % URI, width) of each trace entry, until the next run
         OutputFolder = ''
-        ViewLegend = []         % legend and labels of the 3-D view
-        ViewLabels = gobjects(1, 0)
-        ViewParts = []          % the parts and counts of the drawing in the 3-D view
-        ViewOverlay             % transparent 2-D axes over the 3-D view holding its legend
-        ViewCam = []            % the camera of the drawing shown (fittedCamera), [] for none
-        ViewDrag = []           % the drag going on: mode, start pixel, camera at its
-                                % start, world units per pixel; [] for none
-        ViewBusy = false        % a frame of a drag is being drawn
-        ViewWheelTime = -Inf    % time of the last wheel event over the 3-D view
-        ViewLastPress = []      % the last left press on the 3-D view: time, pixel and
-                                % how far its drag went; [] after any other press
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
         FeaShown = {}           % the {engine_id, Lang} the FEA page was built for
         FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
@@ -408,7 +392,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistorySynced = {}      % keys of the entries of the file when this window last
                                 % read or wrote it (historyKeys)
         HighlightTimer = []     % ends the highlight of a field
-        ArchView                % gbd.ui.architectureView on the comparison's page
         ReadBy = struct()       % input id -> the codes of the architectures that read it
         UnlockedStep = 0        % a locked step opened from a conflict, while the
         UnlockedRevision = NaN  % inputs are those it was opened with
@@ -445,15 +428,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
         FEA_TREE_WIDTH = 320                % tree column of the FEA page, pixels
-        VIEW_MARGIN = 1.04                  % room around the sphere of a fitted 3-D view
-        VIEW_DISTANCE = 20                  % camera of the 3-D view, sphere radii away
         STATUS_BG = [0.910 0.925 0.945]     % the status bar
         MENU_WIDTH = 260                    % the menu column, pixels (0 collapsed)
         ENGINE_WIDTH = 560                  % the column of the input steps, pixels
         GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
-        HOSTED = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
-            'design.trace', 'design.history', 'design.fea', 'reports.report', ...
+        HOSTED = {'design.engine', 'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages built with the window (hostPage)
+        RESULT_PAGES = {'design.result', 'design.arch', 'design.view', 'design.trace'}
+                                % the pages that show the design result, in the order
+                                % they render it, built at their first opening or the
+                                % first result
         STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
             'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
         START_TOOL = 'design.engine'
@@ -475,9 +459,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if isempty(T)
                 T = gbd.tools.catalog();
             end
-            missing = setdiff(app.HOSTED, {T.id}, 'stable');
+            missing = setdiff([app.HOSTED, app.RESULT_PAGES], {T.id}, 'stable');
             if ~isempty(missing)
-                error('gbd:shell:tool', 'Tools lacks %s, whose pages the window hosts.', ...
+                error('gbd:shell:tool', 'Tools lacks %s, whose pages the window needs.', ...
                     strjoin(missing, ', '));
             end
             app.Tools = menuOrder(T, app.GROUPS);
@@ -506,7 +490,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             createComponents(app);
             registerApp(app, app.UIFigure);
             refresh(app);
-            renderResults(app, []);
             openTool(app, app.START_TOOL);
             app.UIFigure.Visible = char(p.Results.Visible);
             if nargout == 0
@@ -678,9 +661,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function showHistoryResult(app, r)
             % Run r of the history in every result view at once, its inputs loaded: the
-            % result it keeps (a run of this session), current as its inputs are again;
-            % a run of an earlier session is computed again. Either way the Design result
-            % tool opens when there is a design to show.
+            % result it keeps (a run of this session), current as its inputs are again,
+            % the status bar giving the time of that run (or, for a run without a
+            % design, the failure); a run of an earlier session is computed again. Either
+            % way the Design result tool opens when there is a design to show.
             if app.Busy
                 return
             end
@@ -701,6 +685,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refreshOutputMessage(app);
             showResult(app, res);
             refresh(app);
+            if res.ok
+                time = char(datetime(e.time, 'ConvertFrom', 'datenum'), 'HH:mm');
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('shell_status_last', lang), time), 'info');
+            else
+                setJobStatus(app, @(lang) gbd.ui.str('shell_status_failed', lang), 'error');
+            end
             openTool(app, 'design.result');
         end
 
@@ -748,12 +738,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
             applyTexts(app);
             refreshHistory(app, true);
             refresh(app);                           % the notes under the steps too
-            relabelResults(app);
+            for id = app.RESULT_PAGES               % the result's texts: an error (a formula
+                if isKey(app.Pages, id{1})          % that cannot be drawn) goes to the caller
+                    relabel(app.Pages(id{1}));
+                end
+            end
             refreshOutputMessage(app);
             refreshStatus(app);
-            for P = values(app.Pages)               % the pages of their own: their texts
+            for id = setdiff(keys(app.Pages), app.RESULT_PAGES)     % the other pages
                 try
-                    relabel(P{1});
+                    relabel(app.Pages(id{1}));
                 catch err
                     reportError(app, err);
                 end
@@ -770,20 +764,25 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function t = summaryTable(app)
-            t = app.SummaryTable.Data;
+            P = toolPage(app, 'design.result');
+            t = P.summaryTable();
         end
 
         function t = architectureTable(app)
-            t = app.ArchitectureTable.Data;
+            P = toolPage(app, 'design.arch');
+            t = P.architectureTable();
         end
 
         function n = traceNodeCount(app)
-            n = numel(findall(app.TraceTree, 'Type', 'uitreenode'));
+            P = toolPage(app, 'design.trace');
+            n = P.traceNodeCount();
         end
 
         function showTraceStep(app, k)
-            if ~isempty(app.Result)
-                showEntry(app, app.Result, k);
+            % Trace entry k of the result shown; nothing without a result.
+            P = builtPage(app, 'design.trace');
+            if ~isempty(P)
+                P.showTraceStep(k);
             end
         end
 
@@ -814,7 +813,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     section = gbd.fea.itemHtml(app.Fea.items(k, :), lang, app.FeaFigures.(lang){k});
                 end
                 if isequal(app.FeaTree.SelectedNodes, node)
-                    app.FeaDetail.HTMLSource = tracePage(section);
+                    app.FeaDetail.HTMLSource = gbd.tools.design.TracePage.pageHtml(section);
                 end
             catch err
                 if isequal(app.FeaTree.SelectedNodes, node)
@@ -849,20 +848,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function resetView(app)
-            % "Görünümü sıfırla": the drawing shown from its default view, as fitted when
-            % it was drawn (fittedCamera); nothing without a drawing.
-            if isempty(app.ViewCam)
-                return
+            % "Görünümü sıfırla" of the 3-D view; nothing before its page is built.
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.resetView();
             end
-            endViewDrag(app);
-            app.ViewLastPress = [];
-            c = app.ViewCam;
-            c.az = c.home(1);
-            c.el = c.home(2);
-            c.angle = c.fit;
-            c.pan = [0 0];
-            app.ViewCam = c;
-            applyViewCamera(app);
         end
     end
 
@@ -1104,9 +1094,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~strcmp(e.id, app.Current)
                 P = toolPage(app, e.id);
                 if ~isempty(app.Current)
-                    if strcmp(app.Current, 'design.view')
-                        endViewDrag(app);
-                    end
                     Q = app.Pages(app.Current);
                     Q.Root.Visible = 'off';
                     shown(Q, false);
@@ -1187,23 +1174,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
     end
 
-    % ================================================================ hosting today's pages
+    % ================================================================ hosting the pages
     methods (Hidden)
         function hostPage(app, P)
-            % The components of a page of today's window built in its panel P.Root (the
-            % thin classes of gbd.tools.design and gbd.tools.reports call this).
+            % The components of a page of HOSTED built in its panel P.Root (the thin
+            % classes of gbd.tools.design and gbd.tools.reports call this).
             root = P.Root;
             switch P.Id
                 case 'design.engine'
                     buildEnginePage(app, root);
-                case 'design.arch'
-                    buildArchPage(app, root);
-                case 'design.result'
-                    buildResultPage(app, root);
-                case 'design.view'
-                    buildViewPage(app, root);
-                case 'design.trace'
-                    buildTracePage(app, root);
                 case 'design.history'
                     buildHistoryPage(app, root);
                 case 'design.fea'
@@ -1216,117 +1195,98 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     error('gbd:shell:tool', 'The window hosts no page of the tool %s.', P.Id);
             end
         end
+
+        function pageCallback(app, fcn)
+            % A callback of a page of the design result (a step chosen in the trace
+            % tree): fcn run; its error is the red status line under Compute, not an
+            % error of the callback, until this or another callback goes through.
+            try
+                fcn();
+                clearCallbackError(app);
+            catch err
+                showCallbackError(app, err);
+            end
+        end
+    end
+
+    % ================================================================ the pages' components
+    methods
+        function v = get.ArchView(app)
+            v = toolPage(app, 'design.arch').ArchView;
+        end
+
+        function h = get.ArchitectureTable(app)
+            h = toolPage(app, 'design.arch').ArchitectureTable;
+        end
+
+        function h = get.ArchitectureDetail(app)
+            h = toolPage(app, 'design.arch').ArchitectureDetail;
+        end
+
+        function h = get.ResultCard(app)
+            h = toolPage(app, 'design.result').ResultCard;
+        end
+
+        function h = get.SummaryTable(app)
+            h = toolPage(app, 'design.result').SummaryTable;
+        end
+
+        function h = get.ViewAxes(app)
+            h = toolPage(app, 'design.view').ViewAxes;
+        end
+
+        function h = get.ViewCaption(app)
+            h = toolPage(app, 'design.view').ViewCaption;
+        end
+
+        function h = get.ViewHint(app)
+            h = toolPage(app, 'design.view').ViewHint;
+        end
+
+        function h = get.ViewResetButton(app)
+            h = toolPage(app, 'design.view').ViewResetButton;
+        end
+
+        function h = get.TraceTree(app)
+            h = toolPage(app, 'design.trace').TraceTree;
+        end
+
+        function h = get.TraceDetail(app)
+            h = toolPage(app, 'design.trace').TraceDetail;
+        end
     end
 
     % ================================================================ mouse of the 3-D view
     methods (Hidden)
         function viewPress(app, pos, kind)
-            % A button pressed at pos (figure pixels) with the SelectionType kind. Over
-            % the 3-D view, its tool open and a drawing shown: 'normal' (left button)
-            % starts a rotation, 'alt' (right button) and 'extend' (shift + left, middle
-            % button) a pan, a double-click resets the view. R2023b gives 'open' only to
-            % a second press on the very same pixel within 400 ms, so a second left
-            % press within VIEW_DOUBLE_CLICK seconds and pixels of a first one whose
-            % drag went no farther is a double-click too. Elsewhere nothing, so the
-            % other pages and controls keep their mouse. A press ends a drag whose
-            % release never came.
-            endViewDrag(app);
-            last = app.ViewLastPress;
-            app.ViewLastPress = [];
-            if ~overView(app, pos)
-                return
+            % The mouse handlers of the 3-D view, as the figure calls them, passed to its
+            % page (gbd.tools.design.ViewPage), which acts only while its tool is open;
+            % nothing before the page is built.
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewPress(pos, kind);
             end
-            kind = char(kind);
-            if strcmp(kind, 'normal')
-                t = app.ViewClockFcn();
-                near = app.VIEW_DOUBLE_CLICK;
-                if ~isempty(last) && t - last.time <= near(1) && norm(pos(1:2) - last.pos) <= near(2) ...
-                        && last.travel <= near(2)
-                    resetView(app);
-                    return
-                end
-                app.ViewLastPress = struct('time', t, 'pos', pos(1:2), 'travel', 0);
-            elseif strcmp(kind, 'open')
-                resetView(app);
-                return
-            end
-            mode = 'pan';
-            if strcmp(kind, 'normal')
-                mode = 'rotate';
-            end
-            [~, scale] = viewPixel(app, pos);
-            app.ViewDrag = struct('mode', mode, 'start', pos(1:2), 'cam', app.ViewCam, 'scale', scale);
-            app.UIFigure.WindowButtonMotionFcn = @(f, ~) viewMove(app, f.CurrentPoint);
         end
 
         function viewMove(app, pos)
-            % The pointer at pos during a drag (the figure passes its latest position):
-            % the camera of the whole drag from its start to pos, then a frame. An event
-            % that arrives while a frame is drawn is dropped, not queued: the next one,
-            % or the release, carries the whole drag again. The frame may close the
-            % window: then nothing is left to do.
-            if isempty(app.ViewDrag) || app.ViewBusy
-                return
-            end
-            app.ViewBusy = true;
-            try
-                dragTo(app, pos);
-                app.ViewFrameFcn();
-            catch err
-                if isvalid(app)
-                    app.ViewBusy = false;
-                end
-                rethrow(err);
-            end
-            if isvalid(app)
-                app.ViewBusy = false;
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewMove(pos);
             end
         end
 
         function viewRelease(app, pos)
-            % The button released at pos: the drag ends there, drawn even when its last
-            % motion event was dropped.
-            if isempty(app.ViewDrag)
-                return
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewRelease(pos);
             end
-            dragTo(app, pos);
-            endViewDrag(app);
-            app.ViewFrameFcn();
         end
 
         function viewScroll(app, pos, count)
-            % A wheel event at pos over the 3-D view. R2023b sends count = ±1 for every
-            % browser wheel event, whatever its size, and merges the events that wait,
-            % so the step follows the time since the last event, not a count of notches:
-            % an event VIEW_ZOOM_TIME or more after the last one (a notch of a wheel
-            % turned notch by notch) multiplies the view angle by VIEW_ZOOM^count, a
-            % sooner one by the part dt/VIEW_ZOOM_TIME of that step, so a fast spin or a
-            % touchpad zooms smoothly, at most about VIEW_ZOOM^10 a second. count < 0,
-            % the wheel turned away from the user, zooms in; the angle stays within
-            % VIEW_ZOOM_RANGE times the fitted one. It zooms toward the cursor: the
-            % point under it keeps its pixel, the pan taking the shift. No event is
-            % dropped; a drag going on goes on from here.
-            if ~overView(app, pos) || count == 0
-                return
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewScroll(pos, count);
             end
-            t = app.ViewClockFcn();
-            share = min(max((t - app.ViewWheelTime) / app.VIEW_ZOOM_TIME, 0), 1);
-            app.ViewWheelTime = t;
-            c = app.ViewCam;
-            angle = min(max(c.angle * app.VIEW_ZOOM ^ (count * share), app.VIEW_ZOOM_RANGE(1) * c.fit), ...
-                app.VIEW_ZOOM_RANGE(2) * c.fit);
-            ratio = tand(angle / 2) / tand(c.angle / 2);
-            [offset, scale] = viewPixel(app, pos);
-            c.pan = c.pan + offset * scale * (1 - ratio);
-            c.angle = angle;
-            app.ViewCam = c;
-            if ~isempty(app.ViewDrag)
-                app.ViewDrag.start = pos(1:2);
-                app.ViewDrag.cam = c;
-                app.ViewDrag.scale = scale * ratio;
-            end
-            applyViewCamera(app);
-            app.ViewFrameFcn();
         end
     end
 
@@ -1334,11 +1294,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
     methods (Access = private)
         function createComponents(app)
             % The shell: the title bar, the menu column beside the content area, the
-            % status bar; then today's pages, each in its panel (toolPage, hostPage),
-            % hidden until its tool opens.
+            % status bar; then the pages of HOSTED, each in its panel (toolPage,
+            % hostPage), hidden until its tool opens.
             fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
             fig.CloseRequestFcn = @(~, ~) delete(app);
             fig.WindowKeyPressFcn = @(~, e) onKey(app, e);
+            % the mouse of the 3-D view: its page acts on it only (viewPress)
+            fig.WindowButtonDownFcn = @(f, ~) viewPress(app, f.CurrentPoint, f.SelectionType);
+            fig.WindowButtonUpFcn = @(f, ~) viewRelease(app, f.CurrentPoint);
+            fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
             app.UIFigure = fig;
             bindText(app, fig, 'Name', 'ui_title');
             main = uigridlayout(fig, [3 1], 'RowHeight', {56, '1x', 24}, 'Padding', [0 0 0 0], ...
@@ -1389,7 +1353,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 'ColumnSpacing', 14, 'BackgroundColor', app.STATUS_BG);
             app.StatusBar = uilabel(status, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED);
 
-            % ---- today's pages, built with the window: its code reaches them any time
+            % ---- the pages built with the window: its code reaches them any time
             for id = app.HOSTED
                 toolPage(app, id{1});
             end
@@ -1591,74 +1555,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
         end
 
-        function buildResultPage(app, root)
-            % The design result: the card of the selected design, the table of the
-            % selected design of each group.
-            g = uigridlayout(root, [3 1], 'RowHeight', {104, 'fit', '1x'}, ...   % renderCard sets row 1
-                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', app.BG);
-            app.ResultCard = uihtml(g);
-            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
-            bindText(app, title, 'Text', 'ui_table_title');
-            app.SummaryTable = uitable(g, 'RowName', {}, 'FontSize', 13, 'Data', summaryRows([]), ...
-                'ColumnWidth', {100, 'auto', 'auto', 80, 90, 'auto'});
-            bind(app, app.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
-                {'ui_col_group', 'ui_col_teeth', 'ui_col_modules', 'ui_col_i', 'ui_col_mass', ...
-                'ui_col_state'}, 'UniformOutput', false));
-        end
-
-        function buildArchPage(app, root)
-            % The comparison of the architectures of a run (gbd.ui.architectureView).
-            app.ArchView = gbd.ui.architectureView(root);
-            app.ArchitectureTable = app.ArchView.table;
-            app.ArchitectureDetail = app.ArchView.detail;
-        end
-
-        function buildViewPage(app, root)
-            % The 3-D view: its caption, the line of its mouse actions with the reset
-            % button, then a borderless panel holding the axes and, over it in the same
-            % cell, the transparent axes of its legend. The figure's mouse callbacks act
-            % on the view only (viewPress). Two quirks of R2023b set this layout: a
-            % second 'fit' row above a uiaxes in one grid is drawn in the middle of the
-            % axes, so the caption and the line share one grid in the 'fit' row; and a
-            % zoomed or panned drawing paints over the whole grid of its axes, so the
-            % axes sit in a panel, which keeps the drawing in its cell.
-            g = uigridlayout(root, [2 1], 'RowHeight', {'fit', '1x'}, ...
-                'Padding', [14 10 14 6], 'RowSpacing', 4, 'BackgroundColor', app.WHITE);
-            head = place(uigridlayout(g, [2 2], 'RowHeight', {'fit', 'fit'}, ...
-                'ColumnWidth', {'1x', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 4, ...
-                'ColumnSpacing', 10, 'BackgroundColor', app.WHITE), 1, 1);
-            app.ViewCaption = place(uilabel(head, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
-                'FontColor', app.MUTED), 1, [1 2]);
-            app.ViewHint = place(uilabel(head, 'FontSize', 11.5, 'FontColor', app.FAINT, ...
-                'WordWrap', 'on', 'Visible', 'off'), 2, 1);    % shown with a drawing
-            bindText(app, app.ViewHint, 'Text', 'ui_view_hint');
-            app.ViewResetButton = place(uibutton(head, 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) resetView(app)), 2, 2);
-            bindText(app, app.ViewResetButton, 'Text', 'ui_view_reset');
-            panel = place(uipanel(g, 'BorderType', 'none', 'BackgroundColor', app.WHITE), 2, 1);
-            cell = uigridlayout(panel, [1 1], 'Padding', [0 0 0 0], 'BackgroundColor', app.WHITE);
-            app.ViewAxes = place(uiaxes(cell), 1, 1);
-            app.ViewOverlay = place(uiaxes(cell, 'Color', 'none', 'HitTest', 'off', ...
-                'PickableParts', 'none'), 1, 1);
-            for ax = [app.ViewAxes, app.ViewOverlay]
-                ax.Toolbar.Visible = 'off';
-                disableDefaultInteractivity(ax);    % the app's own mouse control instead
-                axis(ax, 'off');
-            end
-            fig = app.UIFigure;
-            fig.WindowButtonDownFcn = @(f, ~) viewPress(app, f.CurrentPoint, f.SelectionType);
-            fig.WindowButtonUpFcn = @(f, ~) viewRelease(app, f.CurrentPoint);
-            fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
-        end
-
-        function buildTracePage(app, root)
-            g = uigridlayout(root, [1 2], 'ColumnWidth', {250, '1x'}, ...
-                'Padding', [10 10 10 10], 'ColumnSpacing', 10, 'BackgroundColor', app.BG);
-            app.TraceTree = uitree(g, 'FontSize', 12.5, ...
-                'SelectionChangedFcn', @(~, e) onTraceSelected(app, e));
-            app.TraceDetail = uihtml(g);
-        end
-
         function buildReportPage(app, root)
             % The report's page: the outputs' sentence, the output folder, the HTML
             % report and the figures, the message of the outputs (OutputStatus). The
@@ -1784,6 +1680,31 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
         end
 
+        function P = builtPage(app, id)
+            % The page of tool id when it is built; [] when it is not (none is built).
+            P = [];
+            if isKey(app.Pages, id)
+                P = app.Pages(id);
+            end
+        end
+
+        function ensureResultPages(app)
+            % The pages that show the design result (RESULT_PAGES), each built when it
+            % is not yet (toolPage), so that a result shown reaches every one of them;
+            % when one was built, the window is laid out before the result is drawn, so
+            % its components have the size of the window.
+            built = false;
+            for id = app.RESULT_PAGES
+                if ~isKey(app.Pages, id{1})
+                    toolPage(app, id{1});
+                    built = true;
+                end
+            end
+            if built
+                drawnow;
+            end
+        end
+
         function refreshMenu(app)
             % The texts of the menu in the language of the interface: the groups, the
             % tools with the stale mark on those that show a stale design result.
@@ -1902,10 +1823,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function closeSearch(app)
-            % The menu again, as the user left it.
+            % The menu again, as the user left it; no line of the search's list chosen,
+            % so an Enter typed later elsewhere (where the window gets the key) opens
+            % nothing.
             if app.SearchOpen
                 app.SearchOpen = false;
                 app.SearchField.Value = '';
+                app.SearchList.Value = {};
             end
             layoutMenu(app);
         end
@@ -2447,9 +2371,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
     methods (Access = private)
         function refreshRun(app)
             % Compute and the reset buttons, the status under them, the stale marks of the
-            % menu and the page title, the card, the outputs, the badge of the title bar
-            % and the actions of the history; the pages told when the design result
-            % arrived, went or went stale.
+            % menu and the page title, the outputs, the badge of the title bar and the
+            % actions of the history; the pages told when the design result arrived, went
+            % or went stale.
             ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
                 && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
             setIf(app.ComputeButton, 'Enable', onOff(ready));
@@ -2466,8 +2390,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             for j = 1:size(buttons, 1)
                 setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
             end
-            renderCard(app, app.Result, stale);
-            labelView(app, app.Result, stale);
             refreshHeader(app);
             seen = [app.ResultVersion, stale];
             if ~isequal(seen, app.DesignSeen)
@@ -2558,17 +2480,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function showResult(app, res)
-            % Shows res in every result view, then takes it as the result. When it cannot
-            % be shown, every view shows the last result again, with its formula images
-            % (nothing before the first run; nothing either when even that fails, the
-            % last result then dropped), so no view shows a result the others do not;
-            % the error goes on to compute.
-            kept = app.Formulas;
-            app.Formulas = struct('tr', {{}}, 'en', {{}});
+            % Shows res in every result view, then takes it as the result; the pages of
+            % the result are built first when they are not yet (ensureResultPages). When
+            % it cannot be shown, every view shows the last result again (nothing before
+            % the first run; nothing either when even that fails, the last result then
+            % dropped), so no view shows a result the others do not; the error goes on
+            % to compute.
+            ensureResultPages(app);
             try
                 renderResults(app, res);
             catch err
-                app.Formulas = kept;
                 try
                     renderResults(app, app.Result);
                 catch
@@ -2584,7 +2505,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % No result: every result view as before the first run.
             app.Result = [];
             app.ResultVersion = app.ResultVersion + 1;
-            app.Formulas = struct('tr', {{}}, 'en', {{}});
             renderResults(app, []);
         end
 
@@ -2636,361 +2556,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function renderResults(app, res)
-            % Every view of the result res as just run (not stale): the card, the table,
-            % the comparison of the architectures, the 3-D view and the trace; [] for none.
-            renderCard(app, res, false);
-            app.SummaryTable.Data = summaryRows(res, app.Lang);
-            styleSelectedRow(app);
-            app.ArchView.update(res, app.Lang);
-            drawView(app, res);
-            renderTrace(app, res);
-        end
-
-        function relabelResults(app)
-            % The result's texts in the language of the interface (setLanguage). Each
-            % tree node finds its trace entry by its NodeData; the row selected in the
-            % comparison of the architectures stays selected.
-            app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
-            styleSelectedRow(app);
-            selected = app.ArchitectureTable.Selection;     % the row the user selected
-            app.ArchView.update(app.Result, app.Lang);      % stays, with its state
-            if ~isempty(selected) && selected(1) <= height(app.ArchitectureTable.Data)
-                app.ArchitectureTable.Selection = selected(1);
-                app.ArchitectureTable.SelectionChangedFcn(app.ArchitectureTable, []);
-            end
-            labelView(app, app.Result, resultsStale(app));
-            nodes = app.TraceTree.Children;
-            for node = reshape(nodes, 1, [])
-                node.Text = nodeText(app.Result.trace(node.NodeData), node.NodeData, app.Lang);
-            end
-            if isempty(nodes)
-                app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
-            elseif isempty(app.TraceTree.SelectedNodes)
-                showEntry(app, app.Result, nodes(1).NodeData);
-            else
-                showEntry(app, app.Result, app.TraceTree.SelectedNodes(1).NodeData);
-            end
-        end
-
-        function renderCard(app, res, stale)
-            % The card of the design result for res, its height following its content
-            % (cardHeight).
-            lang = app.Lang;
-            % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
-            % case leaves the T700 study, the CS 23 sentence when MTOW_kg is above
-            % 8,618 kg
-            notice = '';
-            if ~isempty(res) && ~isempty(res.trace)
-                notice = gbd.lib.studyNotice(res.params, res.arch, lang);
-            end
-            rows = cell(0, 2);
-            kind = 'muted';
-            if isempty(res)
-                [title, badge, note] = deal(gbd.ui.str('ui_card_none_title', lang), {}, ...
-                    gbd.ui.str('ui_card_none_note', lang));
-            else
-                badge = {gbd.ui.str('ui_badge_current', lang), 'ok'};
-                if stale
-                    badge = {gbd.ui.str('ui_badge_stale', lang), 'warn'};
-                elseif ~res.ok
-                    badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
+            % The result res ([] for none) on each page of the design result that is
+            % built (RESULT_PAGES, render), stale when the inputs changed after its run
+            % (the last result drawn again after a newer one could not be shown).
+            stale = ~isempty(res) && res.revision ~= app.Reg.revision();
+            for id = app.RESULT_PAGES
+                if isKey(app.Pages, id{1})
+                    render(app.Pages(id{1}), res, stale);
                 end
-                if res.ok
-                    % the lines of the selected design: those before the first heading
-                    [~, rows] = gbd.report.summaryText(res, lang);
-                    heading = find(cellfun(@isempty, rows(:, 2)), 1);
-                    if ~isempty(heading)
-                        rows = rows(1:heading - 1, :);
-                    end
-                    [title, note] = deal(gbd.ui.str('ui_card_title', lang), gbd.ui.str('ui_card_note', lang));
-                else
-                    [title, note, kind] = deal(gbd.ui.str('ui_card_fail_title', lang), ...
-                        res.(messageField(lang)), 'fail');
-                end
-            end
-            grid = app.ResultCard.Parent;
-            height = cardHeight(app.ResultCard.Position(3), rows, notice, note, strcmp(kind, 'fail'));
-            if ~isequal(grid.RowHeight{1}, height)
-                grid.RowHeight{1} = height;
-            end
-            setIf(app.ResultCard, 'HTMLSource', gbd.ui.cardHtml('Title', title, 'Badge', badge, ...
-                'Rows', rows, 'Notice', notice, 'Note', note, 'NoteKind', kind));
-        end
-
-        function styleSelectedRow(app)
-            % The row of the selected design, highlighted.
-            t = app.SummaryTable;
-            removeStyle(t);
-            k = find(t.Data.state == string(gbd.ui.str('ui_row_selected', app.Lang)));
-            if ~isempty(k)
-                addStyle(t, uistyle('BackgroundColor', [0.890 0.965 0.918], 'FontColor', app.GREEN, ...
-                    'FontWeight', 'bold'), 'row', k);
-            end
-        end
-
-        function drawView(app, res)
-            % The 3-D view of the selected design of res, drawn by the draw of its
-            % architecture (gbd.arch.catalog), with a legend of its parts and the
-            % directions of the power flow at the points the drawing gives, seen through
-            % its fitted camera (fittedCamera), which the mouse then moves (viewPress).
-            % Every redraw starts from automatic camera modes: without a design the axes
-            % is as a fresh one, so its message stands in the middle whatever the last
-            % drawing's camera was. The hint line and the reset button go with a drawing.
-            ax = app.ViewAxes;
-            delete(app.ViewLegend);
-            app.ViewLegend = [];
-            cla(app.ViewOverlay);
-            app.ViewLabels = gobjects(1, 0);
-            app.ViewParts = [];
-            endViewDrag(app);
-            app.ViewCam = [];
-            app.ViewLastPress = [];
-            app.ViewWheelTime = -Inf;
-            cla(ax);
-            set(ax, 'CameraPositionMode', 'auto', 'CameraTargetMode', 'auto', ...
-                'CameraUpVectorMode', 'auto', 'CameraViewAngleMode', 'auto');
-            L = designOf(res);
-            if isempty(L)
-                set(ax, 'XLimMode', 'auto', 'YLimMode', 'auto', 'ZLimMode', 'auto', ...
-                    'DataAspectRatioMode', 'auto', 'PlotBoxAspectRatioMode', 'auto');
-                view(ax, 2);
-                axis(ax, 'off');
-                app.ViewLabels = text(ax, 0.5, 0.5, '', 'Units', 'normalized', 'FontSize', 13, ...
-                    'Color', app.FAINT, 'HorizontalAlignment', 'center');
-            else
-                a = gbd.arch.byCode(res.catalog, res.arch);
-                p = a.draw(ax, L);                  % sets its own view and lights
-                lights = lightsOf(ax);              % before the limits move its camera
-                axis(ax, 'tight');
-                app.ViewParts = struct('parts', {p.parts}, 'counts', p.counts);
-                % the legend in the overlay: in the 3-D axes it is drawn again at every
-                % change of the camera, a third of the cost of a frame of the study; it
-                % takes no mouse (no menu, no item clicks), so a drag may start on it
-                app.ViewLegend = legend(app.ViewOverlay, legendProxies(app.ViewOverlay, p.h), ...
-                    repmat({''}, 1, numel(p.h)), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
-                set(app.ViewLegend, 'PickableParts', 'none', 'HitTest', 'off', 'ItemHitFcn', '', ...
-                    'ContextMenu', []);
-                gray = [0.35 0.38 0.44];
-                app.ViewLabels = [ ...
-                    text(ax, p.input(1), p.input(2), p.input(3), '', 'HorizontalAlignment', 'center', ...
-                        'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray), ...
-                    text(ax, p.output(1), p.output(2), p.output(3), '', 'HorizontalAlignment', 'center', ...
-                        'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray)];
-                ax.DataAspectRatio = ax.DataAspectRatio;    % kept as drawn: the camera's space
-                app.ViewCam = fittedCamera(app, lights);
-                applyViewCamera(app);
-            end
-            setIf(app.ViewResetButton, 'Enable', onOff(~isempty(app.ViewCam)));
-            setIf(app.ViewHint, 'Visible', onOff(~isempty(app.ViewCam)));
-            labelView(app, res, false);             % a result just drawn is not stale
-        end
-
-        function c = fittedCamera(app, lights)
-            % The default camera of the drawing just made in the 3-D view, from the
-            % drawing alone. In the camera's space (data units divided by the data
-            % aspect ratio), the smallest sphere around every point drawn, the anchors
-            % of the labels included (enclosingSphere), gives the centre the camera
-            % turns about and looks at. The camera looks from the drawing's own view
-            % (its elevation within ±VIEW_ELEVATION), VIEW_DISTANCE radii away, with the
-            % view angle at which the sphere with VIEW_MARGIN room fills the smaller
-            % side of the axes (an orthographic view angle spans that side, whatever
-            % the aspect). The size of the axes plays no part, so a drawing made while
-            % its page is hidden, or the axes not laid out, fits as one made in view; no
-            % part leaves the view at any orientation. lights (lightsOf) are the
-            % drawing's lights where they stand to its own camera; applyViewCamera keeps
-            % them there, so they move with the camera.
-            ax = app.ViewAxes;
-            dar = ax.DataAspectRatio;
-            [centre, r] = enclosingSphere(drawnPoints(ax) ./ dar);
-            if ~(r > 0)
-                r = 1;
-            end
-            v = ax.View;
-            home = [v(1), min(max(v(2), -app.VIEW_ELEVATION), app.VIEW_ELEVATION)];
-            fit = 2 * atand(app.VIEW_MARGIN / app.VIEW_DISTANCE);
-            c = struct('centre', centre, 'dar', dar, 'dist', app.VIEW_DISTANCE * r, 'fit', fit, ...
-                'home', home, 'az', home(1), 'el', home(2), 'angle', fit, 'pan', [0 0], ...
-                'lights', lights);
-        end
-
-        function applyViewCamera(app)
-            % The camera of ViewCam on the axes: its target the drawing's centre moved by
-            % the pan (along the right and the up of the screen), the camera dist away
-            % from it along the view (az, el), z up; all in the camera's space (data
-            % units divided by the data aspect ratio). Each light keeps where it stands
-            % to the camera: the headlight at the camera, as in CAD viewers, so a turned
-            % drawing is lit as at rest.
-            c = app.ViewCam;
-            [back, right, up] = viewBasis(c.az, c.el);
-            target = c.centre + c.pan(1) * right + c.pan(2) * up;
-            set(app.ViewAxes, 'CameraTarget', target .* c.dar, ...
-                'CameraPosition', (target + c.dist * back) .* c.dar, ...
-                'CameraUpVector', [0 0 1], 'CameraViewAngle', c.angle);
-            for k = 1:numel(c.lights)
-                q = c.lights(k).q;
-                w = q(1) * right + q(2) * up + q(3) * back;
-                if c.lights(k).local
-                    w = target + c.dist * w;
-                end
-                c.lights(k).h.Position = w .* c.dar;
-            end
-        end
-
-        function dragTo(app, pos)
-            % The camera of the drag going on with the pointer at pos: the camera at its
-            % start turned (rotate) by VIEW_GAIN degrees per pixel of the way from the
-            % start, or moved in the view plane (pan) so that the drawing follows the
-            % pointer; the view angle as it is. At ±VIEW_ELEVATION the elevation stops
-            % and the drag goes on from there, so the way back turns the view at once.
-            % A rotation notes how far it went from its press (a double-click's first
-            % press may not drag).
-            d = app.ViewDrag;
-            c = app.ViewCam;
-            way = pos(1:2) - d.start;
-            if strcmp(d.mode, 'rotate')
-                c.az = d.cam.az - app.VIEW_GAIN * way(1);
-                c.el = d.cam.el - app.VIEW_GAIN * way(2);
-                if abs(c.el) > app.VIEW_ELEVATION
-                    c.el = sign(c.el) * app.VIEW_ELEVATION;
-                    app.ViewDrag.cam.el = c.el;
-                    app.ViewDrag.start(2) = pos(2);
-                end
-                if ~isempty(app.ViewLastPress)
-                    app.ViewLastPress.travel = max(app.ViewLastPress.travel, ...
-                        norm(pos(1:2) - app.ViewLastPress.pos));
-                end
-            else
-                c.pan = d.cam.pan - d.scale * way;
-            end
-            app.ViewCam = c;
-            applyViewCamera(app);
-        end
-
-        function endViewDrag(app)
-            % No drag: the figure no longer calls the motion handler.
-            app.ViewDrag = [];
-            fig = app.UIFigure;
-            if ~isempty(fig) && isvalid(fig) && ~isempty(fig.WindowButtonMotionFcn)
-                fig.WindowButtonMotionFcn = '';
-            end
-        end
-
-        function tf = overView(app, pos)
-            % pos (figure pixels) lies over the 3-D view, its tool open and a drawing
-            % shown.
-            tf = ~isempty(app.ViewCam) && strcmp(app.Current, 'design.view');
-            if tf
-                p = getpixelposition(app.ViewAxes, true);
-                tf = all(pos(1:2) >= p(1:2) & pos(1:2) <= p(1:2) + p(3:4));
-            end
-        end
-
-        function [offset, scale] = viewPixel(app, pos)
-            % The offset of pos (figure pixels) from the centre of the camera's viewport
-            % (the axes' InnerPosition), in pixels, and the world units per pixel of the
-            % camera now (its view angle spans the smaller side of the viewport).
-            ax = app.ViewAxes;
-            box = getpixelposition(ax, true);
-            inner = ax.InnerPosition;
-            outer = ax.Position;
-            offset = pos(1:2) - (box(1:2) + inner(1:2) - outer(1:2) + inner(3:4) / 2);
-            c = app.ViewCam;
-            scale = 2 * c.dist * tand(c.angle / 2) / min(inner(3:4));
-        end
-
-        function labelView(app, res, stale)
-            % Caption, legend and labels of the 3-D view of res in the language of the
-            % interface; no caption when res has no design or none is drawn. The caption
-            % is the line of the design's description (gbd.arch.catalog) and its mass,
-            % the legend the text of each part drawn (gbd.viz.partTexts).
-            lang = app.Lang;
-            T = gbd.ui.str(lang);
-            L = designOf(res);
-            if isempty(L) || isempty(app.ViewLegend)
-                setIf(app.ViewCaption, 'Text', '');
-                if isempty(app.ViewLegend) && ~isempty(app.ViewLabels)
-                    hint = T.ui_view_none;
-                    if ~isempty(res)
-                        hint = T.ui_view_failed;            % a run without a design
-                    end
-                    setIf(app.ViewLabels(1), 'String', hint);
-                end
-                return
-            end
-            a = gbd.arch.byCode(res.catalog, res.arch);
-            d = a.describe(L, lang);
-            caption = sprintf(T.ui_view_caption, d.line, gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
-            color = app.MUTED;
-            if stale
-                caption = [T.ui_stale_mark ' ' caption];
-                color = app.AMBER;
-            end
-            setIf(app.ViewCaption, 'Text', caption);
-            setIf(app.ViewCaption, 'FontColor', color);
-            setIf(app.ViewLegend, 'String', gbd.viz.partTexts(app.ViewParts, lang));
-            setIf(app.ViewLabels(1), 'String', T.fig_from_turbine);
-            setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
-        end
-
-        function renderTrace(app, res)
-            % One tree node per trace entry of res, its number in NodeData, failed ones in
-            % red; the first failed entry (or the first one) is shown.
-            clearTrace(app);
-            if isempty(res) || isempty(res.trace)
-                return
-            end
-            E = res.trace;
-            nodes = gobjects(1, numel(E));
-            for k = 1:numel(E)
-                nodes(k) = uitreenode(app.TraceTree, 'Text', nodeText(E(k), k, app.Lang), 'NodeData', k);
-            end
-            failed = arrayfun(@(e) ~all([e.checks.pass]), E);
-            if any(failed)
-                addStyle(app.TraceTree, uistyle('FontColor', app.RED), 'node', nodes(failed));
-            end
-            first = find(failed, 1);
-            if isempty(first)
-                first = 1;
-            end
-            showEntry(app, res, first);
-        end
-
-        function clearTrace(app)
-            % No trace: no nodes, the placeholder in the detail.
-            delete(app.TraceTree.Children);
-            removeStyle(app.TraceTree);
-            app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
-        end
-
-        function showEntry(app, res, k)
-            % Trace entry k of res in the detail, its node (NodeData k) selected; nothing
-            % when no node stands for it.
-            nodes = app.TraceTree.Children;
-            if isempty(nodes)                       % (an empty list has no NodeData)
-                return
-            end
-            node = nodes([nodes.NodeData] == k);
-            if isempty(node)
-                return
-            end
-            app.TraceTree.SelectedNodes = node;
-            e = res.trace(k);
-            section = gbd.report.entryHtml(e, k, app.Lang, formulaImage(app, e, k), 'lang');
-            app.TraceDetail.HTMLSource = tracePage(section);
-        end
-
-        function onTraceSelected(app, event)
-            % A step chosen in the trace tree; an error while showing it (a formula that
-            % cannot be drawn) is the red status line, not an error of the callback, until
-            % this callback or that of the language goes through.
-            if isempty(event.SelectedNodes)
-                return
-            end
-            try
-                showTraceStep(app, event.SelectedNodes(1).NodeData);
-                clearCallbackError(app);
-            catch err
-                showCallbackError(app, err);
             end
         end
 
@@ -3004,32 +2577,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             catch err
                 showCallbackError(app, err);
             end
-        end
-
-        function img = formulaImage(app, e, k)
-            % The formula image of trace entry e (number k) in the language of the
-            % interface as a data URI: gbd.report.texImage of the formula with the
-            % language's decimals (gbd.ui.texLocal), kept per language until the next run;
-            % [] when the entry has no formula.
-            lang = app.Lang;
-            if numel(app.Formulas.(lang)) >= k && ~isempty(app.Formulas.(lang){k})
-                img = app.Formulas.(lang){k};
-                return
-            end
-            img = [];
-            if isempty(strtrim(e.formula_tex))
-                return
-            end
-            file = [tempname '.png'];
-            cleaner = onCleanup(@() deleteIfThere(file));
-            gbd.report.texImage(gbd.ui.texLocal(e.formula_tex, lang), file, app.FORMULA_WIDTH);
-            fid = fopen(file, 'r');
-            bytes = fread(fid, Inf, '*uint8');
-            fclose(fid);
-            info = imfinfo(file);
-            img = struct('src', ['data:image/png;base64,' matlab.net.base64encode(bytes)], ...
-                'width', round(info.Width / 2));
-            app.Formulas.(lang){k} = img;
         end
     end
 
@@ -3323,8 +2870,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     app.FeaDetail.HTMLSource = feaErrorPage(app.Fea.message, app.Lang, app.RED);
                 else                                % the note names the engine to choose
                     name = app.Engines.(['name_' app.Lang])(app.Engines.id == "study_t700");
-                    app.FeaDetail.HTMLSource = tracePage(placeholder( ...
-                        sprintf(gbd.ui.str('ui_fea_other', app.Lang), char(name))));
+                    app.FeaDetail.HTMLSource = notePage(sprintf(gbd.ui.str('ui_fea_other', app.Lang), ...
+                        char(name)));
                 end
             catch err
                 app.FeaDetail.HTMLSource = feaErrorPage(err.message, app.Lang, app.RED);
@@ -3382,75 +2929,12 @@ else
 end
 end
 
-function h = cardHeight(width, rows, notice, note, fail)
-% The height [pixels] of a card of gbd.ui.cardHtml in a component of the given width,
-% estimated from its content: the paddings of the page (2 + 8) and the card (2 x 14)
-% and the heading (22); each row (13 px text, 17.3 px a line, 7 px of padding above and
-% below it and a 1 px border) with the lines its name and value take at about 7 pixels
-% a character over the text width of the card, the component's less the paddings of
-% the page and the card (2 x (3 + 18)); the notice (12 px text at a line height of 1.45,
-% 17.4 px a line, in a box with 8 px of padding above and below and 10 px at each side,
-% 10 px of margin above it) and the note (the same text, 10 px of margin above it; in
-% the same box when fail, the message of a failed run), each line of them (the note
-% keeps its line breaks) at about 6.3 pixels a character; and a few pixels of slack.
-% A text longer than its estimate scrolls in the card (gbd.ui.cardHtml).
-inner = max(width - 2 * (3 + 18), 200);
-h = 2 + 8 + 2 * 14 + 22;
-for k = 1:size(rows, 1)
-    h = h + 15 + 17.3 * textLines([rows{k, 1} '  ' rows{k, 2}], 7, inner);
-end
-if ~isempty(notice)
-    h = h + 10 + 16 + 17.4 * textLines(notice, 6.3, inner - 20);
-end
-if ~isempty(note)
-    h = h + 10 + 16 * fail + 17.4 * textLines(note, 6.3, inner - 20 * fail);
-end
-h = ceil(h + 6);
-end
-
-function n = textLines(s, perChar, width)
-% The lines the text s takes at perChar pixels a character over width pixels: each of
-% its own lines (it keeps its line breaks) at least one.
-n = sum(max(1, ceil(perChar * strlength(splitlines(string(s))) / width)));
-end
-
 function f = messageField(lang)
 % The field of a run result that holds its message in lang.
 if strcmp(lang, 'tr')
     f = 'message';
 else
     f = 'message_en';
-end
-end
-
-function t = summaryRows(res, lang)
-% The summary table: one row per group of the result (R.groups, such as the planet
-% counts), the design selected within the limits (R.best_N) described by its
-% architecture (gbd.arch.catalog) in the format of lang, the selected one (R.best)
-% marked; a group without one gives the reason in its state (gbd.report.emptyGroupText).
-% Empty without a successful run.
-names = {'group', 'teeth', 'modules', 'i', 'mass', 'state'};
-t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
-    'VariableNames', names);
-if isempty(res) || ~res.ok
-    return
-end
-R = res.R;
-a = gbd.arch.byCode(res.catalog, res.arch);
-for j = 1:numel(R.groups)
-    L = R.best_N{j};
-    if isempty(L)
-        row = {R.groups(j).label, "", "", "", "", gbd.report.emptyGroupText(R, j, lang)};
-    else
-        d = a.describe(L, lang);
-        state = "";
-        if isequaln(L, R.best)
-            state = gbd.ui.str('ui_row_selected', lang);
-        end
-        row = {R.groups(j).label, d.teeth, d.modules, gbd.ui.fmt(d.ratio, lang, 'Decimals', 3), ...
-            gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), state};
-    end
-    t(end + 1, :) = cellfun(@string, row, 'UniformOutput', false); %#ok<AGROW>
 end
 end
 
@@ -3468,40 +2952,15 @@ for a = reshape(C, 1, [])
 end
 end
 
-function s = nodeText(e, k, lang)
-% A trace tree node: the verdict of its checks, its number and the head of its title
-% (up to the first ':', '(' or ','); the detail shows the whole title.
-if isempty(e.checks)
-    mark = '·';
-elseif all([e.checks.pass])
-    mark = '✓';
-else
-    mark = '✗';
-end
-s = sprintf('%s  %d. %s', mark, k, regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''));
-end
-
-function html = tracePage(section)
-% The page of the trace view: the sections' style sheet (gbd.report.entryHtml), with
-% the card padding of the narrower panel.
-html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
-    'body{margin:0;padding:2px 4px 10px;background:#f4f6f9;color:#1d2733;' ...
-    'font:14px/1.5 "Segoe UI",Arial,sans-serif}' gbd.report.entryHtml('css') ...
-    '.card{margin:0;padding:14px 16px}</style></head><body>' section '</body></html>'];
-end
-
-function s = placeholder(text, color)
-% A card of one muted line; in color (RGB) when given.
-style = '';
-if nargin > 1
-    style = sprintf(' style="color:#%02x%02x%02x"', round(255 * color));
-end
-s = ['<section class="card"><p class="muted"' style '>' gbd.ui.esc(text) '</p></section>'];
+function html = notePage(varargin)
+% A page of the FEA detail holding one muted line, in the look of the trace's detail
+% (gbd.tools.design.TracePage): notePage(text) or notePage(text, color), color RGB.
+html = gbd.tools.design.TracePage.pageHtml(gbd.tools.design.TracePage.placeholderHtml(varargin{:}));
 end
 
 function html = feaErrorPage(message, lang, color)
 % The FEA detail of an error: its message after ui_fea_error, in color.
-html = tracePage(placeholder(sprintf(gbd.ui.str('ui_fea_error', lang), message), color));
+html = notePage(sprintf(gbd.ui.str('ui_fea_error', lang), message), color);
 end
 
 function html = headerHtml(lang, badge)
@@ -3523,124 +2982,6 @@ function L = designOf(res)
 L = [];
 if ~isempty(res) && ~isempty(res.R) && isfield(res.R, 'best')
     L = res.R.best;
-end
-end
-
-function P = drawnPoints(ax)
-% Every point drawn in ax (n x 3, data units): the vertices of its surfaces, patches and
-% lines and the anchors of its texts placed in data units; none with a NaN.
-P = zeros(0, 3);
-for h = reshape(findobj(ax, 'Type', 'surface'), 1, [])
-    [x, y, z] = deal(h.XData, h.YData, h.ZData);
-    if isvector(x) && ~isequal(size(x), size(z))
-        [x, y] = meshgrid(x, y);
-    end
-    P = [P; x(:), y(:), z(:)]; %#ok<AGROW>
-end
-for h = reshape(findobj(ax, 'Type', 'patch'), 1, [])
-    V = h.Vertices;
-    V(:, end + 1:3) = 0;
-    P = [P; V]; %#ok<AGROW>
-end
-for h = reshape(findobj(ax, 'Type', 'line'), 1, [])
-    z = h.ZData;
-    if isempty(z)
-        z = zeros(size(h.XData));
-    end
-    P = [P; h.XData(:), h.YData(:), z(:)]; %#ok<AGROW>
-end
-for h = reshape(findobj(ax, 'Type', 'text'), 1, [])
-    if strcmp(h.Units, 'data')
-        q = h.Position;
-        q(end + 1:3) = 0;
-        P = [P; q]; %#ok<AGROW>
-    end
-end
-P = P(all(isfinite(P), 2), :);
-end
-
-function [back, right, up] = viewBasis(az, el)
-% Unit vectors of the view (az, el) of MATLAB (view) in the camera's space: from the
-% target toward the camera, and the right and the up of the screen.
-back = [sind(az) * cosd(el), -cosd(az) * cosd(el), sind(el)];
-right = [cosd(az), sind(az), 0];
-up = cross(right, -back);
-end
-
-function [c, r] = enclosingSphere(P)
-% The smallest sphere around the points P (n x 3): its centre c and radius r. The search
-% (fminsearch from the middle of their box, run again from where it stopped) looks at the
-% vertices of their convex hull only, or at all points when no hull can be made; r is
-% then the largest distance from c to any point, so the sphere holds every point
-% whatever the search reached.
-c = [0 0 0];
-r = 0;
-if isempty(P)
-    return
-end
-c = (min(P, [], 1) + max(P, [], 1)) / 2;
-H = P;
-try
-    H = P(unique(convhulln(P)), :);
-catch                                       % flat, or too few points: all of them
-end
-far = @(x) max(sum((H - x) .^ 2, 2));
-s = sqrt(far(c));
-if s > 0
-    opts = optimset('Display', 'off', 'TolX', 1e-7 * s, 'TolFun', 1e-10 * s ^ 2, ...
-        'MaxFunEvals', 4000, 'MaxIter', 4000);
-    for pass = 1:3
-        c = fminsearch(far, c, opts);
-    end
-end
-r = sqrt(max(sum((P - c) .^ 2, 2)));
-end
-
-function L = lightsOf(ax)
-% The lights of ax where they stand to its camera, in the camera's space (data units
-% divided by the data aspect ratio): for each its handle, whether it is local, and q, its
-% offset from the camera's target along the right, the up and the back of the screen in
-% units of the camera's distance (a local light; the headlight is [0 0 1]), or its
-% direction along them (a light at infinity).
-dar = ax.DataAspectRatio;
-target = ax.CameraTarget ./ dar;
-dist = norm(ax.CameraPosition ./ dar - target);
-v = ax.View;
-[back, right, up] = viewBasis(v(1), v(2));
-L = struct('h', {}, 'local', {}, 'q', {});
-for h = reshape(findobj(ax, 'Type', 'light'), 1, [])
-    w = h.Position ./ dar;
-    local = strcmp(h.Style, 'local');
-    if local
-        w = (w - target) / dist;
-    else
-        w = w / norm(w);
-    end
-    L(end + 1) = struct('h', h, 'local', local, 'q', [w * right.', w * up.', w * back.']); %#ok<AGROW>
-end
-end
-
-function h = legendProxies(ax, parts)
-% Copies of the objects parts in ax, without data: a legend of them shows the parts as
-% they are drawn, and is not drawn again when the camera of the parts' axes moves.
-h = gobjects(size(parts));
-for k = 1:numel(parts)
-    h(k) = copyobj(parts(k), ax);
-    switch h(k).Type
-        case 'patch'
-            set(h(k), 'Faces', [], 'Vertices', []);
-        case 'surface'
-            set(h(k), 'XData', nan(2), 'YData', nan(2), 'ZData', nan(2), 'CData', nan(2));
-        otherwise
-            set(h(k), 'XData', NaN, 'YData', NaN, 'ZData', NaN);
-    end
-    h(k).Tag = '';
-end
-end
-
-function deleteIfThere(file)
-if isfile(file)
-    delete(file);
 end
 end
 

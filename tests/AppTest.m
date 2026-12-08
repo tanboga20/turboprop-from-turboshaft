@@ -1906,14 +1906,6 @@ f(code, k, K);
 seen('message') = d.Message; %#ok<NASGU> a handle: the caller reads it
 end
 
-function res = undrawable(res)
-% A result the app cannot show: no formula of its trace can be drawn (texImage raises
-% gbd:report:tex), so it fails in the trace, after the other views took it.
-for k = 1:numel(res.trace)
-    res.trace(k).formula_tex = '\notacommand{x}';
-end
-end
-
 function res = undrawableEntry(res, k)
 % A result whose trace entry k has a formula the interpreter cannot draw; the others draw.
 res.trace(k).formula_tex = '\notacommand{x}';

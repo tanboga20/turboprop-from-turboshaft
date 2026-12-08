@@ -304,8 +304,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistoryShowButton
         HistoryDeleteButton
         HistoryClearButton
-        ResultCard              % uihtml card of the selected design
-        SummaryTable            % the selected design of each group (planet count)
         ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
         ArchitectureDetail      % the whole state of the row selected in it
         ViewAxes
@@ -335,6 +333,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
     properties (Dependent, SetAccess = private)
         % the components of the pages of the design result: reading one builds its page
         % (toolPage) when it is not yet built
+        ResultCard              % uihtml: the card of the selected design (design.result)
+        SummaryTable            % the selected design of each group (planet count)
         TraceTree               % the trace (design.trace): a node per trace entry
         TraceDetail             % uihtml: the selected trace entry
     end
@@ -455,11 +455,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
         MENU_WIDTH = 260                    % the menu column, pixels (0 collapsed)
         ENGINE_WIDTH = 560                  % the column of the input steps, pixels
         GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
-        HOSTED = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
+        HOSTED = {'design.engine', 'design.arch', 'design.view', ...
             'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages built with the window (hostPage)
-        RESULT_PAGES = {'design.trace'}     % the pages that show the design result, in
-                                % the order they render it, built at the first result
+        RESULT_PAGES = {'design.result', 'design.trace'}    % the pages that show the
+                                % design result, in the order they render it, built at
+                                % their first opening or the first result
         STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
             'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
         START_TOOL = 'design.engine'
@@ -781,7 +782,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function t = summaryTable(app)
-            t = app.SummaryTable.Data;
+            P = toolPage(app, 'design.result');
+            t = P.summaryTable();
         end
 
         function t = architectureTable(app)
@@ -1212,8 +1214,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     buildEnginePage(app, root);
                 case 'design.arch'
                     buildArchPage(app, root);
-                case 'design.result'
-                    buildResultPage(app, root);
                 case 'design.view'
                     buildViewPage(app, root);
                 case 'design.history'
@@ -1244,6 +1244,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
     % ================================================================ the pages' components
     methods
+        function h = get.ResultCard(app)
+            h = toolPage(app, 'design.result').ResultCard;
+        end
+
+        function h = get.SummaryTable(app)
+            h = toolPage(app, 'design.result').SummaryTable;
+        end
+
         function h = get.TraceTree(app)
             h = toolPage(app, 'design.trace').TraceTree;
         end
@@ -1624,21 +1632,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 gbd.ui.str('ui_tip_derived', lang)});
             app.Fields.(d.id) = h;
             app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
-        end
-
-        function buildResultPage(app, root)
-            % The design result: the card of the selected design, the table of the
-            % selected design of each group.
-            g = uigridlayout(root, [3 1], 'RowHeight', {104, 'fit', '1x'}, ...   % renderCard sets row 1
-                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', app.BG);
-            app.ResultCard = uihtml(g);
-            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
-            bindText(app, title, 'Text', 'ui_table_title');
-            app.SummaryTable = uitable(g, 'RowName', {}, 'FontSize', 13, 'Data', summaryRows([]), ...
-                'ColumnWidth', {100, 'auto', 'auto', 80, 90, 'auto'});
-            bind(app, app.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
-                {'ui_col_group', 'ui_col_teeth', 'ui_col_modules', 'ui_col_i', 'ui_col_mass', ...
-                'ui_col_state'}, 'UniformOutput', false));
         end
 
         function buildArchPage(app, root)
@@ -2499,9 +2492,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
     methods (Access = private)
         function refreshRun(app)
             % Compute and the reset buttons, the status under them, the stale marks of the
-            % menu and the page title, the card, the outputs, the badge of the title bar
-            % and the actions of the history; the pages told when the design result
-            % arrived, went or went stale.
+            % menu and the page title, the outputs, the badge of the title bar and the
+            % actions of the history; the pages told when the design result arrived, went
+            % or went stale.
             ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
                 && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
             setIf(app.ComputeButton, 'Enable', onOff(ready));
@@ -2518,7 +2511,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             for j = 1:size(buttons, 1)
                 setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
             end
-            renderCard(app, app.Result, stale);
             labelView(app, app.Result, stale);
             refreshHeader(app);
             seen = [app.ResultVersion, stale];
@@ -2688,9 +2680,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function renderResults(app, res)
             % Every view of the result res as just run (not stale): the card, the table,
             % the comparison of the architectures, the 3-D view and the trace; [] for none.
-            renderCard(app, res, false);
-            app.SummaryTable.Data = summaryRows(res, app.Lang);
-            styleSelectedRow(app);
             app.ArchView.update(res, app.Lang);
             drawView(app, res);
             stale = ~isempty(res) && res.revision ~= app.Reg.revision();
@@ -2704,8 +2693,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function relabelResults(app)
             % The result's texts in the language of the interface (setLanguage); the row
             % selected in the comparison of the architectures stays selected.
-            app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
-            styleSelectedRow(app);
             selected = app.ArchitectureTable.Selection;     % the row the user selected
             app.ArchView.update(app.Result, app.Lang);      % stays, with its state
             if ~isempty(selected) && selected(1) <= height(app.ArchitectureTable.Data)
@@ -2713,62 +2700,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.ArchitectureTable.SelectionChangedFcn(app.ArchitectureTable, []);
             end
             labelView(app, app.Result, resultsStale(app));
-        end
-
-        function renderCard(app, res, stale)
-            % The card of the design result for res, its height following its content
-            % (cardHeight).
-            lang = app.Lang;
-            % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
-            % case leaves the T700 study, the CS 23 sentence when MTOW_kg is above
-            % 8,618 kg
-            notice = '';
-            if ~isempty(res) && ~isempty(res.trace)
-                notice = gbd.lib.studyNotice(res.params, res.arch, lang);
-            end
-            rows = cell(0, 2);
-            kind = 'muted';
-            if isempty(res)
-                [title, badge, note] = deal(gbd.ui.str('ui_card_none_title', lang), {}, ...
-                    gbd.ui.str('ui_card_none_note', lang));
-            else
-                badge = {gbd.ui.str('ui_badge_current', lang), 'ok'};
-                if stale
-                    badge = {gbd.ui.str('ui_badge_stale', lang), 'warn'};
-                elseif ~res.ok
-                    badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
-                end
-                if res.ok
-                    % the lines of the selected design: those before the first heading
-                    [~, rows] = gbd.report.summaryText(res, lang);
-                    heading = find(cellfun(@isempty, rows(:, 2)), 1);
-                    if ~isempty(heading)
-                        rows = rows(1:heading - 1, :);
-                    end
-                    [title, note] = deal(gbd.ui.str('ui_card_title', lang), gbd.ui.str('ui_card_note', lang));
-                else
-                    [title, note, kind] = deal(gbd.ui.str('ui_card_fail_title', lang), ...
-                        res.(messageField(lang)), 'fail');
-                end
-            end
-            grid = app.ResultCard.Parent;
-            height = cardHeight(app.ResultCard.Position(3), rows, notice, note, strcmp(kind, 'fail'));
-            if ~isequal(grid.RowHeight{1}, height)
-                grid.RowHeight{1} = height;
-            end
-            setIf(app.ResultCard, 'HTMLSource', gbd.ui.cardHtml('Title', title, 'Badge', badge, ...
-                'Rows', rows, 'Notice', notice, 'Note', note, 'NoteKind', kind));
-        end
-
-        function styleSelectedRow(app)
-            % The row of the selected design, highlighted.
-            t = app.SummaryTable;
-            removeStyle(t);
-            k = find(t.Data.state == string(gbd.ui.str('ui_row_selected', app.Lang)));
-            if ~isempty(k)
-                addStyle(t, uistyle('BackgroundColor', [0.890 0.965 0.918], 'FontColor', app.GREEN, ...
-                    'FontWeight', 'bold'), 'row', k);
-            end
         end
 
         function drawView(app, res)
@@ -3337,75 +3268,12 @@ else
 end
 end
 
-function h = cardHeight(width, rows, notice, note, fail)
-% The height [pixels] of a card of gbd.ui.cardHtml in a component of the given width,
-% estimated from its content: the paddings of the page (2 + 8) and the card (2 x 14)
-% and the heading (22); each row (13 px text, 17.3 px a line, 7 px of padding above and
-% below it and a 1 px border) with the lines its name and value take at about 7 pixels
-% a character over the text width of the card, the component's less the paddings of
-% the page and the card (2 x (3 + 18)); the notice (12 px text at a line height of 1.45,
-% 17.4 px a line, in a box with 8 px of padding above and below and 10 px at each side,
-% 10 px of margin above it) and the note (the same text, 10 px of margin above it; in
-% the same box when fail, the message of a failed run), each line of them (the note
-% keeps its line breaks) at about 6.3 pixels a character; and a few pixels of slack.
-% A text longer than its estimate scrolls in the card (gbd.ui.cardHtml).
-inner = max(width - 2 * (3 + 18), 200);
-h = 2 + 8 + 2 * 14 + 22;
-for k = 1:size(rows, 1)
-    h = h + 15 + 17.3 * textLines([rows{k, 1} '  ' rows{k, 2}], 7, inner);
-end
-if ~isempty(notice)
-    h = h + 10 + 16 + 17.4 * textLines(notice, 6.3, inner - 20);
-end
-if ~isempty(note)
-    h = h + 10 + 16 * fail + 17.4 * textLines(note, 6.3, inner - 20 * fail);
-end
-h = ceil(h + 6);
-end
-
-function n = textLines(s, perChar, width)
-% The lines the text s takes at perChar pixels a character over width pixels: each of
-% its own lines (it keeps its line breaks) at least one.
-n = sum(max(1, ceil(perChar * strlength(splitlines(string(s))) / width)));
-end
-
 function f = messageField(lang)
 % The field of a run result that holds its message in lang.
 if strcmp(lang, 'tr')
     f = 'message';
 else
     f = 'message_en';
-end
-end
-
-function t = summaryRows(res, lang)
-% The summary table: one row per group of the result (R.groups, such as the planet
-% counts), the design selected within the limits (R.best_N) described by its
-% architecture (gbd.arch.catalog) in the format of lang, the selected one (R.best)
-% marked; a group without one gives the reason in its state (gbd.report.emptyGroupText).
-% Empty without a successful run.
-names = {'group', 'teeth', 'modules', 'i', 'mass', 'state'};
-t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
-    'VariableNames', names);
-if isempty(res) || ~res.ok
-    return
-end
-R = res.R;
-a = gbd.arch.byCode(res.catalog, res.arch);
-for j = 1:numel(R.groups)
-    L = R.best_N{j};
-    if isempty(L)
-        row = {R.groups(j).label, "", "", "", "", gbd.report.emptyGroupText(R, j, lang)};
-    else
-        d = a.describe(L, lang);
-        state = "";
-        if isequaln(L, R.best)
-            state = gbd.ui.str('ui_row_selected', lang);
-        end
-        row = {R.groups(j).label, d.teeth, d.modules, gbd.ui.fmt(d.ratio, lang, 'Decimals', 3), ...
-            gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), state};
-    end
-    t(end + 1, :) = cellfun(@string, row, 'UniformOutput', false); %#ok<AGROW>
 end
 end
 

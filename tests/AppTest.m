@@ -8,7 +8,8 @@ classdef AppTest < matlab.unittest.TestCase
 %   direction and the bound (a bound entered as shown resolves it), without raw ids, and
 %   its links, which go to the field; the run history (its file, its actions, its 50
 %   entries and a run whose summary fails) and the two reset buttons, which give the
-%   fresh window and the study.
+%   fresh window and the study; the list of examples at the start of step 1 (its names
+%   in both languages, an example chosen from it, then the reset and the history).
 %   The others cover the order in which the steps open, the fields
 %   (unit and live range next to each, derived values read-only with their formula as
 %   the tooltip, the inputs the sizing does not read), a library engine that clears a
@@ -638,6 +639,82 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(height(historyTable(app)), 1);
             compute(app);                                   % the study's numbers
             tc.verifyEqual(app.Result.R.best.mass.total, 78.71, 'AbsTol', 0.005);
+        end
+
+        % ---- the examples
+        function testExampleDropDown(tc)
+            % the examples at the start of step 1, each by its name in the language of
+            % the interface (the stage-level case pt6_ts1 is none of them); one chosen
+            % from the list fills the three steps with its values and sources, as
+            % gbd.lib.applyExample does, and names its propeller in the propeller list;
+            % a stand-in run of it carries the notice of the study's fixed assumptions
+            app = openApp(tc);
+            h = app.ExampleDropDown;
+            ids = {'study_t700', 'pt6a_1971', 't56_a1', 'ct7_9'};
+            tc.verifyEqual(h.ItemsData, [{''}, ids]);
+            tc.verifyEqual(h.Value, '');
+            X = gbd.lib.examples();
+            names = @(lang) cellfun(@(id) char(X.value(X.example == id & X.param == "name_" + lang)), ids, ...
+                'UniformOutput', false);
+            tc.verifyEqual(h.Items, [{gbd.ui.str('ui_choose', 'tr')}, names('tr')]);
+            tc.verifyEqual(h.Items{3}, 'PT6A (1971 üretim standardı, SAE 710433)');
+            setLanguage(app, 'en');                                 % relabelled
+            tc.verifyEqual(h.Items, [{gbd.ui.str('ui_choose', 'en')}, names('en')]);
+            tc.verifyEqual(h.Items{3}, 'PT6A (1971 production standard, SAE 710433)');
+            setLanguage(app, 'tr');
+            choose(tc, h, 'ct7_9');
+            reg = gbd.params.Registry();
+            gbd.lib.applyExample(reg, 'ct7_9');
+            S = inputState(app);
+            for id = reshape(fieldnames(S.values), 1, [])
+                tc.verifyTrue(isequaln(S.values.(id{1}), reg.value(id{1})), id{1});
+                tc.verifyEqual(S.sources.(id{1}), reg.source(id{1}), id{1});
+            end
+            tc.verifyEqual(app.Fields.engine_id.Value, 'ct7_9');
+            tc.verifyEqual(app.PropellerDropDown.Value, 'hc_e5b5_e12902');
+            tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
+            tc.verifyEmpty(getConflicts(app));
+            tc.verifyTrue(isComputeEnabled(app));
+            % the source in the tooltip names the example in the language of the interface
+            tip = @() strjoin(cellstr(app.Fields.axis_layout.Tooltip), ' ');
+            tc.verifySubstring(tip(), 'örnek: ct7_9 (');
+            setLanguage(app, 'en');
+            tc.verifySubstring(tip(), 'example: ct7_9 (');
+            setLanguage(app, 'tr');
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(gbd.ui.str('note_study_fixed', 'tr')));
+        end
+
+        function testExampleThenResetAndHistory(tc)
+            % with an example applied the reset and the history work as ever: a run keeps
+            % the example's values and sources in the history; "Hepsini temizle" gives
+            % the fresh window, every input back to its default and the example and
+            % propeller lists back to their prompt; the history loads the example's
+            % inputs again
+            app = openApp(tc);
+            applyExample(app, 't56_a1');
+            tc.verifyEqual(app.ExampleDropDown.Value, 't56_a1');
+            tc.verifyEqual(app.PropellerDropDown.Value, 't56a1_prop');
+            example = inputState(app);
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            kept = app.History(1).inputs.sources;                   % the inputs, no derived value
+            tc.verifyEqual(kept, rmfield(example.sources, setdiff(fieldnames(example.sources), fieldnames(kept))));
+            tc.verifyNumElements(fieldnames(kept), 32);
+            app.ConfirmFcn = @(varargin) varargin{5}{1};
+            press(app.ClearAllButton);
+            verifySameInputs(tc, app, openApp(tc));
+            tc.verifyEqual(app.ExampleDropDown.Value, '');
+            tc.verifyEqual(app.PropellerDropDown.Value, '');
+            loadHistoryInputs(app, 1);
+            S = inputState(app);
+            tc.verifyTrue(isequaln(S.values, example.values));
+            tc.verifyEqual(S.sources, example.sources);
+            tc.verifyEqual(app.ExampleDropDown.Value, '');          % the list names no example
+            tc.verifyTrue(isComputeEnabled(app));
         end
 
         function testResultsMarkedStaleAfterDriverChange(tc)      % stale until the next run

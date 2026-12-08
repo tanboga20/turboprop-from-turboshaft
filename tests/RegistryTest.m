@@ -129,7 +129,7 @@ classdef RegistryTest < matlab.unittest.TestCase
             tc.verifyEqual({defs.unit}, T(:, 4)');
             tc.verifyEqual({defs.type}, T(:, 5)');
             % the architectures are those of the catalog, after auto
-            choices = struct('engine_id', {{'study_t700', 'custom'}}, ...
+            choices = struct('engine_id', {{'study_t700', 'pt6a_1971', 't56_a1', 'ct7_9', 'custom'}}, ...
                 'aircraft_type', {{'uav', 'crewed'}}, 'axis_layout', {{'offset', 'coaxial', 'any'}}, ...
                 'prop_rotation', {{'same', 'opposite', 'any'}}, ...
                 'architecture', {[{'auto'}, {gbd.arch.catalog().code}]}, ...
@@ -153,6 +153,12 @@ classdef RegistryTest < matlab.unittest.TestCase
                     tc.verifyEmpty([d.lo d.hi], d.id);
                 end
             end
+            % every engine but a custom one is an entry of the engine library, which
+            % names it; those of the examples are the examples' engines
+            E = gbd.lib.engines();
+            tc.verifyEqual(sort(cellstr(E.id))', sort(setdiff(choices.engine_id, {'custom'})));
+            X = gbd.lib.examples();
+            tc.verifyEqual(sort(X.value(X.param == "engine_id"))', sort(string(setdiff(choices.engine_id, {'custom'}))));
             % the tooth of the first stage of M1, helical unless spur is chosen; the
             % names of its choices give the helix angle
             tooth = defs(strcmp({defs.id}, 'stage1_tooth'));

@@ -2,7 +2,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
 %FEAVIEWTEST The FEA (T700) view: the audited finite-element results of the earlier
 %   project's T700 example (data/fea_t700, read by gbd.fea.load), their cards, the list
 %   of the results not shown, the two figures drawn from the set's data files, the
-%   number format of the values (gbd.ui.fmtNumbers) and the last tab of the app.
+%   number format of the values (gbd.ui.fmtNumbers) and the last design tool of the app.
 %   The set is checked against the MD5 table of its KAYNAK.md; the error paths run on
 %   broken copies of it in a temporary folder. Expected numbers are written by hand.
 %   Each app test opens its own hidden window and closes it.
@@ -250,15 +250,17 @@ classdef FeaViewTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(src, 'Düzlem dışı mod'));
         end
 
-        % ---- the tab of the app
+        % ---- the tool of the app
         function testAppTabForStudy(tc)
             D = gbd.fea.load();
             N = height(D.items);
             app = openApp(tc);
             applyLibrary(app, 'study_t700');                                % no run needed
-            tc.verifyNumElements(app.TabGroup.Children, 7);
-            tc.verifyTrue(app.TabGroup.Children(end) == app.FeaTab);       % seventh and last, after the history
-            tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'tr'));
+            T = gbd.tools.catalog();
+            ids = toolIds(app, 'design');
+            tc.verifyEqual(ids, {T(strcmp({T.group}, 'design')).id});      % every design tool hosted
+            tc.verifyEqual(ids(end - 1:end), {'design.history', 'design.fea'});    % last, after the history
+            tc.verifyEqual(toolTitle(app, 'design.fea'), gbd.ui.str('tool_design_fea_title', 'tr'));
             verifyIntro(tc, app, 'tr');
             g = app.FeaTree.Parent;
             tc.verifyEqual(g.RowHeight{1}, 'fit');
@@ -282,7 +284,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             tc.verifyEqual(feaDetailHtml(app), html);
             tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);
             setLanguage(app, 'en');
-            tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'en'));
+            tc.verifyEqual(toolTitle(app, 'design.fea'), gbd.ui.str('tool_design_fea_title', 'en'));
             tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);          % the selection is kept
             tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_en(7))]);
             tc.verifyEqual({app.FeaTree.Children.Text}, gbd.fea.nodeTexts(D, 'en'));
@@ -325,7 +327,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             D = gbd.fea.load();
             N = height(D.items);
             head = @(lang) extractBefore(gbd.ui.str('ui_fea_error', lang), '%s');
-            % (a) a set that cannot be loaded: the window opens, the tab says why, in red
+            % (a) a set that cannot be loaded: the window opens, the page says why, in red
             app = openApp(tc, 'FeaFolder', brokenCopy(tc, 'items.csv', 'FE-02;2;', 'FE-01;2;'));
             applyLibrary(app, 'study_t700');
             tc.verifyEqual(feaNodeCount(app), 0);
@@ -479,7 +481,7 @@ end
 end
 
 function verifyNote(tc, app, lang)
-% The tab of an engine other than the T700 study: no nodes, the sentences above and the
+% The page of an engine other than the T700 study: no nodes, the sentences above and the
 % tree hidden, the note in the detail, which names the engine to choose to see the results.
 tc.verifyEqual(feaNodeCount(app), 0);
 g = app.FeaTree.Parent;

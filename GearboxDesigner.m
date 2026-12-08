@@ -2,7 +2,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %GEARBOXDESIGNER Preliminary design of turboprop reduction gearboxes: the app window.
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
 %   hidden (tests), GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
-%   folder (gbd.fea.load; tests) and GearboxDesigner(..., 'HistoryFile', file) keeps the
+%   folder (gbd.fea.load; tests), GearboxDesigner(..., 'Tools', T) lists the tools of T in
+%   place of gbd.tools.catalog() (tests; T holds the tools of HOSTED, else gbd:shell:tool)
+%   and GearboxDesigner(..., 'HistoryFile', file) keeps the
 %   run history in file ('' keeps it in memory only). Without it a visible window keeps
 %   it in the user's file, <LOCALAPPDATA>/GearboxDesigner/history.mat (under tempdir when
 %   that folder is not set), and a hidden one in memory only, so tests and the self-test
@@ -10,7 +12,39 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   Opened from the repository folder without gbd_setup (the legacy sizing not on the
 %   path), it runs gbd_setup itself; the executable has its path built in.
 %
-%   Left: the three input steps of the parameter model (gbd.params.Registry): 1 design
+%   The window is a shell of tools. Its title bar holds the menu button (≡, as Ctrl+B),
+%   the header, the search button ("Ara (Ctrl+K)", as Ctrl+K) and the language; under it
+%   the menu (Menu, a uitree) stands beside the content area, and the status bar runs
+%   along the bottom. The menu lists the tools of the catalog (gbd.tools.catalog) under a
+%   node per group, in the order of GROUPS (design, calc, cad, production, reports; a
+%   group without tools is not shown), the NodeData of a node its id; a click on a tool
+%   opens it, a click on a group keeps the open tool. Ctrl+B or the menu button
+%   collapses the menu column to nothing and expands it again. Ctrl+K or the search
+%   button shows the search in place of the menu (a collapsed menu opens while it
+%   shows): the tools whose title, summary or keywords in the language of the interface
+%   hold the text typed, the case and the dotted and dotless i of Turkish folded
+%   (gbd.tools.search), a line each; Enter opens the first one (R2023b also takes the
+%   field losing the focus for Enter: a click on another line then opens that line's
+%   tool), a click a line's tool, Esc closes the search and changes nothing else. The
+%   content area shows the title and summary of the open tool (PageTitle) over its
+%   page; every page stands in a borderless panel in the one cell of the area, only the
+%   open tool's visible. Today's pages (HOSTED) are built with the window, as its code
+%   reaches their components at any time (their classes call hostPage); any other page
+%   at its first opening, a calculator's as gbd.tools.CalcPage, any other by the build
+%   of its entry, and kept. Opening a tool tells the page left (shown(P, false)) and
+%   the one opened (shown(P, true)); a language switch relabels every page built, and a
+%   design result shown, dropped or gone stale is told to each (designChanged). The
+%   window opens on the engine and mission (design.engine); a run started there that
+%   gives a design opens the design result, one started on another tool leaves that
+%   tool open. While a result is stale, the tools that show it (STALE_TOOLS) carry the
+%   stale mark in the menu and in the page title. The status bar names the state of the
+%   job: "Hazır", during a run "Hesaplanıyor: M2 aranıyor (2/3)…" (the progress of
+%   gbd.run), then "Son sonuç: 14:32" (the time of ClockFcn) or, in red, "Son hesap
+%   başarısız"; a page's text (setStatus) or error (reportError) stands until the next
+%   event of the job. The slots other tools add follow it at the right (addStatusSlot).
+%
+%   The engine's page (design.engine), a column of ENGINE_WIDTH pixels: the three input
+%   steps of the parameter model (gbd.params.Registry): 1 design
 %   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
 %   steps 1..k are complete (Registry.stepComplete); as a rule bounds an input only by
 %   inputs of its own or an earlier step (gbd.params.definitions), a conflict never
@@ -55,22 +89,24 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   before the first run; none either when even that cannot be shown, the last result
 %   then dropped), so no view shows a result the others do not; when the views fail
 %   after a run, the result is dropped, and when not even that can be shown the error
-%   alone stands in red under Compute. Middle: tabs with
-%   the summary (a card of the selected design, the lines of gbd.report.summaryText
+%   alone stands in red under Compute. The other pages of the design: the design
+%   result (design.result: a card of the selected design, the lines of gbd.report.summaryText
 %   before its first heading, and the selected design of each group of the result; the
 %   card shows the notice of gbd.lib.studyNotice(res.params, res.arch, lang): the study's
 %   fixed load and layout assumptions, not scaled, when the case leaves the T700 study,
 %   and the CS 23 sentence when MTOW_kg is above 8,618 kg; its height follows an estimate
 %   of its content, its rows, notice and note at the width of the card, and it scrolls
 %   when its content is taller), the comparison of the architectures
-%   (gbd.ui.architectureView: one row per candidate of the run in catalog order, its
+%   (design.arch, gbd.ui.architectureView: one row per candidate of the run in catalog order, its
 %   axis, rotation, state, rank, mass, Δm against the selected design, label and
 %   reason, the row of the selected design highlighted, a forced run's architecture
-%   alone; the whole state of a row the user selects under the table),
-%   the 3-D view, the calculation trace (a
+%   alone; the whole state of a row the user selects under the table, the row
+%   kept over a language switch), the 3-D view (design.view), the calculation trace
+%   (design.trace: a
 %   tree of the steps and the selected entry rendered as in the HTML report,
 %   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
-%   outputs (MATLAB script, HTML report, figures). Every view shows a result of
+%   outputs (reports.report: HTML report and figures; reports.script: MATLAB script;
+%   both show the output folder and the message of the outputs). Every view shows a result of
 %   whichever architecture it holds (res.arch) through the describe and the draw of its
 %   entry in the catalog of the run (res.catalog, gbd.arch.catalog, found by
 %   gbd.arch.byCode): the tooth counts
@@ -99,7 +135,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   input ("Mimari: otomatik") until a result with a design is shown, then the short
 %   name of its architecture and the word of its label (gbd.arch.labelWord). After a
 %   run, any change of the inputs (Registry.revision) marks the results stale until the
-%   next run. The sixth tab, the history, lists every finished run, newest first, the
+%   next run. The history (design.history) lists every finished run, newest first, the
 %   last 50 (History): its time, inputs (values and sources) and summary (architecture
 %   and mode, teeth, N, mass, or the message of a run without a design), and for the
 %   runs of this session the result without the valid designs of its search. Its
@@ -112,14 +148,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   shown in red under Compute. Two windows may share one file: before each
 %   write a window reads the file again and merges it with its own list by entry (its
 %   time and a random id written with it), so the runs of the other window stay, and a
-%   run deleted or cleared in one window does not come back from the other. The last tab, FEA (T700), needs no run and
-%   is never stale: for the engine study_t700 it shows the audited finite-element
+%   run deleted or cleared in one window does not come back from the other. The FEA
+%   (T700) page (design.fea) needs no run and is never stale: for the engine study_t700 it shows the audited finite-element
 %   results of the earlier project's T700
 %   example (gbd.fea; its detailed design, not the app's preliminary design, as the
 %   sentences above the tree say) and the results not shown with their reasons, for any
 %   other engine a note; a set that cannot be read or a figure that cannot be drawn is a
-%   red message in the tab. Every text comes from the dictionary data/strings.csv
-%   (gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
+%   red message on the page. Every text comes from the dictionary (data/strings.csv and
+%   the files of data/strings, gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
 %   typed numbers are read with gbd.ui.parseNum).
 %
 %   Public methods (test hooks):
@@ -175,15 +211,43 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     file = exportReport(app, folder)    folder: gearbox_design.m (in Turkish),
 %     files = exportFigures(app, folder)  report/index.html and figures/*.png (in the
 %                                   language of the interface). Without folder the
-%                                   folder chosen in the Outputs tab is used, else
+%                                   folder chosen on the output pages is used, else
 %                                   FolderFcn asks (nothing is written when it is
 %                                   cancelled). gbd:app:outputs when there is no
 %                                   result, it is stale, or (figures) it has nothing
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
-%   The components are read-only properties (the FEA tab's FeaTab, FeaIntro, FeaTree and
-%   FeaDetail too, and ArchTab, ArchitectureTable and ArchitectureDetail of the tab of
-%   the architectures), as are Lang, Result (the last gbd.run result that was shown, []
+%   The shell (test hooks):
+%     openTool(app, id)             opens tool id (gbd:shell:tool for an id of no tool)
+%     id = currentTool(app)         the open tool
+%     s = toolTitle(app, id)        the text of its menu node, with the stale mark
+%     P = toolPage(app, id)         its page, and the panel of the page; both build the
+%     h = pageRoot(app, id)         page when it is not yet built
+%     ids = toolIds(app, group)     the tools of group in menu order
+%     ids = builtTools(app)         the tools whose page is built, in menu order
+%     shortcut(app, keys)           'ctrl+k', 'ctrl+b' or 'escape'; others do nothing
+%     ids = searchTools(app, text)  opens the search with text: the tools it lists
+%     openSearchResult(app, k)      opens the k-th tool the search lists
+%     tf = isMenuCollapsed(app)
+%     addStatusSlot(app, key, 'Action', fcn)    a slot of the status bar: a button
+%     setStatusSlot(app, key, text, tone, tip)  calling fcn() (a label without
+%     removeStatusSlot(app, key)    Action), its text in tone ('info', 'ok' or 'error')
+%                                   with its tooltip; gbd:shell:slot for a key added
+%                                   twice or unknown (StatusSlots holds them by key)
+%   The context API, what a page reaches the window by (as StubContext.API lists it):
+%   language, designResult, designStale, toolInputs and setToolInputs, toolResult and
+%   setToolResult (by tool id, [] before any), setStatus(app, text, tone),
+%   reportError(app, err), copyText(app, text), askSaveFile(app, ext, name) and
+%   askOpenFile(app, ext) ('' when the user gives up), confirmAction(app, text, yes),
+%   openTool, currentTool, goToInput(app, id) (the engine's page opened, the field of
+%   input id shown as a conflict's link shows it), [ok, why] = printPdf(app, htmlFile,
+%   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone).
+%   The hidden hostPage(app, P) builds a page of today's window in its panel.
+%   The components are read-only properties (FeaIntro, FeaTree and FeaDetail of the FEA
+%   page too, ArchitectureTable and ArchitectureDetail of the comparison, and the
+%   shell's MenuButton, SearchButton, Menu, SearchField, SearchList, PageTitle,
+%   StatusBar and StatusSlots), as are Lang, LastError (the last unexpected error, of a
+%   page, a run or a callback), Result (the last gbd.run result that was shown, []
 %   before the first run or after a result was dropped), RunCount (gbd.run calls),
 %   ProgressDialog (the progress dialog while a run is going on in a visible window),
 %   the hidden ProgressLog (the codes the progress of the last run named, in order),
@@ -195,7 +259,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   ConfirmFcn (default @uiconfirm) what a clearing asks with, ViewFrameFcn (default
 %   drawnow limitrate) what the mouse handlers of the 3-D view draw a frame with, and
 %   ViewClockFcn (default the time in seconds) what they read the time of a wheel event
-%   or a press from: tests replace them.
+%   or a press from, ClockFcn (default the time now) what the status bar reads the time
+%   of a result from, and ClipboardFcn (clipboard), SaveFileFcn (uiputfile), OpenFileFcn
+%   (uigetfile) and PdfFcn (gbd.report.printPdf) what copyText, askSaveFile, askOpenFile
+%   and printPdf act through: tests replace them.
 %   FORMULA_WIDTH is the widest formula line of the trace view, HIGHLIGHT_COLOR the
 %   color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME, VIEW_ZOOM_RANGE,
 %   VIEW_ELEVATION and VIEW_DOUBLE_CLICK the mouse control of the 3-D view.
@@ -324,7 +391,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ViewLastPress = []      % the last left press on the 3-D view: time, pixel and
                                 % how far its drag went; [] after any other press
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
-        FeaShown = {}           % the {engine_id, Lang} the FEA tab was built for
+        FeaShown = {}           % the {engine_id, Lang} the FEA page was built for
         FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
                                 % item (gbd.fea.figureImage), kept for the session
         StepsGrid               % the scrollable grid of the three steps
@@ -332,7 +399,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistorySynced = {}      % keys of the entries of the file when this window last
                                 % read or wrote it (historyKeys)
         HighlightTimer = []     % ends the highlight of a field
-        ArchView                % gbd.ui.architectureView in the tab of the architectures
+        ArchView                % gbd.ui.architectureView on the comparison's page
         ReadBy = struct()       % input id -> the codes of the architectures that read it
         UnlockedStep = 0        % a locked step opened from a conflict, while the
         UnlockedRevision = NaN  % inputs are those it was opened with
@@ -422,7 +489,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
             app.Engines = gbd.lib.engines();
-            try                                     % a set it cannot read: its tab says why
+            try                                     % a set it cannot read: its page says why
                 app.Fea = gbd.fea.load(p.Results.FeaFolder);
             catch err
                 app.Fea = err;
@@ -1136,13 +1203,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
     methods (Hidden)
         function viewPress(app, pos, kind)
             % A button pressed at pos (figure pixels) with the SelectionType kind. Over
-            % the 3-D view, its tab selected and a drawing shown: 'normal' (left button)
+            % the 3-D view, its tool open and a drawing shown: 'normal' (left button)
             % starts a rotation, 'alt' (right button) and 'extend' (shift + left, middle
             % button) a pan, a double-click resets the view. R2023b gives 'open' only to
             % a second press on the very same pixel within 400 ms, so a second left
             % press within VIEW_DOUBLE_CLICK seconds and pixels of a first one whose
             % drag went no farther is a double-click too. Elsewhere nothing, so the
-            % other tabs and controls keep their mouse. A press ends a drag whose
+            % other pages and controls keep their mouse. A press ends a drag whose
             % release never came.
             endViewDrag(app);
             last = app.ViewLastPress;
@@ -2586,7 +2653,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function renderCard(app, res, stale)
-            % The card of the summary tab for res, its height following its content
+            % The card of the design result for res, its height following its content
             % (cardHeight).
             lang = app.Lang;
             % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
@@ -2708,7 +2775,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % view angle at which the sphere with VIEW_MARGIN room fills the smaller
             % side of the axes (an orthographic view angle spans that side, whatever
             % the aspect). The size of the axes plays no part, so a drawing made while
-            % its tab is hidden, or the axes not laid out, fits as one made in view; no
+            % its page is hidden, or the axes not laid out, fits as one made in view; no
             % part leaves the view at any orientation. lights (lightsOf) are the
             % drawing's lights where they stand to its own camera; applyViewCamera keeps
             % them there, so they move with the camera.
@@ -3197,7 +3264,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ FEA (T700)
     methods (Access = private)
         function refreshFea(app)
-            % The FEA tab for the engine and the language of the interface, built again
+            % The FEA page for the engine and the language of the interface, built again
             % only when one of them changed (refresh runs after every entry): for the T700
             % study its items and the results not shown (gbd.fea), item 1 shown; a red
             % message when its set could not be read; a note for any other engine, with

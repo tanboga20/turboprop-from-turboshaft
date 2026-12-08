@@ -15,9 +15,9 @@ classdef ViewControlTest < matlab.unittest.TestCase
 %   camera. The fitted view is the smallest sphere around everything drawn, filling
 %   the smaller side of the axes: every vertex stays inside the axes at any orientation
 %   (MATLAB's own projection) and the drawing fills it nearly at the orientation where
-%   it is widest; the camera does not depend on the tab, the window's size or its
+%   it is widest; the camera does not depend on the tool open, the window's size or its
 %   aspect. Nothing happens outside the axes (the hint and the button just above it
-%   included), on another tab, without a drawing or after a failed run; a new design
+%   included), on another tool, without a drawing or after a failed run; a new design
 %   or a failed run ends a drag; the message of the empty view stays centred after a
 %   moved camera. A motion event that arrives while a frame is drawn is dropped and the
 %   release draws the last position, while no wheel event is lost; closing the window
@@ -127,14 +127,14 @@ classdef ViewControlTest < matlab.unittest.TestCase
         end
 
         function testLayoutKeepsTheHeaderOutOfTheGridOfTheAxes(tc)
-            % the tab's grid has two rows, 'fit' and '1x': the header grid (caption,
+            % the page's grid has two rows, 'fit' and '1x': the header grid (caption,
             % hint and button) alone in the first, a borderless panel alone in the
             % second; the axes and the overlay of its legend share one cell of the
             % panel's grid. (In R2023b a second 'fit' row above a uiaxes in one grid is
             % drawn in the middle of the axes, and the drawing paints over the whole
             % grid of its axes when zoomed: the panel keeps it in its cell.)
             app = tc.App;
-            g = app.ViewTab.Children;
+            g = pageRoot(app, 'design.view').Children;
             tc.assertNumElements(g, 1);
             tc.verifyEqual(g.RowHeight, {'fit', '1x'});
             head = app.ViewHint.Parent;
@@ -359,8 +359,8 @@ classdef ViewControlTest < matlab.unittest.TestCase
             tc.assertNotEqual(turned.View, before.View);
             viewPress(app, places(1, :), 'open');
             tc.verifyEqual(cameraOf(ax), turned);
-            % another tab, over the place of the axes
-            app.TabGroup.SelectedTab = app.SummaryTab;
+            % another tool, over the place of the axes
+            openTool(app, 'design.result');
             viewPress(app, c, 'normal');
             viewMove(app, c + [60 0]);
             viewRelease(app, c + [60 0]);
@@ -383,7 +383,7 @@ classdef ViewControlTest < matlab.unittest.TestCase
             % a window without a drawing
             fresh = GearboxDesigner('Visible', 'off');
             tc.addTeardown(@delete, fresh);
-            fresh.TabGroup.SelectedTab = fresh.ViewTab;
+            openTool(fresh, 'design.view');
             drawnow;
             fx = fresh.ViewAxes;
             fc = centreOf(fx);
@@ -625,28 +625,28 @@ classdef ViewControlTest < matlab.unittest.TestCase
 
         function testFitDoesNotDependOnTheTab(tc)
             % the fitted camera comes from the drawing alone: a design drawn while
-            % another tab is selected, in a window of another size and aspect (a tall
+            % another tool is open, in a window of another size and aspect (a tall
             % axes instead of a wide one), gets the camera of one drawn in view, keeps it
-            % when the tab is shown and when the window is resized, and stays inside its
-            % axes. (A hidden window lays out every tab, so the size stands in for an
+            % when the tool is opened and when the window is resized, and stays inside its
+            % axes. (A hidden window lays out every page, so the size stands in for an
             % axes not laid out yet.) Closing the window during a frame raises nothing.
             app = tc.App;
             inView = cameraOf(app.ViewAxes);
             other = GearboxDesigner('Visible', 'off');
             tc.addTeardown(@delete, other);
-            other.UIFigure.Position(3:4) = [1100 900];
+            other.UIFigure.Position(3:4) = [800 900];                      % the menu takes 260 px
             enterStudy(other);
             other.RunFcn = @(~) tc.M4;
             compute(other);
-            tc.assertNotEqual(other.TabGroup.SelectedTab, other.ViewTab);
-            verifyCamera(tc, cameraOf(other.ViewAxes), inView, 'drawn with another tab selected');
-            other.TabGroup.SelectedTab = other.ViewTab;
+            tc.assertNotEqual(currentTool(other), 'design.view');
+            verifyCamera(tc, cameraOf(other.ViewAxes), inView, 'drawn with another tool open');
+            openTool(other, 'design.view');
             drawnow;
             a = other.ViewAxes.InnerPosition(3:4);
             b = app.ViewAxes.InnerPosition(3:4);
             tc.assertTrue(a(1) < a(2) && b(1) > b(2), sprintf('axes %s and %s', mat2str(a), mat2str(b)));
             verifyCamera(tc, cameraOf(other.ViewAxes), inView, 'then shown');
-            verifyInside(tc, other.ViewAxes, 'drawn with another tab selected, then shown');
+            verifyInside(tc, other.ViewAxes, 'drawn with another tool open, then shown');
             other.UIFigure.Position(3:4) = [1400 600];
             drawnow;
             verifyCamera(tc, cameraOf(other.ViewAxes), inView, 'then resized');
@@ -743,9 +743,9 @@ end
 % ---------------------------------------------------------------- helpers
 
 function show(app, res)
-% res shown in app (a run that returns it), the 3-D tab selected and laid out.
+% res shown in app (a run that returns it), the 3-D view open and laid out.
 app.RunFcn = @(~) res;
-app.TabGroup.SelectedTab = app.ViewTab;
+openTool(app, 'design.view');
 compute(app);
 drawnow;
 end

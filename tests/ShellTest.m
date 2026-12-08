@@ -168,13 +168,13 @@ classdef ShellTest < matlab.unittest.TestCase
 
         function testSearchKeyFoldsTurkishI(tc)
             tc.verifyEqual(gbd.tools.searchKey('İZ Iı iİ'), 'iz ii ii');
-            tc.verifyEqual(gbd.tools.searchKey(['i' char(775)]), 'i');                   % birleşik nokta atılır
+            tc.verifyEqual(gbd.tools.searchKey(['i' char(775)]), 'i');                   % the combining dot dropped
             tc.verifyEqual(gbd.tools.searchKey("Geçmiş"), 'geçmiş');
             T = gbd.tools.catalog();
-            tc.verifyEqual(gbd.tools.search(T, '', 'tr'), {T.id});                        % boş sorgu: hepsi, katalog sırası
+            tc.verifyEqual(gbd.tools.search(T, '', 'tr'), {T.id});                        % no text: every tool, in catalog order
             tc.verifyEqual(gbd.tools.search(T, '   ', 'en'), {T.id});
             ids = gbd.tools.search(T, 'hesap', 'tr');
-            tc.verifyEqual(ids{1}, 'design.trace');                                       % başlık başı, sonra başlık içi, sonra özet/anahtar
+            tc.verifyEqual(ids{1}, 'design.trace');                                       % a title's start first
             % the order: the start of a title, inside a title, then a summary or a
             % keyword, each in catalog order; a tool that matches nothing is left out
             S = struct('id', {'a', 'b', 'c', 'd', 'e', 'f'}, ...
@@ -205,7 +205,7 @@ classdef ShellTest < matlab.unittest.TestCase
             e = entryOf(gbd.tools.catalog(), 'design.trace');
             tc.verifyTrue(any(startsWith(app.SearchList.Items, e.title_tr)));
             shortcut(app, 'escape');
-            tc.verifyEqual(currentTool(app), 'design.engine');                            % Esc bir şey değiştirmez
+            tc.verifyEqual(currentTool(app), 'design.engine');                            % Esc changes nothing
             tc.verifyEqual(char(app.SearchField.Visible), 'off');
             tc.verifyEqual(char(app.Menu.Visible), 'on');
             setLanguage(app, 'en');
@@ -214,7 +214,7 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(currentTool(app), 'design.trace');
             tc.verifyEqual(char(app.SearchField.Visible), 'off');
             tc.verifyEqual(char(app.Menu.Visible), 'on');
-            shortcut(app, 'ctrl+b');                                                      % daralmış menüde arama açar, sonra geri daralır
+            shortcut(app, 'ctrl+b');                                                      % a collapsed menu opens for the search, then collapses
             searchTools(app, 'geç'); tc.verifyFalse(isMenuCollapsed(app));
             shortcut(app, 'escape'); tc.verifyTrue(isMenuCollapsed(app));
             shortcut(app, 'ctrl+b');

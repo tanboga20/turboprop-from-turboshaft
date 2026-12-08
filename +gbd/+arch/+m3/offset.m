@@ -1,6 +1,7 @@
-function [e, g] = offset(z, a1, a2, da, m, c_min, e_min)
+function [e, g, e_top] = offset(z, a1, a2, da, m, c_min, e_min)
 %OFFSET The smallest offset of M3 at which its two idlers clear and its four meshes phase.
 %   [e, g] = gbd.arch.m3.offset(z, a1, a2, da, m, c_min, e_min)
+%   [e, g, e_top] = gbd.arch.m3.offset(z, a1, a2, da, m, c_min, e_min)
 %
 %   The input pinion (z1 teeth) at O drives the gears (z2) of two identical idler shafts,
 %   whose pinions (z3) drive the output gear (z4) on the propeller shaft at P, the offset
@@ -18,6 +19,9 @@ function [e, g] = offset(z, a1, a2, da, m, c_min, e_min)
 %       in both planes);
 %     - e >= (d_a1 + d_a4)/2 + c_min m2 (the input shaft passes the output gear and the
 %       propeller shaft the input pinion);
+%     - α <= 90° and β <= 90°, that is e >= √|a1² − a2²| (the idlers lie between O and P,
+%       as the housing envelope of gbd.arch.m3.run takes them: a clamp of the search, so
+%       that no offset with an idler behind O or beyond P is taken);
 %     - e >= e_min, when it is given;
 %     - H(e) is an integer (the phasing: identical idlers, each pinion at the same angle
 %       to its gear, mesh with the input pinion and the output gear at once),
@@ -27,30 +31,44 @@ function [e, g] = offset(z, a1, a2, da, m, c_min, e_min)
 %       taken as best fits.
 %   The clearances of the idlers hold for y >= y_m = max(d_a2 + c_min m1, d_a3 + c_min m2)/2,
 %   which is e within [|x1 − x2|, x1 + x2], x_k = √(a_k² − y_m²), the height of the triangle
-%   having one maximum; with the other rules this interval starts at its largest lower
-%   end. H is sampled at 2000 points of it: e is its lower end when H is an integer there
+%   having one maximum; √|a1² − a2²| lies within this interval (|a1² − a2²| = |x1 − x2|
+%   (x1 + x2)), and with the other rules the interval starts at their largest lower end.
+%   H is sampled at 2000 points of it: e is its lower end when H is an integer there
 %   (within 1e-9), else the zero of H(e) − k by fzero in the first sample interval where H
 %   crosses an integer k; |H − k| <= 1e-9 is checked. A crossing back and forth between
 %   two samples is not seen (the sampling is the method of the app).
 %   g is a struct with the fields e [mm], alpha and beta [rad], y [mm], H and k (the
 %   integer of H); every field is NaN, and e NaN, when no offset meets the rules.
+%   e_top (computed only when asked for) is the largest offset that meets every rule but
+%   e_min [mm], by the same sampling of the interval without e_min from its upper end:
+%   its upper end when H is an integer there, else the zero of H − k in the last sample
+%   interval where H crosses an integer k; NaN when no offset meets the rules. An e_min
+%   above e_top leaves the pair no offset: gbd.arch.m3.run names the largest e_top of
+%   such pairs as the largest offset its layout reaches.
+%   An idler's tips pass the shafts at the centre distances, the gear the propeller shaft
+%   at a2 and the pinion the input shaft at a1, whatever e is: gbd.arch.m3.run checks
+%   them against the shaft diameters once the shafts are sized.
 
 g = struct('e', NaN, 'alpha', NaN, 'beta', NaN, 'y', NaN, 'H', NaN, 'k', NaN);
-e = NaN;
+[e, e_top] = deal(NaN);
 y_m = max(da(2) + c_min * m(1), da(3) + c_min * m(2)) / 2;
 if y_m >= min(a1, a2)
     return
 end
 x1 = sqrt(a1^2 - y_m^2);
 x2 = sqrt(a2^2 - y_m^2);
-lo = max([abs(x1 - x2), (da(1) + da(4)) / 2 + c_min * m(2), e_min]);   % NaN e_min: none
+lo = max([abs(x1 - x2), (da(1) + da(4)) / 2 + c_min * m(2), sqrt(abs(a1^2 - a2^2))]);
 hi = x1 + x2;
-if lo > hi
-    return
-end
 gg = gcd(z(2), z(3));
 H = @(x) (z(2) / gg) * (z(3) + z(4)) * cornerAngle(a2, a1, x) / pi ...
     + (z(3) / gg) * (z(1) + z(2)) * cornerAngle(a1, a2, x) / pi;
+if nargout > 2 && lo <= hi
+    e_top = topOffset(H, lo, hi);
+end
+lo = max([lo, e_min]);                      % NaN e_min: none
+if lo > hi
+    return
+end
 E = linspace(lo, hi, 2000);
 h = H(E);
 if abs(h(1) - round(h(1))) <= 1e-9
@@ -70,6 +88,28 @@ else
 end
 al = cornerAngle(a1, a2, e);
 g = struct('e', e, 'alpha', al, 'beta', cornerAngle(a2, a1, e), 'y', a1 * sin(al), 'H', H(e), 'k', k);
+end
+
+function e = topOffset(H, lo, hi)
+% The largest offset of [lo, hi] at which H is an integer, sampled as the smallest one
+% but from the upper end; NaN when the samples see no integer crossed.
+e = NaN;
+E = linspace(lo, hi, 2000);
+h = H(E);
+if abs(h(end) - round(h(end))) <= 1e-9
+    e = hi;
+    return
+end
+f = floor(h);
+j = find(f(2:end) ~= f(1:end - 1), 1, 'last');
+if isempty(j)
+    return
+end
+k = f(j + 1) + (h(j + 1) < h(j));              % the integer crossed last
+x = fzero(@(x) H(x) - k, [E(j), E(j + 1)]);
+if abs(H(x) - k) <= 1e-9
+    e = x;
+end
 end
 
 function x = cornerAngle(a, b, e)

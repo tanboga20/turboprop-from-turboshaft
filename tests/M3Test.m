@@ -6,11 +6,15 @@ classdef M3Test < matlab.unittest.TestCase
 %   published limits, and the rest of its catalog entry; the offset e of the two idler
 %   shafts for random tooth sets and modules: the phasing of the four meshes counted
 %   independently of the code under test (the phase equations of the meshes), the
-%   clearances, and no smaller offset that meets them; a set whose idlers cannot clear;
-%   the smallest offset that offset_min_mm gives; the torque of each path; the run (its
-%   time, its trace and its guides, the drawing of its two idler shafts); the loads of an
-%   idler shaft and of the input shaft from equilibrium written out here; the search that
-%   prunes against the one that does not; the description.
+%   clearances and the angles, and no smaller offset that meets them; a set whose idlers
+%   cannot clear; a set whose first phased offset would put its idlers behind the input
+%   pinion; the smallest offset that offset_min_mm gives, and an offset_min_mm above
+%   every offset the layout reaches; the torque of each path; the run (its time, its
+%   trace and its guides, the drawing of its two idler shafts); the loads of the idler,
+%   input and propeller shafts from the forces of the meshes written out here as vectors;
+%   the clearance of an idler's tips to the shafts that pass it; the message at the ends
+%   of the window; the labels of the mass figure and the reading of the housing envelope;
+%   the search that prunes against the one that does not; the description.
 
     properties
         CT7       % gbd.run(ct7Like()): the CT7-like case, a forced M3 run
@@ -76,25 +80,29 @@ classdef M3Test < matlab.unittest.TestCase
             % gbd.arch.m3.offset the phase residual of the four meshes (phaseResidual: the
             % phase equation of each mesh, the rotations of the idlers and of the output
             % gear and the angle δ between the teeth of an idler's gear and pinion by least
-            % squares, the lower idler's n = 0 ... z2 - 1 scanned) is at most 1e-9; 0.37 mm
-            % further it is above 1e-3: the phasing holds only at chosen offsets
+            % squares, the lower idler's n = 0 ... z2 - 1 scanned) is at most 1e-9; at some of
+            % the offsets 0.01 to 0.37 mm above it, every 0.01 mm, it is above 1e-3 (a fixed
+            % step can be a whole number of periods of the phasing): the phasing holds only
+            % at chosen offsets
             for s = drawSets(tc)
                 what = sprintf('z = %s, m = %s, e = %.6f', mat2str(s.z), mat2str(s.m), s.e);
                 tc.verifyLessThanOrEqual(phaseResidual(s.z, s.a1, s.a2, s.e), 1e-9, what);
                 tc.assertLessThan(s.e + 0.37, s.a1 + s.a2, what);
-                tc.verifyGreaterThan(phaseResidual(s.z, s.a1, s.a2, s.e + 0.37), 1e-3, what);
+                above = arrayfun(@(d) phaseResidual(s.z, s.a1, s.a2, s.e + d), (1:37) / 100);
+                tc.verifyGreaterThan(max(above), 1e-3, what);
                 tc.verifyEqual([s.g.e, s.g.k], [s.e, round(s.g.H)], what);
             end
         end
 
         function testOffsetIsTheSmallestThatMeetsTheRules(tc)
             % the same five sets: at e the idlers clear each other in both planes
-            % (2y >= d_a2 + c_min m1 and 2y >= d_a3 + c_min m2, y = a1 sin α) and the
-            % input and propeller shafts pass (e >= (d_a1 + d_a4)/2 + c_min m2), α and y
-            % from the triangle of a1, a2 and e; on a grid of 20,000 offsets of the
-            % triangle below e, the phase mismatch of the output gear (wrapped, for every
-            % n of the lower idler) changes sign at no offset where the clearances hold:
-            % no smaller offset meets the rules
+            % (2y >= d_a2 + c_min m1 and 2y >= d_a3 + c_min m2, y = a1 sin α), the input
+            % and propeller shafts pass (e >= (d_a1 + d_a4)/2 + c_min m2) and the idlers
+            % lie between the two axes (α and β at most 90°), α, β and y from the
+            % triangle of a1, a2 and e; on a grid of 20,000 offsets of the triangle below
+            % e, the phase mismatch of the output gear (wrapped, for every n of the lower
+            % idler) changes sign at no offset where these rules hold: no smaller offset
+            % meets the rules
             for s = drawSets(tc)
                 what = sprintf('z = %s, m = %s, e = %.6f', mat2str(s.z), mat2str(s.m), s.e);
                 [ok, y] = clears(s, s.e);
@@ -122,6 +130,48 @@ classdef M3Test < matlab.unittest.TestCase
             tc.verifyTrue(isnan(g.e));
         end
 
+        function testIdlersStayBetweenTheAxes(tc)
+            % z = [17 34 40 200], m = [2 2], c_min 1 (a1 = 51 mm, a2 = 240 mm): the input
+            % shaft passes the output gear from e_3 = (d_a1 + d_a4)/2 + c_min m2 = 223 mm,
+            % where α = acos((a1² + e² − a2²)/(2 a1 e)) is above 90°: the idlers would sit
+            % behind the input pinion. Between e_3 and e_4 = √(a2² − a1²) (α = 90°) the
+            % idlers clear each other and the four meshes phase (the mismatch of the output
+            % gear changes sign for some n of the lower idler), yet the offset is at or
+            % above e_4: α and β at most 90°, every rule met (clears), the meshes phased,
+            % and no smaller offset that meets the rules
+            s = struct('z', [17 34 40 200], 'm', [2 2], 'c', 1);
+            s.a1 = s.m(1) * (s.z(1) + s.z(2)) / 2;
+            s.a2 = s.m(2) * (s.z(3) + s.z(4)) / 2;
+            s.da = [s.z(1:2) * s.m(1), s.z(3:4) * s.m(2)] + 2 * [s.m(1) s.m(1) s.m(2) s.m(2)];
+            e3 = (s.da(1) + s.da(4)) / 2 + s.c * s.m(2);
+            e4 = sqrt(s.a2^2 - s.a1^2);
+            tc.assertGreaterThan(acosd((s.a1^2 + e3^2 - s.a2^2) / (2 * s.a1 * e3)), 90);
+            E = linspace(e3, e4, 2000);
+            y = s.a1 * sin(acos((s.a1^2 + E.^2 - s.a2^2) ./ (2 * s.a1 * E)));
+            tc.assertTrue(all(2 * y >= max(s.da(2) + s.c * s.m(1), s.da(3) + s.c * s.m(2))));
+            phased = false;
+            for n = 0:s.z(2) - 1
+                w = mismatch(s.z, s.a1, s.a2, E, n);
+                phased = phased || any(sign(w(1:end - 1)) ~= sign(w(2:end)) ...
+                    & abs(w(1:end - 1)) + abs(w(2:end)) < pi);
+            end
+            tc.assertTrue(phased, 'no phased offset below e_4: the set does not try the rule');
+            [s.e, g] = gbd.arch.m3.offset(s.z, s.a1, s.a2, s.da, s.m, s.c, NaN);
+            tc.verifyGreaterThanOrEqual(s.e, e4);
+            tc.verifyLessThanOrEqual([g.alpha, g.beta], [pi pi] / 2);
+            tc.verifyTrue(clears(s, s.e));
+            tc.verifyLessThanOrEqual(phaseResidual(s.z, s.a1, s.a2, s.e), 1e-9);
+            E = linspace(abs(s.a1 - s.a2), s.e, 20000);
+            E = E(2:end - 1);
+            keep = arrayfun(@(x) clears(s, x), E);
+            for n = 0:s.z(2) - 1
+                w = mismatch(s.z, s.a1, s.a2, E, n);
+                flip = sign(w(1:end - 1)) ~= sign(w(2:end)) & abs(w(1:end - 1)) + abs(w(2:end)) < pi ...
+                    & keep(1:end - 1) & keep(2:end);
+                tc.verifyFalse(any(flip), sprintf('n = %d', n));
+            end
+        end
+
         function testOffsetRespectsTheMinimum(tc)
             % offset_min_mm 5 mm above the offset of the CT7-like run: the run passes, and
             % the offset of its design is at least that
@@ -131,6 +181,33 @@ classdef M3Test < matlab.unittest.TestCase
             tc.verifyTrue(res.ok, res.message_en);
             tc.verifyGreaterThanOrEqual(res.R.best.g.e, ceil(e0) + 5);
             tc.verifyEqual(res.R.best.key.offset, res.R.best.g.e);
+        end
+
+        function testOffsetMinAboveEveryDesign(tc)
+            % offset_min_mm = 2000 mm, above every offset the layout of the CT7-like case
+            % reaches: the run stops, and its message names the input by its label (the
+            % parameter definitions) with its value and X, the largest offset that meets the
+            % rules of the layout, as the value to decrease it to, in both languages;
+            % offset_min_mm = X + 0.01 mm stops the run with the same X, and X gives a
+            % design at or above X: X is the largest offset the layout reaches, to the
+            % 0.01 mm the message shows
+            defs = gbd.params.definitions();
+            d = defs(strcmp({defs.id}, 'offset_min_mm'));
+            res = gbd.run(ct7Like('offset_min_mm', 2000));
+            tc.verifyFalse(res.ok);
+            tc.verifySubstring(res.message_en, [d.label_en ', offset_min_mm = 2,000.00 mm → decrease it: at most ']);
+            tc.verifySubstring(res.message, [d.label_tr ', offset_min_mm = 2.000,00 mm → düşürün: en çok ']);
+            X = regexp(res.message_en, 'at most ([\d,]+\.\d\d) mm', 'tokens', 'once');
+            tc.assertNotEmpty(X, res.message_en);
+            X = gbd.ui.parseNum(X{1}, 'en');
+            tc.verifySubstring(res.message, ['en çok ' gbd.ui.fmt(X, 'tr', 'Decimals', 2) ' mm']);
+            above = gbd.run(ct7Like('offset_min_mm', X + 0.01));
+            tc.verifyFalse(above.ok);
+            tc.verifySubstring(above.message_en, ['at most ' gbd.ui.fmt(X, 'en', 'Decimals', 2) ' mm']);
+            at = gbd.run(ct7Like('offset_min_mm', X));
+            tc.assertTrue(at.ok, at.message_en);
+            tc.verifyGreaterThanOrEqual(at.R.best.g.e, X);
+            tc.verifyLessThan(at.R.best.g.e, X + 0.01);
         end
 
         % ---- the CT7-like case
@@ -173,38 +250,162 @@ classdef M3Test < matlab.unittest.TestCase
             tc.verifyNumElements(findobj(ax, 'Tag', 'gear', 'Type', 'surface'), 1);
         end
 
-        function testIdlerShaftIndependent(tc)                 % idler reactions by equilibrium written out here
-            % from the rows of the trace: an idler shaft on two bearings L_mid = b_1 + b_2 + 70
-            % apart, its gear at x_2 = 25 + b_1/2 with the input pinion's tangential and
-            % separating forces in the planes of its own line of centres, its pinion at
-            % x_3 = L_mid - 25 - b_2/2 with those of the output mesh turned into these planes
-            % by the angle γ = 180° - α - β at the idler; each reaction from the moments
-            % about the other bearing, the largest moment at a gear. The input shaft
-            % carries the resultant of its two meshes, 2 cos α times its forces, at the
-            % middle of its span b_1 + 50
+        function testIdlerShaftIndependent(tc)                 % the shaft loads from the mesh forces as vectors
+            % the forces of the meshes written out here as vectors in the plane of the axes,
+            % from the rows of the trace and the places of the axes: O = (0, 0), P = (e, 0),
+            % each idler where the circles of radii a_1 about O and a_2 about P meet (no
+            % angle of the code). The input pinion turns one way (the other way mirrors the
+            % gearbox, so both idlers Q± are taken and the more heavily loaded one kept);
+            % on an idler's gear F_t1 acts along the turn of the pinion and F_r1 away from
+            % O; on its pinion the output gear's reaction, F_t2 against the turn of the
+            % pinion and F_r2 away from P. An idler shaft carries its gear at x_2 and its
+            % pinion at x_3 between two bearings L_mid apart (the layout of the trace:
+            % ΔL_1/2 beyond each face, the faces ΔL_23 apart; ΔL_1 the span1_extra of
+            % rgb_inputs, ΔL_23 an assumption of the app); its reactions from the moments
+            % about the other bearing, its largest moment at its gear or its pinion. The
+            % input shaft carries the pinion midway between its bearings L_1 = b_1 + ΔL_1
+            % apart, loaded by the reactions of both idler gears, and the propeller shaft
+            % its gear midway between its bearings L_p apart (the prop_span of
+            % rgb_inputs), loaded by those of both idler pinions
             res = tc.CT7;
             tc.assertTrue(res.ok, res.message_en);
-            s1 = entryOf(res.trace, 'stage1').outputs;
-            s2 = entryOf(res.trace, 'stage2').outputs;
-            off = entryOf(res.trace, 'layout.offset').outputs;
-            [Ft1, Fr1, b1] = deal(valueOf(s1, 'F_t1'), valueOf(s1, 'F_r1'), valueOf(s1, 'b_1'));
-            [Ft2, Fr2, b2] = deal(valueOf(s2, 'F_t2'), valueOf(s2, 'F_r2'), valueOf(s2, 'b_2'));
-            [al, be] = deal(valueOf(off, 'α'), valueOf(off, 'β'));
-            ga = 180 - al - be;
-            Lm = b1 + b2 + 70;  x2 = 25 + b1 / 2;  x3 = Lm - 25 - b2 / 2;
-            F = [Ft1, Fr2 * sind(ga) - Ft2 * cosd(ga)       % plane 1: the tangent of the input mesh
-                 Fr1, Fr2 * cosd(ga) + Ft2 * sind(ga)];     % plane 2: its line of centres
-            RL = (F(:, 1) * x2 + F(:, 2) * x3) / Lm;
-            R0 = sum(F, 2) - RL;
-            M = max(norm(R0 * x2), norm(RL * (Lm - x3))) / 1e3;
+            sh = entryOf(res.trace, 'layout.shafts');
+            v = @(name) valueOf(sh.inputs, name);
+            [Ft1, Fr1, b1, Ft2, Fr2, b2] = deal(v('F_t1'), v('F_r1'), v('b_1'), v('F_t2'), v('F_r2'), v('b_2'));
+            [a1, a2, e] = deal(v('a_1'), v('a_2'), valueOf(entryOf(res.trace, 'layout.offset').outputs, 'e'));
+            in0 = rgb_inputs();
+            tc.verifyEqual([v('ΔL_1'), v('L_p')], [in0.span1_extra, in0.prop_span]);
+            src = sh.inputs.source{strcmp(sh.inputs.name, 'ΔL_23')};
+            tc.verifyTrue(startsWith(src, 'uygulamanın varsayımı'), src);
+            Lm = v('ΔL_1') / 2 + b1 + v('ΔL_23') + b2 + v('ΔL_1') / 2;
+            x2 = v('ΔL_1') / 2 + b1 / 2;
+            x3 = Lm - v('ΔL_1') / 2 - b2 / 2;
+            perp = @(u) [-u(2), u(1)];                  % a quarter turn the way the pinion turns
+            x = (a1^2 - a2^2 + e^2) / (2 * e);           % the idlers on the circles about O and P
+            h = sqrt(a1^2 - x^2);
+            [M, R, Fin, Fout] = deal(0, 0, [0 0], [0 0]);
+            for Q = [x, h; x, -h].'
+                u = Q.' / norm(Q);                       % from O to the idler
+                w = ([e, 0] - Q.') / norm([e, 0] - Q.'); % from the idler to P
+                Fg = Ft1 * perp(u) + Fr1 * u;            % on the idler's gear
+                Fp = Ft2 * perp(w) - Fr2 * w;            % on the idler's pinion
+                RB = (Fg * x2 + Fp * x3) / Lm;
+                RA = Fg + Fp - RB;
+                M = max([M, norm(RA) * x2 / 1e3, norm(RB) * (Lm - x3) / 1e3]);
+                R = max([R, norm(RA), norm(RB)]);
+                Fin = Fin - Fg;
+                Fout = Fout - Fp;
+            end
             L = res.R.best;
             tc.verifyEqual(L.idler.M, M, 'RelTol', 1e-9);
-            tc.verifyEqual(L.idler.R, max(norm(R0), norm(RL)), 'RelTol', 1e-9);
-            tc.verifyEqual(valueOf(entryOf(res.trace, 'layout.shafts').outputs, 'M_mid'), L.idler.M);
+            tc.verifyEqual(L.idler.R, R, 'RelTol', 1e-9);
+            tc.verifyEqual(valueOf(sh.outputs, 'M_mid'), L.idler.M);
             tc.verifyEqual(valueOf(entryOf(res.trace, 'layout.bearings').outputs, 'R_mid'), L.idler.R);
-            L1 = b1 + 50;
-            tc.verifyEqual(L.inp.M, 2 * abs(cosd(al)) * hypot(Ft1, Fr1) * L1 / 4 / 1e3, 'RelTol', 1e-9);
-            tc.verifyEqual(L.inp.R, abs(cosd(al)) * hypot(Ft1, Fr1), 'RelTol', 1e-9);
+            tc.verifyEqual(L.inp.M, norm(Fin) * (b1 + v('ΔL_1')) / 4 / 1e3, 'RelTol', 1e-9);
+            tc.verifyEqual(L.inp.R, norm(Fin) / 2, 'RelTol', 1e-9);
+            tc.verifyEqual(hypot(valueOf(sh.outputs, 'M_gear,1'), valueOf(sh.outputs, 'M_gear,2')), ...
+                norm(Fout) * v('L_p') / 4 / 1e3, 'RelTol', 1e-9);
+        end
+
+        function testIdlerTipsClearTheShafts(tc)
+            % the clearance of an idler's tips to the shafts that pass it, from the rows of
+            % the trace and the places of the axes (O = (0, 0), P = (e, 0), the idler at
+            % a_1 (cos α, sin α)): its gear (tip diameter d_a2, in the plane of the first
+            % stage) passes the propeller shaft (d_o,prop), its pinion (d_a3, in the plane
+            % of the second) the input shaft (d_o,in); the gap between each tip circle and
+            % the shaft, in modules of its stage, is a row of layout.shafts, c_2,prop and
+            % c_3,in, each with its check against c_min, the tip clearance of rgb_inputs,
+            % which the design passes
+            res = tc.CT7;
+            tc.assertTrue(res.ok, res.message_en);
+            sh = entryOf(res.trace, 'layout.shafts');
+            off = entryOf(res.trace, 'layout.offset').outputs;
+            v = @(name) valueOf(sh.inputs, name);
+            o = @(name) valueOf(sh.outputs, name);
+            Q = v('a_1') * [cosd(valueOf(off, 'α')), sind(valueOf(off, 'α'))];
+            P = [valueOf(off, 'e'), 0];
+            tc.verifyEqual(norm(Q - P), v('a_2'), 'RelTol', 1e-9);   % the triangle of the axes
+            c = [(norm(Q - P) - v('d_a2') / 2 - o('d_o,prop') / 2) / v('m_n,1'), ...
+                (norm(Q) - v('d_a3') / 2 - o('d_o,in') / 2) / v('m_n,2')];
+            tc.verifyEqual([o('c_2,prop'), o('c_3,in')], c, 'RelTol', 1e-9);
+            in0 = rgb_inputs();
+            tc.verifyEqual(v('c_min'), in0.tip_clear_min);
+            for name = {'c_2,prop', 'c_3,in'}
+                k = strcmp({sh.checks.quantity}, name{1});
+                tc.assertEqual(nnz(k), 1, name{1});
+                tc.verifyEqual({sh.checks(k).value, sh.checks(k).op, sh.checks(k).limit, sh.checks(k).pass}, ...
+                    {o(name{1}), '>=', v('c_min'), true}, name{1});
+            end
+        end
+
+        function testHuntingRuleAtTheWindowEnds(tc)
+            % the hunting sets of the ranges (gcd(z_p, z_g) = 1, which leaves out the stage
+            % ratios 2 and 5 at the ends of the range) make pairs whose overall ratios run
+            % from the square of their smallest stage ratio to that of their largest, within
+            % the window: a target ratio between an end of the window and an end of that
+            % range (4.05, 24.95) finds no pair, and the message names the hunting rule as
+            % the cause with that range and the number of pairs of all the sets of the
+            % ranges, counted here, that the window would take, in both languages
+            r = gbd.arch.m3.ranges();
+            [u, every] = deal([]);
+            for zp = r.z1
+                zg = ceil(r.u(1) * zp):floor(r.u(2) * zp);
+                u = [u, zg(gcd(zg, zp) == 1) / zp]; %#ok<AGROW>
+                every = [every, zg / zp];           %#ok<AGROW>
+            end
+            ends = [min(u), max(u)] .^ 2;
+            C = gbd.arch.catalog();
+            win = C(strcmp({C.code}, 'M3')).window;
+            for i = [4.05, 24.95]
+                S = archCase('M3', i * 1384, 1384);
+                in = gbd.arch.baseInputs(S);
+                tc.assertTrue(i > win(1) && i < win(2), sprintf('i = %g', i));
+                tc.assertTrue(in.i_target * (1 + in.i_tol) < ends(1) || in.i_target * (1 - in.i_tol) > ends(2), ...
+                    sprintf('i = %g meets a pair of hunting sets', i));
+                n = nnz(abs(every(:) * every(:).' / in.i_target - 1) <= in.i_tol);
+                res = gbd.run(S);
+                tc.verifyFalse(res.ok);
+                f = @(x, lang) gbd.ui.fmt(x, lang);
+                tc.verifySubstring(res.message_en, sprintf(['Without the hunting rule, %s pairs of tooth sets ' ...
+                    'would pass the overall ratio window: the rule (gcd(z_p, z_g) = 1) leaves out the sets of a ' ...
+                    'whole-number ratio, and the overall ratios of the pairs of hunting sets run from %s to %s.'], ...
+                    f(n, 'en'), f(ends(1), 'en'), f(ends(2), 'en')));
+                tc.verifySubstring(res.message, sprintf(['Hunting kuralı olmasaydı %s takım çifti toplam oran ' ...
+                    'penceresinden geçerdi: kural (gcd(z_p, z_g) = 1) oranı tam sayı olan takımları dışarıda ' ...
+                    'bırakır ve hunting takımlarının çiftlerinin toplam oranı %s ile %s arasındadır.'], ...
+                    f(n, 'tr'), f(ends(1), 'tr'), f(ends(2), 'tr')));
+            end
+        end
+
+        function testMassLabelsAndEnvelope(tc)
+            % the parts of M3 in the mass figure carry the dictionary rows of M3
+            % (part_M3_m_pinion_1 for m_pinion,1); the same names under another
+            % architecture take the rows of the name before the tag (part_m_pinion,
+            % part_m_gear); the idlers on either side of the plane of the axes,
+            % 2y + max(d_a2, d_a3) above d_a4, set the envelope diameter of the housing,
+            % and the reading of the mass says so in both languages
+            res = tc.CT7;
+            tc.assertTrue(res.ok, res.message_en);
+            T = gbd.ui.str('tr');
+            names = {'m_pinion,1', 'm_gear,2', 'm_pinion,3', 'm_gear,4'};
+            [~, shown] = gbd.report.figures(res);
+            [found, k] = ismember(names, {shown.mass_breakdown.name});
+            tc.assertTrue(all(found), strjoin({shown.mass_breakdown.name}, ', '));
+            tc.verifyEqual({shown.mass_breakdown(k).label}, {T.part_M3_m_pinion_1, T.part_M3_m_gear_2, ...
+                T.part_M3_m_pinion_3, T.part_M3_m_gear_4});
+            other = res;
+            other.arch = 'M2';
+            [~, shown] = gbd.report.figures(other);
+            [~, k] = ismember(names, {shown.mass_breakdown.name});
+            tc.verifyEqual({shown.mass_breakdown(k).label}, {T.part_m_pinion, T.part_m_gear, T.part_m_pinion, ...
+                T.part_m_gear});
+            m = entryOf(res.trace, 'mass');
+            v = @(name) valueOf(m.inputs, name);
+            tc.assertGreaterThan(2 * v('y') + max(v('d_a2'), v('d_a3')), v('d_a4'));
+            tc.verifySubstring(strjoin(m.guide_en.meaning, ' '), ['D_z, which the tips of the idler gears and ' ...
+                'pinions at y on either side of the plane of the axes set (2·y + max(d_a2, d_a3))']);
+            tc.verifySubstring(strjoin(m.guide_tr.meaning, ' '), ['eksenlerin düzleminin iki yanında y ' ...
+                'uzaklıktaki ara mil dişlilerinin diş başlarının (2·y + max(d_a2, d_a3)) belirlediği zarf çapı D_z']);
         end
 
         function testPruningKeepsTheSelection(tc)
@@ -279,14 +480,17 @@ end
 end
 
 function [ok, y] = clears(s, e)
-% Whether the offset e meets the clearances of set s: the triangle of a1, a2 and e, the
-% two idlers in both planes and the input and propeller shafts; y = a1 sin α.
+% Whether the offset e meets the rules of set s but the phasing: the triangle of a1, a2
+% and e, the two idlers in both planes, the input and propeller shafts, and the idlers
+% between the two axes (α and β at most 90°: the cosines of the triangle at O and at P
+% not negative); y = a1 sin α.
 y = NaN;
 ok = e > abs(s.a1 - s.a2) && e < s.a1 + s.a2;
 if ok
     y = s.a1 * sin(acos((s.a1^2 + e^2 - s.a2^2) / (2 * s.a1 * e)));
     ok = 2 * y >= s.da(2) + s.c * s.m(1) && 2 * y >= s.da(3) + s.c * s.m(2) ...
-        && e >= (s.da(1) + s.da(4)) / 2 + s.c * s.m(2);
+        && e >= (s.da(1) + s.da(4)) / 2 + s.c * s.m(2) ...
+        && s.a1^2 + e^2 - s.a2^2 >= 0 && s.a2^2 + e^2 - s.a1^2 >= 0;
 end
 end
 

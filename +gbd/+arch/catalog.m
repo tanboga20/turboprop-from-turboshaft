@@ -207,11 +207,12 @@ function [C, types] = catalog()
 %   i = (z2/z1)(z4/z3). The propeller axis is offset from the engine axis by the offset e
 %   at which the two idlers clear each other and the four meshes phase
 %   (gbd.arch.m3.offset), and the two external meshes in series turn the propeller the
-%   same way as the engine output shaft. The torque splits 50/50 between the two paths,
-%   the input pinion floating between the idlers (US 4,312,244; an assumption of the app,
-%   as is the phasing of identical idlers). Its two stages are of the parallel spur
-%   type, each with the range of its tooth-count search (gbd.arch.m3.ranges: pinions of 17
-%   to 40 teeth, a stage ratio of 2 to 5, the lower end the app's own), within the
+%   same way as the engine output shaft. The app assumes that the torque splits equally
+%   between the two paths, the input pinion floating between the idlers (US 4,312,244), a
+%   split exact when the idlers face each other across the pinion; the phasing of
+%   identical idlers is an assumption of the app too. Its two stages are of the parallel
+%   spur type, each with the range of its tooth-count search (gbd.arch.m3.ranges: pinions
+%   of 17 to 40 teeth, a stage ratio of 2 to 5, the lower end the app's own), within the
 %   published limits 1 to 5: its window is 2 x 2 = 4 to 5 x 5 = 25 (M3Test computes it
 %   again). Hunting teeth are a rule in both meshes. It reads offset_min_mm, as an
 %   architecture with an offset axis; without planets it does not read planet_counts. Its

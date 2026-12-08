@@ -18,8 +18,13 @@ function [tr, en] = causes(code, c, win, noun)
 %     shaft          a shaft finds no diameter up to the largest one (shaft_d_max)
 %     DN             a main bearing exceeds the DN limit
 %     critical       a shaft misses the critical speed margin
-%     layout         no axis offset meets the clearance and phasing rules of the
-%                    layout (gbd.arch.m3.offset), a cause without a reading
+%     layout         no axis offset meets the clearance, angle and phasing rules of
+%                    the layout (gbd.arch.m3.offset), a cause without a reading
+%     offset         an axis offset meets these rules, but none at or above the input
+%                    offset_min_mm; its reading is the largest offset that meets them
+%                    (value) against offset_min_mm (limit) [mm]
+%     tip            an idler's tip comes nearer than c_min modules to a shaft that
+%                    passes it (gbd.arch.m3.run)
 %   with <stage> stage1 or stage2 (the first or the second stage) or stage (the stage of
 %   a one-stage architecture). tr (Turkish) and en (English) give the number of sets,
 %   then the causes that stopped at least one set with their counts, the most frequent
@@ -30,6 +35,13 @@ function [tr, en] = causes(code, c, win, noun)
 %   one), so that the value never reads as meeting the limit; then the window as the
 %   screening writes it (gbd.arch.windowText). The same numbers in the number format of
 %   each language (gbd.ui.fmt).
+%   A count of the cause offset adds, whichever cause is the most frequent, what to do
+%   about the input, as the conflict messages of the inputs say it: the input by its
+%   label (gbd.params.definitions) and its id with its value, the direction and the
+%   bound, at most the largest axis offset that meets the rules of the layout (the
+%   dictionary row cause_offset of data/strings.csv; the value and the offset with two
+%   decimals, the offset rounded down, so that a value entered as shown is reached, the
+%   value rounded up). Its best value is that sentence, not the reading.
 %   noun (optional) names what the counts count when they are not tooth sets: a struct
 %   with tr (Turkish, 'takım çifti'), en and en_one (English, plural and singular: 'pairs
 %   of tooth sets', 'pair of tooth sets'), by_tr and by_en (the heading of the counts:
@@ -51,10 +63,14 @@ n = cellfun(@(id) c.(id).n, ids);
 [~, k] = sort(n, 'descend');                % stable: equal counts keep the field order
 k = k(n(k) > 0);
 best = {'', ''};
-if ~isempty(k) && ~isempty(c.(ids{k(1)}).best)
+if ~isempty(k) && ~isempty(c.(ids{k(1)}).best) && ~strcmp(ids{k(1)}, 'offset')
     r = c.(ids{k(1)}).best;
     best = {sprintf(' Baskın nedenin en iyi değeri: %s.', readingText(r, 'tr')), ...
         sprintf(' Best value of the dominant cause: %s.', readingText(r, 'en'))};
+end
+if isfield(c, 'offset') && c.offset.n > 0
+    best = cellfun(@(s, lang) [s ' ' offsetAdvice(c.offset.best, lang)], best, {'tr', 'en'}, ...
+        'UniformOutput', false);
 end
 part = @(j, lang) sprintf('%s: %s%s', words{j}{1 + strcmp(lang, 'en')}, gbd.ui.fmt(n(j), lang), ...
     setsOf(ids{j}, c.(ids{j}), lang));
@@ -95,8 +111,12 @@ fixed = struct( ...
     'shaft',    {{'bir mil için en büyük çapa kadar uygun çap yok', 'a shaft finds no diameter up to the largest one'}}, ...
     'DN',       {{'bir ana rulmanda DN sınırı aşılıyor', 'a main bearing exceeds the DN limit'}}, ...
     'critical', {{'bir milde kritik hız payı sağlanmıyor', 'a shaft misses the critical speed margin'}}, ...
-    'layout',   {{'boşluk ve fazlama kurallarını sağlayan bir eksen kaçıklığı yok', ...
-                  'no axis offset meets the clearance and phasing rules'}});
+    'layout',   {{'boşluk, açı ve fazlama kurallarını sağlayan bir eksen kaçıklığı yok', ...
+                  'no axis offset meets the clearance, angle and phasing rules'}}, ...
+    'offset',   {{'boşluk, açı ve fazlama kurallarını sağlayan eksen kaçıklıkları offset_min_mm''nin altında', ...
+                  'the axis offsets that meet the clearance, angle and phasing rules lie below offset_min_mm'}}, ...
+    'tip',      {{'bir ara mil dişlisinin diş başıyla yanından geçen mil arasında c_min boşluk kalmıyor', ...
+                  'an idler''s tip comes nearer than c_min to a shaft that passes it'}});
 stages = struct('stage1', {{'birinci kademe', 'the first stage'}}, ...
     'stage2', {{'ikinci kademe', 'the second stage'}}, 'stage', {{'kademe', 'the stage'}});
 criteria = struct('gears', {{'dişli emniyet katsayıları', 'gear safety factors'}}, ...
@@ -112,6 +132,18 @@ if isempty(tok) || ~isfield(stages, tok{1})
 end
 [s, q] = deal(stages.(tok{1}), criteria.(tok{2}));
 w = {sprintf('%s hiçbir modülle geçmiyor (%s)', s{1}, q{1}), sprintf('%s passes with no module (%s)', s{2}, q{2})};
+end
+
+function s = offsetAdvice(r, lang)
+% What to do about offset_min_mm when the cause offset stops pairs, from the reading r of
+% the largest offset that meets the rules of the layout (r.value) against the input
+% (r.limit): the input by its label and id with its value, rounded up, and that offset,
+% rounded down, as the value to decrease it to (the dictionary row cause_offset).
+defs = gbd.params.definitions();
+d = defs(strcmp({defs.id}, 'offset_min_mm'));
+s = sprintf(gbd.ui.str('cause_offset', lang), d.(['label_' lang]), ...
+    gbd.ui.fmt(r.limit, lang, 'Decimals', 2, 'Round', 'up'), ...
+    gbd.ui.fmt(r.value, lang, 'Decimals', 2, 'Round', 'down'));
 end
 
 function s = readingText(r, lang)

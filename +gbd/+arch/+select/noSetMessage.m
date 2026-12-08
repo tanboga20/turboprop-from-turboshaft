@@ -1,7 +1,8 @@
-function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win, noun)
+function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win, noun, cause)
 %NOSETMESSAGE Why an architecture finds no tooth set: the sets passing each rule in turn.
 %   [tr, en] = gbd.arch.select.noSetMessage(code, i_target, N_list, rules, counts, win)
 %   [tr, en] = gbd.arch.select.noSetMessage(code, i_target, N_list, rules, counts, win, noun)
+%   [tr, en] = gbd.arch.select.noSetMessage(..., noun, cause)
 %
 %   The message of an architecture run when no tooth set meets every tooth-count rule.
 %   code is the architecture code ('M1'), i_target the target ratio, N_list the planet
@@ -23,8 +24,15 @@ function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win, nou
 %   pair of sets meets the rules, gives the sets passing each rule of a stage and then
 %   the pairs ('of these, 0 pairs of tooth sets pass the overall ratio window';
 %   gbd.arch.m2.run, gbd.arch.m3.run).
+%   cause (optional; {} or left out: none) is a sentence in each language, {tr, en}, that
+%   names the rule that removes every set or pair, given before the advice
+%   (gbd.arch.m3.run: the hunting rule near the ends of its window).
 
 pairs = nargin > 6 && ~isempty(noun);
+because = {'', ''};                         % the cause, each sentence with its space
+if nargin > 7 && ~isempty(cause)
+    because = cellfun(@(s) [s ' '], cause, 'UniformOutput', false);
+end
 c = cellfun(@(x) gbd.ui.fmt(x, 'tr'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
 [loc, gen] = endings(code);
 if pairs
@@ -44,8 +52,8 @@ else
     advice = 'Planet sayılarını ya da hedef oranı değiştirin.';
 end
 tr = sprintf(['Hedef oran i = %s için %s''%s bütün diş sayısı kurallarını sağlayan %s yok. ' ...
-    '%s %s geçti. %s %s''%s izinli oran aralığı: %s.'], gbd.ui.fmt(i_target, 'tr', 'Decimals', 2), code, loc, ...
-    what, sets, passed, advice, code, gen, gbd.arch.windowText(win, 'tr'));
+    '%s %s geçti. %s%s %s''%s izinli oran aralığı: %s.'], gbd.ui.fmt(i_target, 'tr', 'Decimals', 2), code, loc, ...
+    what, sets, passed, because{1}, advice, code, gen, gbd.arch.windowText(win, 'tr'));
 
 c = cellfun(@(x) gbd.ui.fmt(x, 'en'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);
 last = numel(c);
@@ -73,8 +81,8 @@ else
     advice = 'Change the planet counts or the target ratio.';
 end
 en = sprintf(['No %s of %s meets every tooth-count rule for the target ratio i = %s. ' ...
-    '%s %s. %s Allowed ratio range of %s: %s.'], what, code, gbd.ui.fmt(i_target, 'en', 'Decimals', 2), sets, ...
-    passed, advice, code, gbd.arch.windowText(win, 'en'));
+    '%s %s. %s%s Allowed ratio range of %s: %s.'], what, code, gbd.ui.fmt(i_target, 'en', 'Decimals', 2), sets, ...
+    passed, because{2}, advice, code, gbd.arch.windowText(win, 'en'));
 end
 
 function s = list(x, lang)

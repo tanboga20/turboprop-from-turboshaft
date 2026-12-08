@@ -1,0 +1,87 @@
+function [w, bad] = checkInputs(in, S, ids)
+%CHECKINPUTS Warnings on the inputs of a calculator that are missing or out of range.
+%   [w, bad] = gbd.calc.shared.checkInputs(in, S) checks each input of the page
+%   definition S (spec()) in the input values in (a struct by input id, as the page
+%   gives them to compute); [w, bad] = gbd.calc.shared.checkInputs(in, S, ids) checks
+%   only the inputs whose ids are in the cellstr ids (the inputs of the selected mode).
+%   w is a 1xK list of gbd.calc.warn warnings, each on the field of its input, and bad
+%   the cellstr of the ids of the inputs at fault, in the order of S.inputs:
+%     calc_input_missing  (warning) a number that is empty, NaN, Inf or no number; an
+%                         optional number (default []) left empty is not missing
+%     calc_input_low      (warning) a number below lo; the action says to increase it,
+%                         to at least lo
+%     calc_input_high     (warning) a number above hi; the action says to decrease it,
+%                         to at most hi
+%     calc_input_choice   (error) a choice that is not one of its values
+%     calc_input_table    (warning) a table that is empty or holds a cell that is no
+%                         number, NaN or negative
+%   The texts are those of data/strings/calc.csv with the input's label and its limits
+%   in the number format of each language (gbd.calc.shared.say).
+
+defs = reshape(S.inputs, 1, []);
+if nargin > 2
+    defs = defs(ismember({defs.id}, ids));
+end
+w = gbd.calc.warn();
+bad = {};
+for d = defs
+    x = [];
+    if isfield(in, d.id)
+        x = in.(d.id);
+    end
+    label = {d.label_tr, d.label_en};
+    code = '';
+    switch d.type
+        case 'number'
+            if isempty(x) && isempty(d.default)
+                continue
+            elseif ~(isnumeric(x) && isscalar(x) && isreal(x) && isfinite(x))
+                code = 'calc_input_missing';
+                if ~isempty(d.lo) && ~isempty(d.hi)
+                    action = gbd.calc.shared.say('calc_input_missing_action', label, d.lo, d.hi);
+                else
+                    action = gbd.calc.shared.say('calc_input_missing_any', label);
+                end
+                msg = gbd.calc.shared.say(code, label);
+            elseif ~isempty(d.lo) && x < d.lo
+                code = 'calc_input_low';
+                msg = gbd.calc.shared.say(code, label, d.lo);
+                action = gbd.calc.shared.say('calc_input_low_action', label, d.lo);
+            elseif ~isempty(d.hi) && x > d.hi
+                code = 'calc_input_high';
+                msg = gbd.calc.shared.say(code, label, d.hi);
+                action = gbd.calc.shared.say('calc_input_high_action', label, d.hi);
+            end
+        case 'choice'
+            if ~((ischar(x) || (isstring(x) && isscalar(x))) && any(strcmp(x, d.choices)))
+                code = 'calc_input_choice';
+                msg = gbd.calc.shared.say(code, label);
+                action = gbd.calc.shared.say('calc_input_choice_action', label);
+            end
+        case 'table'
+            if ~isValidTable(x)
+                code = 'calc_input_table';
+                msg = gbd.calc.shared.say(code, label);
+                action = gbd.calc.shared.say('calc_input_table_action', label);
+            end
+    end
+    if isempty(code)
+        continue
+    end
+    severity = 'warning';
+    if strcmp(code, 'calc_input_choice')
+        severity = 'error';
+    end
+    w(end + 1) = gbd.calc.warn(code, d.id, severity, msg, action); %#ok<AGROW>
+    bad{end + 1} = d.id; %#ok<AGROW>
+end
+end
+
+function ok = isValidTable(x)
+% A table with at least one row and only numeric columns of numbers zero or above.
+ok = istable(x) && height(x) > 0 && all(varfun(@isnumeric, x, 'OutputFormat', 'uniform'));
+if ok
+    v = x{:, :};
+    ok = ~any(isnan(v(:))) && ~any(v(:) < 0);
+end
+end

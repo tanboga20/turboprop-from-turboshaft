@@ -1,9 +1,10 @@
 classdef GearPairCalcTest < matlab.unittest.TestCase
 %GEARPAIRCALCTEST The gear pair calculator (gbd.calc.gearpair): its page and output
 %   contract, the geometry with profile shift against the worked tables of the KHK Gear
-%   Technical Reference and ISO/TR 6336-30:2022, undercut, interference and backlash,
-%   its own path against the design's path at zero profile shift, the study's three
-%   meshes against the trace and the design's root method with a shifted pair.
+%   Technical Reference and ISO/TR 6336-30:2022, undercut, interference, pointed tips,
+%   the given shifts against a given working centre distance and backlash, its own path
+%   against the design's path at zero profile shift, the study's three meshes against the
+%   trace, the design's root method with a shifted pair and a pair without load.
 
     methods (Test)
         function testBasics(tc)
@@ -66,12 +67,57 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             S = gbd.calc.gearpair.spec();
             C = S.coverage;
             tc.verifyEqual({C.state}, {'supported', 'partial', 'partial', 'supported', ...
-                'unsupported', 'supported', 'unsupported', 'unsupported'});
+                'partial', 'unsupported', 'supported', 'unsupported', 'unsupported'});
             items = {'profil kaydırma', 'temas gerilmesi', 'Diş dibi', 'alttan kesilme', ...
-                'ikincil girişim', 'Diş boşluğu', 'uç kısaltması', 'mikro çukurlaşma'};
+                'Uç kalınlığı', 'ikincil girişim', 'Diş boşluğu', 'uç kısaltması', ...
+                'mikro çukurlaşma'};
             for k = 1:numel(items)
                 tc.verifySubstring(C(k).item_tr, items{k});
             end
+            % the least tip thickness for a material: ISO 21771-1:2024, 9.10 gives no value
+            tc.verifySubstring(C(5).reason_en, '9.10');
+        end
+
+        function testSymbolsAndCitations(tc)
+            S = gbd.calc.gearpair.spec();
+            % a choice has no symbol and no unit
+            for id = {'pair_type', 'root_method'}
+                d = S.inputs(strcmp({S.inputs.id}, id{1}));
+                tc.verifyEqual({d.symbol, d.unit}, {'–', '–'}, id{1});
+            end
+            % the basic rack: ISO 53:1998, Table 2 and its profile A in Annex A, Table A.1
+            for id = {'alphan_deg', 'haP', 'hfP', 'rhofP'}
+                d = S.inputs(strcmp({S.inputs.id}, id{1}));
+                tc.verifySubstring(d.source_en, 'Table 2 (standard basic rack; Annex A, Table A.1, profile A)', id{1});
+            end
+            % NASA RP-1152, Table 1: 200 m/s for helical, 100 m/s for spur aircraft gears
+            d = S.inputs(strcmp({S.inputs.id}, 'vmax_ms'));
+            tc.verifySubstring(d.source_en, '100 m/s');
+            % Y_eps belongs to the design's root model, as Y_FS does
+            out = computeWith(S, struct());
+            src = @(o, id) o.rows(strcmp({o.rows.id}, id)).source;
+            tc.verifyEqual(src(out, 'Y_eps'), src(out, 'Y_FS1'));
+            tc.verifySubstring(src(out, 'Z_B'), 'ISO 6336-2:2019, (17)');
+            % in an internal pair Z_D = 1 is ISO 6336-2:2019, 6.3; Z_B = 1 the design's
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 20, 'z2', 70, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x2', 0.3));
+            tc.verifySubstring(src(out, 'Z_D'), 'ISO 6336-2:2019, 6.3');
+            tc.verifySubstring(src(out, 'Z_B'), 'turboprop-from-turboshaft');
+            m = out.rows(strcmp({out.rows.id}, 'Z_B')).method_en;
+            tc.verifySubstring(m, 'the design''s assumption');
+        end
+
+        function testFaceLoadFactorTakesTheToothDepth(tc)
+            % ISO 6336-1:2019, (72): b/h with the tooth depth h = (d_a - d_f)/2, at least 3
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('hfP', 1.4));
+            h = (rowValue(out, 'da1') - rowValue(out, 'df1')) / 2;
+            tc.verifyEqual(h, 2.4 * 3, 'AbsTol', 1e-12);
+            NF = (60 / h)^2 / (1 + 60 / h + (60 / h)^2);
+            tc.verifyEqual(rowValue(out, 'K_Fbeta'), 1.15^NF, 'RelTol', 1e-12);
+            % a face 10 mm wide: b/h = 10/6.75 below 3, so 3
+            out = computeWith(S, struct('b_mm', 10));
+            tc.verifyEqual(rowValue(out, 'K_Fbeta'), 1.15^(9 / 13), 'RelTol', 1e-12);
         end
 
         function testKhkStandardSpurPair(tc)
@@ -150,7 +196,8 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             % ISO/TR 6336-30:2022, Example 1 (4.3, Tables 3 and 4; Annex A, A.6 and A.9,
             % pages 45 to 52): z 17/103, m_n 8, alpha_n 20 deg, beta 15.8 deg, b 100,
             % x 0.145/0, a_w 500, d_a 159.66/872.35, T1 9000 N m, n1 360 rpm, every load
-            % factor 1, Z_E from E 206000 N/mm2 and nu 0.3 (ISO 6336-2:2019, (24)).
+            % factor 1, Z_E from E 206000 N/mm2 and nu 0.3 (ISO 6336-2:2019, (24)). The TR
+            % prints F_t as 127 352 N; the further digits below are 2000 T1/d1 by hand.
             S = gbd.calc.gearpair.spec();
             ZE = sqrt(206000 / (2 * pi * (1 - 0.3^2)));
             out = computeWith(S, struct('z1', 17, 'z2', 103, 'mn_mm', 8, 'alphan_deg', 20, ...
@@ -178,7 +225,19 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(checkOf(out, 'undercut1').state, 'finding');
             tc.verifyEqual(rowValue(out, 'g_f1'), -0.93718, 'AbsTol', 1e-5);
             tc.verifyEqual(checkOf(out, 'mesh_start1').state, 'finding');
-            onlyWarning(tc, out, 'gearpair_interference', 'x1', 'warning');
+            % the remedy: the pinion's shift up, or the gear's tip down to the largest that
+            % keeps clear of the pinion's root, ISO 21771-1:2024, (82); the pinion is
+            % undercut, so its contact may start at the base circle at the lowest
+            w = onlyWarning(tc, out, 'gearpair_interference', 'x1', 'warning');
+            T = rowValue(out, 'aw') * sind(rowValue(out, 'alpha_wt'));
+            dNa2 = sqrt((2 * T)^2 + rowValue(out, 'db2')^2);
+            verifyAction(tc, w, 'decrease', dNa2, 'down');
+            tc.verifySubstring(w.action_en, 'increase the shift');
+            % the centre distance given: the shift no longer moves the contact, the tip does
+            out = computeWith(S, struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, ...
+                'x1', 0, 'x2', 0, 'aw_mm', 54));
+            w = onlyWarning(tc, out, 'gearpair_interference', 'da2_mm', 'warning');
+            verifyAction(tc, w, 'decrease', dNa2, 'down');
             % interference: ISO 6336 does not apply, the strength checks say why
             c = checkOf(out, 'S_H');
             tc.verifyEqual(c.state, 'not_evaluated');
@@ -193,6 +252,9 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
         end
 
         function testBacklash(tc)
+            % ISO 21771-2:2025, 13.3, (215)-(226): the tooth thicknesses at the working
+            % pitch circles of the working centre distance a_w + A_a; j_bn = j_wt
+            % cos(alpha_wt) cos(beta_b) (ISO 21771-1:2024, (124), (126))
             S = gbd.calc.gearpair.spec();
             base = struct('z1', 20, 'z2', 40, 'mn_mm', 3, 'beta_deg', 0, 'Asn1_mm', -0.05, ...
                 'Asn2_mm', -0.05);
@@ -201,10 +263,62 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(rowValue(out, 'jn'), 0.1 * cosd(20), 'AbsTol', 1e-12);
             tc.verifyEqual(rowValue(out, 'jn'), 0.0939693, 'AbsTol', 1e-7);
             tc.verifyFalse(any(strcmp({out.checks.id}, 'backlash')), 'no limit, no check');
+            tc.verifyFalse(any(strcmp({out.checks.id}, 'shift_sum')), 'no a_w, no check');
+            % 0.02 mm farther apart: (215)-(224) at a_w 90.02 by hand, 0.11459647 and
+            % 0.10766153 (the linear 0.1 + 2 A_a tan(alpha_wt) gives 0.1145588)
             base.Aa_mm = 0.02;
             out = computeWith(S, base);
-            tc.verifyEqual(rowValue(out, 'jt'), 0.1145588, 'AbsTol', 1e-7);
-            tc.verifyEqual(rowValue(out, 'jn'), 0.1076501, 'AbsTol', 1e-7);
+            tc.verifyEqual(rowValue(out, 'jt'), 0.11459647, 'AbsTol', 1e-8);
+            tc.verifyEqual(rowValue(out, 'jn'), 0.10766153, 'AbsTol', 1e-8);
+            % a shifted pair (KHK Table 4.3, x 0.6/0.36): the deviations count at the working
+            % pitch circle, times cos(alpha_t)/cos(alpha_wt), so j_bn is 0.1 cos 20 deg again
+            out = computeWith(S, struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, ...
+                'x1', 0.6, 'x2', 0.36, 'Asn1_mm', -0.05, 'Asn2_mm', -0.05));
+            tc.verifyEqual(rowValue(out, 'jn'), 0.093969, 'AbsTol', 1e-6);
+            tc.verifyEqual(rowValue(out, 'jt'), 0.1 * cosd(20) / cosd(rowValue(out, 'alpha_wt')), ...
+                'AbsTol', 1e-9);
+            % a_w given at the reference centre distance of the default pair with x1 0.3: the
+            % teeth are 2 m_n tan(alpha_n) 0.3 thicker than a_w takes, the pair cannot be
+            % assembled
+            a = (25 + 80) * 3 / (2 * cosd(15));
+            out = computeWith(S, struct('x1', 0.3, 'x2', 0, 'aw_mm', a, 'Asn1_mm', -0.05, ...
+                'Asn2_mm', -0.05));
+            c = checkOf(out, 'shift_sum');
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(c.value, 0.3, 'AbsTol', 1e-12);
+            tc.verifyEqual(c.limit, 0, 'AbsTol', 1e-9);
+            at = atand(tand(20) / cosd(15));
+            bb = atand(tand(15) * cosd(at));
+            tc.verifyEqual(rowValue(out, 'jn'), ...
+                (0.1 - 2 * 3 * tand(20) * 0.3) * cosd(at) * cosd(bb) / cosd(15), 'AbsTol', 1e-9);
+            tc.verifyLessThan(rowValue(out, 'jn'), 0);
+            w = onlyWarning(tc, out, 'gearpair_shift_sum', 'x1', 'warning');
+            verifyAction(tc, w, 'decrease', 0, 'down');
+            aw0 = rowValue(computeWith(S, struct('x1', 0.3, 'x2', 0)), 'aw');
+            tc.verifySubstring(w.action_en, ['increase the working centre distance to at least ' ...
+                gbd.ui.fmt(aw0, 'en', 'Round', 'up')]);
+            tc.verifySubstring(w.msg_en, gbd.ui.fmt(0.3, 'en'));
+            tc.verifyEqual(out.headline.state, 'finding');
+            % internal pair: x2 - x1 below what a_w takes is the tight one; a larger centre
+            % distance lowers the backlash (ISO 21771-2:2025, 13.3, Note 3)
+            ring = struct('pair_type', 'internal', 'z1', 20, 'z2', 70, 'mn_mm', 3, 'beta_deg', 0, ...
+                'Asn1_mm', -0.05, 'Asn2_mm', -0.05);
+            out = computeWith(S, ring);
+            j0 = rowValue(out, 'jn');
+            tc.verifyEqual(j0, 0.1 * cosd(20), 'AbsTol', 1e-12);
+            ring.Aa_mm = 0.02;
+            tc.verifyLessThan(rowValue(computeWith(S, ring), 'jn'), j0);
+            ring.Aa_mm = 0;
+            ring.aw_mm = 75;
+            ring.x2 = 0.3;
+            tc.verifyEqual(checkOf(computeWith(S, ring), 'shift_sum').state, 'pass');
+            tc.verifyGreaterThan(rowValue(computeWith(S, ring), 'jn'), j0);
+            ring.x2 = 0;
+            ring.x1 = 0.3;
+            out = computeWith(S, ring);
+            tc.verifyEqual(checkOf(out, 'shift_sum').state, 'finding');
+            w = onlyWarning(tc, out, 'gearpair_shift_sum', 'x1', 'warning');
+            verifyAction(tc, w, 'decrease', 0, 'down');
             base.jmin_mm = 0.2;
             out = computeWith(S, base);
             tc.verifyEqual(checkOf(out, 'backlash').state, 'finding');
@@ -290,9 +404,22 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
                 tc.verifyEqual(c.state, 'not_evaluated', id{1});
                 tc.verifySubstring(c.reason_en, 'ISO 6336-1:2019', id{1});
             end
-            % the remedy of a ring: its own tip larger, not smaller
-            w = onlyWarning(tc, out, 'gearpair_interference', 'x1', 'warning');
-            tc.verifySubstring(w.action_en, 'increase the tip diameter of the ring');
+            % the remedy of a ring: its own tip larger (a shorter ring tooth), at least the
+            % active tip diameter that meets the planet's root form circle, ISO 21771-1:2024,
+            % (82): 223.09 mm against the full addendum's 222.75 mm
+            w = onlyWarning(tc, out, 'gearpair_interference', 'da2_mm', 'warning');
+            T = rowValue(out, 'aw') * sind(rowValue(out, 'alpha_wt'));
+            gFf1 = sqrt(rowValue(out, 'dFf1')^2 - rowValue(out, 'db1')^2) / 2;
+            dNa2 = sqrt((2 * (T + gFf1))^2 + rowValue(out, 'db2')^2);
+            tc.verifyEqual(dNa2, 223.09, 'AbsTol', 0.01);
+            verifyAction(tc, w, 'increase', dNa2, 'up');
+            tc.verifySubstring(w.action_en, 'shorter ring tooth');
+            % the ring's tip at that limit: the planet's root form holds, no interference
+            in = withSet(S, sets(3));
+            in.da2_mm = gbd.ui.parseNum(gbd.ui.fmt(dNa2, 'en', 'Round', 'up'), 'en');
+            fixed = gbd.calc.gearpair.compute(in);
+            tc.verifyEqual(checkOf(fixed, 'root_form1').state, 'pass');
+            tc.verifyFalse(any(strcmp({fixed.warnings.code}, 'gearpair_interference')));
             % the first stage also its overlap ratio, speed and forces
             out = gbd.calc.gearpair.compute(withSet(S, sets(1)));
             extra = {'eps_beta', 'ε_β'; 'v', 'v_1'; 'Ft', 'F_t1'; 'Fr', 'F_r1'; 'Fa', 'F_a1'};
@@ -366,7 +493,7 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
                 struct('pair_type', 'internal', 'z1', 30, 'z2', 25), 'gearpair_internal_teeth', 'z2', 'error'
                 struct('z1', 6, 'z2', 6, 'x1', -1, 'x2', -1), 'gearpair_xsum_infeasible', 'x1', 'error'
                 struct('pair_type', 'internal', 'z1', 12, 'z2', 24, 'beta_deg', 0), 'gearpair_tip_base', 'x2', 'warning'
-                struct('da1_mm', 75), 'gearpair_eps_low', 'x1', 'warning'
+                struct('da1_mm', 75), 'gearpair_eps_low', 'da1_mm', 'warning'
                 struct('z1', 6, 'z2', 6, 'beta_deg', 0), 'gearpair_interference', 'x1', 'warning'};
             for k = 1:size(cases, 1)
                 out = computeWith(S, cases{k, 1});
@@ -375,13 +502,86 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
                 tc.verifyNotEqual(out.headline.state, 'pass', cases{k, 2});
                 tc.verifyTrue(all(arrayfun(@(r) isreal(r.value), out.rows)), cases{k, 2});
             end
-            % the ring's tip inside its base circle: a finding, its contact clipped there
+            % the ring's tip inside its base circle: a finding, its contact clipped there;
+            % x2 up until d2 - 2 mn (haP - x2) reaches d_b2
             out = computeWith(S, cases{3, 1});
             tc.verifyEqual(checkOf(out, 'tip_base2').state, 'finding');
-            % a contact ratio below 1: ISO 6336 does not apply
+            w = onlyWarning(tc, out, 'gearpair_tip_base', 'x2', 'warning');
+            verifyAction(tc, w, 'increase', 1 - (rowValue(out, 'd2') - rowValue(out, 'db2')) / 6, 'up');
+            % the ring's tip given: the field that moves it
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 12, 'z2', 24, ...
+                'beta_deg', 0, 'da2_mm', 66));
+            w = onlyWarning(tc, out, 'gearpair_tip_base', 'da2_mm', 'warning');
+            verifyAction(tc, w, 'increase', rowValue(out, 'db2'), 'up');
+            % a contact ratio below 1: ISO 6336 does not apply; the given pinion tip up to
+            % the one that gives eps_alpha 1, g_alpha = p_bt (ISO 21771-1:2024, (94), (113))
             out = computeWith(S, cases{4, 1});
             tc.verifyEqual(checkOf(out, 'eps_alpha').state, 'finding');
             tc.verifyEqual(checkOf(out, 'S_H').state, 'not_evaluated');
+            w = onlyWarning(tc, out, 'gearpair_eps_low', 'da1_mm', 'warning');
+            pbt = pi * rowValue(out, 'd1') / 25 * cosd(rowValue(out, 'alpha_t'));
+            T = rowValue(out, 'aw') * sind(rowValue(out, 'alpha_wt'));
+            e2 = sqrt(rowValue(out, 'da2')^2 - rowValue(out, 'db2')^2) / 2;
+            da1 = 2 * sqrt((rowValue(out, 'db1') / 2)^2 + (pbt + T - e2)^2);
+            verifyAction(tc, w, 'increase', da1, 'up');
+            in = gbd.calc.defaults(S);
+            in.da1_mm = gbd.ui.parseNum(gbd.ui.fmt(da1, 'en', 'Round', 'up'), 'en');
+            tc.verifyGreaterThanOrEqual(rowValue(gbd.calc.gearpair.compute(in), 'eps_alpha'), 1);
+        end
+
+        function testPointedTip(tc)
+            % z 12, x1 1, spur: the tip thickness s_at = d_a (pi/(2z) + 2 x tan(alpha_n)/z +
+            % inv(alpha_t) - inv(alpha_at)) (ISO 21771-1:2024, (43)) is below 0, the tooth is
+            % pointed; ISO 6336-1:2019, Clause 1 leaves pointed teeth out
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0));
+            psi = pi / 24 + 2 * tand(20) / 12 + involute(deg2rad(20));
+            s = 48 * (psi - involute(acos(36 * cosd(20) / 48)));
+            tc.verifyEqual(rowValue(out, 's_an1'), s, 'AbsTol', 1e-9);
+            tc.verifyLessThan(s, 0);
+            tc.verifyEqual(checkOf(out, 'pointed1').state, 'finding');
+            tc.verifyEqual(checkOf(out, 'pointed2').state, 'pass');
+            c = checkOf(out, 'S_H');
+            tc.verifyEqual(c.state, 'not_evaluated');
+            tc.verifySubstring(c.reason_en, 'pointed');
+            % the tip diameter where the flanks meet: inv(alpha_a) = psi
+            alpha = fzero(@(a) involute(a) - psi, [0.1, 1.5]);
+            w = onlyWarning(tc, out, 'gearpair_pointed', 'x1', 'warning');
+            verifyAction(tc, w, 'decrease', 36 * cosd(20) / cos(alpha), 'down');
+            % the gear's tip meets the pinion's root fillet above the base tangent point
+            % (g_f1 >= 0, dNf1 < dFf1): with a positive shift sum a larger x1 raises the
+            % root form circle faster than the contact point, so the remedy is the gear's
+            % tip, down to the limit of ISO 21771-1:2024, (82)
+            tc.verifyGreaterThanOrEqual(rowValue(out, 'g_f1'), 0);
+            tc.verifyEqual(checkOf(out, 'root_form1').state, 'finding');
+            w = onlyWarning(tc, out, 'gearpair_interference', 'da2_mm', 'warning');
+            T = rowValue(out, 'aw') * sind(rowValue(out, 'alpha_wt'));
+            gFf1 = sqrt(rowValue(out, 'dFf1')^2 - rowValue(out, 'db1')^2) / 2;
+            verifyAction(tc, w, 'decrease', sqrt((2 * (T - gFf1))^2 + rowValue(out, 'db2')^2), 'down');
+            % helical default pair: s_an = s_at cos(beta_a), tan(beta_a) = d_a/d tan(beta)
+            % ((16), (53))
+            out = computeWith(S, struct());
+            d = rowValue(out, 'd1');
+            da = rowValue(out, 'da1');
+            at = deg2rad(rowValue(out, 'alpha_t'));
+            sat = da * (pi / 50 + involute(at) - involute(acos(d * cos(at) / da)));
+            tc.verifyEqual(rowValue(out, 's_an1'), sat * cos(atan(da / d * tand(15))), 'AbsTol', 1e-9);
+            tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
+        end
+
+        function testZeroTorqueIsNotEvaluated(tc)
+            % no load: every safety would be unbounded, so none passes
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('T1_Nm', 0));
+            gbd.calc.validateOut(out, S);
+            for id = {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}
+                c = checkOf(out, id{1});
+                tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                tc.verifyNotEmpty(strtrim(c.reason_en), id{1});
+            end
+            tc.verifyNotEqual(out.headline.state, 'pass');
+            tc.verifyFalse(any(isinf([out.rows.value])));
+            onlyWarning(tc, out, 'gearpair_no_load', 'T1_Nm', 'info');
         end
     end
 end

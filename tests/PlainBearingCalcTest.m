@@ -51,11 +51,24 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(w.msg_tr, '200');
             tc.verifySubstring(w.action_en, gbd.ui.fmt(100, 'en'));
 
-            % a film thinner than h_lim: the clearance or the width to increase
+            % a film thinner than h_lim: the clearance to change and the width to increase.
+            % The film has an optimum clearance (the solution of this page: at 6000 rpm and
+            % 20 kN h_min is about 6,6 µm at 0,4 and 0,6 per mille and falls on both sides),
+            % so the warning says the way that thickens it. 40 kN at 1,2 per mille: a smaller
+            % clearance
             in = base;
             in.F_N = 40000;
             w = theWarning(tc, gbd.calc.plainbearing.compute(in), 'psi_pm', 'plainbearing_hmin', 'warning');
+            directed(tc, w, 'azaltın', 'decrease', 7);
+            width = S.inputs(strcmp({S.inputs.id}, 'B_mm'));
+            tc.verifySubstring(w.action_tr, width.label_tr);
+            tc.verifySubstring(w.action_en, width.label_en);
+            % 20 kN at 0,4 per mille: a larger clearance
+            in.F_N = 20000;
+            in.psi_pm = 0.4;
+            w = theWarning(tc, gbd.calc.plainbearing.compute(in), 'psi_pm', 'plainbearing_hmin', 'warning');
             directed(tc, w, 'artırın', 'increase', 7);
+            tc.verifyEmpty(strfind(w.action_en, 'decrease'));
         end
 
         function testNumbersFollowTheLanguage(tc)
@@ -71,21 +84,25 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(C(1).item_en, 'Reynolds');
             tc.verifySubstring(C(2).item_tr, 'ISO 7902-1');
             tc.verifySubstring(C(3).item_en, 'viscosity');
-            tc.verifySubstring(C(5).item_en, 'misalignment');
+            tc.verifySubstring(C(5).item_en, 'turbulence');
         end
 
         function testDefaultsAsEstimatedByHand(tc)
-            % the default bearing (60 x 40 mm, 1.2 per mille, 8 kN, 6000 rpm, Eastman Turbo
+            % the default bearing (60 x 40 mm, 1,2 per mille, 8 kN, 6000 rpm, Eastman Turbo
             % Oil 2380 fed at 70 °C): every check passes and the film lies where a hand
-            % estimate puts it (So about 1, eps about 0.6 to 0.75, h_min about 14 µm,
-            % T_ex below 90 °C)
+            % estimate from the ISO 7902-2:2020 tables puts it. By hand: T_eff about 77 °C,
+            % eta about 8 mPa s (Walther), psi_eff = 1,2 + 0,007 (77 - 20) = 1,6 per mille,
+            % So = 8000 (1,6e-3)² / (0,06 0,04 0,0079 628) = 1,7; eps at So 1,7, linear in
+            % log So between the rows eps 0,6 and 0,8: 0,80 for B/D 0,5 (Table 5) and 0,65
+            % for B/D 1 (Table 3), a third of the way for B/D 0,67: 0,75; h_min = 60 mm 1,6e-3 (1 - 0,75)/2 = 12 µm;
+            % P_f about 720 W over about 1,9 L/min: T_ex about 83 °C
             S = gbd.calc.plainbearing.spec();
             out = gbd.calc.plainbearing.compute(gbd.calc.defaults(S));
             tc.verifyEqual({out.checks.id}, {'hmin', 'pbar', 'temperature', 'laminar', 'eps_range'});
             tc.verifyTrue(all(strcmp({out.checks.state}, 'pass')));
-            tc.verifyEqual(rowValue(out, 'So'), 1.5, 'AbsTol', 0.6);
-            tc.verifyEqual(rowValue(out, 'eps'), 0.68, 'AbsTol', 0.08);
-            tc.verifyEqual(rowValue(out, 'hmin'), 14, 'AbsTol', 3);
+            tc.verifyEqual(rowValue(out, 'So'), 1.7, 'RelTol', 0.15);
+            tc.verifyEqual(rowValue(out, 'eps'), 0.75, 'AbsTol', 0.04);
+            tc.verifyEqual(rowValue(out, 'hmin'), 12, 'AbsTol', 1.5);
             tc.verifyEqual(out.headline.value, rowValue(out, 'hmin'));
             tc.verifyEqual(out.headline.unit, 'µm');
             tc.verifyGreaterThan(rowValue(out, 'T_ex'), 75);
@@ -98,9 +115,9 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(t.T_C.', [40 60 80 100 120]);
             tc.verifyEqual(t.eta_Pas(1), 974.9e-6 * 24.2, 'RelTol', 1e-9);
             tc.verifyEqual(t.eta_Pas(4), 974.9e-6 * 4.97, 'RelTol', 1e-9);
-            % the heat balance holds: P_f = rho c_p Q (T_ex - T_en)
-            tc.verifyEqual(rowValue(out, 'Pf'), 1.8e6 * rowValue(out, 'Q') / 60000 * ...
-                (rowValue(out, 'T_ex') - 70), 'RelTol', 1e-3);
+            % the heat balance holds within its end of 0,01 K: T_ex = T_en + P_f/(rho c_p Q)
+            tc.verifyEqual(70 + rowValue(out, 'Pf') / (1.8e6 * rowValue(out, 'Q') / 60000), ...
+                rowValue(out, 'T_ex'), 'AbsTol', 0.01);
         end
 
         function testReynoldsAgainstIso7902Part2(tc)
@@ -192,8 +209,8 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             w = theWarning(tc, out, 'eta_table', 'plainbearing_eta_extrapolated', 'warning');
             tc.verifySubstring(w.msg_tr, gbd.ui.fmt(TB, 'tr'));
             tc.verifyEqual(out.headline.state, 'finding');
-            % the heat balance holds: P_f = k_A A (T_B - T_amb)
-            tc.verifyEqual(rowValue(out, 'Pf'), 20 * 0.3 * (TB - 40), 'RelTol', 1e-3);
+            % the heat balance holds within its end of 0,01 K: T_B = T_amb + P_f/(k_A A)
+            tc.verifyEqual(40 + rowValue(out, 'Pf') / (20 * 0.3), TB, 'AbsTol', 0.01);
         end
 
         function testHeavyLoadBeyondTheTableIsNotEvaluated(tc)
@@ -250,7 +267,7 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
         function testCharacteristicsAreCachedPerRatio(tc)
             % the table of B/D 0,5 is solved once in a session: the first call after the
             % cache is cleared solves it, the second returns it
-            clear('gbd.calc.plainbearing.characteristics');
+            clear(which('gbd.calc.plainbearing.characteristics'));    % its file: the package name does not clear it
             t = tic;
             K1 = gbd.calc.plainbearing.characteristics(0.5);
             first = toc(t);

@@ -1,9 +1,10 @@
 classdef UiTextTest < matlab.unittest.TestCase
 %UITEXTTEST Texts of the interface: number formats of its two languages (gbd.ui.fmt and
 %   its inverse gbd.ui.parseNum), the Turkish capital of a text (gbd.ui.upperFirst), the
-%   dictionary data/strings.csv (gbd.ui.str), the content of the comparison of the
-%   architectures (gbd.ui.architectureRows, without a window), the word of an
-%   architecture's label (gbd.arch.labelWord) and the texts of a run's progress.
+%   dictionary, data/strings.csv with the files of data/strings (gbd.ui.str,
+%   gbd.ui.readDictionary), the content of the comparison of the architectures
+%   (gbd.ui.architectureRows, without a window), the word of an architecture's label
+%   (gbd.arch.labelWord) and the texts of a run's progress.
 
     methods (Test)
         % ---- gbd.ui.upperFirst
@@ -160,14 +161,80 @@ classdef UiTextTest < matlab.unittest.TestCase
             end
         end
 
-        % ---- gbd.ui.str and data/strings.csv
+        % ---- gbd.ui.str, data/strings.csv and the files of data/strings
         function testDictionaryRows(tc)
-            T = readDictionary();
+            % every row of every file of the dictionary
+            [T, files] = readDictionary();
+            tc.verifyGreaterThan(numel(files), 1);
             tc.verifyEqual(T.Properties.VariableNames, {'id', 'tr', 'en'});
             tc.verifyEqual(numel(unique(T.id)), height(T), 'every id once');
             tc.verifyTrue(all(arrayfun(@(s) isvarname(char(s)), T.id)), 'ids are names');
             tc.verifyTrue(all(strlength(strtrim(T.tr)) > 0 & ~ismissing(T.tr)), 'Turkish text of every id');
             tc.verifyTrue(all(strlength(strtrim(T.en)) > 0 & ~ismissing(T.en)), 'English text of every id');
+            % gbd.ui.str holds them all
+            tr = gbd.ui.str('tr');
+            tc.verifyEqual(sort(fieldnames(tr)), sort(cellstr(T.id)));
+        end
+
+        function testDictionaryReadsEveryFileOfTheFolder(tc)
+            % strings.csv and every file of strings/ in name order, each row in both languages
+            folder = dictionaryFolder(tc, {'id;tr;en', 'one;bir;one'}, ...
+                {'b.csv', {'id;tr;en', 'b_two;iki;two', 'b_three;"üç; 3";"three; 3"'}
+                 'a.csv', {'id;tr;en', 'a_four;dört;four'}});
+            D = gbd.ui.readDictionary(folder);
+            tc.verifyEqual(fieldnames(D)', {'tr', 'en'});
+            tc.verifyEqual(sort(fieldnames(D.tr)), sort({'one'; 'b_two'; 'b_three'; 'a_four'}));
+            tc.verifyEqual(fieldnames(D.en), fieldnames(D.tr));
+            tc.verifyEqual({D.tr.one, D.tr.b_two, D.tr.b_three, D.tr.a_four}, {'bir', 'iki', 'üç; 3', 'dört'});
+            tc.verifyEqual({D.en.one, D.en.b_three, D.en.a_four}, {'one', 'three; 3', 'four'});
+            % a folder without strings/ holds strings.csv only
+            D = gbd.ui.readDictionary(dictionaryFolder(tc, {'id;tr;en', 'one;bir;one'}, cell(0, 2)));
+            tc.verifyEqual(fieldnames(D.tr), {'one'});
+        end
+
+        function testDuplicateAcrossFilesNamesBothFiles(tc)
+            folder = dictionaryFolder(tc, {'id;tr;en', 'one;bir;one'}, ...
+                {'a.csv', {'id;tr;en', 'x_same;a;a'}
+                 'b.csv', {'id;tr;en', 'x_same;b;b'}});
+            err = verifyThrows(tc, @() gbd.ui.readDictionary(folder), 'gbd:ui:str');
+            for part = {'x_same', 'a.csv', 'b.csv'}
+                tc.verifySubstring(err, part{1});
+            end
+            % twice in one file, and between strings.csv and a file of the folder
+            folder = dictionaryFolder(tc, {'id;tr;en', 'one;bir;one'}, ...
+                {'a.csv', {'id;tr;en', 'x_same;a;a', 'x_same;b;b'}});
+            err = verifyThrows(tc, @() gbd.ui.readDictionary(folder), 'gbd:ui:str');
+            tc.verifySubstring(err, 'x_same');
+            tc.verifySubstring(err, 'a.csv');
+            folder = dictionaryFolder(tc, {'id;tr;en', 'one;bir;one'}, {'a.csv', {'id;tr;en', 'one;a;a'}});
+            err = verifyThrows(tc, @() gbd.ui.readDictionary(folder), 'gbd:ui:str');
+            tc.verifySubstring(err, 'strings.csv');
+            tc.verifySubstring(err, 'a.csv');
+            % a missing text is named with its file too
+            folder = dictionaryFolder(tc, {'id;tr;en', 'one;bir;one'}, {'a.csv', {'id;tr;en', 'a_x;;a'}});
+            err = verifyThrows(tc, @() gbd.ui.readDictionary(folder), 'gbd:ui:str');
+            tc.verifySubstring(err, 'a_x');
+            tc.verifySubstring(err, 'a.csv');
+        end
+
+        function testKeysCarryTheirFilePrefix(tc)
+            % a key of data/strings/<name>.csv starts with '<name>_' (tools.csv: 'tool_'
+            % or 'group_') or is the label of a choice, choice_<id>_<value>
+            root = fileparts(fileparts(mfilename('fullpath')));
+            files = dir(fullfile(root, 'data', 'strings', '*.csv'));
+            tc.verifyTrue(all(ismember({'tools.csv', 'page.csv'}, {files.name})));
+            for f = reshape(files, 1, [])
+                [~, name] = fileparts(f.name);
+                prefixes = {[name '_'], 'choice_'};
+                if strcmp(name, 'tools')
+                    prefixes = {'tool_', 'group_', 'choice_'};
+                end
+                T = gbd.lib.readLibrary(fullfile(f.folder, f.name), {});
+                tc.verifyGreaterThan(height(T), 0, f.name);
+                for id = reshape(cellstr(T.id), 1, [])
+                    tc.verifyTrue(startsWith(id{1}, prefixes), [f.name ': ' id{1}]);
+                end
+            end
         end
 
         function testEveryArchitectureHasItsNames(tc)
@@ -493,10 +560,48 @@ S.architecture = 'auto';
 res = gbd.run(S, 'Catalog', C);
 end
 
-function T = readDictionary()
-% data/strings.csv as written, independent of gbd.ui.str.
+function [T, files] = readDictionary()
+% The rows of data/strings.csv and of every file of data/strings as written, one table,
+% independent of gbd.ui.str; files the files read.
 root = fileparts(fileparts(mfilename('fullpath')));
-T = gbd.lib.readLibrary(fullfile(root, 'data', 'strings.csv'), {});
+list = dir(fullfile(root, 'data', 'strings', '*.csv'));
+files = [{fullfile(root, 'data', 'strings.csv')}, fullfile({list.folder}, {list.name})];
+parts = cellfun(@(f) gbd.lib.readLibrary(f, {}), files, 'UniformOutput', false);
+T = vertcat(parts{:});
+end
+
+function folder = dictionaryFolder(tc, main, others)
+% A temporary data folder: strings.csv with the lines main and, in strings/, each file
+% others{k, 1} with the lines others{k, 2}; none when others is empty. Deleted after
+% the test.
+folder = tempname;
+mkdir(folder);
+tc.addTeardown(@() rmdir(folder, 's'));
+writeUtf8(fullfile(folder, 'strings.csv'), main);
+if ~isempty(others)
+    mkdir(fullfile(folder, 'strings'));
+end
+for k = 1:size(others, 1)
+    writeUtf8(fullfile(folder, 'strings', others{k, 1}), others{k, 2});
+end
+end
+
+function writeUtf8(file, lines)
+fid = fopen(file, 'w');
+fwrite(fid, unicode2native(sprintf('%s\n', lines{:}), 'UTF-8'), 'uint8');
+fclose(fid);
+end
+
+function msg = verifyThrows(tc, f, id)
+% The message of the error f raises, verified to have the identifier id.
+msg = '';
+try
+    f();
+    tc.verifyFail(sprintf('no error %s', id));
+catch err
+    tc.verifyEqual(err.identifier, id);
+    msg = err.message;
+end
 end
 
 function txt = readUtf8(file)

@@ -19,7 +19,9 @@ function out = compute(in)
 %   The legacy bearing model fixes the load rating factor f_c at 88; here f_c follows the
 %   roller diameter ratio γ = D_w/D_pw by ISO/TR 1281-1:2021, (34), with λν = 0.83 of its
 %   Table 2 (the relation ISO 281:2007, Table 7 is built from), so C scales by f_c/88 and
-%   both lives by (f_c/88)^(10/3); an info warning on brgDw gives the two ratios.
+%   both lives by (f_c/88)^(10/3). On a design's own set (gbd.calc.planetary.designSets:
+%   the load sharing factor given at the design's table value and the planet mass from
+%   the geometry) an info warning on brgDw gives the two ratios against the design's trace.
 %   A stage that is not coaxial, or whose load sharing factor is empty at a planet count
 %   the design's table does not hold, is not rated: its strength and bearing checks are
 %   not evaluated and say why; a bearing that does not fit inside the planet (outer race
@@ -273,9 +275,10 @@ checks(end + 1) = limit('s0', say('planetary_chk_s0'), brg.s0, p.s0min, '–', '
 state = @(id) checks(strcmp({checks.id}, id)).state;
 
 % ---------------------------------------------------------------- warnings on the result
-% fixing coaxiality changes the teeth, so the assembly advice waits for it; a coaxial
-% stage has z_s + z_r = 2 (z_s + z_p), so two planets always assemble
-if strcmp(state('assembly'), 'finding') && ~strcmp(state('coaxial'), 'finding')
+% fixing coaxiality changes the teeth, so the assembly advice waits for it to pass; a
+% coaxial stage has z_s + z_r = 2 (z_s + z_p), so two planets always assemble. While
+% coaxiality is a finding or not evaluated, the assembly finding gives its reason only.
+if strcmp(state('assembly'), 'finding') && strcmp(state('coaxial'), 'pass')
     total = zs + zr;
     n = range.Np(1):range.Np(2);
     warnings(end + 1) = gbd.calc.warn('planetary_assembly', 'Np', 'warning', ...
@@ -328,10 +331,20 @@ if ~isempty(S12)
         {{c.label_tr, c.label_en}, c.value, c.limit}, {label.b_mm, range.b_mm(2)});
 end
 if strcmp(state('v_sp'), 'finding')
-    % the pitch line velocity is proportional to the module at given teeth and speed;
-    % the advice rounds down to 0.01 mm, so the module it names passes
-    warnings(end + 1) = warnOf('planetary_v_sp', 'm_mm', 'warning', {vsp, p.vmax_ms}, ...
-        {label.m_mm, floor(100 * m * p.vmax_ms / vsp) / 100});
+    % the pitch line velocity is proportional to the module at given teeth and speed,
+    % and to the sun's speed at a given module; the advice rounds down (to 0.01 mm, to
+    % 1 rpm), so the value it names passes. Below the smallest module the page takes,
+    % the advice turns to the speed.
+    mv = floor(100 * m * p.vmax_ms / vsp) / 100;
+    if mv >= range.m_mm(1)
+        warnings(end + 1) = warnOf('planetary_v_sp', 'm_mm', 'warning', {vsp, p.vmax_ms}, ...
+            {label.m_mm, mv});
+    else
+        warnings(end + 1) = gbd.calc.warn('planetary_v_sp', 'ns_rpm', 'warning', ...
+            say('planetary_v_sp_msg', vsp, p.vmax_ms), ...
+            say('planetary_v_sp_speed_action', label.ns_rpm, floor(p.ns_rpm * p.vmax_ms / vsp), ...
+            label.m_mm, range.m_mm(1)));
+    end
 end
 if strcmp(state('L10_mis'), 'finding')
     % d ln L/d ln b = (10/3)(7/9 − Σ w_j F_c²/P_j²) when the planet's mass grows with b
@@ -354,7 +367,12 @@ if strcmp(state('s0'), 'finding')
     warnings(end + 1) = warnOf('planetary_s0', 'b_mm', 'warning', {brg.s0, p.s0min}, ...
         {label.b_mm, range.b_mm(2)});
 end
-if any(strcmp({rows.id}, 'fc'))
+% the note on the design's flat f_c = 88 matters where the inputs are a design's own
+% stage: designSets gives the load sharing factor of the design's table and leaves the
+% planet mass to the geometry, as the design rates it
+designSet = ~isempty(p.Kgam) && isempty(p.mplanet_kg) && isempty(why({'Np', 'Kgam'})) ...
+    && p.Kgam == designKgam(N);
+if any(strcmp({rows.id}, 'fc')) && designSet
     warnings(end + 1) = warnOf('planetary_fc_design', 'brgDw', 'info', ...
         {brg.gamma, brg.fc, brg.fc / 88, (brg.fc / 88)^(10/3)}, {});
 end
@@ -586,6 +604,16 @@ function fc = rollerFc(gamma)
 q = (1 - gamma) ./ (1 + gamma);
 fc = 551.13373 * 0.377 * 0.83 * gamma.^(2/9) .* (1 - gamma).^(29/27) ./ (1 + gamma).^(1/4) ...
     .* (1 + (1.04 * q.^(143/108)).^(9/2)).^(-2/9);
+end
+
+function k = designKgam(N)
+% The load sharing factor of the design's table (legacy rgb_inputs) at N planets, NaN
+% for a planet count it does not hold.
+base = rgb_inputs();
+k = base.Kgam(base.N_list == N);
+if isempty(k)
+    k = NaN;
+end
 end
 
 function r = realOrNaN(r)

@@ -10,8 +10,38 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
     methods (Test)
         function testBasics(tc)
             S = gbd.calc.planetary.spec();
-            bad = struct('field', {'zs', 'Np', 'm_mm', 'Ts_Nm'}, 'value', {[], 0, NaN, -1});
+            % the last three: z_p not valid while 24 + 89 = 113 (a prime) assembles with no
+            % planet count, so the assembly is a finding whose advice waits for coaxiality
+            probe = struct('zs', 24, 'zr', 89, 'Np', 3);
+            bad = struct('field', {'zs', 'Np', 'm_mm', 'Ts_Nm', 'zp', 'zp', 'zp'}, ...
+                'value', {[], 0, NaN, -1, 24.5, 5, []}, 'set', {[], [], [], [], probe, probe, probe});
             verifyCalcBasics(tc, S, @gbd.calc.planetary.compute, bad);
+        end
+
+        function testAssemblyAdviceWaitsForCoaxiality(tc)
+            % with z_p not valid, coaxiality is not evaluated: the assembly stays a finding
+            % with its reason and gives no advice, as no planet count is known to fit
+            S = gbd.calc.planetary.spec();
+            for zp = {24.5, 5, []}
+                in = gbd.calc.defaults(S);
+                [in.zs, in.zr, in.Np] = deal(24, 89, 3);
+                in.zp = zp{1};
+                what = sprintf('z_p = %s', mat2str(zp{1}));
+                try
+                    out = gbd.calc.planetary.compute(in);
+                catch err
+                    tc.verifyFail(sprintf('%s: compute threw %s', what, err.message));
+                    continue
+                end
+                gbd.calc.validateOut(out, S);
+                c = checkOf(out, 'assembly');
+                tc.verifyEqual(c.state, 'finding', what);
+                tc.verifyNotEmpty(c.reason_tr, what);
+                tc.verifyNotEmpty(c.reason_en, what);
+                tc.verifyEqual(checkOf(out, 'coaxial').state, 'not_evaluated', what);
+                tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'planetary_assembly')), what);
+                tc.verifyNotEmpty(warningsOn(out, 'zp'), what);
+            end
         end
 
         function testThreeStates(tc)
@@ -58,11 +88,16 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                 'planetary_strength',    'b_mm', 'warning', struct('Ts_Nm', 1500), {'artırın', 'increase'}, 500
                 % 120.64 m/s at m 3: at most 3·100/120.64 = 2.4868, rounded down to 2.48
                 'planetary_v_sp',        'm_mm', 'warning', struct('ns_rpm', 40000), {'azaltın', 'decrease'}, 2.48
+                % at the smallest module, 0.5 mm: 3.0159 m/s against 1 m/s would need a
+                % module of 0.16 mm, so the advice turns to the speed, 6000/3.0159 = 1989.4
+                'planetary_v_sp',        'ns_rpm', 'warning', struct('m_mm', 0.5, 'vmax_ms', 1), ...
+                    {'azaltın', 'decrease'}, 1989
                 'planetary_bearing_life', 'b_mm', 'warning', struct('Ts_Nm', 2000), {'artırın', 'increase'}, 500
                 'planetary_bearing_centrifugal', 'mplanet_kg', 'warning', struct('Ts_Nm', 30, 'ns_rpm', 30000), ...
                     {'azaltın', 'decrease'}, []
                 'planetary_s0',          'b_mm', 'warning', struct('Ts_Nm', 5000), {'artırın', 'increase'}, 500
-                'planetary_fc_design',   'brgDw', 'info',   struct(), {}, []
+                % on a design's own set: the load sharing factor of the design's table
+                'planetary_fc_design',   'brgDw', 'info',   struct('Kgam', 1), {}, []
                 };
             for k = 1:size(cases, 1)
                 [code, field, severity, set, direction, limits] = cases{k, :};
@@ -270,8 +305,23 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(rowValue(out, 'L10_100'), st.brg.L10_100 * k^(10/3), 'RelTol', 1e-12);
             tc.verifyEqual(rowValue(out, 'L10_mis'), st.brg.L10_mission * k^(10/3), 'RelTol', 1e-12);
             tc.verifyEqual(rowValue(out, 'C0'), st.brg.C0, 'RelTol', 1e-12);
-            w = out.warnings(strcmp({out.warnings.code}, 'planetary_fc_design'));
+            % the note on the design's flat 88 shows on a design's own set only (the load
+            % sharing factor given, the design's table value, and the mass from the
+            % geometry), not on a stage of the user's
+            tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'planetary_fc_design')));
+            for kgam = [1.3, 1]
+                in.Kgam = kgam;
+                out = gbd.calc.planetary.compute(in);
+                w = out.warnings(strcmp({out.warnings.code}, 'planetary_fc_design'));
+                tc.verifyNumElements(w, double(kgam == 1), sprintf('K_gamma = %g', kgam));
+            end
             tc.verifySubstring(w.msg_en, gbd.ui.fmt(rowValue(out, 'fc'), 'en'));
+            in.mplanet_kg = 2;
+            out = gbd.calc.planetary.compute(in);
+            tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'planetary_fc_design')), 'mass given');
+            % the f_c source stays on its row
+            r = out.rows(strcmp({out.rows.id}, 'fc'));
+            tc.verifySubstring(r.source, 'ISO/TR 1281-1:2021');
         end
 
         function testRingInsideItsBaseCircle(tc)
@@ -458,6 +508,15 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             end
             tc.verifyEqual(rowValue(out, 'L10_mis'), 20661.557, 'AbsTol', 1e-3);
             tc.verifyEqual(warningsOn(out, 'brgDw').code, 'planetary_fc_design');
+            % the how-to says that the bearing's C and lives differ from the trace
+            line = S.panels.howto_en(contains(S.panels.howto_en, 'Take from the design'));
+            tc.verifyNumElements(line, 1);
+            tc.verifySubstring(line{1}, 'except the planet bearing');
+            tc.verifySubstring(line{1}, 'fc');
+            line = S.panels.howto_tr(contains(S.panels.howto_tr, 'Tasarımdan al'));
+            tc.verifyNumElements(line, 1);
+            tc.verifySubstring(line{1}, 'planet rulmanı');
+            tc.verifySubstring(line{1}, 'fc');
         end
 
         function testEveryPlanetaryStageOfEveryArchitecture(tc)
@@ -476,8 +535,8 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                     ref = P.planetary(k).ref;
                     tc.verifyEqual(rowValue(out, 'S_H_sp'), ref.r_sp.S_H, 'RelTol', 1e-9, [what ' S_H_sp']);
                     tc.verifyEqual(rowValue(out, 'S_F1_pr'), ref.r_pr.S_F1, 'RelTol', 1e-9, [what ' S_F1_pr']);
-                    k = rowValue(out, 'fc') / 88;          % the design's flat f_c is 88
-                    tc.verifyEqual(rowValue(out, 'L10_mis'), ref.brg.L10_mission * k^(10/3), 'RelTol', 1e-9, ...
+                    ratio = rowValue(out, 'fc') / 88;      % the design's flat f_c is 88
+                    tc.verifyEqual(rowValue(out, 'L10_mis'), ref.brg.L10_mission * ratio^(10/3), 'RelTol', 1e-9, ...
                         [what ' L10_mis']);
                 end
             end

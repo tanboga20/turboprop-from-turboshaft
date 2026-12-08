@@ -1,8 +1,11 @@
 classdef PlanetaryCalcTest < matlab.unittest.TestCase
 %PLANETARYCALCTEST The planetary stage calculator (gbd.calc.planetary): its page and
 %   output contract, the assembly, coaxiality and neighbour conditions, the Willis speeds
-%   and the loads against Lynwander's worked examples, the design's load sharing table,
-%   and the stages of the designs, which it gives again as the design stored them.
+%   and the loads against Lynwander's worked examples, the ring's tip circle against its
+%   base circle, the design's load sharing table, the load rating factor f_c against
+%   check values of ISO 281:2007, Table 7, the advice of every warning, and the stages of
+%   the designs, which it gives again as the design stored them (the bearing with f_c at
+%   its own roller ratio in place of the design's flat 88).
 
     methods (Test)
         function testBasics(tc)
@@ -29,12 +32,37 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
         function testWarningsPointToTheirFields(tc)
             S = gbd.calc.planetary.spec();
             % code, field, severity, inputs changed, direction (tr, en), limits in the action
+            S0 = gbd.calc.defaults(S);
+            zeroShares = S0.mission;
+            zeroShares.share_pct(:) = 0;
             cases = {
                 'planetary_coaxial',     'zr',   'error',   struct('zr', 95), {'artırın', 'increase'}, 96
                 'planetary_neighbour',   'Np',   'warning', struct('Np', 6), {'azaltın', 'decrease'}, 3
                 'planetary_kgam_needed', 'Kgam', 'warning', struct('zs', 56, 'zp', 28, 'zr', 112, 'Np', 7), ...
                     {}, [1 2]
                 'planetary_undercut',    'zs',   'warning', struct('zs', 12), {'artırın', 'increase'}, 17
+                'planetary_undercut',    'zp',   'warning', struct('zs', 40, 'zp', 14, 'zr', 68), ...
+                    {'artırın', 'increase'}, 17
+                % 25 + 97 = 122 = 2·61: only two planets assemble
+                'planetary_assembly',    'Np',   'warning', struct('zs', 25, 'zr', 97), {'2 yapın', 'set it to 2'}, 122
+                'planetary_ring_tip',    'zr',   'warning', struct('zs', 6, 'zp', 6, 'zr', 18), ...
+                    {'artırın', 'increase'}, 34
+                'planetary_integer',     'zs',   'warning', struct('zs', 24.5), {'tamsayı', 'whole number'}, [6 300]
+                'planetary_mission',     'mission', 'warning', struct('mission', zeroShares), ...
+                    {'sıfırdan büyük', 'above zero'}, []
+                'planetary_mission',     'mission', 'warning', struct('mission', table([1; 2], 'VariableNames', {'x'})), ...
+                    {'sütunlarıyla', 'columns'}, []
+                % a planet of 8 teeth at a rim of 3 modules: D_or = 3 (8 − 2.5 − 6) < 0
+                'planetary_bearing_fit', 'zp',   'warning', struct('zs', 60, 'zp', 8, 'zr', 76), ...
+                    {'artırın', 'increase'}, 9
+                'planetary_strength',    'b_mm', 'warning', struct('Ts_Nm', 1500), {'artırın', 'increase'}, 500
+                % 120.64 m/s at m 3: at most 3·100/120.64 = 2.4868, rounded down to 2.48
+                'planetary_v_sp',        'm_mm', 'warning', struct('ns_rpm', 40000), {'azaltın', 'decrease'}, 2.48
+                'planetary_bearing_life', 'b_mm', 'warning', struct('Ts_Nm', 2000), {'artırın', 'increase'}, 500
+                'planetary_bearing_centrifugal', 'mplanet_kg', 'warning', struct('Ts_Nm', 30, 'ns_rpm', 30000), ...
+                    {'azaltın', 'decrease'}, []
+                'planetary_s0',          'b_mm', 'warning', struct('Ts_Nm', 5000), {'artırın', 'increase'}, 500
+                'planetary_fc_design',   'brgDw', 'info',   struct(), {}, []
                 };
             for k = 1:size(cases, 1)
                 [code, field, severity, set, direction, limits] = cases{k, :};
@@ -44,7 +72,7 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                 end
                 out = gbd.calc.planetary.compute(in);
                 gbd.calc.validateOut(out, S);
-                w = out.warnings(strcmp({out.warnings.code}, code));
+                w = out.warnings(strcmp({out.warnings.code}, code) & strcmp({out.warnings.field}, field));
                 tc.verifyNumElements(w, 1, code);
                 if numel(w) ~= 1
                     continue
@@ -166,6 +194,15 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(checkOf(out, 'neighbour').state, 'finding');
             tc.verifyEqual(checkOf(out, 'assembly').state, 'pass');
             tc.verifyEqual(rowValue(out, 'asm_q'), 20, 'AbsTol', 1e-12);
+            % the advice names a count that fits and assembles: 21/24/69 at N 5 fits up to
+            % four planets, but 4 does not divide 90; three do
+            [in.zs, in.zp, in.zr, in.Np] = deal(21, 24, 69, 5);
+            out = gbd.calc.planetary.compute(in);
+            tc.verifyEqual(checkOf(out, 'neighbour').state, 'finding');
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_neighbour'));
+            tc.verifySubstring(w.action_en, 'for example to 3.');
+            in.Np = 4;
+            tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'post_gap').state, 'pass');
         end
 
         function testKgamFromTheDesignTable(tc)
@@ -181,6 +218,8 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                 tc.verifyEqual(rowValue(out, 'Kgam_used'), expected(N - 2), 'AbsTol', 1e-12, sprintf('N = %d', N));
                 tc.verifyEmpty(warningsOn(out, 'Kgam'), sprintf('N = %d', N));
             end
+            r = out.rows(strcmp({out.rows.id}, 'Kgam_used'));
+            tc.verifySubstring(r.source, 'turboprop-from-turboshaft');
             in.Np = 6;
             out = gbd.calc.planetary.compute(in);
             gbd.calc.validateOut(out, S);
@@ -198,6 +237,130 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             out = gbd.calc.planetary.compute(in);
             tc.verifyEqual(rowValue(out, 'Kgam_used'), 1.3);
             tc.verifyEmpty(warningsOn(out, 'Kgam'));
+            % its source is then the standard's own, not the design's table
+            r = out.rows(strcmp({out.rows.id}, 'Kgam_used'));
+            tc.verifyEqual(r.source, 'ISO 6336-1:2019, 4.2.1');
+        end
+
+        function testRollerFcFollowsIsoTr1281(tc)
+            % f_c of a radial roller bearing by ISO/TR 1281-1:2021, 6.5, (34) with λν = 0.83
+            % (Table 2): against check values of ISO 281:2007, Table 7, which is computed
+            % from it and rounds to 0.1 (the relation runs up to 0.09 below the table)
+            S = gbd.calc.planetary.spec();
+            check = [0.06 76.9; 0.10 84.2; 0.16 88.5; 0.19 88.8; 0.25 87.0; 0.29 84.5];
+            for k = 1:size(check, 1)
+                in = gbd.calc.defaults(S);
+                in.brgDw = check(k, 1) / (1 + check(k, 1));       % γ = D_w/D_pw = r/(1 − r)
+                out = gbd.calc.planetary.compute(in);
+                gbd.calc.validateOut(out, S);
+                tc.verifyEqual(rowValue(out, 'gamma_brg'), check(k, 1), 'RelTol', 1e-12);
+                tc.verifyEqual(rowValue(out, 'fc'), check(k, 2), 'AbsTol', 0.1, sprintf('γ = %g', check(k, 1)));
+            end
+            % the range of D_w/D_or keeps γ inside Table 7 (0.01 to 0.3)
+            d = S.inputs(strcmp({S.inputs.id}, 'brgDw'));
+            tc.verifyGreaterThanOrEqual(d.lo / (1 - d.lo), 0.01);
+            tc.verifyLessThanOrEqual(d.hi / (1 - d.hi), 0.3);
+            % C scales by f_c/88 and both lives by (f_c/88)^(10/3) from the legacy model
+            in = gbd.calc.defaults(S);
+            out = gbd.calc.planetary.compute(in);
+            st = planet_stage(in.zs, in.zp, in.zr, in.Np, in.m_mm, in.b_mm, in.Ts_Nm, in.ns_rpm, ...
+                gbd.calc.planetary.legacyInputs(in));
+            k = rowValue(out, 'fc') / 88;
+            tc.verifyEqual(rowValue(out, 'C'), st.brg.C * k, 'RelTol', 1e-12);
+            tc.verifyEqual(rowValue(out, 'L10_100'), st.brg.L10_100 * k^(10/3), 'RelTol', 1e-12);
+            tc.verifyEqual(rowValue(out, 'L10_mis'), st.brg.L10_mission * k^(10/3), 'RelTol', 1e-12);
+            tc.verifyEqual(rowValue(out, 'C0'), st.brg.C0, 'RelTol', 1e-12);
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_fc_design'));
+            tc.verifySubstring(w.msg_en, gbd.ui.fmt(rowValue(out, 'fc'), 'en'));
+        end
+
+        function testRingInsideItsBaseCircle(tc)
+            % Lynwander's 6/6/18 stage (pp. 312-313) has a ring of 18 teeth. Cut with a full
+            % addendum, its tip circle m (z_r − 2) = 16 m lies inside its base circle
+            % m z_r cos α_n = 16.91 m, where no involute exists (ISO 21771-1:2024, 4.4.2):
+            % z_r > 2/(1 − cos α_n), 34 at 20° and 63 at 14.5°. The planet-ring mesh is then
+            % not rated, no row carries a complex value, and the page shows the result.
+            S = gbd.calc.planetary.spec();
+            in = gbd.calc.defaults(S);
+            in.zs = 6;
+            in.zp = 6;
+            in.zr = 18;
+            in.Np = 3;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyTrue(all(arrayfun(@(r) isreal(r.value), out.rows)), 'complex row');
+            c = checkOf(out, 'ring_tip');
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(c.value, 3 * 16, 'AbsTol', 1e-12);
+            tc.verifyEqual(c.limit, 3 * 18 * cosd(20), 'AbsTol', 1e-12);
+            tc.verifyEqual(rowValue(out, 'd_br'), 3 * 18 * cosd(20), 'AbsTol', 1e-12);
+            for id = strengthIds()
+                if endsWith(id{1}, {'_pr', '_pr_st'})
+                    c = checkOf(out, id{1});
+                    tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                    tc.verifyEqual(c.reason_en, gbd.ui.str('planetary_reason_ring_tip', 'en'), id{1});
+                end
+            end
+            tc.verifyFalse(any(strcmp({out.rows.id}, 'eps_alpha_pr')));
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_ring_tip'));
+            tc.verifySubstring(w.action_en, '34');
+            % at 14.5°
+            in.zs = 18;
+            in.zp = 18;
+            in.zr = 54;
+            in.alphan_deg = 14.5;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyTrue(all(arrayfun(@(r) isreal(r.value), out.rows)), 'complex row at 14.5°');
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_ring_tip'));
+            tc.verifySubstring(w.action_en, '63');
+            % 34 teeth pass at 20°, 33 do not
+            in = gbd.calc.defaults(S);
+            [in.zs, in.zp, in.zr, in.Np] = deal(10, 12, 34, 2);
+            tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_tip').state, 'pass');
+            [in.zs, in.zp, in.zr, in.Np] = deal(9, 12, 33, 3);
+            tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_tip').state, 'finding');
+            % the page builds and shows the 6/6/18 stage
+            in = gbd.calc.defaults(S);
+            [in.zs, in.zp, in.zr, in.Np] = deal(6, 6, 18, 3);
+            T = gbd.tools.catalog('All');
+            ctx = StubContext();
+            fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
+            tc.addTeardown(@() delete(fig));
+            g = uigridlayout(fig, [1 1], 'Padding', [0 0 0 0]);
+            P = gbd.tools.CalcPage(uipanel(g, 'BorderType', 'none'), ctx, T(strcmp({T.id}, 'calc.planetary')));
+            setInputs(P, in);
+            compute(P);
+            tc.verifyEmpty(ctx.Errors);
+            tc.verifyNotEmpty(P.Out);
+            tc.verifySize(P.ResultsTable.Data, [numel(P.Out.rows) 5]);
+        end
+
+        function testBearingLifeAdviceFollowsTheGoverningLoad(tc)
+            % C grows with b^(7/9) and, with the mass from the geometry, F_c with b: when the
+            % centrifugal load governs, a wider face shortens the life and the advice turns to
+            % the planet's mass; when the gear load governs, a wider face helps
+            S = gbd.calc.planetary.spec();
+            in = gbd.calc.defaults(S);
+            in.Ts_Nm = 30;
+            in.ns_rpm = 30000;
+            out = gbd.calc.planetary.compute(in);
+            tc.verifyEqual(warningsOn(out, 'mplanet_kg').code, 'planetary_bearing_centrifugal');
+            tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'planetary_bearing_life')));
+            wider = in;
+            wider.b_mm = 2 * in.b_mm;
+            tc.verifyLessThan(rowValue(gbd.calc.planetary.compute(wider), 'L10_mis'), rowValue(out, 'L10_mis'));
+            lighter = in;
+            lighter.mplanet_kg = rowValue(out, 'm_planet') / 2;
+            tc.verifyGreaterThan(rowValue(gbd.calc.planetary.compute(lighter), 'L10_mis'), rowValue(out, 'L10_mis'));
+            in = gbd.calc.defaults(S);
+            in.Ts_Nm = 2000;
+            out = gbd.calc.planetary.compute(in);
+            tc.verifyEqual(checkOf(out, 'L10_mis').state, 'finding');
+            tc.verifyNotEmpty(out.warnings(strcmp({out.warnings.code}, 'planetary_bearing_life')));
+            wider = in;
+            wider.b_mm = 1.5 * in.b_mm;
+            tc.verifyGreaterThan(rowValue(gbd.calc.planetary.compute(wider), 'L10_mis'), rowValue(out, 'L10_mis'));
         end
 
         function testLegacyInputsTakeEveryInput(tc)
@@ -275,13 +438,26 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                 tc.verifyEqual(rowValue(out, map{j, 1}), traceValue(res, set.entry.zs, map{j, 2}), ...
                     'RelTol', 1e-9, map{j, 1});
             end
-            bearing = {'C', 'C'; 'C0', 'C_0'; 'F_gear', 'F_gear'; 'F_c', 'F_c'; 'P100', 'P_100'; ...
-                'L10_100', 'L_10,100'; 'L10_mis', 'L_10,mis'; 's0', 's_0'; 'DN', 'DN_planet'; ...
-                'D_w', 'D_w'; 'd_pin', 'd_pin'; 'L_w', 'L_w'};
+            bearing = {'C0', 'C_0'; 'F_gear', 'F_gear'; 'F_c', 'F_c'; 'P100', 'P_100'; ...
+                's0', 's_0'; 'DN', 'DN_planet'; 'D_w', 'D_w'; 'd_pin', 'd_pin'; 'L_w', 'L_w'};
             for j = 1:size(bearing, 1)
                 tc.verifyEqual(rowValue(out, bearing{j, 1}), traceValue(res, set.entry.brgDw, bearing{j, 2}), ...
                     'RelTol', 1e-9, bearing{j, 1});
             end
+            % the design rates its planet bearing with a flat f_c = 88; this tool takes f_c at
+            % the bearing's own γ = 0.138/0.862 = 0.16009, 88.4854 (Table 7: 88.5 at 0.16),
+            % 0.55 % more: C × 1.005516, L_10 × 1.018505 (the mission life 20 662 h against
+            % the trace's 20 286 h), pinned to the calculator's own values
+            fc = rowValue(out, 'fc');
+            tc.verifyEqual(fc, 88.485394, 'AbsTol', 1e-6);
+            k = fc / 88;
+            tc.verifyEqual(rowValue(out, 'C'), traceValue(res, set.entry.brgDw, 'C') * k, 'RelTol', 1e-9);
+            for j = {'L10_100', 'L_10,100'; 'L10_mis', 'L_10,mis'}'
+                tc.verifyEqual(rowValue(out, j{1}), traceValue(res, set.entry.brgDw, j{2}) * k^(10/3), ...
+                    'RelTol', 1e-9, j{1});
+            end
+            tc.verifyEqual(rowValue(out, 'L10_mis'), 20661.557, 'AbsTol', 1e-3);
+            tc.verifyEqual(warningsOn(out, 'brgDw').code, 'planetary_fc_design');
         end
 
         function testEveryPlanetaryStageOfEveryArchitecture(tc)
@@ -300,7 +476,8 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                     ref = P.planetary(k).ref;
                     tc.verifyEqual(rowValue(out, 'S_H_sp'), ref.r_sp.S_H, 'RelTol', 1e-9, [what ' S_H_sp']);
                     tc.verifyEqual(rowValue(out, 'S_F1_pr'), ref.r_pr.S_F1, 'RelTol', 1e-9, [what ' S_F1_pr']);
-                    tc.verifyEqual(rowValue(out, 'L10_mis'), ref.brg.L10_mission, 'RelTol', 1e-9, ...
+                    k = rowValue(out, 'fc') / 88;          % the design's flat f_c is 88
+                    tc.verifyEqual(rowValue(out, 'L10_mis'), ref.brg.L10_mission * k^(10/3), 'RelTol', 1e-9, ...
                         [what ' L10_mis']);
                 end
             end

@@ -1,9 +1,11 @@
 classdef PdfTest < matlab.unittest.TestCase
 %PDFTEST PDF through Microsoft Edge, headless: where Edge is, a page printed (a path with
-%   spaces and Turkish letters), Edge missing, a printer that never writes (where.exe
-%   in Edge's place) given up after its time, and the standard tool page writing its
-%   calculation sheet as HTML when the PDF cannot be written. The tests that need Edge
-%   are skipped (assumption) on a computer without it.
+%   spaces and Turkish letters), Edge missing, and stand-ins in Edge's place (small
+%   command files that note their arguments): one that hangs, stopped with what it
+%   started after its time; one that ends without a PDF; a file that cannot be started;
+%   a page that is not there; each leaving no file and no temporary folder. Then the
+%   standard tool page writing its calculation sheet as HTML when the PDF cannot be
+%   written. The tests that need Edge are skipped (assumption) on a computer without it.
 
     methods (Test)
         function testEdgePathOnThisComputer(tc)
@@ -47,22 +49,67 @@ classdef PdfTest < matlab.unittest.TestCase
             end
         end
 
-        function testTimeoutLeavesNoFile(tc)
+        function testHungEdgeIsStopped(tc)
+            % a stand-in that runs about 5 s, then notes that it ran to its end
             folder = newFolder(tc);
-            html = fullfile(folder, 'page.html');
-            writeUtf8(html, '<!DOCTYPE html><html><body>x</body></html>');
+            html = page(folder);
             pdf = fullfile(folder, 'page.pdf');
-            where = fullfile(getenv('SystemRoot'), 'System32', 'where.exe');
-            tc.assumeTrue(isfile(where), 'where.exe is not in System32.');
+            [fake, noted] = fakeEdge(folder, 'ping -n 6 127.0.0.1 > nul\r\necho late > "%s"\r\n', ...
+                fullfile(folder, 'late.txt'));
             clock = tic;
-            [ok, why] = gbd.report.printPdf(html, pdf, 'Edge', where, 'Timeout', 2);
+            [ok, why] = gbd.report.printPdf(html, pdf, 'Edge', fake, 'Timeout', 1);
             took = toc(clock);
             tc.verifyFalse(ok);
             tc.verifyEqual(why, 'timeout');
-            tc.verifyGreaterThanOrEqual(took, 2);
-            tc.verifyLessThan(took, 10);
+            tc.verifyGreaterThanOrEqual(took, 1);
+            tc.verifyLessThan(took, 4);
             tc.verifyFalse(isfile(pdf));
             tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
+            tc.verifyFalse(isfolder(workOf(noted)), 'the profile and its folder are deleted');
+            pause(max(0, 6.5 - toc(clock)));        % past the end the stand-in would reach
+            tc.verifyFalse(isfile(fullfile(folder, 'late.txt')), 'the stand-in was stopped');
+        end
+
+        function testEdgeThatPrintsNothingFails(tc)
+            folder = newFolder(tc);
+            html = page(folder);
+            pdf = fullfile(folder, 'page.pdf');
+            [fake, noted] = fakeEdge(folder, '');
+            clock = tic;
+            [ok, why] = gbd.report.printPdf(html, pdf, 'Edge', fake, 'Timeout', 30);
+            tc.verifyLessThan(toc(clock), 5, 'not the whole time given');
+            tc.verifyFalse(ok);
+            tc.verifyEqual(why, 'failed');
+            tc.verifyFalse(isfile(pdf));
+            args = fileread(noted);
+            tc.verifySubstring(args, '--headless');
+            tc.verifySubstring(args, '--print-to-pdf=');
+            tc.verifyFalse(isfolder(workOf(noted)), 'the profile and its folder are deleted');
+        end
+
+        function testEdgeThatCannotStartFails(tc)
+            folder = newFolder(tc);
+            html = page(folder);
+            pdf = fullfile(folder, 'page.pdf');
+            exe = fullfile(folder, 'msedge.exe');   % a text file, no program
+            writeUtf8(exe, 'not a program');
+            clock = tic;
+            [ok, why] = gbd.report.printPdf(html, pdf, 'Edge', exe, 'Timeout', 30);
+            tc.verifyLessThan(toc(clock), 5);
+            tc.verifyFalse(ok);
+            tc.verifyEqual(why, 'failed');
+            tc.verifyFalse(isfile(pdf));
+        end
+
+        function testMissingPageFails(tc)
+            folder = newFolder(tc);
+            [fake, noted] = fakeEdge(folder, '');
+            pdf = fullfile(folder, 'page.pdf');
+            [ok, why] = gbd.report.printPdf(fullfile(folder, 'none.html'), pdf, 'Edge', fake);
+            tc.verifyFalse(ok);
+            tc.verifyEqual(why, 'failed');
+            tc.verifyFalse(isfile(noted), 'Edge is not started');
+            tc.verifyFalse(isfile(pdf));
         end
 
         function testCalcPagePdfFallsBackToHtml(tc)
@@ -78,7 +125,7 @@ classdef PdfTest < matlab.unittest.TestCase
             tc.verifyTrue(isfile(html));
             tc.verifyFalse(isfile(pdf));
             page = native2unicode(readBytes(html), 'UTF-8');
-            tc.verifyEqual(page, gbd.report.calcHtml(stubEntry(), P.Spec, P.In, P.Out, 'tr'));
+            tc.verifyEqual(page, gbd.report.calcHtml(stubcalc.entry(), P.Spec, P.In, P.Out, 'tr'));
             % the message says that Edge is missing and where the HTML is
             tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('export_pdf_no_edge', 'tr'), html));
             tc.verifySubstring(P.Message.Text, 'Edge');
@@ -92,6 +139,14 @@ classdef PdfTest < matlab.unittest.TestCase
                 tc.verifyEqual(file, html, why{1});
                 tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str(['export_pdf_' why{1}], 'tr'), html), why{1});
             end
+            % a PDF of that name from an earlier export stays, and the message says so
+            writeUtf8(pdf, '%PDF-1.4 earlier');
+            [file, ok] = exportPdf(P, pdf);
+            tc.verifyFalse(ok);
+            tc.verifyEqual(file, html);
+            tc.verifyEqual(P.Message.Text, [sprintf(gbd.ui.str('export_pdf_failed', 'tr'), html) ' ' ...
+                sprintf(gbd.ui.str('export_pdf_old_kept', 'tr'), pdf)]);
+            tc.verifyEqual(char(readBytes(pdf)), '%PDF-1.4 earlier');
             tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
             tc.verifyEmpty(ctx.Errors);
         end
@@ -106,15 +161,30 @@ fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
 tc.addTeardown(@() delete(fig));
 g = uigridlayout(fig, [1 1], 'Padding', [0 0 0 0]);
 panel = uipanel(g, 'BorderType', 'none');
-P = gbd.tools.CalcPage(panel, ctx, stubEntry());
+P = gbd.tools.CalcPage(panel, ctx, stubcalc.entry());
 end
 
-function e = stubEntry()
-% A catalog entry of the stand-in calculator.
-e = struct('id', 'calc.stub', 'group', 'calc', 'title_tr', 'Taslak mil', 'title_en', 'Stand-in shaft', ...
-    'summary_tr', 'Taslak burulma hesabı.', 'summary_en', 'Stand-in torsion calculation.', ...
-    'keywords_tr', {{'mil'}}, 'keywords_en', {{'shaft'}}, 'calc', @stubcalc.spec, 'build', [], ...
-    'compute', @stubcalc.compute);
+function html = page(folder)
+% A small page to print, in folder.
+html = fullfile(folder, 'page.html');
+writeUtf8(html, '<!DOCTYPE html><html><body>x</body></html>');
+end
+
+function [fake, noted] = fakeEdge(folder, body, varargin)
+% A command file in Edge's place: it notes its arguments in noted, then runs body
+% (cmd lines, a format for sprintf with varargin) and ends without a PDF.
+fake = fullfile(folder, 'fake edge.cmd');
+noted = fullfile(folder, 'arguments.txt');
+fid = fopen(fake, 'w');
+fprintf(fid, '@echo off\r\necho %%* > "%s"\r\n', noted);
+fprintf(fid, body, varargin{:});
+fclose(fid);
+end
+
+function work = workOf(noted)
+% The temporary folder of a print: the folder of the profile the stand-in was given.
+profile = regexp(fileread(noted), '--user-data-dir="([^"]+)"', 'tokens', 'once');
+work = fileparts(profile{1});
 end
 
 function writeUtf8(file, text)

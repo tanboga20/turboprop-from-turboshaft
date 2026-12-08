@@ -53,11 +53,16 @@ classdef CalcPage < gbd.tools.Page
 %                                   printed by the context (printPdf); when it cannot be,
 %                                   the page itself is written in its place, file with
 %                                   the extension .html, and the message says why (ok
-%                                   false, file the HTML)
-%   Without file the context asks for one (askSaveFile; '' when given up). Without a
-%   result, or with a stale one, each is refused: nothing is written and the message
-%   line says why and to compute first; file is then ''. A file that cannot be written
-%   is a red message naming it; nothing is thrown.
+%                                   false, file the HTML; a PDF of that name already
+%                                   there is named as the earlier one)
+%   Without file the context asks for one: askSaveFile(ctx, ext, name), ext the
+%   extension with its dot ('.csv', '.xlsx', '.pdf') and name the suggested file name,
+%   the title of the tool in the language of the interface made a file name, with ext
+%   ('Dişli çifti.csv'); '' when given up. Without a result, or with a stale one, each
+%   is refused: nothing is written and the message line says why and to compute first;
+%   file is then ''. A file that cannot be written is a red message naming it, a
+%   clipboard or a save question that fails a red message of its own; nothing is
+%   thrown, and the buttons say an unexpected error as an error of the export.
 
     properties (SetAccess = private)
         Spec                % the page definition, spec() of the calculator
@@ -316,7 +321,7 @@ classdef CalcPage < gbd.tools.Page
 
         function text = copyResult(P)
             % The main result, the summary and the rows of the results table, their
-            % cells separated by tabs, to the clipboard; '' when refused.
+            % cells separated by tabs, to the clipboard; '' when refused or not copied.
             text = '';
             if refused(P)
                 return
@@ -331,7 +336,13 @@ classdef CalcPage < gbd.tools.Page
                 lines{end + 1} = strjoin(R(k, :), tab); %#ok<AGROW>
             end
             text = strjoin(lines, newline);
-            copyText(P.Ctx, text);
+            try
+                copyText(P.Ctx, text);
+            catch err
+                say(P, @(l) sprintf(gbd.ui.str('export_copy_failed', l), err.message), P.RED);
+                text = '';
+                return
+            end
             say(P, @(l) gbd.ui.str('export_copied', l), P.GREEN);
         end
 
@@ -350,9 +361,8 @@ classdef CalcPage < gbd.tools.Page
             if nargin < 2
                 file = '';
             end
-            file = export(P, file, '.xlsx', @(f, lang) gbd.io.writeAtomic(f, @(tmp) writecell( ...
-                gbd.report.calcSheet(P.Entry, P.Spec, P.In, P.Out, lang), tmp, ...
-                'Sheet', sheetName(P.Entry.(['title_' lang])), 'UseExcel', false)));
+            file = export(P, file, '.xlsx', @(f, lang) writeSheet(f, P.Entry, P.Spec, P.In, ...
+                P.Out, lang));
         end
 
         function [file, ok] = exportPdf(P, file)
@@ -368,16 +378,17 @@ classdef CalcPage < gbd.tools.Page
                 return
             end
             lang = language(P.Ctx);
+            pdf = file;
             page = [tempname '.html'];
             cleaner = onCleanup(@() deleteIfThere(page));
             try
                 html = gbd.report.calcHtml(P.Entry, P.Spec, P.In, P.Out, lang);
-                writeUtf8(page, html);
-                [ok, why] = printPdf(P.Ctx, page, file);
+                gbd.io.writeAtomic(page, html);
+                [ok, why] = printPdf(P.Ctx, page, pdf);
                 if ~ok
-                    [folder, name] = fileparts(file);
+                    [folder, name] = fileparts(pdf);
                     file = fullfile(folder, [name '.html']);
-                    gbd.io.writeAtomic(file, @(tmp) writeUtf8(tmp, html));
+                    gbd.io.writeAtomic(file, html);
                 end
             catch err
                 exportFailed(P, file, err);
@@ -391,7 +402,8 @@ classdef CalcPage < gbd.tools.Page
             if ~any(strcmp(why, {'no_edge', 'timeout', 'failed'}))
                 why = 'failed';
             end
-            say(P, @(l) sprintf(gbd.ui.str(['export_pdf_' why], l), file), P.AMBER);
+            old = isfile(pdf);
+            say(P, @(l) pdfMessage(why, file, pdf, old, l), P.AMBER);
         end
     end
 
@@ -490,7 +502,9 @@ classdef CalcPage < gbd.tools.Page
             actions = struct('copy', @() copyResult(P), 'csv', @() exportCsv(P), ...
                 'excel', @() exportExcel(P), 'pdf', @() exportPdf(P));
             for b = {'copy', 'csv', 'excel', 'pdf'}
-                P.Buttons.(b{1}) = button(P, exports, ['page_' b{1}], '', actions.(b{1}));
+                action = actions.(b{1});
+                P.Buttons.(b{1}) = button(P, exports, ['page_' b{1}], '', ...
+                    @() exportSafely(P, action));
                 P.Buttons.(b{1}).Enable = 'off';
             end
             r = r + 1;
@@ -878,20 +892,37 @@ classdef CalcPage < gbd.tools.Page
         end
 
         function file = target(P, file, ext)
-            % The file of an export: file, or the one the context asks for (named after
-            % the tool, with ext); '' when refused or given up.
+            % The file of an export: file, or the one the context asks for, ext the
+            % extension with its dot ('.csv') and the name suggested the title of the
+            % tool in the language of the interface, as a file name, with ext; '' when
+            % refused, given up or when the question failed (the message says so).
             if refused(P)
                 file = '';
                 return
             end
             if isempty(file)
-                name = extractAfter(P.Id, '.');
-                if isempty(name)
-                    name = P.Id;
+                lang = language(P.Ctx);
+                try
+                    file = askSaveFile(P.Ctx, ext, [fileName(P.Entry.(['title_' lang]), lang) ext]);
+                catch err
+                    say(P, @(l) sprintf(gbd.ui.str('export_ask_failed', l), err.message), P.RED);
+                    reportError(P.Ctx, err);
+                    file = '';
+                    return
                 end
-                file = askSaveFile(P.Ctx, ext, [name ext]);
             end
             file = char(file);
+        end
+
+        function exportSafely(P, action)
+            % An export button: an unexpected error of action is said as an export
+            % error (not as one of the calculation) and goes to reportError.
+            try
+                action();
+            catch err
+                say(P, @(l) sprintf(gbd.ui.str('export_error', l), err.message), P.RED);
+                reportError(P.Ctx, err);
+            end
         end
 
         function file = export(P, file, ext, write)
@@ -1076,33 +1107,9 @@ end
 function s = withSymbol(label, symbol)
 % A label followed by its symbol in parentheses, as plain text.
 s = label;
-sym = symbolText(symbol);
+sym = gbd.ui.symbolText(symbol);
 if ~isempty(sym)
     s = [label ' (' sym ')'];
-end
-end
-
-function s = symbolText(tex)
-% A TeX symbol as plain text for a table cell: Greek letters as characters, digits of
-% sub- and superscripts as their small characters, letters of a subscript run on
-% (\tau_{eq}: τeq, d_2: d₂, x^2: x²).
-html = gbd.ui.symbolHtml(tex);
-[parts, tags] = regexp(html, '<(sub|sup)>([^<]*)</\1>', 'split', 'tokens');
-s = parts{1};
-for k = 1:numel(tags)
-    small = tags{k}{2};
-    if strcmp(tags{k}{1}, 'sub')
-        digits = char(8320:8329);
-    else
-        digits = char([8304 185 178 179 8308:8313]);
-    end
-    isDigit = small >= '0' & small <= '9';
-    small(isDigit) = digits(small(isDigit) - '0' + 1);
-    s = [s small parts{k + 1}]; %#ok<AGROW>
-end
-s = regexprep(s, '<[^>]*>', '');
-for e = {'&lt;', '<'; '&gt;', '>'; '&quot;', '"'; '&#39;', ''''; '&amp;', '&'}'
-    s = strrep(s, e{1}, e{2});
 end
 end
 
@@ -1165,18 +1172,32 @@ if isfile(file)
 end
 end
 
-function name = sheetName(title)
-% The name of the one sheet of a tool's workbook: its title without the characters a
-% sheet name cannot hold ([ ] : * ? / \), at most 31 characters.
-name = strtrim(regexprep(char(title), '[\[\]:*?/\\]', ''));
-name = name(1:min(end, 31));
+function text = pdfMessage(why, html, pdf, old, lang)
+% Why the PDF was not written and where its HTML is; when a PDF of that name was
+% already there, that it is the earlier one.
+text = sprintf(gbd.ui.str(['export_pdf_' why], lang), html);
+if old
+    text = [text ' ' sprintf(gbd.ui.str('export_pdf_old_kept', lang), pdf)];
+end
 end
 
-function writeUtf8(file, text)
-fid = fopen(file, 'w', 'n', 'UTF-8');
-if fid < 0
-    error('gbd:io:write', 'Cannot write %s.', file);
+function writeSheet(file, entry, S, in, out, lang)
+% The calculation sheet as a workbook of one sheet, named as gbd.report.calcSheet names
+% it.
+[C, name] = gbd.report.calcSheet(entry, S, in, out, lang);
+gbd.io.writeAtomic(file, @(tmp) writecell(C, tmp, 'Sheet', name, 'UseExcel', false));
 end
-closer = onCleanup(@() fclose(fid));
-fprintf(fid, '%s', text);
+
+function name = fileName(title, lang)
+% The title as a file name: without the characters a Windows file name cannot hold
+% (< > : " / \ | ? * and control characters), one space between words, no dot or space
+% at its end; the word export_default_name when nothing is left or a device name of
+% Windows (CON, PRN, AUX, NUL, COM1-9, LPT1-9) is.
+name = char(title);
+name(name < 32) = [];
+name = regexprep(name, '[<>:"/\\|?*]', '');
+name = regexprep(strtrim(regexprep(name, '\s+', ' ')), '[\s.]+$', '');
+if isempty(name) || ~isempty(regexpi(name, '^(con|prn|aux|nul|com\d|lpt\d)$', 'once'))
+    name = gbd.ui.str('export_default_name', lang);
+end
 end

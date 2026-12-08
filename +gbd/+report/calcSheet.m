@@ -1,6 +1,6 @@
-function C = calcSheet(entry, S, in, out, lang)
+function [C, name] = calcSheet(entry, S, in, out, lang)
 %CALCSHEET The calculation sheet of a calculator as the cells of a worksheet.
-%   C = gbd.report.calcSheet(entry, S, in, out, lang) lays out the calculation of the
+%   [C, name] = gbd.report.calcSheet(entry, S, in, out, lang) lays out the calculation of the
 %   catalog entry entry (gbd.tools.catalog) with its page definition S (its spec), the
 %   inputs in (a struct by input id) and their result out (its compute) in lang, 'tr' or
 %   'en', as an n x m cell array, one block after the other with an empty row between:
@@ -14,11 +14,18 @@ function C = calcSheet(entry, S, in, out, lang)
 %     - Warnings: Severity, Message, What you can do, Field (its label and symbol);
 %     - Coverage: Item, State, Reason.
 %   Each block has its heading in its first cell and the headings of its columns in the
-%   next row. Numbers are number cells (double), a value not known an empty cell ([]);
+%   next row. Numbers are number cells (double), a value not known an empty cell ([]),
+%   a vector, which no cell holds as a number, text in the number format of lang with
+%   up to ten significant digits (gbd.ui.fmt: [1,5 2,25] in Turkish, [1.5 2.25] in
+%   English);
 %   every other cell is text in lang: the words of the states and severities as the page
 %   shows them, a symbol typeset as plain text (\tau_{eq}: τeq). The CSV of the page
 %   (gbd.report.writeCalcCsv), its Excel sheet and the sheet of each calculator in the
 %   workbook (gbd.report.writeWorkbook) hold these cells.
+%   name is the name of the sheet: the title of the tool in lang without the characters
+%   a sheet name cannot hold ([ ] : * ? / \), at most 31 characters, with no apostrophe
+%   or space at either end; the word export_default_name of the dictionary when
+%   nothing is left, and History, the name Excel keeps for itself, as History (2).
 
 lang = checkLang(lang);
 T = texts(lang);
@@ -42,6 +49,7 @@ C = cell(numel(lines), wide);
 for r = 1:numel(lines)
     C(r, 1:numel(lines{r})) = lines{r};
 end
+name = sheetName(entry.(['title_' lang]), T);
 end
 
 % ---------------------------------------------------------------- blocks
@@ -49,7 +57,7 @@ end
 function L = head(entry, out, lang, T)
 h = out.headline;
 L = {{entry.(['title_' lang])}, {out.(['summary_' lang])}, ...
-    {T.export_headline, h.(['label_' lang]), number(h.value), h.unit, T.(['page_state_' h.state])}};
+    {T.export_headline, h.(['label_' lang]), number(h.value, lang), h.unit, T.(['page_state_' h.state])}};
 end
 
 function L = inputRows(S, in, lang, T)
@@ -57,10 +65,10 @@ L = {{T.page_inputs}, {T.export_col_input, T.export_col_symbol, T.page_col_value
     T.page_col_source}};
 for d = reshape(S.inputs, 1, [])
     v = in.(d.id);
-    row = {d.(['label_' lang]), symbolText(d.symbol), [], d.unit, d.(['source_' lang])};
+    row = {d.(['label_' lang]), gbd.ui.symbolText(d.symbol), [], d.unit, d.(['source_' lang])};
     switch d.type
         case 'number'
-            row{3} = number(v);
+            row{3} = number(v, lang);
         case 'choice'
             if ~isempty(v)
                 row{3} = gbd.ui.str(['choice_' d.id '_' char(v)], lang);
@@ -79,7 +87,7 @@ for d = reshape(S.inputs, 1, [])
         end
         L{end + 1} = [{[], []}, names]; %#ok<AGROW>
         for i = 1:height(v)
-            L{end + 1} = [{[], []}, arrayfun(@(j) number(v{i, j}), 1:width(v), 'UniformOutput', false)]; %#ok<AGROW>
+            L{end + 1} = [{[], []}, arrayfun(@(j) number(v{i, j}, lang), 1:width(v), 'UniformOutput', false)]; %#ok<AGROW>
         end
     end
 end
@@ -89,7 +97,7 @@ function L = resultRows(R, lang, T)
 L = {{T.page_results}, {T.page_col_quantity, T.export_col_symbol, T.page_col_value, T.page_col_unit, ...
     T.page_col_method, T.page_col_source}};
 for r = reshape(R, 1, [])
-    L{end + 1} = {r.(['label_' lang]), symbolText(r.symbol), number(r.value), r.unit, ...
+    L{end + 1} = {r.(['label_' lang]), gbd.ui.symbolText(r.symbol), number(r.value, lang), r.unit, ...
         r.(['method_' lang]), r.source}; %#ok<AGROW>
 end
 end
@@ -98,7 +106,7 @@ function L = checkRows(K, lang, T)
 L = {{T.page_checks}, {T.page_col_check, T.page_col_state, T.page_col_value, T.page_col_limit, ...
     T.page_col_unit, T.page_col_reason}};
 for c = reshape(K, 1, [])
-    L{end + 1} = {c.(['label_' lang]), T.(['page_state_' c.state]), number(c.value), number(c.limit), ...
+    L{end + 1} = {c.(['label_' lang]), T.(['page_state_' c.state]), number(c.value, lang), number(c.limit, lang), ...
         c.unit, c.(['reason_' lang])}; %#ok<AGROW>
 end
 end
@@ -110,7 +118,7 @@ for w = reshape(W, 1, [])
     d = S.inputs(strcmp({S.inputs.id}, w.field));
     if ~isempty(w.field) && ~isempty(d)
         field = d(1).(['label_' lang]);
-        sym = symbolText(d(1).symbol);
+        sym = gbd.ui.symbolText(d(1).symbol);
         if ~isempty(sym)
             field = sprintf('%s (%s)', field, sym);
         end
@@ -128,38 +136,27 @@ end
 
 % ---------------------------------------------------------------- helpers
 
-function c = number(x)
+function c = number(x, lang)
 % A value as a number cell; [] when it is not known (empty or NaN); a vector, which no
-% cell holds as a number, as text with a decimal point.
+% cell holds as a number, as text in the number format of lang.
 if isempty(x) || (isscalar(x) && isnan(x))
     c = [];
 elseif isscalar(x)
     c = double(x);
 else
-    c = ['[' strjoin(arrayfun(@(v) sprintf('%.10g', v), x(:).', 'UniformOutput', false), ' ') ']'];
+    c = gbd.ui.fmt(double(x(:).'), lang, 'Significant', 10);
 end
 end
 
-function s = symbolText(tex)
-% A TeX symbol as plain text for a cell: Greek letters as characters, digits of sub-
-% and superscripts as their small characters, letters of a subscript run on
-% (\tau_{eq}: τeq, d_2: d₂, x^2: x²).
-html = gbd.ui.symbolHtml(tex);
-[parts, tags] = regexp(html, '<(sub|sup)>([^<]*)</\1>', 'split', 'tokens');
-s = parts{1};
-for k = 1:numel(tags)
-    small = tags{k}{2};
-    if strcmp(tags{k}{1}, 'sub')
-        digits = char(8320:8329);
-    else
-        digits = char([8304 185 178 179 8308:8313]);
-    end
-    isDigit = small >= '0' & small <= '9';
-    small(isDigit) = digits(small(isDigit) - '0' + 1);
-    s = [s small parts{k + 1}]; %#ok<AGROW>
-end
-s = regexprep(s, '<[^>]*>', '');
-for e = {'&lt;', '<'; '&gt;', '>'; '&quot;', '"'; '&#39;', ''''; '&amp;', '&'}'
-    s = strrep(s, e{1}, e{2});
+function name = sheetName(title, T)
+% The title as a sheet name: without [ ] : * ? / \, at most 31 characters, no
+% apostrophe or space at either end; a word of its own when nothing is left, History
+% (which Excel keeps) numbered.
+name = regexprep(char(title), '[\[\]:*?/\\]', '');
+name = regexprep(name(1:min(end, 31)), '^[\s'']+|[\s'']+$', '');
+if isempty(name)
+    name = T.export_default_name;
+elseif strcmpi(name, 'History')
+    name = [name ' (2)'];
 end
 end

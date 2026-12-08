@@ -74,17 +74,7 @@ tail = {
     };
 txt = strjoin([head; body(:); tail], newline);
 
-gbd.io.writeAtomic(file, @(tmp) writeUtf8(tmp, txt, file));
-end
-
-function writeUtf8(tmp, txt, file)
-% The script into tmp as UTF-8 (gbd.io.writeAtomic puts it in place as file).
-fid = fopen(tmp, 'w', 'n', 'UTF-8');
-if fid < 0
-    error('gbd:report:file', 'Cannot write %s.', char(file));
-end
-closer = onCleanup(@() fclose(fid));
-fprintf(fid, '%s\n', txt);
+gbd.io.writeAtomic(file, [txt newline]);
 end
 
 function s = runText(res, T)

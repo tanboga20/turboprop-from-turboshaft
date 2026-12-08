@@ -1,12 +1,12 @@
 classdef WorkbookTest < matlab.unittest.TestCase
 %WORKBOOKTEST The Excel workbook (gbd.report.writeWorkbook) and its page
 %   (gbd.tools.reports.ExcelPage with StubContext): the sheets in the language of the
-%   interface, then one per calculator named after its title; the numbers of the
-%   study's result as number cells (total mass, the module of the first stage) and one
-%   row per architecture of the comparison; without a design the design sheets saying
-%   so and the calculator's sheet whole; the page refusing a stale design or no result
-%   at all, and writing the book into the output folder. The class setup runs the study
-%   once.
+%   interface, then one per calculator named after its title (without what no sheet
+%   name may hold, a name taken numbered); the numbers of the study's result as number
+%   cells (total mass, the module of the first stage) and one row per architecture of
+%   the comparison; without a design the design sheets saying so and the calculator's
+%   sheet whole; the page refusing a stale design or no result at all, and writing the
+%   book into the output folder. The class setup runs the study once.
 
     properties
         Study       % gbd.run of the study case
@@ -61,6 +61,16 @@ classdef WorkbookTest < matlab.unittest.TestCase
             names = cellstr(sheetnames(file))';
             tc.verifyEqual(names(9:11), {'Cıvatalı bağlantı ve sıkma tork', 'Mil taslak  hesabı', ...
                 'cıvatalı bağlantı ve sıkma (2)'});
+            % no apostrophe or space at either end; a word when nothing is left; History,
+            % which Excel keeps for itself, numbered
+            c = calc(1);
+            titles = {''' Özel hesap ''', 'Özel hesap'; '[]:*?', gbd.ui.str('export_default_name', 'tr')
+                'history', 'history (2)'};
+            for k = 1:size(titles, 1)
+                c.entry.title_tr = titles{k, 1};
+                [~, name] = gbd.report.calcSheet(c.entry, c.spec, c.in, c.out, 'tr');
+                tc.verifyEqual(name, titles{k, 2}, titles{k, 1});
+            end
         end
 
         function testWorkbookNumbersMatchTheResult(tc)
@@ -130,7 +140,7 @@ classdef WorkbookTest < matlab.unittest.TestCase
             ctx.OutputFolder = folder;
             ctx.Result = tc.Study;
             ctx.Stale = true;
-            P = openPage(tc, ctx, [stubEntry(), gbd.tools.catalog()]);
+            P = openPage(tc, ctx, [stubcalc.entry(), gbd.tools.catalog()]);
             book = fullfile(folder, 'gearbox_workbook.xlsx');
             tc.verifyEqual(P.FolderField.Value, folder);
             tc.verifySubstring(strjoin(P.Contents.Text, ' '), gbd.ui.str('export_wb_design_stale', 'tr'));
@@ -187,15 +197,7 @@ function c = stubCalc()
 % the workbook.
 S = stubcalc.spec();
 in = gbd.calc.defaults(S);
-c = struct('entry', stubEntry(), 'spec', S, 'in', in, 'out', stubcalc.compute(in));
-end
-
-function e = stubEntry()
-% A catalog entry of the stand-in calculator.
-e = struct('id', 'calc.stub', 'group', 'calc', 'title_tr', 'Taslak mil', 'title_en', 'Stand-in shaft', ...
-    'summary_tr', 'Taslak burulma hesabı.', 'summary_en', 'Stand-in torsion calculation.', ...
-    'keywords_tr', {{'mil'}}, 'keywords_en', {{'shaft'}}, 'calc', @stubcalc.spec, 'build', [], ...
-    'compute', @stubcalc.compute);
+c = struct('entry', stubcalc.entry(), 'spec', S, 'in', in, 'out', stubcalc.compute(in));
 end
 
 function P = openPage(tc, ctx, tools)

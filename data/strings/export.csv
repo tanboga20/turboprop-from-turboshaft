@@ -10,8 +10,12 @@ export_written;Yazıldı: %s;Written: %s
 export_write_failed;%s yazılamadı: klasör yazmaya kapalı ya da dosya başka bir programda açık. Başka bir klasör seçin ya da dosyayı kapatıp yeniden deneyin.;%s could not be written: the folder is closed to writing or the file is open in another program. Choose another folder, or close the file and try again.
 export_error;Dışa aktarım beklenmeyen bir hatayla durdu: %s;The export stopped with an unexpected error: %s
 export_pdf_no_edge;PDF yazılamadı: Microsoft Edge bu bilgisayarda bulunamadı. Hesap sayfası HTML olarak yazıldı: %s. Onu bir tarayıcıda açıp PDF olarak yazdırabilirsiniz.;The PDF could not be written: Microsoft Edge was not found on this computer. The calculation sheet was written as HTML: %s. Open it in a browser to print it to PDF.
-export_pdf_timeout;PDF yazılamadı: Microsoft Edge bir dakika içinde sayfayı yazdırmadı. Hesap sayfası HTML olarak yazıldı: %s. Yeniden deneyin ya da onu bir tarayıcıda açıp yazdırın.;The PDF could not be written: Microsoft Edge did not print the page within a minute. The calculation sheet was written as HTML: %s. Try again, or open it in a browser to print it.
-export_pdf_failed;PDF yazılamadı: Microsoft Edge başlatılamadı ya da PDF dosyası yerine konamadı. Hesap sayfası HTML olarak yazıldı: %s.;The PDF could not be written: Microsoft Edge could not be started or the PDF file could not be put in place. The calculation sheet was written as HTML: %s.
+export_pdf_timeout;PDF yazılamadı: Microsoft Edge sayfayı ona tanınan süre içinde yazdırmadı ve durduruldu. Hesap sayfası HTML olarak yazıldı: %s. Yeniden deneyin ya da onu bir tarayıcıda açıp yazdırın.;The PDF could not be written: Microsoft Edge did not print the page in the time allowed and was stopped. The calculation sheet was written as HTML: %s. Try again, or open it in a browser to print it.
+export_pdf_failed;PDF yazılamadı: Microsoft Edge başlatılamadı, PDF üretmedi ya da PDF dosyası yerine konamadı. Hesap sayfası HTML olarak yazıldı: %s. Aynı adlı PDF bir PDF görüntüleyicide açıksa onu kapatıp yeniden deneyin.;The PDF could not be written: Microsoft Edge could not be started, made no PDF, or the PDF file could not be put in place. The calculation sheet was written as HTML: %s. If a PDF of the same name is open in a PDF viewer, close it and try again.
+export_pdf_old_kept;Klasördeki %s bu sonucun değil, önceki bir dışa aktarımındır.;The %s in the folder is from an earlier export, not from this result.
+export_copy_failed;Sonuç panoya kopyalanamadı (%s). Pano başka bir programda meşgul olabilir: biraz sonra yeniden deneyin.;The result could not be copied to the clipboard (%s). Another program may be holding the clipboard: try again in a moment.
+export_ask_failed;Kaydedilecek dosya sorulamadı: %s;The file to save could not be asked for: %s
+export_default_name;Hesap;Calculation
 export_headline;Ana sonuç;Main result
 export_figures;Çizimler;Drawings
 export_col_input;Girdi;Input

@@ -26,12 +26,13 @@ function file = writeWorkbook(file, res, calcs, lang)
 %   shown as its title, then its inputs (quantity, value, unit, source), outputs
 %   (quantity, value, unit) and checks (check, value, condition, limit, unit, result),
 %   each under its heading. Numbers are number cells (double); a vector, which no cell
-%   holds as a number, is text in the number format of lang. Without a design result
-%   each design sheet holds the one line that says so; a sheet whose entries the trace
-%   does not hold (a run that stopped before them) the line that says that.
-%   A calculator's sheet is named by its title in lang: the characters a sheet name
-%   cannot hold ([ ] : * ? / \) left out, at most 31 characters, a name already taken
-%   numbered ' (2)', ' (3)', ...
+%   holds as a number, is text in the number format of lang with up to ten significant
+%   digits, as gbd.report.calcSheet writes it. Without a design result each design
+%   sheet holds the one line that says so; a sheet whose entries the trace does not
+%   hold (a run that stopped before them) the line that says that.
+%   A calculator's sheet is named by its title in lang, as gbd.report.calcSheet names
+%   it; a name already taken (Excel compares them without case) is numbered ' (2)',
+%   ' (3)', ..., cut so that it keeps 31 characters.
 %   Error gbd:report:lang for a language other than 'tr' and 'en'; gbd:io:write when
 %   the file cannot be written.
 
@@ -52,8 +53,8 @@ else
 end
 for k = 1:numel(calcs)
     c = calcs(k);
-    names{end + 1} = sheetName(c.entry.(['title_' lang]), names); %#ok<AGROW>
-    cells{end + 1} = gbd.report.calcSheet(c.entry, c.spec, c.in, c.out, lang); %#ok<AGROW>
+    [cells{end + 1}, name] = gbd.report.calcSheet(c.entry, c.spec, c.in, c.out, lang); %#ok<AGROW>
+    names{end + 1} = numbered(name, names); %#ok<AGROW>
 end
 gbd.io.writeAtomic(file, @(tmp) writeSheets(tmp, names, cells));
 end
@@ -202,11 +203,10 @@ for k = 1:numel(names)
 end
 end
 
-function name = sheetName(title, taken)
-% A sheet name of title: without [ ] : * ? / \, at most 31 characters, numbered when
-% taken (Excel compares sheet names without case).
-base = strtrim(regexprep(char(title), '[\[\]:*?/\\]', ''));
-name = base(1:min(end, 31));
+function name = numbered(base, taken)
+% The sheet name base, numbered when taken (Excel compares sheet names without case),
+% within 31 characters.
+name = base;
 n = 1;
 while any(strcmpi(name, taken))
     n = n + 1;
@@ -225,7 +225,8 @@ end
 
 function c = cellValue(v, lang)
 % A value of the trace or of the run as a cell: a number as a number ([] when it is not
-% known), a vector as text in the number format of lang, a text as it is.
+% known), a vector as text in the number format of lang (as gbd.report.calcSheet
+% writes it), a text as it is.
 if ischar(v) || isstring(v)
     c = char(v);
 elseif (isnumeric(v) || islogical(v)) && isscalar(v)
@@ -235,7 +236,7 @@ elseif (isnumeric(v) || islogical(v)) && isscalar(v)
         c = double(v);
     end
 elseif (isnumeric(v) || islogical(v)) && ~isempty(v)
-    c = gbd.ui.fmt(double(v), lang);
+    c = gbd.ui.fmt(double(v(:).'), lang, 'Significant', 10);
 else
     c = [];
 end

@@ -13,6 +13,13 @@ classdef StubContext < handle
 %     Errors        cell of the MException objects reportError was given
 %     Clipboard     the last text copyText was given, ''
 %     SaveFile, OpenFile   what askSaveFile and askOpenFile return, '' (given up)
+%     SaveAsked     the last askSaveFile(ctx, ext, name) call, struct ext and name; []
+%                   before one. ext is the extension with its dot ('.csv', '.xlsx',
+%                   '.pdf'), name the suggested file name with that extension; the
+%                   shell's question takes the same form, and the stub refuses another
+%                   (StubContext:ext)
+%     Failing       names of the methods copyText and askSaveFile that raise
+%                   StubContext:failing instead of answering (a shell that fails), {}
 %     Confirm       what confirmAction returns, true
 %     Opened        the tool last opened (openTool), which currentTool returns, ''
 %     GoneTo        the input last asked for by goToInput, ''
@@ -40,6 +47,8 @@ classdef StubContext < handle
         Errors = {}
         Clipboard = ''
         SaveFile = ''
+        SaveAsked = []
+        Failing = {}
         OpenFile = ''
         Confirm = true
         Opened = ''
@@ -98,10 +107,17 @@ classdef StubContext < handle
         end
 
         function copyText(ctx, text)
+            failing(ctx, 'copyText');
             ctx.Clipboard = text;
         end
 
-        function file = askSaveFile(ctx, ~, ~)
+        function file = askSaveFile(ctx, ext, name)
+            failing(ctx, 'askSaveFile');
+            if isempty(regexp(ext, '^\.[a-z0-9]+$', 'once')) || ~endsWith(name, ext)
+                error('StubContext:ext', ['askSaveFile takes the extension with its dot ' ...
+                    '(''.csv'') and a name with that extension: %s, %s'], ext, name);
+            end
+            ctx.SaveAsked = struct('ext', ext, 'name', name);
             file = ctx.SaveFile;
         end
 
@@ -147,4 +163,11 @@ function [ok, why] = noEdge(~, ~)
 % The default PDF printer of the stand-in: no Edge, nothing written.
 ok = false;
 why = 'no_edge';
+end
+
+function failing(ctx, method)
+% StubContext:failing when the test made method fail (Failing).
+if any(strcmp(ctx.Failing, method))
+    error('StubContext:failing', 'The shell could not do %s.', method);
+end
 end

@@ -2,14 +2,19 @@ classdef ExportTest < matlab.unittest.TestCase
 %EXPORTTEST Files written whole or not at all, and the exports of a calculator's page.
 %   gbd.io.writeAtomic: a writer that fails leaves the earlier file as it was and no
 %   temporary file, the writer writes in the folder of the file and with its extension,
-%   a folder that takes no file is gbd:io:write; the report writers (HTML report, MATLAB
-%   script and figures of the study, run once in the class setup) leave no temporary
-%   file. The calculation sheet of the stand-in calculator (stubcalc): its HTML page
-%   holds every section in order, typeset and without a date, its cells keep numbers as
-%   numbers, its CSV writes them in the format of the interface language. The exports of
-%   the standard tool page (gbd.tools.CalcPage with StubContext): refused without a
-%   result or with a stale one, the message saying why and to compute; written once
-%   computed; the copied result on the clipboard.
+%   a folder that takes no file, a writer that writes nothing and a file held open are
+%   gbd:io:write, a read-only file is replaced, a text is written as UTF-8, a script
+%   written again runs its new content; the report writers (HTML report, MATLAB script
+%   and figures of the study, run once in the class setup) leave no temporary file. A
+%   symbol as plain text (gbd.ui.symbolText). The calculation sheet of the stand-in
+%   calculator (stubcalc): its HTML page holds every section in order, typeset and
+%   without a date, its cells keep numbers as numbers and vectors in the number format
+%   of the language, its CSV writes them in the format of the interface language. The
+%   exports of the standard tool page (gbd.tools.CalcPage with StubContext): refused
+%   without a result or with a stale one, the message saying why and to compute;
+%   written once computed; the file asked for with the extension with its dot and the
+%   title of the tool as its name; a failing clipboard, save question or export said as
+%   such; the copied result on the clipboard.
 
     properties
         Study       % gbd.run of the study case
@@ -77,6 +82,53 @@ classdef ExportTest < matlab.unittest.TestCase
             file = fullfile(folder, 'none', 'notes.txt');
             tc.verifyError(@() gbd.io.writeAtomic(file, @(tmp) writeText(tmp, 'x')), 'gbd:io:write');
             tc.verifyFalse(isfolder(fullfile(folder, 'none')));
+        end
+
+        function testWriterThatWritesNothingIsAWriteError(tc)
+            folder = newFolder(tc);
+            file = fullfile(folder, 'notes.txt');
+            writeText(file, 'eski');
+            tc.verifyError(@() gbd.io.writeAtomic(file, @(tmp) []), 'gbd:io:write');
+            tc.verifyEqual(fileread(file), 'eski');
+            tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
+        end
+
+        function testFileHeldOpenIsAWriteError(tc)
+            % another program holding the file: five tries 0.2 s apart, then gbd:io:write
+            folder = newFolder(tc);
+            file = fullfile(folder, 'notes.txt');
+            writeText(file, 'eski');
+            fid = fopen(file, 'r');
+            closer = onCleanup(@() fclose(fid));
+            clock = tic;
+            tc.verifyError(@() gbd.io.writeAtomic(file, @(tmp) writeText(tmp, 'yeni')), 'gbd:io:write');
+            tc.verifyGreaterThanOrEqual(toc(clock), 0.8);
+            clear closer
+            tc.verifyEqual(fileread(file), 'eski');
+            tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
+        end
+
+        function testReadOnlyFileIsReplaced(tc)
+            % the user chose to write it: replaced, and the new file is writable
+            folder = newFolder(tc);
+            file = fullfile(folder, 'notes.txt');
+            writeText(file, 'eski');
+            fileattrib(file, '-w');
+            gbd.io.writeAtomic(file, @(tmp) writeText(tmp, 'yeni'));
+            tc.verifyEqual(fileread(file), 'yeni');
+            [~, a] = fileattrib(file);
+            tc.verifyTrue(logical(a.UserWrite));
+            tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
+        end
+
+        function testWriteAtomicWritesText(tc)
+            % a text as UTF-8 without a byte order mark, exactly as given
+            file = fullfile(newFolder(tc), 'sayfa.html');
+            text = sprintf('<p>Dişli çifti: ğüşıöç İĞÜŞÖÇ τ ≥ 1</p>\n');
+            gbd.io.writeAtomic(file, text);
+            tc.verifyEqual(readBytes(file), unicode2native(text, 'UTF-8'));
+            gbd.io.writeAtomic(file, "yeni");
+            tc.verifyEqual(readBytes(file), uint8('yeni'));
         end
 
         function testRewrittenScriptRunsItsNewContent(tc)
@@ -172,6 +224,15 @@ classdef ExportTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(text, '_'), text);
         end
 
+        function testSymbolTextIsPlainText(tc)
+            % one rule for the symbols of the page and of its files
+            tc.verifyEqual(gbd.ui.symbolText('\tau_{eq}'), 'τeq');
+            tc.verifyEqual(gbd.ui.symbolText('d_2'), 'd₂');
+            tc.verifyEqual(gbd.ui.symbolText('x^2'), 'x²');
+            tc.verifyEqual(gbd.ui.symbolText('M_{tip,max}'), 'Mtip,max');
+            tc.verifyEmpty(gbd.ui.symbolText(''));
+        end
+
         function testCalcSheetNumbersAreNumbers(tc)
             [entry, S, in, out] = stubCase();
             C = gbd.report.calcSheet(entry, S, in, out, 'tr');
@@ -227,6 +288,17 @@ classdef ExportTest < matlab.unittest.TestCase
             tc.verifyEqual(R(k + 1, 3:4), {'Süre payı (%)', 'Güç oranı (%)'});
             tc.verifyEqual(R(k + 2, 3:4), {60, 100});
             tc.verifyEqual(R(k + 3, 3:4), {40, 70});
+            % a vector, which no cell holds as a number: text in the number format of the
+            % language, like the scalars of the CSV
+            out.rows(1).value = [1.5 2.25];
+            for lang = {'tr', 'en'}
+                [C, name] = gbd.report.calcSheet(entry, S, in, out, lang{1});
+                k = rowOf(C, gbd.ui.str('page_results', lang{1})) + 2;     % the first result
+                tc.verifyTrue(startsWith(C{k, 1}, out.rows(1).(['label_' lang{1}])), lang{1});
+                tc.verifyEqual(C{k, 3}, gbd.ui.fmt([1.5 2.25], lang{1}), lang{1});
+                tc.verifyEqual(name, entry.(['title_' lang{1}]), lang{1});
+            end
+            tc.verifyEqual(gbd.ui.fmt([1.5 2.25], 'tr'), '[1,5 2,25]');
         end
 
         function testCsvInTheLanguageOfTheInterface(tc)
@@ -392,6 +464,66 @@ classdef ExportTest < matlab.unittest.TestCase
             pushButton(P.Buttons.copy);
             tc.verifyEqual(ctx.Clipboard, text);
         end
+
+        function testSaveQuestionNamesTheTool(tc)
+            % the context is asked with the extension with its dot and, as the name, the
+            % title of the tool in the language of the interface made a file name
+            ctx = StubContext();
+            P = openPage(tc, ctx);
+            compute(P);
+            exportCsv(P);
+            tc.verifyEqual(ctx.SaveAsked, struct('ext', '.csv', 'name', 'Taslak mil.csv'));
+            exportExcel(P);
+            tc.verifyEqual(ctx.SaveAsked, struct('ext', '.xlsx', 'name', 'Taslak mil.xlsx'));
+            exportPdf(P);
+            tc.verifyEqual(ctx.SaveAsked, struct('ext', '.pdf', 'name', 'Taslak mil.pdf'));
+            ctx.Lang = 'en';
+            relabel(P);
+            exportCsv(P);
+            tc.verifyEqual(ctx.SaveAsked.name, 'Stand-in shaft.csv');
+            % the characters a file name cannot hold left out; nothing left: a word
+            entry = stubcalc.entry();
+            titles = {'Mil: ön/arka? "iç" <dış> | yük* .', 'Mil önarka iç dış yük.csv'
+                '<?>', [gbd.ui.str('export_default_name', 'tr') '.csv']};
+            for k = 1:size(titles, 1)
+                entry.title_tr = titles{k, 1};
+                other = StubContext();
+                Q = openPage(tc, other, entry);
+                compute(Q);
+                exportCsv(Q);
+                tc.verifyEqual(other.SaveAsked.name, titles{k, 2}, titles{k, 1});
+            end
+        end
+
+        function testExportErrorsAreSaidAsExportErrors(tc)
+            ctx = StubContext();
+            P = openPage(tc, ctx);
+            compute(P);
+            % the clipboard held by another program: said, and copyResult gives ''
+            ctx.Failing = {'copyText'};
+            pushButton(P.Buttons.copy);
+            tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('export_copy_failed', 'tr'), ...
+                'The shell could not do copyText.'));
+            tc.verifyEqual(P.Message.FontColor, P.RED);
+            tc.verifyEqual(copyResult(P), '');
+            tc.verifyEmpty(ctx.Errors);
+            % the save question failing: said, and reported
+            ctx.Failing = {'askSaveFile'};
+            pushButton(P.Buttons.csv);
+            tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('export_ask_failed', 'tr'), ...
+                'The shell could not do askSaveFile.'));
+            tc.verifyEqual(P.Message.FontColor, P.RED);
+            tc.verifyNumElements(ctx.Errors, 1);
+            % any other error of an export button: an error of the export, never one of
+            % the calculation
+            ctx.Failing = {};
+            ctx.SaveFile = struct();                % no file name
+            pushButton(P.Buttons.excel);
+            tc.verifyTrue(startsWith(P.Message.Text, extractBefore(gbd.ui.str('export_error', 'tr'), '%s')), ...
+                P.Message.Text);
+            tc.verifyEqual(P.Message.FontColor, P.RED);
+            tc.verifyNumElements(ctx.Errors, 2);
+        end
     end
 end
 
@@ -399,27 +531,23 @@ end
 
 function [entry, S, in, out] = stubCase()
 % The stand-in calculator with its default inputs and their result.
-entry = stubEntry();
+entry = stubcalc.entry();
 S = stubcalc.spec();
 in = gbd.calc.defaults(S);
 out = stubcalc.compute(in);
 end
 
-function P = openPage(tc, ctx)
-% The page of the stand-in calculator in a hidden window, closed after the test.
+function P = openPage(tc, ctx, entry)
+% The page of entry (the stand-in calculator by default) in a hidden window, closed
+% after the test.
+if nargin < 3
+    entry = stubcalc.entry();
+end
 fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
 tc.addTeardown(@() delete(fig));
 g = uigridlayout(fig, [1 1], 'Padding', [0 0 0 0]);
 panel = uipanel(g, 'BorderType', 'none');
-P = gbd.tools.CalcPage(panel, ctx, stubEntry());
-end
-
-function e = stubEntry()
-% A catalog entry of the stand-in calculator.
-e = struct('id', 'calc.stub', 'group', 'calc', 'title_tr', 'Taslak mil', 'title_en', 'Stand-in shaft', ...
-    'summary_tr', 'Taslak burulma hesabı.', 'summary_en', 'Stand-in torsion calculation.', ...
-    'keywords_tr', {{'mil'}}, 'keywords_en', {{'shaft'}}, 'calc', @stubcalc.spec, 'build', [], ...
-    'compute', @stubcalc.compute);
+P = gbd.tools.CalcPage(panel, ctx, entry);
 end
 
 function halfThenFail(tmp)
@@ -442,7 +570,7 @@ function b = csvBytes(P, file)
 % The bytes gbd.report.writeCalcCsv writes for the page's inputs and result.
 other = [tempname '.csv'];
 c = onCleanup(@() delete(other));
-gbd.report.writeCalcCsv(other, stubEntry(), P.Spec, P.In, P.Out, 'tr');
+gbd.report.writeCalcCsv(other, stubcalc.entry(), P.Spec, P.In, P.Out, 'tr');
 b = readBytes(other);
 assert(~strcmp(other, file));
 end

@@ -9,10 +9,13 @@ function writeAtomic(file, writer)
 %   five times in all. MATLAB does not see a file replaced by a rename as changed, so
 %   after a .m file the file caches of MATLAB are refreshed (rehash): a script written
 %   again runs its new content.
+%   gbd.io.writeAtomic(file, text) writes the text text (char or string) as UTF-8,
+%   without a byte order mark, exactly as given (the pages and scripts of the app).
 %   When writer raises an error, tmp is deleted and the error is raised again as it
 %   was: file is left as it was, an earlier one intact. Every file the app writes goes
 %   through this function, so a run, an export or a crash half way never leaves a
-%   broken file behind.
+%   broken file behind. A read-only file is replaced like any other (the user chose to
+%   write it); the new file is writable.
 %   Error gbd:io:write when the folder of file takes no file (missing or closed to
 %   writing), when writer wrote nothing, or when file cannot be replaced (open in
 %   another program); file is then left as it was and tmp deleted.
@@ -26,6 +29,9 @@ if fid < 0
 end
 fclose(fid);
 delete(tmp);                                % the writer makes it new
+if ischar(writer) || isstring(writer)
+    writer = @(f) writeText(f, writer);
+end
 try
     writer(tmp);
 catch err
@@ -62,6 +68,16 @@ while true
         return
     end
 end
+end
+
+function writeText(file, text)
+% text into file as UTF-8, exactly as given.
+fid = fopen(file, 'w', 'n', 'UTF-8');
+if fid < 0
+    error('gbd:io:write', 'Cannot write %s.', file);
+end
+closer = onCleanup(@() fclose(fid));
+fprintf(fid, '%s', text);
 end
 
 function removeTemp(tmp)

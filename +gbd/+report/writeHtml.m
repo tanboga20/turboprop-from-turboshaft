@@ -89,17 +89,7 @@ html = [sprintf(['<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-
     lang, esc(T.html_title), css(), gbd.report.entryHtml('css')), [body{:}], ...
     sprintf('</main>\n</body>\n</html>\n')];
 
-gbd.io.writeAtomic(file, @(tmp) writeUtf8(tmp, html, file));
-end
-
-function writeUtf8(tmp, html, file)
-% The page into tmp as UTF-8 (gbd.io.writeAtomic puts it in place as file).
-fid = fopen(tmp, 'w', 'n', 'UTF-8');
-if fid < 0
-    error('gbd:report:file', 'Cannot write %s.', file);
-end
-closer = onCleanup(@() fclose(fid));
-fprintf(fid, '%s', html);
+gbd.io.writeAtomic(file, html);
 end
 
 % ---------------------------------------------------------------- page parts

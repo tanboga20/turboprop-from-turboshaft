@@ -8,14 +8,18 @@ function [ok, why] = printPdf(htmlFile, pdfFile, opts)
 %   is not touched), and prints it without header and footer into a temporary PDF:
 %     msedge.exe --headless --disable-gpu --no-first-run --user-data-dir=<profile>
 %       --no-pdf-header-footer --print-to-pdf-no-header --print-to-pdf=<pdf> <URL>
-%   The call returns before Edge has written the file, so the temporary PDF is awaited
-%   (every 0.25 s, at most Timeout seconds, 60 by default) until it begins with %PDF-
-%   and its last kilobyte holds %%EOF; it is then put in place as pdfFile
-%   (gbd.io.writeAtomic). The profile and the temporary PDF are deleted.
+%   Edge runs as a process of its own without a window (System.Diagnostics.Process),
+%   awaited at most Timeout seconds (60 by default); one still running then is stopped
+%   with the processes it started, so a hung Edge never holds the app. Once Edge has
+%   ended, the temporary PDF is awaited a little longer (2 s, every 0.25 s) until it
+%   begins with %PDF- and its last kilobyte holds %%EOF; it is then put in place as
+%   pdfFile (gbd.io.writeAtomic). The profile and the temporary PDF are deleted in every
+%   case.
 %   ok is true when pdfFile was written; why is then '', else
 %     'no_edge'   exe is '' or names no file (Edge is not installed)
-%     'timeout'   no whole PDF within Timeout seconds
-%     'failed'    Edge could not be started, or pdfFile could not be written
+%     'timeout'   Edge ran longer than Timeout seconds and was stopped
+%     'failed'    htmlFile is missing, Edge could not be started, it ended without a
+%                 whole PDF, or pdfFile could not be replaced (open in a PDF viewer)
 %   and pdfFile is left as it was. Never an error: the caller says why to the user.
 
 arguments
@@ -35,27 +39,32 @@ if isempty(exe) || ~isfile(exe)
     return
 end
 why = 'failed';
+if ~isfile(htmlFile)
+    return
+end
 work = tempname;
 if ~mkdir(work)
     return
 end
 cleaner = onCleanup(@() removeFolder(work));
 printed = fullfile(work, 'print.pdf');
-command = sprintf(['"%s" --headless --disable-gpu --no-first-run --user-data-dir="%s" ' ...
+args = sprintf(['--headless --disable-gpu --no-first-run --user-data-dir="%s" ' ...
     '--no-pdf-header-footer --print-to-pdf-no-header --print-to-pdf="%s" "%s"'], ...
-    exe, fullfile(work, 'profile'), printed, fileUrl(htmlFile));
-clock = tic;
-try
-    [~, ~] = system(command);
-catch
+    fullfile(work, 'profile'), printed, fileUrl(htmlFile));
+[started, ended] = runFor(exe, args, opts.Timeout);
+if ~started
     return
 end
-while ~isWhole(printed)
-    if toc(clock) > opts.Timeout
-        why = 'timeout';
-        return
-    end
+if ~ended
+    why = 'timeout';
+    return
+end
+grace = tic;
+while ~isWhole(printed) && toc(grace) < 2
     pause(0.25);
+end
+if ~isWhole(printed)
+    return
 end
 try
     gbd.io.writeAtomic(pdfFile, @(tmp) copyfile(printed, tmp));
@@ -64,6 +73,36 @@ catch
 end
 ok = true;
 why = '';
+end
+
+function [started, ended] = runFor(exe, args, timeout)
+% Runs exe with args, without a window, and waits at most timeout seconds for it to
+% end; one still running then is stopped with the processes it started (taskkill /T,
+% then Kill). started is false when exe could not be started, ended false when it was
+% stopped.
+[started, ended] = deal(false);
+try
+    info = System.Diagnostics.ProcessStartInfo(exe, args);
+    info.UseShellExecute = false;           % exe itself, never the program of a file type
+    info.CreateNoWindow = true;
+    p = System.Diagnostics.Process.Start(info);
+catch
+    return
+end
+started = true;
+closer = onCleanup(@() p.Dispose());
+ended = p.WaitForExit(int32(round(1000 * timeout)));
+if ended
+    return
+end
+[~, ~] = system(sprintf('taskkill /T /F /PID %d', p.Id));
+if ~p.HasExited
+    try
+        p.Kill();
+    catch
+    end
+end
+p.WaitForExit(int32(5000));
 end
 
 function url = fileUrl(file)

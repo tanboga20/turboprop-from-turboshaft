@@ -111,14 +111,14 @@ function [C, types] = catalog()
 %   kind 'parallel' gives the bearings reference without the planet bearing, M0 and M3),
 %   parallelTexts (the title, formula, reference and notes of a parallel stage, M0, M1
 %   and M3) and sharedNotes (the sentences of the notes of layout.shafts, mass and select
-%   that M0, M1 and M3 share); in gbd.arch.layout, shaftFailure (the first check the shafts of a design fail,
-%   with the DN of the own shafts on bearings), boxMass (the mass tail: the bearings of
-%   the own shafts on bearings, the propeller shaft, its bearings, housing, accessory
-%   drives, misc share and total) and gearPropShaft (the propeller shaft that carries the
-%   gear of the last mesh, M0 and M3).
+%   that M0, M1 and M3 share); in gbd.arch.layout, shaftFailure (the first check the
+%   shafts of a design fail, with the DN of the own shafts on bearings), boxMass (the
+%   mass tail: the bearings of the own shafts on bearings, the propeller shaft, its
+%   bearings, housing, accessory drives, misc share and total) and gearPropShaft (the
+%   propeller shaft that carries the gear of the last mesh, M0 and M3).
 %   The guide of its own entry teeth.rules an architecture writes itself with
-%   gbd.trace.guide (gbd.arch.m0.run, gbd.arch.m1.run, gbd.arch.m2.run,
-%   gbd.arch.m3.run, gbd.arch.m4.run). No builder text can be replaced; a statement a builder cannot
+%   gbd.trace.guide (gbd.arch.m0.run, gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m3.run,
+%   gbd.arch.m4.run). No builder text can be replaced; a statement a builder cannot
 %   derive from its rows comes from the architecture in these fields. So every
 %   architecture gets the six parts of every
 %   shared step from the builders and gives its stage indices, opt.ratio and opt.sizing,

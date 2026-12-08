@@ -8,10 +8,11 @@ function [tr, en] = stepReference(id, kind)
 %   references in Turkish and in English, as the field reference_tr and reference_en of
 %   its entry (gbd.arch.entries.texts). The reference of layout.bearings of the planetary
 %   architectures (M1, M2, M4) cites the planet bearing model; kind 'parallel' gives that
-%   of an architecture without a planetary stage (M0), which cites the model of the main
+%   of an architecture without a planetary stage (M0, M3), which cites the model of the main
 %   bearings alone (legacy bearing_req and rgb_layout). kind 'planetary' (default) and
 %   'parallel' give the same references of the other steps. gbd.arch.m0.run,
-%   gbd.arch.m1.run, gbd.arch.m2.run and gbd.arch.m4.run take them from here.
+%   gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m3.run and gbd.arch.m4.run take them from
+%   here.
 %   Errors: gbd:arch:step for another id, gbd:arch:kind for another kind.
 
 if nargin < 2

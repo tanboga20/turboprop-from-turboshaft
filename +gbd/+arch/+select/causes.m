@@ -33,8 +33,9 @@ function [tr, en] = causes(code, c, win, noun)
 %   noun (optional) names what the counts count when they are not tooth sets: a struct
 %   with tr (Turkish, 'takım çifti'), en and en_one (English, plural and singular: 'pairs
 %   of tooth sets', 'pair of tooth sets'), by_tr and by_en (the heading of the counts:
-%   'çift sayısıyla', 'with the number of pairs'); gbd.arch.m2.run counts pairs of the
-%   sets of its two stages. A cause of one stage (<stage>_*) whose count has the field
+%   'çift sayısıyla', 'with the number of pairs'); gbd.arch.m2.run and gbd.arch.m3.run
+%   count pairs of the sets of their two stages. A cause of one stage (<stage>_*) whose
+%   count has the field
 %   sets, the distinct sets of that stage it stopped, adds them after its count
 %   ('49,172 (1,896 first-stage sets)'), so that the message meets the counts of the
 %   trace. A total of one is counted in the singular (en_one).

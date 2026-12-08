@@ -18,12 +18,12 @@ function [design, meaning] = teethFunnel(V, steps, lang, opts)
 %   of the strongest filter, the rule that leaves the smallest share, with its lever. A
 %   count after an empty step is a share of none: its share is written against one set,
 %   never as a division by zero. An architecture without planet counts (no n_sets,N=…
-%   rows: M0) has no sum: the funnel's last count is its sets, and the item is the ratio
+%   rows: M0, M3) has no sum: the funnel's last count is its sets, and the item is the ratio
 %   window alone. 'Window', false leaves the ratio window out of the item
 %   of the sets, for a funnel whose sets the window does not filter (the stage sets of
 %   gbd.arch.m2.run, whose pairs it filters): the item is then the sets that pass, by
-%   planet count. gbd.arch.m0.run, gbd.arch.m1.run, gbd.arch.m2.run and gbd.arch.m4.run
-%   build their guides of teeth.rules with it.
+%   planet count. gbd.arch.m0.run, gbd.arch.m1.run, gbd.arch.m2.run, gbd.arch.m3.run and
+%   gbd.arch.m4.run build their guides of teeth.rules with it.
 
 arguments
     V

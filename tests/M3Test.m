@@ -258,7 +258,7 @@ function sets = drawSets(tc)
 % c_min of the ranges, no offset_min. Each with z, m, a1, a2, da, c, and e and g of
 % gbd.arch.m3.offset.
 old = rng(7);
-restore = onCleanup(@() rng(old)); %#ok<NASGU>
+restore = onCleanup(@() rng(old));
 mods = gbd.arch.baseInputs(archCase('M3', 22000, 1384)).modules;
 c = gbd.arch.m3.ranges().c_min;
 sets = struct('z', {}, 'm', {}, 'a1', {}, 'a2', {}, 'da', {}, 'c', {}, 'e', {}, 'g', {});

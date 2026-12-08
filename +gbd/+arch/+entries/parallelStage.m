@@ -27,8 +27,11 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %               K_gamma and the item of the contact stress say that there is no load to
 %               share; with two (M3) that the two paths share it equally, the input pinion
 %               floating between them (US 4,312,244), an assumption of the app, the torque
-%               of the stage being that of one path; without it they keep the words of a
-%               first stage before a planetary stage (M1: no planets in the first stage).
+%               of the stage being that of one path, and the steps it feeds that a shaft
+%               carries the torque of the paths through it and that the centre distance
+%               reaches the housing through the axis offset (layout.offset), not directly;
+%               without it they keep the words of a first stage before a planetary stage
+%               (M1: no planets in the first stage).
 %               Another count is error gbd:arch:paths: its load sharing is not worded here
 %   Inputs after lead: K_tr, the helix angle, alpha_n, psi, the module list, f_ZCa,
 %   K_gamma = 1 (its source as opt.paths gives it), Y_M and
@@ -38,9 +41,9 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %   face load factor (the K_Hβ at which S_H would equal S_H,min: K_Hβ (S_H/S_H,min)^2) and
 %   the safeties at the rated torque and in the static check (,st); the first index of
 %   opt.gear is the pinion, the second the gear. Checks: S_H >= SH_min and S_F >= SF_min
-%   for both gears, rated and static, and v <= v_max. On the floor of the search (z the smallest of its range, m_n
-%   the smallest module, the safety factors above their minima) the notes end with the
-%   sentence that the search ranges set its size.
+%   for both gears, rated and static, and v <= v_max. On the floor of the search (z the
+%   smallest of its range, m_n the smallest module, the safety factors above their
+%   minima) the notes end with the sentence that the search ranges set its size.
 %   The guide (gbd.trace.guide) reads the step from these rows: its purpose; the
 %   relations of the geometry, the forces, the contact and root stresses and safeties and
 %   the static check with their standards; each of them with this stage's numbers; the
@@ -114,7 +117,7 @@ for k = 1:2
     base = struct('purpose', purpose(V, names, lang), 'method', {fill(method(lang, in, opt), names)}, ...
         'design', {design(names)}, ...
         'meaning', {gearMeaning(V, checks, in, lang, {'m_n', s.mn}, floor, names.T)}, ...
-        'next', {fill(next(lang), names)}, ...
+        'next', {fill(next(lang, paths(opt)), names)}, ...
         'assumptions', {gearAssumptions(V, in, lang, 'parallel', names)});
     G{k} = guideOf(V, txt, base, lang);
 end
@@ -357,7 +360,10 @@ s = v(F) / (v(b) * v('m_n')) * v(Y) * v('Y_ε') * v('Y_β') * v('K_A') * v('K_γ
     * v('K_Fβ') * v('K_Fα');
 end
 
-function c = next(lang)
+function c = next(lang, p)
+% The steps the stage feeds; p the power paths of the architecture (paths): with two, a
+% shaft carries the torque of the paths through it, not that of the stage, and the
+% centre distance enters the housing through the axis offset (layout.offset).
 if strcmp(lang, 'tr')
     c = {
         ['layout.shafts (Miller): {F}, {Fr}, {Fa} ile {d1}, {d2} ve {b}, dişliyi taşıyan millerin eğilme ' ...
@@ -367,6 +373,11 @@ if strcmp(lang, 'tr')
          'kütlesine girer.']
         'mass (Kütle dökümü): {d1}, {d2} ve {b} dişli kütlelerini, {a} gövdenin kesitini verir.'
         'select (Tasarım seçimi): {v} çevre hızı sınırıyla karşılaştırılır.'};
+    if p == 2
+        c{1} = ['layout.shafts (Miller): {F}, {Fr}, {Fa} ile {d1}, {d2} ve {b}, dişlileri taşıyan millerin ' ...
+            'eğilme momentlerini verir; her milin torku içinden geçen güç yollarınınkidir.'];
+        c{4} = 'mass (Kütle dökümü): {d1}, {d2} ve {b} dişli kütlelerini verir.';
+    end
 else
     c = {
         ['layout.shafts (Shafts): {F}, {Fr}, {Fa} with {d1}, {d2} and {b} give the bending moments of the ' ...
@@ -376,6 +387,11 @@ else
          'masses of the gear discs.']
         'mass (Mass breakdown): {d1}, {d2} and {b} give the gear masses, {a} the section of the housing.'
         'select (Design selection): {v} is compared with the pitch line speed limit.'};
+    if p == 2
+        c{1} = ['layout.shafts (Shafts): {F}, {Fr}, {Fa} with {d1}, {d2} and {b} give the bending moments of the ' ...
+            'shafts that carry the gears; the torque of each shaft is that of the power paths through it.'];
+        c{4} = 'mass (Mass breakdown): {d1}, {d2} and {b} give the gear masses.';
+    end
 end
 c = reshape(c, 1, []);
 end

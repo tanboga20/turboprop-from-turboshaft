@@ -22,7 +22,7 @@ function [tr, en] = noSetMessage(code, i_target, N_list, rules, counts, win, nou
 %   sets of two stages and that its count counts pairs: the message then says that no
 %   pair of sets meets the rules, gives the sets passing each rule of a stage and then
 %   the pairs ('of these, 0 pairs of tooth sets pass the overall ratio window';
-%   gbd.arch.m2.run).
+%   gbd.arch.m2.run, gbd.arch.m3.run).
 
 pairs = nargin > 6 && ~isempty(noun);
 c = cellfun(@(x) gbd.ui.fmt(x, 'tr'), num2cell(reshape(counts, 1, [])), 'UniformOutput', false);

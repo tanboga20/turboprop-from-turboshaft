@@ -1632,7 +1632,9 @@ classdef BlocksTest < matlab.unittest.TestCase
         function testParallelStageWordsItsPowerPaths(tc)
             % K_γ of a parallel stage: in the words of a first stage before a planetary stage
             % when the architecture names no power paths (M1), of one power path when it
-            % names one; several paths are not worded by this builder
+            % names one, of two paths sharing the load equally when it names two (M3), whose
+            % stage then feeds its shafts the torque of the paths through them and the housing
+            % only through the axis offset; more paths are not worded by this builder
             in = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
             s = gbd.arch.stage.parallelSize(31, 112, in.T_PT, in.n_PT, in, 'helical');
             txt = gbd.arch.entries.texts('Kademe', 'Stage', 'v \le v_{max}', 'NASA RP-1152', 'NASA RP-1152', '', '');
@@ -1650,6 +1652,19 @@ classdef BlocksTest < matlab.unittest.TestCase
                 '(K_γ; with one power path there is no load to share, 1)']);
             tc.verifySubstring(strjoin(e.guide_tr.method, ' '), 'tek güç yolunda paylaşılacak yük yoktur, 1)');
             opt.paths = 2;
+            e = gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt);
+            tc.verifyEqual(source(e), 'uygulamanın varsayımı: rgb_inputs.f.Kgam (iki güç yolu, eşit paylaşım)');
+            tc.verifySubstring(strjoin(e.guide_en.method, ' '), ['(K_γ; the two power paths share the load ' ...
+                'equally, the input pinion floating between them: US 4,312,244, an assumption of the app; the ' ...
+                'torque of the stage is that of one path, 1)']);
+            tc.verifySubstring(strjoin(e.guide_tr.method, ' '), ['iki güç yolu yükü eşit paylaşır, giriş ' ...
+                'pinyonu aralarında yüzer']);
+            next = strjoin(e.guide_en.next, ' ');
+            tc.verifySubstring(next, 'the torque of each shaft is that of the power paths through it.');
+            tc.verifySubstring(next, 'mass (Mass breakdown): d_1, d_2 and b_1 give the gear masses.');
+            tc.verifyFalse(contains(next, 'the section of the housing'), next);
+            tc.verifySubstring(strjoin(e.guide_tr.next, ' '), 'her milin torku içinden geçen güç yollarınınkidir.');
+            opt.paths = 3;
             tc.verifyError(@() gbd.arch.entries.parallelStage('stage1', txt, lead, s, in, opt), 'gbd:arch:paths');
         end
 

@@ -4,15 +4,16 @@ function m = boxMass(parts, own, prop, env, in, bores)
 %   m = gbd.arch.layout.boxMass(parts, own, prop, env, in, bores)
 %
 %   The tail of the rough mass model (legacy rgb_mass, as rgb_layout sums it) that the
-%   architectures with a propeller shaft share (M0, M2, M4). parts is a struct of the
+%   architectures with a propeller shaft share (M0, M2, M3, M4). parts is a struct of the
 %   architecture's own part masses [kg] (sun, planets, ring, carrier, those of two stages,
 %   or a pinion and a gear), kept in its order; own the masses of its own shafts [kg] (the
 %   input quill shaft, an intermediate shaft, a pinion shaft), added in turn, [] for
 %   none; prop the propeller shaft of gbd.arch.layout.propShaft or gearPropShaft (its sh,
 %   the size_shaft output), [] for none; env the housing envelope with a, D_z and L_g
 %   [mm]; in the legacy-form inputs. bores (optional, [] by default) holds the outer
-%   diameters [mm] of the own shafts on bearings (M0's pinion shaft), each with two roller
-%   bearings and a QJ of width factor 1 on its bore (rgb_layout.m:84-87); an own shaft that
+%   diameters [mm] of the own shafts on bearings (M0's pinion shaft, M3's input and idler
+%   shafts), each with two roller bearings and a QJ of width factor 1 on its bore
+%   (rgb_layout.m:84-87); an own shaft that
 %   floats without a bearing in the gearbox (the sun shafts of M2 and M4) has none.
 %   m holds the fields of parts, then
 %     prop_shaft  the propeller shaft with its flange (gbd.arch.layout.propShaftMass)
@@ -25,8 +26,9 @@ function m = boxMass(parts, own, prop, env, in, bores)
 %     misc        the share in.misc_share of the subtotal, the sum of the fields above
 %                 but prop_shaft, in that order
 %     total       the subtotal plus misc
-%   gbd.arch.m0.run, gbd.arch.m2.run and gbd.arch.m4.run build their designs' masses with
-%   it, and M2 its lower bound of the pruning: the same call without its own shafts.
+%   gbd.arch.m0.run, gbd.arch.m2.run, gbd.arch.m3.run and gbd.arch.m4.run build their
+%   designs' masses with it, and M2 and M3 their lower bounds of the pruning: the same call
+%   without their own shafts.
 
 m = parts;
 subtotal = 0;

@@ -197,6 +197,8 @@ switch baseName(name)
             offset = '';
             if isKey(V, 'a_1')
                 offset = ', eksen aralığı a_1';
+            elseif isKey(V, 'e')                     % the axis offset of M3
+                offset = ', eksen kaçıklığı e';
             end
             s = sprintf('%s, %szarf çapı D_z%s ve boy L_g (diş genişlikleri ve sabit bölgeler) ile büyür', ...
                 name, sets, offset);
@@ -204,6 +206,8 @@ switch baseName(name)
             items = {['the envelope diameter D_z' sets]};
             if isKey(V, 'a_1')
                 items{end + 1} = 'the centre distance a_1';
+            elseif isKey(V, 'e')
+                items{end + 1} = 'the axis offset e';
             end
             if ~isempty(sets) && isscalar(items)
                 items{1} = [items{1} ','];   % the clause closed before the last item

@@ -79,7 +79,7 @@ function [x, top] = gearPropShaft(loads, Fa, m_gear, in)
 %   finds no diameter up to shaft_d_max; top is then the legacy shaft_check at the
 %   largest diameter it tried, which a message names (gbd.arch.layout.shaftReading),
 %   and [] when a diameter passes.
-%   gbd.arch.m0.run builds its propeller shaft with it.
+%   gbd.arch.m0.run and gbd.arch.m3.run build their propeller shafts with it.
 
 x = [];
 top = [];

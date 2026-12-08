@@ -5,7 +5,10 @@ classdef GuideTest < matlab.unittest.TestCase
 %   PT6A's power and ratio at 15,000 rpm, where its roller planet bearings pass; forced,
 %   and automatic on a coaxial axis, where M2 is the one candidate of the real catalog),
 %   the offset case of M0 (archCase('M0', 4500, 1500); forced, and automatic on its
-%   offset axis, where M0 is the one candidate of the real catalog), the study as an
+%   offset axis, where M0 is the one candidate of the real catalog), the CT7-like case
+%   of M3 (as in M3Test; forced, and automatic on its offset axis with the propeller
+%   turning the same way as the engine, where M3 is the one candidate of the real
+%   catalog), the study as an
 %   automatic run over two stand-in architectures, for the entry arch.select, and the
 %   study as an automatic run over the real catalog. The tests check
 %   that every entry of these traces has the
@@ -27,6 +30,8 @@ classdef GuideTest < matlab.unittest.TestCase
         TwoAuto % the same case as an automatic run on a coaxial axis: M2 its one candidate
         Offset  % the offset case of M0, a forced M0 run (one helical stage, the gear on the propeller shaft)
         OffsetAuto  % the same case as an automatic run on an offset axis: M0 its one candidate
+        Three   % the CT7-like case of M3, a forced M3 run (two spur stages, two power paths)
+        ThreeAuto   % the same case, automatic, the propeller turning as the engine: M3 its one candidate
         Auto    % the study as an automatic run over two stand-in architectures
         Real    % the study as an automatic run over the real catalog
     end
@@ -40,6 +45,9 @@ classdef GuideTest < matlab.unittest.TestCase
             tc.TwoAuto = gbd.run(archCase(two{:}, 'architecture', 'auto'));
             tc.Offset = gbd.run(archCase('M0', 4500, 1500));
             tc.OffsetAuto = gbd.run(archCase('M0', 4500, 1500, 'architecture', 'auto'));
+            three = {'M3', 22000, 1384, 'P_TO_kW', 1305, 'P_MC_kW', 1305, 'T_lim_Nm', 692, 'K_transient', 1.1763};
+            tc.Three = gbd.run(archCase(three{:}));
+            tc.ThreeAuto = gbd.run(archCase(three{:}, 'architecture', 'auto', 'prop_rotation', 'same'));
             S = gbd.lib.studyCase();
             S.architecture = 'auto';
             tc.Auto = gbd.run(S, 'Catalog', stubCatalog(struct('code', {'S1', 'S2'}, 'mass', {52, 50})));
@@ -60,7 +68,9 @@ classdef GuideTest < matlab.unittest.TestCase
                 tc.Two, [shared, {'teeth.rules', 'stage1', 'stage2', 'layout.shafts', ...
                 'layout.bearings', 'layout.critical', 'mass', 'select'}]
                 tc.Offset, [shared, {'teeth.rules', 'stage1', 'layout.shafts', 'layout.bearings', ...
-                'layout.critical', 'mass', 'select'}]};
+                'layout.critical', 'mass', 'select'}]
+                tc.Three, [shared, {'teeth.rules', 'stage1', 'stage2', 'layout.offset', 'layout.shafts', ...
+                'layout.bearings', 'layout.critical', 'mass', 'select'}]};
             for j = 1:size(cases, 1)
                 [res, ids] = cases{j, :};
                 tc.assertTrue(res.ok, res.message_en);
@@ -190,7 +200,36 @@ classdef GuideTest < matlab.unittest.TestCase
                 'layout.critical', ['L_1 | I_in | ω_d,in | μ_in | ω_s,in | ω_crit,in | n_crit,in | n_lim,in | ' ...
                     'I_prop | ω_p,prop | ω_d,prop | ω_crit,prop | n_crit,prop | n_lim,prop']
                 'mass', ['m_pinion | m_gear | D_z | L_g | m_housing | m_misc | m_total']
-                'select', ['i | Δi/i | n_keep | m_band']}};
+                'select', ['i | Δi/i | n_keep | m_band']}
+                tc.Three, {
+                'teeth.rules', ['i_low | i_high']
+                'stage1', ['T_path | d_1 | d_2 | a_1 | b_1 | v_1 | F_t1 | F_r1 | F_a1 | σ_H | S_H | K_Hβ,lim | h | ' ...
+                    'N_F | K_Fβ | σ_F,1 | σ_F,2 | S_F,1 | S_F,2 | S_H,st | S_F,1,st | S_F,2,st']
+                'stage2', ['T_s2 | n_s2 | T_s2,u1 | d_3 | d_4 | a_2 | b_2 | v_2 | F_t2 | F_r2 | F_a2 | σ_H | S_H | ' ...
+                    'K_Hβ,lim | h | N_F | K_Fβ | σ_F,3 | σ_F,4 | S_F,3 | S_F,4 | S_H,st | S_F,3,st | S_F,4,st']
+                'layout.offset', ['d_a1 | d_a2 | d_a3 | d_a4 | y_m | l_1 | l_2 | e_1 | e_2 | e_3 | e_lo | α | β | ' ...
+                    'y | c_2 | c_3 | c_14 | H | k | ΔH']
+                'layout.shafts', ['L_1 | M_in | L_mid | x_2 | x_3 | F_p,1 | F_p,2 | R_B,1 | R_B,2 | R_A,1 | R_A,2 | ' ...
+                    'M_mid | M_gear,1 | M_gear,2 | F_a,gear | M_alt,prop | M_lim,prop | W_b,in | W_t,in | A_in | ' ...
+                    'σ_a,in | σ_m,in | k_b,in | S_e,in | n_f,in | σ_lim,in | n_y,in | n_u,in | W_b,mid | W_t,mid | ' ...
+                    'A_mid | σ_a,mid | σ_m,mid | k_b,mid | S_e,mid | n_f,mid | σ_lim,mid | n_y,mid | n_u,mid | ' ...
+                    'W_b,prop | W_t,prop | A_prop | σ_a,prop | σ_m,prop | k_b,prop | S_e,prop | n_f,prop | ' ...
+                    'σ_lim,prop | n_y,prop | n_u,prop']
+                'layout.bearings', ['R_in | L_mid | x_2 | x_3 | F_p,1 | F_p,2 | R_B,1 | R_B,2 | R_A,1 | R_A,2 | ' ...
+                    'R_mid | R_gear,1 | R_gear,2 | F_a,gear | F_w,lim | R_prop,outer,lim | R_prop,inner,lim | ' ...
+                    'F_w,1g | R_prop,outer,1g | R_prop,inner,1g | P_eq,in,roller | C_req,in,roller | ' ...
+                    'C_0,req,in,roller | P_eq,in,QJ | C_req,in,QJ | C_0,req,in,QJ | P_eq,mid,roller | ' ...
+                    'C_req,mid,roller | C_0,req,mid,roller | P_eq,mid,QJ | C_req,mid,QJ | C_0,req,mid,QJ | ' ...
+                    'P_1,prop,QJ | P_2,prop,QJ | P_3,prop,QJ | P_eq,prop,QJ | C_req,prop,QJ | C_0,req,prop,QJ | ' ...
+                    'P_1,prop,outer | P_2,prop,outer | P_3,prop,outer | P_eq,prop,outer | C_req,prop,outer | ' ...
+                    'C_0,req,prop,outer | P_1,prop,inner | P_2,prop,inner | P_3,prop,inner | P_eq,prop,inner | ' ...
+                    'C_req,prop,inner | C_0,req,prop,inner | DN_in | DN_mid | DN_prop']
+                'layout.critical', ['L_1 | L_mid | x_2 | x_3 | I_mid | k_d,2 | k_d,3 | μ_mid | ω_s,mid | ' ...
+                    'ω_crit,mid | n_crit,mid | n_lim,mid | I_in | ω_d,in | μ_in | ω_s,in | ω_crit,in | n_crit,in | ' ...
+                    'n_lim,in | I_prop | ω_p,prop | ω_d,prop | ω_crit,prop | n_crit,prop | n_lim,prop']
+                'mass', ['m_pinion,1 | m_gear,2 | m_pinion,3 | m_gear,4 | D_z | L_g | m_housing | LB | m_misc | ' ...
+                    'm_total']
+                'select', ['u_1 | u_2 | i | Δi/i | n_keep | m_band']}};
             for j = 1:size(cases, 1)
                 [res, pinned] = cases{j, :};
                 for k = 1:size(pinned, 1)
@@ -266,6 +305,24 @@ classdef GuideTest < matlab.unittest.TestCase
                 'of the architecture run.']);
             tc.verifyEqual(entryOf(res.trace, 'derived.torque').guide_en.next{1}, ['stage1 (Offset helical ' ...
                 'stage): T_design is the sizing torque of the stage, K_tr the factor of its static check.']);
+            % an automatic run on the real catalog with M3 among its candidates, the one its
+            % offset axis, ratio and propeller turning the same way as the engine leave: the
+            % guides of its two spur stages, of the axis offset of its idler shafts and of the
+            % shared steps, layout.offset between the stages and the shafts, select before
+            % arch.select
+            res = tc.ThreeAuto;
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyEqual({res.mode, res.arch}, {'auto', 'M3'});
+            tc.verifyEqual({res.candidates(strcmp({res.candidates.status}, 'ranked')).code}, {'M3'});
+            tc.verifyEqual({res.trace.id}, {'derived.torque', 'derived.ratio', 'derived.tip', 'arch.screen', ...
+                'teeth.rules', 'stage1', 'stage2', 'layout.offset', 'layout.shafts', 'layout.bearings', ...
+                'layout.critical', 'mass', 'select', 'arch.select'});
+            verifyGuide(tc, res.trace);
+            verifyTraceTexts(tc, res.trace);
+            tc.verifySubstring(strjoin(entryOf(res.trace, 'select').guide_en.next, ' '), ['This is the last step ' ...
+                'of the architecture run.']);
+            tc.verifyEqual(entryOf(res.trace, 'derived.torque').guide_en.next{1}, ['stage1 and stage2 (First ' ...
+                'stage, Second stage): T_design is the sizing torque of the stages, K_tr the factor of the static check.']);
         end
 
         function testTorqueNamesTheStagesOfTheDesignShown(tc)
@@ -777,7 +834,7 @@ classdef GuideTest < matlab.unittest.TestCase
 
         function testPrintedArithmeticComputesTheResult(tc)
             % the substituted part of every English relation of the study's, the coaxial
-            % case's, M2's and M0's guides (M2's tagged symbols N,1 and m,2 substituted whole),
+            % case's, M2's, M0's and M3's guides (M2's tagged symbols N,1 and m,2 substituted whole),
             % evaluated (thousands separators, ·, −, √, powers, °,
             % ⌈⌉, ⌊⌋ and π translated), gives the printed result within the rounding of its
             % five-significant-digit operands and of the result: the bound is the sum of
@@ -793,7 +850,7 @@ classdef GuideTest < matlab.unittest.TestCase
             [ok, got] = arithmeticHolds(lines{2});
             tc.verifyFalse(ok, sprintf('a wrong relation text passes (%g)', got));
             n = 0;
-            for res = {tc.Study, tc.Coax, tc.Two, tc.Offset}
+            for res = {tc.Study, tc.Coax, tc.Two, tc.Offset, tc.Three}
                 for e = reshape(res{1}.trace, 1, [])
                     for item = e.guide_en.design
                         lines = strsplit(item{1}, newline);

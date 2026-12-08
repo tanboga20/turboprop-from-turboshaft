@@ -389,8 +389,7 @@ if strcmp(v.architecture, 'auto')
     end
     return
 end
-C = gbd.arch.catalog();
-a = C(strcmp({C.code}, v.architecture));
+a = gbd.arch.byCode(gbd.arch.catalog(), v.architecture);
 does = {};                                  % what the architecture needs or does
 asked = {};                                 % the values asked for against it
 if ~any(strcmp(v.axis_layout, {'any', a.axis}))

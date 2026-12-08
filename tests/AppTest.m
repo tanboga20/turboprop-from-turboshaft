@@ -4,7 +4,12 @@ classdef AppTest < matlab.unittest.TestCase
 %   unchanged value that keeps it current, a conflict that turns Compute off, results
 %   marked stale after a driver change, a second Compute during a run, a failed run, the
 %   stop message of an automatic run kept line by line in the card and the language
-%   switch. Then the conflict list: each input that can resolve a conflict with the
+%   switch. Then the comparison of the architectures (the tab after the summary: one row
+%   per candidate, a forced run's architecture alone, stale after a change of the
+%   architecture, a run without a candidate left, a run of the history, a run stopped
+%   by its progress function), the progress of a run, the tooltips of the inputs some
+%   architectures read and a card as tall as its content. Then the conflict list: each
+%   input that can resolve a conflict with the
 %   direction and the bound (a bound entered as shown resolves it), without raw ids, and
 %   its links, which go to the field; the run history (its file, its actions, its 50
 %   entries and a run whose summary fails) and the two reset buttons, which give the
@@ -646,7 +651,7 @@ classdef AppTest < matlab.unittest.TestCase
             compute(app);
             tc.verifyFalse(resultsStale(app));
             mark = gbd.ui.str('ui_stale_mark', 'tr');
-            tabs = [app.SummaryTab, app.ViewTab, app.TraceTab, app.OutputTab];
+            tabs = [app.SummaryTab, app.ArchTab, app.ViewTab, app.TraceTab, app.OutputTab];
             tc.verifyFalse(any(contains({tabs.Title}, mark)));
             setValue(app, 'D_prop_m', 3.0);
             tc.verifyTrue(resultsStale(app));
@@ -747,6 +752,285 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(card, ['<div class="note fail">' esc(res.message) '</div>']);
             tc.verifyNotEmpty(regexp(card, '\.note\{[^}]*white-space:\s*pre-line', 'once'), ...
                 'the note of the card keeps the line breaks of the message');
+        end
+
+        % ---- the comparison of the architectures and the progress of a run
+        function testComparisonTabAfterAnAutoRun(tc)
+            % the tab after the summary compares the candidates of an automatic run over
+            % stand-ins (S1 of 52 kg and S2 of 50 kg ranked, S3 screened out by its axis):
+            % one row per candidate in catalog order, the ranked rows with their masses in
+            % the format of the language, the screened one with its reason and no mass,
+            % the selected design's row highlighted; a selected row shows its state in
+            % full under the table; a language switch writes it again
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            C = stubCatalog(struct('code', {'S1', 'S2', 'S3'}, 'mass', {52, 50, 50}, ...
+                'axis', {'offset', 'offset', 'coaxial'}));
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', C, varargin{:});
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(~isempty(res) && res.ok, app.StatusLabel.Text);
+            tc.assertEqual(res.arch, 'S2');
+            tc.verifyTrue(app.TabGroup.Children(2) == app.ArchTab);         % after the summary
+            tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'tr'));
+            t = architectureTable(app);
+            tc.verifyEqual(height(t), numel(res.candidates));
+            tc.verifyEqual(t.code', ["S1" "S2" "S3"]);
+            T = gbd.ui.str('tr');
+            ranked = t.status == string(T.arch_status_ranked);
+            tc.verifyEqual(ranked', [true true false]);
+            tc.verifyTrue(all(matches(t.mass(ranked), regexpPattern('\d+,\d\d'))), strjoin(t.mass, ' | '));
+            tc.verifyEqual(t.mass', ["52,00" "50,00" ""]);
+            tc.verifyEqual(t.reason(3), string(res.candidates(3).reason_tr));
+            tc.verifyNotEmpty(char(t.reason(3)));
+            tc.verifyEqual(highlightedRows(app), 2);
+            tc.verifyEqual(app.ArchitectureTable.ColumnName', cellfun(@(id) gbd.ui.str(id, 'tr'), ...
+                {'ui_arch_col_code', 'ui_arch_col_name', 'ui_arch_col_axis', 'ui_arch_col_rotation', ...
+                'ui_arch_col_status', 'ui_arch_col_rank', 'ui_arch_col_mass', 'ui_arch_col_dm', ...
+                'ui_arch_col_label', 'ui_arch_col_reason'}, 'UniformOutput', false));
+            % the whole reason of a row under the table, as the summary writes the state
+            tc.verifyEqual(app.ArchitectureDetail.Text, T.ui_arch_pick);
+            selectRow(app.ArchitectureTable, 3);
+            tc.verifyEqual(app.ArchitectureDetail.Text, ...
+                ['S3: ' gbd.report.candidateText(res.candidates(3), 'tr')]);
+            verifyNoRawIdShown(tc, [t.reason; string(app.ArchitectureDetail.Text)]);
+            setLanguage(app, 'en');
+            t = architectureTable(app);
+            tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'en'));
+            tc.verifyEqual(t.mass', ["52.00" "50.00" ""]);
+            tc.verifyEqual(t.status(3), string(gbd.ui.str('arch_status_screened', 'en')));
+            tc.verifyEqual(t.reason(3), string(res.candidates(3).reason_en));
+            tc.verifyEqual(highlightedRows(app), 2);
+            tc.verifyEqual(app.ArchitectureDetail.Text, gbd.ui.str('ui_arch_pick', 'en'));
+            selectRow(app.ArchitectureTable, 3);
+            verifyNoRawIdShown(tc, [t.reason; string(app.ArchitectureDetail.Text)]);
+        end
+
+        function testForcedRunShowsItsArchitectureOnly(tc)
+            % the study forces M1: the table holds its row only, in the words of the
+            % dictionary (no raw id), highlighted, with the mass of the card and Δm 0
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(res.ok, app.StatusLabel.Text);
+            T = gbd.ui.str('tr');
+            t = architectureTable(app);
+            tc.verifyEqual(t.code, "M1");
+            d = gbd.arch.m1.describe(res.R.best, 'tr');
+            tc.verifyEqual([t.name, t.axis, t.rotation, t.status, t.rank, t.mass, t.dm, t.label, t.reason], ...
+                string({d.short, T.arch_axis_offset, T.arch_rotation_opposite, T.arch_status_ranked, '1', ...
+                '78,71', '0,00', T.arch_label_experimental, ''}));
+            tc.verifyEqual(highlightedRows(app), 1);
+            tc.verifyEmpty(regexp(strjoin(t{1, :}, ' '), '[a-z]+_[a-z]', 'once'));
+        end
+
+        function testArchitectureChangeMarksResultsStale(tc)
+            % a change of the architecture input after a run marks the results stale, the
+            % tab of the architectures too; the table keeps the rows of that run
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
+            compute(app);
+            tc.assertFalse(resultsStale(app));
+            tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'tr'));
+            setValue(app, 'architecture', 'M1');
+            tc.verifyTrue(resultsStale(app));
+            tc.verifyEqual(app.ArchTab.Title, [gbd.ui.str('ui_tab_arch', 'tr') ' ' gbd.ui.str('ui_stale_mark', 'tr')]);
+            tc.verifyEqual(architectureTable(app).code, "S1");
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.ArchTab.Title, [gbd.ui.str('ui_tab_arch', 'en') ' ' gbd.ui.str('ui_stale_mark', 'en')]);
+        end
+
+        function testProgressNamesTheArchitectures(tc)
+            % an automatic run over stand-ins, B screened out by its ratio window: the
+            % progress function the window gives the run notes the codes searched, in
+            % order, for each run anew; a run function that takes the registry alone is
+            % called without it
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            C = stubCatalog(struct('code', {'A', 'B', 'C'}, 'window', {[2 100], [2 8], [2 100]}));
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', C, varargin{:});
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            tc.verifyEqual(app.ProgressLog, {'A', 'C'});
+            compute(app);
+            tc.verifyEqual(app.ProgressLog, {'A', 'C'});
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', C);
+            compute(app);
+            tc.verifyTrue(app.Result.ok);
+            tc.verifyEmpty(app.ProgressLog);
+            tc.verifyEqual(app.RunCount, 3);
+        end
+
+        function testTooltipsOfArchitectureInputs(tc)
+            % an input that an architecture of the catalog reads names in its tooltip the
+            % architectures that read it, from the catalog's reads: stage1_tooth M1 only,
+            % planet_counts each architecture with planets; an input none of them reads
+            % names none
+            app = openApp(tc);
+            enterStudy(app);
+            C = gbd.arch.catalog();
+            readers = @(id) {C(cellfun(@(r) any(strcmp(r, id)), {C.reads})).code};
+            ids = unique([C.reads], 'stable');
+            tc.verifyEmpty(setdiff({'stage1_tooth', 'planet_counts', 'offset_min_mm'}, ids));
+            tc.verifyEqual(readers('stage1_tooth'), {'M1'});
+            tc.verifyEmpty(setdiff({'M1', 'M2', 'M4'}, readers('planet_counts')));
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                setLanguage(app, L);
+                for id = ids
+                    codes = readers(id{1});
+                    if isscalar(codes)
+                        line = sprintf(gbd.ui.str('ui_tip_read_one', L), codes{1});
+                    else
+                        line = sprintf(gbd.ui.str('ui_tip_read_many', L), strjoin(codes, ', '));
+                    end
+                    tc.verifyTrue(any(strcmp(cellstr(app.Fields.(id{1}).Tooltip), line)), [L ' ' id{1}]);
+                end
+                head = extractBefore(gbd.ui.str('ui_tip_read_many', L), '%s');
+                for id = {'P_TO_kW', 'axis_layout', 'architecture'}
+                    tc.verifyFalse(contains(strjoin(cellstr(app.Fields.(id{1}).Tooltip), ' '), head), [L ' ' id{1}]);
+                end
+            end
+            tc.verifySubstring(strjoin(cellstr(app.Fields.stage1_tooth.Tooltip), ' '), 'M1 only');
+            setLanguage(app, 'tr');
+            tc.verifySubstring(strjoin(cellstr(app.Fields.stage1_tooth.Tooltip), ' '), 'yalnız M1');
+        end
+
+        function testNoCandidateLeftShownInTheWindow(tc)
+            % an automatic run in which no candidate is left (stand-ins: A screened out by
+            % its axis, B without a tooth set): the status line and the card carry a line
+            % for each, the table their two rows with their reasons and no mass, and no
+            % row is highlighted
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', {'A', 'B'}, ...
+                'axis', {'coaxial', 'offset'}, 'fail', {'', 'noset'})), varargin{:});
+            compute(app);
+            res = app.Result;
+            tc.assertFalse(isempty(res) || res.ok);
+            for s = {app.StatusLabel.Text, visibleText(app.ResultCard.HTMLSource)}
+                tc.verifySubstring(s{1}, ['- A: ' res.candidates(1).reason_tr]);
+                tc.verifySubstring(s{1}, '- B: takım yok');
+            end
+            t = architectureTable(app);
+            tc.verifyEqual(t.code', ["A" "B"]);
+            tc.verifyEqual(t.reason', string({res.candidates.reason_tr}));
+            tc.verifyTrue(all(strlength(t.reason) > 0));
+            tc.verifyEqual(t.mass', ["" ""]);
+            tc.verifyEqual(t.status', string({gbd.ui.str('arch_status_screened', 'tr'), ...
+                gbd.ui.str('arch_status_failed', 'tr')}));
+            tc.verifyEmpty(highlightedRows(app));
+        end
+
+        function testHistoryRunShowsItsOwnArchitectures(tc)
+            % a run shown again from the history shows its own candidates, not those of
+            % the last run
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', ...
+                stubCatalog(struct('code', {'S1', 'S2'}, 'mass', {52, 50})), varargin{:});
+            compute(app);
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'X1')), varargin{:});
+            compute(app);
+            tc.verifyEqual(architectureTable(app).code, "X1");
+            showHistoryResult(app, 2);
+            tc.verifyEqual(app.RunCount, 2);
+            t = architectureTable(app);
+            tc.verifyEqual(t.code', ["S1" "S2"]);
+            tc.verifyEqual(t.mass', ["52,00" "50,00"]);
+            tc.verifyEqual(highlightedRows(app), 2);
+        end
+
+        function testRunStoppedByItsProgressShownInEveryView(tc)
+            % a progress function that raises stops the run with an unexpected error: the
+            % candidates that did not run are marked so, and every view shows the result
+            % (status line, card, table, the report written in both languages, history)
+            app = openApp(tc);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            C = stubCatalog(struct('code', {'A', 'B'}, 'axis', {'offset', 'coaxial'}));
+            app.RunFcn = @(reg, name, f) gbd.run(reg, 'Catalog', C, name, @(code, k, K) progressThenFail(f, code, k, K));
+            compute(app);
+            res = app.Result;
+            tc.assertFalse(isempty(res) || res.ok);
+            tc.verifyEqual(app.ProgressLog, {'A'});                 % the window's progress ran first
+            tc.verifyEqual(app.StatusLabel.Text, res.message);
+            tc.verifyTrue(startsWith(res.message, 'Beklenmeyen hata: '), res.message);
+            tc.verifySubstring(res.message, 'stopped by the progress');
+            tc.verifyTrue(isRed(app.StatusLabel.FontColor));
+            tc.verifySubstring(app.ResultCard.HTMLSource, gbd.ui.str('ui_badge_failed', 'tr'));
+            tc.verifySubstring(app.ResultCard.HTMLSource, esc(res.message));
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                setLanguage(app, L);
+                t = architectureTable(app);
+                tc.verifyEqual(t.code', ["A" "B"], L);
+                tc.verifyEqual(t.status', string({gbd.ui.str('arch_status_not_run', L), ...
+                    gbd.ui.str('arch_status_screened', L)}), L);
+                tc.verifyEqual(t.reason', string({res.candidates.(['reason_' L])}), L);
+                tc.verifyTrue(all(strlength(t.reason) > 0), L);
+                tc.verifyEqual(t.mass', ["" ""], L);
+                tc.verifyEmpty(highlightedRows(app), L);
+                html = readUtf8(exportReport(app, newFolder(tc)));
+                tc.verifySubstring(html, esc(gbd.ui.str('arch_status_not_run', L)), L);
+            end
+            tc.verifyEqual(historyTable(app).state(1), string(strtrim(extractBefore([res.message_en newline], newline))));
+        end
+
+        function testCardHeightFollowsItsContent(tc)
+            % the card of a run is as tall as its content: the longest stop message the
+            % stand-ins give (five of them, each screened out by its axis, its rotation and
+            % its ratio window) in a narrow window gets the lines it needs; a short one,
+            % and a design of few lines, leave no blank space
+            app = openApp(tc);
+            app.UIFigure.Position(3:4) = [1100 760];
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');
+            setValue(app, 'prop_rotation', 'opposite');
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', stubCatalog(struct('code', {'A', 'B', 'C', 'D', 'E'}, ...
+                'axis', 'coaxial', 'rotation', 'same', 'window', [2 8])));
+            compute(app);
+            res = app.Result;
+            tc.assertFalse(isempty(res) || res.ok);
+            lines = splitlines(res.message);
+            tc.assertNumElements(lines, 6);
+            tc.verifyEqual(cellfun(@(s) numel(strfind(s, ';')), lines(2:end))', [2 2 2 2 2]);  % every rule fails
+            long = cardRowHeight(app);
+            % at least the lines of the message at 5.5 pixels a character over the card's
+            % text width (12 px text at a line height of 1.45), and the card's heading
+            text = max(app.ResultCard.Position(3) - 2 * (3 + 18) - 20, 180);
+            tc.verifyGreaterThanOrEqual(long, 17.4 * sum(ceil(5.5 * strlength(lines) / text)) + 22);
+            % a short stop message: less than the 210 px a failed card was given
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'B', 'fail', 'noset')));
+            compute(app);
+            tc.assertFalse(app.Result.ok);
+            short = cardRowHeight(app);
+            tc.verifyLessThan(short, 210);
+            tc.verifyLessThan(short, long);
+            % the card of a design of four lines is lower than that of the study's seven,
+            % both with the notice of a case that leaves the study (another propeller)
+            setValue(app, 'prop_blades', 4);
+            app.RunFcn = @(reg) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')));
+            compute(app);
+            tc.assertTrue(app.Result.ok);
+            [~, rows] = gbd.report.summaryText(app.Result, 'tr');
+            tc.assertEqual(find(cellfun(@isempty, rows(:, 2)), 1), 5);     % four lines before the heading
+            notice = gbd.lib.studyNotice(app.Result.params, app.Result.arch, 'tr');
+            few = cardRowHeight(app);
+            setValue(app, 'architecture', 'M1');
+            setValue(app, 'prop_rotation', 'any');
+            app.RunFcn = @gbd.run;
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            tc.assertEqual(gbd.lib.studyNotice(app.Result.params, app.Result.arch, 'tr'), notice);
+            tc.verifyLessThan(few, cardRowHeight(app));
         end
 
         function testLanguageSwitch(tc)
@@ -1290,6 +1574,7 @@ classdef AppTest < matlab.unittest.TestCase
             verifyErrorStatus(tc, app);
             kept = viewsOf(app);
             tc.verifyEqual(kept.table, shown.table);
+            tc.verifyEqual(kept.arch, shown.arch);
             tc.verifyEqual(kept.planets, before.R.best.t.N);
             tc.verifyEqual(kept.legend, shown.legend);
             tc.verifyEqual(kept.caption, [gbd.ui.str('ui_stale_mark', 'tr') ' ' shown.caption]);
@@ -1377,18 +1662,20 @@ classdef AppTest < matlab.unittest.TestCase
         end
 
         function testVisibleWindowRun(tc)
-            % the visible window: a run shows the progress dialog, which is gone after it;
-            % the window stays usable and closes; its history goes to a file of the test,
-            % not to the user's
+            % the visible window: a run shows the progress dialog, which names the
+            % architecture being searched and is gone after the run; the window stays
+            % usable and closes; its history goes to a file of the test, not to the user's
             tc.assumeTrue(logical(feature('ShowFigureWindows')), 'MATLAB cannot show windows here.');
             app = GearboxDesigner('HistoryFile', fullfile(newFolder(tc), 'history.mat'));
             tc.addTeardown(@delete, app);
             tc.verifyEqual(char(app.UIFigure.Visible), 'on');
             enterStudy(app);
             seen = containers.Map();
-            app.RunFcn = @(reg) noteDialogThenRun(app, reg, seen);
+            app.RunFcn = @(reg, name, f) noteDialogThenRun(app, reg, seen, name, f);
             compute(app);
             tc.verifyTrue(seen('dialog'));                          % open during the run
+            tc.verifyEqual(seen('first'), gbd.ui.str('ui_progress_start', 'tr'));
+            tc.verifyEqual(seen('message'), sprintf(gbd.ui.str('ui_progress_msg', 'tr'), 'M1', 1, 1));
             tc.verifyFalse(isvalid(seen('handle')));                % closed after it, not only forgotten
             tc.verifyEmpty(app.ProgressDialog);
             tc.verifyTrue(app.Result.ok);
@@ -1441,6 +1728,21 @@ for k = 1:3
 end
 end
 
+function verifyNoRawIdShown(tc, texts)
+% No text of texts (the reasons of the table of the architectures and the line under it)
+% holds a parameter id, a raw id pattern with an underscore or a choice id after "= ":
+% an input is named by its label and its value by the name of its choice (an
+% architecture by its code, which the window shows as its name).
+defs = gbd.params.definitions();
+choices = unique([defs(strcmp({defs.type}, 'choice') & ~strcmp({defs.id}, 'architecture')).choices]);
+for s = reshape(cellstr(texts), 1, [])
+    tc.verifyEmpty(regexp(s{1}, '[a-z]+_[a-z]', 'match'), s{1});
+    tc.verifyEmpty(intersect(regexp(s{1}, '\w+', 'match'), {defs.id}), s{1});
+    values = regexp(s{1}, '= (\w+)', 'tokens');
+    tc.verifyEmpty(intersect([{}, values{:}], choices), s{1});
+end
+end
+
 function click(view, id)
 % A click on the link of input id in the conflict list view: the event its page sends.
 view.HTMLEventReceivedFcn(view, struct('HTMLEventName', 'input', 'HTMLEventData', id));
@@ -1479,13 +1781,24 @@ seen('count') = app.RunCount; %#ok<NASGU> a handle: the caller reads it
 res = gbd.run(reg);
 end
 
-function res = noteDialogThenRun(app, reg, seen)
-% Stands in for gbd.run: records whether the progress dialog is open, and the dialog,
-% then runs.
+function res = noteDialogThenRun(app, reg, seen, name, f)
+% Stands in for gbd.run: records whether the progress dialog is open, the dialog and its
+% message, then runs with the window's progress function f (option name), recording the
+% message of the dialog after each call.
 d = app.ProgressDialog;
 seen('dialog') = isa(d, 'matlab.ui.dialog.ProgressDialog') && isvalid(d);
-seen('handle') = d; %#ok<NASGU> a handle: the caller reads it
-res = gbd.run(reg);
+seen('handle') = d;
+seen('first') = '';
+if seen('dialog')
+    seen('first') = d.Message;
+end
+res = gbd.run(reg, name, @(code, k, K) noteMessage(d, seen, f, code, k, K));
+end
+
+function noteMessage(d, seen, f, code, k, K)
+% The window's progress function f, then the message of the dialog d recorded in seen.
+f(code, k, K);
+seen('message') = d.Message; %#ok<NASGU> a handle: the caller reads it
 end
 
 function res = undrawable(res)
@@ -1515,10 +1828,11 @@ res = gbd.run(reg);
 end
 
 function v = viewsOf(app)
-% What the result views show: the card, the table, the 3-D view (planets drawn, legend
-% and caption), the trace tree and its detail.
+% What the result views show: the card, the table, the comparison of the architectures,
+% the 3-D view (planets drawn, legend and caption), the trace tree and its detail.
 v.card = app.ResultCard.HTMLSource;
 v.table = summaryTable(app);
+v.arch = architectureTable(app);
 v.planets = numel(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'));
 v.legend = {};
 lg = findall(app.UIFigure, 'Type', 'legend');
@@ -1535,6 +1849,7 @@ function verifyNoResultShown(tc, app)
 v = viewsOf(app);
 tc.verifySubstring(v.card, esc(gbd.ui.str('ui_card_none_title', app.Lang)));
 tc.verifyEqual(height(v.table), 0);
+tc.verifyEqual(height(v.arch), 0);
 tc.verifyEqual(v.planets, 0);
 tc.verifyEmpty(findobj(app.ViewAxes, 'Type', 'surface'));
 tc.verifyEmpty(v.legend);
@@ -1620,6 +1935,32 @@ end
 function res = failingRun(~) %#ok<STOUT> it raises before any output
 % Stands in for gbd.run: an unexpected error.
 error('test:boom', 'boom');
+end
+
+function progressThenFail(f, code, k, K)
+% A progress function of gbd.run that calls the window's own, f, then raises.
+f(code, k, K);
+error('test:progress', 'stopped by the progress function');
+end
+
+function r = highlightedRows(app)
+% The rows of the table of the architectures that carry a style (the highlight of the
+% selected design's row), as a row vector; [] for none.
+s = app.ArchitectureTable.StyleConfigurations;
+r = zeros(1, 0);
+for k = 1:height(s)
+    if strcmp(char(s.Target(k)), 'row')
+        r = [r, reshape(s.TargetIndex{k}, 1, [])]; %#ok<AGROW>
+    end
+end
+if isempty(r)
+    r = [];
+end
+end
+
+function h = cardRowHeight(app)
+% The height of the row of the summary card [pixels].
+h = app.ResultCard.Parent.RowHeight{1};
 end
 
 function s = states(h, prop)

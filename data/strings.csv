@@ -30,7 +30,7 @@ html_pass;geçti;pass
 html_fail;kaldı;fail
 html_no_checks;Bu adımda kontrol yok.;This step has no checks.
 html_no_checks_short;kontrol yok;no checks
-html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardaki ve özetteki sayılarda ondalık ayırıcı noktadır; notlar ve kaynaklar ile başarısız bir hesabın mesajı, hesabın yazdığı gibi, Türkçe sayı biçimindedir (2,5; 1.703,5).";"The values come from the run itself and are read-only. Numbers in the tables and the summary use a decimal point; the message of a failed run keeps the number format of its language, as the run wrote it."
+html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardaki ve özetteki sayılarda ondalık ayırıcı noktadır; notlar, kaynaklar, adayların gerekçeleri ve başarısız bir hesabın mesajı, hesabın yazdığı gibi, Türkçe sayı biçimindedir (2,5; 1.703,5).";"The values come from the run itself and are read-only. Numbers in the tables and the summary use a decimal point; the notes, the sources, the reasons of the candidates and the message of a failed run are as the run wrote them, in the English number format (2.5; a comma between thousands)."
 html_params;Girdiler ve kısıtlar;Inputs and constraints
 html_parameter;Parametre;Parameter
 html_compare;Mimarilerin karşılaştırması;Architectures compared
@@ -218,6 +218,8 @@ ui_tip_derived;Türetilen değer: girdilerden hesaplanır, değiştirilemez;Deri
 ui_tip_range;İzinli aralık: öteki girdilerden canlı hesaplanır;Allowed range: computed live from the other inputs
 ui_tip_propeller;Seçilen pervanenin çapını, kütlesini, ataletini ve kanat sayısını girer;Enters the diameter, mass, inertia and blade count of the chosen propeller
 ui_tip_unused;"Bu sürümde boyutlandırmaya girmez; sonraki aşamalarda kullanılır";"Not used by the sizing in this version; later stages use it"
+ui_tip_read_one;Bu girdiyi kullanan mimari: yalnız %s;Used by architecture %s only
+ui_tip_read_many;Bu girdiyi kullanan mimariler: %s;Used by architectures %s
 ui_bad_number;“%s” sayı olarak okunamadı. Ondalık ayırıcı virgül, binlik ayırıcı noktadır: 1.703,5;“%s” could not be read as a number. The decimal separator is a point, thousands are grouped by commas: 1,703.5
 ui_one_number;%s tek bir sayı ister.;%s takes a single number.
 ui_group_read;"“%s” %s olarak okundu: Türkçede nokta binlik ayırıcıdır; ondalık için virgül kullanın%s";"“%s” was read as %s: in English the comma groups thousands; use a point for decimals%s"
@@ -236,9 +238,10 @@ ui_confirm_title;Onay;Confirm
 ui_cancel;Vazgeç;Cancel
 ui_confirm_clear_all;"Bütün girdiler silinsin ve pencere açılıştaki haline dönsün mü? Gösterilen sonuç da kalkar; geçmiş korunur.";"Clear every input and return the window to its opening state? The result shown goes too; the history is kept."
 ui_confirm_clear_history;Geçmişteki bütün hesaplar silinsin mi? Bu geri alınamaz.;Delete every run of the history? This cannot be undone.
-ui_computing;Hesaplanıyor: M1 tasarımları aranıyor…;Computing: searching the M1 designs…
+ui_computing;Hesaplanıyor: tasarımlar aranıyor…;Computing: searching for designs…
 ui_progress_title;Hesap;Run
-ui_progress_msg;"M1 tasarımları aranıyor; birkaç saniye sürer.";"Searching the M1 designs; this takes a few seconds."
+ui_progress_msg;%s aranıyor (%d/%d)…;Searching %s (%d/%d)…
+ui_progress_start;Girdiler denetleniyor, mimariler eleniyor…;Checking the inputs and screening the architectures…
 ui_status_ready;Girdiler tamam: Hesapla'ya basın.;The inputs are complete: press Compute.
 ui_status_incomplete;Hesapla, üç adım tamamlanıp çelişki kalmayınca açılır.;Compute opens once the three steps are complete and nothing conflicts.
 ui_status_ok;Hesap tamamlandı: %s, seçilen tasarım %s kg.;The run completed: %s, the selected design is %s kg.
@@ -250,6 +253,21 @@ ui_tab_trace;Hesap izi;Calculation trace
 ui_tab_outputs;Çıktılar;Outputs
 ui_tab_fea;FEA (T700);FEA (T700)
 ui_tab_history;Geçmiş;History
+ui_tab_arch;Mimariler;Architectures
+ui_arch_intro;"Hesap her mimariyi eksenine, dönüş yönüne ve oran penceresine göre eler, geçenlerin tasarımlarını arar ve onları sıralar (kural Hesap izi sekmesinin seçim adımında). Vurgulu satır seçilen tasarımdır; Δm bir adayın kütlesinin seçilen tasarımınkinden farkıdır. Zorlanan bir mimari tek başına gösterilir.";"The run screens every architecture by its axis, direction of rotation and ratio window, searches the designs of those that pass and ranks them (the rule is in the selection step of the Calculation trace tab). The highlighted row is the selected design; Δm is the mass of a candidate minus that of the selected design. A forced architecture is shown alone."
+ui_arch_pick;Bir satır seçin: adayın tam durumu burada görünür.;Select a row: the full state of the candidate appears here.
+ui_arch_none;"Henüz hesap yok; Hesapla'ya basın, mimariler burada karşılaştırılır.";"No run yet; press Compute and the architectures are compared here."
+ui_arch_unscreened;"Hesap mimarileri elemeden durdu; nedeni Özet sekmesinde.";"The run stopped before it screened the architectures; the Summary tab says why."
+ui_arch_col_code;Kod;Code
+ui_arch_col_name;Mimari;Architecture
+ui_arch_col_axis;Eksen;Axis
+ui_arch_col_rotation;Dönüş;Rotation
+ui_arch_col_status;Durum;State
+ui_arch_col_rank;Sıra;Rank
+ui_arch_col_mass;Kütle [kg];Mass [kg]
+ui_arch_col_dm;Δm [kg];Δm [kg]
+ui_arch_col_label;Etiket;Label
+ui_arch_col_reason;Gerekçe;Reason
 ui_hist_intro;"Son 50 hesap, en yenisi üstte. Girdileri ve özetleri bu bilgisayarda saklanır; tam sonucu yalnız bu oturumun hesaplarında vardır, daha önceki bir hesap gösterilmek için yeniden hesaplanır.";"The last 50 runs, newest first. Their inputs and summaries are kept on this computer; the full result is held only for the runs of this session, and an earlier run is computed again to be shown."
 ui_hist_col_no;No.;No.
 ui_hist_col_time;Zaman;Time
@@ -369,3 +387,8 @@ arch_label_experimental;deneysel;experimental
 arch_status_ranked;sıralandı;ranked
 arch_status_failed;düştü;failed
 arch_status_screened;elendi;screened out
+arch_status_not_run;hesaplanmadı;not run
+arch_axis_offset;kaçık;offset
+arch_axis_coaxial;eş eksenli;coaxial
+arch_rotation_opposite;ters;opposite
+arch_rotation_same;aynı;same

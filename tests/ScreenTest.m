@@ -69,10 +69,11 @@ classdef ScreenTest < matlab.unittest.TestCase
             [V, e] = gbd.arch.screen(S, gbd.arch.catalog());
             v = V(strcmp({V.code}, 'M1'));
             tc.verifyFalse(v.axis_ok); tc.verifyTrue(v.ratio_ok); tc.verifyFalse(v.pass);
-            tc.verifySubstring(v.reason_tr, 'coaxial'); tc.verifySubstring(v.reason_en, 'coaxial');
-            % the axis M1 needs against the axis asked for, nothing more
-            tc.verifyEqual(v.reason_tr, 'kaçık eksen ister, axis_layout = coaxial ile çelişiyor');
-            tc.verifyEqual(v.reason_en, 'needs an offset propeller axis, which conflicts with axis_layout = coaxial');
+            % the axis M1 needs against the axis asked for, nothing more: the input by its
+            % label and its value by the name of the choice, as the window names them
+            tc.verifyEqual(v.reason_tr, 'kaçık eksen ister, Pervane ekseni yerleşimi = Eş eksenli ile çelişiyor');
+            tc.verifyEqual(v.reason_en, ['needs an offset propeller axis, which conflicts with ' ...
+                'Propeller axis layout = Coaxial']);
             tc.verifyEqual(valueOf(e.outputs, 'axis_ok,M1'), 0);
             tc.verifyEqual(valueOf(e.outputs, 'pass,M1'), 0);
             % an automatic run at a ratio inside the window of M4, the coaxial
@@ -107,17 +108,29 @@ classdef ScreenTest < matlab.unittest.TestCase
             [V, e] = gbd.arch.screen(S, C);
             tc.verifyEqual([V.rot_ok], [true false]); tc.verifyEqual([V.forced_ok], [true true]);
             tc.verifyEqual([V.pass], [true false]);
-            tc.verifyEqual(V(2).reason_tr, ...
-                'pervaneyi motor çıkış miline göre aynı yönde döndürür, prop_rotation = opposite ile çelişiyor');
+            tc.verifyEqual(V(2).reason_tr, ['pervaneyi motor çıkış miline göre aynı yönde döndürür, ' ...
+                'Pervane dönüş yönü (motor çıkış miline göre) = Ters yön ile çelişiyor']);
             tc.verifyEqual(V(2).reason_en, ['turns the propeller in the same direction as the engine ' ...
-                'output shaft, which conflicts with prop_rotation = opposite']);
+                'output shaft, which conflicts with Propeller direction of rotation (relative to the ' ...
+                'engine output shaft) = Opposite direction']);
             tc.verifyEqual(V(1).reason_tr, ''); tc.verifyEqual(V(1).reason_en, '');
             tc.verifyEqual({e.checks.quantity}, {'n_pass'}); tc.verifyTrue(e.checks.pass);
             S.architecture = 'M1'; S.prop_rotation = 'any';
             V = gbd.arch.screen(S, C);
             tc.verifyEqual([V.forced_ok], [true false]); tc.verifyEqual([V.pass], [true false]);
-            tc.verifyEqual(V(2).reason_tr, 'zorlanmış koşuda istenmedi (architecture = M1)');
-            tc.verifyEqual(V(2).reason_en, 'not requested in a forced run (architecture = M1)');
+            tc.verifyEqual(V(2).reason_tr, ['zorlanmış koşuda istenmedi (Mimari = ' ...
+                gbd.arch.genericName('M1', 'tr') ')']);
+            tc.verifyEqual(V(2).reason_en, ['not requested in a forced run (Architecture = ' ...
+                gbd.arch.genericName('M1', 'en') ')']);
+            % a code without a short name (a stand-in) by its code alone
+            S.architecture = 'B';
+            V = gbd.arch.screen(S, C);
+            tc.verifyEqual(V(1).reason_en, 'not requested in a forced run (Architecture = B)');
+            for v = V
+                for r = {v.reason_tr, v.reason_en}
+                    tc.verifyEmpty(regexp(r{1}, '[a-z]+_[a-z]', 'once'), r{1});   % no parameter id
+                end
+            end
         end
 
         function testPublishedLimitsOfTheStages(tc)

@@ -1,7 +1,9 @@
 classdef UiTextTest < matlab.unittest.TestCase
 %UITEXTTEST Texts of the interface: number formats of its two languages (gbd.ui.fmt and
-%   its inverse gbd.ui.parseNum), the Turkish capital of a text (gbd.ui.upperFirst) and
-%   the dictionary data/strings.csv (gbd.ui.str).
+%   its inverse gbd.ui.parseNum), the Turkish capital of a text (gbd.ui.upperFirst), the
+%   dictionary data/strings.csv (gbd.ui.str), the content of the comparison of the
+%   architectures (gbd.ui.architectureRows, without a window), the word of an
+%   architecture's label (gbd.arch.labelWord) and the texts of a run's progress.
 
     methods (Test)
         % ---- gbd.ui.upperFirst
@@ -367,7 +369,128 @@ classdef UiTextTest < matlab.unittest.TestCase
                 'Minimum pitting safety factor S<sub>H</sub> (S<sub>H,min</sub>)');
             tc.verifyError(@() gbd.ui.symbolHtml('n_prop_rpm', 'de'), 'gbd:ui:lang');
         end
+
+        % ---- the comparison of the architectures (gbd.ui.architectureRows)
+        function testArchitectureRowsOfAnAutoRun(tc)
+            % an automatic run over stand-ins, S1 of 52 kg and S2 of 50 kg ranked, S3
+            % screened out by its coaxial axis: one row per candidate in catalog order,
+            % every word from the dictionary in the language (no raw status, axis or
+            % rotation id; the reason names an input by its label), the short name of a design's description or of the code (a
+            % dash for a code without one), numbers in the format of the language, Δm
+            % against the selected design, which is the highlighted row; the detail of a
+            % row is its code with the candidate's state as the summary writes it
+            res = autoRun(stubCatalog(struct('code', {'S1', 'S2', 'S3'}, 'mass', {52, 50, 50}, ...
+                'axis', {'offset', 'offset', 'coaxial'}, 'rotation', {'opposite', 'same', 'opposite'})));
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual(res.arch, 'S2');
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                T = gbd.ui.str(L);
+                [t, selected, detail] = gbd.ui.architectureRows(res, L);
+                tc.verifyEqual(t.Properties.VariableNames, {'code', 'name', 'axis', 'rotation', 'status', ...
+                    'rank', 'mass', 'dm', 'label', 'reason'}, L);
+                tc.verifyEqual(t.code', ["S1" "S2" "S3"], L);
+                tc.verifyEqual(t.name', string({res.catalog(1).describe(res.candidates(1).R.best, L).short, ...
+                    res.catalog(2).describe(res.candidates(2).R.best, L).short, '—'}), L);
+                tc.verifyEqual(t.axis', string({T.arch_axis_offset, T.arch_axis_offset, T.arch_axis_coaxial}), L);
+                tc.verifyEqual(t.rotation', string({T.arch_rotation_opposite, T.arch_rotation_same, ...
+                    T.arch_rotation_opposite}), L);
+                tc.verifyEqual(t.status', string({T.arch_status_ranked, T.arch_status_ranked, ...
+                    T.arch_status_screened}), L);
+                tc.verifyEqual(t.rank', ["2" "1" ""], L);
+                two = @(x) string(gbd.ui.fmt(x, L, 'Decimals', 2));
+                tc.verifyEqual(t.mass', [two(52), two(50), ""], L);
+                tc.verifyEqual(t.dm', [two(2), two(0), ""], L);
+                tc.verifyEqual(t.label', repmat(string(T.arch_label_experimental), 1, 3), L);
+                tc.verifyEqual(t.reason', string({'', '', res.candidates(3).(['reason_' L])}), L);
+                tc.verifyNotEmpty(t.reason(3), L);
+                tc.verifyEqual(selected, 2, L);
+                tc.verifyEqual(detail', ["S1: " + sprintf(T.sum_rank_value, '2', two(52)), ...
+                    "S2: " + sprintf(T.sum_rank_value, '1', two(50)), ...
+                    "S3: " + sprintf('%s (%s)', T.arch_status_screened, t.reason(3))], L);
+                for v = {'status', 'axis', 'rotation', 'label', 'reason'}
+                    tc.verifyFalse(any(contains(t.(v{1}), '_')), [L ' ' v{1}]);
+                end
+                tc.verifyFalse(any(contains(detail, '_')), [L ' detail']);
+                % the screened-out axis names the input by its label and the value asked
+                % for by the name of its choice, in the language of the table
+                defs = gbd.params.definitions();
+                axis = defs(strcmp({defs.id}, 'axis_layout'));
+                tc.verifySubstring(t.reason(3), sprintf('%s = %s', axis.(['label_' L]), ...
+                    T.choice_axis_layout_offset), L);
+            end
+            tc.verifyTrue(all(matches(gbd.ui.architectureRows(res, 'tr').mass(1:2), regexpPattern('\d+,\d\d'))));
+            tc.verifyTrue(all(matches(gbd.ui.architectureRows(res, 'en').mass(1:2), regexpPattern('\d+\.\d\d'))));
+        end
+
+        function testArchitectureRowsOfAForcedRun(tc)
+            % a forced run holds the forced architecture's row only (not the others it
+            % did not request); one that gives no design has its reason, no mass and no
+            % highlighted row
+            res = gbd.run(gbd.lib.studyCase(), 'Catalog', stubCatalog(struct('code', {'M1', 'S2'})));
+            tc.assertTrue(res.ok, res.message_en);
+            [t, selected] = gbd.ui.architectureRows(res, 'tr');
+            tc.verifyEqual(t.code, "M1");
+            tc.verifyEqual([t.status, t.rank, t.mass, t.dm, t.reason], ...
+                [string(gbd.ui.str('arch_status_ranked', 'tr')), "1", "50,00", "0,00", ""]);
+            tc.verifyEqual(selected, 1);
+            res = gbd.run(gbd.lib.studyCase(), 'Catalog', stubCatalog(struct('code', {'M1', 'S2'}, ...
+                'fail', {'noset', ''})));
+            tc.assertFalse(res.ok);
+            [t, selected] = gbd.ui.architectureRows(res, 'en');
+            tc.verifyEqual(t.code, "M1");
+            tc.verifyEqual([t.status, t.rank, t.mass, t.dm, t.reason], ...
+                [string(gbd.ui.str('arch_status_failed', 'en')), "", "", "", "no tooth set"]);
+            tc.verifyEmpty(selected);
+        end
+
+        function testArchitectureRowsWithoutCandidates(tc)
+            % no result, or a run that stopped at its inputs before the screening: no row
+            for res = {[], gbd.run(struct('bogus', 1))}
+                [t, selected, detail] = gbd.ui.architectureRows(res{1}, 'tr');
+                tc.verifyEqual(height(t), 0);
+                tc.verifyEqual(width(t), 10);
+                tc.verifyEmpty(selected);
+                tc.verifyEmpty(detail);
+            end
+            tc.verifyError(@() gbd.ui.architectureRows([], 'de'), 'gbd:ui:lang');
+        end
+
+        function testLabelWordOfAnArchitecture(tc)
+            % one function writes the word of an architecture's label in a language: the
+            % dictionary row of the label data/labels.csv records; a code without a record
+            % is experimental
+            for code = [{gbd.arch.catalog().code}, {'S1'}]
+                for lang = {'tr', 'en'}
+                    tc.verifyEqual(gbd.arch.labelWord(code{1}, lang{1}), ...
+                        gbd.ui.str(['arch_label_' gbd.arch.label(code{1}).label], lang{1}), [code{1} ' ' lang{1}]);
+                end
+            end
+            tc.verifyEqual(gbd.arch.labelWord('S1', 'tr'), 'deneysel');
+            tc.verifyEqual(gbd.arch.labelWord("S1", 'en'), 'experimental');
+            tc.verifyError(@() gbd.arch.labelWord('M1', 'de'), 'gbd:ui:lang');
+        end
+
+        function testProgressTextsOfAnyArchitecture(tc)
+            % the progress of a run names the architecture being searched and how far the
+            % run is; the line under Compute and the first message of the dialog name none
+            tc.verifyEqual(sprintf(gbd.ui.str('ui_progress_msg', 'tr'), 'M2', 2, 3), 'M2 aranıyor (2/3)…');
+            tc.verifyEqual(sprintf(gbd.ui.str('ui_progress_msg', 'en'), 'M2', 2, 3), 'Searching M2 (2/3)…');
+            for lang = {'tr', 'en'}
+                for id = {'ui_computing', 'ui_progress_start'}
+                    s = gbd.ui.str(id{1}, lang{1});
+                    tc.verifyEmpty(regexp(s, 'M\d', 'once'), [id{1} ' ' lang{1}]);
+                end
+            end
+        end
     end
+end
+
+function res = autoRun(C)
+% The study as an automatic run over the catalog C (stand-ins).
+S = gbd.lib.studyCase();
+S.architecture = 'auto';
+res = gbd.run(S, 'Catalog', C);
 end
 
 function T = readDictionary()

@@ -28,14 +28,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   typed with the group separator of the language and read outside the static range of
 %   its field gets a note on how it was read ("1.375" is 1375 in Turkish); the required
 %   inputs no sizing of this version reads say so in their tooltips
-%   (gbd.arch.unusedInputs). Entering the value an input already holds changes
-%   nothing, so a result stays current.
+%   (gbd.arch.unusedInputs), and an input that architectures of the catalog read names
+%   them in its tooltip, from their reads ("yalnız M1", "M1, M2, M4"). Entering the
+%   value an input already holds changes nothing, so a result stays current.
 %   Beside Compute, "Başlangıç değerleri" enters the T700 study (gbd.lib.studyCase: the
 %   engine study_t700 and the propeller study_pc12 from the library, then the other
 %   inputs, as a user would) and "Hepsini temizle", after asking, returns every input
 %   to the state of a fresh window; both drop the result shown and keep the history.
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
-%   off during a run (with a progress dialog while the window is visible), and a failed
+%   off during a run, with a progress dialog while the window is visible that names the
+%   architecture being searched and how far the run is ("M2 aranıyor (2/3)…"; the
+%   progress function of gbd.run, which also notes each code in ProgressLog; a RunFcn of
+%   one input gets the registry alone). A failed
 %   run or an unexpected error is shown in red under it, without an error dialog; the
 %   app stays usable; an unexpected error of a run stays until the inputs change. So is
 %   an error while showing a trace step or switching the language, which the callbacks
@@ -51,13 +55,19 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   card shows the notice of gbd.lib.studyNotice(res.params, res.arch, lang): the study's
 %   fixed load and layout assumptions, not scaled, when the case leaves the T700 study,
 %   and the CS 23 sentence when MTOW_kg is above 8,618 kg; its height follows an estimate
-%   of its length and it scrolls when its content is taller),
+%   of its content, its rows, notice and note at the width of the card, and it scrolls
+%   when its content is taller), the comparison of the architectures
+%   (gbd.ui.architectureView: one row per candidate of the run in catalog order, its
+%   axis, rotation, state, rank, mass, Δm against the selected design, label and
+%   reason, the row of the selected design highlighted, a forced run's architecture
+%   alone; the whole state of a row the user selects under the table),
 %   the 3-D view, the calculation trace (a
 %   tree of the steps and the selected entry rendered as in the HTML report,
 %   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
 %   outputs (MATLAB script, HTML report, figures). Every view shows a result of
 %   whichever architecture it holds (res.arch) through the describe and the draw of its
-%   entry in the catalog of the run (res.catalog, gbd.arch.catalog): the tooth counts
+%   entry in the catalog of the run (res.catalog, gbd.arch.catalog, found by
+%   gbd.arch.byCode): the tooth counts
 %   and modules of the card and of the table, the caption of the 3-D view, its drawing
 %   with a legend of its parts and the labels of the power flow at the points the
 %   drawing gives. The 3-D view has its own mouse control in place of the default
@@ -81,9 +91,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   the last position; the line under the caption names these actions while a drawing
 %   is shown. The badge of the title bar names the architecture
 %   input ("Mimari: otomatik") until a result with a design is shown, then the short
-%   name of its architecture and the word of its label (gbd.arch.label). After a
+%   name of its architecture and the word of its label (gbd.arch.labelWord). After a
 %   run, any change of the inputs (Registry.revision) marks the results stale until the
-%   next run. The fifth tab, the history, lists every finished run, newest first, the
+%   next run. The sixth tab, the history, lists every finished run, newest first, the
 %   last 50 (History): its time, inputs (values and sources) and summary (architecture
 %   and mode, teeth, N, mass, or the message of a run without a design), and for the
 %   runs of this session the result without the valid designs of its search. Its
@@ -125,6 +135,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     t = summaryTable(app)         the data of the summary table, one row per group of
 %                                   the result (columns group, teeth, modules, i, mass,
 %                                   state; text in the format of the language)
+%     t = architectureTable(app)    the data of the table of the architectures, one row
+%                                   per candidate of the result (gbd.ui.architectureRows)
 %     resetView(app)                "Görünümü sıfırla": the default view of the drawing
 %                                   shown (nothing without one)
 %     viewPress(app, pos, kind)     hidden: the mouse handlers of the 3-D view, as the
@@ -161,9 +173,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
 %   The components are read-only properties (the FEA tab's FeaTab, FeaIntro, FeaTree and
-%   FeaDetail too), as are Lang, Result (the last gbd.run result that was shown, [] before
-%   the first run or after a result was dropped), RunCount (gbd.run calls),
+%   FeaDetail too, and ArchTab, ArchitectureTable and ArchitectureDetail of the tab of
+%   the architectures), as are Lang, Result (the last gbd.run result that was shown, []
+%   before the first run or after a result was dropped), RunCount (gbd.run calls),
 %   ProgressDialog (the progress dialog while a run is going on in a visible window),
+%   the hidden ProgressLog (the codes the progress of the last run named, in order),
 %   History (the entries of the history, newest first: no, time as a datenum, a random
 %   id, inputs with values and sources, summary, result) and Highlighted (the id of the field
 %   highlighted from a conflict, '' when none).
@@ -195,6 +209,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ClearAllButton          % "Hepsini temizle": a fresh window, after asking
         TabGroup
         SummaryTab
+        ArchTab                 % the comparison of the architectures of the run
         ViewTab
         TraceTab
         OutputTab
@@ -206,6 +221,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistoryClearButton
         ResultCard              % uihtml card of the selected design
         SummaryTable            % the selected design of each group (planet count)
+        ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
+        ArchitectureDetail      % the whole state of the row selected in it
         ViewAxes
         ViewCaption
         ViewHint                % the mouse actions of the 3-D view, under its caption
@@ -228,6 +245,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ProgressDialog = []     % the progress dialog while a run is going on, else []
         History = []            % the run history, newest first (struct array)
         Highlighted = ''        % id of the field highlighted from a conflict, '' for none
+    end
+
+    properties (SetAccess = private, Hidden)
+        ProgressLog = {}        % the codes the progress of the last run named, in order
     end
 
     properties (Hidden)
@@ -294,6 +315,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistorySynced = {}      % keys of the entries of the file when this window last
                                 % read or wrote it (historyKeys)
         HighlightTimer = []     % ends the highlight of a field
+        ArchView                % gbd.ui.architectureView in the tab of the architectures
+        ReadBy = struct()       % input id -> the codes of the architectures that read it
         UnlockedStep = 0        % a locked step opened from a conflict, while the
         UnlockedRevision = NaN  % inputs are those it was opened with
         Explained = struct()    % Registry.explain of each conflict, per id, while the
@@ -313,7 +336,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
-        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 346)   % summary card, pixels (ok: seven lines)
         FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
         VIEW_MARGIN = 1.04                  % room around the sphere of a fitted 3-D view
         VIEW_DISTANCE = 20                  % camera of the 3-D view, sphere radii away
@@ -345,6 +367,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.Fea = err;
             end
             app.Propellers = gbd.lib.propellers();
+            app.ReadBy = readBy(gbd.arch.catalog());
             createComponents(app);
             registerApp(app, app.UIFigure);
             refresh(app);
@@ -403,7 +426,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.ProgressDialog = progressDialog(app);
                 drawnow;
                 app.RunCount = app.RunCount + 1;
-                res = app.RunFcn(app.Reg);
+                app.ProgressLog = {};
+                if nargin(app.RunFcn) == 1          % a stand-in of one input (tests)
+                    res = app.RunFcn(app.Reg);
+                else
+                    res = app.RunFcn(app.Reg, 'Progress', @(code, k, K) onProgress(app, code, k, K));
+                end
                 addHistory(app, res);               % whether it gave a design or not
                 showResult(app, res);
             catch err
@@ -566,6 +594,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function t = summaryTable(app)
             t = app.SummaryTable.Data;
+        end
+
+        function t = architectureTable(app)
+            t = app.ArchitectureTable.Data;
         end
 
         function n = traceNodeCount(app)
@@ -833,6 +865,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.TabGroup.Layout.Row = 2;
             app.TabGroup.Layout.Column = 2;
             createSummaryTab(app);
+            createArchTab(app);
             createViewTab(app);
             createTraceTab(app);
             createOutputTab(app);
@@ -958,7 +991,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function createSummaryTab(app)
             app.SummaryTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            g = uigridlayout(app.SummaryTab, [3 1], 'RowHeight', {app.CARD_HEIGHT.none, 'fit', '1x'}, ...
+            g = uigridlayout(app.SummaryTab, [3 1], 'RowHeight', {104, 'fit', '1x'}, ...   % renderCard sets row 1
                 'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', app.BG);
             app.ResultCard = uihtml(g);
             title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
@@ -968,6 +1001,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
             bind(app, app.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
                 {'ui_col_group', 'ui_col_teeth', 'ui_col_modules', 'ui_col_i', 'ui_col_mass', ...
                 'ui_col_state'}, 'UniformOutput', false));
+        end
+
+        function createArchTab(app)
+            % The comparison of the architectures of a run (gbd.ui.architectureView); its
+            % title, stale or not, comes from refreshRun.
+            app.ArchTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
+            app.ArchView = gbd.ui.architectureView(app.ArchTab);
+            app.ArchitectureTable = app.ArchView.table;
+            app.ArchitectureDetail = app.ArchView.detail;
         end
 
         function createViewTab(app)
@@ -1230,6 +1272,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 sourceLabel(app, app.Reg.source(d.id)))};
             if any(strcmp(d.id, gbd.arch.unusedInputs()))
                 tip{end + 1} = gbd.ui.str('ui_tip_unused', app.Lang);   % required, not sized yet
+            end
+            if isfield(app.ReadBy, d.id)            % the architectures that read it
+                codes = app.ReadBy.(d.id);
+                if isscalar(codes)
+                    tip{end + 1} = sprintf(gbd.ui.str('ui_tip_read_one', app.Lang), codes{1});
+                else
+                    tip{end + 1} = sprintf(gbd.ui.str('ui_tip_read_many', app.Lang), strjoin(codes, ', '));
+                end
             end
             setIf(h, 'Tooltip', tip);
             if strcmp(d.type, 'choice')
@@ -1562,8 +1612,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if stale
                 mark = [' ' gbd.ui.str('ui_stale_mark', app.Lang)];
             end
-            tabs = {app.SummaryTab, 'ui_tab_summary'; app.ViewTab, 'ui_tab_view'; ...
-                app.TraceTab, 'ui_tab_trace'; app.OutputTab, 'ui_tab_outputs'};
+            tabs = {app.SummaryTab, 'ui_tab_summary'; app.ArchTab, 'ui_tab_arch'; ...
+                app.ViewTab, 'ui_tab_view'; app.TraceTab, 'ui_tab_trace'; app.OutputTab, 'ui_tab_outputs'};
             for j = 1:size(tabs, 1)
                 setIf(tabs{j, 1}, 'Title', [gbd.ui.str(tabs{j, 2}, app.Lang) mark]);
             end
@@ -1580,7 +1630,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % The title bar in the language of the interface, its badge naming the
             % architecture input ("Mimari: otomatik", the code of a forced one) until a
             % result with a design is shown, then the short name of the architecture of
-            % that result and the word of its label (gbd.arch.label).
+            % that result and the word of its label (gbd.arch.labelWord).
             lang = app.Lang;
             L = designOf(app.Result);
             if isempty(L)
@@ -1592,9 +1642,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
                 badge = sprintf(gbd.ui.str('ui_badge_input', lang), v);
             else
-                a = archOf(app.Result);
+                a = gbd.arch.byCode(app.Result.catalog, app.Result.arch);
                 d = a.describe(L, lang);
-                badge = [d.short ' · ' labelWord(app.Result.arch, lang)];
+                badge = [d.short ' · ' gbd.arch.labelWord(app.Result.arch, lang)];
             end
             setIf(app.Header, 'HTMLSource', headerHtml(lang, badge));
         end
@@ -1610,7 +1660,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [text, color] = deal(gbd.ui.str('ui_status_stale', lang), app.AMBER);
             elseif ~isempty(res) && res.ok && ~isempty(designOf(res))
                 L = designOf(res);
-                a = archOf(res);
+                a = gbd.arch.byCode(res.catalog, res.arch);
                 d = a.describe(L, lang);
                 text = sprintf(gbd.ui.str('ui_status_ok', lang), d.short, ...
                     gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
@@ -1631,7 +1681,20 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if strcmp(app.UIFigure.Visible, 'on')
                 dlg = uiprogressdlg(app.UIFigure, 'Indeterminate', 'on', ...
                     'Title', gbd.ui.str('ui_progress_title', app.Lang), ...
-                    'Message', gbd.ui.str('ui_progress_msg', app.Lang));
+                    'Message', gbd.ui.str('ui_progress_start', app.Lang));
+            end
+        end
+
+        function onProgress(app, code, k, K)
+            % The progress function of a run, called before the run of each candidate:
+            % notes its code and, in a visible window, names it in the dialog with how
+            % far the run is ("M2 aranıyor (2/3)…"). A window closed during the run
+            % raises here, which stops the run.
+            app.ProgressLog{end + 1} = char(code);
+            dlg = app.ProgressDialog;
+            if ~isempty(dlg) && isvalid(dlg)
+                dlg.Message = sprintf(gbd.ui.str('ui_progress_msg', app.Lang), char(code), k, K);
+                drawnow;
             end
         end
 
@@ -1712,10 +1775,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function renderResults(app, res)
             % Every view of the result res as just run (not stale): the card, the table,
-            % the 3-D view and the trace; [] for none.
+            % the comparison of the architectures, the 3-D view and the trace; [] for none.
             renderCard(app, res, false);
             app.SummaryTable.Data = summaryRows(res, app.Lang);
             styleSelectedRow(app);
+            app.ArchView.update(res, app.Lang);
             drawView(app, res);
             renderTrace(app, res);
         end
@@ -1725,6 +1789,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % tree node finds its trace entry by its NodeData.
             app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
             styleSelectedRow(app);
+            app.ArchView.update(app.Result, app.Lang);
             labelView(app, app.Result, resultsStale(app));
             nodes = app.TraceTree.Children;
             for node = reshape(nodes, 1, [])
@@ -1740,15 +1805,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function renderCard(app, res, stale)
-            % The card of the summary tab for res, its height following its content.
+            % The card of the summary tab for res, its height following its content
+            % (cardHeight).
             lang = app.Lang;
-            if isempty(res)
-                kind = 'none';
-            elseif res.ok
-                kind = 'ok';
-            else
-                kind = 'failed';
-            end
             % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
             % case leaves the T700 study, the CS 23 sentence when MTOW_kg is above
             % 8,618 kg
@@ -1757,23 +1816,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 notice = gbd.lib.studyNotice(res.params, res.arch, lang);
             end
             rows = cell(0, 2);
-            if ~isempty(res) && res.ok
-                % the lines of the selected design: those before the first heading
-                [~, rows] = gbd.report.summaryText(res, lang);
-                heading = find(cellfun(@isempty, rows(:, 2)), 1);
-                if ~isempty(heading)
-                    rows = rows(1:heading - 1, :);
-                end
-            end
-            grid = app.ResultCard.Parent;
-            width = app.ResultCard.Position(3);
-            height = app.CARD_HEIGHT.(kind) + noticeHeight(width, notice) + rowsHeight(width, rows);
-            if ~isequal(grid.RowHeight{1}, height)
-                grid.RowHeight{1} = height;
-            end
+            kind = 'muted';
             if isempty(res)
-                html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_none_title', lang), ...
-                    'Badge', {}, 'Note', gbd.ui.str('ui_card_none_note', lang));
+                [title, badge, note] = deal(gbd.ui.str('ui_card_none_title', lang), {}, ...
+                    gbd.ui.str('ui_card_none_note', lang));
             else
                 badge = {gbd.ui.str('ui_badge_current', lang), 'ok'};
                 if stale
@@ -1782,14 +1828,25 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
                 end
                 if res.ok
-                    html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_title', lang), 'Badge', badge, ...
-                        'Rows', rows, 'Notice', notice, 'Note', gbd.ui.str('ui_card_note', lang));
+                    % the lines of the selected design: those before the first heading
+                    [~, rows] = gbd.report.summaryText(res, lang);
+                    heading = find(cellfun(@isempty, rows(:, 2)), 1);
+                    if ~isempty(heading)
+                        rows = rows(1:heading - 1, :);
+                    end
+                    [title, note] = deal(gbd.ui.str('ui_card_title', lang), gbd.ui.str('ui_card_note', lang));
                 else
-                    html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_fail_title', lang), 'Badge', badge, ...
-                        'Notice', notice, 'Note', res.(messageField(lang)), 'NoteKind', 'fail');
+                    [title, note, kind] = deal(gbd.ui.str('ui_card_fail_title', lang), ...
+                        res.(messageField(lang)), 'fail');
                 end
             end
-            setIf(app.ResultCard, 'HTMLSource', html);
+            grid = app.ResultCard.Parent;
+            height = cardHeight(app.ResultCard.Position(3), rows, notice, note, strcmp(kind, 'fail'));
+            if ~isequal(grid.RowHeight{1}, height)
+                grid.RowHeight{1} = height;
+            end
+            setIf(app.ResultCard, 'HTMLSource', gbd.ui.cardHtml('Title', title, 'Badge', badge, ...
+                'Rows', rows, 'Notice', notice, 'Note', note, 'NoteKind', kind));
         end
 
         function styleSelectedRow(app)
@@ -1833,7 +1890,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 app.ViewLabels = text(ax, 0.5, 0.5, '', 'Units', 'normalized', 'FontSize', 13, ...
                     'Color', app.FAINT, 'HorizontalAlignment', 'center');
             else
-                a = archOf(res);
+                a = gbd.arch.byCode(res.catalog, res.arch);
                 p = a.draw(ax, L);                  % sets its own view and lights
                 lights = lightsOf(ax);              % before the limits move its camera
                 axis(ax, 'tight');
@@ -1992,7 +2049,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
                 return
             end
-            a = archOf(res);
+            a = gbd.arch.byCode(res.catalog, res.arch);
             d = a.describe(L, lang);
             caption = sprintf(T.ui_view_caption, d.line, gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
             color = app.MUTED;
@@ -2441,32 +2498,36 @@ else
 end
 end
 
-function h = noticeHeight(width, notice)
-% The height [pixels] the notice on the study's assumptions adds to a card of the given
-% width (gbd.ui.cardHtml: 12 px text at a line height of 1.45 in a box with 8 px of
-% padding above and below it and 10 px of margin above it), its lines counted at about
-% 6.3 pixels a character over the width its text has, the card's less the paddings of
-% the page, the card and the box; 0 without a notice.
-if isempty(notice)
-    h = 0;
-    return
+function h = cardHeight(width, rows, notice, note, fail)
+% The height [pixels] of a card of gbd.ui.cardHtml in a component of the given width,
+% estimated from its content: the paddings of the page (2 + 8) and the card (2 x 14)
+% and the heading (22); each row (13 px text, 17.3 px a line, 7 px of padding above and
+% below it and a 1 px border) with the lines its name and value take at about 7 pixels
+% a character over the text width of the card, the component's less the paddings of
+% the page and the card (2 x (3 + 18)); the notice (12 px text at a line height of 1.45,
+% 17.4 px a line, in a box with 8 px of padding above and below and 10 px at each side,
+% 10 px of margin above it) and the note (the same text, 10 px of margin above it; in
+% the same box when fail, the message of a failed run), each line of them (the note
+% keeps its line breaks) at about 6.3 pixels a character; and a few pixels of slack.
+% A text longer than its estimate scrolls in the card (gbd.ui.cardHtml).
+inner = max(width - 2 * (3 + 18), 200);
+h = 2 + 8 + 2 * 14 + 22;
+for k = 1:size(rows, 1)
+    h = h + 15 + 17.3 * textLines([rows{k, 1} '  ' rows{k, 2}], 7, inner);
 end
-lines = ceil(6.3 * numel(notice) / max(width - 2 * (3 + 18 + 10), 200));
-h = ceil(10 + 16 + 17.4 * lines);
+if ~isempty(notice)
+    h = h + 10 + 16 + 17.4 * textLines(notice, 6.3, inner - 20);
+end
+if ~isempty(note)
+    h = h + 10 + 16 * fail + 17.4 * textLines(note, 6.3, inner - 20 * fail);
+end
+h = ceil(h + 6);
 end
 
-function h = rowsHeight(width, rows)
-% The height [pixels] the lines of a card add beyond the seven of CARD_HEIGHT.ok (the
-% line of hunting teeth of an M0 set without them is an eighth): each about 15 px
-% (gbd.ui.cardHtml: 7 px of padding above and below and a 1 px border) and 17 px for
-% each line of its 13 px text, the name and the value counted at about 6.9 pixels a
-% character over the width the text has, the card's less the paddings of the page and
-% the card; 0 for seven lines or fewer.
-h = 0;
-for k = 8:size(rows, 1)
-    lines = ceil(6.9 * (numel(rows{k, 1}) + numel(rows{k, 2}) + 3) / max(width - 2 * (3 + 18), 200));
-    h = h + 15 + 17 * lines;
-end
+function n = textLines(s, perChar, width)
+% The lines the text s takes at perChar pixels a character over width pixels: each of
+% its own lines (it keeps its line breaks) at least one.
+n = sum(max(1, ceil(perChar * strlength(splitlines(string(s))) / width)));
 end
 
 function f = messageField(lang)
@@ -2491,7 +2552,7 @@ if isempty(res) || ~res.ok
     return
 end
 R = res.R;
-a = archOf(res);
+a = gbd.arch.byCode(res.catalog, res.arch);
 for j = 1:numel(R.groups)
     L = R.best_N{j};
     if isempty(L)
@@ -2509,14 +2570,18 @@ for j = 1:numel(R.groups)
 end
 end
 
-function a = archOf(res)
-% The entry of the architecture res shows in the catalog of its run.
-a = res.catalog(strcmp({res.catalog.code}, res.arch));
+function R = readBy(C)
+% The architectures of the catalog C that read each input: a struct with a field per
+% input id that an entry reads (its reads), holding their codes in catalog order.
+R = struct();
+for a = reshape(C, 1, [])
+    for id = reshape(a.reads, 1, [])
+        if ~isfield(R, id{1})
+            R.(id{1}) = {};
+        end
+        R.(id{1}){end + 1} = a.code;
+    end
 end
-
-function s = labelWord(code, lang)
-% The word of the validation label of architecture code (gbd.arch.label) in lang.
-s = gbd.ui.str(['arch_label_' gbd.arch.label(code).label], lang);
 end
 
 function s = nodeText(e, k, lang)
@@ -2909,7 +2974,7 @@ try
         return
     end
     s.mass = double(L.mass.total);          % before anything of the architecture
-    d = archOf(res).describe(L, 'tr');
+    d = gbd.arch.byCode(res.catalog, res.arch).describe(L, 'tr');
     counts = regexp(d.teeth, '·\s*N[₀-₉]* = (\d+)', 'tokens');
     teeth = strtrim(regexprep(d.teeth, '\s*·\s*N[₀-₉]* = \d+', ''));
     N = NaN;

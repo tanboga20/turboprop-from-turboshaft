@@ -47,13 +47,14 @@ classdef PartsTest < matlab.unittest.TestCase
                 for x = P.shafts
                     verifyNumbers(tc, shaft_check(x.d_o, x.d_i, x.T, x.M_alt, x.F_a, x.T_lim, x.M_lim, ...
                         x.F_a_lim, in), x.ref.sh, [code{1} ' ' x.key ' sh']);
-                    tc.verifyEqual(x.ref.n_lim, in.ncr_margin * in.n_cont_max * x.n, 'RelTol', 1e-12);
-                    if strcmp(code{1}, 'M1')
-                        % the study's shafts are those of the legacy model, whose critical
-                        % speed the crit fields give again
-                        tc.verifyEqual(critical_speed(x.crit.model, x.d_o, x.d_i, x.crit.L, x.crit.m_d, ...
-                            x.crit.a, in), x.ref.n_cr, 'RelTol', 1e-9, [code{1} ' ' x.key ' n_cr']);
-                    end
+                    % the critical speed and its limit are those of the design's trace, and
+                    % the crit fields give that critical speed again through the legacy model
+                    tc.verifyEqual(x.ref.n_cr, traceValue(res, 'layout.critical', traceName('n_crit', x.tag)), ...
+                        'RelTol', 1e-12, [code{1} ' ' x.key ' n_cr']);
+                    tc.verifyEqual(x.ref.n_lim, traceValue(res, 'layout.critical', traceName('n_lim', x.tag)), ...
+                        'RelTol', 1e-12, [code{1} ' ' x.key ' n_lim']);
+                    tc.verifyEqual(critical_speed(x.crit.model, x.d_o, x.d_i, x.crit.L, x.crit.m_d, ...
+                        x.crit.a, in), x.ref.n_cr, 'RelTol', 1e-9, [code{1} ' ' x.key ' crit']);
                 end
                 for b = P.bearings
                     verifyNumbers(tc, bearing_req(b.type, b.F, b.n, b.P0, b.d, in), b.ref, ...
@@ -81,6 +82,7 @@ classdef PartsTest < matlab.unittest.TestCase
                     tc.verifyEqual(numel(unique(keys)), numel(keys), [a.code ' ' f{1} ': a key twice']);
                     for e = list
                         tc.verifyWarningFree(@() entryOf(res.trace, e.entry), [a.code ' ' e.key]);
+                        verifyTagInTrace(tc, res, f{1}, e, [a.code ' ' e.key]);
                         for lab = {e.label_tr, e.label_en}
                             tc.verifyTrue(ischar(lab{1}) && ~isempty(strtrim(lab{1})), [a.code ' ' e.key]);
                             tc.verifyFalse(contains(lab{1}, '_'), [a.code ' ' e.key ': ' lab{1}]);
@@ -104,6 +106,22 @@ classdef PartsTest < matlab.unittest.TestCase
             end
         end
     end
+end
+
+function verifyTagInTrace(tc, res, kind, e, what)
+% The tag of part e names the rows of the part in its trace entry: a row of the entry,
+% the tag added to its name, holds the value the part stored.
+switch kind
+    case 'meshes'
+        tc.verifyEqual(traceValue(res, e.entry, traceName('S_H', e.tag)), e.ref.r.S_H, 'RelTol', 1e-12, what);
+        tc.verifyEqual(traceValue(res, e.entry, traceName('S_F,1,st', e.tag)), e.ref.rs.S_F1, ...
+            'RelTol', 1e-12, what);
+    case 'shafts'
+        tc.verifyEqual(traceValue(res, e.entry, traceName('d_o', e.tag)), e.d_o, 'RelTol', 1e-12, what);
+        tc.verifyEqual(traceValue(res, e.entry, traceName('n_f', e.tag)), e.ref.sh.n_f, 'RelTol', 1e-12, what);
+    case 'bearings'
+        tc.verifyEqual(traceValue(res, e.entry, traceName('p', e.tag)), e.ref.p, 'RelTol', 1e-12, what);
+end
 end
 
 function verifyNumbers(tc, actual, expected, what)

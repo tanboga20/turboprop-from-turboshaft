@@ -16,27 +16,33 @@ function [fd, delta, fromException] = fundamental(letter, grade, D, useException
 %   the tables of ISO 286-1:2010 list them. The holes follow from the shafts
 %   (A.4.2, PDF s. 36-37; ISO 286-1:2010, 4.3.2.5): EI = -es for A to H, ES = -ei for K to
 %   ZC, and ES = -ei + Δ, Δ = IT_n - IT_(n-1), for K, M and N up to IT8 and P to ZC up to
-%   IT7 above 3 mm (A.4.2 b); K above IT8 has a deviation of 0 (Table 9, footnote e),
-%   N above IT8 above 3 mm too (A.4.2 a). j and J are given only in the tables (Table 9,
-%   footnote b): their deviations come from the exceptions file alone.
+%   IT7 above 3 mm (A.4.2 b); K above IT8 has a deviation of 0 up to 3 mm (Table 9,
+%   footnote e), N above IT8 above 3 mm too (A.4.2 a). j and J are given only in the
+%   tables (Table 9, footnote b): their deviations come from the exceptions file alone.
 %   Which values enter: the relations of Table 9 take the values of the relations of
 %   their inputs (the IT terms, and the deviations whose geometric mean gives cd, ef, fg
 %   and r); the rules that derive one value from another take the values as they stand,
 %   an exception included (a hole from its shaft, Δ from the two standard tolerances).
 %   A cell of the exceptions file, for the class itself, is taken as it is.
 %   Error gbd:iso286:notComputed for a class and size the standard does not define:
-%   a, b, A, B up to 1 mm and N above IT8 up to 1 mm (BS EN 20286-1:1993, B.2, PDF s. 39;
-%   ISO 286-1:2010, Table 3, footnote); t, T up to 24 mm, v, V up to 14 mm and y, Y up to
-%   18 mm (Table 9; B.2); cd, ef, fg, CD, EF, FG above 50 mm (not in the tables of
-%   ISO 286-1:2010); j and J in a grade or size the tables do not list; holes K, M, N
-%   and P to ZC of grade 1 above 3 mm, whose Δ would need IT0.
+%     - a, b, A, B up to 1 mm and N above IT8 up to 1 mm (BS EN 20286-1:1993, B.2, PDF
+%       s. 39; ISO 286-1:2010, Tables 2 to 5, footnotes);
+%     - K above IT8 above 3 mm (B.2, PDF s. 39, which narrows the 0 of Table 9,
+%       footnote e, to 3 mm; ISO 286-2:2010, Table 8, footnote b);
+%     - t, T up to 24 mm, v, V up to 14 mm and y, Y up to 18 mm (Table 9; B.2);
+%     - cd, ef, fg, CD, EF, FG above 50 mm (not in the tables of ISO 286-1:2010);
+%     - j and J in a grade or size the tables do not list (J9 and above are not passed
+%       here: gbd.std.iso286.limits gives them as JS);
+%     - holes K, M, N and P to ZC of grades 1 and 2 above 3 mm: their deviation needs Δ,
+%       which the standard gives from IT3 to IT8 only (Table 3, footnote c, PDF s. 29,
+%       and its Δ columns, PDF s. 30; ISO 286-1:2010, Table 3).
 
 D = double(D);
 hole = strcmp(letter, upper(letter));
 l = lower(letter);
 if (any(strcmp(l, {'a', 'b'})) && D <= 1) || (strcmp(letter, 'N') && grade > 8 && D <= 1) ...
         || (strcmp(l, 't') && D <= 24) || (strcmp(l, 'v') && D <= 14) || (strcmp(l, 'y') && D <= 18) ...
-        || (any(strcmp(l, {'cd', 'ef', 'fg'})) && D > 50)
+        || (any(strcmp(l, {'cd', 'ef', 'fg'})) && D > 50) || (strcmp(letter, 'K') && grade > 8 && D > 3)
     notComputed(letter, grade, D, 'the standard does not define it at this size');
 end
 delta = 0;
@@ -61,7 +67,7 @@ end
 % K to ZC: ES = -ei, plus Δ in the finer grades above 3 mm
 switch letter
     case 'K'
-        if grade > 8
+        if grade > 8                % up to 3 mm only (checked above)
             fd = 0;
             fromException = false;
             return
@@ -82,11 +88,11 @@ switch letter
 end
 fd = 0 - ei;
 if special && D > 3
-    if grade == 1
-        notComputed(letter, grade, D, 'its Δ would need IT0, outside this module');
+    if grade <= 2
+        notComputed(letter, grade, D, 'the standard gives its Δ from IT3 only');
     end
-    [itn, e1] = gbd.std.iso286.it(D, sprintf('IT%d', grade), 'exceptions', useExceptions);
-    [itp, e2] = gbd.std.iso286.it(D, sprintf('IT%d', grade - 1), 'exceptions', useExceptions);
+    [itn, e1] = tolerance(D, grade, useExceptions);
+    [itp, e2] = tolerance(D, grade - 1, useExceptions);
     delta = itn - itp;
     fd = fd + delta;
     fromException = fromException || e1 || e2;
@@ -123,7 +129,7 @@ if k == 2
 else
     Dm = sqrt(steps(k - 1) * hi);
 end
-IT = @(n) gbd.std.iso286.it(D, sprintf('IT%d', n), 'exceptions', false);
+IT = @(n) tolerance(D, n, false);
 switch l
     case 'a'
         if hi <= 120

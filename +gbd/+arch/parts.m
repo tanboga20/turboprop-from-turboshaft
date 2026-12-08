@@ -36,9 +36,17 @@ function P = parts(res)
 %                only), crit (model 'simply_supported' with the disc at x = L/2, a = [],
 %                or 'overhung' with the overhang a, x = []; L [mm] and the disc mass m_d
 %                [kg]); ref.sh (the shaft_check output), ref.n_cr (the stored critical
-%                speed) and ref.n_lim (its limit, ncr_margin n_cont_max n) [rpm]. The
-%                critical speed of a propeller shaft that also carries a gear (M0) holds
-%                the gear's disc too, which crit does not describe
+%                speed) and ref.n_lim (its limit, ncr_margin n_cont_max n) [rpm]; legacy
+%                critical_speed gives ref.n_cr again from crit.
+%                A propeller shaft that also carries a gear at mid-span (M0): the stored
+%                critical speed sums the overhung propeller and the gear disc by
+%                Dunkerley's formula (gbd.arch.layout.gearPropShaft). crit keeps the
+%                overhung model with the gear moved to the propeller's place, m_d =
+%                m_p + m_gear L_p³/(16 a_p² (L_p + a_p)), which gives that sum for any
+%                section. F_r stays the propeller weight m_p g at the overhang: the
+%                gear's mesh force at mid-span is outside the one-load model of the part
+%                (a deflection from F_r leaves it out); its bending moments are in M_alt
+%                and M_lim
 %     bearings   type ('roller' or 'QJ'), F (its duty spectrum [t F_r F_a], rows of time
 %                share and loads [N]), n [rpm], P0 [N] (the static load), d [mm] (the
 %                bore, the shaft's outer diameter); ref: the legacy bearing_req output
@@ -88,7 +96,7 @@ meshes = parallelMesh('stage1', '1', s, gbd.arch.stage.helixAngle('helical'), L.
 planetary = emptyOf('planetary');
 L1 = s.b + in.span1_extra;
 [inp, inpBearings] = gearShaftParts('inp', 'in', L.inp, in.T_PT, L1, rgb_mass('pinion', in, s.g.d1, s.b), s.r, in);
-[prop, propBearings] = propParts(L.prop, in);
+[prop, propBearings] = propParts(L.prop, in, rgb_mass('gear2', in, s.g.d2, s.b));
 shafts = [inp, prop];
 bearings = [inpBearings, propBearings];
 end
@@ -247,16 +255,20 @@ crit = struct('model', 'simply_supported', 'L', q.L, 'm_d', m_d, 'a', [], 'x', q
 x = shaft(key, tag, q.sh, [T, q.M, q.F_a, in.K_over * T, 0, 0], q.n, 0, crit, q.n_cr, in);
 end
 
-function [x, B] = propParts(p, in)
+function [x, B] = propParts(p, in, m_gear)
 % The propeller shaft and its three bearings (gbd.arch.layout.propShaft, legacy
-% rgb_layout; or gbd.arch.layout.gearPropShaft when it also carries a gear, p.gear):
-% the propeller overhung by a_p beyond the outer roller, span L_p.
+% rgb_layout; or gbd.arch.layout.gearPropShaft when it also carries a gear, p.gear, of
+% mass m_gear [kg] at mid-span): the propeller overhung by a_p beyond the outer roller,
+% span L_p.
 K = in.K_over;
 a = in.prop_overhang;
 Lp = in.prop_span;
 th = in.thrust_spectrum;
 crit = struct('model', 'overhung', 'L', Lp, 'm_d', in.m_prop, 'a', a, 'x', []);
 if isfield(p, 'gear')
+    % the gear disc moved to the propeller's place: Dunkerley's sum of the two discs
+    % (gearPropShaft) is the overhung model with this mass, for any section
+    crit.m_d = in.m_prop + m_gear * Lp^3 / (16 * a^2 * (Lp + a));
     Fa = p.gear.Fa;
     loads = [in.T_prop, p.M_alt, in.thrust + Fa, K * in.T_prop, p.M_lim, in.thrust + K * Fa];
     mis = in.mission;

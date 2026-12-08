@@ -7,7 +7,9 @@ function [w, bad] = checkInputs(in, S, ids)
 %   w is a 1xK list of gbd.calc.warn warnings, each on the field of its input, and bad
 %   the cellstr of the ids of the inputs at fault, in the order of S.inputs:
 %     calc_input_missing  (warning) a number that is empty, NaN, Inf or no number; an
-%                         optional number (default []) left empty is not missing
+%                         optional number (default []) left empty is not missing. The
+%                         action states its range: between lo and hi, at least lo or at
+%                         most hi, by the bounds it has
 %     calc_input_low      (warning) a number below lo; the action says to increase it,
 %                         to at least lo
 %     calc_input_high     (warning) a number above hi; the action says to decrease it,
@@ -39,6 +41,10 @@ for d = defs
                 code = 'calc_input_missing';
                 if ~isempty(d.lo) && ~isempty(d.hi)
                     action = gbd.calc.shared.say('calc_input_missing_action', label, d.lo, d.hi);
+                elseif ~isempty(d.lo)
+                    action = gbd.calc.shared.say('calc_input_missing_min', label, d.lo);
+                elseif ~isempty(d.hi)
+                    action = gbd.calc.shared.say('calc_input_missing_max', label, d.hi);
                 else
                     action = gbd.calc.shared.say('calc_input_missing_any', label);
                 end

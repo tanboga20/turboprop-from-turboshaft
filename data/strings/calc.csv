@@ -2,6 +2,8 @@ id;tr;en
 calc_input_missing;%s girilmemiş ya da bir sayı değil.;%s is not given or is not a number.
 calc_input_missing_action;%s: %s ile %s arasında bir değer girin.;%s: enter a value between %s and %s.
 calc_input_missing_any;%s: bir sayı girin.;%s: enter a number.
+calc_input_missing_min;%s: en az %s olan bir değer girin.;%s: enter a value of at least %s.
+calc_input_missing_max;%s: en çok %s olan bir değer girin.;%s: enter a value of at most %s.
 calc_input_low;%s izinli aralığın altında (en az %s).;%s is below its allowed range (at least %s).
 calc_input_low_action;%s: değeri artırın (en az %s).;%s: increase the value (at least %s).
 calc_input_high;%s izinli aralığın üstünde (en çok %s).;%s is above its allowed range (at most %s).

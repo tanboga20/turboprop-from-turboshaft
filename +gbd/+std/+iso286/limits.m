@@ -8,7 +8,8 @@ function [upper, lower, info] = limits(D, cls, varargin)
 %   [upper, lower, info] = gbd.std.iso286.limits(D, cls) also gives info with the fields
 %     isHole, letter, grade   the class (parseClass)
 %     IT              the standard tolerance of its grade [µm] (gbd.std.iso286.it)
-%     fd              its fundamental deviation [µm]; for JS and js the upper deviation
+%     fd              its fundamental deviation [µm]; for a class symmetrical about the
+%                     zero line (JS, js, J9 and above) the upper deviation
 %     delta           the Δ added to the deviation of a hole [µm], 0 when none is
 %     fromException   true when the fundamental deviation or a standard tolerance it
 %                     uses came from the exceptions file
@@ -19,19 +20,31 @@ function [upper, lower, info] = limits(D, cls, varargin)
 %   by the standard tolerance of the grade (ISO 286-1:2010, 4.3.2.4, Figures 8 and 9):
 %   upper = fd + IT for shafts j to zc and holes A to H, lower = fd - IT for shafts a to h
 %   and holes J to ZC. JS and js are +-IT/2 (BS EN 20286-1:1993 (ISO 286-1:1988), 9.3,
-%   PDF s. 25), not rounded.
+%   PDF s. 25), not rounded. J and j have no relation (9.4, PDF s. 25, sends them to the
+%   tables of ISO 286-2): J6 to J8 and j5 to j8 come from the exceptions file, in the
+%   sizes ISO 286-2:2010 lists (Tables 8 and 24); J9 and above are symmetrical about the
+%   zero line, +-IT/2 as JS (Table 8, footnote a). Table 24 has no such rule for j: it
+%   lists j5 to j8 only (j8 up to 3 mm), and its footnote refers to js only the cells of
+%   j5 to j7 it writes as +-x. So j outside the cells of Table 24, and J below J6, are
+%   not computed.
 %   Errors: gbd:iso286:class (cls no tolerance class), gbd:iso286:range (D not a real
 %   number in (0, 500] or a bad option), gbd:iso286:notComputed (a class and size the
-%   standard does not define, or a j and J the tables do not list).
+%   standard does not define: those of private/fundamental.m, the j and J above, and a
+%   class of grade IT14 to IT18 up to 1 mm, BS EN 20286-1:1993, Table 1, footnote c,
+%   PDF s. 26, and B.2, PDF s. 39).
 
 c = gbd.std.iso286.parseClass(cls);
 if ~(isnumeric(D) && isscalar(D) && isreal(D) && D > 0 && D <= 500)
     error('gbd:iso286:range', 'The basic size of a tolerance class must be above 0 and at most 500 mm.');
 end
 D = double(D);
-[IT, itException] = gbd.std.iso286.it(D, sprintf('IT%d', c.grade), varargin{:});
-useExceptions = isempty(varargin) || logical(varargin{2});
-if strcmpi(c.letter, 'js')
+useExceptions = exceptionsOption(varargin);
+if c.grade >= 14 && D <= 1
+    error('gbd:iso286:notComputed', ['ISO 286 class %s%d at %g mm is not computed: the standard ' ...
+        'does not define it at this size.'], c.letter, c.grade, D);
+end
+[IT, itException] = tolerance(D, c.grade, useExceptions);
+if strcmpi(c.letter, 'js') || (strcmp(c.letter, 'J') && c.grade >= 9)
     fd = IT / 2;
     delta = 0;
     fdException = false;

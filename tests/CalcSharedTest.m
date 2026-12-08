@@ -73,6 +73,27 @@ classdef CalcSharedTest < matlab.unittest.TestCase
             w = gbd.calc.shared.checkInputs(in2, S2);
             tc.verifyEqual({w.code, w.field}, {'calc_input_low', 'di_mm'});
 
+            % a missing number states its range: both bounds, the one bound it has, or none
+            in = gbd.calc.defaults(S);
+            in.d_mm = NaN;
+            w = gbd.calc.shared.checkInputs(in, S);
+            tc.verifySubstring(w.action_tr, [gbd.ui.fmt(5, 'tr') ' ile ' gbd.ui.fmt(500, 'tr')]);
+            tc.verifySubstring(w.action_en, ['between ' gbd.ui.fmt(5, 'en') ' and ' gbd.ui.fmt(500, 'en')]);
+            S3 = S;
+            k = strcmp({S.inputs.id}, 'd_mm');
+            S3.inputs(k).hi = [];
+            w = gbd.calc.shared.checkInputs(in, S3);
+            tc.verifySubstring(w.action_tr, ['en az ' gbd.ui.fmt(5, 'tr')]);
+            tc.verifySubstring(w.action_en, ['at least ' gbd.ui.fmt(5, 'en')]);
+            S3 = S;
+            S3.inputs(k).lo = [];
+            w = gbd.calc.shared.checkInputs(in, S3);
+            tc.verifySubstring(w.action_tr, ['en çok ' gbd.ui.fmt(500, 'tr')]);
+            tc.verifySubstring(w.action_en, ['at most ' gbd.ui.fmt(500, 'en')]);
+            S3.inputs(k).hi = [];
+            w = gbd.calc.shared.checkInputs(in, S3);
+            tc.verifyEqual({w.action_tr, w.action_en}, {'Mil çapı: bir sayı girin.', 'Shaft diameter: enter a number.'});
+
             % a choice outside its list is an error; a table with a NaN cell a warning
             in = gbd.calc.defaults(S);
             in.gear_steel = 'unobtainium';

@@ -100,35 +100,77 @@ classdef Iso286Test < matlab.unittest.TestCase
             tc.verifyTrue(all(num(:, 3) < num(:, 4)));
             tc.verifyTrue(all(~cellfun(@isempty, regexp(cellstr(rows(:, 8)), ...
                 '^ISO 286-[12]:2010, Tablo \d+, s\. \d+$', 'once'))));
+            % each row is one size step of ISO 286-1: a main step (the standard tolerances,
+            % up to 3150 mm) or, for a deviation, a main or an intermediate step up to 500 mm
+            main = [0 3 6 10 18 30 50 80 120 180 250 315 400 500 630 800 1000 1250 1600 2000 2500 3150];
+            inter = [0 3 6 10 14 18 24 30 40 50 65 80 100 120 140 160 180 200 225 250 280 315 355 400 450 500];
+            onMain = ismember(num(:, 3:4), [main(1:end - 1).' main(2:end).'], 'rows');
+            onInter = ismember(num(:, 3:4), [inter(1:end - 1).' inter(2:end).'], 'rows');
+            notStep = find(~(onMain | (kind == "fd" & onInter & num(:, 4) <= 500))) + 1;
+            tc.verifyEmpty(notStep, sprintf('file lines whose sizes are no step: %s', mat2str(notStep.')));
             % no cell twice: two rows of one kind and letter never share a grade and a size
-            for a = 1:size(rows, 1)
-                for b = a + 1:size(rows, 1)
-                    same = kind(a) == kind(b) && letter(a) == letter(b) ...
-                        && num(a, 1) <= num(b, 2) && num(b, 1) <= num(a, 2) ...
-                        && num(a, 3) < num(b, 4) && num(b, 3) < num(a, 4);
-                    tc.verifyFalse(same, sprintf('rows %d and %d hold the same cell', a + 1, b + 1));
-                end
-            end
+            key = kind + ":" + letter;
+            same = key == key.' & num(:, 1) <= num(:, 2).' & num(:, 1).' <= num(:, 2) ...
+                & num(:, 3) < num(:, 4).' & num(:, 3).' < num(:, 4);
+            [a, b] = find(triu(same, 1));
+            tc.verifyEmpty([a b] + 1, sprintf('file lines that hold the same cell: %s', mat2str([a b].' + 1)));
         end
 
         function testOutOfScopeCombinationsThrowNotComputed(tc)
-            tc.verifyError(@() gbd.std.iso286.limits(10, 't6'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(10, 'T7'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(0.5, 'a11'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(0.5, 'B11'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(0.5, 'N9'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(10, 'v6'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(18, 'Y7'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(20, 'j8'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(20, 'J9'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(60, 'cd8'), 'gbd:iso286:notComputed');
-            tc.verifyError(@() gbd.std.iso286.limits(20, 'P1'), 'gbd:iso286:notComputed');
+            notComputed = {
+                10,   't6'      % t and T up to 24 mm, v and V up to 14 mm, y and Y up to 18 mm
+                10,   'T7'      % (BS EN 20286-1:1993, Table 9 and B.2)
+                10,   'v6'
+                18,   'Y7'
+                0.5,  'a11'     % a, b, A, B and N above IT8 up to 1 mm (ISO 286-1:2010, Tables 2 to 5)
+                0.5,  'B11'
+                0.5,  'N9'
+                20,   'K9'      % K above IT8 above 3 mm (ISO 286-2:2010, Table 8, footnote b; B.2)
+                4,    'K18'
+                0.5,  'H14'     % IT14 to IT18 up to 1 mm (BS EN 20286-1:1993, Table 1, footnote c; B.2)
+                1,    'js18'
+                20,   'j8'      % j only in the grades and sizes of ISO 286-2:2010, Table 24
+                20,   'j9'
+                20,   'J5'      % J only J6 to J8 (ISO 286-2:2010, Table 8), J9 and above as JS
+                60,   'cd8'     % cd, ef, fg only up to 50 mm (ISO 286-1:2010, Table 4)
+                20,   'P1'      % holes with Δ in grades 1 and 2 above 3 mm: Δ is given from IT3
+                20,   'P2'      % (ISO 286-1:2010, Table 3; BS EN 20286-1:1993, Table 3, footnote c)
+                20,   'K2'
+                50,   'M1'
+                50,   'N2'
+                };
+            for k = 1:size(notComputed, 1)
+                [D, cls] = notComputed{k, :};
+                tc.verifyError(@() gbd.std.iso286.limits(D, cls), 'gbd:iso286:notComputed', ...
+                    sprintf('%s at %g mm', cls, D));
+            end
             tc.verifyError(@() gbd.std.iso286.limits(50, 'j6', 'exceptions', false), 'gbd:iso286:notComputed');
+            % the cells next to them are computed
+            tc.verifyEqual(callLimits(2, 'K9'), [0 -25]);       % ISO 286-2:2010, Table 8 (IT9 25)
+            tc.verifyEqual(callLimits(1.5, 'H14'), [250 0]);    % ISO 286-1:2010, Table 1 (IT14 250)
+            tc.verifyEqual(callLimits(2, 'j8'), [8 -6]);        % ISO 286-1:2010, Table 4 (ei -6)
+            tc.verifyEqual(callLimits(20, 'P3'), [-20.5 -24.5]); % ISO 286-1:2010, Table 3 (Δ 1.5)
+            tc.verifyEqual(callLimits(2, 'P2'), [-6 -7.2]);     % up to 3 mm without Δ
+            tc.verifyEqual(callLimits(30, 't6'), [54 41]);      % ISO 286-2:2010, Table 29
             tc.verifyWarningFree(@() gbd.std.iso286.limits(50, 's6'));
             tc.verifyWarningFree(@() gbd.std.iso286.limits(50, 'j6'));
             tc.verifyWarningFree(@() gbd.std.iso286.limits(28, 'P9'));
-            tc.verifyWarningFree(@() gbd.std.iso286.limits(30, 't6'));
-            tc.verifyWarningFree(@() gbd.std.iso286.limits(2, 'j8'));
+            % it gives the tolerance of a grade alone: IT14 is listed for the whole step up
+            % to 3 mm (ISO 286-1:2010, Table 1)
+            tc.verifyEqual(gbd.std.iso286.it(0.5, 'IT14'), 250);
+        end
+
+        function testJAboveIT8IsSymmetricalAsJS(tc)
+            % ISO 286-2:2010, Table 8, footnote a: J9, J10 and above are symmetrical about
+            % the zero line, with the limits of JS (Table 7); +-IT/2
+            [u, l, info] = gbd.std.iso286.limits(20, 'J9');
+            tc.verifyEqual([u l], [26 -26]);                   % IT9 52 at 18-30 mm
+            tc.verifyEqual([info.fd info.delta], [26 0]);
+            tc.verifyEqual(callLimits(20, 'J9'), callLimits(20, 'JS9'));
+            tc.verifyEqual(callLimits(50, 'J10'), [50 -50]);   % IT10 100 at 30-50 mm
+            tc.verifyEqual(callLimits(400, 'J18'), callLimits(400, 'JS18'));
+            % J6 to J8 come from Table 8
+            tc.verifyEqual(callLimits(50, 'J8'), [24 -15]);
         end
 
         function testBadInputThrowsTheContractIds(tc)
@@ -154,6 +196,7 @@ classdef Iso286Test < matlab.unittest.TestCase
             tc.verifyError(@() gbd.std.iso286.limits(0, 'H7'), 'gbd:iso286:range');
             tc.verifyError(@() gbd.std.iso286.limits(50, 'Q7'), 'gbd:iso286:class');
             tc.verifyEqual(gbd.std.iso286.it(3150, 'IT18'), 33000);
+            tc.verifyEqual(nargout('gbd.std.iso286.it'), 1);    % t = it(D, grade) only
         end
     end
 end

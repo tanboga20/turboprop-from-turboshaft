@@ -1,0 +1,63 @@
+id;tr;en
+group_design;Tasarım;Design
+group_calc;Hesaplar;Calculations
+group_cad;CAD ve montaj;CAD and assembly
+group_production;Üretim;Production
+group_reports;Raporlar ve proje;Reports and project
+tool_design_engine_title;Motor ve görev;Engine and mission
+tool_design_engine_summary;Motoru ve pervaneyi seçin, görevi ve sınırları girin: çelişkiler yönü ve izinli aralığıyla gösterilir.;Choose the engine and propeller, enter the mission and the limits: conflicts show the direction and the allowed range.
+tool_design_engine_keywords;motor, pervane, güç, devir, tork, görev, girdi, kütüphane, çelişki;engine, propeller, power, speed, torque, mission, input, library, conflict
+tool_design_arch_title;Mimari karşılaştırma;Architecture comparison
+tool_design_arch_summary;Elemeden geçen mimarileri kütleye göre sıralar ve elenenlerin gerekçesini verir.;Ranks the architectures that pass the screening by mass and gives the reason of each one that drops out.
+tool_design_arch_keywords;mimari, aday, sıralama, eleme, planet, kaçık, eş eksenli, kademe;architecture, candidate, ranking, screening, planetary, offset, coaxial, stage
+tool_design_result_title;Tasarım sonucu;Design result
+tool_design_result_summary;Seçilen tasarımın özeti: diş sayıları, modüller, oran, kütle, uyarılar ve kapsam.;Summary of the selected design: tooth counts, modules, ratio, mass, warnings and coverage.
+tool_design_result_keywords;sonuç, özet, kütle, oran, diş sayısı, modül, uyarı, kapsam;result, summary, mass, ratio, tooth count, module, warning, coverage
+tool_design_view_title;3B görünüm ve hareket;3D view and motion
+tool_design_view_summary;Seçilen tasarımın 3B görünüşü: dişliler gerçek oranlarıyla döner.;3D view of the selected design: the gears turn at their true ratios.
+tool_design_view_keywords;3B, görünüm, model, hareket, animasyon, döndür, kavrama;3D, view, model, motion, animation, rotate, mesh
+tool_design_trace_title;Hesap izi;Calculation trace
+tool_design_trace_summary;Her hesap adımının formülü, girdileri, çıktıları, kontrolleri ve kaynağı.;The formula, inputs, outputs, checks and reference of every calculation step.
+tool_design_trace_keywords;iz, hesap, formül, adım, kaynak, kontrol, yöntem;trace, calculation, formula, step, reference, check, method
+tool_design_validation_title;Doğrulama;Validation
+tool_design_validation_summary;Uygulamanın sonuçlarının gerçek dişli kutularından yüzde sapması.;Percentage deviation of the app's results from real gearboxes.
+tool_design_validation_keywords;doğrulama, karşılaştırma, sapma, gerçek dişli kutusu, referans;validation, comparison, deviation, real gearbox, reference
+tool_design_history_title;Geçmiş;History
+tool_design_history_summary;Önceki koşular: girdilerini yükleyin ya da sonuçlarını yeniden gösterin.;Previous runs: load their inputs or show their results again.
+tool_design_history_keywords;geçmiş, koşu, kayıt, önceki, yükle;history, run, record, previous, load
+tool_design_fea_title;FEA (T700);FEA (T700)
+tool_design_fea_summary;T700 çalışmasının denetlenmiş sonlu eleman sonuçları.;Audited finite element results of the T700 study.
+tool_design_fea_keywords;FEA, sonlu eleman, gerilme, analiz, T700, ağ;FEA, finite element, stress, analysis, T700, mesh
+tool_calc_gearpair_title;Dişli çifti;Gear pair
+tool_calc_gearpair_summary;Dış ve iç, düz ve helisel dişli çifti: profil kaydırmalı geometri, ISO 6336 temas ve diş dibi emniyeti.;External and internal, spur and helical gear pair: geometry with profile shift, ISO 6336 contact and root safety.
+tool_calc_gearpair_keywords;dişli, çark, pinyon, kavrama, modül, helisel, düz dişli, profil kaydırma, ISO 6336, ISO 21771;gear, pinion, mesh, module, helical, spur gear, profile shift, ISO 6336, ISO 21771
+tool_calc_planetary_title;Planet kademesi;Planetary stage
+tool_calc_planetary_summary;Montaj koşulu, komşu açıklığı, Willis oranı, yük paylaşımı ve mukavemet.;Assembly condition, neighbour clearance, Willis ratio, load sharing and strength.
+tool_calc_planetary_keywords;planet, güneş, halka, taşıyıcı, episiklik, dişli kademesi, Willis, yük paylaşımı;planetary, planet, sun, ring, carrier, epicyclic, gear stage, Willis, load sharing
+tool_calc_bearing_title;Rulman ömrü ve seçici;Bearing life and selector
+tool_calc_bearing_summary;ISO 281 L10 ve L10m ömrü, statik emniyet s0 ve üretici kataloglarından rulman seçimi.;ISO 281 L10 and L10m life, static safety s0 and bearing selection from manufacturer catalogues.
+tool_calc_bearing_keywords;rulman, yatak, ömür, L10, statik emniyet, katalog, seçici, ISO 281;bearing, rolling bearing, life, L10, static safety, catalogue, selector, ISO 281
+tool_calc_plainbearing_title;Kaymalı yatak;Plain bearing
+tool_calc_plainbearing_summary;Hidrodinamik radyal yatak: en küçük film kalınlığı, sıcaklık, sürtünme kaybı ve yağ debisi (ISO 7902).;Hydrodynamic journal bearing: minimum film thickness, temperature, friction loss and oil flow (ISO 7902).
+tool_calc_plainbearing_keywords;kaymalı yatak, hidrodinamik, yağ filmi, film kalınlığı, Sommerfeld, burç, ISO 7902;plain bearing, journal bearing, hydrodynamic, oil film, film thickness, Sommerfeld, bush, ISO 7902
+tool_calc_shaft_title;Mil;Shaft
+tool_calc_shaft_summary;Milin statik ve yorulma dayanımı, çökmesi ve kritik hızı.;Static and fatigue strength, deflection and critical speed of a shaft.
+tool_calc_shaft_keywords;mil, şaft, yorulma, eğilme, burulma, çökme, kritik hız, DIN 743;shaft, fatigue, bending, torsion, deflection, critical speed, DIN 743
+tool_calc_shafthub_title;Mil–göbek bağlantıları;Shaft–hub connections
+tool_calc_shafthub_summary;Kamalı mil, kama ve pres geçme: yüzey basıncı, taşınabilen tork ve gerilmeler.;Spline, key and press fit: surface pressure, transmissible torque and stresses.
+tool_calc_shafthub_keywords;kamalı mil, kama, pres geçme, sıkı geçme, göbek, yüzey basıncı, DIN 5480, DIN 7190;spline, key, press fit, interference fit, hub, surface pressure, DIN 5480, DIN 7190
+tool_calc_bolt_title;Cıvatalı bağlantı ve sıkma torku;Bolted joint and tightening torque
+tool_calc_bolt_summary;Montaj ön yükü, sıkma torku ve eksenel yük altında statik kontrol.;Assembly preload, tightening torque and a static check under an axial load.
+tool_calc_bolt_keywords;cıvata, somun, ön yük, sıkma torku, flanş, bağlantı, VDI 2230;bolt, screw, nut, preload, tightening torque, flange, joint, VDI 2230
+tool_reports_report_title;Rapor;Report
+tool_reports_report_summary;Hesap izinin şekilli HTML raporu ve PDF'i.;The HTML report of the calculation trace with its figures, and its PDF.
+tool_reports_report_keywords;rapor, HTML, PDF, şekil, çıktı, yazdır;report, HTML, PDF, figure, output, print
+tool_reports_excel_title;Excel çalışma kitabı;Excel workbook
+tool_reports_excel_summary;Bütün sonuçlar tek bir .xlsx çalışma kitabında, Excel kurulu olmadan.;Every result in one .xlsx workbook, without Excel installed.
+tool_reports_excel_keywords;Excel, xlsx, tablo, çalışma kitabı, dışa aktar;Excel, xlsx, spreadsheet, workbook, export
+tool_reports_script_title;MATLAB betiği;MATLAB script
+tool_reports_script_summary;Tasarımı yeniden hesaplayan bir MATLAB betiği.;A MATLAB script that computes the design again.
+tool_reports_script_keywords;MATLAB, betik, script, kod, yeniden hesapla;MATLAB, script, code, compute again
+tool_reports_project_title;Proje;Project
+tool_reports_project_summary;Projeyi kaydedin ve açın: tasarımın girdileri ve araçların değerleri tek dosyada.;Save and open the project: the inputs of the design and the values of every tool in one file.
+tool_reports_project_keywords;proje, kaydet, aç, dosya, rgbproj;project, save, open, file, rgbproj

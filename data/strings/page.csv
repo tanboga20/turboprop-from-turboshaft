@@ -1,0 +1,62 @@
+id;tr;en
+page_compute;Hesapla;Compute
+page_from_design;Tasarımdan al;Take from the design
+page_reset;Sıfırla;Reset
+page_copy;Sonucu kopyala;Copy the result
+page_csv;CSV;CSV
+page_excel;Excel;Excel
+page_pdf;PDF;PDF
+page_tip_compute;Girdilerle hesabı yapar: ana sonuç, tablolar, uyarılar ve kontroller sağda görünür.;Computes with the inputs: the main result, the tables, the warnings and the checks appear on the right.
+page_tip_from_design;Gösterilen tasarımın değerlerini bu sayfanın alanlarına yazar. Birden çok takım varsa yanındaki listeden birini seçin.;Writes the values of the shown design into the fields of this page. When there are several sets, choose one from the list next to it.
+page_tip_from_design_none;Değer alınacak bir tasarım yok: önce Motor ve görev aracında Hesapla'ya basın.;There is no design to take values from: first press Compute in the Engine and mission tool.
+page_tip_from_design_failed;Gösterilen tasarım hesabı tamamlanmadı: ondan değer alınamaz.;The shown design run did not complete: no values can be taken from it.
+page_tip_from_design_stale;Tasarımın girdileri sonucundan sonra değişti: değer almadan önce tasarımı yeniden hesaplayın.;The inputs of the design changed after its result: compute the design again before taking values.
+page_tip_from_design_empty;Gösterilen tasarımda bu aracın değer alabileceği bir parça yok.;The shown design has no part this tool can take values from.
+page_tip_from_design_list;Değerleri alınacak takım;The set whose values are taken
+page_tip_reset;Bütün girdileri varsayılan değerlerine döndürür ve sonucu siler.;Returns every input to its default value and clears the result.
+page_reset_confirm;Bütün girdiler varsayılan değerlerine dönsün ve sonuç silinsin mi?;Return every input to its default value and clear the result?
+page_tip_where;Nereden alınır: %s;Where it comes from: %s
+page_tip_range;İzinli aralık: %s;Allowed range: %s
+page_tip_now;Şimdiki değerin kaynağı: %s;Source of the current value: %s
+page_tip_table;Bir hücreye tıklayıp yeni değeri yazın.;Click a cell and type its new value.
+page_source_design;tasarımdan: %s;from the design: %s
+page_no_result;Henüz sonuç yok: girdileri denetleyin ve Hesapla'ya basın.;No result yet: check the inputs and press Compute.
+page_bad_number;'%s' bir sayı olarak okunamadı. Beklenen biçim: ondalık virgül ve isteğe bağlı binlik nokta, örneğin %s.;'%s' could not be read as a number. Expected format: a decimal point and an optional thousands comma, for example %s.
+page_compute_error;Hesap beklenmeyen bir hatayla durdu: %s;The calculation stopped with an unexpected error: %s
+page_draw_error;Çizim beklenmeyen bir hatayla durdu: %s;The drawing stopped with an unexpected error: %s
+page_formula_error;Formül çizilemedi: %s;The formula could not be drawn: %s
+page_taken;Değerler tasarımdan alındı: %s.;Values taken from the design: %s.
+page_inputs;Girdiler;Inputs
+page_results;Sonuçlar;Results
+page_warnings;Uyarılar;Warnings
+page_tip_warnings;Bir uyarıya tıklayınca ilgili alan vurgulanır ve görünür olur.;Click a warning to highlight its field and bring it into view.
+page_checks;Kontroller;Checks
+page_coverage;Kapsam;Coverage
+page_col_quantity;Büyüklük;Quantity
+page_col_value;Değer;Value
+page_col_unit;Birim;Unit
+page_col_method;Yöntem;Method
+page_col_source;Kaynak;Source
+page_col_severity;Önem;Severity
+page_col_message;İleti;Message
+page_col_action;Ne yapabilirsiniz;What you can do
+page_col_field;Alan;Field
+page_col_check;Kontrol;Check
+page_col_state;Durum;State
+page_col_limit;Sınır;Limit
+page_col_reason;Açıklama;Explanation
+page_col_item;Konu;Item
+page_col_why;Gerekçe;Reason
+page_state_pass;Geçti;Passed
+page_state_finding;Bulgu var;Finding
+page_state_not_evaluated;Değerlendirilemedi;Not evaluated
+page_severity_info;Bilgi;Info
+page_severity_warning;Uyarı;Warning
+page_severity_error;Hata;Error
+page_coverage_supported;Destekleniyor;Supported
+page_coverage_partial;Kısmi;Partial
+page_coverage_unsupported;Desteklenmiyor;Not supported
+page_panel_howto;Nasıl kullanılır?;How to use
+page_panel_sources;Değerler nereden alınır?;Where the values come from
+page_panel_formulas;Formüller;Formulas
+page_panel_scope;Varsayımlar ve kapsam;Assumptions and scope

@@ -2,7 +2,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %GEARBOXDESIGNER Preliminary design of turboprop reduction gearboxes: the app window.
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
 %   hidden (tests), GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
-%   folder (gbd.fea.load; tests) and GearboxDesigner(..., 'HistoryFile', file) keeps the
+%   folder (gbd.fea.load; tests), GearboxDesigner(..., 'Tools', T) lists the tools of T in
+%   place of gbd.tools.catalog() (tests; T holds the tools of HOSTED, else gbd:shell:tool)
+%   and GearboxDesigner(..., 'HistoryFile', file) keeps the
 %   run history in file ('' keeps it in memory only). Without it a visible window keeps
 %   it in the user's file, <LOCALAPPDATA>/GearboxDesigner/history.mat (under tempdir when
 %   that folder is not set), and a hidden one in memory only, so tests and the self-test
@@ -10,7 +12,42 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   Opened from the repository folder without gbd_setup (the legacy sizing not on the
 %   path), it runs gbd_setup itself; the executable has its path built in.
 %
-%   Left: the three input steps of the parameter model (gbd.params.Registry): 1 design
+%   The window is a shell of tools. Its title bar holds the menu button (≡, as Ctrl+B),
+%   the header, the search button ("Ara (Ctrl+K)", as Ctrl+K) and the language; under it
+%   the menu (Menu, a uitree) stands beside the content area, and the status bar runs
+%   along the bottom. The menu lists the tools of the catalog (gbd.tools.catalog) under a
+%   node per group, in the order of GROUPS (design, calc, cad, production, reports; a
+%   group without tools is not shown), the NodeData of a node its id; a click on a tool
+%   opens it, a click on a group keeps the open tool. Ctrl+B or the menu button
+%   collapses the menu column to nothing and expands it again. Ctrl+K or the search
+%   button shows the search in place of the menu (a collapsed menu opens while it
+%   shows): the tools whose title, summary or keywords in the language of the interface
+%   hold the text typed, the case and the dotted and dotless i of Turkish folded
+%   (gbd.tools.search), a line each, the list following every key typed. Only an
+%   explicit act opens a tool from it: a click on a line, or Enter on the line chosen in
+%   the list with the arrow keys (where the window gets the key). Enter in the field
+%   and the field losing the focus open nothing (R2023b tells them apart by no event).
+%   Ctrl+K or the search button again, or Esc (where the window gets the key), closes
+%   the search and changes nothing else. The content area shows the title and summary
+%   of the open tool (PageTitle) over its page; every page stands in a borderless panel
+%   in the one cell of the area, only the open tool's visible. Today's pages (HOSTED) are built with the window, as its code
+%   reaches their components at any time (their classes call hostPage); any other page
+%   at its first opening, a calculator's as gbd.tools.CalcPage, any other by the build
+%   of its entry, and kept. Opening a tool tells the page left (shown(P, false)) and
+%   the one opened (shown(P, true)); a language switch relabels every page built, and a
+%   design result shown, dropped or gone stale is told to each (designChanged). The
+%   window opens on the engine and mission (design.engine); a run started there that
+%   gives a design opens the design result, one started on another tool leaves that
+%   tool open. While a result is stale, the tools that show it (STALE_TOOLS) carry the
+%   stale mark in the menu and in the page title. The status bar names the state of the
+%   job: "Hazır", during a run "Hesaplanıyor: M2 aranıyor (2/3)…" (the progress of
+%   gbd.run), then "Son sonuç: 14:32" (the time of ClockFcn) or, in red, "Son hesap
+%   başarısız", and "Hazır" again when "Başlangıç değerleri" or "Hepsini temizle" drops
+%   the result; a page's text (setStatus) or error (reportError) stands until the next
+%   event of the job. The slots other tools add follow it at the right (addStatusSlot).
+%
+%   The engine's page (design.engine), a column of ENGINE_WIDTH pixels: the three input
+%   steps of the parameter model (gbd.params.Registry): 1 design
 %   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
 %   steps 1..k are complete (Registry.stepComplete); as a rule bounds an input only by
 %   inputs of its own or an earlier step (gbd.params.definitions), a conflict never
@@ -55,22 +92,24 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   before the first run; none either when even that cannot be shown, the last result
 %   then dropped), so no view shows a result the others do not; when the views fail
 %   after a run, the result is dropped, and when not even that can be shown the error
-%   alone stands in red under Compute. Middle: tabs with
-%   the summary (a card of the selected design, the lines of gbd.report.summaryText
+%   alone stands in red under Compute. The other pages of the design: the design
+%   result (design.result: a card of the selected design, the lines of gbd.report.summaryText
 %   before its first heading, and the selected design of each group of the result; the
 %   card shows the notice of gbd.lib.studyNotice(res.params, res.arch, lang): the study's
 %   fixed load and layout assumptions, not scaled, when the case leaves the T700 study,
 %   and the CS 23 sentence when MTOW_kg is above 8,618 kg; its height follows an estimate
 %   of its content, its rows, notice and note at the width of the card, and it scrolls
 %   when its content is taller), the comparison of the architectures
-%   (gbd.ui.architectureView: one row per candidate of the run in catalog order, its
+%   (design.arch, gbd.ui.architectureView: one row per candidate of the run in catalog order, its
 %   axis, rotation, state, rank, mass, Δm against the selected design, label and
 %   reason, the row of the selected design highlighted, a forced run's architecture
-%   alone; the whole state of a row the user selects under the table),
-%   the 3-D view, the calculation trace (a
+%   alone; the whole state of a row the user selects under the table, the row
+%   kept over a language switch), the 3-D view (design.view), the calculation trace
+%   (design.trace: a
 %   tree of the steps and the selected entry rendered as in the HTML report,
 %   gbd.report.entryHtml, with its formula image from gbd.report.texImage) and the
-%   outputs (MATLAB script, HTML report, figures). Every view shows a result of
+%   outputs (reports.report: HTML report and figures; reports.script: MATLAB script;
+%   both show the output folder and the message of the outputs). Every view shows a result of
 %   whichever architecture it holds (res.arch) through the describe and the draw of its
 %   entry in the catalog of the run (res.catalog, gbd.arch.catalog, found by
 %   gbd.arch.byCode): the tooth counts
@@ -99,27 +138,27 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   input ("Mimari: otomatik") until a result with a design is shown, then the short
 %   name of its architecture and the word of its label (gbd.arch.labelWord). After a
 %   run, any change of the inputs (Registry.revision) marks the results stale until the
-%   next run. The sixth tab, the history, lists every finished run, newest first, the
+%   next run. The history (design.history) lists every finished run, newest first, the
 %   last 50 (History): its time, inputs (values and sources) and summary (architecture
 %   and mode, teeth, N, mass, or the message of a run without a design), and for the
 %   runs of this session the result without the valid designs of its search. Its
 %   actions on the selected row: load the inputs (the result shown then stale), show
 %   the result (in every view at once, its inputs loaded; a run of an earlier session is
-%   computed again), delete, and clear the history after asking. Its file holds inputs
-%   and summaries only; a missing or unreadable one starts an empty history, and an
+%   computed again; the Design result tool then opens), delete, and clear the history
+%   after asking. Its file holds inputs and summaries only; a missing or unreadable one starts an empty history, and an
 %   entry of another form is left out. A summary that cannot be made (the description
 %   of the result fails) keeps the row with the mass and the messages, and its error is
 %   shown in red under Compute. Two windows may share one file: before each
 %   write a window reads the file again and merges it with its own list by entry (its
 %   time and a random id written with it), so the runs of the other window stay, and a
-%   run deleted or cleared in one window does not come back from the other. The last tab, FEA (T700), needs no run and
-%   is never stale: for the engine study_t700 it shows the audited finite-element
+%   run deleted or cleared in one window does not come back from the other. The FEA
+%   (T700) page (design.fea) needs no run and is never stale: for the engine study_t700 it shows the audited finite-element
 %   results of the earlier project's T700
 %   example (gbd.fea; its detailed design, not the app's preliminary design, as the
 %   sentences above the tree say) and the results not shown with their reasons, for any
 %   other engine a note; a set that cannot be read or a figure that cannot be drawn is a
-%   red message in the tab. Every text comes from the dictionary data/strings.csv
-%   (gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
+%   red message on the page. Every text comes from the dictionary (data/strings.csv and
+%   the files of data/strings, gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
 %   typed numbers are read with gbd.ui.parseNum).
 %
 %   Public methods (test hooks):
@@ -175,15 +214,46 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     file = exportReport(app, folder)    folder: gearbox_design.m (in Turkish),
 %     files = exportFigures(app, folder)  report/index.html and figures/*.png (in the
 %                                   language of the interface). Without folder the
-%                                   folder chosen in the Outputs tab is used, else
+%                                   folder chosen on the output pages is used, else
 %                                   FolderFcn asks (nothing is written when it is
 %                                   cancelled). gbd:app:outputs when there is no
 %                                   result, it is stale, or (figures) it has nothing
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
-%   The components are read-only properties (the FEA tab's FeaTab, FeaIntro, FeaTree and
-%   FeaDetail too, and ArchTab, ArchitectureTable and ArchitectureDetail of the tab of
-%   the architectures), as are Lang, Result (the last gbd.run result that was shown, []
+%   The shell (test hooks):
+%     openTool(app, id)             opens tool id (gbd:shell:tool for an id of no tool)
+%     id = currentTool(app)         the open tool
+%     s = toolTitle(app, id)        the text of its menu node, with the stale mark
+%     P = toolPage(app, id)         its page, and the panel of the page; both build the
+%     h = pageRoot(app, id)         page when it is not yet built
+%     ids = toolIds(app, group)     the tools of group in menu order
+%     ids = builtTools(app)         the tools whose page is built, in menu order
+%     shortcut(app, keys)           'ctrl+k', 'ctrl+b', 'escape' or 'return'; others
+%                                   do nothing
+%     ids = searchTools(app, text)  opens the search with text: the tools it lists
+%     openSearchResult(app, k)      opens the k-th tool the search lists (a click on
+%                                   its line)
+%     tf = isMenuCollapsed(app)
+%     addStatusSlot(app, key, 'Action', fcn)    a slot of the status bar: a button
+%     setStatusSlot(app, key, text, tone, tip)  calling fcn() (a label without
+%     removeStatusSlot(app, key)    Action), its text in tone ('info', 'ok' or 'error')
+%                                   with its tooltip; gbd:shell:slot for a key added
+%                                   twice, unknown or no valid name (isvarname);
+%                                   StatusSlots holds them by key
+%   The context API, what a page reaches the window by (as StubContext.API lists it):
+%   language, designResult, designStale, toolInputs and setToolInputs, toolResult and
+%   setToolResult (by tool id, [] before any), setStatus(app, text, tone),
+%   reportError(app, err), copyText(app, text), askSaveFile(app, ext, name) and
+%   askOpenFile(app, ext) ('' when the user gives up), confirmAction(app, text, yes),
+%   openTool, currentTool, goToInput(app, id) (the engine's page opened, the field of
+%   input id shown as a conflict's link shows it), [ok, why] = printPdf(app, htmlFile,
+%   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone).
+%   The hidden hostPage(app, P) builds a page of today's window in its panel.
+%   The components are read-only properties (FeaIntro, FeaTree and FeaDetail of the FEA
+%   page too, ArchitectureTable and ArchitectureDetail of the comparison, and the
+%   shell's MenuButton, SearchButton, Menu, SearchField, SearchList, PageTitle,
+%   StatusBar and StatusSlots), as are Lang, LastError (the last unexpected error, of a
+%   page, a run or a callback), Result (the last gbd.run result that was shown, []
 %   before the first run or after a result was dropped), RunCount (gbd.run calls),
 %   ProgressDialog (the progress dialog while a run is going on in a visible window),
 %   the hidden ProgressLog (the codes the progress of the last run named, in order),
@@ -195,7 +265,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   ConfirmFcn (default @uiconfirm) what a clearing asks with, ViewFrameFcn (default
 %   drawnow limitrate) what the mouse handlers of the 3-D view draw a frame with, and
 %   ViewClockFcn (default the time in seconds) what they read the time of a wheel event
-%   or a press from: tests replace them.
+%   or a press from, ClockFcn (default the time now) what the status bar reads the time
+%   of a result from, and ClipboardFcn (clipboard), SaveFileFcn (uiputfile), OpenFileFcn
+%   (uigetfile) and PdfFcn (gbd.report.printPdf) what copyText, askSaveFile, askOpenFile
+%   and printPdf act through: tests replace them.
 %   FORMULA_WIDTH is the widest formula line of the trace view, HIGHLIGHT_COLOR the
 %   color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME, VIEW_ZOOM_RANGE,
 %   VIEW_ELEVATION and VIEW_DOUBLE_CLICK the mouse control of the 3-D view.
@@ -204,6 +277,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
         UIFigure
         Header                  % uihtml: the title bar
         LanguageDropDown
+        MenuButton              % the title bar's button that collapses the menu (Ctrl+B)
+        SearchButton            % the title bar's button that opens or closes the search (Ctrl+K)
+        Menu                    % uitree: a node per group, under it a node per tool
+        SearchField             % the text of the search, over the list of its tools
+        SearchList              % the tools found, in place of the menu while searching
+        PageTitle               % the title and summary of the open tool (HTML)
+        StatusBar               % the state of the job, at the left of the status bar
+        StatusSlots = struct()  % key -> the component of each slot of the status bar
+        LastError = []          % the last unexpected error (reportError, a run, a callback)
         StepPanels              % 1x3 uipanel, one per input step
         StepStatus              % 1x3 uilabel (HTML): complete, missing inputs, conflict or locked
         MessageLabels           % 1x3 uilabel: notes on what a field could not take (red)
@@ -217,13 +299,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ComputeButton
         InitialValuesButton     % "Başlangıç değerleri": the T700 study
         ClearAllButton          % "Hepsini temizle": a fresh window, after asking
-        TabGroup
-        SummaryTab
-        ArchTab                 % the comparison of the architectures of the run
-        ViewTab
-        TraceTab
-        OutputTab
-        HistoryTab
         HistoryTable            % one row per run, newest first
         HistoryLoadButton
         HistoryShowButton
@@ -244,9 +319,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ScriptButton
         ReportButton
         FiguresButton
-        OutputStatus
-        FeaTab
-        FeaIntro                % the sentences above the FEA tree: frame, source, reproduction
+        OutputStatus            % the message of the outputs on the report's page
+        ScriptFolderField       % the output folder and the message on the script's page
+        ScriptFolderButton
+        ScriptStatus
+        FeaIntro               % the sentences above the FEA tree: frame, source, reproduction
         FeaTree
         FeaDetail               % uihtml: the selected FEA item or the results not shown
         Lang = 'tr'             % language of the interface
@@ -269,6 +346,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % view draw a frame with (tests replace it)
         ViewClockFcn = @() posixtime(datetime('now'))  % the time in seconds the 3-D
                                 % view reads for a wheel event or a press (tests replace it)
+        ClockFcn = @() datetime('now')          % the time of the last result (status bar)
+        ClipboardFcn = @(text) clipboard('copy', text)  % copyText
+        SaveFileFcn = @uiputfile                % askSaveFile: (filter, title, name)
+        OpenFileFcn = @uigetfile                % askOpenFile: (filter, title)
+        PdfFcn = @gbd.report.printPdf           % printPdf: (htmlFile, pdfFile)
     end
 
     properties (Constant)
@@ -318,7 +400,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ViewLastPress = []      % the last left press on the 3-D view: time, pixel and
                                 % how far its drag went; [] after any other press
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
-        FeaShown = {}           % the {engine_id, Lang} the FEA tab was built for
+        FeaShown = {}           % the {engine_id, Lang} the FEA page was built for
         FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
                                 % item (gbd.fea.figureImage), kept for the session
         StepsGrid               % the scrollable grid of the three steps
@@ -326,12 +408,27 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistorySynced = {}      % keys of the entries of the file when this window last
                                 % read or wrote it (historyKeys)
         HighlightTimer = []     % ends the highlight of a field
-        ArchView                % gbd.ui.architectureView in the tab of the architectures
+        ArchView                % gbd.ui.architectureView on the comparison's page
         ReadBy = struct()       % input id -> the codes of the architectures that read it
         UnlockedStep = 0        % a locked step opened from a conflict, while the
         UnlockedRevision = NaN  % inputs are those it was opened with
         Explained = struct()    % Registry.explain of each conflict, per id, while the
         ExplainedRevision = NaN % inputs are those of this revision
+        Tools                   % the catalog of the window's tools, in menu order
+        Pages                   % tool id -> its page (gbd.tools.Page), once built
+        MenuNodes               % tool or group id -> its node of the menu
+        ToolInputs              % tool id -> its inputs (toolInputs)
+        ToolResults             % tool id -> its last result (toolResult)
+        Current = ''            % the id of the open tool
+        MenuOpen = true         % the menu as the user left it (Ctrl+B)
+        SearchOpen = false      % the search shows in place of the menu
+        Body                    % the grid of the menu column and the content area
+        SideGrid                % the grid of the menu column: the search field, the menu
+        PageArea                % the one cell every page's panel stands in
+        StatusMessage           % the text of the status bar: @(lang) or text of one
+                                % language, and its tone
+        ResultVersion = 0       % counts the results shown and dropped
+        DesignSeen = [0 0]      % ResultVersion and staleness the pages were last told of
     end
 
     properties (Constant, Access = private)
@@ -347,9 +444,19 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
-        FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
+        FEA_TREE_WIDTH = 320                % tree column of the FEA page, pixels
         VIEW_MARGIN = 1.04                  % room around the sphere of a fitted 3-D view
         VIEW_DISTANCE = 20                  % camera of the 3-D view, sphere radii away
+        STATUS_BG = [0.910 0.925 0.945]     % the status bar
+        MENU_WIDTH = 260                    % the menu column, pixels (0 collapsed)
+        ENGINE_WIDTH = 560                  % the column of the input steps, pixels
+        GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
+        HOSTED = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
+            'design.trace', 'design.history', 'design.fea', 'reports.report', ...
+            'reports.script'}               % the pages built with the window (hostPage)
+        STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
+            'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
+        START_TOOL = 'design.engine'
     end
 
     % ================================================================ public
@@ -359,10 +466,26 @@ classdef GearboxDesigner < matlab.apps.AppBase
             p.addParameter('Visible', 'on', @(v) any(strcmp(char(v), {'on', 'off'})));
             p.addParameter('FeaFolder', '');        % '' for the app's own FEA set
             p.addParameter('HistoryFile', '');      % '' keeps the history in memory only
+            p.addParameter('Tools', []);            % [] for gbd.tools.catalog()
             p.parse(varargin{:});
             if ~isdeployed && exist('rgb_search', 'file') ~= 2
                 gbd_setup();                        % opened without it: the legacy sizing
             end
+            T = p.Results.Tools;
+            if isempty(T)
+                T = gbd.tools.catalog();
+            end
+            missing = setdiff(app.HOSTED, {T.id}, 'stable');
+            if ~isempty(missing)
+                error('gbd:shell:tool', 'Tools lacks %s, whose pages the window hosts.', ...
+                    strjoin(missing, ', '));
+            end
+            app.Tools = menuOrder(T, app.GROUPS);
+            app.Pages = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.ToolInputs = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.ToolResults = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.StatusMessage = struct('text', @(lang) gbd.ui.str('shell_status_ready', lang), ...
+                'tone', 'info');
             app.HistoryFile = char(p.Results.HistoryFile);
             if any(strcmp(p.UsingDefaults, 'HistoryFile')) && strcmp(char(p.Results.Visible), 'on')
                 app.HistoryFile = defaultHistoryFile();     % the user's, for a visible window
@@ -372,7 +495,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
             app.Engines = gbd.lib.engines();
-            try                                     % a set it cannot read: its tab says why
+            try                                     % a set it cannot read: its page says why
                 app.Fea = gbd.fea.load(p.Results.FeaFolder);
             catch err
                 app.Fea = err;
@@ -384,6 +507,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             registerApp(app, app.UIFigure);
             refresh(app);
             renderResults(app, []);
+            openTool(app, app.START_TOOL);
             app.UIFigure.Visible = char(p.Results.Visible);
             if nargout == 0
                 clear app
@@ -437,9 +561,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if app.Busy || ~isComputeEnabled(app)
                 return
             end
+            from = app.Current;
             app.Busy = true;
             app.OutputMessage = [];                 % it named the files of the last run
-            showOutputMessage(app);
+            refreshOutputMessage(app);
+            setJobStatus(app, @(lang) gbd.ui.str('ui_computing', lang), 'info');
+            failed = false;
             try
                 app.RunError = '';
                 app.RunErrorKind = '';
@@ -460,6 +587,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     return
                 end
                 noteRunError(app, err, 'compute');
+                failed = true;
             end
             if ~isempty(app.ProgressDialog) && isvalid(app.ProgressDialog)
                 close(app.ProgressDialog);
@@ -470,12 +598,24 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 refresh(app);
             catch err                               % the views of the result failed after
                 noteRunError(app, err, 'compute');  % all: none is shown, the error in red
+                failed = true;
                 try
                     dropResult(app);
                     refresh(app);
                 catch                               % not even the views without a result:
                     showErrorStatus(app, true);     % the error alone, Compute on again
                 end
+            end
+            % the status bar: the time of the result, or the failure; a run started on
+            % the engine's page that gave a design opens its result
+            if ~failed && ~isempty(app.Result) && app.Result.ok
+                time = char(app.ClockFcn(), 'HH:mm');
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('shell_status_last', lang), time), 'info');
+                if strcmp(from, 'design.engine')
+                    openTool(app, 'design.result');
+                end
+            else
+                setJobStatus(app, @(lang) gbd.ui.str('shell_status_failed', lang), 'error');
             end
         end
 
@@ -539,14 +679,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function showHistoryResult(app, r)
             % Run r of the history in every result view at once, its inputs loaded: the
             % result it keeps (a run of this session), current as its inputs are again;
-            % a run of an earlier session is computed again.
+            % a run of an earlier session is computed again. Either way the Design result
+            % tool opens when there is a design to show.
             if app.Busy
                 return
             end
             e = app.History(r);
             loadHistoryInputs(app, r);
-            if isempty(e.result)
+            if isempty(e.result)                    % computed again: its design shown
                 compute(app);
+                if ~isempty(app.Result) && app.Result.ok && ~resultsStale(app)
+                    openTool(app, 'design.result');
+                end
                 return
             end
             res = e.result;
@@ -554,10 +698,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.RunError = '';
             app.RunErrorKind = '';
             app.OutputMessage = [];
-            showOutputMessage(app);
+            refreshOutputMessage(app);
             showResult(app, res);
             refresh(app);
-            app.TabGroup.SelectedTab = app.SummaryTab;
+            openTool(app, 'design.result');
         end
 
         function deleteHistoryEntry(app, r)
@@ -605,7 +749,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refreshHistory(app, true);
             refresh(app);                           % the notes under the steps too
             relabelResults(app);
-            showOutputMessage(app);
+            refreshOutputMessage(app);
+            refreshStatus(app);
+            for P = values(app.Pages)               % the pages of their own: their texts
+                try
+                    relabel(P{1});
+                catch err
+                    reportError(app, err);
+                end
+            end
+            if app.SearchOpen
+                fillSearch(app, app.SearchField.Value);
+            end
         end
 
         function exportScreenshot(app, file)
@@ -711,17 +866,369 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
     end
 
+    % ================================================================ the shell (test hooks)
+    methods (Access = public)
+        function ids = toolIds(app, group)
+            % The tools of group in menu order.
+            ids = reshape({app.Tools(strcmp({app.Tools.group}, group)).id}, 1, []);
+        end
+
+        function ids = builtTools(app)
+            % The tools whose page is built, in menu order.
+            ids = reshape({app.Tools.id}, 1, []);
+            ids = ids(isKey(app.Pages, ids));
+        end
+
+        function P = toolPage(app, id)
+            % The page of tool id, built at its first call in a borderless panel, hidden,
+            % in the one cell of the content area: a calculator's as the standard page
+            % (gbd.tools.CalcPage), any other by the build of its entry. A page that
+            % cannot be built leaves no panel.
+            e = toolEntry(app, id);
+            if isKey(app.Pages, e.id)
+                P = app.Pages(e.id);
+                return
+            end
+            panel = uipanel(app.PageArea, 'BorderType', 'none', 'Visible', 'off', ...
+                'BackgroundColor', app.BG);
+            place(panel, 1, 1);
+            app.PageArea.RowHeight = {'1x'};    % the grid grew a row for the new panel
+            app.PageArea.ColumnWidth = {'1x'};
+            try
+                if isempty(e.build)
+                    P = gbd.tools.CalcPage(panel, app, e);
+                else
+                    P = e.build(panel, app);
+                end
+            catch err
+                delete(panel);
+                rethrow(err);
+            end
+            app.Pages(e.id) = P;
+        end
+
+        function h = pageRoot(app, id)
+            % The panel of tool id's page (built when it is not yet).
+            h = toolPage(app, id).Root;
+        end
+
+        function s = toolTitle(app, id)
+            % The text of tool id in the menu: its title, with the stale mark on a tool
+            % that shows the design result while that result is stale.
+            e = toolEntry(app, id);
+            s = app.MenuNodes(e.id).Text;
+        end
+
+        function shortcut(app, keys)
+            % The keys of a shortcut: 'ctrl+k' opens the search, empty, and closes it
+            % when it shows, changing nothing else (the search button is the same);
+            % 'ctrl+b' collapses or expands the menu (closing the search); 'escape'
+            % closes the search and changes nothing else; 'return', while the search
+            % shows, opens the line chosen in its list (none chosen: nothing). Other
+            % keys do nothing.
+            switch lower(char(keys))
+                case 'ctrl+k'
+                    if app.SearchOpen
+                        closeSearch(app);
+                    else
+                        searchTools(app, '');
+                    end
+                case 'ctrl+b'
+                    app.MenuOpen = ~app.MenuOpen;
+                    closeSearch(app);
+                case 'escape'
+                    closeSearch(app);
+                case 'return'
+                    openChosenResult(app);
+            end
+        end
+
+        function ids = searchTools(app, text)
+            % The search opened in place of the menu with text in its field: the tools
+            % found, as gbd.tools.search ranks them in the language of the interface.
+            openSearch(app);
+            app.SearchField.Value = char(text);
+            ids = fillSearch(app, text);
+        end
+
+        function openSearchResult(app, k)
+            % The k-th tool the search lists opened; nothing when there is no such tool.
+            ids = app.SearchList.ItemsData;
+            if app.SearchOpen && k >= 1 && k <= numel(ids) && ~isempty(ids{k})
+                openTool(app, ids{k});
+            end
+        end
+
+        function tf = isMenuCollapsed(app)
+            % The menu column has no width (the search opens it while it shows).
+            tf = isequal(app.Body.ColumnWidth{1}, 0);
+        end
+
+        function addStatusSlot(app, key, varargin)
+            % A slot of the status bar after the others: a button calling fcn() with
+            % ('Action', fcn), else a label; empty until setStatusSlot.
+            p = inputParser;
+            p.addParameter('Action', [], @(f) isempty(f) || isa(f, 'function_handle'));
+            p.parse(varargin{:});
+            key = char(key);
+            if ~isvarname(key) || isfield(app.StatusSlots, key)
+                error('gbd:shell:slot', 'The status bar has a slot %s already, or that is no key.', key);
+            end
+            grid = app.StatusBar.Parent;
+            n = numel(grid.ColumnWidth) + 1;
+            grid.ColumnWidth{n} = 'fit';
+            action = p.Results.Action;
+            if isempty(action)
+                h = uilabel(grid, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED);
+            else
+                h = uibutton(grid, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED, ...
+                    'ButtonPushedFcn', @(~, ~) onSlotPressed(app, action));
+            end
+            place(h, 1, n);
+            grid.RowHeight = {'1x'};
+            app.StatusSlots.(key) = h;
+        end
+
+        function setStatusSlot(app, key, text, tone, tip)
+            % The text, its tone ('info', 'ok' or 'error') and the tooltip of slot key.
+            h = statusSlot(app, key);
+            h.Text = text;
+            h.FontColor = toneColor(app, tone);
+            h.Tooltip = tip;
+        end
+
+        function removeStatusSlot(app, key)
+            % Slot key gone, the slots after it moved left.
+            h = statusSlot(app, key);
+            grid = h.Parent;
+            column = h.Layout.Column;
+            delete(h);
+            app.StatusSlots = rmfield(app.StatusSlots, char(key));
+            for f = reshape(fieldnames(app.StatusSlots), 1, [])
+                s = app.StatusSlots.(f{1});
+                if s.Layout.Column > column
+                    s.Layout.Column = s.Layout.Column - 1;
+                end
+            end
+            grid.ColumnWidth(end) = [];             % the slots' columns are all 'fit'
+        end
+    end
+
+    % ================================================================ the context API
+    % What a page reaches the window by (StubContext stands in for it in the tests).
+    methods (Access = public)
+        function lang = language(app)
+            lang = app.Lang;
+        end
+
+        function res = designResult(app)
+            res = app.Result;
+        end
+
+        function tf = designStale(app)
+            tf = resultsStale(app);
+        end
+
+        function S = toolInputs(app, id)
+            % The inputs of tool id; [] before any.
+            S = [];
+            if isKey(app.ToolInputs, id)
+                S = app.ToolInputs(id);
+            end
+        end
+
+        function setToolInputs(app, id, S)
+            app.ToolInputs(id) = S;
+        end
+
+        function out = toolResult(app, id)
+            % The last result of tool id in this session; [] before any.
+            out = [];
+            if isKey(app.ToolResults, id)
+                out = app.ToolResults(id);
+            end
+        end
+
+        function setToolResult(app, id, out)
+            app.ToolResults(id) = out;
+        end
+
+        function setStatus(app, text, tone)
+            % The text of the status bar in tone ('info', 'ok' or 'error'), until the
+            % next event of the job.
+            setJobStatus(app, char(text), tone);
+        end
+
+        function reportError(app, err)
+            % An unexpected error of a page: kept as LastError, its message red in the
+            % status bar.
+            app.LastError = err;
+            message = err.message;
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('ui_status_error', lang), message), 'error');
+        end
+
+        function copyText(app, text)
+            app.ClipboardFcn(text);
+        end
+
+        function file = askSaveFile(app, ext, name)
+            % The file to write, asked with SaveFileFcn: the filter of the extension ext
+            % ('.csv'), name the name it suggests; '' when the user gives up.
+            [f, folder] = app.SaveFileFcn({['*' char(ext)]}, gbd.ui.str('shell_save_title', app.Lang), ...
+                char(name));
+            file = pickedFile(app, f, folder);
+        end
+
+        function file = askOpenFile(app, ext)
+            % The file to read, asked with OpenFileFcn for the extension ext; '' when the
+            % user gives up.
+            [f, folder] = app.OpenFileFcn({['*' char(ext)]}, gbd.ui.str('shell_open_title', app.Lang));
+            file = pickedFile(app, f, folder);
+        end
+
+        function tf = confirmAction(app, text, yes)
+            % The user agrees (ConfirmFcn, uiconfirm by default) to the action text, whose
+            % button reads yes.
+            options = {char(yes), gbd.ui.str('ui_cancel', app.Lang)};
+            answer = app.ConfirmFcn(app.UIFigure, char(text), gbd.ui.str('ui_confirm_title', app.Lang), ...
+                'Options', options, 'DefaultOption', 2, 'CancelOption', 2, 'Icon', 'warning');
+            tf = strcmp(answer, options{1});
+        end
+
+        function openTool(app, id)
+            % Tool id opened: its page built when it is not yet, the page left hidden
+            % (shown(P, false)), this one shown (shown(P, true)), its menu node selected,
+            % the page title its own; the search closes. gbd:shell:tool for an unknown id.
+            e = toolEntry(app, id);
+            closeSearch(app);
+            if ~strcmp(e.id, app.Current)
+                P = toolPage(app, e.id);
+                if ~isempty(app.Current)
+                    if strcmp(app.Current, 'design.view')
+                        endViewDrag(app);
+                    end
+                    Q = app.Pages(app.Current);
+                    Q.Root.Visible = 'off';
+                    shown(Q, false);
+                end
+                P.Root.Visible = 'on';
+                app.Current = e.id;
+                shown(P, true);
+            end
+            selectMenuNode(app);
+            refreshPageTitle(app);
+        end
+
+        function id = currentTool(app)
+            id = app.Current;
+        end
+
+        function goToInput(app, id)
+            % The field of input id shown on the engine's page, opened first: its step
+            % opened when it is locked, scrolled into view, the focus in it (in a visible
+            % window) and the field and its allowed range highlighted for about three
+            % seconds; nothing for an id that is no input.
+            d = app.Defs(strcmp({app.Defs.id}, id));
+            if isempty(d) || strcmp(d.kind, 'derived')
+                return
+            end
+            openTool(app, 'design.engine');
+            k = d.step;
+            if ~app.isStepOpen(k)
+                app.UnlockedStep = k;
+                app.UnlockedRevision = app.Reg.revision();
+                setIf(app.StepPanels(k), 'Enable', 'on');
+            end
+            h = app.Fields.(id);
+            try
+                scroll(app.StepsGrid, h);
+            catch                                   % a component it cannot scroll to:
+                try                                 % its step
+                    scroll(app.StepsGrid, app.StepPanels(k));
+                catch
+                end
+            end
+            if strcmp(app.UIFigure.Visible, 'on')
+                try
+                    focus(h);
+                catch                               % a component that takes no focus
+                end
+            end
+            endHighlight(app);
+            app.Highlighted = id;
+            h.BackgroundColor = app.HIGHLIGHT_COLOR;
+            if isfield(app.Ranges, id)
+                app.Ranges.(id).BackgroundColor = app.HIGHLIGHT_COLOR;
+            end
+            app.HighlightTimer = timer('StartDelay', 3, 'ExecutionMode', 'singleShot', ...
+                'TimerFcn', @(~, ~) endHighlightIfOpen(app), 'StopFcn', @(t, ~) delete(t));
+            start(app.HighlightTimer);
+        end
+
+        function [ok, why] = printPdf(app, htmlFile, pdfFile)
+            % htmlFile printed to pdfFile with PdfFcn; why '' or why it was not.
+            [ok, why] = app.PdfFcn(htmlFile, pdfFile);
+        end
+
+        function folder = outputFolder(app)
+            % The output folder the report's and the script's pages share; '' for none.
+            folder = app.OutputFolder;
+        end
+
+        function folder = chooseOutputFolder(app)
+            % The output folder asked with FolderFcn; '' when the user gives up, the
+            % folder then as it was.
+            folder = chooseFolder(app);
+        end
+
+        function showOutputMessage(app, text, tone)
+            % The message of the output pages: text in tone ('info', 'ok' or 'error').
+            setOutputMessage(app, char(text), toneColor(app, tone));
+        end
+    end
+
+    % ================================================================ hosting today's pages
+    methods (Hidden)
+        function hostPage(app, P)
+            % The components of a page of today's window built in its panel P.Root (the
+            % thin classes of gbd.tools.design and gbd.tools.reports call this).
+            root = P.Root;
+            switch P.Id
+                case 'design.engine'
+                    buildEnginePage(app, root);
+                case 'design.arch'
+                    buildArchPage(app, root);
+                case 'design.result'
+                    buildResultPage(app, root);
+                case 'design.view'
+                    buildViewPage(app, root);
+                case 'design.trace'
+                    buildTracePage(app, root);
+                case 'design.history'
+                    buildHistoryPage(app, root);
+                case 'design.fea'
+                    buildFeaPage(app, root);
+                case 'reports.report'
+                    buildReportPage(app, root);
+                case 'reports.script'
+                    buildScriptPage(app, root);
+                otherwise
+                    error('gbd:shell:tool', 'The window hosts no page of the tool %s.', P.Id);
+            end
+        end
+    end
+
     % ================================================================ mouse of the 3-D view
     methods (Hidden)
         function viewPress(app, pos, kind)
             % A button pressed at pos (figure pixels) with the SelectionType kind. Over
-            % the 3-D view, its tab selected and a drawing shown: 'normal' (left button)
+            % the 3-D view, its tool open and a drawing shown: 'normal' (left button)
             % starts a rotation, 'alt' (right button) and 'extend' (shift + left, middle
             % button) a pan, a double-click resets the view. R2023b gives 'open' only to
             % a second press on the very same pixel within 400 ms, so a second left
             % press within VIEW_DOUBLE_CLICK seconds and pixels of a first one whose
             % drag went no farther is a double-click too. Elsewhere nothing, so the
-            % other tabs and controls keep their mouse. A press ends a drag whose
+            % other pages and controls keep their mouse. A press ends a drag whose
             % release never came.
             endViewDrag(app);
             last = app.ViewLastPress;
@@ -826,30 +1333,104 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ building
     methods (Access = private)
         function createComponents(app)
+            % The shell: the title bar, the menu column beside the content area, the
+            % status bar; then today's pages, each in its panel (toolPage, hostPage),
+            % hidden until its tool opens.
             fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
             fig.CloseRequestFcn = @(~, ~) delete(app);
+            fig.WindowKeyPressFcn = @(~, e) onKey(app, e);
             app.UIFigure = fig;
             bindText(app, fig, 'Name', 'ui_title');
-            main = uigridlayout(fig, [2 2], 'RowHeight', {56, '1x'}, 'ColumnWidth', {560, '1x'}, ...
-                'Padding', [0 0 0 0], 'RowSpacing', 0, 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
+            main = uigridlayout(fig, [3 1], 'RowHeight', {56, '1x', 24}, 'Padding', [0 0 0 0], ...
+                'RowSpacing', 0, 'BackgroundColor', app.BG);
 
-            % ---- title bar: the HTML header and the language
-            top = uigridlayout(main, [1 2], 'ColumnWidth', {'1x', 140}, 'Padding', [0 0 0 0], ...
+            % ---- title bar: the menu button, the HTML header, the search, the language
+            top = uigridlayout(main, [1 4], 'ColumnWidth', {52, '1x', 150, 140}, 'Padding', [0 0 0 0], ...
                 'ColumnSpacing', 0, 'BackgroundColor', app.HEAD);
-            top.Layout.Row = 1;
-            top.Layout.Column = [1 2];
+            box = uigridlayout(top, [1 1], 'Padding', [10 12 6 12], 'BackgroundColor', app.HEAD);
+            app.MenuButton = uibutton(box, 'Text', '≡', 'FontSize', 18, 'FontWeight', 'bold', ...
+                'FontColor', app.WHITE, 'BackgroundColor', [0.180 0.310 0.471], ...
+                'ButtonPushedFcn', @(~, ~) shortcut(app, 'ctrl+b'));
+            bindText(app, app.MenuButton, 'Tooltip', 'shell_menu');
             app.Header = uihtml(top);               % its badge follows the run (refreshHeader)
+            box = uigridlayout(top, [1 1], 'Padding', [6 14 6 14], 'BackgroundColor', app.HEAD);
+            app.SearchButton = uibutton(box, 'FontColor', app.WHITE, ...
+                'BackgroundColor', [0.180 0.310 0.471], 'ButtonPushedFcn', @(~, ~) shortcut(app, 'ctrl+k'));
+            bindText(app, app.SearchButton, 'Text', 'shell_search');
+            bindText(app, app.SearchButton, 'Tooltip', 'shell_search_tip');
             box = uigridlayout(top, [1 1], 'Padding', [10 14 18 14], 'BackgroundColor', app.HEAD);
             app.LanguageDropDown = uidropdown(box, 'ItemsData', {'tr', 'en'}, 'Value', 'tr', ...
                 'Items', {gbd.ui.str('ui_lang_tr', 'tr'), gbd.ui.str('ui_lang_en', 'tr')}, ...
                 'FontColor', app.WHITE, 'BackgroundColor', [0.180 0.310 0.471], ...
                 'ValueChangedFcn', @(~, e) onLanguageChosen(app, e.Value));
 
-            % ---- left: the three steps, then the run
-            left = uigridlayout(main, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
+            % ---- body: the menu column (the search over it while it shows), the content
+            app.Body = uigridlayout(main, [1 2], 'ColumnWidth', {app.MENU_WIDTH, '1x'}, ...
+                'Padding', [0 0 0 0], 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
+            side = uigridlayout(app.Body, [2 1], 'RowHeight', {0, '1x'}, 'Padding', [8 10 8 10], ...
+                'RowSpacing', 6, 'BackgroundColor', app.WHITE);
+            app.SideGrid = side;
+            app.SearchField = place(uieditfield(side, 'text', 'Visible', 'off', ...
+                'ValueChangingFcn', @(~, e) onSearchTyped(app, e.Value), ...
+                'ValueChangedFcn', @(~, e) onSearchTyped(app, e.Value)), 1, 1);
+            bindText(app, app.SearchField, 'Placeholder', 'shell_search_placeholder');
+            app.SearchList = place(uilistbox(side, 'Items', {}, 'Visible', 'off', 'FontSize', 12.5, ...
+                'ClickedFcn', @(~, e) onSearchClicked(app, e)), 2, 1);
+            buildMenu(app, side);
+            content = uigridlayout(app.Body, [2 1], 'RowHeight', {'fit', '1x'}, 'Padding', [0 0 0 0], ...
+                'RowSpacing', 0, 'BackgroundColor', app.BG);
+            head = uigridlayout(content, [1 1], 'Padding', [16 8 16 8], 'BackgroundColor', app.WHITE);
+            app.PageTitle = uilabel(head, 'Text', '', 'Interpreter', 'html', 'WordWrap', 'on', ...
+                'FontSize', 12.5, 'FontColor', app.INK);
+            app.PageArea = uigridlayout(content, [1 1], 'Padding', [0 0 0 0], 'BackgroundColor', app.BG);
+
+            % ---- status bar: the state of the job, then the slots other tools add
+            status = uigridlayout(main, [1 1], 'ColumnWidth', {'1x'}, 'Padding', [12 2 12 2], ...
+                'ColumnSpacing', 14, 'BackgroundColor', app.STATUS_BG);
+            app.StatusBar = uilabel(status, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED);
+
+            % ---- today's pages, built with the window: its code reaches them any time
+            for id = app.HOSTED
+                toolPage(app, id{1});
+            end
+            applyTexts(app);
+            refreshMenu(app);
+            refreshStatus(app);
+            refreshHistory(app, false);
+        end
+
+        function buildMenu(app, side)
+            % The menu: a node per group of the catalog that has tools, in the order of
+            % GROUPS, under it a node per tool; NodeData the id of either. Expanded.
+            app.Menu = place(uitree(side, 'FontSize', 13, ...
+                'SelectionChangedFcn', @(~, e) onMenuSelected(app, e)), 2, 1);
+            app.MenuNodes = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            groups = gobjects(1, 0);
+            for g = app.GROUPS
+                mine = app.Tools(strcmp({app.Tools.group}, g{1}));
+                if isempty(mine)
+                    continue
+                end
+                node = uitreenode(app.Menu, 'NodeData', g{1});
+                app.MenuNodes(g{1}) = node;
+                groups(end + 1) = node; %#ok<AGROW>
+                for t = mine
+                    app.MenuNodes(t.id) = uitreenode(node, 'NodeData', t.id);
+                end
+            end
+            addStyle(app.Menu, uistyle('FontWeight', 'bold'), 'node', groups);
+            expand(app.Menu, 'all');
+            side.RowHeight = {0, '1x'};             % the grid grew a row for the tree
+        end
+
+        function buildEnginePage(app, root)
+            % The engine's page: the three input steps and, under them, the run, in a
+            % column of ENGINE_WIDTH pixels (the widths their rows and the estimate of
+            % the conflict lists take).
+            page = uigridlayout(root, [1 2], 'ColumnWidth', {app.ENGINE_WIDTH, '1x'}, ...
+                'Padding', [0 0 0 0], 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
+            left = uigridlayout(page, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
                 'RowSpacing', 0, 'BackgroundColor', app.WHITE);
-            left.Layout.Row = 2;
-            left.Layout.Column = 1;
             % each step's panel, then the list of its conflicts (rows 2k-1 and 2k; a list
             % without conflicts has no height, its spacing keeping 10 px between panels)
             steps = uigridlayout(left, [6 1], 'RowHeight', {'fit', 0, 'fit', 0, 'fit', 0}, ...
@@ -881,20 +1462,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 'ButtonPushedFcn', @(~, ~) onResetButton(app, 'blank'));
             bindText(app, app.ClearAllButton, 'Text', 'ui_reset_blank');
             bindText(app, app.ClearAllButton, 'Tooltip', 'ui_tip_reset_blank');
-
-            % ---- middle: the results
-            app.TabGroup = uitabgroup(main);
-            app.TabGroup.Layout.Row = 2;
-            app.TabGroup.Layout.Column = 2;
-            createSummaryTab(app);
-            createArchTab(app);
-            createViewTab(app);
-            createTraceTab(app);
-            createOutputTab(app);
-            createHistoryTab(app);
-            createFeaTab(app);
-            applyTexts(app);
-            refreshHistory(app, false);
         end
 
         function createStep(app, parent, k)
@@ -1024,9 +1591,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
         end
 
-        function createSummaryTab(app)
-            app.SummaryTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            g = uigridlayout(app.SummaryTab, [3 1], 'RowHeight', {104, 'fit', '1x'}, ...   % renderCard sets row 1
+        function buildResultPage(app, root)
+            % The design result: the card of the selected design, the table of the
+            % selected design of each group.
+            g = uigridlayout(root, [3 1], 'RowHeight', {104, 'fit', '1x'}, ...   % renderCard sets row 1
                 'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', app.BG);
             app.ResultCard = uihtml(g);
             title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
@@ -1038,16 +1606,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 'ui_col_state'}, 'UniformOutput', false));
         end
 
-        function createArchTab(app)
-            % The comparison of the architectures of a run (gbd.ui.architectureView); its
-            % title, stale or not, comes from refreshRun.
-            app.ArchTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
-            app.ArchView = gbd.ui.architectureView(app.ArchTab);
+        function buildArchPage(app, root)
+            % The comparison of the architectures of a run (gbd.ui.architectureView).
+            app.ArchView = gbd.ui.architectureView(root);
             app.ArchitectureTable = app.ArchView.table;
             app.ArchitectureDetail = app.ArchView.detail;
         end
 
-        function createViewTab(app)
+        function buildViewPage(app, root)
             % The 3-D view: its caption, the line of its mouse actions with the reset
             % button, then a borderless panel holding the axes and, over it in the same
             % cell, the transparent axes of its legend. The figure's mouse callbacks act
@@ -1056,8 +1622,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % axes, so the caption and the line share one grid in the 'fit' row; and a
             % zoomed or panned drawing paints over the whole grid of its axes, so the
             % axes sit in a panel, which keeps the drawing in its cell.
-            app.ViewTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
-            g = uigridlayout(app.ViewTab, [2 1], 'RowHeight', {'fit', '1x'}, ...
+            g = uigridlayout(root, [2 1], 'RowHeight', {'fit', '1x'}, ...
                 'Padding', [14 10 14 6], 'RowSpacing', 4, 'BackgroundColor', app.WHITE);
             head = place(uigridlayout(g, [2 2], 'RowHeight', {'fit', 'fit'}, ...
                 'ColumnWidth', {'1x', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 4, ...
@@ -1086,49 +1651,69 @@ classdef GearboxDesigner < matlab.apps.AppBase
             fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
         end
 
-        function createTraceTab(app)
-            app.TraceTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            g = uigridlayout(app.TraceTab, [1 2], 'ColumnWidth', {250, '1x'}, ...
+        function buildTracePage(app, root)
+            g = uigridlayout(root, [1 2], 'ColumnWidth', {250, '1x'}, ...
                 'Padding', [10 10 10 10], 'ColumnSpacing', 10, 'BackgroundColor', app.BG);
             app.TraceTree = uitree(g, 'FontSize', 12.5, ...
                 'SelectionChangedFcn', @(~, e) onTraceSelected(app, e));
             app.TraceDetail = uihtml(g);
         end
 
-        function createOutputTab(app)
-            app.OutputTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
-            g = uigridlayout(app.OutputTab, [6 3], 'RowHeight', {'fit', 30, 36, 36, 36, '1x'}, ...
+        function buildReportPage(app, root)
+            % The report's page: the outputs' sentence, the output folder, the HTML
+            % report and the figures, the message of the outputs (OutputStatus). The
+            % folder and the message are those of the script's page too.
+            g = outputGrid(app, root, 2);
+            [app.OutputFolderField, app.OutputFolderButton] = folderRow(app, g);
+            app.ReportButton = outputRow(app, g, 'report', 3);
+            app.FiguresButton = outputRow(app, g, 'figures', 4);
+            app.OutputStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
+                5, [1 3]);
+        end
+
+        function buildScriptPage(app, root)
+            % The script's page: the outputs' sentence, the output folder, the MATLAB
+            % script, the message of the outputs.
+            g = outputGrid(app, root, 1);
+            [app.ScriptFolderField, app.ScriptFolderButton] = folderRow(app, g);
+            app.ScriptButton = outputRow(app, g, 'script', 3);
+            app.ScriptStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
+                4, [1 3]);
+        end
+
+        function g = outputGrid(app, root, n)
+            % The grid of an output page with n outputs: the outputs' sentence, the
+            % folder, a row per output, the message.
+            g = uigridlayout(root, [3 + n, 3], 'RowHeight', [{'fit', 30}, repmat({36}, 1, n), {'1x'}], ...
                 'ColumnWidth', {200, '1x', 110}, 'Padding', [18 16 18 16], 'RowSpacing', 12, ...
                 'ColumnSpacing', 12, 'BackgroundColor', app.WHITE);
             intro = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 1, [1 3]);
             bindText(app, intro, 'Text', 'ui_out_intro');
-            folder = place(uilabel(g, 'FontWeight', 'bold'), 2, 1);
-            bindText(app, folder, 'Text', 'ui_out_folder');
-            app.OutputFolderField = place(uieditfield(g, 'text', 'Editable', 'off'), 2, 2);
-            bindText(app, app.OutputFolderField, 'Placeholder', 'ui_out_folder_none');
-            app.OutputFolderButton = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseFolder(app)), 2, 3);
-            bindText(app, app.OutputFolderButton, 'Text', 'ui_out_choose');
-            kinds = {'script', 'report', 'figures'};
-            buttons = gobjects(1, 3);
-            for j = 1:3
-                kind = kinds{j};
-                buttons(j) = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
-                    'ButtonPushedFcn', @(~, ~) onOutputButton(app, kind)), 2 + j, 1);
-                bindText(app, buttons(j), 'Text', ['ui_out_' kind]);
-                desc = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 2 + j, [2 3]);
-                bindText(app, desc, 'Text', ['ui_out_' kind '_desc']);
-            end
-            [app.ScriptButton, app.ReportButton, app.FiguresButton] = deal(buttons(1), buttons(2), buttons(3));
-            app.OutputStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
-                6, [1 3]);
         end
 
-        function createHistoryTab(app)
-            % The history tab: a sentence on what it keeps, the table of the runs and the
+        function [field, button] = folderRow(app, g)
+            % The output folder in row 2 of g: its name, the folder, "Seç…".
+            label = place(uilabel(g, 'FontWeight', 'bold'), 2, 1);
+            bindText(app, label, 'Text', 'ui_out_folder');
+            field = place(uieditfield(g, 'text', 'Editable', 'off'), 2, 2);
+            bindText(app, field, 'Placeholder', 'ui_out_folder_none');
+            button = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseFolder(app)), 2, 3);
+            bindText(app, button, 'Text', 'ui_out_choose');
+        end
+
+        function button = outputRow(app, g, kind, r)
+            % The button of output kind in row r of g, its description beside it.
+            button = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
+                'ButtonPushedFcn', @(~, ~) onOutputButton(app, kind)), r, 1);
+            bindText(app, button, 'Text', ['ui_out_' kind]);
+            desc = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), r, [2 3]);
+            bindText(app, desc, 'Text', ['ui_out_' kind '_desc']);
+        end
+
+        function buildHistoryPage(app, root)
+            % The history: a sentence on what it keeps, the table of the runs and the
             % actions on the selected row (refreshHistory fills them).
-            app.HistoryTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
-            bindText(app, app.HistoryTab, 'Title', 'ui_tab_history');
-            g = uigridlayout(app.HistoryTab, [3 5], 'RowHeight', {'fit', '1x', 32}, ...
+            g = uigridlayout(root, [3 5], 'RowHeight', {'fit', '1x', 32}, ...
                 'ColumnWidth', {'fit', 'fit', 'fit', '1x', 'fit'}, 'Padding', [14 12 14 12], ...
                 'RowSpacing', 10, 'ColumnSpacing', 10, 'BackgroundColor', app.WHITE);
             intro = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 1, [1 5]);
@@ -1153,12 +1738,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 = deal(buttons(1), buttons(2), buttons(3), buttons(5));
         end
 
-        function createFeaTab(app)
-            % The FEA (T700) tab: the sentences on its source over both columns, the tree
-            % of the items and the detail under them (refreshFea fills and sizes them).
-            app.FeaTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            bindText(app, app.FeaTab, 'Title', 'ui_tab_fea');
-            g = uigridlayout(app.FeaTab, [2 2], 'RowHeight', {'fit', '1x'}, ...
+        function buildFeaPage(app, root)
+            % The FEA (T700) page: the sentences on its source over both columns, the
+            % tree of the items and the detail under them (refreshFea fills and sizes
+            % them).
+            g = uigridlayout(root, [2 2], 'RowHeight', {'fit', '1x'}, ...
                 'ColumnWidth', {app.FEA_TREE_WIDTH, '1x'}, 'Padding', [10 10 10 10], 'RowSpacing', 8, ...
                 'ColumnSpacing', 10, 'BackgroundColor', app.BG);
             app.FeaIntro = place(uilabel(g, 'WordWrap', 'on', 'FontSize', 12.5, 'FontColor', app.MUTED), 1, [1 2]);
@@ -1182,6 +1766,255 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function applyTexts(app)
             for b = app.Bindings
                 b.h.(b.prop) = b.text(app.Lang);
+            end
+        end
+    end
+
+    % ================================================================ the shell
+    methods (Access = private)
+        function e = toolEntry(app, id)
+            % The catalog entry of tool id; gbd:shell:tool for an id of no tool.
+            [e, name] = deal([], '?');
+            if ischar(id) || (isstring(id) && isscalar(id))
+                name = char(id);
+                e = app.Tools(strcmp({app.Tools.id}, name));
+            end
+            if isempty(e)
+                error('gbd:shell:tool', 'There is no tool %s.', name);
+            end
+        end
+
+        function refreshMenu(app)
+            % The texts of the menu in the language of the interface: the groups, the
+            % tools with the stale mark on those that show a stale design result.
+            lang = app.Lang;
+            for g = app.GROUPS
+                if isKey(app.MenuNodes, g{1})
+                    setIf(app.MenuNodes(g{1}), 'Text', gbd.ui.str(['group_' g{1}], lang));
+                end
+            end
+            for t = app.Tools
+                title = t.(['title_' lang]);
+                if isMarked(app, t.id)
+                    title = sprintf('%s %s', title, gbd.ui.str('ui_stale_mark', lang));
+                end
+                setIf(app.MenuNodes(t.id), 'Text', title);
+            end
+        end
+
+        function tf = isMarked(app, id)
+            % Tool id shows the design result, which is stale.
+            tf = ismember(id, app.STALE_TOOLS) && resultsStale(app);
+        end
+
+        function refreshPageTitle(app)
+            % The title of the open tool, with the stale mark, and its summary.
+            if isempty(app.Current)
+                setIf(app.PageTitle, 'Text', '');
+                return
+            end
+            lang = app.Lang;
+            e = toolEntry(app, app.Current);
+            mark = '';
+            if isMarked(app, e.id)
+                mark = sprintf(' <span style="color:#9a6700">%s</span>', ...
+                    gbd.ui.esc(gbd.ui.str('ui_stale_mark', lang)));
+            end
+            setIf(app.PageTitle, 'Text', sprintf(['<span style="font-size:17px"><b>%s</b></span>%s' ...
+                '<br><span style="color:#5b6675">%s</span>'], gbd.ui.esc(e.(['title_' lang])), mark, ...
+                gbd.ui.esc(e.(['summary_' lang]))));
+        end
+
+        function selectMenuNode(app)
+            % The node of the open tool selected in the menu.
+            if ~isempty(app.Current)
+                node = app.MenuNodes(app.Current);
+                if ~isequal(app.Menu.SelectedNodes, node)
+                    app.Menu.SelectedNodes = node;
+                end
+            end
+        end
+
+        function onMenuSelected(app, event)
+            % A node of the menu clicked: a tool opens; a group keeps the open tool
+            % selected. An error is the red status bar.
+            try
+                node = event.SelectedNodes;
+                if ~isempty(node) && any(strcmp(node(1).NodeData, {app.Tools.id}))
+                    openTool(app, node(1).NodeData);
+                else
+                    selectMenuNode(app);
+                end
+            catch err
+                reportError(app, err);
+                selectMenuNode(app);
+            end
+        end
+
+        function onKey(app, event)
+            % A key of the window: Ctrl with a letter, Esc or Enter, to the shortcuts.
+            mods = cellstr(event.Modifier);
+            if isequal(mods, {'control'})
+                keys = ['ctrl+' lower(char(event.Key))];
+            elseif isempty(event.Modifier) && any(strcmp(event.Key, {'escape', 'return'}))
+                keys = char(event.Key);
+            else
+                return
+            end
+            try
+                shortcut(app, keys);
+            catch err
+                reportError(app, err);
+            end
+        end
+
+        function layoutMenu(app)
+            % The menu column: MENU_WIDTH while the user keeps the menu or the search
+            % shows, else none; the search field and its list in place of the tree
+            % while the search shows.
+            width = 0;
+            if app.MenuOpen || app.SearchOpen
+                width = app.MENU_WIDTH;
+            end
+            if ~isequal(app.Body.ColumnWidth{1}, width)
+                app.Body.ColumnWidth{1} = width;
+            end
+            searching = onOff(app.SearchOpen);
+            setIf(app.SearchField, 'Visible', searching);
+            setIf(app.SearchList, 'Visible', searching);
+            setIf(app.Menu, 'Visible', onOff(~app.SearchOpen));
+            height = 0;
+            if app.SearchOpen
+                height = 28;
+            end
+            if ~isequal(app.SideGrid.RowHeight{1}, height)
+                app.SideGrid.RowHeight{1} = height;
+            end
+        end
+
+        function openSearch(app)
+            % The search in place of the menu, the focus in its field (visible window).
+            app.SearchOpen = true;
+            layoutMenu(app);
+            if strcmp(app.UIFigure.Visible, 'on')
+                focus(app.SearchField);
+            end
+        end
+
+        function closeSearch(app)
+            % The menu again, as the user left it.
+            if app.SearchOpen
+                app.SearchOpen = false;
+                app.SearchField.Value = '';
+            end
+            layoutMenu(app);
+        end
+
+        function ids = fillSearch(app, text)
+            % The tools found for text, a line each, "title — summary"; none: a line
+            % that says so, which opens nothing.
+            ids = gbd.tools.search(app.Tools, text, app.Lang);
+            lang = app.Lang;
+            list = app.SearchList;
+            if isempty(ids)
+                set(list, 'Items', {gbd.ui.str('shell_search_none', lang)}, 'ItemsData', {''}, ...
+                    'Enable', 'off');
+            else
+                [~, k] = ismember(ids, {app.Tools.id});
+                found = app.Tools(k);
+                items = arrayfun(@(e) [e.(['title_' lang]) ' — ' e.(['summary_' lang])], found, ...
+                    'UniformOutput', false);
+                set(list, 'Items', items, 'ItemsData', ids, 'Enable', 'on');
+            end
+            list.Value = {};                        % no line chosen
+        end
+
+        function onSearchTyped(app, text)
+            % The text of the search field changed: each key typed, Enter, or the field
+            % losing the focus after a change (R2023b tells these last two apart by no
+            % event); the list follows the text and nothing opens.
+            if app.SearchOpen
+                fillSearch(app, text);
+            end
+        end
+
+        function onSearchClicked(app, event)
+            % A click on the list of the search: the tool of the line clicked opens; a
+            % click beside the lines opens nothing.
+            k = event.InteractionInformation.Item;
+            if ~isempty(k)
+                try
+                    openSearchResult(app, k);
+                catch err
+                    reportError(app, err);
+                end
+            end
+        end
+
+        function openChosenResult(app)
+            % Enter while the search shows: the line chosen in its list (with the arrow
+            % keys) opens; none chosen, nothing.
+            id = app.SearchList.Value;
+            if app.SearchOpen && ischar(id) && ~isempty(id)
+                openTool(app, id);
+            end
+        end
+
+        function h = statusSlot(app, key)
+            % The component of slot key; gbd:shell:slot when there is none.
+            key = char(key);
+            if ~isvarname(key) || ~isfield(app.StatusSlots, key)
+                error('gbd:shell:slot', 'The status bar has no slot %s.', key);
+            end
+            h = app.StatusSlots.(key);
+        end
+
+        function onSlotPressed(app, action)
+            % The button of a slot pressed: its action; an error is the red status bar.
+            try
+                action();
+            catch err
+                reportError(app, err);
+            end
+        end
+
+        function c = toneColor(app, tone)
+            % The color of a tone: 'ok' green, 'error' red, any other muted.
+            switch char(tone)
+                case 'ok'
+                    c = app.GREEN;
+                case 'error'
+                    c = app.RED;
+                otherwise
+                    c = app.MUTED;
+            end
+        end
+
+        function setJobStatus(app, text, tone)
+            % The text of the status bar, @(lang) or of one language, and its tone.
+            app.StatusMessage = struct('text', {text}, 'tone', char(tone));
+            refreshStatus(app);
+        end
+
+        function refreshStatus(app)
+            % The status bar in the language of the interface.
+            text = app.StatusMessage.text;
+            if isa(text, 'function_handle')
+                text = text(app.Lang);
+            end
+            setIf(app.StatusBar, 'Text', text);
+            setIf(app.StatusBar, 'FontColor', toneColor(app, app.StatusMessage.tone));
+        end
+
+        function file = pickedFile(app, f, folder)
+            % The file a file dialog gave (name and folder); '' when given up. The
+            % window back to the front after the dialog.
+            if strcmp(app.UIFigure.Visible, 'on')
+                figure(app.UIFigure);
+            end
+            file = '';
+            if ~isequal(f, 0) && ~isempty(f)
+                file = fullfile(char(folder), char(f));
             end
         end
     end
@@ -1421,47 +2254,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
         end
 
-        function goToInput(app, id)
-            % The field of input id shown: its step opened when it is locked, scrolled
-            % into view, the focus in it (in a visible window) and the field and its
-            % allowed range highlighted for about three seconds; nothing for an id that
-            % is no input.
-            d = app.Defs(strcmp({app.Defs.id}, id));
-            if isempty(d) || strcmp(d.kind, 'derived')
-                return
-            end
-            k = d.step;
-            if ~app.isStepOpen(k)
-                app.UnlockedStep = k;
-                app.UnlockedRevision = app.Reg.revision();
-                setIf(app.StepPanels(k), 'Enable', 'on');
-            end
-            h = app.Fields.(id);
-            try
-                scroll(app.StepsGrid, h);
-            catch                                   % a component it cannot scroll to:
-                try                                 % its step
-                    scroll(app.StepsGrid, app.StepPanels(k));
-                catch
-                end
-            end
-            if strcmp(app.UIFigure.Visible, 'on')
-                try
-                    focus(h);
-                catch                               % a component that takes no focus
-                end
-            end
-            endHighlight(app);
-            app.Highlighted = id;
-            h.BackgroundColor = app.HIGHLIGHT_COLOR;
-            if isfield(app.Ranges, id)
-                app.Ranges.(id).BackgroundColor = app.HIGHLIGHT_COLOR;
-            end
-            app.HighlightTimer = timer('StartDelay', 3, 'ExecutionMode', 'singleShot', ...
-                'TimerFcn', @(~, ~) endHighlightIfOpen(app), 'StopFcn', @(t, ~) delete(t));
-            start(app.HighlightTimer);
-        end
-
         function endHighlight(app)
             % The highlight (if any) ended before its time: its timer stopped (and so
             % deleted), the field back to its own colors.
@@ -1509,12 +2301,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function resetInputs(app)
             % Every input as in a fresh window, its source too; no result shown, no note,
-            % no highlight, no error; the history stays.
+            % no highlight, no error, the status bar "Hazır" again; the history stays.
             dropResult(app);
             app.RunError = '';
             app.RunErrorKind = '';
             app.OutputMessage = [];
-            showOutputMessage(app);
+            refreshOutputMessage(app);
+            setJobStatus(app, @(lang) gbd.ui.str('shell_status_ready', lang), 'info');
             endHighlight(app);
             app.UnlockedStep = 0;
             restoreInputs(app, struct(), struct());
@@ -1551,11 +2344,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function tf = confirmed(app, messageId, yesId)
             % The user agrees (ConfirmFcn, uiconfirm by default) to the action of the
             % dictionary text messageId, whose button is the text yesId.
-            options = {gbd.ui.str(yesId, app.Lang), gbd.ui.str('ui_cancel', app.Lang)};
-            answer = app.ConfirmFcn(app.UIFigure, gbd.ui.str(messageId, app.Lang), ...
-                gbd.ui.str('ui_confirm_title', app.Lang), 'Options', options, ...
-                'DefaultOption', 2, 'CancelOption', 2, 'Icon', 'warning');
-            tf = strcmp(answer, options{1});
+            tf = confirmAction(app, gbd.ui.str(messageId, app.Lang), gbd.ui.str(yesId, app.Lang));
         end
 
         function s = sourceLabel(app, src)
@@ -1657,8 +2446,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ run and results
     methods (Access = private)
         function refreshRun(app)
-            % Compute and the reset buttons, the status under them, the stale marks, the
-            % card, the outputs, the badge of the title bar and the actions of the history.
+            % Compute and the reset buttons, the status under them, the stale marks of the
+            % menu and the page title, the card, the outputs, the badge of the title bar
+            % and the actions of the history; the pages told when the design result
+            % arrived, went or went stale.
             ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
                 && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
             setIf(app.ComputeButton, 'Enable', onOff(ready));
@@ -1669,15 +2460,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
             [text, color] = runStatus(app, ready, stale);
             setIf(app.StatusLabel, 'Text', text);
             setIf(app.StatusLabel, 'FontColor', color);
-            mark = '';
-            if stale
-                mark = [' ' gbd.ui.str('ui_stale_mark', app.Lang)];
-            end
-            tabs = {app.SummaryTab, 'ui_tab_summary'; app.ArchTab, 'ui_tab_arch'; ...
-                app.ViewTab, 'ui_tab_view'; app.TraceTab, 'ui_tab_trace'; app.OutputTab, 'ui_tab_outputs'};
-            for j = 1:size(tabs, 1)
-                setIf(tabs{j, 1}, 'Title', [gbd.ui.str(tabs{j, 2}, app.Lang) mark]);
-            end
+            refreshMenu(app);
+            refreshPageTitle(app);
             buttons = {app.ScriptButton, 'script'; app.ReportButton, 'report'; app.FiguresButton, 'figures'};
             for j = 1:size(buttons, 1)
                 setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
@@ -1685,6 +2469,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
             renderCard(app, app.Result, stale);
             labelView(app, app.Result, stale);
             refreshHeader(app);
+            seen = [app.ResultVersion, stale];
+            if ~isequal(seen, app.DesignSeen)
+                app.DesignSeen = seen;
+                for P = values(app.Pages)
+                    try
+                        designChanged(P{1});
+                    catch err
+                        reportError(app, err);
+                    end
+                end
+            end
         end
 
         function refreshHeader(app)
@@ -1748,13 +2543,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function onProgress(app, code, k, K)
             % The progress function of a run, called before the run of each candidate:
-            % notes its code and, in a visible window, names it in the dialog with how
-            % far the run is ("M2 aranıyor (2/3)…"). A window closed during the run
-            % raises here, which stops the run.
+            % notes its code, names it in the status bar with how far the run is
+            % ("Hesaplanıyor: M2 aranıyor (2/3)…") and, in a visible window, in the
+            % dialog. A window closed during the run raises here, which stops the run.
             app.ProgressLog{end + 1} = char(code);
+            code = char(code);
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('shell_status_computing', lang), ...
+                sprintf(gbd.ui.str('ui_progress_msg', lang), code, k, K)), 'info');
             dlg = app.ProgressDialog;
             if ~isempty(dlg) && isvalid(dlg)
-                dlg.Message = sprintf(gbd.ui.str('ui_progress_msg', app.Lang), char(code), k, K);
+                dlg.Message = sprintf(gbd.ui.str('ui_progress_msg', app.Lang), code, k, K);
                 drawnow;
             end
         end
@@ -1779,11 +2577,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 rethrow(err);
             end
             app.Result = res;
+            app.ResultVersion = app.ResultVersion + 1;
         end
 
         function dropResult(app)
             % No result: every result view as before the first run.
             app.Result = [];
+            app.ResultVersion = app.ResultVersion + 1;
             app.Formulas = struct('tr', {{}}, 'en', {{}});
             renderResults(app, []);
         end
@@ -1795,6 +2595,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.RunError = err.message;
             app.RunErrorRevision = app.Reg.revision();
             app.RunErrorKind = kind;
+            app.LastError = err;
         end
 
         function showCallbackError(app, err)
@@ -1847,10 +2648,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function relabelResults(app)
             % The result's texts in the language of the interface (setLanguage). Each
-            % tree node finds its trace entry by its NodeData.
+            % tree node finds its trace entry by its NodeData; the row selected in the
+            % comparison of the architectures stays selected.
             app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
             styleSelectedRow(app);
-            app.ArchView.update(app.Result, app.Lang);
+            selected = app.ArchitectureTable.Selection;     % the row the user selected
+            app.ArchView.update(app.Result, app.Lang);      % stays, with its state
+            if ~isempty(selected) && selected(1) <= height(app.ArchitectureTable.Data)
+                app.ArchitectureTable.Selection = selected(1);
+                app.ArchitectureTable.SelectionChangedFcn(app.ArchitectureTable, []);
+            end
             labelView(app, app.Result, resultsStale(app));
             nodes = app.TraceTree.Children;
             for node = reshape(nodes, 1, [])
@@ -1866,7 +2673,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function renderCard(app, res, stale)
-            % The card of the summary tab for res, its height following its content
+            % The card of the design result for res, its height following its content
             % (cardHeight).
             lang = app.Lang;
             % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
@@ -1988,7 +2795,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % view angle at which the sphere with VIEW_MARGIN room fills the smaller
             % side of the axes (an orthographic view angle spans that side, whatever
             % the aspect). The size of the axes plays no part, so a drawing made while
-            % its tab is hidden, or the axes not laid out, fits as one made in view; no
+            % its page is hidden, or the axes not laid out, fits as one made in view; no
             % part leaves the view at any orientation. lights (lightsOf) are the
             % drawing's lights where they stand to its own camera; applyViewCamera keeps
             % them there, so they move with the camera.
@@ -2069,9 +2876,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function tf = overView(app, pos)
-            % pos (figure pixels) lies over the 3-D view, its tab selected and a drawing
+            % pos (figure pixels) lies over the 3-D view, its tool open and a drawing
             % shown.
-            tf = ~isempty(app.ViewCam) && app.TabGroup.SelectedTab == app.ViewTab;
+            tf = ~isempty(app.ViewCam) && strcmp(app.Current, 'design.view');
             if tf
                 p = getpixelposition(app.ViewAxes, true);
                 tf = all(pos(1:2) >= p(1:2) & pos(1:2) <= p(1:2) + p(3:4));
@@ -2264,8 +3071,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
             end
             folder = char(folder);
-            app.OutputFolder = folder;
-            app.OutputFolderField.Value = folder;
+            setOutputFolder(app, folder);
             switch kind
                 case 'script'                       % always in Turkish
                     out = fullfile(folder, 'gearbox_design.m');
@@ -2290,8 +3096,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 folder = '';
                 return
             end
-            app.OutputFolder = char(folder);
-            app.OutputFolderField.Value = app.OutputFolder;
+            folder = char(folder);
+            setOutputFolder(app, folder);
+        end
+
+        function setOutputFolder(app, folder)
+            % The output folder, shown on the report's and the script's pages.
+            app.OutputFolder = folder;
+            app.OutputFolderField.Value = folder;
+            app.ScriptFolderField.Value = folder;
         end
 
         function onOutputButton(app, kind)
@@ -2314,22 +3127,23 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % The status line of the outputs in color: text @(lang), which follows the
             % language, or text of one language (char), which goes when it changes.
             app.OutputMessage = struct('text', text, 'color', color);
-            showOutputMessage(app);
+            refreshOutputMessage(app);
         end
 
-        function showOutputMessage(app)
-            % The status line of the outputs in the language of the interface; empty
-            % without a message.
-            if isempty(app.OutputMessage)
-                setIf(app.OutputStatus, 'Text', '');
-                return
+        function refreshOutputMessage(app)
+            % The message of the outputs on the report's and the script's pages, in the
+            % language of the interface; empty without a message.
+            [text, color] = deal('', app.INK);
+            if ~isempty(app.OutputMessage)
+                [text, color] = deal(app.OutputMessage.text, app.OutputMessage.color);
+                if isa(text, 'function_handle')
+                    text = text(app.Lang);
+                end
             end
-            text = app.OutputMessage.text;
-            if isa(text, 'function_handle')
-                text = text(app.Lang);
+            for h = [app.OutputStatus, app.ScriptStatus]
+                setIf(h, 'Text', text);
+                setIf(h, 'FontColor', color);
             end
-            app.OutputStatus.Text = text;
-            app.OutputStatus.FontColor = app.OutputMessage.color;
         end
     end
 
@@ -2470,7 +3284,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ FEA (T700)
     methods (Access = private)
         function refreshFea(app)
-            % The FEA tab for the engine and the language of the interface, built again
+            % The FEA page for the engine and the language of the interface, built again
             % only when one of them changed (refresh runs after every entry): for the T700
             % study its items and the results not shown (gbd.fea), item 1 shown; a red
             % message when its set could not be read; a note for any other engine, with
@@ -2526,6 +3340,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
 end
 
 % ================================================================ local functions
+
+function T = menuOrder(T, groups)
+% The tools T in the order of the menu: group by group in the order of groups, each
+% group's tools in their order in T; a tool of another group left out.
+[~, g] = ismember({T.group}, groups);
+[~, order] = sort(g);                       % stable
+order = order(g(order) > 0);
+T = reshape(T(order), 1, []);
+end
 
 function pos = windowPosition()
 % 1440 x 800 pixels, smaller on a smaller screen, in the middle of it.

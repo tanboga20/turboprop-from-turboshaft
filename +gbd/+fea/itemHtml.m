@@ -1,5 +1,5 @@
 function html = itemHtml(item, lang, img)
-%ITEMHTML The card of one FEA (T700) item as an HTML section, for the app's FEA tab.
+%ITEMHTML The card of one FEA (T700) item as an HTML section, for the app's FEA tool.
 %   html = gbd.fea.itemHtml(item, lang, img)
 %
 %   item is a row of D.items (gbd.fea.load), lang 'tr' or 'en' and img its figure as

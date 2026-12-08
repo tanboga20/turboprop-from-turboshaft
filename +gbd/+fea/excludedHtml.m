@@ -1,8 +1,8 @@
 function html = excludedHtml(D, lang)
-%EXCLUDEDHTML The results not shown in the FEA (T700) tab, as an HTML section.
+%EXCLUDEDHTML The results not shown in the FEA (T700) tool, as an HTML section.
 %   html = gbd.fea.excludedHtml(D, lang)    D of gbd.fea.load, lang 'tr' or 'en'
 %
-%   The results of the earlier project's final report that the tab does not show, with
+%   The results of the earlier project's final report that the tool does not show, with
 %   the reason of each: a <section class="card"> part as gbd.fea.itemHtml gives one. Its
 %   title 'Gösterilmeyen sonuçlar' / 'Results not shown', the line on the audit's own
 %   estimates in the reasons, then per row its 'id · item', the report pages under the

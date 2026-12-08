@@ -24,7 +24,7 @@ function [t, selected, detail] = architectureRows(res, lang)
 %   string) holds for each row its code and the state of the candidate as the summary
 %   writes it, '<code>: <state>' (gbd.report.candidateText). Without a result, or for a
 %   run that stopped before its screening, t has no row (0 x 10) and detail is empty.
-%   The comparison tab of the window shows t (gbd.ui.architectureView).
+%   The Architecture comparison tool of the window shows t (gbd.ui.architectureView).
 %   Error gbd:ui:lang for a language other than 'tr' and 'en'.
 
 T = gbd.ui.str(lang);                        % gbd:ui:lang unless 'tr' or 'en'

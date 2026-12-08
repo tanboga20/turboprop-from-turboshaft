@@ -14,7 +14,7 @@ function varargout = GearboxDesignerMain(varargin)
 %     formula  the formula of the first stage drawn as a PNG by gbd.report.texImage
 %              (the LaTeX interpreter, exportgraphics), which imfinfo reads
 %     fea      the FEA set data/fea_t700 read (gbd.fea.load: the app shows that error
-%              in its tab, so it is tried apart) and FE-06 drawn as a PNG
+%              on its FEA page, so it is tried apart) and FE-06 drawn as a PNG
 %              (gbd.fea.drawFigure)
 %     report   the HTML report written (exportReport): report/index.html and at
 %              least 12 images in report/img

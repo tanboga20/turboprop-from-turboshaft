@@ -68,7 +68,7 @@ classdef AcceptanceTest < matlab.unittest.TestCase
             % the views of the README in a temporary folder: each a PNG of the whole
             % window (its shape, at least its size) without a time or text chunk (no
             % date in the file), no two the same; the trace shows the first stage with
-            % its formula, the FEA tab FE-06 with its drawn figure
+            % its formula, the FEA tool FE-06 with its drawn figure
             app = tc.App;
             folder = newFolder(tc);
             files = studyScreenshots(app, folder);
@@ -94,7 +94,7 @@ classdef AcceptanceTest < matlab.unittest.TestCase
             stage1 = find(strcmp({app.Result.trace.id}, 'stage1'));
             tc.verifyEqual(app.TraceTree.SelectedNodes.NodeData, stage1);
             tc.verifySubstring(app.TraceDetail.HTMLSource, 'src="data:image/png;base64,');
-            tc.verifyTrue(app.TabGroup.SelectedTab == app.FeaTab);
+            tc.verifyTrue(strcmp(currentTool(app), 'design.fea'));
             tc.verifySubstring(feaDetailHtml(app), 'FE-06');
             tc.verifySubstring(feaDetailHtml(app), 'src="data:image/png;base64,');
         end

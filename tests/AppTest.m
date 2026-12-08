@@ -4,7 +4,7 @@ classdef AppTest < matlab.unittest.TestCase
 %   unchanged value that keeps it current, a conflict that turns Compute off, results
 %   marked stale after a driver change, a second Compute during a run, a failed run, the
 %   stop message of an automatic run kept line by line in the card and the language
-%   switch. Then the comparison of the architectures (the tab after the summary: one row
+%   switch. Then the comparison of the architectures (the tool after the engine: one row
 %   per candidate, a forced run's architecture alone, stale after a change of the
 %   architecture, a run without a candidate left, a run of the history, a run stopped
 %   by its progress function), the progress of a run, the tooltips of the inputs some
@@ -273,8 +273,9 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'off', 'off'});
             tc.verifyNotEmpty(visibleText(app.ConflictViews(2).HTMLSource));
             p = app.ConflictViews(2).Parent;
+            page = pageRoot(app, 'design.engine');             % the one panel around it, which never locks
             while ~isa(p, 'matlab.ui.Figure')
-                tc.verifyFalse(isa(p, 'matlab.ui.container.Panel'));
+                tc.verifyFalse(isa(p, 'matlab.ui.container.Panel') && p ~= page);
                 p = p.Parent;
             end
             click(app.ConflictViews(2), 'n_prop_rpm');
@@ -325,7 +326,9 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.ResultCard.HTMLSource, esc(gbd.ui.str('ui_badge_stale', 'tr')));
             % Show result of a run of this session: its result in every view, current, no run
             setValue(app, 'm_max_kg', 60);
+            openTool(app, 'design.history');
             showHistoryResult(app, 2);
+            tc.verifyEqual(currentTool(app), 'design.result');
             tc.verifyEqual(app.RunCount, 2);
             tc.verifyEqual(app.Fields.m_max_kg.Value, '100');
             tc.verifyTrue(app.Result.ok);
@@ -349,7 +352,9 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyFalse(isfield(S.history, 'result'));
             other = openApp(tc, 'HistoryFile', file);
             tc.verifyEqual(historyTable(other), historyTable(app));
+            openTool(other, 'design.history');                 % shown from the history's page
             showHistoryResult(other, 2);
+            tc.verifyEqual(currentTool(other), 'design.result');
             tc.verifyEqual(other.RunCount, 1);
             tc.verifyTrue(other.Result.ok);
             tc.verifyEqual(other.Result.R.best.mass.total, app.Result.R.best.mass.total, 'AbsTol', 1e-9);
@@ -745,16 +750,17 @@ classdef AppTest < matlab.unittest.TestCase
             compute(app);
             tc.verifyFalse(resultsStale(app));
             mark = gbd.ui.str('ui_stale_mark', 'tr');
-            tabs = [app.SummaryTab, app.ArchTab, app.ViewTab, app.TraceTab, app.OutputTab];
-            tc.verifyFalse(any(contains({tabs.Title}, mark)));
+            ids = {'design.arch', 'design.result', 'design.view', 'design.trace', 'reports.report', 'reports.script'};
+            titles = @() cellfun(@(id) toolTitle(app, id), ids, 'UniformOutput', false);
+            tc.verifyFalse(any(contains(titles(), mark)));
             setValue(app, 'D_prop_m', 3.0);
             tc.verifyTrue(resultsStale(app));
             tc.verifyFalse(isComputeEnabled(app));                  % n_prop_rpm breaks the tip limit now
-            for tab = tabs
-                tc.verifySubstring(tab.Title, mark);
+            for id = ids
+                tc.verifySubstring(toolTitle(app, id{1}), mark);
             end
-            fea = gbd.ui.str('ui_tab_fea', 'tr');                   % the FEA tab does not depend on a run
-            tc.verifyEqual(app.FeaTab.Title, fea);
+            fea = gbd.ui.str('tool_design_fea_title', 'tr');        % the FEA tool does not depend on a run
+            tc.verifyEqual(toolTitle(app, 'design.fea'), fea);
             tc.verifySubstring(app.ResultCard.HTMLSource, gbd.ui.str('ui_badge_stale', 'tr'));
             tc.verifyEqual(states([app.ScriptButton, app.ReportButton, app.FiguresButton], 'Enable'), ...
                 {'off', 'off', 'off'});                             % no outputs from stale results
@@ -764,8 +770,8 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(isComputeEnabled(app));
             compute(app);
             tc.verifyFalse(resultsStale(app));
-            tc.verifyFalse(any(contains({tabs.Title}, mark)));
-            tc.verifyEqual(app.FeaTab.Title, fea);
+            tc.verifyFalse(any(contains(titles(), mark)));
+            tc.verifyEqual(toolTitle(app, 'design.fea'), fea);
         end
 
         function testComputeReentryIgnored(tc)                    % a second click during a run
@@ -850,12 +856,12 @@ classdef AppTest < matlab.unittest.TestCase
 
         % ---- the comparison of the architectures and the progress of a run
         function testComparisonTabAfterAnAutoRun(tc)
-            % the tab after the summary compares the candidates of an automatic run over
+            % the tool after the engine compares the candidates of an automatic run over
             % stand-ins (S1 of 52 kg and S2 of 50 kg ranked, S3 screened out by its axis):
             % one row per candidate in catalog order, the ranked rows with their masses in
             % the format of the language, the screened one with its reason and no mass,
             % the selected design's row highlighted; a selected row shows its state in
-            % full under the table; a language switch writes it again
+            % full under the table; a language switch writes it again, the row kept
             app = openApp(tc);
             enterStudy(app);
             setValue(app, 'architecture', 'auto');
@@ -866,8 +872,9 @@ classdef AppTest < matlab.unittest.TestCase
             res = app.Result;
             tc.assertTrue(~isempty(res) && res.ok, app.StatusLabel.Text);
             tc.assertEqual(res.arch, 'S2');
-            tc.verifyTrue(app.TabGroup.Children(2) == app.ArchTab);         % after the summary
-            tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'tr'));
+            design = toolIds(app, 'design');
+            tc.verifyEqual(design{2}, 'design.arch');                       % after the engine
+            tc.verifyEqual(toolTitle(app, 'design.arch'), gbd.ui.str('tool_design_arch_title', 'tr'));
             t = architectureTable(app);
             tc.verifyEqual(height(t), numel(res.candidates));
             tc.verifyEqual(t.code', ["S1" "S2" "S3"]);
@@ -891,12 +898,14 @@ classdef AppTest < matlab.unittest.TestCase
             verifyNoRawIdShown(tc, [t.reason; string(app.ArchitectureDetail.Text)]);
             setLanguage(app, 'en');
             t = architectureTable(app);
-            tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'en'));
+            tc.verifyEqual(toolTitle(app, 'design.arch'), gbd.ui.str('tool_design_arch_title', 'en'));
             tc.verifyEqual(t.mass', ["52.00" "50.00" ""]);
             tc.verifyEqual(t.status(3), string(gbd.ui.str('arch_status_screened', 'en')));
             tc.verifyEqual(t.reason(3), string(res.candidates(3).reason_en));
             tc.verifyEqual(highlightedRows(app), 2);
-            tc.verifyEqual(app.ArchitectureDetail.Text, gbd.ui.str('ui_arch_pick', 'en'));
+            tc.verifyEqual(app.ArchitectureTable.Selection, 3);             % the row stays selected
+            tc.verifyEqual(app.ArchitectureDetail.Text, ...
+                ['S3: ' gbd.report.candidateText(res.candidates(3), 'en')]);
             selectRow(app.ArchitectureTable, 3);
             verifyNoRawIdShown(tc, [t.reason; string(app.ArchitectureDetail.Text)]);
         end
@@ -922,20 +931,22 @@ classdef AppTest < matlab.unittest.TestCase
 
         function testArchitectureChangeMarksResultsStale(tc)
             % a change of the architecture input after a run marks the results stale, the
-            % tab of the architectures too; the table keeps the rows of that run
+            % tool of the comparison too; the table keeps the rows of that run
             app = openApp(tc);
             enterStudy(app);
             setValue(app, 'architecture', 'auto');
             app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
             compute(app);
             tc.assertFalse(resultsStale(app));
-            tc.verifyEqual(app.ArchTab.Title, gbd.ui.str('ui_tab_arch', 'tr'));
+            tc.verifyEqual(toolTitle(app, 'design.arch'), gbd.ui.str('tool_design_arch_title', 'tr'));
             setValue(app, 'architecture', 'M1');
             tc.verifyTrue(resultsStale(app));
-            tc.verifyEqual(app.ArchTab.Title, [gbd.ui.str('ui_tab_arch', 'tr') ' ' gbd.ui.str('ui_stale_mark', 'tr')]);
+            tc.verifyEqual(toolTitle(app, 'design.arch'), ...
+                [gbd.ui.str('tool_design_arch_title', 'tr') ' ' gbd.ui.str('ui_stale_mark', 'tr')]);
             tc.verifyEqual(architectureTable(app).code, "S1");
             setLanguage(app, 'en');
-            tc.verifyEqual(app.ArchTab.Title, [gbd.ui.str('ui_tab_arch', 'en') ' ' gbd.ui.str('ui_stale_mark', 'en')]);
+            tc.verifyEqual(toolTitle(app, 'design.arch'), ...
+                [gbd.ui.str('tool_design_arch_title', 'en') ' ' gbd.ui.str('ui_stale_mark', 'en')]);
         end
 
         function testProgressNamesTheArchitectures(tc)
@@ -1718,7 +1729,7 @@ classdef AppTest < matlab.unittest.TestCase
         end
 
         function testOutputButtonsAndFolderChoice(tc)
-            % the buttons of the Outputs tab: "Seç…" asks for the folder (FolderFcn stands
+            % the buttons of the Report page: "Seç…" asks for the folder (FolderFcn stands
             % in for uigetdir), a button writes there and says so; what cannot be written
             % is shown in red under the buttons, never as a dialog
             app = openApp(tc);

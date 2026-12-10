@@ -289,11 +289,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ComputeButton
         InitialValuesButton     % "Başlangıç değerleri": the T700 study
         ClearAllButton          % "Hepsini temizle": a fresh window, after asking
-        HistoryTable            % one row per run, newest first
-        HistoryLoadButton
-        HistoryShowButton
-        HistoryDeleteButton
-        HistoryClearButton
         OutputFolderField
         OutputFolderButton
         ScriptButton
@@ -326,6 +321,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
         TraceTree               % the trace (design.trace): a node per trace entry
         TraceDetail             % uihtml: the selected trace entry
+        % the components of the history (design.history): reading one builds its page
+        HistoryTable            % one row per run, newest first
+        HistoryLoadButton       % the actions on the selected run: load its inputs,
+        HistoryShowButton       % show its result, delete it
+        HistoryDeleteButton
+        HistoryClearButton      % clear the history, after asking
         % the components of the FEA page (design.fea): reading one builds it
         FeaIntro                % the sentences above the FEA tree: frame, source, reproduction
         FeaTree                 % a node per FEA item, the results not shown last
@@ -432,8 +433,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         PAGES = {'design.engine', 'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages of the inputs, the history, the FEA
                                 % and the outputs, which the window's code reaches
-        HOSTED = {'design.engine', 'design.history', 'reports.report', ...
-            'reports.script'}               % the pages built with the window (hostPage)
+        HOSTED = {'design.engine', 'reports.report', 'reports.script'}
+                                % the pages built with the window (hostPage)
         RESULT_PAGES = {'design.result', 'design.arch', 'design.view', 'design.trace'}
                                 % the pages that show the design result, in the order
                                 % they render it, built at their first opening or the
@@ -474,7 +475,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if any(strcmp(p.UsingDefaults, 'HistoryFile')) && strcmp(char(p.Results.Visible), 'on')
                 app.HistoryFile = defaultHistoryFile();     % the user's, for a visible window
             end
-            app.History = readHistory(app.HistoryFile, app.HISTORY_SIZE);
+            app.History = gbd.history.read(app.HistoryFile, app.HISTORY_SIZE);
             app.HistorySynced = historyKeys(app.History);
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
@@ -709,7 +710,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 return
             end
             syncHistory(app);                       % every run of the file goes too
-            app.History = emptyHistory();
+            app.History = gbd.history.empty();
             saveHistory(app);
             refreshHistory(app, false);
         end
@@ -736,7 +737,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Lang = char(lang);
             app.LanguageDropDown.Value = app.Lang;
             applyTexts(app);
-            refreshHistory(app, true);
             refresh(app);                           % the notes under the steps too
             for id = app.RESULT_PAGES               % the result's texts: an error (a formula
                 if isKey(app.Pages, id{1})          % that cannot be drawn) goes to the caller
@@ -1158,14 +1158,35 @@ classdef GearboxDesigner < matlab.apps.AppBase
             switch P.Id
                 case 'design.engine'
                     buildEnginePage(app, root);
-                case 'design.history'
-                    buildHistoryPage(app, root);
                 case 'reports.report'
                     buildReportPage(app, root);
                 case 'reports.script'
                     buildScriptPage(app, root);
                 otherwise
                     error('gbd:shell:tool', 'The window hosts no page of the tool %s.', P.Id);
+            end
+        end
+
+        function historyAction(app, kind)
+            % An action of the history page on its selected row ('load', 'show',
+            % 'delete') or 'clear'; an error is the red status line under Compute.
+            try
+                r = selectedRun(toolPage(app, 'design.history'));
+                if isempty(r) && ~strcmp(kind, 'clear')
+                    return
+                end
+                switch kind
+                    case 'clear'
+                        clearHistory(app);
+                    case 'load'
+                        loadHistoryInputs(app, r);
+                    case 'show'
+                        showHistoryResult(app, r);
+                    otherwise
+                        deleteHistoryEntry(app, r);
+                end
+            catch err
+                showCallbackError(app, err);
             end
         end
 
@@ -1226,6 +1247,26 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function h = get.TraceDetail(app)
             h = toolPage(app, 'design.trace').TraceDetail;
+        end
+
+        function h = get.HistoryTable(app)
+            h = toolPage(app, 'design.history').HistoryTable;
+        end
+
+        function h = get.HistoryLoadButton(app)
+            h = toolPage(app, 'design.history').HistoryLoadButton;
+        end
+
+        function h = get.HistoryShowButton(app)
+            h = toolPage(app, 'design.history').HistoryShowButton;
+        end
+
+        function h = get.HistoryDeleteButton(app)
+            h = toolPage(app, 'design.history').HistoryDeleteButton;
+        end
+
+        function h = get.HistoryClearButton(app)
+            h = toolPage(app, 'design.history').HistoryClearButton;
         end
 
         function h = get.FeaIntro(app)
@@ -1345,7 +1386,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             applyTexts(app);
             refreshMenu(app);
             refreshStatus(app);
-            refreshHistory(app, false);
         end
 
         function buildMenu(app, side)
@@ -1591,34 +1631,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             bindText(app, desc, 'Text', ['ui_out_' kind '_desc']);
         end
 
-        function buildHistoryPage(app, root)
-            % The history: a sentence on what it keeps, the table of the runs and the
-            % actions on the selected row (refreshHistory fills them).
-            g = uigridlayout(root, [3 5], 'RowHeight', {'fit', '1x', 32}, ...
-                'ColumnWidth', {'fit', 'fit', 'fit', '1x', 'fit'}, 'Padding', [14 12 14 12], ...
-                'RowSpacing', 10, 'ColumnSpacing', 10, 'BackgroundColor', app.WHITE);
-            intro = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 1, [1 5]);
-            bindText(app, intro, 'Text', 'ui_hist_intro');
-            app.HistoryTable = place(uitable(g, 'RowName', {}, 'FontSize', 12, ...
-                'Data', historyRows(emptyHistory(), 'tr'), 'SelectionType', 'row', 'Multiselect', 'off', ...
-                'ColumnWidth', {34, 118, 228, 92, 240, 26, 74, 'auto'}, ...
-                'SelectionChangedFcn', @(~, ~) refreshHistoryButtons(app)), 2, [1 5]);
-            bind(app, app.HistoryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
-                {'ui_hist_col_no', 'ui_hist_col_time', 'ui_hist_col_inputs', 'ui_hist_col_arch', ...
-                'ui_hist_col_teeth', 'ui_hist_col_n', 'ui_hist_col_mass', 'ui_hist_col_state'}, ...
-                'UniformOutput', false));
-            kinds = {'load', 'show', 'delete', '', 'clear'};
-            buttons = gobjects(1, 5);
-            for j = [1 2 3 5]
-                kind = kinds{j};
-                buttons(j) = place(uibutton(g, 'Enable', 'off', ...
-                    'ButtonPushedFcn', @(~, ~) onHistoryButton(app, kind)), 3, j);
-                bindText(app, buttons(j), 'Text', ['ui_hist_' kind]);
-            end
-            [app.HistoryLoadButton, app.HistoryShowButton, app.HistoryDeleteButton, app.HistoryClearButton] ...
-                = deal(buttons(1), buttons(2), buttons(3), buttons(5));
-        end
-
         function bindText(app, h, prop, id)
             % h.(prop) shows the dictionary text id in the language of the interface.
             bind(app, h, prop, @(lang) gbd.ui.str(id, lang));
@@ -1661,6 +1673,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function fillPage(app, id)
             % A page of PAGES just built shows what the window holds now.
             switch id
+                case 'design.history'
+                    refreshHistory(app, false);
                 case 'design.fea'
                     refreshFea(app);
             end
@@ -2357,7 +2371,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             setIf(app.ComputeButton, 'Enable', onOff(ready));
             setIf(app.InitialValuesButton, 'Enable', onOff(~app.Busy));
             setIf(app.ClearAllButton, 'Enable', onOff(~app.Busy));
-            refreshHistoryButtons(app);
+            H = builtPage(app, 'design.history');
+            if ~isempty(H)
+                setBusy(H, app.Busy);
+            end
             stale = resultsStale(app);
             [text, color] = runStatus(app, ready, stale);
             setIf(app.StatusLabel, 'Text', text);
@@ -2728,7 +2745,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if isempty(app.HistoryFile)
                 return
             end
-            [F, state] = readHistory(app.HistoryFile, Inf);
+            [F, state] = gbd.history.read(app.HistoryFile, Inf);
             switch state
                 case 'read'
                     app.History = mergeHistory(app.History, F, app.HistorySynced, app.HISTORY_SIZE);
@@ -2750,58 +2767,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function refreshHistory(app, keepSelection)
-            % The table of the history in the language of the interface; the selected
-            % row kept when keepSelection (the language changed), else none selected.
-            selected = app.HistoryTable.Selection;
-            app.HistoryTable.Data = historyRows(app.History, app.Lang);
-            if keepSelection && ~isempty(selected) && selected(1) <= numel(app.History)
-                app.HistoryTable.Selection = selected(1);
-            else
-                app.HistoryTable.Selection = [];
-            end
-            refreshHistoryButtons(app);
-        end
-
-        function refreshHistoryButtons(app)
-            % The actions on a row while a row is selected and no run is going on; Clear
-            % history while there is one.
-            r = selectedRun(app);
-            for h = [app.HistoryLoadButton, app.HistoryShowButton, app.HistoryDeleteButton]
-                setIf(h, 'Enable', onOff(~isempty(r) && ~app.Busy));
-            end
-            setIf(app.HistoryClearButton, 'Enable', onOff(~isempty(app.History) && ~app.Busy));
-        end
-
-        function r = selectedRun(app)
-            % The row selected in the history table (its run History(r)); [] for none.
-            r = app.HistoryTable.Selection;
-            if isempty(r) || r(1) > numel(app.History)
-                r = [];
-            else
-                r = r(1);
-            end
-        end
-
-        function onHistoryButton(app, kind)
-            % An action of the history ('load', 'show', 'delete', 'clear'); an error is
-            % the red status line under Compute.
-            try
-                r = selectedRun(app);
-                if isempty(r) && ~strcmp(kind, 'clear')
-                    return
-                end
-                switch kind
-                    case 'clear'
-                        clearHistory(app);
-                    case 'load'
-                        loadHistoryInputs(app, r);
-                    case 'show'
-                        showHistoryResult(app, r);
-                    otherwise
-                        deleteHistoryEntry(app, r);
-                end
-            catch err
-                showCallbackError(app, err);
+            % The history page, when it is built, shows the history; the selected row
+            % kept when keepSelection, else none selected.
+            P = builtPage(app, 'design.history');
+            if ~isempty(P)
+                show(P, app.History, app.Busy, keepSelection);
             end
         end
     end
@@ -2950,11 +2920,6 @@ rows = sum(cellfun(@(s) max(1, ceil(numel(s) / 75)), lines));
 h = ceil(18.2 * rows + 8 * n + 4);
 end
 
-function H = emptyHistory()
-% A history without runs: the fields of its entries.
-H = reshape(struct('no', {}, 'time', {}, 'id', {}, 'inputs', {}, 'summary', {}, 'result', {}), 1, 0);
-end
-
 function k = historyKeys(H)
 % The identity of each entry of the history H: its time (17 significant digits, as the
 % file gives the double back) and its id.
@@ -2974,7 +2939,7 @@ M = [H(~(ismember(kH, synced) & ~ismember(kH, kF))), F(~ismember(kF, kH) & ~isme
 [~, order] = sort([M.time], 'descend');
 M = M(order(1:min(end, n)));
 if isempty(M)
-    M = emptyHistory();
+    M = gbd.history.empty();
 end
 end
 
@@ -2988,119 +2953,20 @@ end
 file = fullfile(base, 'GearboxDesigner', 'history.mat');
 end
 
-function [H, state] = readHistory(file, n)
-% The history in file, its first n entries (the newest), without results; an empty
-% history when there is no file or it cannot be read. An entry that is not one, or
-% whose summary holds a field of another type than runSummary writes, is left out, so
-% no file keeps the window from opening. state says which: 'read' (the file was read,
-% entries left out or not), 'missing' (no file) or 'failed' (a file that does not load
-% or holds no history), so that a failed read is never taken for an empty history.
-H = emptyHistory();
-state = 'missing';
-if isempty(file) || ~isfile(file)
-    return
-end
-state = 'failed';
-try
-    S = load(file, 'history');
-    h = S.history;
-    if ~isstruct(h) || ~all(isfield(h, {'no', 'time', 'inputs', 'summary'}))
-        return
-    end
-    for e = reshape(h, 1, [])
-        if isnumeric(e.no) && isscalar(e.no) && isreal(e.no) && isnumeric(e.time) ...
-                && isscalar(e.time) && isreal(e.time) && isstruct(e.inputs) && isscalar(e.inputs) ...
-                && all(isfield(e.inputs, {'values', 'sources'})) && isstruct(e.inputs.values) ...
-                && isscalar(e.inputs.values) && isstruct(e.inputs.sources) ...
-                && isscalar(e.inputs.sources) && isSummary(e.summary)
-            id = '';                        % a file written before entries had ids
-            if isfield(e, 'id') && ischar(e.id) && (isempty(e.id) || isrow(e.id))
-                id = e.id;
-            end
-            entry = struct('no', double(e.no), 'time', double(e.time), 'id', id, 'inputs', e.inputs, ...
-                'summary', summaryWith(e.summary), 'result', []);
-            if rendersInBoth(entry)
-                H(end + 1) = entry; %#ok<AGROW>
-            end
-        end
-    end
-    H = H(1:min(end, n));
-    state = 'read';
-catch
-    H = emptyHistory();
-    state = 'failed';
-end
-end
-
-function tf = isSummary(s)
-% A run summary whose fields have the types runSummary writes: text rows, ok a logical
-% (or a number that is not NaN), N and mass real numbers, not logical, NaN for none
-% (fields it lacks take their defaults); N may also be the planet counts of several
-% stages as a text row, '3 + 5'. Anything else, a struct array or a text N of another
-% form among them, is false, never an error.
-tf = isstruct(s) && isscalar(s);
-for f = {'arch', 'mode', 'teeth', 'message_tr', 'message_en'}
-    tf = tf && (~isfield(s, f{1}) || (ischar(s.(f{1})) && (isempty(s.(f{1})) || isrow(s.(f{1})))));
-end
-if tf && isfield(s, 'ok')
-    tf = isscalar(s.ok) && (islogical(s.ok) || (isnumeric(s.ok) && isreal(s.ok) && ~isnan(s.ok)));
-end
-for f = {'N', 'mass'}
-    counts = tf && strcmp(f{1}, 'N') && isfield(s, 'N') && ischar(s.N) && isrow(s.N) ...
-        && ~isempty(regexp(s.N, '^\d+( \+ \d+)+$', 'once'));
-    tf = tf && (~isfield(s, f{1}) || counts || (isnumeric(s.(f{1})) && isscalar(s.(f{1})) ...
-        && isreal(s.(f{1})) && ~isinf(s.(f{1}))));
-end
-end
-
-function tf = rendersInBoth(e)
-% The history entry e makes a row of the table in both languages (historyRows), so an
-% entry kept never stops the window from opening.
-try
-    historyRows(e, 'tr');
-    historyRows(e, 'en');
-    tf = true;
-catch
-    tf = false;
-end
-end
-
 function writeHistory(file, H)
-% The history H in file (a MAT file), its inputs and summaries without the results.
-% Written to a temporary file in the same folder that then replaces file, so another
-% window reading file finds the old history or the new one, never half of it.
-history = rmfield(H, 'result'); %#ok<NASGU> saved by name
+% The history H in file (a MAT file), its inputs and summaries without the results,
+% written whole (gbd.io.writeAtomic), so another window reading file finds the old
+% history or the new one, never half of it.
 folder = fileparts(file);
-if isempty(folder)
-    folder = pwd;
-end
-if ~isfolder(folder)
+if ~isempty(folder) && ~isfolder(folder)
     mkdir(folder);
 end
-part = [tempname(folder) '.mat'];
-try
-    save(part, 'history', '-v7');
-    [moved, msg] = movefile(part, file, 'f');
-    if ~moved
-        error('gbd:app:history', 'The history could not be written to %s: %s', file, msg);
-    end
-catch err
-    if isfile(part)
-        delete(part);
-    end
-    rethrow(err);
-end
+gbd.io.writeAtomic(file, @(part) saveHistoryFile(part, rmfield(H, 'result')));
 end
 
-function s = summaryWith(fields)
-% The summary of a run with every field, those of fields taken over.
-s = struct('arch', '', 'mode', '', 'ok', false, 'teeth', '', 'N', NaN, 'mass', NaN, ...
-    'message_tr', '', 'message_en', '');
-for f = reshape(fieldnames(s), 1, [])
-    if isfield(fields, f{1})
-        s.(f{1}) = fields.(f{1});
-    end
-end
+function saveHistoryFile(file, history) %#ok<INUSD> saved by name
+% The history in the MAT file file, as the variable history.
+save(file, 'history', '-v7');
 end
 
 function [s, err] = runSummary(res)
@@ -3113,7 +2979,7 @@ function [s, err] = runSummary(res)
 % that stopped the summary after its messages (the design, its mass or its
 % description): s then keeps what was read before it, and addHistory raises err.
 err = [];
-s = summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
+s = gbd.history.summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
     'message_tr', char(res.message), 'message_en', char(res.message_en)));
 try
     L = designOf(res);
@@ -3148,57 +3014,6 @@ if isfield(res, 'candidates') && isstruct(res.candidates) && isfield(res.candida
             res.candidates(k).R.designs = [];
         end
     end
-end
-end
-
-function t = historyRows(H, lang)
-% The history table in the format of lang: one row per run, newest first, as text.
-names = {'no', 'time', 'inputs', 'arch', 'teeth', 'N', 'mass', 'state'};
-t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
-    'VariableNames', names);
-T = gbd.ui.str(lang);
-formats = struct('tr', 'dd.MM.yyyy HH:mm:ss', 'en', 'yyyy-MM-dd HH:mm:ss');
-for e = H
-    s = summaryWith(e.summary);
-    v = e.inputs.values;
-    inputs = '—';
-    if all(isfield(v, {'P_TO_kW', 'n_out_rpm', 'n_prop_rpm'})) ...
-            && all(cellfun(@(x) isnumeric(x) && isscalar(x) && isreal(x), ...
-            {v.P_TO_kW, v.n_out_rpm, v.n_prop_rpm}))
-        inputs = sprintf('%s kW · %s → %s rpm · i = %s', gbd.ui.fmt(v.P_TO_kW, lang), ...
-            gbd.ui.fmt(v.n_out_rpm, lang), gbd.ui.fmt(v.n_prop_rpm, lang), ...
-            gbd.ui.fmt(v.n_out_rpm / v.n_prop_rpm, lang, 'Decimals', 3));
-    end
-    arch = '—';
-    if ~isempty(s.arch)
-        arch = s.arch;
-        if any(strcmp(s.mode, {'forced', 'auto'}))
-            arch = sprintf('%s (%s)', arch, T.(['ui_hist_' s.mode]));
-        end
-    end
-    [teeth, N, mass] = deal('—');
-    if ~isempty(s.teeth)
-        teeth = s.teeth;
-    end
-    if ischar(s.N) || isstring(s.N)              % the counts of several stages: '3 + 5'
-        N = char(s.N);
-    elseif isfinite(s.N)
-        N = sprintf('%d', s.N);
-    end
-    if isfinite(s.mass)
-        mass = gbd.ui.fmt(s.mass, lang, 'Decimals', 2);
-    end
-    if s.ok
-        state = T.ui_hist_ok;
-    else
-        state = strtrim(extractBefore([char(s.(['message_' lang])) newline], newline));
-        if isempty(state)
-            state = T.ui_hist_failed;
-        end
-    end
-    time = char(datetime(e.time, 'ConvertFrom', 'datenum', 'Format', formats.(lang)));
-    t(end + 1, :) = cellfun(@string, {sprintf('%d', e.no), time, inputs, arch, teeth, N, mass, state}, ...
-        'UniformOutput', false); %#ok<AGROW>
 end
 end
 

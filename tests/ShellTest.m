@@ -684,7 +684,9 @@ classdef ShellTest < matlab.unittest.TestCase
         end
 
         function testCalcPageOpensFromTheMenu(tc)
-            app = openShell(tc, 'Tools', [gbd.tools.catalog(), stubcalc.entry()]);
+            T = gbd.tools.catalog();
+            T = T(~strcmp({T.group}, 'calc'));                           % the stub alone in its group
+            app = openShell(tc, 'Tools', [T, stubcalc.entry()]);
             groups = app.Menu.Children;
             calc = groups(strcmp({groups.NodeData}, 'calc'));
             tc.assertNumElements(calc, 1);

@@ -1,0 +1,448 @@
+function out = compute(in)
+%COMPUTE The shaft-hub connections calculator: an involute spline, a parallel key or
+%   a cylindrical press fit, by the joint chosen.
+%   out = gbd.calc.shafthub.compute(in) follows the calculator contract
+%   (gbd.calc.validateOut) for the inputs in of gbd.calc.shafthub.spec. Only the inputs
+%   and the checks of the chosen joint (in.joint) enter.
+%
+%   Spline (gbd.calc.shafthub.spline, 30°, ISO 4156-1): the flank pressure
+%   p = 2000 T/(D z h_w L K_phi) (Springer Handbook of Mechanical Engineering, 2nd ed.
+%   2021, (15.86), with d_m = D and h = h_w as the ITU course note Mil-Gobek, p. 109,
+%   defines them), the shear of the teeth on the pitch circle 2000 T/(D z K_phi L S) and
+%   the torsion of the shaft at its minor diameter 16e3 T D_ie/(pi (D_ie^4 - d_i^4)).
+%   Checks: spline_pressure (p <= R_e/S_min), spline_tooth_shear and spline_shaft_shear
+%   (tau <= R_e/(sqrt(3) S_min), von Mises).
+%   Key (gbd.calc.shafthub.keyJoint with the DIN 6885-1 table, keys): key_hub and
+%   key_shaft (p <= R_e/S_min), key_shear (tau <= R_e/(sqrt(3) S_min)).
+%   Press fit (gbd.calc.shafthub.pressFit): each limit deviation left empty comes from
+%   its ISO 286 class (gbd.std.iso286.limits); one entered replaces it. A class the
+%   module cannot give (gbd:iso286:* errors) leaves the press checks not evaluated with
+%   the warning shafthub_fit_not_computed. Checks: press_interference (U_w,min > 0),
+%   press_slip (T_min >= S_slip T), press_hub_stress and press_shaft_stress (sigma <= R_e).
+%
+%   A check whose inputs are missing or invalid is not evaluated and names them. Each
+%   warning sits on the field to change and says which way. The headline is the safety
+%   margin, the smallest ratio of limit to value over the evaluated checks (value to
+%   limit for press_slip; press_interference has no ratio). Every text comes from
+%   data/strings/shafthub.csv.
+
+S = gbd.calc.shafthub.spec();
+label = struct();
+def = struct();
+for d = S.inputs
+    label.(d.id) = {d.label_tr, d.label_en};
+    def.(d.id) = d;
+end
+OWN = struct( ...
+    'spline', {{'m_mm', 'z', 'Ls_mm', 'spline_root', 'esv_mm', 'Kphi', 'dis_mm', 'Smin'}}, ...
+    'key', {{'dk_mm', 'lk_mm', 'key_form', 'Smin'}}, ...
+    'press', {{'DF_mm', 'DAa_mm', 'DIi_mm', 'LF_mm', 'fit_hole', 'fit_shaft', 'ES_um', 'EI_um', ...
+    'es_um', 'ei_um', 'RzA_um', 'RzI_um', 'smooth', 'clear_rel', 'EA_MPa', 'EI_MPa', 'nuA', ...
+    'nuI', 'mu', 'alphaA', 'Sslip'}});
+COMMON = {'T_Nm', 'Re_MPa'};
+
+% ---------------------------------------------------------------- inputs of the joint
+[warnings, bad] = gbd.calc.shared.checkInputs(in, S, {'joint'});
+if isempty(bad)
+    kinds = {char(in.joint)};
+    [w, more] = gbd.calc.shared.checkInputs(in, S, [COMMON, OWN.(kinds{1})]);
+    warnings = [warnings, w];
+    bad = [bad, more];
+else
+    kinds = {'spline', 'key', 'press'};
+end
+v = @(id) valueOf(in, id, bad);
+Re = v('Re_MPa');
+pAll = Re / v('Smin');
+tauAll = Re / (sqrt(3) * v('Smin'));
+
+checks = gbd.calc.check();
+rows = gbd.calc.row();
+figures = {};
+sense = struct();
+for kind = kinds
+    switch kind{1}
+        case 'spline'
+            doSpline();
+        case 'key'
+            doKey();
+        case 'press'
+            doPress();
+    end
+end
+
+% ---------------------------------------------------------------- headline, summary
+ratio = NaN;
+best = 0;
+for k = 1:numel(checks)
+    c = checks(k);
+    if strcmp(c.state, 'not_evaluated') || ~isfield(sense, c.id)
+        continue
+    end
+    if strcmp(sense.(c.id), 'max')
+        q = c.limit / c.value;
+    else
+        q = c.value / c.limit;
+    end
+    if c.value == 0 && strcmp(sense.(c.id), 'max') || c.limit == 0 && strcmp(sense.(c.id), 'min')
+        q = Inf;
+    end
+    if isnan(ratio) || q < ratio
+        ratio = q;
+        best = k;
+    end
+end
+out.headline = gbd.calc.shared.headline(say('shafthub_headline'), ratio, '–', checks);
+if best > 0
+    t = say('shafthub_summary', ratio, {checks(best).label_tr, checks(best).label_en});
+else
+    first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
+    t = say('shafthub_summary_none', {first.reason_tr, first.reason_en});
+end
+out.summary_tr = t{1};
+out.summary_en = t{2};
+out.rows = rows;
+out.checks = checks;
+out.warnings = warnings;
+out.figures = figures;
+
+% ================================================================ the joints
+
+    function doSpline()
+        % Involute spline: geometry, flank pressure, tooth and shaft shear.
+        need = [COMMON, OWN.spline];
+        why = jointReason(need);
+        geoOk = ~any(ismember({'m_mm', 'z', 'spline_root', 'esv_mm'}, bad)) && isempty(jointReason({}));
+        g = [];
+        if geoOk
+            g = gbd.calc.shafthub.spline(in.m_mm, in.z, char(in.spline_root), in.esv_mm);
+            if ~any(strcmp(bad, 'dis_mm')) && in.dis_mm >= g.D_ie
+                warnings(end + 1) = gbd.calc.warn('shafthub_bore', 'dis_mm', 'warning', ...
+                    say('shafthub_bore_msg', in.dis_mm, g.D_ie), ...
+                    say('shafthub_bore_action', label.dis_mm, g.D_ie));
+                bad{end + 1} = 'dis_mm';
+                why = jointReason(need);
+            end
+            src = 'ISO 4156-1:2021, 30° evolvent kamalı mil, Ek A.4 ve A.5';
+            addRow('D', 'D', g.D, 'mm', say('shafthub_m_D'), src);
+            addRow('D_b', 'D_b', g.D_b, 'mm', say('shafthub_m_D_b'), src);
+            addRow('D_ee', 'D_{ee}', g.D_ee, 'mm', say('shafthub_m_D_ee'), src);
+            addRow('D_ii', 'D_{ii}', g.D_ii, 'mm', say('shafthub_m_D_ii'), src);
+            addRow('D_ie', 'D_{ie}', g.D_ie, 'mm', say('shafthub_m_D_ie'), src);
+            addRow('D_Fe', 'D_{Fe}', g.D_Fe, 'mm', say('shafthub_m_D_Fe'), src);
+            addRow('S', 'S', g.S, 'mm', say('shafthub_m_S'), src);
+            addRow('h_w', 'h_w', g.h_w, 'mm', say('shafthub_m_h_w'), src);
+        end
+        p = NaN;
+        tTooth = NaN;
+        tShaft = NaN;
+        if isempty(why)
+            T = in.T_Nm;
+            Ft = 2000 * T / g.D;
+            p = Ft / (in.z * g.h_w * in.Ls_mm * in.Kphi);
+            tTooth = Ft / (in.z * in.Kphi * in.Ls_mm * g.S);
+            tShaft = 16e3 * T * g.D_ie / (pi * (g.D_ie^4 - in.dis_mm^4));
+            book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.1, (15.86), s. 555';
+            addRow('F_t', 'F_t', Ft, 'N', say('shafthub_m_F_t'), book);
+            addRow('p', 'p', p, 'MPa', say('shafthub_m_p'), [book '; ders notu: Mil-Göbek, s. 109']);
+            addRow('tau_tooth', '\tau_t', tTooth, 'MPa', say('shafthub_m_tau_tooth'), ...
+                'uygulamanın bağıntısı: dişlerin bölüm dairesinde kesilmesi');
+            addRow('tau_shaft', '\tau_s', tShaft, 'MPa', say('shafthub_m_tau_shaft'), ...
+                'mukavemet: dairesel kesitte burulma, Die çapında');
+        end
+        addCheck('spline_pressure', p, pAll, 'MPa', 'max', why);
+        addCheck('spline_tooth_shear', tTooth, tauAll, 'MPa', 'max', why);
+        addCheck('spline_shaft_shear', tShaft, tauAll, 'MPa', 'max', why);
+        if isempty(why)
+            if p > pAll
+                warnings(end + 1) = gbd.calc.warn('shafthub_spline_pressure', 'Ls_mm', 'warning', ...
+                    say('shafthub_spline_pressure_msg', p, pAll), ...
+                    say('shafthub_spline_pressure_action', label.Ls_mm, up(in.Ls_mm * p / pAll), ...
+                    def.Ls_mm.hi));
+            end
+            figures = {barsOf({'spline_pressure', 'spline_tooth_shear', 'spline_shaft_shear'})};
+        end
+    end
+
+    function doKey()
+        % Parallel key of DIN 6885-1: surface pressures and shear.
+        need = [COMMON, OWN.key];
+        K = gbd.calc.shafthub.keys();
+        r = [];
+        if ~any(strcmp(bad, 'dk_mm')) && isempty(jointReason({}))
+            if ~any(K.d_lo < in.dk_mm & K.d_hi >= in.dk_mm)
+                if in.dk_mm <= K.d_lo(1)
+                    action = say('shafthub_key_range_up', label.dk_mm, K.d_lo(1), K.d_hi(end));
+                else
+                    action = say('shafthub_key_range_down', label.dk_mm, K.d_hi(end), K.d_lo(1));
+                end
+                warnings(end + 1) = gbd.calc.warn('shafthub_key_range', 'dk_mm', 'warning', ...
+                    say('shafthub_key_range_msg', in.dk_mm, K.d_lo(1), K.d_hi(end)), action);
+                bad{end + 1} = 'dk_mm';
+            end
+        end
+        if isempty(jointReason(need))
+            r = gbd.calc.shafthub.keyJoint(in.T_Nm, in.dk_mm, in.lk_mm, char(in.key_form), K);
+            if ~(r.l_tr > 0)
+                warnings(end + 1) = gbd.calc.warn('shafthub_key_length', 'lk_mm', 'error', ...
+                    say('shafthub_key_length_msg', in.lk_mm, r.b), ...
+                    say('shafthub_key_length_action', label.lk_mm, r.b, def.lk_mm.hi));
+                bad{end + 1} = 'lk_mm';
+            end
+        end
+        why = jointReason(need);
+        if ~isempty(r) && r.found
+            src = sprintf('DIN 6885-1 (fasten.it tablo sayfası, okuma %s)', char(K.read_date(1)));
+            addRow('b', 'b', r.b, 'mm', say('shafthub_m_b'), src);
+            addRow('h', 'h', r.h, 'mm', say('shafthub_m_h'), src);
+            addRow('t1', 't_1', r.t1, 'mm', say('shafthub_m_t1'), src);
+            addRow('t2', 't_2', r.t2, 'mm', say('shafthub_m_t2'), src);
+        end
+        pHub = NaN;
+        pShaft = NaN;
+        tau = NaN;
+        if isempty(why)
+            pHub = r.p_hub;
+            pShaft = r.p_shaft;
+            tau = r.tau;
+            book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.1';
+            addRow('l_tr', 'l_{tr}', r.l_tr, 'mm', say('shafthub_m_l_tr'), [book ', s. 553']);
+            addRow('p_hub', 'p_{hub}', pHub, 'MPa', say('shafthub_m_p_hub'), [book ', (15.84), s. 552']);
+            addRow('p_shaft', 'p_{shaft}', pShaft, 'MPa', say('shafthub_m_p_shaft'), [book ', (15.85), s. 552']);
+            addRow('tau_key', '\tau_k', tau, 'MPa', say('shafthub_m_tau_key'), 'ders notu: Mil-Göbek, s. 100');
+        end
+        addCheck('key_hub', pHub, pAll, 'MPa', 'max', why);
+        addCheck('key_shaft', pShaft, pAll, 'MPa', 'max', why);
+        addCheck('key_shear', tau, tauAll, 'MPa', 'max', why);
+        if isempty(why)
+            figures = {barsOf({'key_hub', 'key_shaft', 'key_shear'})};
+        end
+    end
+
+    function doPress()
+        % Cylindrical press fit: the deviations, the joint pressure, torque, stresses.
+        need = [COMMON, OWN.press];
+        dev = struct('ES_um', NaN, 'EI_um', NaN, 'es_um', NaN, 'ei_um', NaN);
+        src = struct('ES_um', '', 'EI_um', '', 'es_um', '', 'ei_um', '');
+        whyFit = {};
+        sides = {'fit_hole', {'ES_um', 'EI_um'}; 'fit_shaft', {'es_um', 'ei_um'}};
+        for s = 1:2
+            ids = sides{s, 2};
+            for id = ids
+                if ~any(strcmp(bad, id{1})) && ~isempty(in.(id{1}))
+                    dev.(id{1}) = in.(id{1});
+                    src.(id{1}) = 'elle';
+                end
+            end
+            if ~any(isnan([dev.(ids{1}), dev.(ids{2})])) || any(ismember([ids, {sides{s, 1}, 'DF_mm'}], bad)) ...
+                    || ~isempty(jointReason({}))
+                continue
+            end
+            cls = char(in.(sides{s, 1}));
+            try
+                [hi, lo] = gbd.std.iso286.limits(in.DF_mm, cls);
+            catch err
+                if ~startsWith(err.identifier, 'gbd:iso286:')
+                    rethrow(err);
+                end
+                if isempty(whyFit)
+                    warnings(end + 1) = gbd.calc.warn('shafthub_fit_not_computed', 'es_um', 'warning', ...
+                        say('shafthub_fit_not_computed_msg', cls, in.DF_mm), ...
+                        say('shafthub_fit_not_computed_action')); %#ok<AGROW>
+                end
+                whyFit = say('shafthub_reason_fit', cls, in.DF_mm);
+                continue
+            end
+            limitsOf = [hi, lo];
+            for j = 1:2
+                if isnan(dev.(ids{j}))
+                    dev.(ids{j}) = limitsOf(j);
+                    src.(ids{j}) = sprintf('ISO 286-1:2010 ve ISO 286-2:2010: %s, Ø%s mm', cls, ...
+                        gbd.ui.fmt(in.DF_mm, 'tr'));
+                end
+            end
+        end
+        % geometry and deviations that make no fit
+        if isempty(jointReason({}))
+            if ~any(ismember({'DAa_mm', 'DF_mm'}, bad)) && in.DAa_mm <= in.DF_mm
+                warnings(end + 1) = gbd.calc.warn('shafthub_hub_wall', 'DAa_mm', 'warning', ...
+                    say('shafthub_hub_wall_msg', in.DAa_mm, in.DF_mm), ...
+                    say('shafthub_hub_wall_action', label.DAa_mm, in.DF_mm, def.DAa_mm.hi));
+                bad{end + 1} = 'DAa_mm';
+            end
+            if ~any(ismember({'DIi_mm', 'DF_mm'}, bad)) && in.DIi_mm >= in.DF_mm
+                warnings(end + 1) = gbd.calc.warn('shafthub_shaft_bore', 'DIi_mm', 'warning', ...
+                    say('shafthub_shaft_bore_msg', in.DIi_mm, in.DF_mm), ...
+                    say('shafthub_shaft_bore_action', label.DIi_mm, in.DF_mm));
+                bad{end + 1} = 'DIi_mm';
+            end
+            for pair = {{'ES_um', 'EI_um'}, {'es_um', 'ei_um'}}
+                u = pair{1}{1};
+                l = pair{1}{2};
+                if dev.(u) < dev.(l)
+                    warnings(end + 1) = gbd.calc.warn('shafthub_deviation_order', u, 'warning', ...
+                        say('shafthub_deviation_order_msg', label.(u), dev.(u), label.(l), dev.(l)), ...
+                        say('shafthub_deviation_order_action', label.(u), label.(l), dev.(l))); %#ok<AGROW>
+                    bad{end + 1} = u; %#ok<AGROW>
+                end
+            end
+        end
+        why = jointReason(need);
+        if isempty(why)
+            why = whyFit;
+        end
+        for id = {'ES_um', 'EI_um', 'es_um', 'ei_um'}
+            if ~isnan(dev.(id{1}))
+                rid = [id{1}(1:2), '_hole'];
+                if id{1}(1) == 'e'
+                    rid = [id{1}(1:2), '_shaft'];
+                end
+                addRow(rid, def.(id{1}).symbol, dev.(id{1}), 'µm', say(['shafthub_m_' rid]), src.(id{1}));
+            end
+        end
+        r = [];
+        if isempty(why)
+            p = in;
+            for id = fieldnames(dev).'
+                p.(id{1}) = dev.(id{1});
+            end
+            r = gbd.calc.shafthub.pressFit(p);
+            book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.2';
+            note = 'ders notu: Mil-Göbek';
+            addRow('U_max', 'U_{max}', r.U_max, 'mm', say('shafthub_m_U_max'), 'ISO 286-1:2010, geçme; es − EI');
+            addRow('U_min', 'U_{min}', r.U_min, 'mm', say('shafthub_m_U_min'), 'ISO 286-1:2010, geçme; ei − ES');
+            addRow('dU', '\Delta U', r.dU, 'mm', say('shafthub_m_dU', in.smooth), [book ', (15.100), s. 559']);
+            addRow('Uw_min', 'U_{w,min}', r.Uw_min, 'mm', say('shafthub_m_Uw_min'), [book ', (15.101), s. 560']);
+            addRow('Uw_max', 'U_{w,max}', r.Uw_max, 'mm', say('shafthub_m_Uw_max'), [book ', (15.101), s. 560']);
+            addRow('Q_A', 'Q_A', in.DF_mm / in.DAa_mm, '–', say('shafthub_m_Q_A'), [book ', s. 559']);
+            addRow('Q_I', 'Q_I', in.DIi_mm / in.DF_mm, '–', say('shafthub_m_Q_I'), [book ', s. 559']);
+            addRow('p_min', 'p_{min}', r.p_min, 'MPa', say('shafthub_m_p_min'), ...
+                [book ', (15.98), (15.99), s. 559; ' note ', s. 52']);
+            addRow('p_max', 'p_{max}', r.p_max, 'MPa', say('shafthub_m_p_max'), ...
+                [book ', (15.98), (15.99), s. 559; ' note ', s. 52']);
+            addRow('T_min', 'T_{min}', r.T_min, 'N·m', say('shafthub_m_T_min'), [book ', (15.91), s. 555; ' note ', s. 37']);
+            addRow('T_max', 'T_{max}', r.T_max, 'N·m', say('shafthub_m_T_max'), [book ', (15.91), s. 555; ' note ', s. 37']);
+            addRow('sigma_hub', '\sigma_A', r.sigma_hub, 'MPa', say('shafthub_m_sigma_hub'), [note ', s. 46 (Tresca)']);
+            addRow('sigma_shaft', '\sigma_I', r.sigma_shaft, 'MPa', say('shafthub_m_sigma_shaft'), [note ', s. 47 (Tresca)']);
+            addRow('T_joint', '\vartheta_A', r.T_joint, '°C', say('shafthub_m_T_joint'), ...
+                [book ', (15.104), s. 560; ' note ', s. 39; oda sıcaklığı 20 °C: ISO 1:2016']);
+        end
+        % press_interference: strictly positive, no ratio for the headline
+        if isempty(r)
+            checks(end + 1) = gbd.calc.check('press_interference', say('shafthub_check_press_interference'), ...
+                'not_evaluated', NaN, 0, 'mm', why);
+        else
+            state = 'finding';
+            if r.Uw_min > 0
+                state = 'pass';
+            end
+            checks(end + 1) = gbd.calc.check('press_interference', say('shafthub_check_press_interference'), ...
+                state, r.Uw_min, 0, 'mm', say('shafthub_reason_interference', r.Uw_min));
+        end
+        val = @(f) fieldOr(r, f);
+        addCheck('press_slip', val('T_min'), v('Sslip') * v('T_Nm'), 'N·m', 'min', why);
+        addCheck('press_hub_stress', val('sigma_hub'), Re, 'MPa', 'max', why);
+        addCheck('press_shaft_stress', val('sigma_shaft'), Re, 'MPa', 'max', why);
+        if isempty(r)
+            return
+        end
+        if ~(r.Uw_min > 0)
+            warnings(end + 1) = gbd.calc.warn('shafthub_no_interference', 'es_um', 'warning', ...
+                say('shafthub_no_interference_msg', r.Uw_min), ...
+                say('shafthub_no_interference_action', dev.ES_um + 1000 * r.dU));
+        elseif r.T_min < in.Sslip * in.T_Nm
+            warnings(end + 1) = gbd.calc.warn('shafthub_slip', 'LF_mm', 'warning', ...
+                say('shafthub_slip_msg', r.T_min, in.Sslip * in.T_Nm), ...
+                say('shafthub_slip_action', label.LF_mm, up(in.LF_mm * in.Sslip * in.T_Nm / r.T_min), ...
+                def.LF_mm.hi));
+        end
+        if r.sigma_hub > Re
+            warnings(end + 1) = gbd.calc.warn('shafthub_hub_stress', 'DAa_mm', 'warning', ...
+                say('shafthub_hub_stress_msg', r.sigma_hub, Re), ...
+                say('shafthub_hub_stress_action', label.DAa_mm, def.DAa_mm.hi, Re));
+        end
+        if r.p_max > 0
+            figures = {@(ax, lang) drawJoint(ax, lang, 'press', ...
+                struct('DF', in.DF_mm, 'DAa', in.DAa_mm, 'p', r.p_max))};
+        end
+    end
+
+% ================================================================ shared helpers
+
+    function why = jointReason(need)
+        % The reason {tr, en} of a check of the chosen joint: the joint itself when it is
+        % invalid, else the inputs of need at fault; {} when none is.
+        why = {};
+        if any(strcmp(bad, 'joint'))
+            why = inputReason({'joint'});
+        elseif ~isempty(need)
+            why = inputReason(need);
+        end
+    end
+
+    function why = inputReason(ids)
+        % The reason naming the inputs of ids at fault; {} when none is.
+        hit = ids(ismember(ids, bad));
+        why = {};
+        if isempty(hit)
+            return
+        end
+        tr = strjoin(cellfun(@(id) label.(id){1}, hit, 'UniformOutput', false), ', ');
+        en = strjoin(cellfun(@(id) label.(id){2}, hit, 'UniformOutput', false), ', ');
+        why = say('shafthub_reason_inputs', {tr, en});
+    end
+
+    function addCheck(id, value, limit, unit, how, why)
+        % A check of value against limit (gbd.calc.shared.limitCheck), not evaluated with
+        % the reason why when it is given.
+        if ~isempty(why)
+            value = NaN;
+        end
+        sense.(id) = how;
+        checks(end + 1) = gbd.calc.shared.limitCheck(id, say(['shafthub_check_' id]), value, limit, ...
+            unit, how, why);
+    end
+
+    function addRow(id, symbol, value, unit, method, source)
+        % A result row, kept only when its value is a number.
+        if isscalar(value) && isfinite(value)
+            rows(end + 1) = gbd.calc.row(id, say(['shafthub_row_' id]), symbol, value, unit, method, source);
+        end
+    end
+
+    function f = barsOf(ids)
+        % The drawing of the values of the checks ids against their limits.
+        sel = checks(ismember({checks.id}, ids));
+        data = struct('tr', {{sel.label_tr}}, 'en', {{sel.label_en}}, 'value', [sel.value], ...
+            'limit', [sel.limit]);
+        f = @(ax, lang) drawJoint(ax, lang, 'bars', data);
+    end
+end
+
+% ---------------------------------------------------------------- helpers
+
+function x = valueOf(in, id, bad)
+% The value of a number input, NaN when it is at fault, empty or not given.
+x = NaN;
+if ~any(strcmp(bad, id)) && isfield(in, id) && ~isempty(in.(id)) && isnumeric(in.(id))
+    x = in.(id);
+end
+end
+
+function x = fieldOr(r, f)
+% The field f of the press-fit result r, NaN when there is none.
+x = NaN;
+if ~isempty(r)
+    x = r.(f);
+end
+end
+
+function t = up(x)
+% A lower bound to reach, in both languages: five significant digits, rounded up.
+t = {gbd.ui.fmt(x, 'tr', 'Round', 'up'), gbd.ui.fmt(x, 'en', 'Round', 'up')};
+end
+
+function t = say(key, varargin)
+% A dictionary text in both languages ({tr, en}), filled (gbd.calc.shared.say).
+t = gbd.calc.shared.say(key, varargin{:});
+end

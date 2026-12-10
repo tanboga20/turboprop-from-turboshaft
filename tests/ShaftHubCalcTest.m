@@ -150,12 +150,13 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
         function testSplineHandCase(tc)
             % the relations by hand with the defaults: T 500 N m, m 2, z 20, L 30 mm,
             % K_phi 0,75, solid shaft. F_t = 2000 T/(m z) = 25000 N;
-            % p = F_t/(z m L K_phi) = 27,7777778 MPa; tau = F_t/(z K_phi L pi m/2) = 17,6838826 MPa;
+            % p = F_t/(z m L K_phi) = 27,7777778 MPa; tau = F_t/(z K_phi L pi m/2) = 25000/(450 pi)
+            % = 17,6838825658 MPa (17,6838826 to nine digits);
             % D_ie = 2 (20 - 1,5) = 37 mm; tau_shaft = 16e3 T/(pi D_ie^3) = 50,2730162 MPa
             S = gbd.calc.shafthub.spec();
             out = gbd.calc.shafthub.compute(gbd.calc.defaults(S));
             tc.verifyEqual(rowValue(out, 'p'), 27.7777778, 'RelTol', 1e-9);
-            tc.verifyEqual(rowValue(out, 'tau_tooth'), 17.6838826, 'RelTol', 1e-9);
+            tc.verifyEqual(rowValue(out, 'tau_tooth'), 17.6838825658, 'RelTol', 1e-9);
             tc.verifyEqual(rowValue(out, 'D_ie'), 37, 'RelTol', 1e-9);
             tc.verifyEqual(rowValue(out, 'tau_shaft'), 50.2730162, 'RelTol', 1e-9);
             % every check passes, far from its limit: p_all = R_e/S_min = 733,3 MPa

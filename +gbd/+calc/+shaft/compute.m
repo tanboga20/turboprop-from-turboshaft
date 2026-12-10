@@ -84,8 +84,12 @@ if isnan(lin.ka) && ~any(strcmp(bad, 'ka'))
     lin.ka = 1.38 * lin.shaft_su^(-0.067);   % ground surface, Shigley 10th ed., Table 6-2
 end
 sload = [v('T_Nm'), v('Malt_Nm'), v('Fa_N'), v('Tlim_Nm'), v('Mlim_Nm'), v('Falim_N')];
-sh = shaft_check(d_o, d_i, sload(1), sload(2), sload(3), sload(4), sload(5), sload(6), lin);
-k_b = sizeFactor(d_o);
+ds = d_o;
+if any(strcmp(bad, 'shaft_method'))          % no strength without a valid method
+    ds = NaN;
+end
+sh = shaft_check(ds, d_i, sload(1), sload(2), sload(3), sload(4), sload(5), sload(6), lin);
+k_b = sizeFactor(ds);
 
 % ---------------------------------------------------------------- critical speed, deflection
 n_crit = NaN;

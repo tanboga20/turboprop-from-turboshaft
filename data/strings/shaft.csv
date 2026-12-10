@@ -1,0 +1,179 @@
+id;tr;en
+shaft_sec_geometry;Geometri ve disk;Geometry and disc
+shaft_sec_loads;Yükler ve devir;Loads and speed
+shaft_sec_material;Malzeme ve katsayılar;Material and factors
+shaft_sec_criteria;Yöntem ve ölçütler;Method and criteria
+shaft_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+shaft_in_shaft_model;Mil modeli;Shaft model
+shaft_src_shaft_model;"Tasarımın iki modeli. İki mesnet arasında disk: dişli mili, disk sol rulmandan x uzakta. Sarkık disk: pervane mili, pervane dış rulmanın a kadar dışında. Model kritik hızı, sehimi ve eğimi belirler; dayanım iki modelde aynıdır.";"The design's two models. Disc between two supports: a gear shaft, the disc x from the left bearing. Overhung disc: the propeller shaft, the propeller a beyond the outer bearing. The model sets the critical speed, the deflection and the slope; the strength is the same in both."
+choice_shaft_model_simply_supported;İki mesnet arasında disk;Disc between two supports
+choice_shaft_model_overhung;Sarkık (konsol) disk;Overhung disc
+shaft_in_do_mm;Dış çap;Outer diameter
+shaft_src_do_mm;İncelenen kesitin dış çapı. Örnek değer: uygulamanın varsayımı.;The outer diameter of the section checked. A sample value: the app's assumption.
+shaft_in_di_mm;Delik çapı;Bore diameter
+shaft_src_di_mm;"Delik milin iç çapı; dolu milde 0. Dış çaptan küçük olmalıdır. Örnek değer: uygulamanın varsayımı.";"The inner diameter of a hollow shaft; 0 for a solid one. It must be below the outer diameter. A sample value: the app's assumption."
+shaft_in_L_mm;Mesnet açıklığı;Bearing span
+shaft_src_L_mm;İki rulman arasındaki uzaklık (rijit mesnetler). Örnek değer: uygulamanın varsayımı.;The distance between the two bearings (rigid supports). A sample value: the app's assumption.
+shaft_in_x_mm;Diskin yeri;Place of the disc
+shaft_src_x_mm;Yalnız iki mesnetli modelde: diskin ve enine yükün sol rulmandan uzaklığı, 0 ile açıklık arasında. Boşsa açıklığın ortası (tasarımın varsayımı: dişli iki rulmanın ortasında).;Only in the model with two supports: the distance of the disc and of the transverse load from the left bearing, between 0 and the span. Empty: mid-span (the design's assumption: the gear midway between the two bearings).
+shaft_in_a_mm;Taşma;Overhang
+shaft_src_a_mm;Yalnız sarkık modelde: diskin dış rulmandan uzaklığı. Örnek değer: uygulamanın varsayımı.;Only in the overhung model: the distance of the disc beyond the outer bearing. A sample value: the app's assumption.
+shaft_in_md_kg;Eşdeğer disk kütlesi;Equivalent disc mass
+shaft_src_md_kg;"Kritik hız modelinin disk kütlesi. Tek diskte dişlinin ya da pervanenin kütlesidir. Tasarımdan alınan M0 ve M3 pervane milinde ve M3 Ara milinde iki diskin kritik hızını tek diskle veren eşdeğer bir kütledir, bir parçanın kütlesi değildir (pervane milinde: pervane kütlesi artı dişli kütlesinin L³/(16·a²·(L + a)) katı; Ara milde dişli ve pinyon açıklığın ortasındaki tek diske taşınır). Örnek değer 5 kg: uygulamanın varsayımı.";"The disc mass of the critical speed model. With one disc it is the mass of the gear or of the propeller. Taken from a design, on the propeller shafts of M0 and M3 and the Intermediate shaft of M3 it is an equivalent mass that gives the critical speed of two discs with one, not the mass of a part (on the propeller shaft: the propeller's mass plus L³/(16·a²·(L + a)) times the gear's; on the Intermediate shaft the gear and the pinion are moved to one disc at mid-span). The sample value 5 kg: the app's assumption."
+shaft_in_Fr_N;Enine yük;Transverse load
+shaft_src_Fr_N;"Diskteki enine kuvvet (dişlide kavrama kuvveti, pervanede ağırlığı). Yalnız sehime ve eğime girer; dayanımın eğilme momentleri ayrı girilir. Örnek değer: uygulamanın varsayımı.";"The transverse force at the disc (the mesh force of a gear, the weight of a propeller). It enters only the deflection and the slope; the bending moments of the strength are entered apart. A sample value: the app's assumption."
+shaft_in_T_Nm;Burulma momenti;Torque
+shaft_src_T_Nm;Sürekli işletmede sabit burulma momenti. Örnek değer: uygulamanın varsayımı.;The steady torque in continuous running. A sample value: the app's assumption.
+shaft_in_Malt_Nm;Eğilme momenti;Bending moment
+shaft_src_Malt_Nm;Kesitteki eğilme momenti. Mil uzayda sabit yükler altında döndüğünden kesit onu tam değişken görür. Örnek değer: uygulamanın varsayımı.;The bending moment at the section. The shaft turns under loads fixed in space, so the section sees it fully reversed. A sample value: the app's assumption.
+shaft_in_Fa_N;Eksenel kuvvet;Axial force
+shaft_src_Fa_N;Sürekli işletmede sabit eksenel kuvvet. Örnek değer: uygulamanın varsayımı.;The steady axial force in continuous running. A sample value: the app's assumption.
+shaft_in_Tlim_Nm;Sınır yükte burulma momenti;Torque at limit load
+shaft_src_Tlim_Nm;Statik denetimin tepe burulma momenti. Örnek değer: sürekli değerin 1,375 katı, uygulamanın varsayımı.;The peak torque of the static check. A sample value: 1.375 times the steady one, the app's assumption.
+shaft_in_Mlim_Nm;Sınır yükte eğilme momenti;Bending moment at limit load
+shaft_src_Mlim_Nm;Statik denetimin tepe eğilme momenti. Örnek değer: sürekli değerin 1,375 katı, uygulamanın varsayımı.;The peak bending moment of the static check. A sample value: 1.375 times the steady one, the app's assumption.
+shaft_in_Falim_N;Sınır yükte eksenel kuvvet;Axial force at limit load
+shaft_src_Falim_N;Statik denetimin tepe eksenel kuvveti. Örnek değer: uygulamanın varsayımı.;The peak axial force of the static check. A sample value: the app's assumption.
+shaft_in_n_rpm;Devir;Speed
+shaft_src_n_rpm;"Milin çalışma devri; kritik hız sınırı bunun kritik hız payı ile sürekli devir üst ucunun çarpımı katıdır. Örnek değer: uygulamanın varsayımı.";"The running speed of the shaft; the limit of the critical speed is this times the critical speed margin and the top of the continuous speed range. A sample value: the app's assumption."
+shaft_in_Su_MPa;Çekme dayanımı;Ultimate tensile strength
+shaft_src_Su_MPa;AISI 4340 (AMS 6414): tasarımın mil malzemesiyle aynı değer.;AISI 4340 (AMS 6414): the same value as the design's shaft material.
+shaft_in_Sy_MPa;Akma dayanımı;Yield strength
+shaft_src_Sy_MPa;AISI 4340 (AMS 6414): tasarımın mil malzemesiyle aynı değer.;AISI 4340 (AMS 6414): the same value as the design's shaft material.
+shaft_in_E_MPa;Elastisite modülü;Elastic modulus
+shaft_src_E_MPa;Çelik: tasarımla aynı değer.;Steel: the same value as the design.
+shaft_in_rho_kgm3;Yoğunluk;Density
+shaft_src_rho_kgm3;Çelik: tasarımla aynı değer. Yalnız iki mesnetli modelde milin kendi kütlesine girer.;Steel: the same value as the design. It enters only the shaft's own mass in the model with two supports.
+shaft_in_Kf;Eğilmede çentik katsayısı;Fatigue notch factor in bending
+shaft_src_Kf;Kanal ve omuzların yorulma çentik katsayısı: tasarımın değeri (uygulamanın varsayımı). Yalnız yorulmaya girer.;The fatigue notch factor of grooves and shoulders: the design's value (the app's assumption). It enters fatigue only.
+shaft_in_Kfs;Burulmada çentik katsayısı;Fatigue notch factor in torsion
+shaft_src_Kfs;Burulmada yorulma çentik katsayısı: tasarımın değeri (uygulamanın varsayımı). Yalnız yorulmaya girer.;The fatigue notch factor in torsion: the design's value (the app's assumption). It enters fatigue only.
+shaft_in_ka;Yüzey katsayısı;Surface factor
+shaft_src_ka;"Marin yüzey katsayısı. Boşsa taşlanmış yüzey: 1,38·Su^(−0,067), Su MPa olarak (Shigley 10. baskı, Tablo 6-2); tasarımın değeri.";"The Marin surface factor. Empty: a ground surface, 1.38·Su^(−0.067) with Su in MPa (Shigley, 10th ed., Table 6-2); the design's value."
+shaft_in_ke;Güvenilirlik katsayısı;Reliability factor
+shaft_src_ke;"Yüzde 99,9 güvenilirlik (Shigley 10. baskı, Tablo 6-5); tasarımın değeri.";"99.9 per cent reliability (Shigley, 10th ed., Table 6-5); the design's value."
+shaft_in_shaft_method;Dayanım yöntemi;Strength method
+shaft_src_shaft_method;"Tasarımın yöntemi: Shigley (10. baskı) Marin katsayıları ve Goodman doğrusuyla yorulma, sınır yükte von Mises gerilmesiyle statik güvenlik; tasarımın mil denetimiyle aynı sayıları verir. DIN 743’ün sadeleştirilmiş yolu sunulmaz: bağıntıları (K1(d), K2(d), KFσ, ψ) eldeki kaynaklarda yok.";"The design's method: fatigue by Shigley's (10th ed.) Marin factors and the Goodman line, the static safety by the von Mises stress at limit load; it gives the numbers of the design's shaft check. The simplified DIN 743 path is not offered: its relations (K1(d), K2(d), KFσ, ψ) are not in the sources at hand."
+choice_shaft_method_design;Tasarımın yöntemi (Shigley, Goodman–Marin);The design's method (Shigley, Goodman–Marin)
+shaft_in_nfmin;En küçük yorulma güvenliği;Least fatigue safety
+shaft_src_nfmin;Goodman yorulma güvenliğinin en küçüğü: tasarımın ölçütü.;The least Goodman fatigue safety: the design's criterion.
+shaft_in_kult;Kırılma yük katı;Ultimate load factor
+shaft_src_kult;Sınır yükün bu katında kırılma olmaz: tasarımın ölçütü (STR-03).;No fracture at this multiple of the limit load: the design's criterion (STR-03).
+shaft_in_ncrmargin;Kritik hız payı;Critical speed margin
+shaft_src_ncrmargin;Kritik hız sürekli devir aralığının üstünün en az yüzde 20 üzerinde: tasarımın ölçütü (DYN-01). Springer Handbook of Mechanical Engineering (2021), 15.3.5 de uyarma frekansının doğal frekanstan en az yüzde 20 uzak olmasını önerir.;The critical speed at least 20 per cent above the top of the continuous speed range: the design's criterion (DYN-01). Springer Handbook of Mechanical Engineering (2021), 15.3.5, too advises an excitation at least 20 per cent away from the natural frequency.
+shaft_in_ncontmax;Sürekli devir üst ucu;Top of the continuous speed range
+shaft_src_ncontmax;Sürekli devir aralığı anma devrinin yüzde 90–101’i: tasarımın ölçütü (DYN-01).;The continuous speed range is 90–101 per cent of the rated speed: the design's criterion (DYN-01).
+shaft_in_ylim_mm;Sehim sınırı;Deflection limit
+shaft_src_ylim_mm;"Dudley’s Handbook of Practical Gear Design and Manufacture (4. baskı), bölüm 7, PDF s. 11: kavrayan dişlilerin çalışma yüzeylerinde sehim 0,001’i aşmamalı. Sayfa birimi yazmaz; bölüm inç kullanır (PDF s. 24: ±0,003 in = ±0,076 mm): 0,001 in = 0,0254 mm. Yalnız iki mesnetli modelde, dişlinin yükünün altındaki sehime uygulanır; sarkık uç bir kavrama değildir (uç sehim sınırına bakın).";"Dudley's Handbook of Practical Gear Design and Manufacture (4th ed.), chapter 7, PDF p. 11: the deflection at the working surfaces of the meshing gears should not exceed 0.001. The page prints no unit; the chapter works in inches (PDF p. 24: ±0.003 in = ±0.076 mm): 0.001 in = 0.0254 mm. It applies only in the model with two supports, to the deflection under the gear's load; an overhung tip is not a mesh (see the tip deflection limit)."
+shaft_in_ytiplim_mm;Uç sehim sınırı;Tip deflection limit
+shaft_src_ytiplim_mm;"Yalnız sarkık modelde, isteğe bağlı; boşsa uç sehimi denetlenmez (sonuç tablosunda kalır). Dudley’nin sınırı kavrayan dişlilerin çalışma yüzeyleri içindir; pervane ucu bir kavrama değildir, bu yüzden uç sınırı kullanıcının seçimidir (örneğin pervane göbeğinin ya da contanın izin verdiği sehim).";"Only in the overhung model, optional; empty: the tip deflection is not checked (it stays in the results table). Dudley's limit is for the working surfaces of meshing gears; a propeller tip is not a mesh, so the tip limit is the user's choice (for example the deflection the propeller hub or the seal allows)."
+shaft_in_thetalim_rad;Eğim sınırı;Slope limit
+shaft_src_thetalim_rad;"İsteğe bağlı; boşsa eğim kontrolü listelenmez (eğimler sonuç tablosunda kalır). Rulmanlardaki büyük eğime uygulanır. Yol gösterici değerler: dişli çarkta 4…15·10⁻⁴ rad (Springer Handbook of Mechanical Engineering (2021), 15.3.5, Tablo 15.33, Niemann’dan); genel olarak 0,001 rad (ders notu: Miller ve Akslar, s. 72).";"Optional; empty: no slope check is listed (the slopes stay in the results table). It applies to the larger slope at the bearings. Guide values: 4…15·10⁻⁴ rad in a gear train (Springer Handbook of Mechanical Engineering (2021), 15.3.5, Table 15.33, after Niemann); 0.001 rad in general (course notes: Miller ve Akslar, p. 72)."
+shaft_bore_msg;Delik çapı (%s mm) dış çaptan (%s mm) küçük değil.;The bore diameter (%s mm) is not below the outer diameter (%s mm).
+shaft_bore_action;%s: azaltın, dış çapın (%s mm) altına.;%s: decrease it below the outer diameter (%s mm).
+shaft_position_msg;Disk (x = %s mm) iki rulmanın arasında değil (açıklık %s mm).;The disc (x = %s mm) is not between the two bearings (span %s mm).
+shaft_position_action;%s: azaltın, 0 ile açıklık (%s mm) arasına.;%s: decrease it to between 0 and the span (%s mm).
+shaft_fatigue_msg;Yorulma güvenliği %s, en küçük değerin (%s) altında.;The fatigue safety %s is below its least value (%s).
+shaft_fatigue_action;"%s: artırın; bu yüklerle yaklaşık %s mm yeter (en çok %s mm).";"%s: increase it; with these loads about %s mm suffices (at most %s mm)."
+shaft_fatigue_action_none;"%s: artırın (en çok %s mm); bu yüklerde o da yetmez, %s: azaltın.";"%s: increase it (at most %s mm); with these loads even that does not suffice, so also decrease %s."
+shaft_critical_msg;Kritik hız (%s rpm) sınırın (%s rpm) altında.;The critical speed (%s rpm) is below its limit (%s rpm).
+shaft_critical_action;%s: azaltın (en az %s mm) ya da %s: artırın (en çok %s mm).;%s: decrease it (at least %s mm), or increase %s (at most %s mm).
+shaft_deflection_msg;Sehim (%s mm) sınırın (%s mm) üstünde.;The deflection (%s mm) is above its limit (%s mm).
+shaft_deflection_action;"%s: artırın, aynı delikle en az %s mm (en çok %s mm); ya da %s: azaltın (en az %s mm).";"%s: increase it, with the same bore to at least %s mm (at most %s mm); or decrease %s (at least %s mm)."
+shaft_deflection_action_none;"%s: artırın (en çok %s mm); bu yükte o da yetmez, %s: azaltın (en az %s mm).";"%s: increase it (at most %s mm); with this load even that does not suffice, so also decrease %s (at least %s mm)."
+shaft_overhung_mass_msg;Sarkık modelde disk kütlesi sıfır: milin kendi kütlesi bu modelde yok, kritik hız hesaplanamaz.;The disc mass is zero in the overhung model: the shaft's own mass is not in this model, so the critical speed cannot be computed.
+shaft_overhung_mass_action;%s: artırın, diskin kütlesini girin (en çok %s kg).;%s: increase it, enter the mass of the disc (at most %s kg).
+shaft_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+shaft_reason_overhung_mass;Sarkık modelde %s sıfır: modelde titreşecek kütle yok.;The %s is zero in the overhung model: the model has no mass to vibrate.
+shaft_check_n_f;Yorulma güvenliği ≥ en küçük değer;Fatigue safety ≥ least value
+shaft_check_n_y;Sınır yükte akma güvenliği ≥ 1;Yield safety at limit load ≥ 1
+shaft_check_n_u;Kırılma yükünde güvenlik ≥ 1;Safety at ultimate load ≥ 1
+shaft_check_critical;Kritik hız ≥ sınır;Critical speed ≥ limit
+shaft_check_deflection;Sehim ≤ sınır;Deflection ≤ limit
+shaft_check_slope;Rulmanlardaki eğim ≤ sınır;Slope at the bearings ≤ limit
+shaft_row_sigma_a;Değişken eğilme gerilmesi;Alternating bending stress
+shaft_row_sigma_m;Ortalama eşdeğer gerilme;Mean equivalent stress
+shaft_row_k_b;Boyut katsayısı;Size factor
+shaft_row_S_e;Düzeltilmiş yorulma sınırı;Corrected endurance limit
+shaft_row_n_f;Yorulma güvenliği;Fatigue safety
+shaft_row_sigma_lim;Sınır yükte eşdeğer gerilme;Equivalent stress at limit load
+shaft_row_n_y;Akma güvenliği;Yield safety
+shaft_row_n_u;Kırılma güvenliği;Ultimate safety
+shaft_row_n_crit;Kritik hız;Critical speed
+shaft_row_n_lim;Kritik hız sınırı;Critical speed limit
+shaft_row_n_disc;Yalnız diskin kritik hızı;Critical speed of the disc alone
+shaft_row_n_shaft;Yalnız milin kritik hızı;Critical speed of the shaft alone
+shaft_row_y_load;Yükün altındaki sehim;Deflection under the load
+shaft_row_y_max;En büyük sehim;Largest deflection
+shaft_row_x_max;En büyük sehimin yeri;Place of the largest deflection
+shaft_row_theta_A;Sol rulmanda eğim;Slope at the left bearing
+shaft_row_theta_B;Sağ (dış) rulmanda eğim;Slope at the right (outer) bearing
+shaft_row_y_tip;Uçtaki sehim;Deflection at the tip
+shaft_row_M_max;En büyük eğilme momenti;Largest bending moment
+shaft_m_sigma_a;σa = Kf·Malt/Wb, Wb = π·(do⁴ − di⁴)/(32·do);σa = Kf·Malt/Wb, Wb = π·(do⁴ − di⁴)/(32·do)
+shaft_m_sigma_m;σm = √((Fa/A)² + 3·(Kfs·T/Wt)²), Wt = 2·Wb (von Mises);σm = √((Fa/A)² + 3·(Kfs·T/Wt)²), Wt = 2·Wb (von Mises)
+shaft_m_k_b;kb = 1,24·do^(−0,107) (do ≤ 51 mm), üstünde 1,51·do^(−0,157);kb = 1.24·do^(−0.107) (do ≤ 51 mm), 1.51·do^(−0.157) above
+shaft_m_S_e;"Se = min(0,5·Su; 700 MPa)·ka·kb·ke, ka = %s";Se = min(0.5·Su, 700 MPa)·ka·kb·ke, ka = %s
+shaft_m_n_f;Goodman: nf = 1/(σa/Se + σm/Su);Goodman: nf = 1/(σa/Se + σm/Su)
+shaft_m_sigma_lim;σlim = √((Mlim/Wb + Fa,lim/A)² + 3·(Tlim/Wt)²);σlim = √((Mlim/Wb + Fa,lim/A)² + 3·(Tlim/Wt)²)
+shaft_m_n_y;ny = Sy/σlim;ny = Sy/σlim
+shaft_m_n_u;nu = Su/(kult·σlim);nu = Su/(kult·σlim)
+shaft_m_n_crit_ss;Dunkerley: 1/ω² = 1/ωdisk² + 1/ωmil², n = 60·ω/(2π);Dunkerley: 1/ω² = 1/ωdisc² + 1/ωshaft², n = 60·ω/(2π)
+shaft_m_n_crit_oh;"ω = √(k/md), k = 3·E·I/(a²·(L + a)); milin kendi kütlesi ihmal";"ω = √(k/md), k = 3·E·I/(a²·(L + a)); the shaft's own mass neglected"
+shaft_m_n_lim;nlim = kcrit·kcont·n;nlim = kcrit·kcont·n
+shaft_m_n_disc_ss;ωdisk = √(k/md), k = 3·E·I·L/(x²·(L − x)²);ωdisc = √(k/md), k = 3·E·I·L/(x²·(L − x)²)
+shaft_m_n_disc_oh;ωdisk = √(k/md), k = 3·E·I/(a²·(L + a));ωdisc = √(k/md), k = 3·E·I/(a²·(L + a))
+shaft_m_n_shaft;Düzgün basit mesnetli kirişin ilk modu: ωmil = (π/L)²·√(E·I/μ);The first mode of a uniform simply supported beam: ωshaft = (π/L)²·√(E·I/μ)
+shaft_m_y_load_ss;y = F·x²·(L − x)²/(3·E·I·L);y = F·x²·(L − x)²/(3·E·I·L)
+shaft_m_y_load_oh;Uçta: y = F·a²·(L + a)/(3·E·I);At the tip: y = F·a²·(L + a)/(3·E·I)
+shaft_m_y_max_ss;Uzun parçada dy/dx = 0: y = F·b·(L² − b²)^(3/2)/(9·√3·E·I·L), b kısa parçanın boyu;dy/dx = 0 in the longer segment: y = F·b·(L² − b²)^(3/2)/(9·√3·E·I·L), b the length of the shorter one
+shaft_m_y_max_oh;Uçtaki sehim;The deflection at the tip
+shaft_m_x_max;Sol rulmandan;From the left bearing
+shaft_m_theta_A_ss;θA = F·x·(L − x)·(2L − x)/(6·E·I·L);θA = F·x·(L − x)·(2L − x)/(6·E·I·L)
+shaft_m_theta_A_oh;θA = F·a·L/(6·E·I);θA = F·a·L/(6·E·I)
+shaft_m_theta_B_ss;θB = F·x·(L − x)·(L + x)/(6·E·I·L);θB = F·x·(L − x)·(L + x)/(6·E·I·L)
+shaft_m_theta_B_oh;θB = F·a·L/(3·E·I);θB = F·a·L/(3·E·I)
+shaft_m_y_tip;y = F·a²·(L + a)/(3·E·I);y = F·a²·(L + a)/(3·E·I)
+shaft_m_M_max_ss;M = F·x·(L − x)/L, yükün altında;M = F·x·(L − x)/L, under the load
+shaft_m_M_max_oh;M = F·a, dış rulmanda;M = F·a, at the outer bearing
+shaft_headline;Dayanım payı: en küçük n/nmin;Strength margin: least n/nmin
+shaft_summary;Dayanım payı %s: yorulma güvenliği %s, akma güvenliği %s, kırılma güvenliği %s.;Strength margin %s: fatigue safety %s, yield safety %s, ultimate safety %s.
+shaft_summary_none;Dayanım değerlendirilemedi: %s;The strength could not be evaluated: %s
+shaft_fig_title;Sehim ve moment;Deflection and moment
+shaft_fig_x;Sol rulmandan uzaklık x [mm];Distance from the left bearing x [mm]
+shaft_fig_y;Sehim y [mm];Deflection y [mm]
+shaft_fig_M;Eğilme momenti M [N·m];Bending moment M [N·m]
+shaft_fig_y_legend;sehim (yük yönünde +);deflection (+ along the load)
+shaft_fig_M_legend;eğilme momenti;bending moment
+shaft_howto_1;Bu araç milin tek bir kesitini denetler: yorulma ve sınır yükte statik güvenlik, ilk eğilme kritik hızı, sehim ve rulmanlardaki eğim.;This tool checks one section of a shaft: the fatigue and static safeties at limit load, the first bending critical speed, the deflection and the slope at the bearings.
+shaft_howto_2;Modeli seçin (iki rulman arasında dişli ya da sarkık pervane), çapları, açıklığı, diskin yerini ve kütlesini girin. Kesitin eğilme momentini, burulma momentini ve eksenel kuvvetini sürekli işletmede ve sınır yükte ayrı girin: dayanım bunlardan, sehim enine yükten hesaplanır.;Choose the model (a gear between two bearings or an overhung propeller) and enter the diameters, the span, the place and mass of the disc. Enter the bending moment, torque and axial force of the section in continuous running and at limit load: the strength comes from these, the deflection from the transverse load.
+shaft_howto_3;"Sonuç: ana satır en küçük güvenlik payıdır (1’in üstü yeterli demektir). Kontroller her ölçütü sınırıyla karşılaştırır; bir uyarı hangi alanı hangi yöne değiştireceğinizi söyler ve tıklanınca alana götürür.";"Result: the headline is the least safety margin (above 1 means enough). The checks compare each criterion with its limit; a warning says which field to change and which way, and a click takes you there."
+shaft_howto_4;"Tasarımdan al: gösterilen tasarımın millerinden birini seçin; değerler tasarımın izindeki girdilerden gelir ve sonuç tasarımın sayılarını verir.";"Take from the design: pick one of the shafts of the design shown; the values come from the design's trace and the result gives the design's numbers."
+shaft_sources_1;"Yorulma ve statik güvenlik: Shigley 10. baskı, Marin katsayıları (yüzey Tablo 6-2, boyut, güvenilirlik Tablo 6-5) ve Goodman doğrusu; sınır yükte von Mises. Tasarımın mil denetimiyle aynı bağıntılar.";"Fatigue and static safety: Shigley, 10th ed., the Marin factors (surface Table 6-2, size, reliability Table 6-5) and the Goodman line; von Mises at limit load. The same relations as the design's shaft check."
+shaft_sources_2;"Kritik hız: rijit yataklarda disk ve milin kendi kütlesi, Dunkerley formülü (tasarımın modeli); ω = √(c/m): Springer Handbook of Mechanical Engineering (2021), 15.3.5, (15.80)–(15.81); ders notu: Miller ve Akslar, s. 65.";"Critical speed: the disc and the shaft's own mass on rigid bearings, Dunkerley's formula (the design's model); ω = √(c/m): Springer Handbook of Mechanical Engineering (2021), 15.3.5, (15.80)–(15.81); course notes: Miller ve Akslar, p. 65."
+shaft_sources_3;Sehim, eğim ve moment: Shigley 10. baskı, Tablo A-9 (basit mesnetli kirişte ara yük, sarkık uçta yük).;Deflection, slope and moment: Shigley, 10th ed., Table A-9 (simple supports with an intermediate load, an overhanging load).
+shaft_sources_4;"Sehim sınırı: Dudley’s Handbook of Practical Gear Design and Manufacture (4. baskı), bölüm 7, PDF s. 11, dişlinin altında; sarkık uçta sınır kullanıcının seçimidir. Eğim için yol gösterici değerler: Springer Handbook of Mechanical Engineering (2021), 15.3.5, Tablo 15.33.";"Deflection limit: Dudley's Handbook of Practical Gear Design and Manufacture (4th ed.), chapter 7, PDF p. 11, under the gear; at an overhung tip the limit is the user's choice. Guide values for the slope: Springer Handbook of Mechanical Engineering (2021), 15.3.5, Table 15.33."
+shaft_sources_5;"DIN 743: Springer Handbook of Mechanical Engineering (2021), 15.3.5 ayrıntılı yöntem için DIN 743’e gönderir ve K1, K2, KFσ ve ψ bağıntılarını vermez; ders notları da vermez. Bu yüzden yalnız tasarımın yöntemi sunulur.";"DIN 743: Springer Handbook of Mechanical Engineering (2021), 15.3.5, refers to DIN 743 for the detailed procedure and does not give the relations of K1, K2, KFσ and ψ; nor do the course notes. So only the design's method is offered."
+shaft_formula_1;\sigma_a = K_f\,\frac{M_{alt}}{W_b},\quad W_b = \frac{\pi\,(d_o^4 - d_i^4)}{32\,d_o},\quad \sigma_m = \sqrt{\left(\frac{F_a}{A}\right)^2 + 3\left(K_{fs}\,\frac{T}{2\,W_b}\right)^2};\sigma_a = K_f\,\frac{M_{alt}}{W_b},\quad W_b = \frac{\pi\,(d_o^4 - d_i^4)}{32\,d_o},\quad \sigma_m = \sqrt{\left(\frac{F_a}{A}\right)^2 + 3\left(K_{fs}\,\frac{T}{2\,W_b}\right)^2}
+shaft_formula_2;S_e = \min(0.5\,S_u,\ 700)\,k_a\,k_b\,k_e,\quad n_f = \frac{1}{\sigma_a/S_e + \sigma_m/S_u} \ge n_{f,min};S_e = \min(0.5\,S_u,\ 700)\,k_a\,k_b\,k_e,\quad n_f = \frac{1}{\sigma_a/S_e + \sigma_m/S_u} \ge n_{f,min}
+shaft_formula_3;\sigma_{lim} = \sqrt{\left(\frac{M_{lim}}{W_b} + \frac{F_{a,lim}}{A}\right)^2 + 3\left(\frac{T_{lim}}{2\,W_b}\right)^2},\quad n_y = \frac{S_y}{\sigma_{lim}},\quad n_u = \frac{S_u}{k_{ult}\,\sigma_{lim}};\sigma_{lim} = \sqrt{\left(\frac{M_{lim}}{W_b} + \frac{F_{a,lim}}{A}\right)^2 + 3\left(\frac{T_{lim}}{2\,W_b}\right)^2},\quad n_y = \frac{S_y}{\sigma_{lim}},\quad n_u = \frac{S_u}{k_{ult}\,\sigma_{lim}}
+shaft_formula_4;k = \frac{3\,E\,I\,L}{x^2\,(L - x)^2},\quad \frac{1}{\omega^2} = \frac{m_d}{k} + \left(\frac{L}{\pi}\right)^4\frac{\mu}{E\,I},\quad n_{crit} = \frac{60\,\omega}{2\pi} \ge k_{crit}\,k_{cont}\,n;k = \frac{3\,E\,I\,L}{x^2\,(L - x)^2},\quad \frac{1}{\omega^2} = \frac{m_d}{k} + \left(\frac{L}{\pi}\right)^4\frac{\mu}{E\,I},\quad n_{crit} = \frac{60\,\omega}{2\pi} \ge k_{crit}\,k_{cont}\,n
+shaft_formula_5;k_a = \frac{3\,E\,I}{a^2\,(L + a)},\quad \omega_a = \sqrt{k_a/m_d};k_a = \frac{3\,E\,I}{a^2\,(L + a)},\quad \omega_a = \sqrt{k_a/m_d}
+shaft_formula_6;y_{load} = \frac{F\,x^2\,(L - x)^2}{3\,E\,I\,L},\quad \theta_A = \frac{F\,x\,(L - x)\,(2L - x)}{6\,E\,I\,L},\quad y_{tip} = \frac{F\,a^2\,(L + a)}{3\,E\,I};y_{load} = \frac{F\,x^2\,(L - x)^2}{3\,E\,I\,L},\quad \theta_A = \frac{F\,x\,(L - x)\,(2L - x)}{6\,E\,I\,L},\quad y_{tip} = \frac{F\,a^2\,(L + a)}{3\,E\,I}
+shaft_scope_1;"Tek kesit: çentik etkisi Kf ve Kfs ile girer; kademeli milin kesitleri ayrı ayrı denetlenir.";"One section: the notch effect enters through Kf and Kfs; the sections of a stepped shaft are checked one by one."
+shaft_scope_2;Eğilme tam değişken, burulma ve eksenel kuvvet sabit (mil uzayda sabit yükler altında döner).;Bending fully reversed, torque and axial force steady (the shaft turns under loads fixed in space).
+shaft_scope_3;"Rulmanlar ve gövde rijit; disk nokta kütle; jiroskopik etki, kayma şekil değişimi ve burulma titreşimi yok. Sarkık modelde milin kendi kütlesi ihmal edilir.";"The bearings and the housing rigid; the disc a point mass; no gyroscopic effect, shear deformation or torsional vibration. In the overhung model the shaft's own mass is neglected."
+shaft_scope_4;"Sehim ve eğim tek enine yükten; dayanımın momentleri ayrı girilir.";"The deflection and slope from one transverse load; the moments of the strength are entered apart."
+shaft_cov_1_item;Goodman–Marin yorulma ve sınır yükte statik güvenlik (tasarımın yöntemi, Shigley);Goodman–Marin fatigue and static safety at limit load (the design's method, Shigley)
+shaft_cov_2_item;DIN 743 sadeleştirilmiş yolu;The simplified DIN 743 path
+shaft_cov_2_reason;Yedek: tasarımın Shigley yöntemi. DIN 743’ün bağıntıları elde değil: Springer Handbook of Mechanical Engineering (2021), 15.3.5 yalnız DIN 743’e gönderir, ders notları da vermez.;Fallback: the design's Shigley method. The relations of DIN 743 are not at hand: Springer Handbook of Mechanical Engineering (2021), 15.3.5, only refers to DIN 743, nor do the course notes give them.
+shaft_cov_3_item;Kademeli mil;A stepped shaft
+shaft_cov_3_reason;"Tek kesit denetlenir; çentik etkisi kullanıcının girdiği Kf ve Kfs ile, geometriden hesaplanmaz.";"One section is checked; the notch effect enters through the Kf and Kfs entered, not computed from the geometry."
+shaft_cov_4_item;Rulman esnekliği, jiroskopik etki, kayma şekil değişimi;Bearing flexibility, gyroscopic effect, shear deformation
+shaft_cov_4_reason;"Model rijit yataklarda öteleme modudur; esnek yataklarda ve pervanenin çapsal ataletiyle kritik hız daha düşüktür.";"The model is the translational mode on rigid bearings; with flexible bearings and the diametral inertia of a propeller the critical speed is lower."
+shaft_cov_5_item;Burulma titreşimi;Torsional vibration
+shaft_cov_5_reason;Yalnız eğilme kritik hızı hesaplanır.;Only the bending critical speed is computed.
+shaft_cov_6_item;Tek enine yük ve tek disk;One transverse load and one disc
+shaft_cov_6_reason;"Sehim ve eğim tek bir yükle hesaplanır. Tasarımdan alınan M0 ve M3 pervane milinde dişlinin açıklık ortasındaki kavrama kuvveti dışarıda kalır. M3 Ara milinde iki kavrama kuvvetinden büyüğü, tasarımdaki gibi açıklığın ortasına konur (dişlisinin gerçek yerine değil), küçüğü dışarıda kalır. Bu kuvvetlerin momentleri dayanımın girdilerindedir; kritik hız iki diski eşdeğer kütleyle verir.";"The deflection and slope come from one load. Taken from a design, the mesh force of the gear at mid-span of the propeller shafts of M0 and M3 is left out. On the Intermediate shaft of M3 the larger of the two mesh forces is placed at mid-span as in the design (not at its gear's place) and the smaller is left out. The moments of these forces are in the inputs of the strength; the critical speed gives the two discs by an equivalent mass."
+shaft_cov_7_item;Sarkık uçta sehim sınırı;A deflection limit at an overhung tip
+shaft_cov_7_reason;"Dudley’nin sınırı kavrayan dişlilerin çalışma yüzeyleri içindir; pervane ucu bir kavrama değildir. Sarkık modelde uç sehimi yalnız kullanıcı bir uç sehim sınırı girerse denetlenir; girilmezse kontrol listelenmez, değer sonuç tablosunda kalır.";"Dudley's limit is for the working surfaces of meshing gears; a propeller tip is not a mesh. In the overhung model the tip deflection is checked only when the user enters a tip deflection limit; otherwise no check is listed and the value stays in the results table."

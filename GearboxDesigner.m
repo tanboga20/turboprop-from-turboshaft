@@ -289,15 +289,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ComputeButton
         InitialValuesButton     % "Başlangıç değerleri": the T700 study
         ClearAllButton          % "Hepsini temizle": a fresh window, after asking
-        OutputFolderField
-        OutputFolderButton
-        ScriptButton
-        ReportButton
-        FiguresButton
-        OutputStatus            % the message of the outputs on the report's page
-        ScriptFolderField       % the output folder and the message on the script's page
-        ScriptFolderButton
-        ScriptStatus
         Lang = 'tr'             % language of the interface
         Result = []             % last gbd.run result that was shown
         RunCount = 0            % gbd.run calls
@@ -327,6 +318,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         HistoryShowButton       % show its result, delete it
         HistoryDeleteButton
         HistoryClearButton      % clear the history, after asking
+        % the components of the output pages: reading one builds its page
+        OutputFolderField       % the output folder on the report's page (reports.report)
+        OutputFolderButton      % its "Seç…"
+        ReportButton            % the HTML report
+        FiguresButton           % the figures
+        OutputStatus            % the message of the outputs on the report's page
+        ScriptFolderField       % the output folder on the script's page (reports.script)
+        ScriptFolderButton      % its "Seç…"
+        ScriptButton            % the MATLAB script
+        ScriptStatus            % the message of the outputs on the script's page
         % the components of the FEA page (design.fea): reading one builds it
         FeaIntro                % the sentences above the FEA tree: frame, source, reproduction
         FeaTree                 % a node per FEA item, the results not shown last
@@ -433,8 +434,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         PAGES = {'design.engine', 'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages of the inputs, the history, the FEA
                                 % and the outputs, which the window's code reaches
-        HOSTED = {'design.engine', 'reports.report', 'reports.script'}
-                                % the pages built with the window (hostPage)
+        HOSTED = {'design.engine'}          % the pages built with the window (hostPage)
         RESULT_PAGES = {'design.result', 'design.arch', 'design.view', 'design.trace'}
                                 % the pages that show the design result, in the order
                                 % they render it, built at their first opening or the
@@ -821,6 +821,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
             files = writeOutput(app, 'figures', folder);
         end
 
+        function file = exportPdf(app, folder)
+            % The report written (exportReport), then printed by printPdf from
+            % report/index.html to report/report.pdf in folder; '' when it was not
+            % printed (the HTML stays, the message of the outputs says why).
+            if nargin < 2
+                folder = '';
+            end
+            file = writeOutput(app, 'pdf', folder);
+        end
+
         function resetView(app)
             % "Görünümü sıfırla" of the 3-D view; nothing before its page is built.
             P = builtPage(app, 'design.view');
@@ -1158,10 +1168,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             switch P.Id
                 case 'design.engine'
                     buildEnginePage(app, root);
-                case 'reports.report'
-                    buildReportPage(app, root);
-                case 'reports.script'
-                    buildScriptPage(app, root);
                 otherwise
                     error('gbd:shell:tool', 'The window hosts no page of the tool %s.', P.Id);
             end
@@ -1187,6 +1193,23 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
             catch err
                 showCallbackError(app, err);
+            end
+        end
+
+        function outputAction(app, kind)
+            % A button of the output pages ('script', 'report', 'pdf' or 'figures'):
+            % what cannot be written is said in red in the message of the outputs, never
+            % in a dialog; the reason follows the language, a message of the system (a
+            % folder that takes no files) goes when the language changes.
+            id = outputRefusal(app, kind);
+            if ~isempty(id)
+                setOutputMessage(app, @(lang) gbd.ui.str(id, lang), app.RED);
+                return
+            end
+            try
+                writeOutput(app, kind, '');
+            catch err
+                setOutputMessage(app, err.message, app.RED);
             end
         end
 
@@ -1267,6 +1290,42 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function h = get.HistoryClearButton(app)
             h = toolPage(app, 'design.history').HistoryClearButton;
+        end
+
+        function h = get.OutputFolderField(app)
+            h = toolPage(app, 'reports.report').FolderField;
+        end
+
+        function h = get.OutputFolderButton(app)
+            h = toolPage(app, 'reports.report').FolderButton;
+        end
+
+        function h = get.ReportButton(app)
+            h = toolPage(app, 'reports.report').Buttons.report;
+        end
+
+        function h = get.FiguresButton(app)
+            h = toolPage(app, 'reports.report').Buttons.figures;
+        end
+
+        function h = get.OutputStatus(app)
+            h = toolPage(app, 'reports.report').Status;
+        end
+
+        function h = get.ScriptFolderField(app)
+            h = toolPage(app, 'reports.script').FolderField;
+        end
+
+        function h = get.ScriptFolderButton(app)
+            h = toolPage(app, 'reports.script').FolderButton;
+        end
+
+        function h = get.ScriptButton(app)
+            h = toolPage(app, 'reports.script').Buttons.script;
+        end
+
+        function h = get.ScriptStatus(app)
+            h = toolPage(app, 'reports.script').Status;
         end
 
         function h = get.FeaIntro(app)
@@ -1580,57 +1639,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
         end
 
-        function buildReportPage(app, root)
-            % The report's page: the outputs' sentence, the output folder, the HTML
-            % report and the figures, the message of the outputs (OutputStatus). The
-            % folder and the message are those of the script's page too.
-            g = outputGrid(app, root, 2);
-            [app.OutputFolderField, app.OutputFolderButton] = folderRow(app, g);
-            app.ReportButton = outputRow(app, g, 'report', 3);
-            app.FiguresButton = outputRow(app, g, 'figures', 4);
-            app.OutputStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
-                5, [1 3]);
-        end
-
-        function buildScriptPage(app, root)
-            % The script's page: the outputs' sentence, the output folder, the MATLAB
-            % script, the message of the outputs.
-            g = outputGrid(app, root, 1);
-            [app.ScriptFolderField, app.ScriptFolderButton] = folderRow(app, g);
-            app.ScriptButton = outputRow(app, g, 'script', 3);
-            app.ScriptStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
-                4, [1 3]);
-        end
-
-        function g = outputGrid(app, root, n)
-            % The grid of an output page with n outputs: the outputs' sentence, the
-            % folder, a row per output, the message.
-            g = uigridlayout(root, [3 + n, 3], 'RowHeight', [{'fit', 30}, repmat({36}, 1, n), {'1x'}], ...
-                'ColumnWidth', {200, '1x', 110}, 'Padding', [18 16 18 16], 'RowSpacing', 12, ...
-                'ColumnSpacing', 12, 'BackgroundColor', app.WHITE);
-            intro = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 1, [1 3]);
-            bindText(app, intro, 'Text', 'ui_out_intro');
-        end
-
-        function [field, button] = folderRow(app, g)
-            % The output folder in row 2 of g: its name, the folder, "Seç…".
-            label = place(uilabel(g, 'FontWeight', 'bold'), 2, 1);
-            bindText(app, label, 'Text', 'ui_out_folder');
-            field = place(uieditfield(g, 'text', 'Editable', 'off'), 2, 2);
-            bindText(app, field, 'Placeholder', 'ui_out_folder_none');
-            button = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseFolder(app)), 2, 3);
-            bindText(app, button, 'Text', 'ui_out_choose');
-        end
-
-        function button = outputRow(app, g, kind, r)
-            % The button of output kind in row r of g, its description beside it.
-            button = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) onOutputButton(app, kind)), r, 1);
-            bindText(app, button, 'Text', ['ui_out_' kind]);
-            desc = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), r, [2 3]);
-            bindText(app, desc, 'Text', ['ui_out_' kind '_desc']);
-        end
-
         function bindText(app, h, prop, id)
             % h.(prop) shows the dictionary text id in the language of the interface.
             bind(app, h, prop, @(lang) gbd.ui.str(id, lang));
@@ -1675,6 +1683,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             switch id
                 case 'design.history'
                     refreshHistory(app, false);
+                case {'reports.report', 'reports.script'}
+                    showFolder(app.Pages(id), app.OutputFolder);
+                    refreshOutputMessage(app);
+                    refreshOutputButtons(app);
                 case 'design.fea'
                     refreshFea(app);
             end
@@ -2381,10 +2393,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             setIf(app.StatusLabel, 'FontColor', color);
             refreshMenu(app);
             refreshPageTitle(app);
-            buttons = {app.ScriptButton, 'script'; app.ReportButton, 'report'; app.FiguresButton, 'figures'};
-            for j = 1:size(buttons, 1)
-                setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
-            end
+            refreshOutputButtons(app);
             refreshHeader(app);
             seen = [app.ResultVersion, stale];
             if ~isequal(seen, app.DesignSeen)
@@ -2578,7 +2587,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
     % ================================================================ outputs
     methods (Access = private)
         function id = outputRefusal(app, kind)
-            % Why output kind ('script', 'report' or 'figures') cannot be written now, as
+            % Why output kind ('script', 'report', 'pdf' or 'figures') cannot be written now, as
             % a dictionary id, or '': no result yet or a run going on, stale results, or
             % figures of a result with nothing to draw (gbd.report.figures lists none: a
             % run stopped before its design, mass and safety checks). The script and the
@@ -2614,18 +2623,47 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             folder = char(folder);
             setOutputFolder(app, folder);
+            relative = @(f) strrep(cellstr(f), [folder filesep], '');  % the folder is shown above
             switch kind
                 case 'script'                       % always in Turkish
                     out = fullfile(folder, 'gearbox_design.m');
                     gbd.report.writeScript(app.Result, out);
-                case 'report'
+                    files = out;
+                case {'report', 'pdf'}
                     out = gbd.report.writeHtml(app.Result, fullfile(folder, 'report'), app.Lang);
+                    files = out;
+                    if strcmp(kind, 'pdf')          % the report printed by Edge
+                        [out, files] = printReport(app, out, relative);
+                        if isempty(out)
+                            return
+                        end
+                    end
                 otherwise
                     out = gbd.report.figures(app.Result, fullfile(folder, 'figures'), app.Lang);
+                    files = out;
             end
-            files = strrep(cellstr(out), [folder filesep], '');      % the folder is shown above
-            written = strjoin(files, ', ');         % never none: outputRefusal refuses that
+            written = strjoin(relative(files), ', ');   % never none: outputRefusal refuses that
             setOutputMessage(app, @(lang) sprintf(gbd.ui.str('ui_out_written', lang), written), app.GREEN);
+        end
+
+        function [pdf, files] = printReport(app, html, relative)
+            % The report html printed (printPdf) to report.pdf beside it: pdf and the
+            % files written, html and pdf; when it cannot be, pdf '' and the message of
+            % the outputs in red says why and where the HTML is (and that a PDF of that
+            % name in the folder is an earlier one).
+            pdf = fullfile(fileparts(html), 'report.pdf');
+            old = isfile(pdf);
+            [ok, why] = printPdf(app, html, pdf);
+            files = {html, pdf};
+            if ok
+                return
+            end
+            if ~any(strcmp(why, {'no_edge', 'timeout', 'failed'}))
+                why = 'failed';
+            end
+            [shown, kept] = deal(char(relative(html)), char(relative(pdf)));
+            setOutputMessage(app, @(lang) pdfMessage(why, shown, kept, old, lang), app.RED);
+            pdf = '';
         end
 
         function folder = chooseFolder(app)
@@ -2645,24 +2683,22 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function setOutputFolder(app, folder)
             % The output folder, shown on the report's and the script's pages.
             app.OutputFolder = folder;
-            app.OutputFolderField.Value = folder;
-            app.ScriptFolderField.Value = folder;
+            for P = outputPages(app)
+                showFolder(P{1}, folder);
+            end
         end
 
-        function onOutputButton(app, kind)
-            % An output button: what cannot be written is said in red under the buttons,
-            % never in a dialog; the reason follows the language, a message of the system
-            % (a folder that takes no files) goes when the language changes.
-            id = outputRefusal(app, kind);
-            if ~isempty(id)
-                setOutputMessage(app, @(lang) gbd.ui.str(id, lang), app.RED);
-                return
+        function refreshOutputButtons(app)
+            % The buttons of the output pages: each on while its output can be written.
+            for P = outputPages(app)
+                enableOutputs(P{1}, @(kind) isempty(outputRefusal(app, kind)));
             end
-            try
-                writeOutput(app, kind, '');
-            catch err
-                setOutputMessage(app, err.message, app.RED);
-            end
+        end
+
+        function P = outputPages(app)
+            % The output pages that are built (reports.report, reports.script), a cell.
+            P = {builtPage(app, 'reports.report'), builtPage(app, 'reports.script')};
+            P = P(~cellfun(@isempty, P));
         end
 
         function setOutputMessage(app, text, color)
@@ -2682,9 +2718,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     text = text(app.Lang);
                 end
             end
-            for h = [app.OutputStatus, app.ScriptStatus]
-                setIf(h, 'Text', text);
-                setIf(h, 'FontColor', color);
+            for P = outputPages(app)
+                showMessage(P{1}, text, color);
             end
         end
     end
@@ -3014,6 +3049,15 @@ if isfield(res, 'candidates') && isstruct(res.candidates) && isfield(res.candida
             res.candidates(k).R.designs = [];
         end
     end
+end
+end
+
+function text = pdfMessage(why, html, pdf, old, lang)
+% Why the report was not printed to PDF and where its HTML is; when a PDF of that name
+% was there already, that it is the earlier one.
+text = sprintf(gbd.ui.str(['export_pdf_' why], lang), html);
+if old
+    text = [text ' ' sprintf(gbd.ui.str('export_pdf_old_kept', lang), pdf)];
 end
 end
 

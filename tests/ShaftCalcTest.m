@@ -98,11 +98,11 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
                 'unsupported', 'partial'});
             tc.verifySubstring(C(1).item_en, 'Goodman');
             tc.verifySubstring(C(2).item_tr, 'DIN 743');
-            tc.verifySubstring(C(2).reason_tr, 'yedek');
-            tc.verifySubstring(C(2).reason_en, 'fallback');
+            tc.verifySubstring(C(2).reason_tr, 'Yedek');
+            tc.verifySubstring(C(2).reason_en, 'Fallback');
             tc.verifySubstring(C(3).item_en, 'stepped');
             tc.verifySubstring(C(4).item_en, 'gyroscopic');
-            tc.verifySubstring(C(5).item_en, 'torsional');
+            tc.verifySubstring(C(5).item_en, 'Torsional');
             % the second transverse load of a design's shaft that the one-load model leaves out
             tc.verifySubstring(C(6).reason_en, 'M0');
             tc.verifySubstring(C(6).reason_en, 'M3');

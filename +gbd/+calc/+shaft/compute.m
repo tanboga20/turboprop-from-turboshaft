@@ -1,0 +1,292 @@
+function out = compute(in)
+%COMPUTE The shaft calculator: the fatigue and static safeties of one section, the first
+%   bending critical speed, the deflection and the slopes.
+%   out = gbd.calc.shaft.compute(in) follows the calculator contract
+%   (gbd.calc.validateOut) for the inputs in of gbd.calc.shaft.spec.
+%
+%   Strength by the design's method: legacy shaft_check (Shigley 10th ed., Marin factors
+%   and the Goodman line; von Mises at limit load) with the page's material, notch and
+%   Marin factors and criteria; k_a empty is the ground surface 1.38 S_u^-0.067 (Shigley
+%   10th ed., Table 6-2). The critical speed from gbd.calc.shaft.critical, the deflection
+%   and slopes from gbd.calc.shaft.deflection (the transverse load F_r at the disc).
+%   Checks: n_f (n_f >= n_f,min), n_y (>= 1), n_u (>= 1), critical (n_crit >= k_crit
+%   k_cont n), deflection (the deflection under the load, or at the tip of an overhung
+%   shaft, at most y_lim) and, when theta_lim is given, slope (the larger slope at the
+%   bearings at most theta_lim). Only the inputs of the chosen model are checked: x
+%   between supports, a overhung. A check whose inputs are missing or invalid is not
+%   evaluated and names them; an overhung disc without mass leaves the critical speed not
+%   evaluated (its model has no other mass). Each warning sits on the field to change and
+%   says which way. The headline is the strength margin, the least of n_f/n_f,min, n_y
+%   and n_u. Every text comes from data/strings/shaft.csv.
+
+S = gbd.calc.shaft.spec();
+label = struct();
+def = struct();
+for d = S.inputs
+    label.(d.id) = {d.label_tr, d.label_en};
+    def.(d.id) = d;
+end
+
+% ---------------------------------------------------------------- inputs of the model
+[warnings, bad] = gbd.calc.shared.checkInputs(in, S, {'shaft_model', 'shaft_method'});
+model = '';
+if ~any(strcmp(bad, 'shaft_model'))
+    model = char(in.shaft_model);
+end
+own = {};
+if strcmp(model, 'simply_supported')
+    own = {'x_mm'};
+elseif strcmp(model, 'overhung')
+    own = {'a_mm'};
+end
+COMMON = {'do_mm', 'di_mm', 'L_mm', 'md_kg', 'Fr_N', 'T_Nm', 'Malt_Nm', 'Fa_N', 'Tlim_Nm', ...
+    'Mlim_Nm', 'Falim_N', 'n_rpm', 'Su_MPa', 'Sy_MPa', 'E_MPa', 'rho_kgm3', 'Kf', 'Kfs', 'ka', 'ke', ...
+    'nfmin', 'kult', 'ncrmargin', 'ncontmax', 'ylim_mm', 'thetalim_rad'};
+[w, more] = gbd.calc.shared.checkInputs(in, S, [COMMON, own]);
+warnings = [warnings, w];
+bad = [bad, more];
+
+% the bore narrower than the shaft
+if ~any(ismember({'do_mm', 'di_mm'}, bad)) && in.di_mm >= in.do_mm
+    warnings(end + 1) = gbd.calc.warn('shaft_bore', 'di_mm', 'error', ...
+        say('shaft_bore_msg', in.di_mm, in.do_mm), say('shaft_bore_action', label.di_mm, in.do_mm));
+    bad{end + 1} = 'di_mm';
+end
+% the disc within the span
+if strcmp(model, 'simply_supported') && ~any(ismember({'x_mm', 'L_mm'}, bad)) && ~isempty(in.x_mm) ...
+        && ~(in.x_mm > 0 && in.x_mm < in.L_mm)
+    warnings(end + 1) = gbd.calc.warn('shaft_position', 'x_mm', 'error', ...
+        say('shaft_position_msg', in.x_mm, in.L_mm), say('shaft_position_action', label.x_mm, in.L_mm));
+    bad{end + 1} = 'x_mm';
+end
+
+v = @(id) valueOf(in, id, bad);
+d_o = v('do_mm');
+d_i = v('di_mm');
+L = v('L_mm');
+x = NaN;
+if strcmp(model, 'simply_supported') && ~any(strcmp(bad, 'x_mm'))
+    x = v('x_mm');
+    if isnan(x)                              % empty: mid-span
+        x = L / 2;
+    end
+end
+a = NaN;
+if strcmp(model, 'overhung')
+    a = v('a_mm');
+end
+m_d = v('md_kg');
+
+% ---------------------------------------------------------------- strength (the design's method)
+lin = struct('shaft_su', v('Su_MPa'), 'shaft_sy', v('Sy_MPa'), 'Kf', v('Kf'), 'Kfs', v('Kfs'), ...
+    'ka', v('ka'), 'ke', v('ke'), 'nf_min', v('nfmin'), 'ult_factor', v('kult'));
+if isnan(lin.ka) && ~any(strcmp(bad, 'ka'))
+    lin.ka = 1.38 * lin.shaft_su^(-0.067);   % ground surface, Shigley 10th ed., Table 6-2
+end
+sload = [v('T_Nm'), v('Malt_Nm'), v('Fa_N'), v('Tlim_Nm'), v('Mlim_Nm'), v('Falim_N')];
+sh = shaft_check(d_o, d_i, sload(1), sload(2), sload(3), sload(4), sload(5), sload(6), lin);
+k_b = sizeFactor(d_o);
+
+% ---------------------------------------------------------------- critical speed, deflection
+n_crit = NaN;
+n_disc = NaN;
+n_shaft = NaN;
+D = [];
+if ~isempty(model)
+    mat = struct('E', v('E_MPa'), 'rho', v('rho_kgm3') * 1e-9);
+    [n_crit, n_disc, n_shaft] = gbd.calc.shaft.critical(model, d_o, d_i, L, m_d, a, x, mat);
+    D = gbd.calc.shaft.deflection(model, d_o, d_i, L, v('Fr_N'), x, a, v('E_MPa'));
+end
+n_lim = v('ncrmargin') * v('ncontmax') * v('n_rpm');
+y = NaN;
+theta = NaN;
+if ~isempty(D)
+    y = D.y_load;                            % under the load; overhung: the tip
+    theta = max(D.theta_A, D.theta_B);
+end
+
+% ---------------------------------------------------------------- checks
+geo = [{'shaft_model', 'do_mm', 'di_mm', 'L_mm'}, own];
+need = struct( ...
+    'n_f', {{'shaft_method', 'do_mm', 'di_mm', 'T_Nm', 'Malt_Nm', 'Fa_N', 'Su_MPa', 'Kf', 'Kfs', 'ka', 'ke', 'nfmin'}}, ...
+    'n_y', {{'shaft_method', 'do_mm', 'di_mm', 'Tlim_Nm', 'Mlim_Nm', 'Falim_N', 'Sy_MPa'}}, ...
+    'n_u', {{'shaft_method', 'do_mm', 'di_mm', 'Tlim_Nm', 'Mlim_Nm', 'Falim_N', 'Su_MPa', 'kult'}}, ...
+    'critical', {[geo, {'md_kg', 'E_MPa', 'rho_kgm3', 'n_rpm', 'ncrmargin', 'ncontmax'}]}, ...
+    'deflection', {[geo, {'Fr_N', 'E_MPa', 'ylim_mm'}]}, ...
+    'slope', {[geo, {'Fr_N', 'E_MPa', 'thetalim_rad'}]});
+whyMass = {};
+if strcmp(model, 'overhung') && m_d == 0
+    whyMass = say('shaft_reason_overhung_mass', label.md_kg);
+    warnings(end + 1) = gbd.calc.warn('shaft_overhung_mass', 'md_kg', 'info', ...
+        say('shaft_overhung_mass_msg'), say('shaft_overhung_mass_action', label.md_kg, def.md_kg.hi));
+end
+checks = gbd.calc.check();
+checks(end + 1) = checkOf('n_f', sh.n_f, lin.nf_min, '–', 'min', {});
+checks(end + 1) = checkOf('n_y', sh.n_yield, 1, '–', 'min', {});
+checks(end + 1) = checkOf('n_u', sh.n_ult, 1, '–', 'min', {});
+checks(end + 1) = checkOf('critical', n_crit, n_lim, 'rpm', 'min', whyMass);
+checks(end + 1) = checkOf('deflection', y, v('ylim_mm'), 'mm', 'max', {});
+if any(strcmp(bad, 'thetalim_rad')) || (isfield(in, 'thetalim_rad') && ~isempty(in.thetalim_rad))
+    checks(end + 1) = checkOf('slope', theta, v('thetalim_rad'), 'rad', 'max', {});
+end
+
+% ---------------------------------------------------------------- warnings on the result
+if strcmp(checks(1).state, 'finding')
+    dreq = fatigueDiameter(d_o, d_i, sload, lin, def.do_mm.hi);
+    if isnan(dreq)
+        action = say('shaft_fatigue_action_none', label.do_mm, def.do_mm.hi, label.Malt_Nm);
+    else
+        action = say('shaft_fatigue_action', label.do_mm, dreq, def.do_mm.hi);
+    end
+    warnings(end + 1) = gbd.calc.warn('shaft_fatigue', 'do_mm', 'warning', ...
+        say('shaft_fatigue_msg', sh.n_f, lin.nf_min), action);
+end
+if strcmp(checks(4).state, 'finding')
+    warnings(end + 1) = gbd.calc.warn('shaft_critical', 'L_mm', 'warning', ...
+        say('shaft_critical_msg', n_crit, n_lim), ...
+        say('shaft_critical_action', label.L_mm, def.L_mm.lo, label.do_mm, def.do_mm.hi));
+end
+if strcmp(checks(5).state, 'finding')
+    % y goes with 1/I: the outer diameter that gives y_lim with the same bore
+    need_d = (d_i^4 + (d_o^4 - d_i^4) * y / v('ylim_mm'))^(1 / 4);
+    warnings(end + 1) = gbd.calc.warn('shaft_deflection', 'do_mm', 'warning', ...
+        say('shaft_deflection_msg', y, v('ylim_mm')), ...
+        say('shaft_deflection_action', label.do_mm, up(need_d), label.L_mm));
+end
+
+% ---------------------------------------------------------------- rows
+SH = 'Shigley 10. baskı, Marin katsayıları ve Goodman doğrusu; tasarımın mil denetimi';
+CR = 'tasarımın kritik hız modeli; Springer Handbook of Mechanical Engineering (2021), 15.3.5';
+BEAM = 'Shigley 10. baskı, Tablo A-9';
+rows = gbd.calc.row();
+rows = addRow(rows, 'sigma_a', '\sigma_a', sh.sigma_a, 'MPa', say('shaft_m_sigma_a'), SH);
+rows = addRow(rows, 'sigma_m', '\sigma_m', sh.sigma_m, 'MPa', say('shaft_m_sigma_m'), SH);
+rows = addRow(rows, 'k_b', 'k_b', k_b, '–', say('shaft_m_k_b'), 'Shigley 10. baskı, boyut katsayısı');
+rows = addRow(rows, 'S_e', 'S_e', sh.S_e, 'MPa', say('shaft_m_S_e', lin.ka), SH);
+rows = addRow(rows, 'n_f', 'n_f', sh.n_f, '–', say('shaft_m_n_f'), SH);
+rows = addRow(rows, 'sigma_lim', '\sigma_{lim}', sh.sigma_lim, 'MPa', say('shaft_m_sigma_lim'), ...
+    'von Mises; tasarımın mil denetimi');
+rows = addRow(rows, 'n_y', 'n_y', sh.n_yield, '–', say('shaft_m_n_y'), 'tasarımın mil denetimi');
+rows = addRow(rows, 'n_u', 'n_u', sh.n_ult, '–', say('shaft_m_n_u'), 'tasarımın mil denetimi');
+rows = addRow(rows, 'n_crit', 'n_{crit}', n_crit, 'rpm', say(['shaft_m_n_crit_' modelKey(model)]), CR);
+rows = addRow(rows, 'n_lim', 'n_{lim}', n_lim, 'rpm', say('shaft_m_n_lim'), 'tasarımın ölçütü (DYN-01)');
+rows = addRow(rows, 'n_disc', 'n_{disc}', n_disc, 'rpm', say(['shaft_m_n_disc_' modelKey(model)]), CR);
+rows = addRow(rows, 'n_shaft', 'n_{shaft}', n_shaft, 'rpm', say('shaft_m_n_shaft'), CR);
+if ~isempty(D)
+    rows = addRow(rows, 'y_load', 'y_{load}', D.y_load, 'mm', say(['shaft_m_y_load_' modelKey(model)]), BEAM);
+    rows = addRow(rows, 'y_max', 'y_{max}', D.y_max, 'mm', say(['shaft_m_y_max_' modelKey(model)]), BEAM);
+    rows = addRow(rows, 'x_max', 'x_{max}', D.x_max, 'mm', say('shaft_m_x_max'), BEAM);
+    rows = addRow(rows, 'theta_A', '\theta_A', D.theta_A, 'rad', say(['shaft_m_theta_A_' modelKey(model)]), BEAM);
+    rows = addRow(rows, 'theta_B', '\theta_B', D.theta_B, 'rad', say(['shaft_m_theta_B_' modelKey(model)]), BEAM);
+    rows = addRow(rows, 'y_tip', 'y_{tip}', D.y_tip, 'mm', say('shaft_m_y_tip'), BEAM);
+    rows = addRow(rows, 'M_max', 'M_{max}', D.M_max, 'N·m', say(['shaft_m_M_max_' modelKey(model)]), BEAM);
+end
+
+% ---------------------------------------------------------------- headline, summary, drawing
+strength = checks(1:3);
+value = NaN;
+if all(strcmp({strength.state}, 'pass') | strcmp({strength.state}, 'finding'))
+    value = min([sh.n_f / lin.nf_min, sh.n_yield, sh.n_ult]);
+end
+out.headline = gbd.calc.shared.headline(say('shaft_headline'), value, '–', checks);
+if ~isnan(value)
+    t = say('shaft_summary', value, sh.n_f, sh.n_yield, sh.n_ult);
+else
+    first = strength(find(strcmp({strength.state}, 'not_evaluated'), 1));
+    t = say('shaft_summary_none', {first.reason_tr, first.reason_en});
+end
+out.summary_tr = t{1};
+out.summary_en = t{2};
+out.rows = rows;
+out.checks = checks;
+out.warnings = warnings;
+out.figures = {};
+if ~isempty(D) && all(isfinite([D.ys, D.Ms]))
+    out.figures = {@(ax, lang) drawShaft(ax, lang, D)};
+end
+
+    function c = checkOf(id, value, limit, unit, sense, why)
+        % The check id: not evaluated when an input it needs is at fault (or for the
+        % reason why), each with its reason.
+        r = inputReason(bad, need.(id), label);
+        if isempty(r)
+            r = why;
+        end
+        if ~isempty(r)
+            value = NaN;
+        end
+        c = gbd.calc.shared.limitCheck(id, say(['shaft_check_' id]), value, limit, unit, sense, r);
+    end
+end
+
+% ---------------------------------------------------------------- helpers
+
+function k_b = sizeFactor(d_o)
+% The size factor of legacy shaft_check (Shigley 10th ed., Marin size factor in bending
+% and torsion, d in mm).
+if d_o <= 51
+    k_b = 1.24 * d_o^(-0.107);
+else
+    k_b = 1.51 * d_o^(-0.157);
+end
+end
+
+function d = fatigueDiameter(d_o, d_i, load, lin, dmax)
+% The least whole-millimetre outer diameter above d_o, at most dmax, at which the Goodman
+% safety reaches n_f,min with the same bore and loads; NaN when none up to dmax does.
+d = NaN;
+for c = floor(d_o) + 1:dmax
+    sh = shaft_check(c, d_i, load(1), load(2), load(3), load(4), load(5), load(6), lin);
+    if sh.n_f >= lin.nf_min
+        d = c;
+        return
+    end
+end
+end
+
+function k = modelKey(model)
+% The key part of a text that differs by model.
+k = 'ss';
+if strcmp(model, 'overhung')
+    k = 'oh';
+end
+end
+
+function t = up(x)
+% A diameter to reach, three significant digits rounded up, in both languages.
+t = {gbd.ui.fmt(x, 'tr', 'Significant', 3, 'Round', 'up'), gbd.ui.fmt(x, 'en', 'Significant', 3, 'Round', 'up')};
+end
+
+function x = valueOf(in, id, bad)
+% The value of a number input, NaN when it is at fault or empty.
+x = NaN;
+if ~any(strcmp(bad, id)) && isfield(in, id) && ~isempty(in.(id))
+    x = in.(id);
+end
+end
+
+function why = inputReason(bad, ids, label)
+% The reason {tr, en} of a check that needs the inputs ids, naming those at fault;
+% {} when none is.
+hit = ids(ismember(ids, bad));
+why = {};
+if isempty(hit)
+    return
+end
+tr = strjoin(cellfun(@(id) label.(id){1}, hit, 'UniformOutput', false), ', ');
+en = strjoin(cellfun(@(id) label.(id){2}, hit, 'UniformOutput', false), ', ');
+why = say('shaft_reason_inputs', {tr, en});
+end
+
+function rows = addRow(rows, id, symbol, value, unit, method, source)
+% A result row, kept only when its value is a number.
+if ~(isscalar(value) && isfinite(value))
+    return
+end
+rows(end + 1) = gbd.calc.row(id, say(['shaft_row_' id]), symbol, value, unit, method, source);
+end
+
+function t = say(key, varargin)
+% A dictionary text in both languages ({tr, en}), filled (gbd.calc.shared.say).
+t = gbd.calc.shared.say(key, varargin{:});
+end

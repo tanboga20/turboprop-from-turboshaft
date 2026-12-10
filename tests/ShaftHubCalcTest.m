@@ -427,21 +427,42 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyTrue(startsWith(sourceOf(out, 'tau_all_key'), 'uygulamanın varsayımı'));
             tc.verifyEqual(out.headline.state, 'finding');
             tc.verifyEqual(out.headline.value, 120 / (1e6 / (40 * 3 * 38)), 'RelTol', 1e-12);
-            % a cited higher allowed pressure passes the same key
+            % a cited higher allowed pressure, 250 MPa: now the key steel's own bearing
+            % limit governs the flanks, 0,6 R_m,k/S_min = 0,6 500/1,5 = 200 MPa, and the
+            % hub flank at 219 MPa stays a finding
             in.pall_MPa = 250;
             out = gbd.calc.shafthub.compute(in);
+            c = checkOf(out, 'key_hub');
+            tc.verifyEqual(c.limit, 0.6 * 500 / 1.5, 'RelTol', 1e-12);
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(checkOf(out, 'key_shaft').limit, 0.6 * 500 / 1.5, 'RelTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'key_shaft').state, 'pass');
+            tc.verifySubstring(sourceOf(out, 'p_all'), 'kama çeliğinin ezilmesi');
+            tc.verifyTrue(startsWith(sourceOf(out, 'p_all'), 'uygulamanın varsayımı'));
+            % the note's upper key steel, R_m,k 600 MPa: 240 MPa, and the key passes
+            in.Rmk_MPa = 600;
+            out = gbd.calc.shafthub.compute(in);
+            tc.verifyEqual(checkOf(out, 'key_hub').limit, 0.6 * 600 / 1.5, 'RelTol', 1e-12);
             tc.verifyTrue(all(strcmp({out.checks.state}, 'pass')));
             tc.verifyEqual(out.headline.state, 'pass');
-            % above R_e/S_min the yield governs, and the row says so
+            % a strong key steel and a high allowed pressure: R_e/S_min governs, and the
+            % row says so
             in.pall_MPa = 1000;
+            in.Rmk_MPa = 2000;
             out = gbd.calc.shafthub.compute(in);
             tc.verifyEqual(checkOf(out, 'key_hub').limit, 1100 / 1.5, 'RelTol', 1e-12);
             tc.verifySubstring(sourceOf(out, 'p_all'), 'Re/Smin geçerli');
-            % a weaker key steel lowers only the shear limit
+            % a weaker key steel lowers both the flank and the shear limit
             in.Rmk_MPa = 200;
             out = gbd.calc.shafthub.compute(in);
             tc.verifyEqual(checkOf(out, 'key_shear').limit, 0.6 * 200 / (sqrt(3) * 1.5), 'RelTol', 1e-12);
-            tc.verifyEqual(checkOf(out, 'key_hub').limit, 1100 / 1.5, 'RelTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'key_hub').limit, 0.6 * 200 / 1.5, 'RelTol', 1e-12);
+            % the spline keeps min(p_all, R_e/S_min): the key steel does not enter
+            in = gbd.calc.defaults(S);
+            in.pall_MPa = 1000;
+            in.Rmk_MPa = 100;
+            out = gbd.calc.shafthub.compute(in);
+            tc.verifyEqual(checkOf(out, 'spline_pressure').limit, 1100 / 1.5, 'RelTol', 1e-12);
         end
 
         function testTeethMustBeWhole(tc)

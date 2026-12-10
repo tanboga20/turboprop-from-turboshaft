@@ -16,9 +16,10 @@ function out = compute(in)
 %   and spline_shaft_shear (tau <= R_e/(sqrt(3) S_min), von Mises). A tooth count that is
 %   not a whole number is an error on z and leaves the spline checks not evaluated.
 %   Key (gbd.calc.shafthub.keyJoint with the DIN 6885-1 table, keys): key_hub and
-%   key_shaft (p <= p_all), key_shear against the key steel, tau <= 0.6 R_m,k/(sqrt(3)
-%   S_min): the course note gives only the key steel's R_m (Mil-Gobek, p. 100), and the
-%   yield 0.6 R_m of a plain carbon steel is the app's assumption.
+%   key_shaft against the key steel as well, p <= min(p_all, 0.6 R_m,k/S_min), and
+%   key_shear against the key steel, tau <= 0.6 R_m,k/(sqrt(3) S_min): the course note
+%   gives only the key steel's R_m (Mil-Gobek, p. 100), and the yield 0.6 R_m of a plain
+%   carbon steel is the app's assumption.
 %   Press fit (gbd.calc.shafthub.pressFit): each limit deviation left empty comes from
 %   its ISO 286 class (gbd.std.iso286.limits); one entered replaces it. A class the
 %   module cannot give (gbd:iso286:* errors) leaves the press checks not evaluated with
@@ -69,6 +70,11 @@ end
 tauAll = Re / (sqrt(3) * v('Smin'));
 % the key steel's yield taken as 0.6 R_m: the app's assumption, the course note gives R_m
 tauKey = 0.6 * v('Rmk_MPa') / (sqrt(3) * v('Smin'));
+pKeySteel = 0.6 * v('Rmk_MPa') / v('Smin');
+pAllKey = min(pAll, pKeySteel);
+if isnan(pAll) || isnan(pKeySteel)
+    pAllKey = NaN;
+end
 
 checks = gbd.calc.check();
 rows = gbd.calc.row();
@@ -175,7 +181,7 @@ out.figures = figures;
                 'uygulamanın bağıntısı: dişlerin bölüm dairesinde kesilmesi');
             addRow('tau_shaft', '\tau_s', tShaft, 'MPa', say('shafthub_m_tau_shaft'), ...
                 'mukavemet: dairesel kesitte burulma, Die çapında');
-            allowedRow();
+            allowedRow(false);
         end
         addCheck('spline_pressure', p, pAll, 'MPa', 'max', why);
         addCheck('spline_tooth_shear', tTooth, tauAll, 'MPa', 'max', why);
@@ -237,14 +243,14 @@ out.figures = figures;
             addRow('p_hub', 'p_{hub}', pHub, 'MPa', say('shafthub_m_p_hub'), [book ', (15.84), s. 552']);
             addRow('p_shaft', 'p_{shaft}', pShaft, 'MPa', say('shafthub_m_p_shaft'), [book ', (15.85), s. 552']);
             addRow('tau_key', '\tau_k', tau, 'MPa', say('shafthub_m_tau_key'), 'ders notu: Mil-Göbek, s. 100');
-            allowedRow();
+            allowedRow(true);
             addRow('tau_all_key', '\tau_{k,all}', tauKey, 'MPa', say('shafthub_m_tau_all_key'), ...
                 ['uygulamanın varsayımı: kama çeliğinin akma sınırı 0,6 Rm, çünkü ders notu ' ...
                 'Mil-Göbek, s. 100, kama çeliğinin yalnız çekme dayanımını (500–600 MPa) veriyor; ' ...
                 'kesmede von Mises']);
         end
-        addCheck('key_hub', pHub, pAll, 'MPa', 'max', why);
-        addCheck('key_shaft', pShaft, pAll, 'MPa', 'max', why);
+        addCheck('key_hub', pHub, pAllKey, 'MPa', 'max', why);
+        addCheck('key_shaft', pShaft, pAllKey, 'MPa', 'max', why);
         addCheck('key_shear', tau, tauKey, 'MPa', 'max', why);
         if isempty(why)
             figures = {barsOf({'key_hub', 'key_shaft', 'key_shear'})};
@@ -401,15 +407,25 @@ out.figures = figures;
 
 % ================================================================ shared helpers
 
-    function allowedRow()
-        % The row of the allowed surface pressure; its source names the value that governs.
-        if v('pall_MPa') <= pYield
-            src = ['Springer Handbook of Mechanical Engineering (2021), 15.4.1, Tablo 15.35, ' ...
-                's. 553: girilen izinli basınç geçerli (Re/Smin daha büyük)'];
-        else
-            src = 'akma sınırı: Re/Smin geçerli (girilen izinli basınçtan küçük)';
+    function allowedRow(isKey)
+        % The row of the allowed surface pressure; its source names the value that
+        % governs. A key adds the bearing limit of its own steel, 0.6 R_m,k/S_min.
+        src = {['Springer Handbook of Mechanical Engineering (2021), 15.4.1, Tablo 15.35, ' ...
+            's. 553: girilen izinli basınç geçerli'], ...
+            'akma sınırı: Re/Smin geçerli (girilen izinli basınçtan küçük)', ...
+            ['uygulamanın varsayımı: kama çeliğinin akma sınırı 0,6 Rm, çünkü ders notu ' ...
+            'Mil-Göbek, s. 100, kama çeliğinin yalnız çekme dayanımını (500–600 MPa) veriyor; ' ...
+            'kama çeliğinin ezilmesi 0,6 Rm/Smin geçerli']};
+        value = pAll;
+        method = say('shafthub_m_p_all');
+        candidates = [v('pall_MPa'), pYield];
+        if isKey
+            value = pAllKey;
+            method = say('shafthub_m_p_all_key');
+            candidates(3) = pKeySteel;
         end
-        addRow('p_all', 'p_{all}', pAll, 'MPa', say('shafthub_m_p_all'), src);
+        [~, k] = min(candidates);
+        addRow('p_all', 'p_{all}', value, 'MPa', method, src{k});
     end
 
     function why = jointReason(need)

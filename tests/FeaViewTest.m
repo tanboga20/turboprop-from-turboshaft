@@ -262,9 +262,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             hosted = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
                 'design.trace', 'design.history', 'design.fea'};            % today's design pages
             tc.verifyEqual(numel(intersect(ids, hosted)), 7);
-            built = {'design.engine', 'design.history', 'design.fea'};     % built with the window
-            tc.verifyTrue(all(ismember(built, builtTools(app))));
-            tc.verifyFalse(any(ismember(setdiff(hosted, built), builtTools(app))));  % result pages at first use
+            tc.verifyEqual(intersect(hosted, builtTools(app)), {'design.engine'});    % the others at first use
             tc.verifyEqual(ids(end - 1:end), {'design.history', 'design.fea'});    % last, after the history
             tc.verifyEqual(toolTitle(app, 'design.fea'), gbd.ui.str('tool_design_fea_title', 'tr'));
             verifyIntro(tc, app, 'tr');

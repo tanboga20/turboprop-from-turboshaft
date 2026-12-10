@@ -16,7 +16,7 @@ classdef ShellTest < matlab.unittest.TestCase
 %   menu. Each test opens its own hidden window.
 
     properties (Constant)
-        % the pages built with the window
+        % the pages of the inputs, the history, the FEA and the outputs
         HOSTED = {'design.engine', 'design.history', 'design.fea', 'reports.report', 'reports.script'}
         % the pages that show the design result, built at their first opening or result
         RESULT = {'design.arch', 'design.result', 'design.view', 'design.trace'}
@@ -83,10 +83,10 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(currentTool(app), 'design.engine');
             tc.verifyEqual(char(pageRoot(app, 'design.engine').Visible), 'on');
             tc.verifyEqual(app.Menu.SelectedNodes.NodeData, 'design.engine');
-            % the pages of the inputs, the history, the FEA and the outputs are built with
-            % the window, each in its own borderless panel in the one cell of the content
-            % area
-            tc.verifyEqual(builtTools(app), tc.HOSTED);
+            % the page of the start tool alone is built with the window; the pages of the
+            % inputs, the history, the FEA and the outputs each stand in its own
+            % borderless panel in the one cell of the content area
+            tc.verifyEqual(builtTools(app), {'design.engine'});
             cells = cellfun(@(id) pageRoot(app, id).Layout, tc.HOSTED, 'UniformOutput', false);
             tc.verifyTrue(all(cellfun(@(L) isequal([L.Row, L.Column], [1 1]), cells)));
             area = pageRoot(app, 'design.engine').Parent;
@@ -457,6 +457,54 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyTrue(isRed(app.StatusBar.FontColor));
         end
 
+        function testOnlyTheStartToolIsBuiltAtStart(tc)
+            % a hidden window builds the page of its start tool alone and opens within
+            % 3 s (a window opened and closed first loads the classes); the other pages
+            % are built at their first use and show what the window holds by then
+            delete(GearboxDesigner('Visible', 'off'));
+            t = tic;
+            app = openShell(tc);
+            seconds = toc(t);
+            tc.verifyEqual(builtTools(app), {'design.engine'});
+            tc.verifyLessThanOrEqual(seconds, 3, sprintf('the window opened in %.2f s', seconds));
+            app.FolderFcn = @(start, title) 'C:\out';
+            chooseOutputFolder(app);
+            showOutputMessage(app, 'Yazıldı: a.xlsx', 'ok');
+            tc.verifyEqual(builtTools(app), {'design.engine'});
+            tc.verifyEqual(app.OutputFolderField.Value, 'C:\out');           % built now
+            tc.verifyEqual(app.ScriptFolderField.Value, 'C:\out');
+            tc.verifyEqual(app.OutputStatus.Text, 'Yazıldı: a.xlsx');
+            tc.verifyEqual(app.OutputStatus.FontColor, gbd.tools.Page.GREEN);
+            enterStudy(app);
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            compute(app);
+            tc.verifyFalse(ismember('design.history', builtTools(app)));
+            tc.verifyEqual(height(historyTable(app)), 1);                    % built now
+            tc.verifyEqual(char(app.HistoryClearButton.Enable), 'on');
+            tc.verifyFalse(ismember('design.fea', builtTools(app)));
+            tc.verifyEqual(feaNodeCount(app), height(gbd.fea.load().items) + 1);    % the study's engine
+        end
+
+        function testHistoryWrittenAtomically(tc)
+            % the history file is written whole through a temporary file of its folder,
+            % which goes: two runs leave the file with both and no temporary file
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            file = fullfile(folder, 'history.mat');
+            app = openShell(tc, 'HistoryFile', file);
+            enterStudy(app);
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            compute(app);
+            setValue(app, 'D_prop_m', 3.0);
+            compute(app);
+            tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
+            listed = dir(folder);
+            tc.verifyEqual(setdiff({listed.name}, {'.', '..'}), {'history.mat'});
+            [H, state] = gbd.history.read(file, Inf);
+            tc.verifyEqual(state, 'read');
+            tc.verifyNumElements(H, 2);
+            tc.verifyEqual([H.no], [2 1]);
+        end
+
         function testStatusBarGivesTheTimeOfAHistoryResult(tc)
             % a result shown from the history (a run of this session, not computed again)
             % gives the time of its own run in the status bar, not that of the last run,
@@ -710,7 +758,7 @@ classdef ShellTest < matlab.unittest.TestCase
             openTool(app, 'calc.stub');
             tc.verifySameHandle(toolPage(app, 'calc.stub'), P);
             tc.verifyEqual(nnz(strcmp(builtTools(app), 'calc.stub')), 1);
-            tc.verifyNumElements(P.Root.Parent.Children, numel(tc.HOSTED) + 1);
+            tc.verifyNumElements(P.Root.Parent.Children, numel(builtTools(app)));
             % the page follows the language of the window
             setLanguage(app, 'en');
             tc.verifyEqual(P.Buttons.compute.Text, gbd.ui.str('page_compute', 'en'));

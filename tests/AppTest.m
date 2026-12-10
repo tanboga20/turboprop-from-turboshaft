@@ -1766,6 +1766,61 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_need_fresh', 'tr'));
         end
 
+        function testReportPdfThroughTheEdgeHook(tc)
+            % the PDF of the Report page: the report written (exportReport), then printed
+            % by the PDF hook (Microsoft Edge; a stand-in here) from report/index.html to
+            % report/report.pdf, the status line of the outputs naming both; stale
+            % results are refused as for the report
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            folder = newFolder(tc);
+            seen = containers.Map();
+            app.PdfFcn = @(html, pdf) stubPdf(seen, html, pdf);
+            file = exportPdf(app, folder);
+            report = fullfile(folder, 'report');
+            tc.verifyEqual(file, fullfile(report, 'report.pdf'));
+            tc.verifyEqual(seen('html'), fullfile(report, 'index.html'));
+            tc.verifyTrue(isfile(file));
+            tc.verifyTrue(isfile(fullfile(report, 'index.html')));
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), ...
+                strjoin({fullfile('report', 'index.html'), fullfile('report', 'report.pdf')}, ', ')));
+            tc.verifyFalse(isRed(app.OutputStatus.FontColor));
+            % the button of the page does the same, in the folder chosen
+            delete(file);
+            P = toolPage(app, 'reports.report');
+            tc.verifyEqual(char(P.Buttons.pdf.Enable), 'on');
+            press(P.Buttons.pdf);
+            tc.verifyTrue(isfile(file));
+            % stale results: the button is off, a press anyway refused in red
+            setValue(app, 'm_max_kg', 90);
+            tc.verifyError(@() exportPdf(app, folder), 'gbd:app:outputs');
+            tc.verifyEqual(char(P.Buttons.pdf.Enable), 'off');
+            press(P.Buttons.pdf);
+            tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_need_fresh', 'tr'));
+            tc.verifyTrue(isRed(app.OutputStatus.FontColor));
+        end
+
+        function testReportPdfWithoutEdgeKeepsTheHtml(tc)
+            % without Microsoft Edge the PDF is not written: the HTML report stays, and
+            % the status line of the outputs says so in red, in the language chosen
+            app = openApp(tc);
+            enterStudy(app);
+            compute(app);
+            folder = newFolder(tc);
+            app.PdfFcn = @(html, pdf) deal(false, 'no_edge');
+            file = exportPdf(app, folder);
+            tc.verifyEmpty(file);
+            tc.verifyTrue(isfile(fullfile(folder, 'report', 'index.html')));
+            tc.verifyFalse(isfile(fullfile(folder, 'report', 'report.pdf')));
+            html = fullfile('report', 'index.html');
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('export_pdf_no_edge', 'tr'), html));
+            tc.verifySubstring(app.OutputStatus.Text, 'Microsoft Edge');
+            tc.verifyTrue(isRed(app.OutputStatus.FontColor));
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('export_pdf_no_edge', 'en'), html));
+        end
+
         function testVisibleWindowRun(tc)
             % the visible window: a run shows the progress dialog, which names the
             % architecture being searched and is gone after the run; the window stays
@@ -2072,6 +2127,13 @@ end
 function folder = newFolder(tc)
 f = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
 folder = f.Folder;
+end
+
+function [ok, why] = stubPdf(seen, html, pdf)
+% Stands in for Microsoft Edge: notes the page it is given and writes a small PDF.
+seen('html') = html; %#ok<NASGU> a handle: the test reads it
+gbd.io.writeAtomic(pdf, sprintf('%%PDF-1.4\n%%%%EOF\n'));
+[ok, why] = deal(true, '');
 end
 
 function s = esc(s)

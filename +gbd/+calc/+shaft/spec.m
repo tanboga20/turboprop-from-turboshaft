@@ -50,6 +50,7 @@ defs = {
     'ncrmargin',    'k_{crit}',         '–',      'number', {}, 1.2,    1,     3,     crit
     'ncontmax',     'k_{cont}',         '–',      'number', {}, 1.01,   1,     1.5,   crit
     'ylim_mm',      'y_{lim}',          'mm',     'number', {}, 0.0254, 0,     10,    crit
+    'ytiplim_mm',   'y_{tip,lim}',      'mm',     'number', {}, [],     0,     10,    crit
     'thetalim_rad', '\theta_{lim}',     'rad',    'number', {}, [],     0,     0.1,   crit
     };
 range = texts('shaft_src_range');
@@ -77,7 +78,8 @@ for name = {'howto', 'sources', 'formula', 'scope'}
     [panels.([field '_tr']), panels.([field '_en'])] = numbered(['shaft_' name{1} '_']);
 end
 
-states = {'supported', 'unsupported', 'partial', 'unsupported', 'unsupported', 'partial'};
+states = {'supported', 'unsupported', 'partial', 'unsupported', 'unsupported', 'partial', ...
+    'partial'};
 coverage = cell(1, numel(states));
 for k = 1:numel(states)
     item = texts(sprintf('shaft_cov_%d_item', k));

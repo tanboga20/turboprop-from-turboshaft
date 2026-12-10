@@ -82,7 +82,15 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             need = (40^4 * rowValue(out, 'y_load') / in.ylim_mm)^(1 / 4);
             tc.verifySubstring(w.action_tr, gbd.ui.fmt(need, 'tr', 'Significant', 3, 'Round', 'up'));
             tc.verifySubstring(w.action_en, gbd.ui.fmt(need, 'en', 'Significant', 3, 'Round', 'up'));
-            directed(tc, w, 'artırın', 'increase', []);
+            directed(tc, w, 'artırın', 'increase', 1000);
+            tc.verifySubstring(w.action_en, 'decrease');
+            % beyond the largest diameter the field takes: no diameter is offered
+            in.Fr_N = 1e7;
+            in.L_mm = 1e4;
+            in.x_mm = [];
+            w = theWarning(tc, gbd.calc.shaft.compute(in), 'do_mm', 'shaft_deflection', 'warning');
+            directed(tc, w, 'artırın', 'increase', 1000);
+            tc.verifySubstring(w.action_en, 'does not suffice');
         end
 
         function testNumbersFollowTheLanguage(tc)
@@ -95,7 +103,7 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
         function testCoverage(tc)
             C = gbd.calc.shaft.spec().coverage;
             tc.verifyEqual({C.state}, {'supported', 'unsupported', 'partial', 'unsupported', ...
-                'unsupported', 'partial'});
+                'unsupported', 'partial', 'partial'});
             tc.verifySubstring(C(1).item_en, 'Goodman');
             tc.verifySubstring(C(2).item_tr, 'DIN 743');
             tc.verifySubstring(C(2).reason_tr, 'Yedek');
@@ -106,6 +114,14 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             % the second transverse load of a design's shaft that the one-load model leaves out
             tc.verifySubstring(C(6).reason_en, 'M0');
             tc.verifySubstring(C(6).reason_en, 'M3');
+            % the Intermediate shaft of M3 by the name its set carries: its one load at
+            % mid-span, the other left out
+            tc.verifySubstring(C(6).reason_tr, 'Ara mil');
+            tc.verifySubstring(C(6).reason_en, 'Intermediate shaft');
+            tc.verifySubstring(C(6).reason_en, 'mid-span');
+            % Dudley's mesh limit is not applied to an overhung tip
+            tc.verifySubstring(C(7).item_en, 'overhung tip');
+            tc.verifySubstring(C(7).reason_en, 'not a mesh');
         end
 
         function testDefaultsAsEstimatedByHand(tc)
@@ -301,7 +317,17 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             in.x_mm = 'not a number';
             out = gbd.calc.shaft.compute(in);
             tc.verifyEmpty(warningsOn(out, 'x_mm'));
-            tc.verifyEqual(checkOf(out, 'deflection').value, rowValue(out, 'y_tip'), 'RelTol', 1e-12);
+            % no tip limit: no deflection check, the tip deflection stays a row
+            tc.verifyFalse(any(strcmp({out.checks.id}, 'deflection')));
+            tc.verifyGreaterThan(rowValue(out, 'y_tip'), 0);
+            % a tip limit: the check takes the tip; above it the advice names the overhang
+            in.ytiplim_mm = 1;
+            tc.verifyEqual(checkOf(gbd.calc.shaft.compute(in), 'deflection').value, ...
+                rowValue(out, 'y_tip'), 'RelTol', 1e-12);
+            in.ytiplim_mm = rowValue(out, 'y_tip') / 2;
+            w = theWarning(tc, gbd.calc.shaft.compute(in), 'do_mm', 'shaft_deflection', 'warning');
+            tc.verifySubstring(w.action_en, 'Overhang');
+            in.ytiplim_mm = [];
             mat = struct('E', in.E_MPa, 'rho', in.rho_kgm3 * 1e-9);
             tc.verifyEqual(rowValue(out, 'n_crit'), gbd.calc.shaft.critical('overhung', 40, 0, 200, 5, ...
                 100, [], mat), 'RelTol', 1e-12);
@@ -328,6 +354,22 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(d.label_en, 'Equivalent');
             tc.verifySubstring(d.source_en, 'M0');
             tc.verifySubstring(d.source_en, 'not the mass of a part');
+            tc.verifySubstring(d.source_tr, 'Ara mil');
+            tc.verifySubstring(d.source_en, 'Intermediate shaft');
+        end
+
+        function testStudyPropellerShaftHasNoTipFinding(tc)
+            % Dudley's limit is for a mesh: the propeller shaft of the M1 study, taken from
+            % the design, lists no tip deflection check and gives no resize advice from the
+            % tip; its tip deflection stays in the results
+            sets = gbd.calc.shaft.designSets(designCase('M1'));
+            set = sets(3);
+            tc.verifyEqual(set.values.shaft_model, 'overhung');
+            out = gbd.calc.shaft.compute(withSet(gbd.calc.shaft.spec(), set));
+            tc.verifyFalse(any(strcmp({out.checks.id}, 'deflection')));
+            tc.verifyFalse(any(strcmp({out.warnings.code}, 'shaft_deflection')));
+            tc.verifyGreaterThan(rowValue(out, 'y_tip'), 0);
+            tc.verifyTrue(all(strcmp({out.checks.state}, 'pass')));
         end
 
     end

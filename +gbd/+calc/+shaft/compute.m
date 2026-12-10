@@ -10,9 +10,10 @@ function out = compute(in)
 %   10th ed., Table 6-2). The critical speed from gbd.calc.shaft.critical, the deflection
 %   and slopes from gbd.calc.shaft.deflection (the transverse load F_r at the disc).
 %   Checks: n_f (n_f >= n_f,min), n_y (>= 1), n_u (>= 1), critical (n_crit >= k_crit
-%   k_cont n), deflection (the deflection under the load, or at the tip of an overhung
-%   shaft, at most y_lim) and, when theta_lim is given, slope (the larger slope at the
-%   bearings at most theta_lim). Only the inputs of the chosen model are checked: x
+%   k_cont n), deflection (between supports the deflection under the load at most y_lim,
+%   Dudley's limit at the mesh; at an overhung tip only when the tip limit y_tip,lim is
+%   given) and, when theta_lim is given, slope (the larger slope at the bearings at most
+%   theta_lim). Only the inputs of the chosen model are checked: x
 %   between supports, a overhung. A check whose inputs are missing or invalid is not
 %   evaluated and names them; an overhung disc without mass leaves the critical speed not
 %   evaluated (its model has no other mass). Each warning sits on the field to change and
@@ -33,15 +34,18 @@ model = '';
 if ~any(strcmp(bad, 'shaft_model'))
     model = char(in.shaft_model);
 end
-own = {};
+own = {'ylim_mm'};
+ylimId = 'ylim_mm';                          % the deflection limit of the model
 if strcmp(model, 'simply_supported')
-    own = {'x_mm'};
+    own = {'x_mm', 'ylim_mm'};
+    ylimId = 'ylim_mm';
 elseif strcmp(model, 'overhung')
-    own = {'a_mm'};
+    own = {'a_mm', 'ytiplim_mm'};
+    ylimId = 'ytiplim_mm';
 end
 COMMON = {'do_mm', 'di_mm', 'L_mm', 'md_kg', 'Fr_N', 'T_Nm', 'Malt_Nm', 'Fa_N', 'Tlim_Nm', ...
     'Mlim_Nm', 'Falim_N', 'n_rpm', 'Su_MPa', 'Sy_MPa', 'E_MPa', 'rho_kgm3', 'Kf', 'Kfs', 'ka', 'ke', ...
-    'nfmin', 'kult', 'ncrmargin', 'ncontmax', 'ylim_mm', 'thetalim_rad'};
+    'nfmin', 'kult', 'ncrmargin', 'ncontmax', 'thetalim_rad'};
 [w, more] = gbd.calc.shared.checkInputs(in, S, [COMMON, own]);
 warnings = [warnings, w];
 bad = [bad, more];
@@ -116,7 +120,7 @@ need = struct( ...
     'n_y', {{'shaft_method', 'do_mm', 'di_mm', 'Tlim_Nm', 'Mlim_Nm', 'Falim_N', 'Sy_MPa'}}, ...
     'n_u', {{'shaft_method', 'do_mm', 'di_mm', 'Tlim_Nm', 'Mlim_Nm', 'Falim_N', 'Su_MPa', 'kult'}}, ...
     'critical', {[geo, {'md_kg', 'E_MPa', 'rho_kgm3', 'n_rpm', 'ncrmargin', 'ncontmax'}]}, ...
-    'deflection', {[geo, {'Fr_N', 'E_MPa', 'ylim_mm'}]}, ...
+    'deflection', {[geo, {'Fr_N', 'E_MPa'}, {ylimId}]}, ...
     'slope', {[geo, {'Fr_N', 'E_MPa', 'thetalim_rad'}]});
 whyMass = {};
 if strcmp(model, 'overhung') && m_d == 0
@@ -129,13 +133,18 @@ checks(end + 1) = checkOf('n_f', sh.n_f, lin.nf_min, '–', 'min', {});
 checks(end + 1) = checkOf('n_y', sh.n_yield, 1, '–', 'min', {});
 checks(end + 1) = checkOf('n_u', sh.n_ult, 1, '–', 'min', {});
 checks(end + 1) = checkOf('critical', n_crit, n_lim, 'rpm', 'min', whyMass);
-checks(end + 1) = checkOf('deflection', y, v('ylim_mm'), 'mm', 'max', {});
+% the deflection: under the gear between two supports (Dudley's limit at the mesh); at
+% an overhung tip only against a tip limit the user gives
+if ~strcmp(model, 'overhung') || any(strcmp(bad, ylimId)) ...
+        || (isfield(in, ylimId) && ~isempty(in.(ylimId)))
+    checks(end + 1) = checkOf('deflection', y, v(ylimId), 'mm', 'max', {});
+end
 if any(strcmp(bad, 'thetalim_rad')) || (isfield(in, 'thetalim_rad') && ~isempty(in.thetalim_rad))
     checks(end + 1) = checkOf('slope', theta, v('thetalim_rad'), 'rad', 'max', {});
 end
 
 % ---------------------------------------------------------------- warnings on the result
-if strcmp(checks(1).state, 'finding')
+if strcmp(stateOf(checks, 'n_f'), 'finding')
     dreq = fatigueDiameter(d_o, d_i, sload, lin, def.do_mm.hi);
     if isnan(dreq)
         action = say('shaft_fatigue_action_none', label.do_mm, def.do_mm.hi, label.Malt_Nm);
@@ -145,17 +154,29 @@ if strcmp(checks(1).state, 'finding')
     warnings(end + 1) = gbd.calc.warn('shaft_fatigue', 'do_mm', 'warning', ...
         say('shaft_fatigue_msg', sh.n_f, lin.nf_min), action);
 end
-if strcmp(checks(4).state, 'finding')
+if strcmp(stateOf(checks, 'critical'), 'finding')
     warnings(end + 1) = gbd.calc.warn('shaft_critical', 'L_mm', 'warning', ...
         say('shaft_critical_msg', n_crit, n_lim), ...
         say('shaft_critical_action', label.L_mm, def.L_mm.lo, label.do_mm, def.do_mm.hi));
 end
-if strcmp(checks(5).state, 'finding')
-    % y goes with 1/I: the outer diameter that gives y_lim with the same bore
-    need_d = (d_i^4 + (d_o^4 - d_i^4) * y / v('ylim_mm'))^(1 / 4);
+if strcmp(stateOf(checks, 'deflection'), 'finding')
+    % y goes with 1/I: the outer diameter that gives the limit with the same bore; or
+    % the length that bends the shaft: the span between supports, the overhang
+    ylim = v(ylimId);
+    need_d = (d_i^4 + (d_o^4 - d_i^4) * y / ylim)^(1 / 4);
+    other = 'L_mm';
+    if strcmp(model, 'overhung')
+        other = 'a_mm';
+    end
+    if need_d <= def.do_mm.hi
+        action = say('shaft_deflection_action', label.do_mm, up(need_d), def.do_mm.hi, ...
+            label.(other), def.(other).lo);
+    else
+        action = say('shaft_deflection_action_none', label.do_mm, def.do_mm.hi, ...
+            label.(other), def.(other).lo);
+    end
     warnings(end + 1) = gbd.calc.warn('shaft_deflection', 'do_mm', 'warning', ...
-        say('shaft_deflection_msg', y, v('ylim_mm')), ...
-        say('shaft_deflection_action', label.do_mm, up(need_d), label.L_mm));
+        say('shaft_deflection_msg', y, ylim), action);
 end
 
 % ---------------------------------------------------------------- rows
@@ -187,7 +208,7 @@ if ~isempty(D)
 end
 
 % ---------------------------------------------------------------- headline, summary, drawing
-strength = checks(1:3);
+strength = checks(ismember({checks.id}, {'n_f', 'n_y', 'n_u'}));
 value = NaN;
 if all(strcmp({strength.state}, 'pass') | strcmp({strength.state}, 'finding'))
     value = min([sh.n_f / lin.nf_min, sh.n_yield, sh.n_ult]);
@@ -224,6 +245,15 @@ end
 end
 
 % ---------------------------------------------------------------- helpers
+
+function s = stateOf(checks, id)
+% The state of the check id; '' when it is not listed.
+s = '';
+c = checks(strcmp({checks.id}, id));
+if ~isempty(c)
+    s = c.state;
+end
+end
 
 function k_b = sizeFactor(d_o)
 % The size factor of legacy shaft_check (Shigley 10th ed., Marin size factor in bending

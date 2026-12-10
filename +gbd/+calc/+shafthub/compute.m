@@ -10,10 +10,15 @@ function out = compute(in)
 %   2021, (15.86), with d_m = D and h = h_w as the ITU course note Mil-Gobek, p. 109,
 %   defines them), the shear of the teeth on the pitch circle 2000 T/(D z K_phi L S) and
 %   the torsion of the shaft at its minor diameter 16e3 T D_ie/(pi (D_ie^4 - d_i^4)).
-%   Checks: spline_pressure (p <= R_e/S_min), spline_tooth_shear and spline_shaft_shear
-%   (tau <= R_e/(sqrt(3) S_min), von Mises).
+%   The allowed surface pressure of splines and keys is p_all = min(pall_MPa, R_e/S_min):
+%   pall_MPa is the textbook's empirical value (Springer, Table 15.35, p. 553), R_e/S_min
+%   the yield of the shaft steel. Checks: spline_pressure (p <= p_all), spline_tooth_shear
+%   and spline_shaft_shear (tau <= R_e/(sqrt(3) S_min), von Mises). A tooth count that is
+%   not a whole number is an error on z and leaves the spline checks not evaluated.
 %   Key (gbd.calc.shafthub.keyJoint with the DIN 6885-1 table, keys): key_hub and
-%   key_shaft (p <= R_e/S_min), key_shear (tau <= R_e/(sqrt(3) S_min)).
+%   key_shaft (p <= p_all), key_shear against the key steel, tau <= 0.6 R_m,k/(sqrt(3)
+%   S_min): the course note gives only the key steel's R_m (Mil-Gobek, p. 100), and the
+%   yield 0.6 R_m of a plain carbon steel is the app's assumption.
 %   Press fit (gbd.calc.shafthub.pressFit): each limit deviation left empty comes from
 %   its ISO 286 class (gbd.std.iso286.limits); one entered replaces it. A class the
 %   module cannot give (gbd:iso286:* errors) leaves the press checks not evaluated with
@@ -23,7 +28,9 @@ function out = compute(in)
 %   A check whose inputs are missing or invalid is not evaluated and names them. Each
 %   warning sits on the field to change and says which way. The headline is the safety
 %   margin, the smallest ratio of limit to value over the evaluated checks (value to
-%   limit for press_slip; press_interference has no ratio). Every text comes from
+%   limit for press_slip). press_interference has no ratio; when it is a finding (no
+%   effective interference) the headline is 0 on that check, its state a finding: the
+%   slip and stress ratios of a fit without grip mean nothing. Every text comes from
 %   data/strings/shafthub.csv.
 
 S = gbd.calc.shafthub.spec();
@@ -34,8 +41,9 @@ for d = S.inputs
     def.(d.id) = d;
 end
 OWN = struct( ...
-    'spline', {{'m_mm', 'z', 'Ls_mm', 'spline_root', 'esv_mm', 'Kphi', 'dis_mm', 'Smin'}}, ...
-    'key', {{'dk_mm', 'lk_mm', 'key_form', 'Smin'}}, ...
+    'spline', {{'m_mm', 'z', 'Ls_mm', 'spline_root', 'esv_mm', 'Kphi', 'dis_mm', 'Smin', ...
+    'pall_MPa'}}, ...
+    'key', {{'dk_mm', 'lk_mm', 'key_form', 'Rmk_MPa', 'Smin', 'pall_MPa'}}, ...
     'press', {{'DF_mm', 'DAa_mm', 'DIi_mm', 'LF_mm', 'fit_hole', 'fit_shaft', 'ES_um', 'EI_um', ...
     'es_um', 'ei_um', 'RzA_um', 'RzI_um', 'smooth', 'clear_rel', 'EA_MPa', 'EI_MPa', 'nuA', ...
     'nuI', 'mu', 'alphaA', 'Sslip'}});
@@ -53,8 +61,14 @@ else
 end
 v = @(id) valueOf(in, id, bad);
 Re = v('Re_MPa');
-pAll = Re / v('Smin');
+pYield = Re / v('Smin');
+pAll = min(v('pall_MPa'), pYield);
+if isnan(v('pall_MPa')) || isnan(pYield)
+    pAll = NaN;
+end
 tauAll = Re / (sqrt(3) * v('Smin'));
+% the key steel's yield taken as 0.6 R_m: the app's assumption, the course note gives R_m
+tauKey = 0.6 * v('Rmk_MPa') / (sqrt(3) * v('Smin'));
 
 checks = gbd.calc.check();
 rows = gbd.calc.row();
@@ -92,6 +106,12 @@ for k = 1:numel(checks)
         best = k;
     end
 end
+% a fit without effective interference has no margin: 0, on that check
+k = find(strcmp({checks.id}, 'press_interference') & strcmp({checks.state}, 'finding'), 1);
+if ~isempty(k)
+    ratio = 0;
+    best = k;
+end
 out.headline = gbd.calc.shared.headline(say('shafthub_headline'), ratio, '–', checks);
 if best > 0
     t = say('shafthub_summary', ratio, {checks(best).label_tr, checks(best).label_en});
@@ -111,6 +131,12 @@ out.figures = figures;
     function doSpline()
         % Involute spline: geometry, flank pressure, tooth and shaft shear.
         need = [COMMON, OWN.spline];
+        if ~any(strcmp(bad, 'z')) && isempty(jointReason({})) && in.z ~= round(in.z)
+            warnings(end + 1) = gbd.calc.warn('shafthub_teeth_whole', 'z', 'error', ...
+                say('shafthub_teeth_whole_msg', in.z), ...
+                say('shafthub_teeth_whole_action', label.z, max(round(in.z), def.z.lo)));
+            bad{end + 1} = 'z';
+        end
         why = jointReason(need);
         geoOk = ~any(ismember({'m_mm', 'z', 'spline_root', 'esv_mm'}, bad)) && isempty(jointReason({}));
         g = [];
@@ -149,6 +175,7 @@ out.figures = figures;
                 'uygulamanın bağıntısı: dişlerin bölüm dairesinde kesilmesi');
             addRow('tau_shaft', '\tau_s', tShaft, 'MPa', say('shafthub_m_tau_shaft'), ...
                 'mukavemet: dairesel kesitte burulma, Die çapında');
+            allowedRow();
         end
         addCheck('spline_pressure', p, pAll, 'MPa', 'max', why);
         addCheck('spline_tooth_shear', tTooth, tauAll, 'MPa', 'max', why);
@@ -210,10 +237,15 @@ out.figures = figures;
             addRow('p_hub', 'p_{hub}', pHub, 'MPa', say('shafthub_m_p_hub'), [book ', (15.84), s. 552']);
             addRow('p_shaft', 'p_{shaft}', pShaft, 'MPa', say('shafthub_m_p_shaft'), [book ', (15.85), s. 552']);
             addRow('tau_key', '\tau_k', tau, 'MPa', say('shafthub_m_tau_key'), 'ders notu: Mil-Göbek, s. 100');
+            allowedRow();
+            addRow('tau_all_key', '\tau_{k,all}', tauKey, 'MPa', say('shafthub_m_tau_all_key'), ...
+                ['uygulamanın varsayımı: kama çeliğinin akma sınırı 0,6 Rm, çünkü ders notu ' ...
+                'Mil-Göbek, s. 100, kama çeliğinin yalnız çekme dayanımını (500–600 MPa) veriyor; ' ...
+                'kesmede von Mises']);
         end
         addCheck('key_hub', pHub, pAll, 'MPa', 'max', why);
         addCheck('key_shaft', pShaft, pAll, 'MPa', 'max', why);
-        addCheck('key_shear', tau, tauAll, 'MPa', 'max', why);
+        addCheck('key_shear', tau, tauKey, 'MPa', 'max', why);
         if isempty(why)
             figures = {barsOf({'key_hub', 'key_shaft', 'key_shear'})};
         end
@@ -368,6 +400,17 @@ out.figures = figures;
     end
 
 % ================================================================ shared helpers
+
+    function allowedRow()
+        % The row of the allowed surface pressure; its source names the value that governs.
+        if v('pall_MPa') <= pYield
+            src = ['Springer Handbook of Mechanical Engineering (2021), 15.4.1, Tablo 15.35, ' ...
+                's. 553: girilen izinli basınç geçerli (Re/Smin daha büyük)'];
+        else
+            src = 'akma sınırı: Re/Smin geçerli (girilen izinli basınçtan küçük)';
+        end
+        addRow('p_all', 'p_{all}', pAll, 'MPa', say('shafthub_m_p_all'), src);
+    end
 
     function why = jointReason(need)
         % The reason {tr, en} of a check of the chosen joint: the joint itself when it is

@@ -70,6 +70,11 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             w = theWarning(tc, out, 'es_um', 'shafthub_no_interference', 'warning');
             directed(tc, w, 'artırın', 'increase', 28.2);
             tc.verifyEqual(checkOf(out, 'press_interference').state, 'finding');
+            % a fit without grip has no margin: the headline is 0, never negative
+            tc.verifyLessThan(rowValue(out, 'T_min'), 0);
+            tc.verifyEqual(out.headline.value, 0);
+            tc.verifyEqual(out.headline.state, 'finding');
+            tc.verifySubstring(out.summary_en, 'Effective interference');
 
             % the press fit slips: the hub length that carries S_slip T at the same
             % joint pressure, L_F S_slip T / T_min, rounded up
@@ -92,12 +97,13 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             directed(tc, w, 'artırın', 'increase', 1100);
             tc.verifyEqual(checkOf(out, 'press_hub_stress').state, 'finding');
 
-            % the spline flanks overloaded: the length that brings p to p_all
+            % the spline flanks overloaded: the length that brings p to p_all, here the
+            % book's 120 MPa (below R_e/S_min = 733,3 MPa)
             in = base;
             in.T_Nm = 20000;
             out = gbd.calc.shafthub.compute(in);
             w = theWarning(tc, out, 'Ls_mm', 'shafthub_spline_pressure', 'warning');
-            need = 30 * rowValue(out, 'p') / (1100 / 1.5);
+            need = 30 * rowValue(out, 'p') / 120;
             tc.verifySubstring(w.action_tr, gbd.ui.fmt(need, 'tr', 'Round', 'up'));
             directed(tc, w, 'artırın', 'increase', []);
 
@@ -159,13 +165,15 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(rowValue(out, 'tau_tooth'), 17.6838825658, 'RelTol', 1e-9);
             tc.verifyEqual(rowValue(out, 'D_ie'), 37, 'RelTol', 1e-9);
             tc.verifyEqual(rowValue(out, 'tau_shaft'), 50.2730162, 'RelTol', 1e-9);
-            % every check passes, far from its limit: p_all = R_e/S_min = 733,3 MPa
+            % every check passes: p_all = min(120, R_e/S_min = 733,3) = 120 MPa
             tc.verifyEqual({out.checks.id}, {'spline_pressure', 'spline_tooth_shear', 'spline_shaft_shear'});
             tc.verifyTrue(all(strcmp({out.checks.state}, 'pass')));
-            tc.verifyEqual(checkOf(out, 'spline_pressure').limit, 1100 / 1.5, 'RelTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'spline_pressure').limit, 120, 'RelTol', 1e-12);
+            tc.verifyEqual(rowValue(out, 'p_all'), 120, 'RelTol', 1e-12);
             tc.verifyEqual(checkOf(out, 'spline_tooth_shear').limit, 1100 / (sqrt(3) * 1.5), 'RelTol', 1e-12);
-            % the headline: the smallest ratio of limit to value
-            tc.verifyEqual(out.headline.value, (1100 / (sqrt(3) * 1.5)) / 50.2730162, 'RelTol', 1e-8);
+            % the headline: the smallest ratio of limit to value, the flank pressure's
+            % 120/27,7777778 = 4,32 (the shaft torsion's is 8,42)
+            tc.verifyEqual(out.headline.value, 120 / 27.7777778, 'RelTol', 1e-8);
             tc.verifyEqual(out.headline.state, 'pass');
             % a hollow shaft: D_ie^4 - d_i^4
             in = gbd.calc.defaults(S);
@@ -377,7 +385,8 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyEmpty(warningsOn(out, 'm_mm'));
             ids = {out.checks.id};
             tc.verifyEqual(ids, {'key_hub', 'key_shaft', 'key_shear'});
-            tc.verifyEqual(out.headline.state, 'pass');
+            % the default key carries 219 MPa in the hub against the book's 120 MPa
+            tc.verifyEqual(out.headline.state, 'finding');
             in = gbd.calc.defaults(S);
             in.DF_mm = [];
             out = gbd.calc.shafthub.compute(in);
@@ -390,6 +399,65 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyNotEmpty(warningsOn(out, 'joint'));
             tc.verifyTrue(all(strcmp({out.checks.state}, 'not_evaluated')));
             tc.verifyEqual(out.headline.state, 'not_evaluated');
+        end
+
+        function testKeyAllowablesFollowTheBook(tc)
+            % the default key: T 500 N m, d 40, l 50, form A, 12 x 8 x 5: l_tr = 38 mm,
+            % p_hub = 2000 T/(d (h - t1) l_tr) = 219,298 MPa, p_shaft = 131,579 MPa,
+            % tau = 2000 T/(d b l_tr) = 54,825 MPa
+            S = gbd.calc.shafthub.spec();
+            in = gbd.calc.defaults(S);
+            in.joint = 'key';
+            tc.verifyEqual([in.pall_MPa, in.Rmk_MPa], [120 500]);
+            out = gbd.calc.shafthub.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyEqual(rowValue(out, 'p_hub'), 1e6 / (40 * 3 * 38), 'RelTol', 1e-12);
+            % Springer (2021), Table 15.35, steel hub, one-way torque, light shocks: 120 MPa,
+            % below R_e/S_min = 733,3 MPa, so it governs
+            c = checkOf(out, 'key_hub');
+            tc.verifyEqual(c.limit, 120);
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(checkOf(out, 'key_shaft').limit, 120);
+            tc.verifyEqual(checkOf(out, 'key_shaft').state, 'finding');
+            tc.verifySubstring(sourceOf(out, 'p_all'), 'Tablo 15.35');
+            % the key shears against its own steel: 0,6 R_m,k/(sqrt(3) S_min) = 115,47 MPa
+            c = checkOf(out, 'key_shear');
+            tc.verifyEqual(c.limit, 0.6 * 500 / (sqrt(3) * 1.5), 'RelTol', 1e-12);
+            tc.verifyEqual(c.state, 'pass');
+            tc.verifyTrue(startsWith(sourceOf(out, 'tau_all_key'), 'uygulamanın varsayımı'));
+            tc.verifyEqual(out.headline.state, 'finding');
+            tc.verifyEqual(out.headline.value, 120 / (1e6 / (40 * 3 * 38)), 'RelTol', 1e-12);
+            % a cited higher allowed pressure passes the same key
+            in.pall_MPa = 250;
+            out = gbd.calc.shafthub.compute(in);
+            tc.verifyTrue(all(strcmp({out.checks.state}, 'pass')));
+            tc.verifyEqual(out.headline.state, 'pass');
+            % above R_e/S_min the yield governs, and the row says so
+            in.pall_MPa = 1000;
+            out = gbd.calc.shafthub.compute(in);
+            tc.verifyEqual(checkOf(out, 'key_hub').limit, 1100 / 1.5, 'RelTol', 1e-12);
+            tc.verifySubstring(sourceOf(out, 'p_all'), 'Re/Smin geçerli');
+            % a weaker key steel lowers only the shear limit
+            in.Rmk_MPa = 200;
+            out = gbd.calc.shafthub.compute(in);
+            tc.verifyEqual(checkOf(out, 'key_shear').limit, 0.6 * 200 / (sqrt(3) * 1.5), 'RelTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'key_hub').limit, 1100 / 1.5, 'RelTol', 1e-12);
+        end
+
+        function testTeethMustBeWhole(tc)
+            S = gbd.calc.shafthub.spec();
+            in = gbd.calc.defaults(S);
+            in.z = 20.5;
+            out = gbd.calc.shafthub.compute(in);
+            gbd.calc.validateOut(out, S);
+            w = theWarning(tc, out, 'z', 'shafthub_teeth_whole', 'error');
+            directed(tc, w, 'tam sayı', 'whole number', 21);
+            tc.verifyTrue(all(strcmp({out.checks.state}, 'not_evaluated')));
+            tc.verifySubstring(checkOf(out, 'spline_pressure').reason_en, 'Number of teeth');
+            tc.verifyEqual(out.headline.state, 'not_evaluated');
+            % a whole number written as a decimal is a whole number
+            in.z = 20.0;
+            tc.verifyEmpty(warningsOn(gbd.calc.shafthub.compute(in), 'z'));
         end
 
         function testDrawings(tc)

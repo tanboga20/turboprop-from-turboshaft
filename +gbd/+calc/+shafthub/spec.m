@@ -10,8 +10,11 @@ function S = spec()
 %   panels the numbered rows shafthub_howto_k, shafthub_sources_k, shafthub_formula_k and
 %   shafthub_scope_k; the coverage items shafthub_cov_k_item and shafthub_cov_k_reason.
 %   The defaults: 500 N·m on an m 2 x 20 spline 30 mm long; a key on a 40 mm shaft,
-%   50 mm long; a Ø50 H7/s6 press fit in a Ø100 hub, 40 mm long; steel of R_e 1100 MPa
-%   (the design's shaft steel, AISI 4340). The coefficients K_phi 0.75, the smoothing
+%   50 mm long, of a key steel of R_m 500 MPa (the ITU course note Mil-Gobek, p. 100);
+%   a Ø50 H7/s6 press fit in a Ø100 hub, 40 mm long; steel of R_e 1100 MPa (the design's
+%   shaft steel, AISI 4340); the allowed surface pressure of keys and splines 120 MPa
+%   (Springer Handbook of Mechanical Engineering, 2nd ed. 2021, Table 15.35: steel hub,
+%   one-way torque, light shocks). The coefficients K_phi 0.75, the smoothing
 %   factor 0.4, the joining clearance 0.001 D_F and alpha_A 11e-6 1/K are those of
 %   Springer Handbook of Mechanical Engineering, 2nd ed. (2021), 15.4; mu 0.14 is its
 %   Table 15.39 (shrink fit, steel on steel).
@@ -36,6 +39,7 @@ defs = {
     'dk_mm',       'd',             'mm',    'number', {}, 40,      1,      1000,  key
     'lk_mm',       'l',             'mm',    'number', {}, 50,      1,      1000,  key
     'key_form',    'F_{key}',       '',      'choice', {'A', 'B'}, 'A', [], [], key
+    'Rmk_MPa',     'R_{m,k}',       'MPa',   'number', {}, 500,     100,    2000,  key
     'DF_mm',       'D_F',           'mm',    'number', {}, 50,      1,      1000,  press
     'DAa_mm',      'D_{Aa}',        'mm',    'number', {}, 100,     1,      2000,  press
     'DIi_mm',      'D_{Ii}',        'mm',    'number', {}, 0,       0,      999,   press
@@ -58,6 +62,7 @@ defs = {
     'alphaA',      '\alpha_A',      '1/K',   'number', {}, 11e-6,   1e-6,   3e-5,  mat
     'Re_MPa',      'R_e',           'MPa',   'number', {}, 1100,    100,    2000,  mat
     'Smin',        'S_{min}',       '–',     'number', {}, 1.5,     1,      5,     mat
+    'pall_MPa',    'p_{all}',       'MPa',   'number', {}, 120,     1,      2000,  mat
     'Sslip',       'S_{slip}',      '–',     'number', {}, 1.5,     1,      5,     mat
     };
 inputs = cell(1, size(defs, 1));

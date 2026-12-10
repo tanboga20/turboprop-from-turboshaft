@@ -91,8 +91,8 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(C(1).item_en, 'ISO 68-1');
             tc.verifySubstring(C(2).item_en, 'VDI 2230-1');
             tc.verifySubstring(C(2).item_en, 'torque');
-            tc.verifySubstring(C(3).item_en, '\Phi');
-            tc.verifySubstring(C(4).item_en, 'joint diagram');
+            tc.verifySubstring(C(3).item_en, 'Φ');
+            tc.verifySubstring(C(4).item_en, 'Joint diagram');
             tc.verifySubstring(C(4).item_en, 'fatigue');
         end
 

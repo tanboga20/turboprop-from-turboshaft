@@ -11,7 +11,9 @@ function S = spec()
 %   2230-1, the textbook's (15.57)), friction class C, tightening factor 1.6 (within the
 %   textbook's torque wrench range, its Table 15.19), load factor 0.2 (the app's
 %   assumption) and 10 kN per bolt; the flange mode takes the study's propeller torque
-%   over 12 bolts on a 160 mm circle with a dry steel interface, 0.15.
+%   over 12 bolts on a 160 mm circle with a dry steel interface at the lower end of the
+%   textbook's range, 0.1 (p. 527), and the adhesion safety 1.3 for static load (its
+%   (15.20), p. 528; 1.5 for dynamic load).
 
 bolt = texts('bolt_sec_bolt');
 fric = texts('bolt_sec_friction');
@@ -37,7 +39,8 @@ defs = {
     'Tf_Nm',          'T',             'N·m', 'number', {},        5027.42379061, 0, 1e7, load
     'nb',             'n',             '–',   'number', {},        12,     1,    100,  load
     'Dt_mm',          'D_t',           'mm',  'number', {},        160,    1,    5000, load
-    'muT',            '\mu_T',         '–',   'number', {},        0.15,   0.02, 1,    load
+    'muT',            '\mu_T',         '–',   'number', {},        0.1,    0.02, 1,    load
+    'SH',             'S_H',           '–',   'number', {},        1.3,    1,    3,    load
     };
 inputs = cell(1, size(defs, 1));
 for k = 1:size(defs, 1)

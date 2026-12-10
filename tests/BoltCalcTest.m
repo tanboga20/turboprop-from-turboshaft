@@ -49,21 +49,28 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             directed(tc, w, 'azaltın', 'decrease', {gbd.ui.fmt(32797.31381, 'tr', 'Round', 'down'), ...
                 gbd.ui.fmt(32797.31381, 'en', 'Round', 'down')});
 
-            % slip of the flange: 12 bolts carry F_KR 18.237,85 N each, F_K,req 34.912,67 N:
-            % at least ceil(12 x 34.912,67/18.237,85) = 23 bolts
+            % slip of the flange: 12 bolts carry F_KR 18.237,85 N each; with S_H 1,3 and
+            % mu_T 0,1, F_K,req = 2000 x 5.027,42 x 1,3/(0,1 x 12 x 160) = 68.079,70 N:
+            % at least ceil(12 x 68.079,70/18.237,85) = ceil(44,79) = 45 bolts
             in = base;
             in.bolt_mode = 'flange';
             out = gbd.calc.bolt.compute(in);
             w = theWarning(tc, out, 'nb', 'bolt_slip', 'warning');
-            directed(tc, w, 'artırın', 'increase', {'23', '23'});
+            directed(tc, w, 'artırın', 'increase', {'45', '45'});
             tc.verifySubstring(w.action_en, gbd.ui.fmt(100, 'en'));
             tc.verifyEmpty(warningsOn(out, 'FA_N'), 'no separation warning in the flange mode');
 
-            % overload: F_S = 41.980,56 + 0,2 x 100.000 N above F_0,2 = 53.930,48 N
+            % service overload: Phi F_A = 0,2 x 100.000 = 20.000 N above 0,1 R_p0,2 A_s =
+            % 0,1 x 53.930,48 = 5.393,05 N; the allowed F_A is 5.393,05/0,2 = 26.965,24 N
             in = base;
             in.FA_N = 100000;
             w = theWarning(tc, gbd.calc.bolt.compute(in), 'thread', 'bolt_overload', 'warning');
-            directed(tc, w, 'artırın', 'increase', {gbd.ui.fmt(53930.4752, 'tr'), gbd.ui.fmt(53930.4752, 'en')});
+            directed(tc, w, 'artırın', 'increase', {gbd.ui.fmt(26965.2376, 'tr', 'Round', 'down'), ...
+                gbd.ui.fmt(26965.2376, 'en', 'Round', 'down')});
+            tc.verifySubstring(w.action_tr, 'azaltın');
+            tc.verifySubstring(w.action_en, 'decrease');
+            tc.verifySubstring(w.action_en, gbd.ui.fmt(5393.04752, 'en'));
+            tc.verifySubstring(w.msg_tr, gbd.ui.fmt(20000, 'tr'));
 
             % a friction coefficient given outside the custom class is not used
             in = base;
@@ -235,8 +242,13 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(rowValue(out, 'F_S'), 43980.56, 'AbsTol', 0.01);
             tc.verifyEqual(rowValue(out, 'util'), 0.815505, 'RelTol', 1e-6);
             tc.verifyEqual(rowValue(out, 'F_KR'), 18237.851, 'RelTol', 1e-6);
-            tc.verifyEqual(checkOf(out, 'bolt_load').state, 'pass');
-            tc.verifyEqual(checkOf(out, 'bolt_load').limit, rowValue(out, 'F_02'));
+            % the service check of the book's (15.58): Phi F_A = 2000 N at most
+            % 0,1 R_p0,2 A_s = 5.393,05 N
+            tc.verifyEqual(rowValue(out, 'F_SA'), 2000, 'RelTol', 1e-15);
+            tc.verifyEqual(rowValue(out, 'F_SAlim'), 5393.04752, 'RelTol', 1e-9);
+            c = checkOf(out, 'bolt_load');
+            tc.verifyEqual(c.state, 'pass');
+            tc.verifyEqual([c.value c.limit], [rowValue(out, 'F_SA') rowValue(out, 'F_SAlim')]);
             tc.verifyEqual(checkOf(out, 'separation').state, 'pass');
             tc.verifyEqual(checkOf(out, 'separation').value, rowValue(out, 'F_KR'));
             tc.verifyEmpty(out.warnings);
@@ -245,9 +257,15 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             out = gbd.calc.bolt.compute(in);
             tc.verifyEqual(rowValue(out, 'F_KR'), -5762.149, 'RelTol', 1e-6);
             tc.verifyEqual(checkOf(out, 'separation').state, 'finding');
-            tc.verifyEqual(checkOf(out, 'bolt_load').state, 'pass');
+            % and Phi F_A = 8000 N is above 5.393,05 N
+            tc.verifyEqual(checkOf(out, 'bolt_load').state, 'finding');
             tc.verifyEqual(out.headline.state, 'finding');
-            % F_A 100.000 N: F_S = 61.980,56 N above F_0,2
+            % the service check holds up to F_A = 5.393,05/0,2 = 26.965,24 N
+            in.FA_N = 26965;
+            tc.verifyEqual(checkOf(gbd.calc.bolt.compute(in), 'bolt_load').state, 'pass');
+            in.FA_N = 26966;
+            tc.verifyEqual(checkOf(gbd.calc.bolt.compute(in), 'bolt_load').state, 'finding');
+            % F_A 100.000 N: F_S = 61.980,56 N, above F_0,2 too
             in.FA_N = 100000;
             out = gbd.calc.bolt.compute(in);
             tc.verifyEqual(checkOf(out, 'bolt_load').state, 'finding');
@@ -260,25 +278,41 @@ classdef BoltCalcTest < matlab.unittest.TestCase
         end
 
         function testFlangeSlipHandCase(tc)
-            % T 5.027,42379061 N m over 12 bolts on a 160 mm circle, mu_T 0,15:
-            % F_K,req = 2000 T/(mu_T n D_t) = 34.912,665 N per bolt
+            % The book's (15.20), pp. 527-528: T 5.027,42379061 N m over 12 bolts on a
+            % 160 mm circle, mu_T 0,1 (the lower end of its dry steel range) and S_H 1,3
+            % (static): F_K,req = 2000 T S_H/(mu_T n D_t) = 68.079,697 N per bolt
             S = gbd.calc.bolt.spec();
             in = gbd.calc.defaults(S);
             in.bolt_mode = 'flange';
             out = gbd.calc.bolt.compute(in);
             tc.verifyEqual({out.checks.id}, {'bolt_load', 'slip'});
-            tc.verifyEqual(rowValue(out, 'F_Kreq'), 34912.665, 'RelTol', 1e-8);
+            tc.verifyEqual(rowValue(out, 'F_Kreq'), 68079.6971645, 'RelTol', 1e-8);
+            % mu_T 0,15 without safety: 34.912,665 N
+            other = in;
+            other.muT = 0.15;
+            other.SH = 1;
+            tc.verifyEqual(rowValue(gbd.calc.bolt.compute(other), 'F_Kreq'), 34912.665, 'RelTol', 1e-8);
             % M12 8.8 class C: F_KR 18.237,85 N is short of it
             c = checkOf(out, 'slip');
             tc.verifyEqual(c.state, 'finding');
             tc.verifyEqual([c.value c.limit], [rowValue(out, 'F_KR') rowValue(out, 'F_Kreq')]);
-            % M16 10.9 class C: F_KR = 115.919,1/1,6 - 0,8 x 10.000 = 64.449,5 N passes
+            % M16 10.9 class C: F_KR = 115.919,1/1,6 - 0,8 x 10.000 = 64.449,5 N is short
+            % of it too
             in.thread = 'M16';
             in.strength_class = 'c10_9';
             out = gbd.calc.bolt.compute(in);
             tc.verifyEqual(rowValue(out, 'F_KR'), 64449.45133, 'RelTol', 1e-8);
+            tc.verifyEqual(checkOf(out, 'slip').state, 'finding');
+            % M20 10.9 class C: F_KR = 105.202,27 N passes
+            in.thread = 'M20';
+            out = gbd.calc.bolt.compute(in);
+            tc.verifyEqual(rowValue(out, 'F_KR'), 105202.26771, 'RelTol', 1e-8);
             tc.verifyEqual(checkOf(out, 'slip').state, 'pass');
             tc.verifyEmpty(warningsOn(out, 'nb'));
+            % S_H 1,5 for a fluctuating torque raises F_K,req by 1,5/1,3
+            in.SH = 1.5;
+            tc.verifyEqual(rowValue(gbd.calc.bolt.compute(in), 'F_Kreq'), 68079.6971645 * 1.5 / 1.3, 'RelTol', 1e-12);
+            in.SH = 1.3;
             % the axial mode has no flange rows
             out = gbd.calc.bolt.compute(gbd.calc.defaults(S));
             tc.verifyFalse(any(strcmp({out.rows.id}, 'F_Kreq')));
@@ -290,6 +324,11 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             d = S.inputs(strcmp({S.inputs.id}, 'Dt_mm'));
             tc.verifySubstring(c.reason_en, d.label_en);
             tc.verifyEqual(checkOf(out, 'bolt_load').state, 'pass');
+            in.Dt_mm = 160;
+            in.SH = 0.5;
+            out = gbd.calc.bolt.compute(in);
+            tc.verifyEqual(checkOf(out, 'slip').state, 'not_evaluated');
+            tc.verifyNotEmpty(warningsOn(out, 'SH'));
         end
 
         function testTablesCarrySources(tc)

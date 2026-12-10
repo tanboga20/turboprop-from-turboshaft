@@ -11,13 +11,15 @@ function out = compute(in)
 %   preload and the torque are gbd.calc.bolt.preload's (Springer Handbook of Mechanical
 %   Engineering (2021), 15.2.3); D_Km empty is (d_w,min + D_h)/2.
 %
-%   The static check (the same book, (15.42)-(15.47), (15.20)), the joint diagram not
-%   computed (Phi and alpha_A are given):
+%   The static check (the same book, (15.42)-(15.47), (15.58), (15.20)), the joint
+%   diagram not computed (Phi and alpha_A are given):
 %     F_M,min = F_M/alpha_A, F_S = F_M + Phi F_A, F_0.2 = A_s R_p0.2,
-%     F_KR = F_M,min - (1 - Phi) F_A, and in the flange mode
-%     F_K,req = 2000 T/(mu_T n D_t) (the torque passed by friction on the bolt circle).
-%   Checks: bolt_load (F_S <= F_0.2), separation (F_KR > 0; axial mode), slip
-%   (F_KR >= F_K,req; flange mode). A check whose inputs are at fault is not evaluated
+%     F_SA = Phi F_A, F_KR = F_M,min - (1 - Phi) F_A, and in the flange mode
+%     F_K,req = 2000 T S_H/(mu_T n D_t) (the torque passed by friction on the bolt
+%     circle, with the adhesion safety S_H).
+%   Checks: bolt_load (F_SA <= 0.1 R_p0.2 A_s, the book's (15.58), p. 535: the share
+%   of the yield force left in service once 90 % is used at assembly), separation
+%   (F_KR > 0; axial mode), slip (F_KR >= F_K,req; flange mode). A check whose inputs are at fault is not evaluated
 %   and names them. Warnings: bolt_overload (on thread), bolt_separation (on FA_N),
 %   bolt_slip (on nb, with the number of bolts needed), bolt_custom_friction (info, on
 %   muG or muK given outside the custom class). The headline is the tightening torque
@@ -42,7 +44,7 @@ if custom
     own = {'muG', 'muK'};
 end
 if flange
-    own = [own, {'Tf_Nm', 'nb', 'Dt_mm', 'muT'}];
+    own = [own, {'Tf_Nm', 'nb', 'Dt_mm', 'muT', 'SH'}];
 end
 [w, more] = gbd.calc.shared.checkInputs(in, S, [{'nu', 'DKm_mm', 'alphaA', 'Phi', 'FA_N'}, own]);
 warnings = [warnings, w];
@@ -83,14 +85,16 @@ if isnan(DKm) && ok('DKm_mm')
 end
 r = gbd.calc.bolt.preload(t, Rp02, v('nu'), muG, muK, DKm);
 F_02 = t.As * Rp02;
+F_SAlim = 0.1 * F_02;         % the book's (15.58), p. 535
 Phi = v('Phi');
 FA = v('FA_N');
 F_Mmin = r.F_M / v('alphaA');
 F_S = r.F_M + Phi * FA;
+F_SA = Phi * FA;
 F_KR = F_Mmin - (1 - Phi) * FA;
 F_Kreq = NaN;
 if flange
-    F_Kreq = 2000 * v('Tf_Nm') / (v('muT') * v('nb') * v('Dt_mm'));
+    F_Kreq = 2000 * v('Tf_Nm') * v('SH') / (v('muT') * v('nb') * v('Dt_mm'));
 end
 
 % ---------------------------------------------------------------- checks
@@ -99,11 +103,11 @@ if custom
     preloadIds{end + 1} = 'muG';
 end
 checks = gbd.calc.check();
-checks(end + 1) = gbd.calc.shared.limitCheck('bolt_load', say('bolt_check_bolt_load'), F_S, F_02, 'N', ...
-    'max', inputReason(bad, [preloadIds, {'Phi', 'FA_N'}], label));
+checks(end + 1) = gbd.calc.shared.limitCheck('bolt_load', say('bolt_check_bolt_load'), F_SA, F_SAlim, 'N', ...
+    'max', inputReason(bad, {'thread', 'strength_class', 'Phi', 'FA_N'}, label));
 if flange
     checks(end + 1) = gbd.calc.shared.limitCheck('slip', say('bolt_check_slip'), F_KR, F_Kreq, 'N', ...
-        'min', inputReason(bad, [preloadIds, {'alphaA', 'Phi', 'FA_N', 'Tf_Nm', 'nb', 'Dt_mm', 'muT'}], label));
+        'min', inputReason(bad, [preloadIds, {'alphaA', 'Phi', 'FA_N', 'Tf_Nm', 'nb', 'Dt_mm', 'muT', 'SH'}], label));
 else
     why = inputReason(bad, [preloadIds, {'alphaA', 'Phi', 'FA_N', 'bolt_mode'}], label);
     if ~isempty(why)
@@ -123,7 +127,7 @@ end
 c = checks(strcmp({checks.id}, 'bolt_load'));
 if strcmp(c.state, 'finding')
     warnings(end + 1) = gbd.calc.warn('bolt_overload', 'thread', 'warning', ...
-        say('bolt_overload_msg', F_S, F_02), say('bolt_overload_action', F_02));
+        say('bolt_overload_msg', F_SA, F_SAlim), say('bolt_overload_action', label.FA_N, down(F_SAlim / Phi), F_SAlim));
 end
 c = checks(strcmp({checks.id}, 'separation'));
 if ~isempty(c) && strcmp(c.state, 'finding')
@@ -179,9 +183,11 @@ rows = addRow(rows, 'F_Mmin', 'F_{M,min}', F_Mmin, 'N', say('bolt_m_F_Mmin'), [B
 rows = addRow(rows, 'F_S', 'F_S', F_S, 'N', say('bolt_m_F_S'), [B ', s. 532, (15.43), (15.47)']);
 rows = addRow(rows, 'F_02', 'F_{0.2}', F_02, 'N', say('bolt_m_F_02'), 'ISO 898-1, As Rp0,2');
 rows = addRow(rows, 'util', 'F_S/F_{0.2}', F_S / F_02, '–', say('bolt_m_util'), 'ISO 898-1');
+rows = addRow(rows, 'F_SA', 'F_{SA}', F_SA, 'N', say('bolt_m_F_SA'), [B ', s. 532, (15.43), (15.48)']);
+rows = addRow(rows, 'F_SAlim', 'F_{SA,zul}', F_SAlim, 'N', say('bolt_m_F_SAlim'), [B ', s. 535, (15.57), (15.58)']);
 rows = addRow(rows, 'F_KR', 'F_{KR}', F_KR, 'N', say('bolt_m_F_KR'), [B ', s. 532, (15.46)']);
 if flange
-    rows = addRow(rows, 'F_Kreq', 'F_{K,req}', F_Kreq, 'N', say('bolt_m_F_Kreq'), [B ', s. 527, (15.20)']);
+    rows = addRow(rows, 'F_Kreq', 'F_{K,req}', F_Kreq, 'N', say('bolt_m_F_Kreq'), [B ', s. 527–528, (15.20)']);
 end
 
 % ---------------------------------------------------------------- headline, summary, drawing

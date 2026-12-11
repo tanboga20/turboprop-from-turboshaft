@@ -5,8 +5,9 @@ classdef ValidationPageTest < matlab.unittest.TestCase
 %   (example;arch;run;stage;quantity;published;app;unit;deviation_pct;pass;source;
 %   source_en): rows of a free, a forced and a stage-level run, scored and unscored,
 %   three that do not pass, quantities whose ids have underscores. The labels come from
-%   data/labels.csv. One test opens the page of the window (toolPage) and checks that it
-%   shows the rows of data/validation.csv.
+%   data/labels.csv. One test checks that every key of the table and of
+%   data/validation.csv has its dictionary rows; one opens the page of the window
+%   (toolPage) and checks that it shows the rows of data/validation.csv.
 
     properties
         Ctx         % StubContext of the page
@@ -148,9 +149,44 @@ classdef ValidationPageTest < matlab.unittest.TestCase
             tc.verifySubstring(P.Intro.Text, gbd.ui.str('design_val_missing', 'tr'));
         end
 
+        function testEveryKeyHasItsDictionaryRows(tc)
+            % every run and quantity of the test table and of data/validation.csv (when
+            % the checkout has it) has its dictionary row (design_valrun_, design_valq_)
+            % in both languages, and every example a name: its name rows in
+            % data/examples.csv or its row design_valex_ in both languages. The page
+            % writes a key without a row as words, so its table alone would not show one
+            % missing
+            files = {tc.File};
+            real = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'validation.csv');
+            if isfile(real)
+                files{end + 1} = real;
+            end
+            E = gbd.lib.examples();
+            for f = files
+                V = gbd.lib.readLibrary(f{1}, {});
+                for lang = {'tr', 'en'}
+                    L = lang{1};
+                    T = gbd.ui.str(L);
+                    has = @(prefix, key) isfield(T, char(prefix + key));
+                    for q = unique(V.quantity)'
+                        tc.verifyTrue(has("design_valq_", q), sprintf('%s: design_valq_%s (%s)', f{1}, q, L));
+                    end
+                    for r = unique(V.run)'
+                        tc.verifyTrue(has("design_valrun_", r), sprintf('%s: design_valrun_%s (%s)', f{1}, r, L));
+                    end
+                    for x = unique(V.example)'
+                        named = any(E.example == x & E.param == "name_" + L);
+                        tc.verifyTrue(named || has("design_valex_", x), ...
+                            sprintf('%s: a name of example %s (%s)', f{1}, x, L));
+                    end
+                end
+            end
+        end
+
         function testWindowShowsTheValidationData(tc)
             % the window's page reads data/validation.csv: one row for each of its rows,
-            % no underscore in the quantity column
+            % its failing rows red (the dictionary rows of its keys:
+            % testEveryKeyHasItsDictionaryRows)
             file = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'validation.csv');
             tc.assumeTrue(isfile(file), 'data/validation.csv is not in this checkout yet');
             app = GearboxDesigner('Visible', 'off');
@@ -161,7 +197,6 @@ classdef ValidationPageTest < matlab.unittest.TestCase
             V = gbd.lib.readLibrary(file, {});
             t = rows(P);
             tc.verifyEqual(height(t), height(V));
-            tc.verifyFalse(any(contains(t.quantity, '_')), strjoin(t.quantity, ' | '));
             tc.verifyEqual(redRows(P.DeviationTable), reshape(find(V.pass == "0"), 1, []));
             tc.verifyEqual(toolTitle(app, 'design.validation'), gbd.ui.str('tool_design_validation_title', 'tr'));
         end

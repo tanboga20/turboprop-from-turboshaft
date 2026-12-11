@@ -14,7 +14,9 @@ classdef AppTest < matlab.unittest.TestCase
 %   its links, which go to the field; the run history (its file, its actions, its 50
 %   entries and a run whose summary fails) and the two reset buttons, which give the
 %   fresh window and the study; the list of examples at the start of step 1 (its names
-%   in both languages, an example chosen from it, then the reset and the history).
+%   in both languages, an example chosen from it, then the reset and the history) and
+%   the question on unsaved work before the study, an example or a run of the history
+%   replaces the inputs.
 %   The others cover the order in which the steps open, the fields
 %   (unit and live range next to each, derived values read-only with their formula as
 %   the tooltip, the inputs the sizing does not read), a library engine that clears a
@@ -456,6 +458,7 @@ classdef AppTest < matlab.unittest.TestCase
             selectRow(app.HistoryTable, 1);
             tc.verifyEqual(states(buttons, 'Enable'), {'on', 'on', 'on'});
             setValue(app, 'm_max_kg', 60);
+            app.ChoiceFcn = @(text, options) 2;                     % Kaydetme: the work goes
             press(app.HistoryLoadButton);
             tc.verifyEqual(app.Fields.m_max_kg.Value, '100');
             press(app.HistoryDeleteButton);
@@ -631,6 +634,7 @@ classdef AppTest < matlab.unittest.TestCase
 
         function testInitialValuesGiveTheStudy(tc)
             app = openApp(tc);
+            app.ChoiceFcn = @(text, options) 2;                     % Kaydetme: the work goes
             setValue(app, 'P_TO_kW', 500);
             typeInto(tc, app, 'K_transient', '1,5');
             press(app.InitialValuesButton);
@@ -758,6 +762,70 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertEqual(app.ExampleDropDown.Value, 'pt6a_1971');
             choose(tc, app.PropellerDropDown, 'study_pc12');
             tc.verifyEqual(app.ExampleDropDown.Value, '');
+            tc.verifyEqual(app.PropellerDropDown.Value, 'study_pc12');
+        end
+
+        function testReplacingTheInputsAsksOnUnsavedWork(tc)
+            % "Başlangıç değerleri", an example chosen from its list and the history's
+            % Load inputs and Show result replace every input: on unsaved work each asks
+            % the question of New and Open first (Kaydet, Kaydetme, Vazgeç). Vazgeç
+            % changes nothing, the list of examples showing again what it showed;
+            % Kaydetme lets each go on. Without unsaved work nothing is asked.
+            app = openApp(tc);
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
+            asked = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            asked('n') = 0;
+            app.ChoiceFcn = @(text, options) noteChoice(asked, text, options, 3);    % Vazgeç
+            choose(tc, app.ExampleDropDown, 't56_a1');              % a fresh window: no question
+            tc.verifyEqual(asked('n'), 0);
+            tc.verifyEqual(app.Fields.engine_id.Value, 't56_a1');
+            compute(app);
+            tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
+            run = app.History(1).inputs.values;
+            tc.assertNotEqual(run.m_max_kg, 120);
+            setValue(app, 'm_max_kg', 120);
+            before = inputState(app);
+            % Vazgeç: nothing changes
+            press(app.InitialValuesButton);
+            tc.verifyEqual(asked('n'), 1);
+            tc.verifyEqual(asked('text'), gbd.ui.str('project_question', 'tr'));
+            tc.verifyEqual(asked('options'), {gbd.ui.str('project_choice_save', 'tr'), ...
+                gbd.ui.str('project_choice_discard', 'tr'), gbd.ui.str('project_choice_cancel', 'tr')});
+            tc.verifyEqual(inputState(app), before);
+            choose(tc, app.ExampleDropDown, 'ct7_9');
+            tc.verifyEqual(asked('n'), 2);
+            tc.verifyEqual(inputState(app), before);
+            tc.verifyEqual(app.ExampleDropDown.Value, 't56_a1');    % the list as it was
+            selectRow(app.HistoryTable, 1);
+            press(app.HistoryLoadButton);
+            tc.verifyEqual(asked('n'), 3);
+            tc.verifyEqual(inputState(app), before);
+            selectRow(app.HistoryTable, 1);
+            press(app.HistoryShowButton);
+            tc.verifyEqual(asked('n'), 4);
+            tc.verifyEqual(inputState(app), before);
+            tc.verifyTrue(resultsStale(app));                       % the result not shown again
+            % Kaydetme: each replaces the inputs
+            app.ChoiceFcn = @(text, options) noteChoice(asked, text, options, 2);
+            selectRow(app.HistoryTable, 1);
+            press(app.HistoryLoadButton);
+            tc.verifyEqual(asked('n'), 5);
+            S = inputState(app);
+            tc.verifyEqual(S.values.m_max_kg, run.m_max_kg);
+            setValue(app, 'm_max_kg', 120);
+            selectRow(app.HistoryTable, 1);
+            press(app.HistoryShowButton);
+            tc.verifyEqual(asked('n'), 6);
+            S = inputState(app);
+            tc.verifyEqual(S.values.m_max_kg, run.m_max_kg);
+            tc.verifyFalse(resultsStale(app));
+            choose(tc, app.ExampleDropDown, 'ct7_9');
+            tc.verifyEqual(asked('n'), 7);
+            tc.verifyEqual(app.Fields.engine_id.Value, 'ct7_9');
+            tc.verifyEqual(app.ExampleDropDown.Value, 'ct7_9');
+            press(app.InitialValuesButton);
+            tc.verifyEqual(asked('n'), 8);
+            tc.verifyEqual(app.Fields.engine_id.Value, 'study_t700');
             tc.verifyEqual(app.PropellerDropDown.Value, 'study_pc12');
         end
 
@@ -1450,7 +1518,10 @@ classdef AppTest < matlab.unittest.TestCase
             typeInto(tc, app, 'planet_counts', '3 4 5');
             tc.verifyEqual(app.Fields.planet_counts.Value, '3 4 5');
             typeInto(tc, app, 'n_prop_rpm', '1.700 1.750');
-            tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'tr'), 'n_prop_rpm'));
+            tc.verifyEqual(app.MessageLabels(2).Text, oneNumberNote('n_prop_rpm', 'tr'));
+            tc.verifySubstring(app.MessageLabels(2).Text, 'Pervane devri (');   % its label, no id
+            tc.verifyEmpty(rawIds(app.MessageLabels(2).Text, 'tr'));
+            tc.verifyFalse(contains(app.MessageLabels(2).Text, '_'));
             tc.verifyEqual(app.Fields.n_prop_rpm.Value, '1.700');
         end
 
@@ -1731,10 +1802,13 @@ classdef AppTest < matlab.unittest.TestCase
             compute(app);
             exportScript(app, newFolder(tc));
             typeInto(tc, app, 'n_prop_rpm', '1.700 1.750');
-            tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'tr'), 'n_prop_rpm'));
+            tc.verifyEqual(app.MessageLabels(2).Text, oneNumberNote('n_prop_rpm', 'tr'));
             tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), 'gearbox_design.m'));
             setLanguage(app, 'en');
-            tc.verifyEqual(app.MessageLabels(2).Text, sprintf(gbd.ui.str('ui_one_number', 'en'), 'n_prop_rpm'));
+            tc.verifyEqual(app.MessageLabels(2).Text, oneNumberNote('n_prop_rpm', 'en'));
+            tc.verifySubstring(app.MessageLabels(2).Text, 'Propeller speed (');
+            tc.verifyEmpty(rawIds(app.MessageLabels(2).Text, 'en'));
+            tc.verifyFalse(contains(app.MessageLabels(2).Text, '_'));
             tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'en'), 'gearbox_design.m'));
             setLanguage(app, 'tr');
             typeInto(tc, app, 'D_prop_m', '2.67');                  % a point: no Turkish decimal separator
@@ -2156,6 +2230,23 @@ end
 function folder = newFolder(tc)
 f = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture);
 folder = f.Folder;
+end
+
+function k = noteChoice(asked, text, options, k)
+% A question of the window (ChoiceFcn) that counts the questions, notes the text and
+% options of the last and answers k.
+asked('n') = asked('n') + 1;
+asked('text') = text;
+asked('options') = options; %#ok<NASGU> a handle: the test reads it
+end
+
+function s = oneNumberNote(id, lang)
+% The note under a step on a field of one number given several: the input named by
+% its label and its symbol in lang, never by its id.
+defs = gbd.params.definitions();
+d = defs(strcmp({defs.id}, id));
+s = sprintf(gbd.ui.str('ui_one_number', lang), sprintf('%s (%s)', d.(['label_' lang]), ...
+    gbd.ui.symbolText(id)));
 end
 
 function [ok, why] = stubPdf(seen, html, pdf)

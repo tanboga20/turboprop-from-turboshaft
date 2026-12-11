@@ -19,8 +19,9 @@ function varargout = GearboxDesignerMain(varargin)
 %     report   the HTML report written (exportReport): report/index.html and at
 %              least 12 images in report/img
 %     shell    the menu shows the groups of the tool catalog (gbd.tools.catalog) in
-%              its order, each with its tools, and the 3-D view (design.view) opens,
-%              drawing the computed design when there is one
+%              its order, each with its tools, and the 3-D view (design.view) opens
+%              with no error kept in the window (LastError), drawing the computed
+%              design when there is one
 %     tool     the first calculator of the menu (a calc.* tool) opens on its standard
 %              page, Compute with its default inputs gives a result, and that result
 %              follows the contract of a calculator (gbd.calc.validateOut)
@@ -232,6 +233,10 @@ if pass.window
             if ~strcmp(currentTool(app), 'design.view') ...
                     || ~strcmp(char(pageRoot(app, 'design.view').Visible), 'on')
                 why.shell = 'the 3-D view did not open';
+            elseif ~isempty(app.LastError)
+                why.shell = ['an error in the window: ' app.LastError.message];
+            elseif pass.compute && isempty(findobj(app.ViewAxes, 'Type', 'surface', '-or', 'Type', 'patch'))
+                why.shell = 'the 3-D view did not draw the computed design';
             else
                 pass.shell = true;
             end

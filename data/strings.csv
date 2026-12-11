@@ -232,7 +232,7 @@ src_computed;hesap;computed
 ui_compute;Hesapla;Compute
 ui_reset_study;Başlangıç değerleri;Initial values
 ui_reset_blank;Hepsini temizle;Clear all
-ui_tip_reset_study;T700 çalışmasının girdileri: motor ve pervane kütüphaneden, ötekiler çalışmanın değerleri;The inputs of the T700 study: the engine and the propeller from the library, the others the study's values
+ui_tip_reset_study;T700 çalışmasının girdileri: motor ve pervane kütüphaneden, ötekiler çalışmanın değerleri. Kaydedilmemiş değişiklik varsa önce sorar.;The inputs of the T700 study: the engine and the propeller from the library, the others the study's values. Asks first when there are unsaved changes.
 ui_tip_reset_blank;Bütün girdiler açılıştaki gibi: boş ya da varsayılan değerinde, 2. ve 3. adım kilitli;Every input as on opening: blank or at its default, steps 2 and 3 locked
 ui_confirm_title;Onay;Confirm
 ui_cancel;Vazgeç;Cancel
@@ -384,7 +384,7 @@ arch_axis_coaxial;eş eksenli;coaxial
 arch_rotation_opposite;ters;opposite
 arch_rotation_same;aynı;same
 ui_example;Örnek;Example
-ui_tip_example;Seçilen örneğin değerlerini ve kaynaklarını üç adıma girer;Enters the values and sources of the chosen example into the three steps
+ui_tip_example;Seçilen örneğin değerlerini ve kaynaklarını üç adıma girer. Kaydedilmemiş değişiklik varsa önce sorar.;Enters the values and sources of the chosen example into the three steps. Asks first when there are unsaved changes.
 src_example;örnek:;example:
 arch_M3_name;M3, iki yollu kaçık bileşik dişli;M3, offset compound gearbox with two paths
 arch_M3_short;iki yollu bileşik dişli;two-path compound gearbox

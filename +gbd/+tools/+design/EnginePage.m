@@ -24,6 +24,21 @@ classdef EnginePage < gbd.tools.Page
 %   Under the steps the status line of the run (StatusLabel), Compute (ComputeButton),
 %   "Başlangıç değerleri" (InitialValuesButton) and "Hepsini temizle" (ClearAllButton).
 %
+%   Flat rating. Above step 1 a banner (FlatBanner) says, once the engine and the power
+%   the aircraft needs are given, what the flat rating of the inputs is
+%   (gbd.phys.flatRatingOf): 'recommended', the allowed range, the recommended rating
+%   with its flat-rated power and the hottest day it holds it on, and "Önerileni uygula"
+%   (FlatApplyButton), which enters the recommended rating with the source "öneri"
+%   (enterRecommended); 'insufficient', the most the engine gives on the hottest day
+%   against the power needed, with links to the inputs that can change it (the power,
+%   the hottest day, the airfield when it is above sea level, the engine);
+%   'needs_hot_day', links to the hottest day and the airfield. No banner without the
+%   engine or the power needed, nor when no rating is needed. Its text (FlatBannerText,
+%   HTML) adds the chosen rating and the notes that apply (gbd.ui.flatRatingRows). The
+%   panel "Flat rating nedir?" (FlatPanel, gbd.tools.design.FlatRatingPanel) shows in
+%   the column beside the steps, closed at the start, opened by its button in the
+%   banner and under the rating's field in step 1 (FlatWhatButtons).
+%
 %   Besides the methods of gbd.tools.Page:
 %     refreshInputs(P, notes) every field, range, step and conflict list from the
 %                             registry, notes the note under each step (1x3 cell: '',
@@ -39,7 +54,11 @@ classdef EnginePage < gbd.tools.Page
 %     setLists(P, example, propeller)   the lists of examples and propellers set to an
 %                             id ('' for their prompt); [] leaves a list as it is
 %     inputsReset(P)          no highlight, no step opened from a conflict
-%   relabel writes the bound texts again; the shell then refreshes the fields.
+%     showFlatPanel(P, tf)    the panel "Flat rating nedir?" opened (true) or closed
+%   relabel writes the bound texts again; the shell then refreshes the fields (and with
+%   them the banner and the panel, whose texts are written there).
+%   Hidden, for the tests: flatLink(P, id), a click on the link of input id in the
+%   banner (goToInput).
 
     properties (Constant)
         ENGINE_WIDTH = 560      % the column of the input steps, pixels
@@ -60,6 +79,11 @@ classdef EnginePage < gbd.tools.Page
         InitialValuesButton     % "Başlangıç değerleri": the T700 study
         ClearAllButton          % "Hepsini temizle": a fresh window, after asking
         Highlighted = ''        % id of the field highlighted from a conflict, '' for none
+        FlatBanner              % the banner of the flat rating above step 1 (a grid)
+        FlatBannerText          % its text (uihtml), its inputs links
+        FlatApplyButton         % "Önerileni uygula"
+        FlatWhatButtons         % 1x2 "Flat rating nedir?": in the banner, under the field
+        FlatPanel               % the panel "Flat rating nedir?" (FlatRatingPanel)
     end
 
     properties (Access = private)
@@ -74,12 +98,18 @@ classdef EnginePage < gbd.tools.Page
         UnlockedRevision = NaN  % inputs are those it was opened with
         Explained = struct()    % Registry.explain of each conflict, per id, while the
         ExplainedRevision = NaN % inputs are those of this revision
+        Flat = []               % gbd.phys.flatRatingOf of the inputs last shown
     end
 
     properties (Constant, Access = private)
         BG = [0.957 0.965 0.976]            % the background of the window (#f4f6f9)
         CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
         READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
+        BANNER_BG = [0.918 0.949 0.984]     % the flat rating banner (#eaf2fb)
+        BANNER_STOP_BG = [0.992 0.925 0.918]    % the banner of an engine that falls short
+        % derived values that are not known until an optional input is given (the torque
+        % limit, the power the aircraft needs): "girilmedi" while so, not a dash
+        WAITING = {'T_lim_rated_Nm', 'flat_pct_max'}
     end
 
     methods
@@ -90,11 +120,17 @@ classdef EnginePage < gbd.tools.Page
                 'Padding', [0 0 0 0], 'ColumnSpacing', 0, 'BackgroundColor', P.BG);
             left = uigridlayout(page, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
                 'RowSpacing', 0, 'BackgroundColor', P.WHITE);
-            % each step's panel, then the list of its conflicts (rows 2k-1 and 2k; a list
+            % the banner of the flat rating (row 1, no height while hidden), then each
+            % step's panel and the list of its conflicts (rows 2k and 2k+1; a list
             % without conflicts has no height, its spacing keeping 10 px between panels)
-            steps = uigridlayout(left, [6 1], 'RowHeight', {'fit', 0, 'fit', 0, 'fit', 0}, ...
+            steps = uigridlayout(left, [7 1], 'RowHeight', {0, 'fit', 0, 'fit', 0, 'fit', 0}, ...
                 'Scrollable', 'on', 'Padding', [12 12 10 8], 'RowSpacing', 5, 'BackgroundColor', P.WHITE);
             P.StepsGrid = steps;
+            P.FlatWhatButtons = gobjects(1, 2);
+            createBanner(P, steps);
+            P.FlatPanel = gbd.tools.design.FlatRatingPanel(page, @() showFlatPanel(P, false));
+            P.FlatPanel.Root.Layout.Row = 1;
+            P.FlatPanel.Root.Layout.Column = 2;
             P.StepPanels = gobjects(1, 3);
             P.StepStatus = gobjects(1, 3);
             P.MessageLabels = gobjects(1, 3);
@@ -144,6 +180,16 @@ classdef EnginePage < gbd.tools.Page
             for k = 1:3
                 refreshStep(P, k, open, complete, C);
             end
+            refreshFlat(P);
+        end
+
+        function showFlatPanel(P, tf)
+            % The panel "Flat rating nedir?" opened (true, filled from the inputs) or
+            % closed.
+            if tf
+                refreshFlatPanel(P);
+            end
+            setIf(P.FlatPanel.Root, 'Visible', onOff(tf));
         end
 
         function showRun(P, ready, busy, text, color)
@@ -218,6 +264,14 @@ classdef EnginePage < gbd.tools.Page
         end
     end
 
+    methods (Hidden)
+        function flatLink(P, id)
+            % A click on the link of input id in the flat rating banner: its field shown
+            % (goToInput, as a conflict's link).
+            goToInput(P.Ctx, id);
+        end
+    end
+
     % ================================================================ building
     methods (Access = private)
         function createStep(P, parent, k)
@@ -227,13 +281,14 @@ classdef EnginePage < gbd.tools.Page
             defs = P.Model.Defs([P.Model.Defs.step] == k);
             inputs = defs(~strcmp({defs.kind}, 'derived'));
             derived = defs(strcmp({defs.kind}, 'derived'));
-            nRows = 3 + numel(inputs) + (~isempty(derived)) * (1 + numel(derived));
+            flat = any(strcmp({inputs.id}, 'flat_pct'));    % its "Flat rating nedir?" row
+            nRows = 3 + numel(inputs) + flat + (~isempty(derived)) * (1 + numel(derived));
             panel = place(uipanel(parent, 'FontWeight', 'bold', 'FontSize', 13.5, 'ForegroundColor', P.INK, ...
-                'BackgroundColor', P.WHITE), 2 * k - 1, 1);
+                'BackgroundColor', P.WHITE), 2 * k, 1);
             bindText(P, panel, 'Title', sprintf('ui_step%d', k));
             % the conflicts of the step's inputs: links to their fields (refreshConflicts)
             P.ConflictViews(k) = place(uihtml(parent, 'HTMLSource', conflictPage(''), ...
-                'HTMLEventReceivedFcn', @(~, e) onConflictLink(P, e)), 2 * k, 1);
+                'HTMLEventReceivedFcn', @(~, e) onConflictLink(P, e)), 2 * k + 1, 1);
             g = uigridlayout(panel, [nRows 4], 'ColumnWidth', {'1x', 96, 46, 104}, ...
                 'RowHeight', repmat({'fit'}, 1, nRows), 'RowSpacing', 6, 'ColumnSpacing', 8, ...
                 'Padding', [10 8 10 10], 'BackgroundColor', P.WHITE);
@@ -261,6 +316,10 @@ classdef EnginePage < gbd.tools.Page
                 else
                     inputRow(P, g, r, d, [2 4]);
                 end
+                if strcmp(d.id, 'flat_pct')
+                    r = r + 1;
+                    P.FlatWhatButtons(2) = place(whatButton(P, g), r, [2 4]);
+                end
             end
             if ~isempty(derived)
                 r = r + 1;
@@ -275,6 +334,31 @@ classdef EnginePage < gbd.tools.Page
             P.MessageLabels(k) = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontColor', P.RED), r, [1 4]);
             P.MessageRows(k) = r;
             g.RowHeight{r} = 0;
+        end
+
+        function createBanner(P, parent)
+            % The banner of the flat rating in row 1 of the steps: its text (links to
+            % inputs), "Önerileni uygula" and "Flat rating nedir?"; hidden (no height).
+            P.FlatBanner = place(uigridlayout(parent, [2 1], 'RowHeight', {0, 'fit'}, ...
+                'Padding', [10 8 10 8], 'RowSpacing', 6, 'BackgroundColor', P.BANNER_BG, ...
+                'Visible', 'off'), 1, 1);
+            P.FlatBannerText = uihtml(P.FlatBanner, 'HTMLSource', bannerPage('', P.BANNER_BG), ...
+                'HTMLEventReceivedFcn', @(~, e) onBannerLink(P, e));
+            buttons = uigridlayout(P.FlatBanner, [1 3], 'ColumnWidth', {'fit', 'fit', '1x'}, ...
+                'Padding', [0 0 0 0], 'ColumnSpacing', 8, 'BackgroundColor', P.BANNER_BG);
+            P.FlatApplyButton = uibutton(buttons, 'FontWeight', 'bold', 'BackgroundColor', P.BLUE, ...
+                'FontColor', P.WHITE, 'ButtonPushedFcn', @(~, ~) onFlatApply(P));
+            bindText(P, P.FlatApplyButton, 'Text', 'flat_apply');
+            bindText(P, P.FlatApplyButton, 'Tooltip', 'flat_apply_tip');
+            P.FlatWhatButtons(1) = whatButton(P, buttons);
+        end
+
+        function h = whatButton(P, parent)
+            % A "Flat rating nedir?" button: opens the panel, or closes it when open.
+            h = uibutton(parent, 'ButtonPushedFcn', @(~, ~) showFlatPanel(P, ...
+                ~strcmp(P.FlatPanel.Root.Visible, 'on')));
+            bindText(P, h, 'Text', 'flat_what');
+            bindText(P, h, 'Tooltip', 'flat_what_tip');
         end
 
         function captionRow(P, g, r)
@@ -358,7 +442,11 @@ classdef EnginePage < gbd.tools.Page
             h = P.Fields.(d.id);
             v = reg.value(d.id);
             if strcmp(d.kind, 'derived')
-                setIf(h, 'Value', valueText(v, lang));
+                text = valueText(v, lang);
+                if any(strcmp(d.id, P.WAITING)) && strcmp(text, '—')
+                    text = gbd.ui.str('flat_not_given', lang);  % waits for an input
+                end
+                setIf(h, 'Value', text);
                 return
             end
             background = P.WHITE;
@@ -470,6 +558,115 @@ classdef EnginePage < gbd.tools.Page
             end
         end
 
+        function refreshFlat(P)
+            % The flat rating of the inputs: the banner above step 1 (shown or not, its
+            % color, text and buttons) and the panel when it is open.
+            lang = language(P.Ctx);
+            S = P.Model.Reg.toStruct();
+            F = gbd.phys.flatRatingOf(S);
+            P.Flat = F;
+            [paragraphs, kind] = bannerText(P, F, S, lang);
+            show = ~isempty(kind);
+            setIf(P.FlatBanner, 'Visible', onOff(show));
+            height = 0;
+            if show
+                height = 'fit';
+                bg = P.BANNER_BG;
+                if strcmp(kind, 'stop')
+                    bg = P.BANNER_STOP_BG;
+                end
+                setIf(P.FlatBanner, 'BackgroundColor', bg);
+                setIf(P.FlatApplyButton.Parent, 'BackgroundColor', bg);
+                setIf(P.FlatBannerText, 'HTMLSource', bannerPage(strjoin(paragraphs, ''), bg));
+                rows = sum(cellfun(@(s) max(1, ceil(numel(visibleText(s)) / 88)), paragraphs));
+                textHeight = ceil(18.2 * rows + 6 * numel(paragraphs) + 4);
+                if ~isequal(P.FlatBanner.RowHeight{1}, textHeight)
+                    P.FlatBanner.RowHeight{1} = textHeight;
+                end
+                recommended = strcmp(kind, 'recommended');
+                setIf(P.FlatApplyButton, 'Visible', onOff(recommended));
+                width = 'fit';                          % a hidden button takes no room
+                if ~recommended
+                    width = 0;
+                end
+                if ~isequal(P.FlatApplyButton.Parent.ColumnWidth{1}, width)
+                    P.FlatApplyButton.Parent.ColumnWidth{1} = width;
+                end
+                setIf(P.FlatApplyButton, 'Enable', onOff(recommended && ~isequal(F.pct, F.R.pct_rec)));
+            end
+            if ~isequal(P.StepsGrid.RowHeight{1}, height)
+                P.StepsGrid.RowHeight{1} = height;
+            end
+            if strcmp(P.FlatPanel.Root.Visible, 'on')
+                refreshFlatPanel(P);
+            end
+        end
+
+        function refreshFlatPanel(P)
+            % The panel "Flat rating nedir?" from the inputs, in the language.
+            if isempty(P.Flat)
+                P.Flat = gbd.phys.flatRatingOf(P.Model.Reg.toStruct());
+            end
+            refresh(P.FlatPanel, P.Flat, P.Model.Reg.toStruct(), language(P.Ctx));
+        end
+
+        function [paragraphs, kind] = bannerText(P, F, S, lang)
+            % The paragraphs (HTML, each a <p>) of the banner for the flat rating F of the
+            % values S in lang, and its kind: 'recommended', 'stop' (the engine falls
+            % short), 'info' (the hottest day is not given) or '' for no banner (no
+            % engine, no power needed, no rating needed).
+            paragraphs = {};
+            kind = '';
+            if ~F.engine || any(strcmp(F.R.status, {'needs_request', 'not_needed'}))
+                return
+            end
+            R = F.R;
+            T = gbd.ui.str(lang);
+            f = @(x) gbd.ui.fmt(x, lang);
+            pct = @(x) gbd.ui.fmt(x, lang, 'Significant', 3);     % percents and the
+            dT = @(x) gbd.ui.fmt(x, lang, 'Significant', 3);      % hottest day, 3 digits
+            esc = @gbd.ui.esc;
+            switch R.status
+                case 'recommended'
+                    kind = 'recommended';
+                    paragraphs{1} = esc(sprintf(T.flat_banner_recommended, pct(R.pct_min), ...
+                        pct(R.pct_max), pct(R.pct_rec), f(F.rec.P_rated), dT(F.rec.T_corner_new_dT)));
+                    if ~isnan(R.T_corner_new_dT)
+                        paragraphs{2} = esc(sprintf(T.flat_banner_chosen, pct(F.pct), f(R.P_rated), ...
+                            dT(R.T_corner_new_dT)));
+                    end
+                case 'insufficient'
+                    kind = 'stop';
+                    h = S.h_TO_m;
+                    airfield = '';
+                    links = {'P_req_kW', 'dT_hot_C', 'engine_id'};
+                    if h > 0
+                        airfield = [' ' sprintf(T.flat_banner_altitude, f(h))];
+                        links = {'P_req_kW', 'dT_hot_C', 'h_TO_m', 'engine_id'};
+                    end
+                    paragraphs{1} = esc(sprintf(T.flat_banner_insufficient, f(S.dT_hot_C), airfield, ...
+                        f(R.P_avail_hot), f(S.P_req_kW)));
+                    paragraphs{2} = sprintf(esc(T.flat_banner_change), linkList(P, links, lang));
+                otherwise                       % 'needs_hot_day'
+                    kind = 'info';
+                    paragraphs{1} = sprintf(esc(T.flat_banner_needs_hot_day), ...
+                        linkList(P, {'dT_hot_C', 'h_TO_m'}, lang));
+            end
+            [~, notes] = gbd.ui.flatRatingRows(F, S, lang);
+            paragraphs = [paragraphs, cellfun(@(s) ['<p class="n">' esc(s) '</p>'], notes, ...
+                'UniformOutput', false)];
+            paragraphs(1:end - numel(notes)) = cellfun(@(s) ['<p>' s '</p>'], ...
+                paragraphs(1:end - numel(notes)), 'UniformOutput', false);
+        end
+
+        function s = linkList(P, ids, lang)
+            % The labels of the inputs ids as links to their fields, "a, b ya da c".
+            defs = P.Model.Defs;
+            links = cellfun(@(id) sprintf('<a data-id="%s">%s</a>', id, ...
+                gbd.ui.esc(defs(strcmp({defs.id}, id)).(['label_' lang]))), ids, 'UniformOutput', false);
+            s = [strjoin(links(1:end - 1), ', ') ' ' gbd.ui.str('flat_or', lang) ' ' links{end}];
+        end
+
         function endHighlight(P)
             % The highlight (if any) ended before its time: its timer stopped (and so
             % deleted), the field back to its own colors.
@@ -513,7 +710,7 @@ classdef EnginePage < gbd.tools.Page
                 s = gbd.ui.str('src_none', lang);
                 return
             end
-            for id = {'src_user', 'src_default'}
+            for id = {'src_user', 'src_default', 'src_recommended'}
                 if strcmp(src, gbd.ui.str(id{1}, 'tr'))
                     s = gbd.ui.str(id{1}, lang);
                     return
@@ -579,6 +776,31 @@ classdef EnginePage < gbd.tools.Page
             try
                 if strcmp(event.HTMLEventName, 'input')
                     goToInput(P.Ctx, char(event.HTMLEventData));
+                end
+            catch err
+                showCallbackError(P.Ctx, err);
+            end
+        end
+
+        function onBannerLink(P, event)
+            % A link of the flat rating banner: the field of its input shown. An error
+            % is the red status line under Compute.
+            try
+                if strcmp(event.HTMLEventName, 'input')
+                    flatLink(P, char(event.HTMLEventData));
+                end
+            catch err
+                showCallbackError(P.Ctx, err);
+            end
+        end
+
+        function onFlatApply(P)
+            % "Önerileni uygula": the recommended rating entered as the flat rating, its
+            % source "öneri". An error is the red status line under Compute.
+            try
+                F = P.Flat;
+                if ~isempty(F) && F.engine && ~isnan(F.R.pct_rec)
+                    enterRecommended(P.Ctx, 'flat_pct', F.R.pct_rec);
                 end
             catch err
                 showCallbackError(P.Ctx, err);
@@ -679,6 +901,29 @@ html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     'var a=e.target.closest("a[data-id]");if(!a){return;}e.preventDefault();' ...
     'htmlComponent.sendEventToMATLAB("input",a.getAttribute("data-id"));});}' ...
     '</script></head><body>' body '</body></html>'];
+end
+
+function html = bannerPage(body, bg)
+% The page of the flat rating banner on the background bg (RGB): its paragraphs in ink,
+% its notes (class n) in amber, its inputs links whose click sends the input's id to
+% MATLAB (event 'input', HTMLEventReceivedFcn).
+color = sprintf('#%02x%02x%02x', round(255 * bg));
+html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
+    'html,body{margin:0;background:' color '}body{padding:0 2px;color:#1d2733;' ...
+    'font:12.5px/1.45 "Segoe UI",Arial,sans-serif;overflow:hidden}' ...
+    'p{margin:0 0 6px}p.n{color:#9a6700}' ...
+    'a{color:#1b5ca8;text-decoration:underline;cursor:pointer}a:hover{color:#123f75}' ...
+    '</style><script>' ...
+    'function setup(htmlComponent){document.addEventListener("click",function(e){' ...
+    'var a=e.target.closest("a[data-id]");if(!a){return;}e.preventDefault();' ...
+    'htmlComponent.sendEventToMATLAB("input",a.getAttribute("data-id"));});}' ...
+    '</script></head><body>' body '</body></html>'];
+end
+
+function s = visibleText(html)
+% The text of an HTML part as a reader sees it (its tags out), for its length.
+s = regexprep(html, '<[^>]*>', '');
+s = regexprep(s, '&[#\w]+;', 'x');
 end
 
 function h = conflictHeight(lines, n)

@@ -21,7 +21,10 @@ function file = writeHtml(res, folder, lang)
 %   recorded basis of the label, which make_validation writes; static data, the run is
 %   not compared with it), the inputs and constraints of the run (each parameter by input step, from
 %   gbd.params.definitions, res.params and res.sources: its label and id, value, unit and
-%   source; a derived value is marked computed, with its formula as text), the list of
+%   source; a derived value is marked computed, with its formula as text; after step 1,
+%   when the power the aircraft needs or a flat rating is given, the flat rating of the
+%   engine for the aircraft, section flat-rating: a paragraph with its sources, the rows
+%   of gbd.ui.flatRatingRows and the notes that apply), the list of
 %   steps with their checks' verdict and one section per trace entry, in trace order
 %   (gbd.report.entryHtml, the rendering the app shows too): the title, the formula
 %   image, the note (symbol definitions and caveats), the inputs (quantity, value, unit,
@@ -297,9 +300,47 @@ for k = 1:3
     end
     parts{end + 1} = sprintf('<h3>%s</h3>\n<table>\n%s\n<tbody>\n%s</tbody>\n</table>\n', ...
         esc(T.(sprintf('ui_step%d', k))), head, [rows{:}]); %#ok<AGROW>
+    if k == 1
+        parts{end + 1} = flatRating(P, lang, T); %#ok<AGROW>
+    end
 end
 parts{end + 1} = sprintf('</section>\n');
 s = [parts{:}];
+end
+
+function s = flatRating(P, lang, T)
+% The flat rating of the engine for the aircraft, after the inputs of step 1, when the
+% power the aircraft needs or a rating is given: what it is computed from and its
+% sources (flat_report_intro), then its rows (gbd.ui.flatRatingRows: label, value with a
+% decimal point, unit; a value not known as the row's word) and the notes that apply.
+s = '';
+if ~any(cellfun(@(id) isfield(P, id) && isnumeric(P.(id)) && isscalar(P.(id)) && ~isnan(P.(id)), ...
+        {'P_req_kW', 'flat_pct'}))
+    return
+end
+F = gbd.phys.flatRatingOf(P);
+[R, notes] = gbd.ui.flatRatingRows(F, P, lang);
+if isempty(R)
+    return
+end
+rows = cell(1, numel(R));
+for j = 1:numel(R)
+    r = R(j);
+    if ischar(r.value)
+        [value, cls] = deal(esc(r.value), 'txt');
+    elseif isnan(r.value)
+        [value, cls] = deal(esc(r.none), 'txt');
+    else
+        [value, cls] = deal(pointText(r.value), 'num');
+    end
+    rows{j} = sprintf('<tr><td>%s</td><td class="%s">%s</td><td class="unit">%s</td></tr>\n', ...
+        esc(r.label), cls, value, esc(r.unit));
+end
+notes = cellfun(@(t) sprintf('<p class="notice">%s</p>\n', esc(t)), notes, 'UniformOutput', false);
+s = sprintf(['<h3 id="flat-rating">%s</h3>\n<p>%s</p>\n<table>\n<thead><tr><th>%s</th>' ...
+    '<th class="num">%s</th><th>%s</th></tr></thead>\n<tbody>\n%s</tbody>\n</table>\n%s'], ...
+    esc(T.flat_report_title), esc(T.flat_report_intro), esc(T.html_parameter), esc(T.html_value), ...
+    esc(T.html_unit), [rows{:}], [notes{:}]);
 end
 
 function s = contents(E, lang, T)

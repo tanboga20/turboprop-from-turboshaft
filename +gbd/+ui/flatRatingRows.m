@@ -1,0 +1,64 @@
+function [rows, notes] = flatRatingRows(F, S, lang)
+%FLATRATINGROWS The calculation of a flat rating for an engine, as rows of label and value.
+%   [rows, notes] = gbd.ui.flatRatingRows(F, S, lang) with F the flat rating of the values S
+%   (gbd.phys.flatRatingOf(S)) and lang 'tr' or 'en' is a struct array with the fields
+%     label   the label of the row in lang (dictionary rows flat_row_*)
+%     value   its number (a scalar; NaN when it is not known), or a text in lang
+%     unit    the unit of the number, '' for a text
+%     none    the text in lang a NaN value is shown as: "girilmedi" (not given) for a
+%             value that waits for an input, "seçilmedi" (none chosen) for the rating
+%             and what follows from it, "yok" (none) for a recommendation there is not
+%   in this order: the state (flat_status_*), the hottest day above ISA and the power the
+%   engine gives on it, the smallest and the largest rating, the recommended and the
+%   chosen one, the flat-rated power, the hottest day it is held on, the take-off torque,
+%   the flat-rated torque limit, the design torque and the drop of the power k. The
+%   derived values are those of S (P_rated_kW, flat_pct_min, flat_pct_max, T_TO_Nm,
+%   T_lim_rated_Nm, T_design_Nm), the others those of F. The engine's page shows them
+%   in its panel "Flat rating nedir?", the HTML report under the inputs of step 1.
+%   notes holds the text in lang of each note of F.notes (the dictionary row of its code;
+%   that of 'flat_beyond_examples' names the largest derating of the real examples). No
+%   rows and no notes without an engine (F.engine false).
+
+rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {});
+notes = {};
+if ~F.engine
+    return
+end
+R = F.R;
+T = gbd.ui.str(lang);
+notes = cell(1, numel(F.notes));
+for j = 1:numel(F.notes)
+    notes{j} = T.(F.notes{j});
+    if strcmp(F.notes{j}, 'flat_beyond_examples')
+        notes{j} = sprintf(notes{j}, gbd.ui.fmt(gbd.phys.flatRatingData().pct_examples_max, lang));
+    end
+end
+notGiven = T.flat_not_given;
+chosen = T.flat_none_chosen;
+none = T.flat_none;
+add('flat_row_status', T.(['flat_status_' R.status]), '', '');
+add('flat_row_hot_day', value('dT_hot_C'), '°C', notGiven);
+add('flat_row_hot_power', R.P_avail_hot, 'kW', notGiven);
+add('flat_row_min', value('flat_pct_min'), '%', notGiven);
+add('flat_row_max', value('flat_pct_max'), '%', notGiven);
+add('flat_row_rec', R.pct_rec, '%', none);
+add('flat_row_chosen', F.pct, '%', chosen);
+add('flat_row_rated', value('P_rated_kW'), 'kW', notGiven);
+add('flat_row_corner_new', R.T_corner_new_dT, '°C', chosen);
+add('flat_row_takeoff_torque', value('T_TO_Nm'), 'N·m', notGiven);
+add('flat_row_torque_limit', value('T_lim_rated_Nm'), 'N·m', notGiven);
+add('flat_row_design_torque', value('T_design_Nm'), 'N·m', notGiven);
+add('flat_row_k', R.k, '1/°C', '');
+
+    function add(id, v, unit, noneText)
+        rows(end + 1) = struct('label', T.(id), 'value', v, 'unit', unit, 'none', noneText);
+    end
+
+    function x = value(id)
+        % The value of id in S, NaN when it is not known.
+        x = NaN;
+        if isfield(S, id) && isnumeric(S.(id)) && isscalar(S.(id))
+            x = double(S.(id));
+        end
+    end
+end

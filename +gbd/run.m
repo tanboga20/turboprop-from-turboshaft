@@ -25,7 +25,8 @@ function res = run(src, varargin)
 %     1. the inputs, as checked before any architecture (below); a run that stops here
 %        has no trace;
 %     2. the entries every run starts with, derived.torque, derived.ratio and
-%        derived.tip (gbd.arch.sharedEntries on gbd.arch.baseInputs); a failed
+%        derived.tip, after derived.flat when the power the aircraft needs or a flat
+%        rating is given (gbd.arch.sharedEntries on gbd.arch.baseInputs); a failed
 %        check stops the run, the message naming the check (gbd.trace.checkMessage);
 %        once the run shows an architecture (forced, or the first of the ranking), the
 %        part 'next' of derived.torque names its stage entries (sharedEntries 'stages')

@@ -8,7 +8,8 @@ function verifyTraceTexts(tc, E)
 %       a reader can find: the public files of the earlier project
 %       turboprop-from-turboshaft (its final report with section and page, its code
 %       paths, its requirements v1 and assumptions v1), a standard (ISO, DIN, ICAO), a book
-%       (Lynwander, Gudmundsson, Shigley, Dudley), NASA RP-1152, an SAE paper number,
+%       (Lynwander, Gudmundsson, Shigley, Dudley), NASA RP-1152, NASA NDARC (W. Johnson,
+%       NDARC Theoretical Basis and Architecture), an SAE paper number,
 %       ASME 84-GT-257, a type certificate data sheet (EASA or FAA TCDS), a US patent
 %       number or the app's own code (gbd.params.definitions, gbd.arch.catalog); never
 %       the unpublished Phase 1 report or a dated decision. A requirement or assumption
@@ -138,7 +139,7 @@ docs = ['turboprop-from-turboshaft |ISO \d|DIN \d|ICAO|gbd\.params\.definitions|
     'Lynwander, Gear Drive Systems|Gudmundsson, General Aviation Aircraft Design|' ...
     'Shigley''s Mechanical Engineering Design|' ...
     'Dudley''s Handbook of Practical Gear Design and Manufacture|NASA RP-1152|SAE \d{6}|' ...
-    'ASME 84-GT-257|(EASA|FAA) TCDS|US \d,\d{3},\d{3}'];
+    'ASME 84-GT-257|(EASA|FAA) TCDS|US \d,\d{3},\d{3}|W\. Johnson, NDARC'];
 months = ['(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|' ...
     'Aralık|January|February|March|April|May|June|July|August|September|October|' ...
     'November|December) \d{4}'];

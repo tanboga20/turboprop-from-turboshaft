@@ -3,7 +3,7 @@ function s = sourceText(s, lang)
 %   s = sourceText(s, lang): Turkish shows it as written. English translates its Turkish
 %   words through the dictionary data/strings.csv, in this order:
 %     - a whole text that is a design label or a word of the parameter sources
-%       (label_*; src_user, src_default, src_script);
+%       (label_*; src_user, src_default, src_script, src_recommended);
 %     - a library value, "kütüphane: <id> (<source>)" (gbd.lib.applyEngine,
 %       gbd.lib.applyPropeller), as "library: <id> (<source_en>)" with the English source
 %       of its row; the id is looked up in the engines (gbd.lib.engines) first, then in
@@ -27,7 +27,8 @@ end
 tr = texts('tr');
 en = texts('en');
 ids = fieldnames(tr);
-for id = [reshape(ids(startsWith(ids, 'label_')), 1, []), {'src_user', 'src_default', 'src_script'}]
+words = {'src_user', 'src_default', 'src_script', 'src_recommended'};
+for id = [reshape(ids(startsWith(ids, 'label_')), 1, []), words]
     if strcmp(s, tr.(id{1}))
         s = en.(id{1});
         return

@@ -93,7 +93,7 @@ defs = [
     % 2026-12-11-plan-flat-rating.md, Task 2): the power that of P_TO_kW; the corners of
     % the type certificates, 26.1-73 °C (EASA TCDS IM.E.008, PDF p. 15) and 33-41 °C
     % (EASA TCDS IM.E.010, PDF p. 24), lie inside -10-80 °C, and the largest reduction
-    % of the real examples, 29.2 % (data/flat_rating_examples.csv), inside 0-60 %
+    % of the real examples, 40.3 % (data/flat_rating_examples.csv), inside 0-60 %
     num(1, 'P_req_kW', 'kW', 'Uçağın kalkışta istediği mil gücü', ...
         'Take-off shaft power the aircraft needs', NaN, 50, 12000)
     num(1, 'dT_hot_C', '°C', 'Bu gücün korunacağı en sıcak gün (ISA + ΔT)', ...

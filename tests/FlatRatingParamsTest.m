@@ -34,7 +34,7 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
         function testNaNKeepsEverything(tc)
             % every number of the study's trace and of its parameters known before, the
             % same double, and the mass
-            file = fullfile('tests', 'fixtures', 'study_numbers.json');
+            file = fullfile(fileparts(mfilename('fullpath')), 'fixtures', 'study_numbers.json');
             F = traceFixture('read', file);
             run = F(strcmp({F.id}, 'run.params'));
             ids = {run.inputs.name};
@@ -98,6 +98,7 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
             tc.verifySubstring(c.msg_tr, 'ISA+40 °C');
             tc.verifySubstring(c.msg_en, 'ISA+19 °C');
             tc.verifyEqual(c.lo, reg.value('flat_pct_min'), 'RelTol', 1e-12);
+            verifyNoRawIds(tc, c);
             tc.verifyEmpty(conflictOn(reg, 'P_req_kW'));               % 900 kW within 980.6 kW
             tc.verifyFalse(reg.stepComplete(1));
             reg.set('flat_pct', 25);
@@ -115,6 +116,7 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
             tc.verifySubstring(c.msg_tr, '522 kW');
             tc.verifySubstring(c.msg_en, 'stays below');
             tc.verifyEqual(c.hi, 100 * (1 - 1000 / tc.P_ct7), 'RelTol', 1e-12);
+            verifyNoRawIds(tc, c);
         end
 
         function testInsufficientEngine(tc)
@@ -130,10 +132,7 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
             P = reg.explain('P_req_kW');
             tc.verifyTrue(any(strcmp({P.fixes.id}, 'dT_hot_C') & strcmp({P.fixes.direction}, 'down')));
             % the messages name no id once made readable
-            for lang = {'tr', 'en'}
-                txt = gbd.ui.readableText(c.(['msg_' lang{1}]), lang{1});
-                tc.verifyEmpty(rawIds(txt, lang{1}), txt);
-            end
+            verifyNoRawIds(tc, c);
             % an airfield above sea level is named with the day
             reg.set('h_TO_m', 1500);
             tc.verifySubstring(conflictOn(reg, 'P_req_kW').msg_tr, 'ISA+40 °C, 1.500 m');
@@ -203,7 +202,9 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
                 reg.set('flat_pct', 10);
                 S = reg.toStruct();
                 E = gbd.arch.sharedEntries(S, gbd.arch.baseInputs(S));
-                e = gbd.arch.sharedEntries('stages', E(1), T(startsWith({T.id}, 'stage')));
+                tc.verifyEqual(E(1).id, 'derived.flat');                    % the rating first
+                e = gbd.arch.sharedEntries('stages', entryOf(E, 'derived.torque'), ...
+                    T(startsWith({T.id}, 'stage')));
                 tc.verifyEqual(rowOf(e, 'r_flat'), 10);
                 tc.verifyEqual(rowOf(e, 'P_rated'), 0.9 * tc.P_study, 'RelTol', 1e-12);
                 tc.verifyEqual(rowOf(e, 'T_design'), S.T_design_Nm);
@@ -218,8 +219,10 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
                 end
                 U = T;
                 U(strcmp({U.id}, 'derived.torque')) = e;
+                U = [orderfields(E(1), U(1)); U(:)];                           % with derived.flat
                 verifyGuide(tc, U);
-                verifyTraceTexts(tc, e);
+                verifyTraceTexts(tc, [E(1), orderfields(e, E(1))]);
+                tc.verifySubstring(e.reference_tr, 'max(P_rated/ω, T_lim,rated)');
                 tc.verifyTrue(any(contains(e.guide_en.design, 'P_rated = P_TO·(1 − r_flat/100)')), ...
                     strjoin(e.guide_en.design, ' | '));
             end
@@ -233,6 +236,15 @@ function reg = ct7Registry(tc)
 reg = studyRegistry();
 gbd.lib.applyEngine(reg, 'ct7_9');
 tc.assertEqual(reg.value('P_TO_kW'), tc.P_ct7);
+end
+
+function verifyNoRawIds(tc, c)
+% The messages of the conflict c name no parameter id once made readable, in both
+% languages.
+for lang = {'tr', 'en'}
+    txt = gbd.ui.readableText(c.(['msg_' lang{1}]), lang{1});
+    tc.verifyEmpty(rawIds(txt, lang{1}), txt);
+end
 end
 
 function c = conflictOn(reg, id)

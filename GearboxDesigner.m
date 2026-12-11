@@ -309,7 +309,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   The pages also reach the window by hidden methods: the engine's page gets the
 %   model it shows with M = inputModel(app) and passes what is entered with
 %   enterInput(app, id, text) (a typed number), chooseInput(app, id, value),
-%   choosePropeller(app, value) and chooseExample(app, id); the history's page passes
+%   choosePropeller(app, value), chooseExample(app, id) and enterRecommended(app, id, v)
+%   (the flat rating its banner recommends, source "öneri"); the history's page passes
 %   its buttons with historyAction(app, kind) ('load', 'show', 'delete', 'clear'), the
 %   output pages theirs with outputAction(app, kind) ('report', 'pdf', 'figures',
 %   'script'); showCallbackError(app, err) shows the error of a page's callback (a
@@ -1475,6 +1476,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~isempty(id)
                 applyExample(app, id);
             end
+        end
+
+        function enterRecommended(app, id, v)
+            % A value the engine's page recommends (the flat rating of its banner)
+            % entered in input id, its source "öneri" (src_recommended); nothing changes
+            % when the input already holds it with that source.
+            src = gbd.ui.str('src_recommended', 'tr');
+            app.Notes = {[], [], []};
+            if ~isUnchanged(app.Reg.value(id), v) || ~strcmp(app.Reg.source(id), src)
+                app.Reg.set(id, v, src);
+            end
+            refresh(app);
         end
 
         function showCallbackError(app, err)

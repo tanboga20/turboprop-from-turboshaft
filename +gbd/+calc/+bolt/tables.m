@@ -8,6 +8,8 @@ function [Th, Fr, Cl] = tables()
 %           d, P       nominal diameter and pitch (ISO 261) [mm]
 %           dw_min     minimum head bearing diameter of a hexagon head screw, ISO 4017,
 %                      product grade A [mm]
+%           e_min      minimum width across corners of the hexagon head, ISO 4017,
+%                      product grade A [mm]
 %           Dh_medium  clearance hole, ISO 273, medium series [mm]
 %     Fr  data/bolt_friction.csv, the friction classes A to E of VDI 2230-1 from a
 %         manufacturer's table:
@@ -26,7 +28,7 @@ persistent cached
 if isempty(cached)
     folder = fullfile(fileparts(fileparts(fileparts(fileparts(mfilename('fullpath'))))), 'data');
     read = @(name, numericVars) gbd.lib.readLibrary(fullfile(folder, name), numericVars);
-    cached = {read('threads.csv', {'d', 'P', 'dw_min', 'Dh_medium'}), ...
+    cached = {read('threads.csv', {'d', 'P', 'dw_min', 'e_min', 'Dh_medium'}), ...
         read('bolt_friction.csv', {'mu_lo', 'mu_hi'}), ...
         read('bolt_classes.csv', {'d_lo', 'd_hi', 'Rp02', 'Rm'})};
 end

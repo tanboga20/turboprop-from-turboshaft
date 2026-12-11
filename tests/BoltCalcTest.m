@@ -49,16 +49,38 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             directed(tc, w, 'azaltın', 'decrease', {gbd.ui.fmt(32797.31381, 'tr', 'Round', 'down'), ...
                 gbd.ui.fmt(32797.31381, 'en', 'Round', 'down')});
 
-            % slip of the flange: 12 bolts carry F_KR 18.237,85 N each; with S_H 1,3 and
-            % mu_T 0,1, F_K,req = 2000 x 5.027,42 x 1,3/(0,1 x 12 x 160) = 68.079,70 N:
-            % at least ceil(12 x 68.079,70/18.237,85) = ceil(44,79) = 45 bolts
+            % slip of the flange: 12 M12 bolts carry F_KR 18.237,85 N each; with the
+            % propeller torque, S_H 1,3 and mu_T 0,1, F_K,req = 2000 x 5.027,42 x 1,3/(0,1 x
+            % 12 x 160) = 68.079,70 N: ceil(12 x 68.079,70/18.237,85) = ceil(44,79) = 45
+            % bolts, while at most floor(pi 160/20,03) = 25 heads (e_min of M12, ISO 4017,
+            % grade A) fit on the circle: a larger thread or class first, or the least circle
+            % D_t on which n D_t F_KR reaches K = 2000 T S_H/mu_T with n <= pi D_t/e_min
             in = base;
             in.bolt_mode = 'flange';
+            in.Tf_Nm = 5027.42379061;
+            in.SH = 1.3;
             out = gbd.calc.bolt.compute(in);
-            w = theWarning(tc, out, 'nb', 'bolt_slip', 'warning');
-            directed(tc, w, 'artırın', 'increase', {'45', '45'});
-            tc.verifySubstring(w.action_en, gbd.ui.fmt(100, 'en'));
+            w = theWarning(tc, out, 'thread', 'bolt_slip', 'warning');
+            K = 2000 * 5027.42379061 * 1.3 / (0.1 * rowValue(out, 'F_KR'));
+            Dt = ceil(sqrt(K * 20.03 / pi));
+            while floor(pi * Dt / 20.03) * Dt < K
+                Dt = Dt + 1;
+            end
+            for lang = {'tr', 'en'}
+                text = w.(['action_' lang{1}]);
+                for x = [45, 25, Dt, ceil(K / Dt)]
+                    tc.verifySubstring(text, gbd.ui.fmt(x, lang{1}), lang{1});
+                end
+            end
+            tc.verifyLessThanOrEqual(ceil(K / Dt), floor(pi * Dt / 20.03));
             tc.verifyEmpty(warningsOn(out, 'FA_N'), 'no separation warning in the flange mode');
+            % M16 10.9: F_KR 64.449,45 N, ceil(12 x 68.079,70/64.449,45) = 13 bolts, and
+            % floor(pi 160/26,75) = 18 heads fit: the advice is on the number of bolts
+            in.thread = 'M16';
+            in.strength_class = 'c10_9';
+            w = theWarning(tc, gbd.calc.bolt.compute(in), 'nb', 'bolt_slip', 'warning');
+            directed(tc, w, 'artırın', 'increase', {'13', '13'});
+            tc.verifySubstring(w.action_en, '18');
 
             % service overload: Phi F_A = 0,2 x 100.000 = 20.000 N above 0,1 R_p0,2 A_s =
             % 0,1 x 53.930,48 = 5.393,05 N; the allowed F_A is 5.393,05/0,2 = 26.965,24 N
@@ -280,10 +302,17 @@ classdef BoltCalcTest < matlab.unittest.TestCase
         function testFlangeSlipHandCase(tc)
             % The book's (15.20), pp. 527-528: T 5.027,42379061 N m over 12 bolts on a
             % 160 mm circle, mu_T 0,1 (the lower end of its dry steel range) and S_H 1,3
-            % (static): F_K,req = 2000 T S_H/(mu_T n D_t) = 68.079,697 N per bolt
+            % (static): F_K,req = 2000 T S_H/(mu_T n D_t) = 68.079,697 N per bolt. The page
+            % opens on the study's transient torque, 1,375 times the propeller torque, with
+            % S_H 1,5 for a fluctuating load.
             S = gbd.calc.bolt.spec();
             in = gbd.calc.defaults(S);
+            tc.verifyEqual([in.Tf_Nm, in.SH], [1.375 * 5027.42379061, 1.5], 'RelTol', 1e-12);
             in.bolt_mode = 'flange';
+            out = gbd.calc.bolt.compute(in);
+            tc.verifyEqual(rowValue(out, 'F_Kreq'), 68079.6971645 * 1.375 * 1.5 / 1.3, 'RelTol', 1e-8);
+            in.Tf_Nm = 5027.42379061;
+            in.SH = 1.3;
             out = gbd.calc.bolt.compute(in);
             tc.verifyEqual({out.checks.id}, {'bolt_load', 'slip'});
             tc.verifyEqual(rowValue(out, 'F_Kreq'), 68079.6971645, 'RelTol', 1e-8);
@@ -331,10 +360,50 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             tc.verifyNotEmpty(warningsOn(out, 'SH'));
         end
 
+        function testSlipAdviceCanBeBuilt(tc)
+            % the advised bolts fit on the advised circle with their heads e_min apart
+            % (ISO 4017): the count on nb on the given circle, or the count on the least
+            % circle the advice names; for each thread of the flange
+            S = gbd.calc.bolt.spec();
+            [Th, ~, ~] = gbd.calc.bolt.tables();
+            nmax = S.inputs(strcmp({S.inputs.id}, 'nb')).hi;
+            for t = {'M8', 'M10', 'M12', 'M16', 'M20'}
+                in = gbd.calc.defaults(S);
+                in.bolt_mode = 'flange';
+                in.thread = t{1};
+                out = gbd.calc.bolt.compute(in);
+                c = checkOf(out, 'slip');
+                if ~strcmp(c.state, 'finding')
+                    continue
+                end
+                e = Th.e_min(Th.size == string(t{1}));
+                K = 2000 * in.Tf_Nm * in.SH / (in.muT * rowValue(out, 'F_KR'));
+                W = out.warnings(strcmp({out.warnings.code}, 'bolt_slip'));
+                tc.verifyNumElements(W, 1, t{1});
+                if strcmp(W.field, 'nb')
+                    n = ceil(K / in.Dt_mm);
+                    Dt = in.Dt_mm;
+                else
+                    tc.verifyEqual(W.field, 'thread', t{1});
+                    % the least circle, with at most nmax bolts (the count's range)
+                    Dt = ceil(sqrt(K * e / pi));
+                    while min(floor(pi * Dt / e), nmax) * Dt < K
+                        Dt = Dt + 1;
+                    end
+                    n = ceil(K / Dt);
+                    tc.verifySubstring(W.action_en, gbd.ui.fmt(Dt, 'en'), t{1});
+                    tc.verifyLessThanOrEqual(n, nmax, t{1});
+                end
+                tc.verifySubstring(W.action_en, gbd.ui.fmt(n, 'en'), t{1});
+                tc.verifyGreaterThanOrEqual(n * Dt, K * (1 - 1e-12), [t{1} ': the advice carries the torque']);
+                tc.verifyGreaterThanOrEqual(pi * Dt / n, e, [t{1} ': the heads e_min apart']);
+            end
+        end
+
         function testTablesCarrySources(tc)
             [Th, Fr, Cl] = gbd.calc.bolt.tables();
             tc.verifyEqual(Th.Properties.VariableNames, ...
-                {'size', 'd', 'P', 'dw_min', 'Dh_medium', 'source_url', 'read_date'});
+                {'size', 'd', 'P', 'dw_min', 'e_min', 'Dh_medium', 'source_url', 'read_date'});
             tc.verifyEqual(Fr.Properties.VariableNames, ...
                 {'class', 'mu_lo', 'mu_hi', 'example', 'source_url', 'read_date'});
             tc.verifyEqual(Cl.Properties.VariableNames, ...
@@ -359,6 +428,10 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             tc.verifyEqual([M8.d M8.P M8.dw_min M8.Dh_medium], [8 1.25 11.63 9]);
             M12 = Th(Th.size == "M12", :);
             tc.verifyEqual([M12.P M12.dw_min M12.Dh_medium], [1.75 16.63 13.5]);
+            % ISO 4017, product grade A: the width across corners, more than the bearing
+            % diameter and the width across flats s (M8 13, M12 18 mm)
+            tc.verifyEqual([M8.e_min M12.e_min], [14.38 20.03]);
+            tc.verifyGreaterThan(Th.e_min, Th.dw_min);
             tc.verifyEqual(Fr.mu_lo(Fr.class == "C"), 0.14);
             tc.verifyEqual([Fr.mu_lo Fr.mu_hi], [0.04 0.10; 0.08 0.16; 0.14 0.24; 0.20 0.35; 0.30 NaN]);
             % ISO 898-1: 8.8 640/800 up to 16 mm and 660/830 above, 10.9 940/1040,

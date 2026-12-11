@@ -3,7 +3,9 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
     %   catalog with their fixed handles, each page definition valid, no calculator thrown
     %   off by a bad input of any field, every page opened from the catalog in a hidden
     %   window, computed and fed from the study's design, no function called by its name,
-    %   the sources of the data files, and the calculators' dictionaries.
+    %   every finding of every calculator sent to a field of its page, the whole-number
+    %   inputs rejected alike, the sources of the data files, and the calculators'
+    %   dictionaries.
 
     properties (Constant)
         % the calculators in menu order
@@ -193,6 +195,120 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
             end
         end
 
+        function testEveryFindingSendsTheUserToAField(tc)
+            % Every check of every calculator, driven to a finding by the cases of
+            % findingCases: the output carries a warning (not an info note) on a field of
+            % the page with an action in both languages, and every check a calculator gives
+            % in any of its modes has a case. eps_range of the plain bearing is never a
+            % finding (beyond the table the film is not computed), so its case is the
+            % check not evaluated, with the warning that says why.
+            cases = findingCases();
+            for e = calculators()
+                S = e.calc();
+                name = e.id(numel('calc.') + 1:end);
+                fields = {S.inputs.id};
+                own = cases(strcmp(cases(:, 1), name), :);
+                driven = {};
+                for k = 1:size(own, 1)
+                    [~, set, ids, state] = own{k, :};
+                    what = sprintf('%s (%s)', name, strjoin(ids, ', '));
+                    in = gbd.calc.defaults(S);
+                    for f = reshape(fieldnames(set), 1, [])
+                        in.(f{1}) = set.(f{1});
+                    end
+                    out = e.compute(in);
+                    gbd.calc.validateOut(out, S);
+                    for id = ids
+                        c = out.checks(strcmp({out.checks.id}, id{1}));
+                        tc.verifyNumElements(c, 1, [what ': ' id{1}]);
+                        if isscalar(c)
+                            tc.verifyEqual(c.state, state, [what ': ' id{1}]);
+                        end
+                    end
+                    W = out.warnings;
+                    if ~isempty(W)
+                        W = W(~strcmp({W.severity}, 'info'));
+                    end
+                    tc.verifyNotEmpty(W, [what ': a warning on a field']);
+                    for j = 1:numel(W)
+                        tc.verifyTrue(any(strcmp(W(j).field, fields)), [what ': ' W(j).code ' on a field of the page']);
+                        tc.verifyNotEmpty(strtrim(W(j).action_tr), [what ': ' W(j).code ' action (tr)']);
+                        tc.verifyNotEmpty(strtrim(W(j).action_en), [what ': ' W(j).code ' action (en)']);
+                    end
+                    driven = [driven, ids]; %#ok<AGROW>
+                end
+                given = {};
+                for mode = [{struct()}, modeSets(S, tc.MODES.(name))]
+                    in = gbd.calc.defaults(S);
+                    for f = reshape(fieldnames(mode{1}), 1, [])
+                        in.(f{1}) = mode{1}.(f{1});
+                    end
+                    out = e.compute(in);
+                    given = union(given, {out.checks.id});
+                end
+                tc.verifyEmpty(setdiff(given, driven), [name ': checks without a case']);
+            end
+        end
+
+        function testZeroLoadIsNotEvaluatedAlike(tc)
+            % one rule for a load of zero in every calculator (the gear pair's): the
+            % safeties have no bound, so nothing is judged and no Inf is shown
+            cases = {
+                'gearpair', struct('T1_Nm', 0)
+                'planetary', struct('Ts_Nm', 0)
+                'shaft', struct('T_Nm', 0, 'Malt_Nm', 0, 'Fa_N', 0, 'Fr_N', 0, 'Tlim_Nm', 0, ...
+                    'Mlim_Nm', 0, 'Falim_N', 0)
+                'shafthub', struct('T_Nm', 0)
+                'shafthub', struct('joint', 'key', 'T_Nm', 0)
+                };
+            for k = 1:size(cases, 1)
+                S = feval(['gbd.calc.' cases{k, 1} '.spec']);
+                in = gbd.calc.defaults(S);
+                set = cases{k, 2};
+                for f = reshape(fieldnames(set), 1, [])
+                    in.(f{1}) = set.(f{1});
+                end
+                out = feval(['gbd.calc.' cases{k, 1} '.compute'], in);
+                gbd.calc.validateOut(out, S);
+                what = sprintf('%s %d', cases{k, 1}, k);
+                tc.verifyEqual(out.headline.state, 'not_evaluated', what);
+                tc.verifyFalse(isinf(out.headline.value), what);
+                tc.verifyFalse(any(isinf([out.checks.value])), what);
+                tc.verifyFalse(contains(out.summary_en, 'Inf'), what);
+            end
+        end
+
+        function testWholeNumberInputsRejectAFraction(tc)
+            % the counts of teeth, planets and bolts take whole values only: each page
+            % marks them, and a fraction is an error on its field from the shared input
+            % check (gbd.calc.shared.checkInputs), the same in every calculator
+            whole = struct('gearpair', {{'z1', 'z2'}}, 'planetary', {{'zs', 'zp', 'zr', 'Np'}}, ...
+                'bearing', {{}}, 'plainbearing', {{}}, 'shaft', {{}}, 'shafthub', {{'z'}}, 'bolt', {{'nb'}});
+            for e = calculators()
+                S = e.calc();
+                name = e.id(numel('calc.') + 1:end);
+                marked = {};
+                if isfield(S.inputs, 'integer')
+                    marked = {S.inputs([S.inputs.integer]).id};
+                end
+                tc.verifyEqual(sort(marked), sort(whole.(name)), name);
+                for id = whole.(name)
+                    in = gbd.calc.defaults(S);
+                    if strcmp(name, 'bolt')
+                        in.bolt_mode = 'flange';        % the count is a field of the flange only
+                    end
+                    in.(id{1}) = in.(id{1}) + 0.5;
+                    what = sprintf('%s %s', name, id{1});
+                    out = e.compute(in);
+                    gbd.calc.validateOut(out, S);
+                    w = out.warnings(strcmp({out.warnings.field}, id{1}));
+                    tc.verifyEqual({w.code}, {'calc_input_integer'}, what);
+                    tc.verifyEqual({w.severity}, {'error'}, what);
+                    tc.verifyNotEqual(out.headline.state, 'pass', what);
+                end
+            end
+        end
+
         function testCalculatorDictionaries(tc)
             folder = fullfile(repoRoot(), 'data', 'strings');
             for name = [{'calc'}, tc.NAMES]
@@ -218,6 +334,56 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
             end
         end
     end
+end
+
+function C = findingCases()
+% The inputs (changed from the defaults) that drive the checks of each calculator: tool,
+% inputs, the checks they drive, the state those reach.
+F = 'finding';
+strength = {'S_H_sp', 'S_F1_sp', 'S_F2_sp', 'S_H_sp_st', 'S_F1_sp_st', 'S_F2_sp_st', ...
+    'S_H_pr', 'S_F1_pr', 'S_F2_pr', 'S_H_pr_st', 'S_F1_pr_st', 'S_F2_pr_st'};
+C = {
+    'gearpair', struct('T1_Nm', 20000), {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}, F
+    'gearpair', struct('vmax_ms', 10), {'v'}, F
+    'gearpair', struct('da1_mm', 75), {'eps_alpha'}, F
+    'gearpair', struct('z1', 12, 'z2', 24, 'beta_deg', 0), {'undercut1', 'mesh_start1'}, F
+    'gearpair', struct('z1', 24, 'z2', 8, 'beta_deg', 0), {'undercut2', 'mesh_start2'}, F
+    'gearpair', struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0), {'root_form1', 'pointed1'}, F
+    'gearpair', struct('z1', 24, 'z2', 12, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0, 'x2', 1), {'root_form2', 'pointed2'}, F
+    'planetary', struct('zs', 25, 'zr', 97), {'assembly'}, F
+    'planetary', struct('zr', 95), {'coaxial'}, F
+    'planetary', struct('Np', 6), {'neighbour'}, F
+    'planetary', struct('gpostmin_mm', 60), {'post_gap'}, F
+    'planetary', struct('zs', 12), {'undercut_s'}, F
+    'planetary', struct('zs', 40, 'zp', 14, 'zr', 68), {'undercut_p'}, F
+    'planetary', struct('zs', 6, 'zp', 6, 'zr', 18, 'dar_mm', 48), {'ring_tip'}, F
+    'planetary', struct('dar_mm', 282), {'ring_root_form'}, F
+    'planetary', struct('Ts_Nm', 5000), [strength, {'L10_mis', 's0'}], F
+    'planetary', struct('ns_rpm', 40000), {'v_sp'}, F
+    'bearing', struct('brg_mode', 'check', 'C_N', 5000), {'life'}, F
+    'bearing', struct('brg_mode', 'check', 'Fr0_N', 30000), {'static'}, F
+    'bearing', struct('brg_mode', 'check', 'nlim_rpm', 500), {'speed'}, F
+    'bearing', struct('brg_mode', 'check', 'n_rpm', 60000), {'DN'}, F
+    'bearing', struct('n_rpm', 60000), {'candidates'}, F
+    'plainbearing', struct('F_N', 25000, 'B_mm', 15), {'hmin', 'pbar'}, F
+    'plainbearing', struct('nJ_rpm', 30000, 'pen_MPa', 0.02), {'temperature'}, F
+    'plainbearing', struct('D_mm', 400, 'B_mm', 300, 'nJ_rpm', 6000, 'F_N', 100000, 'psi_pm', 3), {'laminar'}, F
+    'plainbearing', struct('F_N', 1e6), {'eps_range'}, 'not_evaluated'
+    'shaft', struct('Malt_Nm', 3000), {'n_f'}, F
+    'shaft', struct('Tlim_Nm', 10000), {'n_y', 'n_u'}, F
+    'shaft', struct('n_rpm', 1e5), {'critical'}, F
+    'shaft', struct('ylim_mm', 1e-6), {'deflection'}, F
+    'shaft', struct('thetalim_rad', 1e-5), {'slope'}, F
+    'shafthub', struct('T_Nm', 8000), {'spline_pressure', 'spline_shaft_shear'}, F
+    'shafthub', struct('T_Nm', 4000, 'Ls_mm', 10), {'spline_tooth_shear'}, F
+    'shafthub', struct('joint', 'key', 'T_Nm', 1500), {'key_hub', 'key_shaft', 'key_shear'}, F
+    'shafthub', struct('joint', 'press', 'es_um', 5, 'ei_um', 0), {'press_interference'}, F
+    'shafthub', struct('joint', 'press', 'T_Nm', 5000), {'press_slip'}, F
+    'shafthub', struct('joint', 'press', 'fit_shaft', 'x6', 'DAa_mm', 56, 'Re_MPa', 300), {'press_hub_stress'}, F
+    'shafthub', struct('joint', 'press', 'fit_shaft', 'x6', 'DIi_mm', 40, 'Re_MPa', 300), {'press_shaft_stress'}, F
+    'bolt', struct('FA_N', 1e5), {'bolt_load', 'separation'}, F
+    'bolt', struct('bolt_mode', 'flange'), {'slip'}, F
+    };
 end
 
 function C = calculators()

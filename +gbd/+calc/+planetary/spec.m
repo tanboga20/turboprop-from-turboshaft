@@ -14,7 +14,9 @@ function S = spec()
 %   module 3 mm, 40 mm wide, 500 N·m at 6000 rpm on the sun (sample values), spur
 %   teeth on the basic rack of ISO 53:1998 profile A, and the design's factors, limits,
 %   mission, planet bearing model and requirements (legacy rgb_inputs); the load
-%   sharing factor and the planet mass empty (the design's table and the geometry).
+%   sharing factor, the planet mass and the ring's tip diameter empty (the design's
+%   table, the geometry, and a full addendum shortened just clear of the planet's root
+%   fillet).
 
 teeth = texts('planetary_sec_teeth');
 loads = texts('planetary_sec_load');
@@ -40,6 +42,7 @@ defs = {
     'm_mm',        'm',                 'mm',     'number', 3,       0.5,   30,    teeth
     'b_mm',        'b',                 'mm',     'number', 40,      1,     500,   teeth
     'alphan_deg',  '\alpha_n',          '°',      'number', 20,      14.5,  30,    teeth
+    'dar_mm',      'd_{a,r}',           'mm',     'number', [],      1,     1e4,   teeth
     'Ts_Nm',       'T_s',               'N·m',    'number', 500,     0,     1e7,   loads
     'ns_rpm',      'n_s',               'rpm',    'number', 6000,    0,     1e5,   loads
     'Kgam',        'K_\gamma',          '–',      'number', [],      1,     2,     loads
@@ -92,6 +95,9 @@ for k = 1:size(defs, 1)
         'source_en', source{2});
 end
 inputs = [inputs{:}];
+% whole numbers (the tooth and planet counts): gbd.calc.shared.checkInputs rejects a fraction
+[inputs.integer] = deal(false);
+[inputs(ismember({inputs.id}, {'zs', 'zp', 'zr', 'Np'})).integer] = deal(true);
 
 panels = struct();
 for name = {'howto', 'sources', 'formula', 'scope'}

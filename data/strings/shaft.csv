@@ -76,11 +76,14 @@ shaft_position_action;%s: azaltın, 0 ile açıklık (%s mm) arasına.;%s: decre
 shaft_fatigue_msg;Yorulma güvenliği %s, en küçük değerin (%s) altında.;The fatigue safety %s is below its least value (%s).
 shaft_fatigue_action;"%s: artırın; bu yüklerle yaklaşık %s mm yeter (en çok %s mm).";"%s: increase it; with these loads about %s mm suffices (at most %s mm)."
 shaft_fatigue_action_none;"%s: artırın (en çok %s mm); bu yüklerde o da yetmez, %s: azaltın.";"%s: increase it (at most %s mm); with these loads even that does not suffice, so also decrease %s."
+shaft_yield_msg;Sınır yükte akma güvenliği %s, en küçük değerin (%s) altında.;The yield safety at limit load, %s, is below its least value (%s).
+shaft_ultimate_msg;Kırılma yükünde güvenlik %s, en küçük değerin (%s) altında.;The safety at ultimate load, %s, is below its least value (%s).
 shaft_critical_msg;Kritik hız (%s rpm) sınırın (%s rpm) altında.;The critical speed (%s rpm) is below its limit (%s rpm).
 shaft_critical_action;%s: azaltın (en az %s mm) ya da %s: artırın (en çok %s mm).;%s: decrease it (at least %s mm), or increase %s (at most %s mm).
 shaft_deflection_msg;Sehim (%s mm) sınırın (%s mm) üstünde.;The deflection (%s mm) is above its limit (%s mm).
 shaft_deflection_action;"%s: artırın, aynı delikle en az %s mm (en çok %s mm); ya da %s: azaltın (en az %s mm).";"%s: increase it, with the same bore to at least %s mm (at most %s mm); or decrease %s (at least %s mm)."
 shaft_deflection_action_none;"%s: artırın (en çok %s mm); bu yükte o da yetmez, %s: azaltın (en az %s mm).";"%s: increase it (at most %s mm); with this load even that does not suffice, so also decrease %s (at least %s mm)."
+shaft_slope_msg;Rulmanlardaki eğim (%s rad) sınırın (%s rad) üstünde.;The slope at the bearings (%s rad) is above its limit (%s rad).
 shaft_overhung_mass_msg;Sarkık modelde disk kütlesi sıfır: milin kendi kütlesi bu modelde yok, kritik hız hesaplanamaz.;The disc mass is zero in the overhung model: the shaft's own mass is not in this model, so the critical speed cannot be computed.
 shaft_overhung_mass_action;%s: artırın, diskin kütlesini girin (en çok %s kg).;%s: increase it, enter the mass of the disc (at most %s kg).
 shaft_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.

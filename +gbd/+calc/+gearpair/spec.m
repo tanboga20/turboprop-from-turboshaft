@@ -89,6 +89,9 @@ for k = 1:size(defs, 1)
         'source_en', source{2});
 end
 inputs = [inputs{:}];
+% whole numbers (the tooth counts): gbd.calc.shared.checkInputs rejects a fraction
+[inputs.integer] = deal(false);
+[inputs(ismember({inputs.id}, {'z1', 'z2'})).integer] = deal(true);
 
 panels = struct();
 for name = {'howto', 'sources', 'formula', 'scope'}

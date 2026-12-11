@@ -8,9 +8,9 @@ function out = compute(in)
 %   carrier the output, spur teeth without profile shift. The conditions of the teeth
 %   come first: assembly ((z_s + z_r)/N a whole number), coaxiality (z_r = z_s + 2 z_p),
 %   the clearance between the tips of neighbouring planets g = 2a sin(π/N) − d_ap against
-%   c_min·m and g_post,min, undercut (z at least ⌊2/sin²α_n⌋, 17 at 20°) and the ring's
-%   tip circle outside its base circle (d_a,r = m(z_r − 2) ≥ d_b,r = m z_r cos α_n, the
-%   involute starts at the base circle; z_r ≥ 34 at 20°). The Willis
+%   c_min·m and g_post,min, undercut (z at least ⌊2/sin²α_n⌋, 17 at 20°), the ring's
+%   tip circle outside its base circle (d_a,r ≥ d_b,r = m z_r cos α_n, the involute
+%   starts at the base circle) and clear of the planet's root fillet. The Willis
 %   speeds follow: n_c = n_s/i, i = 1 + z_r/z_s, n_p,rel = (n_s − n_c) z_s/z_p,
 %   n_p = n_c − n_p,rel. The two meshes and the planet bearing are the design's own:
 %   legacy planet_stage with gbd.calc.planetary.legacyInputs of the inputs (both meshes
@@ -26,9 +26,19 @@ function out = compute(in)
 %   the design's table does not hold, is not rated: its strength and bearing checks are
 %   not evaluated and say why; a bearing that does not fit inside the planet (outer race
 %   diameter zero or below) is not evaluated either, nor is the planet-ring mesh when
-%   the ring's tip circle lies inside its base circle. No row carries a complex value.
+%   the ring's tip circle lies inside its base circle, when the ring's tip meets the
+%   planet's root fillet (ring_root_form: the start of contact g_f on the planet's flank
+%   at least at its root form point g_Ff, gbd.calc.gearpair.geometry with the ring's
+%   tip; ISO 6336-1:2019, Clause 1 leaves such interference out) or when its contact
+%   ratio is below 1; in these two cases its rows stay on the page for information. The
+%   ring's tip dar_mm left empty is the full addendum m (z_r − 2) shortened to d_Na,r,
+%   just clear of the planet's root fillet (an unshifted ring with a full addendum meets
+%   it); the design's sets give the design's full addendum. A tip other than the full
+%   addendum rates the planet-ring mesh again (its tip diameter and contact ratio). No
+%   row carries a complex value.
 %
-%   Checks: assembly, coaxial, neighbour, post_gap, undercut_s, undercut_p, ring_tip;
+%   Checks: assembly, coaxial, neighbour, post_gap, undercut_s, undercut_p, ring_tip,
+%   ring_root_form;
 %   S_H, S_F1, S_F2 of the sun-planet (_sp) and planet-ring (_pr) meshes and of their
 %   static checks (_st) against SHmin and SFmin; v_sp (at most vmax_ms); L10_mis (at least L10req_h)
 %   and s0 (at least s0min) of the planet bearing. Gear 1 of the sun-planet mesh is the
@@ -48,15 +58,6 @@ for d = S.inputs
     range.(d.id) = [d.lo, d.hi];
 end
 
-% tooth and planet counts are whole numbers
-for id = {'zs', 'zp', 'zr', 'Np'}
-    if any(strcmp(bad, id{1})) || in.(id{1}) == round(in.(id{1}))
-        continue
-    end
-    warnings(end + 1) = warnOf('planetary_integer', id{1}, 'warning', {label.(id{1})}, ...
-        {label.(id{1}), range.(id{1})(1), range.(id{1})(2)}); %#ok<AGROW>
-    bad{end + 1} = id{1}; %#ok<AGROW>
-end
 % the time shares of the mission add up to more than zero
 if ~any(strcmp(bad, 'mission'))
     t = in.mission;
@@ -76,6 +77,13 @@ for d = S.inputs
     if isfield(in, d.id) && ~any(strcmp(bad, d.id))
         p.(d.id) = in.(d.id);
     end
+end
+% a ring tip given lies inside the ring's reference circle (an addendum above zero)
+if ~isempty(p.dar_mm) && ~any(ismember({'zr', 'm_mm'}, bad)) && p.dar_mm >= p.m_mm * p.zr
+    warnings(end + 1) = warnOf('planetary_dar_range', 'dar_mm', 'error', {p.dar_mm, p.m_mm * p.zr}, ...
+        {label.dar_mm, p.m_mm * p.zr});
+    bad{end + 1} = 'dar_mm';
+    p.dar_mm = [];
 end
 L = gbd.calc.planetary.legacyInputs(p);
 
@@ -107,11 +115,16 @@ i = 1 + zr / zs;
 nc = p.ns_rpm / i;
 nrel = (p.ns_rpm - nc) * zs / zp;
 zlim = floor(2 / sind(p.alphan_deg)^2);
-% the ring is cut with a full addendum: its tip circle has to lie outside its base
-% circle, where the involute starts (z_r − 2 > z_r cos α_n)
-dar = m * (zr - 2);
+% the ring's tip d_a,r: given, or the full addendum m (z_r − 2) shortened just clear of
+% the planet's root fillet (below, once the mesh's geometry is known); its tip circle has
+% to lie outside its base circle, where the involute starts
+darFull = m * (zr - 2);
+dar = darFull;
+darGiven = ~isempty(p.dar_mm);
+if darGiven
+    dar = p.dar_mm;
+end
 dbr = m * zr * cosd(p.alphan_deg);
-zrmin = floor(2 / (1 - cosd(p.alphan_deg))) + 1;
 
 % the stage is rated when it is coaxial and has its load sharing factor
 kgamNeeded = ~any(strcmp(bad, 'Kgam')) && isempty(p.Kgam) && isnan(L.Kgam);
@@ -133,13 +146,53 @@ if isempty(why([GEO, {'rim'}])) && Dor <= 0
         {label.zp, floor(2.5 + 2 * p.rim) + 1});
     fitWhy = say('planetary_reason_fit');
 end
-% the planet-ring mesh has an involute only with the ring's tip outside its base circle
+% the planet-ring mesh: the ring's tip has to keep clear of the planet's root fillet.
+% The contact starts on the planet's flank at g_f, on the line of action from its base
+% tangent point, and the involute the rack cut reaches down to g_Ff (ISO 21771-1:2024,
+% (79), (101), (256)); the ring's tip that meets it exactly is d_Na,r =
+% sqrt((2 (a sin α_t + g_Ff))² + d_b,r²) ((82), (89)), never below the base circle and
+% never above the reference circle. An unshifted ring with a full addendum meets the
+% root fillet of a planet the ISO 53 A rack cut, so a ring tip left empty is the full
+% addendum shortened to d_Na,r (rounded up to 0.01 mm). The mesh has an involute only
+% with the ring's tip outside its base circle, and ISO 6336 holds for a contact ratio of
+% at least 1. With interference or a contact ratio below 1 the mesh's rows stay on the
+% page for information; its checks are not evaluated.
 ringWhy = {};
-if isempty(why({'zr', 'm_mm', 'alphan_deg'})) && dar < dbr
-    ringWhy = say('planetary_reason_ring_tip');
+ringRateWhy = {};
+RING = {'zp', 'zr', 'm_mm', 'alphan_deg', 'dar_mm'};
+Gpr = [];
+dNa = NaN;
+if isempty(why(RING(1:4)))
+    pair = struct('z1', zp, 'z2', zr, 'mn', m, 'alpha_n', p.alphan_deg, 'beta', 0, 'b', p.b_mm, ...
+        'x1', 0, 'x2', 0, 'internal', true, 'haP', 1, 'hfP', 1.25, 'rhofP', 0.38, 'aw', [], ...
+        'da1', [], 'da2', []);
+    G0 = gbd.calc.gearpair.geometry(pair);
+    gFf = 0;
+    if isfinite(G0.dFf1)
+        gFf = sqrt(max(G0.dFf1^2 - G0.db1^2, 0)) / 2;
+    end
+    dNa = sqrt((2 * (G0.aw * sin(G0.alpha_wt) + gFf))^2 + G0.db2^2);
+    if ~darGiven
+        dar = max(darFull, ceil(dNa * 100 - 1e-6) / 100);
+    end
+    if dar < dbr
+        ringWhy = say('planetary_reason_ring_tip');
+    elseif isempty(why(RING))
+        pair.da2 = dar;
+        Gpr = gbd.calc.gearpair.geometry(pair);
+        Gpr.gFf1 = gFf;
+        if Gpr.g_f1 < gFf
+            ringRateWhy = say('planetary_reason_ring_root_form');
+        elseif Gpr.eps_alpha < 1
+            ringRateWhy = say('planetary_reason_ring_eps', Gpr.eps_alpha);
+        end
+    end
+end
+if isempty(ringWhy) && ~isempty(why({'dar_mm'}))
+    ringWhy = why({'dar_mm'});
 end
 gate = @(w) pick(w, stageWhy);
-gateRing = @(w) pick(gate(w), ringWhy);
+gateRing = @(w) pick(pick(gate(w), ringWhy), ringRateWhy);
 gateBrg = @(w) pick(pick(w, stageWhy), fitWhy);
 
 % ---------------------------------------------------------------- the design's stage
@@ -149,6 +202,12 @@ brg = struct('L10_mission', NaN, 's0', NaN);
 s = [];
 if isempty(why(GEO)) && coaxial && ~isnan(L.Kgam)
     s = planet_stage(zs, zp, zr, N, m, p.b_mm, p.Ts_Nm, p.ns_rpm, L);
+    if ~isempty(Gpr) && dar ~= darFull
+        % the planet-ring mesh rated again as planet_stage rates it, with the ring's tip
+        % other than the full addendum: its tip diameter and contact ratio change, nothing
+        % else
+        [s.g_pr, s.r_pr, s.rs_pr] = rateRing(s.g_pr, Gpr, Ts_planet(p), s.n_p_rel, L);
+    end
     R = {realOrNaN(s.r_sp), realOrNaN(s.rs_sp); realOrNaN(s.r_pr), realOrNaN(s.rs_pr)};
     brg = s.brg;
     mp = s.m_planet;
@@ -182,17 +241,26 @@ if isempty(why(TEETH))
         [dudley '(22.1), 1076; Lynwander, Gear Drive Systems, 312–313']), ...
         row('coax_d', 'z_r - z_s - 2 z_p', coax, '–', 'coax_d', [dudley '(22.2), 1076'])];
 end
+iso = 'ISO 21771-1:2024, ';
 if isempty(why(GEO))
-    iso = 'ISO 21771-1:2024, ';
     rows = [rows, row('a', 'a', a, 'mm', 'a', [iso '(69), x = 0']), ...
         row('d_s', 'd_s', ds, 'mm', 'd', [iso '(1)']), row('d_p', 'd_p', dp, 'mm', 'd', [iso '(1)']), ...
         row('d_r', 'd_r', zr * m, 'mm', 'd', [iso '(1)']), ...
         row('d_ap', 'd_{ap}', dap, 'mm', 'd_ap', [iso '(36); ISO 53:1998']), ...
-        row('gap', 'g', gap, 'mm', 'gap', [dudley '(22.4), 1077']), ...
-        row('d_ar', 'd_{ar}', dar, 'mm', 'd_ar', [iso '(36); ISO 53:1998'])];
+        row('gap', 'g', gap, 'mm', 'gap', [dudley '(22.4), 1077'])];
+    if darGiven
+        rows(end + 1) = row('d_ar', 'd_{ar}', dar, 'mm', 'd_ar_given', 'ISO 21771-1:2024, 4.6');
+    elseif isfinite(dNa)
+        rows(end + 1) = row('d_ar', 'd_{ar}', dar, 'mm', 'd_ar', [iso '(36), (82), (89); ISO 53:1998']);
+    end
     if isempty(why({'alphan_deg'}))
         rows(end + 1) = row('d_br', 'd_{br}', dbr, 'mm', 'd_br', [iso '4.4.2, (6)']);
     end
+end
+if ~isempty(Gpr)
+    rows = [rows, row('dNf_p', 'd_{Nf,p}', Gpr.dNf1, 'mm', 'dNf_p', [iso '(79), (101)']), ...
+        row('dFf_p', 'd_{Ff,p}', Gpr.dFf1, 'mm', 'dFf_p', [iso '(256)']), ...
+        row('dNa_r', 'd_{Na,r}', dNa, 'mm', 'dNa_r', [iso '(82), (89)'])];
 end
 if isempty(why({'Np', 'Kgam'})) && ~isnan(L.Kgam)
     if isempty(p.Kgam)
@@ -245,7 +313,14 @@ checks(end + 1) = limit('undercut_s', say('planetary_chk_undercut_s'), zs, zlim,
 checks(end + 1) = limit('undercut_p', say('planetary_chk_undercut_p'), zp, zlim, '–', 'min', ...
     why({'zp', 'alphan_deg'}));
 checks(end + 1) = limit('ring_tip', say('planetary_chk_ring_tip'), dar, dbr, 'mm', 'min', ...
-    why({'zr', 'm_mm', 'alphan_deg'}));
+    why(RING));
+if isempty(Gpr)
+    checks(end + 1) = limit('ring_root_form', say('planetary_chk_ring_root_form'), NaN, NaN, 'mm', ...
+        'min', pick(why(RING), say('planetary_reason_ring_tip')));
+else
+    checks(end + 1) = limit('ring_root_form', say('planetary_chk_ring_root_form'), Gpr.g_f1, ...
+        Gpr.gFf1, 'mm', 'min', {});
+end
 tags = {'sp', 'pr'};
 gates = {gate, gateRing};
 for j = 1:2
@@ -311,10 +386,26 @@ if any(strcmp({G.state}, 'finding'))
     warnings(end + 1) = gbd.calc.warn('planetary_neighbour', 'Np', 'warning', ...
         say('planetary_neighbour_msg', gap, need), action);
 end
-% like the assembly advice, the ring's advice waits for coaxiality
-if strcmp(state('ring_tip'), 'finding') && ~strcmp(state('coaxial'), 'finding')
-    warnings(end + 1) = warnOf('planetary_ring_tip', 'zr', 'warning', {dar, dbr}, ...
-        {label.zr, zrmin, p.alphan_deg});
+% a ring's tip given inside its base circle: d_Na,r lies outside it
+if strcmp(state('ring_tip'), 'finding')
+    warnings(end + 1) = warnOf('planetary_ring_tip', 'dar_mm', 'warning', {dar, dbr}, ...
+        {label.dar_mm, rounded(dNa, 'up')});
+end
+if strcmp(state('ring_root_form'), 'finding')
+    % the ring's tip that meets the planet's root form circle exactly: g_f = g_Ff,
+    % d_Na,r = sqrt((2 (a sin α_t + g_Ff))² + d_b,r²) (ISO 21771-1:2024, (82), (89))
+    warnings(end + 1) = gbd.calc.warn('planetary_ring_root_form', 'dar_mm', 'warning', ...
+        say('planetary_ring_root_form_msg', dar, dNa), ...
+        say('planetary_ring_root_form_action', label.dar_mm, rounded(dNa, 'up'), m * zr));
+end
+if ~isempty(Gpr) && Gpr.g_f1 >= Gpr.gFf1 && Gpr.eps_alpha < 1
+    % the ring's tip that gives ε_α = 1: e_r = e_p + a sin α_t − p_bt ((94), (113))
+    e1 = sqrt(Gpr.da1^2 - Gpr.db1^2) / 2;
+    e2 = e1 + Gpr.aw * sin(Gpr.alpha_wt) - pi * m * cos(Gpr.alpha_t);
+    warnings(end + 1) = gbd.calc.warn('planetary_ring_eps', 'dar_mm', 'warning', ...
+        say('planetary_ring_eps_msg', Gpr.eps_alpha), ...
+        say('planetary_ring_eps_action', label.dar_mm, rounded(2 * sqrt((Gpr.db2 / 2)^2 + e2^2), 'down'), ...
+        rounded(dNa, 'up')));
 end
 U = {'undercut_s', 'zs', zs, 'planetary_name_sun'; 'undercut_p', 'zp', zp, 'planetary_name_planet'};
 for k = 1:2
@@ -614,6 +705,37 @@ k = base.Kgam(base.N_list == N);
 if isempty(k)
     k = NaN;
 end
+end
+
+function T = Ts_planet(p)
+% The torque on a planet in one mesh [N·m], as legacy planet_stage takes it: T_s/N z_p/z_s.
+T = p.Ts_Nm / p.Np * p.zp / p.zs;
+end
+
+function [g, r, rs] = rateRing(g, G, Tp, nrel, L)
+% The planet-ring mesh of legacy planet_stage rated again by iso6336_lite with the ring's
+% tip and the contact ratio of the geometry G (gbd.calc.gearpair.geometry): g its legacy
+% geometry, Tp the planet's torque [N·m], nrel the planet's speed in the carrier [rpm],
+% L the legacy inputs. The factors are those planet_stage gives the mesh.
+g.da2 = G.da2;
+g.eps_alpha = G.eps_alpha;
+f = L.f;
+f.Kgam = L.Kgam;
+f.YM1 = L.YM_planet;
+f.sHlim2 = L.ring_sHlim;
+f.sFlim2 = L.ring_sFlim;
+fs = f;
+fs.ZNT = L.ZNT_static;
+fs.YNT = L.YNT_static;
+fs.ZNT2 = L.ring_ZNT_static;
+fs.YNT2 = L.ring_YNT_static;
+r = iso6336_lite(g, Tp, nrel, f);
+rs = iso6336_lite(g, L.K_over * Tp, nrel, fs);
+end
+
+function t = rounded(x, direction)
+% x in the number format of each language, rounded the safe way, {tr, en}.
+t = {gbd.ui.fmt(x, 'tr', 'Round', direction), gbd.ui.fmt(x, 'en', 'Round', direction)};
 end
 
 function r = realOrNaN(r)

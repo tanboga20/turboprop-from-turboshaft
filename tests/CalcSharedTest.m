@@ -122,6 +122,47 @@ classdef CalcSharedTest < matlab.unittest.TestCase
             tc.verifyWarningFree(@() gbd.calc.validateOut(out, S));
         end
 
+        function testCheckInputsRejectsAFractionOfAWholeNumber(tc)
+            % an input marked whole (integer true) takes whole values only: a fraction is an
+            % error on its field naming the whole values next to it within its range; a
+            % value out of range gets the range warning first
+            S = stubcalc.spec();
+            [S.inputs.integer] = deal(false);
+            k = strcmp({S.inputs.id}, 'd_mm');
+            S.inputs(k).integer = true;
+            in = gbd.calc.defaults(S);
+            [w, bad] = gbd.calc.shared.checkInputs(in, S);
+            tc.verifyEmpty(w);
+            tc.verifyEmpty(bad);
+            in.d_mm = 60.4;
+            [w, bad] = gbd.calc.shared.checkInputs(in, S);
+            tc.verifyEqual({w.code, w.field, w.severity}, {'calc_input_integer', 'd_mm', 'error'});
+            tc.verifyEqual(bad, {'d_mm'});
+            tc.verifySubstring(w.msg_tr, 'tam sayı');
+            tc.verifySubstring(w.msg_en, 'whole number');
+            tc.verifySubstring(w.msg_en, gbd.ui.fmt(60.4, 'en'));
+            tc.verifySubstring(w.action_tr, [gbd.ui.fmt(60, 'tr') ' ya da ' gbd.ui.fmt(61, 'tr')]);
+            tc.verifySubstring(w.action_en, [gbd.ui.fmt(60, 'en') ' or ' gbd.ui.fmt(61, 'en')]);
+            % a whole number written as a decimal is a whole number
+            in.d_mm = 60.0;
+            tc.verifyEmpty(gbd.calc.shared.checkInputs(in, S));
+            % the whole values named stay within the range
+            S.inputs(k).lo = 5.2;
+            in.d_mm = 5.5;
+            w = gbd.calc.shared.checkInputs(in, S);
+            tc.verifyEqual(w.code, 'calc_input_integer');
+            tc.verifyEqual(w.action_en, 'Shaft diameter: enter a whole number, for example 6.');
+            % out of range: the range warning
+            in.d_mm = 600.5;
+            tc.verifyEqual(gbd.calc.shared.checkInputs(in, S).code, 'calc_input_high');
+            % the page definition: the flag is true only on a number
+            gbd.calc.validateSpec(S);
+            S.inputs(strcmp({S.inputs.id}, 'gear_steel')).integer = true;
+            tc.verifyError(@() gbd.calc.validateSpec(S), 'gbd:calc:spec');
+            S.inputs(strcmp({S.inputs.id}, 'gear_steel')).integer = 'yes';
+            tc.verifyError(@() gbd.calc.validateSpec(S), 'gbd:calc:spec');
+        end
+
         function testOverallState(tc)
             c = @(state) gbd.calc.check('c', {'a', 'b'}, state, 1, 1, '', {'neden', 'reason'});
             tc.verifyEqual(gbd.calc.shared.overallState({}), 'not_evaluated');
@@ -168,6 +209,24 @@ classdef CalcSharedTest < matlab.unittest.TestCase
             h = gbd.calc.shared.headline({'Güvenlik', 'Safety'}, [], '–', c('not_evaluated'));
             tc.verifyTrue(isnan(h.value));
             tc.verifyEqual(h.state, 'not_evaluated');
+            % no load: an infinite safety is no value, never Inf, and nothing is judged
+            h = gbd.calc.shared.headline({'Güvenlik', 'Safety'}, Inf, '–', c('pass'));
+            tc.verifyTrue(isnan(h.value));
+            tc.verifyEqual(h.state, 'not_evaluated');
+            h = gbd.calc.shared.headline({'Güvenlik', 'Safety'}, Inf, '–', [c('pass'), c('finding')]);
+            tc.verifyEqual(h.state, 'finding');
+        end
+
+        function testLimitCheckWithoutLoad(tc)
+            % a safety or a life without load is +Inf: not evaluated, with the reason that
+            % there is no load; an infinite value against an upper limit stays a finding
+            L = {'Güvenlik', 'Safety'};
+            c = gbd.calc.shared.limitCheck('S', L, Inf, 1.2, '–', 'min', {});
+            tc.verifyEqual(c.state, 'not_evaluated');
+            tc.verifyTrue(isnan(c.value));
+            tc.verifyEqual({c.reason_tr, c.reason_en}, gbd.calc.shared.say('calc_reason_no_load'));
+            tc.verifyFalse(contains(c.reason_en, 'Inf'));
+            tc.verifyEqual(gbd.calc.shared.limitCheck('p', L, Inf, 100, 'MPa', 'max', {}).state, 'finding');
         end
 
         function testWaltherFit(tc)

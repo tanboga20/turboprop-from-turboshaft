@@ -8,12 +8,16 @@ calc_input_low;%s izinli aralığın altında (en az %s).;%s is below its allowe
 calc_input_low_action;%s: değeri artırın (en az %s).;%s: increase the value (at least %s).
 calc_input_high;%s izinli aralığın üstünde (en çok %s).;%s is above its allowed range (at most %s).
 calc_input_high_action;%s: değeri azaltın (en çok %s).;%s: decrease the value (at most %s).
+calc_input_integer;"%s bir tam sayı olmalı; girilen değer %s.";"%s must be a whole number; the value entered is %s."
+calc_input_integer_action;%s: bir tam sayı girin, örneğin %s ya da %s.;%s: enter a whole number, for example %s or %s.
+calc_input_integer_action1;%s: bir tam sayı girin, örneğin %s.;%s: enter a whole number, for example %s.
 calc_input_choice;%s için seçilen değer listede yok.;The value chosen for %s is not in its list.
 calc_input_choice_action;%s: listeden bir değer seçin.;%s: choose a value from the list.
 calc_input_table;%s tablosu boş ya da boş, sayı olmayan veya negatif bir hücre tutuyor.;The table %s is empty or holds an empty, non-numeric or negative cell.
 calc_input_table_action;%s: her hücreye sıfır ya da daha büyük bir sayı girin.;%s: enter zero or a larger number in every cell.
 calc_reason_min;Gereken: değer ≥ sınır (değer %s, sınır %s).;Required: value ≥ limit (value %s, limit %s).
 calc_reason_max;Gereken: değer ≤ sınır (değer %s, sınır %s).;Required: value ≤ limit (value %s, limit %s).
+calc_reason_no_load;Yük yok: değerin bir sınırı yok, değerlendirilecek bir şey kalmıyor.;No load: the value has no bound, so there is nothing to judge.
 calc_part_mesh;%s. kademe: %s (%s);Stage %s: %s (%s)
 calc_part_pair;pinyon–çark;pinion–gear
 calc_part_pair_sp;güneş–planet;sun–planet

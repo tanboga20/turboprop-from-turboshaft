@@ -399,7 +399,7 @@ part_M3_m_pinion_1;Giriş pinyonu;Input pinion
 part_M3_m_gear_2;Ara mil çarkları (2);Idler gears (2)
 part_M3_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)
 part_M3_m_gear_4;Çıkış çarkı (pervane milinde);Output gear (on the propeller shaft)
-cause_offset;%s, offset_min_mm = %s mm → düşürün: en çok %s mm (boşluk, açı ve fazlama kurallarını sağlayan en büyük eksen kaçıklığı).;%s, offset_min_mm = %s mm → decrease it: at most %s mm (the largest axis offset that meets the clearance, angle and phasing rules).
+cause_offset;%s offset_min = %s mm → düşürün: en çok %s mm (boşluk, açı ve fazlama kurallarını sağlayan en büyük eksen kaçıklığı).;%s offset_min = %s mm → decrease it: at most %s mm (the largest axis offset that meets the clearance, angle and phasing rules).
 val_no_data;veri yok;no data
 val_no_stage_ratio;yayımlanmış kademe oranı yok;no published stage ratio
 val_free_rank;serbest koşu (mimari otomatik, eksen farketmez): %s sırası %d, %d aday sıralandı;free run (architecture automatic, either axis): %s ranks %d, %d candidates ranked

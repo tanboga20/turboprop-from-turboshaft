@@ -400,23 +400,26 @@ end
 
 function [tr, en] = inputProblem(reg)
 % Messages when the registry has conflicts or a blank required input; '' when the
-% inputs are fit for a run.
+% inputs are fit for a run. The inputs are named by their labels, and the reasons of the
+% registry are written with gbd.ui.readableText, so that no parameter id is shown.
 tr = '';
 en = '';
 C = reg.conflicts();
+defs = gbd.params.definitions();
+label = @(ids, lang) strjoin(cellfun(@(id) defs(strcmp({defs.id}, id)).(['label_' lang]), ids, ...
+    'UniformOutput', false), ', ');
 if ~isempty(C)
     lines_tr = cell(1, numel(C));
     lines_en = cell(1, numel(C));
     for k = 1:numel(C)
-        ids = strjoin([{C(k).id}, reshape(C(k).with, 1, [])], ', ');
-        lines_tr{k} = sprintf('- %s: %s', ids, C(k).msg_tr);
-        lines_en{k} = sprintf('- %s: %s', ids, C(k).msg_en);
+        ids = [{C(k).id}, reshape(C(k).with, 1, [])];
+        lines_tr{k} = sprintf('- %s: %s', label(ids, 'tr'), gbd.ui.readableText(C(k).msg_tr, 'tr'));
+        lines_en{k} = sprintf('- %s: %s', label(ids, 'en'), gbd.ui.readableText(C(k).msg_en, 'en'));
     end
     tr = ['Parametreler çelişiyor, hesap çalışmadı:' newline strjoin(lines_tr, newline)];
     en = ['Parameters conflict, the run did not start:' newline strjoin(lines_en, newline)];
     return
 end
-defs = gbd.params.definitions();
 for k = 1:3
     if reg.stepComplete(k)
         continue
@@ -427,8 +430,8 @@ for k = 1:3
         tr = sprintf('%d. adım tamamlanmadı: değer aralığı tanımsız.', k);
         en = sprintf('Step %d is not complete: a value range is undefined.', k);
     else
-        tr = sprintf('%d. adım tamamlanmadı, boş girdiler: %s.', k, strjoin(blank, ', '));
-        en = sprintf('Step %d is not complete, blank inputs: %s.', k, strjoin(blank, ', '));
+        tr = sprintf('%d. adım tamamlanmadı, boş girdiler: %s.', k, label(blank, 'tr'));
+        en = sprintf('Step %d is not complete, blank inputs: %s.', k, label(blank, 'en'));
     end
     return
 end

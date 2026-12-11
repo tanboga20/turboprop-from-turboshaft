@@ -195,8 +195,8 @@ classdef M3Test < matlab.unittest.TestCase
             d = defs(strcmp({defs.id}, 'offset_min_mm'));
             res = gbd.run(ct7Like('offset_min_mm', 2000));
             tc.verifyFalse(res.ok);
-            tc.verifySubstring(res.message_en, [d.label_en ', offset_min_mm = 2,000.00 mm → decrease it: at most ']);
-            tc.verifySubstring(res.message, [d.label_tr ', offset_min_mm = 2.000,00 mm → düşürün: en çok ']);
+            tc.verifySubstring(res.message_en, [d.label_en ' offset_min = 2,000.00 mm → decrease it: at most ']);
+            tc.verifySubstring(res.message, [d.label_tr ' offset_min = 2.000,00 mm → düşürün: en çok ']);
             X = regexp(res.message_en, 'at most ([\d,]+\.\d\d) mm', 'tokens', 'once');
             tc.assertNotEmpty(X, res.message_en);
             X = gbd.ui.parseNum(X{1}, 'en');

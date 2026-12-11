@@ -17,9 +17,9 @@ function verifyTraceTexts(tc, E)
 %       table, figure, chapter, equation or PDF page in the words of the language
 %       ("SAE 710433, Tablo 2, PDF s. 5", "SAE 710433, Table 2, PDF p. 5");
 %     - its title, notes and reference, in both languages, name no function of the
-%       code (toLegacyInputs) and no parameter id (m_max_kg, T_prop_Nm, P_MC_kW,
-%       prop_config: a word ending in _Nm, _kg or _kW): an input reads by its label
-%       (gbd.params.definitions), a quantity by its symbol (m_max). Two deliberate
+%       code (toLegacyInputs) and no parameter id (rawIds: every id of
+%       gbd.params.definitions, such as m_max_kg, offset_min_mm or gear_steel): an
+%       input reads by its label, a quantity by its symbol (m_max). Two deliberate
 %       exceptions: a reference that cites the app's own rule names the row it cites
 %       after the function ("gbd.params.definitions, T_design_Nm"), as a code path is
 %       cited; and the source column of the input rows ("parametre: m_max_kg") is not
@@ -55,11 +55,11 @@ for k = 1:numel(E)
     % no function of the code and no parameter id in the title, the notes and the
     % reference (the exceptions are those of the help: a row of gbd.params.definitions
     % that a reference cites, and the source column, which is not checked here)
-    for t = {e.title_tr, e.title_en, e.note_tr, e.note_en, ...
-            regexprep(e.reference_tr, 'gbd\.params\.definitions, \w+', ''), ...
-            regexprep(e.reference_en, 'gbd\.params\.definitions, \w+', '')}
-        tc.verifyFalse(contains(t{1}, 'toLegacyInputs'), [e.id ': ' t{1}]);
-        tc.verifyEmpty(regexp(t{1}, '\w_(Nm|kg|kW)\>|prop_config', 'match'), [e.id ': ' t{1}]);
+    for lang = {'tr', 'en'}
+        for f = {'title', 'note', 'reference'}
+            t = regexprep(e.([f{1} '_' lang{1}]), 'gbd\.params\.definitions, \w+', '');
+            tc.verifyEmpty(rawIds(t, lang{1}), [e.id ' ' f{1} '_' lang{1} ': ' t]);
+        end
     end
     numbering = '(Şekil|Tablo|denklem|bölüm|Figure|Table|equation|chapter|Section) \d+(\.\d+)+';
     patent = 'US \d,\d{3},\d{3}';           % a US patent number groups its digits in both languages

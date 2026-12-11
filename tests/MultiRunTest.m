@@ -437,6 +437,43 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyFalse(res.ok);
             tc.verifyEqual(res.message_en, 'Unknown parameter fields: no_such_input.');
         end
+
+        function testMessagesNameNoParameterId(tc)
+            % the messages a reader sees name every input by its label, never by its id
+            % (rawIds): those of inputs in conflict and of a blank input (gbd.run), the
+            % conflict list of the app (gbd.ui.conflictHtml), and the messages and
+            % candidate reasons of runs that the mass limit or the minimum axis offset
+            % stops (gbd.arch.select.emptyMessage, gbd.arch.select.causes). The messages
+            % about a field of a struct that gbd.run cannot take (an unknown field, a value
+            % of the wrong kind) name the field as the caller wrote it, and are not checked
+            regs = {studyRegistry(), studyRegistry(), studyRegistry()};
+            regs{1}.set('n_prop_rpm', 1750);                  % above the tip Mach limit
+            regs{2}.set('architecture', 'M4'); regs{2}.set('axis_layout', 'offset');
+            regs{2}.set('prop_rotation', 'opposite');          % M4 is coaxial, turns the same way
+            regs{3}.set('L10_req_h', []);                      % a required input left blank
+            runs = cellfun(@gbd.run, regs, 'UniformOutput', false);
+            S = gbd.lib.studyCase(); S.m_max_kg = 10;
+            runs{end + 1} = gbd.run(S);
+            S = gbd.lib.studyCase(); S.offset_min_mm = 2000;
+            runs{end + 1} = gbd.run(S);
+            for k = 1:numel(runs)
+                res = runs{k};
+                tc.verifyFalse(res.ok, sprintf('case %d', k));
+                tc.verifyEmpty(rawIds(res.message, 'tr'), res.message);
+                tc.verifyEmpty(rawIds(res.message_en, 'en'), res.message_en);
+                for c = reshape(res.candidates, 1, [])
+                    tc.verifyEmpty(rawIds(c.reason_tr, 'tr'), c.reason_tr);
+                    tc.verifyEmpty(rawIds(c.reason_en, 'en'), c.reason_en);
+                end
+            end
+            for k = 1:2
+                for lang = {'tr', 'en'}
+                    [~, lines] = gbd.ui.conflictHtml(regs{k}, regs{k}.conflicts(), lang{1});
+                    tc.assertNotEmpty(lines);
+                    tc.verifyEmpty(rawIds(strjoin(lines, newline), lang{1}), strjoin(lines, newline));
+                end
+            end
+        end
     end
 end
 

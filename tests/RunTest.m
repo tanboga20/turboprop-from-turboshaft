@@ -37,9 +37,12 @@ classdef RunTest < matlab.unittest.TestCase
             S = tc.Reg.toStruct(); S.n_prop_rpm = 1750;
             res = gbd.run(S);
             tc.verifyFalse(res.ok);
-            tc.verifySubstring(res.message, 'M_tip');
-            tc.verifySubstring(res.message_en, 'M_tip');
-            tc.verifySubstring(res.message, 'n_prop_rpm');
+            % the inputs by their labels, never by their ids
+            tc.verifySubstring(res.message, labelOf('M_tip_max', 'tr'));
+            tc.verifySubstring(res.message_en, labelOf('M_tip_max', 'en'));
+            tc.verifySubstring(res.message, labelOf('n_prop_rpm', 'tr'));
+            tc.verifySubstring(res.message_en, labelOf('n_prop_rpm', 'en'));
+            tc.verifyEmpty(rawIds(res.message, 'tr')); tc.verifyEmpty(rawIds(res.message_en, 'en'));
         end
 
         function testSummaryHasMass(tc)
@@ -111,16 +114,20 @@ classdef RunTest < matlab.unittest.TestCase
             res = gbd.run(reg);
             tc.verifyFalse(res.ok);
             tc.verifyEqual(res.revision, reg.revision());
-            tc.verifySubstring(res.message, 'M_tip_max');
+            tc.verifySubstring(res.message, labelOf('M_tip_max', 'tr'));
             tc.verifyEmpty(res.R);
             tc.verifyEmpty(res.trace);
             % both messages list the input in conflict and the inputs it conflicts with
+            % (each by its label)
             C = reg.conflicts();
-            ids = strjoin([{C(1).id}, C(1).with], ', ');
-            tc.verifySubstring(res.message, ['- ' ids ': ']);
-            tc.verifySubstring(res.message_en, ['- ' ids ': ']);
-            tc.verifySubstring(res.message, 'h_cruise_m');          % named only in that list
+            ids = [{C(1).id}, C(1).with];
+            tc.verifySubstring(res.message, ['- ' strjoin(cellfun(@(id) labelOf(id, 'tr'), ids, ...
+                'UniformOutput', false), ', ') ': ']);
+            tc.verifySubstring(res.message_en, ['- ' strjoin(cellfun(@(id) labelOf(id, 'en'), ids, ...
+                'UniformOutput', false), ', ') ': ']);
+            tc.verifySubstring(res.message, labelOf('h_cruise_m', 'tr'));   % named only in that list
             tc.verifyFalse(contains(C(1).msg_tr, 'h_cruise_m'));
+            tc.verifyEmpty(rawIds(res.message, 'tr')); tc.verifyEmpty(rawIds(res.message_en, 'en'));
         end
 
         % ---- stops before M1
@@ -147,9 +154,9 @@ classdef RunTest < matlab.unittest.TestCase
             S = tc.Reg.toStruct(); S.D_prop_m = [];
             res = gbd.run(S);
             tc.verifyFalse(res.ok);
-            tc.verifySubstring(res.message, 'D_prop_m');
+            tc.verifySubstring(res.message, ['boş girdiler: ' labelOf('D_prop_m', 'tr') '.']);
             tc.verifySubstring(res.message, '1. adım');
-            tc.verifySubstring(res.message_en, 'D_prop_m');
+            tc.verifySubstring(res.message_en, ['blank inputs: ' labelOf('D_prop_m', 'en') '.']);
             tc.verifySubstring(res.message_en, 'Step 1');
             tc.verifyEmpty(res.R);
             tc.verifyEmpty(res.trace);
@@ -462,4 +469,10 @@ for j = 1:3
 end
 [~, k] = min(cell2mat(rows(:, 3)) ./ cell2mat(rows(:, 4)));
 [name, shaft, value, limit] = rows{k, :};
+end
+
+function s = labelOf(id, lang)
+% The label of input id in lang (gbd.params.definitions).
+defs = gbd.params.definitions();
+s = defs(strcmp({defs.id}, id)).(['label_' lang]);
 end

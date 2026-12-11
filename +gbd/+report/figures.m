@@ -188,7 +188,8 @@ for g = 1:numel(groups)
     text(ax, 0, heads(g), rows(find(strcmp({rows.group}, groups{g}), 1)).heading, 'FontWeight', 'bold', ...
         'FontSize', 11, 'VerticalAlignment', 'middle', 'HorizontalAlignment', 'left');
 end
-set(ax, 'YDir', 'reverse', 'YTick', y, 'YTickLabel', {rows.quantity}, 'TickLabelInterpreter', 'none', ...
+set(ax, 'YDir', 'reverse', 'YTick', y, 'YTickLabel', cellfun(@(q) gbd.ui.prose(q, 'plain'), ...
+    {rows.quantity}, 'UniformOutput', false), 'TickLabelInterpreter', 'none', ...
     'FontSize', 10.5, 'Box', 'off');
 xlim(ax, [0, xmax]);
 ylim(ax, [0.6, at + 0.6]);
@@ -216,7 +217,8 @@ notes = wrapped(T.fig_arch_note, 120, '');
 if ~isempty(dropped)
     notes{end + 1} = T.fig_arch_dropped;
     for c = reshape(dropped, 1, [])
-        notes = [notes, wrapped(sprintf('- %s: %s', c.code, gbd.arch.reasonText(c, lang)), 120, '    ')]; %#ok<AGROW>
+        notes = [notes, wrapped(sprintf('- %s: %s', c.code, gbd.ui.prose(gbd.arch.reasonText(c, lang), ...
+            'plain')), 120, '    ')]; %#ok<AGROW>
     end
 end
 top = 90 + 17 * numel(notes);                % title and the lines under it [px]
@@ -233,7 +235,7 @@ for k = 1:n
     text(ax, m(k) + 0.01 * max(m), y(k), sprintf('%.2f kg', m(k)), 'VerticalAlignment', 'middle', ...
         'FontSize', 10.5);
 end
-labels = arrayfun(@(r) sprintf('%s · %s', r.code, r.short), rows, 'UniformOutput', false);
+labels = arrayfun(@(r) gbd.ui.prose(sprintf('%s · %s', r.code, r.short), 'plain'), rows, 'UniformOutput', false);
 set(ax, 'YDir', 'reverse', 'YTick', y, 'YTickLabel', labels, 'TickLabelInterpreter', 'none', ...
     'FontSize', 11, 'Box', 'off', 'TitleHorizontalAlignment', 'left');
 ylim(ax, [0.4, n + 0.6]);

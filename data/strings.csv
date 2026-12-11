@@ -34,7 +34,7 @@ html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardak
 html_params;Girdiler ve kısıtlar;Inputs and constraints
 html_parameter;Parametre;Parameter
 html_compare;Mimarilerin karşılaştırması;Architectures compared
-html_compare_note;"Sıra, hesap izindeki arch.select adımının kuralıdır; Δm, en hafif sıralanan adaydan kütle farkıdır. Kütle modeli kabadır ve kalibre edilmemiştir: küçük bir kütle farkı kesin bir üstünlük değildir.";"The order is the rule of the arch.select step of the calculation trace; Δm is the mass above the lightest ranked candidate. The mass model is rough and uncalibrated: a small mass difference is no sure advantage."
+html_compare_note;"Sıra, hesap izindeki seçim adımının kuralıdır; Δm, en hafif sıralanan adaydan kütle farkıdır. Kütle modeli kabadır ve kalibre edilmemiştir: küçük bir kütle farkı kesin bir üstünlük değildir.";"The order is the rule of the selection step of the calculation trace; Δm is the mass above the lightest ranked candidate. The mass model is rough and uncalibrated: a small mass difference is no sure advantage."
 html_code;Kod;Code
 html_architecture;Mimari;Architecture
 html_state;Durum;State
@@ -53,6 +53,11 @@ prefix_parameter;parametre:;parameter:
 prefix_assumption;varsayım:;assumption:
 prefix_trace;iz:;trace:
 prefix_app;uygulamanın varsayımı:;assumption of the app:
+prefix_earlier;önceki çalışmanın varsayımı:;assumption of the earlier project:
+src_app_catalog;uygulamanın mimari kataloğu;the architecture catalogue of the app
+src_app_calc;uygulamanın hesabı;calculation of the app
+src_step;%d. adım;step %d
+src_step_other;başka bir adım;another step
 src_not_given;(verilmedi);(not given)
 srcnote_1;ISA, deniz seviyesi (gbd.phys.isa);ISA, sea level (gbd.phys.isa)
 srcnote_2;arama aralığı;search range
@@ -122,7 +127,7 @@ fig_minimum;en düşük değer (sınır);minimum (limit)
 fig_selected;Seçilen tasarım.;Selected design.
 fig_trace_design;"Hesap tamamlanmadı; değerler hesap izindeki tasarımındır.";"The run did not complete; the values are those of the design in the trace."
 fig_arch_title;Mimariler: seçilen tasarımlarının toplam kütlesi;Architectures: total mass of their selected designs
-fig_arch_note;"Gölgeli bandın içindekiler en hafif kadar hafif sayılır; sıra, hesap izindeki arch.select adımının kuralıdır. Kütle modeli kabadır ve kalibre edilmemiştir.";"The candidates within the shaded band count as light as the lightest; the order is the rule of the arch.select step of the calculation trace. The mass model is rough and uncalibrated."
+fig_arch_note;"Gölgeli bandın içindekiler en hafif kadar hafif sayılır; sıra, hesap izindeki seçim adımının kuralıdır. Kütle modeli kabadır ve kalibre edilmemiştir.";"The candidates within the shaded band count as light as the lightest; the order is the rule of the selection step of the calculation trace. The mass model is rough and uncalibrated."
 fig_arch_dropped;Elenen ve düşen adaylar:;Screened out and failed candidates:
 fig_arch_shown;gösterilen (sırada birinci);shown (first in the order)
 fig_arch_ranked;sıralanan öteki adaylar;other ranked candidates

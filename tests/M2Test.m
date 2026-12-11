@@ -683,7 +683,8 @@ classdef M2Test < matlab.unittest.TestCase
                 'gbd.arch.m2.run (değerlendirilen geçerli tasarımlar)');
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             html = fileread(gbd.report.writeHtml(tc.Res, fullfile(folder, 'en'), 'en'), 'Encoding', 'UTF-8');
-            tc.verifySubstring(html, 'gbd.arch.m2.run (evaluated valid designs)');
+            tc.verifySubstring(html, 'calculation of the app: evaluated valid designs');
+            tc.verifyFalse(contains(html, 'gbd.arch.m2.run'));
             teeth = entryOf(tc.Res.trace, 'teeth.rules');
             tc.verifyTrue(any(contains(teeth.guide_tr.method, ['(gbd.arch.m2.pairs). Kademe numarası alt indis ' ...
                 'olarak yazılır: N,1 birinci, N,2 ikinci kademenin planet sayısıdır; iki parçalı bir alt indiste ' ...

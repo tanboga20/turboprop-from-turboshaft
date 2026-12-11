@@ -932,7 +932,8 @@ classdef GuideTest < matlab.unittest.TestCase
             tc.verifyEqual(e.inputs.source{row}, ...
                 'parametre: gear_steel (ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML)');
             tc.verifySubstring(textOf(gbd.report.entryHtml(e, 1, 'en', [], 'lang')), ...
-                'parameter: gear_steel (ISO 6336-5:2016, case-carburised steel, quality grade ML)');
+                ['parameter: ' gbd.ui.readableText('gear_steel', 'en') ...
+                ' (ISO 6336-5:2016, case-carburised steel, quality grade ML)']);
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), 'σ_Hlim = 1.300 ve σ_Flim = 312 MPa');
             tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'grade ML');
             tc.verifyFalse(contains(strjoin(e.guide_en.assumptions, ' '), 'core hardness'));

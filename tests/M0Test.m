@@ -299,7 +299,7 @@ classdef M0Test < matlab.unittest.TestCase
             st = entryOf(res.trace, 'stage1').inputs;
             tc.verifyEqual(st.source{strcmp(st.name, 'K_γ')}, 'varsayım: rgb_inputs.f.Kgam (tek güç yolu)');
             tc.verifySubstring(textOf(gbd.report.entryHtml(entryOf(res.trace, 'stage1'), 6, 'en', [], 'lang')), ...
-                'assumption: rgb_inputs.f.Kgam (one power path)');
+                'assumption of the earlier project: rgb_inputs.m (one power path)');
         end
 
         function testMassAndHousingEqualAnIndependentComputation(tc)

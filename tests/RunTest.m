@@ -412,7 +412,8 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifyFalse(contains([e.note_tr e.note_en], 'NaN'));
             tc.verifySubstring(e.note_tr, 'tire (—)');
             tc.verifySubstring(e.note_en, 'a dash (—)');
-            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), '<td>m_total,N=3</td><td class="num">—</td>');
+            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), ...
+                ['<td>' gbd.ui.prose('m_total,N=3', 'html') '</td><td class="num">—</td>']);
         end
 
         function testGearSteelGradeSetsBothFatigueLimits(tc)

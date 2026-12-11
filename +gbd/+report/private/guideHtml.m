@@ -33,8 +33,8 @@ end
 function s = itemHtml(item)
 % One item: its first line as prose, each further line a relation.
 lines = strsplit(item, newline);
-s = gbd.ui.typesetHtml(lines{1});
+s = gbd.ui.prose(lines{1}, 'html');
 for k = 2:numel(lines)
-    s = [s '<span class="rel">' gbd.ui.typesetHtml(lines{k}) '</span>']; %#ok<AGROW>
+    s = [s '<span class="rel">' gbd.ui.prose(lines{k}, 'html') '</span>']; %#ok<AGROW>
 end
 end

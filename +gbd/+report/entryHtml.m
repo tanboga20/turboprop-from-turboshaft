@@ -3,6 +3,8 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   html = gbd.report.entryHtml(e, k, lang, img)
 %   html = gbd.report.entryHtml(e, k, lang, img, numbers)
 %   html = gbd.report.entryHtml(e, k, lang, img, numbers, 'IdPrefix', prefix)
+%   html = gbd.report.entryHtml(..., 'Steps', ids)
+%   html = gbd.report.entryHtml(..., 'Cause', cause)
 %   css = gbd.report.entryHtml('css')
 %
 %   e is a trace entry (gbd.trace.Recorder) and k its step number. The section's id is
@@ -22,18 +24,27 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   and reference_tr, or the _en ones), written as the entry holds them, with numbers in
 %   the format of their language, the guide (guide_tr or guide_en: its purpose as
 %   paragraphs, the other parts as lists; the first line of an item as prose, each further
-%   line a relation on its own line; symbols typeset by gbd.ui.typesetHtml), and the
+%   line a relation on its own line; symbols typeset by gbd.ui.prose), and the
 %   fixed texts (html_* of the dictionary,
-%   gbd.ui.str). Sources are citations and stay as written, except that English
-%   translates the Turkish source prefixes, design labels, notes and the words of a
-%   parameter not given of the trace (label_*, prefix_*, srcnote_*, src_not_given). A
-%   note keeps its line breaks (the lines "- <code>: <reason>" of arch.select). A check
-%   shows its operator as a sign: ≥, ≤, =, < or >.
+%   gbd.ui.str). The sources, the note and the reference are shown as a reader reads
+%   them (gbd.report.sourceText, the one place of that rule): English translates the Turkish
+%   source prefixes, design labels, notes and the words of a parameter not given of
+%   the trace (label_*, prefix_*, srcnote_*, src_not_given); a parameter id is its
+%   label, a code name of the app its words, a step of the trace its number in ids (the
+%   entry ids of the trace in order, 'Steps'; {} by default: "another step"), and a
+%   file of the earlier project stays a citation, in code font. A row named after a
+%   parameter of the model (architecture) shows its label (gbd.ui.symbolHtml). Every
+%   symbol of the title, note, reference, sources, quantity names and check names is
+%   typeset (gbd.ui.prose: S<sub>H,min</sub>), so the section shows no underscore. A note keeps
+%   its line breaks (the lines "- <code>: <reason>" of arch.select). A check shows its
+%   operator as a sign: ≥, ≤, =, < or >.
 %   numbers 'point' (default) writes the numbers of the tables with a decimal point and
 %   six significant digits (whole numbers in full; a power of ten outside [0.001, 1e9)),
 %   as the report does; 'lang' writes the same digits in the format of lang
 %   (gbd.ui.fmt), as the app shows them. A value not given (NaN: an optional parameter
-%   left out, whose source says so) reads as a dash. Each number stands next to its
+%   left out, whose source says so) reads as a dash; an infinite value as ∞ with its
+%   reason in lang (infReason: gbd.ui.valueText for cause, 'zero_load' or 'unbounded'
+%   as gbd.ui.causeOf gives it; default 'unbounded'). Each number stands next to its
 %   unit: the unit column of the entry's tables, or for a check the unit of its quantity
 %   in those tables (unitOf). Every inserted text is HTML-escaped. The formula box keeps
 %   within its section; a formula wider than the box scrolls inside it.
@@ -49,7 +60,11 @@ end
 opts = inputParser;
 opts.FunctionName = 'gbd.report.entryHtml';
 opts.addParameter('IdPrefix', '', @(s) (ischar(s) && (isrow(s) || isempty(s))) || (isstring(s) && isscalar(s)));
+opts.addParameter('Steps', {}, @iscellstr);
+opts.addParameter('Cause', 'unbounded', @(c) any(strcmp(c, {'zero_load', 'unbounded'})));
 opts.parse(varargin{:});
+steps = opts.Results.Steps;
+cause = opts.Results.Cause;
 lang = checkLang(lang);
 T = texts(lang);
 if strcmp(numbers, 'point')
@@ -61,27 +76,38 @@ else
 end
 
 parts = {sprintf('<section class="card entry" id="%s">\n<h2><span class="step">%d</span> %s</h2>\n', ...
-    esc([char(opts.Results.IdPrefix) e.id]), k, esc(e.(['title_' lang])))};
+    esc([char(opts.Results.IdPrefix) e.id]), k, typeset(e.(['title_' lang])))};
 if ~isempty(img)
     parts{end + 1} = sprintf('<div class="formula"><img src="%s" width="%d" alt="%s"></div>\n', ...
         img.src, img.width, esc([T.html_formula ': ' e.(['title_' lang])]));
 end
-parts{end + 1} = guideHtml(e.(['guide_' lang]), T);
+g = e.(['guide_' lang]);
+for p = reshape(fieldnames(g), 1, [])
+    g.(p{1}) = cellfun(@(t) gbd.report.sourceText(t, lang, steps), g.(p{1}), 'UniformOutput', false);
+end
+parts{end + 1} = guideHtml(g, T);
 note = e.(['note_' lang]);
 if ~isempty(strtrim(note))
-    parts{end + 1} = sprintf('<p class="note"><span class="label">%s</span> %s</p>\n', esc(T.html_note), esc(note));
+    parts{end + 1} = sprintf('<p class="note"><span class="label">%s</span> %s</p>\n', esc(T.html_note), ...
+        typeset(gbd.report.sourceText(note, lang, steps)));
 end
-parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_inputs), ioTable(e.inputs, true, lang, T, nf));
-parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_outputs), ioTable(e.outputs, false, lang, T, nf));
-parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_checks), checkTable(e, T, nf));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_inputs), ioTable(e.inputs, true, lang, T, nf, steps, cause));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_outputs), ioTable(e.outputs, false, lang, T, nf, steps, cause));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_checks), checkTable(e, T, nf, lang, cause));
 parts{end + 1} = sprintf('<p class="ref"><span class="label">%s</span> %s</p>\n</section>\n', ...
-    esc(T.html_reference), esc(e.(['reference_' lang])));
+    esc(T.html_reference), typeset(gbd.report.sourceText(e.(['reference_' lang]), lang, steps)));
 html = [parts{:}];
+end
+
+function s = typeset(text)
+% A text of the entry in HTML: escaped, its symbols typeset, its file citations in code
+% font.
+s = gbd.ui.prose(text, 'html');
 end
 
 % ---------------------------------------------------------------- tables
 
-function s = ioTable(t, withSource, lang, T, nf)
+function s = ioTable(t, withSource, lang, T, nf, steps, cause)
 head = sprintf('<th>%s</th><th class="num">%s</th><th>%s</th>', esc(T.html_quantity), ...
     esc(T.html_value), esc(T.html_unit));
 if withSource
@@ -90,17 +116,32 @@ end
 rows = cell(1, height(t));
 for r = 1:height(t)
     [v, cls] = valueHtml(t.value{r}, nf);
+    v = [v esc(infReason(t.value{r}, lang, cause))]; %#ok<AGROW>
     cells = sprintf('<td>%s</td><td class="%s">%s</td><td class="unit">%s</td>', ...
-        esc(t.name{r}), cls, v, esc(t.unit{r}));
+        nameHtml(t.name{r}, lang), cls, v, esc(t.unit{r}));
     if withSource
-        cells = [cells sprintf('<td class="src">%s</td>', esc(sourceText(t.source{r}, lang)))]; %#ok<AGROW>
+        cells = [cells sprintf('<td class="src">%s</td>', typeset(gbd.report.sourceText(t.source{r}, lang, steps)))]; %#ok<AGROW>
     end
     rows{r} = sprintf('<tr>%s</tr>\n', cells);
 end
 s = sprintf('<table>\n<thead><tr>%s</tr></thead>\n<tbody>\n%s</tbody>\n</table>\n', head, [rows{:}]);
 end
 
-function s = checkTable(e, T, nf)
+function s = nameHtml(name, lang)
+% The name of an input or output row: a parameter of the model by its label and symbol
+% (gbd.ui.symbolHtml: the row architecture as Mimari), any other name a symbol.
+persistent ids
+if isempty(ids)
+    ids = {gbd.params.definitions().id};
+end
+if any(strcmp(name, ids))
+    s = gbd.ui.symbolHtml(name, lang);
+else
+    s = typeset(name);
+end
+end
+
+function s = checkTable(e, T, nf, lang, cause)
 c = reshape(e.checks, 1, []);
 if isempty(c)
     s = sprintf('<p class="muted">%s</p>\n', esc(T.html_no_checks));
@@ -117,7 +158,8 @@ for j = 1:numel(c)
     end
     rows{j} = sprintf(['<tr class="%s"><td>%s</td><td class="num">%s</td><td class="op">%s</td>' ...
         '<td class="num">%s</td><td class="unit">%s</td><td><span class="badge %s">%s</span></td></tr>\n'], ...
-        cls, esc(c(j).quantity), numHtml(c(j).value, nf), op, numHtml(c(j).limit, nf), ...
+        cls, typeset(c(j).quantity), [numHtml(c(j).value, nf) esc(infReason(c(j).value, lang, cause))], ...
+        op, [numHtml(c(j).limit, nf) esc(infReason(c(j).limit, lang, 'unbounded'))], ...
         esc(unitOf(e, c(j).quantity)), cls, esc(word));
 end
 s = sprintf(['<table>\n<thead><tr><th>%s</th><th class="num">%s</th><th>%s</th><th class="num">%s</th>' ...

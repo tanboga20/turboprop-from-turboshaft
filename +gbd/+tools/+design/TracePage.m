@@ -128,7 +128,8 @@ classdef TracePage < gbd.tools.Page
             P.TraceTree.SelectedNodes = node;
             e = P.Res.trace(k);
             lang = language(P.Ctx);
-            section = gbd.report.entryHtml(e, k, lang, formulaImage(P, e, lang), 'lang');
+            section = gbd.report.entryHtml(e, k, lang, formulaImage(P, e, lang), 'lang', ...
+                'Steps', {P.Res.trace.id});
             P.TraceDetail.HTMLSource = P.pageHtml(section);
         end
     end
@@ -217,7 +218,7 @@ elseif all([e.checks.pass])
 else
     mark = '✗';
 end
-s = sprintf('%s  %d. %s', mark, k, regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''));
+s = sprintf('%s  %d. %s', mark, k, gbd.ui.prose(regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''), 'plain'));
 end
 
 function deleteIfThere(file)

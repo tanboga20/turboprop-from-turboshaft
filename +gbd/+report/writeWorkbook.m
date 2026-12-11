@@ -22,7 +22,10 @@ function file = writeWorkbook(file, res, calcs, lang)
 %     Kütle / Mass              mass
 %     İz / Trace                one row per trace entry: its place, title, formula as
 %                               text (gbd.ui.texText), outputs and reference
-%   then one sheet per calculator, the cells of gbd.report.calcSheet. A trace entry is
+%   then one sheet per calculator, the cells of gbd.report.calcSheet. Every text of the
+%   design sheets is plain, its symbols in the plain form (gbd.ui.prose: zs, SH,min), and
+%   every source and reference reads as the report writes it (sourceText: labels for
+%   ids, no code names, the steps by number). A trace entry is
 %   shown as its title, then its inputs (quantity, value, unit, source), outputs
 %   (quantity, value, unit) and checks (check, value, condition, limit, unit, result),
 %   each under its heading. Numbers are number cells (double); a vector, which no cell
@@ -51,6 +54,7 @@ else
         entryCells(res, {'layout.bearings'}, lang, T), entryCells(res, {'mass'}, lang, T), ...
         traceCells(res, lang, T)};
 end
+cells = cellfun(@plainCells, cells, 'UniformOutput', false);
 for k = 1:numel(calcs)
     c = calcs(k);
     [cells{end + 1}, name] = gbd.report.calcSheet(c.entry, c.spec, c.in, c.out, lang); %#ok<AGROW>
@@ -101,7 +105,7 @@ for k = 1:3
         if strcmp(d.kind, 'derived')
             from = [T.src_computed ': ' gbd.ui.texText(d.formula_tex, lang)];
         elseif isfield(src, d.id) && ~isempty(src.(d.id))
-            from = sourceText(src.(d.id), lang);
+            from = gbd.report.sourceText(src.(d.id), lang);
         else
             from = T.src_none;
         end
@@ -149,7 +153,7 @@ for e = reshape(E, 1, [])
     rows = [rows, {{T.html_inputs}, {T.html_quantity, T.html_value, T.html_unit, T.html_source}}]; %#ok<AGROW>
     for k = 1:height(e.inputs)
         rows{end + 1} = {e.inputs.name{k}, cellValue(e.inputs.value{k}, lang), e.inputs.unit{k}, ...
-            sourceText(e.inputs.source{k}, lang)}; %#ok<AGROW>
+            gbd.report.sourceText(e.inputs.source{k}, lang, {res.trace.id})}; %#ok<AGROW>
     end
     rows = [rows, {{T.html_outputs}, {T.html_quantity, T.html_value, T.html_unit}}]; %#ok<AGROW>
     for k = 1:height(e.outputs)
@@ -189,8 +193,19 @@ for k = 1:numel(E)
         outputs{j} = strtrim(sprintf('%s = %s %s', e.outputs.name{j}, valueText(e.outputs.value{j}, lang), ...
             e.outputs.unit{j}));
     end
-    C(k + 1, :) = {k, e.(['title_' lang]), gbd.ui.texText(e.formula_tex, lang), strjoin(outputs, '; '), ...
-        e.(['reference_' lang])};
+    formula = gbd.ui.prose(strrep(gbd.ui.texText(e.formula_tex, lang), '\_', '_'), 'plain');
+    C(k + 1, :) = {k, e.(['title_' lang]), formula, strjoin(outputs, '; '), ...
+        gbd.report.sourceText(e.(['reference_' lang]), lang, {E.id})};
+end
+end
+
+function C = plainCells(C)
+% The texts of the cells of a design sheet in plain form: every symbol as gbd.ui.prose
+% writes it (zs, SH,min), the file citations as written.
+for k = 1:numel(C)
+    if ischar(C{k}) || isstring(C{k})
+        C{k} = gbd.ui.prose(C{k}, 'plain');
+    end
 end
 end
 

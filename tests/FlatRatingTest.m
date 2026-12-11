@@ -49,6 +49,32 @@ classdef FlatRatingTest < matlab.unittest.TestCase
             tc.verifyTrue(R.status == "not_needed");
         end
 
+        function testMissingInputsNeedThem(tc)
+            % no status without the requirement, no recommendation without the hot-day check
+            R = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, NaN, tc.dT_ct7, 0, NaN);
+            tc.verifyTrue(R.status == "needs_request");
+            tc.verifyTrue(isnan(R.pct_rec));
+            R = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, tc.P_study, NaN, 0, NaN);
+            tc.verifyTrue(R.status == "needs_hot_day");
+            tc.verifyTrue(isnan(R.pct_rec) && isnan(R.P_avail_hot) && isnan(R.pct_min));
+            R = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, NaN, NaN, 0, NaN);
+            tc.verifyTrue(R.status == "needs_request");
+        end
+
+        function testInvalidPctIsNotApplied(tc)
+            for pct = [-5 100 120 Inf]
+                R = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, tc.P_study, tc.dT_ct7, 0, pct);
+                what = sprintf('pct %g', pct);
+                tc.verifyTrue(ismember('flat_pct_invalid', R.notes), what);
+                tc.verifyEqual(R.P_rated, tc.P_ct7, what);
+                tc.verifyTrue(isnan(R.T_corner_new_dT), what);
+                tc.verifyTrue(R.status == "recommended", what);   % the range is still shown
+            end
+            R = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, tc.P_study, tc.dT_ct7, 0, 0);
+            tc.verifyFalse(ismember('flat_pct_invalid', R.notes));
+            tc.verifyEqual(R.P_rated, tc.P_ct7);
+        end
+
         function testRangeOrdering(tc)
             for T_c = [15 34 50]
                 for dT = [0 10 20 30]
@@ -80,7 +106,8 @@ classdef FlatRatingTest < matlab.unittest.TestCase
 
         function testAltitudeLowersPower(tc)
             % the pressure ratio delta scales the power at one ambient temperature
-            % (NASA NDARC theory, referred power P/(delta sqrt(theta)), PDF p. 33-34)
+            % (W. Johnson, NDARC Theoretical Basis and Architecture, rev. May 2011: referred
+            % power P/(delta sqrt(theta)), PDF p. 32-34)
             R0 = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, NaN, tc.dT_ct7, 0, NaN);
             R2 = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, NaN, tc.dT_ct7, 2000, NaN);
             tc.verifyLessThan(R2.P_avail_hot, R0.P_avail_hot);

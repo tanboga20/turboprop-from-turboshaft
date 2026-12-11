@@ -11,6 +11,6 @@ if isnan(T_c)
     T_c = 15;
 end
 [~, ~, ~, p] = gbd.phys.isa(h);
-P_th = p / 101325 * P_c * (1 - D.k * (Tvec - T_c));
+P_th = p / D.p0 * P_c * (1 - D.k * (Tvec - T_c));
 P_th(P_th < 0) = 0;
 end

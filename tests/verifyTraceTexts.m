@@ -16,8 +16,14 @@ function verifyTraceTexts(tc, E)
 %       that document. A cited SAE paper number is followed by its place in the paper, a
 %       table, figure, chapter, equation or PDF page in the words of the language
 %       ("SAE 710433, Tablo 2, PDF s. 5", "SAE 710433, Table 2, PDF p. 5");
-%     - the notes of derived.torque name no function of the code (toLegacyInputs) and
-%       no parameter id (T_prop_Nm, MTOW_kg, P_MC_kW, prop_config);
+%     - its title, notes and reference, in both languages, name no function of the
+%       code (toLegacyInputs) and no parameter id (m_max_kg, T_prop_Nm, P_MC_kW,
+%       prop_config: a word ending in _Nm, _kg or _kW): an input reads by its label
+%       (gbd.params.definitions), a quantity by its symbol (m_max). Two deliberate
+%       exceptions: a reference that cites the app's own rule names the row it cites
+%       after the function ("gbd.params.definitions, T_design_Nm"), as a code path is
+%       cited; and the source column of the input rows ("parametre: m_max_kg") is not
+%       checked, as it names the parameter an input row reads by its id;
 %     - its notes are text in both languages or in neither, and the Turkish note and
 %       reference write decimals with a comma (2,5 m), the English ones with a point
 %       (2.5 m); the number of a figure, table, equation, chapter or section of a book
@@ -46,14 +52,14 @@ for k = 1:numel(E)
     % the notes in both languages, the numbers in the format of their language
     tc.verifyTrue(ischar(e.note_tr) && ischar(e.note_en), e.id);
     tc.verifyEqual(isempty(e.note_tr), isempty(e.note_en), e.id);
-    % the notes of derived.torque name no function of the code and no parameter id
-    % (T_prop_Nm, MTOW_kg, P_MC_kW, prop_config): an input reads by its label, a
-    % quantity by its symbol
-    if strcmp(e.id, 'derived.torque')
-        for t = {e.note_tr, e.note_en}
-            tc.verifyFalse(contains(t{1}, 'toLegacyInputs'), [e.id ': ' t{1}]);
-            tc.verifyEmpty(regexp(t{1}, '\w_(Nm|kg|kW)\>|prop_config', 'match'), [e.id ': ' t{1}]);
-        end
+    % no function of the code and no parameter id in the title, the notes and the
+    % reference (the exceptions are those of the help: a row of gbd.params.definitions
+    % that a reference cites, and the source column, which is not checked here)
+    for t = {e.title_tr, e.title_en, e.note_tr, e.note_en, ...
+            regexprep(e.reference_tr, 'gbd\.params\.definitions, \w+', ''), ...
+            regexprep(e.reference_en, 'gbd\.params\.definitions, \w+', '')}
+        tc.verifyFalse(contains(t{1}, 'toLegacyInputs'), [e.id ': ' t{1}]);
+        tc.verifyEmpty(regexp(t{1}, '\w_(Nm|kg|kW)\>|prop_config', 'match'), [e.id ': ' t{1}]);
     end
     numbering = '(Şekil|Tablo|denklem|bölüm|Figure|Table|equation|chapter|Section) \d+(\.\d+)+';
     patent = 'US \d,\d{3},\d{3}';           % a US patent number groups its digits in both languages

@@ -706,8 +706,16 @@ classdef M1Test < matlab.unittest.TestCase
                 tc.verifySubstring(note{1}, 'v_max'); tc.verifySubstring(note{1}, 'offset_min');
                 tc.verifySubstring(note{1}, 'NASA RP-1152');
                 tc.verifySubstring(note{1}, 'n_keep = n_within − n_plv − n_offset');
-                tc.verifySubstring(note{1}, '(D_m; m_max_kg)');
+                tc.verifySubstring(note{1}, 'm_k ≤ m_max (D_m).');
+                tc.verifyFalse(contains(note{1}, 'm_max_kg'));   % the limit by its label, not its id
             end
+            defs = gbd.params.definitions();
+            d = defs(strcmp({defs.id}, 'm_max_kg'));
+            tc.verifySubstring(now.note_tr, [d.label_tr ': m_k ≤ m_max (D_m).']);
+            tc.verifySubstring(now.note_en, ['The ' lower(d.label_en(1)) d.label_en(2:end) ': m_k ≤ m_max (D_m).']);
+            mass = entryOf(tc.Study.E, 'mass');
+            tc.verifySubstring(mass.note_tr, [d.label_tr ' m_max (SYS-06)']);
+            tc.verifySubstring(mass.note_en, ['The ' lower(d.label_en(1)) d.label_en(2:end) ' m_max (SYS-06)']);
             % the pitch line speed limits of select cite their source as the stage entries do
             for row = {'v_max,1', 'v_max,2'}
                 tc.verifyEqual(now.inputs.source{strcmp(now.inputs.name, row{1})}, gbd.arch.entries.plvSource());

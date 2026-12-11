@@ -68,9 +68,9 @@ GearboxDesigner    % uygulamayı açar
 
 **Gereksinim:** MATLAB R2023b. Araç kutusu ve internet bağlantısı gerekmez.
 
-**Testler:** `run_tests` bütün testleri çalıştırır (yaklaşık 75 dakika) ve bir test geçmezse hata verir. `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir; `make_validation` doğrulama kaydını ve etiketleri yeniden yazar.
+**Testler:** `run_tests` bütün testleri çalıştırır ve bir test geçmezse hata verir. `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir; `make_validation` doğrulama kaydını ve etiketleri yeniden yazar.
 
-**Deneme .exe (Windows).** Derlemek için MATLAB Compiler gerekir (uygulamanın kendisi gerektirmez): MATLAB'da depo klasöründe `build_exe` `out/exe/GearboxDesigner.exe` dosyasını yazar; `out/` depoya girmez, .exe dağıtılmaz. MATLAB R2023b kurulu ve kurulum klasöründeki `runtime\win64` PATH'te olan bir bilgisayarda (`where.exe mclmcrrt23_2.dll` bunu gösterir) .exe çift tıklanınca ayrı bir MATLAB Runtime kurmadan açılır; yanında bir komut penceresi de açılır. MATLAB R2023b'si olmayan bir bilgisayarda ücretsiz MATLAB Runtime R2023b gerekir; bu yol denenmedi.
+**Deneme .exe (Windows).** Derlemek için MATLAB Compiler gerekir (uygulamanın kendisi gerektirmez): MATLAB'da depo klasöründe `build_exe` `out/exe/GearboxDesigner.exe` dosyasını yazar; `out/` depoya girmez, .exe dağıtılmaz. MATLAB R2023b kurulu ve kurulum klasöründeki `runtime\win64` PATH'te olan bir bilgisayarda (`where.exe mclmcrrt23_2.dll` bunu gösterir) .exe çift tıklanınca ayrı bir MATLAB Runtime kurmadan açılır; yanında bir komut penceresi de açılır. MATLAB R2023b'si olmayan bir bilgisayarda ücretsiz MATLAB Runtime R2023b gerekir; bu yol denenmedi. Kurulum paketi ve indirme sayfası yol haritasında.
 
 **Yol haritası**
 
@@ -78,6 +78,11 @@ GearboxDesigner    % uygulamayı açar
 - Teknik resimler: ölçülü resim sayfaları ve GD&T.
 - Yeni hesap araçları.
 - Kütle modelinin kalibrasyonu.
+- Duyarlılık analizi: sonucun girdilere ve kabullere ne kadar bağlı olduğu.
+- Sabit kabullerin ölçeklenmesi: T700 çalışmasından alınan sabit kabullerin (1P momenti, yatak açıklıkları, görev ve itki spektrumu, aksesuar kütlesi) motora göre ölçeklenmesi.
+- Pervane ataleti tahmini.
+- "FEA ile doğrula": seçilen tasarımın sonlu eleman analiziyle doğrulanması.
+- Paketleme: kurulum paketi (.mlappinstall), .exe ve indirme sayfası.
 
 **Yöntem notu:** gereksinimler ve kararlar Hamit Tanboğa'ya aittir. Kod bir yapay zekâ asistanının yardımıyla geliştirildi ve yazar tarafından incelendi. Boyutlandırma testlerle doğrulanır (`tests/` klasörü, `run_tests`); bunların arasında önceki projenin doğrulanmış Faz 1 aramasıyla birebir karşılaştırma ve doğrulama kaydının yayımlanmış dişli kutularıyla denetimi de vardır. FEA (T700) aracındaki sonlu eleman sonuçları uygulamaya alınmadan önce bağımsız olarak denetlendi: denetim notları her kartta, gösterilmeyen sonuçların gerekçeleri araçtaki listede, kaynaklar [data/fea_t700/KAYNAK.md](data/fea_t700/KAYNAK.md) dosyasında.
 
@@ -135,9 +140,9 @@ GearboxDesigner    % opens the app
 
 **Requirements:** MATLAB R2023b. No toolbox or internet connection is needed.
 
-**Tests:** `run_tests` runs every test (about 75 minutes) and raises an error if one fails. `make_screenshots` makes the screenshots above again; `make_validation` writes the validation record and the labels again.
+**Tests:** `run_tests` runs every test and raises an error if one fails. `make_screenshots` makes the screenshots above again; `make_validation` writes the validation record and the labels again.
 
-**Trial .exe (Windows).** Building it needs MATLAB Compiler (the app itself does not): in MATLAB, in the repository folder, `build_exe` writes `out/exe/GearboxDesigner.exe`; `out/` is not part of the repository and the .exe is not distributed. On a computer with MATLAB R2023b installed and the `runtime\win64` folder of the installation on the PATH (`where.exe mclmcrrt23_2.dll` shows it), a double click opens the .exe without a separate MATLAB Runtime; a command window opens beside it. A computer without MATLAB R2023b needs the free MATLAB Runtime R2023b; this has not been tried.
+**Trial .exe (Windows).** Building it needs MATLAB Compiler (the app itself does not): in MATLAB, in the repository folder, `build_exe` writes `out/exe/GearboxDesigner.exe`; `out/` is not part of the repository and the .exe is not distributed. On a computer with MATLAB R2023b installed and the `runtime\win64` folder of the installation on the PATH (`where.exe mclmcrrt23_2.dll` shows it), a double click opens the .exe without a separate MATLAB Runtime; a command window opens beside it. A computer without MATLAB R2023b needs the free MATLAB Runtime R2023b; this has not been tried. The installer and the download page are on the roadmap.
 
 **Roadmap**
 
@@ -145,5 +150,10 @@ GearboxDesigner    % opens the app
 - Technical drawings: dimensioned drawing sheets and GD&T.
 - Further calculators.
 - Calibration of the mass model.
+- Sensitivity analysis: how much the result depends on the inputs and assumptions.
+- Scaling of the fixed assumptions: the fixed assumptions taken from the T700 study (1P moment, bearing spans, duty and thrust spectrum, accessory mass) scaled to the engine.
+- Propeller inertia estimate.
+- "Verify with FEA": the selected design checked by a finite-element analysis.
+- Packaging: an installer (.mlappinstall), the .exe and a download page.
 
 **Method note:** the requirements and decisions are Hamit Tanboğa's. The code was developed with the help of an AI assistant and reviewed by the author. The sizing is verified by tests (the `tests/` folder, `run_tests`), among them an exact comparison with the earlier project's verified Phase 1 search and a check of the validation record against the published gearboxes. The finite-element results of the FEA (T700) tool were audited independently before they were included: the audit notes are on each card, the reasons for the results not shown in the tool's list and the sources in [data/fea_t700/KAYNAK.md](data/fea_t700/KAYNAK.md).

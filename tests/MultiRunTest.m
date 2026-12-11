@@ -188,6 +188,9 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifySubstring(res.message, [newline '- B: 7 diş takımı bulundu']);
             tc.verifyFalse(contains([res.message res.message_en res.trace(end).note_en], 'B: B:'));
             tc.verifyEqual(res.candidates(2).reason_en, 'B: 7 tooth sets found');   % the run's own message
+            % the state of the candidate in the summary, the window and the report, too
+            tc.verifyEqual(gbd.report.candidateText(res.candidates(2), 'en'), ...
+                [gbd.ui.str('arch_status_failed', 'en') ' (7 tooth sets found)']);
         end
 
         function testRatioInTheGapNamesEveryWindow(tc)
@@ -405,9 +408,12 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyEqual(res.R.n_sets, tc.Forced.R.n_sets);
             tc.verifyEqual(res.R.n_designs, tc.Forced.R.n_designs);
             e = entryOf(res.trace, 'derived.torque');
+            % named by their labels, not by their ids
+            tc.verifySubstring(e.note_tr, 'Azami sürekli güç, azami kalkış kütlesi ve pervane düzeni bu sürümde');
+            tc.verifySubstring(e.note_en, ['Maximum continuous power, maximum take-off mass and propeller ' ...
+                'configuration do not enter the sizing in this version']);
             for id = ids
-                tc.verifySubstring(e.note_tr, id{1});
-                tc.verifySubstring(e.note_en, id{1});
+                tc.verifyFalse(contains([e.note_tr e.note_en], id{1}), id{1});
             end
             tc.verifySubstring(e.note_tr, 'bu sürümde'); tc.verifySubstring(e.note_en, 'in this version');
         end
@@ -418,7 +424,7 @@ classdef MultiRunTest < matlab.unittest.TestCase
             % without a word and computes the study as before (78.71 kg); any other
             % unknown field still stops the run
             S = gbd.lib.studyCase();
-            S.aircraft_type = 'uav';
+            S.aircraft_type = 'crewed';
             res = gbd.run(S);
             tc.assertTrue(res.ok, res.message_en);
             tc.verifyFalse(isfield(res.params, 'aircraft_type'));

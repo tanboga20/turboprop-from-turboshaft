@@ -138,11 +138,14 @@ if isscalar(S.T_lim_Nm) && ~isnan(S.T_lim_Nm) && S.T_lim_Nm < S.T_TO_Nm
         'deliver the take-off power at its rated speed, so the inputs contradict each other; ' ...
         'the design torque is T_TO.'];
 end
-unused = gbd.arch.unusedInputs();
+% the inputs no sizing of this version reads, by their labels (gbd.params.definitions)
+defs = gbd.params.definitions();
+[~, k] = ismember(gbd.arch.unusedInputs(), {defs.id});
+unused = {lower({defs(k).label_tr}), lower({defs(k).label_en})};
 note_tr = [note_tr sprintf(' %s bu sürümde boyutlandırmaya girmez; sonraki aşamalarda kullanılır.', ...
-    listText(unused, 've'))];
+    upperFirst(listText(unused{1}, 've')))];
 note_en = [note_en sprintf(' %s do not enter the sizing in this version; later stages use them.', ...
-    listText(unused, 'and'))];
+    upperFirst(listText(unused{2}, 'and')))];
 V = gbd.trace.guideValues(inputs, outputs);
 G = {torqueGuide(V, 'tr'), torqueGuide(V, 'en')};
 e = gbd.trace.entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervane mili torku', ...
@@ -293,6 +296,11 @@ s = ['parametre: ' id];
 if isnan(x)
     s = [s ' ' gbd.ui.str('src_not_given', 'tr')];
 end
+end
+
+function s = upperFirst(s)
+% s with its first letter in upper case
+s = [upper(s(1)) s(2:end)];
 end
 
 function s = listText(c, word)

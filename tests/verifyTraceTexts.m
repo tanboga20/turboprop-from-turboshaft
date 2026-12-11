@@ -16,6 +16,8 @@ function verifyTraceTexts(tc, E)
 %       that document. A cited SAE paper number is followed by its place in the paper, a
 %       table, figure, chapter, equation or PDF page in the words of the language
 %       ("SAE 710433, Tablo 2, PDF s. 5", "SAE 710433, Table 2, PDF p. 5");
+%     - the notes of derived.torque name no function of the code (toLegacyInputs) and
+%       no parameter id (T_prop_Nm, MTOW_kg, P_MC_kW, prop_config);
 %     - its notes are text in both languages or in neither, and the Turkish note and
 %       reference write decimals with a comma (2,5 m), the English ones with a point
 %       (2.5 m); the number of a figure, table, equation, chapter or section of a book
@@ -44,6 +46,15 @@ for k = 1:numel(E)
     % the notes in both languages, the numbers in the format of their language
     tc.verifyTrue(ischar(e.note_tr) && ischar(e.note_en), e.id);
     tc.verifyEqual(isempty(e.note_tr), isempty(e.note_en), e.id);
+    % the notes of derived.torque name no function of the code and no parameter id
+    % (T_prop_Nm, MTOW_kg, P_MC_kW, prop_config): an input reads by its label, a
+    % quantity by its symbol
+    if strcmp(e.id, 'derived.torque')
+        for t = {e.note_tr, e.note_en}
+            tc.verifyFalse(contains(t{1}, 'toLegacyInputs'), [e.id ': ' t{1}]);
+            tc.verifyEmpty(regexp(t{1}, '\w_(Nm|kg|kW)\>|prop_config', 'match'), [e.id ': ' t{1}]);
+        end
+    end
     numbering = '(Şekil|Tablo|denklem|bölüm|Figure|Table|equation|chapter|Section) \d+(\.\d+)+';
     patent = 'US \d,\d{3},\d{3}';           % a US patent number groups its digits in both languages
     for t = {e.note_tr, e.reference_tr}

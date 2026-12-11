@@ -7,8 +7,10 @@ function s = reasonText(c, lang)
 %   an architecture run names its architecture first ("M2: 51,785 tooth sets found, ...",
 %   gbd.arch.select.causes), and a list writes the code before the reason, so that the
 %   line reads "- M2: 51,785 tooth sets found, ..." with the code once. The message of
-%   gbd.run, the note of arch.select (gbd.arch.rank) and the notes of the report's
-%   figures (gbd.report.figures) list the candidates with it.
+%   gbd.run, the note of arch.select (gbd.arch.rank), the notes of the report's figures
+%   (gbd.report.figures), the candidate text (gbd.report.candidateText), the comparison
+%   table (gbd.report.writeHtml) and the free run of a validation (gbd.validate.run)
+%   write the reason with it.
 
 s = regexprep(c.(['reason_' lang]), ['^' regexptranslate('escape', c.code) ': '], '');
 end

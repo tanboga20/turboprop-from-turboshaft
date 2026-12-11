@@ -7,9 +7,10 @@ function found = notationLeaks(txt)
 %       S_{H,min}) where the reader must see S<sub>H</sub> in HTML or SH in plain text
 %       (gbd.ui.sym), or an id;
 %     - each Inf or -Inf: an infinite value reads ∞ with its reason (gbd.ui.valueText);
-%     - each ∞ without its reason: an ∞ reads '∞ (yük sıfır)' or '∞ h (zero load)', its
-%       reason in parentheses after it and its unit, or stands itself in parentheses
-%       inside a reason ('değer sınırsız (∞)').
+%     - each ∞ without its reason: an ∞ reads '∞ (yük sıfır)' or '∞ h (zero load)', a
+%       cause of the dictionary (value_cause_*, in either language) in parentheses after
+%       it and its unit, or stands itself in parentheses inside a reason ('değer
+%       sınırsız (∞)'); '∞ (SH)' is a leak.
 %   A web address is no symbol: its underscores are left out. Any text in either
 %   language can be checked, a dictionary row as well as what a page shows.
 %   NotationTest checks the calculator tools with it.
@@ -17,6 +18,12 @@ function found = notationLeaks(txt)
 %   Shared helper of the tests (not a test itself).
 
 txt = regexprep(char(txt), 'https?://\S+', '');
+causes = {};
+for key = {'value_cause_zero_load', 'value_cause_unbounded'}
+    for lang = {'tr', 'en'}
+        causes{end + 1} = regexptranslate('escape', gbd.ui.str(key{1}, lang{1})); %#ok<AGROW>
+    end
+end
 found = regexp(txt, ['\S*_\S*|(?<![A-Za-z])-?Inf(?![A-Za-z])|' ...
-    '(?<!\()-?∞(?!\)|\]?(\s[^\s()]+)?\s\()'], 'match');
+    '(?<!\()-?∞(?!\)|\]?(\s[^\s()]+)?\s\((' strjoin(causes, '|') ')\))'], 'match');
 end

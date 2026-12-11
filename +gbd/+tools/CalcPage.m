@@ -332,7 +332,7 @@ classdef CalcPage < gbd.tools.Page
             lang = language(P.Ctx);
             h = P.Out.headline;
             tab = char(9);
-            cause = infiniteCause(P.Out);
+            cause = outputCause(P.Out);
             lines = {strjoin({h.(['label_' lang]), numberText(h.value, lang, cause), h.unit, ...
                 gbd.ui.str(['page_state_' h.state], lang)}, tab), P.Out.(['summary_' lang])};
             R = resultRows(P.Out.rows, lang, cause);
@@ -763,9 +763,9 @@ classdef CalcPage < gbd.tools.Page
                 figures = {};
             else
                 P.Summary.Text = out.(['summary_' lang]);
-                P.ResultsTable.Data = resultRows(out.rows, lang, infiniteCause(out));
+                P.ResultsTable.Data = resultRows(out.rows, lang, outputCause(out));
                 update(P.Warnings, out.warnings, lang, @(f) fieldLabel(P, f, lang));
-                update(P.Checks, out.checks, lang, infiniteCause(out));
+                update(P.Checks, out.checks, lang, outputCause(out));
                 figures = out.figures;
             end
             g = P.ResultGrid;
@@ -790,7 +790,7 @@ classdef CalcPage < gbd.tools.Page
             if isfinite(line.value)
                 value = strtrim([gbd.ui.fmt(line.value, lang) ' ' line.unit]);
             elseif isinf(line.value)        % no bound: ∞ with its cause
-                value = gbd.ui.valueText(line.value, lang, 'Cause', infiniteCause(P.Out), ...
+                value = gbd.ui.valueText(line.value, lang, 'Cause', outputCause(P.Out), ...
                     'Unit', line.unit);
             else
                 value = gbd.ui.str(['page_state_' line.state], lang);
@@ -1134,13 +1134,10 @@ else
 end
 end
 
-function cause = infiniteCause(out)
-% Why an infinite value of the result out is infinite: 'zero_load' when its load is zero
-% (out.zero_load), 'unbounded' otherwise.
-cause = 'unbounded';
-if isfield(out, 'zero_load') && out.zero_load
-    cause = 'zero_load';
-end
+function cause = outputCause(out)
+% The cause an infinite value of the result out is read with (gbd.ui.causeOf of its
+% out.zero_load, the flag its checks' reasons take theirs from).
+cause = gbd.ui.causeOf(isfield(out, 'zero_load') && out.zero_load);
 end
 
 function names = tableColumns(t, lang)

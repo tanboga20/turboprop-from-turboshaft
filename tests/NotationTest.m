@@ -8,13 +8,17 @@ classdef NotationTest < matlab.unittest.TestCase
     %   results, and every text their pages show with the defaults and with a load of
     %   zero (notationLeaks over visibleTexts and the drawings).
     %
-    %   To guard another part of the app, add its dictionaries to DICTIONARIES and a
-    %   method that collects the texts it shows and checks them with notationLeaks.
+    %   To guard another part of the app, add its dictionaries to DICTIONARIES (a path
+    %   under data without .csv: 'strings' is data/strings.csv, 'strings/design' a file
+    %   of data/strings) and a method that collects the texts it shows and checks them
+    %   with notationLeaks.
 
     properties (Constant)
-        % the dictionaries of the calculator tools and of their pages (data/strings)
-        DICTIONARIES = {'calc', 'page', 'export', 'tools', 'value', 'gearpair', 'planetary', ...
-            'bearing', 'plainbearing', 'shaft', 'shafthub', 'bolt'}
+        % the dictionaries of the calculator tools and of their pages, each a path under
+        % data without .csv
+        DICTIONARIES = {'strings/calc', 'strings/page', 'strings/export', 'strings/tools', ...
+            'strings/value', 'strings/gearpair', 'strings/planetary', 'strings/bearing', ...
+            'strings/plainbearing', 'strings/shaft', 'strings/shafthub', 'strings/bolt'}
         % the rows that are TeX, drawn typeset and never as plain text: the formula lines
         % (images) and the axis labels of the drawings (the TeX interpreter)
         TEX_ROWS = '_formula_\d+$|_fig_ylabel$'
@@ -49,6 +53,8 @@ classdef NotationTest < matlab.unittest.TestCase
                 'M_{tip,max}',    'M<sub>tip,max</sub>',    'Mtip,max'
                 '\rightarrow',    '→',                      '→'
                 '\circ',          '°',                      '°'
+                'x_2 \pm x_1',    'x<sub>2</sub> ± x<sub>1</sub>', 'x2 ± x1'     % TeX keeps its subscripts
+                '\mu_G = \mu_K',  'μ<sub>G</sub> = μ<sub>K</sub>', 'μG = μK'
                 '',               '',                       ''
                 };
             for k = 1:size(pairs, 1)
@@ -85,6 +91,7 @@ classdef NotationTest < matlab.unittest.TestCase
             % the guard knows an ∞ with its reason from one without
             tc.verifyEmpty(notationLeaks('S: ∞ (yük sıfır); L = ∞ h (zero load); sınırsız (∞).'));
             tc.verifyEqual(notationLeaks('s = ∞. L = ∞ h, S_H = Inf'), {'∞', '∞', 'S_H', 'Inf'});
+            tc.verifyEqual(notationLeaks('S = ∞ (SH)'), {'∞'});        % only a cause of the dictionary
             tc.verifyError(@() v(Inf, 'de'), 'gbd:ui:lang');
         end
 
@@ -100,8 +107,9 @@ classdef NotationTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.notEvaluated([5 Inf], 'unbounded'), open);
             for r = [zero, open]
                 tc.verifyEmpty(notationLeaks(r{1}), r{1});
-                tc.verifySubstring(r{1}, '∞');
             end
+            % the zero-load reason also fits a zero stress (shaft-hub), so names no ∞
+            tc.verifySubstring(open{1}, '∞');
             tc.verifyError(@() gbd.ui.notEvaluated(Inf, 'load'), 'gbd:ui:cause');
             % the calculators' check builder: never passed or failed
             L = {'Güvenlik', 'Safety'};
@@ -116,14 +124,20 @@ classdef NotationTest < matlab.unittest.TestCase
             end
             c = gbd.calc.shared.limitCheck('S', L, 2, Inf, '–', 'max', {});
             tc.verifyEqual({c.state, c.reason_en}, {'not_evaluated', open{2}});
+            % an infinite limit is unbounded, whatever the load
+            c = gbd.calc.shared.limitCheck('S', L, 2, Inf, '–', 'max', {}, true);
+            tc.verifyEqual({c.state, c.reason_en}, {'not_evaluated', open{2}});
+            % the one mapping of the zero load to its cause
+            tc.verifyEqual(gbd.ui.causeOf(true), 'zero_load');
+            tc.verifyEqual(gbd.ui.causeOf(false), 'unbounded');
         end
 
         % ---- the calculator tools
         function testCalculatorDictionaries(tc)
             % every text of the calculators' dictionaries, the TeX rows aside
-            root = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'strings');
+            root = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data');
             for name = tc.DICTIONARIES
-                file = fullfile(root, [name{1} '.csv']);
+                file = fullfile(root, [strrep(name{1}, '/', filesep) '.csv']);
                 tc.assertTrue(isfile(file), file);
                 T = gbd.lib.readLibrary(file, {});
                 for k = 1:height(T)
@@ -185,10 +199,18 @@ classdef NotationTest < matlab.unittest.TestCase
                     for lang = {'tr', 'en'}
                         ctx.Lang = lang{1};
                         relabel(P);
-                        texts = [visibleTexts(P.Root), plainFigureTexts(P.Root)];
+                        [plain, tex] = figureTexts(P.Root);
+                        texts = [visibleTexts(P.Root), plain];
                         for t = texts
                             tc.verifyEmpty(notationLeaks(t{1}), sprintf('%s (%s): %s', what, lang{1}, t{1}));
                         end
+                        % a TeX text typesets its underscores; its Inf and ∞ are as shown
+                        for t = tex
+                            found = notationLeaks(t{1});
+                            found = found(cellfun(@isempty, strfind(found, '_')));
+                            tc.verifyEmpty(found, sprintf('%s (%s, TeX): %s', what, lang{1}, t{1}));
+                        end
+                        texts = [texts, tex]; %#ok<AGROW>
                         shown = strjoin(texts, ' | ');
                         mark = ['∞ (' gbd.ui.str('value_cause_zero_load', lang{1}) ')'];
                         if c.infinite
@@ -197,9 +219,16 @@ classdef NotationTest < matlab.unittest.TestCase
                             tc.verifyFalse(contains(shown, '∞'), [what ' (' lang{1} '): ' shown]);
                         end
                     end
-                    % an infinite value is never judged
-                        for k = find(arrayfun(@(x) any(isinf([x.value(:); x.limit(:)])), P.Out.checks))
+                    % an infinite value is never judged, nor what rests on one
+                    for k = find(arrayfun(@(x) any(isinf([x.value(:); x.limit(:)])), P.Out.checks))
                         tc.verifyEqual(P.Out.checks(k).state, 'not_evaluated', [what ': ' P.Out.checks(k).id]);
+                    end
+                    for id = c.unjudged
+                        k = strcmp({P.Out.checks.id}, id{1});
+                        tc.verifyEqual({P.Out.checks(k).state}, {'not_evaluated'}, [what ': ' id{1}]);
+                    end
+                    if ~isempty(c.unjudged)     % the headline rests on them too
+                        tc.verifyNotEqual(P.Out.headline.state, 'pass', [what ': headline']);
                     end
                 end
                 delete(panel);
@@ -211,35 +240,37 @@ end
 function C = zeroLoadCases(id)
 % The cases of calculator id: its defaults, then each load of zero. Each has a name, the
 % inputs set over the defaults (a struct; the text 'zero' empties the loads of a table),
-% whether the load is zero (out.zero_load) and whether a value is then infinite.
+% whether the load is zero (out.zero_load), whether a value is then infinite, and the
+% checks that rest on an infinite value and must not be judged.
 none = struct();
 switch id
     case 'calc.gearpair'
-        C = {'T1 = 0', struct('T1_Nm', 0), true, true};
+        C = {'T1 = 0', struct('T1_Nm', 0), true, true, {}};
     case 'calc.planetary'
-        C = {'Ts = 0', struct('Ts_Nm', 0), true, true};
+        C = {'Ts = 0', struct('Ts_Nm', 0), true, true, {}};
     case 'calc.bearing'
-        C = {'no load (selection)', struct('load_spectrum', 'zero', 'Fr0_N', 0, 'Fa0_N', 0), true, true
+        C = {'no load (selection)', struct('load_spectrum', 'zero', 'Fr0_N', 0, 'Fa0_N', 0), ...
+                true, true, {'candidates'}
             'no load (check)', struct('brg_mode', 'check', 'load_spectrum', 'zero', 'Fr0_N', 0, ...
-                'Fa0_N', 0), true, true
-            'no static load', struct('brg_mode', 'check', 'Fr0_N', 0, 'Fa0_N', 0), true, true};
+                'Fa0_N', 0), true, true, {}
+            'no static load', struct('brg_mode', 'check', 'Fr0_N', 0, 'Fa0_N', 0), true, true, {}};
     case 'calc.plainbearing'
-        C = cell(0, 4);                 % its load is at least 1 N
+        C = cell(0, 5);                 % its load is at least 1 N
     case 'calc.shaft'
         C = {'no load', struct('T_Nm', 0, 'Malt_Nm', 0, 'Fa_N', 0, 'Fr_N', 0, 'Tlim_Nm', 0, ...
-            'Mlim_Nm', 0, 'Falim_N', 0), true, true};
+            'Mlim_Nm', 0, 'Falim_N', 0), true, true, {}};
     case 'calc.shafthub'
-        C = {'spline, T = 0', struct('T_Nm', 0), true, false
-            'key, T = 0', struct('joint', 'key', 'T_Nm', 0), true, false
-            'press fit, T = 0', struct('joint', 'press', 'T_Nm', 0), true, false};
+        C = {'spline, T = 0', struct('T_Nm', 0), true, false, {}
+            'key, T = 0', struct('joint', 'key', 'T_Nm', 0), true, false, {}
+            'press fit, T = 0', struct('joint', 'press', 'T_Nm', 0), true, false, {}};
     case 'calc.bolt'
-        C = {'FA = 0', struct('FA_N', 0), true, false
-            'flange, T = 0', struct('bolt_mode', 'flange', 'FA_N', 0, 'Tf_Nm', 0), true, false};
+        C = {'FA = 0', struct('FA_N', 0), true, false, {}
+            'flange, T = 0', struct('bolt_mode', 'flange', 'FA_N', 0, 'Tf_Nm', 0), true, false, {}};
     otherwise
-        C = cell(0, 4);
+        C = cell(0, 5);
 end
-C = [{'defaults', none, false, false}; C];
-C = cell2struct(C, {'name', 'set', 'zero', 'infinite'}, 2).';
+C = [{'defaults', none, false, false, {}}; C];
+C = cell2struct(C, {'name', 'set', 'zero', 'infinite', 'unjudged'}, 2).';
 end
 
 function in = inputsOf(S, set)
@@ -259,23 +290,31 @@ for f = reshape(fieldnames(set), 1, [])
 end
 end
 
-function texts = plainFigureTexts(root)
-% The texts of the drawings under root that are written as they are (no TeX): titles,
-% axis labels, tick labels and text objects whose interpreter is 'none'. A TeX text is
-% typeset, its underscore a subscript.
-texts = {};
+function [plain, tex] = figureTexts(root)
+% The texts of the drawings under root (titles, axis labels, tick labels, text objects):
+% plain, those written as they are (interpreter 'none'), and tex, those typeset (an
+% underscore there a subscript, so only their Inf and ∞ count).
+plain = {};
+tex = {};
 for ax = reshape(findall(root, 'Type', 'axes'), 1, [])
     parts = [{ax.Title, ax.XLabel, ax.YLabel}, num2cell(reshape(findall(ax, 'Type', 'text'), 1, []))];
     for h = parts
+        t = reshape(cellstr(h{1}.String), 1, []);
         if strcmp(h{1}.Interpreter, 'none')
-            texts = [texts, reshape(cellstr(h{1}.String), 1, [])]; %#ok<AGROW>
+            plain = [plain, t]; %#ok<AGROW>
+        else
+            tex = [tex, t]; %#ok<AGROW>
         end
     end
+    ticks = [reshape(cellstr(ax.XTickLabel), 1, []), reshape(cellstr(ax.YTickLabel), 1, [])];
     if strcmp(ax.TickLabelInterpreter, 'none')
-        texts = [texts, reshape(cellstr(ax.XTickLabel), 1, []), reshape(cellstr(ax.YTickLabel), 1, [])]; %#ok<AGROW>
+        plain = [plain, ticks]; %#ok<AGROW>
+    else
+        tex = [tex, ticks]; %#ok<AGROW>
     end
 end
-texts = texts(~cellfun(@isempty, texts));
+plain = plain(~cellfun(@isempty, plain));
+tex = tex(~cellfun(@isempty, tex));
 end
 
 function C = calculators()

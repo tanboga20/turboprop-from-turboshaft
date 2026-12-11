@@ -27,7 +27,7 @@ arguments
     opts.Cause = 'unbounded'
     opts.Unit {mustBeTextScalar} = ''
 end
-cause = infiniteCause(x, opts.Cause);
+cause = signedCause(x, opts.Cause);
 s = gbd.ui.fmt(x, lang);
 unit = char(opts.Unit);
 if ~isempty(unit)

@@ -18,7 +18,7 @@ if nargin < 2
     cause = 'unbounded';
 end
 values = double(values(:));
-cause = infiniteCause(values, cause);
+cause = signedCause(values, cause);
 reason = {};
 if any(isinf(values))
     key = ['value_reason_' cause];

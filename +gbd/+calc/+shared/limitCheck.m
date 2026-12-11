@@ -11,17 +11,17 @@ function c = limitCheck(id, label, value, limit, unit, sense, why, zeroLoad)
 %   and an empty one is NaN in the check. When the value or the limit is infinite (a
 %   safety or a life without load) there is no bound to judge: the check is not
 %   evaluated, never passed or failed, its value kept (the page shows it as ∞ with its
-%   cause, gbd.ui.valueText) and its reason gbd.ui.notEvaluated: the cause 'zero_load'
-%   when zeroLoad is true (the load of the value is zero: the calculator's out.zero_load),
-%   'unbounded' otherwise (zeroLoad false, the default).
+%   cause, gbd.ui.valueText) and its reason gbd.ui.notEvaluated. An infinite value is
+%   read with the cause gbd.ui.causeOf(zeroLoad): 'zero_load' when zeroLoad is true (the
+%   calculator's out.zero_load, the one flag its checks and its page read), 'unbounded'
+%   otherwise (zeroLoad false, the default). An infinite limit is always unbounded.
 %   Error gbd:calc:sense for a sense other than 'min' or 'max' (a programming error).
 
 if ~any(strcmp(sense, {'min', 'max'}))
     error('gbd:calc:sense', 'Check %s: the sense must be ''min'' or ''max''.', id);
 end
-cause = 'unbounded';
-if nargin > 7 && zeroLoad
-    cause = 'zero_load';
+if nargin < 8
+    zeroLoad = false;
 end
 if isempty(value)
     value = NaN;
@@ -33,7 +33,10 @@ if isnan(value) || isnan(limit)
     c = gbd.calc.check(id, label, 'not_evaluated', value, limit, unit, why);
     return
 end
-unbounded = gbd.ui.notEvaluated([value limit], cause);
+unbounded = gbd.ui.notEvaluated(value, gbd.ui.causeOf(zeroLoad));
+if isempty(unbounded)
+    unbounded = gbd.ui.notEvaluated(limit, 'unbounded');
+end
 if ~isempty(unbounded)
     c = gbd.calc.check(id, label, 'not_evaluated', value, limit, unit, unbounded);
     return

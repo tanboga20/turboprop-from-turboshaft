@@ -19,7 +19,9 @@ function validateOut(out, S)
 %     - each check has the fields of gbd.calc.check, its id used once, its state one of
 %       the three, its labels without underscore, and a reason in both languages when it
 %       is not evaluated; a check of an infinite value or limit is not evaluated, never
-%       passed or failed (gbd.ui.notEvaluated);
+%       passed or failed, and a check of an infinite value gives the reason of the
+%       cause of zero_load (gbd.ui.notEvaluated, gbd.ui.causeOf), the cause the page
+%       shows its ∞ with;
 %     - each warning has the fields of gbd.calc.warn, its severity 'info', 'warning' or
 %       'error', its message and action filled in both languages and, when S is given,
 %       its field '' or the id of an input of S;
@@ -99,6 +101,11 @@ for k = 1:numel(C)
     end
     if ~strcmp(c.state, 'not_evaluated') && any(isinf(double([c.value(:); c.limit(:)])))
         fail('checks(%d) %s: a check of an infinite value or limit is not evaluated.', k, textOf(c.id));
+    end
+    if isnumeric(c.value) && isscalar(c.value) && isinf(c.value) && ~isequal({c.reason_tr, ...
+            c.reason_en}, gbd.ui.notEvaluated(c.value, gbd.ui.causeOf(out.zero_load)))
+        fail(['checks(%d) %s: an infinite value is not evaluated for the cause of zero_load ' ...
+            '(gbd.ui.notEvaluated), as the page shows it.'], k, textOf(c.id));
     end
 end
 

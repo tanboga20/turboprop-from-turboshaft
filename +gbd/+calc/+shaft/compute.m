@@ -131,13 +131,12 @@ if strcmp(model, 'overhung') && m_d == 0
         say('shaft_overhung_mass_msg'), say('shaft_overhung_mass_action', label.md_kg, def.md_kg.hi));
 end
 % no stress (the loads of fatigue, or the limit loads, all zero): that safety has no
-% bound, ∞ and not evaluated
-fatigueZero = sh.sigma_a == 0 && sh.sigma_m == 0;
-limitZero = sh.sigma_lim == 0;
+% bound, ∞ and not evaluated; one flag, out.zero_load, for the checks and the page
+zeroLoad = (sh.sigma_a == 0 && sh.sigma_m == 0) || sh.sigma_lim == 0;
 checks = gbd.calc.check();
-checks(end + 1) = checkOf('n_f', sh.n_f, lin.nf_min, '–', 'min', {}, fatigueZero);
-checks(end + 1) = checkOf('n_y', sh.n_yield, 1, '–', 'min', {}, limitZero);
-checks(end + 1) = checkOf('n_u', sh.n_ult, 1, '–', 'min', {}, limitZero);
+checks(end + 1) = checkOf('n_f', sh.n_f, lin.nf_min, '–', 'min', {}, zeroLoad);
+checks(end + 1) = checkOf('n_y', sh.n_yield, 1, '–', 'min', {}, zeroLoad);
+checks(end + 1) = checkOf('n_u', sh.n_ult, 1, '–', 'min', {}, zeroLoad);
 checks(end + 1) = checkOf('critical', n_crit, n_lim, 'rpm', 'min', whyMass);
 % the deflection: under the gear between two supports (Dudley's limit at the mesh); at
 % an overhung tip only against a tip limit the user gives
@@ -248,7 +247,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
-out.zero_load = fatigueZero || limitZero;
+out.zero_load = zeroLoad;
 if ~isempty(D) && all(isfinite([D.ys, D.Ms]))
     out.figures = {@(ax, lang) drawShaft(ax, lang, D)};
 end

@@ -10,7 +10,9 @@ classdef CheckTable < handle
 %
 %   update(C, checks, lang)         shows checks (gbd.calc.check rows) in lang
 %   update(C, checks, lang, cause)  an infinite value read with cause, 'zero_load' or
-%                                   'unbounded' (the default)
+%                                   'unbounded' (the default; gbd.ui.causeOf of the
+%                                   result's zero_load); an infinite limit is always
+%                                   unbounded
 %   c = rows(C)              the cells shown, one row per check
 
     properties (SetAccess = private)
@@ -35,7 +37,8 @@ classdef CheckTable < handle
             for k = 1:n
                 c = checks(k);
                 data(k, :) = {c.(['label_' lang]), gbd.ui.str(['page_state_' c.state], lang), ...
-                    number(c.value, lang, cause), number(c.limit, lang, cause), c.unit, c.(['reason_' lang])};
+                    number(c.value, lang, cause), number(c.limit, lang, 'unbounded'), c.unit, ...
+                    c.(['reason_' lang])};
             end
             C.Table.Data = data;
             removeStyle(C.Table);

@@ -504,10 +504,11 @@ out.zero_load = isnumeric(in.T_Nm) && isscalar(in.T_Nm) && in.T_Nm == 0;
     function addCheck(id, value, limit, unit, how, why)
         % A check of value against limit (gbd.calc.shared.limitCheck), not evaluated with
         % the reason why when it is given. A spline or key without torque has no stress to
-        % judge: not evaluated, as the gear pair calculator treats a zero torque.
+        % judge: not evaluated, with the one reason of a zero load (value_reason_zero_load,
+        % as gbd.ui.notEvaluated gives it to every calculator).
         if isempty(why) && ~startsWith(id, 'press') && isnumeric(in.T_Nm) && isscalar(in.T_Nm) ...
                 && in.T_Nm == 0
-            why = say('calc_reason_no_load');
+            why = say('value_reason_zero_load');
         end
         if ~isempty(why)
             value = NaN;

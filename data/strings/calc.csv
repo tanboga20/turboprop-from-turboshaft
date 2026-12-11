@@ -17,7 +17,6 @@ calc_input_table;%s tablosu boş ya da boş, sayı olmayan veya negatif bir hüc
 calc_input_table_action;%s: her hücreye sıfır ya da daha büyük bir sayı girin.;%s: enter zero or a larger number in every cell.
 calc_reason_min;Gereken: değer ≥ sınır (değer %s, sınır %s).;Required: value ≥ limit (value %s, limit %s).
 calc_reason_max;Gereken: değer ≤ sınır (değer %s, sınır %s).;Required: value ≤ limit (value %s, limit %s).
-calc_reason_no_load;Yük yok: değerin bir sınırı yok, değerlendirilecek bir şey kalmıyor.;No load: the value has no bound, so there is nothing to judge.
 calc_part_mesh;%s. kademe: %s (%s);Stage %s: %s (%s)
 calc_part_pair;pinyon–çark;pinion–gear
 calc_part_pair_sp;güneş–planet;sun–planet

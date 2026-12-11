@@ -1,5 +1,5 @@
 id;tr;en
 value_cause_zero_load;yük sıfır;zero load
 value_cause_unbounded;sınırsız;unbounded
-value_reason_zero_load;"Yük sıfır: değer sınırsız (∞); sınırla karşılaştırılacak bir şey kalmıyor.";"Zero load: the value is unbounded (∞); there is nothing to compare with the limit."
+value_reason_zero_load;"Yük sıfır: değer sınırla karşılaştırılamaz; bir güvenlik ya da ömür sınırsızdır, bir gerilme ya da basınç sıfırdır.";"Zero load: the value cannot be compared with its limit; a safety or a life is unbounded, a stress or a pressure is zero."
 value_reason_unbounded;Değer sınırsız (∞): sınırla karşılaştırılamaz.;The value is unbounded (∞): it cannot be compared with the limit.

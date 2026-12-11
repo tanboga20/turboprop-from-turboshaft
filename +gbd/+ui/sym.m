@@ -10,7 +10,7 @@ function s = sym(tex, mode)
 %                                  groups: SH, SF, zs, mn, nf, d2, L10, εα, SH,min,
 %                                  Mtip,max; the digits and signs of a superscript as
 %                                  their small characters (x², 10⁻⁶), other superscripts
-%                                  run on; \rightarrow as →, \circ as °
+%                                  run on; \rightarrow as →, \pm as ±, \circ as °
 %
 %   tex is the source form the dictionaries and the code keep: TeX ('S_{H,min}',
 %   '\sigma_H', 'x^2'), a trace symbol ('S_H,min', 'u_1,min', 'N,2') or a parameter id,
@@ -31,8 +31,11 @@ greek = {'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta', '
     'lambda', 'mu', 'nu', 'xi', 'pi', 'rho', 'sigma', 'tau', 'phi', 'chi', 'psi', 'omega', ...
     'Gamma', 'Delta', 'Theta', 'Lambda', 'Xi', 'Pi', 'Sigma', 'Phi', 'Psi', 'Omega'};
 if ~isParameter(tex)                    % a name of a letter, as a whole part, written as TeX
+    % a source that is TeX already ('x_2 \pm x_1', '\mu_G = \mu_K') keeps its own
+    % subscripts; only a trace symbol made TeX here has its subscript braced whole
+    wasTex = any(tex == '\') || any(tex == '{');
     tex = regexprep(tex, ['(?<![A-Za-z\\])(' strjoin(greek, '|') ')(?![A-Za-z])'], '\\$1');
-    if any(tex == '\') && ~any(tex == '{')
+    if ~wasTex && any(tex == '\')
         tex = braced(tex);
     end
 end

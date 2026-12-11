@@ -310,7 +310,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   The pages also reach the window by hidden methods: the engine's page gets the
 %   model it shows with M = inputModel(app) and passes what is entered with
 %   enterInput(app, id, text) (a typed number), chooseInput(app, id, value),
-%   choosePropeller(app, value) and chooseExample(app, id), and asks
+%   choosePropeller(app, value), chooseExample(app, id) and enterRecommended(app, id, v)
+%   (the flat rating its banner recommends, source "öneri"), and asks
 %   mayReplaceInputs(app) before "Başlangıç değerleri" (the question on changed work,
 %   as chooseExample and the history's load and show ask it); the history's page passes
 %   its buttons with historyAction(app, kind) ('load', 'show', 'delete', 'clear'), the
@@ -1506,6 +1507,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     applyExample(app, id);
                 end
             end
+        end
+
+        function enterRecommended(app, id, v)
+            % A value the engine's page recommends (the flat rating of its banner)
+            % entered in input id, its source "öneri" (src_recommended); nothing changes
+            % when the input already holds it with that source.
+            src = gbd.ui.str('src_recommended', 'tr');
+            app.Notes = {[], [], []};
+            if ~isUnchanged(app.Reg.value(id), v) || ~strcmp(app.Reg.source(id), src)
+                app.Reg.set(id, v, src);
+            end
+            refresh(app);
         end
 
         function tf = mayReplaceInputs(app)

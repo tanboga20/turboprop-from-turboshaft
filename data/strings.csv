@@ -456,3 +456,74 @@ html_deviation;Sapma;Deviation
 val_case_pt6_ts1;PT6 turboşaftı, birinci kademe (SAE 710433, ilk üretim);PT6 turboshaft, first stage (SAE 710433, Initial Production)
 val_basis_expected_differs;"Bu mimarinin, gerçek örneğin yayımlanmış diş verisiyle doğrulanması bekleniyordu; koşular bunu vermedi ve kayıt koşuların verdiğini yazar.";"The published tooth data of the real example were expected to validate this architecture; the runs did not, and the record holds what they gave."
 val_basis_expected_limits;"Bu mimarinin, gerçek örneğin yayımlanmış diş verisiyle doğrulanması bekleniyordu; model yukarıda yazılı noktalarda gerçek dişli kutusundan ayrıldığı için koşular bunu vermedi ve kayıt koşuların verdiğini yazar.";"The published tooth data of the real example were expected to validate this architecture; the runs did not, as the model departs from the real gearbox where said above, and the record holds what they gave."
+src_recommended;öneri;recommended
+srcnote_flat_corner;ISA deniz seviyesi kabulü, 15 °C;ISA sea level taken, 15 °C
+ui_hist_flat;%s kW (flat rating %%%s);%s kW (flat rated %s %%)
+flat_status_needs_request;Uçağın istediği kalkış gücü girilmedi;The take-off power the aircraft needs is not given
+flat_status_needs_hot_day;En sıcak gün ya da pist irtifası girilmedi;The hottest day or the airfield altitude is not given
+flat_status_insufficient;Motor en sıcak günde yetmez;The engine falls short on the hottest day
+flat_status_recommended;Flat rating önerilir;A flat rating is recommended
+flat_status_not_needed;Flat rating gerekmez;No flat rating is needed
+flat_corner_assumed;"Motorun köşe sıcaklığı girilmedi: 15 °C (ISA deniz seviyesi) alındı, yani motorun bugün flat-rated olmadığı kabul edildi.";"The corner temperature of the engine is not given: 15 °C (ISA sea level) is taken, that is, the engine is taken as not flat rated today."
+flat_pct_invalid;"Flat rating oranı 0 ile 100 arasında olmalı (100 hariç): bu oran uygulanmadı, motor kendi anma gücüyle hesaplandı.";"The flat rating must be at least 0 and below 100: this rating is not applied, the engine is taken at its own rating."
+flat_outside_fit;"Bu sonuç, gücün sıcaklıkla düşüş doğrusunun dayandığı veri aralığının dışından gelir (model veri aralığı dışında): gerçek motorun verisiyle doğrulayın.";"This result comes from outside the data range the line of the power drop rests on (the model is outside its data): check it against the data of the real engine."
+flat_beyond_examples;"Seçilen oran, gerçek örneklerin en büyük indiriminden (%%%s) büyük: motor bu uçak için gereğinden büyük olabilir.";"The chosen rating is larger than the largest derating of the real examples (%s %%): the engine may be larger than this aircraft needs."
+flat_row_status;Durum;State
+flat_row_hot_day;En sıcak gün, ISA üstü;Hottest day, above ISA
+flat_row_hot_power;Motorun en sıcak günde verebildiği güç;Power the engine gives on the hottest day
+flat_row_min;En küçük oran;Smallest rating
+flat_row_max;En büyük oran;Largest rating
+flat_row_rec;Önerilen oran;Recommended rating
+flat_row_chosen;Seçilen oran;Chosen rating
+flat_row_rated;Flat-rated güç;Flat-rated power
+flat_row_corner_new;Gücün korunduğu en sıcak gün, ISA üstü;Hottest day the power is held on, above ISA
+flat_row_takeoff_torque;Kalkış torku;Take-off torque
+flat_row_torque_limit;Tork sınırı (flat-rated);Torque limit (flat rated)
+flat_row_design_torque;Tasarım torku;Design torque
+flat_row_k;Gücün sıcaklıkla düşüşü k;Drop of the power with temperature k
+flat_not_given;girilmedi;not given
+flat_none_chosen;seçilmedi;none chosen
+flat_none;yok;none
+flat_banner_recommended;"Bu motor sizin uçağınız için flat rating ile kullanılabilir. İzinli aralık %%%s–%%%s; önerilen %%%s (flat-rated güç %s kW, ISA+%s °C'ye kadar korunur).";"This engine can serve your aircraft with a flat rating. Allowed range %s–%s %%; recommended %s %% (flat-rated power %s kW, held up to ISA+%s °C)."
+flat_banner_chosen;"Seçilen oran %%%s: flat-rated güç %s kW, ISA+%s °C'ye kadar korunur.";"Chosen rating %s %%: flat-rated power %s kW, held up to ISA+%s °C."
+flat_banner_insufficient;"Bu motor ISA+%s °C'de%s en çok %s kW verebilir; uçağın istediği %s kW'a yetmez.";"On a day of ISA+%s °C%s this engine gives at most %s kW; it falls short of the %s kW the aircraft needs."
+flat_banner_altitude;ve %s m pist irtifasında;at an airfield of %s m
+flat_banner_change;Değiştirilebilecek girdiler: %s.;Inputs you can change: %s.
+flat_banner_needs_hot_day;Flat rating denetimi için en sıcak gün ve pist irtifası gerekir: %s.;The flat rating check needs the hottest day and the airfield altitude: %s.
+flat_or;ya da;or
+flat_apply;Önerileni uygula;Apply the recommended rating
+flat_apply_tip;"Flat rating oranı alanına önerilen oranı yazar (kaynağı öneri olur). Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz. Alana kendi oranınızı da yazabilirsiniz.";Writes the recommended rating into the flat rating field (its source becomes recommended). The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs. You can also type a rating of your own.
+flat_what;Flat rating nedir?;What is flat rating?
+flat_what_tip;Flat rating'in ne olduğunu, bu motor için hesabı ve gerçek motor örneklerini gösterir.;Shows what flat rating is, the calculation for this engine and real engine examples.
+flat_close;Kapat;Close
+flat_panel_intro;"Flat rating, motorun kalkış gücünün, verebileceğinden düşük bir değerde sabitlenmesidir: köşeye kadar yakıt kontrolü gücü flat-rated tork sınırında tutar, türbin sıcaklığı sınırının altında kalır; köşenin üstünde türbin sıcaklığı sınırı gücü belirler. Motor bu gücü bir köşe sıcaklığına kadar korur: sıcak günde ve yüksek pistte kalkış gücü düşmez, normal günlerde türbin sıcaklığı düşük kalır ve sıcak bölümün ömrü uzar. Dişli kutusu indirilmiş güç ve torkla boyutlandırıldığından daha hafif olur. Değişen motor verileri: kalkış ve azami sürekli güç, çıkış mili tork sınırı (bu uygulamada güçle aynı oranla iner) ve köşe sıcaklığı (yükselir). Gaz üreteci ve güç türbini devirleri ile türbin sıcaklığı sınırı değişmez. Kaynak: Gudmundsson, General Aviation Aircraft Design, 2. baskı, bölüm 7.1.";"Flat rating fixes the take-off power of an engine below what it could give: up to the corner the fuel control holds the power at the flat-rated torque, below the turbine temperature limit; above the corner the turbine temperature limit governs the power. The engine holds this power up to a corner temperature: on a hot day and at a high airfield the take-off power does not fall, on normal days the turbine temperature stays low and the hot section lives longer. As the gearbox is sized with the lowered power and torque, it is lighter. The engine data that change: the take-off and maximum continuous power, the torque limit of the output shaft (in this app it falls by the same share as the power) and the corner temperature (it rises). The speeds of the gas generator and the power turbine and the turbine temperature limit do not change. Source: Gudmundsson, General Aviation Aircraft Design, 2nd edition, chapter 7.1."
+flat_panel_model;Bu uygulamada köşenin üstünde güç doğrusal düşer: P = P(köşe) (1 − k (T − T(köşe))). k, kalkış ITT sınırı 830–855 °C olan PT6A-66 ve -67 serisinin on bir modelinin kalkış gücü ve köşe sıcaklığından bulunur (EASA TCDS IM.E.008, PDF s. 8, 10, 15). Pist irtifasında güç basınç oranıyla ölçeklenir (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF s. 32–34). Doğrunun verisi köşeden başlar: köşenin altına uzatılan doğru veri dışıdır.;In this app the power falls linearly above the corner: P = P(corner) (1 − k (T − T(corner))). k comes from the take-off power and corner temperature of eleven PT6A-66 and -67 series models with a take-off ITT limit of 830 to 855 °C (EASA TCDS IM.E.008, PDF p. 8, 10, 15). At an airfield above sea level the power scales with the pressure ratio (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF p. 32–34). The data of the line start at the corner: the line taken below the corner is outside them.
+flat_plot_title;Güç ve dış hava sıcaklığı (pist irtifası %s m, ISA %s °C);Power and ambient temperature (airfield %s m, ISA %s °C)
+flat_axis_T;Dış hava sıcaklığı [°C];Ambient temperature [°C]
+flat_axis_P;Mil gücü [kW];Shaft power [kW]
+flat_legend_th;Türbin sıcaklık sınırındaki güç (model doğrusu);Power at the turbine temperature limit (model line)
+flat_legend_own;Motorun bugünkü gücü;Present power of the engine
+flat_legend_rated;Flat-rated güç;Flat-rated power
+flat_legend_corner;Yeni köşe;New corner
+flat_legend_req;İstenen güç, en sıcak gün;Power needed, hottest day
+flat_examples_title;Gerçek motorlar: kalkış gücü, köşe sıcaklığı ve indirim;Real engines: take-off power, corner temperature and derating
+flat_col_engine;Motor;Engine
+flat_col_power;Kalkış gücü [kW];Take-off power [kW]
+flat_col_corner;Köşe [°C];Corner [°C]
+flat_col_derating;İndirim [%];Derating [%]
+flat_col_source;Kaynak;Source
+flat_typical;"Tipik aralık (bu tablodan): indirim uygulanan motorlarda %%%s–%%%s, köşe sıcaklığı %s–%s °C. İndirim aynı çekirdeğin en yüksek kalkış gücüne göredir; 0 olan satırlar karşılaştırmanın dayandığı motorlardır. Aynı güçte farklı indirimler farklı çekirdek gruplarındandır (ör. PT6A-66 ile PT6A-66A): her satırın karşılaştırıldığı motor kaynağında yazar.";"Typical range (from this table): %s–%s %% for the derated engines, corner temperature %s–%s °C. The derating is against the highest take-off power of the same core; the rows of 0 are the engines it is measured against. Different deratings at the same power belong to different core groups (for example the PT6A-66 and the PT6A-66A): the source of each row names the engine it is measured against."
+flat_source_pick;Bir satır seçin: kaynağının tamamı burada görünür.;Choose a row: its full source shows here.
+flat_summary_title;Bu motor için hesap;The calculation for this engine
+flat_report_title;Flat rating;Flat rating
+flat_report_intro;"Motorun uçak için flat rating hesabı: en sıcak günde verebildiği güç, izinli oran aralığı, seçilen oran ve onunla dişli kutusunu boyutlandıran güç ve torklar. Köşenin üstünde güç doğrusal düşer; düşüş katsayısı k, PT6A-66 ve -67 serisinin on bir modelinden bulunur (EASA TCDS IM.E.008, PDF s. 8, 10, 15). Pist irtifasında güç basınç oranıyla ölçeklenir (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF s. 32–34).";"The flat rating of the engine for the aircraft: the power it gives on the hottest day, the allowed range of ratings, the chosen rating and with it the power and torques that size the gearbox. Above the corner the power falls linearly; the drop k comes from eleven PT6A-66 and -67 series models (EASA TCDS IM.E.008, PDF p. 8, 10, 15). At an airfield above sea level the power scales with the pressure ratio (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF p. 32–34)."
+flat_tab_what;Nedir?;What it is
+flat_tab_plot;Güç ve sıcaklık;Power and temperature
+flat_tab_examples;Gerçek motorlar;Real engines
+flat_tab_summary;Hesap;Calculation
+flat_legend_corner_now;Bugünkü köşe;Present corner
+flat_rec_why;"Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz.";The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs.
+flat_banner_extrapolated;ISA+%s °C, doğrunun köşenin altına uzatılmasından gelir (veri dışı).;ISA+%s °C comes from the line taken below the corner (outside its data).
+flat_fix_engine;%s → daha güçlü bir motor seçin;%s → choose a more powerful engine
+flat_status_no_engine;Motorun kalkış gücü girilmedi;The take-off power of the engine is not given
+ui_tip_range_p_req;İzinli aralık: üst sınır, en sıcak günde motorun verebileceği en büyük güçtür (öteki girdilerden canlı hesaplanır).;Allowed range: the upper bound is the most power the engine can give on the hottest day (computed live from the other inputs).

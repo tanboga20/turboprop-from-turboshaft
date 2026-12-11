@@ -658,6 +658,19 @@ classdef M1Test < matlab.unittest.TestCase
             tc.verifyEqual({E(k).inputs.value{i}, E(k).inputs.source{i}}, ...
                 {valueOf(entryOf(E, 'stage1').outputs, 'm_n'), 'iz: stage1'});
             E(k).inputs = withoutRows(tc, E(k).inputs, {'m_n'});
+            % the reference of layout.shafts names the edition of Shigley whose Marin
+            % surface factor of a ground shaft (1.38, -0.067) the shafts take: the 11th, in
+            % place of the fixture's 10th
+            k = find(strcmp({E.id}, 'layout.shafts'));
+            was = entryOf(fixture, 'layout.shafts');
+            edition = struct('was_tr', '10. baskı', 'now_tr', '11. baskı', 'was_en', '10th edition', ...
+                'now_en', '11th edition');
+            for lang = {'tr', 'en'}
+                f = ['reference_' lang{1}];
+                tc.verifySubstring(was.(f), edition.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), edition.(['was_' lang{1}]), edition.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
             k = find(strcmp({E.id}, 'layout.critical'));         % its note the fixture's again
             was = entryOf(fixture, 'layout.critical');
             tc.verifyEqual({E(k).note_tr, E(k).note_en}, {was.note_tr, was.note_en});

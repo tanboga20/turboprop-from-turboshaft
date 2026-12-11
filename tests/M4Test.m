@@ -206,6 +206,19 @@ classdef M4Test < matlab.unittest.TestCase
                 tc.verifyEqual(E(k).(f), strrep(was.(f), limit.(['was_' lang{1}]), limit.(['now_' lang{1}])), f);
                 E(k).(f) = was.(f);
             end
+            % the reference of layout.shafts names the edition of Shigley whose Marin
+            % surface factor of a ground shaft (1.38, -0.067) the shafts take: the 11th, in
+            % place of the fixture's 10th
+            k = find(strcmp({E.id}, 'layout.shafts'));
+            was = entryOf(fixture, 'layout.shafts');
+            edition = struct('was_tr', '10. baskı', 'now_tr', '11. baskı', 'was_en', '10th edition', ...
+                'now_en', '11th edition');
+            for lang = {'tr', 'en'}
+                f = ['reference_' lang{1}];
+                tc.verifySubstring(was.(f), edition.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(was.(f), edition.(['was_' lang{1}]), edition.(['now_' lang{1}])), f);
+                E(k).(f) = was.(f);
+            end
             k = find(strcmp({E.id}, 'layout.bearings'));        % the basis of the ratings
             was = entryOf(fixture, 'layout.bearings');
             basis = struct('now_tr', ['C ve C_0 ISO 281 ve ISO 76''yı izler; b_m = 1,1 ISO 281:2007 Tablo 6 ile aynıdır; f_c = 88, ' ...

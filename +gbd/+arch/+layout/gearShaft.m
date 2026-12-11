@@ -52,6 +52,12 @@ end
 mis = in.mission;                           % loads follow the torque, speed constant
 zero = zeros(size(mis, 1), 1);
 s.roller = bearing_req('roller', [mis(:, 1), s.R * mis(:, 2), zero], n, in.K_over * s.R, s.sh.d_o, in);
+% The static equivalent load of the QJ is its axial load at limit load, P_0 = F_a, on the
+% conservative side: ISO 76:2006, 5.2.1, formulas (5) and (6) with Table 2 (PDF p. 15),
+% give a double-row angular contact ball bearing of 35 deg X_0 = 1 and Y_0 = 0.58, the
+% factors the catalogues take for a four-point contact bearing (the help of the bearing
+% calculator, bearing_m_P0_qj), so P_0r = max(F_r + 0.58 F_a, F_r) = 0.58 F_a without a
+% radial load, and P_0 = F_a asks for 1/0.58 = 1.72 times the static rating.
 s.QJ = bearing_req('QJ', [mis(:, 1), zero, Fa * mis(:, 2)], n, in.K_over * Fa, s.sh.d_o, in);
 s.n_cr = criticalSpeed(s.sh.d_o, s.sh.d_i, L, discs, in);
 s.ncr_ok = s.n_cr >= in.ncr_margin * in.n_cont_max * n;

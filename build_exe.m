@@ -14,12 +14,22 @@ function results = build_exe(outDir)
 %
 %   The dependency analysis finds the code (GearboxDesigner.m, +gbd, legacy/rgb_sizing;
 %   none of it is called through feval, str2func or eval), the legacy functions on the
-%   path: gbd:build:path when rgb_search does not come from legacy/rgb_sizing. Only the
-%   data folder is listed, as the data paths are built from mfilename, which the
-%   analysis does not follow; the rest of legacy (tests, README, CSV) stays out. The
-%   executable is a console one (standaloneApplication): the exit code and the output
-%   of its self-test (GearboxDesignerMain --selftest) need it, and a command window
-%   opens beside the app on a double click. It runs on a computer with MATLAB R2023b
+%   path: gbd:build:path when rgb_search does not come from legacy/rgb_sizing. Three
+%   folders are added whole (AdditionalFiles):
+%     data         everything the app reads at run time, by paths built from mfilename,
+%                  which the analysis does not follow: the dictionary (strings.csv and
+%                  the files of data/strings, one per tool), the libraries, the
+%                  catalogs and tables of the calculators, the flat rating tables
+%                  (flat_rating_*.csv), the validation data and the FEA set;
+%     +gbd/+tools  the pages of the tools: the tool catalog lists a tool only when which
+%                  finds the function of its handle, so the folder goes in whole
+%                  rather than resting on the analysis alone;
+%     +gbd/+calc   the calculators, listed by the catalog in the same way, with their
+%                  shared helpers.
+%   The rest of legacy (tests, README, CSV) stays out. The executable is a console one
+%   (standaloneApplication): the exit code and the output of its self-test
+%   (GearboxDesignerMain --selftest) need it, and a command window opens beside the
+%   app on a double click. It runs on a computer with MATLAB R2023b
 %   whose runtime\win64 folder is on the PATH, without a separate MATLAB Runtime; a
 %   computer without MATLAB R2023b needs the MATLAB Runtime R2023b (not tried).
 %   Building needs MATLAB Compiler; the app itself does not.
@@ -45,7 +55,8 @@ else
 end
 r = compiler.build.standaloneApplication(fullfile(root, 'GearboxDesignerMain.m'), ...
     'ExecutableName', 'GearboxDesigner', 'OutputDir', outDir, ...
-    'AdditionalFiles', {fullfile(root, 'data')});
+    'AdditionalFiles', {fullfile(root, 'data'), fullfile(root, '+gbd', '+tools'), ...
+    fullfile(root, '+gbd', '+calc')});
 fprintf('build_exe: %s written\n', strjoin(strrep(cellstr(r.Files), [root filesep], ''), ', '));
 if nargout > 0
     results = r;

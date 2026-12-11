@@ -68,7 +68,7 @@ Parçalar elle çizilmedi. MATLAB tasarım değerlerini yazar (`calc/cad_export/
 
 Çalışma şu soruyu soruyor: bir turboşafttan turboprop elde etmek için ne yapmak gerekir ve bunun için hangi redüksiyon dişli kutusu tasarlanmalı? Gösterim motoru T700 sınıfı bir çekirdek. Hedef, itici pervaneyi arkadan süren, 1.200 shp'de (895 kW) sabitlenmiş bir turboprop; bu, güç, pervane hızı ve kütlede referans motor olarak alınan PT6A-67A'nın güç sınıfı. Fikrin bir emsali var: GE'nin CT7 turboprop ailesi tam olarak bu dönüşüm. Bu da sonuçları karşılaştırmak için açık veri sağlıyor.
 
-- **Fazla güç işe yarar.** T700-GE-700 yaklaşık 1.622 shp üretir; 1.200 shp'de sabitlemek (flat rating), kalkış gücünü sıcak havada ve 45.000 ft tavana kadar korur.
+- **Fazla güç işe yarar.** T700-GE-700 yaklaşık 1.622 shp üretir; 1.200 shp'de sabitlemek (flat rating), kalkış gücünü sıcak havada ve çalışmanın varsaydığı en yüksek irtifa olan 45.000 ft'e kadar korur.
 - **Yerli tedarik zinciri.** TEI, T700'ü Eskişehir'de lisansla üretiyor ([T700-TEI-701D](https://www.tei.com.tr/en/projects/ait-mro/t700-tei-701d-2584)); T-70 helikopter filosuyla ortak.
 - **Dürüst bedel.** Dönüştürülen motor PT6A-67A'dan yaklaşık 85,3 kg daha ağır çıkıyor (adım 3.12). Daha iyi yakıt tüketiminin bunu uzun uçuşlarda geri kazandırıp kazandırmadığı, bu çalışmanın dışında kalan bir motor çevrimi analizi gerektiriyor.
 

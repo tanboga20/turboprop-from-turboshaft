@@ -31,7 +31,7 @@ EVIDENCE = ("evidence_tr", "evidence_en")
 
 GROUPS = {"SYS", "LD", "SAF", "DYN", "STR", "LUB", "ACC", "PIF", "CTL", "MNT", "ENV"}
 CODES = {
-    "source_type": {"cus", "crt", "ref", "acr", "asm"},
+    "source_type": {"tgt", "crt", "ref", "acr", "asm"},
     "allocation": {"shf", "ger", "brg", "prs", "hsg", "lub", "acc", "pif", "sen"},
     "verification": {"A", "T", "I", "D"},
     "verification_phase": {"P1", "P2", "P3"},

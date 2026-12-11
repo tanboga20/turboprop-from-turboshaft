@@ -194,7 +194,7 @@ ROWS = [
      'Bölme olmadan A357 bağlantı flanşı, burun ve kabuk (C3, tutma yolu) yangın kalkanı isterdi (yaklaşık 0,6 kg TBR; değerlendirilen ama seçilmeyen seçenek: SYS-06 110 kg\'ı geçerdi).',
      'Firewall and fire-seal design at the flange, its fire test and acceptance by the airframer', 'Flanştaki yangın duvarı ve yangın contası tasarımı, yangın testi ve uçak üreticisinin kabulü', 'TBD'),
     ('ICD-40', 'AC', 'SAF-05', 'Fire detection and extinguishing in the accessory fire zone', 'Aksesuar yangın bölgesinde yangın algılama ve söndürme',
-     'fire detection in the zone with a warning to the FADEC and the ground station within 10 s of a fire (TBR); extinguishing per the airframe rules', '3.7 D5 F1.4 (time to zero oil flow)',
+     'fire detection in the zone with a warning to the FADEC and the aircraft within 10 s of a fire (TBR); extinguishing per the airframe rules', '3.7 D5 F1.4 (time to zero oil flow)',
      'The detection time is the first term of the time to zero oil flow (F1.4).', 'Algılama süresi sıfır yağ debisine kadar geçen sürenin ilk terimi (F1.4).',
      'Detector type, location and response time; extinguishing agent and quantity', 'Algılayıcı türü, yeri ve tepki süresi; söndürücü madde ve miktarı', 'TBD'),
     ('ICD-41', 'AC', 'SAF-05', 'Fuel shut-off at the firewall', 'Yangın duvarında yakıt kesme',

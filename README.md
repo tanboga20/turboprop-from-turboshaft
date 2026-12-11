@@ -68,7 +68,7 @@ The parts are not drawn by hand. MATLAB writes the design values (`calc/cad_expo
 
 The study asks what it takes to turn a turboshaft into a turboprop, and which reduction gearbox to design for it. A T700-class core is the demonstrator engine. The target is a 1,200 shp (895 kW) flat-rated turboprop driving a pusher propeller from the rear, the power class of the PT6A-67A, which serves as the reference engine for power, propeller speed and mass. The idea has a precedent: GE's CT7 turboprop family is exactly this conversion, which gives public data to check against.
 
-- **Power to spare is useful.** The T700-GE-700 makes about 1,622 shp; flat-rating it at 1,200 shp keeps take-off power on hot days and up to the 45,000 ft ceiling.
+- **Power to spare is useful.** The T700-GE-700 makes about 1,622 shp; flat-rating it at 1,200 shp keeps take-off power on hot days and up to 45,000 ft, the highest altitude the study assumes.
 - **A local supply chain.** TEI produces the T700 under licence in Eskişehir ([T700-TEI-701D](https://www.tei.com.tr/en/projects/ait-mro/t700-tei-701d-2584)), shared with the T-70 helicopter fleet.
 - **The honest cost.** The converted engine comes out about 85.3 kg heavier than the PT6A-67A (step 3.12). Whether better fuel burn pays that back on long flights needs an engine cycle study that is outside this work.
 

@@ -181,8 +181,8 @@ end
 end
 
 function s = rowName(x, T)
-% A compared row by its quantity and, for a value of a stage, its stage.
-s = x.quantity;
+% A compared row by the name of its quantity and, for a value of a stage, its stage.
+s = T.(['val_q_' char(x.quantity)]);
 if ~isnan(x.stage)
     s = sprintf(T.val_row_stage, s, x.stage);
 end
@@ -218,7 +218,7 @@ try
     if isempty(sets)
         [tr, en] = deal(T.val_no_set, N.val_no_set);
     elseif isempty(best)
-        [tr, en] = deal(noneSized(T, numel(sets), near), noneSized(N, numel(sets), near));
+        [tr, en] = deal(noneSized(T, 'tr', numel(sets), near), noneSized(N, 'en', numel(sets), near));
     else
         rows = compared(id, arch, 'partial', planetaryValues(best.t, best.s, in, 1), G);
         return
@@ -229,13 +229,15 @@ end
 rows = {newRow(id, arch, 'partial', NaN, 'design', NaN, NaN, '–', NaN, 0, tr, en)};
 end
 
-function s = noneSized(T, n, near)
+function s = noneSized(T, lang, n, near)
 % Why none of the n sets of a stage-level case could be sized: the reading of the set
-% nearest to passing (its margin the largest), the check and its limit.
+% nearest to passing (its margin the largest), the check and its limit, the numbers as
+% the app writes them in lang (gbd.ui.fmt) and the operator as its sign.
 x = near.why.reading;
 set = sprintf('%d/%d/%d', near.t.zs, near.t.zp, near.t.zr);
-s = sprintf(T.val_none_sized, n, set, near.t.N, x.name, sprintf('%.0f', x.value), x.unit, x.op, ...
-    sprintf('%.0f', x.limit), x.unit);
+op = strrep(strrep(x.op, '>=', '≥'), '<=', '≤');
+num = @(v) gbd.ui.fmt(round(v), lang, 'Decimals', 0);
+s = sprintf(T.val_none_sized, n, set, near.t.N, x.name, num(x.value), x.unit, op, num(x.limit), x.unit);
 end
 
 function base = baseExample(id)

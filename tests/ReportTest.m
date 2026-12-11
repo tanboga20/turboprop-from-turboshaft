@@ -346,23 +346,21 @@ classdef ReportTest < matlab.unittest.TestCase
             % other. The notes and references of the Turkish page are Turkish text and write
             % their decimals with a comma, as the footer says. The
             % subscripts of a symbol continue its name and are no number: L_10,100 is L10
-            % at 100 % torque. A source cell is a reference, text and no number of the
-            % table: it may hold a patent number (US 2,936,655, in the validation section)
-            % or, on the Turkish page, a Turkish decimal.
+            % at 100 % torque. The validation section is left out: it shows the recorded
+            % run messages and published citations, with their grouped thousands and the
+            % patent number US 2,936,655 (testValidationSectionInTheReport checks it).
             for lang = {'tr', 'en'}
-                html = readUtf8(fullfile(tc.Out, lang{1}, 'index.html'));
-                parts = [regexp(html, '<td(?! class="src")[^>]*>.*?</td>', 'match'), ...
+                html = withoutValidation(readUtf8(fullfile(tc.Out, lang{1}, 'index.html')));
+                parts = [regexp(html, '<td[^>]*>.*?</td>', 'match'), ...
                     regexp(html, '<pre class="summary">.*?</pre>', 'match')];
                 hits = regexp([parts{:}], '(?<![\w.])\d+,\d+', 'match');
                 tc.verifyEmpty(hits, [lang{1} ': ' strjoin(hits, ' | ')]);
                 tc.verifySubstring(html, '<td>L_10,100</td>');
             end
-            en = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
+            en = withoutValidation(readUtf8(fullfile(tc.Out, 'en', 'index.html')));
             guides = regexp(en, '<div class="guide">.*?</div>', 'match');
             tc.assertNotEmpty(guides);
             page = regexprep(en, '<div class="guide">.*?</div>', '');
-            page = regexprep(page, '<td class="src">.*?</td>', '');           % references, as above
-            page = regexprep(page, 'US \d,\d{3},\d{3}', '');                  % a patent number in a label's basis
             hits = regexp(page, '(?<![\w.,])\d+,\d+', 'match');
             tc.verifyEmpty(hits, ['en: ' strjoin(hits, ' | ')]);
             words = regexprep([guides{:}], '<sub>.*?</sub>', ' ');           % subscripts name, not number
@@ -618,6 +616,30 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
             for w = asciiTurkish()
                 tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
+            % the basis says how the label came out against the expected one (M1 as
+            % expected, validated)
+            tc.verifySubstring(sec, esc(sprintf(gbd.ui.str('val_basis_expected_same', 'en'), ...
+                gbd.ui.str('arch_label_validated', 'en'))));
+            % a run that shows M4 (an automatic run over a stand-in M4: no search; the
+            % parameter model reads the real catalog, so M4 is not forced on the study's
+            % offset axis) names its stage-level case by its dictionary name, in the
+            % table and the basis, and shows no raw identifier
+            S = gbd.lib.studyCase();
+            S.architecture = 'auto';
+            res = gbd.run(S, 'Catalog', stubCatalog(struct('code', 'M4')));
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual(res.arch, 'M4');
+            for lang = {'tr', 'en'}
+                g = lang{1};
+                html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), g));
+                sec = regexp(html, '<section class="card" id="validation">.*?</section>', 'match', 'once');
+                tc.assertNotEmpty(sec, g);
+                name = esc(gbd.ui.str('val_case_pt6_ts1', g));
+                tc.verifySubstring(sec, ['<tr><td>' name '</td>'], g);
+                tc.verifySubstring(sec, esc(gbd.arch.label('M4').(['basis_' g])), g);
+                tc.verifySubstring(gbd.arch.label('M4').(['basis_' g]), gbd.ui.str('val_case_pt6_ts1', g), g);
+                tc.verifyEmpty(regexp(textOf(sec), '[a-z]_[a-z0-9]', 'match', 'once'), g);
             end
         end
 
@@ -949,6 +971,11 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyError(@() gbd.report.writeScript(tc.Conflict, fullfile(folder, 'design.txt')), 'gbd:report:file');
         end
     end
+end
+
+function html = withoutValidation(html)
+% A report page without its validation section (the recorded rows of the label).
+html = regexprep(html, '<section class="card" id="validation">.*?</section>', '');
 end
 
 function w = asciiTurkish()

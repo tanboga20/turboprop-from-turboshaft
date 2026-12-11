@@ -192,7 +192,7 @@ rows = cell(1, height(R));
 for k = 1:height(R)
     name = E.value(E.example == R.example(k) & E.param == "name_" + lang);
     if isempty(name)
-        name = R.example(k);                    % a stage-level case has no name
+        name = T.(['val_case_' char(R.example(k))]);   % a stage-level case: its dictionary name
     end
     result = '—';
     if R.pass(k) == 1

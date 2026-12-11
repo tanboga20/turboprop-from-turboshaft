@@ -32,4 +32,4 @@ ct7_9;M3;forced;2;ratio;;4.871794872;–;;;veri yok;no data
 ct7_9;M3;forced;2;pressure_angle;;20;°;;;veri yok;no data
 ct7_9;M3;forced;;ratio_total;15.89572405;15.90497738;–;0.05821267113;;1/0,06291, EASA TCDS IM.E.010, PDF s. 15;1/0.06291, EASA TCDS IM.E.010, PDF p. 15
 ct7_9;M3;forced;;verdict;;;–;;0;yayımlanmış kademe oranı yok;no published stage ratio
-pt6_ts1;M4;partial;;design;;;–;;0;"pencere içindeki 14 diş takımının hiçbiri boyutlanmadı; en yakını 17/28/73, N = 3: L_10,mis = 437 h (sınır >= 12000 h)";"none of the 14 tooth sets within the window could be sized; the nearest, 17/28/73 with N = 3: L_10,mis = 437 h (limit >= 12000 h)"
+pt6_ts1;M4;partial;;design;;;–;;0;"pencere içindeki 14 diş takımının hiçbiri boyutlanmadı; en yakını 17/28/73, N = 3: L_10,mis = 437 h (sınır ≥ 12.000 h)";"none of the 14 tooth sets within the window could be sized; the nearest, 17/28/73 with N = 3: L_10,mis = 437 h (limit ≥ 12,000 h)"

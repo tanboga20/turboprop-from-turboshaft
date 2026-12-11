@@ -111,17 +111,41 @@ classdef ValidationTest < matlab.unittest.TestCase
             tc.verifySubstring(L.basis_en(L.arch == "M2"), '1.323 mm');
             tc.verifySubstring(L.basis_tr(L.arch == "M2"), 'kaymalı');
             tc.verifySubstring(L.basis_en(L.arch == "M2"), 'plain bearings');
-            % fewer than three ranked candidates in a free run is said
+            % a place among the first two that follows from fewer than three ranked
+            % candidates is said, and only for an architecture the free run ranked (the
+            % PT6A's M2 is not ranked: its basis must not say it)
             for e = unique(R.example(R.run == "free"))'
                 n = R.app(R.example == e & R.run == "free" & R.quantity == "n_ranked");
+                rank = R.app(R.example == e & R.run == "free" & R.quantity == "rank");
                 a = R.arch(find(R.example == e, 1));
-                if ~isempty(n) && n < 3
-                    for g = {'tr', 'en'}
-                        few = gbd.ui.upperFirst(sprintf(gbd.ui.str('val_basis_few', g{1}), n), g{1});
-                        tc.verifySubstring(L.(['basis_' g{1}])(L.arch == a), few, e);
-                    end
+                for g = {'tr', 'en'}
+                    few = gbd.ui.upperFirst(sprintf(gbd.ui.str('val_basis_few', g{1}), n), g{1});
+                    said = contains(L.(['basis_' g{1}])(L.arch == a), few);
+                    tc.verifyEqual(said, n < 3 && ~isnan(rank), sprintf('%s %s', e, g{1}));
                 end
             end
+            tc.verifyFalse(contains(L.basis_en(L.arch == "M2"), 'follows from that alone'));
+            % every basis ends with the label the design document expected and whether
+            % the result agrees: M2 and M1 were expected validated, the rest experimental
+            expected = struct('M0', 'experimental', 'M1', 'validated', 'M2', 'validated', ...
+                'M3', 'experimental', 'M4', 'experimental');
+            for c = codes
+                want = expected.(c{1});
+                key = 'val_basis_expected_differs';
+                if L.label(L.arch == c{1}) == want
+                    key = 'val_basis_expected_same';
+                end
+                for g = {'tr', 'en'}
+                    s = sprintf(gbd.ui.str(key, g{1}), gbd.ui.str(['arch_label_' want], g{1}));
+                    tc.verifyTrue(endsWith(L.(['basis_' g{1}])(L.arch == c{1}), s), [c{1} ' ' g{1}]);
+                end
+            end
+            tc.verifySubstring(L.basis_en(L.arch == "M2"), 'the result differs from it');
+            tc.verifySubstring(L.basis_en(L.arch == "M1"), 'the result agrees with it');
+            % the stage-level case by its name, and no raw identifier in any basis
+            tc.verifySubstring(L.basis_tr(L.arch == "M4"), gbd.ui.str('val_case_pt6_ts1', 'tr'));
+            tc.verifySubstring(L.basis_en(L.arch == "M4"), gbd.ui.str('val_case_pt6_ts1', 'en'));
+            tc.verifyEmpty(regexp(char(strjoin([L.basis_tr; L.basis_en])), '[a-z]_[a-z0-9]', 'match', 'once'));
             tc.verifyEmpty(regexp(char(strjoin(L.basis_en)), '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
         end
 
@@ -184,6 +208,8 @@ classdef ValidationTest < matlab.unittest.TestCase
             tc.verifySubstring(char(P.source_en), sprintf('none of the %d tooth sets', numel(sets)));
             tc.verifySubstring(char(P.source_en), 'L_10,mis');
             tc.verifySubstring(char(P.source), sprintf('%d diş takımının hiçbiri', numel(sets)));
+            tc.verifySubstring(char(P.source_en), '(limit ≥ 12,000 h)');      % numbers as the app writes them
+            tc.verifySubstring(char(P.source), '(sınır ≥ 12.000 h)');
         end
 
         function testFailedRunIsRecordedNotRaised(tc)
@@ -258,7 +284,7 @@ classdef ValidationTest < matlab.unittest.TestCase
             g.da2 = 878.40;
             g.eps_alpha = (sqrt(g.da1^2 - g.db1^2)/2 + sqrt(g.da2^2 - g.db2^2)/2 - g.a*sin(g.alpha_t)) ...
                 / (pi*g.mn*cos(g.alpha_t));
-            tc.verifyEqual(g.eps_alpha, 1.70, 'AbsTol', 0.005);             % eps_alpha, Table 10
+            tc.assertEqual(g.eps_alpha, 1.70, 'AbsTol', 0.005);             % eps_alpha, Table 10: the geometry
             f = struct('KA', 1, 'Kv', 1, 'KHb', 1.18, 'KHa', 1, 'Kgam', 1, 'ZNT', 0.91, 'YNT', 0.89, ...
                 'ZLvR', 1.05 * 0.97 * 0.96, 'ZE', 189.81, 'sHlim1', 1500, 'sHlim2', 1500, ...
                 'sFlim1', 500, 'sFlim2', 500, 'YM1', 1, 'YM2', 1);

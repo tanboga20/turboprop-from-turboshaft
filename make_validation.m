@@ -18,11 +18,14 @@ function V = make_validation()
 %   that the planet count of the T56 is an inference from a patent (US 2,936,655); for
 %   the PT6A that M2 takes roller planet bearings where the real ones are plain bearings,
 %   and that the module series of the app starts at 2 mm where the first stage of the
-%   PT6A has 1.323 mm; and when a free run ranked fewer than three architectures, that a
-%   place among the first two follows from that alone. An architecture without an
-%   example says so, and an architecture of a stage-level check says that it gives no
-%   label. The record holds what the runs give: an example that gives no design is
-%   recorded so (its 'design' row), nothing is changed to make it pass. The app reads the
+%   PT6A has 1.323 mm; and when a free run ranked the architecture among fewer than three
+%   ranked, that its place among the first two follows from that alone. An architecture
+%   without an example says so, and an architecture of a stage-level check says that it
+%   gives no label, naming the case (its dictionary name, val_case_<id>). Every basis ends
+%   with the label the design document of the app expected (M2 and M1 validated, the
+%   rest experimental) and whether the result agrees with it or differs from it. The
+%   record holds what the runs give: an example that gives no design is recorded so (its
+%   'design' row), nothing is changed to make it pass. The app reads the
 %   labels (gbd.arch.label) and never runs the validation itself; the HTML report shows
 %   the rows of the architecture it shows.
 %   Run it from the repository root after gbd_setup; it takes a few minutes.
@@ -66,6 +69,11 @@ T = gbd.ui.str('tr');
 N = gbd.ui.str('en');
 E = gbd.lib.examples();
 notes = struct('t56_a1', {{'val_note_t56'}}, 'pt6a_1971', {{'val_note_pt6a_bearing', 'val_note_pt6a_module'}});
+% the labels the design document of the app expected before the validation was run: M2
+% validated by the PT6A, M1 by the T56-A-1 (its planet count from a patent), the rest
+% experimental; the basis says whether the result agrees
+expected = struct('M0', 'experimental', 'M1', 'validated', 'M2', 'validated', 'M3', 'experimental', ...
+    'M4', 'experimental');
 lines = {'arch;label;basis_tr;basis_en'};
 for code = {gbd.arch.catalog().code}
     mine = V(V.arch == code{1}, :);
@@ -85,7 +93,8 @@ for code = {gbd.arch.catalog().code}
         en{end + 1} = sprintf(N.val_basis_example, name('en'), word(free.pass, N), free.source_en, ...
             word(forced.pass, N), forced.source_en); %#ok<AGROW>
         n = R.app(R.run == "free" & R.quantity == "n_ranked");
-        if isscalar(n) && n < 3
+        rank = R.app(R.run == "free" & R.quantity == "rank");
+        if isscalar(n) && n < 3 && isscalar(rank) && ~isnan(rank)    % ranked: its place follows
             tr{end + 1} = [gbd.ui.upperFirst(sprintf(T.val_basis_few, n), 'tr') '.']; %#ok<AGROW>
             en{end + 1} = [gbd.ui.upperFirst(sprintf(N.val_basis_few, n), 'en') '.']; %#ok<AGROW>
         end
@@ -98,8 +107,17 @@ for code = {gbd.arch.catalog().code}
         [tr, en] = deal({T.val_basis_none}, {N.val_basis_none});
     end
     for e = unique(mine.example(mine.run == "partial"), 'stable')'
-        tr{end + 1} = sprintf(T.val_basis_stage, e); %#ok<AGROW>
-        en{end + 1} = sprintf(N.val_basis_stage, e); %#ok<AGROW>
+        tr{end + 1} = sprintf(T.val_basis_stage, T.(['val_case_' char(e)])); %#ok<AGROW>
+        en{end + 1} = sprintf(N.val_basis_stage, N.(['val_case_' char(e)])); %#ok<AGROW>
+    end
+    if isfield(expected, code{1})
+        want = expected.(code{1});
+        key = 'val_basis_expected_differs';
+        if strcmp(want, label)
+            key = 'val_basis_expected_same';
+        end
+        tr{end + 1} = sprintf(T.(key), T.(['arch_label_' want])); %#ok<AGROW>
+        en{end + 1} = sprintf(N.(key), N.(['arch_label_' want])); %#ok<AGROW>
     end
     lines{end + 1} = strjoin({code{1}, label, field(strjoin(tr, ' ')), field(strjoin(en, ' '))}, ';'); %#ok<AGROW>
 end

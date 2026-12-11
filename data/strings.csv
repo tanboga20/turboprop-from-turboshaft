@@ -426,7 +426,7 @@ val_basis_stage;Kademe düzeyindeki sınama (%s) etiket vermez.;The stage-level 
 val_basis_few;serbest koşuda yalnız %d mimari sıralandı, ilk ikide olmak bundan kendiliğinden çıkar;only %d architectures were ranked in the free run, so a place among the first two follows from that alone
 val_note_t56;T56'nın planet sayısı (5) bir patentten çıkarımdır: US 2,936,655 T56'yı anmaz.;The planet count of the T56 (5) is an inference from a patent: US 2,936,655 does not name the T56.
 val_note_pt6a_bearing;"M2'nin planet yatağı makaralı alınır; PT6A'nın planetleri kaymalı yataklardadır (burç, SAE 710433, PDF s. 2–3).";"M2 takes roller planet bearings; the planets of the PT6A run on plain bearings (bushings, SAE 710433, PDF pp. 2–3)."
-val_note_pt6a_module;"Modül serisi 2 mm'den başlar (rgb_inputs.modules); PT6A'nın birinci kademesi 1,323 mm'dir (SAE 710433, Tablo 2, PDF s. 5).";"The module series starts at 2 mm (rgb_inputs.modules); the first stage of the PT6A has 1.323 mm (SAE 710433, Table 2, PDF p. 5)."
+val_note_pt6a_module;"Uygulamanın modül serisi 2 mm'den başlar; PT6A'nın birinci kademesi 1,323 mm'dir (SAE 710433, Tablo 2, PDF s. 5).";"The module series of the app starts at 2 mm; the first stage of the PT6A has 1.323 mm (SAE 710433, Table 2, PDF p. 5)."
 val_run_free;serbest;free
 val_run_forced;zorlanmış;forced
 val_run_partial;kademe düzeyi;stage level
@@ -455,3 +455,6 @@ html_stage;Kademe;Stage
 html_published;Yayımlanan;Published
 html_app;Uygulama;App
 html_deviation;Sapma;Deviation
+val_case_pt6_ts1;PT6 turboşaftı, birinci kademe (SAE 710433, ilk üretim);PT6 turboshaft, first stage (SAE 710433, Initial Production)
+val_basis_expected_same;"Uygulamanın tasarım belgesi bu mimari için %s etiketini bekliyordu; sonuç bununla aynıdır.";"The design document of the app expected the label %s for this architecture; the result agrees with it."
+val_basis_expected_differs;"Uygulamanın tasarım belgesi bu mimari için %s etiketini bekliyordu; sonuç bundan ayrılır ve kayıt koşuların verdiğini yazar.";"The design document of the app expected the label %s for this architecture; the result differs from it, and the record holds what the runs gave."

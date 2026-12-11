@@ -11,13 +11,16 @@ function found = notationLeaks(txt)
 %       cause of the dictionary (value_cause_*, in either language) in parentheses after
 %       it and its unit, or stands itself in parentheses inside a reason ('değer
 %       sınırsız (∞)'); '∞ (SH)' is a leak.
-%   A web address is no symbol: its underscores are left out. Any text in either
+%   A web address is no symbol, nor is a file citation (gbd.ui.citationPattern:
+%   rgb_layout.m:48, tooth_sets, rgb_inputs.s0_min, which an HTML page sets in code
+%   font): their underscores are left out. Any text in either
 %   language can be checked, a dictionary row as well as what a page shows.
-%   NotationTest checks the calculator tools with it.
+%   NotationTest checks the calculator tools and the design side with it.
 %
 %   Shared helper of the tests (not a test itself).
 
 txt = regexprep(char(txt), 'https?://\S+', '');
+txt = regexprep(txt, gbd.ui.citationPattern(), '');
 causes = {};
 for key = {'value_cause_zero_load', 'value_cause_unbounded'}
     for lang = {'tr', 'en'}

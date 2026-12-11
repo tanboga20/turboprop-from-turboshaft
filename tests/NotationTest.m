@@ -8,6 +8,18 @@ classdef NotationTest < matlab.unittest.TestCase
     %   results, and every text their pages show with the defaults and with a load of
     %   zero (notationLeaks over visibleTexts and the drawings).
     %
+    %   The design side next: the rows of its dictionaries as they are shown (in plain
+    %   form, gbd.ui.prose), and for each shipped example and the edge cases
+    %   (designCases: no design within the mass limit, the smallest loads, a flat rating)
+    %   every text a reader sees of the run in both languages: each trace entry as the
+    %   trace page and the report draw it (gbd.report.entryHtml), the HTML report
+    %   (gbd.report.writeHtml) with its design-warnings section, the result page
+    %   (card, tables, warnings), the trace tree, the comparison of the architectures,
+    %   the history rows and the design sheets of the workbook. Besides notationLeaks,
+    %   none of them names a parameter id (rawIds), a code name of the app or a step of
+    %   the trace by its id (codeNames); a file of the earlier project is a citation,
+    %   set in code font in HTML (left out before the check).
+    %
     %   To guard another part of the app, add its dictionaries to DICTIONARIES (a path
     %   under data without .csv: 'strings' is data/strings.csv, 'strings/design' a file
     %   of data/strings) and a method that collects the texts it shows and checks them
@@ -22,6 +34,9 @@ classdef NotationTest < matlab.unittest.TestCase
         % the rows that are TeX, drawn typeset and never as plain text: the formula lines
         % (images) and the axis labels of the drawings (the TeX interpreter)
         TEX_ROWS = '_formula_\d+$|_fig_ylabel$'
+        % the dictionaries of the design side, whose rows keep symbols in their source
+        % form and are shown through gbd.ui.prose
+        DESIGN_DICTIONARIES = {'strings', 'strings/design'}
     end
 
     methods (Test)
@@ -255,6 +270,100 @@ classdef NotationTest < matlab.unittest.TestCase
                 delete(panel);
             end
         end
+
+        % ---- the design side
+        function testDesignDictionaries(tc)
+            % every row of the design dictionaries as a reader sees it, in plain form
+            % (gbd.ui.prose): no underscore, no Inf, no parameter id, no code name; the
+            % comments of the generated script are code, and a source note is shown
+            % without the code name in its parentheses (as the report shows it)
+            root = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data');
+            for name = tc.DESIGN_DICTIONARIES
+                T = gbd.lib.readLibrary(fullfile(root, [strrep(name{1}, '/', filesep) '.csv']), {});
+                for k = 1:height(T)
+                    id = char(T.id(k));
+                    if ~isempty(regexp(id, tc.TEX_ROWS, 'once'))
+                        continue
+                    end
+                    if startsWith(id, 'script_')       % comments of a MATLAB script: code
+                        continue
+                    end
+                    for lang = {'tr', 'en'}
+                        text = char(T.(lang{1})(k));
+                        if startsWith(id, 'srcnote_')      % a source: its code name is left out
+                            text = regexprep(text, ' \(gbd\.[\w.]+\)', '');
+                        end
+                        text = gbd.ui.prose(text, 'plain');
+                        verifyShown(tc, text, lang{1}, sprintf('%s.csv %s (%s)', name{1}, id, lang{1}));
+                    end
+                end
+            end
+        end
+
+        function testDesignTexts(tc)
+            % every text of each run of designCases, in both languages
+            fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
+            tc.addTeardown(@() delete(fig));
+            g = uigridlayout(fig, [1 2]);
+            ctx = StubContext();
+            result = gbd.tools.design.ResultPage(uipanel(g), ctx);
+            trace = gbd.tools.design.TracePage(uipanel(g), ctx);
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            for c = designCases()
+                res = gbd.run(c.inputs);
+                if ~isempty(c.ok)
+                    tc.assertEqual(res.ok, c.ok, [c.name ': ' res.message]);
+                end
+                ctx.Result = res;
+                for lang = {'tr', 'en'}
+                    ctx.Lang = lang{1};
+                    what = sprintf('%s (%s)', c.name, lang{1});
+                    % the trace page and the report draw each entry alike
+                    runs = [{res.trace}, arrayfun(@(x) x.trace, res.candidates, 'UniformOutput', false)];
+                    for E = runs
+                        E = reshape(E{1}, 1, []); %#ok<FXSET>
+                        for k = 1:numel(E)
+                            html = gbd.report.entryHtml(E(k), k, lang{1}, [], 'lang', 'Steps', {E.id});
+                            verifyHtml(tc, html, lang{1}, [what ' ' E(k).id]);
+                        end
+                    end
+                    % the report, its warnings in a section of their own
+                    if c.report
+                        file = gbd.report.writeHtml(res, fullfile(folder, [c.name '_' lang{1}]), lang{1});
+                        html = fileread(file);
+                        verifyHtml(tc, html, lang{1}, [what ' report']);
+                        tc.verifyEqual(contains(html, 'id="design-warnings"'), ...
+                            ~isempty(gbd.report.designWarnings(res)), [what ' report']);
+                    end
+                    % the result page, the trace tree, the comparison, the history
+                    render(result, res, false);
+                    render(trace, res, false);
+                    relabel(result);
+                    relabel(trace);
+                    texts = [visibleTexts(result.Root), visibleTexts(trace.Root), ...
+                        arrayfun(@(n) n.Text, reshape(findall(trace.Root, 'Type', 'uitreenode'), 1, []), ...
+                        'UniformOutput', false)];
+                    [t, ~, detail] = gbd.ui.architectureRows(res, lang{1});
+                    texts = [texts, reshape(cellstr(table2cell(t)), 1, []), reshape(cellstr(detail), 1, []), ...
+                        reshape(cellstr(table2cell(gbd.history.rows(historyOf(res), lang{1}))), 1, []), ...
+                        gbd.ui.prose(gbd.report.summaryText(res, lang{1}), 'plain')];
+                    for t = texts(~cellfun(@isempty, texts))
+                        verifyShown(tc, t{1}, lang{1}, [what ': ' t{1}]);
+                    end
+                end
+                % the design sheets of the workbook
+                if c.report
+                    file = gbd.report.writeWorkbook(fullfile(folder, [c.name '.xlsx']), res, [], 'en');
+                    for sheet = reshape(sheetnames(file), 1, [])
+                        C = readcell(file, 'Sheet', sheet{1});
+                        C = C(cellfun(@(x) ischar(x) || isstring(x), C));
+                        for t = reshape(C, 1, [])
+                            verifyShown(tc, char(t{1}), 'en', sprintf('%s workbook %s: %s', c.name, sheet{1}, t{1}));
+                        end
+                    end
+                end
+            end
+        end
     end
 end
 
@@ -343,4 +452,62 @@ function C = calculators()
 % The calculators of the catalog.
 T = gbd.tools.catalog();
 C = T(strcmp({T.group}, 'calc'));
+end
+
+function C = designCases()
+% The runs the guard of the design side reads: the shipped examples (gbd.lib.examples,
+% automatic runs) and three edge cases of the study: no design within a mass limit of
+% 1 kg (a failed run and its message), the smallest loads the inputs allow (50 kW,
+% 100 N thrust) and a flat rating (the power the aircraft needs below the engine's).
+% Each has a name, its inputs (a registry or a struct for gbd.run), whether it gives a
+% design ([] for an example: as it comes, a design or the message of none) and whether
+% its report and workbook are written too (the images of a report take the time).
+E = gbd.lib.examples();
+ids = unique(E.example(E.param == "name_tr"), 'stable');
+C = struct('name', {}, 'inputs', {}, 'ok', {}, 'report', {});
+for id = reshape(cellstr(ids), 1, [])
+    reg = gbd.params.Registry();
+    gbd.lib.applyExample(reg, id{1});
+    C(end + 1) = struct('name', id{1}, 'inputs', reg, 'ok', [], 'report', true); %#ok<AGROW>
+end
+S = gbd.lib.studyCase();
+S.m_max_kg = 1;
+C(end + 1) = struct('name', 'no design', 'inputs', S, 'ok', false, 'report', true);
+S = gbd.lib.studyCase();
+[S.P_TO_kW, S.P_MC_kW, S.thrust_N] = deal(50, 50, 100);
+C(end + 1) = struct('name', 'smallest loads', 'inputs', S, 'ok', true, 'report', false);
+S = gbd.lib.studyCase();
+[S.P_req_kW, S.flat_pct] = deal(700, 15);
+C(end + 1) = struct('name', 'flat rating', 'inputs', S, 'ok', true, 'report', true);
+end
+
+function H = historyOf(res)
+% A history of one entry for the run res, as the window keeps it.
+s = gbd.history.summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
+    'message_tr', char(res.message), 'message_en', char(res.message_en)));
+if res.ok
+    a = gbd.arch.byCode(res.catalog, res.arch);
+    d = a.describe(res.R.best, 'tr');
+    s.teeth = d.teeth;
+    s.mass = res.R.best.mass.total;
+end
+H = struct('no', 1, 'time', now, 'id', 'x', 'inputs', struct('values', res.params), ...
+    'summary', s, 'result', []);
+end
+
+function verifyHtml(tc, html, lang, what)
+% An HTML part a reader sees: its code font (file citations) and style left out, its
+% cells apart, then as text.
+html = regexprep(html, '<code>.*?</code>|<style>.*?</style>', '');
+html = regexprep(html, '</?(td|th|p|li|h\d|div|span|tr|pre)[^>]*>', ' ');
+verifyShown(tc, textOf(html), lang, what);
+end
+
+function verifyShown(tc, text, lang, what)
+% A text a reader sees in lang: no underscore of a symbol, no Inf, no parameter id, no
+% code name of the app and no step of the trace by its id.
+tc.verifyEmpty(notationLeaks(text), what);
+tc.verifyEmpty(rawIds(text, lang), what);
+tc.verifyEmpty(regexp(text, ['(?<![\w.])(gbd\.\w[\w.]*|(arch|derived|layout|teeth)\.[a-z]+)' ...
+    '(?![\w])'], 'match'), what);
 end

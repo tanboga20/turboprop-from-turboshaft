@@ -5,8 +5,10 @@ function W = designWarnings(res)
 %   msg_tr/en, action_tr/en), errors first, then warnings, then information:
 %     run_failed     error, no field: a run without a design; the message is the run's
 %     cs23_mtow      warning, field MTOW_kg, when MTOW_kg is above 8,618 kg: the sentence
-%                    of gbd.lib.studyNotice on CS 23, and the action to decrease MTOW to
-%                    8,618 kg or below, above which the CS 23 rule does not apply
+%                    of gbd.lib.studyNotice on CS 23, and the action to compute the
+%                    propeller shaft again in the Shaft tool with the limit-load moment
+%                    from the rates and load factor of the aircraft's own certification
+%                    basis, since above that mass the CS 23 rule does not apply
 %     bearing_speed  warning, no field, one per main bearing of the design
 %                    (gbd.arch.parts) whose speed with the overspeed factor, n k_os, is
 %                    above the limiting speed of the fastest catalogue bearing of its
@@ -18,6 +20,29 @@ function W = designWarnings(res)
 %                    part is not fit for that speed as such. A warning, not information:
 %                    the design stands, but the bearing to buy is the user's choice to
 %                    make, and the catalogue part would fail
+%     bearing_capacity  warning, no field, one per main bearing of the design for which
+%                    no catalogue bearing of its type and bore has both C >= C_req and
+%                    C0 >= C0_req, the required basic ratings of the Bearing tool for its
+%                    input set (gbd.calc.bearing.designSets and .life: L10_req, s0_min,
+%                    no aISO; C0_req on the static basis of ISO 76, for a QJ 0.58 times
+%                    the design's); the catalogue row nearest to both is named. The
+%                    design stands: it sizes main bearings by these ratings only
+%     bearing_bore   warning, no field, one per main bearing whose bore is not in the
+%                    catalogue for its type: not verified, never passed; the catalogue's
+%                    bore range and the required ratings named
+%     prop_moment    warning, no field, when the propeller's own moment at the outer
+%                    bearing in fatigue (the study's fixed 1P bending moment, legacy
+%                    rgb_inputs M_1P, not scaled, and the 1 g weight) is above its own
+%                    limit-load moment (the weight at the load factor and the gyroscopic
+%                    moment), gbd.arch.layout.propMoments, a gear on the shaft left out:
+%                    a load set that contradicts itself, by which the shaft and its
+%                    bearings were sized; the action gives the largest consistent 1P
+%                    moment
+%     shaft_deflection  warning, no field, one per shaft of the design whose deflection
+%                    check in the Shaft tool (gbd.calc.shaft.compute on the tool's
+%                    defaults and the shaft's design set, gbd.calc.shaft.designSets) is a
+%                    finding: the tool's limit with its source, its message and its
+%                    action. The design sizes shaft diameters by strength only
 %     experimental   information, field architecture, when the architecture shown is
 %                    experimental (gbd.arch.label); the action names the validated ones
 %     study_fixed    information, no field, for every run with a design: the fixed load
@@ -26,7 +51,8 @@ function W = designWarnings(res)
 %                    study, gbd.lib.differsFromStudy, that they are not scaled), in words
 %                    without raw symbols, and the tools they can be examined in
 %   Every text in both languages, its numbers in the format of each (gbd.ui.fmt). An
-%   empty res gives the empty list.
+%   empty res gives the empty list. The warnings of the design's parts in the tools are
+%   worked out once per design (res.arch, res.R.best, res.R.in) and kept for the next call.
 
 W = gbd.calc.warn();
 if isempty(res)
@@ -37,8 +63,6 @@ if isfield(res, 'params') && isstruct(res.params)
     S = res.params;
 end
 T = struct('tr', gbd.ui.str('tr'), 'en', gbd.ui.str('en'));
-langs = {'tr', 'en'};
-both = @(f) cellfun(f, langs, 'UniformOutput', false);
 design = isequal(res.ok, true) && isfield(res, 'R') && isstruct(res.R) && isfield(res.R, 'best') ...
     && ~isempty(res.R.best);
 
@@ -52,14 +76,15 @@ cs23 = 8618;                                % kg, the largest MTOW of CS 23 (com
 if isfield(S, 'MTOW_kg') && isnumeric(S.MTOW_kg) && isscalar(S.MTOW_kg) && S.MTOW_kg > cs23
     W(end + 1) = gbd.calc.warn('cs23_mtow', 'MTOW_kg', 'warning', ...
         both(@(l) sprintf(T.(l).note_study_mtow, gbd.ui.fmt(S.MTOW_kg, l))), ...
-        both(@(l) sprintf(T.(l).design_warn_cs23_action, gbd.ui.fmt(cs23, l))));
+        both(@(l) sprintf(T.(l).design_warn_cs23_action, gbd.ui.str('tool_calc_shaft_title', l), ...
+        gbd.ui.str('shaft_in_Mlim_Nm', l), gbd.ui.fmt(cs23, l))));
 end
 
 if ~design
     return
 end
 
-W = [W, bearingSpeeds(res, T)];
+W = [W, toolChecks(res, T)];
 
 code = char(res.arch);
 if strcmp(gbd.arch.label(code).label, 'experimental')
@@ -81,21 +106,53 @@ end
 
 % ================================================================ local functions
 
-function W = bearingSpeeds(res, T)
-% The bearing_speed warnings of the main bearings of the design of res.
+function W = toolChecks(res, T)
+% The warnings of the design's parts in the app's own tools: bearing_speed,
+% bearing_capacity, bearing_bore, prop_moment and shaft_deflection. They depend on the
+% design only, through gbd.arch.parts (res.arch, res.R.best and res.R.in: the key, a
+% small one, where res.R also holds every design searched), and hold both languages, so
+% they are worked out once per design and kept: a redraw or a language switch of the
+% same result takes them again.
+persistent key kept
+k = {res.arch, res.R.best, res.R.in};
+if isempty(key) || ~isequaln(key, k)
+    P = gbd.arch.parts(res);
+    kept = [mainBearings(P, gbd.calc.bearing.designSets(res), T), propellerMoment(P, T), ...
+        shaftDeflections(gbd.calc.shaft.designSets(res), T)];
+    key = k;
+end
+W = kept;
+end
+
+function W = mainBearings(P, B, T)
+% The bearing_speed, bearing_capacity and bearing_bore warnings of the main bearings of
+% the parts P of a design, from one catalogue lookup per bearing; B their input sets of
+% the Bearing tool (gbd.calc.bearing.designSets, in the same order), whose required
+% ratings the capacity test takes, so that the card and the tool agree.
 W = gbd.calc.warn();
-P = gbd.arch.parts(res);
 if isempty(P.bearings)
     return
 end
 C = gbd.calc.bearing.catalog();
 types = struct('roller', 'cyl_roller', 'QJ', 'four_point');
-for b = reshape(P.bearings, 1, [])
+f = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6);
+up = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6, 'Round', 'up');   % a least value
+tool = @(l) gbd.ui.str('tool_calc_bearing_title', l);
+for k = 1:numel(P.bearings)
+    b = P.bearings(k);
     if ~isfield(types, b.type)
         continue
     end
-    rows = C(C.type == string(types.(b.type)) & C.d == b.d, :);
+    kind = C(C.type == string(types.(b.type)), :);
+    rows = kind(kind.d == b.d, :);
+    [Creq, C0req] = toolRatings(types.(b.type), b.d, B(k).values);
     if isempty(rows)
+        % not in the catalogue: not verified, never passed
+        msg = both(@(l) sprintf(T.(l).design_warn_bearing_bore_msg, b.(['label_' l]), ...
+            f(b.d, l), f(min(kind.d), l), f(max(kind.d), l), up(Creq, l), up(C0req, l), tool(l)));
+        action = both(@(l) sprintf(T.(l).design_warn_bearing_bore_action, f(b.d, l), ...
+            up(Creq, l), up(C0req, l), f(min(kind.d), l), f(max(kind.d), l)));
+        W(end + 1) = gbd.calc.warn('bearing_bore', '', 'warning', msg, action); %#ok<AGROW>
         continue
     end
     [nlim, j] = max(rows.n_lim);
@@ -103,14 +160,106 @@ for b = reshape(P.bearings, 1, [])
     DN = b.ref.DN;
     if n > nlim && DN <= b.in.DN_max
         part = char(rows.designation(j));
-        f = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6);
-        msg = arrayfun(@(l) sprintf(T.(l{1}).design_warn_bearing_speed_msg, b.(['label_' l{1}]), ...
-            f(n, l{1}), part, f(nlim, l{1}), f(DN, l{1}), f(b.in.DN_max, l{1})), {'tr', 'en'}, ...
-            'UniformOutput', false);
-        action = arrayfun(@(l) sprintf(T.(l{1}).design_warn_bearing_speed_action, part, ...
-            f(n, l{1})), {'tr', 'en'}, 'UniformOutput', false);
+        msg = both(@(l) sprintf(T.(l).design_warn_bearing_speed_msg, b.(['label_' l]), ...
+            f(n, l), part, f(nlim, l), f(DN, l), f(b.in.DN_max, l)));
+        action = both(@(l) sprintf(T.(l).design_warn_bearing_speed_action, part, f(n, l)));
         W(end + 1) = gbd.calc.warn('bearing_speed', '', 'warning', msg, action); %#ok<AGROW>
     end
+    % the required basic ratings: one bearing must meet both; the nearest one is named,
+    % the row whose weaker rating comes closest to its requirement
+    if ~any(rows.C >= Creq & rows.C0 >= C0req)
+        [~, j] = max(min(rows.C / Creq, rows.C0 / C0req));
+        near = rows(j, :);
+        msg = both(@(l) sprintf(T.(l).design_warn_bearing_capacity_msg, b.(['label_' l]), ...
+            f(b.d, l), up(Creq, l), up(C0req, l), tool(l), char(near.designation), ...
+            f(near.C, l), f(near.C0, l)));
+        action = both(@(l) sprintf(T.(l).design_warn_bearing_capacity_action, up(Creq, l), ...
+            up(C0req, l), tool(l)));
+        W(end + 1) = gbd.calc.warn('bearing_capacity', '', 'warning', msg, action); %#ok<AGROW>
+    end
+end
+end
+
+function [Creq, C0req] = toolRatings(type, d, v)
+% The required dynamic and static ratings [N] of the Bearing tool (gbd.calc.bearing.life)
+% for a bearing of the type and bore d with the input set v of the tool: the design's
+% C_req, and C0_req on the tool's static basis (ISO 76), which for a four-point bearing is
+% 0.58 times the design's (life). The catalogue values and the oil are not needed.
+t = v.load_spectrum;
+L = struct('spectrum', [t.share_pct / 100, t.Fr_N, t.Fa_N], 'n', v.n_rpm, 'Fr0', v.Fr0_N, ...
+    'Fa0', v.Fa0_N, 'kos', v.kos, 'L10req', v.L10req_h, 's0min', v.s0min, 'a1', NaN, ...
+    'ec', NaN, 'nu', NaN);
+b = struct('type', type, 'C', NaN, 'C0', NaN, 'Pu', NaN, 'f0', NaN, 'd', d, 'D', NaN, ...
+    'n_lim', NaN);
+r = gbd.calc.bearing.life(b, L);
+Creq = r.C_req;
+C0req = r.C0_req;
+end
+
+function W = propellerMoment(P, T)
+% The prop_moment warning when the propeller's own fatigue moment at the outer bearing,
+% with the study's fixed 1P moment, is above its own limit-load moment
+% (gbd.arch.layout.propMoments): the gear a propeller shaft may carry is left out of both.
+W = gbd.calc.warn();
+k = find(strcmp({P.shafts.key}, 'prop'), 1);
+if isempty(k)
+    return
+end
+s = P.shafts(k);
+[Malt, Mlim] = gbd.arch.layout.propMoments(s.in);
+if ~(Malt > Mlim)
+    return
+end
+M1P = Mlim - (Malt - s.in.M_1P);            % the 1P moment that brings M_alt to M_lim
+f = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6);
+down = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6, 'Round', 'down');   % a largest value
+msg = both(@(l) sprintf(T.(l).design_warn_prop_moment_msg, upper1(s.(['label_' l])), ...
+    f(Malt, l), f(s.in.M_1P, l), down(Mlim, l)));
+action = both(@(l) sprintf(T.(l).design_warn_prop_moment_action, ...
+    gbd.ui.str('tool_calc_shaft_title', l), gbd.ui.str('tool_calc_bearing_title', l), ...
+    down(M1P, l)));
+W(end + 1) = gbd.calc.warn('prop_moment', '', 'warning', msg, action);
+end
+
+function W = shaftDeflections(sets, T)
+% The shaft_deflection warnings: each shaft of the design whose deflection check in the
+% Shaft tool, on the tool's defaults and the shaft's input set sets(k)
+% (gbd.calc.shaft.designSets), is a finding; the tool's own message, action, limit and
+% source.
+W = gbd.calc.warn();
+if isempty(sets)
+    return
+end
+base = gbd.calc.defaults(gbd.calc.shaft.spec());
+for s = reshape(sets, 1, [])
+    in = base;
+    for id = reshape(fieldnames(s.values), 1, [])
+        in.(id{1}) = s.values.(id{1});
+    end
+    out = gbd.calc.shaft.compute(in);
+    c = out.checks(strcmp({out.checks.id}, 'deflection'));
+    w = out.warnings(strcmp({out.warnings.code}, 'shaft_deflection'));
+    if isempty(c) || ~strcmp(c.state, 'finding') || isempty(w)
+        continue
+    end
+    tool = @(l) gbd.ui.str('tool_calc_shaft_title', l);
+    msg = both(@(l) sprintf(T.(l).design_warn_shaft_deflection_msg, s.(['label_' l]), ...
+        w.(['msg_' l]), tool(l), gbd.ui.str('shaft_src_ylim_mm', l)));
+    action = both(@(l) sprintf(T.(l).design_warn_shaft_deflection_action, tool(l), ...
+        w.(['action_' l])));
+    W(end + 1) = gbd.calc.warn('shaft_deflection', '', 'warning', msg, action); %#ok<AGROW>
+end
+end
+
+function c = both(f)
+% f(lang) for 'tr' and 'en', as {tr, en}.
+c = {f('tr'), f('en')};
+end
+
+function s = upper1(s)
+% s with its first letter in upper case.
+if ~isempty(s)
+    s(1) = upper(s(1));
 end
 end
 

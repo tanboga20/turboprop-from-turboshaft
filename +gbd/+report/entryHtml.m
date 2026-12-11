@@ -60,8 +60,8 @@ else
     error('gbd:report:numbers', 'numbers must be ''point'' or ''lang''.');
 end
 
-parts = {sprintf('<section class="card entry" id="%s">\n<h2><span class="step">%d</span> %s <code>%s</code></h2>\n', ...
-    esc([char(opts.Results.IdPrefix) e.id]), k, esc(e.(['title_' lang])), esc(e.id))};
+parts = {sprintf('<section class="card entry" id="%s">\n<h2><span class="step">%d</span> %s</h2>\n', ...
+    esc([char(opts.Results.IdPrefix) e.id]), k, esc(e.(['title_' lang])))};
 if ~isempty(img)
     parts{end + 1} = sprintf('<div class="formula"><img src="%s" width="%d" alt="%s"></div>\n', ...
         img.src, img.width, esc([T.html_formula ': ' e.(['title_' lang])]));

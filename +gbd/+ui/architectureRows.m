@@ -20,7 +20,8 @@ function [t, selected, detail] = architectureRows(res, lang)
 %               band of the selection (select_band, 0.5 kg) reads directly; '' without a
 %               design
 %     label     the word of its validation label (gbd.arch.labelWord)
-%     reason    why it was screened out, failed or did not run, as the run wrote it
+%     reason    why it was screened out, failed or did not run, as the run wrote it,
+%               without the code it may start with (gbd.arch.reasonText)
 %   Numbers are in the format of lang (gbd.ui.fmt). selected is the row of the selected
 %   design (the architecture the run shows); [] when the run shows none. detail (n x 1
 %   string) holds for each row its code and the state of the candidate as the summary
@@ -65,7 +66,7 @@ for k = 1:n
     end
     row = {c.code, name, T.(['arch_axis_' a.axis]), T.(['arch_rotation_' a.rotation]), ...
         T.(['arch_status_' c.status]), rank, mass, dm, gbd.arch.labelWord(c.code, lang), ...
-        c.(['reason_' lang])};
+        gbd.arch.reasonText(c, lang)};
     for j = 1:numel(names)
         cols{j}(k) = string(row{j});
     end

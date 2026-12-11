@@ -309,8 +309,8 @@ if isempty(E)
 end
 items = cell(1, numel(E));
 for k = 1:numel(E)
-    items{k} = sprintf('<li><a href="#%s">%s</a> <code>%s</code> %s</li>\n', esc(E(k).id), ...
-        esc(E(k).(['title_' lang])), esc(E(k).id), verdict(E(k).checks, T));
+    items{k} = sprintf('<li><a href="#%s">%s</a> %s</li>\n', esc(E(k).id), ...
+        esc(E(k).(['title_' lang])), verdict(E(k).checks, T));
 end
 s = sprintf('<nav class="card">\n<h2>%s</h2>\n<ol>\n%s</ol>\n</nav>\n', esc(T.html_steps), [items{:}]);
 end

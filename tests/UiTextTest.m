@@ -275,28 +275,30 @@ classdef UiTextTest < matlab.unittest.TestCase
             % with the value the code uses: the 1P moment, the overhang and the accessory
             % mass of legacy rgb_inputs, the gyroscopic rates of gbd.params.definitions
             % (M_gyro_Nm) with the load factor of rgb_inputs; the thrust spectrum keeps
-            % only its shape (its levels follow thrust_N, gbd.arch.baseInputs)
+            % only its shape (its levels follow thrust_N, gbd.arch.baseInputs); in words,
+            % without a raw symbol or input id
             tr = gbd.ui.str('note_study_fixed', 'tr');
             en = gbd.ui.str('note_study_fixed', 'en');
             tc.verifyEqual(tr, ['Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ' ...
                 've yerleşim kabulleri T700 çalışmasınındır ve ölçeklenmez: 1P eğilme momenti (2.000 N·m), ' ...
-                'jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, n_z = 2,5; CS 23.371 tabanı), ' ...
+                'jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, yük katsayısı 2,5; CS 23.371 tabanı), ' ...
                 'rulman açıklıkları ve pervane konsol boyu (250 mm), görev profili ve itki spektrumunun ' ...
-                'biçimi (seviyeleri thrust_N''yi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). ' ...
+                'biçimi (seviyeleri itkiyi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). ' ...
                 'Hesap izinde yerleşim ve kütle adımlarına bakın.']);
             in = rgb_inputs();
             defs = gbd.params.definitions();
             gyro = defs(strcmp({defs.id}, 'M_gyro_Nm'));
+            factor = struct('tr', 'yük katsayısı', 'en', 'load factor');
             for t = {tr, 'tr'; en, 'en'}.'
                 [s, L] = t{:};
                 tc.verifySubstring(s, sprintf('(%s N·m)', gbd.ui.fmt(in.M_1P, L)), L);
                 tc.verifySubstring(s, sprintf('(%s mm)', gbd.ui.fmt(in.prop_overhang, L)), L);
                 tc.verifySubstring(s, sprintf('(%s kg)', gbd.ui.fmt(in.m_accessory, L)), L);
-                tc.verifySubstring(s, sprintf('n_z = %s;', gbd.ui.fmt(in.nz_gyro, L)), L);
+                tc.verifySubstring(s, sprintf('%s %s;', factor.(L), gbd.ui.fmt(in.nz_gyro, L)), L);
                 tc.verifySubstring(s, 'CS 23.371', L);
-                tc.verifySubstring(s, 'thrust_N', L);
+                tc.verifyFalse(contains(s, '_'), L);
             end
-            tc.verifySubstring(en, '(2.5 rad/s yaw, 1.0 rad/s pitch, n_z = 2.5; CS 23.371 basis)');
+            tc.verifySubstring(en, '(2.5 rad/s yaw, 1.0 rad/s pitch, load factor 2.5; CS 23.371 basis)');
             tc.verifySubstring(gyro.formula_tex, '\Omega_{yaw} = 2.5,\; \Omega_{pitch} = 1.0\ \mathrm{rad/s}');
             tc.verifyEqual(in.thrust_spectrum(:, 2).' / in.thrust, [0.9 0.15 0.1], 'AbsTol', 1e-15);
             % the inputs of a run keep that shape and scale its levels with thrust_N

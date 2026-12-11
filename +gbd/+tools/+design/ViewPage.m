@@ -36,6 +36,16 @@ classdef ViewPage < gbd.tools.Page
 %   the page. The page draws a frame with the shell's hidden ViewFrameFcn and reads the
 %   time with its hidden ViewClockFcn (tests replace them).
 %
+%   Beside the hint, "Oynat" plays the motion of the drawing (the field motion of the
+%   catalog's drawings) with a gbd.viz.Animator: the gears turn at their true ratios,
+%   kinematics only, slowed down so that at 1x the input shaft makes a turn in
+%   TURN_TIME seconds; the list beside it sets the speed (SPEEDS), and a note under the
+%   line says so. A timer draws MOTION_RATE frames a second, in a visible window only;
+%   it stops when the page is left (shown(P, false)) and when the window closes. A new
+%   drawing gets a new animator, from the drawing as drawn, and goes on playing; a
+%   result without a design, or a drawing without a motion (a draw that gives none),
+%   stops the playing and leaves the button off.
+%
 %   Besides the methods of gbd.tools.Page:
 %     render(P, res, stale)   the drawing of res ([] for none) with its fitted camera,
 %                             its caption stale when stale; a drag going on ends
@@ -50,6 +60,10 @@ classdef ViewPage < gbd.tools.Page
 %     viewScroll(P, pos, count)   VerticalScrollCount (±1 in R2023b)
 %     resetView(P)            "Görünümü sıfırla": the default view of the drawing shown
 %                             (nothing without one)
+%     play(P), pause(P)       the motion played or paused ("Oynat" / "Duraklat"); play
+%                             does nothing without a drawing
+%     advance(P, dt)          the motion moved on by dt seconds at the speed chosen,
+%                             while it plays (the timer's step; tests call it alone)
 
     properties (Constant)
         VIEW_GAIN = 0.4         % rotation, degrees per pixel of drag
@@ -60,6 +74,9 @@ classdef ViewPage < gbd.tools.Page
         VIEW_ELEVATION = 89     % largest elevation either way, degrees
         VIEW_DOUBLE_CLICK = [0.5 4] % a second left press within these seconds and pixels
                                 % of a first one that dragged no farther: a double-click
+        SPEEDS = [0.25 0.5 1 2 4]   % speeds of the motion (1: a turn in TURN_TIME)
+        TURN_TIME = 2           % at 1x the input shaft turns once in this many seconds
+        MOTION_RATE = 30        % frames a second of a playing motion
     end
 
     properties (SetAccess = private)
@@ -67,6 +84,12 @@ classdef ViewPage < gbd.tools.Page
         ViewCaption             % the line of the design shown and its mass
         ViewHint                % the mouse actions, under the caption
         ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
+        PlayButton              % "Oynat" / "Duraklat": plays or pauses the motion
+        SpeedDropDown           % the speed of the motion (SPEEDS)
+        MotionNote              % the note under the line: slowed down, kinematics only
+        Animator = []           % gbd.viz.Animator of the drawing shown, [] for none
+        Playing = false         % the motion plays
+        Timer = []              % the timer of the playing motion, [] when none runs
     end
 
     properties (Access = private)
@@ -83,6 +106,8 @@ classdef ViewPage < gbd.tools.Page
                                 % far its drag went; [] after any other press
         Res = []                % the result shown, [] for none
         Stale = false           % its inputs changed after its run
+        TickStart = []          % tic of the timer's start
+        TickLast = 0            % seconds from it at the timer's last step
     end
 
     properties (Constant, Access = private)
@@ -102,17 +127,27 @@ classdef ViewPage < gbd.tools.Page
             P@gbd.tools.Page(parent, ctx, 'design.view');
             g = uigridlayout(parent, [2 1], 'RowHeight', {'fit', '1x'}, ...
                 'Padding', [14 10 14 6], 'RowSpacing', 4, 'BackgroundColor', P.WHITE);
-            head = place(uigridlayout(g, [2 2], 'RowHeight', {'fit', 'fit'}, ...
-                'ColumnWidth', {'1x', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 4, ...
+            head = place(uigridlayout(g, [3 4], 'RowHeight', {'fit', 'fit', 'fit'}, ...
+                'ColumnWidth', {'1x', 'fit', 'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 4, ...
                 'ColumnSpacing', 10, 'BackgroundColor', P.WHITE), 1, 1);
             P.ViewCaption = place(uilabel(head, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
-                'FontColor', P.MUTED), 1, [1 2]);
+                'FontColor', P.MUTED), 1, [1 4]);
             P.ViewHint = place(uilabel(head, 'FontSize', 11.5, 'FontColor', P.FAINT, ...
                 'WordWrap', 'on', 'Visible', 'off'), 2, 1);     % shown with a drawing
             bindText(P, P.ViewHint, 'Text', 'ui_view_hint');
+            P.PlayButton = place(uibutton(head, 'Enable', 'off', ...
+                'ButtonPushedFcn', @(~, ~) togglePlay(P)), 2, 2);
+            bind(P, P.PlayButton, 'Text', @(lang) playText(P, lang));
+            P.SpeedDropDown = place(uidropdown(head, 'Items', speedItems(P.SPEEDS, 'tr'), ...
+                'ItemsData', P.SPEEDS, 'Value', 1), 2, 3);
+            bind(P, P.SpeedDropDown, 'Items', @(lang) speedItems(P.SPEEDS, lang));
+            bindText(P, P.SpeedDropDown, 'Tooltip', 'design_view_speed_tip');
             P.ViewResetButton = place(uibutton(head, 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) resetView(P)), 2, 2);
+                'ButtonPushedFcn', @(~, ~) resetView(P)), 2, 4);
             bindText(P, P.ViewResetButton, 'Text', 'ui_view_reset');
+            P.MotionNote = place(uilabel(head, 'FontSize', 11.5, 'FontColor', P.FAINT, ...
+                'WordWrap', 'on', 'Visible', 'off'), 3, [1 4]);    % shown with a drawing
+            bindText(P, P.MotionNote, 'Text', 'design_view_motion_note');
             panel = place(uipanel(g, 'BorderType', 'none', 'BackgroundColor', P.WHITE), 2, 1);
             cell = uigridlayout(panel, [1 1], 'Padding', [0 0 0 0], 'BackgroundColor', P.WHITE);
             P.ViewAxes = place(uiaxes(cell), 1, 1);
@@ -147,7 +182,50 @@ classdef ViewPage < gbd.tools.Page
         function shown(P, isShown)
             if ~isShown
                 endDrag(P);
+                pause(P);
             end
+        end
+
+        function play(P)
+            % The motion plays, from where it stands; a timer steps it in a visible
+            % window. Nothing without a drawing.
+            if isempty(P.Animator)
+                return
+            end
+            P.Playing = true;
+            P.PlayButton.Text = playText(P, language(P.Ctx));
+            fig = ancestor(P.Root, 'figure');
+            if isempty(P.Timer) && strcmp(fig.Visible, 'on')
+                P.TickStart = tic;
+                P.TickLast = 0;
+                P.Timer = timer('ExecutionMode', 'fixedRate', 'BusyMode', 'drop', ...
+                    'Period', round(1000 / P.MOTION_RATE) / 1000, 'TimerFcn', @(~, ~) tick(P));
+                start(P.Timer);
+            end
+        end
+
+        function pause(P)
+            % The motion stops where it stands; the timer goes.
+            P.Playing = false;
+            stopTimer(P);
+            if isvalid(P.PlayButton)
+                P.PlayButton.Text = playText(P, language(P.Ctx));
+            end
+        end
+
+        function advance(P, dt)
+            % The motion moved on by dt seconds while it plays: the input shaft turns by
+            % 2 pi dt speed / TURN_TIME.
+            if ~P.Playing || isempty(P.Animator)
+                return
+            end
+            A = P.Animator;
+            step(A, A.Theta + 2 * pi * P.SpeedDropDown.Value * dt / P.TURN_TIME);
+        end
+
+        function delete(P)
+            stopTimer(P);
+            delete(P.Animator);
         end
 
         function viewPress(P, pos, kind)
@@ -292,6 +370,8 @@ classdef ViewPage < gbd.tools.Page
             % so its message stands in the middle whatever the last drawing's camera
             % was. The hint line and the reset button go with a drawing.
             ax = P.ViewAxes;
+            delete(P.Animator);
+            P.Animator = [];
             delete(P.Legend);
             P.Legend = [];
             cla(P.Overlay);
@@ -334,9 +414,17 @@ classdef ViewPage < gbd.tools.Page
                 ax.DataAspectRatio = ax.DataAspectRatio;    % kept as drawn: the camera's space
                 P.Cam = fittedCamera(P, lights);
                 applyCamera(P);
+                if isfield(p, 'motion') && ~isempty(p.motion)   % a drawing with no motion plays none
+                    P.Animator = gbd.viz.Animator(ax, p.motion);
+                end
+            end
+            if isempty(P.Animator)
+                pause(P);
             end
             setIf(P.ViewResetButton, 'Enable', onOff(~isempty(P.Cam)));
+            setIf(P.PlayButton, 'Enable', onOff(~isempty(P.Animator)));
             setIf(P.ViewHint, 'Visible', onOff(~isempty(P.Cam)));
+            setIf(P.MotionNote, 'Visible', onOff(~isempty(P.Animator)));
         end
 
         function label(P)
@@ -454,6 +542,56 @@ classdef ViewPage < gbd.tools.Page
             end
             P.Cam = c;
             applyCamera(P);
+        end
+
+        function togglePlay(P)
+            % "Oynat" / "Duraklat" pressed.
+            if P.Playing
+                pause(P);
+            else
+                play(P);
+            end
+        end
+
+        function tick(P)
+            % A step of the timer: the motion moved on by the time since the last step
+            % (at most 0.2 s, so a stalled window does not jump), then a frame. An error
+            % stops the motion and is reported.
+            if ~isvalid(P) || ~P.Playing
+                return
+            end
+            try
+                t = toc(P.TickStart);
+                dt = min(t - P.TickLast, 0.2);
+                P.TickLast = t;
+                advance(P, dt);
+                frame = P.Ctx.ViewFrameFcn;
+                frame();
+            catch err
+                if isvalid(P)
+                    pause(P);
+                    reportError(P.Ctx, err);
+                end
+            end
+        end
+
+        function stopTimer(P)
+            % The timer of the motion stopped and deleted.
+            t = P.Timer;
+            P.Timer = [];
+            if ~isempty(t) && isvalid(t)
+                stop(t);
+                delete(t);
+            end
+        end
+
+        function s = playText(P, lang)
+            % The text of the play button: what a press does.
+            if P.Playing
+                s = gbd.ui.str('design_view_pause', lang);
+            else
+                s = gbd.ui.str('design_view_play', lang);
+            end
         end
 
         function endDrag(P)
@@ -609,6 +747,11 @@ for k = 1:numel(parts)
     end
     h(k).Tag = '';
 end
+end
+
+function c = speedItems(speeds, lang)
+% The items of the speed list: each speed in the number format of lang, then '×'.
+c = arrayfun(@(v) [gbd.ui.fmt(v, lang) '×'], speeds, 'UniformOutput', false);
 end
 
 function h = place(h, row, column)

@@ -32,8 +32,9 @@ function p = drawM1(ax, L)
 %   (rgb_layout.m:89-92): the first stage in the middle of the first zone, the carrier
 %   with the planets in the second (15 mm from each end), the propeller bearings in the
 %   third and the flange outside the housing. The shaft lengths are drawing choices.
-%   The gears, the ring and the cylinders are drawn by the private functions of gbd.viz
-%   that every drawing shares (gearPatch, ringPatch, cylinderX; setView sets the camera).
+%   The gears and the cylinders are drawn by the private functions of gbd.viz that every
+%   drawing shares (gearPatch, cylinderX; planetaryParts draws the planetary stage, as
+%   for gbd.viz.drawM4; setView sets the camera).
 %
 %   p, as the drawing of every architecture gives it (gbd.arch.catalog), holds
 %     parts    the part ids in legend order: pinion, gear, sun, planet, ring, carrier,
@@ -45,12 +46,29 @@ function p = drawM1(ax, L)
 %     output   [x y z] of the label of the output: 15 mm below the bottom of the
 %              propeller flange rim
 %   Every object of a part has the part id as its Tag.
+%   The motion of the drawing (kinematics only, from the design's tooth counts; the
+%   input shaft turns at +1 about +x):
+%     motion   one element per body that turns and per fixed ring (speed 0: its
+%              planets mesh with it), which gbd.viz.Animator turns, with the fields
+%              part (its part id), role ('input' for the input shaft and what
+%              turns with it, 'output' for the propeller shaft and what turns with it,
+%              '' for the others), h (every object of the body, a column), centre and
+%              pivot ([y z] of its own axis and of the axis its centre turns about, mm),
+%              speed (its angular speed about its own axis), orbit (the angular speed of
+%              its centre about the pivot, 0 for a fixed axis) and r (its pitch radius,
+%              mm; NaN for a body that is no gear)
+%     meshes   one element per mesh, with the fields a and b (the indices of its two
+%              bodies in motion), internal (true for a planet in its ring) and carrier
+%              (the angular speed of the carrier the two axes turn with, 0 for two
+%              fixed axes)
+%   M1: the pinion with the input shaft at +1; the gear with the intermediate shaft,
+%   and the sun, at -z_1/z_2; the planets, the fixed ring and the carrier with the
+%   propeller shaft and its flange (the output) as in the private planetaryParts.
 
 t = L.t;  s1 = L.s1;  g1 = s1.g;  s2 = L.s2;
 b1 = s1.b;
 b2 = s2.b;
 tc = 0.25 * b2;                         % carrier plate thickness (rgb_mass 'carrier')
-rc = (s2.ds + s2.dp) / 2;               % planet centre radius
 
 % axial positions [mm], from the input wall of the housing
 xStage1 = 30;                           % first stage in its zone of b_1 + 60
@@ -67,28 +85,24 @@ C = struct('pinion', [0.88 0.56 0.22], 'gear', [0.60 0.66 0.76], 'sun', [0.90 0.
 cla(ax);
 hold(ax, 'on');
 h = gobjects(1, 7);                     % one object of each part, in the order of parts
-h(1) = gearPatch(ax, [0, g1.a], xStage1, g1.d1 / 2, s1.mn, t.z1, b1, g1.beta, C.pinion, 'pinion');
-h(2) = gearPatch(ax, [0, 0], xStage1, g1.d2 / 2, s1.mn, t.z2, b1, -g1.beta, C.gear, 'gear');
-h(3) = gearPatch(ax, [0, 0], xPlanets, s2.ds / 2, s2.m, t.zs, b2, 0, C.sun, 'sun');
-for k = 0:t.N - 1
-    th = pi / 2 + pi / t.N + 2 * pi * k / t.N;
-    planet = gearPatch(ax, rc * [cos(th), sin(th)], xPlanets, s2.dp / 2, s2.m, t.zp, b2, 0, C.planet, 'planet');
-    cylinderX(ax, rc * [cos(th), sin(th)], xPlateA, xPlateB + tc, s2.brg.d_pin / 2, C.shaft, 1, 'carrier');
-    if k == 0
-        h(4) = planet;
-    end
-end
-h(5) = ringPatch(ax, xPlanets, s2.dr / 2, s2.m, t.zr, b2, L.env.D_h / 2, C.ring, 'ring');
-h(6) = cylinderX(ax, [0, 0], xPlateA, xPlateA + tc, (s2.ds + 2 * s2.dp) / 2, C.carrier, 0.35, 'carrier');
-cylinderX(ax, [0, 0], xPlateB, xPlateB + tc, (s2.ds + 2 * s2.dp) / 2, C.carrier, 0.35, 'carrier');
-cylinderX(ax, [0, g1.a], -60, zone2, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
-cylinderX(ax, [0, 0], 10, xPlanets + b2, L.mid.sh.d_o / 2, C.shaft, 1, 'shaft');
-h(7) = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
-cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
+wGear = -t.z1 / t.z2;                  % the gear, the intermediate shaft and the sun
+[h(1), pinion] = gearPatch(ax, [0, g1.a], xStage1, g1.d1 / 2, s1.mn, t.z1, b1, g1.beta, C.pinion, 'pinion');
+[h(2), gear] = gearPatch(ax, [0, 0], xStage1, g1.d2 / 2, s1.mn, t.z2, b1, -g1.beta, C.gear, 'gear');
+[h(3:6), stage, meshes] = planetaryParts(ax, t, s2, xPlateA, L.env.D_h, C, wGear, 3);
+[~, inShaft] = cylinderX(ax, [0, g1.a], -60, zone2, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
+[~, midShaft] = cylinderX(ax, [0, 0], 10, xPlanets + b2, L.mid.sh.d_o / 2, C.shaft, 1, 'shaft');
+[h(7), propShaft] = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
+[~, flange] = cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
 p = struct('parts', {{'pinion', 'gear', 'sun', 'planet', 'ring', 'carrier', 'shaft'}}, 'h', h, ...
     'counts', struct('planet', sprintf('%d', t.N)), ...
     'input', [-60, 0, g1.a + L.inp.sh.d_o / 2 + 8], ...     % above the input shaft end
     'output', [xFlange + 10, 0, -L.prop.sh.d_o - 15]);      % below the flange rim
+carrier = numel(stage);
+stage(carrier).role = 'output';
+stage(carrier).h = [stage(carrier).h; propShaft; flange];
+p.motion = [motionBody('pinion', 'input', [pinion; inShaft], [0, g1.a], 1, g1.d1 / 2), ...
+    motionBody('gear', '', [gear; midShaft], [0, 0], wGear, g1.d2 / 2), stage];
+p.meshes = [gearMesh(1, 2, false, 0), meshes];
 
 setView(ax);
 end

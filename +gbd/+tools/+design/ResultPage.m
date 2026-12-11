@@ -18,7 +18,12 @@ classdef ResultPage < gbd.tools.Page
 %   result (such as the planet counts): its tooth counts, modules, ratio and mass, the
 %   row of the design selected within the limits highlighted; a group without a design
 %   gives the reason in its state (gbd.report.emptyGroupText). A design is described by
-%   its architecture in the catalog of the run (res.catalog, gbd.arch.byCode).
+%   its architecture in the catalog of the run (res.catalog, gbd.arch.byCode). Under the
+%   table the warnings of the result (gbd.report.designWarnings) in a
+%   gbd.tools.WarningTable, each naming its field by its label and typeset symbol; a
+%   click on a row shows that field on the Engine and mission page (goToInput), a row
+%   without a field does nothing. Last the coverage of the design tools
+%   (gbd.report.designCoverage) in a gbd.tools.CoverageTable. The page scrolls.
 %
 %   Besides the methods of gbd.tools.Page:
 %     render(P, res, stale)   the card and the table of res ([] for none), the card's
@@ -29,10 +34,14 @@ classdef ResultPage < gbd.tools.Page
 %     t = summaryTable(P)     the data of the table, one row per group of the result
 %                             (columns group, teeth, modules, i, mass, state; text in
 %                             the format of the language)
+%     c = warningRows(P)      the cells of the warnings shown (gbd.tools.WarningTable)
+%     c = coverageRows(P)     the cells of the coverage shown (gbd.tools.CoverageTable)
 
     properties (SetAccess = private)
         ResultCard              % uihtml: the card of the selected design
         SummaryTable            % the selected design of each group (planet count)
+        WarningTable            % gbd.tools.WarningTable: the warnings of the result
+        CoverageTable           % gbd.tools.CoverageTable: the coverage of the design tools
     end
 
     properties (Access = private)
@@ -47,8 +56,9 @@ classdef ResultPage < gbd.tools.Page
     methods
         function P = ResultPage(parent, ctx)
             P@gbd.tools.Page(parent, ctx, 'design.result');
-            g = uigridlayout(parent, [3 1], 'RowHeight', {104, 'fit', '1x'}, ...   % showCard sets row 1
-                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', P.BG);
+            g = uigridlayout(parent, [7 1], 'RowHeight', {104, 'fit', 170, 'fit', 170, 'fit', 330}, ...
+                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', P.BG, ...
+                'Scrollable', 'on');                % showCard sets row 1
             P.ResultCard = uihtml(g);
             title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', P.INK);
             bindText(P, title, 'Text', 'ui_table_title');
@@ -57,6 +67,12 @@ classdef ResultPage < gbd.tools.Page
             bind(P, P.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
                 {'ui_col_group', 'ui_col_teeth', 'ui_col_modules', 'ui_col_i', 'ui_col_mass', ...
                 'ui_col_state'}, 'UniformOutput', false));
+            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', P.INK);
+            bindText(P, title, 'Text', 'design_result_warnings');
+            P.WarningTable = gbd.tools.WarningTable(g, @(field) warningClicked(P, field));
+            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', P.INK);
+            bindText(P, title, 'Text', 'design_result_coverage');
+            P.CoverageTable = gbd.tools.CoverageTable(g);
             render(P, [], false);
         end
 
@@ -65,12 +81,14 @@ classdef ResultPage < gbd.tools.Page
             P.Stale = stale;
             showCard(P);
             showTable(P);
+            showNotes(P);
         end
 
         function relabel(P)
             relabel@gbd.tools.Page(P);
             showTable(P);
             showCard(P);
+            showNotes(P);
         end
 
         function designChanged(P)
@@ -81,6 +99,14 @@ classdef ResultPage < gbd.tools.Page
 
         function t = summaryTable(P)
             t = P.SummaryTable.Data;
+        end
+
+        function c = warningRows(P)
+            c = rows(P.WarningTable);
+        end
+
+        function c = coverageRows(P)
+            c = rows(P.CoverageTable);
         end
     end
 
@@ -129,6 +155,22 @@ classdef ResultPage < gbd.tools.Page
             end
             setIf(P.ResultCard, 'HTMLSource', gbd.ui.cardHtml('Title', title, 'Badge', badge, ...
                 'Rows', rows, 'Notice', notice, 'Note', note, 'NoteKind', kind));
+        end
+
+        function showNotes(P)
+            % The warnings of the result shown and the coverage of the design tools, in
+            % the language of the interface.
+            lang = language(P.Ctx);
+            update(P.WarningTable, gbd.report.designWarnings(P.Res), lang, @(id) fieldLabel(id, lang));
+            update(P.CoverageTable, gbd.report.designCoverage(), lang);
+        end
+
+        function warningClicked(P, field)
+            % A warning's row clicked: its field shown on the Engine and mission page;
+            % nothing for a warning without a field.
+            if ~isempty(field)
+                goToInput(P.Ctx, field);
+            end
         end
 
         function showTable(P)
@@ -210,6 +252,26 @@ function n = textLines(s, perChar, width)
 % The lines the text s takes at perChar pixels a character over width pixels: each of
 % its own lines (it keeps its line breaks) at least one.
 n = sum(max(1, ceil(perChar * strlength(splitlines(string(s))) / width)));
+end
+
+function s = fieldLabel(id, lang)
+% The label of design input id in lang (gbd.params.definitions) with its symbol in
+% parentheses where it has one, as plain text (gbd.ui.symbolText); the id itself for an
+% id that is no input.
+persistent defs
+if isempty(defs)
+    defs = gbd.params.definitions();
+end
+d = defs(strcmp({defs.id}, id));
+if isempty(d)
+    s = id;
+    return
+end
+s = d.(['label_' lang]);
+sym = gbd.ui.symbolText(id);
+if ~isempty(sym)
+    s = [s ' (' sym ')'];
+end
 end
 
 function f = messageField(lang)

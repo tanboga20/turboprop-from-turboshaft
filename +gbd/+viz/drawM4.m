@@ -38,6 +38,24 @@ function p = drawM4(ax, L)
 %     output   [x y z] of the label of the output: 15 mm below the bottom of the
 %              propeller flange rim
 %   Every object of a part has the part id as its Tag.
+%   The motion of the drawing (kinematics only, from the design's tooth counts; the
+%   input shaft turns at +1 about +x):
+%     motion   one element per body that turns and per fixed ring (speed 0: its
+%              planets mesh with it), which gbd.viz.Animator turns, with the fields
+%              part (its part id), role ('input' for the input shaft and what
+%              turns with it, 'output' for the propeller shaft and what turns with it,
+%              '' for the others), h (every object of the body, a column), centre and
+%              pivot ([y z] of its own axis and of the axis its centre turns about, mm),
+%              speed (its angular speed about its own axis), orbit (the angular speed of
+%              its centre about the pivot, 0 for a fixed axis) and r (its pitch radius,
+%              mm; NaN for a body that is no gear)
+%     meshes   one element per mesh, with the fields a and b (the indices of its two
+%              bodies in motion), internal (true for a planet in its ring) and carrier
+%              (the angular speed of the carrier the two axes turn with, 0 for two
+%              fixed axes)
+%   M4: the stage as in the private planetaryParts; the sun with the input shaft at +1,
+%   the carrier with the propeller shaft and its flange at z_s/(z_s + z_r) (the
+%   output).
 
 t = L.t;  s = L.s;
 b = s.b;
@@ -56,14 +74,21 @@ C = struct('sun', [0.90 0.70 0.30], 'planet', [0.40 0.62 0.88], 'ring', [0.70 0.
 cla(ax);
 hold(ax, 'on');
 h = gobjects(1, 5);                     % one object of each part, in the order of parts
-h(1:4) = planetaryParts(ax, t, s, xPlateA, L.env.D_h, C);
-cylinderX(ax, [0, 0], xInput, xPlanets + b, L.quill.sh.d_o / 2, C.shaft, 1, 'shaft');
-h(5) = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
-cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
+[h(1:4), stage, meshes] = planetaryParts(ax, t, s, xPlateA, L.env.D_h, C, 1, 1);
+[~, quill] = cylinderX(ax, [0, 0], xInput, xPlanets + b, L.quill.sh.d_o / 2, C.shaft, 1, 'shaft');
+[h(5), propShaft] = cylinderX(ax, [0, 0], xPlateB + tc, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
+[~, flange] = cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
 p = struct('parts', {{'sun', 'planet', 'ring', 'carrier', 'shaft'}}, 'h', h, ...
     'counts', struct('planet', sprintf('%d', t.N)), ...
     'input', [xInput, 0, L.env.D_h / 2 + 8], ...             % above the input shaft end, clear of the ring
     'output', [xFlange + 10, 0, -L.prop.sh.d_o - 15]);       % below the flange rim
+n = numel(stage);
+stage(1).role = 'input';
+stage(1).h = [stage(1).h; quill];
+stage(n).role = 'output';
+stage(n).h = [stage(n).h; propShaft; flange];
+p.motion = stage;
+p.meshes = meshes;
 
 setView(ax);
 end

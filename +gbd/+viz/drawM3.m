@@ -41,6 +41,24 @@ function p = drawM3(ax, L)
 %     output   [x y z] of the label of the output: 15 mm below the bottom of the
 %              propeller flange rim
 %   Every object of a part has the part id as its Tag.
+%   The motion of the drawing (kinematics only, from the design's tooth counts; the
+%   input shaft turns at +1 about +x):
+%     motion   one element per body that turns and per fixed ring (speed 0: its
+%              planets mesh with it), which gbd.viz.Animator turns, with the fields
+%              part (its part id), role ('input' for the input shaft and what
+%              turns with it, 'output' for the propeller shaft and what turns with it,
+%              '' for the others), h (every object of the body, a column), centre and
+%              pivot ([y z] of its own axis and of the axis its centre turns about, mm),
+%              speed (its angular speed about its own axis), orbit (the angular speed of
+%              its centre about the pivot, 0 for a fixed axis) and r (its pitch radius,
+%              mm; NaN for a body that is no gear)
+%     meshes   one element per mesh, with the fields a and b (the indices of its two
+%              bodies in motion), internal (true for a planet in its ring) and carrier
+%              (the angular speed of the carrier the two axes turn with, 0 for two
+%              fixed axes)
+%   M3: the pinion with the input shaft at +1; on each idler shaft the idler gear (with
+%   the shaft) and the idler pinion at -z_1/z_2; the output gear with the propeller
+%   shaft and its flange at (z_1/z_2)(z_3/z_4) (the output); four external meshes.
 
 [s1, s2, g, t] = deal(L.s1, L.s2, L.g, L.t);
 [b1, b2] = deal(s1.b, s2.b);
@@ -56,20 +74,28 @@ C = struct('pinion', [0.88 0.56 0.22], 'idler_gear', [0.40 0.62 0.88], 'idler_pi
 cla(ax);
 hold(ax, 'on');
 h = gobjects(1, 5);                     % one object of each part, in the order of parts
-h(1) = gearPatch(ax, [0, g.e], x1, s1.g.d1 / 2, s1.mn, t.z1, b1, s1.g.beta, C.pinion, 'pinion');
+wIdler = -t.z1 / t.z2;                 % the idler shafts
+[h(1), pinion] = gearPatch(ax, [0, g.e], x1, s1.g.d1 / 2, s1.mn, t.z1, b1, s1.g.beta, C.pinion, 'pinion');
+idlers = cell(1, 2);                    % the bodies of each idler shaft
 for side = [1, -1]                      % the idlers at Q+ and Q-
     c = [side * Q(1), Q(2)];
-    h(2) = gearPatch(ax, c, x1, s1.g.d2 / 2, s1.mn, t.z2, b1, -s1.g.beta, C.idler_gear, 'idler_gear');
-    h(3) = gearPatch(ax, c, x2, s2.g.d1 / 2, s2.mn, t.z3, b2, s2.g.beta, C.idler_pinion, 'idler_pinion');
-    cylinderX(ax, c, x0, x0 + L.idler.L, L.idler.sh.d_o / 2, C.shaft, 1, 'shaft');
+    [h(2), idlerGear] = gearPatch(ax, c, x1, s1.g.d2 / 2, s1.mn, t.z2, b1, -s1.g.beta, C.idler_gear, 'idler_gear');
+    [h(3), idlerPinion] = gearPatch(ax, c, x2, s2.g.d1 / 2, s2.mn, t.z3, b2, s2.g.beta, C.idler_pinion, 'idler_pinion');
+    [~, idlerShaft] = cylinderX(ax, c, x0, x0 + L.idler.L, L.idler.sh.d_o / 2, C.shaft, 1, 'shaft');
+    idlers{(3 - side) / 2} = [motionBody('idler_gear', '', [idlerGear; idlerShaft], c, wIdler, s1.g.d2 / 2), ...
+        motionBody('idler_pinion', '', idlerPinion, c, wIdler, s2.g.d1 / 2)];
 end
-h(4) = gearPatch(ax, [0, 0], x2, s2.g.d2 / 2, s2.mn, t.z4, b2, -s2.g.beta, C.gear, 'gear');
-cylinderX(ax, [0, g.e], -60, xc + L.inp.L / 2, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
-h(5) = cylinderX(ax, [0, 0], x2 - 30, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
-cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
+[h(4), gear] = gearPatch(ax, [0, 0], x2, s2.g.d2 / 2, s2.mn, t.z4, b2, -s2.g.beta, C.gear, 'gear');
+[~, inShaft] = cylinderX(ax, [0, g.e], -60, xc + L.inp.L / 2, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
+[h(5), propShaft] = cylinderX(ax, [0, 0], x2 - 30, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
+[~, flange] = cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
 p = struct('parts', {{'pinion', 'idler_gear', 'idler_pinion', 'gear', 'shaft'}}, 'h', h, 'counts', struct(), ...
     'input', [-60, 0, g.e + L.inp.sh.d_o / 2 + 8], ...      % above the input shaft end
     'output', [xFlange + 10, 0, -L.prop.sh.d_o - 15]);      % below the flange rim
+p.motion = [motionBody('pinion', 'input', [pinion; inShaft], [0, g.e], 1, s1.g.d1 / 2), idlers{:}, ...
+    motionBody('gear', 'output', [gear; propShaft; flange], [0, 0], -wIdler * t.z3 / t.z4, s2.g.d2 / 2)];
+p.meshes = [gearMesh(1, 2, false, 0), gearMesh(1, 4, false, 0), gearMesh(3, 6, false, 0), ...
+    gearMesh(5, 6, false, 0)];              % the idler gears at 2 and 4, their pinions at 3 and 5
 
 setView(ax);
 end

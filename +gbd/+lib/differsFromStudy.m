@@ -10,7 +10,9 @@ function tf = differsFromStudy(S, arch)
 %   n_cruise_pct; an empty cell is NaN, not given) and the propeller study_pc12 (D_prop_m,
 %   prop_mass_kg, prop_Ip_kgm2, prop_blades), or when the propeller speed n_prop_rpm or
 %   the thrust thrust_N differs from the study's (gbd.lib.studyCase: the 1P moment and
-%   the spans of the study belong to its propeller at 1700 rpm and 20 kN). arch, the
+%   the spans of the study belong to its propeller at 1700 rpm and 20 kN), or when S
+%   gives a flat rating flat_pct (the study uses the engine at its own rating; a run of
+%   an earlier version, without the field, gives none). arch, the
 %   code of the architecture shown (res.arch of gbd.run), makes tf true as well when it
 %   is given, not empty and not 'M1', the layout of the study: the assumptions are then
 %   applied to another layout.
@@ -39,7 +41,7 @@ E = E(E.id == "study_t700", :);
 P = gbd.lib.propellers();
 P = P(P.id == "study_pc12", :);
 C = gbd.lib.studyCase();
-if ~strcmp(char(S.engine_id), 'study_t700')
+if ~strcmp(char(S.engine_id), 'study_t700') || (isfield(S, 'flat_pct') && any(~isnan(double(S.flat_pct))))
     tf = true;
     return
 end

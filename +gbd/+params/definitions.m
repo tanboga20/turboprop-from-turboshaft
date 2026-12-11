@@ -60,6 +60,14 @@ function [defs, rules] = definitions()
 %   percentage of the rated propeller speed n_prop_rpm: the tip Mach limit holds in
 %   cruise, at that speed.
 %
+%   Flat rating: temperatures are in °C, the hottest day dT_hot_C as its difference from
+%   the ISA temperature at the airfield altitude h_TO_m. The rating flat_pct lowers the
+%   take-off power to P_rated_kW and the certified torque limit to T_lim_rated_Nm by the
+%   same share; the torques that size the gearbox (T_TO_Nm, T_MC_Nm, T_design_Nm,
+%   T_prop_Nm) come from them. Without a rating (NaN) every value is that of the engine's
+%   own rating. The range of ratings the aircraft allows, flat_pct_min to flat_pct_max,
+%   and the power the engine gives on the hottest day come from gbd.phys.flatRating.
+%
 %   The architectures come from gbd.arch.catalog: architecture is 'auto' (every
 %   architecture that passes the screening) or a code of the catalog. The axis and the
 %   rotation asked for ('any' asks for none) decide which architectures are selectable
@@ -78,6 +86,23 @@ defs = [
         'Certified engine torque limit (output shaft)', NaN, 5, 60000)
     num(1, 'K_transient', '–', 'Anlık aşırı yük katsayısı (tork)', ...
         'Transient overload factor (torque)', 1.375, 1, 2)
+    % flat rating (gbd.phys.flatRating): what the aircraft asks of the engine, and the
+    % rating chosen. The power the aircraft needs, the engine's corner temperature and
+    % the rating are optional (NaN: not given); the hot day and the airfield start at
+    % ISA sea level. The ranges are those of the flat rating plan (docs/plans/
+    % 2026-12-11-plan-flat-rating.md, Task 2): the power that of P_TO_kW; the corners of
+    % the type certificates, 26.1-73 °C (EASA TCDS IM.E.008, PDF p. 15) and 33-41 °C
+    % (EASA TCDS IM.E.010, PDF p. 24), lie inside -10-80 °C, and the largest reduction
+    % of the real examples, 29.2 % (data/flat_rating_examples.csv), inside 0-60 %
+    num(1, 'P_req_kW', 'kW', 'Uçağın kalkışta istediği mil gücü', ...
+        'Take-off shaft power the aircraft needs', NaN, 50, 12000)
+    num(1, 'dT_hot_C', '°C', 'Bu gücün korunacağı en sıcak gün (ISA + ΔT)', ...
+        'Hottest day the power must hold on (ISA + ΔT)', 0, 0, 50)
+    num(1, 'h_TO_m', 'm', 'Kalkış pisti basınç irtifası', 'Take-off airfield pressure altitude', ...
+        0, 0, 4500)
+    num(1, 'T_corner_C', '°C', 'Motorun bugünkü flat rating sıcaklığı (köşe)', ...
+        'Engine''s present flat rating temperature (corner)', NaN, -10, 80)
+    num(1, 'flat_pct', '%', 'Flat rating: güç indirimi', 'Flat rating: power reduction', NaN, 0, 60)
     num(1, 'D_prop_m', 'm', 'Pervane çapı', 'Propeller diameter', [], 0.5, 6.5)
     num(1, 'M_tip_max', '–', 'Azami pervane uç Mach sayısı', ...
         'Maximum propeller tip Mach number', [], 0.5, 1)
@@ -110,17 +135,48 @@ defs = [
     der(1, 'omega_out_rads', 'rad/s', 'Çıkış mili açısal hızı', 'Output shaft angular speed', ...
         {'n_out_rpm'}, '\omega_{out} = \frac{2\pi\,n_{out}}{60}', ...
         @(v) gbd.phys.rpm2rads(v.n_out_rpm))
+    % the flat-rated power sizes the gearbox; P_TO_kW stays the engine's own rating. A
+    % rating not given (NaN) leaves the power, and every torque below, as P_TO_kW gives it
+    der(1, 'P_rated_kW', 'kW', 'Flat-rated kalkış gücü', 'Flat-rated take-off power', ...
+        {'P_TO_kW', 'flat_pct'}, 'P_{rated} = P_{TO}\,(1 - r_{flat}/100)', ...
+        @(v) rated(v.P_TO_kW, v.flat_pct))
     der(1, 'T_TO_Nm', 'N·m', 'Kalkış torku (çıkış mili)', 'Take-off torque (output shaft)', ...
-        {'P_TO_kW', 'omega_out_rads'}, 'T_{TO} = \frac{1000\,P_{TO}}{\omega_{out}}', ...
-        @(v) 1000 * v.P_TO_kW / v.omega_out_rads)
+        {'P_rated_kW', 'omega_out_rads'}, 'T_{TO} = \frac{1000\,P_{rated}}{\omega_{out}}', ...
+        @(v) 1000 * v.P_rated_kW / v.omega_out_rads)
+    % a flat rating below the maximum continuous power caps it too
     der(1, 'T_MC_Nm', 'N·m', 'Azami sürekli tork (çıkış mili)', ...
         'Maximum continuous torque (output shaft)', ...
-        {'P_MC_kW', 'omega_out_rads'}, 'T_{MC} = \frac{1000\,P_{MC}}{\omega_{out}}', ...
-        @(v) 1000 * v.P_MC_kW / v.omega_out_rads)
-    % max ignores a NaN T_lim_Nm (not given): the take-off torque is then the design torque
+        {'P_MC_kW', 'P_rated_kW', 'omega_out_rads'}, ...
+        'T_{MC} = \frac{1000\,\min(P_{MC},\, P_{rated})}{\omega_{out}}', ...
+        @(v) 1000 * min(v.P_MC_kW, v.P_rated_kW) / v.omega_out_rads)
+    % decision of the flat rating plan: the rating lowers the certified torque limit by
+    % the same share, so the margin between the rating and the limit stays. NaN while
+    % the limit is not given
+    der(1, 'T_lim_rated_Nm', 'N·m', 'Flat-rated tork sınırı (çıkış mili)', ...
+        'Flat-rated torque limit (output shaft)', ...
+        {'T_lim_Nm', 'flat_pct'}, 'T_{lim,rated} = T_{lim}\,(1 - r_{flat}/100)', ...
+        @(v) rated(v.T_lim_Nm, v.flat_pct))
+    % max ignores a NaN limit (not given): the take-off torque is then the design torque.
+    % It reads the limit and the rating, not T_lim_rated_Nm, whose NaN the registry would
+    % carry into it as a value that cannot be computed
     der(1, 'T_design_Nm', 'N·m', 'Tasarım torku (çıkış mili)', 'Design torque (output shaft)', ...
-        {'T_TO_Nm', 'T_lim_Nm'}, 'T_{design} = \max(T_{TO},\, T_{lim})', ...
-        @(v) max(v.T_TO_Nm, v.T_lim_Nm))
+        {'T_TO_Nm', 'T_lim_Nm', 'flat_pct'}, ...
+        'T_{design} = \max(T_{TO},\, T_{lim,rated}),\quad T_{lim,rated} = T_{lim}\,(1 - r_{flat}/100)', ...
+        @(v) max(v.T_TO_Nm, rated(v.T_lim_Nm, v.flat_pct)))
+    % the range of ratings the aircraft allows (gbd.phys.flatRating): the smallest that
+    % holds the power on the hottest day, a corner not given taken as 15 °C (ISA sea
+    % level: not flat rated); the largest that keeps the power the aircraft needs, NaN
+    % while that is not given
+    der(1, 'flat_pct_min', '%', 'Flat rating: en küçük indirim (en sıcak gün için)', ...
+        'Flat rating: smallest reduction (for the hottest day)', ...
+        {'P_TO_kW', 'T_corner_C', 'dT_hot_C', 'h_TO_m'}, ...
+        ['r_{flat,min} = \max(0,\, 100\,(1 - P_{hot}/P_{TO})),\quad P_{hot} = \min(P_{TO},\, ' ...
+         '\delta\,P_{TO}\,(1 - k\,(T_{ISA} + \Delta T_{hot} - T_c))),\quad \delta = p(h_{TO})/p_0'], ...
+        @(v) pctMin(v.P_TO_kW, v.T_corner_C, v.dT_hot_C, v.h_TO_m))
+    der(1, 'flat_pct_max', '%', 'Flat rating: en büyük indirim (uçağın istediği güç için)', ...
+        'Flat rating: largest reduction (for the power the aircraft needs)', ...
+        {'P_TO_kW', 'P_req_kW'}, 'r_{flat,max} = 100\,(1 - P_{req}/P_{TO})', ...
+        @(v) pctMax(v.P_TO_kW, v.P_req_kW))
     der(1, 'a_cruise_ms', 'm/s', 'Seyir irtifasında ses hızı', ...
         'Speed of sound at cruise altitude', ...
         {'h_cruise_m'}, 'a = \sqrt{1.4\,R\,T},\quad T = 288.15 - 0.0065\,h,\quad R = 287.05', ...
@@ -168,8 +224,8 @@ defs = [
         {'n_out_rpm', 'n_prop_rpm'}, 'i = \frac{n_{out}}{n_{prop}}', ...
         @(v) v.n_out_rpm / v.n_prop_rpm)
     der(2, 'T_prop_Nm', 'N·m', 'Pervane mili torku (kalkış)', 'Propeller shaft torque (take-off)', ...
-        {'P_TO_kW', 'n_prop_rpm'}, 'T_{prop} = \frac{1000\,P_{TO}}{2\pi\,n_{prop}/60}', ...
-        @(v) 1000 * v.P_TO_kW / gbd.phys.rpm2rads(v.n_prop_rpm))
+        {'P_rated_kW', 'n_prop_rpm'}, 'T_{prop} = \frac{1000\,P_{rated}}{2\pi\,n_{prop}/60}', ...
+        @(v) 1000 * v.P_rated_kW / gbd.phys.rpm2rads(v.n_prop_rpm))
     der(2, 'M_tip_cruise', '–', 'Seyirde pervane uç Mach sayısı', ...
         'Propeller tip Mach number in cruise', ...
         {'D_prop_m', 'n_prop_rpm', 'n_cruise_pct', 'V_cruise_kmh', 'a_cruise_ms'}, ...
@@ -210,6 +266,24 @@ rules = [
     boundRule('P_MC_kW', '<=', {'P_TO_kW'}, @(v) v.P_TO_kW, ...
         @(v, f) sprintf('kalkış gücünü aşıyor (P_TO_kW = %s)', f.val('P_TO_kW')), ...
         @(v, f) sprintf('exceeds the take-off power (P_TO_kW = %s)', f.val('P_TO_kW')))
+
+    % ---- flat rating (gbd.phys.flatRating). The power the aircraft needs is at most what
+    % the engine gives on the hottest day, P_avail,hot = P_TO (1 - flat_pct_min/100) (its
+    % status 'insufficient' otherwise); the rating lies between the smallest reduction
+    % that holds the power on that day and the largest that keeps the power the aircraft
+    % needs, which applies once that is given
+    boundRule('P_req_kW', '<=', {'P_TO_kW', 'flat_pct_min'}, @(v) v.P_TO_kW * (1 - v.flat_pct_min / 100), ...
+        @(v, f) sprintf('motor en sıcak günde (%s) en çok %s kW verebilir', hotDay(v, f), ...
+            f.num(v.P_TO_kW * (1 - v.flat_pct_min / 100))), ...
+        @(v, f) sprintf('on the hottest day (%s) the engine gives at most %s kW', hotDay(v, f), ...
+            f.num(v.P_TO_kW * (1 - v.flat_pct_min / 100))))
+    boundRule('flat_pct', '>=', {'flat_pct_min'}, @(v) v.flat_pct_min, ...
+        @(v, f) heldReason(v, f), @(v, f) heldReason(v, f))
+    boundRule('flat_pct', '<=', {'P_TO_kW', 'P_req_kW'}, @(v) pctMax(v.P_TO_kW, v.P_req_kW), ...
+        @(v, f) sprintf('flat-rated güç %s kW, uçağın istediği %s''ın altında kalır', ...
+            f.num(v.P_TO_kW * (1 - v.flat_pct / 100)), f.val('P_req_kW')), ...
+        @(v, f) sprintf('the flat-rated power, %s kW, stays below the %s the aircraft needs', ...
+            f.num(v.P_TO_kW * (1 - v.flat_pct / 100)), f.val('P_req_kW')))
 
     % ---- the cruise speed alone must stay below the tip Mach limit: V < M_tip_max a
     boundRule('V_cruise_kmh', '<', {'M_tip_max', 'a_cruise_ms'}, @(v) 3.6 * v.M_tip_max * v.a_cruise_ms, ...
@@ -316,6 +390,69 @@ if r > 0
     n = 60 * sqrt(r) / (pi * D);
 else
     n = NaN;
+end
+end
+
+function y = rated(x, pct)
+% A power or torque x of the engine under the flat rating pct [%]: x itself while no
+% rating is given (pct NaN), so the values of a design without one stay as they were.
+if isnan(pct)
+    y = x;
+else
+    y = x * (1 - pct / 100);
+end
+end
+
+function p = pctMin(P_TO, T_corner, dT_hot, h)
+% The smallest rating reduction [%] that holds the power P_TO [kW] on the hottest day
+% ISA + dT_hot [°C] at the airfield altitude h [m], the engine's corner T_corner [°C]
+% (NaN: 15 °C): pct_min of gbd.phys.flatRating, which needs no power of the aircraft.
+R = gbd.phys.flatRating(P_TO, T_corner, NaN, dT_hot, h, NaN);
+p = R.pct_min;
+end
+
+function p = pctMax(P_TO, P_req)
+% The largest rating reduction [%] that keeps the power P_req [kW] the aircraft needs,
+% pct_max of gbd.phys.flatRating, 100 (1 - P_req/P_TO); NaN while P_req is not given.
+p = 100 * (1 - P_req / P_TO);
+end
+
+function s = isaText(dT, f)
+% A day ISA + dT [°C] for a conflict text: 'ISA+19 °C', 'ISA−3 °C' below ISA.
+if dT < 0
+    s = sprintf('ISA−%s °C', f.num(-dT));
+else
+    s = sprintf('ISA+%s °C', f.num(dT));
+end
+end
+
+function s = hotDay(v, f)
+% The hottest day asked for, with the airfield altitude when it is above sea level.
+s = isaText(v.dT_hot_C, f);
+if v.h_TO_m > 0
+    s = sprintf('%s, %s m', s, f.num(v.h_TO_m));
+end
+end
+
+function s = heldReason(v, f)
+% Why the rating flat_pct is too small, in the language of f: the hottest day the rating
+% holds the power on (gbd.phys.flatRating, T_corner_new_dT) against the one asked for;
+% the first left out when the rating is no valid reduction.
+R = gbd.phys.flatRating(v.P_TO_kW, v.T_corner_C, NaN, v.dT_hot_C, v.h_TO_m, v.flat_pct);
+tr = strcmp(f.lang, 'tr');
+if isnan(R.T_corner_new_dT)
+    if tr
+        s = sprintf('bu oranla motor gücü istenen en sıcak günde (%s) korunmaz', hotDay(v, f));
+    else
+        s = sprintf('at this rating the engine does not hold its power on the hottest day asked for (%s)', ...
+            hotDay(v, f));
+    end
+elseif tr
+    s = sprintf('bu oranla motor gücü ancak %s''ye kadar korur; istenen en sıcak gün %s', ...
+        isaText(R.T_corner_new_dT, f), hotDay(v, f));
+else
+    s = sprintf('at this rating the engine holds its power only up to %s; the hottest day asked for is %s', ...
+        isaText(R.T_corner_new_dT, f), hotDay(v, f));
 end
 end
 

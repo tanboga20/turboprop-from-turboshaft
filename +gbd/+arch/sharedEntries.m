@@ -102,14 +102,19 @@ t = strtrim(regexprep(strtok(title, ':'), '\s*\([^()]*\)\s*$', ''));
 end
 
 function e = torqueEntry(S, in)
-inputs = gbd.trace.inTable({
+% A flat rating (flat_pct given) adds its rating r_flat to the inputs and the flat-rated
+% power P_rated and torque limit T_lim,rated to the outputs: T_TO and T_design come from
+% them. Without one the entry is that of the engine's own rating.
+flat = isscalar(S.flat_pct) && ~isnan(S.flat_pct);
+given = isscalar(S.T_lim_Nm) && ~isnan(S.T_lim_Nm);
+inputs = {
     'P_TO',    S.P_TO_kW,      'kW',   'parametre: P_TO_kW'
     'n_out',   S.n_out_rpm,    'rpm',  'parametre: n_out_rpm'
     'n_prop',  S.n_prop_rpm,   'rpm',  'parametre: n_prop_rpm'
     'T_lim',   S.T_lim_Nm,     'N·m',  givenSource('T_lim_Nm', S.T_lim_Nm)
     'K_tr',    S.K_transient,  '–',    'parametre: K_transient'
-    });
-outputs = gbd.trace.outTable({
+    };
+outputs = {
     'ω_out',          in.n_PT * 2 * pi / 60,    'rad/s'
     'ω_prop',         in.n_prop * 2 * pi / 60,  'rad/s'
     'T_TO',           S.T_TO_Nm,                'N·m'
@@ -118,7 +123,23 @@ outputs = gbd.trace.outTable({
     'T_prop,design',  in.T_prop,                'N·m'
     'T_tr',           in.K_over * in.T_PT,      'N·m'
     'T_prop,tr',      in.K_over * in.T_prop,    'N·m'
-    });
+    };
+lim = 'T_lim';
+limit = S.T_lim_Nm;
+if flat
+    inputs = [inputs(1, :); {'r_flat', S.flat_pct, '%', 'parametre: flat_pct'}; inputs(2:end, :)];
+    rated = {'P_rated', S.P_rated_kW, 'kW'};
+    if given
+        rated = [rated(1, :); {'T_TO', S.T_TO_Nm, 'N·m'}; {'T_lim,rated', S.T_lim_rated_Nm, 'N·m'}];
+    else
+        rated = [rated(1, :); {'T_TO', S.T_TO_Nm, 'N·m'}];
+    end
+    outputs = [outputs(1:2, :); rated; outputs(4:end, :)];
+    lim = 'T_lim,rated';
+    limit = S.T_lim_rated_Nm;
+end
+inputs = gbd.trace.inTable(inputs);
+outputs = gbd.trace.outTable(outputs);
 note_tr = ['T_design parametre modelinin tasarım torkudur (T_lim verilmediyse T_TO). Dişliler, ' ...
     'miller ve rulmanlar bu torkla ve P_design gücüyle boyutlandırılır. T_prop,design tasarım ' ...
     'torkundan gelen pervane mili torkudur (T_design n_out/n_prop); parametre modelindeki ' ...
@@ -131,12 +152,28 @@ note_en = ['T_design is the design torque of the parameter model (T_TO when T_li
     'n_out/n_prop); T_prop of the parameter model comes from the take-off power ' ...
     '(1000 P_TO/ω_prop) and is smaller than T_prop,design when T_lim > T_TO. T_tr and ' ...
     'T_prop,tr are the torques of the static checks and of the limit load.'];
-if isscalar(S.T_lim_Nm) && ~isnan(S.T_lim_Nm) && S.T_lim_Nm < S.T_TO_Nm
-    note_tr = [note_tr ' T_lim, T_TO''dan küçük: motor bu tork sınırıyla kalkış gücünü anma ' ...
-        'devrinde veremez, yani girdiler birbiriyle çelişir; tasarım torku T_TO''dur.'];
-    note_en = [note_en ' T_lim is below T_TO: within this torque limit the engine cannot ' ...
+if flat                                      % the relations of the flat-rated power
+    note_tr = strrep(strrep(note_tr, '1000 P_TO/ω_prop', '1000 P_rated/ω_prop'), 'T_lim > T_TO', ...
+        'T_lim,rated > T_TO');
+    note_en = strrep(strrep(note_en, '1000 P_TO/ω_prop', '1000 P_rated/ω_prop'), 'T_lim > T_TO', ...
+        'T_lim,rated > T_TO');
+end
+if given && limit < S.T_TO_Nm
+    note_tr = [note_tr sprintf([' %s, T_TO''dan küçük: motor bu tork sınırıyla kalkış gücünü anma ' ...
+        'devrinde veremez, yani girdiler birbiriyle çelişir; tasarım torku T_TO''dur.'], lim)];
+    note_en = [note_en sprintf([' %s is below T_TO: within this torque limit the engine cannot ' ...
         'deliver the take-off power at its rated speed, so the inputs contradict each other; ' ...
-        'the design torque is T_TO.'];
+        'the design torque is T_TO.'], lim)];
+end
+if flat
+    note_tr = [note_tr sprintf([' Flat rating uygulandı (r_flat = %%%s): motorun kendi anma gücü ' ...
+        'P_TO = %s kW, dişli kutusunu boyutlandıran güç P_rated = P_TO (1 − r_flat/100) = %s kW; ' ...
+        'verildiyse tork sınırı da aynı oranla iner, T_lim,rated = T_lim (1 − r_flat/100).'], ...
+        gbd.ui.fmt(S.flat_pct, 'tr'), gbd.ui.fmt(S.P_TO_kW, 'tr'), gbd.ui.fmt(S.P_rated_kW, 'tr'))];
+    note_en = [note_en sprintf([' A flat rating applies (r_flat = %s %%): the engine''s own rating ' ...
+        'is P_TO = %s kW, the power that sizes the gearbox P_rated = P_TO (1 − r_flat/100) = %s kW; ' ...
+        'a torque limit, when given, falls by the same share, T_lim,rated = T_lim (1 − r_flat/100).'], ...
+        gbd.ui.fmt(S.flat_pct, 'en'), gbd.ui.fmt(S.P_TO_kW, 'en'), gbd.ui.fmt(S.P_rated_kW, 'en'))];
 end
 % the inputs no sizing of this version reads, by their labels (gbd.params.definitions)
 defs = gbd.params.definitions();
@@ -148,13 +185,17 @@ note_en = [note_en sprintf(' %s do not enter the sizing in this version; later s
     upperFirst(listText(unused{2}, 'and')))];
 V = gbd.trace.guideValues(inputs, outputs);
 G = {torqueGuide(V, 'tr'), torqueGuide(V, 'en')};
-e = gbd.trace.entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervane mili torku', ...
-    'Design torque, design power and propeller shaft torque', ...
-    ['\omega_{out} = \frac{2\pi\,n_{out}}{60},\quad \omega_{prop} = \frac{2\pi\,n_{prop}}{60},\quad ' ...
+tex = ['\omega_{out} = \frac{2\pi\,n_{out}}{60},\quad \omega_{prop} = \frac{2\pi\,n_{prop}}{60},\quad ' ...
      'T_{TO} = \frac{1000\,P_{TO}}{\omega_{out}},\quad T_{design} = \max(T_{TO},\, T_{lim}),\quad ' ...
      'P_{design} = \frac{T_{design}\,\omega_{out}}{1000},\quad T_{prop,design} = ' ...
      '\frac{1000\,P_{design}}{\omega_{prop}},\quad T_{tr} = K_{tr}\,T_{design},\quad ' ...
-     'T_{prop,tr} = K_{tr}\,T_{prop,design}'], ...
+     'T_{prop,tr} = K_{tr}\,T_{prop,design}'];
+if flat
+    tex = ['P_{rated} = P_{TO}\,(1 - r_{flat}/100),\quad T_{lim,rated} = T_{lim}\,(1 - r_{flat}/100),' ...
+        '\quad ' strrep(strrep(tex, 'P_{TO}', 'P_{rated}'), 'T_{lim})', 'T_{lim,rated})')];
+end
+e = gbd.trace.entry('derived.torque', 'Tasarım torku, tasarım gücü ve pervane mili torku', ...
+    'Design torque, design power and propeller shaft torque', tex, ...
     inputs, outputs, ...
     ['Bu uygulamanın tasarım kuralı (gbd.params.definitions, T_design_Nm): tasarım torku = ' ...
      'max(P/ω, T_lim), anlık aşırı yük torku = K_tr · tasarım torku; K_tr: ' ...
@@ -315,22 +356,39 @@ end
 % ---------------------------------------------------------------- the guides
 
 function g = torqueGuide(V, lang)
-% The guide of derived.torque in lang.
+% The guide of derived.torque in lang; with a flat rating (a row r_flat) the take-off
+% torque comes from the flat-rated power P_rated and the design torque from the
+% flat-rated torque limit T_lim,rated.
 n = @(name) gbd.ui.fmt(V(name).x, lang);
 given = ~isnan(V('T_lim').x);
+flat = isKey(V, 'r_flat');
+lim = 'T_lim';
+if flat
+    lim = 'T_lim,rated';
+end
 if given
-    design = {'T_design', 'max(T_TO, T_lim)', @(v) max(v('T_TO'), v('T_lim'))};
+    design = {'T_design', sprintf('max(T_TO, %s)', lim), @(v) max(v('T_TO'), v(lim))};
 else
     design = {'T_design', 'T_TO', @(v) v('T_TO')};
 end
-items = {{'Açısal hızlar ve kalkış torku.', 'Angular speeds and take-off torque.', ...
+torque = {'T_TO', '1000·P_TO/ω_out', @(v) 1000 * v('P_TO') / v('ω_out')};
+limit = {};
+if flat
+    torque = {{'P_rated', 'P_TO·(1 − r_flat/100)', @(v) v('P_TO') * (1 - v('r_flat') / 100)}, ...
+        {'T_TO', '1000·P_rated/ω_out', @(v) 1000 * v('P_rated') / v('ω_out')}};
+    if given
+        limit = {{'T_lim,rated', 'T_lim·(1 − r_flat/100)', @(v) v('T_lim') * (1 - v('r_flat') / 100)}};
+    end
+else
+    torque = {torque};
+end
+items = {[{'Açısal hızlar ve kalkış torku.', 'Angular speeds and take-off torque.', ...
     {'ω_out', '2·π·n_out/60', @(v) 2 * pi * v('n_out') / 60}, ...
-    {'ω_prop', '2·π·n_prop/60', @(v) 2 * pi * v('n_prop') / 60}, ...
-    {'T_TO', '1000·P_TO/ω_out', @(v) 1000 * v('P_TO') / v('ω_out')}}, ...
-    {'Tasarım torku ve gücü, pervane mili torku.', 'Design torque and power, propeller shaft torque.', ...
-    design, ...
+    {'ω_prop', '2·π·n_prop/60', @(v) 2 * pi * v('n_prop') / 60}}, torque], ...
+    [{'Tasarım torku ve gücü, pervane mili torku.', 'Design torque and power, propeller shaft torque.'}, ...
+    limit, {design, ...
     {'P_design', 'T_design·ω_out/1000', @(v) v('T_design') * v('ω_out') / 1000}, ...
-    {'T_prop,design', '1000·P_design/ω_prop', @(v) 1000 * v('P_design') / v('ω_prop')}}, ...
+    {'T_prop,design', '1000·P_design/ω_prop', @(v) 1000 * v('P_design') / v('ω_prop')}}], ...
     {'Kısa süreli torklar.', 'Short-time torques.', ...
     {'T_tr', 'K_tr·T_design', @(v) v('K_tr') * v('T_design')}, ...
     {'T_prop,tr', 'K_tr·T_prop,design', @(v) v('K_tr') * v('T_prop,design')}}};
@@ -351,8 +409,8 @@ if strcmp(lang, 'tr')
          'kontrollere ve millerin sınır yüküne girer:' newline ...
          'T_tr = K_tr·T_design,  T_prop,tr = K_tr·T_prop,design']};
     if given
-        why = sprintf('T_lim = %s N·m verildiği için T_design kalkış torku ile bu sınırın büyüğüdür: %s N·m.', ...
-            n('T_lim'), n('T_design'));
+        why = sprintf('%s = %s N·m verildiği için T_design kalkış torku ile bu sınırın büyüğüdür: %s N·m.', ...
+            lim, n(lim), n('T_design'));
     else
         why = sprintf('T_lim verilmediği için T_design kalkış torkuna eşittir: %s N·m.', n('T_design'));
     end
@@ -387,8 +445,8 @@ else
          'enters the static checks and the limit load of the shafts:' newline ...
          'T_tr = K_tr·T_design,  T_prop,tr = K_tr·T_prop,design']};
     if given
-        why = sprintf(['As T_lim = %s N·m is given, T_design is the larger of the take-off torque and this ' ...
-            'limit: %s N·m.'], n('T_lim'), n('T_design'));
+        why = sprintf(['As %s = %s N·m is given, T_design is the larger of the take-off torque and this ' ...
+            'limit: %s N·m.'], lim, n(lim), n('T_design'));
     else
         why = sprintf('As T_lim is not given, T_design equals the take-off torque: %s N·m.', n('T_design'));
     end
@@ -406,7 +464,36 @@ else
          'cycles; the mission profile (A-05) is applied to the bearing life only.']
         'The speeds are constant: the 110 % overspeed enters only the static safety and the DN value of the bearings.'};
 end
+if flat
+    [purpose, method, assumptions] = flatGuide(purpose, method, assumptions, lang);
+end
 g = gbd.trace.guide(purpose, method, gbd.trace.guideCalc(V, items, lang), meaning, next, assumptions);
+end
+
+function [purpose, method, assumptions] = flatGuide(purpose, method, assumptions, lang)
+% The parts of the guide of derived.torque under a flat rating, in lang: the purpose
+% names the flat-rated power and torque limit, the method opens with them and its
+% relations take them, and an assumption states the decision on the torque limit.
+method{1} = strrep(method{1}, 'T_TO = 1000·P_TO/ω_out', 'T_TO = 1000·P_rated/ω_out');
+method{2} = regexprep(method{2}, 'T_lim\)', 'T_lim,rated)');
+if strcmp(lang, 'tr')
+    purpose = [purpose ' Flat rating verildiğinde kalkış gücünün yerini flat-rated güç P_rated, tork ' ...
+        'sınırının yerini T_lim,rated alır.'];
+    method = [{['Flat rating motorun kalkış gücünü ve tork sınırını aynı oranla indirir; dişli kutusu ' ...
+        'indirilmiş değerlerle boyutlandırılır:' newline ...
+        'P_rated = P_TO·(1 − r_flat/100),  T_lim,rated = T_lim·(1 − r_flat/100)']}; method];
+    assumptions{end + 1} = ['Flat rating tork sınırını kalkış gücüyle aynı oranla indirir (bu uygulamanın ' ...
+        'kararı): motorun anma gücü ile tork sınırı arasındaki pay korunur.'];
+else
+    purpose = [purpose ' With a flat rating the flat-rated power P_rated takes the place of the take-off ' ...
+        'power, and T_lim,rated that of the torque limit.'];
+    method = [{['The flat rating lowers the take-off power and the torque limit of the engine by the same ' ...
+        'share; the gearbox is sized with the lowered values:' newline ...
+        'P_rated = P_TO·(1 − r_flat/100),  T_lim,rated = T_lim·(1 − r_flat/100)']}; method];
+    assumptions{end + 1} = ['The flat rating lowers the torque limit by the same share as the take-off ' ...
+        'power (a decision of this app): the margin between the rating of the engine and its torque limit ' ...
+        'stays.'];
+end
 end
 
 function g = ratioGuide(V, auto, lang)

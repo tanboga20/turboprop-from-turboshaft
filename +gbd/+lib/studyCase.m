@@ -1,7 +1,7 @@
 function S = studyCase()
 %STUDYCASE Inputs of the T700-class turboprop study, as the struct gbd.run takes.
 %   S = gbd.lib.studyCase() returns every non-derived input of gbd.params.definitions
-%   (31), in definition order, set to the values of the turboprop-from-turboshaft study
+%   (36), in definition order, set to the values of the turboprop-from-turboshaft study
 %   (the inputs of the verified step 1.3 sizing, legacy rgb_inputs, plus the propeller
 %   tip limit); gbd.run(S) computes the study by the script path:
 %     step 1  P_TO = P_MC = 895 kW, n_out 22000 rpm, transient torque factor 1.375,
@@ -14,7 +14,11 @@ function S = studyCase()
 %     step 3  m_max 100 kg, S_H,min 1.2, S_F,min 1.5
 %   The study gives no certified torque limit, no static tip Mach limit and no smallest
 %   axis offset: the optional inputs T_lim_Nm, M_tip_static_max and offset_min_mm are
-%   NaN, not given, as in the script of gbd.report.writeScript.
+%   NaN, not given, as in the script of gbd.report.writeScript. It uses the engine at its
+%   own rating: the flat rating inputs the study does not give, the power the aircraft
+%   needs P_req_kW, the corner temperature T_corner_C and the rating flat_pct, are NaN,
+%   and the hottest day dT_hot_C and the airfield altitude h_TO_m are 0 (ISA sea level,
+%   chosen values), so its results are those of the engine's own rating.
 %   The study fixes no engine entry, MTOW, propeller rotation, propeller configuration
 %   or objective. These are chosen values, not study data: engine_id 'study_t700',
 %   MTOW_kg 5000, prop_rotation 'any' (none asked for), prop_config 'pusher', objective
@@ -32,6 +36,11 @@ S.P_MC_kW          = 895;
 S.n_out_rpm        = 22000;
 S.T_lim_Nm         = NaN;               % not given
 S.K_transient      = 1.375;             % LD-01: 137.5 % torque for 20 s
+S.P_req_kW         = NaN;               % not given
+S.dT_hot_C         = 0;                 % chosen: ISA day
+S.h_TO_m           = 0;                 % chosen: sea level
+S.T_corner_C       = NaN;               % not given
+S.flat_pct         = NaN;               % not given: the engine's own rating
 S.D_prop_m         = 2.67;
 S.M_tip_max        = 0.85;
 S.M_tip_static_max = NaN;               % not given

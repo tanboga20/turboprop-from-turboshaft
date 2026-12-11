@@ -234,10 +234,10 @@ classdef ConflictTest < matlab.unittest.TestCase
             tc.verifyEqual({C.id}, {'P_TO_kW'});       % P_MC_kW <= P_TO_kW waits for a valid P_TO_kW
             tc.verifyEqual([C.lo C.hi], [50 12000]);
             tc.verifyEqual(C.unit, 'kW');
-            for id = {'T_TO_Nm', 'T_design_Nm', 'T_prop_Nm'}   % computed from it
+            for id = {'P_rated_kW', 'T_TO_Nm', 'T_design_Nm', 'T_prop_Nm'}   % computed from it
                 tc.verifyTrue(isnan(reg.value(id{1})), id{1});
             end
-            tc.verifyEqual(reg.value('T_MC_Nm'), 388.483, 'AbsTol', 1e-3);   % does not need it
+            tc.verifyTrue(isnan(reg.value('T_MC_Nm')));   % min(P_MC, P_rated): the rated power needs it
             reg.set('P_TO_kW', 895);
             tc.verifyEmpty(reg.conflicts());
             tc.verifyEqual(reg.value('T_design_Nm'), 388.483, 'AbsTol', 1e-3);
@@ -792,6 +792,11 @@ classdef ConflictTest < matlab.unittest.TestCase
             ids = {defs.id};
             tc.verifyEqual(step('M_tip_static_max'), 1);
             tc.verifyEqual(find(strcmp(ids, 'M_tip_static_max')), find(strcmp(ids, 'M_tip_max')) + 1);
+            % the flat rating rules bound the rating and the power the aircraft needs by
+            % inputs of step 1 only, the step they are entered in, which they never lock
+            tc.verifyEqual(find(strcmp(ids, 'P_req_kW')), find(strcmp(ids, 'K_transient')) + 1);
+            flat = rules(ismember({rules.id}, {'flat_pct', 'P_req_kW'}));
+            tc.verifyEqual(unique(cellfun(@(id) step(id), [{flat.id}, inputsBehind(defs, [flat.depends])])), 1);
         end
     end
 end

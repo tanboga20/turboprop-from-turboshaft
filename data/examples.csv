@@ -4,6 +4,11 @@ study_t700;name_en;T700 study (turboprop-from-turboshaft);;
 study_t700;engine_id;study_t700;seçilen değer (çalışma vermez);a chosen value (the study gives none)
 study_t700;propeller_id;study_pc12;turboprop-from-turboshaft varsayım A-04;turboprop-from-turboshaft assumption A-04
 study_t700;T_lim_Nm;NaN;verilmedi: turboprop-from-turboshaft çalışması sertifikalı bir tork sınırı vermez;not given: the turboprop-from-turboshaft study gives no certified torque limit
+study_t700;P_req_kW;NaN;verilmedi: turboprop-from-turboshaft çalışması uçağın istediği bir kalkış gücü vermez;not given: the turboprop-from-turboshaft study gives no take-off power the aircraft needs
+study_t700;dT_hot_C;0;seçilen değer (çalışma vermez);a chosen value (the study gives none)
+study_t700;h_TO_m;0;seçilen değer (çalışma vermez);a chosen value (the study gives none)
+study_t700;T_corner_C;NaN;verilmedi: turboprop-from-turboshaft çalışması bir köşe sıcaklığı vermez;not given: the turboprop-from-turboshaft study gives no corner temperature
+study_t700;flat_pct;NaN;verilmedi: turboprop-from-turboshaft çalışması motoru kendi anma gücüyle kullanır;not given: the turboprop-from-turboshaft study uses the engine at its own rating
 study_t700;M_tip_max;0.85;seçilen değer (çalışma vermez);a chosen value (the study gives none)
 study_t700;M_tip_static_max;NaN;verilmedi: turboprop-from-turboshaft çalışması statik uç Mach sınırı vermez;not given: the turboprop-from-turboshaft study gives no static tip Mach limit
 study_t700;V_cruise_kmh;450;seçilen değer (çalışma vermez);a chosen value (the study gives none)
@@ -32,6 +37,11 @@ pt6a_1971;P_MC_kW;559.3;"örnek varsayımı: P_MC = P_TO; belge azami sürekli g
 pt6a_1971;n_out_rpm;33000;"SAE 630042 (ön baskı 624B), Tablo 1, PDF s. 3; 1971 kutusunun tasarım devrindeki kavrama frekansları da bu devri verir (SAE 710433, PDF s. 6)";"SAE 630042 (preprint 624B), Table 1, PDF p. 3; the mesh frequencies of the 1971 gearbox at its design speed give this speed too (SAE 710433, PDF p. 6)"
 pt6a_1971;T_lim_Nm;NaN;"örnek varsayımı: verilmedi; tork sınırı sayı olarak yayımlanmadı";"example assumption: not given; no torque limit is published as a number"
 pt6a_1971;K_transient;1.375;varsayılan;default
+pt6a_1971;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
+pt6a_1971;dT_hot_C;0;varsayılan;default
+pt6a_1971;h_TO_m;0;varsayılan;default
+pt6a_1971;T_corner_C;NaN;"örnek varsayımı: verilmedi; köşe sıcaklığı yayımlanmadı (15 °C, ISA deniz seviyesi, alınır)";"example assumption: not given; no corner temperature is published (15 °C, ISA sea level, is taken)"
+pt6a_1971;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
 pt6a_1971;M_tip_max;0.85;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 pt6a_1971;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
 pt6a_1971;n_cruise_pct;85;"örnek varsayımı: seyirde düşük pervane devri (değer yayımlanmadı); %100'de PT6A ve CT7 örnekleri seyir uç Mach sınırını aşar";"example assumption: a lower propeller speed in cruise (no value is published); at 100 % the PT6A and CT7 examples exceed the cruise tip Mach limit"
@@ -61,6 +71,11 @@ t56_a1;propeller_id;t56a1_prop;SAE 550075, PDF s. 2 (pervane milinin tasarım y�
 t56_a1;P_MC_kW;2580.1;"örnek varsayımı: P_MC = P_TO; makale azami sürekli motor gücünü sayı olarak vermez (Şekil 3 bir eğri; 3750 hp kutunun normal ram anma gücü, PDF s. 3); boyutlandırma okumaz (yalnız T_MC ve P_MC ≤ P_TO kuralı)";"example assumption: P_MC = P_TO; the paper gives no maximum continuous engine power as a number (Fig. 3 is a curve; 3750 hp is the normal ram rating of the gearbox, PDF p. 3); the sizing does not read it (only T_MC and the rule P_MC ≤ P_TO)"
 t56_a1;T_lim_Nm;2322;örnek varsayımı: motorun tork sınırı yayımlanmadı, kutunun anma gücü kullanıldı: pervane milindeki 4500 hp askeri ram anma gücü, girişte P/ω (SAE 550075, PDF s. 3);example assumption: the engine's torque limit is not published, the rating of the gearbox is used: its military ram rating of 4500 hp at the propeller shaft, P/ω at its input (SAE 550075, PDF p. 3)
 t56_a1;K_transient;1.375;varsayılan;default
+t56_a1;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
+t56_a1;dT_hot_C;0;varsayılan;default
+t56_a1;h_TO_m;0;varsayılan;default
+t56_a1;T_corner_C;NaN;"örnek varsayımı: verilmedi; köşe sıcaklığı yayımlanmadı (15 °C, ISA deniz seviyesi, alınır)";"example assumption: not given; no corner temperature is published (15 °C, ISA sea level, is taken)"
+t56_a1;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
 t56_a1;D_prop_m;4.035;"örnek varsayımı: makale çap vermez; D = √(I_p/(0,02754·m)), öbür örneklerin I_p kuralıyla (I_p ve m: SAE 550075, PDF s. 2)";"example assumption: the paper gives no diameter; D = √(I_p/(0.02754·m)), by the I_p rule of the other examples (I_p and m: SAE 550075, PDF p. 2)"
 t56_a1;M_tip_max;0.85;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 t56_a1;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
@@ -88,6 +103,10 @@ ct7_9;name_tr;CT7-9B/-9C (TCDS);;
 ct7_9;name_en;CT7-9B/-9C (TCDS);;
 ct7_9;engine_id;ct7_9;"EASA TCDS IM.E.010 (CT7-9B ve -9C): kuru kütle PDF s. 10; normal kalkış ve azami sürekli güç PDF s. 13 (5 dk APR anma gücü 1394 kW, PDF s. 13: torku 605 N·m, tork sınırının altında); çıkış devri PDF s. 19; tork sınırı 692 N·m ve anlık tork 814 N·m (K = 814/692) PDF s. 20";"EASA TCDS IM.E.010 (CT7-9B and -9C): dry mass PDF p. 10; normal take-off and maximum continuous power PDF p. 13 (the 5 min APR rating of 1394 kW, PDF p. 13, gives 605 N·m, under the torque limit); output speed PDF p. 19; torque limit 692 N·m and transient torque 814 N·m (K = 814/692) PDF p. 20"
 ct7_9;propeller_id;hc_e5b5_e12902;"örnek varsayımı: yalnız çap ve kütle için eşleme; pervanenin anma değeri 1226,7 kW (1390 rpm), CT7-9'un 1305 kW'ının altında; onaylı bir kurulum değil (EASA TCDS IM.P.125, PDF s. 9)";"example assumption: paired for its diameter and mass only; the propeller is rated 1226.7 kW (1390 rpm), below the 1305 kW of the CT7-9; no certified installation (EASA TCDS IM.P.125, PDF p. 9)"
+ct7_9;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
+ct7_9;dT_hot_C;0;varsayılan;default
+ct7_9;h_TO_m;0;varsayılan;default
+ct7_9;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
 ct7_9;M_tip_max;0.85;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 ct7_9;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
 ct7_9;n_cruise_pct;85;"örnek varsayımı: seyirde düşük pervane devri (değer yayımlanmadı); %100'de PT6A ve CT7 örnekleri seyir uç Mach sınırını aşar";"example assumption: a lower propeller speed in cruise (no value is published); at 100 % the PT6A and CT7 examples exceed the cruise tip Mach limit"

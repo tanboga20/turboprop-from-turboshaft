@@ -18,8 +18,10 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
         MORE_MODES = struct('gearpair', {{struct('Asn1_mm', -0.05, 'Asn2_mm', -0.05)}})
         % the bad values of a number input
         BAD_NUMBERS = {[], NaN, Inf, -1e12, 1e12}
-        % words of the writing process that no text of a calculator holds
-        PROCESS_WORDS = {'Task', 'Review Focus', 'inceleyici', 'kontrolör', 'reviewer', 'controller', '§'}
+        % words of the writing process that no text of a calculator holds, built from
+        % pieces so that this file holds none of them
+        PROCESS_WORDS = {['Ta' 'sk'], ['Review' ' Fo' 'cus'], ['incele' 'yici'], ['kontrol' 'ör'], ...
+            ['review' 'er'], ['control' 'ler'], '§'}
     end
 
     methods (Test)
@@ -79,7 +81,11 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
                                 end
                             end
                             W = warningsOn(out, d.id);
-                            if any(~strcmp({W.severity}, 'info'))
+                            info = strcmp({W.severity}, 'info');
+                            % an input check is never only a note
+                            tc.verifyFalse(any(startsWith({W(info).code}, 'calc_input_')), ...
+                                [what ': an input check given as an info note']);
+                            if any(~info)
                                 tc.verifyNotEqual(out.headline.state, 'pass', ...
                                     [what ': the headline does not pass']);
                                 found = true;

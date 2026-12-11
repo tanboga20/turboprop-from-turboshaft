@@ -375,6 +375,43 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyFalse(any(strcmp({out.rows.id}, 'jt')));
         end
 
+        function testInvalidCentreDistanceDeviation(tc)
+            % A_a acts only on the backlash. Without both thickness deviations an invalid
+            % A_a is unused: an info note on its field with the range, the result as with
+            % the default
+            S = gbd.calc.gearpair.spec();
+            d = S.inputs(strcmp({S.inputs.id}, 'Aa_mm'));
+            base = computeWith(S, struct());
+            for x = {5, NaN}
+                out = computeWith(S, struct('Aa_mm', x{1}));
+                gbd.calc.validateOut(out, S);
+                w = onlyWarning(tc, out, 'gearpair_aa_unused', 'Aa_mm', 'info');
+                tc.verifyNumElements(warningsOn(out, 'Aa_mm'), 1);
+                tc.verifySubstring(w.msg_tr, d.label_tr);
+                tc.verifySubstring(w.msg_en, d.label_en);
+                for lang = {'tr', 'en'}
+                    tc.verifySubstring(w.(['action_' lang{1}]), gbd.ui.fmt(d.lo, lang{1}));
+                    tc.verifySubstring(w.(['action_' lang{1}]), gbd.ui.fmt(d.hi, lang{1}));
+                end
+                tc.verifyEqual(out.headline, base.headline);
+                tc.verifyEqual({out.checks.state}, {base.checks.state});
+            end
+            % with both deviations the backlash needs it: the input warning, and whether
+            % the mesh has backlash is not known, so the six strengths are not evaluated
+            out = computeWith(S, struct('Asn1_mm', -0.05, 'Asn2_mm', -0.05, 'Aa_mm', 5));
+            gbd.calc.validateOut(out, S);
+            onlyWarning(tc, out, 'calc_input_high', 'Aa_mm', 'warning');
+            tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'gearpair_aa_unused')));
+            for id = {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}
+                c = checkOf(out, id{1});
+                tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                tc.verifySubstring(c.reason_tr, d.label_tr, id{1});
+                tc.verifySubstring(c.reason_en, d.label_en, id{1});
+            end
+            tc.verifyEqual(out.headline.state, 'not_evaluated');
+            tc.verifyFalse(any(strcmp({out.rows.id}, 'jn')), 'no backlash row');
+        end
+
         function testTightShiftSumWithBacklashFromTheDeviations(tc)
             % the default pair with x1 0.01 at a_w = a: the nominal teeth are 0.01 too
             % thick for a_w (the shift sum check stays a finding), but the deviations

@@ -1,10 +1,10 @@
 function T = catalog()
 %CATALOG The rolling bearing catalogue (data/bearings.csv) as a table.
 %   T = gbd.calc.bearing.catalog() has one row per bearing: seven kinds of bearing in
-%   bores of 20 to 200 mm (30 to 100 mm in every series), read from the public
-%   product pages of the manufacturers. The columns, in order:
+%   bores 20 to 200 mm, where the maker publishes the size (see bearing-cat-report for
+%   the gaps), read from the public product pages of the manufacturers. The columns:
 %     designation  the manufacturer's designation (string)
-%     series       "62", "63", "NU 2 ECP", "NU 3 ECP", "72 BECBP" (string); the
+%     series       "62", "63", "NU 2 ECP", "NU 3 ECP", "72 BECBP", "72 BCBM" (string); the
 %                  four-point bearings of diameter series 2 and 3 are "QJ 2 N2MA" and
 %                  "QJ 3 N2MA" when the outer ring has two locating slots (N2 in the
 %                  designation) and "QJ 2 MPA" and "QJ 3 MPA" when it has none

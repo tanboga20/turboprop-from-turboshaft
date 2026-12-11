@@ -20,7 +20,7 @@ classdef BearingCatalogTest < matlab.unittest.TestCase
                 "NU 3 ECP", "cyl_roller", [20 25 core 105 110 120 130];
                 ["QJ 2 N2MA", "QJ 2 MPA"], "four_point", [25 core big];
                 ["QJ 3 N2MA", "QJ 3 MPA"], "four_point", [20 25 core setdiff(big, 105)];
-                "72 BECBP", "angular_40", [20 25 core big]};
+                ["72 BECBP", "72 BCBM"], "angular_40", [20 25 core big]};
             tc.verifyEqual(sort(unique(T.series))', sort([groups{:, 1}]));
             for k = 1:size(groups, 1)
                 S = T(ismember(T.series, groups{k, 1}), :);

@@ -173,6 +173,27 @@ classdef NotationTest < matlab.unittest.TestCase
             end
         end
 
+        function testBearingSelectionWithoutStaticLoad(tc)
+            % a load spectrum but no static load: the selection stands on the rest, its
+            % static criterion not evaluated and said so, never passed
+            S = gbd.calc.bearing.spec();
+            out = gbd.calc.bearing.compute(inputsOf(S, struct('Fr0_N', 0, 'Fa0_N', 0)));
+            gbd.calc.validateOut(out, S);
+            note = {gbd.ui.str('bearing_static_unjudged', 'tr'), gbd.ui.str('bearing_static_unjudged', 'en')};
+            c = out.checks(strcmp({out.checks.id}, 'candidates'));
+            tc.verifyEqual(c.state, 'pass');
+            tc.verifySubstring(c.reason_en, note{2});
+            c = out.checks(strcmp({out.checks.id}, 'static'));
+            tc.verifyEqual({c.state, c.value}, {'not_evaluated', Inf});
+            rows = out.rows(startsWith({out.rows.id}, 'cand_'));
+            tc.assertNotEmpty(rows);
+            for r = rows
+                tc.verifySubstring(r.method_tr, note{1}, r.id);
+                tc.verifySubstring(r.method_en, note{2}, r.id);
+            end
+            tc.verifyTrue(isfinite(out.headline.value));
+        end
+
         function testCalculatorPagesShowNoUnderscoreOrInf(tc)
             % every text each calculator page shows, with the defaults and with a load of
             % zero, in both languages; a zero load that leaves a value unbounded shows it
@@ -253,7 +274,8 @@ switch id
                 true, true, {'candidates'}
             'no load (check)', struct('brg_mode', 'check', 'load_spectrum', 'zero', 'Fr0_N', 0, ...
                 'Fa0_N', 0), true, true, {}
-            'no static load', struct('brg_mode', 'check', 'Fr0_N', 0, 'Fa0_N', 0), true, true, {}};
+            'no static load', struct('brg_mode', 'check', 'Fr0_N', 0, 'Fa0_N', 0), true, true, {}
+            'no static load (selection)', struct('Fr0_N', 0, 'Fa0_N', 0), true, true, {}};
     case 'calc.plainbearing'
         C = cell(0, 5);                 % its load is at least 1 N
     case 'calc.shaft'

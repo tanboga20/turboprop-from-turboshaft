@@ -135,6 +135,7 @@ bearing_why_envelope_B;zarf: B = %s > Bmax %s mm;envelope: B = %s > Bmax %s mm
 bearing_why_life;ömür: Lnm = %s < %s h;life: Lnm = %s < %s h
 bearing_why_kappa;ömür: κ < 0,1, aISO tanımsız;life: κ < 0.1, aISO not defined
 bearing_why_static;statik: s₀ = %s < %s;static: s₀ = %s < %s
+bearing_static_unjudged;statik yük sıfır: s₀ değerlendirilmedi;static load zero: s₀ not evaluated
 bearing_why_speed;hız: n·kos = %s > nlim %s rpm;speed: n·kos = %s > nlim %s rpm
 bearing_chk_life;Değiştirilmiş ömür ≥ gereken ömür;Modified rating life ≥ required life
 bearing_chk_static;Statik güvenlik ≥ en küçük;Static safety ≥ minimum

@@ -179,8 +179,8 @@ bearing_no_fit_bigger;"%s: artırın, katalogdaki bir sonraki delik çapı %s mm
 bearing_no_fit_other;Başka bir tür seçin.;Choose another type.
 bearing_no_fit_envelope_action;"%s: artırın, en az %s mm; ya da başka bir tür seçin.";%s: increase it to at least %s mm, or choose another type.
 bearing_no_fit_bore_msg;Uygun rulman yok: türün kataloğunda delik çapı %s mm olan rulman yok.;No bearing fits: the catalogue holds no bearing of the type with a bore of %s mm.
-bearing_no_fit_bore_action;%s: katalogdaki bir delik çapını girin, örneğin %s ya da %s mm.;%s: enter a bore of the catalogue, for example %s or %s mm.
-bearing_no_fit_bore1_action;%s: katalogdaki bir delik çapını girin, örneğin %s mm.;%s: enter a bore of the catalogue, for example %s mm.
+bearing_no_fit_bore_action;"%s: türün kataloğundaki delik çapları %s–%s mm; bu aralıktan, mil çapı %s mm'den küçük olmayan bir delik çapı seçin, örneğin %s mm.";"%s: the type's catalogue holds bores of %s–%s mm; choose a bore in this range that is not smaller than the shaft diameter of %s mm, for example %s mm."
+bearing_no_fit_bore_none_action;"Türün kataloğundaki delik çapları %s–%s mm, hepsi mil çapı %s mm'den küçük: katalogdaki hiçbir rulman bu mile uymaz. Rulmanı üreticinin kataloğundan seçin.";"The type's catalogue holds bores of %s–%s mm, all smaller than the shaft diameter of %s mm: no catalogue bearing fits this shaft. Choose the bearing from the maker's catalogue."
 bearing_speed_dn_note;"Katalog sınır hızı, üreticinin standart rulmanı içindir; tasarımın DN sınırı ise jet yağlamalı havacılık sınıfı rulman içindir ve böyle bir rulmanda belirleyici olan DN denetimidir (Lynwander, Gear Drive Systems, Bölüm 4, s. 146 ve 176).";"The catalogue limiting speed holds for the maker's standard bearing; the design's DN limit holds for an aviation-grade bearing with jet lubrication, and for such a bearing the DN check governs (Lynwander, Gear Drive Systems, Ch. 4, pp. 146 and 176)."
 bearing_headline_check;Değiştirilmiş ömür %s;Modified rating life %s
 bearing_headline_select;En hafif uygun rulman: %s — %s;Lightest bearing that fits: %s — %s

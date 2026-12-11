@@ -1828,10 +1828,15 @@ classdef AppTest < matlab.unittest.TestCase
         function testVisibleWindowRun(tc)
             % the visible window: a run shows the progress dialog, which names the
             % architecture being searched and is gone after the run; the window stays
-            % usable and closes; its history goes to a file of the test, not to the user's
+            % usable and closes; its history, settings and recovery copy go to files of
+            % the test, not to the user's (closing it, the question on the changed work
+            % answers Kaydetme, so the test does not wait)
             tc.assumeTrue(logical(feature('ShowFigureWindows')), 'MATLAB cannot show windows here.');
-            app = GearboxDesigner('HistoryFile', fullfile(newFolder(tc), 'history.mat'));
+            folder = newFolder(tc);
+            app = GearboxDesigner('HistoryFile', fullfile(folder, 'history.mat'), ...
+                'SettingsFile', fullfile(folder, 'settings.json'), 'RecoveryFolder', fullfile(folder, 'recovery'));
             tc.addTeardown(@delete, app);
+            app.ChoiceFcn = @(text, options) find(strcmp(options, gbd.ui.str('project_choice_discard', 'tr')));
             tc.verifyEqual(char(app.UIFigure.Visible), 'on');
             enterStudy(app);
             seen = containers.Map();
@@ -1845,14 +1850,17 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(app.Result.ok);
             tc.verifyTrue(isComputeEnabled(app));
             fig = app.UIFigure;
-            delete(app);
+            requestClose(app);                                      % as its close button does
             tc.verifyFalse(isvalid(fig));
+            tc.verifyTrue(isfile(fullfile(folder, 'settings.json')));
         end
 
         function testScreenshotAndClose(tc)
-            app = GearboxDesigner('Visible', 'off');
+            folder = newFolder(tc);
+            app = GearboxDesigner('Visible', 'off', 'SettingsFile', fullfile(folder, 'settings.json'), ...
+                'RecoveryFolder', fullfile(folder, 'recovery'));
             fig = app.UIFigure;
-            file = fullfile(newFolder(tc), 'app.png');
+            file = fullfile(folder, 'app.png');
             exportScreenshot(app, file);
             info = imfinfo(file);
             tc.verifyEqual(info.Format, 'png');

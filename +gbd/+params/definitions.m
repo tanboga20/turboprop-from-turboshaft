@@ -89,7 +89,6 @@ defs = [
     num(1, 'V_cruise_kmh', 'km/h', 'Seyir hızı', 'Cruise speed', [], 50, 950)
     % the altitude range is the validity range of gbd.phys.isa (troposphere)
     num(1, 'h_cruise_m', 'm', 'Seyir irtifası (ISA)', 'Cruise altitude (ISA)', [], 0, 11000)
-    pick(1, 'aircraft_type', 'Uçak tipi', 'Aircraft type', {'uav', 'crewed'}, [])
     num(1, 'MTOW_kg', 'kg', 'Azami kalkış kütlesi', 'Maximum take-off mass', [], 100, 250000)
     % 'any': either axis will do
     pick(1, 'axis_layout', 'Pervane ekseni yerleşimi', 'Propeller axis layout', ...
@@ -332,16 +331,18 @@ end
 
 function s = hullReason(v, f)
 % Why the ratio of the propeller speed is outside the ratio hull, in the language of f:
-% the ratio (two decimals), the architectures behind the hull and the hull as the
-% screening writes windows (gbd.arch.windowText: three decimals rounded inward, a whole
-% end without them). With auto the hull is that
+% the ratio (two decimals, more when two would read as inside the hull:
+% gbd.arch.ratioText), the architectures behind the hull and the hull as the screening
+% writes windows (gbd.arch.windowText: three decimals rounded inward, a whole end
+% without them). With auto the hull is that
 % of the selectable architectures ("i = 133,33, seçilebilir mimarilerin (M0, M1, M2, M3,
 % M4) oran pencerelerinin zarfı 2 – 100 dışında"); a forced architecture is named as the
 % forced one with its own window, whether or not the axis and rotation asked for make it
 % selectable ("i = 12,94, zorlanan mimarinin (M4) oran penceresi 2,566 – 10 dışında").
-i = gbd.ui.fmt(v.n_out_rpm / v.n_prop_rpm, f.lang, 'Decimals', 2);
-window = gbd.arch.windowText([gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'lo'), ...
-    gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'hi')], f.lang);
+hull = [gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'lo'), ...
+    gbd.arch.hull(v.architecture, v.axis_layout, v.prop_rotation, 'hi')];
+i = gbd.arch.ratioText(v.n_out_rpm / v.n_prop_rpm, hull, f.lang);
+window = gbd.arch.windowText(hull, f.lang);
 [lo, hi] = deal(extractBefore(window, ' – '), extractAfter(window, ' – '));
 tr = strcmp(f.lang, 'tr');
 if ~strcmp(v.architecture, 'auto')

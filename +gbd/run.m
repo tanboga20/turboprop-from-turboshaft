@@ -8,7 +8,9 @@ function res = run(src, varargin)
 %   parameter values under their ids (the script path; a registry is built from
 %   gbd.params.definitions(), every non-derived field is set with the source 'betik',
 %   derived fields are ignored as they are recomputed, and the revision is that
-%   registry's).
+%   registry's). A field of an input the parameter model no longer has (aircraft_type,
+%   in saved runs and scripts of earlier versions) is dropped without a word; any other
+%   unknown field stops the run.
 %   Options:
 %     'Catalog'   the architectures the run screens and searches (gbd.arch.catalog by
 %                 default; the tests give stand-ins)
@@ -320,11 +322,12 @@ end
 end
 
 function [tr, en] = candidateLines(head_tr, head_en, c)
-% A head and one line "- <code>: <reason>" for each element of c with a reason.
+% A head and one line "- <code>: <reason>" for each element of c with a reason, the code
+% written once (gbd.arch.reasonText).
 c = c(~cellfun(@isempty, {c.reason_tr}));
-tr = strjoin([{head_tr}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_tr), c, ...
+tr = strjoin([{head_tr}, arrayfun(@(x) sprintf('- %s: %s', x.code, gbd.arch.reasonText(x, 'tr')), c, ...
     'UniformOutput', false)], newline);
-en = strjoin([{head_en}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_en), c, ...
+en = strjoin([{head_en}, arrayfun(@(x) sprintf('- %s: %s', x.code, gbd.arch.reasonText(x, 'en')), c, ...
     'UniformOutput', false)], newline);
 end
 
@@ -345,7 +348,9 @@ elseif ~(isstruct(src) && isscalar(src))
 end
 [defs, rules] = gbd.params.definitions();
 derived = strcmp({defs.kind}, 'derived');
-fields = fieldnames(src)';
+% an input of earlier versions that the parameter model no longer has, which saved runs
+% and scripts may still carry: dropped, so that they run as before
+fields = setdiff(fieldnames(src)', {'aircraft_type'}, 'stable');
 unknown = setdiff(fields, {defs.id}, 'stable');
 if ~isempty(unknown)
     tr = ['Bilinmeyen parametre alanları: ' strjoin(unknown, ', ') '.'];

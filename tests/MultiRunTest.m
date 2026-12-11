@@ -178,6 +178,16 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyTrue(startsWith(res.message_en, ['No architecture gave a valid design:' newline]));
             tc.verifyEmpty(res.R); tc.verifyEqual(res.arch, '');
             tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen','arch.select'});
+            % a run message that names its architecture first, as gbd.arch.select.causes
+            % words it, is listed with the code once, in the message and in the note
+            C = stubCatalog(struct('code', {'A','B'}, 'axis', {'coaxial','offset'}));
+            C(2).run = @(S, rec) deal([], false, 'B: 7 diş takımı bulundu', 'B: 7 tooth sets found');
+            res = gbd.run(autoStudy(), 'Catalog', C);
+            tc.verifyFalse(res.ok);
+            tc.verifySubstring(res.message_en, [newline '- B: 7 tooth sets found']);
+            tc.verifySubstring(res.message, [newline '- B: 7 diş takımı bulundu']);
+            tc.verifyFalse(contains([res.message res.message_en res.trace(end).note_en], 'B: B:'));
+            tc.verifyEqual(res.candidates(2).reason_en, 'B: 7 tooth sets found');   % the run's own message
         end
 
         function testRatioInTheGapNamesEveryWindow(tc)
@@ -368,17 +378,16 @@ classdef MultiRunTest < matlab.unittest.TestCase
         end
 
         function testInputsTheSizingDoesNotUse(tc)
-            % P_MC_kW, aircraft_type, MTOW_kg and prop_config are required but no sizing of
-            % this version reads them (axis_layout, prop_rotation and architecture are
-            % read by the screening and the run; prop_blades by the gyroscopic moment of a
-            % two-bladed propeller): each changed alone gives the same legacy inputs, all
-            % changed together the same design, and the note of derived.torque names them
+            % P_MC_kW, MTOW_kg and prop_config are required but no sizing of this version
+            % reads them (axis_layout, prop_rotation and architecture are read by the
+            % screening and the run; prop_blades by the gyroscopic moment of a two-bladed
+            % propeller): each changed alone gives the same legacy inputs, all changed
+            % together the same design, and the note of derived.torque names them
             ids = gbd.arch.unusedInputs();
-            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config'});
+            tc.verifyEqual(ids, {'P_MC_kW', 'MTOW_kg', 'prop_config'});
             e = entryOf(tc.Forced.trace, 'derived.torque');
             tc.verifyFalse(contains(e.note_tr, 'prop_blades') || contains(e.note_en, 'prop_blades'));
-            other = struct('P_MC_kW', 700, 'aircraft_type', 'crewed', 'MTOW_kg', 20000, ...
-                'prop_config', 'tractor');
+            other = struct('P_MC_kW', 700, 'MTOW_kg', 20000, 'prop_config', 'tractor');
             base = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
             changed = studyRegistry();
             for id = ids
@@ -401,6 +410,26 @@ classdef MultiRunTest < matlab.unittest.TestCase
                 tc.verifySubstring(e.note_en, id{1});
             end
             tc.verifySubstring(e.note_tr, 'bu sürümde'); tc.verifySubstring(e.note_en, 'in this version');
+        end
+
+        function testInputOfAnEarlierVersionIsDropped(tc)
+            % a saved run or a script of an earlier version may still carry the input
+            % aircraft_type, which the parameter model no longer has: the run drops it
+            % without a word and computes the study as before (78.71 kg); any other
+            % unknown field still stops the run
+            S = gbd.lib.studyCase();
+            S.aircraft_type = 'uav';
+            res = gbd.run(S);
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyFalse(isfield(res.params, 'aircraft_type'));
+            tc.verifyFalse(isfield(res.sources, 'aircraft_type'));
+            tc.verifyEqual(res.R.best.t, tc.Forced.R.best.t);
+            tc.verifyEqual(res.R.best.mass.total, tc.Forced.R.best.mass.total, 'AbsTol', 1e-12);
+            tc.verifyEqual(res.R.best.mass.total, 78.71, 'AbsTol', 0.005);
+            S.no_such_input = 1;
+            res = gbd.run(S);
+            tc.verifyFalse(res.ok);
+            tc.verifyEqual(res.message_en, 'Unknown parameter fields: no_such_input.');
         end
     end
 end

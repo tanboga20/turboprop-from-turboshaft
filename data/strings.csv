@@ -45,9 +45,9 @@ html_reason;Gerekçe;Reason
 html_cand_title;%s adayının hesap izi (gösterilmedi);Calculation trace of candidate %s (not shown)
 html_cand_no_trace;Bu adayın hesap izi yok: koşusu ilk adımından önce durdu.;This candidate has no calculation trace: its run stopped before its first step.
 label_selected;seçilen tasarım (iz: select);selected design (trace: select)
-label_lightest;"en hafif geçerli tasarım (m_max_kg sınırının üstünde; iz: mass)";"lightest valid design (above the m_max_kg limit; trace: mass)"
+label_lightest;"en hafif geçerli tasarım (dişli kutusu kütle üst sınırının üstünde; iz: mass)";"lightest valid design (above the gearbox mass limit; trace: mass)"
 label_lightest_plv;"kütle sınırı içindeki en hafif tasarım (çevre hızı sınırının üstünde; iz: stage1, stage2)";"lightest design within the mass limit (above the pitch line speed limit; trace: stage1, stage2)"
-label_lightest_offset;"sınırlar içindeki en hafif tasarım (offset_min_mm sınırının altında; iz: select)";"lightest design within the limits (below the offset_min_mm limit; trace: select)"
+label_lightest_offset;"sınırlar içindeki en hafif tasarım (en küçük eksen kaçıklığının altında; iz: select)";"lightest design within the limits (below the minimum axis offset; trace: select)"
 label_lightest_plv_stage1;"kütle sınırı içindeki en hafif tasarım (çevre hızı sınırının üstünde; iz: stage1)";"lightest design within the mass limit (above the pitch line speed limit; trace: stage1)"
 prefix_parameter;parametre:;parameter:
 prefix_assumption;varsayım:;assumption:
@@ -247,7 +247,7 @@ ui_status_incomplete;Hesapla, üç adım tamamlanıp çelişki kalmayınca açı
 ui_status_ok;Hesap tamamlandı: %s, seçilen tasarım %s kg.;The run completed: %s, the selected design is %s kg.
 ui_status_stale;Girdiler hesaptan sonra değişti: sonuçlar eski. Yeniden hesaplayın.;The inputs changed after the run: the results are stale. Compute again.
 ui_status_error;Beklenmeyen hata: %s;Unexpected error: %s
-ui_arch_intro;"Hesap her mimariyi eksenine, dönüş yönüne ve oran penceresine göre eler, geçenlerin tasarımlarını arar ve onları sıralar (kural Hesap izi aracının seçim adımında). Vurgulu satır seçilen tasarımdır; Δm bir adayın kütlesinin seçilen tasarımınkinden farkıdır. Zorlanan bir mimari tek başına gösterilir.";"The run screens every architecture by its axis, direction of rotation and ratio window, searches the designs of those that pass and ranks them (the rule is in the selection step of the Calculation trace tool). The highlighted row is the selected design; Δm is the mass of a candidate minus that of the selected design. A forced architecture is shown alone."
+ui_arch_intro;"Hesap her mimariyi eksenine, dönüş yönüne ve oran penceresine göre eler, geçenlerin tasarımlarını arar ve onları sıralar (kural Hesap izi aracının seçim adımında). Vurgulu satır seçilen tasarımdır; Δm bir adayın kütlesinin en hafif adayınkinden farkıdır, raporda olduğu gibi: seçim kuralı Δm'si kütle bandının içinde kalan adayları eşit hafif sayar. Zorlanan bir mimari tek başına gösterilir.";"The run screens every architecture by its axis, direction of rotation and ratio window, searches the designs of those that pass and ranks them (the rule is in the selection step of the Calculation trace tool). The highlighted row is the selected design; Δm is the mass of a candidate minus that of the lightest one, as in the report: the selection rule counts the candidates whose Δm lies within its mass band as equally light. A forced architecture is shown alone."
 ui_arch_pick;Bir satır seçin: adayın tam durumu burada görünür.;Select a row: the full state of the candidate appears here.
 ui_arch_none;"Henüz hesap yok; Hesapla'ya basın, mimariler burada karşılaştırılır.";"No run yet; press Compute and the architectures are compared here."
 ui_arch_unscreened;"Hesap mimarileri elemeden durdu; nedeni Tasarım sonucu sayfasında.";"The run stopped before it screened the architectures; the Design result page says why."
@@ -349,8 +349,6 @@ fea_fe10_legend3;1× bandındaki aile;Family in the 1× band
 fea_fe10_legend4;1× kavrama bandı (± n × 103,3 Hz);1× mesh band (± n × 103.3 Hz)
 fea_fe10_legend5;Adım 2.8 3B model (karşılaştırma);Step 2.8 3-D model (comparison)
 choice_engine_id_custom;Kendi motorum;Custom engine
-choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
-choice_aircraft_type_crewed;İnsanlı;Crewed
 choice_axis_layout_offset;Kaçık (motor eksenine paralel);Offset (parallel to the engine axis)
 choice_axis_layout_coaxial;Eş eksenli;Coaxial
 choice_axis_layout_any;Fark etmez;Either
@@ -422,7 +420,7 @@ val_pass;geçti;passed
 val_fail;kaldı;failed
 val_basis_example;"%s: serbest koşu %s (%s); zorlanmış koşu %s (%s).";"%s: free run %s (%s); forced run %s (%s)."
 val_basis_none;Gerçek bir örnek yok: iki doğrulama koşusu yapılamadı.;No real example: the two validation runs cannot be made.
-val_basis_stage;Kademe düzeyindeki sınama (%s) etiket vermez.;The stage-level check (%s) gives no label.
+val_basis_stage;Kademe düzeyindeki sınama etiket vermez: %s.;The stage-level check gives no label: %s.
 val_basis_few;serbest koşuda yalnız %d mimari sıralandı, ilk ikide olmak bundan kendiliğinden çıkar;only %d architectures were ranked in the free run, so a place among the first two follows from that alone
 val_note_t56;T56'nın planet sayısı (5) bir patentten çıkarımdır: US 2,936,655 T56'yı anmaz.;The planet count of the T56 (5) is an inference from a patent: US 2,936,655 does not name the T56.
 val_note_pt6a_bearing;"M2'nin planet yatağı makaralı alınır; PT6A'nın planetleri kaymalı yataklardadır (burç, SAE 710433, PDF s. 2–3).";"M2 takes roller planet bearings; the planets of the PT6A run on plain bearings (bushings, SAE 710433, PDF pp. 2–3)."
@@ -456,5 +454,5 @@ html_published;Yayımlanan;Published
 html_app;Uygulama;App
 html_deviation;Sapma;Deviation
 val_case_pt6_ts1;PT6 turboşaftı, birinci kademe (SAE 710433, ilk üretim);PT6 turboshaft, first stage (SAE 710433, Initial Production)
-val_basis_expected_same;"Uygulamanın tasarım belgesi bu mimari için %s etiketini bekliyordu; sonuç bununla aynıdır.";"The design document of the app expected the label %s for this architecture; the result agrees with it."
-val_basis_expected_differs;"Uygulamanın tasarım belgesi bu mimari için %s etiketini bekliyordu; sonuç bundan ayrılır ve kayıt koşuların verdiğini yazar.";"The design document of the app expected the label %s for this architecture; the result differs from it, and the record holds what the runs gave."
+val_basis_expected_differs;"Bu mimarinin, gerçek örneğin yayımlanmış diş verisiyle doğrulanması bekleniyordu; koşular bunu vermedi ve kayıt koşuların verdiğini yazar.";"The published tooth data of the real example were expected to validate this architecture; the runs did not, and the record holds what they gave."
+val_basis_expected_limits;"Bu mimarinin, gerçek örneğin yayımlanmış diş verisiyle doğrulanması bekleniyordu; model yukarıda yazılı noktalarda gerçek dişli kutusundan ayrıldığı için koşular bunu vermedi ve kayıt koşuların verdiğini yazar.";"The published tooth data of the real example were expected to validate this architecture; the runs did not, as the model departs from the real gearbox where said above, and the record holds what they gave."

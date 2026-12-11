@@ -97,10 +97,10 @@ if ~v.rot_ok
         setting(defs, 'prop_rotation', S.prop_rotation, 'en'));
 end
 if ~v.ratio_ok
-    tr{end + 1} = sprintf('hedef oran %s, penceresi %s dışında', fixed(i_target, 'tr', 2), ...
-        gbd.arch.windowText(a.window, 'tr'));
-    en{end + 1} = sprintf('target ratio %s, outside its window %s', fixed(i_target, 'en', 2), ...
-        gbd.arch.windowText(a.window, 'en'));
+    tr{end + 1} = sprintf('hedef oran %s, penceresi %s dışında', ...
+        gbd.arch.ratioText(i_target, a.window, 'tr'), gbd.arch.windowText(a.window, 'tr'));
+    en{end + 1} = sprintf('target ratio %s, outside its window %s', ...
+        gbd.arch.ratioText(i_target, a.window, 'en'), gbd.arch.windowText(a.window, 'en'));
 end
 tr = strjoin(tr, '; ');
 en = strjoin(en, '; ');
@@ -141,16 +141,6 @@ switch [what ' ' value]
             'turns the propeller in the same direction as the engine output shaft'};
     otherwise
         error('gbd:arch:screen', 'A catalog entry has the %s %s, not one of the catalog''s.', what, value);
-end
-end
-
-function s = fixed(x, lang, d, way)
-% x with d decimals in the number format of lang; way ('up' or 'down') rounds it that
-% way, a window end inward.
-if nargin < 4
-    s = gbd.ui.fmt(x, lang, 'Decimals', d);
-else
-    s = gbd.ui.fmt(x, lang, 'Decimals', d, 'Round', way);
 end
 end
 

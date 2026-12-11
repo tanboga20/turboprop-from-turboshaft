@@ -1305,9 +1305,10 @@ function x = centrifugal(brg, mission, k, i1)
 % of F_c = m_planet·r_c·ω_c² are read as the relations give them at a given sun and face
 % width, none with the planet and r_c held: a larger share of the ratio in the stage
 % enlarges the planet and r_c, more than the slower carrier of the first stage takes
-% back, and F_c rises; a smaller sun at the same ratio lowers it (∝ d_s³) but raises
-% the gear load; a narrower face lowers it with the planet's mass but also the load
-% rating C; more planets lower only the gear load.
+% back, and F_c rises; a smaller sun at the same ratio lowers it (about ∝ d_s^2.5 at a
+% fixed module and face width: the planet's mass goes between d_s and d_s², r_c as d_s)
+% but raises the gear load; a narrower face lowers it with the planet's mass but also
+% the load rating C; more planets lower only the gear load.
 x = [];
 [t, tau] = deal(mission(:, 1), mission(:, 2));
 d = t .* hypot(tau * brg.F_gear, brg.F_c).^(10/3);

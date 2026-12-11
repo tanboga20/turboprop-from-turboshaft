@@ -216,7 +216,7 @@ notes = wrapped(T.fig_arch_note, 120, '');
 if ~isempty(dropped)
     notes{end + 1} = T.fig_arch_dropped;
     for c = reshape(dropped, 1, [])
-        notes = [notes, wrapped(sprintf('- %s: %s', c.code, c.(['reason_' lang])), 120, '    ')]; %#ok<AGROW>
+        notes = [notes, wrapped(sprintf('- %s: %s', c.code, gbd.arch.reasonText(c, lang)), 120, '    ')]; %#ok<AGROW>
     end
 end
 top = 90 + 17 * numel(notes);                % title and the lines under it [px]

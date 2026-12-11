@@ -100,6 +100,23 @@ classdef ScreenTest < matlab.unittest.TestCase
             tc.verifySubstring(strjoin([e.guide_tr.design, e.guide_tr.meaning], ' '), '2,001 – 7,999');
         end
 
+        function testRatioJustOutsideReadsAsOutside(tc)
+            % a target ratio just above the window of M0 (2 – 4) is written with as many
+            % decimals as it takes to read as outside it, not as 4,00
+            S = studyRegistry().toStruct(); S.architecture = 'auto'; S.prop_rotation = 'opposite';
+            S.n_out_rpm = 4003; S.n_prop_rpm = 1000;                                  % i = 4.003
+            V = gbd.arch.screen(S, gbd.arch.catalog());
+            v = V(strcmp({V.code}, 'M0'));
+            tc.assertFalse(v.ratio_ok);
+            tc.verifyEqual(v.reason_tr, 'hedef oran 4,003, penceresi 2 – 4 dışında');
+            tc.verifyEqual(v.reason_en, 'target ratio 4.003, outside its window 2 – 4');
+            S.n_out_rpm = 40004; S.n_prop_rpm = 10000;                                % i = 4.0004
+            V = gbd.arch.screen(S, gbd.arch.catalog());
+            tc.verifySubstring(V(strcmp({V.code}, 'M0')).reason_en, 'target ratio 4.0004,');
+            % a ratio inside a window keeps its two decimals
+            tc.verifyEqual(gbd.arch.ratioText(3.5, [2 4], 'tr'), '3,50');
+        end
+
         function testRotationAndRequest(tc)
             % a direction of rotation the architecture does not give screens it out; a
             % forced run leaves every other architecture unrequested

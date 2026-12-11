@@ -366,6 +366,7 @@ classdef BoltCalcTest < matlab.unittest.TestCase
             % circle the advice names; for each thread of the flange
             S = gbd.calc.bolt.spec();
             [Th, ~, ~] = gbd.calc.bolt.tables();
+            nmax = S.inputs(strcmp({S.inputs.id}, 'nb')).hi;
             for t = {'M8', 'M10', 'M12', 'M16', 'M20'}
                 in = gbd.calc.defaults(S);
                 in.bolt_mode = 'flange';
@@ -384,12 +385,14 @@ classdef BoltCalcTest < matlab.unittest.TestCase
                     Dt = in.Dt_mm;
                 else
                     tc.verifyEqual(W.field, 'thread', t{1});
+                    % the least circle, with at most nmax bolts (the count's range)
                     Dt = ceil(sqrt(K * e / pi));
-                    while floor(pi * Dt / e) * Dt < K
+                    while min(floor(pi * Dt / e), nmax) * Dt < K
                         Dt = Dt + 1;
                     end
                     n = ceil(K / Dt);
                     tc.verifySubstring(W.action_en, gbd.ui.fmt(Dt, 'en'), t{1});
+                    tc.verifyLessThanOrEqual(n, nmax, t{1});
                 end
                 tc.verifySubstring(W.action_en, gbd.ui.fmt(n, 'en'), t{1});
                 tc.verifyGreaterThanOrEqual(n * Dt, K * (1 - 1e-12), [t{1} ': the advice carries the torque']);

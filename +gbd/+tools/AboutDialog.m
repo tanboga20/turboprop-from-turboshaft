@@ -72,17 +72,18 @@ classdef AboutDialog < handle
             % written (the line under the buttons says why).
             lang = language(D.Ctx);
             file = '';
+            target = gbd.ui.str('project_about_report_name', lang);
             try
-                target = askSaveFile(D.Ctx, '.zip', gbd.ui.str('project_about_report_name', lang));
+                target = askSaveFile(D.Ctx, '.zip', target);
                 if isempty(target)
                     return
                 end
                 file = gbd.about.errorReport(target, D.Err, D.SettingsFile);
                 D.Message.Text = sprintf(gbd.ui.str('project_about_report_written', lang), file);
                 D.Message.FontColor = gbd.tools.Page.GREEN;
-            catch err
-                file = '';
-                D.Message.Text = sprintf(gbd.ui.str('project_about_report_failed', lang), err.message);
+            catch
+                file = '';                  % why, in the words of the dictionary
+                D.Message.Text = sprintf(gbd.ui.str('project_about_report_failed', lang), char(target));
                 D.Message.FontColor = gbd.tools.Page.RED;
             end
         end

@@ -8,7 +8,7 @@ project_note_unknown;Dosyadaki “%s” alanı bu sürümde tanınmıyor ve atla
 project_note_tool;"Dosyadaki “%s” aracı bu sürümde yok; girdileri atlandı.";"The tool “%s” of the file is not in this version; its inputs were left out."
 project_note_input;Dosyadaki “%s” girdisi bu sürümde yok ve atlandı.;The input “%s” of the file is not in this version and was left out.
 project_note_value;"%s girdisinin dosyadaki değeri kullanılamadı; başlangıç değeri alındı.";"The value of the input %s in the file could not be used; its starting value was taken."
-project_note_compute;%s aracının sonucu yeniden hesaplanamadı: %s;The result of the tool %s could not be computed again: %s
+project_note_compute;"%s aracının sonucu yeniden hesaplanamadı; aracı açıp yeniden hesaplayın.";"The result of the tool %s could not be computed again; open the tool and compute it again."
 project_question_title;Kaydedilmemiş değişiklikler;Unsaved changes
 project_question;Projede kaydedilmemiş değişiklikler var. Devam etmeden önce kaydetmek ister misiniz?;The project has unsaved changes. Do you want to save them before you go on?
 project_choice_save;Kaydet;Save
@@ -47,7 +47,7 @@ project_tip_save_as;"Projeyi yeni bir dosyaya yazar; bundan sonra o dosyayla ça
 project_guide_saved;Ne kaydedilir? Tasarımın bütün girdileri kaynaklarıyla (kullanıcı, varsayılan ya da kütüphane), her hesap aracının girdileri ve en son açık olan araç. Dosya .rgbproj.json uzantılı, okunabilir bir metin dosyasıdır.;What is saved? Every input of the design with its source (user, default or library), the inputs of every calculator and the tool that was open last. The file is a readable text file with the extension .rgbproj.json.
 project_guide_results;Sonuçlar dosyaya yazılmaz. Proje açılınca tasarım, girdileri tamamsa ve çelişki yoksa yeniden hesaplanır, her hesap aracının sonucu da kendi girdileriyle hesaplanır. Böylece dosya küçük kalır ve gördüğünüz sonuç her zaman uygulamanın bu sürümünün hesabıdır.;The results are not written to the file. When the project is opened, the design is computed again when its inputs are complete and nothing conflicts, and every calculator computes its result from its own inputs. So the file stays small and the result you see is always the computation of this version of the app.
 project_guide_question;Kaydedilmemiş değişiklik varken Yeni, Aç ya da pencereyi kapatmak önce sorar: Kaydet, Kaydetme ya da Vazgeç. Vazgeç hiçbir şeyi değiştirmez. Kaydet'te dosya seçmekten vazgeçerseniz işlem de durur.;With unsaved changes, New, Open and closing the window ask first: Save, Don't save or Cancel. Cancel changes nothing. When you give up choosing a file after Save, the action stops too.
-project_guide_recovery;İşiniz değiştiyse uygulama dakikada bir kurtarma kopyası yazar. Uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta bu kopyayı kurtarmayı önerir. Kaydettiğinizde ya da pencereyi düzgün kapattığınızda kopya silinir.;While your work has changed, the app writes a recovery copy every minute. When the app closes unexpectedly, it offers to recover that copy at the next start. The copy is deleted when you save or close the window normally.
+project_guide_recovery;"İşiniz değiştiyse her pencere dakikada bir kendi kurtarma kopyasını yazar. Uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta bu kopyaları kurtarmayı önerir; açık olan başka bir pencerenin kopyası önerilmez. Kaydettiğinizde ya da pencereyi düzgün kapattığınızda yalnız o pencerenin kopyası silinir; Sonra dediğiniz bir kopya bir sonraki açılışa kalır.";"While your work has changed, each window writes its own recovery copy every minute. When the app closes unexpectedly, it offers to recover those copies at the next start; the copy of another window that is still open is not offered. When you save or close a window normally, only the copy of that window is deleted; a copy you answered Later to stays for the next start."
 project_guide_versions;Uygulamanın daha yeni bir sürümünün yazdığı proje açılmaz ve ileti ne yapacağınızı söyler. Dosyada bu sürümün tanımadığı alanlar ve araçlar atlanır, durum çubuğundaki notlar bunları adlarıyla söyler.;A project written by a newer version of the app is not opened, and the message says what to do. Fields and tools of the file this version does not know are left out, and the notes in the status bar name them.
 project_about_button;Hakkında;About
 project_about_button_tip;Uygulamanın sürümü, sürüm notları ve hata raporu.;The version of the app, its release notes and the error report.
@@ -59,4 +59,11 @@ project_about_report_tip;Bir ZIP dosyası yazar: son beklenmeyen hatanın iletis
 project_about_close;Kapat;Close
 project_about_report_name;hata-raporu.zip;error-report.zip
 project_about_report_written;Hata raporu yazıldı: %s;The error report was written: %s
-project_about_report_failed;Hata raporu yazılamadı: %s;The error report could not be written: %s
+project_about_report_failed;"Hata raporu “%s” konumuna yazılamadı; klasöre yazma izni olmayabilir ya da dosya başka bir programda açık olabilir.";"The error report could not be written to “%s”; the folder may not be writable, or the file may be open in another program."
+project_err_value;“%s” girdisinin değeri bir sayı, metin ya da tablo değil.;The value of the input “%s” is not a number, a text or a table.
+project_err_store;araçlardan birinin bir değeri proje dosyasında saklanamıyor.;a value of one of the tools cannot be held in a project file.
+project_err_write;"“%s” konumuna yazılamadı; klasöre yazma izni olmayabilir ya da dosya başka bir programda açık olabilir.";"nothing could be written to “%s”; the folder may not be writable, or the file may be open in another program."
+project_replace_title;Dosya zaten var;The file already exists
+project_replace_question;“%s” dosyası zaten var. Bu proje onun yerine yazılsın mı? Eski dosyanın içeriği kaybolur.;The file “%s” already exists. Write this project in its place? The content of the old file is lost.
+project_choice_replace;Üzerine yaz;Replace
+project_recovery_time;Kopya %s tarihinde yazıldı.;The copy was written on %s.

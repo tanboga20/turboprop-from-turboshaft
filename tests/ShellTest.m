@@ -935,60 +935,161 @@ classdef ShellTest < matlab.unittest.TestCase
 
         function testRecoveryWrittenWhenChangedAndOfferedAtStart(tc)
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
-            copy = fullfile(folder, 'recovery.rgbproj.json');
             app = openShell(tc, 'RecoveryFolder', folder);
+            own = app.RecoveryFile;                                 % the window's own copy
+            [where, name, ext] = fileparts(own);
+            tc.verifyEqual(where, folder);
+            tc.verifyMatches([name ext], sprintf('^recovery-%d-\\d+\\.rgbproj\\.json$', feature('getpid')));
             t = app.RecoveryTimer;
             tc.assertNotEmpty(t);
             tc.verifyEqual(t.Period, 60);
             tc.verifyEqual(char(t.Running), 'on');
             writeRecoveryNow(app);                                  % nothing changed
-            tc.verifyFalse(isfile(copy));
+            tc.verifyEmpty(copiesIn(folder));
             setValue(app, 'D_prop_m', 3.3);                         % an incomplete design: no run
             writeRecoveryNow(app);
-            tc.verifyTrue(isfile(copy));
-            [P, notes] = gbd.project.read(copy);
+            tc.verifyEqual(copiesIn(folder), {[name ext]});
+            [P, notes] = gbd.project.read(own);
             tc.verifyEmpty(notes);
             tc.verifyEqual(P.design.inputs.D_prop_m.value, valueIn(app, 'D_prop_m'));
-            % offered at the next start: Kurtar, the work back, unsaved and changed
+            % a window that ended without closing (its process no longer runs): its copy
+            % offered at the next start; Kurtar, the work back, unsaved and changed, and
+            % the copy taken over by the new window
+            dead = endedWindowCopy(own, 1);
             asked = containers.Map();
             choices = {gbd.ui.str('project_choice_recover', 'tr'), gbd.ui.str('project_choice_delete', 'tr'), ...
                 gbd.ui.str('project_choice_later', 'tr')};
             recovered = openShell(tc, 'RecoveryFolder', folder, ...
                 'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 1));
-            tc.verifyEqual(asked('text'), gbd.ui.str('project_recovery_question', 'tr'));
+            tc.verifySubstring(asked('text'), gbd.ui.str('project_recovery_question', 'tr'));
             tc.verifyEqual(asked('options'), choices);
             tc.verifyEqual(inputState(recovered), inputState(app));
             tc.verifyTrue(projectChanged(recovered));
             tc.verifyEqual(projectFile(recovered), '');
-            tc.verifyTrue(isfile(copy));
-            delete(recovered);                                      % its timer goes too
-            % Sonra keeps the copy; Sil deletes it
+            tc.verifyFalse(isfile(dead));
+            tc.verifyTrue(isfile(recovered.RecoveryFile));
+            tc.verifyEqual(gbd.project.read(recovered.RecoveryFile).design.inputs.D_prop_m.value, 3.3);
+            taken = recovered.RecoveryFile;
+            delete(recovered);                                      % ends without closing
+            % Sonra leaves the copy as it is: the window then keeps its own copy and
+            % never deletes or writes over the one it left, not even at a clean close
+            dead = endedWindowCopy(taken, 2);
+            kept = fileread(dead);
             later = openShell(tc, 'RecoveryFolder', folder, ...
                 'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 3));
-            tc.verifyTrue(isfile(copy));
             tc.verifyFalse(projectChanged(later));
-            delete(later);
+            setValue(later, 'D_prop_m', 2.8);
+            writeRecoveryNow(later);
+            tc.verifyTrue(isfile(later.RecoveryFile));
+            tc.verifyEqual(fileread(dead), kept);
+            later.ChoiceFcn = @(text, options) 2;                  % Kaydetme
+            requestClose(later);
+            tc.verifyTrue(isfile(dead));
+            tc.verifyEqual(fileread(dead), kept);
+            [~, n, e] = fileparts(dead);
+            tc.verifyEqual(copiesIn(folder), {[n e]});              % that copy alone
+            % Sil deletes it
             fresh = openShell(tc, 'RecoveryFolder', folder, ...
                 'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 2));
-            tc.verifyFalse(isfile(copy));
+            tc.verifyFalse(isfile(dead));
             tc.verifyFalse(projectChanged(fresh));
             delete(fresh);
-            % saving deletes the copy, and so does a clean close
-            app.SaveFileFcn = @(varargin) deal('p.rgbproj.json', fullfile(folder));
+            % saving deletes the window's own copy, and so does a clean close
+            app.SaveFileFcn = @(varargin) deal('p.rgbproj.json', folder);
             setValue(app, 'D_prop_m', 3.1);
             writeRecoveryNow(app);
-            tc.verifyTrue(isfile(copy));
+            tc.verifyTrue(isfile(own));
             saveProjectAs(app);
-            tc.verifyFalse(isfile(copy));
+            tc.verifyFalse(isfile(own));
             writeRecoveryNow(app);                                  % saved: nothing to keep
-            tc.verifyFalse(isfile(copy));
+            tc.verifyFalse(isfile(own));
             setValue(app, 'D_prop_m', 3.2);
             writeRecoveryNow(app);
-            tc.verifyTrue(isfile(copy));
+            tc.verifyTrue(isfile(own));
             app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 2);
             requestClose(app);
-            tc.verifyFalse(isfile(copy));
+            tc.verifyFalse(isfile(own));
             tc.verifyFalse(isvalid(t));                             % the timer went with it
+        end
+
+        function testRecoveryCopiesOfOpenWindowsStayTheirs(tc)
+            % two windows on one recovery folder keep two copies; the copy of a window
+            % whose process still runs is not offered; a clean close deletes its own only
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            first = openShell(tc, 'RecoveryFolder', folder);
+            setValue(first, 'D_prop_m', 3.3);
+            writeRecoveryNow(first);
+            asked = containers.Map();
+            second = openShell(tc, 'RecoveryFolder', folder, ...
+                'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 1));
+            tc.verifyFalse(isKey(asked, 'text'), 'the copy of an open window was offered');
+            tc.verifyFalse(projectChanged(second));
+            tc.verifyNotEqual(second.RecoveryFile, first.RecoveryFile);
+            setValue(second, 'D_prop_m', 2.9);
+            writeRecoveryNow(second);
+            writeRecoveryNow(first);
+            [~, a, e] = fileparts(first.RecoveryFile);
+            [~, b] = fileparts(second.RecoveryFile);
+            tc.verifyEqual(copiesIn(folder), sort({[a e], [b e]}));
+            tc.verifyEqual(gbd.project.read(first.RecoveryFile).design.inputs.D_prop_m.value, 3.3);
+            tc.verifyEqual(gbd.project.read(second.RecoveryFile).design.inputs.D_prop_m.value, 2.9);
+            mine = second.RecoveryFile;
+            first.ChoiceFcn = @(text, options) 2;                  % Kaydetme
+            requestClose(first);
+            tc.verifyEqual(copiesIn(folder), {[b e]});
+            tc.verifyEqual(gbd.project.read(mine).design.inputs.D_prop_m.value, 2.9);
+            second.ChoiceFcn = @(text, options) 2;
+            requestClose(second);
+            tc.verifyEmpty(copiesIn(folder));
+        end
+
+        function testSaveAsksBeforeReplacingAnotherFile(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            other = fullfile(folder, 'other.rgbproj.json');
+            gbd.io.writeAtomic(other, 'an earlier project');
+            app = openShell(tc);
+            setValue(app, 'D_prop_m', 3.3);
+            % the name the file dialog confirmed, and the project's own file: no question
+            app.ChoiceFcn = @(varargin) error('test:asked', 'a confirmed name was asked about');
+            app.SaveFileFcn = @(varargin) deal('mine.rgbproj.json', folder);
+            mine = fullfile(folder, 'mine.rgbproj.json');
+            gbd.io.writeAtomic(mine, 'replaced as the dialog confirmed');
+            tc.verifyEqual(saveProjectAs(app), mine);
+            tc.verifyEqual(projectFile(app), mine);
+            setValue(app, 'D_prop_m', 3.2);
+            tc.verifyEqual(saveProject(app), mine);
+            % a name completed to another file that exists: the question; Vazgeç
+            % writes nothing, Üzerine yaz replaces it
+            asked = containers.Map();
+            app.SaveFileFcn = @(varargin) deal('other.json', folder);
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 2);
+            tc.verifyEqual(saveProjectAs(app), '');
+            tc.verifyEqual(asked('text'), sprintf(gbd.ui.str('project_replace_question', 'tr'), 'other.rgbproj.json'));
+            tc.verifyEqual(asked('options'), {gbd.ui.str('project_choice_replace', 'tr'), ...
+                gbd.ui.str('project_choice_cancel', 'tr')});
+            tc.verifyEqual(fileread(other), 'an earlier project');
+            tc.verifyEqual(projectFile(app), mine);
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 1);
+            tc.verifyEqual(saveProjectAs(app), other);
+            tc.verifyEqual(gbd.project.read(other).design.inputs.D_prop_m.value, 3.2);
+            tc.verifyEqual(projectFile(app), other);
+            % a file named in the call that is not the project's own: asked as well; a
+            % hidden window, which cannot ask, does not replace it
+            app.ChoiceFcn = [];
+            before = fileread(mine);
+            tc.verifyEqual(saveProject(app, fullfile(folder, 'mine')), '');
+            tc.verifyEqual(fileread(mine), before);
+            tc.verifyEqual(projectFile(app), other);
+            % a place that takes no file: the reason from the dictionary, in the language
+            app.SaveFileFcn = @(varargin) deal('x.rgbproj.json', fullfile(folder, 'none'));
+            tc.verifyEqual(saveProjectAs(app), '');
+            place = fullfile(folder, 'none', 'x.rgbproj.json');
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('project_status_save_failed', 'tr'), ...
+                sprintf(gbd.ui.str('project_err_write', 'tr'), place)));
+            tc.verifyTrue(isRed(app.StatusBar.FontColor));
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('project_status_save_failed', 'en'), ...
+                sprintf(gbd.ui.str('project_err_write', 'en'), place)));
         end
 
         function testSettingsRememberToolMenuAndPosition(tc)
@@ -1036,7 +1137,7 @@ classdef ShellTest < matlab.unittest.TestCase
 
         function testHiddenWindowTouchesNoUserFile(tc)
             user = fullfile(getenv('LOCALAPPDATA'), 'GearboxDesigner');
-            files = {fullfile(user, 'settings.json'), fullfile(user, 'recovery', 'recovery.rgbproj.json')};
+            files = {fullfile(user, 'settings.json'), fullfile(user, 'recovery')};
             before = cellfun(@fileState, files, 'UniformOutput', false);
             app = openShell(tc);
             fig = app.UIFigure;
@@ -1202,7 +1303,25 @@ v = S.values.(id);
 end
 
 function s = fileState(file)
-% Whether file is there, and its time and size.
+% Whether file (or a folder) is there, and the names, times and sizes in it.
 d = dir(file);
-s = struct('there', isfile(file), 'date', {[d.datenum]}, 'bytes', {[d.bytes]});
+s = struct('there', isfile(file) || isfolder(file), 'names', {sort({d.name})}, ...
+    'date', {sort([d.datenum])}, 'bytes', {sort([d.bytes])});
+end
+
+function names = copiesIn(folder)
+% The names of the recovery copies in folder, sorted.
+d = dir(fullfile(folder, 'recovery-*.rgbproj.json'));
+names = sort({d.name});
+if isempty(names)
+    names = {};
+end
+end
+
+function dead = endedWindowCopy(file, k)
+% The recovery copy file made the copy of a window whose process no longer runs (a
+% window that ended without closing): renamed with a process id no process has (not
+% a multiple of 4, as Windows gives them); k tells such copies apart.
+dead = fullfile(fileparts(file), sprintf('recovery-999999999-2000010100000000%d.rgbproj.json', k));
+movefile(file, dead);
 end

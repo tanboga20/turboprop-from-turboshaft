@@ -169,11 +169,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   differs from that of the file last saved or opened, or of a fresh window. With
 %   changed work, closing the window, New and Open ask first (ChoiceFcn): Kaydet (a
 %   file dialog given up stops the action), Kaydetme, or Vazgeç, which changes nothing.
-%   A window with a recovery folder writes the project to recovery.rgbproj.json there
-%   every 60 s (a timer) while the work has changed and differs from the copy written;
-%   saving and a clean close (requestClose) delete the copy, and at the start a copy
-%   found is offered: Kurtar (opened as unsaved, changed work), Sil or Sonra (kept for
-%   the next start). A window with a settings file opens on the tool, the menu state,
+%   Saving completes the name to .rgbproj.json; when that file exists and is not the
+%   name the file dialog confirmed (nor the project's own file), the window asks before
+%   writing in its place (Üzerine yaz or Vazgeç).
+%   A window with a recovery folder writes the project to its own recovery copy there,
+%   recovery-<process id>-<time stamp>.rgbproj.json (RecoveryFile: the name records the
+%   process that owns it), every 60 s (a timer) while the work has changed and differs
+%   from the copy written; saving, New, Open and a clean close (requestClose) delete
+%   that copy only. At the start the copies whose owner process is no longer running
+%   (a window that ended without closing) are offered, newest first: Kurtar opens one
+%   as unsaved, changed work, which becomes this window's copy; Sil deletes it; Sonra
+%   leaves it as it is for the next start. The copy of a window still open is never
+%   offered, deleted or written over. A window with a settings file opens on the tool, the menu state,
 %   the collapsed groups and the position it was closed with (gbd.io.readSettings: a
 %   damaged file is renamed .bad, which the status bar says once; a position on no
 %   screen gives the default) and writes them when it closes. The title bar's
@@ -256,15 +263,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   file the user is asked for one (askOpenFile)
 %     file = saveProject(app, file) the project written to file, else to its file, else
 %                                   to one asked for (askSaveFile); '' when none is
-%                                   given or it cannot be written (the status bar says
-%                                   why). The file name ends in .rgbproj.json
+%                                   given, another file in its place is not to be
+%                                   replaced or it cannot be written (the status bar
+%                                   says why). The file name ends in .rgbproj.json
 %     file = saveProjectAs(app)     the project written to a file asked for
 %     tf = projectChanged(app)      the work changed since it was saved or opened
 %     f = projectFile(app)          the file of the project, '' before one
 %     requestClose(app)             what closing the window does (its CloseRequestFcn):
 %                                   the question on changed work, then the settings
-%                                   written, the recovery copy deleted, the window gone
-%     writeRecoveryNow(app)         what the timer does: the recovery copy written when
+%                                   written, the window's recovery copy deleted, the
+%                                   window gone
+%     writeRecoveryNow(app)         what the timer does: its recovery copy written when
 %                                   the work changed and differs from the copy
 %     D = aboutDialog(app)          the About window (gbd.tools.AboutDialog) with
 %                                   LastError and the settings file
@@ -338,11 +347,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   or a press from, ClockFcn (default the time now) what the status bar reads the time
 %   of a result from, and ClipboardFcn (clipboard), SaveFileFcn (uiputfile), OpenFileFcn
 %   (uigetfile) and PdfFcn (gbd.report.printPdf) what copyText, askSaveFile, askOpenFile
-%   and printPdf act through, and ChoiceFcn what the questions on changed work and on a
-%   recovery copy ask with: k = f(text, options), the number of the option chosen;
-%   empty (default) asks with uiconfirm, or, in a hidden window, which cannot ask,
-%   takes the last option (Vazgeç, Sonra): tests replace them. Hidden and read-only
-%   are SettingsFile and RecoveryFolder ('' for none) and RecoveryTimer (the timer of
+%   and printPdf act through, and ChoiceFcn what the questions on changed work, on a
+%   file to replace and on a recovery copy ask with: k = f(text, options), the number
+%   of the option chosen; empty (default) asks with uiconfirm, or, in a hidden window,
+%   which cannot ask, takes the last option (Vazgeç, Sonra): tests replace them. Hidden
+%   and read-only are SettingsFile and RecoveryFolder ('' for none), RecoveryFile (the
+%   window's own recovery copy, '' without a folder) and RecoveryTimer (the timer of
 %   the recovery copy, [] without a recovery folder).
 %   FORMULA_WIDTH is the widest formula line of the trace (TracePage's), HIGHLIGHT_COLOR
 %   the color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME,
@@ -427,6 +437,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         ProgressLog = {}        % the codes the progress of the last run named, in order
         SettingsFile = ''       % the settings file of the window, '' for none
         RecoveryFolder = ''     % the folder of the recovery copy, '' for none
+        RecoveryFile = ''       % the window's own recovery copy in it, '' for none
         RecoveryTimer = []      % writes the recovery copy every 60 s; [] without a folder
     end
 
@@ -528,7 +539,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
         START_TOOL = 'design.engine'
         PROJECT_EXT = '.rgbproj.json'       % the extension of a project file
-        RECOVERY_FILE = 'recovery.rgbproj.json'     % the recovery copy in its folder
+        RECOVERY_NAME = '^recovery-(\d+)-\d+\.rgbproj\.json$'   % a recovery copy: its owner's process id
         RECOVERY_PERIOD = 60                % seconds between two looks at the work
     end
 
@@ -578,6 +589,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
             end
             app.ChoiceFcn = p.Results.ChoiceFcn;
+            if ~isempty(app.RecoveryFolder)         % its own copy: process id, time, chance
+                app.RecoveryFile = fullfile(app.RecoveryFolder, sprintf('recovery-%d-%s%04d.rgbproj.json', ...
+                    processId(), char(datetime('now', 'Format', 'yyyyMMddHHmmssSSS')), randi([0 9999])));
+            end
             app.History = gbd.history.read(app.HistoryFile, app.HISTORY_SIZE);
             app.HistorySynced = historyKeys(app.History);
             app.Defs = gbd.params.definitions();
@@ -1154,8 +1169,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 if ~startsWith(err.identifier, 'gbd:project:')
                     rethrow(err);
                 end
-                message = err.message;          % in the language of the interface
-                setJobStatus(app, sprintf(gbd.ui.str('project_status_open_failed', app.Lang), message), ...
+                why = readFailure(file, err);   % in both languages
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_open_failed', lang), why.(lang)), ...
                     'error');
                 return
             end
@@ -1169,41 +1184,24 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function file = saveProject(app, file)
-            % The project written to file, else to its file, else to a file asked for;
-            % '' when none is given or it cannot be written (the status bar says why).
-            if nargin < 2 || isempty(file)
-                file = app.ProjectPath;
+            % The project written to file, else to its file, else to a file asked for
+            % (saveProjectAs); '' when none is given, a file in its place is not to be
+            % replaced, or it cannot be written (the status bar says why).
+            if nargin >= 2 && ~isempty(file)
+                file = writeProject(app, char(file), {app.ProjectPath});
+            elseif ~isempty(app.ProjectPath)
+                file = writeProject(app, app.ProjectPath, {app.ProjectPath});
+            else
+                file = saveProjectAs(app);
             end
-            if isempty(file)
-                file = askProjectFile(app);
-                if isempty(file)
-                    return
-                end
-            end
-            file = projectName(char(file), app.PROJECT_EXT);
-            try
-                gbd.project.write(file, projectData(app));
-            catch err
-                message = err.message;
-                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_save_failed', lang), message), ...
-                    'error');
-                file = '';
-                return
-            end
-            app.ProjectPath = file;
-            app.SavedWork = workText(app);
-            deleteRecovery(app);
-            [~, name, ext] = fileparts(file);
-            shown = [name ext];
-            setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_saved', lang), shown), 'ok');
-            refreshProjectPage(app);
         end
 
         function file = saveProjectAs(app)
             % The project written to a file asked for; '' when given up or not written.
-            file = askProjectFile(app);
-            if ~isempty(file)
-                file = saveProject(app, file);
+            file = '';
+            chosen = askProjectFile(app);
+            if ~isempty(chosen)
+                file = writeProject(app, chosen, {app.ProjectPath, chosen});
             end
         end
 
@@ -1235,19 +1233,20 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function writeRecoveryNow(app)
-            % The project written to the recovery copy when the work changed and is not
-            % what the copy holds already; nothing without a recovery folder.
+            % The project written to the window's own recovery copy (RecoveryFile) when
+            % the work changed and is not what the copy holds already; nothing without a
+            % recovery folder. Another window's copy is never written.
             if isempty(app.RecoveryFolder) || ~projectChanged(app)
                 return
             end
             work = workText(app);
-            if strcmp(work, app.RecoveryWork) && isfile(recoveryFile(app))
+            if strcmp(work, app.RecoveryWork) && isfile(app.RecoveryFile)
                 return
             end
             if ~isfolder(app.RecoveryFolder)
                 mkdir(app.RecoveryFolder);
             end
-            gbd.project.write(recoveryFile(app), projectData(app));
+            gbd.project.write(app.RecoveryFile, projectData(app));
             app.RecoveryWork = work;
         end
 
@@ -2268,10 +2267,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     gbd.calc.validateOut(out, e.calc());
                     app.ToolResults(e.id) = out;
                 catch err
-                    message = err.message;
+                    app.LastError = err;            % for the error report
                     note = struct('code', 'compute', ...
-                        'msg_tr', sprintf(gbd.ui.str('project_note_compute', 'tr'), e.title_tr, message), ...
-                        'msg_en', sprintf(gbd.ui.str('project_note_compute', 'en'), e.title_en, message));
+                        'msg_tr', sprintf(gbd.ui.str('project_note_compute', 'tr'), e.title_tr), ...
+                        'msg_en', sprintf(gbd.ui.str('project_note_compute', 'en'), e.title_en));
                     notes = [notes, note]; %#ok<AGROW> one per tool that fails
                 end
             end
@@ -2317,63 +2316,105 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function file = askProjectFile(app)
-            % The file to save the project to, asked with askSaveFile; '' when given up.
+            % The file to save the project to as the file dialog gave it (askSaveFile;
+            % writeProject completes its name); '' when given up.
             name = gbd.ui.str('project_save_name', app.Lang);
             if ~isempty(app.ProjectPath)
                 [~, base, ext] = fileparts(app.ProjectPath);
                 name = [base ext];
             end
             file = askSaveFile(app, app.PROJECT_EXT, name);
-            if ~isempty(file)
-                file = projectName(file, app.PROJECT_EXT);
-            end
         end
 
-        function f = recoveryFile(app)
-            f = fullfile(app.RecoveryFolder, app.RECOVERY_FILE);
+        function file = writeProject(app, file, confirmed)
+            % The project written to file, its name completed to .rgbproj.json; a file
+            % of that name that is none of confirmed (the name the file dialog confirmed,
+            % the project's own file) is replaced only after the question. '' when it is
+            % not to be replaced or cannot be written (the status bar says why).
+            file = projectName(char(file), app.PROJECT_EXT);
+            if isfile(file) && ~any(samePath(file, confirmed)) && ~askReplace(app, file)
+                file = '';
+                return
+            end
+            [~, name, ext] = fileparts(file);
+            shown = [name ext];
+            try
+                gbd.project.write(file, projectData(app));
+            catch err
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_save_failed', lang), ...
+                    writeFailure(err, file, lang)), 'error');
+                file = '';
+                return
+            end
+            app.ProjectPath = file;
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_saved', lang), shown), 'ok');
+            refreshProjectPage(app);
+        end
+
+        function tf = askReplace(app, file)
+            % Whether the project may be written in the place of file, which exists.
+            [~, name, ext] = fileparts(file);
+            lang = app.Lang;
+            k = askChoice(app, sprintf(gbd.ui.str('project_replace_question', lang), [name ext]), ...
+                gbd.ui.str('project_replace_title', lang), ...
+                {gbd.ui.str('project_choice_replace', lang), gbd.ui.str('project_choice_cancel', lang)});
+            tf = k == 1;
         end
 
         function deleteRecovery(app)
-            % The recovery copy deleted (saved or given up work); never raises.
+            % The window's own recovery copy deleted (saved or given up work), never
+            % another window's; never raises.
             app.RecoveryWork = '';
-            if isempty(app.RecoveryFolder)
+            if isempty(app.RecoveryFile)
                 return
             end
             try
-                if isfile(recoveryFile(app))
-                    delete(recoveryFile(app));
+                if isfile(app.RecoveryFile)
+                    delete(app.RecoveryFile);
                 end
             catch
             end
         end
 
         function offerRecovery(app)
-            % A recovery copy found at the start: Kurtar opens it as unsaved, changed
-            % work; Sil deletes it; Sonra keeps it for the next start.
-            file = recoveryFile(app);
-            if ~isfile(file)
-                return
-            end
+            % The recovery copies whose owner process is no longer running, newest
+            % first, each with the question: Kurtar opens it as unsaved, changed work,
+            % written at once as this window's own copy, then the old copy is deleted
+            % (the others stay for the next start); Sil deletes it; Sonra leaves it.
+            copies = orphanCopies(app.RecoveryFolder, app.RECOVERY_NAME, app.RecoveryFile);
             lang = app.Lang;
-            k = askChoice(app, gbd.ui.str('project_recovery_question', lang), ...
-                gbd.ui.str('project_recovery_title', lang), {gbd.ui.str('project_choice_recover', lang), ...
-                gbd.ui.str('project_choice_delete', lang), gbd.ui.str('project_choice_later', lang)});
-            switch k
-                case 1
+            for c = reshape(copies, 1, [])
+                question = [gbd.ui.str('project_recovery_question', lang) ' ' ...
+                    sprintf(gbd.ui.str('project_recovery_time', lang), c.time)];
+                k = askChoice(app, question, gbd.ui.str('project_recovery_title', lang), ...
+                    {gbd.ui.str('project_choice_recover', lang), gbd.ui.str('project_choice_delete', lang), ...
+                    gbd.ui.str('project_choice_later', lang)});
+                if k == 2
                     try
-                        [P, notes] = gbd.project.read(file, lang);
+                        delete(c.file);
+                    catch
+                    end
+                elseif k == 1
+                    try
+                        [P, notes] = gbd.project.read(c.file, lang);
                     catch err
-                        message = err.message;
-                        setJobStatus(app, sprintf(gbd.ui.str('project_status_open_failed', lang), message), ...
+                        why = readFailure(c.file, err);    % the copy stays
+                        setJobStatus(app, @(l) sprintf(gbd.ui.str('project_status_open_failed', l), why.(l)), ...
                             'error');
-                        return
+                        continue
                     end
                     [notes, failed] = applyProject(app, P, notes);
-                    app.RecoveryWork = workText(app);
+                    try
+                        writeRecoveryNow(app);          % the work safe in this window's copy
+                        delete(c.file);                 % before the old one goes
+                    catch
+                    end
                     projectStatus(app, 'project_status_recovered', '', notes, failed);
                     refreshProjectPage(app);
-                case 2
-                    deleteRecovery(app);
+                    return
+                end
             end
         end
 
@@ -2386,9 +2427,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             try
                 writeRecoveryNow(app);
             catch err
-                message = err.message;
+                folder = app.RecoveryFolder;
                 setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_recovery_failed', lang), ...
-                    message), 'error');
+                    writeFailure(err, folder, lang)), 'error');
             end
         end
 
@@ -3160,6 +3201,104 @@ if isempty(base)
     base = tempdir;
 end
 folder = fullfile(base, 'GearboxDesigner');
+end
+
+function why = readFailure(file, err)
+% Why the project file file could not be opened, in both languages (struct tr, en): a
+% gbd:project error err read again in each language, any other the dictionary's
+% words that the file cannot be read.
+why = struct('tr', sprintf(gbd.ui.str('project_err_read', 'tr'), file), ...
+    'en', sprintf(gbd.ui.str('project_err_read', 'en'), file));
+if ~startsWith(err.identifier, 'gbd:project:')
+    return
+end
+for lang = {'tr', 'en'}
+    try
+        gbd.project.read(file, lang{1});
+    catch again
+        if startsWith(again.identifier, 'gbd:project:')
+            why.(lang{1}) = again.message;
+        end
+    end
+end
+end
+
+function text = writeFailure(err, place, lang)
+% Why a project file could not be written to place, in the words of the dictionary: a
+% value no project file holds, else the place that takes no file.
+if strcmp(err.identifier, 'gbd:project:value')
+    text = gbd.ui.str('project_err_store', lang);
+else
+    text = sprintf(gbd.ui.str('project_err_write', lang), place);
+end
+end
+
+function tf = samePath(file, others)
+% Whether file is each of the paths others (case ignored on Windows).
+if ispc
+    tf = strcmpi(file, others);
+else
+    tf = strcmp(file, others);
+end
+end
+
+function copies = orphanCopies(folder, pattern, own)
+% The recovery copies in folder (names matching pattern, the owner's process id its
+% token) but own whose owner process no longer runs, newest first: struct array file
+% and time (the time it was written, as text).
+copies = struct('file', {}, 'time', {}, 'date', {});
+listed = dir(fullfile(folder, 'recovery-*.rgbproj.json'));
+for f = reshape(listed, 1, [])
+    token = regexp(f.name, pattern, 'tokens', 'once');
+    file = fullfile(f.folder, f.name);
+    if isempty(token) || samePath(file, {own}) || processRunning(str2double(token{1}))
+        continue
+    end
+    copies(end + 1) = struct('file', file, 'time', ...
+        char(datetime(f.datenum, 'ConvertFrom', 'datenum', 'Format', 'dd.MM.yyyy HH:mm')), ...
+        'date', f.datenum); %#ok<AGROW> a few copies
+end
+[~, order] = sort([copies.date], 'descend');
+copies = copies(order);
+end
+
+function pid = processId()
+% The id of the process this window runs in.
+try
+    pid = double(feature('getpid'));
+catch
+    pid = double(System.Diagnostics.Process.GetCurrentProcess().Id);
+end
+end
+
+function tf = processRunning(pid)
+% Whether a process of id pid runs now. When that cannot be found out, true: a copy is
+% then left alone rather than taken from a window that may be open.
+if pid == processId()
+    tf = true;
+    return
+end
+tf = true;
+try
+    if ispc && NET.isNETSupported
+        try
+            p = System.Diagnostics.Process.GetProcessById(int32(pid));
+        catch
+            tf = false;                     % no process of that id
+            return
+        end
+        try
+            tf = ~p.HasExited;
+        catch
+        end                                 % another user's process: running
+    elseif ispc
+        [status, out] = system(sprintf('tasklist /FI "PID eq %d" /NH /FO CSV', pid));
+        tf = status ~= 0 || contains(out, sprintf('"%d"', pid));
+    else
+        tf = system(sprintf('kill -0 %d 2>/dev/null', pid)) == 0;
+    end
+catch
+end
 end
 
 function file = projectName(file, ext)

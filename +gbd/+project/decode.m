@@ -19,6 +19,8 @@ function [P, notes] = decode(text, lang)
 %     gbd:project:version   the version is newer than 1: the message names both versions
 %                           and what to do
 %     gbd:project:units     units is not 'SI-mm'
+%     gbd:project:read      a value is an array of rows that hold objects or arrays,
+%                           which no input takes: the message names the input
 
 if nargin < 2
     lang = 'tr';
@@ -77,7 +79,7 @@ if isfield(J, 'design') && isstruct(J.design) && isscalar(J.design)
             if isfield(e, 'source') && isText(e.source)
                 source = char(e.source);
             end
-            P.design.inputs.(id{1}) = struct('value', {valueOf(e.value)}, 'source', emptied(source));
+            P.design.inputs.(id{1}) = struct('value', {valueOf(e.value, id{1}, lang)}, 'source', emptied(source));
         end
     end
 elseif isfield(J, 'design')
@@ -102,7 +104,7 @@ if isfield(J, 'tools') && isstruct(J.tools) && isscalar(J.tools)
         S = struct();
         if isfield(t, 'inputs') && isstruct(t.inputs) && isscalar(t.inputs)
             for name = reshape(fieldnames(t.inputs), 1, [])
-                S.(name{1}) = valueOf(t.inputs.(name{1}));
+                S.(name{1}) = valueOf(t.inputs.(name{1}), [id '.' name{1}], lang);
             end
         end
         P.tools(id) = struct('inputs', S);
@@ -133,9 +135,10 @@ if isempty(s)
 end
 end
 
-function v = valueOf(v)
+function v = valueOf(v, name, lang)
 % A value as the project holds it: a row of numbers, a text, a table for an array of
-% row objects, [] for null.
+% row objects, [] for null. Error gbd:project:read for rows that hold objects or arrays
+% (no number, text or table), naming the input name.
 if ischar(v)
     v = emptied(v);
 elseif isnumeric(v) || islogical(v)
@@ -145,7 +148,12 @@ elseif isnumeric(v) || islogical(v)
         v = reshape(double(v), 1, []);
     end
 elseif isstruct(v)
-    v = rowsTable(reshape(v, [], 1));
+    try
+        v = rowsTable(reshape(v, [], 1));
+    catch
+        error('gbd:project:read', '%s', sprintf(gbd.ui.str('project_err_read', lang), ...
+            sprintf(gbd.ui.str('project_err_value', lang), name)));
+    end
 elseif iscell(v) && isempty(v)
     v = [];
 elseif iscell(v) && all(cellfun(@(c) isstruct(c) && isscalar(c), v(:)))

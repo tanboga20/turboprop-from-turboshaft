@@ -105,6 +105,19 @@ classdef ProjectFileTest < matlab.unittest.TestCase
             catch err
                 tc.verifyEqual(err.message, sprintf(gbd.ui.str('project_err_units', 'en'), 'SI-m'));
             end
+            % a value of rows that hold objects: the read error naming the input
+            K = J;
+            K.design.inputs.D_prop_m.value = struct('a', struct('b', 1));
+            text = jsonencode(K);
+            tc.verifyError(@() gbd.project.decode(text), 'gbd:project:read');
+            try
+                gbd.project.decode(text, 'en');
+                tc.verifyFail('rows of objects were read');
+            catch err
+                tc.verifyEqual(err.identifier, 'gbd:project:read');
+                tc.verifyEqual(err.message, sprintf(gbd.ui.str('project_err_read', 'en'), ...
+                    sprintf(gbd.ui.str('project_err_value', 'en'), 'D_prop_m')));
+            end
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             tc.verifyError(@() gbd.project.read(fullfile(folder, 'none.rgbproj.json')), 'gbd:project:read');
         end

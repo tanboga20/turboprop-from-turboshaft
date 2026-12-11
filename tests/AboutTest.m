@@ -146,6 +146,8 @@ classdef AboutTest < matlab.unittest.TestCase
                 % a report that cannot be written is said in red
                 ctx.SaveFile = fullfile(tc.Folder, 'none', 'r.zip');
                 tc.verifyEqual(writeReport(D), '');
+                tc.verifyEqual(D.Message.Text, sprintf(gbd.ui.str('project_about_report_failed', lang{1}), ...
+                    ctx.SaveFile));                                 % the dictionary's words
                 tc.verifyTrue(D.Message.FontColor(1) > 0.5 && D.Message.FontColor(2) < 0.35);
                 close(D);
                 tc.verifyFalse(isvalid(fig));

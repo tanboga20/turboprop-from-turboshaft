@@ -1,6 +1,7 @@
 classdef SettingsTest < matlab.unittest.TestCase
 %SETTINGSTEST The settings file of the window (gbd.io.readSettings, writeSettings): the
-%   defaults without a file, a damaged file renamed .bad with the defaults used, the
+%   defaults without a file, a damaged file renamed .bad with the defaults used, a
+%   file another program holds left as it is, the
 %   settings kept through a write and a read, and a window position on no screen
 %   replaced by the default.
 
@@ -46,6 +47,23 @@ classdef SettingsTest < matlab.unittest.TestCase
             tc.verifyEqual(S.lastTool, '');
             tc.verifyTrue(S.menuCollapsed);
             tc.verifyFalse(isfield(S, 'theme'));
+        end
+
+        function testLockedFileLeftAsItIs(tc)
+            % a file another program holds (no reading, no renaming): the defaults, the
+            % file left as it is, nothing said
+            tc.assumeTrue(ispc && NET.isNETSupported, 'No .NET to hold the file.');
+            file = fullfile(tc.Folder, 'settings.json');
+            gbd.io.writeSettings(file, struct('lastTool', 'design.trace'));
+            held = System.IO.File.Open(file, System.IO.FileMode.Open, System.IO.FileAccess.ReadWrite, ...
+                System.IO.FileShare.None);
+            tc.addTeardown(@() held.Close());
+            S = gbd.io.readSettings(file);
+            verifyDefaults(tc, S);
+            tc.verifyFalse(S.recovered);
+            tc.verifyFalse(isfile([file '.bad']));
+            held.Close();
+            tc.verifyEqual(gbd.io.readSettings(file).lastTool, 'design.trace');
         end
 
         function testRoundTrip(tc)

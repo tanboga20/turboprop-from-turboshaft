@@ -8,8 +8,9 @@ function S = readSettings(file)
 %     windowPosition    [left bottom width height] of the window in pixels, [] for the
 %                       window's own default (the middle of the screen)
 %     recovered         true when file was damaged (see below), else false
-%   Without the file (or with file '') every field is its default. A file that is no
-%   JSON object is renamed <file>.bad (replacing an earlier one), the defaults are
+%   Without the file (or with file '') every field is its default; so it is when the
+%   file is there but cannot be opened (another program holds it), which is left as it
+%   is. A file whose text is no JSON object is renamed <file>.bad (replacing an earlier one), the defaults are
 %   returned and recovered is true, so the window can say so once. A field of the
 %   wrong kind takes its default; a field the settings do not know is ignored. A window
 %   position that falls on no screen (get(groot, 'MonitorPositions')) gives the
@@ -21,15 +22,16 @@ file = char(file);
 if isempty(file) || ~isfile(file)
     return
 end
-J = [];
 fid = fopen(file, 'r', 'n', 'UTF-8');
-if fid >= 0
-    text = fread(fid, [1 Inf], '*char');
-    fclose(fid);
-    try
-        J = jsondecode(text);
-    catch
-    end
+if fid < 0                                  % there but not to be opened now (another
+    return                                  % program holds it): left as it is
+end
+text = fread(fid, [1 Inf], '*char');
+fclose(fid);
+try
+    J = jsondecode(text);
+catch
+    J = [];
 end
 if ~(isstruct(J) && isscalar(J))
     S.recovered = true;

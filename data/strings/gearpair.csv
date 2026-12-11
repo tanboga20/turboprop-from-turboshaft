@@ -309,6 +309,8 @@ gearpair_no_load_msg;Tork sıfır: güvenlikler değerlendirilmedi.;The torque i
 gearpair_no_load_action;%s: çiftin taşıdığı torku girin.;%s: enter the torque the pair carries.
 gearpair_backlash_inputs_msg;Diş boşluğu iki dişlinin de diş kalınlığı sapmasıyla hesaplanır.;The backlash needs the tooth thickness deviations of both gears.
 gearpair_backlash_inputs_action;%s: bir değer girin, ya da öbür sapmayı da boş bırakın.;%s: enter a value, or leave the other deviation empty as well.
+gearpair_aa_unused_msg;%s geçerli bir değer değil ve iki dişlinin de diş kalınlığı sapması girilene dek kullanılmaz.;%s is not a valid value and is not used until the tooth thickness deviations of both gears are given.
+gearpair_aa_unused_action;%s: %s ile %s mm arasında bir değer girin. Değer yalnız iki diş kalınlığı sapması da girilince kullanılır.;%s: enter a value between %s and %s mm. It is used only once both tooth thickness deviations are given.
 gearpair_headline;Dayanım payı: en küçük S/Smin;Strength margin: the smallest S/Smin
 gearpair_summary;Dayanım payı %s: çukurlaşma güvenliği %s, pinyonun ve çarkın eğilme güvenliği %s ve %s.;Strength margin %s: pitting safety %s, bending safety of the pinion and of the gear %s and %s.
 gearpair_summary_none;Dayanım payı hesaplanamadı: %s;The strength margin could not be computed: %s

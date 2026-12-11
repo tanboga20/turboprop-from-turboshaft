@@ -19,7 +19,12 @@ function out = compute(in)
 %   teeth, tips that meet the mate's root fillet (g_f < 0 or dNf < dFf) and meshes
 %   without backlash (j_bn of at most 1e-9 mm from the deviations, or, when the
 %   deviations are not given, shifts too thick for a given a_w): their six strength
-%   checks are not evaluated and say so, the rating rows stay for information.
+%   checks are not evaluated and say so, the rating rows stay for information. With
+%   both deviations given and an input of the backlash invalid, whether the mesh has
+%   backlash is not known: the six are not evaluated either and name that input. The
+%   centre distance deviation Aa_mm is checked only with both deviations given, the
+%   only case it acts in; an invalid one left unused gets the info note
+%   gearpair_aa_unused on its field, the headline unchanged.
 %   With no torque every safety is unbounded: not evaluated either. The design's root
 %   method leaves the profile shift out: with a shift its four bending checks are not
 %   evaluated and their rows hold NaN.
@@ -39,10 +44,22 @@ function out = compute(in)
 %   way (gbd.ui.fmt 'Round'). Every text comes from data/strings/gearpair.csv.
 
 S = gbd.calc.gearpair.spec();
-[warnings, bad] = gbd.calc.shared.checkInputs(in, S);
 label = struct();
 for d = S.inputs
     label.(d.id) = {d.label_tr, d.label_en};
+end
+% the centre distance deviation acts only on the backlash, computed when both thickness
+% deviations are given: only then is it checked; an invalid one left unused gets a note
+devs = [~isempty(in.Asn1_mm), ~isempty(in.Asn2_mm)];
+ids = {S.inputs.id};
+if ~all(devs)
+    ids = setdiff(ids, {'Aa_mm'}, 'stable');
+end
+[warnings, bad] = gbd.calc.shared.checkInputs(in, S, ids);
+if ~all(devs) && ~isempty(gbd.calc.shared.checkInputs(in, S, {'Aa_mm'}))
+    Aa = S.inputs(strcmp({S.inputs.id}, 'Aa_mm'));
+    warnings(end + 1) = warnOf('gearpair_aa_unused', 'Aa_mm', 'info', {label.Aa_mm}, ...
+        {label.Aa_mm, Aa.lo, Aa.hi});
 end
 
 GEO = {'pair_type', 'z1', 'z2', 'mn_mm', 'alphan_deg', 'beta_deg', 'b_mm', 'x1', 'x2', ...
@@ -121,16 +138,15 @@ if ~isempty(in.aw_mm) && ~any(strcmp(bad, 'aw_mm'))
 end
 
 % ---------------------------------------------------------------- backlash
-given = [~isempty(in.Asn1_mm), ~isempty(in.Asn2_mm)];
 whyJ = whyBack;
 if isempty(whyJ) && ~built
     whyJ = whyGeo;
 end
-if isempty(whyJ) && ~all(given)
+if isempty(whyJ) && ~all(devs)
     whyJ = say('gearpair_reason_backlash');
-    if any(given)
+    if any(devs)
         empty = 'Asn2_mm';
-        if given(2)
+        if devs(2)
             empty = 'Asn1_mm';
         end
         warnings(end + 1) = warnOf('gearpair_backlash_inputs', empty, 'info', {}, {label.(empty)});
@@ -168,6 +184,8 @@ noLoad = ratable && in.T1_Nm == 0;
 whyStrength = whyRate;
 if isempty(whyStrength) && outside
     whyStrength = say('gearpair_reason_scope');
+elseif isempty(whyStrength) && all(devs) && ~isempty(whyBack)
+    whyStrength = whyBack;          % the deviations given, the backlash not known
 elseif isempty(whyStrength) && noLoad
     whyStrength = say('gearpair_reason_noload');
 end
@@ -272,7 +290,7 @@ end
 
 % ---------------------------------------------------------------- checks
 values = struct('S_H', NaN, 'S_F1', NaN, 'S_F2', NaN, 'S_H_st', NaN, 'S_F1_st', NaN, 'S_F2_st', NaN);
-if ratable && ~outside && ~noLoad
+if isempty(whyStrength)         % rated, inside ISO 6336, loaded, the backlash known
     values = struct('S_H', r.S_H, 'S_F1', r.S_F1, 'S_F2', r.S_F2, 'S_H_st', rs.S_H, ...
         'S_F1_st', rs.S_F1, 'S_F2_st', rs.S_F2);
 end

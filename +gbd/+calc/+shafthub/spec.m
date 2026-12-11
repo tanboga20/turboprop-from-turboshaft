@@ -54,8 +54,8 @@ defs = {
     'RzI_um',      'Rz_I',          'µm',    'number', {}, 4,       0,      100,   press
     'smooth',      's_{sm}',        '–',     'number', {}, 0.4,     0,      1,     press
     'clear_rel',   's_{clr}/D_F',   '–',     'number', {}, 0.001,   0,      0.01,  press
-    'EA_MPa',      'E_A',           'MPa',   'number', {}, 210000,  1e4,    5e5,   mat
-    'EI_MPa',      'E_I',           'MPa',   'number', {}, 210000,  1e4,    5e5,   mat
+    'EA_MPa',      'E_A',           'MPa',   'number', {}, 205000,  1e4,    5e5,   mat
+    'EI_MPa',      'E_I',           'MPa',   'number', {}, 205000,  1e4,    5e5,   mat
     'nuA',         '\nu_A',         '–',     'number', {}, 0.3,     0,      0.5,   mat
     'nuI',         '\nu_I',         '–',     'number', {}, 0.3,     0,      0.5,   mat
     'mu',          '\mu',           '–',     'number', {}, 0.14,    0.02,   1,     mat
@@ -76,6 +76,9 @@ for k = 1:size(defs, 1)
         'source_en', source{2});
 end
 inputs = [inputs{:}];
+% whole numbers (the spline's tooth count): gbd.calc.shared.checkInputs rejects a fraction
+[inputs.integer] = deal(false);
+[inputs(ismember({inputs.id}, {'z'})).integer] = deal(true);
 
 panels = struct();
 for name = {'howto', 'sources', 'formula', 'scope'}

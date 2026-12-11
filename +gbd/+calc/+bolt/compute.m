@@ -59,10 +59,11 @@ v = @(id) valueOf(in, id, bad);
 d = NaN;
 P = NaN;
 dw = NaN;
+e = NaN;
 Dh = NaN;
 if ok('thread')
     row = Th(Th.size == string(in.thread), :);
-    [d, P, dw, Dh] = deal(row.d, row.P, row.dw_min, row.Dh_medium);
+    [d, P, dw, e, Dh] = deal(row.d, row.P, row.dw_min, row.e_min, row.Dh_medium);
 end
 Rp02 = NaN;
 if ok('thread') && ok('strength_class')
@@ -144,19 +145,20 @@ if ~isempty(c) && strcmp(c.state, 'finding')
 end
 c = checks(strcmp({checks.id}, 'slip'));
 if ~isempty(c) && strcmp(c.state, 'finding')
-    % n D_t F_KR has to reach K = 2000 T S_H/mu_T; at most pi D_t/d_w heads fit on the
-    % bolt circle (heads touching, d_w the head's bearing diameter)
+    % n D_t F_KR has to reach K = 2000 T S_H/mu_T; at most pi D_t/e_min heads fit on the
+    % bolt circle (the heads e_min apart, their width across corners, ISO 4017, so that
+    % they do not touch however they turn; no wrench clearance is added)
     field = 'nb';
     if F_KR > 0
         K = 2000 * v('Tf_Nm') * v('SH') / (v('muT') * F_KR);
         need = ceil(K / v('Dt_mm'));
-        fit = min(floor(pi * v('Dt_mm') / dw), def.nb.hi);
+        fit = min(floor(pi * v('Dt_mm') / e), def.nb.hi);
         if need <= fit
             action = say('bolt_slip_action', label.nb, need, fit);
         else
             % the least whole-millimetre circle on which enough heads fit
-            Dt = ceil(sqrt(K * dw / pi));
-            while min(floor(pi * Dt / dw), def.nb.hi) * Dt < K && Dt < def.Dt_mm.hi
+            Dt = ceil(sqrt(K * e / pi));
+            while min(floor(pi * Dt / e), def.nb.hi) * Dt < K && Dt < def.Dt_mm.hi
                 Dt = Dt + 1;
             end
             field = 'thread';

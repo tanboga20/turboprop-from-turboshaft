@@ -1,34 +1,36 @@
 classdef DesignResultTest < matlab.unittest.TestCase
 %DESIGNRESULTTEST The warnings and the coverage under the card of the Design result page.
-%   One hidden window with the study entered, shared by the tests, shows a result through
-%   its RunFcn: the study (designCase('M1')), the study with MTOW above the 8,618 kg of
-%   CS 23 (its params changed, the window's field too) and the forced M4 case
-%   (designCase('M4')), an experimental architecture. The page is reached with
-%   toolPage(app, 'design.result'). The warnings come from gbd.report.designWarnings,
-%   the coverage from data/design_coverage.csv (gbd.report.designCoverage).
+%   The page is built in a hidden figure with a StubContext and shows a result through
+%   render: the study (designCase('M1')), the study with MTOW above the 8,618 kg of
+%   CS 23 (its params changed) and the forced M4 case (designCase('M4')), an
+%   experimental architecture. A click on a warning goes to the context's goToInput.
+%   One test shows a result on the page of the window and clicks its warnings, to see
+%   the field on the Engine and mission page. The warnings come from
+%   gbd.report.designWarnings, the coverage from data/design_coverage.csv
+%   (gbd.report.designCoverage).
 
     properties
-        App         % the hidden window, shared by the tests
         Study       % the study's result
         M4          % the forced M4 case
-        Mtow        % the study's MTOW_kg
+        Ctx         % StubContext of the page
+        Page        % the page, in a hidden figure
     end
 
     methods (TestClassSetup)
-        function openWindow(tc)
+        function buildThePage(tc)
             tc.Study = designCase('M1');
             tc.M4 = designCase('M4');
-            tc.Mtow = tc.Study.params.MTOW_kg;
-            tc.App = GearboxDesigner('Visible', 'off');
-            tc.addTeardown(@delete, tc.App);
-            enterStudy(tc.App);
+            fig = uifigure('Visible', 'off');
+            tc.addTeardown(@delete, fig);
+            tc.Ctx = StubContext();
+            tc.Page = gbd.tools.design.ResultPage(uipanel(fig), tc.Ctx);
         end
     end
 
     methods (TestMethodSetup)
-        function backToTheStudy(tc)
-            setLanguage(tc.App, 'tr');
-            setValue(tc.App, 'MTOW_kg', tc.Mtow);
+        function inTurkish(tc)
+            tc.Ctx.Lang = 'tr';
+            tc.Ctx.GoneTo = '';
         end
     end
 
@@ -47,9 +49,13 @@ classdef DesignResultTest < matlab.unittest.TestCase
             c = warningRows(P);
             tc.assertSize(c, [numel(W), 4]);
             k = find(strcmp(codes, 'study_fixed'));
-            tc.verifyEqual(c(k, :), {gbd.ui.str('page_severity_info', 'tr'), ...
-                gbd.ui.str('design_warn_study_fixed_study', 'tr'), W(k).action_tr, '—'});
+            tc.verifyEqual(c(k, [1 2 4]), {gbd.ui.str('page_severity_info', 'tr'), ...
+                gbd.ui.str('design_warn_study_fixed_study', 'tr'), '—'});
             tc.verifySubstring(c{k, 3}, gbd.ui.str('tool_design_trace_title', 'tr'));
+            tc.verifySubstring(c{k, 3}, gbd.ui.str('tool_calc_shaft_title', 'tr'));
+            tc.verifySubstring(c{k, 3}, gbd.ui.str('tool_calc_bearing_title', 'tr'));
+            % the study's card has no notice: the assumptions are on the page once
+            tc.verifyEqual(onPage(P, 'aksesuar kütlesi (6 kg)'), 1);
             % the bearings: NU 208 ECP 11,000 rpm and QJ208 17,500 rpm against
             % 22,000 rpm with the overspeed factor 1.1; DN 968,000 within 2,000,000
             b = find(strcmp(codes, 'bearing_speed'));
@@ -81,10 +87,8 @@ classdef DesignResultTest < matlab.unittest.TestCase
 
         function testMtowAboveCs23WarnsOnItsField(tc)
             % MTOW_kg = 9000: the CS 23 warning on MTOW_kg, named by its label, with the
-            % direction and the limit; a click on its row opens Engine and mission with
-            % the field highlighted, a click on a row without a field does nothing
-            app = tc.App;
-            setValue(app, 'MTOW_kg', 9000);
+            % direction and the limit; a click on its row goes to that input, a click on
+            % a row without a field goes nowhere
             res = tc.Study;
             res.params.MTOW_kg = 9000;
             P = show(tc, res);
@@ -99,21 +103,19 @@ classdef DesignResultTest < matlab.unittest.TestCase
             tc.verifySubstring(c{k, 3}, '8.618');
             tc.verifySubstring(c{k, 3}, 'indirin');
             tc.verifyEqual(c{k, 4}, 'Azami kalkış kütlesi');
-            j = find(strcmp({W.code}, 'study_fixed'));
-            click(P.WarningTable, j);
-            tc.verifyEqual(currentTool(app), 'design.result');
-            tc.verifyEqual(app.Highlighted, '');
+            click(P.WarningTable, find(strcmp({W.code}, 'study_fixed')));
+            tc.verifyEqual(tc.Ctx.GoneTo, '');
             click(P.WarningTable, k);
-            tc.verifyEqual(currentTool(app), 'design.engine');
-            tc.verifyEqual(app.Highlighted, 'MTOW_kg');
+            tc.verifyEqual(tc.Ctx.GoneTo, 'MTOW_kg');
         end
 
         function testExperimentalArchitectureNamed(tc)
             % a forced architecture whose label is experimental: the warning on the
-            % field architecture names it and the basis of its label; a click shows the
-            % field; the case leaves the study, so the fixed assumptions say so
+            % field architecture names it and the basis of its label; a click goes to
+            % that input. The case leaves the study: the card's notice names the fixed
+            % assumptions with their values, and the warning says so without repeating
+            % them, so the page shows them once and without a raw id
             tc.assertEqual(gbd.arch.label('M4').label, 'experimental');
-            app = tc.App;
             P = show(tc, tc.M4);
             W = gbd.report.designWarnings(tc.M4);
             k = find(strcmp({W.code}, 'experimental'));
@@ -127,20 +129,24 @@ classdef DesignResultTest < matlab.unittest.TestCase
             tc.verifyEqual(c{k, 4}, 'Mimari');
             j = find(strcmp({W.code}, 'study_fixed'));
             tc.verifyEqual(c{j, 2}, gbd.ui.str('design_warn_study_fixed_differs', 'tr'));
+            card = P.ResultCard.HTMLSource;
+            tc.verifySubstring(card, 'yük katsayısı 2,5');
+            for s = {'aksesuar kütlesi (6 kg)', 'yük katsayısı 2,5'}
+                tc.verifyEqual(onPage(P, s{1}), 1, s{1});
+            end
+            tc.verifyFalse(contains(card, 'n_z') || contains(card, 'thrust_N'));
             click(P.WarningTable, k);
-            tc.verifyEqual(currentTool(app), 'design.engine');
-            tc.verifyEqual(app.Highlighted, 'architecture');
+            tc.verifyEqual(tc.Ctx.GoneTo, 'architecture');
         end
 
         function testWarningsFollowTheLanguage(tc)
             % in English: the English message and action, the numbers in the English
             % format, the English field label, coverage words and table headings
-            app = tc.App;
-            setValue(app, 'MTOW_kg', 9000);
             res = tc.Study;
             res.params.MTOW_kg = 9000;
             P = show(tc, res);
-            setLanguage(app, 'en');
+            tc.Ctx.Lang = 'en';
+            relabel(P);
             W = gbd.report.designWarnings(res);
             k = find(strcmp({W.code}, 'cs23_mtow'));
             c = warningRows(P);
@@ -164,6 +170,8 @@ classdef DesignResultTest < matlab.unittest.TestCase
             % before a run no warning; a run without a design: its message as an error
             % without a field
             tc.verifyEmpty(gbd.report.designWarnings([]));
+            P = show(tc, []);
+            tc.verifyEmpty(warningRows(P));
             res = tc.Study;
             res.ok = false;
             res.R = [];
@@ -177,16 +185,39 @@ classdef DesignResultTest < matlab.unittest.TestCase
             c = warningRows(P);
             tc.verifyEqual(c(1, 1:2), {gbd.ui.str('page_severity_error', 'tr'), 'Çalışmadı'});
         end
+
+        function testWindowClickShowsTheField(tc)
+            % on the page of the window: a click on the CS 23 warning opens Engine and
+            % mission with MTOW_kg highlighted; a click on a row without a field does
+            % nothing
+            app = GearboxDesigner('Visible', 'off');
+            tc.addTeardown(@delete, app);
+            openTool(app, 'design.result');
+            P = toolPage(app, 'design.result');
+            res = tc.Study;
+            res.params.MTOW_kg = 9000;
+            render(P, res, false);
+            W = gbd.report.designWarnings(res);
+            click(P.WarningTable, find(strcmp({W.code}, 'study_fixed')));
+            tc.verifyEqual(currentTool(app), 'design.result');
+            tc.verifyEqual(app.Highlighted, '');
+            click(P.WarningTable, find(strcmp({W.code}, 'cs23_mtow')));
+            tc.verifyEqual(currentTool(app), 'design.engine');
+            tc.verifyEqual(app.Highlighted, 'MTOW_kg');
+        end
     end
 end
 
 % ---------------------------------------------------------------- helpers
 
 function P = show(tc, res)
-% res shown in the window (a run that returns it), the Design result page open.
-app = tc.App;
-app.RunFcn = @(~) res;
-openTool(app, 'design.result');
-compute(app);
-P = toolPage(app, 'design.result');
+% res shown on the page, as current.
+P = tc.Page;
+render(P, res, false);
+end
+
+function n = onPage(P, s)
+% How many times the text s appears on the page: in its card and in its warnings.
+c = warningRows(P);
+n = numel(strfind(P.ResultCard.HTMLSource, s)) + sum(cellfun(@(t) numel(strfind(t, s)), c(:)));
 end

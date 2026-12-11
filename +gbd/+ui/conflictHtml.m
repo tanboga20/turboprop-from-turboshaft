@@ -50,7 +50,7 @@ for m = 1:numel(C)
         value = gbd.ui.esc(valueText(reg, e, lang));
         switch f.direction
             case 'choose'
-                names = cellfun(@(c) choiceName(f.id, c, lang), f.choices, 'UniformOutput', false);
+                names = cellfun(@(c) gbd.ui.choiceName(f.id, c, lang), f.choices, 'UniformOutput', false);
                 items{j} = sprintf(gbd.ui.esc(T.ui_fix_choose), name, value, gbd.ui.esc(strjoin(names, ', ')));
             case 'whole'                        % the whole numbers next to each value
                 numbers = @(n) orList(arrayfun(@(m) gbd.ui.fmt(m, lang), n, 'UniformOutput', false), ...
@@ -90,7 +90,7 @@ function s = valueText(reg, d, lang)
 % The value of input d with its unit, a choice by its name; '—' when it is not given.
 v = reg.value(d.id);
 if strcmp(d.type, 'choice')
-    s = choiceName(d.id, v, lang);
+    s = gbd.ui.choiceName(d.id, v, lang);
 elseif isempty(v) || all(isnan(v))
     s = '—';
 else
@@ -98,30 +98,17 @@ else
 end
 end
 
-function s = choiceName(id, c, lang)
-% The name of choice c of input id in lang, as the drop-down of the app names it: an
-% architecture code with its short name (gbd.arch.genericName), a library engine by its
-% name, the others by their dictionary row choice_<id>_<c>.
-T = gbd.ui.str(lang);
-if strcmp(id, 'architecture') && ~strcmp(c, 'auto')
-    s = gbd.arch.genericName(c, lang);
-elseif isfield(T, ['choice_' id '_' c])
-    s = T.(['choice_' id '_' c]);
-else
-    E = gbd.lib.engines();
-    k = find(E.id == c, 1);
-    s = c;
-    if strcmp(id, 'engine_id') && ~isempty(k)
-        s = char(E.(['name_' lang])(k));
-    end
-end
-end
-
 function html = readable(text, lang, defs)
 % A reason of the registry for a reader, escaped: each parameter id as its typeset
 % symbol (its label when it has none) and the value after "id = " of a choice as its
-% name; another name with an underscore as a trace symbol (M_tip).
-[starts, ends] = regexp(text, '[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9]+)+', 'start', 'end');
+% name; another name with an underscore as a trace symbol (M_tip). The ids without an
+% underscore, architecture and objective, are English words too: they are taken as ids
+% only in the Turkish text (gbd.ui.readableText).
+names = '[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9]+)+';
+if strcmp(lang, 'tr')
+    names = [names '|(?<![\w.])(architecture|objective)(?!\w)'];
+end
+[starts, ends] = regexp(text, names, 'start', 'end');
 parts = {};
 pos = 1;
 for m = 1:numel(starts)
@@ -145,7 +132,7 @@ for m = 1:numel(starts)
     if strcmp(d.type, 'choice')
         t = regexp(text(pos:end), '^ = (\w+)', 'tokens', 'once');
         if ~isempty(t) && any(strcmp(t{1}, d.choices))
-            parts{end + 1} = [' = ' gbd.ui.esc(choiceName(name, t{1}, lang))]; %#ok<AGROW>
+            parts{end + 1} = [' = ' gbd.ui.esc(gbd.ui.choiceName(name, t{1}, lang))]; %#ok<AGROW>
             pos = pos + 3 + numel(t{1});
         end
     end

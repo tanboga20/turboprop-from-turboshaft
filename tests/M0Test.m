@@ -623,7 +623,8 @@ classdef M0Test < matlab.unittest.TestCase
             tc.verifyEqual(valueOf(e.outputs, 'n_offset'), numel(a));
             tc.verifyEqual(valueOf(e.outputs, 'n_keep'), 0);
             tc.verifyEqual(entryOf(res.trace, 'stage1').inputs.source{1}, gbd.ui.str('label_lightest_offset', 'tr'));
-            tc.verifySubstring(res.message_en, 'offset_min_mm');
+            tc.verifySubstring(res.message_en, 'the minimum axis offset removed');
+            tc.verifyEmpty(rawIds(res.message_en, 'en'));       % the limit by its name, not its id
             verifyGuide(tc, res.trace);
             verifyTraceTexts(tc, res.trace);
         end

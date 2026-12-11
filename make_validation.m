@@ -21,11 +21,12 @@ function V = make_validation()
 %   PT6A has 1.323 mm; and when a free run ranked the architecture among fewer than three
 %   ranked, that its place among the first two follows from that alone. An architecture
 %   without an example says so, and an architecture of a stage-level check says that it
-%   gives no label, naming the case (its dictionary name, val_case_<id>). Every basis ends
-%   with the label the design document of the app expected (M2 and M1 validated, the
-%   rest experimental) and whether the result agrees with it or differs from it. The
-%   record holds what the runs give: an example that gives no design is recorded so (its
-%   'design' row), nothing is changed to make it pass. The app reads the
+%   gives no label, naming the case (its dictionary name, val_case_<id>). The published
+%   tooth data of the PT6A and of the T56-A-1 were expected to validate M2 and M1; when
+%   the runs do not, the basis ends by saying so, and why where the notes of its example
+%   name the limits of the model (the planet bearings and the module series of the
+%   PT6A). The record holds what the runs give: an example that gives no design is
+%   recorded so (its 'design' row), nothing is changed to make it pass. The app reads the
 %   labels (gbd.arch.label) and never runs the validation itself; the HTML report shows
 %   the rows of the architecture it shows.
 %   Run it from the repository root after gbd_setup; it takes a few minutes.
@@ -69,16 +70,18 @@ T = gbd.ui.str('tr');
 N = gbd.ui.str('en');
 E = gbd.lib.examples();
 notes = struct('t56_a1', {{'val_note_t56'}}, 'pt6a_1971', {{'val_note_pt6a_bearing', 'val_note_pt6a_module'}});
-% the labels the design document of the app expected before the validation was run: M2
-% validated by the PT6A, M1 by the T56-A-1 (its planet count from a patent), the rest
-% experimental; the basis says whether the result agrees
-expected = struct('M0', 'experimental', 'M1', 'validated', 'M2', 'validated', 'M3', 'experimental', ...
-    'M4', 'experimental');
+% the notes that name a limit of the model, where it departs from the real gearbox
+limits = {'val_note_pt6a_bearing', 'val_note_pt6a_module'};
+% the architectures the published tooth data of a real example were expected to
+% validate: M2 by the PT6A, M1 by the T56-A-1 (its planet count from a patent); a basis
+% says so only when the runs did not
+expected = {'M1', 'M2'};
 lines = {'arch;label;basis_tr;basis_en'};
 for code = {gbd.arch.catalog().code}
     mine = V(V.arch == code{1}, :);
     [tr, en] = deal({});
     label = 'experimental';
+    limited = false;                    % a note of its examples names a limit of the model
     for e = unique(mine.example(mine.run ~= "partial"), 'stable')'
         R = mine(mine.example == e, :);
         verdict = @(run) R(R.run == run & R.quantity == "verdict", :);
@@ -101,6 +104,7 @@ for code = {gbd.arch.catalog().code}
         if isfield(notes, char(e))
             tr = [tr, cellfun(@(id) T.(id), notes.(char(e)), 'UniformOutput', false)]; %#ok<AGROW>
             en = [en, cellfun(@(id) N.(id), notes.(char(e)), 'UniformOutput', false)]; %#ok<AGROW>
+            limited = limited || any(ismember(notes.(char(e)), limits));
         end
     end
     if isempty(tr)
@@ -110,14 +114,13 @@ for code = {gbd.arch.catalog().code}
         tr{end + 1} = sprintf(T.val_basis_stage, T.(['val_case_' char(e)])); %#ok<AGROW>
         en{end + 1} = sprintf(N.val_basis_stage, N.(['val_case_' char(e)])); %#ok<AGROW>
     end
-    if isfield(expected, code{1})
-        want = expected.(code{1});
+    if ismember(code{1}, expected) && ~strcmp(label, 'validated')
         key = 'val_basis_expected_differs';
-        if strcmp(want, label)
-            key = 'val_basis_expected_same';
+        if limited
+            key = 'val_basis_expected_limits';
         end
-        tr{end + 1} = sprintf(T.(key), T.(['arch_label_' want])); %#ok<AGROW>
-        en{end + 1} = sprintf(N.(key), N.(['arch_label_' want])); %#ok<AGROW>
+        tr{end + 1} = T.(key); %#ok<AGROW>
+        en{end + 1} = N.(key); %#ok<AGROW>
     end
     lines{end + 1} = strjoin({code{1}, label, field(strjoin(tr, ' ')), field(strjoin(en, ' '))}, ';'); %#ok<AGROW>
 end

@@ -946,7 +946,7 @@ classdef GuideTest < matlab.unittest.TestCase
                 tc.verifyFalse(contains(e.note_en, 'changes only σ_Hlim'), id{1});
             end
             tc.verifySubstring(entryOf(tc.Study.trace, 'stage1').note_en, ...
-                'gear_steel chooses the quality grade of case-carburised steel in ISO 6336-5');
+                'The gear steel input chooses the quality grade of case-carburised steel in ISO 6336-5');
             defs = gbd.params.definitions();
             d = defs(strcmp({defs.id}, 'gear_steel'));
             tc.verifyEqual({d.label_tr, d.label_en}, {'Dişli çeliği (kalite sınıfı, σHlim ve σFlim)', ...

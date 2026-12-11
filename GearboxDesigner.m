@@ -195,7 +195,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     applyLibrary(app, engineId, propId)  sets engine_id and enters the library data
 %                                   of the engine (gbd.lib.applyEngine; none for
 %                                   'custom') and, when given, of the propeller
-%                                   (gbd.lib.applyPropeller)
+%                                   (gbd.lib.applyPropeller); the list of examples
+%                                   shows its prompt again
 %     applyExample(app, id)         enters the example id as the list of examples does
 %                                   (gbd.lib.applyExample) and names it and its
 %                                   propeller in the two lists
@@ -665,9 +666,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~strcmp(engineId, 'custom')
                 gbd.lib.applyEngine(app.Reg, engineId);
             end
+            % the inputs no longer hold the values of an example: the list shows its prompt
             if nargin > 2 && ~isempty(propId)
                 gbd.lib.applyPropeller(app.Reg, propId);
-                showLists(app, [], char(propId));
+                showLists(app, '', char(propId));
+            else
+                showLists(app, '', []);
             end
             app.Notes = {[], [], []};
             refresh(app);
@@ -1454,9 +1458,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function choosePropeller(app, value)
-            % A propeller of the library chosen in its list: its data entered.
+            % A propeller of the library chosen in its list: its data entered, and the
+            % list of examples back to its prompt, as the inputs no longer hold the values
+            % of an example.
             if any(app.Propellers.id == value)
                 gbd.lib.applyPropeller(app.Reg, value);
+                showLists(app, '', []);
                 app.Notes = {[], [], []};
                 refresh(app);
             end

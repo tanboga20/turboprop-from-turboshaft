@@ -234,8 +234,8 @@ classdef LibraryTest < matlab.unittest.TestCase
             tc.verifyFalse(gbd.lib.differsFromStudy(reg.toStruct(), 'M1'));
             tc.verifyTrue(startsWith(reg.source('P_TO_kW'), 'kütüphane: study_t700 ('));
             tc.verifyTrue(startsWith(reg.source('D_prop_m'), 'kütüphane: study_pc12 ('));
-            for id = {'engine_id', 'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'aircraft_type', 'MTOW_kg', ...
-                    'prop_rotation', 'prop_config', 'objective'}
+            for id = {'engine_id', 'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'MTOW_kg', 'prop_rotation', ...
+                    'prop_config', 'objective'}
                 tc.verifyEqual(reg.source(id{1}), 'örnek: study_t700 (seçilen değer (çalışma vermez))', id{1});
             end
         end
@@ -393,6 +393,23 @@ classdef LibraryTest < matlab.unittest.TestCase
             tc.verifyError(@() gbd.lib.applyExample(reg, "pt6_ts1"), 'gbd:lib:example');
             tc.verifyError(@() gbd.lib.applyExample(reg, 'nope'), 'gbd:lib:unknown');
             tc.verifyEqual(reg.revision(), 0);                  % nothing written
+        end
+
+        function testNoUncrewedAircraftAnywhere(tc)
+            % the app designs a gearbox for a turboprop engine, for no aircraft in
+            % particular: no row of the data files names an uncrewed aircraft, and the
+            % parameter model has no aircraft type
+            root = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data');
+            files = [dir(fullfile(root, '*.csv')); dir(fullfile(root, 'strings', '*.csv'))];
+            tc.assertNotEmpty(files);
+            for f = reshape(files, 1, [])
+                lines = readlines(fullfile(f.folder, f.name), 'Encoding', 'UTF-8');
+                hit = ~cellfun(@isempty, regexp(cellstr(lines), ...
+                    '(?i)\<uav\>|\<uncrewed\>|\<aircraft_type\>|İHA|insansız|İnsansız', 'once'));
+                tc.verifyFalse(any(hit), sprintf('%s: %s', f.name, strjoin(lines(hit), ' | ')));
+            end
+            defs = gbd.params.definitions();
+            tc.verifyFalse(any(strcmp({defs.id}, 'aircraft_type')));
         end
     end
 end

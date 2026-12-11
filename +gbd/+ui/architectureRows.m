@@ -15,8 +15,10 @@ function [t, selected, detail] = architectureRows(res, lang)
 %     status    the state of the candidate (arch_status_<status>)
 %     rank      its place in the ranking; '' when not ranked
 %     mass      the mass of its selected design [kg], two decimals; '' without a design
-%     dm        that mass minus the mass of the selected design of the run [kg], two
-%               decimals; '' without a design or when the run selected none
+%     dm        that mass minus the mass of the lightest candidate with a design [kg],
+%               two decimals, as the report gives it (gbd.report.writeHtml), so that the
+%               band of the selection (select_band, 0.5 kg) reads directly; '' without a
+%               design
 %     label     the word of its validation label (gbd.arch.labelWord)
 %     reason    why it was screened out, failed or did not run, as the run wrote it
 %   Numbers are in the format of lang (gbd.ui.fmt). selected is the row of the selected
@@ -39,10 +41,9 @@ if isempty(res) || isempty(res.candidates)
 end
 C = reshape(res.candidates(~strcmp({res.candidates.status}, 'not_requested')), [], 1);
 n = numel(C);
-m_selected = NaN;
+m_min = min([C.mass]);                       % NaN when none gave a design
 if ~isempty(res.R) && ~isempty(res.arch)
     selected = find(strcmp({C.code}, res.arch), 1);
-    m_selected = C(selected).mass;
 end
 cols = repmat({strings(n, 1)}, 1, numel(names));
 detail = strings(n, 1);
@@ -60,9 +61,7 @@ for k = 1:n
     end
     if ~isnan(c.mass)
         mass = string(gbd.ui.fmt(c.mass, lang, 'Decimals', 2));
-        if ~isnan(m_selected)
-            dm = string(gbd.ui.fmt(c.mass - m_selected, lang, 'Decimals', 2));
-        end
+        dm = string(gbd.ui.fmt(c.mass - m_min, lang, 'Decimals', 2));
     end
     row = {c.code, name, T.(['arch_axis_' a.axis]), T.(['arch_rotation_' a.rotation]), ...
         T.(['arch_status_' c.status]), rank, mass, dm, gbd.arch.labelWord(c.code, lang), ...

@@ -15,6 +15,9 @@ function b = smallerModule(t, s, Ts, ns, in, v_max)
 %               of gbd.arch.entries.planetaryChecks); [] when they pass
 %     bearing   the reading of its planet bearing, of L_10,mis and s_0 the one nearest
 %               its limit (gbd.arch.select.reading)
+%     F_c, F_gear   the centrifugal and the gear load of its planet bearing [N] (legacy
+%               planet_bearing), by which the reading tells whether a wider face
+%               lengthens the bearing's life or shortens it
 %   When the gears pass there, the planet bearing sets the module of the stage.
 %   gbd.arch.entries.planetaryStage reads the module of its stage by it, and
 %   gbd.arch.m2.run the second stage at its own pair's load.
@@ -35,5 +38,5 @@ if ~x.gears_ok
 end
 b = struct('m', m, 'gears_ok', x.gears_ok, 'gear', gear, 'bearing', gbd.arch.select.reading({
     'L_10,mis',  x.brg.L10_mission,  '>=', in.L10_req, 'h'
-    's_0',       x.brg.s0,           '>=', in.s0_min,  '–'}));
+    's_0',       x.brg.s0,           '>=', in.s0_min,  '–'}), 'F_c', x.brg.F_c, 'F_gear', x.brg.F_gear);
 end

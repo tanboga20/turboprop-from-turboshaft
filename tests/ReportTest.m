@@ -489,7 +489,7 @@ classdef ReportTest < matlab.unittest.TestCase
             end
             tc.verifyFalse(contains(html, 'id="select"'));
             tc.verifySubstring(html, '>fail<');
-            tc.verifySubstring(html, 'lightest valid design (above the m_max_kg limit; trace: mass)');
+            tc.verifySubstring(html, 'lightest valid design (above the gearbox mass limit; trace: mass)');
             tc.verifyEqual(numel(dir(fullfile(folder, 'img', '*.png'))), numel(tc.MassLimit.trace));
         end
 
@@ -617,10 +617,9 @@ classdef ReportTest < matlab.unittest.TestCase
             for w = asciiTurkish()
                 tc.verifyFalse(contains(txt, w{1}), w{1});
             end
-            % the basis says how the label came out against the expected one (M1 as
-            % expected, validated)
-            tc.verifySubstring(sec, esc(sprintf(gbd.ui.str('val_basis_expected_same', 'en'), ...
-                gbd.ui.str('arch_label_validated', 'en'))));
+            % M1 is validated, as the published data of the T56-A-1 were expected to
+            % validate it: its basis says nothing of an expectation
+            tc.verifyFalse(contains(sec, {'expected to validate', 'design document'}));
             % a run that shows M4 (an automatic run over a stand-in M4: no search; the
             % parameter model reads the real catalog, so M4 is not forced on the study's
             % offset axis) names its stage-level case by its dictionary name, in the

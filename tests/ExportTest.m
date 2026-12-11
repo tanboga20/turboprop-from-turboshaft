@@ -229,7 +229,7 @@ classdef ExportTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.symbolText('\tau_{eq}'), 'τeq');
             tc.verifyEqual(gbd.ui.symbolText('d_2'), 'd2');           % the ISO 6336 plain form
             tc.verifyEqual(gbd.ui.symbolText('x^2'), 'x²');
-            tc.verifyEqual(gbd.ui.symbolText('M_{tip,max}'), 'Mtipmax');
+            tc.verifyEqual(gbd.ui.symbolText('M_{tip,max}'), 'Mtip,max');
             tc.verifyEmpty(gbd.ui.symbolText(''));
         end
 

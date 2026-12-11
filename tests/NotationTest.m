@@ -31,8 +31,8 @@ classdef NotationTest < matlab.unittest.TestCase
                 'z_s',            'z<sub>s</sub>',          'zs'
                 'm_n',            'm<sub>n</sub>',          'mn'
                 'n_f',            'n<sub>f</sub>',          'nf'
-                'S_{H,min}',      'S<sub>H,min</sub>',      'SHmin'
-                'S_H,min',        'S<sub>H,min</sub>',      'SHmin'
+                'S_{H,min}',      'S<sub>H,min</sub>',      'SH,min'
+                'S_H,min',        'S<sub>H,min</sub>',      'SH,min'
                 '\sigma_H',       'σ<sub>H</sub>',          'σH'
                 'epsilon_alpha',  'ε<sub>α</sub>',          'εα'
                 '\varepsilon_\alpha', 'ε<sub>α</sub>',      'εα'
@@ -45,7 +45,10 @@ classdef NotationTest < matlab.unittest.TestCase
                 '\tau_{eq}',      'τ<sub>eq</sub>',         'τeq'
                 'beta_b',         'β<sub>b</sub>',          'βb'
                 'n_prop_rpm',     'n<sub>prop</sub>',       'nprop'       % a parameter id
-                'SH_min',         'S<sub>H,min</sub>',      'SHmin'
+                'SH_min',         'S<sub>H,min</sub>',      'SH,min'
+                'M_{tip,max}',    'M<sub>tip,max</sub>',    'Mtip,max'
+                '\rightarrow',    '→',                      '→'
+                '\circ',          '°',                      '°'
                 '',               '',                       ''
                 };
             for k = 1:size(pairs, 1)

@@ -6,10 +6,11 @@ function s = sym(tex, mode)
 %                                  ε<sub>α</sub>, x<sup>2</sup> (gbd.ui.symbolHtml)
 %   s = gbd.ui.sym(tex, 'plain')   for every place of plain text (table cells, labels,
 %                                  lists, status lines, sheets, CSV and script output):
-%                                  the subscript run on without its commas, SH, SF, zs,
-%                                  mn, nf, SHmin, εα, d2, L10; the digits and signs of a
-%                                  superscript as their small characters (x², 10⁻⁶),
-%                                  other superscripts run on
+%                                  the subscript run on, a comma kept between its
+%                                  groups: SH, SF, zs, mn, nf, d2, L10, εα, SH,min,
+%                                  Mtip,max; the digits and signs of a superscript as
+%                                  their small characters (x², 10⁻⁶), other superscripts
+%                                  run on; \rightarrow as →, \circ as °
 %
 %   tex is the source form the dictionaries and the code keep: TeX ('S_{H,min}',
 %   '\sigma_H', 'x^2'), a trace symbol ('S_H,min', 'u_1,min', 'N,2') or a parameter id,
@@ -43,9 +44,7 @@ end
 plain = parts{1};
 for k = 1:numel(tags)
     small = tags{k}{2};
-    if strcmp(tags{k}{1}, 'sub')
-        small = strrep(small, ',', '');            % SHmin, not SH,min
-    else
+    if strcmp(tags{k}{1}, 'sup')                   % a subscript as it is: SH,min
         from = '0123456789+-−';
         to = char([8304 185 178 179 8308:8313 8314 8315 8315]);
         [is, at] = ismember(small, from);

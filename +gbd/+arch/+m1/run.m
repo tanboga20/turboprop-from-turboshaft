@@ -475,7 +475,7 @@ rows = {
     'u_1',       t.u1,                                       '–'
     'i_2',       t.i2,                                       '–'
     'i',         t.i,                                        '–'
-    'Δi/i',      t.ratio_error,                              '%'
+    'Δi/i',      abs(t.ratio_error),                            '%'
     'h_sp',      t.hunt_sp,                                  '–'
     'h_pr',      t.hunt_pr,                                  '–'
     };

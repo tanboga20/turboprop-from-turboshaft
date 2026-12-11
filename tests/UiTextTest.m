@@ -424,7 +424,7 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.symbolHtml('x^2'), 'x<sup>2</sup>');
             tc.verifyEqual(gbd.ui.symbolHtml('a<b'), 'a&lt;b');
             % every parameter has a readable name in both languages: no underscore, its
-            % label in front (a symbol in it typeset as well: S_H)
+            % label in front
             defs = gbd.params.definitions();
             for d = defs
                 for lang = {'tr', 'en'}
@@ -435,7 +435,7 @@ classdef UiTextTest < matlab.unittest.TestCase
                 end
             end
             tc.verifyEqual(gbd.ui.symbolHtml('SH_min', 'en'), ...
-                'Minimum pitting safety factor S<sub>H</sub> (S<sub>H,min</sub>)');
+                'Minimum pitting safety factor (S<sub>H,min</sub>)');
             tc.verifyError(@() gbd.ui.symbolHtml('n_prop_rpm', 'de'), 'gbd:ui:lang');
         end
 

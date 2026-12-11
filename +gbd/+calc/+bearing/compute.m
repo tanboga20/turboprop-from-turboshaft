@@ -18,8 +18,11 @@ function out = compute(in)
 %   not defined), static (s0 at least s0min), speed (n kos at most n_lim, in the check
 %   mode only with n_lim given), DN (at most DNmax), axial (a cylindrical roller bearing:
 %   no axial load, in the duty or the static load), candidates (selector: at least one
-%   bearing fits). Every warning sits on the field to change and says which way, its
-%   numbers rounded the safe way (gbd.ui.fmt 'Round'). The headline is L_nm: of the
+%   bearing fits). Every finding has a warning that sits on the field to change and says
+%   which way, its numbers rounded the safe way (gbd.ui.fmt 'Round'): in the check mode
+%   the life on L10req_h (or C), the static safety on C0_N, the speed on n_rpm; DN on
+%   n_rpm in both modes (unless the speed advice already names the speed that meets it);
+%   the selector's no fit on the field of the nearest candidate's worst criterion. The headline is L_nm: of the
 %   bearing entered, or of the lightest bearing that fits; with none, 0 fitting
 %   candidates. Every text comes from data/strings/bearing.csv.
 
@@ -310,10 +313,30 @@ if roller && isempty(whyAxial)
             say('bearing_roller_axial_msg', L.Fa0), say('bearing_roller_axial_action', label.Fa0_N, 0));
     end
 end
+% the bearing entered: s0 = C0/P0, so the C0 that meets s0,min
+iStatic = strcmp({checks.id}, 'static');
+if check && strcmp(checks(iStatic).state, 'finding')
+    warnings(end + 1) = gbd.calc.warn('bearing_static_low', 'C0_N', 'warning', ...
+        say('bearing_static_low_msg', r.s0, L.s0min), ...
+        say('bearing_static_low_action', label.C0_N, rounded(b.C0 * L.s0min / r.s0, 'up')));
+end
+if check && ~isempty(iSpeed) && strcmp(checks(iSpeed).state, 'finding')
+    warnings(end + 1) = gbd.calc.warn('bearing_speed_high', 'n_rpm', 'warning', ...
+        say('bearing_speed_high_msg', r.n_need, b.n_lim), speedAction(b.n_lim, in, label, dnState));
+end
 % the selection is judged when the candidates check is evaluated
 judged = ran && isempty(whyCands);
 if judged && npass == 0
     warnings(end + 1) = noFit(cands, nearest, T, in, L, label, dnState);
+end
+% DN = d n kos above the design's limit, unless a speed warning on n_rpm already names the
+% speed that meets it
+dnNamed = any(strcmp({warnings.field}, 'n_rpm') & ismember({warnings.code}, {'bearing_speed_high', 'bearing_no_fit'}));
+if strcmp(dnState, 'finding') && ~dnNamed
+    warnings(end + 1) = gbd.calc.warn('bearing_dn_high', 'n_rpm', 'warning', ...
+        say('bearing_dn_high_msg', in.d_mm * in.n_rpm * in.kos, in.DNmax), ...
+        say('bearing_dn_high_action', label.n_rpm, rounded(in.DNmax / (in.d_mm * in.kos), 'down'), ...
+        rounded(in.DNmax / (in.n_rpm * in.kos), 'down')));
 end
 
 % ---------------------------------------------------------------- headline and summary
@@ -569,20 +592,9 @@ end
 switch c.reasons{k}
     case 'speed'
         field = 'n_rpm';
-        nMax = c.n_lim / in.kos;
-        switch dnState
-            case 'pass'
-                action = say('bearing_no_fit_speed_action', c.n_lim, label.n_rpm, ...
-                    rounded(nMax, 'down'));
-                msg = joined(msg, say('bearing_speed_dn_note'));
-            case 'finding'
-                % DN = d n kos: the speed at which both limits hold
-                nMax = min(nMax, in.DNmax / (in.d_mm * in.kos));
-                action = say('bearing_no_fit_speed_dn_action', label.n_rpm, ...
-                    rounded(nMax, 'down'), c.n_lim, in.DNmax);
-            otherwise
-                action = say('bearing_no_fit_speed_n_action', label.n_rpm, ...
-                    rounded(nMax, 'down'), c.n_lim);
+        action = speedAction(c.n_lim, in, label, dnState);
+        if strcmp(dnState, 'pass')
+            msg = joined(msg, say('bearing_speed_dn_note'));
         end
     case 'life'
         field = 'L10req_h';
@@ -602,6 +614,25 @@ switch c.reasons{k}
         action = say('bearing_no_fit_envelope_action', label.(field), size_);
 end
 w = gbd.calc.warn('bearing_no_fit', field, 'warning', msg, action);
+end
+
+function action = speedAction(nlim, in, label, dnState)
+% The advice on a speed above the limiting speed nlim of a bearing: it follows dnState,
+% the state of the design's DN check. When DN passes, an aviation-grade bearing comes
+% first; when DN fails too, the speed that meets both limits; otherwise a lower speed
+% first.
+nMax = nlim / in.kos;
+switch dnState
+    case 'pass'
+        action = say('bearing_no_fit_speed_action', nlim, label.n_rpm, rounded(nMax, 'down'));
+    case 'finding'
+        % DN = d n kos: the speed at which both limits hold
+        nMax = min(nMax, in.DNmax / (in.d_mm * in.kos));
+        action = say('bearing_no_fit_speed_dn_action', label.n_rpm, rounded(nMax, 'down'), nlim, ...
+            in.DNmax);
+    otherwise
+        action = say('bearing_no_fit_speed_n_action', label.n_rpm, rounded(nMax, 'down'), nlim);
+end
 end
 
 function t = joined(a, b)

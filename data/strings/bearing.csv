@@ -161,6 +161,11 @@ bearing_kappa_low_action;"%s: azaltın, en çok %s °C (κ = 0,1 için ν ≥ %s
 bearing_kappa_low_nu_action;"%s: artırın, en az %s mm²/s; ya da daha kalın bir yağ seçin.";%s: increase it to at least %s mm²/s, or choose a thicker oil.
 bearing_life_short_msg;Değiştirilmiş ömür %s h, gereken ömrün (%s h) altında.;The modified rating life, %s h, is below the required %s h.
 bearing_life_short_action;"%s: azaltın, en çok %s h; ya da C'yi artırın, en az %s N (daha büyük C'li bir rulman seçin).";%s: decrease it to at most %s h, or increase C to at least %s N (choose a bearing with a larger C).
+bearing_static_low_msg;Statik güvenlik s0 = %s, en küçük değerin (%s) altında.;The static safety s0 = %s is below its least value (%s).
+bearing_static_low_action;"%s: artırın, en az %s N (C0'ı daha büyük bir rulman: daha ağır bir seri ya da daha büyük bir delik); ya da statik yükü azaltın.";%s: increase it to at least %s N (a bearing with a larger C0: a heavier series or a larger bore), or decrease the static load.
+bearing_speed_high_msg;Paylı devir n·kos = %s rpm, rulmanın sınır hızının (%s rpm) üstünde.;The speed with its margin, n·kos = %s rpm, is above the limiting speed of the bearing (%s rpm).
+bearing_dn_high_msg;DN = d·n·kos = %s mm·rpm, tasarımın sınırının (%s mm·rpm) üstünde.;DN = d·n·kos = %s mm·rpm is above the design's limit (%s mm·rpm).
+bearing_dn_high_action;"%s: azaltın, en çok %s rpm; ya da delik çapı daha küçük bir rulman seçin (d en çok %s mm).";%s: decrease it to at most %s rpm, or choose a bearing with a smaller bore (d at most %s mm).
 bearing_roller_axial_msg;"Silindirik makaralı rulman (NU) eksenel yük taşımaz; eksenel yük %s N.";"A cylindrical roller bearing (NU) takes no axial load; the axial load is %s N."
 bearing_roller_axial_action;%s: eksenel yükü azaltın, %s N olsun: yükü QJ'ye verin ya da türü değiştirin.;%s: decrease the axial load to %s N: give it to the QJ or change the type.
 bearing_no_fit_msg;Uygun rulman yok. En yakın aday %s: %s (en kötü oran %s).;No bearing fits. The nearest candidate is %s: %s (worst ratio %s).

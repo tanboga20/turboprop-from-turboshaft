@@ -10,7 +10,9 @@ classdef WarningTable < handle
 %                       lang; fieldLabel(id) gives the typeset label of the field id
 %   click(W, k)         the same as a click on row k
 %   c = rows(W)         the cells shown, one row per warning
-%   The calculator page and the design result both use it.
+%   The calculator page and the design result both use it. The message and the action
+%   are plain text: every symbol of their source form (C_{req}, M_{alt}, S_H) in the
+%   plain form (gbd.ui.prose: Creq, Malt, SH).
 
     properties (SetAccess = private)
         Table       % the uitable
@@ -39,8 +41,8 @@ classdef WarningTable < handle
                 if ~isempty(w.field)
                     field = fieldLabel(w.field);
                 end
-                data(k, :) = {gbd.ui.str(['page_severity_' w.severity], lang), w.(['msg_' lang]), ...
-                    w.(['action_' lang]), field};
+                data(k, :) = {gbd.ui.str(['page_severity_' w.severity], lang), ...
+                    gbd.ui.prose(w.(['msg_' lang]), 'plain'), gbd.ui.prose(w.(['action_' lang]), 'plain'), field};
             end
             W.Table.Data = data;
             W.Fields = {warnings.field};

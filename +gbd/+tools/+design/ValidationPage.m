@@ -115,7 +115,7 @@ classdef ValidationPage < gbd.tools.Page
             for k = 1:numel(codes)
                 L = gbd.arch.label(codes{k});
                 data(k, :) = {archName(codes{k}, lang), gbd.ui.str(['arch_label_' L.label], lang), ...
-                    L.(['basis_' lang])};
+                    gbd.ui.prose(L.(['basis_' lang]), 'plain')};
             end
             P.LabelTable.Data = data;
         end

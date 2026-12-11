@@ -61,7 +61,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(t.state(k), string(gbd.ui.str('ui_row_selected', 'tr')));
             tc.verifyEqual(nnz(t.state ~= ""), 1);
             d = gbd.arch.m1.describe(best, 'tr');
-            tc.verifyEqual([t.teeth(k), t.modules(k)], string({d.teeth, d.modules}));
+            tc.verifyEqual([t.teeth(k), t.modules(k)], string({gbd.ui.prose(d.teeth, 'plain'), gbd.ui.prose(d.modules, 'plain')}));
             tc.verifyEqual(t.i(k), string(strrep(sprintf('%.3f', best.t.i), '.', ',')));
             tc.verifyFalse(isRed(app.StatusLabel.FontColor));
             % one mass, with two decimals, in the card, the status line and the 3-D view
@@ -72,7 +72,7 @@ classdef AppTest < matlab.unittest.TestCase
             % the 3-D view of the selected design (the draw of M1) with its numbers
             tc.verifyNumElements(findobj(app.ViewAxes, 'Tag', 'planet', 'Type', 'surface'), best.t.N);
             tc.verifySubstring(app.ViewCaption.Text, mass);
-            tc.verifySubstring(app.ViewCaption.Text, d.line);
+            tc.verifySubstring(app.ViewCaption.Text, gbd.ui.prose(d.line, 'plain'));
             % the labels of the power flow stand at the points the drawing gives, its
             % margins included: the view adds none of its own
             fig = figure('Visible', 'off');
@@ -103,7 +103,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertNumElements(shaft, 1);
             tc.verifySubstring(app.ResultCard.HTMLSource, esc(T.sum_safety));
             tc.verifySubstring(app.ResultCard.HTMLSource, esc(T.sum_shaft_safety));
-            tc.verifySubstring(app.ResultCard.HTMLSource, esc(shaft{1}));
+            tc.verifySubstring(app.ResultCard.HTMLSource, gbd.ui.prose(shaft{1}, 'html'));
             tc.verifyEqual(T.ui_table_title, 'Gruplara göre seçilen tasarımlar');
             tc.verifyEqual(gbd.ui.str('ui_table_title', 'en'), 'Selected designs per group');
             tc.verifyNumElements(findall(app.UIFigure, 'Type', 'uilabel', 'Text', T.ui_table_title), 1);
@@ -309,7 +309,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(matches(t.time(1), regexpPattern('\d\d\.\d\d\.\d{4} \d\d:\d\d:\d\d')), t.time(1));
             tc.verifyEqual(t.inputs(1), "895 kW · 22.000 → 1.700 rpm · i = 12,941");
             tc.verifyEqual(t.arch(1), "M1 (" + gbd.ui.str('ui_hist_forced', 'tr') + ")");
-            tc.verifyEqual(t.teeth(1), "z₁/z₂ = 31/112 · z_s/z_p/z_r = 39/31/101");
+            tc.verifyEqual(t.teeth(1), "z₁/z₂ = 31/112 · zs/zp/zr = 39/31/101");
             tc.verifyEqual([t.N(1), t.mass(1)], ["5", "78,71"]);
             tc.verifyEqual(t.state(1), string(gbd.ui.str('ui_hist_ok', 'tr')));
             % a run without a design is kept as well, with its message; newest first
@@ -319,7 +319,7 @@ classdef AppTest < matlab.unittest.TestCase
             t = historyTable(app);
             tc.assertEqual(height(t), 2);
             tc.verifyEqual(t.no', ["2" "1"]);
-            tc.verifyEqual(t.state(1), string(strtrim(extractBefore([app.Result.message newline], newline))));
+            tc.verifyEqual(t.state(1), string(gbd.ui.prose(strtrim(extractBefore([app.Result.message newline], newline)), 'plain')));
             tc.verifyEqual([t.N(1), t.mass(1)], ["—", "—"]);
             % Load inputs: the inputs of the first run in the fields, the result shown stale
             loadHistoryInputs(app, 2);
@@ -345,7 +345,8 @@ classdef AppTest < matlab.unittest.TestCase
             t = historyTable(app);
             tc.verifyEqual(t.inputs(2), "895 kW · 22,000 → 1,700 rpm · i = 12.941");
             tc.verifyEqual(t.arch(2), "M1 (" + gbd.ui.str('ui_hist_forced', 'en') + ")");
-            tc.verifyEqual(t.state(1), string(strtrim(extractBefore([app.History(1).summary.message_en newline], newline))));
+            tc.verifyEqual(t.state(1), string(gbd.ui.prose(strtrim(extractBefore([app.History(1).summary.message_en newline], ...
+                newline)), 'plain')));
             setLanguage(app, 'tr');
             % the file keeps the inputs and summaries only; a new window reads them and
             % computes again a run it holds no result of
@@ -395,13 +396,13 @@ classdef AppTest < matlab.unittest.TestCase
             L = app.Result.R.best;
             t = historyTable(app);
             tc.assertEqual(height(t), 1);
-            tc.verifyEqual(t.teeth(1), string(sprintf('z_s/z_p/z_r = %d/%d/%d · %d/%d/%d', L.t1.zs, L.t1.zp, ...
+            tc.verifyEqual(t.teeth(1), string(sprintf('zs/zp/zr = %d/%d/%d · %d/%d/%d', L.t1.zs, L.t1.zp, ...
                 L.t1.zr, L.t2.zs, L.t2.zp, L.t2.zr)));
             tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d + %d', L.t1.N, L.t2.N)), ...
                 string(gbd.ui.fmt(L.mass.total, 'tr', 'Decimals', 2))]);
             setLanguage(app, 'en');
             t = historyTable(app);
-            tc.verifyEqual(t.teeth(1), string(sprintf('z_s/z_p/z_r = %d/%d/%d · %d/%d/%d', L.t1.zs, L.t1.zp, ...
+            tc.verifyEqual(t.teeth(1), string(sprintf('zs/zp/zr = %d/%d/%d · %d/%d/%d', L.t1.zs, L.t1.zp, ...
                 L.t1.zr, L.t2.zs, L.t2.zp, L.t2.zr)));
             tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d + %d', L.t1.N, L.t2.N)), ...
                 string(gbd.ui.fmt(L.mass.total, 'en', 'Decimals', 2))]);
@@ -429,7 +430,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertTrue(app.Result.ok, app.Result.message_en);
             L = app.Result.R.best;
             t = historyTable(app);
-            tc.verifyEqual(t.teeth(1), string(sprintf('z_s/z_p/z_r = %d/%d/%d', L.t.zs, L.t.zp, L.t.zr)));
+            tc.verifyEqual(t.teeth(1), string(sprintf('zs/zp/zr = %d/%d/%d', L.t.zs, L.t.zp, L.t.zr)));
             tc.verifyEqual([t.N(1), t.mass(1)], [string(sprintf('%d', L.t.N)), ...
                 string(gbd.ui.fmt(L.mass.total, 'tr', 'Decimals', 2))]);
             tc.verifyEmpty(app.History(1).result.R.designs);
@@ -896,7 +897,7 @@ classdef AppTest < matlab.unittest.TestCase
             reg.set('n_prop_rpm', 660);
             expected = gbd.run(reg);
             tc.assertFalse(expected.ok);
-            tc.verifyEqual(app.StatusLabel.Text, expected.message);  % in the panel, no dialog
+            tc.verifyEqual(app.StatusLabel.Text, gbd.ui.prose(expected.message, 'plain'));  % in the panel, no dialog
             tc.verifyTrue(isRed(app.StatusLabel.FontColor));
             tc.verifySubstring(app.ResultCard.HTMLSource, gbd.ui.str('ui_badge_failed', 'tr'));
             tc.verifyEqual(traceNodeCount(app), numel(expected.trace));   % the steps it reached
@@ -914,7 +915,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('ui_out_nothing_to_draw', 'tr'));
             tc.verifyTrue(isRed(app.OutputStatus.FontColor));
             report = exportReport(app, folder);
-            tc.verifySubstring(readUtf8(report), esc(expected.message));
+            tc.verifySubstring(readUtf8(report), gbd.ui.prose(expected.message, 'html'));
             tc.verifyEqual(app.OutputStatus.Text, sprintf(gbd.ui.str('ui_out_written', 'tr'), ...
                 fullfile('report', 'index.html')));
             % usable: the valid values run
@@ -1309,7 +1310,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyError(@() setValue(app, 'T_TO_Nm', 500), 'gbd:params:derived');
             tc.verifyEqual(app.Fields.n_prop_max_rpm.Value, '1.703,5');
             tip = strjoin(cellstr(app.Fields.omega_out_rads.Tooltip), ' ');
-            tc.verifySubstring(tip, 'ω_out');
+            tc.verifySubstring(tip, 'ωout');                        % the formula, its symbols plain
             tc.verifyFalse(contains(tip, '\'));                     % no raw LaTeX
             % formula constants in the format of the language, whole numbers as they are
             tip = strjoin(cellstr(app.Fields.a_cruise_ms.Tooltip), ' ');
@@ -1569,11 +1570,11 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertNumElements(nodes, numel(E));
             tc.verifyEqual([nodes.NodeData], 1:numel(E));           % each node knows its entry
             html = app.TraceDetail.HTMLSource;                      % the first step is shown
-            tc.verifySubstring(html, esc(E(1).title_tr));
-            tc.verifySubstring(html, esc(E(1).note_tr));
+            tc.verifySubstring(html, gbd.ui.prose(E(1).title_tr, 'html'));
+            tc.verifySubstring(html, gbd.ui.prose(gbd.report.sourceText(E(1).note_tr, 'tr', {E.id}), 'html'));
             tc.verifySubstring(html, 'src="data:image/png;base64,');  % its formula (texImage)
             % an optional parameter not given reads as a dash, not NaN
-            tc.verifySubstring(html, '<td>T_lim</td><td class="num">—</td>');
+            tc.verifySubstring(html, '<td>T<sub>lim</sub></td><td class="num">—</td>');
             tc.verifyFalse(contains(html, 'NaN'));
             % formula images follow the language: 3.6 is drawn 3,6 in Turkish (entry 3)
             showTraceStep(app, 3);
@@ -1584,8 +1585,8 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(imageOf(app.TraceDetail.HTMLSource), image_tr);   % from the cache
             showTraceStep(app, 6);
             html = app.TraceDetail.HTMLSource;
-            tc.verifySubstring(html, esc(E(6).title_tr));
-            tc.verifySubstring(html, '<td>S_H</td>');
+            tc.verifySubstring(html, gbd.ui.prose(E(6).title_tr, 'html'));
+            tc.verifySubstring(html, '<td>S<sub>H</sub></td>');
             % numbers of the trace in the format of the language (the report keeps a point)
             turkish = '<td class="num">\d{1,3}(\.\d{3})*,\d+</td>';
             english = '<td class="num">\d{1,3}(,\d{3})*\.\d+</td>';
@@ -1596,8 +1597,8 @@ classdef AppTest < matlab.unittest.TestCase
                 tc.verifySubstring(nodes(k).Text, sprintf('%d. %s', k, regexprep(E(k).title_en, '\s*[:(,].*$', '')));
             end
             html = app.TraceDetail.HTMLSource;                      % step 6 again, in English
-            tc.verifySubstring(html, esc(E(6).title_en));
-            tc.verifySubstring(html, esc(E(6).note_en));
+            tc.verifySubstring(html, gbd.ui.prose(E(6).title_en, 'html'));
+            tc.verifySubstring(html, gbd.ui.prose(gbd.report.sourceText(E(6).note_en, 'en', {E.id}), 'html'));
             tc.verifySubstring(html, 'parameter: ');                % translated source prefixes
             tc.verifyFalse(contains(html, 'parametre: '));
             tc.verifyNotEmpty(regexp(html, english, 'once'));

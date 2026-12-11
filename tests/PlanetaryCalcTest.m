@@ -44,6 +44,32 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             end
         end
 
+        function testAssemblyAdviceKeepsTheNeighbourClearance(tc)
+            % 30/51/132 at m 3: 162 teeth assemble with 2, 3, 6 or 9 planets, but 6 and 9
+            % leave no tip clearance (51 teeth a planet), so the advice names 2 or 3 only;
+            % 6/10/26 assembles with 2 planets, which lack the clearance: no count is named
+            S = gbd.calc.planetary.spec();
+            in = gbd.calc.defaults(S);
+            [in.zs, in.zp, in.zr, in.m_mm, in.Np] = deal(30, 51, 132, 3, 4);
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_assembly'));
+            tc.assertNumElements(w, 1);
+            tc.verifySubstring(w.action_tr, '2 ya da 3 yapın');
+            tc.verifySubstring(w.action_en, 'set it to 2 or 3 (');
+            in.Np = 6;
+            tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'neighbour').state, 'finding');
+            in = gbd.calc.defaults(S);
+            [in.zs, in.zp, in.zr, in.Np, in.dar_mm] = deal(6, 10, 26, 3, []);
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyEqual(checkOf(out, 'coaxial').state, 'pass');
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_assembly'));
+            tc.assertNumElements(w, 1);
+            tc.verifySubstring(w.action_tr, 'hem 32 sayısını tam bölen hem de komşu planetler');
+            tc.verifySubstring(w.action_en, 'no planet count both divides 32 and leaves the clearance');
+        end
+
         function testThreeStates(tc)
             S = gbd.calc.planetary.spec();
             in = gbd.calc.defaults(S);

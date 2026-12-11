@@ -8,8 +8,9 @@ function s = fmt(x, lang, opts)
 %   Turkish and 1,703.5 in English, 12345.678 is 12.346 and 2.68e-6 is 0,00000268. The
 %   integer part is grouped in threes from four digits on (1.750, 22,000): Turkish
 %   groups with '.' and marks the decimals with ',', English the other way round. A
-%   vector is written in brackets with spaces between its elements ([3 4 5]); NaN, Inf
-%   and -Inf as such, and a minus sign as '-'.
+%   vector is written in brackets with spaces between its elements ([3 4 5]); NaN as
+%   such, Inf and -Inf as '∞' and '-∞' (never the text Inf: gbd.ui.valueText adds the
+%   reason a reader needs), and a minus sign as '-'.
 %
 %   Options:
 %     'Significant'  n   at most n significant digits instead of five
@@ -48,9 +49,9 @@ if isnan(x)
     s = 'NaN';
     return
 elseif isinf(x)
-    s = 'Inf';
+    s = '∞';
     if x < 0
-        s = '-Inf';
+        s = '-∞';
     end
     return
 end

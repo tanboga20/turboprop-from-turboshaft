@@ -227,9 +227,9 @@ classdef ExportTest < matlab.unittest.TestCase
         function testSymbolTextIsPlainText(tc)
             % one rule for the symbols of the page and of its files
             tc.verifyEqual(gbd.ui.symbolText('\tau_{eq}'), 'τeq');
-            tc.verifyEqual(gbd.ui.symbolText('d_2'), 'd₂');
+            tc.verifyEqual(gbd.ui.symbolText('d_2'), 'd2');           % the ISO 6336 plain form
             tc.verifyEqual(gbd.ui.symbolText('x^2'), 'x²');
-            tc.verifyEqual(gbd.ui.symbolText('M_{tip,max}'), 'Mtip,max');
+            tc.verifyEqual(gbd.ui.symbolText('M_{tip,max}'), 'Mtipmax');
             tc.verifyEmpty(gbd.ui.symbolText(''));
         end
 

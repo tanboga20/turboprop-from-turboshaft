@@ -305,12 +305,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   askOpenFile(app, ext) ('' when the user gives up), confirmAction(app, text, yes),
 %   openTool, currentTool, goToInput(app, id) (the engine's page opened, the field of
 %   input id shown as a conflict's link shows it), [ok, why] = printPdf(app, htmlFile,
-%   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone).
+%   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone)
+%   (text @(lang) or of one language).
 %   The pages also reach the window by hidden methods: the engine's page gets the
 %   model it shows with M = inputModel(app) and passes what is entered with
 %   enterInput(app, id, text) (a typed number), chooseInput(app, id, value),
 %   choosePropeller(app, value), chooseExample(app, id) and enterRecommended(app, id, v)
-%   (the flat rating its banner recommends, source "öneri"); the history's page passes
+%   (the flat rating its banner recommends, source "öneri"), and asks
+%   mayReplaceInputs(app) before "Başlangıç değerleri" (the question on changed work,
+%   as chooseExample and the history's load and show ask it); the history's page passes
 %   its buttons with historyAction(app, kind) ('load', 'show', 'delete', 'clear'), the
 %   output pages theirs with outputAction(app, kind) ('report', 'pdf', 'figures',
 %   'script'); showCallbackError(app, err) shows the error of a page's callback (a
@@ -441,6 +444,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         RecoveryFolder = ''     % the folder of the recovery copy, '' for none
         RecoveryFile = ''       % the window's own recovery copy in it, '' for none
         RecoveryTimer = []      % writes the recovery copy every 60 s; [] without a folder
+        NormalPosition = []     % the position of the window when it opened, kept as its
+                                % normal one while it is maximised
     end
 
     properties (Hidden)
@@ -1222,15 +1227,18 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function requestClose(app)
             % Closing the window: the question on changed work (Vazgeç keeps it open, a
-            % file dialog given up after Kaydet too), then the settings written, the
-            % recovery copy deleted and the window gone.
+            % file dialog given up or a save that failed after Kaydet too), then the
+            % settings written, the recovery copy deleted and the window gone. After the
+            % question nothing keeps it open: work that cannot be read is asked about as
+            % changed (resolveUnsaved), and an error of the settings is kept as LastError.
             if ~resolveUnsaved(app)
                 return
             end
             if ~isempty(app.SettingsFile)
                 try
                     gbd.io.writeSettings(app.SettingsFile, currentSettings(app));
-                catch
+                catch err
+                    app.LastError = err;
                 end
             end
             deleteRecovery(app);
@@ -1326,9 +1334,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function file = askSaveFile(app, ext, name)
             % The file to write, asked with SaveFileFcn: the filter of the extension ext
-            % ('.csv'), name the name it suggests; '' when the user gives up.
-            [f, folder] = app.SaveFileFcn({['*' char(ext)]}, gbd.ui.str('shell_save_title', app.Lang), ...
-                char(name));
+            % ('.csv'), name the name it suggests; '' when the user gives up. A name
+            % without a folder starts the dialog in the output folder when there is one
+            % (not in the working folder, which in the executable is where it started).
+            name = char(name);
+            if isempty(fileparts(name)) && ~isempty(app.OutputFolder) && isfolder(app.OutputFolder)
+                name = fullfile(app.OutputFolder, name);
+            end
+            [f, folder] = app.SaveFileFcn({['*' char(ext)]}, gbd.ui.str('shell_save_title', app.Lang), name);
             file = pickedFile(app, f, folder);
         end
 
@@ -1388,7 +1401,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function [ok, why] = printPdf(app, htmlFile, pdfFile)
-            % htmlFile printed to pdfFile with PdfFcn; why '' or why it was not.
+            % htmlFile printed to pdfFile with PdfFcn; why '' or why it was not. While it
+            % prints (up to a minute) the status bar says so, then shows again what it
+            % showed before, unless a status was set during the print (a callback run
+            % while the printer waits), which stays.
+            before = app.StatusMessage;
+            setJobStatus(app, @(lang) gbd.ui.str('shell_status_printing', lang), 'info');
+            printing = app.StatusMessage;
+            drawnow;
+            restore = onCleanup(@() restoreStatus(app, before, printing));   % also on an error
             [ok, why] = app.PdfFcn(htmlFile, pdfFile);
         end
 
@@ -1404,8 +1425,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function showOutputMessage(app, text, tone)
-            % The message of the output pages: text in tone ('info', 'ok' or 'error').
-            setOutputMessage(app, char(text), toneColor(app, tone));
+            % The message of the output pages: text in tone ('info', 'ok' or 'error'),
+            % @(lang), which follows the language, or text of one language.
+            if ~isa(text, 'function_handle')
+                text = char(text);
+            end
+            setOutputMessage(app, text, toneColor(app, tone));
         end
     end
 
@@ -1434,7 +1459,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if isscalar(x) && isnan(x)
                 app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), typed);
             elseif numel(x) > 1 && numel(d.default) <= 1
-                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), id);
+                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), inputName(d, lang));
             else
                 try
                     enter(app, id, x);
@@ -1470,11 +1495,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
         end
 
-        function chooseExample(app, id)
-            % An example chosen in its list, entered as applyExample enters it; the
-            % prompt enters nothing.
+        function tf = chooseExample(app, id)
+            % An example chosen in its list, entered as applyExample enters it after the
+            % question on changed work (mayReplaceInputs); the prompt enters nothing.
+            % tf is false when the inputs stay as they were (Vazgeç), the list then to
+            % be set back by the page.
+            tf = true;
             if ~isempty(id)
-                applyExample(app, id);
+                tf = mayReplaceInputs(app);
+                if tf
+                    applyExample(app, id);
+                end
             end
         end
 
@@ -1490,6 +1521,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refresh(app);
         end
 
+        function tf = mayReplaceInputs(app)
+            % Whether an action of the user that replaces every design input
+            % ("Başlangıç değerleri", an example, the inputs of a run of the history)
+            % may go on: not during a run; else the question on changed work, asked
+            % only when the work has changed (Kaydet, Kaydetme or Vazgeç, as New and
+            % Open ask it).
+            tf = ~app.Busy && resolveUnsaved(app);
+        end
+
         function showCallbackError(app, err)
             % An error of a callback (the trace tree, the language drop-down, a page's
             % link or button): the red status line under Compute; raises nothing.
@@ -1503,7 +1543,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function historyAction(app, kind)
             % An action of the history page on its selected row ('load', 'show',
-            % 'delete') or 'clear'; an error is the red status line under Compute.
+            % 'delete') or 'clear', 'load' and 'show' after the question on changed work
+            % (mayReplaceInputs), 'show' only when the run's inputs are not those the
+            % window holds; an error is the red status line under Compute.
             try
                 r = selectedRun(toolPage(app, 'design.history'));
                 if isempty(r) && ~strcmp(kind, 'clear')
@@ -1513,9 +1555,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     case 'clear'
                         clearHistory(app);
                     case 'load'
-                        loadHistoryInputs(app, r);
-                    case 'show'
-                        showHistoryResult(app, r);
+                        if mayReplaceInputs(app)
+                            loadHistoryInputs(app, r);
+                        end
+                    case 'show'                     % asked only when its inputs differ
+                        e = app.History(r);
+                        if holdsInputs(app, e.inputs.values, e.inputs.sources) || mayReplaceInputs(app)
+                            showHistoryResult(app, r);
+                        end
                     otherwise
                         deleteHistoryEntry(app, r);
                 end
@@ -1906,6 +1953,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     showFolder(app.Pages(id), app.OutputFolder);
                     refreshOutputMessage(app);
                     refreshOutputButtons(app);
+                case 'reports.excel'
+                    refreshOutputMessage(app);
                 case 'design.fea'
                     refreshFea(app);
             end
@@ -2143,6 +2192,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refreshStatus(app);
         end
 
+        function restoreStatus(app, message, shown)
+            % The status bar back to message (a StatusMessage), in a window still open,
+            % while it still shows the message shown; a newer one stays.
+            if isvalid(app) && isequal(app.StatusMessage, shown)
+                app.StatusMessage = message;
+                refreshStatus(app);
+            end
+        end
+
         function refreshStatus(app)
             % The status bar in the language of the interface.
             text = app.StatusMessage.text;
@@ -2194,9 +2252,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function text = workText(app)
             % The canonical text of the work: the project without its language and last
             % tool, which are a view of the work.
+            % A calculator whose inputs are its defaults holds no work: a Reset to the
+            % values it already had changes nothing.
             P = projectData(app);
             P.language = 'tr';
             P.ui.lastTool = '';
+            for id = reshape(keys(P.tools), 1, [])
+                e = app.Tools(strcmp({app.Tools.id}, id{1}));
+                if ~isempty(e) && ~isempty(e.calc) && atDefaults(e, P.tools(id{1}).inputs)
+                    remove(P.tools, id{1});
+                end
+            end
             text = gbd.project.encode(P);
         end
 
@@ -2204,9 +2270,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % Whether an action that drops the work may go on: yes when the work has not
             % changed; else the question: Kaydet (yes once saved; no when the file
             % dialog is given up or the file cannot be written), Kaydetme (yes) or
-            % Vazgeç (no).
+            % Vazgeç (no). Work that cannot be read is asked about as changed work, and a
+            % save that throws is one not written; either error is kept as LastError,
+            % so Kaydetme always lets the action go on.
             tf = true;
-            if ~projectChanged(app)
+            try
+                changed = projectChanged(app);
+            catch err
+                app.LastError = err;
+                changed = true;
+            end
+            if ~changed
                 return
             end
             lang = app.Lang;
@@ -2215,7 +2289,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 gbd.ui.str('project_choice_cancel', lang)});
             switch k
                 case 1
-                    tf = ~isempty(saveProject(app));
+                    try
+                        tf = ~isempty(saveProject(app));
+                    catch err
+                        reportError(app, err);      % LastError, the status bar red
+                        tf = false;
+                    end
                 case 2
                     tf = true;
                 otherwise
@@ -2255,7 +2334,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             for id = reshape(fieldnames(inputs), 1, [])
                 d = app.Defs(strcmp({app.Defs.id}, id{1}));
                 if isempty(d) || strcmp(d.kind, 'derived')
-                    notes = addNote(notes, 'project_note_input', id{1});
+                    notes = addNote(notes, 'project_note_input', plainName(id{1}));
                     continue
                 end
                 values.(id{1}) = inputs.(id{1}).value;
@@ -2272,12 +2351,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
             for id = reshape(keys(P.tools), 1, [])
                 e = app.Tools(strcmp({app.Tools.id}, id{1}));
                 if isempty(e)
-                    notes = addNote(notes, 'project_note_tool', id{1});
+                    notes = addNote(notes, 'project_note_tool', plainName(id{1}));
                     continue
                 end
                 S = P.tools(id{1}).inputs;
-                if isempty(e.calc)
-                    app.ToolInputs(e.id) = S;       % a page of its own reads them
+                if isempty(e.calc)                  % a page of its own reads them: only
+                    [S, notes] = toolValues(e, S, notes);  % what a project file holds
+                    app.ToolInputs(e.id) = S;
                     continue
                 end
                 [in, notes] = calcInputs(e, S, notes);
@@ -2337,11 +2417,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function file = askProjectFile(app)
             % The file to save the project to as the file dialog gave it (askSaveFile;
-            % writeProject completes its name); '' when given up.
+            % writeProject completes its name); '' when given up. The dialog starts at
+            % the project's own file, else in the output folder (askSaveFile).
             name = gbd.ui.str('project_save_name', app.Lang);
             if ~isempty(app.ProjectPath)
-                [~, base, ext] = fileparts(app.ProjectPath);
-                name = [base ext];
+                name = app.ProjectPath;
             end
             file = askSaveFile(app, app.PROJECT_EXT, name);
         end
@@ -2460,6 +2540,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~isempty(S.windowPosition)
                 app.UIFigure.Position = S.windowPosition;
             end
+            app.NormalPosition = app.UIFigure.Position;
+            if S.windowMaximized
+                app.UIFigure.WindowState = 'maximized';
+            end
             app.MenuOpen = ~S.menuCollapsed;
             layoutMenu(app);
             groups = intersect(S.collapsedGroups, app.GROUPS, 'stable');
@@ -2480,9 +2564,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function S = currentSettings(app)
-            % The settings of the window now, as gbd.io.writeSettings writes them.
+            % The settings of the window now, as gbd.io.writeSettings writes them: a
+            % maximised window keeps that state and, as its position, the normal one it
+            % opened with (the position of the maximised window is the screen's).
+            maximized = strcmp(char(app.UIFigure.WindowState), 'maximized');
+            position = app.UIFigure.Position;
+            if maximized && ~isempty(app.NormalPosition)
+                position = app.NormalPosition;
+            end
             S = struct('lastTool', app.Current, 'menuCollapsed', ~app.MenuOpen, ...
-                'collapsedGroups', {app.CollapsedGroups}, 'windowPosition', app.UIFigure.Position);
+                'collapsedGroups', {app.CollapsedGroups}, 'windowPosition', position, ...
+                'windowMaximized', maximized);
         end
 
         function onGroupToggled(app, node, collapsed)
@@ -2632,6 +2724,28 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 catch
                     setInput(app.Reg, d.id, fresh.value(d.id), fresh.source(d.id));
                     refused{end + 1} = d.id; %#ok<AGROW>
+                end
+            end
+        end
+
+        function tf = holdsInputs(app, values, sources)
+            % Whether the inputs are already those restoreInputs would set from values
+            % and sources (an input they lack at that of a fresh window), so that
+            % restoring them changes nothing.
+            tf = true;
+            fresh = gbd.params.Registry();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                [v, src] = deal(fresh.value(d.id), fresh.source(d.id));
+                if isfield(values, d.id)
+                    v = values.(d.id);
+                    src = '';
+                    if isfield(sources, d.id)
+                        src = char(sources.(d.id));
+                    end
+                end
+                if ~(isequaln(app.Reg.value(d.id), v) && strcmp(app.Reg.source(d.id), src))
+                    tf = false;
+                    return
                 end
             end
         end
@@ -2976,8 +3090,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function refreshOutputMessage(app)
-            % The message of the outputs on the report's and the script's pages, in the
-            % language of the interface; empty without a message.
+            % The message of the outputs on the report's, the script's and the Excel
+            % workbook's pages, in the language of the interface; empty without a
+            % message (after a new run too).
             [text, color] = deal('', app.INK);
             if ~isempty(app.OutputMessage)
                 [text, color] = deal(app.OutputMessage.text, app.OutputMessage.color);
@@ -2987,6 +3102,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             for P = outputPages(app)
                 showMessage(P{1}, text, color);
+            end
+            X = builtPage(app, 'reports.excel');
+            if ~isempty(X)
+                showSharedMessage(X, text, color);
             end
         end
     end
@@ -3342,6 +3461,22 @@ notes(end + 1) = struct('code', key, 'msg_tr', sprintf(gbd.ui.str(key, 'tr'), na
     'msg_en', sprintf(gbd.ui.str(key, 'en'), name));
 end
 
+function s = inputName(d, lang)
+% The name of the input of definition d for a reader in lang: its label, then its
+% symbol in parentheses where it has one, as plain text (gbd.ui.symbolText).
+s = d.(['label_' lang]);
+sym = gbd.ui.symbolText(d.id);
+if ~isempty(sym)
+    s = [s ' (' sym ')'];
+end
+end
+
+function s = plainName(name)
+% A name as a project file writes it (an input or a tool the app does not know, so it
+% has no label), shown to a reader: its underscores spaces.
+s = strrep(char(name), '_', ' ');
+end
+
 function notes = addLabelNote(notes, key, label_tr, label_en)
 % A note of the dictionary text key about an input named by its label in each language.
 notes(end + 1) = struct('code', key, 'msg_tr', sprintf(gbd.ui.str(key, 'tr'), label_tr), ...
@@ -3375,7 +3510,9 @@ ids = {spec.inputs.id};
 for name = reshape(fieldnames(S), 1, [])
     d = spec.inputs(strcmp(ids, name{1}));
     if isempty(d)
-        notes = addNote(notes, 'project_note_input', [e.id '.' name{1}]);
+        notes(end + 1) = struct('code', 'project_note_tool_input', ...
+            'msg_tr', sprintf(gbd.ui.str('project_note_tool_input', 'tr'), e.title_tr, plainName(name{1})), ...
+            'msg_en', sprintf(gbd.ui.str('project_note_tool_input', 'en'), e.title_en, plainName(name{1}))); %#ok<AGROW>
         continue
     end
     [v, ok] = restoreValue(d, S.(name{1}));
@@ -3384,6 +3521,47 @@ for name = reshape(fieldnames(S), 1, [])
     else
         notes = addLabelNote(notes, 'project_note_value', d.label_tr, d.label_en);
     end
+end
+end
+
+function tf = atDefaults(e, S)
+% The inputs S of the calculator of entry e are its defaults (an input S lacks at its
+% default), as a project file writes them (gbd.project.encode).
+spec = e.calc();
+D = gbd.calc.defaults(spec);
+in = D;
+for name = reshape(fieldnames(S), 1, [])
+    if ~isfield(D, name{1})
+        tf = false;
+        return
+    end
+    in.(name{1}) = S.(name{1});
+end
+text = @(X) gbd.project.encode(struct('tools', containers.Map({e.id}, {struct('inputs', orderfields(X))})));
+tf = strcmp(text(in), text(D));
+end
+
+function [kept, notes] = toolValues(e, S, notes)
+% The inputs S of a project for the tool of entry e, which has no calculator: each
+% value a project file can hold (gbd.project.encode: a number, a row of numbers, a
+% text, a table) kept as it is; any other (a matrix, a list of mixed values) left out
+% with one note naming the tool by its title, so the work can always be saved again.
+kept = struct();
+dropped = false;
+for name = reshape(fieldnames(S), 1, [])
+    one = containers.Map({e.id}, {struct('inputs', struct(name{1}, {S.(name{1})}))});
+    try
+        gbd.project.encode(struct('tools', one));
+        kept.(name{1}) = S.(name{1});
+    catch err
+        if ~strcmp(err.identifier, 'gbd:project:value')
+            rethrow(err);
+        end
+        dropped = true;
+    end
+end
+if dropped
+    notes = addLabelNote(notes, 'project_note_tool_value', e.title_tr, e.title_en);
 end
 end
 

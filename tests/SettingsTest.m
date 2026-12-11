@@ -71,11 +71,12 @@ classdef SettingsTest < matlab.unittest.TestCase
             M = get(groot, 'MonitorPositions');
             position = [M(1, 1) + 40, M(1, 2) + 60, 900, 600];
             S = struct('lastTool', 'design.trace', 'menuCollapsed', true, ...
-                'collapsedGroups', {{'calc', 'reports'}}, 'windowPosition', position);
+                'collapsedGroups', {{'calc', 'reports'}}, 'windowPosition', position, 'windowMaximized', true);
             gbd.io.writeSettings(file, S);
             R = gbd.io.readSettings(file);
             tc.verifyEqual(R, struct('lastTool', 'design.trace', 'menuCollapsed', true, ...
-                'collapsedGroups', {{'calc', 'reports'}}, 'windowPosition', position, 'recovered', false));
+                'collapsedGroups', {{'calc', 'reports'}}, 'windowPosition', position, ...
+                'windowMaximized', true, 'recovered', false));
             S.collapsedGroups = {'calc'};                           % one group, still a list
             S.windowPosition = [];
             gbd.io.writeSettings(file, S);
@@ -109,6 +110,7 @@ tc.verifyEqual(S.lastTool, '');
 tc.verifyFalse(S.menuCollapsed);
 tc.verifyEqual(S.collapsedGroups, cell(1, 0));
 tc.verifyEmpty(S.windowPosition);
+tc.verifyFalse(S.windowMaximized);
 end
 
 function writeText(file, text)

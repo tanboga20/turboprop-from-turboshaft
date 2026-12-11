@@ -11,8 +11,8 @@ classdef ResultPage < gbd.tools.Page
 %   the preliminary design; for a run without one, its message as the run wrote it, its
 %   line breaks kept; before any run, what to do. The card shows the notice of
 %   gbd.lib.studyNotice(res.params, res.arch, lang): the study's fixed load and layout
-%   assumptions, not scaled, when the case leaves the T700 study, and the CS 23
-%   sentence when MTOW_kg is above 8,618 kg. Its height follows an estimate of its
+%   assumptions, not scaled, when the case leaves the T700 study (the CS 23 sentence of
+%   an MTOW_kg above 8,618 kg stands once, in the warning table). Its height follows an estimate of its
 %   content, its rows, notice and note at the width of the card, and it scrolls when its
 %   content is taller. Under it the table of the selected design of each group of the
 %   result (such as the planet counts): its tooth counts, modules, ratio and mass, the
@@ -117,11 +117,11 @@ classdef ResultPage < gbd.tools.Page
             res = P.Res;
             lang = language(P.Ctx);
             % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
-            % case leaves the T700 study, the CS 23 sentence when MTOW_kg is above
-            % 8,618 kg
+            % case leaves the T700 study; the CS 23 sentence of an MTOW_kg above
+            % 8,618 kg is the warning table's (cs23_mtow), so the page shows it once
             notice = '';
             if ~isempty(res) && ~isempty(res.trace)
-                notice = gbd.lib.studyNotice(res.params, res.arch, lang);
+                notice = gbd.lib.studyNotice(res.params, res.arch, lang, false);
             end
             rows = cell(0, 2);
             kind = 'muted';

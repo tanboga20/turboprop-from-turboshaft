@@ -6,7 +6,9 @@ function S = readSettings(file)
 %     menuCollapsed     the menu was collapsed (Ctrl+B), false
 %     collapsedGroups   the ids of the menu groups that were collapsed, 1xN cell, {}
 %     windowPosition    [left bottom width height] of the window in pixels, [] for the
-%                       window's own default (the middle of the screen)
+%                       window's own default (the middle of the screen); its normal
+%                       position when it was maximised
+%     windowMaximized   the window was maximised, false
 %     recovered         true when file was damaged (see below), else false
 %   Without the file (or with file '') every field is its default; so it is when the
 %   file is there but cannot be opened (another program holds it), which is left as it
@@ -17,7 +19,7 @@ function S = readSettings(file)
 %   default position, so the window never opens out of sight.
 
 S = struct('lastTool', '', 'menuCollapsed', false, 'collapsedGroups', {cell(1, 0)}, ...
-    'windowPosition', [], 'recovered', false);
+    'windowPosition', [], 'windowMaximized', false, 'recovered', false);
 file = char(file);
 if isempty(file) || ~isfile(file)
     return
@@ -54,6 +56,9 @@ if isfield(J, 'collapsedGroups') && iscellstr(J.collapsedGroups)
     S.collapsedGroups = reshape(J.collapsedGroups, 1, []);
 elseif isfield(J, 'collapsedGroups') && ischar(J.collapsedGroups) && isrow(J.collapsedGroups)
     S.collapsedGroups = {J.collapsedGroups};
+end
+if isfield(J, 'windowMaximized') && islogical(J.windowMaximized) && isscalar(J.windowMaximized)
+    S.windowMaximized = J.windowMaximized;
 end
 if isfield(J, 'windowPosition') && isnumeric(J.windowPosition) && numel(J.windowPosition) == 4
     p = reshape(double(J.windowPosition), 1, []);

@@ -9,7 +9,9 @@ classdef ExcelPage < gbd.tools.Page
 %       sheets of the design (or that there is none, or that it is stale) and the
 %       calculators with a result in the context;
 %     - the message line of the page; every message also goes to the shared output
-%       line of the shell (showOutputMessage).
+%       line of the shell (showOutputMessage), and the shell's line comes back to it
+%       (showSharedMessage), so a message of another output page or the empty line of
+%       a new run replaces a stale one.
 %   P = gbd.tools.reports.ExcelPage(parent, ctx, 'Tools', T) takes the calculators from
 %   the tools T (gbd.tools.catalog) instead of the catalog; the tests give a stand-in.
 %
@@ -60,7 +62,16 @@ classdef ExcelPage < gbd.tools.Page
         function relabel(P)
             relabel@gbd.tools.Page(P);
             showContents(P);
-            showMessage(P);
+            if ~isempty(P.MessageFcn)           % the shell's line it refreshes itself
+                showMessage(P);
+            end
+        end
+
+        function showSharedMessage(P, text, color)
+            % The shared output line of the shell, text in color, as the message line.
+            P.MessageFcn = [];
+            P.Message.Text = text;
+            P.Message.FontColor = color;
         end
 
         function designChanged(P)
@@ -207,7 +218,7 @@ classdef ExcelPage < gbd.tools.Page
             colors = struct('ok', P.GREEN, 'error', P.RED);
             P.Message.FontColor = colors.(tone);
             showMessage(P);
-            showOutputMessage(P.Ctx, text(language(P.Ctx)), tone);
+            showOutputMessage(P.Ctx, text, tone);
         end
 
         function showMessage(P)

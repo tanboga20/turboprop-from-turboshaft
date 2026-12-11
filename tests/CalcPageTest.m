@@ -264,6 +264,25 @@ classdef CalcPageTest < matlab.unittest.TestCase
             tc.verifyEqual(char(P.FromDesignList.Visible), 'off');
         end
 
+        function testFromDesignErrorSaidAsSuch(tc)
+            % an error of the calculator's fromDesign is said as one of taking values
+            % from the design, not as one of the calculation, in both languages; the
+            % error goes to reportError and there is nothing to take
+            ctx = StubContext();
+            ctx.Result = stubResult();
+            entry = stubcalc.entry();
+            entry.calc = @() withFromDesign(@boom);
+            P = openPage(tc, ctx, entry);
+            designChanged(P);
+            tc.verifyTrue(isRed(P.Message.FontColor));
+            tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('page_from_design_error', 'tr'), 'x'));
+            tc.verifyEqual(ctx.Errors{end}.identifier, 'stub:boom');
+            tc.verifyEqual(char(P.Buttons.fromDesign.Enable), 'off');
+            ctx.Lang = 'en';
+            relabel(P);
+            tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('page_from_design_error', 'en'), 'x'));
+        end
+
         function testResetRestoresDefaults(tc)
             ctx = StubContext();
             P = openPage(tc, ctx);

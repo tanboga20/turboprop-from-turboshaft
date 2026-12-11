@@ -1,6 +1,9 @@
-function s = studyNotice(S, arch, lang)
+function s = studyNotice(S, arch, lang, cs23Sentence)
 %STUDYNOTICE The notice on the fixed assumptions of the T700 study, as the views show it.
 %   s = gbd.lib.studyNotice(S, arch, lang)
+%   s = gbd.lib.studyNotice(S, arch, lang, false) leaves the CS 23 sentence out, for a
+%   view that shows it already as a warning (the cs23_mtow row of
+%   gbd.report.designWarnings on the design result page).
 %
 %   S and arch are those of gbd.lib.differsFromStudy, lang 'tr' or 'en'. When the case
 %   leaves the study (differsFromStudy true), s starts with the dictionary text
@@ -14,13 +17,16 @@ function s = studyNotice(S, arch, lang)
 %   '' when neither holds. The summary card of the app and the HTML report show it.
 %   Error gbd:ui:lang for another language.
 
+if nargin < 4
+    cs23Sentence = true;
+end
 T = gbd.ui.str(lang);                       % gbd:ui:lang unless 'tr' or 'en'
 parts = {};
 if gbd.lib.differsFromStudy(S, arch)
     parts{end + 1} = T.note_study_fixed;
 end
 cs23 = 8618;                                % kg, the largest MTOW of CS 23 (commuter category)
-if isfield(S, 'MTOW_kg') && isnumeric(S.MTOW_kg) && isscalar(S.MTOW_kg) && S.MTOW_kg > cs23
+if cs23Sentence && isfield(S, 'MTOW_kg') && isnumeric(S.MTOW_kg) && isscalar(S.MTOW_kg) && S.MTOW_kg > cs23
     parts{end + 1} = sprintf(T.note_study_mtow, gbd.ui.fmt(S.MTOW_kg, lang));
 end
 s = strjoin(parts, ' ');

@@ -103,6 +103,8 @@ classdef DesignResultTest < matlab.unittest.TestCase
             tc.verifySubstring(c{k, 3}, '8.618');
             tc.verifySubstring(c{k, 3}, 'indirin');
             tc.verifyEqual(c{k, 4}, 'Azami kalkış kütlesi');
+            % the CS 23 sentence once on the page: in its warning row, not in the card
+            tc.verifyEqual(onPage(P, sprintf(gbd.ui.str('note_study_mtow', 'tr'), '9.000')), 1);
             click(P.WarningTable, find(strcmp({W.code}, 'study_fixed')));
             tc.verifyEqual(tc.Ctx.GoneTo, '');
             click(P.WarningTable, k);

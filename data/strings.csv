@@ -402,3 +402,56 @@ part_M3_m_gear_2;Ara mil çarkları (2);Idler gears (2)
 part_M3_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)
 part_M3_m_gear_4;Çıkış çarkı (pervane milinde);Output gear (on the propeller shaft)
 cause_offset;%s, offset_min_mm = %s mm → düşürün: en çok %s mm (boşluk, açı ve fazlama kurallarını sağlayan en büyük eksen kaçıklığı).;%s, offset_min_mm = %s mm → decrease it: at most %s mm (the largest axis offset that meets the clearance, angle and phasing rules).
+val_no_data;veri yok;no data
+val_no_stage_ratio;yayımlanmış kademe oranı yok;no published stage ratio
+val_free_rank;serbest koşu (mimari otomatik, eksen farketmez): %s sırası %d, %d aday sıralandı;free run (architecture automatic, either axis): %s ranks %d, %d candidates ranked
+val_free_unranked;serbest koşu (mimari otomatik, eksen farketmez): %s sıralanmadı: %s;free run (architecture automatic, either axis): %s is not ranked: %s
+val_ranked;sıralanan adaylar, sırasıyla: %s;the candidates ranked, in order: %s
+val_none;yok;none
+val_free_pass;gerçek mimari %s ilk ikide;the real architecture %s is among the first two
+val_free_fail;gerçek mimari %s ilk ikide değil;the real architecture %s is not among the first two
+val_free_error;serbest koşu tamamlanamadı;the free run could not be completed
+val_forced_pass;puanlanan her satır geçti: kademe oranları yüzde 10 içinde, sayılar birebir;every scored row passed: stage ratios within 10 per cent, counts exact
+val_forced_fail;kalan satırlar: %s;rows that failed: %s
+val_forced_no_design;zorlanmış koşu tasarım vermedi;the forced run gave no design
+val_row_stage;%s (kademe %d);%s (stage %d)
+val_error;doğrulama hata verdi: %s;the validation raised an error: %s
+val_no_set;pencere içinde diş takımı yok;no tooth set within the window
+val_none_sized;"pencere içindeki %d diş takımının hiçbiri boyutlanmadı; en yakını %s, N = %d: %s = %s %s (sınır %s %s %s)";"none of the %d tooth sets within the window could be sized; the nearest, %s with N = %d: %s = %s %s (limit %s %s %s)"
+val_pass;geçti;passed
+val_fail;kaldı;failed
+val_basis_example;"%s: serbest koşu %s (%s); zorlanmış koşu %s (%s).";"%s: free run %s (%s); forced run %s (%s)."
+val_basis_none;Gerçek bir örnek yok: iki doğrulama koşusu yapılamadı.;No real example: the two validation runs cannot be made.
+val_basis_stage;Kademe düzeyindeki sınama (%s) etiket vermez.;The stage-level check (%s) gives no label.
+val_basis_few;serbest koşuda yalnız %d mimari sıralandı, ilk ikide olmak bundan kendiliğinden çıkar;only %d architectures were ranked in the free run, so a place among the first two follows from that alone
+val_note_t56;T56'nın planet sayısı (5) bir patentten çıkarımdır: US 2,936,655 T56'yı anmaz.;The planet count of the T56 (5) is an inference from a patent: US 2,936,655 does not name the T56.
+val_note_pt6a_bearing;"M2'nin planet yatağı makaralı alınır; PT6A'nın planetleri kaymalı yataklardadır (burç, SAE 710433, PDF s. 2–3).";"M2 takes roller planet bearings; the planets of the PT6A run on plain bearings (bushings, SAE 710433, PDF pp. 2–3)."
+val_note_pt6a_module;"Modül serisi 2 mm'den başlar (rgb_inputs.modules); PT6A'nın birinci kademesi 1,323 mm'dir (SAE 710433, Tablo 2, PDF s. 5).";"The module series starts at 2 mm (rgb_inputs.modules); the first stage of the PT6A has 1.323 mm (SAE 710433, Table 2, PDF p. 5)."
+val_run_free;serbest;free
+val_run_forced;zorlanmış;forced
+val_run_partial;kademe düzeyi;stage level
+val_q_rank;Gerçek mimarinin sırası;Rank of the real architecture
+val_q_n_ranked;Sıralanan aday sayısı;Candidates ranked
+val_q_verdict;Koşunun sonucu;Result of the run
+val_q_design;Tasarım;Design
+val_q_ratio;Kademe oranı;Stage ratio
+val_q_ratio_total;Toplam oran;Overall ratio
+val_q_planets;Planet sayısı;Planets
+val_q_paths;Güç yolu sayısı;Power paths
+val_q_z_s;Güneş diş sayısı;Sun teeth
+val_q_z_p;Planet diş sayısı;Planet teeth
+val_q_z_r;Çember diş sayısı;Ring teeth
+val_q_module;Modül;Module
+val_q_pressure_angle;Kavrama açısı;Pressure angle
+val_q_face_width;Diş genişliği;Face width
+val_q_helix_angle;Helis açısı;Helix angle
+html_validation;Doğrulama;Validation
+html_validation_note;Bu bölüm etiketin kayıtlı dayanağıdır: gösterilen mimarinin doğrulama kaydındaki (data/validation.csv) satırları. Bu hesabın kendisiyle karşılaştırılmaz.;This section is the recorded basis of the label: the rows of the validation record (data/validation.csv) for the architecture shown. It is not compared with this run.
+html_validation_none;Doğrulama kaydında bu mimarinin satırı yok.;The validation record holds no row of this architecture.
+html_label_basis;Dayanak;Basis
+html_example;Örnek;Example
+html_run;Koşu;Run
+html_stage;Kademe;Stage
+html_published;Yayımlanan;Published
+html_app;Uygulama;App
+html_deviation;Sapma;Deviation

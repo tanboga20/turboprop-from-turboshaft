@@ -1,0 +1,285 @@
+classdef ValidationTest < matlab.unittest.TestCase
+%VALIDATIONTEST The validation against the published gearboxes and the labels it gives.
+%   The class setup runs the validation once (gbd.validate.run): the free and the forced
+%   run of the three examples with published gear data (the PT6A, the T56-A-1 and the
+%   CT7-9: six runs) and the stage-level check of the first stage of the PT6 turboshaft.
+%   The tests compare these rows with the record data/validation.csv (a guard against
+%   drift: the record is written by make_validation), check every published number of
+%   data/gearboxes.csv in the record, the labels of data/labels.csv against the rule
+%   recomputed from the verdict rows of the record, the deviation and the verdict of one
+%   value against hand-computed cases, the forced run of the CT7-9, which cannot pass,
+%   the stage-level check, which gives no label, and a run that gives no design, which is
+%   recorded and not raised. The independent checks are the published values of
+%   data/gearboxes.csv, the hand cases of compare and the label rule.
+%   Beside the validation: the derived values computed without a registry against those
+%   of a registry, the study at half, once and twice its power (the mass rises, its parts
+%   add up to it, every group of planet counts has its row in the selection), and the
+%   contact stress of the design's ISO 6336 path against a worked example of
+%   ISO/TR 6336-30.
+
+    properties
+        V       % the rows of the validation, as gbd.validate.run gives them for every example
+    end
+
+    methods (TestClassSetup)
+        function runTheValidation(tc)
+            ids = {'pt6a_1971', 't56_a1', 'ct7_9', 'pt6_ts1'};
+            parts = cellfun(@gbd.validate.run, ids, 'UniformOutput', false);
+            tc.V = vertcat(parts{:});
+        end
+    end
+
+    methods (Test)
+        function testRunsMatchTheRecord(tc)
+            % the live rows are the record's: the numbers within RelTol 1e-9 (%.10g keeps
+            % ten significant digits), an empty cell empty in both, pass and every text
+            % the same
+            R = record('validation.csv', {'stage', 'published', 'app', 'deviation_pct', 'pass'});
+            V = tc.V;
+            tc.assertEqual(height(R), height(V));
+            tc.verifyEqual(R.Properties.VariableNames, {'example', 'arch', 'run', 'stage', 'quantity', ...
+                'published', 'app', 'unit', 'deviation_pct', 'pass', 'source', 'source_en'});
+            for c = {'example', 'arch', 'run', 'quantity', 'unit', 'source', 'source_en'}
+                tc.verifyEqual(R.(c{1}), V.(c{1}), c{1});
+            end
+            for c = {'stage', 'published', 'app', 'deviation_pct'}
+                tc.verifyEqual(isnan(R.(c{1})), isnan(V.(c{1})), c{1});
+                k = ~isnan(V.(c{1}));
+                tc.verifyEqual(R.(c{1})(k), V.(c{1})(k), 'RelTol', 1e-9, c{1});
+            end
+            tc.verifyEqual(R.pass, V.pass);
+            tc.verifyTrue(all(isnan(R.pass) | R.pass == 0 | R.pass == 1));
+        end
+
+        function testEveryPublishedNumberIsInTheRecord(tc)
+            % every row of data/gearboxes.csv stands in the record with its value and
+            % source, in the forced run of its example (or its stage-level check), unless
+            % that run gave no design (one row 'design' then)
+            G = gbd.lib.gearboxes();
+            R = record('validation.csv', {'stage', 'published', 'app', 'deviation_pct', 'pass'});
+            R = R(ismember(R.run, ["forced" "partial"]), :);
+            for k = 1:height(G)
+                mine = R(R.example == G.example(k), :);
+                if any(mine.quantity == "design")
+                    tc.verifyEqual(height(mine), 1 + any(mine.run == "forced"), G.example(k));
+                    continue
+                end
+                j = find(mine.quantity == G.quantity(k) & (mine.stage == G.stage(k) | ...
+                    (isnan(mine.stage) & isnan(G.stage(k)))));
+                where = sprintf('%s %s %g', G.example(k), G.quantity(k), G.stage(k));
+                tc.assertNumElements(j, 1, where);
+                tc.verifyEqual(mine.published(j), G.value(k), where);
+                tc.verifyEqual([mine.source(j), mine.source_en(j)], [G.source(k), G.source_en(k)], where);
+                tc.verifyEqual(mine.arch(j), G.arch(k), where);
+            end
+        end
+
+        function testLabelsFollowTheRule(tc)
+            % labels.csv holds one row per architecture of the catalog: validated when
+            % some example passes both runs (verdict 1 in its free and its forced run),
+            % else experimental; M0 and M4 are experimental (no example), the
+            % stage-level check gives no label. The basis says which example and how its
+            % two runs ended, in both languages
+            R = record('validation.csv', {'stage', 'published', 'app', 'deviation_pct', 'pass'});
+            L = record('labels.csv', {});
+            codes = {gbd.arch.catalog().code};
+            tc.verifyEqual(cellstr(L.arch)', codes);
+            E = gbd.lib.examples();
+            for c = codes
+                ex = unique(R.example(R.arch == c{1} & R.run ~= "partial"))';
+                ok = false;
+                for e = ex
+                    verdict = @(run) R.pass(R.example == e & R.run == run & R.quantity == "verdict");
+                    ok = ok || (verdict("free") == 1 && verdict("forced") == 1);
+                    name = @(lang) E.value(E.example == e & E.param == "name_" + lang);
+                    tc.verifySubstring(L.basis_tr(L.arch == c{1}), name("tr"), c{1});
+                    tc.verifySubstring(L.basis_en(L.arch == c{1}), name("en"), c{1});
+                end
+                want = "experimental";
+                if ok
+                    want = "validated";
+                end
+                tc.verifyEqual(L.label(L.arch == c{1}), want, c{1});
+                tc.verifyEqual(gbd.arch.label(c{1}).label, char(want), c{1});
+            end
+            tc.verifyEqual(L.label(ismember(L.arch, ["M0" "M4"]))', ["experimental" "experimental"]);
+            % the notes the basis must carry: the T56 planet count is an inference from a
+            % patent; M2 takes roller planet bearings and its modules start at 2 mm
+            tc.verifySubstring(L.basis_tr(L.arch == "M1"), 'US 2,936,655');
+            tc.verifySubstring(L.basis_en(L.arch == "M1"), 'US 2,936,655');
+            tc.verifySubstring(L.basis_tr(L.arch == "M2"), '1,323 mm');
+            tc.verifySubstring(L.basis_en(L.arch == "M2"), '1.323 mm');
+            tc.verifySubstring(L.basis_tr(L.arch == "M2"), 'kaymalı');
+            tc.verifySubstring(L.basis_en(L.arch == "M2"), 'plain bearings');
+            % fewer than three ranked candidates in a free run is said
+            for e = unique(R.example(R.run == "free"))'
+                n = R.app(R.example == e & R.run == "free" & R.quantity == "n_ranked");
+                a = R.arch(find(R.example == e, 1));
+                if ~isempty(n) && n < 3
+                    for g = {'tr', 'en'}
+                        few = gbd.ui.upperFirst(sprintf(gbd.ui.str('val_basis_few', g{1}), n), g{1});
+                        tc.verifySubstring(L.(['basis_' g{1}])(L.arch == a), few, e);
+                    end
+                end
+            end
+            tc.verifyEmpty(regexp(char(strjoin(L.basis_en)), '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+        end
+
+        function testCompareHandCases(tc)
+            [dev, pass] = gbd.validate.compare('ratio', 3.0, 3.125);
+            tc.verifyEqual(dev, -4, 'AbsTol', 1e-12); tc.verifyEqual(pass, 1);   % 100 (3.0 - 3.125)/3.125; |-4| <= 10
+            [dev, pass] = gbd.validate.compare('ratio', 4.5, 4);
+            tc.verifyEqual(dev, 12.5, 'AbsTol', 1e-12); tc.verifyEqual(pass, 0);  % 100 (4.5 - 4)/4
+            [~, pass] = gbd.validate.compare('ratio', 4.4, 4); tc.verifyEqual(pass, 1);   % 10 % is within
+            [~, pass] = gbd.validate.compare('planets', 4, 5); tc.verifyEqual(pass, 0);
+            [dev, pass] = gbd.validate.compare('planets', 5, 5);
+            tc.verifyEqual([dev, pass], [0 1]);
+            [~, pass] = gbd.validate.compare('paths', 2, 2); tc.verifyEqual(pass, 1);
+            % compared, not scored: a deviation without a verdict
+            [dev, pass] = gbd.validate.compare('z_s', 30, 27);
+            tc.verifyEqual(dev, 100 * 3 / 27, 'AbsTol', 1e-12); tc.verifyTrue(isnan(pass));
+            [dev, pass] = gbd.validate.compare('ratio_total', 15, 15.07246377);
+            tc.verifyEqual(dev, 100 * (15 - 15.07246377) / 15.07246377, 'AbsTol', 1e-12);
+            tc.verifyTrue(isnan(pass));
+            % a published 0 (the helix angle of a spur stage) gives no deviation
+            [dev, pass] = gbd.validate.compare('helix_angle', 0, 0);
+            tc.verifyTrue(isnan(dev)); tc.verifyTrue(isnan(pass));
+            % a value not published: neither
+            [dev, pass] = gbd.validate.compare('ratio', 3.2, NaN);
+            tc.verifyTrue(isnan(dev)); tc.verifyTrue(isnan(pass));
+        end
+
+        function testCT7CannotPassTheForcedRun(tc)
+            % the CT7-9 publishes its paths and its overall ratio but no stage ratio: its
+            % forced run fails with that reason even when every scored row passes
+            F = tc.V(tc.V.example == "ct7_9" & tc.V.run == "forced", :);
+            v = F(F.quantity == "verdict", :);
+            tc.assertEqual(height(v), 1);
+            tc.verifyEqual(v.pass, 0);
+            tc.verifyEqual(v.source, "yayımlanmış kademe oranı yok");
+            tc.verifyEqual(v.source_en, "no published stage ratio");
+            tc.verifyTrue(all(isnan(F.published(F.quantity == "ratio"))));
+            tc.verifyEqual(F.source(F.quantity == "ratio")', ["veri yok" "veri yok"]);
+            tc.verifyEqual(F.pass(F.quantity == "paths"), 1);       % two paths, as published
+        end
+
+        function testTurboshaftStageGivesNoLabel(tc)
+            % the stage-level check has no verdict. The rules of M4 at 33000/6230 rpm
+            % give the published set (17/28/73, three planets), but no set of the window
+            % sizes: at 33000 rpm the roller planet bearing of the app falls short of
+            % its mission life (the real planets run on plain bearings), so the check
+            % is one row 'design' that names the set nearest to passing and its bearing
+            % life against the limit
+            P = tc.V(tc.V.run == "partial", :);
+            tc.assertNotEmpty(P);
+            tc.verifyEqual(unique(P.example), "pt6_ts1");
+            tc.verifyEqual(unique(P.arch), "M4");
+            tc.verifyFalse(any(P.quantity == "verdict"));
+            i_t = 33000 / 6230;                                 % SAE 630042, Table 1, PDF p. 3
+            sets = gbd.arch.stage.planetarySets(gbd.arch.m4.ranges(), i_t * [0.995 1.005], [3 4 5], 1.0);
+            tc.verifyTrue(any([sets.zs] == 17 & [sets.zp] == 28 & [sets.zr] == 73 & [sets.N] == 3));
+            tc.assertEqual(height(P), 1);
+            tc.verifyEqual(P.quantity, "design");
+            tc.verifyEqual(P.pass, 0);
+            tc.verifySubstring(char(P.source_en), sprintf('none of the %d tooth sets', numel(sets)));
+            tc.verifySubstring(char(P.source_en), 'L_10,mis');
+            tc.verifySubstring(char(P.source), sprintf('%d diş takımının hiçbiri', numel(sets)));
+        end
+
+        function testFailedRunIsRecordedNotRaised(tc)
+            V = gbd.validate.run('t56_a1', 'Catalog', stubCatalog(struct('code', 'M1', 'fail', 'noset')));
+            F = V(V.run == "forced", :);
+            tc.verifyEqual(F.quantity', ["design" "verdict"]); tc.verifyTrue(isnan(F.app(1))); tc.verifyEqual(F.pass', [0 0]);
+            tc.verifyEqual(F.source(1), "takım yok");                % the message of the run
+            tc.verifyEqual(F.source_en(1), "no tooth set");
+            tc.verifyEqual(V.pass(V.run == "free" & V.quantity == "verdict"), 0);
+            tc.verifyTrue(isnan(V.app(V.run == "free" & V.quantity == "rank")));
+            tc.verifyEqual(V.app(V.run == "free" & V.quantity == "n_ranked"), 0);
+            tc.verifyError(@() gbd.validate.run('study_t700'), 'gbd:validate:unknown');
+        end
+
+        % ---- beside the validation
+        function testDeriveMatchesTheRegistry(tc)
+            % the derived values computed without a registry are those of a registry
+            reg = studyRegistry();
+            S = reg.toStruct();
+            defs = gbd.params.definitions();
+            ids = {defs(strcmp({defs.kind}, 'derived')).id};
+            D = gbd.params.derive(rmfield(S, ids));
+            for id = ids
+                tc.verifyEqual(D.(id{1}), S.(id{1}), id{1});
+            end
+            % and outside the ranges of a registry: the turboshaft's 6230 rpm
+            S.n_prop_rpm = 6230;
+            D = gbd.params.derive(S);
+            tc.verifyEqual(D.i_total, S.n_out_rpm / 6230, 'RelTol', 1e-15);
+        end
+
+        function testTheStudyScalesWithItsPower(tc)
+            % the study at half, once and twice its power: the mass of the selected design
+            % rises with the power, its parts add up to its total, and the selection has
+            % the row of every group of planet counts
+            m = zeros(1, 3);
+            k = 0;
+            for f = [0.5 1 2]
+                S = gbd.lib.studyCase();
+                [S.P_TO_kW, S.P_MC_kW] = deal(f * 895);
+                S.m_max_kg = 1000;                              % a limit that does not bind
+                res = gbd.run(S);
+                tc.assertTrue(res.ok, res.message_en);
+                k = k + 1;
+                M = res.R.best.mass;
+                m(k) = M.total;
+                parts = rmfield(M, 'total');
+                tc.verifyEqual(sum(cellfun(@(x) x, struct2cell(parts))), M.total, 'RelTol', 1e-12, num2str(f));
+                sel = entryOf(res.trace, 'select');
+                for N = S.planet_counts
+                    tc.verifyTrue(any(strcmp(sel.outputs.name, sprintf('m_total,N=%d', N))), sprintf('%g N=%d', f, N));
+                end
+            end
+            tc.verifyTrue(all(diff(m) > 0), mat2str(m, 5));
+        end
+
+        function testIsoPathAgainstAWorkedExample(tc)
+            % the contact stress of the design's ISO 6336 path (legacy iso6336_lite)
+            % against Example 4 of PD ISO/TR 6336-30:2022 (4.6, a spur case-carburised
+            % pair, Tables 9 and 10, PDF pp. 30-33): z = 17/108, m_n = 8 mm, alpha_n = 20
+            % deg, b = 100 mm, T_1 = 9000 N m at 360 rpm, K_A = K_gamma = K_v = K_Halpha
+            % = 1, K_Hbeta = 1.18, Z_E = 189.81. The example's profile shifts are
+            % +0.1/-0.1: their sum is zero, so the centre distance (500 mm), the
+            % pitch-point contact and Z_H stay those of the design's unshifted pair, and
+            % only the tip diameters differ (154.60 and 878.40 mm against 152 and 880 mm):
+            % the geometry takes the example's, with the transverse contact ratio they
+            % give (1.70), before the rating.
+            % Bending is not compared: the design's root model (Y_FS with Y_eps, load at
+            % the tip) is not the example's method B.
+            g = gear_geometry(17, 108, 8, 0, 100, false, 20);
+            g.da1 = 154.60;                                                  % Table 9
+            g.da2 = 878.40;
+            g.eps_alpha = (sqrt(g.da1^2 - g.db1^2)/2 + sqrt(g.da2^2 - g.db2^2)/2 - g.a*sin(g.alpha_t)) ...
+                / (pi*g.mn*cos(g.alpha_t));
+            tc.verifyEqual(g.eps_alpha, 1.70, 'AbsTol', 0.005);             % eps_alpha, Table 10
+            f = struct('KA', 1, 'Kv', 1, 'KHb', 1.18, 'KHa', 1, 'Kgam', 1, 'ZNT', 0.91, 'YNT', 0.89, ...
+                'ZLvR', 1.05 * 0.97 * 0.96, 'ZE', 189.81, 'sHlim1', 1500, 'sHlim2', 1500, ...
+                'sFlim1', 500, 'sFlim2', 500, 'YM1', 1, 'YM2', 1);
+            r = iso6336_lite(g, 9000, 360, f);
+            tc.verifyEqual(g.a, 500, 'AbsTol', 1e-9);                       % Table 9
+            tc.verifyEqual(r.Ft, 132353, 'AbsTol', 0.5);                    % F_t, Table 10
+            tc.verifyEqual(r.v, 2.56, 'AbsTol', 0.005);                     % v_w
+            tc.verifyEqual(r.Z_H, 2.49, 'AbsTol', 0.005);                   % Z_H
+            tc.verifyEqual(r.Z_eps, 0.88, 'AbsTol', 0.005);                 % Z_eps
+            tc.verifyEqual(r.sigma_H, 1392 * sqrt(1.18), 'RelTol', 0.01);   % sigma_H0 sqrt(K_Hbeta) = 1512, the wheel's sigma_H (Z_D = 1)
+            tc.verifyEqual(r.Z_B, 1.07, 'AbsTol', 0.005);                   % Z_B
+            tc.verifyEqual(r.S_H1, 0.83, 'RelTol', 0.02);                   % S_H of the pinion
+        end
+    end
+end
+
+function T = record(name, numericVars)
+% A file of the record in data/, read as the app reads its libraries.
+root = fileparts(fileparts(mfilename('fullpath')));
+T = gbd.lib.readLibrary(fullfile(root, 'data', name), numericVars);
+for v = T.Properties.VariableNames(~ismember(T.Properties.VariableNames, numericVars))
+    T.(v{1})(ismissing(T.(v{1}))) = "";
+end
+end

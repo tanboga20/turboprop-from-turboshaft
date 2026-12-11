@@ -346,10 +346,12 @@ classdef ReportTest < matlab.unittest.TestCase
             % other. The notes and references of the Turkish page are Turkish text and write
             % their decimals with a comma, as the footer says. The
             % subscripts of a symbol continue its name and are no number: L_10,100 is L10
-            % at 100 % torque.
+            % at 100 % torque. A source cell is a reference, text and no number of the
+            % table: it may hold a patent number (US 2,936,655, in the validation section)
+            % or, on the Turkish page, a Turkish decimal.
             for lang = {'tr', 'en'}
                 html = readUtf8(fullfile(tc.Out, lang{1}, 'index.html'));
-                parts = [regexp(html, '<td[^>]*>.*?</td>', 'match'), ...
+                parts = [regexp(html, '<td(?! class="src")[^>]*>.*?</td>', 'match'), ...
                     regexp(html, '<pre class="summary">.*?</pre>', 'match')];
                 hits = regexp([parts{:}], '(?<![\w.])\d+,\d+', 'match');
                 tc.verifyEmpty(hits, [lang{1} ': ' strjoin(hits, ' | ')]);
@@ -359,6 +361,8 @@ classdef ReportTest < matlab.unittest.TestCase
             guides = regexp(en, '<div class="guide">.*?</div>', 'match');
             tc.assertNotEmpty(guides);
             page = regexprep(en, '<div class="guide">.*?</div>', '');
+            page = regexprep(page, '<td class="src">.*?</td>', '');           % references, as above
+            page = regexprep(page, 'US \d,\d{3},\d{3}', '');                  % a patent number in a label's basis
             hits = regexp(page, '(?<![\w.,])\d+,\d+', 'match');
             tc.verifyEmpty(hits, ['en: ' strjoin(hits, ' | ')]);
             words = regexprep([guides{:}], '<sub>.*?</sub>', ' ');           % subscripts name, not number
@@ -567,6 +571,50 @@ classdef ReportTest < matlab.unittest.TestCase
                 tc.verifyTrue(all(isfile(fullfile(folder, src))), [L ': ' strjoin(src, ' | ')]);
             end
             txt = textOf(html);                                         % the English page
+            tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+            for w = asciiTurkish()
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
+        end
+
+        function testValidationSectionInTheReport(tc)
+            % the report of a run that shows M1 (the study on a stand-in M1: no search)
+            % has its validation: the word of the label data/labels.csv records for M1,
+            % its basis and the rows of M1 in data/validation.csv, one table row each
+            % with its published value and its source (source_en on the English page),
+            % and no row of another architecture. The English section holds no Turkish
+            % letter or word
+            res = gbd.run(gbd.lib.studyCase(), 'Catalog', stubCatalog(struct('code', 'M1')));
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual(res.arch, 'M1');
+            L = gbd.arch.label('M1');
+            root = fileparts(fileparts(mfilename('fullpath')));
+            R = gbd.lib.readLibrary(fullfile(root, 'data', 'validation.csv'), ...
+                {'stage', 'published', 'app', 'deviation_pct', 'pass'});
+            mine = R(R.arch == "M1", :);
+            tc.assertNotEmpty(mine);
+            for lang = {'tr', 'en'}
+                g = lang{1};
+                html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), g));
+                sec = regexp(html, '<section class="card" id="validation">.*?</section>', 'match', 'once');
+                tc.assertNotEmpty(sec, g);
+                tc.verifySubstring(sec, esc(gbd.arch.labelWord('M1', g)), g);
+                tc.verifySubstring(sec, esc(L.(['basis_' g])), g);
+                body = regexp(sec, '<tbody>.*</tbody>', 'match', 'once');
+                tc.verifyNumElements(strfind(body, '<tr>'), height(mine), g);
+                src = mine.source;
+                if strcmp(g, 'en')
+                    src = mine.source_en;
+                end
+                for k = 1:height(mine)
+                    tc.verifySubstring(sec, ['<td class="src">' esc(char(src(k))) '</td>'], sprintf('%s %d', g, k));
+                end
+                tc.verifySubstring(sec, '<td class="num">3.125</td>', g);       % the published first stage of the T56
+                for other = {'PT6A', 'CT7', 'pt6_ts1'}                    % the examples of M2, M3 and M4
+                    tc.verifyFalse(contains(sec, other{1}), [g ' ' other{1}]);
+                end
+            end
+            txt = textOf(sec);                                          % the English section
             tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
             for w = asciiTurkish()
                 tc.verifyFalse(contains(txt, w{1}), w{1});

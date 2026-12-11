@@ -36,6 +36,11 @@ function R = flatRating(P_c, T_c, P_req, dT_hot, h, pct)
 %     T_corner_new_dT  the hottest day the rated power is held on, as ISA + dT at h [°C];
 %                      NaN if pct is NaN or not valid
 %     k                the drop of the thermodynamic power [1/°C]
+%     T_c              the corner temperature taken: T_c, or 15 when it is NaN [°C]
+%     T_isa, T_hot     the ISA temperature at h and the hottest day T_isa + dT_hot [°C]
+%     delta            the pressure ratio p(h)/p0 of the airfield [-]
+%     P_th_hot         the thermodynamic power on the hottest day, P_th(T_hot), not
+%                      limited to the rating [kW]
 %     notes            cellstr of note codes: 'flat_corner_assumed'; 'flat_pct_invalid';
 %                      'flat_outside_fit' (the line is used further above the corner than
 %                      its data reach, or above the rated power at altitude);
@@ -107,5 +112,6 @@ end
 
 R = struct('P_avail_hot', P_avail_hot, 'pct_min', pct_min, 'pct_max', pct_max, ...
     'pct_rec', pct_rec, 'status', status, 'P_rated', P_rated, ...
-    'T_corner_new_dT', T_corner_new_dT, 'k', k, 'notes', {notes});
+    'T_corner_new_dT', T_corner_new_dT, 'k', k, 'notes', {notes}, 'T_c', T_c, ...
+    'T_isa', T_isa, 'T_hot', T_hot, 'delta', delta, 'P_th_hot', P_th(T_hot));
 end

@@ -29,6 +29,8 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(txt, ['%' gbd.ui.fmt(R.pct_rec, 'tr', 'Significant', 3)]);
             tc.verifySubstring(txt, ['%' gbd.ui.fmt(R.pct_min, 'tr', 'Significant', 3)]);
             tc.verifySubstring(txt, '895 kW');                              % the flat-rated power
+            tc.verifySubstring(txt, gbd.ui.str('flat_rec_why', 'tr'));      % why the largest
+            tc.verifyFalse(contains(txt, gbd.ui.str('flat_outside_fit', 'tr')));   % sea level
             rec = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, tc.P_req, tc.dT, 0, R.pct_rec);
             tc.verifySubstring(txt, sprintf('ISA+%s °C', gbd.ui.fmt(rec.T_corner_new_dT, 'tr', 'Significant', 3)));
             tc.verifyEqual(char(P.FlatApplyButton.Visible), 'on');
@@ -87,13 +89,23 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifyEqual(char(P.FlatBanner.Visible), 'on');
             tc.verifyEqual(char(P.FlatApplyButton.Visible), 'off');
             txt = bannerText(P);
-            tc.verifySubstring(txt, gbd.ui.fmt(R.P_avail_hot, 'tr'));
+            hot = gbd.ui.fmt(R.P_avail_hot, 'tr', 'Round', 'down');     % as the range shows it
+            tc.verifySubstring(txt, hot);
+            tc.verifySubstring(P.Ranges.P_req_kW.Text, hot);
             tc.verifySubstring(txt, 'yetmez');
             html = P.FlatBannerText.HTMLSource;
             for id = {'P_req_kW', 'dT_hot_C', 'engine_id'}
                 tc.verifySubstring(html, sprintf('<a data-id="%s">', id{1}));
             end
             tc.verifyFalse(contains(html, 'data-id="h_TO_m"'));            % at sea level
+            % each with its direction and bound, as the conflict of the power needed: the
+            % power down to what the engine gives, the hottest day down to where it gives
+            % 1000 kW, ISA + (34 + (1 − 1000/1305)/0.011839 − 15) °C
+            tc.verifySubstring(txt, ['1.000 kW → düşürün: en çok ' hot ' kW']);
+            dTmax = tc.Tc_ct7 + (1 - 1000 / tc.P_ct7) / 0.011839 - 15;
+            tc.verifySubstring(txt, ['40 °C → düşürün: en çok ' ...
+                sprintf('%d', floor(dTmax))]);
+            tc.verifySubstring(txt, strrep(gbd.ui.str('flat_fix_engine', 'tr'), '%s', 'Motor'));
             % a click on a link shows the field of its input
             view = P.FlatBannerText;
             view.HTMLEventReceivedFcn(view, struct('HTMLEventName', 'input', 'HTMLEventData', 'P_req_kW'));
@@ -102,15 +114,19 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             flatLink(P, 'dT_hot_C');
             tc.verifyEqual(P.Highlighted, 'dT_hot_C');
             tc.verifyEmpty(ctx.Errors);
-            % an airfield above sea level is named and can be changed too
+            % an airfield above sea level is named, and offered when a lower one is
+            % enough: 975 kW falls short at 500 m and not at sea level (980.6 kW)
+            ctx.Reg.set('P_req_kW', 975);
             ctx.Reg.set('h_TO_m', 500);
             refresh(ctx);
+            tc.assertEqual(gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, 975, 40, 500, NaN).status, 'insufficient');
             tc.verifySubstring(P.FlatBannerText.HTMLSource, '<a data-id="h_TO_m">');
             tc.verifySubstring(bannerText(P), '500 m pist irtifasında');
+            tc.verifySubstring(bannerText(P), '500 m → düşürün: en çok');
         end
 
         function testPanelTableFromCsv(tc)
-            P = ct7Page(tc, tc.P_req, tc.dT);
+            [P, ctx] = ct7Page(tc, tc.P_req, tc.dT);
             tc.verifyEqual(char(P.FlatPanel.Root.Visible), 'off');           % closed at the start
             press(P.FlatWhatButtons(1));
             tc.verifyEqual(char(P.FlatPanel.Root.Visible), 'on');
@@ -135,8 +151,26 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(lines, ['%' gbd.ui.fmt(R.pct_max, 'tr', 'Significant', 3)]);
             tc.verifySubstring(lines, [gbd.ui.str('flat_row_chosen', 'tr') ': seçilmedi']);
             % the plot: the line of the engine, its rating, the corner and the power needed
-            tc.verifyEqual(numel(findobj(FP.Axes, 'Type', 'line')), 5);
-            tc.verifyEqual(numel(FP.Axes.Legend.String), 5);
+            tc.verifyEqual(numel(findobj(FP.Axes, 'Type', 'line')), 6);
+            tc.verifyEqual(FP.Axes.Legend.String, cellfun(@(id) gbd.ui.str(id, 'tr'), ...
+                {'flat_legend_th', 'flat_legend_own', 'flat_legend_corner_now', 'flat_legend_rated', ...
+                'flat_legend_corner', 'flat_legend_req'}, 'UniformOutput', false));
+            % the power on the hottest day as the allowed range of the power needed shows it
+            hot = gbd.ui.fmt(R.P_avail_hot, 'tr', 'Round', 'down');
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_hot_power', 'tr') ': ' hot ' kW']);
+            tc.verifySubstring(P.Ranges.P_req_kW.Text, hot);
+            tc.verifyEqual(P.Ranges.P_req_kW.Tooltip, gbd.ui.str('ui_tip_range_p_req', 'tr'));
+            % a change of the inputs keeps the selected row and the plot
+            FP.Table.CellSelectionCallback(FP.Table, struct('Indices', [3 2]));
+            axesLines = findobj(FP.Axes, 'Type', 'line');
+            ctx.Reg.set('flat_pct', 20);
+            refresh(ctx);
+            tc.verifySubstring(FP.SourceLabel.Text, E.source(3));
+            tc.verifyFalse(any(isvalid(axesLines)));                    % drawn again: the rating
+            axesLines = findobj(FP.Axes, 'Type', 'line');
+            ctx.Reg.set('n_prop_rpm', ctx.Reg.value('n_prop_rpm') + 10);   % nothing it shows
+            refresh(ctx);
+            tc.verifyTrue(all(isvalid(axesLines)));
             % the second button closes it again
             press(P.FlatWhatButtons(2));
             tc.verifyEqual(char(P.FlatPanel.Root.Visible), 'off');
@@ -192,25 +226,49 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             reg.set('P_req_kW', 800);
             P = page(tc, reg);
             tc.verifySubstring(bannerText(P), gbd.ui.str('flat_corner_assumed', 'tr'));
-            % at an airfield of 4000 m the line is used below the corner, outside its
-            % data: the note shows only when the verdict that stops the user rests on it
+            % at an airfield of 4000 m the CT7 gives delta P_TO = 0.608 · 1305 = 794 kW at its
+            % corner: 895 kW comes only from the line taken below the corner, outside its
+            % data, so the verdict and the hottest day the banner names rest on it
             reg = studyRegistry();
             gbd.lib.applyEngine(reg, 'ct7_9');
             reg.set('h_TO_m', 4000);
             reg.set('P_req_kW', tc.P_req);
             F = gbd.phys.flatRatingOf(reg.toStruct());
             tc.assertEqual(F.R.status, 'recommended');
-            tc.verifyTrue(ismember('flat_outside_fit', F.R.notes));
-            tc.verifyFalse(ismember('flat_outside_fit', F.notes));
+            tc.assertLessThan(F.R.delta * tc.P_ct7, tc.P_req);
+            tc.verifyTrue(F.extrapolated);
+            tc.verifyTrue(ismember('flat_outside_fit', F.notes));
             P = page(tc, reg);
             note = gbd.ui.str('flat_outside_fit', 'tr');
+            tc.verifySubstring(bannerText(P), note);
+            tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_banner_extrapolated', 'tr'), ...
+                gbd.ui.fmt(F.rec.T_corner_new_dT, 'tr', 'Significant', 3)));
+            % at 1500 m the corner power is enough (0.846 · 1305 = 1104 kW): no note
+            reg.set('h_TO_m', 1500);
+            F = gbd.phys.flatRatingOf(reg.toStruct());
+            tc.assertEqual(F.R.status, 'recommended');
+            tc.assertGreaterThanOrEqual(F.R.delta * tc.P_ct7, tc.P_req);
+            tc.verifyFalse(F.extrapolated);
+            tc.verifyFalse(ismember('flat_outside_fit', F.notes));
+            P = page(tc, reg);
             tc.verifyFalse(contains(bannerText(P), note));
-            reg.set('P_req_kW', 0.99 * tc.P_ct7);                   % above the 4000 m power
+            % at 4000 m, above the power the engine gives there: insufficient, the note
+            reg.set('h_TO_m', 4000);
+            reg.set('P_req_kW', 0.99 * tc.P_ct7);
             F = gbd.phys.flatRatingOf(reg.toStruct());
             tc.assertEqual(F.R.status, 'insufficient');
             tc.verifyTrue(ismember('flat_outside_fit', F.notes));
             P = page(tc, reg);
             tc.verifySubstring(bannerText(P), note);
+        end
+
+        function testPanelWithoutEngine(tc)
+            % no engine: no banner, and the panel names that reason
+            P = page(tc, gbd.params.Registry());
+            tc.verifyEqual(char(P.FlatBanner.Visible), 'off');
+            showFlatPanel(P, true);
+            tc.verifyEqual(P.FlatPanel.Summary.Text, gbd.ui.str('flat_status_no_engine', 'tr'));
+            tc.verifyEmpty(findobj(P.FlatPanel.Axes, 'Type', 'line'));
         end
 
         function testTraceEntryOfTheRating(tc)

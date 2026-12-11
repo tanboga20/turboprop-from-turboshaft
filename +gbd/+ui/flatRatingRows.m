@@ -8,6 +8,9 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %     none    the text in lang a NaN value is shown as: "girilmedi" (not given) for a
 %             value that waits for an input, "seçilmedi" (none chosen) for the rating
 %             and what follows from it, "yok" (none) for a recommendation there is not
+%     round   the rounding its number is shown with (gbd.ui.fmt 'Round'): 'down' for the
+%             power the engine gives on the hottest day, the upper bound of the power
+%             the aircraft may need, as its allowed range shows it; 'nearest' otherwise
 %   in this order: the state (flat_status_*), the hottest day above ISA and the power the
 %   engine gives on it, the smallest and the largest rating, the recommended and the
 %   chosen one, the flat-rated power, the hottest day it is held on, the take-off torque,
@@ -19,7 +22,7 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %   that of 'flat_beyond_examples' names the largest derating of the real examples). No
 %   rows and no notes without an engine (F.engine false).
 
-rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {});
+rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {});
 notes = {};
 if ~F.engine
     return
@@ -38,7 +41,7 @@ chosen = T.flat_none_chosen;
 none = T.flat_none;
 add('flat_row_status', T.(['flat_status_' R.status]), '', '');
 add('flat_row_hot_day', value('dT_hot_C'), '°C', notGiven);
-add('flat_row_hot_power', R.P_avail_hot, 'kW', notGiven);
+add('flat_row_hot_power', R.P_avail_hot, 'kW', notGiven, 'down');
 add('flat_row_min', value('flat_pct_min'), '%', notGiven);
 add('flat_row_max', value('flat_pct_max'), '%', notGiven);
 add('flat_row_rec', R.pct_rec, '%', none);
@@ -50,15 +53,16 @@ add('flat_row_torque_limit', value('T_lim_rated_Nm'), 'N·m', notGiven);
 add('flat_row_design_torque', value('T_design_Nm'), 'N·m', notGiven);
 add('flat_row_k', R.k, '1/°C', '');
 
-    function add(id, v, unit, noneText)
-        rows(end + 1) = struct('label', T.(id), 'value', v, 'unit', unit, 'none', noneText);
+    function add(id, v, unit, noneText, direction)
+        if nargin < 5
+            direction = 'nearest';
+        end
+        rows(end + 1) = struct('label', T.(id), 'value', v, 'unit', unit, 'none', noneText, ...
+            'round', direction);
     end
 
     function x = value(id)
         % The value of id in S, NaN when it is not known.
-        x = NaN;
-        if isfield(S, id) && isnumeric(S.(id)) && isscalar(S.(id))
-            x = double(S.(id));
-        end
+        x = gbd.params.numberOf(S, id);
     end
 end

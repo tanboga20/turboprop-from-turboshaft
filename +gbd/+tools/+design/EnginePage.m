@@ -29,11 +29,14 @@ classdef EnginePage < gbd.tools.Page
 %   Flat rating. Above step 1 a banner (FlatBanner) says, once the engine and the power
 %   the aircraft needs are given, what the flat rating of the inputs is
 %   (gbd.phys.flatRatingOf): 'recommended', the allowed range, the recommended rating
-%   with its flat-rated power and the hottest day it holds it on, and "Önerileni uygula"
-%   (FlatApplyButton), which enters the recommended rating with the source "öneri"
-%   (enterRecommended); 'insufficient', the most the engine gives on the hottest day
-%   against the power needed, with links to the inputs that can change it (the power,
-%   the hottest day, the airfield when it is above sea level, the engine);
+%   with its flat-rated power and the hottest day it holds it on, why it is the largest
+%   (flat_rec_why), that hottest day marked when only the line below the corner gives it
+%   (flat_banner_extrapolated), and "Önerileni uygula" (FlatApplyButton), which enters
+%   the recommended rating with the source "öneri" (enterRecommended); 'insufficient',
+%   the most the engine gives on the hottest day (rounded down, as the allowed range of
+%   the power needed shows it) against the power needed, with what resolves it as the
+%   conflict of the power needed words it: each input a link with the direction and its
+%   bound, then a more powerful engine;
 %   'needs_hot_day', links to the hottest day and the airfield. No banner without the
 %   engine or the power needed, nor when no rating is needed. Its text (FlatBannerText,
 %   HTML) adds the chosen rating and the notes that apply (gbd.ui.flatRatingRows). The
@@ -394,7 +397,11 @@ classdef EnginePage < gbd.tools.Page
                 end
                 P.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', P.MUTED), r, 3);
                 P.Ranges.(d.id) = place(uilabel(g, 'FontSize', 11, 'FontColor', P.FAINT), r, 4);
-                bindText(P, P.Ranges.(d.id), 'Tooltip', 'ui_tip_range');
+                tip = 'ui_tip_range';
+                if strcmp(d.id, 'P_req_kW')         % its upper bound: the engine on the hottest day
+                    tip = 'ui_tip_range_p_req';
+                end
+                bindText(P, P.Ranges.(d.id), 'Tooltip', tip);
             end
             P.Fields.(d.id) = h;
         end
@@ -633,24 +640,37 @@ classdef EnginePage < gbd.tools.Page
             switch R.status
                 case 'recommended'
                     kind = 'recommended';
-                    paragraphs{1} = esc(sprintf(T.flat_banner_recommended, pct(R.pct_min), ...
-                        pct(R.pct_max), pct(R.pct_rec), f(F.rec.P_rated), dT(F.rec.T_corner_new_dT)));
+                    % the range, the recommended rating and why it is the largest; a
+                    % hottest day the line gives only below the corner is marked so
+                    paragraphs{1} = [sprintf(T.flat_banner_recommended, pct(R.pct_min), ...
+                        pct(R.pct_max), pct(R.pct_rec), f(F.rec.P_rated), dT(F.rec.T_corner_new_dT)), ...
+                        ' ' T.flat_rec_why];
+                    if F.extrapolated
+                        paragraphs{1} = [paragraphs{1} ' ' ...
+                            sprintf(T.flat_banner_extrapolated, dT(F.rec.T_corner_new_dT))];
+                    end
+                    paragraphs{1} = esc(paragraphs{1});
                     if ~isnan(R.T_corner_new_dT)
-                        paragraphs{2} = esc(sprintf(T.flat_banner_chosen, pct(F.pct), f(R.P_rated), ...
-                            dT(R.T_corner_new_dT)));
+                        paragraphs{2} = sprintf(T.flat_banner_chosen, pct(F.pct), f(R.P_rated), ...
+                            dT(R.T_corner_new_dT));
+                        if F.chosenExtrapolated
+                            paragraphs{2} = [paragraphs{2} ' ' ...
+                                sprintf(T.flat_banner_extrapolated, dT(R.T_corner_new_dT))];
+                        end
+                        paragraphs{2} = esc(paragraphs{2});
                     end
                 case 'insufficient'
                     kind = 'stop';
                     h = S.h_TO_m;
                     airfield = '';
-                    links = {'P_req_kW', 'dT_hot_C', 'engine_id'};
                     if h > 0
                         airfield = [' ' sprintf(T.flat_banner_altitude, f(h))];
-                        links = {'P_req_kW', 'dT_hot_C', 'h_TO_m', 'engine_id'};
                     end
+                    % the most the engine gives, rounded down as the allowed range of the
+                    % power needed shows it
                     paragraphs{1} = esc(sprintf(T.flat_banner_insufficient, f(S.dT_hot_C), airfield, ...
-                        f(R.P_avail_hot), f(S.P_req_kW)));
-                    paragraphs{2} = sprintf(esc(T.flat_banner_change), linkList(P, links, lang));
+                        gbd.ui.fmt(R.P_avail_hot, lang, 'Round', 'down'), f(S.P_req_kW)));
+                    paragraphs{2} = sprintf(esc(T.flat_banner_change), fixList(P, lang));
                 otherwise                       % 'needs_hot_day'
                     kind = 'info';
                     paragraphs{1} = sprintf(esc(T.flat_banner_needs_hot_day), ...
@@ -661,6 +681,62 @@ classdef EnginePage < gbd.tools.Page
                 'UniformOutput', false)];
             paragraphs(1:end - numel(notes)) = cellfun(@(s) ['<p>' s '</p>'], ...
                 paragraphs(1:end - numel(notes)), 'UniformOutput', false);
+        end
+
+        function s = fixList(P, lang)
+            % What resolves an engine that falls short, as the conflict of the power the
+            % aircraft needs words it (Registry.explain): each input that resolves it
+            % alone, a link with its value, the direction and the allowed bound (rounded
+            % inward) or the choices; "or" between them. A more powerful engine closes
+            % the list unless the choice of an engine is among them. Without the
+            % conflict (not yet in the registry), the links to the power needed, the
+            % hottest day, the airfield above sea level and the engine.
+            reg = P.Model.Reg;
+            defs = P.Model.Defs;
+            T = gbd.ui.str(lang);
+            esc = @gbd.ui.esc;
+            p = [];
+            C = reg.conflicts();
+            if ~isempty(C) && any(strcmp({C.id}, 'P_req_kW'))
+                p = reg.explain('P_req_kW');
+            end
+            if isempty(p) || isempty(p.fixes)
+                ids = {'P_req_kW', 'dT_hot_C', 'engine_id'};
+                if reg.value('h_TO_m') > 0
+                    ids = {'P_req_kW', 'dT_hot_C', 'h_TO_m', 'engine_id'};
+                end
+                s = linkList(P, ids, lang);
+                return
+            end
+            items = {};
+            for fx = reshape(p.fixes, 1, [])
+                d = defs(strcmp({defs.id}, fx.id));
+                name = sprintf('<a data-id="%s">%s</a>', fx.id, esc(d.(['label_' lang])));
+                unit = '';
+                if ~any(strcmp(d.unit, {'', '–', '-'}))
+                    unit = [' ' d.unit];
+                end
+                v = reg.value(fx.id);
+                switch fx.direction
+                    case {'down', 'up'}
+                        items{end + 1} = sprintf(esc(T.(['ui_fix_' fx.direction])), name, ...
+                            esc([gbd.ui.fmt(v, lang) unit]), ...
+                            esc([gbd.ui.fmt(fx.bound, lang, 'Round', fx.direction) unit])); %#ok<AGROW>
+                    case 'choose'
+                        names = cellfun(@(c) gbd.ui.choiceName(fx.id, c, lang), fx.choices, ...
+                            'UniformOutput', false);
+                        items{end + 1} = sprintf(esc(T.ui_fix_choose), name, ...
+                            esc(gbd.ui.choiceName(fx.id, v, lang)), esc(strjoin(names, ', '))); %#ok<AGROW>
+                    otherwise
+                        items{end + 1} = name; %#ok<AGROW>
+                end
+            end
+            if ~any(strcmp({p.fixes.id}, 'engine_id'))
+                d = defs(strcmp({defs.id}, 'engine_id'));
+                items{end + 1} = sprintf(esc(T.flat_fix_engine), ...
+                    sprintf('<a data-id="engine_id">%s</a>', esc(d.(['label_' lang]))));
+            end
+            s = strjoin(items, ['; ' esc(T.ui_fix_or) ' ']);
         end
 
         function s = linkList(P, ids, lang)

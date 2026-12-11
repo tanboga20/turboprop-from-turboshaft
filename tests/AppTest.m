@@ -86,7 +86,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.ResultCard.HTMLSource, 'M1, kaçık helisel birinci kademe');
             tc.verifySubstring(app.ResultCard.HTMLSource, esc(gbd.ui.str('sum_offset', 'tr')));
             tc.verifySubstring(app.Header.HTMLSource, 'kaçık birinci kademe');
-            tc.verifySubstring(app.Header.HTMLSource, gbd.ui.str('arch_label_experimental', 'tr'));
+            tc.verifySubstring(app.Header.HTMLSource, gbd.arch.labelWord('M1', 'tr'));      % the label data/labels.csv records
             tc.verifyFalse(contains(app.Header.HTMLSource, 'helisel'));
             tc.verifyFalse(contains(app.ResultCard.HTMLSource, 'ofset'));
             % the study's own architecture keeps the study's assumptions: no notice
@@ -924,7 +924,7 @@ classdef AppTest < matlab.unittest.TestCase
             d = gbd.arch.m1.describe(res.R.best, 'tr');
             tc.verifyEqual([t.name, t.axis, t.rotation, t.status, t.rank, t.mass, t.dm, t.label, t.reason], ...
                 string({d.short, T.arch_axis_offset, T.arch_rotation_opposite, T.arch_status_ranked, '1', ...
-                '78,71', '0,00', T.arch_label_experimental, ''}));
+                '78,71', '0,00', gbd.arch.labelWord('M1', 'tr'), ''}));
             tc.verifyEqual(highlightedRows(app), 1);
             tc.verifyEmpty(regexp(strjoin(t{1, :}, ' '), '[a-z]+_[a-z]', 'once'));
         end

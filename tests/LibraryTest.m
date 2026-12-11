@@ -139,20 +139,21 @@ classdef LibraryTest < matlab.unittest.TestCase
         end
 
         function testLabelsReadAndUnknownCodeIsExperimental(tc)
-            % data/labels.csv holds one row for each of M0 to M4, every one experimental
-            % until validated against a real example; a code without a row is
-            % experimental too and raises no error
+            % data/labels.csv holds one row for each of M0 to M4, its label validated or
+            % experimental with its basis in both languages (the validation writes them:
+            % ValidationTest checks the rule); a code without a row is experimental too
+            % and raises no error
             root = fileparts(fileparts(mfilename('fullpath')));
             T = gbd.lib.readLibrary(fullfile(root, 'data', 'labels.csv'), {});
             tc.verifyEqual(T.Properties.VariableNames, {'arch', 'label', 'basis_tr', 'basis_en'});
             tc.verifyEqual(cellstr(T.arch)', {'M0', 'M1', 'M2', 'M3', 'M4'});
-            tc.verifyTrue(all(T.label == "experimental"));
             for code = cellstr(T.arch)'
                 L = gbd.arch.label(code{1});
                 tc.verifyEqual(fieldnames(L)', {'label', 'basis_tr', 'basis_en'}, code{1});
-                tc.verifyEqual(L.label, 'experimental', code{1});
-                tc.verifyEqual(L.basis_tr, 'Henüz gerçek bir örnekle doğrulanmadı', code{1});
-                tc.verifyEqual(L.basis_en, 'Not yet validated against a real example', code{1});
+                tc.verifyTrue(any(strcmp(L.label, {'validated', 'experimental'})), code{1});
+                tc.verifyEqual(L.label, char(T.label(T.arch == code{1})), code{1});
+                tc.verifyNotEmpty(L.basis_tr, code{1});
+                tc.verifyNotEmpty(L.basis_en, code{1});
             end
             L = gbd.arch.label('S1');
             tc.verifyEqual(L.label, 'experimental');

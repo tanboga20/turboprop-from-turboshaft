@@ -16,7 +16,10 @@ function file = writeHtml(res, folder, lang)
 %   assumptions, not scaled, when the case leaves the T700 study, and the CS 23 sentence
 %   when MTOW_kg is above 8,618 kg) with its summary
 %   (gbd.report.summaryText), in an automatic run the comparison of its architectures,
-%   the inputs and constraints of the run (each parameter by input step, from
+%   when an architecture is shown its validation (section validation: the word of its
+%   label, its basis and its rows of the validation record data/validation.csv, the
+%   recorded basis of the label, which make_validation writes; static data, the run is
+%   not compared with it), the inputs and constraints of the run (each parameter by input step, from
 %   gbd.params.definitions, res.params and res.sources: its label and id, value, unit and
 %   source; a derived value is marked computed, with its formula as text), the list of
 %   steps with their checks' verdict and one section per trace entry, in trace order
@@ -75,7 +78,7 @@ end
 
 hidden = hiddenCandidates(res);
 body = {header(res, lang, T), summary(res, lang, T), comparison(res, hidden, lang, T), ...
-    parameters(res, lang, T), contents(E, lang, T)};
+    validation(res, lang, T), parameters(res, lang, T), contents(E, lang, T)};
 for k = 1:numel(E)
     body{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, '')); %#ok<AGROW>
 end
@@ -155,6 +158,61 @@ end
 s = sprintf(['<section class="card" id="arch-compare">\n<h2>%s</h2>\n<table>\n%s\n<tbody>\n%s' ...
     '</tbody>\n</table>\n<p class="muted">%s</p>\n</section>\n'], esc(T.html_compare), head, ...
     [rows{:}], esc(T.html_compare_note));
+end
+
+function s = validation(res, lang, T)
+% The validation of the architecture shown (section validation): the word of its label
+% and its basis (gbd.arch.label), then its rows of the validation record
+% data/validation.csv: example, run, stage, value, published, app, unit, deviation [%],
+% result and source (source_en on the English page). The record is static data, the
+% recorded basis of the label: this run is not compared with it. Nothing when no
+% architecture is shown.
+s = '';
+if isempty(res.arch)
+    return
+end
+L = gbd.arch.label(res.arch);
+head = sprintf(['<section class="card" id="validation">\n<h2>%s</h2>\n<p><strong>%s:</strong> %s</p>\n' ...
+    '<p><strong>%s:</strong> %s</p>\n'], esc(T.html_validation), esc(T.html_label), ...
+    esc(gbd.arch.labelWord(res.arch, lang)), esc(T.html_label_basis), esc(L.(['basis_' lang])));
+root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
+R = gbd.lib.readLibrary(fullfile(root, 'data', 'validation.csv'), ...
+    {'stage', 'published', 'app', 'deviation_pct', 'pass'});
+R = R(R.arch == res.arch, :);
+if isempty(R)
+    s = sprintf('%s<p class="muted">%s</p>\n</section>\n', head, esc(T.html_validation_none));
+    return
+end
+E = gbd.lib.examples();
+cols = sprintf(['<thead><tr><th>%s</th><th>%s</th><th class="num">%s</th><th>%s</th><th class="num">%s</th>' ...
+    '<th class="num">%s</th><th>%s</th><th class="num">%s</th><th>%s</th><th>%s</th></tr></thead>'], ...
+    esc(T.html_example), esc(T.html_run), esc(T.html_stage), esc(T.html_quantity), esc(T.html_published), ...
+    esc(T.html_app), esc(T.html_unit), esc([T.html_deviation ' [%]']), esc(T.html_result), esc(T.html_source));
+rows = cell(1, height(R));
+for k = 1:height(R)
+    name = E.value(E.example == R.example(k) & E.param == "name_" + lang);
+    if isempty(name)
+        name = T.(['val_case_' char(R.example(k))]);   % a stage-level case: its dictionary name
+    end
+    result = '—';
+    if R.pass(k) == 1
+        result = T.html_pass;
+    elseif R.pass(k) == 0
+        result = T.html_fail;
+    end
+    src = R.source(k);
+    if strcmp(lang, 'en')
+        src = R.source_en(k);
+    end
+    rows{k} = sprintf(['<tr><td>%s</td><td>%s</td><td class="num">%s</td><td>%s</td><td class="num">%s</td>' ...
+        '<td class="num">%s</td><td class="unit">%s</td><td class="num">%s</td><td>%s</td>' ...
+        '<td class="src">%s</td></tr>\n'], esc(name), esc(T.(['val_run_' char(R.run(k))])), ...
+        numHtml(R.stage(k), @pointText), esc(T.(['val_q_' char(R.quantity(k))])), ...
+        numHtml(R.published(k), @pointText), numHtml(R.app(k), @pointText), esc(R.unit(k)), ...
+        numHtml(R.deviation_pct(k), @pointText), esc(result), esc(src));
+end
+s = sprintf('%s<table>\n%s\n<tbody>\n%s</tbody>\n</table>\n<p class="muted">%s</p>\n</section>\n', ...
+    head, cols, [rows{:}], esc(T.html_validation_note));
 end
 
 function s = nameOf(c, res, lang)

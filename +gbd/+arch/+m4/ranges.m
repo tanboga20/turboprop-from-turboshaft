@@ -6,9 +6,9 @@ function r = ranges()
 %   zr = zs + 2 zp teeth (no profile shift). At least 17 teeth on the sun and the
 %   planet: a spur gear without profile shift is free of undercut from 2/sin^2(alpha_n) =
 %   17.1 teeth on at alpha_n = 20 deg, so 17 teeth are marginally undercut (Dudley's
-%   Handbook of Practical Gear Design and Manufacture, 4th edition, chapter 9). The
-%   upper ends, 60 and 70, are an assumption of the app (70 is also the upper end of
-%   the planets of M1, legacy rgb_inputs.zp_range).
+%   Handbook of Practical Gear Design and Manufacture, 4th edition, section 9.1.2,
+%   p. 484). The upper ends, 60 and 70, are an assumption of the app (70 is also the
+%   upper end of the planets of M1, legacy rgb_inputs.zp_range).
 %   r.c_min is the smallest clearance between neighbouring planet tips, in modules:
 %   rgb_inputs.tip_clear_min (1.0), as in M1.
 %   gbd.arch.m4.run searches these ranges (gbd.arch.stage.planetarySets); the window of

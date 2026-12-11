@@ -23,9 +23,9 @@ bolt_src_Phi;"İşletme yükünün cıvataya geçen payı, Φ = n ΦK (Springer 
 bolt_in_bolt_mode;Yükleme;Loading
 bolt_src_bolt_mode;"Eksenel: cıvata başına eksenel işletme yükü; bağlantı ayrılmamalı. Flanş: moment flanş yüzeyinde sürtünmeyle geçer; kayma denetlenir (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527, (15.20)).";"Axial: an axial working load per bolt; the joint must not open. Flange: the torque passes by friction at the flange faces; slip is checked (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 527, (15.20))."
 bolt_in_FA_N;Eksenel işletme yükü;Axial working load
-bolt_src_FA_N;"Cıvata başına. 10.000 N: örnek değer, uygulamanın varsayımı. Aralık 0–10⁷ N: uygulamanın geniş sınırı; 0 yüksüz bağlantı.";"Per bolt. 10,000 N: a sample value, the app's assumption. Range 0–10⁷ N: the app's wide limit; 0 for a joint without load."
+bolt_src_FA_N;"Cıvata başına. 10.000 N: örnek değer, uygulamanın varsayımı. Aralık 0–10⁷ N: uygulamanın geniş sınırı; 0 yüksüz bağlantı. Flanşta momentin ve itkinin cıvata başına payı: FA = 4 M/(n Dt) + F/n.";"Per bolt. 10,000 N: a sample value, the app's assumption. Range 0–10⁷ N: the app's wide limit; 0 for a joint without load. In a flange, the share of a moment and a thrust per bolt: FA = 4 M/(n Dt) + F/n."
 bolt_in_Tf_Nm;Flanşın momenti;Flange torque
-bolt_src_Tf_Nm;Çalışmanın (T700) pervane momenti. Aralık 0–10⁷ N·m: uygulamanın geniş sınırı.;The propeller torque of the study (T700). Range 0–10⁷ N·m: the app's wide limit.
+bolt_src_Tf_Nm;"Çalışmanın geçici momenti: pervane momenti 5027,42 N·m çarpı 1,375 (20 s süren geçici tork, gereksinim LD-01; tasarımın aşırı yük katsayısı). Aralık 0–10⁷ N·m: uygulamanın geniş sınırı.";"The study's transient torque: the propeller torque, 5027.42 N·m, times 1.375 (the transient torque for 20 s, requirement LD-01; the design's overload factor). Range 0–10⁷ N·m: the app's wide limit."
 bolt_in_nb;Cıvata sayısı;Number of bolts
 bolt_src_nb;12: örnek flanş, uygulamanın varsayımı. Aralık 1–100: uygulamanın sınırı, en az bir cıvata.;12: a sample flange, the app's assumption. Range 1–100: the app's limit, at least one bolt.
 bolt_in_Dt_mm;Cıvata dairesinin çapı;Bolt circle diameter
@@ -33,7 +33,7 @@ bolt_src_Dt_mm;160 mm: örnek flanş, uygulamanın varsayımı. Aralık 1–5000
 bolt_in_muT;Flanş yüzeyinin sürtünme katsayısı;Friction coefficient of the flange faces
 bolt_src_muT;"0,1: kuru çelik–çelik ara yüzeyin kitaptaki aralığının alt ucu (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527: 0,1–0,15); kayma kontrolünde küçük sürtünme güvenli taraftır. Aralık 0,02–1: uygulamanın sınırı, yağlı ile kuru yüzey arası.";"0.1: the lower end of the book's range for a dry steel–steel interface (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 527: 0.1–0.15); for a slip check the smaller friction is the safe side. Range 0.02–1: the app's limit, from oiled to dry faces."
 bolt_in_SH;Kaymaya karşı güvenlik;Adhesion safety factor
-bolt_src_SH;"1,3: statik yükte en az değer; değişken yükte (örneğin pervane momenti) 1,5 (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527–528, (15.20)). Aralık 1–3: uygulamanın sınırı, en az güvenliksiz denge.";"1.3: the least value under static load; 1.5 under dynamic load (a propeller torque, for instance) (Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 527–528, (15.20)). Range 1–3: the app's limit, at least the balance without safety."
+bolt_src_SH;"1,5: değişken yükte (pervane momenti gibi) en az değer; statik yükte 1,3 (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527–528, (15.20)). Aralık 1–3: uygulamanın sınırı, en az güvenliksiz denge.";"1.5: the least value under a fluctuating load (a propeller torque, for instance); 1.3 under static load (Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 527–528, (15.20)). Range 1–3: the app's limit, at least the balance without safety."
 choice_thread_M5;M5 × 0,8;M5 × 0.8
 choice_thread_M6;M6 × 1;M6 × 1
 choice_thread_M8;M8 × 1,25;M8 × 1.25
@@ -106,10 +106,13 @@ bolt_overload_action;%s: en çok %s N’ye azaltın ya da daha büyük bir diş 
 bolt_separation_msg;Kalan sıkma kuvveti FKR = %s N: bağlantı işletme yükü altında ayrılır.;The residual clamp load FKR = %s N: the joint opens under the working load.
 bolt_separation_action;%s: %s N’nin altına azaltın (FM,min/(1 − Φ)) ya da ön yükü artırın (daha büyük diş ya da sınıf, daha küçük αA).;%s: decrease it below %s N (FM,min/(1 − Φ)) or increase the preload (a larger thread or class, a smaller αA).
 bolt_slip_msg;Kalan sıkma kuvveti FKR = %s N, momenti sürtünmeyle geçirmek için gereken FK,req = %s N’nin altında: flanş kayar.;The residual clamp load FKR = %s N is below the FK,req = %s N needed to pass the torque by friction: the flange slips.
-bolt_slip_action;%s: en az %s’e artırın (izinli en çok %s) ya da daha büyük bir diş ya da sınıf seçin.;%s: increase it to at least %s (allowed up to %s) or choose a larger thread or class.
+bolt_slip_action;%s: en az %s’e artırın (bölüm dairesine baş başa en çok %s cıvata sığar) ya da daha büyük bir diş ya da sınıf seçin.;%s: increase it to at least %s (at most %s heads fit on the bolt circle, side by side), or choose a larger thread or class.
+bolt_slip_action_circle;Daha büyük bir diş ya da sınıf seçin: bu cıvatayla %s cıvata gerekir, bölüm dairesine baş başa en çok %s sığar. Ya da %s: en az %s mm’ye artırın, %s cıvatayla.;Choose a larger thread or class: with this bolt %s bolts are needed, while at most %s heads fit on the bolt circle, side by side. Or %s: increase it to at least %s mm, with %s bolts.
 bolt_slip_action_none;Kalan sıkma kuvveti sıfırın altında: cıvata sayısı yetmez. Ön yükü artırın (daha büyük diş ya da sınıf) ya da şunu azaltın: %s.;The residual clamp load is below zero: no number of bolts helps. Increase the preload (a larger thread or class) or decrease %s.
 bolt_custom_friction_msg;"%s = %s yalnız “özel” sürtünme sınıfında kullanılır; şimdi sınıfın alt ucu %s kullanılıyor.";"%s = %s is used only with the “custom” friction class; the lower end of the class, %s, is used now."
 bolt_custom_friction_action;Bu değeri kullanmak için sürtünme sınıfını “özel” seçin.;Choose the “custom” friction class to use this value.
+bolt_nu_rule_msg;"Ek cıvata kuvveti sınırı 0,1 · akma kuvveti, montajda akma sınırının %%90’ı (ν = 0,9) için konmuştur; burada ν = %s.";"The limit of the additional bolt force, 0.1 × yield force, is stated for 90 %% of the yield point at assembly (ν = 0.9); here ν = %s."
+bolt_nu_rule_action;%s: 0,9 girin ya da ek cıvata kuvvetini bu değerle ayrıca değerlendirin.;%s: enter 0.9, or judge the additional bolt force for this value separately.
 bolt_headline;Sıkma torku;Tightening torque
 bolt_summary;%s, %s: sıkma torku %s N·m, montaj ön yükü %s N.;%s, %s: tightening torque %s N·m, assembly preload %s N.
 bolt_summary_none;Sıkma torku hesaplanamadı: %s;The tightening torque could not be computed: %s

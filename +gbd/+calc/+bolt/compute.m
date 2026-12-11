@@ -21,8 +21,11 @@ function out = compute(in)
 %   of the yield force left in service once 90 % is used at assembly), separation
 %   (F_KR > 0; axial mode), slip (F_KR >= F_K,req; flange mode). A check whose inputs are at fault is not evaluated
 %   and names them. Warnings: bolt_overload (on thread), bolt_separation (on FA_N),
-%   bolt_slip (on nb, with the number of bolts needed), bolt_custom_friction (info, on
-%   muG or muK given outside the custom class). The headline is the tightening torque
+%   bolt_slip (on nb, with the number of bolts needed, when that many heads fit on the
+%   bolt circle, n <= pi D_t/d_w; otherwise on thread: a larger thread or class, or the
+%   least bolt circle that takes enough bolts), bolt_custom_friction (info, on
+%   muG or muK given outside the custom class), bolt_nu_rule (info, on nu other than
+%   0.9, the utilisation (15.58) is stated for). The headline is the tightening torque
 %   M_A [N·m] of the thread mechanics; the approximate form is a row of its own. Every
 %   text comes from data/strings/bolt.csv.
 
@@ -129,6 +132,11 @@ if strcmp(c.state, 'finding')
     warnings(end + 1) = gbd.calc.warn('bolt_overload', 'thread', 'warning', ...
         say('bolt_overload_msg', F_SA, F_SAlim), say('bolt_overload_action', label.FA_N, down(F_SAlim / Phi), F_SAlim));
 end
+% (15.58) is stated for the assembly at 90 % of the yield point
+if ok('nu') && abs(v('nu') - 0.9) > 1e-9
+    warnings(end + 1) = gbd.calc.warn('bolt_nu_rule', 'nu', 'info', say('bolt_nu_rule_msg', v('nu')), ...
+        say('bolt_nu_rule_action', label.nu));
+end
 c = checks(strcmp({checks.id}, 'separation'));
 if ~isempty(c) && strcmp(c.state, 'finding')
     warnings(end + 1) = gbd.calc.warn('bolt_separation', 'FA_N', 'warning', ...
@@ -136,12 +144,28 @@ if ~isempty(c) && strcmp(c.state, 'finding')
 end
 c = checks(strcmp({checks.id}, 'slip'));
 if ~isempty(c) && strcmp(c.state, 'finding')
+    % n D_t F_KR has to reach K = 2000 T S_H/mu_T; at most pi D_t/d_w heads fit on the
+    % bolt circle (heads touching, d_w the head's bearing diameter)
+    field = 'nb';
     if F_KR > 0
-        action = say('bolt_slip_action', label.nb, ceil(F_Kreq * v('nb') / F_KR), def.nb.hi);
+        K = 2000 * v('Tf_Nm') * v('SH') / (v('muT') * F_KR);
+        need = ceil(K / v('Dt_mm'));
+        fit = min(floor(pi * v('Dt_mm') / dw), def.nb.hi);
+        if need <= fit
+            action = say('bolt_slip_action', label.nb, need, fit);
+        else
+            % the least whole-millimetre circle on which enough heads fit
+            Dt = ceil(sqrt(K * dw / pi));
+            while min(floor(pi * Dt / dw), def.nb.hi) * Dt < K && Dt < def.Dt_mm.hi
+                Dt = Dt + 1;
+            end
+            field = 'thread';
+            action = say('bolt_slip_action_circle', need, fit, label.Dt_mm, Dt, ceil(K / Dt));
+        end
     else
         action = say('bolt_slip_action_none', label.FA_N);
     end
-    warnings(end + 1) = gbd.calc.warn('bolt_slip', 'nb', 'warning', say('bolt_slip_msg', F_KR, F_Kreq), action);
+    warnings(end + 1) = gbd.calc.warn('bolt_slip', field, 'warning', say('bolt_slip_msg', F_KR, F_Kreq), action);
 end
 if ok('friction_class') && ~custom
     for id = {'muG', 'muK'}
@@ -162,32 +186,32 @@ B = 'Springer Handbook of Mechanical Engineering (2021), 15.2.3';
 ISO = 'BS ISO 724:2023, 5; BS ISO 68-1:2023, 5';
 rows = gbd.calc.row();
 rows = addRow(rows, 'd', 'd', d, 'mm', say('bolt_m_d'), 'ISO 261');
-rows = addRow(rows, 'P', 'P', P, 'mm', say('bolt_m_P'), 'ISO 261, kaba diş');
+rows = addRow(rows, 'P', 'P', P, 'mm', say('bolt_m_P'), 'ISO 261');
 rows = addRow(rows, 'd2', 'd_2', t.d2, 'mm', say('bolt_m_d2'), ISO);
 rows = addRow(rows, 'd3', 'd_3', t.d3, 'mm', say('bolt_m_d3'), ISO);
-rows = addRow(rows, 'd0', 'd_0', t.d0, 'mm', say('bolt_m_d0'), 'ISO 898-1, gerilme kesiti');
-rows = addRow(rows, 'As', 'A_s', t.As, 'mm²', say('bolt_m_As'), 'ISO 898-1, gerilme kesiti');
-rows = addRow(rows, 'DKm', 'D_{Km}', DKm, 'mm', say('bolt_m_DKm'), [B ', s. 534, (15.53); ISO 4017; ISO 273']);
-friction = 'Würth, DINO teknik bölüm, Tab. 3 (VDI 2230-1 sürtünme sınıfları)';
+rows = addRow(rows, 'd0', 'd_0', t.d0, 'mm', say('bolt_m_d0'), 'ISO 898-1');
+rows = addRow(rows, 'As', 'A_s', t.As, 'mm²', say('bolt_m_As'), 'ISO 898-1');
+rows = addRow(rows, 'DKm', 'D_{Km}', DKm, 'mm', say('bolt_m_DKm'), [B ', 534, (15.53); ISO 4017; ISO 273']);
+friction = 'Würth, DINO, Tab. 3 (VDI 2230-1)';
 if custom
-    friction = 'kullanıcının değeri';
+    friction = 'VDI 2230-1';
 end
 rows = addRow(rows, 'mu', '\mu_G', muG, '–', say('bolt_m_mu'), friction);
 rows = addRow(rows, 'muK', '\mu_K', muK, '–', say('bolt_m_muK'), friction);
 rows = addRow(rows, 'Rp02', 'R_{p0.2}', Rp02, 'MPa', say('bolt_m_Rp02'), 'ISO 898-1');
-rows = addRow(rows, 'F_M', 'F_M', r.F_M, 'N', say('bolt_m_F_M'), ['VDI 2230-1; ' B ', s. 535, (15.56), (15.57)']);
-rows = addRow(rows, 'M_A', 'M_A', r.M_A, 'N·m', say('bolt_m_M_A'), [B ', s. 523, (15.19); s. 533–535, (15.49)–(15.54)']);
+rows = addRow(rows, 'F_M', 'F_M', r.F_M, 'N', say('bolt_m_F_M'), ['VDI 2230-1; ' B ', 535, (15.56), (15.57)']);
+rows = addRow(rows, 'M_A', 'M_A', r.M_A, 'N·m', say('bolt_m_M_A'), [B ', 523, (15.19); 533–535, (15.49)–(15.54)']);
 rows = addRow(rows, 'M_A_apx', 'M_{A,apx}', r.M_A_apx, 'N·m', ...
-    say('bolt_m_M_A_apx', twoDigits(100 * abs(r.M_A_apx / r.M_A - 1))), [B ', s. 535, (15.55)']);
-rows = addRow(rows, 'F_Mmin', 'F_{M,min}', F_Mmin, 'N', say('bolt_m_F_Mmin'), [B ', s. 531, (15.42)']);
-rows = addRow(rows, 'F_S', 'F_S', F_S, 'N', say('bolt_m_F_S'), [B ', s. 532, (15.43), (15.47)']);
+    say('bolt_m_M_A_apx', twoDigits(100 * abs(r.M_A_apx / r.M_A - 1))), [B ', 535, (15.55)']);
+rows = addRow(rows, 'F_Mmin', 'F_{M,min}', F_Mmin, 'N', say('bolt_m_F_Mmin'), [B ', 531, (15.42)']);
+rows = addRow(rows, 'F_S', 'F_S', F_S, 'N', say('bolt_m_F_S'), [B ', 532, (15.43), (15.47)']);
 rows = addRow(rows, 'F_02', 'F_{0.2}', F_02, 'N', say('bolt_m_F_02'), 'ISO 898-1, As Rp0,2');
 rows = addRow(rows, 'util', 'F_S/F_{0.2}', F_S / F_02, '–', say('bolt_m_util'), 'ISO 898-1');
-rows = addRow(rows, 'F_SA', 'F_{SA}', F_SA, 'N', say('bolt_m_F_SA'), [B ', s. 532, (15.43), (15.48)']);
-rows = addRow(rows, 'F_SAlim', 'F_{SA,zul}', F_SAlim, 'N', say('bolt_m_F_SAlim'), [B ', s. 535, (15.57), (15.58)']);
-rows = addRow(rows, 'F_KR', 'F_{KR}', F_KR, 'N', say('bolt_m_F_KR'), [B ', s. 532, (15.46)']);
+rows = addRow(rows, 'F_SA', 'F_{SA}', F_SA, 'N', say('bolt_m_F_SA'), [B ', 532, (15.43), (15.48)']);
+rows = addRow(rows, 'F_SAlim', 'F_{SA,zul}', F_SAlim, 'N', say('bolt_m_F_SAlim'), [B ', 535, (15.57), (15.58)']);
+rows = addRow(rows, 'F_KR', 'F_{KR}', F_KR, 'N', say('bolt_m_F_KR'), [B ', 532, (15.46)']);
 if flange
-    rows = addRow(rows, 'F_Kreq', 'F_{K,req}', F_Kreq, 'N', say('bolt_m_F_Kreq'), [B ', s. 527–528, (15.20)']);
+    rows = addRow(rows, 'F_Kreq', 'F_{K,req}', F_Kreq, 'N', say('bolt_m_F_Kreq'), [B ', 527–528, (15.20)']);
 end
 
 % ---------------------------------------------------------------- headline, summary, drawing

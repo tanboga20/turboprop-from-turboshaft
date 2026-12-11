@@ -87,7 +87,7 @@ classdef DesignResultTest < matlab.unittest.TestCase
 
         function testMtowAboveCs23WarnsOnItsField(tc)
             % MTOW_kg = 9000: the CS 23 warning on MTOW_kg, named by its label: the
-            % information on the certification basis, the check to make in the Shaft tool
+            % information on the certification basis, the moment to enter in the Shaft tool
             % and the limit as its reason, never to lower MTOW; a click on its row goes to
             % that input, a click on a row without a field goes nowhere
             res = tc.Study;
@@ -104,6 +104,7 @@ classdef DesignResultTest < matlab.unittest.TestCase
             tc.verifySubstring(c{k, 3}, '8.618');
             tc.verifySubstring(c{k, 3}, gbd.ui.str('tool_calc_shaft_title', 'tr'));
             tc.verifySubstring(c{k, 3}, 'sertifika tabanı');
+            tc.verifySubstring(c{k, 3}, gbd.ui.str('shaft_in_Mlim_Nm', 'tr'));   % what the tool takes
             tc.verifyFalse(contains(c{k, 3}, 'indirin'));
             tc.verifyEqual(c{k, 4}, 'Azami kalkış kütlesi');
             % the CS 23 sentence once on the page: in its warning row, not in the card

@@ -98,8 +98,9 @@ g = struct('R1', abs(loads.F1) / 2 + 1e3 * abs(loads.C1) / Lp, ...
     'Fa', Fa, 'm', m_gear);
 Fw1 = in.m_prop * in.g;                     % propeller weight at 1 g
 Fw_lim = in.m_prop * in.nz_gyro * in.g;     % at the LD-05 load factor
-p.M_lim = largestMoment(g, in.K_over, Fw_lim, in.M_gyro, a);
-p.M_alt = largestMoment(g, 1, Fw1, in.M_1P, a);
+[Mout_alt, Mout_lim] = gbd.arch.layout.propMoments(in);   % the propeller's own, outer bearing
+p.M_lim = largestMoment(g, in.K_over, Mout_lim);
+p.M_alt = largestMoment(g, 1, Mout_alt);
 limits = {in.T_prop, p.M_alt, in.thrust + Fa, in.K_over * in.T_prop, p.M_lim, in.thrust + in.K_over * Fa};
 p.sh = size_shaft(limits{:}, in.shaft_d0_prop, in);
 if isempty(p.sh)
@@ -131,12 +132,11 @@ p.gear = g;
 x = p;
 end
 
-function M = largestMoment(g, k, Fw, Mp, a)
+function M = largestMoment(g, k, Mout)
 % The largest bending moment [N·m] with the gear's forces k times their rated value and
-% the propeller's weight Fw [N] and moment Mp [N·m]: at the outer bearing the propeller's
-% M_p alone, at the gear the resultant of the gear's moments with half of M_p added by
-% magnitude (the worst direction).
-Mout = Fw * a / 1e3 + Mp;
+% the propeller's own moment Mout at the outer bearing [N·m] (propMoments): at the outer
+% bearing Mout alone, at the gear the resultant of the gear's moments with half of Mout
+% added by magnitude (the worst direction).
 M = max(k * hypot(g.M1, g.M2) + Mout / 2, Mout);
 end
 

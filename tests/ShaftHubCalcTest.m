@@ -268,8 +268,13 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             out = gbd.calc.shafthub.compute(in);
             tc.verifyEqual(rowValue(out, 'U_max'), 0.086, 'AbsTol', 1e-12);
             tc.verifyEqual(rowValue(out, 'U_min'), 0.045, 'AbsTol', 1e-12);
-            tc.verifyEqual(sourceOf(out, 'es_shaft'), 'elle');
-            tc.verifyEqual(sourceOf(out, 'ei_shaft'), 'elle');
+            % an entered value: its method says so, its source names the standard
+            for id = {'es_shaft', 'ei_shaft'}
+                r = out.rows(strcmp({out.rows.id}, id{1}));
+                tc.verifyEqual(r.source, 'ISO 286-1:2010', id{1});
+                tc.verifySubstring(r.method_en, 'The value entered', id{1});
+                tc.verifySubstring(r.method_tr, 'Girilen değer', id{1});
+            end
             tc.verifySubstring(sourceOf(out, 'ES_hole'), 'ISO 286');
             % beyond the module: no deviation, no press check passes
             in = gbd.calc.defaults(S);
@@ -347,6 +352,7 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             in.DAa_mm = 120;
             in.DIi_mm = 20;
             in.LF_mm = 50;
+            in.EA_MPa = 210000;
             in.EI_MPa = 200000;
             in.nuI = 0.28;
             in.ES_um = 30;
@@ -419,12 +425,14 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(c.state, 'finding');
             tc.verifyEqual(checkOf(out, 'key_shaft').limit, 120);
             tc.verifyEqual(checkOf(out, 'key_shaft').state, 'finding');
-            tc.verifySubstring(sourceOf(out, 'p_all'), 'Tablo 15.35');
+            tc.verifySubstring(sourceOf(out, 'p_all'), 'Table 15.35');
+            tc.verifySubstring(methodOf(out, 'p_all'), 'the allowed pressure entered');
             % the key shears against its own steel: 0,6 R_m,k/(sqrt(3) S_min) = 115,47 MPa
             c = checkOf(out, 'key_shear');
             tc.verifyEqual(c.limit, 0.6 * 500 / (sqrt(3) * 1.5), 'RelTol', 1e-12);
             tc.verifyEqual(c.state, 'pass');
-            tc.verifyTrue(startsWith(sourceOf(out, 'tau_all_key'), 'uygulamanın varsayımı'));
+            tc.verifySubstring(methodOf(out, 'tau_all_key'), "the app's assumption");
+            tc.verifySubstring(sourceOf(out, 'tau_all_key'), 'Mil-Göbek');
             tc.verifyEqual(out.headline.state, 'finding');
             tc.verifyEqual(out.headline.value, 120 / (1e6 / (40 * 3 * 38)), 'RelTol', 1e-12);
             % a cited higher allowed pressure, 250 MPa: now the key steel's own bearing
@@ -437,8 +445,8 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(c.state, 'finding');
             tc.verifyEqual(checkOf(out, 'key_shaft').limit, 0.6 * 500 / 1.5, 'RelTol', 1e-12);
             tc.verifyEqual(checkOf(out, 'key_shaft').state, 'pass');
-            tc.verifySubstring(sourceOf(out, 'p_all'), 'kama çeliğinin ezilmesi');
-            tc.verifyTrue(startsWith(sourceOf(out, 'p_all'), 'uygulamanın varsayımı'));
+            tc.verifySubstring(methodOf(out, 'p_all'), 'the crushing of the key steel');
+            tc.verifySubstring(methodOf(out, 'p_all'), "the app's assumption");
             % the note's upper key steel, R_m,k 600 MPa: 240 MPa, and the key passes
             in.Rmk_MPa = 600;
             out = gbd.calc.shafthub.compute(in);
@@ -451,7 +459,7 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             in.Rmk_MPa = 2000;
             out = gbd.calc.shafthub.compute(in);
             tc.verifyEqual(checkOf(out, 'key_hub').limit, 1100 / 1.5, 'RelTol', 1e-12);
-            tc.verifySubstring(sourceOf(out, 'p_all'), 'Re/Smin geçerli');
+            tc.verifySubstring(methodOf(out, 'p_all'), 'governing: the yield strength, Re/Smin');
             % a weaker key steel lowers both the flank and the shear limit
             in.Rmk_MPa = 200;
             out = gbd.calc.shafthub.compute(in);
@@ -471,7 +479,7 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             in.z = 20.5;
             out = gbd.calc.shafthub.compute(in);
             gbd.calc.validateOut(out, S);
-            w = theWarning(tc, out, 'z', 'shafthub_teeth_whole', 'error');
+            w = theWarning(tc, out, 'z', 'calc_input_integer', 'error');
             directed(tc, w, 'tam sayı', 'whole number', 21);
             tc.verifyTrue(all(strcmp({out.checks.state}, 'not_evaluated')));
             tc.verifySubstring(checkOf(out, 'spline_pressure').reason_en, 'Number of teeth');
@@ -512,6 +520,13 @@ function p = pressInput(ES, EI, es, ei, Rz, s)
 p = struct('DF_mm', 50, 'DAa_mm', 100, 'DIi_mm', 0, 'LF_mm', 40, 'ES_um', ES, 'EI_um', EI, ...
     'es_um', es, 'ei_um', ei, 'RzA_um', Rz, 'RzI_um', Rz, 'smooth', s, 'EA_MPa', 210000, ...
     'EI_MPa', 210000, 'nuA', 0.3, 'nuI', 0.3, 'mu', 0.15, 'alphaA', 11e-6, 'clear_rel', 1e-3);
+end
+
+function s = methodOf(out, id)
+% The English method of the one result row id.
+r = out.rows(strcmp({out.rows.id}, id));
+assert(isscalar(r), 'methodOf: no single row %s', id);
+s = r.method_en;
 end
 
 function s = sourceOf(out, id)

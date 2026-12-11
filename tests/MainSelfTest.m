@@ -4,7 +4,7 @@ classdef MainSelfTest < matlab.unittest.TestCase
 %   ref = gbd.run(gbd.lib.studyCase()), counts the open figures and runs the self-test
 %   of the executable in this MATLAB session, GearboxDesignerMain('--selftest', f), f a
 %   JSON file in a temporary folder. The tests check the study inputs of
-%   gbd.lib.studyCase (the 32 non-derived inputs in definition order, the three optional
+%   gbd.lib.studyCase (the 31 non-derived inputs in definition order, the three optional
 %   ones not given, the helical first stage, the values studyRegistry holds), the JSON
 %   file and the struct the call returned (MATLAB not closed, every check passed, no
 %   figure left open) and the usage errors. No executable is needed: ExeSmokeTest runs
@@ -35,7 +35,7 @@ classdef MainSelfTest < matlab.unittest.TestCase
             S = gbd.lib.studyCase();
             defs = gbd.params.definitions();
             tc.verifyEqual(fieldnames(S)', {defs(~strcmp({defs.kind}, 'derived')).id});
-            tc.verifyEqual(numel(fieldnames(S)), 32);
+            tc.verifyEqual(numel(fieldnames(S)), 31);
             tc.verifyEqual(S.T_lim_Nm, NaN);
             tc.verifyEqual(S.M_tip_static_max, NaN);
             tc.verifyEqual(S.offset_min_mm, NaN);

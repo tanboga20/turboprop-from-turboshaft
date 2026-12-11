@@ -31,7 +31,7 @@ if strcmp(c.status, 'ranked') && ~isnan(c.rank)
     return
 end
 s = T.(['arch_status_' c.status]);
-reason = c.(['reason_' char(lang)]);
+reason = gbd.arch.reasonText(c, char(lang));   % the code once
 if ~isempty(reason)
     s = sprintf('%s (%s)', s, reason);
 end

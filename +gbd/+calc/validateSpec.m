@@ -8,7 +8,9 @@ function validateSpec(S)
 %     - each input has the fields id, label_tr, label_en, symbol, unit, type, choices,
 %       default, lo, hi, section_tr, section_en, source_tr and source_en; its id is a
 %       MATLAB name used once; its labels hold no underscore; its symbol is not empty
-%       and is not its id; its type is 'number', 'choice' or 'table';
+%       and is not its id; its type is 'number', 'choice' or 'table'; the optional
+%       field integer, when the inputs have it, is true or false, true only for a number
+%       (an input that takes whole numbers only, gbd.calc.shared.checkInputs);
 %     - a choice has a value list whose every value has its dictionary row
 %       choice_<id>_<value> in both languages, and a default among them (or none);
 %     - a table has a MATLAB table as its default, its column names MATLAB names, the
@@ -90,6 +92,10 @@ for k = 1:numel(inputs)
             checkTable(d);
         otherwise
             fail('Input ''%s'', field ''type'': the type must be ''number'', ''choice'' or ''table''.', id);
+    end
+    if isfield(d, 'integer') && ~(isequal(d.integer, false) || (isequal(d.integer, true) ...
+            && strcmp(d.type, 'number')))
+        fail('Input ''%s'', field ''integer'': true (a number taking whole values only) or false.', id);
     end
 end
 end

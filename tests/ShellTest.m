@@ -12,8 +12,13 @@ classdef ShellTest < matlab.unittest.TestCase
 %   reaching its page only while its tool is open, the status bar with the state of the
 %   job (a result shown from the history with its own time) and the slots other tools
 %   fill, the stale marks on the menu and the page title, the context API the pages
-%   reach the window by, and a calculator page built at its first opening from the
-%   menu. Each test opens its own hidden window.
+%   reach the window by, a calculator page built at its first opening from the menu,
+%   the project (saved and opened again with its design and tool results computed
+%   again, what a file brings that the window does not know left out with notes, the
+%   question on changed work when closing, opening and starting anew), the recovery
+%   copy and its offer at the start, the settings the window remembers, a hidden window
+%   that touches no user file, and the error report of the About window. Each test
+%   opens its own hidden window.
 
     properties (Constant)
         % the pages of the inputs, the history, the FEA and the outputs
@@ -765,6 +770,417 @@ classdef ShellTest < matlab.unittest.TestCase
             setLanguage(app, 'en');
             tc.verifyEqual(P.Buttons.compute.Text, gbd.ui.str('page_compute', 'en'));
         end
+
+        function testSaveOpenRecomputesTheDesign(tc)
+            % the study entered and computed (a stand-in run), the project saved; a new
+            % window opens it: the inputs with their sources, the design computed again
+            % by the real run (the study's 78,71 kg), the last tool open, nothing changed;
+            % the stand-in calculator's inputs kept and its result computed again
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            file = fullfile(folder, 'study');                      % the extension added
+            T = gbd.tools.catalog();
+            tools = [T(~strcmp({T.group}, 'calc')), stubcalc.entry()];
+            app = openShell(tc, 'Tools', tools);
+            enterStudy(app);
+            setValue(app, 'architecture', 'auto');                  % for the stand-in run
+            app.RunFcn = stubRun(struct('code', 'S1'));
+            openTool(app, 'calc.stub');
+            setInput(toolPage(app, 'calc.stub'), 'd_mm', 72);
+            openTool(app, 'design.engine');
+            compute(app);
+            tc.assertTrue(~isempty(app.Result) && app.Result.ok, app.StatusLabel.Text);
+            tc.verifyEqual(currentTool(app), 'design.result');
+            setValue(app, 'architecture', 'M1');                    % the study's again
+            tc.verifyTrue(projectChanged(app));
+            tc.verifyEqual(projectFile(app), '');
+            saved = saveProject(app, file);
+            tc.verifyEqual(saved, [file '.rgbproj.json']);
+            tc.verifyEqual(projectFile(app), saved);
+            tc.verifyFalse(projectChanged(app));
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('project_status_saved', 'tr'), 'study.rgbproj.json'));
+            page = toolPage(app, 'reports.project');                % the Project tool shows it
+            tc.verifyEqual(page.FileText.Text, saved);
+            tc.verifyEqual(page.StateText.Text, gbd.ui.str('project_state_saved', 'tr'));
+            other = openShell(tc, 'Tools', tools);
+            openTool(other, 'calc.stub');                           % a page built before the opening
+            openProject(other, saved);
+            S = inputState(app);
+            R = inputState(other);
+            tc.verifyEqual(R.values, S.values);
+            tc.verifyEqual(R.sources, S.sources);
+            tc.assertTrue(~isempty(other.Result) && other.Result.ok, other.StatusBar.Text);
+            tc.verifyEqual(other.Result.R.best.mass.total, 78.71, 'AbsTol', 0.005);   % the study's 78,71 kg
+            tc.verifyFalse(resultsStale(other));
+            tc.verifyEqual(currentTool(other), 'design.result');
+            tc.verifyFalse(projectChanged(other));
+            tc.verifyEqual(projectFile(other), saved);
+            tc.verifySubstring(other.StatusBar.Text, sprintf(gbd.ui.str('project_status_opened', 'tr'), ...
+                'study.rgbproj.json'));
+            in = toolInputs(other, 'calc.stub');
+            tc.verifyEqual(in.d_mm, 72);
+            tc.verifyNotEmpty(toolResult(other, 'calc.stub'));
+            P = toolPage(other, 'calc.stub');
+            tc.verifyEqual(P.In.d_mm, 72);                          % the page built has them
+            tc.verifyNotEmpty(P.Out);
+            tc.verifyEqual(P.In.spectrum.Properties.VariableUnits, {'%', '%'});   % the definition's
+            % a file of a newer format is refused and the work stays
+            J = jsondecode(fileread(saved));
+            J.version = 2;
+            newer = fullfile(folder, 'newer.rgbproj.json');
+            gbd.io.writeAtomic(newer, jsonencode(J));
+            setValue(other, 'D_prop_m', 3.1);
+            before = inputState(other);
+            other.ChoiceFcn = @(text, options) 2;                  % Kaydetme
+            openProject(other, newer);
+            tc.verifyEqual(inputState(other), before);
+            tc.verifyEqual(projectFile(other), saved);
+            tc.verifySubstring(other.StatusBar.Text, sprintf(gbd.ui.str('project_err_version', 'tr'), '2', '1'));
+            tc.verifyTrue(isRed(other.StatusBar.FontColor));
+        end
+
+        function testOpenNotesWhatItLeavesOut(tc)
+            % a tool the catalog lacks, an input the definitions lack and a field the
+            % format does not know are left out, each with a note in the status bar in
+            % the language of the interface; an input set to a value its definition
+            % refuses takes its fresh value with a note
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            P = gbd.project.decode(gbd.project.encode(struct()));
+            P.design.inputs.D_prop_m = struct('value', 3.2, 'source', 'kullanıcı');
+            P.design.inputs.old_input = struct('value', 1, 'source', 'kullanıcı');
+            P.design.inputs.engine_id = struct('value', 'no_such_engine', 'source', 'kullanıcı');
+            P.tools('calc.gone') = struct('inputs', struct('x', 1));
+            text = strrep(gbd.project.encode(P), '"lastTool"', '"theme": "dark", "lastTool"');
+            file = fullfile(folder, 'p.rgbproj.json');
+            gbd.io.writeAtomic(file, text);
+            app = openShell(tc);
+            app.ChoiceFcn = @(varargin) error('test:asked', 'nothing changed, nothing to ask');
+            openProject(app, file);
+            tc.verifyEqual(valueIn(app, 'D_prop_m'), 3.2);
+            text = app.StatusBar.Text;
+            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_unknown', 'tr'), 'ui.theme'));
+            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_input', 'tr'), 'old_input'));
+            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_tool', 'tr'), 'calc.gone'));
+            defs = gbd.params.definitions();
+            label = defs(strcmp({defs.id}, 'engine_id')).label_tr;
+            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_value', 'tr'), label));
+            tc.verifyEmpty(toolInputs(app, 'calc.gone'));
+            setLanguage(app, 'en');
+            tc.verifySubstring(app.StatusBar.Text, sprintf(gbd.ui.str('project_note_tool', 'en'), 'calc.gone'));
+        end
+
+        function testUnsavedWorkQuestionOnCloseAndOpen(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            other = fullfile(folder, 'other.rgbproj.json');
+            P = gbd.project.decode(gbd.project.encode(struct()));
+            P.design.inputs.D_prop_m = struct('value', 3.3, 'source', 'kullanıcı');
+            gbd.project.write(other, P);
+            % nothing changed: closing asks nothing
+            app = openShell(tc);
+            asked = containers.Map();
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 3);
+            fig = app.UIFigure;
+            requestClose(app);
+            tc.verifyFalse(isvalid(fig));
+            tc.verifyFalse(isKey(asked, 'text'));
+            % changed work: the question, three answers
+            app = openShell(tc);
+            applyLibrary(app, 'study_t700', 'study_pc12');
+            tc.assertTrue(projectChanged(app));
+            before = inputState(app);
+            choices = {gbd.ui.str('project_choice_save', 'tr'), gbd.ui.str('project_choice_discard', 'tr'), ...
+                gbd.ui.str('project_choice_cancel', 'tr')};
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 3);    % Vazgeç
+            requestClose(app);
+            tc.verifyTrue(isvalid(app) && isvalid(app.UIFigure));
+            tc.verifyEqual(asked('text'), gbd.ui.str('project_question', 'tr'));
+            tc.verifyEqual(asked('options'), choices);
+            tc.verifyEqual(inputState(app), before);
+            openProject(app, other);                                % Aç: Vazgeç
+            tc.verifyEqual(inputState(app), before);
+            tc.verifyEqual(projectFile(app), '');
+            newProject(app);                                        % Yeni: Vazgeç
+            tc.verifyEqual(inputState(app), before);
+            % Kaydet with the file dialog given up: the action stops
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 1);
+            app.SaveFileFcn = @(varargin) deal(0, 0);
+            requestClose(app);
+            tc.verifyTrue(isvalid(app));
+            openProject(app, other);
+            tc.verifyEqual(inputState(app), before);
+            tc.verifyEqual(projectFile(app), '');
+            % Kaydet with a file: saved, then opened
+            app.SaveFileFcn = @(varargin) deal('mine.rgbproj.json', folder);
+            openProject(app, other);
+            tc.verifyTrue(isfile(fullfile(folder, 'mine.rgbproj.json')));
+            tc.verifyEqual(projectFile(app), other);
+            tc.verifyEqual(valueIn(app, 'D_prop_m'), 3.3);
+            % Kaydetme: the work goes, the window closes
+            setValue(app, 'D_prop_m', 3.4);
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 2);
+            newProject(app);
+            tc.verifyFalse(projectChanged(app));
+            tc.verifyEqual(projectFile(app), '');
+            tc.verifyEqual(inputState(app), inputState(openShell(tc)));
+            applyLibrary(app, 'study_t700', 'study_pc12');
+            fig = app.UIFigure;
+            requestClose(app);
+            tc.verifyFalse(isvalid(fig));
+            % the close button of the window asks the same way
+            app = openShell(tc);
+            applyLibrary(app, 'study_t700', 'study_pc12');
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 3);
+            app.UIFigure.CloseRequestFcn(app.UIFigure, []);
+            tc.verifyTrue(isvalid(app));
+        end
+
+        function testRecoveryWrittenWhenChangedAndOfferedAtStart(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            app = openShell(tc, 'RecoveryFolder', folder);
+            own = app.RecoveryFile;                                 % the window's own copy
+            [where, name, ext] = fileparts(own);
+            tc.verifyEqual(where, folder);
+            tc.verifyMatches([name ext], sprintf('^recovery-%d-\\d+\\.rgbproj\\.json$', feature('getpid')));
+            t = app.RecoveryTimer;
+            tc.assertNotEmpty(t);
+            tc.verifyEqual(t.Period, 60);
+            tc.verifyEqual(char(t.Running), 'on');
+            writeRecoveryNow(app);                                  % nothing changed
+            tc.verifyEmpty(copiesIn(folder));
+            setValue(app, 'D_prop_m', 3.3);                         % an incomplete design: no run
+            writeRecoveryNow(app);
+            tc.verifyEqual(copiesIn(folder), {[name ext]});
+            [P, notes] = gbd.project.read(own);
+            tc.verifyEmpty(notes);
+            tc.verifyEqual(P.design.inputs.D_prop_m.value, valueIn(app, 'D_prop_m'));
+            % a window that ended without closing (its process no longer runs): its copy
+            % offered at the next start; Kurtar, the work back, unsaved and changed, and
+            % the copy taken over by the new window
+            dead = endedWindowCopy(own, 1);
+            asked = containers.Map();
+            choices = {gbd.ui.str('project_choice_recover', 'tr'), gbd.ui.str('project_choice_delete', 'tr'), ...
+                gbd.ui.str('project_choice_later', 'tr')};
+            recovered = openShell(tc, 'RecoveryFolder', folder, ...
+                'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 1));
+            tc.verifySubstring(asked('text'), gbd.ui.str('project_recovery_question', 'tr'));
+            tc.verifyEqual(asked('options'), choices);
+            tc.verifyEqual(inputState(recovered), inputState(app));
+            tc.verifyTrue(projectChanged(recovered));
+            tc.verifyEqual(projectFile(recovered), '');
+            tc.verifyFalse(isfile(dead));
+            tc.verifyTrue(isfile(recovered.RecoveryFile));
+            tc.verifyEqual(gbd.project.read(recovered.RecoveryFile).design.inputs.D_prop_m.value, 3.3);
+            taken = recovered.RecoveryFile;
+            delete(recovered);                                      % ends without closing
+            % Sonra leaves the copy as it is: the window then keeps its own copy and
+            % never deletes or writes over the one it left, not even at a clean close
+            dead = endedWindowCopy(taken, 2);
+            kept = fileread(dead);
+            later = openShell(tc, 'RecoveryFolder', folder, ...
+                'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 3));
+            tc.verifyFalse(projectChanged(later));
+            setValue(later, 'D_prop_m', 2.8);
+            writeRecoveryNow(later);
+            tc.verifyTrue(isfile(later.RecoveryFile));
+            tc.verifyEqual(fileread(dead), kept);
+            later.ChoiceFcn = @(text, options) 2;                  % Kaydetme
+            requestClose(later);
+            tc.verifyTrue(isfile(dead));
+            tc.verifyEqual(fileread(dead), kept);
+            [~, n, e] = fileparts(dead);
+            tc.verifyEqual(copiesIn(folder), {[n e]});              % that copy alone
+            % Sil deletes it
+            fresh = openShell(tc, 'RecoveryFolder', folder, ...
+                'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 2));
+            tc.verifyFalse(isfile(dead));
+            tc.verifyFalse(projectChanged(fresh));
+            delete(fresh);
+            % saving deletes the window's own copy, and so does a clean close
+            app.SaveFileFcn = @(varargin) deal('p.rgbproj.json', folder);
+            setValue(app, 'D_prop_m', 3.1);
+            writeRecoveryNow(app);
+            tc.verifyTrue(isfile(own));
+            saveProjectAs(app);
+            tc.verifyFalse(isfile(own));
+            writeRecoveryNow(app);                                  % saved: nothing to keep
+            tc.verifyFalse(isfile(own));
+            setValue(app, 'D_prop_m', 3.2);
+            writeRecoveryNow(app);
+            tc.verifyTrue(isfile(own));
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 2);
+            requestClose(app);
+            tc.verifyFalse(isfile(own));
+            tc.verifyFalse(isvalid(t));                             % the timer went with it
+        end
+
+        function testRecoveryCopiesOfOpenWindowsStayTheirs(tc)
+            % two windows on one recovery folder keep two copies; the copy of a window
+            % whose process still runs is not offered; a clean close deletes its own only
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            first = openShell(tc, 'RecoveryFolder', folder);
+            setValue(first, 'D_prop_m', 3.3);
+            writeRecoveryNow(first);
+            asked = containers.Map();
+            second = openShell(tc, 'RecoveryFolder', folder, ...
+                'ChoiceFcn', @(text, options) answerChoice(asked, text, options, 1));
+            tc.verifyFalse(isKey(asked, 'text'), 'the copy of an open window was offered');
+            tc.verifyFalse(projectChanged(second));
+            tc.verifyNotEqual(second.RecoveryFile, first.RecoveryFile);
+            setValue(second, 'D_prop_m', 2.9);
+            writeRecoveryNow(second);
+            writeRecoveryNow(first);
+            [~, a, e] = fileparts(first.RecoveryFile);
+            [~, b] = fileparts(second.RecoveryFile);
+            tc.verifyEqual(copiesIn(folder), sort({[a e], [b e]}));
+            tc.verifyEqual(gbd.project.read(first.RecoveryFile).design.inputs.D_prop_m.value, 3.3);
+            tc.verifyEqual(gbd.project.read(second.RecoveryFile).design.inputs.D_prop_m.value, 2.9);
+            mine = second.RecoveryFile;
+            first.ChoiceFcn = @(text, options) 2;                  % Kaydetme
+            requestClose(first);
+            tc.verifyEqual(copiesIn(folder), {[b e]});
+            tc.verifyEqual(gbd.project.read(mine).design.inputs.D_prop_m.value, 2.9);
+            second.ChoiceFcn = @(text, options) 2;
+            requestClose(second);
+            tc.verifyEmpty(copiesIn(folder));
+        end
+
+        function testSaveAsksBeforeReplacingAnotherFile(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            other = fullfile(folder, 'other.rgbproj.json');
+            gbd.io.writeAtomic(other, 'an earlier project');
+            app = openShell(tc);
+            setValue(app, 'D_prop_m', 3.3);
+            % the name the file dialog confirmed, and the project's own file: no question
+            app.ChoiceFcn = @(varargin) error('test:asked', 'a confirmed name was asked about');
+            app.SaveFileFcn = @(varargin) deal('mine.rgbproj.json', folder);
+            mine = fullfile(folder, 'mine.rgbproj.json');
+            gbd.io.writeAtomic(mine, 'replaced as the dialog confirmed');
+            tc.verifyEqual(saveProjectAs(app), mine);
+            tc.verifyEqual(projectFile(app), mine);
+            setValue(app, 'D_prop_m', 3.2);
+            tc.verifyEqual(saveProject(app), mine);
+            % a name completed to another file that exists: the question; Vazgeç
+            % writes nothing, Üzerine yaz replaces it
+            asked = containers.Map();
+            app.SaveFileFcn = @(varargin) deal('other.json', folder);
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 2);
+            tc.verifyEqual(saveProjectAs(app), '');
+            tc.verifyEqual(asked('text'), sprintf(gbd.ui.str('project_replace_question', 'tr'), 'other.rgbproj.json'));
+            tc.verifyEqual(asked('options'), {gbd.ui.str('project_choice_replace', 'tr'), ...
+                gbd.ui.str('project_choice_cancel', 'tr')});
+            tc.verifyEqual(fileread(other), 'an earlier project');
+            tc.verifyEqual(projectFile(app), mine);
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 1);
+            tc.verifyEqual(saveProjectAs(app), other);
+            tc.verifyEqual(gbd.project.read(other).design.inputs.D_prop_m.value, 3.2);
+            tc.verifyEqual(projectFile(app), other);
+            % a file named in the call that is not the project's own: asked as well; a
+            % hidden window, which cannot ask, does not replace it
+            app.ChoiceFcn = [];
+            before = fileread(mine);
+            tc.verifyEqual(saveProject(app, fullfile(folder, 'mine')), '');
+            tc.verifyEqual(fileread(mine), before);
+            tc.verifyEqual(projectFile(app), other);
+            % a place that takes no file: the reason from the dictionary, in the language
+            app.SaveFileFcn = @(varargin) deal('x.rgbproj.json', fullfile(folder, 'none'));
+            tc.verifyEqual(saveProjectAs(app), '');
+            place = fullfile(folder, 'none', 'x.rgbproj.json');
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('project_status_save_failed', 'tr'), ...
+                sprintf(gbd.ui.str('project_err_write', 'tr'), place)));
+            tc.verifyTrue(isRed(app.StatusBar.FontColor));
+            setLanguage(app, 'en');
+            tc.verifyEqual(app.StatusBar.Text, sprintf(gbd.ui.str('project_status_save_failed', 'en'), ...
+                sprintf(gbd.ui.str('project_err_write', 'en'), place)));
+        end
+
+        function testSettingsRememberToolMenuAndPosition(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            file = fullfile(folder, 'settings.json');
+            app = openShell(tc, 'SettingsFile', file);
+            openTool(app, 'design.trace');
+            shortcut(app, 'ctrl+b');
+            tc.assertTrue(isMenuCollapsed(app));
+            reports = menuNode(app, 'reports');
+            app.Menu.NodeCollapsedFcn(app.Menu, struct('Node', reports));    % the user collapses a group
+            M = get(groot, 'MonitorPositions');
+            position = [M(1, 1) + 30, M(1, 2) + 40, 1000, 640];
+            app.UIFigure.Position = position;
+            requestClose(app);
+            tc.assertTrue(isfile(file));
+            other = openShell(tc, 'SettingsFile', file);
+            tc.verifyEqual(currentTool(other), 'design.trace');
+            tc.verifyTrue(isMenuCollapsed(other));
+            tc.verifyEqual(other.UIFigure.Position, position);
+            tc.verifyFalse(ismember('design.engine', builtTools(other)));
+            setValue(other, 'D_prop_m', 2.5);                       % its page not built
+            tc.verifyEmpty(getConflicts(other));
+            tc.verifyFalse(ismember('design.engine', builtTools(other)));
+            openTool(other, 'design.engine');
+            tc.verifyEqual(other.Fields.D_prop_m.Value, '2,5');
+            % the collapsed group carried on: written again by the second window
+            other.Menu.NodeExpandedFcn(other.Menu, struct('Node', menuNode(other, 'design')));
+            other.ChoiceFcn = @(text, options) 2;                  % Kaydetme
+            requestClose(other);
+            S = gbd.io.readSettings(file);
+            tc.verifyEqual(S.collapsedGroups, {'reports'});
+            tc.verifyEqual(S.lastTool, 'design.engine');
+            % a damaged file: renamed .bad, the defaults, said once in the status bar
+            fid = fopen(file, 'w');
+            fprintf(fid, '{');
+            fclose(fid);
+            damaged = openShell(tc, 'SettingsFile', file);
+            tc.verifyTrue(isfile([file '.bad']));
+            tc.verifyEqual(currentTool(damaged), 'design.engine');
+            tc.verifyFalse(isMenuCollapsed(damaged));
+            tc.verifyEqual(damaged.StatusBar.Text, sprintf(gbd.ui.str('project_status_settings_bad', 'tr'), ...
+                [file '.bad']));
+        end
+
+        function testHiddenWindowTouchesNoUserFile(tc)
+            user = fullfile(getenv('LOCALAPPDATA'), 'GearboxDesigner');
+            files = {fullfile(user, 'settings.json'), fullfile(user, 'recovery')};
+            before = cellfun(@fileState, files, 'UniformOutput', false);
+            app = openShell(tc);
+            fig = app.UIFigure;
+            tc.verifyEqual(app.SettingsFile, '');
+            tc.verifyEqual(app.RecoveryFolder, '');
+            tc.verifyEmpty(app.RecoveryTimer);
+            enterStudy(app);
+            writeRecoveryNow(app);
+            app.ChoiceFcn = @(text, options) 2;                    % Kaydetme
+            requestClose(app);
+            tc.verifyFalse(isvalid(fig));
+            tc.verifyEqual(cellfun(@fileState, files, 'UniformOutput', false), before);
+        end
+
+        function testErrorReportFromTheWindow(tc)
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            app = openShell(tc);
+            tc.verifyEmpty(app.LastError);
+            enterStudy(app);
+            app.RunFcn = @failingRun;
+            compute(app);
+            tc.assertNotEmpty(app.LastError);
+            tc.verifyEqual(app.LastError.identifier, 'stub:boom');
+            D = aboutDialog(app);
+            tc.addTeardown(@delete, D);
+            tc.verifyEqual(char(D.Figure.Visible), 'off');          % hidden as the window is
+            app.SaveFileFcn = @(varargin) deal('report.zip', folder);
+            file = writeReport(D);
+            tc.verifyEqual(file, fullfile(folder, 'report.zip'));
+            names = unzip(file, fullfile(folder, 'unzipped'));
+            [~, n, e] = cellfun(@fileparts, names, 'UniformOutput', false);
+            tc.verifyEqual(strcat(n, e), {'report.json'});           % no settings file in a hidden window
+            R = jsondecode(fileread(names{1}));
+            tc.verifyEqual(R.error.identifier, 'stub:boom');
+            % the title bar's button opens it too, in place of the one open
+            tc.verifyEqual(app.AboutButton.Text, gbd.ui.str('project_about_button', 'tr'));
+            press(app.AboutButton);
+            tc.verifyFalse(isvalid(D));
+            title = gbd.ui.str('project_about_title', 'tr');
+            tc.verifyNumElements(findall(groot, 'Type', 'figure', 'Name', title), 1);
+            delete(app);
+            tc.verifyEmpty(findall(groot, 'Type', 'figure', 'Name', title));      % gone with the window
+        end
     end
 end
 
@@ -872,4 +1288,40 @@ end
 
 function tf = isRed(c)
 tf = c(1) > 0.5 && c(2) < 0.35 && c(3) < 0.35;
+end
+
+function k = answerChoice(asked, text, options, k)
+% A question of the window (ChoiceFcn) that notes its text and options and answers k.
+asked('text') = text;
+asked('options') = options; %#ok<NASGU> a handle: the test reads it
+end
+
+function v = valueIn(app, id)
+% The value of input id in the window app.
+S = inputState(app);
+v = S.values.(id);
+end
+
+function s = fileState(file)
+% Whether file (or a folder) is there, and the names, times and sizes in it.
+d = dir(file);
+s = struct('there', isfile(file) || isfolder(file), 'names', {sort({d.name})}, ...
+    'date', {sort([d.datenum])}, 'bytes', {sort([d.bytes])});
+end
+
+function names = copiesIn(folder)
+% The names of the recovery copies in folder, sorted.
+d = dir(fullfile(folder, 'recovery-*.rgbproj.json'));
+names = sort({d.name});
+if isempty(names)
+    names = {};
+end
+end
+
+function dead = endedWindowCopy(file, k)
+% The recovery copy file made the copy of a window whose process no longer runs (a
+% window that ended without closing): renamed with a process id no process has (not
+% a multiple of 4, as Windows gives them); k tells such copies apart.
+dead = fullfile(fileparts(file), sprintf('recovery-999999999-2000010100000000%d.rgbproj.json', k));
+movefile(file, dead);
 end

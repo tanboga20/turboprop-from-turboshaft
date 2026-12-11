@@ -730,7 +730,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
             kept = app.History(1).inputs.sources;                   % the inputs, no derived value
             tc.verifyEqual(kept, rmfield(example.sources, setdiff(fieldnames(example.sources), fieldnames(kept))));
-            tc.verifyNumElements(fieldnames(kept), 32);
+            tc.verifyNumElements(fieldnames(kept), 31);
             app.ConfirmFcn = @(varargin) varargin{5}{1};
             press(app.ClearAllButton);
             verifySameInputs(tc, app, openApp(tc));
@@ -742,6 +742,23 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(S.sources, example.sources);
             tc.verifyEqual(app.ExampleDropDown.Value, '');          % the list names no example
             tc.verifyTrue(isComputeEnabled(app));
+        end
+
+        function testEngineOrPropellerAfterAnExampleClearsIt(tc)
+            % an engine or a propeller chosen from its library after an example replaces
+            % values of the example: the list of examples shows its prompt again, so it
+            % never names an example the inputs no longer hold
+            app = openApp(tc);
+            applyExample(app, 'pt6a_1971');
+            tc.assertEqual(app.ExampleDropDown.Value, 'pt6a_1971');
+            choose(tc, app.Fields.engine_id, 'ct7_9');
+            tc.verifyEqual(app.ExampleDropDown.Value, '');
+            tc.verifyEqual(app.Fields.engine_id.Value, 'ct7_9');
+            applyExample(app, 'pt6a_1971');
+            tc.assertEqual(app.ExampleDropDown.Value, 'pt6a_1971');
+            choose(tc, app.PropellerDropDown, 'study_pc12');
+            tc.verifyEqual(app.ExampleDropDown.Value, '');
+            tc.verifyEqual(app.PropellerDropDown.Value, 'study_pc12');
         end
 
         function testResultsMarkedStaleAfterDriverChange(tc)      % stale until the next run
@@ -1177,7 +1194,7 @@ classdef AppTest < matlab.unittest.TestCase
             applyLibrary(app, 'study_t700', 'study_pc12');
             tc.verifyEqual(app.Fields.engine_id.Value, 'study_t700');   % applyLibrary writes engine_id too
             S = studyRegistry().toStruct();
-            for id = {'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'aircraft_type', 'MTOW_kg', ...
+            for id = {'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'MTOW_kg', ...
                     'axis_layout', 'prop_config'}
                 tc.verifyEqual(char(app.StepPanels(2).Enable), 'off', id{1});
                 setValue(app, id{1}, S.(id{1}));
@@ -1259,7 +1276,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(app.Fields.T_lim_Nm.Value, '');                 % not given, as in the library
             tc.verifyEqual(app.Fields.T_design_Nm.Value, '388,48');
             S = studyRegistry().toStruct();                                 % the inputs a user enters
-            for id = {'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'aircraft_type', 'MTOW_kg', ...
+            for id = {'M_tip_max', 'V_cruise_kmh', 'h_cruise_m', 'MTOW_kg', ...
                     'axis_layout', 'prop_config', 'n_prop_rpm', 'gear_steel'}
                 setValue(app, id{1}, S.(id{1}));
             end
@@ -1828,10 +1845,15 @@ classdef AppTest < matlab.unittest.TestCase
         function testVisibleWindowRun(tc)
             % the visible window: a run shows the progress dialog, which names the
             % architecture being searched and is gone after the run; the window stays
-            % usable and closes; its history goes to a file of the test, not to the user's
+            % usable and closes; its history, settings and recovery copy go to files of
+            % the test, not to the user's (closing it, the question on the changed work
+            % answers Kaydetme, so the test does not wait)
             tc.assumeTrue(logical(feature('ShowFigureWindows')), 'MATLAB cannot show windows here.');
-            app = GearboxDesigner('HistoryFile', fullfile(newFolder(tc), 'history.mat'));
+            folder = newFolder(tc);
+            app = GearboxDesigner('HistoryFile', fullfile(folder, 'history.mat'), ...
+                'SettingsFile', fullfile(folder, 'settings.json'), 'RecoveryFolder', fullfile(folder, 'recovery'));
             tc.addTeardown(@delete, app);
+            app.ChoiceFcn = @(text, options) find(strcmp(options, gbd.ui.str('project_choice_discard', 'tr')));
             tc.verifyEqual(char(app.UIFigure.Visible), 'on');
             enterStudy(app);
             seen = containers.Map();
@@ -1845,14 +1867,17 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(app.Result.ok);
             tc.verifyTrue(isComputeEnabled(app));
             fig = app.UIFigure;
-            delete(app);
+            requestClose(app);                                      % as its close button does
             tc.verifyFalse(isvalid(fig));
+            tc.verifyTrue(isfile(fullfile(folder, 'settings.json')));
         end
 
         function testScreenshotAndClose(tc)
-            app = GearboxDesigner('Visible', 'off');
+            folder = newFolder(tc);
+            app = GearboxDesigner('Visible', 'off', 'SettingsFile', fullfile(folder, 'settings.json'), ...
+                'RecoveryFolder', fullfile(folder, 'recovery'));
             fig = app.UIFigure;
-            file = fullfile(newFolder(tc), 'app.png');
+            file = fullfile(folder, 'app.png');
             exportScreenshot(app, file);
             info = imfinfo(file);
             tc.verifyEqual(info.Format, 'png');

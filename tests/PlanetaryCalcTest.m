@@ -75,9 +75,16 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                     {'artırın', 'increase'}, 17
                 % 25 + 97 = 122 = 2·61: only two planets assemble
                 'planetary_assembly',    'Np',   'warning', struct('zs', 25, 'zr', 97), {'2 yapın', 'set it to 2'}, 122
-                'planetary_ring_tip',    'zr',   'warning', struct('zs', 6, 'zp', 6, 'zr', 18), ...
-                    {'artırın', 'increase'}, 34
-                'planetary_integer',     'zs',   'warning', struct('zs', 24.5), {'tamsayı', 'whole number'}, [6 300]
+                % a ring's tip given inside its base circle, 3 (18 − 2) < 54 cos 20°
+                'planetary_ring_tip',    'dar_mm', 'warning', struct('zs', 6, 'zp', 6, 'zr', 18, 'dar_mm', 48), ...
+                    {'artırın', 'increase'}, []
+                % the design's full addendum meets the planet's root fillet; a tip past
+                % 287.08 mm leaves a contact ratio below 1; one at the reference circle
+                % leaves no addendum
+                'planetary_ring_root_form', 'dar_mm', 'warning', struct('dar_mm', 282), {'artırın', 'increase'}, []
+                'planetary_ring_eps',    'dar_mm', 'warning', struct('dar_mm', 287.5), {'azaltın', 'decrease'}, []
+                'planetary_dar_range',   'dar_mm', 'error',   struct('dar_mm', 290), {'azaltın', 'decrease'}, 288
+                'calc_input_integer',    'zs',   'error',   struct('zs', 24.5), {'tam sayı', 'whole number'}, [24 25]
                 'planetary_mission',     'mission', 'warning', struct('mission', zeroShares), ...
                     {'sıfırdan büyük', 'above zero'}, []
                 'planetary_mission',     'mission', 'warning', struct('mission', table([1; 2], 'VariableNames', {'x'})), ...
@@ -330,12 +337,15 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             % m z_r cos α_n = 16.91 m, where no involute exists (ISO 21771-1:2024, 4.4.2):
             % z_r > 2/(1 − cos α_n), 34 at 20° and 63 at 14.5°. The planet-ring mesh is then
             % not rated, no row carries a complex value, and the page shows the result.
+            % The tip is given: left empty it is shortened from the full addendum to clear
+            % the planet's root, which also puts it outside the base circle.
             S = gbd.calc.planetary.spec();
             in = gbd.calc.defaults(S);
             in.zs = 6;
             in.zp = 6;
             in.zr = 18;
             in.Np = 3;
+            in.dar_mm = 3 * 16;
             out = gbd.calc.planetary.compute(in);
             gbd.calc.validateOut(out, S);
             tc.verifyTrue(all(arrayfun(@(r) isreal(r.value), out.rows)), 'complex row');
@@ -352,27 +362,34 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
                 end
             end
             tc.verifyFalse(any(strcmp({out.rows.id}, 'eps_alpha_pr')));
+            % the advice: the ring's tip that clears the planet's root, d_Na,r = sqrt((2 a
+            % sin α)² + d_b,r²) for an undercut planet (its involute reaches its base circle)
             w = out.warnings(strcmp({out.warnings.code}, 'planetary_ring_tip'));
-            tc.verifySubstring(w.action_en, '34');
+            tc.verifyEqual(w.field, 'dar_mm');
+            dNa = sqrt((2 * 18 * sind(20))^2 + (54 * cosd(20))^2);
+            tc.verifySubstring(w.action_en, gbd.ui.fmt(dNa, 'en', 'Round', 'up'));
+            in.dar_mm = [];
+            tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_tip').state, 'pass');
+            in.dar_mm = 3 * 16;
             % at 14.5°
             in.zs = 18;
             in.zp = 18;
             in.zr = 54;
             in.alphan_deg = 14.5;
+            in.dar_mm = 3 * 52;
             out = gbd.calc.planetary.compute(in);
             gbd.calc.validateOut(out, S);
             tc.verifyTrue(all(arrayfun(@(r) isreal(r.value), out.rows)), 'complex row at 14.5°');
-            w = out.warnings(strcmp({out.warnings.code}, 'planetary_ring_tip'));
-            tc.verifySubstring(w.action_en, '63');
-            % 34 teeth pass at 20°, 33 do not
+            tc.verifyEqual(checkOf(out, 'ring_tip').state, 'finding');
+            % with a full addendum 34 teeth pass at 20°, 33 do not
             in = gbd.calc.defaults(S);
-            [in.zs, in.zp, in.zr, in.Np] = deal(10, 12, 34, 2);
+            [in.zs, in.zp, in.zr, in.Np, in.dar_mm] = deal(10, 12, 34, 2, 3 * 32);
             tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_tip').state, 'pass');
-            [in.zs, in.zp, in.zr, in.Np] = deal(9, 12, 33, 3);
+            [in.zs, in.zp, in.zr, in.Np, in.dar_mm] = deal(9, 12, 33, 3, 3 * 31);
             tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_tip').state, 'finding');
             % the page builds and shows the 6/6/18 stage
             in = gbd.calc.defaults(S);
-            [in.zs, in.zp, in.zr, in.Np] = deal(6, 6, 18, 3);
+            [in.zs, in.zp, in.zr, in.Np, in.dar_mm] = deal(6, 6, 18, 3, 3 * 16);
             T = gbd.tools.catalog('All');
             ctx = StubContext();
             fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
@@ -385,6 +402,73 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             tc.verifyNotEmpty(P.Out);
             tc.verifySize(P.ResultsTable.Data, [numel(P.Out.rows) 5]);
         end
+
+        function testRingTipKeepsClearOfThePlanetRoot(tc)
+            % The default stage, 24/36/96 at m 3: an unshifted ring with a full addendum,
+            % d_a,r = 282 mm, meets the root fillet of the planet the ISO 53 A rack cut. On
+            % the line of action from the planet's base tangent point (ISO 21771-1:2024):
+            % a = 90 mm, T = a sin α; the root form point g_Ff = (d sin α − 2 m (h_fP −
+            % ρ_fP (1 − sin α))/sin α)/2 ((256)); the start of contact g_f = e_r − T ((101));
+            % the ring's tip that meets the root form point d_Na,r = sqrt((2 (T + g_Ff))² +
+            % d_b,r²) ((82), (89)), 282.48 mm.
+            S = gbd.calc.planetary.spec();
+            T = 90 * sind(20);
+            gFf = (108 * sind(20) - 6 * (1.25 - 0.38 * (1 - sind(20))) / sind(20)) / 2;
+            dbr = 288 * cosd(20);
+            dNa = sqrt((2 * (T + gFf))^2 + dbr^2);
+            tc.verifyEqual(dNa, 282.48, 'AbsTol', 0.01);
+            gf = @(da) sqrt((da / 2)^2 - (dbr / 2)^2) - T;
+            % left empty: the full addendum shortened to d_Na,r, rounded up to 0.01 mm; the
+            % stage passes
+            in = gbd.calc.defaults(S);
+            out = gbd.calc.planetary.compute(in);
+            dar = ceil(dNa * 100) / 100;
+            tc.verifyEqual(rowValue(out, 'd_ar'), dar, 'AbsTol', 1e-9);
+            tc.verifyEqual(rowValue(out, 'dNa_r'), dNa, 'RelTol', 1e-9);
+            c = checkOf(out, 'ring_root_form');
+            tc.verifyEqual(c.state, 'pass');
+            tc.verifyEqual(c.value, gf(dar), 'AbsTol', 1e-9);
+            tc.verifyEqual(c.limit, gFf, 'AbsTol', 1e-9);
+            % the planet-ring mesh rated with that tip: its contact ratio by (94), (113)
+            % and Z_eps = sqrt((4 − eps_alpha)/3) of a spur pair (ISO 6336-2:2019, (29))
+            e1 = sqrt(57^2 - (108 * cosd(20) / 2)^2);
+            eps = (e1 - sqrt((dar / 2)^2 - (dbr / 2)^2) + T) / (pi * 3 * cosd(20));
+            tc.verifyEqual(rowValue(out, 'eps_alpha_pr'), eps, 'RelTol', 1e-9);
+            tc.verifyEqual(rowValue(out, 'Z_eps_pr'), sqrt((4 - eps) / 3), 'RelTol', 1e-9);
+            % the design's full addendum: a finding, the mesh's checks not evaluated, its
+            % rows kept for information
+            in.dar_mm = 282;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            c = checkOf(out, 'ring_root_form');
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(c.value, gf(282), 'AbsTol', 1e-9);
+            for id = strengthIds()
+                if endsWith(id{1}, {'_pr', '_pr_st'})
+                    c = checkOf(out, id{1});
+                    tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                    tc.verifyEqual(c.reason_en, gbd.ui.str('planetary_reason_ring_root_form', 'en'), id{1});
+                    tc.verifyTrue(isfinite(rowValue(out, id{1})), [id{1} ': the row stays']);
+                end
+            end
+            tc.verifyTrue(isnan(out.headline.value));
+            tc.verifyEqual(out.headline.state, 'finding');
+            w = warningsOn(out, 'dar_mm');
+            tc.verifyEqual(w.code, 'planetary_ring_root_form');
+            tc.verifySubstring(w.action_en, gbd.ui.fmt(dNa, 'en', 'Round', 'up'));
+            in.dar_mm = gbd.ui.parseNum(gbd.ui.fmt(dNa, 'en', 'Round', 'up'), 'en');
+            tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_root_form').state, 'pass');
+            % the gear pair calculator gives the same limit for the same mesh
+            G = gbd.calc.gearpair.spec();
+            gin = gbd.calc.defaults(G);
+            [gin.pair_type, gin.z1, gin.z2, gin.mn_mm, gin.beta_deg, gin.x1, gin.x2, gin.da2_mm] = ...
+                deal('internal', 36, 96, 3, 0, 0, 0, 282);
+            gout = gbd.calc.gearpair.compute(gin);
+            gw = gout.warnings(strcmp({gout.warnings.code}, 'gearpair_interference'));
+            tc.verifyNumElements(gw, 1);
+            tc.verifySubstring(gw.action_en, gbd.ui.fmt(dNa, 'en', 'Round', 'up'));
+        end
+
 
         function testBearingLifeAdviceFollowsTheGoverningLoad(tc)
             % C grows with b^(7/9) and, with the mass from the geometry, F_c with b: when the

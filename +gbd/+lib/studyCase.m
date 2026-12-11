@@ -1,7 +1,7 @@
 function S = studyCase()
 %STUDYCASE Inputs of the T700-class turboprop study, as the struct gbd.run takes.
 %   S = gbd.lib.studyCase() returns every non-derived input of gbd.params.definitions
-%   (32), in definition order, set to the values of the turboprop-from-turboshaft study
+%   (31), in definition order, set to the values of the turboprop-from-turboshaft study
 %   (the inputs of the verified step 1.3 sizing, legacy rgb_inputs, plus the propeller
 %   tip limit); gbd.run(S) computes the study by the script path:
 %     step 1  P_TO = P_MC = 895 kW, n_out 22000 rpm, transient torque factor 1.375,
@@ -15,10 +15,10 @@ function S = studyCase()
 %   The study gives no certified torque limit, no static tip Mach limit and no smallest
 %   axis offset: the optional inputs T_lim_Nm, M_tip_static_max and offset_min_mm are
 %   NaN, not given, as in the script of gbd.report.writeScript.
-%   The study fixes no engine entry, aircraft type, MTOW, propeller rotation, propeller
-%   configuration or objective. These are chosen values, not study data: engine_id
-%   'study_t700', aircraft_type 'uav', MTOW_kg 5000, prop_rotation 'any' (none asked
-%   for), prop_config 'pusher', objective 'min_mass'.
+%   The study fixes no engine entry, MTOW, propeller rotation, propeller configuration
+%   or objective. These are chosen values, not study data: engine_id 'study_t700',
+%   MTOW_kg 5000, prop_rotation 'any' (none asked for), prop_config 'pusher', objective
+%   'min_mass'.
 %   S holds no derived value and no file is read. The library entries study_t700 and
 %   study_pc12 (data/engines.csv, data/propellers.csv) hold the same values, so the
 %   study entered in the app (the library entries, then the other inputs) computes with
@@ -38,7 +38,6 @@ S.M_tip_static_max = NaN;               % not given
 S.n_cruise_pct     = 100;               % constant propeller speed (A-05)
 S.V_cruise_kmh     = 450;
 S.h_cruise_m       = 6000;
-S.aircraft_type    = 'uav';             % chosen
 S.MTOW_kg          = 5000;              % chosen
 S.axis_layout      = 'offset';
 S.offset_min_mm    = NaN;               % not given

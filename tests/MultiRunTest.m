@@ -178,6 +178,19 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyTrue(startsWith(res.message_en, ['No architecture gave a valid design:' newline]));
             tc.verifyEmpty(res.R); tc.verifyEqual(res.arch, '');
             tc.verifyEqual({res.trace.id}, {'derived.torque','derived.ratio','derived.tip','arch.screen','arch.select'});
+            % a run message that names its architecture first, as gbd.arch.select.causes
+            % words it, is listed with the code once, in the message and in the note
+            C = stubCatalog(struct('code', {'A','B'}, 'axis', {'coaxial','offset'}));
+            C(2).run = @(S, rec) deal([], false, 'B: 7 diş takımı bulundu', 'B: 7 tooth sets found');
+            res = gbd.run(autoStudy(), 'Catalog', C);
+            tc.verifyFalse(res.ok);
+            tc.verifySubstring(res.message_en, [newline '- B: 7 tooth sets found']);
+            tc.verifySubstring(res.message, [newline '- B: 7 diş takımı bulundu']);
+            tc.verifyFalse(contains([res.message res.message_en res.trace(end).note_en], 'B: B:'));
+            tc.verifyEqual(res.candidates(2).reason_en, 'B: 7 tooth sets found');   % the run's own message
+            % the state of the candidate in the summary, the window and the report, too
+            tc.verifyEqual(gbd.report.candidateText(res.candidates(2), 'en'), ...
+                [gbd.ui.str('arch_status_failed', 'en') ' (7 tooth sets found)']);
         end
 
         function testRatioInTheGapNamesEveryWindow(tc)
@@ -368,17 +381,16 @@ classdef MultiRunTest < matlab.unittest.TestCase
         end
 
         function testInputsTheSizingDoesNotUse(tc)
-            % P_MC_kW, aircraft_type, MTOW_kg and prop_config are required but no sizing of
-            % this version reads them (axis_layout, prop_rotation and architecture are
-            % read by the screening and the run; prop_blades by the gyroscopic moment of a
-            % two-bladed propeller): each changed alone gives the same legacy inputs, all
-            % changed together the same design, and the note of derived.torque names them
+            % P_MC_kW, MTOW_kg and prop_config are required but no sizing of this version
+            % reads them (axis_layout, prop_rotation and architecture are read by the
+            % screening and the run; prop_blades by the gyroscopic moment of a two-bladed
+            % propeller): each changed alone gives the same legacy inputs, all changed
+            % together the same design, and the note of derived.torque names them
             ids = gbd.arch.unusedInputs();
-            tc.verifyEqual(ids, {'P_MC_kW', 'aircraft_type', 'MTOW_kg', 'prop_config'});
+            tc.verifyEqual(ids, {'P_MC_kW', 'MTOW_kg', 'prop_config'});
             e = entryOf(tc.Forced.trace, 'derived.torque');
             tc.verifyFalse(contains(e.note_tr, 'prop_blades') || contains(e.note_en, 'prop_blades'));
-            other = struct('P_MC_kW', 700, 'aircraft_type', 'crewed', 'MTOW_kg', 20000, ...
-                'prop_config', 'tractor');
+            other = struct('P_MC_kW', 700, 'MTOW_kg', 20000, 'prop_config', 'tractor');
             base = gbd.arch.m1.toLegacyInputs(studyRegistry().toStruct());
             changed = studyRegistry();
             for id = ids
@@ -396,11 +408,71 @@ classdef MultiRunTest < matlab.unittest.TestCase
             tc.verifyEqual(res.R.n_sets, tc.Forced.R.n_sets);
             tc.verifyEqual(res.R.n_designs, tc.Forced.R.n_designs);
             e = entryOf(res.trace, 'derived.torque');
+            % named by their labels, not by their ids
+            tc.verifySubstring(e.note_tr, 'Azami sürekli güç, azami kalkış kütlesi ve pervane düzeni bu sürümde');
+            tc.verifySubstring(e.note_en, ['Maximum continuous power, maximum take-off mass and propeller ' ...
+                'configuration do not enter the sizing in this version']);
             for id = ids
-                tc.verifySubstring(e.note_tr, id{1});
-                tc.verifySubstring(e.note_en, id{1});
+                tc.verifyFalse(contains([e.note_tr e.note_en], id{1}), id{1});
             end
             tc.verifySubstring(e.note_tr, 'bu sürümde'); tc.verifySubstring(e.note_en, 'in this version');
+        end
+
+        function testInputOfAnEarlierVersionIsDropped(tc)
+            % a saved run or a script of an earlier version may still carry the input
+            % aircraft_type, which the parameter model no longer has: the run drops it
+            % without a word and computes the study as before (78.71 kg); any other
+            % unknown field still stops the run
+            S = gbd.lib.studyCase();
+            S.aircraft_type = 'crewed';
+            res = gbd.run(S);
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyFalse(isfield(res.params, 'aircraft_type'));
+            tc.verifyFalse(isfield(res.sources, 'aircraft_type'));
+            tc.verifyEqual(res.R.best.t, tc.Forced.R.best.t);
+            tc.verifyEqual(res.R.best.mass.total, tc.Forced.R.best.mass.total, 'AbsTol', 1e-12);
+            tc.verifyEqual(res.R.best.mass.total, 78.71, 'AbsTol', 0.005);
+            S.no_such_input = 1;
+            res = gbd.run(S);
+            tc.verifyFalse(res.ok);
+            tc.verifyEqual(res.message_en, 'Unknown parameter fields: no_such_input.');
+        end
+
+        function testMessagesNameNoParameterId(tc)
+            % the messages a reader sees name every input by its label, never by its id
+            % (rawIds): those of inputs in conflict and of a blank input (gbd.run), the
+            % conflict list of the app (gbd.ui.conflictHtml), and the messages and
+            % candidate reasons of runs that the mass limit or the minimum axis offset
+            % stops (gbd.arch.select.emptyMessage, gbd.arch.select.causes). The messages
+            % about a field of a struct that gbd.run cannot take (an unknown field, a value
+            % of the wrong kind) name the field as the caller wrote it, and are not checked
+            regs = {studyRegistry(), studyRegistry(), studyRegistry()};
+            regs{1}.set('n_prop_rpm', 1750);                  % above the tip Mach limit
+            regs{2}.set('architecture', 'M4'); regs{2}.set('axis_layout', 'offset');
+            regs{2}.set('prop_rotation', 'opposite');          % M4 is coaxial, turns the same way
+            regs{3}.set('L10_req_h', []);                      % a required input left blank
+            runs = cellfun(@gbd.run, regs, 'UniformOutput', false);
+            S = gbd.lib.studyCase(); S.m_max_kg = 10;
+            runs{end + 1} = gbd.run(S);
+            S = gbd.lib.studyCase(); S.offset_min_mm = 2000;
+            runs{end + 1} = gbd.run(S);
+            for k = 1:numel(runs)
+                res = runs{k};
+                tc.verifyFalse(res.ok, sprintf('case %d', k));
+                tc.verifyEmpty(rawIds(res.message, 'tr'), res.message);
+                tc.verifyEmpty(rawIds(res.message_en, 'en'), res.message_en);
+                for c = reshape(res.candidates, 1, [])
+                    tc.verifyEmpty(rawIds(c.reason_tr, 'tr'), c.reason_tr);
+                    tc.verifyEmpty(rawIds(c.reason_en, 'en'), c.reason_en);
+                end
+            end
+            for k = 1:2
+                for lang = {'tr', 'en'}
+                    [~, lines] = gbd.ui.conflictHtml(regs{k}, regs{k}.conflicts(), lang{1});
+                    tc.assertNotEmpty(lines);
+                    tc.verifyEmpty(rawIds(strjoin(lines, newline), lang{1}), strjoin(lines, newline));
+                end
+            end
         end
     end
 end

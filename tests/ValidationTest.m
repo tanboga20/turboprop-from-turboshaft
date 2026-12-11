@@ -125,23 +125,27 @@ classdef ValidationTest < matlab.unittest.TestCase
                 end
             end
             tc.verifyFalse(contains(L.basis_en(L.arch == "M2"), 'follows from that alone'));
-            % every basis ends with the label the design document expected and whether
-            % the result agrees: M2 and M1 were expected validated, the rest experimental
-            expected = struct('M0', 'experimental', 'M1', 'validated', 'M2', 'validated', ...
-                'M3', 'experimental', 'M4', 'experimental');
-            for c = codes
-                want = expected.(c{1});
-                key = 'val_basis_expected_differs';
-                if L.label(L.arch == c{1}) == want
-                    key = 'val_basis_expected_same';
-                end
-                for g = {'tr', 'en'}
-                    s = sprintf(gbd.ui.str(key, g{1}), gbd.ui.str(['arch_label_' want], g{1}));
-                    tc.verifyTrue(endsWith(L.(['basis_' g{1}])(L.arch == c{1}), s), [c{1} ' ' g{1}]);
+            % the published tooth data of the PT6A and the T56-A-1 were expected to
+            % validate M2 and M1: the basis of M2, which the runs did not validate, ends
+            % by saying so and why (the limits of the model its notes name); a basis that
+            % agrees with the expectation (M0, M1, M3, M4) carries no such sentence
+            for g = {'tr', 'en'}
+                limits = gbd.ui.str('val_basis_expected_limits', g{1});
+                differs = gbd.ui.str('val_basis_expected_differs', g{1});
+                basis = @(code) L.(['basis_' g{1}])(L.arch == code);
+                tc.verifyTrue(endsWith(basis("M2"), limits), g{1});
+                for c = {'M0', 'M1', 'M3', 'M4'}
+                    tc.verifyFalse(contains(basis(c{1}), {limits, differs}), [c{1} ' ' g{1}]);
                 end
             end
-            tc.verifySubstring(L.basis_en(L.arch == "M2"), 'the result differs from it');
-            tc.verifySubstring(L.basis_en(L.arch == "M1"), 'the result agrees with it');
+            tc.verifySubstring(L.basis_en(L.arch == "M2"), ...
+                'were expected to validate this architecture; the runs did not, as the model departs');
+            tc.verifySubstring(L.basis_tr(L.arch == "M2"), 'doğrulanması bekleniyordu');
+            % no basis cites a document the repository does not hold, nor nests parentheses
+            for text = [L.basis_tr; L.basis_en]'
+                tc.verifyFalse(contains(text, {'tasarım belgesi', 'design document'}, 'IgnoreCase', true), text);
+                tc.verifyEmpty(regexp(char(text), '\([^()]*\(', 'match', 'once'), text);
+            end
             % the stage-level case by its name, and no raw identifier in any basis
             tc.verifySubstring(L.basis_tr(L.arch == "M4"), gbd.ui.str('val_case_pt6_ts1', 'tr'));
             tc.verifySubstring(L.basis_en(L.arch == "M4"), gbd.ui.str('val_case_pt6_ts1', 'en'));

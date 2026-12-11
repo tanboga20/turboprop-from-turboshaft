@@ -8,7 +8,9 @@ function res = run(src, varargin)
 %   parameter values under their ids (the script path; a registry is built from
 %   gbd.params.definitions(), every non-derived field is set with the source 'betik',
 %   derived fields are ignored as they are recomputed, and the revision is that
-%   registry's).
+%   registry's). A field of an input the parameter model no longer has (aircraft_type,
+%   in saved runs and scripts of earlier versions) is dropped without a word; any other
+%   unknown field stops the run.
 %   Options:
 %     'Catalog'   the architectures the run screens and searches (gbd.arch.catalog by
 %                 default; the tests give stand-ins)
@@ -320,11 +322,12 @@ end
 end
 
 function [tr, en] = candidateLines(head_tr, head_en, c)
-% A head and one line "- <code>: <reason>" for each element of c with a reason.
+% A head and one line "- <code>: <reason>" for each element of c with a reason, the code
+% written once (gbd.arch.reasonText).
 c = c(~cellfun(@isempty, {c.reason_tr}));
-tr = strjoin([{head_tr}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_tr), c, ...
+tr = strjoin([{head_tr}, arrayfun(@(x) sprintf('- %s: %s', x.code, gbd.arch.reasonText(x, 'tr')), c, ...
     'UniformOutput', false)], newline);
-en = strjoin([{head_en}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_en), c, ...
+en = strjoin([{head_en}, arrayfun(@(x) sprintf('- %s: %s', x.code, gbd.arch.reasonText(x, 'en')), c, ...
     'UniformOutput', false)], newline);
 end
 
@@ -345,7 +348,9 @@ elseif ~(isstruct(src) && isscalar(src))
 end
 [defs, rules] = gbd.params.definitions();
 derived = strcmp({defs.kind}, 'derived');
-fields = fieldnames(src)';
+% an input of earlier versions that the parameter model no longer has, which saved runs
+% and scripts may still carry: dropped, so that they run as before
+fields = setdiff(fieldnames(src)', {'aircraft_type'}, 'stable');
 unknown = setdiff(fields, {defs.id}, 'stable');
 if ~isempty(unknown)
     tr = ['Bilinmeyen parametre alanları: ' strjoin(unknown, ', ') '.'];
@@ -395,23 +400,26 @@ end
 
 function [tr, en] = inputProblem(reg)
 % Messages when the registry has conflicts or a blank required input; '' when the
-% inputs are fit for a run.
+% inputs are fit for a run. The inputs are named by their labels, and the reasons of the
+% registry are written with gbd.ui.readableText, so that no parameter id is shown.
 tr = '';
 en = '';
 C = reg.conflicts();
+defs = gbd.params.definitions();
+label = @(ids, lang) strjoin(cellfun(@(id) defs(strcmp({defs.id}, id)).(['label_' lang]), ids, ...
+    'UniformOutput', false), ', ');
 if ~isempty(C)
     lines_tr = cell(1, numel(C));
     lines_en = cell(1, numel(C));
     for k = 1:numel(C)
-        ids = strjoin([{C(k).id}, reshape(C(k).with, 1, [])], ', ');
-        lines_tr{k} = sprintf('- %s: %s', ids, C(k).msg_tr);
-        lines_en{k} = sprintf('- %s: %s', ids, C(k).msg_en);
+        ids = [{C(k).id}, reshape(C(k).with, 1, [])];
+        lines_tr{k} = sprintf('- %s: %s', label(ids, 'tr'), gbd.ui.readableText(C(k).msg_tr, 'tr'));
+        lines_en{k} = sprintf('- %s: %s', label(ids, 'en'), gbd.ui.readableText(C(k).msg_en, 'en'));
     end
     tr = ['Parametreler çelişiyor, hesap çalışmadı:' newline strjoin(lines_tr, newline)];
     en = ['Parameters conflict, the run did not start:' newline strjoin(lines_en, newline)];
     return
 end
-defs = gbd.params.definitions();
 for k = 1:3
     if reg.stepComplete(k)
         continue
@@ -422,8 +430,8 @@ for k = 1:3
         tr = sprintf('%d. adım tamamlanmadı: değer aralığı tanımsız.', k);
         en = sprintf('Step %d is not complete: a value range is undefined.', k);
     else
-        tr = sprintf('%d. adım tamamlanmadı, boş girdiler: %s.', k, strjoin(blank, ', '));
-        en = sprintf('Step %d is not complete, blank inputs: %s.', k, strjoin(blank, ', '));
+        tr = sprintf('%d. adım tamamlanmadı, boş girdiler: %s.', k, label(blank, 'tr'));
+        en = sprintf('Step %d is not complete, blank inputs: %s.', k, label(blank, 'en'));
     end
     return
 end

@@ -10,10 +10,11 @@ function S = spec()
 %   The defaults: an M12 8.8 bolt tightened to 90 % of its yield point (the rule of VDI
 %   2230-1, the textbook's (15.57)), friction class C, tightening factor 1.6 (within the
 %   textbook's torque wrench range, its Table 15.19), load factor 0.2 (the app's
-%   assumption) and 10 kN per bolt; the flange mode takes the study's propeller torque
-%   over 12 bolts on a 160 mm circle with a dry steel interface at the lower end of the
-%   textbook's range, 0.1 (p. 527), and the adhesion safety 1.3 for static load (its
-%   (15.20), p. 528; 1.5 for dynamic load).
+%   assumption) and 10 kN per bolt; the flange mode takes the study's transient torque
+%   (1.375 times the propeller torque, legacy rgb_inputs K_over, requirement LD-01) over
+%   12 bolts on a 160 mm circle with a dry steel interface at the lower end of the
+%   textbook's range, 0.1 (p. 527), and the adhesion safety 1.5 for a fluctuating load
+%   (its (15.20), p. 528; 1.3 for static load).
 
 bolt = texts('bolt_sec_bolt');
 fric = texts('bolt_sec_friction');
@@ -36,11 +37,11 @@ defs = {
     'Phi',            '\Phi',          '–',   'number', {},        0.2,    0.01, 1,    load
     'bolt_mode',      'F_A / T',       '',    'choice', {'axial', 'flange'}, 'axial', [], [], load
     'FA_N',           'F_A',           'N',   'number', {},        10000,  0,    1e7,  load
-    'Tf_Nm',          'T',             'N·m', 'number', {},        5027.42379061, 0, 1e7, load
+    'Tf_Nm',          'T',             'N·m', 'number', {},        1.375 * 5027.42379061, 0, 1e7, load
     'nb',             'n',             '–',   'number', {},        12,     1,    100,  load
     'Dt_mm',          'D_t',           'mm',  'number', {},        160,    1,    5000, load
     'muT',            '\mu_T',         '–',   'number', {},        0.1,    0.02, 1,    load
-    'SH',             'S_H',           '–',   'number', {},        1.3,    1,    3,    load
+    'SH',             'S_H',           '–',   'number', {},        1.5,    1,    3,    load
     };
 inputs = cell(1, size(defs, 1));
 for k = 1:size(defs, 1)
@@ -53,6 +54,9 @@ for k = 1:size(defs, 1)
         'source_en', source{2});
 end
 inputs = [inputs{:}];
+% whole numbers (the number of bolts): gbd.calc.shared.checkInputs rejects a fraction
+[inputs.integer] = deal(false);
+[inputs(ismember({inputs.id}, {'nb'})).integer] = deal(true);
 
 panels = struct();
 for name = {'howto', 'sources', 'formula', 'scope'}

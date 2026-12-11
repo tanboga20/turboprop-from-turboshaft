@@ -253,8 +253,8 @@ if isempty(c)
     en = 'No candidate was screened out or failed.';
     return
 end
-tr = strjoin([{'Elenen ve düşen adaylar:'}, arrayfun(@(x) sprintf('- %s: %s', x.code, x.reason_tr), ...
+tr = strjoin([{'Elenen ve düşen adaylar:'}, arrayfun(@(x) sprintf('- %s: %s', x.code, gbd.arch.reasonText(x, 'tr')), ...
     c, 'UniformOutput', false)], newline);
 en = strjoin([{'Screened out and failed candidates:'}, arrayfun(@(x) sprintf('- %s: %s', x.code, ...
-    x.reason_en), c, 'UniformOutput', false)], newline);
+    gbd.arch.reasonText(x, 'en')), c, 'UniformOutput', false)], newline);
 end

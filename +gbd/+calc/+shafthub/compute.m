@@ -14,7 +14,8 @@ function out = compute(in)
 %   pall_MPa is the textbook's empirical value (Springer, Table 15.35, p. 553), R_e/S_min
 %   the yield of the shaft steel. Checks: spline_pressure (p <= p_all), spline_tooth_shear
 %   and spline_shaft_shear (tau <= R_e/(sqrt(3) S_min), von Mises). A tooth count that is
-%   not a whole number is an error on z and leaves the spline checks not evaluated.
+%   not a whole number is an error on z (gbd.calc.shared.checkInputs) and leaves the
+%   spline checks not evaluated.
 %   Key (gbd.calc.shafthub.keyJoint with the DIN 6885-1 table, keys): key_hub and
 %   key_shaft against the key steel as well, p <= min(p_all, 0.6 R_m,k/S_min), and
 %   key_shear against the key steel, tau <= 0.6 R_m,k/(sqrt(3) S_min): the course note
@@ -26,8 +27,12 @@ function out = compute(in)
 %   the warning shafthub_fit_not_computed. Checks: press_interference (U_w,min > 0),
 %   press_slip (T_min >= S_slip T), press_hub_stress and press_shaft_stress (sigma <= R_e).
 %
-%   A check whose inputs are missing or invalid is not evaluated and names them. Each
-%   warning sits on the field to change and says which way. The headline is the safety
+%   A check whose inputs are missing or invalid is not evaluated and names them. Every
+%   finding has a warning on the field to change that says which way and how far: the
+%   spline's length (pressure, tooth shear) or module (shaft torsion), the key's length
+%   (its worst of the three), the fit's length (slip), the hub's outer diameter (hub
+%   stress), the shaft's bore or class (shaft stress), the shaft's deviation (no
+%   interference). The headline is the safety
 %   margin, the smallest ratio of limit to value over the evaluated checks (value to
 %   limit for press_slip). press_interference has no ratio; when it is a finding (no
 %   effective interference) the headline is 0 on that check, its state a finding: the
@@ -137,12 +142,6 @@ out.figures = figures;
     function doSpline()
         % Involute spline: geometry, flank pressure, tooth and shaft shear.
         need = [COMMON, OWN.spline];
-        if ~any(strcmp(bad, 'z')) && isempty(jointReason({})) && in.z ~= round(in.z)
-            warnings(end + 1) = gbd.calc.warn('shafthub_teeth_whole', 'z', 'error', ...
-                say('shafthub_teeth_whole_msg', in.z), ...
-                say('shafthub_teeth_whole_action', label.z, max(round(in.z), def.z.lo)));
-            bad{end + 1} = 'z';
-        end
         why = jointReason(need);
         geoOk = ~any(ismember({'m_mm', 'z', 'spline_root', 'esv_mm'}, bad)) && isempty(jointReason({}));
         g = [];
@@ -155,7 +154,7 @@ out.figures = figures;
                 bad{end + 1} = 'dis_mm';
                 why = jointReason(need);
             end
-            src = 'ISO 4156-1:2021, 30° evolvent kamalı mil, Ek A.4 ve A.5';
+            src = 'ISO 4156-1:2021, A.4, A.5 (30°)';
             addRow('D', 'D', g.D, 'mm', say('shafthub_m_D'), src);
             addRow('D_b', 'D_b', g.D_b, 'mm', say('shafthub_m_D_b'), src);
             addRow('D_ee', 'D_{ee}', g.D_ee, 'mm', say('shafthub_m_D_ee'), src);
@@ -174,24 +173,40 @@ out.figures = figures;
             p = Ft / (in.z * g.h_w * in.Ls_mm * in.Kphi);
             tTooth = Ft / (in.z * in.Kphi * in.Ls_mm * g.S);
             tShaft = 16e3 * T * g.D_ie / (pi * (g.D_ie^4 - in.dis_mm^4));
-            book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.1, (15.86), s. 555';
+            book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.1, (15.86), 555';
             addRow('F_t', 'F_t', Ft, 'N', say('shafthub_m_F_t'), book);
-            addRow('p', 'p', p, 'MPa', say('shafthub_m_p'), [book '; ders notu: Mil-Göbek, s. 109']);
+            addRow('p', 'p', p, 'MPa', say('shafthub_m_p'), [book '; V. Temiz, Mil-Göbek (ITU), 109']);
             addRow('tau_tooth', '\tau_t', tTooth, 'MPa', say('shafthub_m_tau_tooth'), ...
-                'uygulamanın bağıntısı: dişlerin bölüm dairesinde kesilmesi');
+                'ISO 4156-1:2021, A.4 (S)');
             addRow('tau_shaft', '\tau_s', tShaft, 'MPa', say('shafthub_m_tau_shaft'), ...
-                'mukavemet: dairesel kesitte burulma, Die çapında');
+                'Shigley''s Mechanical Engineering Design, 10th ed. (torsion)');
             allowedRow(false);
         end
         addCheck('spline_pressure', p, pAll, 'MPa', 'max', why);
         addCheck('spline_tooth_shear', tTooth, tauAll, 'MPa', 'max', why);
         addCheck('spline_shaft_shear', tShaft, tauAll, 'MPa', 'max', why);
         if isempty(why)
+            % the flank pressure and the tooth shear go with 1/L; the shaft's torsion with
+            % the minor diameter D_ie, linear in the module at a given tooth count
             if p > pAll
                 warnings(end + 1) = gbd.calc.warn('shafthub_spline_pressure', 'Ls_mm', 'warning', ...
                     say('shafthub_spline_pressure_msg', p, pAll), ...
                     say('shafthub_spline_pressure_action', label.Ls_mm, up(in.Ls_mm * p / pAll), ...
                     def.Ls_mm.hi));
+            end
+            if tTooth > tauAll
+                warnings(end + 1) = gbd.calc.warn('shafthub_spline_tooth_shear', 'Ls_mm', 'warning', ...
+                    say('shafthub_spline_tooth_shear_msg', tTooth, tauAll), ...
+                    say('shafthub_spline_pressure_action', label.Ls_mm, up(in.Ls_mm * tTooth / tauAll), ...
+                    def.Ls_mm.hi));
+            end
+            if tShaft > tauAll
+                Dreq = torsionDiameter(in.T_Nm, in.dis_mm, tauAll);
+                e = in.esv_mm / tand(30);
+                warnings(end + 1) = gbd.calc.warn('shafthub_spline_shaft_shear', 'm_mm', 'warning', ...
+                    say('shafthub_spline_shaft_shear_msg', tShaft, tauAll), ...
+                    say('shafthub_spline_shaft_shear_action', label.m_mm, ...
+                    up(in.m_mm * (Dreq + e) / (g.D_ie + e)), up(Dreq), def.m_mm.hi));
             end
             figures = {barsOf({'spline_pressure', 'spline_tooth_shear', 'spline_shaft_shear'})};
         end
@@ -225,7 +240,7 @@ out.figures = figures;
         end
         why = jointReason(need);
         if ~isempty(r) && r.found
-            src = sprintf('DIN 6885-1 (fasten.it tablo sayfası, okuma %s)', char(K.read_date(1)));
+            src = sprintf('DIN 6885-1 (fasten.it, %s)', char(K.read_date(1)));
             addRow('b', 'b', r.b, 'mm', say('shafthub_m_b'), src);
             addRow('h', 'h', r.h, 'mm', say('shafthub_m_h'), src);
             addRow('t1', 't_1', r.t1, 'mm', say('shafthub_m_t1'), src);
@@ -239,20 +254,29 @@ out.figures = figures;
             pShaft = r.p_shaft;
             tau = r.tau;
             book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.1';
-            addRow('l_tr', 'l_{tr}', r.l_tr, 'mm', say('shafthub_m_l_tr'), [book ', s. 553']);
-            addRow('p_hub', 'p_{hub}', pHub, 'MPa', say('shafthub_m_p_hub'), [book ', (15.84), s. 552']);
-            addRow('p_shaft', 'p_{shaft}', pShaft, 'MPa', say('shafthub_m_p_shaft'), [book ', (15.85), s. 552']);
-            addRow('tau_key', '\tau_k', tau, 'MPa', say('shafthub_m_tau_key'), 'ders notu: Mil-Göbek, s. 100');
+            addRow('l_tr', 'l_{tr}', r.l_tr, 'mm', say('shafthub_m_l_tr'), [book ', 553']);
+            addRow('p_hub', 'p_{hub}', pHub, 'MPa', say('shafthub_m_p_hub'), [book ', (15.84), 552']);
+            addRow('p_shaft', 'p_{shaft}', pShaft, 'MPa', say('shafthub_m_p_shaft'), [book ', (15.85), 552']);
+            addRow('tau_key', '\tau_k', tau, 'MPa', say('shafthub_m_tau_key'), 'V. Temiz, Mil-Göbek (ITU), 100');
             allowedRow(true);
             addRow('tau_all_key', '\tau_{k,all}', tauKey, 'MPa', say('shafthub_m_tau_all_key'), ...
-                ['uygulamanın varsayımı: kama çeliğinin akma sınırı 0,6 Rm, çünkü ders notu ' ...
-                'Mil-Göbek, s. 100, kama çeliğinin yalnız çekme dayanımını (500–600 MPa) veriyor; ' ...
-                'kesmede von Mises']);
+                'V. Temiz, Mil-Göbek (ITU), 100; von Mises');
         end
         addCheck('key_hub', pHub, pAllKey, 'MPa', 'max', why);
         addCheck('key_shaft', pShaft, pAllKey, 'MPa', 'max', why);
         addCheck('key_shear', tau, tauKey, 'MPa', 'max', why);
         if isempty(why)
+            % the pressures and the shear go with 1/l_tr: the key length that brings the
+            % worst of them to its limit
+            K3 = checks(ismember({checks.id}, {'key_hub', 'key_shaft', 'key_shear'}));
+            [worst, kw] = max([K3.value] ./ [K3.limit]);
+            if worst > 1
+                warnings(end + 1) = gbd.calc.warn('shafthub_key_load', 'lk_mm', 'warning', ...
+                    say('shafthub_key_load_msg', {K3(kw).label_tr, K3(kw).label_en}, K3(kw).value, ...
+                    K3(kw).limit), ...
+                    say('shafthub_key_load_action', label.lk_mm, up(in.lk_mm + r.l_tr * (worst - 1)), ...
+                    def.lk_mm.hi));
+            end
             figures = {barsOf({'key_hub', 'key_shaft', 'key_shear'})};
         end
     end
@@ -262,6 +286,7 @@ out.figures = figures;
         need = [COMMON, OWN.press];
         dev = struct('ES_um', NaN, 'EI_um', NaN, 'es_um', NaN, 'ei_um', NaN);
         src = struct('ES_um', '', 'EI_um', '', 'es_um', '', 'ei_um', '');
+        entered = struct('ES_um', false, 'EI_um', false, 'es_um', false, 'ei_um', false);
         whyFit = {};
         sides = {'fit_hole', {'ES_um', 'EI_um'}; 'fit_shaft', {'es_um', 'ei_um'}};
         for s = 1:2
@@ -269,7 +294,8 @@ out.figures = figures;
             for id = ids
                 if ~any(strcmp(bad, id{1})) && ~isempty(in.(id{1}))
                     dev.(id{1}) = in.(id{1});
-                    src.(id{1}) = 'elle';
+                    src.(id{1}) = 'ISO 286-1:2010';
+                    entered.(id{1}) = true;
                 end
             end
             if ~any(isnan([dev.(ids{1}), dev.(ids{2})])) || any(ismember([ids, {sides{s, 1}, 'DF_mm'}], bad)) ...
@@ -295,8 +321,7 @@ out.figures = figures;
             for j = 1:2
                 if isnan(dev.(ids{j}))
                     dev.(ids{j}) = limitsOf(j);
-                    src.(ids{j}) = sprintf('ISO 286-1:2010 ve ISO 286-2:2010: %s, Ø%s mm', cls, ...
-                        gbd.ui.fmt(in.DF_mm, 'tr'));
+                    src.(ids{j}) = sprintf('ISO 286-1:2010, ISO 286-2:2010 (%s)', cls);
                 end
             end
         end
@@ -335,7 +360,11 @@ out.figures = figures;
                 if id{1}(1) == 'e'
                     rid = [id{1}(1:2), '_shaft'];
                 end
-                addRow(rid, def.(id{1}).symbol, dev.(id{1}), 'µm', say(['shafthub_m_' rid]), src.(id{1}));
+                method = say(['shafthub_m_' rid]);
+                if entered.(id{1})
+                    method = say('shafthub_m_dev_entered', {def.(id{1}).label_tr, def.(id{1}).label_en});
+                end
+                addRow(rid, def.(id{1}).symbol, dev.(id{1}), 'µm', method, src.(id{1}));
             end
         end
         r = [];
@@ -346,24 +375,24 @@ out.figures = figures;
             end
             r = gbd.calc.shafthub.pressFit(p);
             book = 'Springer Handbook of Mechanical Engineering (2021), 15.4.2';
-            note = 'ders notu: Mil-Göbek';
-            addRow('U_max', 'U_{max}', r.U_max, 'mm', say('shafthub_m_U_max'), 'ISO 286-1:2010, geçme; es − EI');
-            addRow('U_min', 'U_{min}', r.U_min, 'mm', say('shafthub_m_U_min'), 'ISO 286-1:2010, geçme; ei − ES');
-            addRow('dU', '\Delta U', r.dU, 'mm', say('shafthub_m_dU', in.smooth), [book ', (15.100), s. 559']);
-            addRow('Uw_min', 'U_{w,min}', r.Uw_min, 'mm', say('shafthub_m_Uw_min'), [book ', (15.101), s. 560']);
-            addRow('Uw_max', 'U_{w,max}', r.Uw_max, 'mm', say('shafthub_m_Uw_max'), [book ', (15.101), s. 560']);
-            addRow('Q_A', 'Q_A', in.DF_mm / in.DAa_mm, '–', say('shafthub_m_Q_A'), [book ', s. 559']);
-            addRow('Q_I', 'Q_I', in.DIi_mm / in.DF_mm, '–', say('shafthub_m_Q_I'), [book ', s. 559']);
+            note = 'V. Temiz, Mil-Göbek (ITU)';
+            addRow('U_max', 'U_{max}', r.U_max, 'mm', say('shafthub_m_U_max'), 'ISO 286-1:2010; es − EI');
+            addRow('U_min', 'U_{min}', r.U_min, 'mm', say('shafthub_m_U_min'), 'ISO 286-1:2010; ei − ES');
+            addRow('dU', '\Delta U', r.dU, 'mm', say('shafthub_m_dU', in.smooth), [book ', (15.100), 559']);
+            addRow('Uw_min', 'U_{w,min}', r.Uw_min, 'mm', say('shafthub_m_Uw_min'), [book ', (15.101), 560']);
+            addRow('Uw_max', 'U_{w,max}', r.Uw_max, 'mm', say('shafthub_m_Uw_max'), [book ', (15.101), 560']);
+            addRow('Q_A', 'Q_A', in.DF_mm / in.DAa_mm, '–', say('shafthub_m_Q_A'), [book ', 559']);
+            addRow('Q_I', 'Q_I', in.DIi_mm / in.DF_mm, '–', say('shafthub_m_Q_I'), [book ', 559']);
             addRow('p_min', 'p_{min}', r.p_min, 'MPa', say('shafthub_m_p_min'), ...
-                [book ', (15.98), (15.99), s. 559; ' note ', s. 52']);
+                [book ', (15.98), (15.99), 559; ' note ', 52']);
             addRow('p_max', 'p_{max}', r.p_max, 'MPa', say('shafthub_m_p_max'), ...
-                [book ', (15.98), (15.99), s. 559; ' note ', s. 52']);
-            addRow('T_min', 'T_{min}', r.T_min, 'N·m', say('shafthub_m_T_min'), [book ', (15.91), s. 555; ' note ', s. 37']);
-            addRow('T_max', 'T_{max}', r.T_max, 'N·m', say('shafthub_m_T_max'), [book ', (15.91), s. 555; ' note ', s. 37']);
-            addRow('sigma_hub', '\sigma_A', r.sigma_hub, 'MPa', say('shafthub_m_sigma_hub'), [note ', s. 46 (Tresca)']);
-            addRow('sigma_shaft', '\sigma_I', r.sigma_shaft, 'MPa', say('shafthub_m_sigma_shaft'), [note ', s. 47 (Tresca)']);
+                [book ', (15.98), (15.99), 559; ' note ', 52']);
+            addRow('T_min', 'T_{min}', r.T_min, 'N·m', say('shafthub_m_T_min'), [book ', (15.91), 555; ' note ', 37']);
+            addRow('T_max', 'T_{max}', r.T_max, 'N·m', say('shafthub_m_T_max'), [book ', (15.91), 555; ' note ', 37']);
+            addRow('sigma_hub', '\sigma_A', r.sigma_hub, 'MPa', say('shafthub_m_sigma_hub'), [note ', 46 (Tresca)']);
+            addRow('sigma_shaft', '\sigma_I', r.sigma_shaft, 'MPa', say('shafthub_m_sigma_shaft'), [note ', 47 (Tresca)']);
             addRow('T_joint', '\vartheta_A', r.T_joint, '°C', say('shafthub_m_T_joint'), ...
-                [book ', (15.104), s. 560; ' note ', s. 39; oda sıcaklığı 20 °C: ISO 1:2016']);
+                [book ', (15.104), 560; ' note ', 39; ISO 1:2016']);
         end
         % press_interference: strictly positive, no ratio for the headline
         if isempty(r)
@@ -399,6 +428,28 @@ out.figures = figures;
                 say('shafthub_hub_stress_msg', r.sigma_hub, Re), ...
                 say('shafthub_hub_stress_action', label.DAa_mm, def.DAa_mm.hi, Re));
         end
+        if r.sigma_shaft > Re
+            % a thicker wall of a hollow shaft: the largest whole-millimetre bore below
+            % D_Ii that keeps the stress at R_e; a solid shaft only a smaller interference
+            bore = NaN;
+            for di = ceil(in.DIi_mm) - 1:-1:0
+                trial = p;
+                trial.DIi_mm = di;
+                if gbd.calc.shafthub.pressFit(trial).sigma_shaft <= Re
+                    bore = di;
+                    break
+                end
+            end
+            if isnan(bore)
+                warnings(end + 1) = gbd.calc.warn('shafthub_shaft_stress', 'fit_shaft', 'warning', ...
+                    say('shafthub_shaft_stress_msg', r.sigma_shaft, Re), ...
+                    say('shafthub_shaft_stress_fit_action', label.fit_shaft, Re));
+            else
+                warnings(end + 1) = gbd.calc.warn('shafthub_shaft_stress', 'DIi_mm', 'warning', ...
+                    say('shafthub_shaft_stress_msg', r.sigma_shaft, Re), ...
+                    say('shafthub_shaft_stress_action', label.DIi_mm, bore));
+            end
+        end
         if r.p_max > 0
             figures = {@(ax, lang) drawJoint(ax, lang, 'press', ...
                 struct('DF', in.DF_mm, 'DAa', in.DAa_mm, 'p', r.p_max))};
@@ -410,12 +461,9 @@ out.figures = figures;
     function allowedRow(isKey)
         % The row of the allowed surface pressure; its source names the value that
         % governs. A key adds the bearing limit of its own steel, 0.6 R_m,k/S_min.
-        src = {['Springer Handbook of Mechanical Engineering (2021), 15.4.1, Tablo 15.35, ' ...
-            's. 553: girilen izinli basınç geçerli'], ...
-            'akma sınırı: Re/Smin geçerli (girilen izinli basınçtan küçük)', ...
-            ['uygulamanın varsayımı: kama çeliğinin akma sınırı 0,6 Rm, çünkü ders notu ' ...
-            'Mil-Göbek, s. 100, kama çeliğinin yalnız çekme dayanımını (500–600 MPa) veriyor; ' ...
-            'kama çeliğinin ezilmesi 0,6 Rm/Smin geçerli']};
+        src = {'Springer Handbook of Mechanical Engineering (2021), 15.4.1, Table 15.35, 553', ...
+            'Springer Handbook of Mechanical Engineering (2021), 15.4.1, 553; Re/Smin', ...
+            'V. Temiz, Mil-Göbek (ITU), 100'};
         value = pAll;
         method = say('shafthub_m_p_all');
         candidates = [v('pall_MPa'), pYield];
@@ -425,7 +473,8 @@ out.figures = figures;
             candidates(3) = pKeySteel;
         end
         [~, k] = min(candidates);
-        addRow('p_all', 'p_{all}', value, 'MPa', method, src{k});
+        governs = say(sprintf('shafthub_m_p_all_governs_%d', k));
+        addRow('p_all', 'p_{all}', value, 'MPa', strcat(method, {' '}, governs), src{k});
     end
 
     function why = jointReason(need)
@@ -453,7 +502,12 @@ out.figures = figures;
 
     function addCheck(id, value, limit, unit, how, why)
         % A check of value against limit (gbd.calc.shared.limitCheck), not evaluated with
-        % the reason why when it is given.
+        % the reason why when it is given. A spline or key without torque has no stress to
+        % judge: not evaluated, as the gear pair calculator treats a zero torque.
+        if isempty(why) && ~startsWith(id, 'press') && isnumeric(in.T_Nm) && isscalar(in.T_Nm) ...
+                && in.T_Nm == 0
+            why = say('calc_reason_no_load');
+        end
         if ~isempty(why)
             value = NaN;
         end
@@ -486,6 +540,15 @@ x = NaN;
 if ~any(strcmp(bad, id)) && isfield(in, id) && ~isempty(in.(id)) && isnumeric(in.(id))
     x = in.(id);
 end
+end
+
+function D = torsionDiameter(T, d_i, tauAll)
+% The minor diameter D [mm] at which the torsional shear 16e3 T D/(pi (D^4 - d_i^4)) of a
+% shaft with the bore d_i [mm] under the torque T [N·m] equals tauAll [MPa]: the root
+% above d_i, where the shear falls monotonically.
+f = @(D) pi * tauAll * (D.^4 - d_i^4) - 16e3 * T * D;
+solid = (16e3 * T / (pi * tauAll))^(1 / 3);
+D = fzero(f, [d_i + 1e-9 * max(d_i, 1), 2 * (solid + d_i) + 1]);
 end
 
 function x = fieldOr(r, f)

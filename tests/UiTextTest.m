@@ -263,7 +263,7 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifySubstring(gbd.ui.str('ui_step1', 'en'), 'Step 1');
             % a text holding the separator of the file reads whole
             tc.verifyEqual(gbd.ui.str('label_lightest', 'tr'), ...
-                'en hafif geçerli tasarım (m_max_kg sınırının üstünde; iz: mass)');
+                'en hafif geçerli tasarım (dişli kutusu kütle üst sınırının üstünde; iz: mass)');
             T = gbd.ui.str('en');
             tc.verifyEqual(T.prefix_parameter, 'parameter:');
             tc.verifyTrue(ischar(T.ui_compute));
@@ -446,8 +446,9 @@ classdef UiTextTest < matlab.unittest.TestCase
             % every word from the dictionary in the language (no raw status, axis or
             % rotation id; the reason names an input by its label), the short name of a design's description or of the code (a
             % dash for a code without one), numbers in the format of the language, Δm
-            % against the selected design, which is the highlighted row; the detail of a
-            % row is its code with the candidate's state as the summary writes it
+            % against the lightest candidate, here the selected design, which is the
+            % highlighted row; the detail of a row is its code with the candidate's state
+            % as the summary writes it
             res = autoRun(stubCatalog(struct('code', {'S1', 'S2', 'S3'}, 'mass', {52, 50, 50}, ...
                 'axis', {'offset', 'offset', 'coaxial'}, 'rotation', {'opposite', 'same', 'opposite'})));
             tc.assertTrue(res.ok, res.message_en);
@@ -490,6 +491,20 @@ classdef UiTextTest < matlab.unittest.TestCase
             end
             tc.verifyTrue(all(matches(gbd.ui.architectureRows(res, 'tr').mass(1:2), regexpPattern('\d+,\d\d'))));
             tc.verifyTrue(all(matches(gbd.ui.architectureRows(res, 'en').mass(1:2), regexpPattern('\d+\.\d\d'))));
+        end
+
+        function testArchitectureRowsMeasureFromTheLightest(tc)
+            % within the mass band the selection may prefer a heavier design (hunting
+            % teeth first): S1 of 50.3 kg with hunting teeth is selected over S2 of 50 kg,
+            % and Δm is measured from the lightest, as the report gives it
+            res = autoRun(stubCatalog(struct('code', {'S1', 'S2'}, 'mass', {50.3, 50}, ...
+                'hunt', {true, false})));
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual(res.arch, 'S1');
+            [t, selected] = gbd.ui.architectureRows(res, 'tr');
+            tc.verifyEqual(selected, 1);
+            tc.verifyEqual(t.dm', ["0,30" "0,00"]);
+            tc.verifyEqual(gbd.ui.architectureRows(res, 'en').dm', ["0.30" "0.00"]);
         end
 
         function testArchitectureRowsOfAForcedRun(tc)

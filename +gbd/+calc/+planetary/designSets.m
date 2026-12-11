@@ -9,8 +9,9 @@ function sets = designSets(res)
 %                          rating factors, limits and life factors of the run, the
 %                          planet bearing model, the mission in per cent, the
 %                          requirements, the tip clearance and carrier post rules and
-%                          the speed limit of its sun-planet mesh; the planet mass empty
-%                          (the design takes it from the geometry)
+%                          the speed limit of its sun-planet mesh; the ring's tip of a
+%                          full addendum, m (z_r - 2), as the design cuts it; the planet
+%                          mass empty (the design takes it from the geometry)
 %     entry                the trace entry of each value, by input id: the stage's entry,
 %                          'layout.bearings' for the inputs of the planet bearing
 %   An empty result, a run without a design or a design without planetary stages gives
@@ -36,7 +37,7 @@ for k = 1:numel(P.planetary)
         fZCa = f.fZCa;
     end
     v = struct('zs', q.zs, 'zp', q.zp, 'zr', q.zr, 'Np', q.N, 'm_mm', q.m, 'b_mm', q.b, ...
-        'alphan_deg', in.alpha_n, 'Ts_Nm', q.Ts, 'ns_rpm', q.ns, 'Kgam', q.Kgam, ...
+        'alphan_deg', in.alpha_n, 'dar_mm', q.m * (q.zr - 2), 'Ts_Nm', q.Ts, 'ns_rpm', q.ns, 'Kgam', q.Kgam, ...
         'Kst', in.K_over, 'KA', f.KA, 'Kv', f.Kv, 'KHb', f.KHb, 'KHa', f.KHa, ...
         'mission', mission, 'ZE', f.ZE, 'sHlim_MPa', f.sHlim1, 'sFlim_MPa', f.sFlim1, ...
         'sHlimR_MPa', in.ring_sHlim, 'sFlimR_MPa', in.ring_sFlim, 'ZNT', f.ZNT, 'YNT', f.YNT, ...

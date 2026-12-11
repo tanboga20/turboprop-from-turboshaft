@@ -14,6 +14,9 @@ function [w, bad] = checkInputs(in, S, ids)
 %                         to at least lo
 %     calc_input_high     (warning) a number above hi; the action says to decrease it,
 %                         to at most hi
+%     calc_input_integer  (error) a number of an input marked whole (its field integer
+%                         true: a tooth, planet or bolt count) that is not a whole number;
+%                         the action names the whole values next to it within [lo, hi]
 %     calc_input_choice   (error) a choice that is not one of its values
 %     calc_input_table    (warning) a table that is empty or holds a cell that is no
 %                         number, NaN or negative
@@ -57,6 +60,15 @@ for d = defs
                 code = 'calc_input_high';
                 msg = gbd.calc.shared.say(code, label, d.hi);
                 action = gbd.calc.shared.say('calc_input_high_action', label, d.hi);
+            elseif isfield(d, 'integer') && isequal(d.integer, true) && x ~= round(x)
+                code = 'calc_input_integer';
+                msg = gbd.calc.shared.say(code, label, x);
+                near = unique(min(max([floor(x), ceil(x)], lowOf(d)), highOf(d)));
+                if isscalar(near)
+                    action = gbd.calc.shared.say('calc_input_integer_action1', label, near);
+                else
+                    action = gbd.calc.shared.say('calc_input_integer_action', label, near(1), near(2));
+                end
             end
         case 'choice'
             if ~((ischar(x) || (isstring(x) && isscalar(x))) && any(strcmp(x, d.choices)))
@@ -75,11 +87,27 @@ for d = defs
         continue
     end
     severity = 'warning';
-    if strcmp(code, 'calc_input_choice')
+    if any(strcmp(code, {'calc_input_choice', 'calc_input_integer'}))
         severity = 'error';
     end
     w(end + 1) = gbd.calc.warn(code, d.id, severity, msg, action); %#ok<AGROW>
     bad{end + 1} = d.id; %#ok<AGROW>
+end
+end
+
+function x = lowOf(d)
+% The least whole value an input takes: its lower bound rounded up, or none.
+x = -Inf;
+if ~isempty(d.lo)
+    x = ceil(d.lo);
+end
+end
+
+function x = highOf(d)
+% The largest whole value an input takes: its upper bound rounded down, or none.
+x = Inf;
+if ~isempty(d.hi)
+    x = floor(d.hi);
 end
 end
 

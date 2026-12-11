@@ -1,0 +1,282 @@
+classdef NotationTest < matlab.unittest.TestCase
+    %NOTATIONTEST The notation of what a user reads, in both languages: a symbol never
+    %   with an underscore (S<sub>H</sub> in HTML, SH in plain text: gbd.ui.sym), an
+    %   infinite value never the text Inf but ∞ with its reason (gbd.ui.fmt,
+    %   gbd.ui.valueText), and the check of such a value not evaluated, its reason naming
+    %   the cause (gbd.ui.notEvaluated). The helpers first; then the guard over the
+    %   calculator tools: the rows of their dictionaries, the symbols of their pages and
+    %   results, and every text their pages show with the defaults and with a load of
+    %   zero (notationLeaks over visibleTexts and the drawings).
+    %
+    %   To guard another part of the app, add its dictionaries to DICTIONARIES and a
+    %   method that collects the texts it shows and checks them with notationLeaks.
+
+    properties (Constant)
+        % the dictionaries of the calculator tools and of their pages (data/strings)
+        DICTIONARIES = {'calc', 'page', 'export', 'tools', 'value', 'gearpair', 'planetary', ...
+            'bearing', 'plainbearing', 'shaft', 'shafthub', 'bolt'}
+        % the rows that are TeX, drawn typeset and never as plain text: the formula lines
+        % (images) and the axis labels of the drawings (the TeX interpreter)
+        TEX_ROWS = '_formula_\d+$|_fig_ylabel$'
+    end
+
+    methods (Test)
+
+        % ---- the helpers
+        function testSymbolForms(tc)
+            % HTML: real subscripts; plain text: the ISO 6336 form, no underscore
+            pairs = {
+                'S_H',            'S<sub>H</sub>',          'SH'
+                'S_F',            'S<sub>F</sub>',          'SF'
+                'z_s',            'z<sub>s</sub>',          'zs'
+                'm_n',            'm<sub>n</sub>',          'mn'
+                'n_f',            'n<sub>f</sub>',          'nf'
+                'S_{H,min}',      'S<sub>H,min</sub>',      'SHmin'
+                'S_H,min',        'S<sub>H,min</sub>',      'SHmin'
+                '\sigma_H',       'σ<sub>H</sub>',          'σH'
+                'epsilon_alpha',  'ε<sub>α</sub>',          'εα'
+                '\varepsilon_\alpha', 'ε<sub>α</sub>',      'εα'
+                'K_\varphi',      'K<sub>φ</sub>',          'Kφ'
+                '\vartheta_A',    'θ<sub>A</sub>',          'θA'
+                'L_{10}',         'L<sub>10</sub>',         'L10'
+                'd_2',            'd<sub>2</sub>',          'd2'
+                'x^2',            'x<sup>2</sup>',          'x²'
+                '10^{-6}',        '10<sup>-6</sup>',        '10⁻⁶'
+                '\tau_{eq}',      'τ<sub>eq</sub>',         'τeq'
+                'beta_b',         'β<sub>b</sub>',          'βb'
+                'n_prop_rpm',     'n<sub>prop</sub>',       'nprop'       % a parameter id
+                'SH_min',         'S<sub>H,min</sub>',      'SHmin'
+                '',               '',                       ''
+                };
+            for k = 1:size(pairs, 1)
+                tc.verifyEqual(gbd.ui.sym(pairs{k, 1}, 'html'), pairs{k, 2}, pairs{k, 1});
+                tc.verifyEqual(gbd.ui.sym(pairs{k, 1}, 'plain'), pairs{k, 3}, pairs{k, 1});
+                tc.verifyEqual(gbd.ui.symbolText(pairs{k, 1}), pairs{k, 3}, pairs{k, 1});
+            end
+            % a word that only holds the name of a letter stays a word
+            tc.verifyEqual(gbd.ui.sym('theta_A', 'plain'), 'θA');
+            tc.verifyEqual(gbd.ui.sym('F_{key}', 'plain'), 'Fkey');
+            tc.verifyError(@() gbd.ui.sym('S_H', 'tex'), 'gbd:ui:sym');
+        end
+
+        function testInfinityIsNeverInf(tc)
+            tc.verifyEqual(gbd.ui.fmt(Inf, 'tr'), '∞');
+            tc.verifyEqual(gbd.ui.fmt(-Inf, 'en'), '-∞');
+            tc.verifyEqual(gbd.ui.fmt([1.5 Inf], 'tr'), '[1,5 ∞]');
+            % the value as a reader sees it: ∞ with its reason, from the dictionary
+            v = @(x, lang, varargin) gbd.ui.valueText(x, lang, varargin{:});
+            tc.verifyEqual(v(Inf, 'tr', 'Cause', 'zero_load'), '∞ (yük sıfır)');
+            tc.verifyEqual(v(Inf, 'en', 'Cause', 'zero_load'), '∞ (zero load)');
+            tc.verifyEqual(v(Inf, 'tr', 'Cause', 'zero_load', 'Unit', 'h'), '∞ h (yük sıfır)');
+            tc.verifyEqual(v(Inf, 'tr'), '∞ (sınırsız)');
+            tc.verifyEqual(v(Inf, 'en'), '∞ (unbounded)');
+            % a -Inf is never explained by a zero load
+            tc.verifyEqual(v(-Inf, 'tr', 'Cause', 'zero_load'), '-∞ (sınırsız)');
+            tc.verifyEqual(v(-Inf, 'en', 'Cause', 'zero_load'), '-∞ (unbounded)');
+            tc.verifyEqual(v([2 Inf], 'en', 'Cause', 'zero_load'), '[2 ∞] (zero load)');
+            % a finite value, or none, as gbd.ui.fmt writes it
+            tc.verifyEqual(v(1703.5, 'tr', 'Cause', 'zero_load'), '1.703,5');
+            tc.verifyEqual(v(1.25, 'en', 'Unit', 'MPa'), '1.25 MPa');
+            tc.verifyEqual(v(NaN, 'en'), 'NaN');
+            tc.verifyError(@() v(Inf, 'tr', 'Cause', 'none'), 'gbd:ui:cause');
+            % the guard knows an ∞ with its reason from one without
+            tc.verifyEmpty(notationLeaks('S: ∞ (yük sıfır); L = ∞ h (zero load); sınırsız (∞).'));
+            tc.verifyEqual(notationLeaks('s = ∞. L = ∞ h, S_H = Inf'), {'∞', '∞', 'S_H', 'Inf'});
+            tc.verifyError(@() v(Inf, 'de'), 'gbd:ui:lang');
+        end
+
+        function testCheckOfInfinityIsNotEvaluated(tc)
+            % the rule in one place: an infinite value or limit has nothing to compare
+            tc.verifyEqual(gbd.ui.notEvaluated([1.4 1.2]), {});
+            tc.verifyEqual(gbd.ui.notEvaluated([NaN 1.2]), {});        % NaN has its own reason
+            zero = {gbd.ui.str('value_reason_zero_load', 'tr'), gbd.ui.str('value_reason_zero_load', 'en')};
+            open = {gbd.ui.str('value_reason_unbounded', 'tr'), gbd.ui.str('value_reason_unbounded', 'en')};
+            tc.verifyEqual(gbd.ui.notEvaluated([Inf 1.2], 'zero_load'), zero);
+            tc.verifyEqual(gbd.ui.notEvaluated([Inf 1.2]), open);
+            tc.verifyEqual(gbd.ui.notEvaluated([-Inf 1.2], 'zero_load'), open);
+            tc.verifyEqual(gbd.ui.notEvaluated([5 Inf], 'unbounded'), open);
+            for r = [zero, open]
+                tc.verifyEmpty(notationLeaks(r{1}), r{1});
+                tc.verifySubstring(r{1}, '∞');
+            end
+            tc.verifyError(@() gbd.ui.notEvaluated(Inf, 'load'), 'gbd:ui:cause');
+            % the calculators' check builder: never passed or failed
+            L = {'Güvenlik', 'Safety'};
+            for sense = {'min', 'max'}
+                c = gbd.calc.shared.limitCheck('S', L, Inf, 1.2, '–', sense{1}, {}, true);
+                tc.verifyEqual(c.state, 'not_evaluated', sense{1});
+                tc.verifyEqual(c.value, Inf, sense{1});
+                tc.verifyEqual({c.reason_tr, c.reason_en}, zero, sense{1});
+                c = gbd.calc.shared.limitCheck('S', L, -Inf, 1.2, '–', sense{1}, {}, true);
+                tc.verifyEqual(c.state, 'not_evaluated', sense{1});
+                tc.verifyEqual({c.reason_tr, c.reason_en}, open, sense{1});
+            end
+            c = gbd.calc.shared.limitCheck('S', L, 2, Inf, '–', 'max', {});
+            tc.verifyEqual({c.state, c.reason_en}, {'not_evaluated', open{2}});
+        end
+
+        % ---- the calculator tools
+        function testCalculatorDictionaries(tc)
+            % every text of the calculators' dictionaries, the TeX rows aside
+            root = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data', 'strings');
+            for name = tc.DICTIONARIES
+                file = fullfile(root, [name{1} '.csv']);
+                tc.assertTrue(isfile(file), file);
+                T = gbd.lib.readLibrary(file, {});
+                for k = 1:height(T)
+                    id = char(T.id(k));
+                    if ~isempty(regexp(id, tc.TEX_ROWS, 'once'))
+                        continue
+                    end
+                    for lang = {'tr', 'en'}
+                        text = char(T.(lang{1})(k));
+                        tc.verifyEmpty(notationLeaks(text), sprintf('%s.csv %s (%s): %s', ...
+                            name{1}, id, lang{1}, text));
+                    end
+                end
+            end
+        end
+
+        function testCalculatorSymbols(tc)
+            % the symbol of every input and every result row, in both forms
+            for e = calculators()
+                S = e.calc();
+                symbols = {S.inputs.symbol};
+                for c = zeroLoadCases(e.id)
+                    out = e.compute(inputsOf(S, c.set));
+                    symbols = [symbols, {out.rows.symbol}]; %#ok<AGROW>
+                end
+                for s = unique(symbols)
+                    html = gbd.ui.sym(s{1}, 'html');
+                    plain = gbd.ui.sym(s{1}, 'plain');
+                    what = sprintf('%s %s', e.id, s{1});
+                    tc.verifyEmpty(notationLeaks(textOf(html)), [what ': ' html]);
+                    tc.verifyEmpty(regexp(plain, '[_\\{}<>]', 'once'), [what ': ' plain]);
+                end
+            end
+        end
+
+        function testCalculatorPagesShowNoUnderscoreOrInf(tc)
+            % every text each calculator page shows, with the defaults and with a load of
+            % zero, in both languages; a zero load that leaves a value unbounded shows it
+            % as ∞ with its reason, its check not evaluated
+            ctx = StubContext();
+            fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
+            tc.addTeardown(@() delete(fig));
+            g = uigridlayout(fig, [1 1], 'Padding', [0 0 0 0]);
+            for e = calculators()
+                panel = uipanel(g, 'BorderType', 'none');
+                P = gbd.tools.CalcPage(panel, ctx, e);
+                for c = zeroLoadCases(e.id)
+                    ctx.Lang = 'tr';
+                    relabel(P);
+                    in = inputsOf(P.Spec, c.set);
+                    for f = reshape(fieldnames(in), 1, [])
+                        setInput(P, f{1}, in.(f{1}));
+                    end
+                    compute(P);
+                    what = sprintf('%s, %s', e.id, c.name);
+                    tc.assertNotEmpty(P.Out, what);
+                    gbd.calc.validateOut(P.Out, P.Spec);
+                    tc.verifyEqual(P.Out.zero_load, c.zero, [what ': zero_load']);
+                    for lang = {'tr', 'en'}
+                        ctx.Lang = lang{1};
+                        relabel(P);
+                        texts = [visibleTexts(P.Root), plainFigureTexts(P.Root)];
+                        for t = texts
+                            tc.verifyEmpty(notationLeaks(t{1}), sprintf('%s (%s): %s', what, lang{1}, t{1}));
+                        end
+                        shown = strjoin(texts, ' | ');
+                        mark = ['∞ (' gbd.ui.str('value_cause_zero_load', lang{1}) ')'];
+                        if c.infinite
+                            tc.verifySubstring(shown, mark, [what ' (' lang{1} ')']);
+                        else
+                            tc.verifyFalse(contains(shown, '∞'), [what ' (' lang{1} '): ' shown]);
+                        end
+                    end
+                    % an infinite value is never judged
+                        for k = find(arrayfun(@(x) any(isinf([x.value(:); x.limit(:)])), P.Out.checks))
+                        tc.verifyEqual(P.Out.checks(k).state, 'not_evaluated', [what ': ' P.Out.checks(k).id]);
+                    end
+                end
+                delete(panel);
+            end
+        end
+    end
+end
+
+function C = zeroLoadCases(id)
+% The cases of calculator id: its defaults, then each load of zero. Each has a name, the
+% inputs set over the defaults (a struct; the text 'zero' empties the loads of a table),
+% whether the load is zero (out.zero_load) and whether a value is then infinite.
+none = struct();
+switch id
+    case 'calc.gearpair'
+        C = {'T1 = 0', struct('T1_Nm', 0), true, true};
+    case 'calc.planetary'
+        C = {'Ts = 0', struct('Ts_Nm', 0), true, true};
+    case 'calc.bearing'
+        C = {'no load (selection)', struct('load_spectrum', 'zero', 'Fr0_N', 0, 'Fa0_N', 0), true, true
+            'no load (check)', struct('brg_mode', 'check', 'load_spectrum', 'zero', 'Fr0_N', 0, ...
+                'Fa0_N', 0), true, true
+            'no static load', struct('brg_mode', 'check', 'Fr0_N', 0, 'Fa0_N', 0), true, true};
+    case 'calc.plainbearing'
+        C = cell(0, 4);                 % its load is at least 1 N
+    case 'calc.shaft'
+        C = {'no load', struct('T_Nm', 0, 'Malt_Nm', 0, 'Fa_N', 0, 'Fr_N', 0, 'Tlim_Nm', 0, ...
+            'Mlim_Nm', 0, 'Falim_N', 0), true, true};
+    case 'calc.shafthub'
+        C = {'spline, T = 0', struct('T_Nm', 0), true, false
+            'key, T = 0', struct('joint', 'key', 'T_Nm', 0), true, false
+            'press fit, T = 0', struct('joint', 'press', 'T_Nm', 0), true, false};
+    case 'calc.bolt'
+        C = {'FA = 0', struct('FA_N', 0), true, false
+            'flange, T = 0', struct('bolt_mode', 'flange', 'FA_N', 0, 'Tf_Nm', 0), true, false};
+    otherwise
+        C = cell(0, 4);
+end
+C = [{'defaults', none, false, false}; C];
+C = cell2struct(C, {'name', 'set', 'zero', 'infinite'}, 2).';
+end
+
+function in = inputsOf(S, set)
+% The defaults of S with the inputs of set written over them; 'zero' for a table
+% empties its loads (the columns other than the time share).
+in = gbd.calc.defaults(S);
+for f = reshape(fieldnames(set), 1, [])
+    v = set.(f{1});
+    if ischar(v) && strcmp(v, 'zero')
+        v = in.(f{1});
+        loads = setdiff(v.Properties.VariableNames, {'share_pct'});
+        for name = loads
+            v.(name{1})(:) = 0;
+        end
+    end
+    in.(f{1}) = v;
+end
+end
+
+function texts = plainFigureTexts(root)
+% The texts of the drawings under root that are written as they are (no TeX): titles,
+% axis labels, tick labels and text objects whose interpreter is 'none'. A TeX text is
+% typeset, its underscore a subscript.
+texts = {};
+for ax = reshape(findall(root, 'Type', 'axes'), 1, [])
+    parts = [{ax.Title, ax.XLabel, ax.YLabel}, num2cell(reshape(findall(ax, 'Type', 'text'), 1, []))];
+    for h = parts
+        if strcmp(h{1}.Interpreter, 'none')
+            texts = [texts, reshape(cellstr(h{1}.String), 1, [])]; %#ok<AGROW>
+        end
+    end
+    if strcmp(ax.TickLabelInterpreter, 'none')
+        texts = [texts, reshape(cellstr(ax.XTickLabel), 1, []), reshape(cellstr(ax.YTickLabel), 1, [])]; %#ok<AGROW>
+    end
+end
+texts = texts(~cellfun(@isempty, texts));
+end
+
+function C = calculators()
+% The calculators of the catalog.
+T = gbd.tools.catalog();
+C = T(strcmp({T.group}, 'calc'));
+end

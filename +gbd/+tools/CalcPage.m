@@ -380,6 +380,7 @@ classdef CalcPage < gbd.tools.Page
             end
             lang = language(P.Ctx);
             pdf = file;
+            old = isfile(pdf);                      % before the print, as printReport reads it
             page = [tempname '.html'];
             cleaner = onCleanup(@() deleteIfThere(page));
             try
@@ -403,7 +404,6 @@ classdef CalcPage < gbd.tools.Page
             if ~any(strcmp(why, {'no_edge', 'timeout', 'failed'}))
                 why = 'failed';
             end
-            old = isfile(pdf);
             say(P, @(l) pdfMessage(why, file, pdf, old, l), P.AMBER);
         end
     end

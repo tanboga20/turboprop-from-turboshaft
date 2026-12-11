@@ -422,6 +422,14 @@ classdef ExportTest < matlab.unittest.TestCase
             tc.verifyFalse(isfile(fullfile(folder, 'mil.html')));
             tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('export_written', 'tr'), pdf));
             tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
+            % a print that fails after leaving a file: whether an earlier PDF was there
+            % is read before the print, so the message does not call it an earlier one
+            ctx.PdfFcn = @failingPdf;
+            fresh = fullfile(folder, 'yeni.pdf');
+            [~, ok] = exportPdf(P, fresh);
+            tc.verifyFalse(ok);
+            tc.verifyEqual(P.Message.Text, sprintf(gbd.ui.str('export_pdf_failed', 'tr'), ...
+                fullfile(folder, 'yeni.html')));
             % a folder that takes no file: a red message naming the file, no error
             bad = fullfile(folder, 'none', 'mil.csv');
             tc.verifyEqual(exportCsv(P, bad), '');
@@ -564,6 +572,15 @@ fwrite(fid, [uint8('%PDF-1.4') 10 bytes 10 uint8('%%EOF')]);
 fclose(fid);
 ok = true;
 why = '';
+end
+
+function [ok, why] = failingPdf(~, pdfFile)
+% A printer that leaves a file in the place of the PDF and says it failed.
+fid = fopen(pdfFile, 'w');
+fwrite(fid, uint8('%PDF-1.4'));
+fclose(fid);
+ok = false;
+why = 'failed';
 end
 
 function b = csvBytes(P, file)

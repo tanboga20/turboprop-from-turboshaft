@@ -1,10 +1,11 @@
 function results = build_exe(outDir)
 %BUILD_EXE Build the trial executable GearboxDesigner.exe with MATLAB Compiler.
-%   build_exe() adds the repository folders to the path (gbd_setup), removes out/exe
+%   build_exe() adds the repository folders to the path (gbd_setup), empties out/exe
 %   and builds out/exe/GearboxDesigner.exe from GearboxDesignerMain
 %   (compiler.build.standaloneApplication). The compiler does not empty its output
 %   folder, so no report of an earlier build (unresolvedSymbols.txt) stays next to the
-%   new executable. out/ is not part of the repository; no installer is made, and
+%   new executable. What the build does not make stays: the user manual
+%   Kullanim_Kilavuzu.pdf (KEEP). out/ is not part of the repository; no installer is made, and
 %   nothing is downloaded or installed.
 %   build_exe(outDir) builds into outDir instead, a relative one taken from the
 %   repository folder (the compiler would take it from the working folder), and does
@@ -44,9 +45,7 @@ if ~startsWith(found, [legacy filesep], 'IgnoreCase', true)
 end
 if nargin < 1 || isempty(outDir)
     outDir = fullfile(root, 'out', 'exe');
-    if isfolder(outDir)
-        rmdir(outDir, 's');
-    end
+    emptyBut(outDir, {'Kullanim_Kilavuzu.pdf'});   % KEEP: not a build product
 else
     outDir = char(outDir);
     if isempty(regexp(outDir, '^([A-Za-z]:)?[\\/]', 'once'))
@@ -60,5 +59,24 @@ r = compiler.build.standaloneApplication(fullfile(root, 'GearboxDesignerMain.m')
 fprintf('build_exe: %s written\n', strjoin(strrep(cellstr(r.Files), [root filesep], ''), ', '));
 if nargout > 0
     results = r;
+end
+end
+
+function emptyBut(folder, keep)
+% Every file and folder in folder deleted but those named in keep; nothing without
+% the folder.
+if ~isfolder(folder)
+    return
+end
+for d = reshape(dir(folder), 1, [])
+    if any(strcmp(d.name, [{'.', '..'}, keep]))
+        continue
+    end
+    p = fullfile(folder, d.name);
+    if d.isdir
+        rmdir(p, 's');
+    else
+        delete(p);
+    end
 end
 end

@@ -7,6 +7,7 @@ project_err_read;Proje dosyası okunamadı: %s;The project file cannot be read: 
 project_note_unknown;Dosyadaki “%s” alanı bu sürümde tanınmıyor ve atlandı.;The field “%s” of the file is not known to this version and was left out.
 project_note_tool;"Dosyadaki “%s” aracı bu sürümde yok; girdileri atlandı.";"The tool “%s” of the file is not in this version; its inputs were left out."
 project_note_input;Dosyadaki “%s” girdisi bu sürümde yok ve atlandı.;The input “%s” of the file is not in this version and was left out.
+project_note_tool_input;"%s aracında dosyadaki “%s” girdisi bu sürümde yok ve atlandı.";"In the tool %s, the input “%s” of the file is not in this version and was left out."
 project_note_value;"%s girdisinin dosyadaki değeri kullanılamadı; başlangıç değeri alındı.";"The value of the input %s in the file could not be used; its starting value was taken."
 project_note_tool_value;"%s aracının dosyadaki bir ya da daha çok değeri bu sürümde kullanılamadı ve atlandı.";"One or more values of the tool %s in the file cannot be used by this version and were left out."
 project_note_compute;"%s aracının sonucu yeniden hesaplanamadı; aracı açıp yeniden hesaplayın.";"The result of the tool %s could not be computed again; open the tool and compute it again."

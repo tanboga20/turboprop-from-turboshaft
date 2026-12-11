@@ -252,7 +252,6 @@ gearpair_chk_backlash;Normal diş boşluğu;Normal backlash
 gearpair_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
 gearpair_reason_geometry;Çiftin geometrisi kurulamadı: uyarıya bakın.;The geometry of the pair could not be built: see the warning.
 gearpair_reason_scope;"ISO 6336-1:2019, Madde 1: yöntemler kavrama oranı 1'in altında olan, sivri dişli, diş ucu karşı dişin dibine giren (girişimli) ya da diş boşluğu olmayan çiftlere uygulanmaz; tablodaki değerler yalnız bilgi içindir.";"ISO 6336-1:2019, Clause 1: the methods do not apply to pairs with a contact ratio below 1, with pointed teeth, with a tip that meets the root fillet of its mate (interference) or without backlash; the values in the table are for information only."
-gearpair_reason_noload;Tork sıfır: yük yokken güvenliklerin sınırı yoktur, değerlendirilmez.;The torque is zero: without a load the safeties have no bound and are not evaluated.
 gearpair_reason_notip;Uç dairesi temel dairesinin içinde: uçta evolvent yok.;The tip circle lies inside the base circle: there is no involute at the tip.
 gearpair_reason_shift;Tasarımın YFS yaklaşımı profil kaydırmayı içermez.;The design's YFS approach leaves the profile shift out.
 gearpair_reason_nan;Bir katsayı bağıntısının geçerli olduğu aralığın dışında kaldı.;A factor fell outside the range where its relation holds.

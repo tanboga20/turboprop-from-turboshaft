@@ -616,40 +616,6 @@ for k = 1:height(S)
 end
 end
 
-function texts = visibleTexts(root)
-% The texts the components under root show (the typeset symbols aside).
-texts = {};
-for h = reshape(findall(root), 1, [])
-    switch class(h)
-        case 'matlab.ui.control.Label'
-            if ~strcmp(h.Interpreter, 'tex')
-                texts = [texts, reshape(cellstr(h.Text), 1, [])]; %#ok<AGROW>
-            end
-        case 'matlab.ui.control.Button'
-            texts = [texts, cellstr(h.Text)]; %#ok<AGROW>
-        case 'matlab.ui.control.DropDown'
-            texts = [texts, cellstr(h.Items)]; %#ok<AGROW>
-        case 'matlab.ui.control.EditField'
-            texts = [texts, cellstr(h.Value), cellstr(h.Placeholder)]; %#ok<AGROW>
-        case 'matlab.ui.control.Table'
-            texts = [texts, cellstr(h.ColumnName(:)')]; %#ok<AGROW>
-            if iscell(h.Data)
-                texts = [texts, reshape(cellstr(h.Data), 1, [])]; %#ok<AGROW>
-            end
-        case 'matlab.ui.container.Tab'
-            texts = [texts, cellstr(h.Title)]; %#ok<AGROW>
-        case 'matlab.ui.control.HTML'
-            texts = [texts, {textOf(h.HTMLSource)}]; %#ok<AGROW>
-        otherwise
-            continue
-    end
-    if isprop(h, 'Tooltip')
-        texts = [texts, reshape(cellstr(h.Tooltip), 1, [])]; %#ok<AGROW>
-    end
-end
-texts = texts(~cellfun(@isempty, texts));
-end
-
 function verifyNoRawIds(tc, P, S)
 % No text shown holds an underscore; in Turkish no word of them is an input id either
 % (in English one may be a word: spectrum).

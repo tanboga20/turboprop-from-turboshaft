@@ -70,8 +70,8 @@ classdef UiTextTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.fmt([3 4 5], 'tr'), '[3 4 5]');
             tc.verifyEqual(gbd.ui.fmt([1.5 2], 'tr'), '[1,5 2]');
             tc.verifyEqual(gbd.ui.fmt(NaN, 'tr'), 'NaN');
-            tc.verifyEqual(gbd.ui.fmt(Inf, 'en'), 'Inf');
-            tc.verifyEqual(gbd.ui.fmt(-Inf, 'en'), '-Inf');
+            tc.verifyEqual(gbd.ui.fmt(Inf, 'en'), '∞');            % never the text Inf
+            tc.verifyEqual(gbd.ui.fmt(-Inf, 'en'), '-∞');
         end
 
         function testInvalidLanguage(tc)

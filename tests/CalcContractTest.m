@@ -146,6 +146,14 @@ classdef CalcContractTest < matlab.unittest.TestCase
             bad(end + 1, :) = {out, {'warnings(1)', 'action_en'}};
             out = good; out.headline.value = NaN;
             bad(end + 1, :) = {out, {'headline.value', 'not NaN'}};
+            out = good; out.headline.value = Inf;
+            bad(end + 1, :) = {out, {'headline.value', 'infinite'}};
+            out = good; out.checks(1).value = Inf;
+            bad(end + 1, :) = {out, {'checks(1)', 'infinite', 'not evaluated'}};
+            out = good; out.zero_load = 0;
+            bad(end + 1, :) = {out, {'zero_load', 'true or false'}};
+            out = rmfield(good, 'zero_load');
+            bad(end + 1, :) = {out, {'zero_load'}};
             out = good; out.headline.state = 'passed';
             bad(end + 1, :) = {out, {'headline.state', 'not_evaluated'}};
             out = good; out.summary_en = '';

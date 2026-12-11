@@ -323,6 +323,8 @@ else
 end
 tags = {'sp', 'pr'};
 gates = {gate, gateRing};
+% a sun torque of zero: the safeties and lives have no bound (∞), not evaluated
+noLoad = p.Ts_Nm == 0;
 for j = 1:2
     t = tags{j};
     whyH = gates{j}(why([RATE, {'ZNT', 'SHmin'}]));
@@ -332,21 +334,25 @@ for j = 1:2
     mesh = say(['planetary_mesh_' t]);
     [r, rs] = R{j, :};
     checks = [checks, ...
-        limit(['S_H_' t], say('planetary_r_S_H', mesh), r.S_H, p.SHmin, '–', 'min', whyH), ...
-        limit(['S_F1_' t], say('planetary_r_S_F', names{j, 1}, mesh), r.S_F1, p.SFmin, '–', 'min', whyF), ...
-        limit(['S_F2_' t], say('planetary_r_S_F', names{j, 2}, mesh), r.S_F2, p.SFmin, '–', 'min', whyF), ...
-        limit(['S_H_' t '_st'], say('planetary_r_S_H_st', mesh), rs.S_H, p.SHmin, '–', 'min', whyHst), ...
+        limit(['S_H_' t], say('planetary_r_S_H', mesh), r.S_H, p.SHmin, '–', 'min', whyH, ...
+            noLoad), ...
+        limit(['S_F1_' t], say('planetary_r_S_F', names{j, 1}, mesh), r.S_F1, p.SFmin, '–', ...
+            'min', whyF, noLoad), ...
+        limit(['S_F2_' t], say('planetary_r_S_F', names{j, 2}, mesh), r.S_F2, p.SFmin, '–', ...
+            'min', whyF, noLoad), ...
+        limit(['S_H_' t '_st'], say('planetary_r_S_H_st', mesh), rs.S_H, p.SHmin, '–', 'min', ...
+            whyHst, noLoad), ...
         limit(['S_F1_' t '_st'], say('planetary_r_S_F_st', names{j, 1}, mesh), rs.S_F1, p.SFmin, ...
-            '–', 'min', whyFst), ...
+            '–', 'min', whyFst, noLoad), ...
         limit(['S_F2_' t '_st'], say('planetary_r_S_F_st', names{j, 2}, mesh), rs.S_F2, p.SFmin, ...
-            '–', 'min', whyFst)]; %#ok<AGROW>
+            '–', 'min', whyFst, noLoad)]; %#ok<AGROW>
 end
 checks(end + 1) = limit('v_sp', say('planetary_chk_v_sp'), vsp, p.vmax_ms, 'm/s', 'max', ...
     why({'zs', 'zr', 'm_mm', 'ns_rpm', 'vmax_ms'}));
 checks(end + 1) = limit('L10_mis', say('planetary_chk_L10_mis'), brg.L10_mission, p.L10req_h, 'h', ...
-    'min', gateBrg(why([BRG, {'L10req_h'}])));
+    'min', gateBrg(why([BRG, {'L10req_h'}])), noLoad);
 checks(end + 1) = limit('s0', say('planetary_chk_s0'), brg.s0, p.s0min, '–', 'min', ...
-    gateBrg(why([BRG, {'Kst', 'kos', 's0min'}])));
+    gateBrg(why([BRG, {'Kst', 'kos', 's0min'}])), noLoad);
 state = @(id) checks(strcmp({checks.id}, id)).state;
 
 % ---------------------------------------------------------------- warnings on the result
@@ -494,6 +500,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = noLoad;
 if isempty(why(GEO))
     out.figures = {@(ax, lang) drawLayout(ax, lang, zs, zp, zr, N, m, gap)};
 end
@@ -608,14 +615,19 @@ end
 
 % ---------------------------------------------------------------- checks and warnings
 
-function c = limit(id, lbl, value, lim, unit, sense, why)
+function c = limit(id, lbl, value, lim, unit, sense, why, zeroLoad)
 % The check id of value against lim (gbd.calc.shared.limitCheck); not evaluated, with
-% the reason why ({tr, en}), while why is given, and for a value that is not a number.
+% the reason why ({tr, en}), while why is given, and for a value that is not a number;
+% zeroLoad true for a safety or life without load.
+if nargin < 8
+    zeroLoad = false;
+end
 if ~isempty(why)
     value = NaN;
     lim = NaN;
 end
-c = gbd.calc.shared.limitCheck(id, lbl, value, lim, unit, sense, pick(why, say('planetary_reason_nan')));
+c = gbd.calc.shared.limitCheck(id, lbl, value, lim, unit, sense, pick(why, say('planetary_reason_nan')), ...
+    zeroLoad);
 end
 
 function c = rule(id, ok, value, lim, reason)

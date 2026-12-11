@@ -715,17 +715,22 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
         end
 
         function testZeroTorqueIsNotEvaluated(tc)
-            % no load: every safety would be unbounded, so none passes
+            % no load: every safety is unbounded, kept as Inf (shown as ∞ with its
+            % reason), so none passes and each says the load is zero
             S = gbd.calc.gearpair.spec();
             out = computeWith(S, struct('T1_Nm', 0));
             gbd.calc.validateOut(out, S);
+            tc.verifyTrue(out.zero_load);
             for id = {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}
                 c = checkOf(out, id{1});
                 tc.verifyEqual(c.state, 'not_evaluated', id{1});
-                tc.verifyNotEmpty(strtrim(c.reason_en), id{1});
+                tc.verifyEqual(c.value, Inf, id{1});
+                tc.verifyEqual({c.reason_tr, c.reason_en}, gbd.ui.notEvaluated(Inf, 'zero_load'), id{1});
             end
             tc.verifyNotEqual(out.headline.state, 'pass');
-            tc.verifyFalse(any(isinf([out.rows.value])));
+            for id = {'S_H1', 'S_H2', 'S_H', 'S_F1', 'S_F2'}
+                tc.verifyEqual(rowValue(out, id{1}), Inf, id{1});
+            end
             onlyWarning(tc, out, 'gearpair_no_load', 'T1_Nm', 'info');
         end
     end

@@ -112,6 +112,13 @@ if ~any(strcmp(bad, 'reliability'))
 end
 L = struct('spectrum', spectrum, 'n', v('n_rpm'), 'Fr0', v('Fr0_N'), 'Fa0', v('Fa0_N'), ...
     'kos', v('kos'), 'L10req', v('L10req_h'), 's0min', v('s0min'), 'a1', a1, 'ec', NaN, 'nu', nu);
+% a load of zero: the life (all steps without load) or the static safety (no static
+% load) has no bound, ∞ and not evaluated; one flag, out.zero_load, for every check and
+% the page. Only a dynamic load of zero stops the selection; without static load the
+% candidates are chosen on the rest, their static criterion not evaluated.
+dynamicZero = all(spectrum(spectrum(:, 1) > 0, 2:3) == 0, 'all');
+staticZero = isequal(L.Fr0, 0) && isequal(L.Fa0, 0);
+zeroLoad = dynamicZero || staticZero;
 cls = '';
 if ~any(strcmp(bad, 'cleanliness'))
     cls = char(in.cleanliness);
@@ -190,7 +197,7 @@ if ~isempty(r)
     end
 end
 if ran
-    rows = [rows, candidateRows(cands, T, in, L)];
+    rows = [rows, candidateRows(cands, T, in, L, dynamicZero, staticZero)];
 end
 
 % ---------------------------------------------------------------- checks
@@ -223,9 +230,9 @@ if isempty(whyLife)
         end
     end
 end
-checks = check_('life', lifeValue, L.L10req, 'h', 'min', whyLife);
+checks = check_('life', lifeValue, L.L10req, 'h', 'min', whyLife, zeroLoad);
 if isempty(whyStatic)
-    checks(end + 1) = check_('static', r.s0, L.s0min, '–', 'min', whyStatic);
+    checks(end + 1) = check_('static', r.s0, L.s0min, '–', 'min', whyStatic, zeroLoad);
 else
     checks(end + 1) = check_('static', NaN, NaN, '–', 'min', whyStatic);
 end
@@ -260,7 +267,11 @@ if ~check
         whyCands = inputReason(bad, BASE, label);
     end
     count = NaN;
-    if ran
+    if ran && dynamicZero && isempty(whyCands)
+        % no load: a candidate's life or static safety is ∞, so whether it fits is not
+        % judged (gbd.ui.notEvaluated)
+        whyCands = gbd.ui.notEvaluated(Inf, gbd.ui.causeOf(dynamicZero));
+    elseif ran
         npass = sum([cands.pass]);
         count = npass;
         % the nearest one is the bearing shown: r is its life
@@ -271,6 +282,12 @@ if ~check
         end
     end
     checks(end + 1) = check_('candidates', count, 1, '–', 'min', whyCands);
+    if staticZero && ~strcmp(checks(end).state, 'not_evaluated')
+        % chosen without the static criterion: say so
+        note = say('bearing_static_unjudged');
+        checks(end).reason_tr = [checks(end).reason_tr ' (' note{1} ')'];
+        checks(end).reason_en = [checks(end).reason_en ' (' note{2} ')'];
+    end
 end
 
 % ---------------------------------------------------------------- warnings on the result
@@ -359,8 +376,12 @@ else
     unit = 'h';
 end
 out.headline = gbd.calc.shared.headline(head, value, unit, checks);
-if check && ~isnan(lifeValue)
-    t = say('bearing_summary_check', name, lifeValue, L.L10req, r.L10h, r.s0);
+first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
+if check && isfinite(lifeValue)
+    % a static safety without static load reads ∞ with its reason
+    s0 = arrayfun(@(lang) gbd.ui.valueText(r.s0, lang{1}, 'Cause', gbd.ui.causeOf(zeroLoad)), ...
+        {'tr', 'en'}, 'UniformOutput', false);
+    t = say('bearing_summary_check', name, lifeValue, L.L10req, r.L10h, s0);
 elseif ran && npass > 0
     c = cands(1);
     t = say('bearing_summary_select', c.designation, c.mass, name, c.Lnm_h, L.L10req, ...
@@ -372,7 +393,6 @@ elseif judged && ~isempty(nearest)
 elseif judged
     t = say('bearing_summary_nobore', in.d_mm);
 else
-    first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
     t = say('bearing_summary_none', {first.reason_tr, first.reason_en});
 end
 out.summary_tr = t{1};
@@ -381,6 +401,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = zeroLoad;
 if ran && any(isfinite([cands.Lnm_h]) & [cands.Lnm_h] > 0)
     out.figures = {@(ax, lang) drawCandidates(ax, lang, cands, L.L10req)};
 end
@@ -488,9 +509,12 @@ for k = 1:size(list, 1)
 end
 end
 
-function R = candidateRows(cands, T, in, L)
+function R = candidateRows(cands, T, in, L, dynamicZero, staticZero)
 % One row per candidate of the selector: its modified life, what it fails and by how
-% much, and the catalogue page it was read from.
+% much, and the catalogue page it was read from. Without dynamic load its life is ∞: a
+% candidate that fails nothing else is not judged to fit, its note the reason
+% (gbd.ui.notEvaluated). Without static load its static safety is ∞: its static
+% criterion is not evaluated, and its note says so (bearing_static_unjudged).
 R = gbd.calc.row();
 ids = matlab.lang.makeUniqueStrings(arrayfun(@(c) ['cand_' regexprep(c.designation, ...
     '[^A-Za-z0-9]', '')], cands, 'UniformOutput', false));
@@ -498,13 +522,19 @@ for k = 1:numel(cands)
     c = cands(k);
     t = T(T.designation == c.designation, :);
     R(end + 1) = gbd.calc.row(ids{k}, say('bearing_r_cand', c.designation, c.mass), 'L_{nm}', ...
-        c.Lnm_h, 'h', reasonText(c, t, in, L), srcOf(t.source_url, t.read_date)); %#ok<AGROW>
+        c.Lnm_h, 'h', reasonText(c, t, in, L, dynamicZero, staticZero), srcOf(t.source_url, t.read_date)); %#ok<AGROW>
 end
 end
 
-function t = reasonText(c, row, in, L)
+function t = reasonText(c, row, in, L, dynamicZero, staticZero)
 % What the candidate c (catalogue row row) fails, with its numbers, {tr, en}; 'fits'
-% when it fails nothing.
+% when it fails nothing, or without dynamic load (its life ∞) the reason it is not
+% judged; without static load (its static safety ∞) the note that its static criterion
+% is not evaluated.
+if nargin < 5
+    dynamicZero = false;
+    staticZero = false;
+end
 parts = {};
 for reason = reshape(c.reasons, 1, [])
     switch reason{1}
@@ -529,9 +559,14 @@ for reason = reshape(c.reasons, 1, [])
             parts{end + 1} = say('bearing_why_speed', c.n_need, c.n_lim); %#ok<AGROW>
     end
 end
-if isempty(parts)
-    t = say('bearing_fits');
+if isempty(parts) && dynamicZero
+    t = gbd.ui.notEvaluated(Inf, gbd.ui.causeOf(dynamicZero));
     return
+elseif isempty(parts)
+    parts = {say('bearing_fits')};
+end
+if staticZero
+    parts{end + 1} = say('bearing_static_unjudged');
 end
 t = {strjoin(cellfun(@(p) p{1}, parts, 'UniformOutput', false), '; '), ...
     strjoin(cellfun(@(p) p{2}, parts, 'UniformOutput', false), '; ')};
@@ -539,14 +574,18 @@ end
 
 % ---------------------------------------------------------------- checks and warnings
 
-function c = check_(id, value, limit, unit, sense, why)
+function c = check_(id, value, limit, unit, sense, why, zeroLoad)
 % The check id of value against limit; why ({tr, en}) when it cannot be evaluated, and
-% then neither value nor limit is shown.
+% then neither value nor limit is shown; zeroLoad true for a life or safety without load
+% (gbd.calc.shared.limitCheck).
+if nargin < 7
+    zeroLoad = false;
+end
 if ~isempty(why)
     value = NaN;
     limit = NaN;
 end
-c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why);
+c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why, zeroLoad);
 end
 
 function w = noFit(cands, nearest, T, in, L, label, dnState)

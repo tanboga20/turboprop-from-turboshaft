@@ -251,8 +251,9 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
         end
 
         function testZeroLoadIsNotEvaluatedAlike(tc)
-            % one rule for a load of zero in every calculator (the gear pair's): the
-            % safeties have no bound, so nothing is judged and no Inf is shown
+            % one rule for a load of zero in every calculator: the safeties have no bound,
+            % so nothing is judged; an unbounded value is kept and shown as ∞ with its
+            % reason (NotationTest), never as the text Inf
             cases = {
                 'gearpair', struct('T1_Nm', 0)
                 'planetary', struct('Ts_Nm', 0)
@@ -272,8 +273,12 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
                 gbd.calc.validateOut(out, S);
                 what = sprintf('%s %d', cases{k, 1}, k);
                 tc.verifyEqual(out.headline.state, 'not_evaluated', what);
-                tc.verifyFalse(isinf(out.headline.value), what);
-                tc.verifyFalse(any(isinf([out.checks.value])), what);
+                tc.verifyTrue(out.zero_load, what);
+                unbounded = out.checks(arrayfun(@(c) any(isinf(c.value)), out.checks));
+                for c = reshape(unbounded, 1, [])
+                    tc.verifyEqual(c.state, 'not_evaluated', what);
+                    tc.verifyEqual({c.reason_tr, c.reason_en}, gbd.ui.notEvaluated(Inf, 'zero_load'), what);
+                end
                 tc.verifyFalse(contains(out.summary_en, 'Inf'), what);
             end
         end

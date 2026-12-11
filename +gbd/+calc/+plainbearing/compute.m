@@ -349,6 +349,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = false;              % the load F is at least 1 N
 if film
     out.figures = {@(ax, lang) drawPressure(ax, lang, H.eps, BD, D, H.psi_eff, H.eta_eff, wh)};
 end

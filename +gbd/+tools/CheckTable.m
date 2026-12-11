@@ -5,9 +5,14 @@ classdef CheckTable < handle
 %   Explanation). The state reads as a word on a colored cell: Geçti green, Bulgu var
 %   red, Değerlendirilemedi amber (Passed, Finding, Not evaluated), so a check that
 %   cannot be evaluated never looks passed; its explanation says why. A value or limit
-%   that is not known reads '—'.
+%   that is not known reads '—', an infinite one ∞ with its cause (gbd.ui.valueText:
+%   '∞ (yük sıfır)'), its check not evaluated and its explanation saying why.
 %
-%   update(C, checks, lang)  shows checks (gbd.calc.check rows) in lang
+%   update(C, checks, lang)         shows checks (gbd.calc.check rows) in lang
+%   update(C, checks, lang, cause)  an infinite value read with cause, 'zero_load' or
+%                                   'unbounded' (the default; gbd.ui.causeOf of the
+%                                   result's zero_load); an infinite limit is always
+%                                   unbounded
 %   c = rows(C)              the cells shown, one row per check
 
     properties (SetAccess = private)
@@ -20,7 +25,10 @@ classdef CheckTable < handle
                 'ColumnWidth', {'2x', 130, 'fit', 'fit', 'fit', '3x'});
         end
 
-        function update(C, checks, lang)
+        function update(C, checks, lang, cause)
+            if nargin < 4
+                cause = 'unbounded';
+            end
             C.Table.ColumnName = cellfun(@(k) gbd.ui.str(k, lang), {'page_col_check', ...
                 'page_col_state', 'page_col_value', 'page_col_limit', 'page_col_unit', ...
                 'page_col_reason'}, 'UniformOutput', false);
@@ -29,7 +37,8 @@ classdef CheckTable < handle
             for k = 1:n
                 c = checks(k);
                 data(k, :) = {c.(['label_' lang]), gbd.ui.str(['page_state_' c.state], lang), ...
-                    number(c.value, lang), number(c.limit, lang), c.unit, c.(['reason_' lang])};
+                    number(c.value, lang, cause), number(c.limit, lang, 'unbounded'), c.unit, ...
+                    c.(['reason_' lang])};
             end
             C.Table.Data = data;
             removeStyle(C.Table);
@@ -51,11 +60,12 @@ classdef CheckTable < handle
     end
 end
 
-function s = number(x, lang)
-% A value of a check in the format of lang; '—' when it is not known.
+function s = number(x, lang, cause)
+% A value of a check in the format of lang, an infinite one as ∞ with its cause; '—' when
+% it is not known.
 if isempty(x) || all(isnan(x))
     s = '—';
 else
-    s = gbd.ui.fmt(x, lang);
+    s = gbd.ui.valueText(x, lang, 'Cause', cause);
 end
 end

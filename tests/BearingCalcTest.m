@@ -115,6 +115,46 @@ classdef BearingCalcTest < matlab.unittest.TestCase
             tc.verifyLessThan(strfind(w.action_en, 'increase'), strfind(w.action_en, 'decrease'));
         end
 
+        function testBoreOutsideTheCatalogueNeverAdvisesASmallerBore(tc)
+            % A bore the type's catalogue lacks: the action names the catalogue's bores,
+            % read from it, and a bore not below the shaft's, the smallest above it; above
+            % the largest bore it says that no catalogue bearing fits, with no bore to enter.
+            S = gbd.calc.bearing.spec();
+            T = gbd.calc.bearing.catalog();
+            for type = {'deep_groove', 'cyl_roller', 'four_point', 'angular_40'}
+                in = gbd.calc.defaults(S);
+                in.brg_type = type{1};
+                bores = unique(T.d(T.type == string(type{1})));
+                gaps = setdiff(ceil(bores(1)):floor(bores(end)), bores);
+                tc.assertNotEmpty(gaps, type{1});
+                range = {[gbd.ui.fmt(bores(1), 'tr') '–' gbd.ui.fmt(bores(end), 'tr') ' mm'], ...
+                    [gbd.ui.fmt(bores(1), 'en') '–' gbd.ui.fmt(bores(end), 'en') ' mm']};
+                % inside the range, a bore the catalogue lacks: the next bore above it
+                in.d_mm = gaps(end);
+                out = gbd.calc.bearing.compute(in);
+                gbd.calc.validateOut(out, S);
+                w = theWarning(tc, out, 'd_mm', 'bearing_no_fit', 'warning');
+                next = min(bores(bores > in.d_mm));
+                tc.verifySubstring(w.action_tr, range{1}, type{1});
+                tc.verifySubstring(w.action_en, range{2}, type{1});
+                tc.verifySubstring(w.action_tr, sprintf('örneğin %s mm', gbd.ui.fmt(next, 'tr')), type{1});
+                tc.verifySubstring(w.action_en, sprintf('for example %s mm', gbd.ui.fmt(next, 'en')), type{1});
+                verifyNumbers(tc, w, [bores(1), bores(end), in.d_mm, next], type{1});
+                % above the largest bore: no catalogue bearing fits, no bore is offered
+                in.d_mm = bores(end) + 5;
+                out = gbd.calc.bearing.compute(in);
+                gbd.calc.validateOut(out, S);
+                w = theWarning(tc, out, 'd_mm', 'bearing_no_fit', 'warning');
+                tc.verifySubstring(w.action_tr, range{1}, type{1});
+                tc.verifySubstring(w.action_en, range{2}, type{1});
+                tc.verifySubstring(w.action_tr, 'hiçbir rulman', type{1});
+                tc.verifySubstring(w.action_en, 'no catalogue bearing fits', type{1});
+                tc.verifyFalse(contains(w.action_tr, 'örneğin'), [type{1} ': ' w.action_tr]);
+                tc.verifyFalse(contains(w.action_en, 'for example'), [type{1} ': ' w.action_en]);
+                verifyNumbers(tc, w, [bores(1), bores(end), in.d_mm], type{1});
+            end
+        end
+
         function testNoRatedLifeLeavesTheSelectionOpen(tc)
             % An oil too thin at 200 °C: kappa < 0.1, no candidate's life can be rated, so
             % the page does not say that no bearing fits.
@@ -499,6 +539,15 @@ w = W(strcmp({W.code}, code));
 tc.verifyNumElements(w, 1, sprintf('%s on %s', code, field));
 if isscalar(w)
     tc.verifyEqual(w.severity, severity, code);
+end
+end
+
+function verifyNumbers(tc, w, allowed, what)
+% The numbers the action of warning w names, in either language, are among allowed (the
+% catalogue's range, the shaft's bore and the bore advised): no bore below the shaft's.
+for t = {w.action_tr, w.action_en}
+    found = str2double(regexp(t{1}, '\d+', 'match'));
+    tc.verifyTrue(all(ismember(found, allowed)), sprintf('%s: %s', what, t{1}));
 end
 end
 

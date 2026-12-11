@@ -595,15 +595,17 @@ function w = noFit(cands, nearest, T, in, L, label, dnState)
 % speed it follows dnState, the state of the design's DN check: when DN passes, an
 % aviation-grade bearing comes first and the message says which limit governs; when DN
 % fails too, the speed that meets both limits; otherwise a lower speed first.
+% Without a bearing of the bore, the action names the bores of the type's catalogue (read
+% from it, so it follows the catalogue) and never a bore below the shaft's: the smallest
+% bore above it, or, above the largest, that no catalogue bearing fits the shaft.
 bores = unique(T.d(T.type == string(in.brg_type)));
-lower = max(bores(bores < in.d_mm));
 upper = min(bores(bores > in.d_mm));
 if isempty(nearest)
     msg = say('bearing_no_fit_bore_msg', in.d_mm);
-    if ~isempty(lower) && ~isempty(upper)
-        action = say('bearing_no_fit_bore_action', label.d_mm, lower, upper);
+    if isempty(upper)
+        action = say('bearing_no_fit_bore_none_action', min(bores), max(bores), in.d_mm);
     else
-        action = say('bearing_no_fit_bore1_action', label.d_mm, [lower, upper]);
+        action = say('bearing_no_fit_bore_action', label.d_mm, min(bores), max(bores), in.d_mm, upper);
     end
     w = gbd.calc.warn('bearing_no_fit', 'd_mm', 'warning', msg, action);
     return

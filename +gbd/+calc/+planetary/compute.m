@@ -359,12 +359,31 @@ state = @(id) checks(strcmp({checks.id}, id)).state;
 % fixing coaxiality changes the teeth, so the assembly advice waits for it to pass; a
 % coaxial stage has z_s + z_r = 2 (z_s + z_p), so two planets always assemble. While
 % coaxiality is a finding or not evaluated, the assembly finding gives its reason only.
+% The counts it advises also keep the clearance between neighbouring planets, when those
+% checks are evaluated.
+G = checks(ismember({checks.id}, {'neighbour', 'post_gap'}));
+judged = ~strcmp({G.state}, 'not_evaluated');
 if strcmp(state('assembly'), 'finding') && strcmp(state('coaxial'), 'pass')
     total = zs + zr;
     n = range.Np(1):range.Np(2);
+    n = n(mod(total, n) == 0);
+    if any(judged)
+        n = n(gapOf(n) >= max([G(judged).limit]));
+    end
+    if isempty(n)
+        % two planets always assemble a coaxial stage; their clearance gapOf(2) =
+        % m (zs + zp) - m (zp + 2) = m (zs - 2) keeps the limit from about 2 + limit/m
+        % sun teeth on: the least whole number that does, by the check's own formula
+        need = max([G(judged).limit]);
+        gap2 = @(z) 2 * (m * (z + zp) / 2) * sin(pi / 2) - dap;
+        z = floor(2 + need / m) - 1:ceil(2 + need / m) + 1;
+        zsMin = z(find(gap2(z) >= need, 1));
+        action = say('planetary_assembly_none_action', label.Np, total, zsMin);
+    else
+        action = say('planetary_assembly_action', label.Np, listOf(n), total);
+    end
     warnings(end + 1) = gbd.calc.warn('planetary_assembly', 'Np', 'warning', ...
-        say('planetary_assembly_msg', q), ...
-        say('planetary_assembly_action', label.Np, listOf(n(mod(total, n) == 0)), total));
+        say('planetary_assembly_msg', q), action);
 end
 if strcmp(state('coaxial'), 'finding')
     target = zs + 2 * zp;
@@ -375,9 +394,8 @@ if strcmp(state('coaxial'), 'finding')
     warnings(end + 1) = gbd.calc.warn('planetary_coaxial', 'zr', 'error', ...
         say('planetary_coaxial_msg', zr, target), say(['planetary_coaxial_' way '_action'], label.zr, target));
 end
-G = checks(ismember({checks.id}, {'neighbour', 'post_gap'}));
 if any(strcmp({G.state}, 'finding'))
-    need = max([G(~strcmp({G.state}, 'not_evaluated')).limit]);
+    need = max([G(judged).limit]);
     n = range.Np(1):N - 1;
     n = n(gapOf(n) >= need);
     % prefer a count that also assembles; else the largest that only fits

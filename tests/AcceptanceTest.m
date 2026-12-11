@@ -152,6 +152,8 @@ classdef AcceptanceTest < matlab.unittest.TestCase
                 tc.verifyEqual(r.status, string(T.arch_status_screened), code);
                 tc.verifySubstring(char(r.reason), axisLabel, code);
             end
+            tc.verifyFalse(any(startsWith(t.reason, t.code + ": ")), ...
+                'a reason repeats the code of its row');
             for code = ["M1" "M3"]
                 r = row(code);
                 if r.status == T.arch_status_ranked
@@ -192,7 +194,8 @@ classdef AcceptanceTest < matlab.unittest.TestCase
             % order; those the axis leaves are searched, the others screened out; every
             % candidate screened out or failed has its reason in both languages. A run
             % that gives a design shows a ranked candidate, the first; one that gives
-            % none ranks none, and its message has a line "- <code>:" for each candidate
+            % none ranks none, and its message has a line "- <code>:" for each candidate;
+            % no reason of the comparison table starts with its own code
             reg = gbd.params.Registry();
             gbd.lib.applyExample(reg, Example.id);
             tc.assertEqual(char(reg.value('axis_layout')), Example.axis);
@@ -207,6 +210,10 @@ classdef AcceptanceTest < matlab.unittest.TestCase
             for k = find(~strcmp({c.status}, 'ranked'))
                 tc.verifyNotEmpty(strtrim(c(k).reason_tr), c(k).code);
                 tc.verifyNotEmpty(strtrim(c(k).reason_en), c(k).code);
+            end
+            for lang = {'tr', 'en'}                 % the comparison writes each code once
+                t = gbd.ui.architectureRows(res, lang{1});
+                tc.verifyFalse(any(startsWith(t.reason, t.code + ": ")), lang{1});
             end
             if res.ok
                 k = strcmp({c.code}, res.arch);

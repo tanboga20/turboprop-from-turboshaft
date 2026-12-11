@@ -10,8 +10,9 @@ function F = flatRatingOf(S)
 %              recommended rating R.pct_rec at most the upper bound of the input
 %              flat_pct (gbd.params.definitions), so that the app accepts it: at that
 %              bound the flat-rated power is above the power the aircraft needs. NaN
-%              when that bound is below the smallest rating R.pct_min (no rating the
-%              input allows holds the power on the hottest day)
+%              when that bound is below the smallest rating R.pct_min: no rating the
+%              input allows holds the power on the hottest day, and R.status is then
+%              'above_input' (the request needs a rating the input does not allow)
 %     pct_hi   the upper end of the allowed range of ratings: R.pct_max, at most the
 %              upper bound of flat_pct; NaN without the power the aircraft needs
 %     rec      gbd.phys.flatRating at the recommended rating R.pct_rec, whose P_rated and
@@ -75,6 +76,7 @@ if R.pct_rec > top                                          % a rating the input
     R.pct_rec = top;
     if top < R.pct_min
         R.pct_rec = NaN;
+        R.status = 'above_input';
     end
 end
 F.R = R;
@@ -91,7 +93,7 @@ corner = R.delta * P_c;                                     % the corner power a
 F.extrapolated = R.T_hot < R.T_c && P_req > corner;
 F.chosenExtrapolated = ~isnan(R.T_corner_new_dT) && R.P_rated > corner;
 hot = gbd.phys.flatRating(P_c, T_c, P_req, dT, h, NaN);      % the hottest day alone
-stops = strcmp(R.status, 'insufficient') || F.pct < R.pct_min;
+stops = any(strcmp(R.status, {'insufficient', 'above_input'})) || F.pct < R.pct_min;
 D = gbd.phys.flatRatingData();
 above = @(dT_isa) dT_isa + R.T_isa - R.T_c > D.dT_fit_max;   % ISA+dT above the data
 corners = R.T_corner_new_dT;

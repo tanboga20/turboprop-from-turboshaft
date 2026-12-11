@@ -363,6 +363,17 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifyGreaterThanOrEqual(F.rec.P_rated, 500);
             txt = bannerText(P);
             tc.verifySubstring(txt, sprintf('–%%%s; önerilen %%%s', gbd.ui.fmt(top, 'tr'), gbd.ui.fmt(top, 'tr')));
+            % no "no margin" there: 1305 (1 − 0.6) = 522 kW is 22 kW, 4.4 % of the
+            % request, above it
+            tc.verifyFalse(contains(txt, gbd.ui.str('flat_rec_why', 'tr')));
+            tc.verifySubstring(txt, sprintf(gbd.ui.str('flat_rec_capped', 'tr'), '60', '22', '4,4'));
+            ctx.Lang = 'en';
+            relabel(P);
+            refresh(ctx);
+            tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_rec_capped', 'en'), '60', '22', '4.4'));
+            ctx.Lang = 'tr';
+            relabel(P);
+            refresh(ctx);
             press(P.FlatApplyButton);
             tc.verifyEmpty(ctx.Errors);
             tc.verifyEqual(ctx.Reg.value('flat_pct'), top);
@@ -385,11 +396,20 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             reg.set('dT_hot_C', 50);
             reg.set('P_req_kW', 50);
             F = gbd.phys.flatRatingOf(reg.toStruct());
-            tc.assertEqual(F.R.status, 'recommended');
             tc.assertGreaterThan(F.R.pct_min, top);
+            tc.verifyEqual(F.R.status, 'above_input');          % not "recommended"
             tc.verifyTrue(isnan(F.R.pct_rec));
             tc.verifyEmpty(F.rec);
             [P, ctx] = page(tc, reg);
+            showFlatPanel(P, true);
+            lines = strjoin(cellstr(P.FlatPanel.Summary.Text), newline);
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_status', 'tr') ': ' ...
+                gbd.ui.str('flat_status_above_input', 'tr')]);
+            tc.verifyFalse(contains(lines, gbd.ui.str('flat_status_recommended', 'tr')));
+            showFlatPanel(P, false);
+            S = reg.toStruct();
+            E = gbd.arch.sharedEntries(S, gbd.arch.baseInputs(S));
+            tc.verifySubstring(E(1).note_en, gbd.ui.str('flat_status_above_input', 'en'));
             tc.verifyEmpty(ctx.Errors);
             tc.verifyEqual(char(P.FlatApplyButton.Visible), 'off');
             tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_banner_above_input', 'tr'), ...

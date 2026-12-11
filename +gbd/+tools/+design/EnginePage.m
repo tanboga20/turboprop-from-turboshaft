@@ -647,8 +647,8 @@ classdef EnginePage < gbd.tools.Page
             dT = @(x) gbd.ui.fmt(x, lang, 'Significant', 3, 'Round', 'down');
             esc = @gbd.ui.esc;
             switch R.status
-                case 'recommended'
-                    if isnan(R.pct_rec)
+                case {'recommended', 'above_input'}
+                    if strcmp(R.status, 'above_input')
                         % no rating the input allows holds the power on the hottest day
                         kind = 'stop';
                         paragraphs{1} = esc(sprintf(T.flat_banner_above_input, ...
@@ -663,9 +663,17 @@ classdef EnginePage < gbd.tools.Page
                         kind = 'recommended';
                         % the range, the recommended rating and why it is the largest;
                         % a hottest day the line gives only below the corner is marked so
+                        why = T.flat_rec_why;
+                        if R.pct_rec < R.pct_max
+                            % capped at the input's upper bound: a margin above the request
+                            margin = F.rec.P_rated - S.P_req_kW;
+                            why = sprintf(T.flat_rec_capped, pct(R.pct_rec, 'down'), ...
+                                gbd.ui.fmt(margin, lang, 'Round', 'down'), ...
+                                pct(100 * margin / S.P_req_kW, 'down'));
+                        end
                         paragraphs{1} = [sprintf(T.flat_banner_recommended, pct(R.pct_min, 'up'), ...
                             pct(F.pct_hi, 'down'), pct(R.pct_rec, 'down'), f(F.rec.P_rated), ...
-                            dT(F.rec.T_corner_new_dT)), ' ' T.flat_rec_why];
+                            dT(F.rec.T_corner_new_dT)), ' ' why];
                         if F.extrapolated
                             paragraphs{1} = [paragraphs{1} ' ' ...
                                 sprintf(T.flat_banner_extrapolated, dT(F.rec.T_corner_new_dT))];

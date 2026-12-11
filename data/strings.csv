@@ -464,6 +464,7 @@ flat_status_needs_hot_day;En sıcak gün ya da pist irtifası girilmedi;The hott
 flat_status_insufficient;Motor en sıcak günde yetmez;The engine falls short on the hottest day
 flat_status_recommended;Flat rating önerilir;A flat rating is recommended
 flat_status_not_needed;Flat rating gerekmez;No flat rating is needed
+flat_status_above_input;İstek, oran girdisinin izin vermediği bir oran gerektirir;The request needs a rating the rating input does not allow
 flat_corner_assumed;"Motorun köşe sıcaklığı girilmedi: 15 °C (ISA deniz seviyesi) alındı, yani motorun bugün flat-rated olmadığı kabul edildi.";"The corner temperature of the engine is not given: 15 °C (ISA sea level) is taken, that is, the engine is taken as not flat rated today."
 flat_pct_invalid;"Flat rating oranı 0 ile 100 arasında olmalı (100 hariç): bu oran uygulanmadı, motor kendi anma gücüyle hesaplandı.";"The flat rating must be at least 0 and below 100: this rating is not applied, the engine is taken at its own rating."
 flat_outside_fit;"Bu sonuç, gücün sıcaklıkla düşüş doğrusunun dayandığı veri aralığının dışından gelir (model veri aralığı dışında): gerçek motorun verisiyle doğrulayın.";"This result comes from outside the data range the line of the power drop rests on (the model is outside its data): check it against the data of the real engine."
@@ -523,6 +524,7 @@ flat_tab_examples;Gerçek motorlar;Real engines
 flat_tab_summary;Hesap;Calculation
 flat_legend_corner_now;Bugünkü köşe;Present corner
 flat_rec_why;"Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz.";The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs.
+flat_rec_capped;"Önerilen oran, oran girdisinin üst sınırıdır (%%%s): flat-rated güç uçağın istediğinin %s kW (%%%s) üstünde kalır, yani tasarım torku izinli en düşük olur ve isteğin üstünde bu kadar güç payı kalır.";"The recommended rating is the upper bound of the rating input (%s %%): the flat-rated power stays %s kW (%s %%) above what the aircraft needs, so the design torque is the lowest allowed and this power margin above the request remains."
 flat_banner_extrapolated;ISA+%s °C, doğrunun köşenin altına uzatılmasından gelir (veri dışı).;ISA+%s °C comes from the line taken below the corner (outside its data).
 flat_fix_engine;%s → daha güçlü bir motor seçin;%s → choose a more powerful engine
 flat_status_no_engine;Motorun kalkış gücü girilmedi;The take-off power of the engine is not given

@@ -36,7 +36,8 @@ classdef EnginePage < gbd.tools.Page
 %   the most the engine gives on the hottest day (rounded down, as the allowed range of
 %   the power needed shows it) against the power needed, with what resolves it as the
 %   conflict of the power needed words it: each input a link with the direction and its
-%   bound, then a more powerful engine;
+%   bound, but not the take-off power or corner of an engine from the library (its
+%   certified data), then a more powerful engine;
 %   'needs_hot_day', links to the hottest day and the airfield. No banner without the
 %   engine or the power needed, nor when no rating is needed. Its text (FlatBannerText,
 %   HTML) adds the chosen rating and the notes that apply (gbd.ui.flatRatingRows). The
@@ -688,9 +689,13 @@ classdef EnginePage < gbd.tools.Page
             % aircraft needs words it (Registry.explain): each input that resolves it
             % alone, a link with its value, the direction and the allowed bound (rounded
             % inward) or the choices; "or" between them. A more powerful engine closes
-            % the list unless the choice of an engine is among them. Without the
-            % conflict (not yet in the registry), the links to the power needed, the
-            % hottest day, the airfield above sea level and the engine.
+            % the list unless the choice of an engine is among them. An input whose value
+            % comes from the engine library (source "kütüphane: ...", gbd.lib.applyEngine:
+            % the take-off power, the corner temperature of an engine chosen from it) is
+            % the engine's certified data, not offered: only what the user controls and
+            % another engine are. Without the conflict (not yet in the registry), the
+            % links to the power needed, the hottest day, the airfield above sea level
+            % and the engine.
             reg = P.Model.Reg;
             defs = P.Model.Defs;
             T = gbd.ui.str(lang);
@@ -709,7 +714,11 @@ classdef EnginePage < gbd.tools.Page
                 return
             end
             items = {};
+            fromLibrary = @(id) ~strcmp(id, 'engine_id') && startsWith(reg.source(id), 'kütüphane:');
             for fx = reshape(p.fixes, 1, [])
+                if fromLibrary(fx.id)
+                    continue
+                end
                 d = defs(strcmp({defs.id}, fx.id));
                 name = sprintf('<a data-id="%s">%s</a>', fx.id, esc(d.(['label_' lang])));
                 unit = '';

@@ -125,6 +125,35 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(bannerText(P), '500 m → düşürün: en çok');
         end
 
+        function testInsufficientKeepsLibraryData(tc)
+            % the CT7 of the library: its take-off power and corner are certified data, so
+            % the banner offers the request, the hottest day, the airfield and another
+            % engine, not a change of either, though each would resolve the conflict (975 kW
+            % at 500 m on an ISA+40 °C day, which the airfield at sea level also resolves)
+            [P, ctx] = ct7Page(tc, 975, 40);
+            ctx.Reg.set('h_TO_m', 500);
+            refresh(ctx);
+            fixes = {ctx.Reg.explain('P_req_kW').fixes.id};
+            tc.assertTrue(all(ismember({'P_TO_kW', 'T_corner_C'}, fixes)));
+            html = P.FlatBannerText.HTMLSource;
+            for id = {'P_req_kW', 'dT_hot_C', 'h_TO_m', 'engine_id'}
+                tc.verifySubstring(html, sprintf('<a data-id="%s">', id{1}));
+            end
+            tc.verifyFalse(contains(html, 'data-id="P_TO_kW"'));
+            tc.verifyFalse(contains(html, 'data-id="T_corner_C"'));
+            tc.verifySubstring(bannerText(P), strrep(gbd.ui.str('flat_fix_engine', 'tr'), '%s', 'Motor'));
+            % the same engine typed by the user: its power and corner are offered too
+            ctx.Reg.set('P_TO_kW', tc.P_ct7);
+            ctx.Reg.set('T_corner_C', tc.Tc_ct7);
+            refresh(ctx);
+            html = P.FlatBannerText.HTMLSource;
+            for id = {'P_req_kW', 'dT_hot_C', 'h_TO_m', 'P_TO_kW', 'T_corner_C', 'engine_id'}
+                tc.verifySubstring(html, sprintf('<a data-id="%s">', id{1}));
+            end
+            tc.verifySubstring(bannerText(P), '1.305 kW → yükseltin: en az');
+            tc.verifyEmpty(ctx.Errors);
+        end
+
         function testPanelTableFromCsv(tc)
             [P, ctx] = ct7Page(tc, tc.P_req, tc.dT);
             tc.verifyEqual(char(P.FlatPanel.Root.Visible), 'off');           % closed at the start
@@ -260,6 +289,39 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifyTrue(ismember('flat_outside_fit', F.notes));
             P = page(tc, reg);
             tc.verifySubstring(bannerText(P), note);
+            % above the corner beyond the upper end of the data: a CT7 typed with a corner
+            % of 10 °C on an ISA+40 °C day at sea level, 55 °C, is 45 °C above its corner,
+            % more than dT_fit_max of data/flat_rating_lapse.csv; it still gives 1305 (1 −
+            % 0.011839·45) = 610 kW, enough for 500 kW, a verdict that rests on that part
+            reg = studyRegistry();
+            gbd.lib.applyEngine(reg, 'ct7_9');
+            reg.set('T_corner_C', 10);
+            reg.set('dT_hot_C', 40);
+            reg.set('P_req_kW', 500);
+            F = gbd.phys.flatRatingOf(reg.toStruct());
+            D = gbd.phys.flatRatingData();
+            tc.assertEqual(F.R.status, 'recommended');
+            tc.assertGreaterThan(F.T_hot - 10, D.dT_fit_max);
+            tc.verifyFalse(F.extrapolated);
+            tc.verifyTrue(ismember('flat_outside_fit', F.notes));
+            P = page(tc, reg);
+            tc.verifySubstring(bannerText(P), note);
+            % the hottest day within the data, the corner of the recommended rating above
+            % it: the CT7 for 600 kW on an ISA+20 °C day rates at 600 kW, whose corner,
+            % 34 + (1 − 600/1305)/0.011839 = 79.6 °C, is 45.6 °C above its own
+            reg = studyRegistry();
+            gbd.lib.applyEngine(reg, 'ct7_9');
+            reg.set('dT_hot_C', tc.dT);
+            reg.set('P_req_kW', 600);
+            F = gbd.phys.flatRatingOf(reg.toStruct());
+            tc.assertEqual(F.R.status, 'recommended');
+            tc.assertLessThanOrEqual(F.T_hot - tc.Tc_ct7, D.dT_fit_max);
+            tc.assertGreaterThan(F.rec.T_corner_new_dT + F.T_isa - tc.Tc_ct7, D.dT_fit_max);
+            tc.verifyTrue(ismember('flat_outside_fit', F.notes));
+            % within the data on both: no note (the visual check of the plan, 895 kW)
+            reg.set('P_req_kW', tc.P_req);
+            F = gbd.phys.flatRatingOf(reg.toStruct());
+            tc.verifyFalse(ismember('flat_outside_fit', F.notes));
         end
 
         function testPanelWithoutEngine(tc)

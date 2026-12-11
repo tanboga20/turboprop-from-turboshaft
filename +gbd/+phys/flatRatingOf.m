@@ -26,13 +26,17 @@ function F = flatRatingOf(S)
 %              'flat_beyond_examples' whenever R has them; 'flat_outside_fit' when a
 %              decision rests on the line beyond its data: the verdict that the engine
 %              suffices or the corner the page names (extrapolated or
-%              chosenExtrapolated), or, with the hottest day outside the data of the fit
-%              (gbd.phys.flatRating with no rating notes it), a verdict that stops the
-%              user: the engine is found insufficient, or the chosen rating is below
-%              the smallest one. Elsewhere the line beyond its data changes no decision:
-%              below the corner, with the request within the corner power at the
-%              airfield, the engine holds its rating on the hottest day and the corner
-%              of the rating is above the present one, where the data are.
+%              chosenExtrapolated); a verdict that the engine suffices (status
+%              recommended or not_needed) when the hottest day, the corner of the
+%              recommended rating or the corner of the chosen one is above the corner
+%              by more than the upper end of the data (T - T_c > dT_fit_max of
+%              gbd.phys.flatRatingData); or, with the hottest day outside the data of
+%              the fit (gbd.phys.flatRating with no rating notes it), a verdict that
+%              stops the user: the engine is found insufficient, or the chosen rating
+%              is below the smallest one. Elsewhere the line beyond its data changes no
+%              decision: below the corner, with the request within the corner power at
+%              the airfield, the engine holds its rating on the hottest day and the
+%              corner of the rating is above the present one, where the data are.
 
 P_c = gbd.params.numberOf(S, 'P_TO_kW');
 F = struct('engine', ~isnan(P_c), 'R', [], 'rec', [], 'pct', gbd.params.numberOf(S, 'flat_pct'), ...
@@ -61,8 +65,17 @@ F.extrapolated = R.T_hot < R.T_c && P_req > corner;
 F.chosenExtrapolated = ~isnan(R.T_corner_new_dT) && R.P_rated > corner;
 hot = gbd.phys.flatRating(P_c, T_c, P_req, dT, h, NaN);      % the hottest day alone
 stops = strcmp(R.status, 'insufficient') || F.pct < R.pct_min;
+D = gbd.phys.flatRatingData();
+above = @(dT_isa) dT_isa + R.T_isa - R.T_c > D.dT_fit_max;   % ISA+dT above the data
+corners = R.T_corner_new_dT;
+if ~isempty(F.rec)
+    corners(end + 1) = F.rec.T_corner_new_dT;
+end
+beyond = any(strcmp(R.status, {'recommended', 'not_needed'})) ...
+    && (above(R.T_hot - R.T_isa) || any(above(corners(~isnan(corners)))));
 F.notes = R.notes(~strcmp(R.notes, 'flat_outside_fit'));
-if F.extrapolated || F.chosenExtrapolated || (stops && ismember('flat_outside_fit', hot.notes))
+if F.extrapolated || F.chosenExtrapolated || beyond ...
+        || (stops && ismember('flat_outside_fit', hot.notes))
     F.notes{end + 1} = 'flat_outside_fit';
 end
 end

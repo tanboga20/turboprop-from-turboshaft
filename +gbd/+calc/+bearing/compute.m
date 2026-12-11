@@ -223,9 +223,13 @@ if isempty(whyLife)
         end
     end
 end
-checks = check_('life', lifeValue, L.L10req, 'h', 'min', whyLife);
+% a load of zero: the life (all steps without load) or the static safety (no static
+% load) has no bound, ∞ and not evaluated
+dynamicZero = all(spectrum(spectrum(:, 1) > 0, 2:3) == 0, 'all');
+staticZero = isequal(L.Fr0, 0) && isequal(L.Fa0, 0);
+checks = check_('life', lifeValue, L.L10req, 'h', 'min', whyLife, dynamicZero);
 if isempty(whyStatic)
-    checks(end + 1) = check_('static', r.s0, L.s0min, '–', 'min', whyStatic);
+    checks(end + 1) = check_('static', r.s0, L.s0min, '–', 'min', whyStatic, staticZero);
 else
     checks(end + 1) = check_('static', NaN, NaN, '–', 'min', whyStatic);
 end
@@ -359,12 +363,18 @@ else
     unit = 'h';
 end
 out.headline = gbd.calc.shared.headline(head, value, unit, checks);
-if check && ~isnan(lifeValue)
-    t = say('bearing_summary_check', name, lifeValue, L.L10req, r.L10h, r.s0);
-elseif ran && npass > 0
+first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
+if check && isfinite(lifeValue)
+    % a static safety without static load reads ∞ with its reason
+    s0 = arrayfun(@(lang) gbd.ui.valueText(r.s0, lang{1}, 'Cause', causeOf(staticZero)), ...
+        {'tr', 'en'}, 'UniformOutput', false);
+    t = say('bearing_summary_check', name, lifeValue, L.L10req, r.L10h, s0);
+elseif ran && npass > 0 && isfinite(cands(1).Lnm_h)
     c = cands(1);
     t = say('bearing_summary_select', c.designation, c.mass, name, c.Lnm_h, L.L10req, ...
         numel(cands), npass);
+elseif ran && npass > 0                     % no load: every life is unbounded
+    t = say('bearing_summary_none', {first.reason_tr, first.reason_en});
 elseif judged && ~isempty(nearest)
     c = cands(nearest);
     t = say('bearing_summary_nofit', numel(cands), c.designation, ...
@@ -372,7 +382,6 @@ elseif judged && ~isempty(nearest)
 elseif judged
     t = say('bearing_summary_nobore', in.d_mm);
 else
-    first = checks(find(strcmp({checks.state}, 'not_evaluated'), 1));
     t = say('bearing_summary_none', {first.reason_tr, first.reason_en});
 end
 out.summary_tr = t{1};
@@ -381,6 +390,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = dynamicZero || staticZero;
 if ran && any(isfinite([cands.Lnm_h]) & [cands.Lnm_h] > 0)
     out.figures = {@(ax, lang) drawCandidates(ax, lang, cands, L.L10req)};
 end
@@ -539,14 +549,26 @@ end
 
 % ---------------------------------------------------------------- checks and warnings
 
-function c = check_(id, value, limit, unit, sense, why)
+function cause = causeOf(zeroLoad)
+% The cause of an infinite value (gbd.ui.valueText): 'zero_load' when its load is zero.
+cause = 'unbounded';
+if zeroLoad
+    cause = 'zero_load';
+end
+end
+
+function c = check_(id, value, limit, unit, sense, why, zeroLoad)
 % The check id of value against limit; why ({tr, en}) when it cannot be evaluated, and
-% then neither value nor limit is shown.
+% then neither value nor limit is shown; zeroLoad true for a life or safety without load
+% (gbd.calc.shared.limitCheck).
+if nargin < 7
+    zeroLoad = false;
+end
 if ~isempty(why)
     value = NaN;
     limit = NaN;
 end
-c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why);
+c = gbd.calc.shared.limitCheck(id, say(['bearing_chk_' id]), value, limit, unit, sense, why, zeroLoad);
 end
 
 function w = noFit(cands, nearest, T, in, L, label, dnState)

@@ -130,10 +130,14 @@ if strcmp(model, 'overhung') && m_d == 0
     warnings(end + 1) = gbd.calc.warn('shaft_overhung_mass', 'md_kg', 'info', ...
         say('shaft_overhung_mass_msg'), say('shaft_overhung_mass_action', label.md_kg, def.md_kg.hi));
 end
+% no stress (the loads of fatigue, or the limit loads, all zero): that safety has no
+% bound, ∞ and not evaluated
+fatigueZero = sh.sigma_a == 0 && sh.sigma_m == 0;
+limitZero = sh.sigma_lim == 0;
 checks = gbd.calc.check();
-checks(end + 1) = checkOf('n_f', sh.n_f, lin.nf_min, '–', 'min', {});
-checks(end + 1) = checkOf('n_y', sh.n_yield, 1, '–', 'min', {});
-checks(end + 1) = checkOf('n_u', sh.n_ult, 1, '–', 'min', {});
+checks(end + 1) = checkOf('n_f', sh.n_f, lin.nf_min, '–', 'min', {}, fatigueZero);
+checks(end + 1) = checkOf('n_y', sh.n_yield, 1, '–', 'min', {}, limitZero);
+checks(end + 1) = checkOf('n_u', sh.n_ult, 1, '–', 'min', {}, limitZero);
 checks(end + 1) = checkOf('critical', n_crit, n_lim, 'rpm', 'min', whyMass);
 % the deflection: under the gear between two supports (Dudley's limit at the mesh); at
 % an overhung tip only against a tip limit the user gives
@@ -244,13 +248,17 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = fatigueZero || limitZero;
 if ~isempty(D) && all(isfinite([D.ys, D.Ms]))
     out.figures = {@(ax, lang) drawShaft(ax, lang, D)};
 end
 
-    function c = checkOf(id, value, limit, unit, sense, why)
+    function c = checkOf(id, value, limit, unit, sense, why, zeroLoad)
         % The check id: not evaluated when an input it needs is at fault (or for the
-        % reason why), each with its reason.
+        % reason why), each with its reason; zeroLoad true for a safety without stress.
+        if nargin < 7
+            zeroLoad = false;
+        end
         r = inputReason(bad, need.(id), label);
         if isempty(r)
             r = why;
@@ -258,7 +266,7 @@ end
         if ~isempty(r)
             value = NaN;
         end
-        c = gbd.calc.shared.limitCheck(id, say(['shaft_check_' id]), value, limit, unit, sense, r);
+        c = gbd.calc.shared.limitCheck(id, say(['shaft_check_' id]), value, limit, unit, sense, r, zeroLoad);
     end
 end
 
@@ -332,8 +340,8 @@ why = say('shaft_reason_inputs', {tr, en});
 end
 
 function rows = addRow(rows, id, symbol, value, unit, method, source)
-% A result row, kept only when its value is a number.
-if ~(isscalar(value) && isfinite(value))
+% A result row, kept only when its value is a number (∞ too: a safety without load).
+if ~(isscalar(value) && ~isnan(value))
     return
 end
 rows(end + 1) = gbd.calc.row(id, say(['shaft_row_' id]), symbol, value, unit, method, source);

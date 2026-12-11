@@ -6,17 +6,20 @@ function validateOut(out, S)
 %   Returns quietly when the standard tool page can show out; otherwise it raises
 %   gbd:calc:out with a message that names the part and the field at fault. Every
 %   calculator test calls it on its outputs. It checks:
-%     - out has the fields headline, summary_tr, summary_en, rows, checks, warnings and
-%       figures;
+%     - out has the fields headline, summary_tr, summary_en, rows, checks, warnings,
+%       figures and zero_load;
+%     - zero_load is true or false: whether the load of the calculation is zero, so that
+%       an infinite value of the output reads '∞ (yük sıfır)' (gbd.ui.valueText);
 %     - the headline has label_tr, label_en, value, unit and state; its state is one of
-%       the check states; its value a real scalar, NaN only for a finding or a headline
-%       that is not evaluated (never for 'pass');
+%       the check states; its value a real scalar, NaN or infinite only for a finding or
+%       a headline that is not evaluated (never for 'pass');
 %     - the summaries are filled;
 %     - each row has the fields of gbd.calc.row, its symbol and source filled, its
 %       labels without underscore;
 %     - each check has the fields of gbd.calc.check, its id used once, its state one of
 %       the three, its labels without underscore, and a reason in both languages when it
-%       is not evaluated;
+%       is not evaluated; a check of an infinite value or limit is not evaluated, never
+%       passed or failed (gbd.ui.notEvaluated);
 %     - each warning has the fields of gbd.calc.warn, its severity 'info', 'warning' or
 %       'error', its message and action filled in both languages and, when S is given,
 %       its field '' or the id of an input of S;
@@ -24,12 +27,15 @@ function validateOut(out, S)
 %       severity 'error' (a check that is not evaluated gives its own reason);
 %     - figures is a cell of function handles (empty allowed).
 
-for f = {'headline', 'summary_tr', 'summary_en', 'rows', 'checks', 'warnings', 'figures'}
+for f = {'headline', 'summary_tr', 'summary_en', 'rows', 'checks', 'warnings', 'figures', 'zero_load'}
     if ~isfield(out, f{1})
         fail('The output lacks the field ''%s''.', f{1});
     end
 end
 states = {'pass', 'finding', 'not_evaluated'};
+if ~(islogical(out.zero_load) && isscalar(out.zero_load))
+    fail('zero_load: true or false, whether the load of the calculation is zero.');
+end
 
 h = out.headline;
 for f = {'label_tr', 'label_en', 'value', 'unit', 'state'}
@@ -46,8 +52,8 @@ end
 if ~(isnumeric(h.value) && isscalar(h.value) && isreal(h.value))
     fail('headline.value: a real number (NaN when there is none).');
 end
-if isnan(h.value) && strcmp(h.state, 'pass')
-    fail('headline.value: a headline that passes has a value, not NaN.');
+if ~isfinite(h.value) && strcmp(h.state, 'pass')
+    fail('headline.value: a headline that passes has a finite value, not NaN or infinite.');
 end
 if ~ischar(h.unit)
     fail('headline.unit: the unit must be text.');
@@ -90,6 +96,9 @@ for k = 1:numel(C)
     end
     if strcmp(c.state, 'not_evaluated') && ~(isFilled(c.reason_tr) && isFilled(c.reason_en))
         fail('checks(%d) %s: a check that is not evaluated says why (reason_tr, reason_en).', k, textOf(c.id));
+    end
+    if ~strcmp(c.state, 'not_evaluated') && any(isinf(double([c.value(:); c.limit(:)])))
+        fail('checks(%d) %s: a check of an infinite value or limit is not evaluated.', k, textOf(c.id));
     end
 end
 

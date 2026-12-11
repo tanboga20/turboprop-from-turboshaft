@@ -118,7 +118,7 @@ classdef CalcSharedTest < matlab.unittest.TestCase
             tc.verifyEqual(bad, {'n_rpm', 'd_mm', 'gear_steel'});
             out = struct('headline', struct('label_tr', 'a', 'label_en', 'b', 'value', NaN, 'unit', '', ...
                 'state', 'not_evaluated'), 'summary_tr', 'a', 'summary_en', 'b', 'rows', gbd.calc.row(), ...
-                'checks', gbd.calc.check(), 'warnings', w, 'figures', {{}});
+                'checks', gbd.calc.check(), 'warnings', w, 'figures', {{}}, 'zero_load', false);
             tc.verifyWarningFree(@() gbd.calc.validateOut(out, S));
         end
 
@@ -209,24 +209,28 @@ classdef CalcSharedTest < matlab.unittest.TestCase
             h = gbd.calc.shared.headline({'Güvenlik', 'Safety'}, [], '–', c('not_evaluated'));
             tc.verifyTrue(isnan(h.value));
             tc.verifyEqual(h.state, 'not_evaluated');
-            % no load: an infinite safety is no value, never Inf, and nothing is judged
+            % no load: an infinite safety is kept (the page shows ∞ with its cause) and
+            % nothing is judged
             h = gbd.calc.shared.headline({'Güvenlik', 'Safety'}, Inf, '–', c('pass'));
-            tc.verifyTrue(isnan(h.value));
+            tc.verifyEqual(h.value, Inf);
             tc.verifyEqual(h.state, 'not_evaluated');
             h = gbd.calc.shared.headline({'Güvenlik', 'Safety'}, Inf, '–', [c('pass'), c('finding')]);
             tc.verifyEqual(h.state, 'finding');
         end
 
         function testLimitCheckWithoutLoad(tc)
-            % a safety or a life without load is +Inf: not evaluated, with the reason that
-            % there is no load; an infinite value against an upper limit stays a finding
+            % a safety or a life without load is +Inf: kept, not evaluated, with the reason
+            % that names the zero load (gbd.ui.notEvaluated); an infinite value that no
+            % zero load explains is not evaluated either, its reason the general one
             L = {'Güvenlik', 'Safety'};
-            c = gbd.calc.shared.limitCheck('S', L, Inf, 1.2, '–', 'min', {});
+            c = gbd.calc.shared.limitCheck('S', L, Inf, 1.2, '–', 'min', {}, true);
             tc.verifyEqual(c.state, 'not_evaluated');
-            tc.verifyTrue(isnan(c.value));
-            tc.verifyEqual({c.reason_tr, c.reason_en}, gbd.calc.shared.say('calc_reason_no_load'));
+            tc.verifyEqual(c.value, Inf);
+            tc.verifyEqual({c.reason_tr, c.reason_en}, gbd.ui.notEvaluated(Inf, 'zero_load'));
             tc.verifyFalse(contains(c.reason_en, 'Inf'));
-            tc.verifyEqual(gbd.calc.shared.limitCheck('p', L, Inf, 100, 'MPa', 'max', {}).state, 'finding');
+            c = gbd.calc.shared.limitCheck('p', L, Inf, 100, 'MPa', 'max', {});
+            tc.verifyEqual(c.state, 'not_evaluated');
+            tc.verifyEqual({c.reason_tr, c.reason_en}, gbd.ui.notEvaluated(Inf));
         end
 
         function testWaltherFit(tc)

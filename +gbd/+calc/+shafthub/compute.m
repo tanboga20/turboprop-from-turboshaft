@@ -136,6 +136,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = figures;
+out.zero_load = isnumeric(in.T_Nm) && isscalar(in.T_Nm) && in.T_Nm == 0;
 
 % ================================================================ the joints
 

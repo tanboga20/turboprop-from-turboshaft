@@ -124,6 +124,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = figures;
+out.zero_load = false;
 end
 
 function [ok, w] = numberWarning(d, x)

@@ -25,7 +25,8 @@ function out = compute(in)
 %   centre distance deviation Aa_mm is checked only with both deviations given, the
 %   only case it acts in; an invalid one left unused gets the info note
 %   gearpair_aa_unused on its field, the headline unchanged.
-%   With no torque every safety is unbounded: not evaluated either. The design's root
+%   With no torque every safety is unbounded: its rows and checks hold Inf, shown as
+%   '∞ (yük sıfır)', and the checks are not evaluated (out.zero_load). The design's root
 %   method leaves the profile shift out: with a shift its four bending checks are not
 %   evaluated and their rows hold NaN.
 %
@@ -186,8 +187,6 @@ if isempty(whyStrength) && outside
     whyStrength = say('gearpair_reason_scope');
 elseif isempty(whyStrength) && all(devs) && ~isempty(whyBack)
     whyStrength = whyBack;          % the deviations given, the backlash not known
-elseif isempty(whyStrength) && noLoad
-    whyStrength = say('gearpair_reason_noload');
 end
 
 % ---------------------------------------------------------------- rating
@@ -225,10 +224,10 @@ if ratable
     r = realOrNaN(r);
     rs = realOrNaN(rs);
     if noLoad
-        % no load: the safeties have no bound, none is shown
+        % no load: the safeties have no bound, shown as ∞ and not evaluated
         for name = {'S_H1', 'S_H2', 'S_H', 'S_F1', 'S_F2'}
-            r.(name{1}) = NaN;
-            rs.(name{1}) = NaN;
+            r.(name{1}) = Inf;
+            rs.(name{1}) = Inf;
         end
     end
 end
@@ -302,12 +301,12 @@ if ratable
 end
 nanWhy = say('gearpair_reason_nan');
 checks = [
-    check('S_H', values.S_H, SHmin, '–', 'min', pick(whyStrength, nanWhy))
-    check('S_F1', values.S_F1, SFmin, '–', 'min', pick(whyF, nanWhy))
-    check('S_F2', values.S_F2, SFmin, '–', 'min', pick(whyF2, nanWhy))
-    check('S_H_st', values.S_H_st, SHmin, '–', 'min', pick(whyStrength, nanWhy))
-    check('S_F1_st', values.S_F1_st, SFmin, '–', 'min', pick(whyF, nanWhy))
-    check('S_F2_st', values.S_F2_st, SFmin, '–', 'min', pick(whyF2, nanWhy))
+    check('S_H', values.S_H, SHmin, '–', 'min', pick(whyStrength, nanWhy), noLoad)
+    check('S_F1', values.S_F1, SFmin, '–', 'min', pick(whyF, nanWhy), noLoad)
+    check('S_F2', values.S_F2, SFmin, '–', 'min', pick(whyF2, nanWhy), noLoad)
+    check('S_H_st', values.S_H_st, SHmin, '–', 'min', pick(whyStrength, nanWhy), noLoad)
+    check('S_F1_st', values.S_F1_st, SFmin, '–', 'min', pick(whyF, nanWhy), noLoad)
+    check('S_F2_st', values.S_F2_st, SFmin, '–', 'min', pick(whyF2, nanWhy), noLoad)
     ].';
 vmax = NaN;
 if isempty(whySpeed)
@@ -396,6 +395,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = noLoad;
 if any(isfinite(ratio))
     out.figures = {@(ax, lang) drawSafety(ax, lang, ratio)};
 end
@@ -415,9 +415,13 @@ p = struct('z1', in.z1, 'z2', in.z2, 'mn', in.mn_mm, 'alpha_n', in.alphan_deg, .
     'da2', in.da2_mm);
 end
 
-function c = check(id, value, limit, unit, sense, why)
-% The check id of value against limit; why ({tr, en}) when it cannot be evaluated.
-c = gbd.calc.shared.limitCheck(id, say(['gearpair_chk_' id]), value, limit, unit, sense, why);
+function c = check(id, value, limit, unit, sense, why, zeroLoad)
+% The check id of value against limit; why ({tr, en}) when it cannot be evaluated;
+% zeroLoad true for a safety without load: ∞, not evaluated (gbd.calc.shared.limitCheck).
+if nargin < 7
+    zeroLoad = false;
+end
+c = gbd.calc.shared.limitCheck(id, say(['gearpair_chk_' id]), value, limit, unit, sense, why, zeroLoad);
 end
 
 function why = inputReason(bad, ids, label)

@@ -234,6 +234,7 @@ out.rows = rows;
 out.checks = checks;
 out.warnings = warnings;
 out.figures = {};
+out.zero_load = isequal(FA, 0) && (~flange || isequal(v('Tf_Nm'), 0));
 if isfinite(r.F_M)
     forces = [F_Mmin, r.F_M, F_S, F_02];
     if flange

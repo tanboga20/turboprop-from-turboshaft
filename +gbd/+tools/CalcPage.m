@@ -13,7 +13,9 @@ classdef CalcPage < gbd.tools.Page
 %   list of input sets when the design gives several; hidden when the calculator takes
 %   nothing from a design), Reset and the message line of the page.
 %   Right: the headline (large; green when it passes, red for a finding, amber when it
-%   is not evaluated, faint behind the stale mark once an input changed), the one-line
+%   is not evaluated, faint behind the stale mark once an input changed; an infinite
+%   value, here and in the tables, as ∞ with its cause, '∞ (yük sıfır)' when the result's
+%   load is zero, out.zero_load, gbd.ui.valueText), the one-line
 %   summary, the export buttons (Copy the result, CSV, Excel, PDF: off while there is no
 %   result or it is stale, their tooltip then saying why and to compute), the drawings
 %   in tabs (hidden when there are none), the results table, the four panels (How to
@@ -330,9 +332,10 @@ classdef CalcPage < gbd.tools.Page
             lang = language(P.Ctx);
             h = P.Out.headline;
             tab = char(9);
-            lines = {strjoin({h.(['label_' lang]), numberText(h.value, lang), h.unit, ...
+            cause = infiniteCause(P.Out);
+            lines = {strjoin({h.(['label_' lang]), numberText(h.value, lang, cause), h.unit, ...
                 gbd.ui.str(['page_state_' h.state], lang)}, tab), P.Out.(['summary_' lang])};
-            R = resultRows(P.Out.rows, lang);
+            R = resultRows(P.Out.rows, lang, cause);
             for k = 1:size(R, 1)
                 lines{end + 1} = strjoin(R(k, :), tab); %#ok<AGROW>
             end
@@ -760,9 +763,9 @@ classdef CalcPage < gbd.tools.Page
                 figures = {};
             else
                 P.Summary.Text = out.(['summary_' lang]);
-                P.ResultsTable.Data = resultRows(out.rows, lang);
+                P.ResultsTable.Data = resultRows(out.rows, lang, infiniteCause(out));
                 update(P.Warnings, out.warnings, lang, @(f) fieldLabel(P, f, lang));
-                update(P.Checks, out.checks, lang);
+                update(P.Checks, out.checks, lang, infiniteCause(out));
                 figures = out.figures;
             end
             g = P.ResultGrid;
@@ -786,6 +789,9 @@ classdef CalcPage < gbd.tools.Page
             line = P.Out.headline;
             if isfinite(line.value)
                 value = strtrim([gbd.ui.fmt(line.value, lang) ' ' line.unit]);
+            elseif isinf(line.value)        % no bound: ∞ with its cause
+                value = gbd.ui.valueText(line.value, lang, 'Cause', infiniteCause(P.Out), ...
+                    'Unit', line.unit);
             else
                 value = gbd.ui.str(['page_state_' line.state], lang);
             end
@@ -1095,12 +1101,13 @@ function c = texts(keys, lang)
 c = cellfun(@(k) gbd.ui.str(k, lang), keys, 'UniformOutput', false);
 end
 
-function data = resultRows(R, lang)
-% The cells of the results table: quantity with its symbol, value, unit, method, source.
+function data = resultRows(R, lang, cause)
+% The cells of the results table: quantity with its symbol, value, unit, method, source;
+% an infinite value as ∞ with cause (gbd.ui.valueText).
 data = cell(numel(R), 5);
 for k = 1:numel(R)
     r = R(k);
-    data(k, :) = {withSymbol(r.(['label_' lang]), r.symbol), numberText(r.value, lang), r.unit, ...
+    data(k, :) = {withSymbol(r.(['label_' lang]), r.symbol), numberText(r.value, lang, cause), r.unit, ...
         r.(['method_' lang]), r.source};
 end
 end
@@ -1114,12 +1121,25 @@ if ~isempty(sym)
 end
 end
 
-function s = numberText(x, lang)
-% A value in the format of lang; '' for none.
+function s = numberText(x, lang, cause)
+% A value in the format of lang, an infinite one as ∞ with its cause ('unbounded' when
+% none is given; gbd.ui.valueText); '' for none.
+if nargin < 3
+    cause = 'unbounded';
+end
 if isempty(x) || all(isnan(x))
     s = '';
 else
-    s = gbd.ui.fmt(x, lang);
+    s = gbd.ui.valueText(x, lang, 'Cause', cause);
+end
+end
+
+function cause = infiniteCause(out)
+% Why an infinite value of the result out is infinite: 'zero_load' when its load is zero
+% (out.zero_load), 'unbounded' otherwise.
+cause = 'unbounded';
+if isfield(out, 'zero_load') && out.zero_load
+    cause = 'zero_load';
 end
 end
 

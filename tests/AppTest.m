@@ -1789,6 +1789,10 @@ classdef AppTest < matlab.unittest.TestCase
             % the button of the page does the same, in the folder chosen
             delete(file);
             P = toolPage(app, 'reports.report');
+            tc.verifyEqual(char(P.Buttons.pdf.Tooltip), gbd.ui.str('export_tip_pdf_report', 'tr'));
+            setLanguage(app, 'en');
+            tc.verifyEqual(char(P.Buttons.pdf.Tooltip), gbd.ui.str('export_tip_pdf_report', 'en'));
+            setLanguage(app, 'tr');
             tc.verifyEqual(char(P.Buttons.pdf.Enable), 'on');
             press(P.Buttons.pdf);
             tc.verifyTrue(isfile(file));

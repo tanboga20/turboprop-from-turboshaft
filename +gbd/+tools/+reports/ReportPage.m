@@ -80,6 +80,7 @@ classdef ReportPage < gbd.tools.Page
                 P.Buttons.pdf = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
                     'ButtonPushedFcn', @(~, ~) outputAction(P.Ctx, 'pdf')), r, 3);
                 bindText(P, P.Buttons.pdf, 'Text', 'page_pdf');
+                bindText(P, P.Buttons.pdf, 'Tooltip', 'export_tip_pdf_report');
             end
             P.Buttons.(kind) = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
                 'ButtonPushedFcn', @(~, ~) outputAction(P.Ctx, kind)), r, 1);

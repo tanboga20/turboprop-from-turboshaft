@@ -260,7 +260,7 @@ classdef BlocksTest < matlab.unittest.TestCase
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
             tc.verifySubstring(en, ['the minimum axis offset removed 3 (offset_min_mm = 200.00 mm; the largest axis offset ' ...
                 'among the designs within the mass and pitch line speed limits is 100.00 mm)']);
-            tc.verifySubstring(en, 'the mass limit removed 1 (m_max_kg = 100.00 kg; the lightest valid design is 50.00 kg)');
+            tc.verifySubstring(en, 'the mass limit removed 1 (the gearbox mass limit m_max = 100.00 kg; the lightest valid design is 50.00 kg)');
             % the speed number is that of the one design the speed limit removed (210/200),
             % not of a design that passes it (100/200)
             tc.verifySubstring(en, ['the pitch line speed limit removed 1 (among the designs within the mass limit that it removed, the nearest to it has v = 210 m/s, v_max = 200 m/s, ' ...
@@ -282,12 +282,12 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEmpty(best); tc.verifyEqual({why.mass, why.plv, why.offset, shown}, {5, 0, 0, 1});
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
             tc.verifyEqual(en, ['The mass limit cannot be met: it removed all 5 valid designs ' ...
-                '(m_max_kg = 40.00 kg; the lightest valid design is 50.00 kg); 2 of them also exceed ' ...
-                'the pitch line speed limit. No valid design is within the limit; raise m_max_kg or ' ...
+                '(the gearbox mass limit m_max = 40.00 kg; the lightest valid design is 50.00 kg); 2 of them also exceed ' ...
+                'the pitch line speed limit. No valid design is within the limit; raise the gearbox mass limit or ' ...
                 'change the inputs (the mass model is rough, see the mass step).']);
             tc.verifyEqual(tr, ['Kütle sınırı sağlanamıyor: sınır 5 geçerli tasarımın hepsini eledi ' ...
-                '(m_max_kg = 40,00 kg; en hafif geçerli tasarım 50,00 kg); bunlardan 2 tasarım çevre ' ...
-                'hızı sınırını da aşıyor. Sınırın altında geçerli tasarım yok; m_max_kg değerini ' ...
+                '(dişli kutusu kütle üst sınırı m_max = 40,00 kg; en hafif geçerli tasarım 50,00 kg); bunlardan 2 tasarım çevre ' ...
+                'hızı sınırını da aşıyor. Sınırın altında geçerli tasarım yok; dişli kutusu kütle üst sınırını ' ...
                 'artırın ya da girdileri değiştirin (kütle modeli kabadır, mass adımına bakın).']);
             % with an offset asked for, the designs below it are counted as well (all five
             % are below 120 mm, the two above the speed limit too)
@@ -303,19 +303,19 @@ classdef BlocksTest < matlab.unittest.TestCase
             lim.offset_min = 50;
             [~, ~, ~, why] = gbd.arch.select.pick(D1, [1 1], lim, 1);
             [~, en] = gbd.arch.select.emptyMessage(D1, why, lim);
-            tc.verifySubstring(en, '(m_max_kg = 40.00 kg; the lightest valid design is 60.00 kg); 2 of them also exceed');
+            tc.verifySubstring(en, '(the gearbox mass limit m_max = 40.00 kg; the lightest valid design is 60.00 kg); 2 of them also exceed');
             tc.verifyFalse(contains(en, 'offset'));             % a later limit that removes none is left out
             % one design only, which a later limit removes as well: its own wording, with
             % no count and no lightest among one
             [~, ~, ~, why] = gbd.arch.select.pick(D(2), 1, lim, 1);
             [tr, en] = gbd.arch.select.emptyMessage(D(2), why, lim);
             tc.verifyEqual(en, ['The mass limit cannot be met: it removed the one valid design ' ...
-                '(m_max_kg = 40.00 kg; that design is 120.00 kg); the design also exceeds the pitch ' ...
-                'line speed limit. No valid design is within the limit; raise m_max_kg or change the ' ...
+                '(the gearbox mass limit m_max = 40.00 kg; that design is 120.00 kg); the design also exceeds the pitch ' ...
+                'line speed limit. No valid design is within the limit; raise the gearbox mass limit or change the ' ...
                 'inputs (the mass model is rough, see the mass step).']);
             tc.verifyEqual(tr, ['Kütle sınırı sağlanamıyor: sınır tek geçerli tasarımı eledi ' ...
-                '(m_max_kg = 40,00 kg; bu tasarım 120,00 kg); tasarım çevre hızı sınırını da aşıyor. ' ...
-                'Sınırın altında geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri ' ...
+                '(dişli kutusu kütle üst sınırı m_max = 40,00 kg; bu tasarım 120,00 kg); tasarım çevre hızı sınırını da aşıyor. ' ...
+                'Sınırın altında geçerli tasarım yok; dişli kutusu kütle üst sınırını artırın ya da girdileri ' ...
                 'değiştirin (kütle modeli kabadır, mass adımına bakın).']);
             lim.offset_min = 500;
             [~, ~, ~, why] = gbd.arch.select.pick(D(2), 1, lim, 1);
@@ -366,8 +366,8 @@ classdef BlocksTest < matlab.unittest.TestCase
             lim = struct('m_max', 78.5195, 'select_band', 0.5, 'offset_min', NaN);
             [~, ~, ~, why] = gbd.arch.select.pick(D, [1 1], lim);
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
-            tc.verifySubstring(tr, '(m_max_kg = 78,51 kg; en hafif geçerli tasarım 78,52 kg)');
-            tc.verifySubstring(en, '(m_max_kg = 78.51 kg; the lightest valid design is 78.52 kg)');
+            tc.verifySubstring(tr, '(dişli kutusu kütle üst sınırı m_max = 78,51 kg; en hafif geçerli tasarım 78,52 kg)');
+            tc.verifySubstring(en, '(the gearbox mass limit m_max = 78.51 kg; the lightest valid design is 78.52 kg)');
             % the mass limit removes one of three designs, the pitch line speed limit the
             % two left: the lightest valid design (78.5197 kg) is within the limit of
             % 78.5199 kg, and it reads so
@@ -376,8 +376,8 @@ classdef BlocksTest < matlab.unittest.TestCase
             [~, ~, ~, why] = gbd.arch.select.pick(D, [1 1 1], lim);
             tc.assertEqual({why.mass, why.plv}, {1, 2});
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
-            tc.verifySubstring(tr, 'kütle sınırı 1 tasarımı eledi (m_max_kg = 78,52 kg; en hafif geçerli tasarım 78,51 kg)');
-            tc.verifySubstring(en, 'the mass limit removed 1 (m_max_kg = 78.52 kg; the lightest valid design is 78.51 kg)');
+            tc.verifySubstring(tr, 'kütle sınırı 1 tasarımı eledi (dişli kutusu kütle üst sınırı m_max = 78,52 kg; en hafif geçerli tasarım 78,51 kg)');
+            tc.verifySubstring(en, 'the mass limit removed 1 (the gearbox mass limit m_max = 78.52 kg; the lightest valid design is 78.51 kg)');
             % two values that read apart anyway are rounded to the nearest: a typed limit
             % of 78.511 kg above the lightest design of 78 kg reads 78,51, not 78,52
             D = struct('key', {key(78, 150), key(80.2, 50)});
@@ -385,15 +385,15 @@ classdef BlocksTest < matlab.unittest.TestCase
             [~, ~, ~, why] = gbd.arch.select.pick(D, [1 1], lim);
             tc.assertEqual({why.mass, why.plv}, {1, 1});
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
-            tc.verifySubstring(tr, '(m_max_kg = 78,51 kg; en hafif geçerli tasarım 78,00 kg)');
-            tc.verifySubstring(en, '(m_max_kg = 78.51 kg; the lightest valid design is 78.00 kg)');
+            tc.verifySubstring(tr, '(dişli kutusu kütle üst sınırı m_max = 78,51 kg; en hafif geçerli tasarım 78,00 kg)');
+            tc.verifySubstring(en, '(the gearbox mass limit m_max = 78.51 kg; the lightest valid design is 78.00 kg)');
             % and below every design: 40.006 against 80.204 kg reads 40,01 against 80,20
             D = struct('key', {key(80.204, 50), key(81, 50)});
             lim.m_max = 40.006;
             [~, ~, ~, why] = gbd.arch.select.pick(D, [1 1], lim);
             [tr, en] = gbd.arch.select.emptyMessage(D, why, lim);
-            tc.verifySubstring(tr, '(m_max_kg = 40,01 kg; en hafif geçerli tasarım 80,20 kg)');
-            tc.verifySubstring(en, '(m_max_kg = 40.01 kg; the lightest valid design is 80.20 kg)');
+            tc.verifySubstring(tr, '(dişli kutusu kütle üst sınırı m_max = 40,01 kg; en hafif geçerli tasarım 80,20 kg)');
+            tc.verifySubstring(en, '(the gearbox mass limit m_max = 40.01 kg; the lightest valid design is 80.20 kg)');
         end
 
         function testOffsetLimitPassesADesignWithoutOffset(tc)
@@ -1473,11 +1473,11 @@ classdef BlocksTest < matlab.unittest.TestCase
             [~, ~, ~, empty] = gbd.arch.select.apply(D, ones(1, 3), 1, lim, 'label_lightest_plv', ...
                 struct('n', 17, 'noun', noun));
             [tr, en] = empty();
-            tc.verifySubstring(en, 'it removed all 3 valid designs evaluated (m_max_kg = 10.00 kg; the lightest valid design is 50.00 kg)');
+            tc.verifySubstring(en, 'it removed all 3 valid designs evaluated (the gearbox mass limit m_max = 10.00 kg; the lightest valid design is 50.00 kg)');
             tc.verifySubstring(en, ['17 pairs of tooth sets were not evaluated: the lower bound of the mass of each ' ...
                 'lay above the larger of the mass limit and the mass of the lightest valid design found so far, or ' ...
                 'above the band of its group']);
-            tc.verifySubstring(tr, 'sınır değerlendirilen 3 geçerli tasarımın hepsini eledi (m_max_kg = 10,00 kg; en hafif geçerli tasarım 50,00 kg)');
+            tc.verifySubstring(tr, 'sınır değerlendirilen 3 geçerli tasarımın hepsini eledi (dişli kutusu kütle üst sınırı m_max = 10,00 kg; en hafif geçerli tasarım 50,00 kg)');
             tc.verifySubstring(tr, ['17 takım çifti değerlendirilmedi: her birinin kütle alt sınırı kütle sınırının ' ...
                 've o ana dek bulunan en hafif geçerli tasarımın kütlesinin büyüğünü ya da grubunun bandını aşıyordu']);
             % one evaluated design, above the pitch line speed limit too: the later limit
@@ -1486,16 +1486,16 @@ classdef BlocksTest < matlab.unittest.TestCase
             [~, ~, ~, empty] = gbd.arch.select.apply(one, 1, 1, lim, 'label_lightest_plv', struct('n', 17, 'noun', noun));
             [tr, en] = empty();
             tc.verifyEqual(en, ['The mass limit cannot be met: it removed the one valid design evaluated ' ...
-                '(m_max_kg = 10.00 kg; the lightest valid design is 50.00 kg); the design also exceeds the pitch line ' ...
+                '(the gearbox mass limit m_max = 10.00 kg; the lightest valid design is 50.00 kg); the design also exceeds the pitch line ' ...
                 'speed limit; 17 pairs of tooth sets were not evaluated: the lower bound of the mass of each lay ' ...
                 'above the larger of the mass limit and the mass of the lightest valid design found so far, or ' ...
-                'above the band of its group. No valid design is within the limit; raise m_max_kg or change the ' ...
+                'above the band of its group. No valid design is within the limit; raise the gearbox mass limit or change the ' ...
                 'inputs (the mass model is rough, see the mass step).']);
             tc.verifyEqual(tr, ['Kütle sınırı sağlanamıyor: sınır değerlendirilen tek geçerli tasarımı eledi ' ...
-                '(m_max_kg = 10,00 kg; en hafif geçerli tasarım 50,00 kg); tasarım çevre hızı sınırını da aşıyor; ' ...
+                '(dişli kutusu kütle üst sınırı m_max = 10,00 kg; en hafif geçerli tasarım 50,00 kg); tasarım çevre hızı sınırını da aşıyor; ' ...
                 '17 takım çifti değerlendirilmedi: her birinin kütle alt sınırı kütle sınırının ve o ana dek bulunan ' ...
                 'en hafif geçerli tasarımın kütlesinin büyüğünü ya da grubunun bandını aşıyordu. Sınırın altında ' ...
-                'geçerli tasarım yok; m_max_kg değerini artırın ya da girdileri değiştirin (kütle modeli kabadır, ' ...
+                'geçerli tasarım yok; dişli kutusu kütle üst sınırını artırın ya da girdileri değiştirin (kütle modeli kabadır, ' ...
                 'mass adımına bakın).']);
             % without pruning (or none pruned) the message is that of every valid design
             [~, ~, ~, empty] = gbd.arch.select.apply(D, ones(1, 3), 1, lim, 'label_lightest_plv');
@@ -1504,7 +1504,7 @@ classdef BlocksTest < matlab.unittest.TestCase
                 struct('n', 0, 'noun', noun));
             [tr, en] = empty();
             tc.verifyEqual({tr, en}, {tr0, en0});
-            tc.verifySubstring(en0, 'it removed all 3 valid designs (m_max_kg');
+            tc.verifySubstring(en0, 'it removed all 3 valid designs (the gearbox mass limit m_max');
         end
 
         function testFunnelWithTheWindowOnThePairs(tc)

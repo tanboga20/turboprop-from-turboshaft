@@ -3,7 +3,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
 %   hidden (tests), GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
 %   folder (gbd.fea.load; tests), GearboxDesigner(..., 'Tools', T) lists the tools of T in
-%   place of gbd.tools.catalog() (tests; T holds the tools of HOSTED and RESULT_PAGES,
+%   place of gbd.tools.catalog() (tests; T holds the tools of PAGES and RESULT_PAGES,
 %   else gbd:shell:tool) and GearboxDesigner(..., 'HistoryFile', file) keeps the
 %   run history in file ('' keeps it in memory only). Without it a visible window keeps
 %   it in the user's file, <LOCALAPPDATA>/GearboxDesigner/history.mat (under tempdir when
@@ -31,12 +31,14 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   the search, the line chosen in its list cleared (as a tool opened does), and changes
 %   nothing else. The content area shows the title and summary of the open tool
 %   (PageTitle) over its page; every page stands in a borderless panel in the one cell
-%   of the area, only the open tool's visible. The pages of the inputs, the history,
-%   the FEA and the outputs (HOSTED) are built with the window, as its code reaches
-%   their components at any time (their classes call hostPage); the pages that show
-%   the design result (RESULT_PAGES) at their first opening or at the first result the
-%   window shows, whichever comes first; any other page at its first opening, a
-%   calculator's as gbd.tools.CalcPage, any other by the build of its entry, and kept.
+%   of the area, only the open tool's visible. Only the page of the start tool
+%   (START_TOOL, the engine and mission) is built with the window; the other pages of
+%   the inputs, the history, the FEA and the outputs (PAGES) at their first use (their
+%   opening, or a hook or a component property that reaches them), each then filled
+%   with what the window holds (fillPage); the pages that show the design result
+%   (RESULT_PAGES) at their first opening or at the first result the window shows,
+%   whichever comes first; any other page at its first opening, a calculator's as
+%   gbd.tools.CalcPage, any other by the build of its entry, and kept.
 %   Opening a tool tells the page left (shown(P, false)) and the one opened (shown(P,
 %   true)); a language switch relabels every page built, and a design result shown,
 %   dropped or gone stale is told to each (designChanged). The window opens on the
@@ -51,7 +53,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   (setStatus) or error (reportError) stands until the next event of the job. The
 %   slots other tools add follow it at the right (addStatusSlot).
 %
-%   The engine's page (design.engine), a column of ENGINE_WIDTH pixels: the three input
+%   The window keeps the parameter model, the runs, the history and the writing of the
+%   outputs; the pages are classes of gbd.tools.design and gbd.tools.reports that show
+%   them. The engine's page (design.engine, EnginePage), a column of input steps that
+%   shows the registry and passes what is entered to the window: the three input
 %   steps of the parameter model (gbd.params.Registry): 1 design
 %   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
 %   steps 1..k are complete (Registry.stepComplete); as a rule bounds an input only by
@@ -115,7 +120,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   the architecture input ("Mimari: otomatik") until a result with a design is shown,
 %   then the short name of its architecture and the word of its label
 %   (gbd.arch.labelWord). After a run, any change of the inputs (Registry.revision)
-%   marks the results stale until the next run. The history (design.history) lists every
+%   marks the results stale until the next run. The report's page (reports.report,
+%   ReportPage) also prints the report to PDF through Microsoft Edge (printPdf):
+%   report/report.pdf beside report/index.html; without Edge the message of the outputs
+%   says so in red and the HTML stays. The history (design.history, HistoryPage) lists every
 %   finished run, newest first, the last 50 (History): its time, inputs (values and
 %   sources) and summary (architecture and mode, teeth, N, mass, or the message of a run
 %   without a design), and for the runs of this session the result without the valid
@@ -129,10 +137,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   shown in red under Compute. Two windows may share one file: before each
 %   write a window reads the file again and merges it with its own list by entry (its
 %   time and a random id written with it), so the runs of the other window stay, and a
-%   run deleted or cleared in one window does not come back from the other. The FEA
-%   (T700) page (design.fea) needs no run and is never stale: for the engine study_t700 it shows the audited finite-element
-%   results of the earlier project's T700
-%   example (gbd.fea; its detailed design, not the app's preliminary design, as the
+%   run deleted or cleared in one window does not come back from the other; the file
+%   is written whole (gbd.io.writeAtomic; gbd.history reads it). The FEA (T700) page
+%   (design.fea, FeaPage) needs no run and is never stale: for the engine study_t700 it
+%   shows the audited finite-element results of the earlier project's T700 example (gbd.fea; its detailed design, not the app's preliminary design, as the
 %   sentences above the tree say) and the results not shown with their reasons, for any
 %   other engine a note; a set that cannot be read or a figure that cannot be drawn is a
 %   red message on the page. Every text comes from the dictionary (data/strings.csv and
@@ -157,7 +165,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     tf = isComputeEnabled(app)
 %     tf = resultsStale(app)        a result whose inputs changed after its run
 %     setLanguage(app, lang)        'tr' or 'en' (gbd:ui:lang otherwise)
-%     exportScreenshot(app, file)   PNG of the window (exportapp)
+%     exportScreenshot(app, file)   PNG of the window (exportapp, written whole)
 %     t = summaryTable(app)         the data of the summary table, one row per group of
 %                                   the result (columns group, teeth, modules, i, mass,
 %                                   state; text in the format of the language)
@@ -176,6 +184,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     showTraceStep(app, k)         shows trace entry k
 %   The hooks of the result pages build their page when it is not yet built;
 %   resetView, the mouse handlers and showTraceStep do nothing instead.
+%   The hooks of the FEA, the history and the outputs build their page when it is not
+%   yet built.
 %     n = feaNodeCount(app)         nodes of the FEA tree: N items and the results not
 %                                   shown for study_t700 with its set read, else 0
 %     showFeaItem(app, k)           shows FEA item k (1..N) or, for 0, the results not
@@ -202,6 +212,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   result, it is stale, or (figures) it has nothing
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
+%     file = exportPdf(app, folder) the report written as exportReport writes it, then
+%                                   printed (printPdf) from report/index.html to
+%                                   report/report.pdf; file '' when it was not printed
+%                                   (the HTML stays, the message of the outputs says
+%                                   why in red); refused as exportReport is
 %   The shell (test hooks):
 %     openTool(app, id)             opens tool id (gbd:shell:tool for an id of no tool)
 %     id = currentTool(app)         the open tool
@@ -230,25 +245,39 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   openTool, currentTool, goToInput(app, id) (the engine's page opened, the field of
 %   input id shown as a conflict's link shows it), [ok, why] = printPdf(app, htmlFile,
 %   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone).
-%   The hidden hostPage(app, P) builds a page of HOSTED in its panel, and the hidden
+%   The pages also reach the window by hidden methods: the engine's page gets the
+%   model it shows with M = inputModel(app) and passes what is entered with
+%   enterInput(app, id, text) (a typed number), chooseInput(app, id, value),
+%   choosePropeller(app, value) and chooseExample(app, id); the history's page passes
+%   its buttons with historyAction(app, kind) ('load', 'show', 'delete', 'clear'), the
+%   output pages theirs with outputAction(app, kind) ('report', 'pdf', 'figures',
+%   'script'); showCallbackError(app, err) shows the error of a page's callback (a
+%   conflict's link, a reset button) as the red status line under Compute, and
 %   pageCallback(app, fcn) runs fcn for a callback of a result page (a trace step
 %   chosen): its error is the red status line under Compute, as one of the language
 %   drop-down, until this or another such callback goes through.
-%   The components are read-only properties (FeaIntro, FeaTree and FeaDetail of the FEA
-%   page too, and the shell's MenuButton, SearchButton, Menu, SearchField, SearchList,
-%   PageTitle, StatusBar and StatusSlots); those of the result pages are dependent
-%   ones, reading one builds its page when it is not yet built: ArchView,
-%   ArchitectureTable and ArchitectureDetail of the comparison, ResultCard and
-%   SummaryTable of the design result, ViewAxes, ViewCaption, ViewHint and
-%   ViewResetButton of the 3-D view, TraceTree and TraceDetail of the trace. So are
+%   The shell's components are read-only properties (MenuButton, SearchButton, Menu,
+%   SearchField, SearchList, PageTitle, StatusBar and StatusSlots); those of the pages
+%   are dependent ones, reading one builds its page when it is not yet built:
+%   StepPanels, StepStatus, MessageLabels, ConflictViews, Fields, Units, Ranges,
+%   PropellerDropDown, ExampleDropDown, StatusLabel, ComputeButton,
+%   InitialValuesButton, ClearAllButton and Highlighted (the id of the field
+%   highlighted from a conflict, '' when none) of the engine's page; HistoryTable,
+%   HistoryLoadButton, HistoryShowButton, HistoryDeleteButton and HistoryClearButton
+%   of the history; OutputFolderField, OutputFolderButton, ReportButton, FiguresButton
+%   and OutputStatus of the report's page, ScriptFolderField, ScriptFolderButton,
+%   ScriptButton and ScriptStatus of the script's; FeaIntro, FeaTree and FeaDetail of
+%   the FEA page; ArchView, ArchitectureTable and ArchitectureDetail of the
+%   comparison, ResultCard and SummaryTable of the design result, ViewAxes,
+%   ViewCaption, ViewHint and ViewResetButton of the 3-D view, TraceTree and
+%   TraceDetail of the trace. Read-only too are
 %   Lang, LastError (the last unexpected error, of a page, a run or a callback),
 %   Result (the last gbd.run result that was shown, [] before the first run or after a
 %   result was dropped), RunCount (gbd.run calls),
 %   ProgressDialog (the progress dialog while a run is going on in a visible window),
 %   the hidden ProgressLog (the codes the progress of the last run named, in order),
-%   History (the entries of the history, newest first: no, time as a datenum, a random
-%   id, inputs with values and sources, summary, result) and Highlighted (the id of the field
-%   highlighted from a conflict, '' when none).
+%   and History (the entries of the history, newest first: no, time as a datenum, a
+%   random id, inputs with values and sources, summary, result).
 %   The hidden RunFcn (default @gbd.run) is what compute runs with the registry,
 %   FolderFcn (default @uigetdir) what "Seç…" asks the output folder with, and
 %   ConfirmFcn (default @uiconfirm) what a clearing asks with, ViewFrameFcn (default
@@ -276,30 +305,32 @@ classdef GearboxDesigner < matlab.apps.AppBase
         StatusBar               % the state of the job, at the left of the status bar
         StatusSlots = struct()  % key -> the component of each slot of the status bar
         LastError = []          % the last unexpected error (reportError, a run, a callback)
+        Lang = 'tr'             % language of the interface
+        Result = []             % last gbd.run result that was shown
+        RunCount = 0            % gbd.run calls
+        ProgressDialog = []     % the progress dialog while a run is going on, else []
+        History = []            % the run history, newest first (struct array)
+    end
+
+    properties (Dependent, SetAccess = private)
+        % the components of the pages (gbd.tools.design, gbd.tools.reports): reading one
+        % builds its page (toolPage) when it is not yet built
+        % the engine and mission (design.engine), built with the window
         StepPanels              % 1x3 uipanel, one per input step
         StepStatus              % 1x3 uilabel (HTML): complete, missing inputs, conflict or locked
         MessageLabels           % 1x3 uilabel: notes on what a field could not take (red)
         ConflictViews           % 1x3 uihtml: the conflicts of the step's inputs, as links
-        Fields = struct()       % id -> edit field or drop-down of each parameter
-        Units = struct()        % id -> unit label of each number parameter
-        Ranges = struct()       % id -> live range label of each number input
+        Fields                  % id -> edit field or drop-down of each parameter
+        Units                   % id -> unit label of each number parameter
+        Ranges                  % id -> live range label of each number input
         PropellerDropDown       % propeller library (not a parameter)
         ExampleDropDown         % example library (not a parameter)
         StatusLabel             % state of the run, under the Compute button
         ComputeButton
         InitialValuesButton     % "Başlangıç değerleri": the T700 study
         ClearAllButton          % "Hepsini temizle": a fresh window, after asking
-        Lang = 'tr'             % language of the interface
-        Result = []             % last gbd.run result that was shown
-        RunCount = 0            % gbd.run calls
-        ProgressDialog = []     % the progress dialog while a run is going on, else []
-        History = []            % the run history, newest first (struct array)
-        Highlighted = ''        % id of the field highlighted from a conflict, '' for none
-    end
-
-    properties (Dependent, SetAccess = private)
-        % the components of the pages of the design result: reading one builds its page
-        % (toolPage) when it is not yet built
+        Highlighted             % id of the field highlighted from a conflict, '' for none
+        % the pages of the design result
         ArchView                % the comparison of the architectures (design.arch):
                                 % gbd.ui.architectureView, its components and update
         ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
@@ -373,8 +404,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         Engines                 % gbd.lib.engines
         Propellers              % gbd.lib.propellers
         Examples                % gbd.lib.examples
-        StepGrids               % 1x3 grid of each step panel
-        MessageRows = [0 0 0]   % row of the message label in each step grid
         Notes = {[], [], []}    % per step, a note on an entry its field cannot take:
                                 % @(lang) text, written again when the language
                                 % changes, or text of one language (char), which goes
@@ -387,16 +416,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
         Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
         OutputFolder = ''
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
-        StepsGrid               % the scrollable grid of the three steps
         HistoryFile = ''        % the file of the history, '' for none
         HistorySynced = {}      % keys of the entries of the file when this window last
                                 % read or wrote it (historyKeys)
-        HighlightTimer = []     % ends the highlight of a field
         ReadBy = struct()       % input id -> the codes of the architectures that read it
-        UnlockedStep = 0        % a locked step opened from a conflict, while the
-        UnlockedRevision = NaN  % inputs are those it was opened with
-        Explained = struct()    % Registry.explain of each conflict, per id, while the
-        ExplainedRevision = NaN % inputs are those of this revision
         Tools                   % the catalog of the window's tools, in menu order
         Pages                   % tool id -> its page (gbd.tools.Page), once built
         MenuNodes               % tool or group id -> its node of the menu
@@ -419,22 +442,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
         WHITE = [1 1 1]
         INK = [0.114 0.153 0.200]           % text (#1d2733)
         MUTED = [0.357 0.400 0.459]         % secondary text (#5b6675)
-        FAINT = [0.478 0.525 0.588]         % ranges and captions
         RED = [0.706 0.137 0.094]           % conflicts, failures (#b42318)
         GREEN = [0.086 0.475 0.290]         % complete, passed (#16794a)
         AMBER = [0.604 0.404 0]             % missing, stale (#9a6700)
-        BLUE = [0.106 0.361 0.659]          % the Compute button
         HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
-        CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
-        READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
         STATUS_BG = [0.910 0.925 0.945]     % the status bar
         MENU_WIDTH = 260                    % the menu column, pixels (0 collapsed)
-        ENGINE_WIDTH = 560                  % the column of the input steps, pixels
         GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
         PAGES = {'design.engine', 'design.history', 'design.fea', 'reports.report', ...
             'reports.script'}               % the pages of the inputs, the history, the FEA
                                 % and the outputs, which the window's code reaches
-        HOSTED = {'design.engine'}          % the pages built with the window (hostPage)
         RESULT_PAGES = {'design.result', 'design.arch', 'design.view', 'design.trace'}
                                 % the pages that show the design result, in the order
                                 % they render it, built at their first opening or the
@@ -490,8 +507,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Examples = gbd.lib.examples();
             createComponents(app);
             registerApp(app, app.UIFigure);
-            refresh(app);
-            openTool(app, app.START_TOOL);
+            openTool(app, app.START_TOOL);          % its page built and filled (fillPage)
             app.UIFigure.Visible = char(p.Results.Visible);
             if nargout == 0
                 clear app
@@ -499,7 +515,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function delete(app)
-            stopTimer(app.HighlightTimer);
             if ~isempty(app.UIFigure) && isvalid(app.UIFigure)
                 delete(app.UIFigure);
             end
@@ -526,7 +541,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             if nargin > 2 && ~isempty(propId)
                 gbd.lib.applyPropeller(app.Reg, propId);
-                app.PropellerDropDown.Value = char(propId);
+                showLists(app, [], char(propId));
             end
             app.Notes = {[], [], []};
             refresh(app);
@@ -535,8 +550,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function applyExample(app, id)
             gbd.lib.applyExample(app.Reg, id, app.Examples);
             X = app.Examples(app.Examples.example == string(id), :);
-            app.ExampleDropDown.Value = char(id);
-            app.PropellerDropDown.Value = X.typed{X.param == "propeller_id"};
+            showLists(app, char(id), X.typed{X.param == "propeller_id"});
             app.Notes = {[], [], []};
             refresh(app);
         end
@@ -654,8 +668,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             e = app.History(r);
             restoreInputs(app, e.inputs.values, e.inputs.sources);
-            setIf(app.PropellerDropDown, 'Value', '');
-            setIf(app.ExampleDropDown, 'Value', '');
+            showLists(app, '', '');
             app.Notes = {[], [], []};
             refresh(app);
         end
@@ -760,7 +773,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function exportScreenshot(app, file)
             drawnow;
             pause(1);                               % let the embedded HTML finish drawing
-            exportapp(app.UIFigure, file);
+            gbd.io.writeAtomic(file, @(part) exportapp(app.UIFigure, part));
         end
 
         function t = summaryTable(app)
@@ -787,17 +800,20 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function n = feaNodeCount(app)
-            n = feaNodeCount(toolPage(app, 'design.fea'));
+            P = toolPage(app, 'design.fea');
+            n = P.feaNodeCount();
         end
 
         function showFeaItem(app, k)
             % FEA item k (1..N) or the results not shown (0) shown on the FEA page
             % (gbd.tools.design.FeaPage.showFeaItem).
-            showFeaItem(toolPage(app, 'design.fea'), k);
+            P = toolPage(app, 'design.fea');
+            P.showFeaItem(k);
         end
 
         function html = feaDetailHtml(app)
-            html = feaDetailHtml(toolPage(app, 'design.fea'));
+            P = toolPage(app, 'design.fea');
+            html = P.feaDetailHtml();
         end
 
         function file = exportScript(app, folder)
@@ -1096,45 +1112,17 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function goToInput(app, id)
-            % The field of input id shown on the engine's page, opened first: its step
-            % opened when it is locked, scrolled into view, the focus in it (in a visible
-            % window) and the field and its allowed range highlighted for about three
-            % seconds; nothing for an id that is no input.
+            % The field of input id shown on the engine's page, opened first
+            % (gbd.tools.design.EnginePage.focusField): its step opened when it is
+            % locked, scrolled into view, the focus in it (in a visible window) and the
+            % field and its allowed range highlighted for about three seconds; nothing for
+            % an id that is no input.
             d = app.Defs(strcmp({app.Defs.id}, id));
             if isempty(d) || strcmp(d.kind, 'derived')
                 return
             end
             openTool(app, 'design.engine');
-            k = d.step;
-            if ~app.isStepOpen(k)
-                app.UnlockedStep = k;
-                app.UnlockedRevision = app.Reg.revision();
-                setIf(app.StepPanels(k), 'Enable', 'on');
-            end
-            h = app.Fields.(id);
-            try
-                scroll(app.StepsGrid, h);
-            catch                                   % a component it cannot scroll to:
-                try                                 % its step
-                    scroll(app.StepsGrid, app.StepPanels(k));
-                catch
-                end
-            end
-            if strcmp(app.UIFigure.Visible, 'on')
-                try
-                    focus(h);
-                catch                               % a component that takes no focus
-                end
-            end
-            endHighlight(app);
-            app.Highlighted = id;
-            h.BackgroundColor = app.HIGHLIGHT_COLOR;
-            if isfield(app.Ranges, id)
-                app.Ranges.(id).BackgroundColor = app.HIGHLIGHT_COLOR;
-            end
-            app.HighlightTimer = timer('StartDelay', 3, 'ExecutionMode', 'singleShot', ...
-                'TimerFcn', @(~, ~) endHighlightIfOpen(app), 'StopFcn', @(t, ~) delete(t));
-            start(app.HighlightTimer);
+            focusField(app.Pages('design.engine'), id);
         end
 
         function [ok, why] = printPdf(app, htmlFile, pdfFile)
@@ -1159,17 +1147,80 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
     end
 
-    % ================================================================ hosting the pages
+    % ================================================================ what the pages call
     methods (Hidden)
-        function hostPage(app, P)
-            % The components of a page of HOSTED built in its panel P.Root (the thin
-            % classes of gbd.tools.design and gbd.tools.reports call this).
-            root = P.Root;
-            switch P.Id
-                case 'design.engine'
-                    buildEnginePage(app, root);
-                otherwise
-                    error('gbd:shell:tool', 'The window hosts no page of the tool %s.', P.Id);
+        function M = inputModel(app)
+            % The parameter model the engine's page shows: the registry (Reg, a handle
+            % the page only reads), the definitions (Defs), the libraries (Engines,
+            % Propellers, Examples) and the architectures that read each input (ReadBy).
+            M = struct('Reg', app.Reg, 'Defs', app.Defs, 'Engines', app.Engines, ...
+                'Propellers', app.Propellers, 'Examples', app.Examples, 'ReadBy', app.ReadBy);
+        end
+
+        function enterInput(app, id, text)
+            % A number typed in the field of input id: read in the format of the
+            % language, then entered. What the field cannot take is a note under its
+            % step. One that counts the numbers is kept as the dictionary text and its
+            % arguments, so it follows the language; one on the format of the typed text
+            % (which holds for the language it was typed in) and a message of the
+            % registry are of one language and go when the language changes.
+            x = gbd.ui.parseNum(text, app.Lang);
+            d = app.Defs(strcmp({app.Defs.id}, id));
+            k = d.step;
+            typed = strtrim(text);
+            app.Notes = {[], [], []};
+            if isscalar(x) && isnan(x)
+                app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), typed);
+            elseif numel(x) > 1 && numel(d.default) <= 1
+                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), id);
+            else
+                try
+                    enter(app, id, x);
+                    app.Notes{k} = groupNote(app, typed, x, d);
+                catch err
+                    app.Notes{k} = err.message;
+                end
+            end
+            refresh(app);
+        end
+
+        function chooseInput(app, id, value)
+            % A choice of input id in its list ('' clears it); an engine of the library
+            % enters its library data with it.
+            app.Notes = {[], [], []};
+            if strcmp(id, 'engine_id') && any(app.Engines.id == value)
+                applyLibrary(app, value);           % the engine with its library data
+                return
+            end
+            enter(app, id, value);                  % '' clears the choice
+            refresh(app);
+        end
+
+        function choosePropeller(app, value)
+            % A propeller of the library chosen in its list: its data entered.
+            if any(app.Propellers.id == value)
+                gbd.lib.applyPropeller(app.Reg, value);
+                app.Notes = {[], [], []};
+                refresh(app);
+            end
+        end
+
+        function chooseExample(app, id)
+            % An example chosen in its list, entered as applyExample enters it; the
+            % prompt enters nothing.
+            if ~isempty(id)
+                applyExample(app, id);
+            end
+        end
+
+        function showCallbackError(app, err)
+            % An error of a callback (the trace tree, the language drop-down, a page's
+            % link or button): the red status line under Compute; raises nothing.
+            noteRunError(app, err, 'callback');
+            try
+                refreshRun(app);
+            catch
+                showErrorStatus(app, false);
             end
         end
 
@@ -1228,6 +1279,62 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
     % ================================================================ the pages' components
     methods
+        function h = get.StepPanels(app)
+            h = toolPage(app, 'design.engine').StepPanels;
+        end
+
+        function h = get.StepStatus(app)
+            h = toolPage(app, 'design.engine').StepStatus;
+        end
+
+        function h = get.MessageLabels(app)
+            h = toolPage(app, 'design.engine').MessageLabels;
+        end
+
+        function h = get.ConflictViews(app)
+            h = toolPage(app, 'design.engine').ConflictViews;
+        end
+
+        function h = get.Fields(app)
+            h = toolPage(app, 'design.engine').Fields;
+        end
+
+        function h = get.Units(app)
+            h = toolPage(app, 'design.engine').Units;
+        end
+
+        function h = get.Ranges(app)
+            h = toolPage(app, 'design.engine').Ranges;
+        end
+
+        function h = get.PropellerDropDown(app)
+            h = toolPage(app, 'design.engine').PropellerDropDown;
+        end
+
+        function h = get.ExampleDropDown(app)
+            h = toolPage(app, 'design.engine').ExampleDropDown;
+        end
+
+        function h = get.StatusLabel(app)
+            h = toolPage(app, 'design.engine').StatusLabel;
+        end
+
+        function h = get.ComputeButton(app)
+            h = toolPage(app, 'design.engine').ComputeButton;
+        end
+
+        function h = get.InitialValuesButton(app)
+            h = toolPage(app, 'design.engine').InitialValuesButton;
+        end
+
+        function h = get.ClearAllButton(app)
+            h = toolPage(app, 'design.engine').ClearAllButton;
+        end
+
+        function id = get.Highlighted(app)
+            id = toolPage(app, 'design.engine').Highlighted;
+        end
+
         function v = get.ArchView(app)
             v = toolPage(app, 'design.arch').ArchView;
         end
@@ -1379,8 +1486,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
     methods (Access = private)
         function createComponents(app)
             % The shell: the title bar, the menu column beside the content area, the
-            % status bar; then the pages of HOSTED, each in its panel (toolPage,
-            % hostPage), hidden until its tool opens.
+            % status bar. The pages come later, each in its panel (toolPage).
             fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
             fig.CloseRequestFcn = @(~, ~) delete(app);
             fig.WindowKeyPressFcn = @(~, e) onKey(app, e);
@@ -1437,11 +1543,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             status = uigridlayout(main, [1 1], 'ColumnWidth', {'1x'}, 'Padding', [12 2 12 2], ...
                 'ColumnSpacing', 14, 'BackgroundColor', app.STATUS_BG);
             app.StatusBar = uilabel(status, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED);
-
-            % ---- the pages built with the window: its code reaches them any time
-            for id = app.HOSTED
-                toolPage(app, id{1});
-            end
             applyTexts(app);
             refreshMenu(app);
             refreshStatus(app);
@@ -1469,174 +1570,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             addStyle(app.Menu, uistyle('FontWeight', 'bold'), 'node', groups);
             expand(app.Menu, 'all');
             side.RowHeight = {0, '1x'};             % the grid grew a row for the tree
-        end
-
-        function buildEnginePage(app, root)
-            % The engine's page: the three input steps and, under them, the run, in a
-            % column of ENGINE_WIDTH pixels (the widths their rows and the estimate of
-            % the conflict lists take).
-            page = uigridlayout(root, [1 2], 'ColumnWidth', {app.ENGINE_WIDTH, '1x'}, ...
-                'Padding', [0 0 0 0], 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
-            left = uigridlayout(page, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
-                'RowSpacing', 0, 'BackgroundColor', app.WHITE);
-            % each step's panel, then the list of its conflicts (rows 2k-1 and 2k; a list
-            % without conflicts has no height, its spacing keeping 10 px between panels)
-            steps = uigridlayout(left, [6 1], 'RowHeight', {'fit', 0, 'fit', 0, 'fit', 0}, ...
-                'Scrollable', 'on', 'Padding', [12 12 10 8], 'RowSpacing', 5, 'BackgroundColor', app.WHITE);
-            app.StepsGrid = steps;
-            app.StepPanels = gobjects(1, 3);
-            app.StepStatus = gobjects(1, 3);
-            app.MessageLabels = gobjects(1, 3);
-            app.ConflictViews = gobjects(1, 3);
-            app.StepGrids = gobjects(1, 3);
-            for k = 1:3
-                createStep(app, steps, k);
-            end
-            run = uigridlayout(left, [2 1], 'RowHeight', {'fit', 44}, 'Padding', [12 8 12 12], ...
-                'RowSpacing', 8, 'BackgroundColor', app.WHITE);
-            app.StatusLabel = uilabel(run, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
-                'VerticalAlignment', 'top');
-            buttons = uigridlayout(run, [1 3], 'ColumnWidth', {'1x', 'fit', 'fit'}, ...
-                'Padding', [0 0 0 0], 'ColumnSpacing', 8, 'BackgroundColor', app.WHITE);
-            app.ComputeButton = uibutton(buttons, 'FontSize', 15, 'FontWeight', 'bold', ...
-                'BackgroundColor', app.BLUE, 'FontColor', app.WHITE, 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) compute(app));
-            bindText(app, app.ComputeButton, 'Text', 'ui_compute');
-            app.InitialValuesButton = uibutton(buttons, 'FontSize', 12.5, ...
-                'ButtonPushedFcn', @(~, ~) onResetButton(app, 'study'));
-            bindText(app, app.InitialValuesButton, 'Text', 'ui_reset_study');
-            bindText(app, app.InitialValuesButton, 'Tooltip', 'ui_tip_reset_study');
-            app.ClearAllButton = uibutton(buttons, 'FontSize', 12.5, ...
-                'ButtonPushedFcn', @(~, ~) onResetButton(app, 'blank'));
-            bindText(app, app.ClearAllButton, 'Text', 'ui_reset_blank');
-            bindText(app, app.ClearAllButton, 'Tooltip', 'ui_tip_reset_blank');
-        end
-
-        function createStep(app, parent, k)
-            % Panel of input step k: status, inputs with unit and range, derived values,
-            % notes; under it, outside the panel so that its links work while the step is
-            % locked, the list of its conflicts. Step 1 also holds the propeller library.
-            defs = app.Defs([app.Defs.step] == k);
-            inputs = defs(~strcmp({defs.kind}, 'derived'));
-            derived = defs(strcmp({defs.kind}, 'derived'));
-            nRows = 3 + numel(inputs) + (~isempty(derived)) * (1 + numel(derived));
-            panel = place(uipanel(parent, 'FontWeight', 'bold', 'FontSize', 13.5, 'ForegroundColor', app.INK, ...
-                'BackgroundColor', app.WHITE), 2 * k - 1, 1);
-            bindText(app, panel, 'Title', sprintf('ui_step%d', k));
-            % the conflicts of the step's inputs: links to their fields (refreshConflicts)
-            app.ConflictViews(k) = place(uihtml(parent, 'HTMLSource', conflictPage(''), ...
-                'HTMLEventReceivedFcn', @(~, e) onConflictLink(app, e)), 2 * k, 1);
-            g = uigridlayout(panel, [nRows 4], 'ColumnWidth', {'1x', 96, 46, 104}, ...
-                'RowHeight', repmat({'fit'}, 1, nRows), 'RowSpacing', 6, 'ColumnSpacing', 8, ...
-                'Padding', [10 8 10 10], 'BackgroundColor', app.WHITE);
-            app.StepPanels(k) = panel;
-            app.StepGrids(k) = g;
-            r = 1;
-            app.StepStatus(k) = place(uilabel(g, 'FontSize', 12, 'FontWeight', 'bold', ...
-                'Interpreter', 'html'), r, [1 4]);  % a conflict's symbol typeset
-            captioned = false;
-            for d = inputs
-                if strcmp(d.type, 'number') && ~captioned
-                    r = r + 1;
-                    captionRow(app, g, r);
-                    captioned = true;
-                end
-                r = r + 1;
-                if strcmp(d.id, 'engine_id')
-                    % the example and library pickers, with room for the entries' names
-                    lib = place(uigridlayout(g, [3 2], 'ColumnWidth', {'fit', '1x'}, ...
-                        'RowHeight', {'fit', 'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 6, ...
-                        'ColumnSpacing', 12, 'BackgroundColor', app.WHITE), r, [1 4]);
-                    exampleRow(app, lib, 1);
-                    inputRow(app, lib, 2, d, 2);
-                    propellerRow(app, lib, 3);
-                else
-                    inputRow(app, g, r, d, [2 4]);
-                end
-            end
-            if ~isempty(derived)
-                r = r + 1;
-                h = place(uilabel(g, 'FontSize', 11.5, 'FontWeight', 'bold', 'FontColor', app.MUTED), r, [1 4]);
-                bindText(app, h, 'Text', 'ui_derived');
-                for d = derived
-                    r = r + 1;
-                    derivedRow(app, g, r, d);
-                end
-            end
-            r = r + 1;
-            app.MessageLabels(k) = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontColor', app.RED), r, [1 4]);
-            app.MessageRows(k) = r;
-            g.RowHeight{r} = 0;
-        end
-
-        function captionRow(app, g, r)
-            % Headings of the value, unit and allowed range columns.
-            ids = {'ui_col_value', 'ui_col_unit', 'ui_col_range'};
-            for c = 1:3
-                h = place(uilabel(g, 'FontSize', 10.5, 'FontColor', app.FAINT), r, c + 1);
-                bindText(app, h, 'Text', ids{c});
-            end
-        end
-
-        function inputRow(app, g, r, d, choiceColumns)
-            % Label, then the field with its unit and live range, or the drop-down in
-            % choiceColumns.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
-            bind(app, label, 'Text', @(lang) d.(['label_' lang]));
-            if strcmp(d.type, 'choice')
-                h = place(uidropdown(g, 'ItemsData', [{''}, d.choices], ...
-                    'Items', choiceItems(app, d, 'tr'), 'Value', '', ...
-                    'ValueChangedFcn', @(src, ~) onChoiceChosen(app, d.id, src.Value)), r, choiceColumns);
-                bind(app, h, 'Items', @(lang) choiceItems(app, d, lang));
-            else
-                h = place(uieditfield(g, 'text', 'HorizontalAlignment', 'right', ...
-                    'ValueChangedFcn', @(src, ~) onNumberEntered(app, d.id, src.Value)), r, 2);
-                if isnumeric(d.default) && isscalar(d.default) && isnan(d.default)
-                    bindText(app, h, 'Placeholder', 'ui_optional');
-                else
-                    bindText(app, h, 'Placeholder', 'ui_required');
-                end
-                app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
-                app.Ranges.(d.id) = place(uilabel(g, 'FontSize', 11, 'FontColor', app.FAINT), r, 4);
-                bindText(app, app.Ranges.(d.id), 'Tooltip', 'ui_tip_range');
-            end
-            app.Fields.(d.id) = h;
-        end
-
-        function exampleRow(app, g, r)
-            % The example library: a choice of the interface, not a parameter.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
-            bindText(app, label, 'Text', 'ui_example');
-            named = app.Examples.example(app.Examples.param == "name_tr");
-            app.ExampleDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(named)'], ...
-                'Items', exampleItems(app, 'tr'), 'Value', '', ...
-                'ValueChangedFcn', @(src, ~) onExampleChosen(app, src.Value)), r, 2);
-            bind(app, app.ExampleDropDown, 'Items', @(lang) exampleItems(app, lang));
-            bindText(app, app.ExampleDropDown, 'Tooltip', 'ui_tip_example');
-        end
-
-        function propellerRow(app, g, r)
-            % The propeller library: a choice of the interface, not a parameter.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
-            bindText(app, label, 'Text', 'ui_propeller');
-            app.PropellerDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(app.Propellers.id)', {'custom'}], ...
-                'Items', propellerItems(app, 'tr'), 'Value', '', ...
-                'ValueChangedFcn', @(src, ~) onPropellerChosen(app, src.Value)), r, 2);
-            bind(app, app.PropellerDropDown, 'Items', @(lang) propellerItems(app, lang));
-            bindText(app, app.PropellerDropDown, 'Tooltip', 'ui_tip_propeller');
-        end
-
-        function derivedRow(app, g, r, d)
-            % Label, the read-only value with the formula as its tooltip, the unit.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), r, 1);
-            bind(app, label, 'Text', @(lang) d.(['label_' lang]));
-            h = place(uieditfield(g, 'text', 'Editable', 'off', 'HorizontalAlignment', 'right', ...
-                'BackgroundColor', app.READONLY_BG, 'FontColor', app.INK), r, 2);
-            bind(app, h, 'Tooltip', @(lang) {sprintf('%s (%s)', d.(['label_' lang]), d.id), ...
-                sprintf('%s: %s', gbd.ui.str('ui_tip_formula', lang), gbd.ui.texText(d.formula_tex, lang)), ...
-                gbd.ui.str('ui_tip_derived', lang)});
-            app.Fields.(d.id) = h;
-            app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
         end
 
         function bindText(app, h, prop, id)
@@ -1681,6 +1614,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function fillPage(app, id)
             % A page of PAGES just built shows what the window holds now.
             switch id
+                case 'design.engine'
+                    refresh(app);
                 case 'design.history'
                     refreshHistory(app, false);
                 case {'reports.report', 'reports.script'}
@@ -1949,33 +1884,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
     % ================================================================ inputs
     methods (Access = private)
-        function onNumberEntered(app, id, text)
-            % A typed number: read in the format of the language, then entered. What the
-            % field cannot take is a note under its step. One that counts the numbers is
-            % kept as the dictionary text and its arguments, so it follows the language;
-            % one on the format of the typed text (which holds for the language it was
-            % typed in) and a message of the registry are of one language and go when
-            % the language changes.
-            x = gbd.ui.parseNum(text, app.Lang);
-            d = app.Defs(strcmp({app.Defs.id}, id));
-            k = d.step;
-            typed = strtrim(text);
-            app.Notes = {[], [], []};
-            if isscalar(x) && isnan(x)
-                app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), typed);
-            elseif numel(x) > 1 && numel(d.default) <= 1
-                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), id);
-            else
-                try
-                    enter(app, id, x);
-                    app.Notes{k} = groupNote(app, typed, x, d);
-                catch err
-                    app.Notes{k} = err.message;
-                end
-            end
-            refresh(app);
-        end
-
         function enter(app, id, v)
             % Input id takes v unless it already holds that value: an unchanged value is
             % no change, so the result stays current (the registry counts every set).
@@ -2008,30 +1916,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             note = sprintf(gbd.ui.str('ui_group_read', app.Lang), typed, read, example);
         end
 
-        function onChoiceChosen(app, id, value)
-            app.Notes = {[], [], []};
-            if strcmp(id, 'engine_id') && any(app.Engines.id == value)
-                applyLibrary(app, value);           % the engine with its library data
-                return
-            end
-            enter(app, id, value);                  % '' clears the choice
-            refresh(app);
-        end
-
-        function onExampleChosen(app, value)
-            if ~isempty(value)
-                applyExample(app, value);
-            end
-        end
-
-        function onPropellerChosen(app, value)
-            if any(app.Propellers.id == value)
-                gbd.lib.applyPropeller(app.Reg, value);
-                app.Notes = {[], [], []};
-                refresh(app);
-            end
-        end
-
         function k = stepOf(app, id)
             k = app.Defs(strcmp({app.Defs.id}, id)).step;
         end
@@ -2041,189 +1925,22 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function refresh(app)
-            % Every view of the inputs from the registry, then the run controls.
-            C = app.Reg.conflicts();
-            complete = arrayfun(@(k) app.Reg.stepComplete(k), 1:3);
-            open = [true, complete(1), all(complete(1:2))];
-            for d = app.Defs
-                refreshField(app, d, any(strcmp({C.id}, d.id)));
-            end
-            if ~isempty(app.Highlighted)            % a highlight lasts its time
-                setIf(app.Fields.(app.Highlighted), 'BackgroundColor', app.HIGHLIGHT_COLOR);
-            end
-            for k = 1:3
-                refreshStep(app, k, open, complete, C);
+            % Every view of the inputs from the registry (the engine's page, when it is
+            % built: refreshInputs), then the run controls and the FEA page.
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                refreshInputs(P, app.Notes);
             end
             refreshRun(app);
             refreshFea(app);
         end
 
-        function refreshField(app, d, inConflict)
-            h = app.Fields.(d.id);
-            v = app.Reg.value(d.id);
-            if strcmp(d.kind, 'derived')
-                setIf(h, 'Value', app.valueText(v));
-                return
-            end
-            background = app.WHITE;
-            if inConflict
-                background = app.CONFLICT_BG;
-            end
-            setIf(h, 'BackgroundColor', background);
-            tip = {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', app.Lang), ...
-                sourceLabel(app, app.Reg.source(d.id)))};
-            if any(strcmp(d.id, gbd.arch.unusedInputs()))
-                tip{end + 1} = gbd.ui.str('ui_tip_unused', app.Lang);   % required, not sized yet
-            end
-            if isfield(app.ReadBy, d.id)            % the architectures that read it
-                codes = app.ReadBy.(d.id);
-                if isscalar(codes)
-                    tip{end + 1} = sprintf(gbd.ui.str('ui_tip_read_one', app.Lang), codes{1});
-                else
-                    tip{end + 1} = sprintf(gbd.ui.str('ui_tip_read_many', app.Lang), strjoin(codes, ', '));
-                end
-            end
-            setIf(h, 'Tooltip', tip);
-            if strcmp(d.type, 'choice')
-                setIf(h, 'Value', char(v));
-                return
-            end
-            setIf(h, 'Value', app.inputText(v));
-            [lo, hi] = gbd.params.rangeOf(app.Reg, d.id);
-            setIf(app.Ranges.(d.id), 'Text', sprintf('%s – %s', app.bound(lo, 'up'), app.bound(hi, 'down')));
-        end
-
-        function refreshStep(app, k, open, complete, C)
-            % Lock, status line (HTML), note and conflicts of step k. A locked step opened
-            % from a conflict stays open while the inputs are those it was opened with.
-            ids = {app.Defs([app.Defs.step] == k & ~strcmp({app.Defs.kind}, 'derived')).id};
-            mine = C(ismember({C.id}, ids));
-            unlocked = app.UnlockedStep == k && app.UnlockedRevision == app.Reg.revision();
-            setIf(app.StepPanels(k), 'Enable', onOff(open(k) || unlocked));
-            lang = app.Lang;
-            if ~open(k)
-                text = gbd.ui.esc(sprintf(gbd.ui.str('ui_step_locked', lang), find(~complete, 1)));
-                color = app.FAINT;
-            elseif ~isempty(mine)
-                names = cellfun(@(id) gbd.ui.symbolHtml(id, lang), {mine.id}, 'UniformOutput', false);
-                text = sprintf(gbd.ui.esc(gbd.ui.str('ui_step_conflict', lang)), strjoin(names, ', '));
-                color = app.RED;
-            elseif complete(k)
-                text = gbd.ui.esc(gbd.ui.str('ui_step_ok', lang));
-                color = app.GREEN;
-            else
-                blank = nnz(cellfun(@(id) isempty(app.Reg.value(id)), ids));
-                if blank > 0
-                    text = gbd.ui.esc(sprintf(gbd.ui.str('ui_step_missing', lang), gbd.ui.fmt(blank, lang)));
-                else
-                    text = gbd.ui.esc(gbd.ui.str('ui_step_unknown', lang));
-                end
-                color = app.AMBER;
-            end
-            setIf(app.StepStatus(k), 'Text', text);
-            setIf(app.StepStatus(k), 'FontColor', color);
-            note = app.Notes{k};
-            if isa(note, 'function_handle')
-                note = note(lang);
-            end
-            setIf(app.MessageLabels(k), 'Text', char(note));
-            height = 0;
-            if ~isempty(note)
-                height = 'fit';
-            end
-            if ~isequal(app.StepGrids(k).RowHeight{app.MessageRows(k)}, height)
-                app.StepGrids(k).RowHeight{app.MessageRows(k)} = height;
-            end
-            refreshConflicts(app, k, mine);
-        end
-
-        function refreshConflicts(app, k, mine)
-            % The conflicts mine of step k as a list of links (gbd.ui.conflictHtml) under
-            % its panel, its height from the lines of the list; none: no list.
-            view = app.ConflictViews(k);
-            if isempty(mine)
-                [body, height] = deal('', 0);
-            else
-                [body, lines] = gbd.ui.conflictHtml(app.Reg, mine, app.Lang, explanations(app, mine));
-                height = conflictHeight(lines, numel(mine));
-            end
-            setIf(view, 'HTMLSource', conflictPage(body));
-            row = view.Layout.Row;
-            if ~isequal(app.StepsGrid.RowHeight{row}, height)
-                app.StepsGrid.RowHeight{row} = height;
-            end
-        end
-
-        function P = explanations(app, C)
-            % Registry.explain of each conflict of C, kept while the inputs stay those of
-            % the revision they were made for (a language switch does not compute them
-            % again).
-            if ~isequal(app.ExplainedRevision, app.Reg.revision())
-                app.Explained = struct();
-                app.ExplainedRevision = app.Reg.revision();
-            end
-            for m = 1:numel(C)
-                if ~isfield(app.Explained, C(m).id)
-                    app.Explained.(C(m).id) = app.Reg.explain(C(m).id);
-                end
-                P(m) = app.Explained.(C(m).id); %#ok<AGROW>
-            end
-        end
-
-        function onConflictLink(app, event)
-            % A link of a conflict list (its page sends the id of the input clicked): the
-            % field of that input shown. An error is the red status line under Compute.
-            try
-                if strcmp(event.HTMLEventName, 'input')
-                    goToInput(app, char(event.HTMLEventData));
-                end
-            catch err
-                showCallbackError(app, err);
-            end
-        end
-
-        function endHighlight(app)
-            % The highlight (if any) ended before its time: its timer stopped (and so
-            % deleted), the field back to its own colors.
-            stopTimer(app.HighlightTimer);
-            app.HighlightTimer = [];
-            unhighlight(app);
-        end
-
-        function endHighlightIfOpen(app)
-            % The timer of a highlight, which then ends by itself: the field back to its
-            % own colors unless the window is closed.
-            if isvalid(app)
-                app.HighlightTimer = [];
-                unhighlight(app);
-            end
-        end
-
-        function unhighlight(app)
-            % The highlighted field and its range back to their own colors.
-            id = app.Highlighted;
-            if isempty(id)
-                return
-            end
-            app.Highlighted = '';
-            d = app.Defs(strcmp({app.Defs.id}, id));
-            refreshField(app, d, any(strcmp({app.Reg.conflicts().id}, id)));
-            if isfield(app.Ranges, id)
-                app.Ranges.(id).BackgroundColor = 'none';
-            end
-        end
-
-        function onResetButton(app, kind)
-            % "Başlangıç değerleri" ('study') or "Hepsini temizle" ('blank'); an error is the
-            % red status line under Compute.
-            try
-                if strcmp(kind, 'study')
-                    loadInitialValues(app);
-                else
-                    clearAll(app);
-                end
-            catch err
-                showCallbackError(app, err);
+        function showLists(app, example, propeller)
+            % The lists of examples and propellers of the engine's page set to an id
+            % ('' for their prompt; [] leaves a list as it is).
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                setLists(P, example, propeller);
             end
         end
 
@@ -2236,11 +1953,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.OutputMessage = [];
             refreshOutputMessage(app);
             setJobStatus(app, @(lang) gbd.ui.str('shell_status_ready', lang), 'info');
-            endHighlight(app);
-            app.UnlockedStep = 0;
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                inputsReset(P);                     % no highlight, no step opened
+            end
             restoreInputs(app, struct(), struct());
-            setIf(app.PropellerDropDown, 'Value', '');
-            setIf(app.ExampleDropDown, 'Value', '');
+            showLists(app, '', '');
             app.Notes = {[], [], []};
         end
 
@@ -2274,101 +1992,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % dictionary text messageId, whose button is the text yesId.
             tf = confirmAction(app, gbd.ui.str(messageId, app.Lang), gbd.ui.str(yesId, app.Lang));
         end
-
-        function s = sourceLabel(app, src)
-            % The source of a value in the language: the registry's words through the
-            % dictionary rows src_*; a library or an example value, "<prefix> <id>
-            % (<source>)", with the prefix of the language (src_library, src_example)
-            % and, in English, the English source of its row (source_en of the engines,
-            % the propellers or the examples); any other citation as written.
-            lang = app.Lang;
-            if isempty(src)
-                s = gbd.ui.str('src_none', lang);
-                return
-            end
-            for id = {'src_user', 'src_default'}
-                if strcmp(src, gbd.ui.str(id{1}, 'tr'))
-                    s = gbd.ui.str(id{1}, lang);
-                    return
-                end
-            end
-            s = src;
-            rows = {'src_library', app.Engines.id, app.Engines.source, app.Engines.source_en
-                'src_library', app.Propellers.id, app.Propellers.source, app.Propellers.source_en
-                'src_example', app.Examples.example, app.Examples.source, app.Examples.source_en};
-            for j = 1:size(rows, 1)
-                prefix = gbd.ui.str(rows{j, 1}, 'tr');
-                if ~startsWith(src, prefix)
-                    continue
-                end
-                s = [gbd.ui.str(rows{j, 1}, lang) src(numel(prefix) + 1:end)];
-                k = find(prefix + " " + rows{j, 2} + " (" + rows{j, 3} + ")" == string(src), 1);
-                if ~strcmp(lang, 'tr') && ~isempty(k) && strlength(rows{j, 4}(k)) > 0
-                    s = sprintf('%s %s (%s)', gbd.ui.str(rows{j, 1}, lang), rows{j, 2}(k), rows{j, 4}(k));
-                    return
-                end
-            end
-        end
-
-        function s = inputText(app, v)
-            % An input value in its field: up to ten significant digits; '' when it is
-            % not given; a row of numbers with spaces.
-            if isempty(v) || (isscalar(v) && isnan(v))
-                s = '';
-            else
-                s = strjoin(arrayfun(@(x) gbd.ui.fmt(x, app.Lang, 'Significant', 10), v, ...
-                    'UniformOutput', false), ' ');
-            end
-        end
-
-        function s = valueText(app, v)
-            % A derived value: five significant digits; '—' while it cannot be computed.
-            if isempty(v) || any(isnan(v))
-                s = '—';
-            else
-                s = gbd.ui.fmt(v, app.Lang);
-            end
-        end
-
-        function s = bound(app, x, direction)
-            % A bound of a live range, rounded inward; '?' while it is unknown.
-            if isnan(x)
-                s = '?';
-            else
-                s = gbd.ui.fmt(x, app.Lang, 'Round', direction);
-            end
-        end
-
-        function items = choiceItems(app, d, lang)
-            % Names of the choices of d: the library names for the engines, each
-            % architecture code with its short name, "<code> · <short>"
-            % (gbd.arch.genericName: dictionary rows arch_<code>_short), as the conflict
-            % messages name the codes, the dictionary rows choice_<id>_<choice> for the
-            % others (auto included).
-            items = cell(1, numel(d.choices));
-            for j = 1:numel(d.choices)
-                c = d.choices{j};
-                k = find(app.Engines.id == c, 1);
-                if strcmp(d.id, 'engine_id') && ~isempty(k)
-                    items{j} = char(app.Engines.(['name_' lang])(k));
-                elseif strcmp(d.id, 'architecture') && ~strcmp(c, 'auto')
-                    items{j} = gbd.arch.genericName(c, lang);
-                else
-                    items{j} = gbd.ui.str(['choice_' d.id '_' c], lang);
-                end
-            end
-            items = [{gbd.ui.str('ui_choose', lang)}, items];
-        end
-
-        function items = exampleItems(app, lang)
-            X = app.Examples;
-            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(X.value(X.param == "name_" + lang))'];
-        end
-
-        function items = propellerItems(app, lang)
-            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(app.Propellers.(['name_' lang]))', ...
-                {gbd.ui.str('ui_custom_propeller', lang)}];
-        end
     end
 
     % ================================================================ run and results
@@ -2380,17 +2003,16 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % or went stale.
             ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
                 && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
-            setIf(app.ComputeButton, 'Enable', onOff(ready));
-            setIf(app.InitialValuesButton, 'Enable', onOff(~app.Busy));
-            setIf(app.ClearAllButton, 'Enable', onOff(~app.Busy));
+            stale = resultsStale(app);
+            [text, color] = runStatus(app, ready, stale);
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                showRun(P, ready, app.Busy, text, color);
+            end
             H = builtPage(app, 'design.history');
             if ~isempty(H)
                 setBusy(H, app.Busy);
             end
-            stale = resultsStale(app);
-            [text, color] = runStatus(app, ready, stale);
-            setIf(app.StatusLabel, 'Text', text);
-            setIf(app.StatusLabel, 'FontColor', color);
             refreshMenu(app);
             refreshPageTitle(app);
             refreshOutputButtons(app);
@@ -2520,17 +2142,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.RunErrorRevision = app.Reg.revision();
             app.RunErrorKind = kind;
             app.LastError = err;
-        end
-
-        function showCallbackError(app, err)
-            % An error of a callback (the trace tree, the language drop-down): the red
-            % status line under Compute; raises nothing.
-            noteRunError(app, err, 'callback');
-            try
-                refreshRun(app);
-            catch
-                showErrorStatus(app, false);
-            end
         end
 
         function clearCallbackError(app)
@@ -2690,8 +2301,15 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
         function refreshOutputButtons(app)
             % The buttons of the output pages: each on while its output can be written.
+            % Whether each can be written is read even when no output page is built, so
+            % that a result whose outputs cannot be read fails the refresh after its run
+            % (and is not taken) whichever pages are built.
+            allowed = struct();
+            for kind = {'script', 'report', 'pdf', 'figures'}
+                allowed.(kind{1}) = isempty(outputRefusal(app, kind{1}));
+            end
             for P = outputPages(app)
-                enableOutputs(P{1}, @(kind) isempty(outputRefusal(app, kind)));
+                enableOutputs(P{1}, @(kind) allowed.(kind));
             end
         end
 
@@ -2922,39 +2540,6 @@ else
 end
 end
 
-function stopTimer(t)
-% Stops and deletes the timer t, if there is one.
-if ~isempty(t) && isvalid(t)
-    stop(t);
-end
-if ~isempty(t) && isvalid(t)                % its StopFcn deletes it
-    delete(t);
-end
-end
-
-function html = conflictPage(body)
-% The page of a conflict list (gbd.ui.conflictHtml): red text, its inputs links whose
-% click sends the input's id to MATLAB (event 'input', HTMLEventReceivedFcn).
-html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
-    'html,body{margin:0;background:#fff}body{padding:0 2px 2px;color:#b42318;' ...
-    'font:12.5px/1.45 "Segoe UI",Arial,sans-serif;overflow-y:auto}' ...
-    '.w{margin:0 0 6px}ul{margin:2px 0 0;padding-left:16px}li{margin:1px 0}' ...
-    'a{color:#b42318;text-decoration:underline;cursor:pointer}a:hover{color:#7a1710}' ...
-    'sub,sup{font-size:75%;line-height:0}</style><script>' ...
-    'function setup(htmlComponent){document.addEventListener("click",function(e){' ...
-    'var a=e.target.closest("a[data-id]");if(!a){return;}e.preventDefault();' ...
-    'htmlComponent.sendEventToMATLAB("input",a.getAttribute("data-id"));});}' ...
-    '</script></head><body>' body '</body></html>'];
-end
-
-function h = conflictHeight(lines, n)
-% The height [pixels] of a conflict list of n conflicts whose lines hold the texts lines:
-% 12.5 px text at a line height of 1.45, about 6.5 pixels a character over the 490 or
-% so pixels a step panel gives it, 6 px between conflicts and 4 px of margin.
-rows = sum(cellfun(@(s) max(1, ceil(numel(s) / 75)), lines));
-h = ceil(18.2 * rows + 8 * n + 4);
-end
-
 function k = historyKeys(H)
 % The identity of each entry of the history H: its time (17 significant digits, as the
 % file gives the double back) and its id.
@@ -2999,7 +2584,7 @@ end
 gbd.io.writeAtomic(file, @(part) saveHistoryFile(part, rmfield(H, 'result')));
 end
 
-function saveHistoryFile(file, history) %#ok<INUSD> saved by name
+function saveHistoryFile(file, history)
 % The history in the MAT file file, as the variable history.
 save(file, 'history', '-v7');
 end

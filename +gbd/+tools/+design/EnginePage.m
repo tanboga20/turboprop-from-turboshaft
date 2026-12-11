@@ -1,15 +1,690 @@
 classdef EnginePage < gbd.tools.Page
 %ENGINEPAGE The page of the tool Engine and mission (Motor ve görev), design.engine.
 %   P = gbd.tools.design.EnginePage(parent, ctx) is the page of design.engine in parent,
-%   the panel the shell gives it, with ctx the shell (GearboxDesigner), which builds the
-%   page's components itself (hostPage): the three input steps with the lists of
-%   examples and of the library, Compute, the two reset buttons and the status line of
-%   the run.
+%   the panel the shell gives it, with ctx the shell (GearboxDesigner), whose parameter
+%   model it shows (inputModel: the registry, the definitions, the libraries). The shell
+%   builds it with the window (it is the start tool) and refreshes it from the registry
+%   after every change (refreshInputs, showRun); the rules of the inputs are the
+%   window's and the registry's, the page only shows them and passes what the user
+%   enters to the window (enterInput, chooseInput, chooseExample, choosePropeller).
+%
+%   In a column of ENGINE_WIDTH pixels the three input steps of the parameter model
+%   (gbd.params.Registry): 1 design drivers, 2 secondary data, 3 constraints and
+%   objective, each a panel (StepPanels) with its status line (StepStatus), its inputs,
+%   its derived values and a line of notes (MessageLabels); under each panel, outside
+%   it so that its links work while the step is locked, the list of its conflicts
+%   (ConflictViews). A step is open while the steps before it are complete. Every number
+%   field (Fields) shows its unit (Units) and its live allowed range (Ranges,
+%   gbd.params.rangeOf, rounded inward); the derived values are read-only, their
+%   formula as the tooltip; the tooltip of an input gives its id, its source, whether
+%   the sizing reads it and the architectures that read it. A field in conflict is
+%   marked; the conflicts are listed in red as links (gbd.ui.conflictHtml): a click on
+%   an input shows its field (goToInput). At the start of step 1 the list of examples
+%   (ExampleDropDown) and, under the engine, the list of propellers (PropellerDropDown).
+%   Under the steps the status line of the run (StatusLabel), Compute (ComputeButton),
+%   "Başlangıç değerleri" (InitialValuesButton) and "Hepsini temizle" (ClearAllButton).
+%
+%   Besides the methods of gbd.tools.Page:
+%     refreshInputs(P, notes) every field, range, step and conflict list from the
+%                             registry, notes the note under each step (1x3 cell: '',
+%                             text, or @(lang) text)
+%     showRun(P, ready, busy, text, color)   Compute on when ready, the reset buttons
+%                             off while busy, the status line of the run text in color
+%     tf = focusField(P, id)  the field of input id shown as a conflict's link shows it:
+%                             its step opened when it is locked (while the inputs stay
+%                             as they are), scrolled into view, the focus in it (in a
+%                             visible window), the field and its range highlighted for
+%                             about three seconds (Highlighted); false for an id that is
+%                             no input
+%     setLists(P, example, propeller)   the lists of examples and propellers set to an
+%                             id ('' for their prompt); [] leaves a list as it is
+%     inputsReset(P)          no highlight, no step opened from a conflict
+%   relabel writes the bound texts again; the shell then refreshes the fields.
+
+    properties (Constant)
+        ENGINE_WIDTH = 560      % the column of the input steps, pixels
+    end
+
+    properties (SetAccess = private)
+        StepPanels              % 1x3 uipanel, one per input step
+        StepStatus              % 1x3 uilabel (HTML): complete, missing inputs, conflict or locked
+        MessageLabels           % 1x3 uilabel: notes on what a field could not take (red)
+        ConflictViews           % 1x3 uihtml: the conflicts of the step's inputs, as links
+        Fields = struct()       % id -> edit field or drop-down of each parameter
+        Units = struct()        % id -> unit label of each number parameter
+        Ranges = struct()       % id -> live range label of each number input
+        PropellerDropDown       % propeller library (not a parameter)
+        ExampleDropDown         % example library (not a parameter)
+        StatusLabel             % state of the run, under the Compute button
+        ComputeButton
+        InitialValuesButton     % "Başlangıç değerleri": the T700 study
+        ClearAllButton          % "Hepsini temizle": a fresh window, after asking
+        Highlighted = ''        % id of the field highlighted from a conflict, '' for none
+    end
+
+    properties (Access = private)
+        Model                   % the window's model: Reg, Defs, Engines, Propellers,
+                                % Examples, ReadBy (inputModel)
+        StepsGrid               % the scrollable grid of the three steps
+        StepGrids               % 1x3 grid of each step panel
+        MessageRows = [0 0 0]   % row of the message label in each step grid
+        Notes = {[], [], []}    % the notes under the steps last shown
+        HighlightTimer = []     % ends the highlight of a field
+        UnlockedStep = 0        % a locked step opened from a conflict, while the
+        UnlockedRevision = NaN  % inputs are those it was opened with
+        Explained = struct()    % Registry.explain of each conflict, per id, while the
+        ExplainedRevision = NaN % inputs are those of this revision
+    end
+
+    properties (Constant, Access = private)
+        BG = [0.957 0.965 0.976]            % the background of the window (#f4f6f9)
+        CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
+        READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
+    end
 
     methods
         function P = EnginePage(parent, ctx)
             P@gbd.tools.Page(parent, ctx, 'design.engine');
-            hostPage(ctx, P);
+            P.Model = inputModel(ctx);
+            page = uigridlayout(parent, [1 2], 'ColumnWidth', {P.ENGINE_WIDTH, '1x'}, ...
+                'Padding', [0 0 0 0], 'ColumnSpacing', 0, 'BackgroundColor', P.BG);
+            left = uigridlayout(page, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
+                'RowSpacing', 0, 'BackgroundColor', P.WHITE);
+            % each step's panel, then the list of its conflicts (rows 2k-1 and 2k; a list
+            % without conflicts has no height, its spacing keeping 10 px between panels)
+            steps = uigridlayout(left, [6 1], 'RowHeight', {'fit', 0, 'fit', 0, 'fit', 0}, ...
+                'Scrollable', 'on', 'Padding', [12 12 10 8], 'RowSpacing', 5, 'BackgroundColor', P.WHITE);
+            P.StepsGrid = steps;
+            P.StepPanels = gobjects(1, 3);
+            P.StepStatus = gobjects(1, 3);
+            P.MessageLabels = gobjects(1, 3);
+            P.ConflictViews = gobjects(1, 3);
+            P.StepGrids = gobjects(1, 3);
+            for k = 1:3
+                createStep(P, steps, k);
+            end
+            run = uigridlayout(left, [2 1], 'RowHeight', {'fit', 44}, 'Padding', [12 8 12 12], ...
+                'RowSpacing', 8, 'BackgroundColor', P.WHITE);
+            P.StatusLabel = uilabel(run, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
+                'VerticalAlignment', 'top');
+            buttons = uigridlayout(run, [1 3], 'ColumnWidth', {'1x', 'fit', 'fit'}, ...
+                'Padding', [0 0 0 0], 'ColumnSpacing', 8, 'BackgroundColor', P.WHITE);
+            P.ComputeButton = uibutton(buttons, 'FontSize', 15, 'FontWeight', 'bold', ...
+                'BackgroundColor', P.BLUE, 'FontColor', P.WHITE, 'Enable', 'off', ...
+                'ButtonPushedFcn', @(~, ~) compute(ctx));
+            bindText(P, P.ComputeButton, 'Text', 'ui_compute');
+            P.InitialValuesButton = uibutton(buttons, 'FontSize', 12.5, ...
+                'ButtonPushedFcn', @(~, ~) onResetButton(P, 'study'));
+            bindText(P, P.InitialValuesButton, 'Text', 'ui_reset_study');
+            bindText(P, P.InitialValuesButton, 'Tooltip', 'ui_tip_reset_study');
+            P.ClearAllButton = uibutton(buttons, 'FontSize', 12.5, ...
+                'ButtonPushedFcn', @(~, ~) onResetButton(P, 'blank'));
+            bindText(P, P.ClearAllButton, 'Text', 'ui_reset_blank');
+            bindText(P, P.ClearAllButton, 'Tooltip', 'ui_tip_reset_blank');
+        end
+
+        function delete(P)
+            stopTimer(P.HighlightTimer);
+        end
+
+        function refreshInputs(P, notes)
+            % Every view of the inputs from the registry: the fields (a highlight lasts
+            % its time), then each step with its note and conflicts.
+            P.Notes = notes;
+            reg = P.Model.Reg;
+            C = reg.conflicts();
+            complete = arrayfun(@(k) reg.stepComplete(k), 1:3);
+            open = [true, complete(1), all(complete(1:2))];
+            for d = P.Model.Defs
+                refreshField(P, d, any(strcmp({C.id}, d.id)));
+            end
+            if ~isempty(P.Highlighted)
+                setIf(P.Fields.(P.Highlighted), 'BackgroundColor', P.HIGHLIGHT_COLOR);
+            end
+            for k = 1:3
+                refreshStep(P, k, open, complete, C);
+            end
+        end
+
+        function showRun(P, ready, busy, text, color)
+            % Compute on when ready, the reset buttons off during a run, the status line
+            % of the run.
+            setIf(P.ComputeButton, 'Enable', onOff(ready));
+            setIf(P.InitialValuesButton, 'Enable', onOff(~busy));
+            setIf(P.ClearAllButton, 'Enable', onOff(~busy));
+            setIf(P.StatusLabel, 'Text', text);
+            setIf(P.StatusLabel, 'FontColor', color);
+        end
+
+        function tf = focusField(P, id)
+            % The field of input id shown: its step opened when it is locked, scrolled
+            % into view, the focus in it (in a visible window) and the field and its
+            % allowed range highlighted for about three seconds; false for an id that is
+            % no input.
+            defs = P.Model.Defs;
+            d = defs(strcmp({defs.id}, id));
+            tf = ~isempty(d) && ~strcmp(d.kind, 'derived');
+            if ~tf
+                return
+            end
+            reg = P.Model.Reg;
+            k = d.step;
+            if ~all(arrayfun(@(j) reg.stepComplete(j), 1:k - 1))
+                P.UnlockedStep = k;
+                P.UnlockedRevision = reg.revision();
+                setIf(P.StepPanels(k), 'Enable', 'on');
+            end
+            h = P.Fields.(id);
+            try
+                scroll(P.StepsGrid, h);
+            catch                                   % a component it cannot scroll to:
+                try                                 % its step
+                    scroll(P.StepsGrid, P.StepPanels(k));
+                catch
+                end
+            end
+            if strcmp(ancestor(P.Root, 'figure').Visible, 'on')
+                try
+                    focus(h);
+                catch                               % a component that takes no focus
+                end
+            end
+            endHighlight(P);
+            P.Highlighted = id;
+            h.BackgroundColor = P.HIGHLIGHT_COLOR;
+            if isfield(P.Ranges, id)
+                P.Ranges.(id).BackgroundColor = P.HIGHLIGHT_COLOR;
+            end
+            P.HighlightTimer = timer('StartDelay', 3, 'ExecutionMode', 'singleShot', ...
+                'TimerFcn', @(~, ~) endHighlightIfOpen(P), 'StopFcn', @(t, ~) delete(t));
+            start(P.HighlightTimer);
+        end
+
+        function setLists(P, example, propeller)
+            % The list of examples and that of propellers set to an id, '' for the
+            % prompt; [] leaves a list as it is.
+            if ~isnumeric(example)
+                setIf(P.ExampleDropDown, 'Value', char(example));
+            end
+            if ~isnumeric(propeller)
+                setIf(P.PropellerDropDown, 'Value', char(propeller));
+            end
+        end
+
+        function inputsReset(P)
+            % No highlight (its timer stopped) and no locked step opened from a conflict.
+            endHighlight(P);
+            P.UnlockedStep = 0;
         end
     end
+
+    % ================================================================ building
+    methods (Access = private)
+        function createStep(P, parent, k)
+            % Panel of input step k: status, inputs with unit and range, derived values,
+            % notes; under it, outside the panel so that its links work while the step is
+            % locked, the list of its conflicts. Step 1 also holds the libraries.
+            defs = P.Model.Defs([P.Model.Defs.step] == k);
+            inputs = defs(~strcmp({defs.kind}, 'derived'));
+            derived = defs(strcmp({defs.kind}, 'derived'));
+            nRows = 3 + numel(inputs) + (~isempty(derived)) * (1 + numel(derived));
+            panel = place(uipanel(parent, 'FontWeight', 'bold', 'FontSize', 13.5, 'ForegroundColor', P.INK, ...
+                'BackgroundColor', P.WHITE), 2 * k - 1, 1);
+            bindText(P, panel, 'Title', sprintf('ui_step%d', k));
+            % the conflicts of the step's inputs: links to their fields (refreshConflicts)
+            P.ConflictViews(k) = place(uihtml(parent, 'HTMLSource', conflictPage(''), ...
+                'HTMLEventReceivedFcn', @(~, e) onConflictLink(P, e)), 2 * k, 1);
+            g = uigridlayout(panel, [nRows 4], 'ColumnWidth', {'1x', 96, 46, 104}, ...
+                'RowHeight', repmat({'fit'}, 1, nRows), 'RowSpacing', 6, 'ColumnSpacing', 8, ...
+                'Padding', [10 8 10 10], 'BackgroundColor', P.WHITE);
+            P.StepPanels(k) = panel;
+            P.StepGrids(k) = g;
+            r = 1;
+            P.StepStatus(k) = place(uilabel(g, 'FontSize', 12, 'FontWeight', 'bold', ...
+                'Interpreter', 'html'), r, [1 4]);  % a conflict's symbol typeset
+            captioned = false;
+            for d = inputs
+                if strcmp(d.type, 'number') && ~captioned
+                    r = r + 1;
+                    captionRow(P, g, r);
+                    captioned = true;
+                end
+                r = r + 1;
+                if strcmp(d.id, 'engine_id')
+                    % the example and library pickers, with room for the entries' names
+                    lib = place(uigridlayout(g, [3 2], 'ColumnWidth', {'fit', '1x'}, ...
+                        'RowHeight', {'fit', 'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 6, ...
+                        'ColumnSpacing', 12, 'BackgroundColor', P.WHITE), r, [1 4]);
+                    exampleRow(P, lib, 1);
+                    inputRow(P, lib, 2, d, 2);
+                    propellerRow(P, lib, 3);
+                else
+                    inputRow(P, g, r, d, [2 4]);
+                end
+            end
+            if ~isempty(derived)
+                r = r + 1;
+                h = place(uilabel(g, 'FontSize', 11.5, 'FontWeight', 'bold', 'FontColor', P.MUTED), r, [1 4]);
+                bindText(P, h, 'Text', 'ui_derived');
+                for d = derived
+                    r = r + 1;
+                    derivedRow(P, g, r, d);
+                end
+            end
+            r = r + 1;
+            P.MessageLabels(k) = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontColor', P.RED), r, [1 4]);
+            P.MessageRows(k) = r;
+            g.RowHeight{r} = 0;
+        end
+
+        function captionRow(P, g, r)
+            % Headings of the value, unit and allowed range columns.
+            ids = {'ui_col_value', 'ui_col_unit', 'ui_col_range'};
+            for c = 1:3
+                h = place(uilabel(g, 'FontSize', 10.5, 'FontColor', P.FAINT), r, c + 1);
+                bindText(P, h, 'Text', ids{c});
+            end
+        end
+
+        function inputRow(P, g, r, d, choiceColumns)
+            % Label, then the field with its unit and live range, or the drop-down in
+            % choiceColumns.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', P.INK), r, 1);
+            bind(P, label, 'Text', @(lang) d.(['label_' lang]));
+            if strcmp(d.type, 'choice')
+                h = place(uidropdown(g, 'ItemsData', [{''}, d.choices], ...
+                    'Items', choiceItems(P, d, 'tr'), 'Value', '', ...
+                    'ValueChangedFcn', @(src, ~) chooseInput(P.Ctx, d.id, src.Value)), r, choiceColumns);
+                bind(P, h, 'Items', @(lang) choiceItems(P, d, lang));
+            else
+                h = place(uieditfield(g, 'text', 'HorizontalAlignment', 'right', ...
+                    'ValueChangedFcn', @(src, ~) enterInput(P.Ctx, d.id, src.Value)), r, 2);
+                if isnumeric(d.default) && isscalar(d.default) && isnan(d.default)
+                    bindText(P, h, 'Placeholder', 'ui_optional');
+                else
+                    bindText(P, h, 'Placeholder', 'ui_required');
+                end
+                P.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', P.MUTED), r, 3);
+                P.Ranges.(d.id) = place(uilabel(g, 'FontSize', 11, 'FontColor', P.FAINT), r, 4);
+                bindText(P, P.Ranges.(d.id), 'Tooltip', 'ui_tip_range');
+            end
+            P.Fields.(d.id) = h;
+        end
+
+        function exampleRow(P, g, r)
+            % The example library: a choice of the interface, not a parameter.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', P.INK), r, 1);
+            bindText(P, label, 'Text', 'ui_example');
+            X = P.Model.Examples;
+            named = X.example(X.param == "name_tr");
+            P.ExampleDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(named)'], ...
+                'Items', exampleItems(P, 'tr'), 'Value', '', ...
+                'ValueChangedFcn', @(src, ~) chooseExample(P.Ctx, src.Value)), r, 2);
+            bind(P, P.ExampleDropDown, 'Items', @(lang) exampleItems(P, lang));
+            bindText(P, P.ExampleDropDown, 'Tooltip', 'ui_tip_example');
+        end
+
+        function propellerRow(P, g, r)
+            % The propeller library: a choice of the interface, not a parameter.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', P.INK), r, 1);
+            bindText(P, label, 'Text', 'ui_propeller');
+            P.PropellerDropDown = place(uidropdown(g, ...
+                'ItemsData', [{''}, cellstr(P.Model.Propellers.id)', {'custom'}], ...
+                'Items', propellerItems(P, 'tr'), 'Value', '', ...
+                'ValueChangedFcn', @(src, ~) choosePropeller(P.Ctx, src.Value)), r, 2);
+            bind(P, P.PropellerDropDown, 'Items', @(lang) propellerItems(P, lang));
+            bindText(P, P.PropellerDropDown, 'Tooltip', 'ui_tip_propeller');
+        end
+
+        function derivedRow(P, g, r, d)
+            % Label, the read-only value with the formula as its tooltip, the unit.
+            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', P.MUTED), r, 1);
+            bind(P, label, 'Text', @(lang) d.(['label_' lang]));
+            h = place(uieditfield(g, 'text', 'Editable', 'off', 'HorizontalAlignment', 'right', ...
+                'BackgroundColor', P.READONLY_BG, 'FontColor', P.INK), r, 2);
+            bind(P, h, 'Tooltip', @(lang) {sprintf('%s (%s)', d.(['label_' lang]), d.id), ...
+                sprintf('%s: %s', gbd.ui.str('ui_tip_formula', lang), gbd.ui.texText(d.formula_tex, lang)), ...
+                gbd.ui.str('ui_tip_derived', lang)});
+            P.Fields.(d.id) = h;
+            P.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', P.MUTED), r, 3);
+        end
+    end
+
+    % ================================================================ refreshing
+    methods (Access = private)
+        function refreshField(P, d, inConflict)
+            reg = P.Model.Reg;
+            lang = language(P.Ctx);
+            h = P.Fields.(d.id);
+            v = reg.value(d.id);
+            if strcmp(d.kind, 'derived')
+                setIf(h, 'Value', valueText(v, lang));
+                return
+            end
+            background = P.WHITE;
+            if inConflict
+                background = P.CONFLICT_BG;
+            end
+            setIf(h, 'BackgroundColor', background);
+            tip = {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', lang), ...
+                sourceLabel(P, reg.source(d.id)))};
+            if any(strcmp(d.id, gbd.arch.unusedInputs()))
+                tip{end + 1} = gbd.ui.str('ui_tip_unused', lang);   % required, not sized yet
+            end
+            if isfield(P.Model.ReadBy, d.id)        % the architectures that read it
+                codes = P.Model.ReadBy.(d.id);
+                if isscalar(codes)
+                    tip{end + 1} = sprintf(gbd.ui.str('ui_tip_read_one', lang), codes{1});
+                else
+                    tip{end + 1} = sprintf(gbd.ui.str('ui_tip_read_many', lang), strjoin(codes, ', '));
+                end
+            end
+            setIf(h, 'Tooltip', tip);
+            if strcmp(d.type, 'choice')
+                setIf(h, 'Value', char(v));
+                return
+            end
+            setIf(h, 'Value', inputText(v, lang));
+            [lo, hi] = gbd.params.rangeOf(reg, d.id);
+            setIf(P.Ranges.(d.id), 'Text', sprintf('%s – %s', bound(lo, 'up', lang), bound(hi, 'down', lang)));
+        end
+
+        function refreshStep(P, k, open, complete, C)
+            % Lock, status line (HTML), note and conflicts of step k. A locked step opened
+            % from a conflict stays open while the inputs are those it was opened with.
+            reg = P.Model.Reg;
+            defs = P.Model.Defs;
+            ids = {defs([defs.step] == k & ~strcmp({defs.kind}, 'derived')).id};
+            mine = C(ismember({C.id}, ids));
+            unlocked = P.UnlockedStep == k && P.UnlockedRevision == reg.revision();
+            setIf(P.StepPanels(k), 'Enable', onOff(open(k) || unlocked));
+            lang = language(P.Ctx);
+            if ~open(k)
+                text = gbd.ui.esc(sprintf(gbd.ui.str('ui_step_locked', lang), find(~complete, 1)));
+                color = P.FAINT;
+            elseif ~isempty(mine)
+                names = cellfun(@(id) gbd.ui.symbolHtml(id, lang), {mine.id}, 'UniformOutput', false);
+                text = sprintf(gbd.ui.esc(gbd.ui.str('ui_step_conflict', lang)), strjoin(names, ', '));
+                color = P.RED;
+            elseif complete(k)
+                text = gbd.ui.esc(gbd.ui.str('ui_step_ok', lang));
+                color = P.GREEN;
+            else
+                blank = nnz(cellfun(@(id) isempty(reg.value(id)), ids));
+                if blank > 0
+                    text = gbd.ui.esc(sprintf(gbd.ui.str('ui_step_missing', lang), gbd.ui.fmt(blank, lang)));
+                else
+                    text = gbd.ui.esc(gbd.ui.str('ui_step_unknown', lang));
+                end
+                color = P.AMBER;
+            end
+            setIf(P.StepStatus(k), 'Text', text);
+            setIf(P.StepStatus(k), 'FontColor', color);
+            note = P.Notes{k};
+            if isa(note, 'function_handle')
+                note = note(lang);
+            end
+            setIf(P.MessageLabels(k), 'Text', char(note));
+            height = 0;
+            if ~isempty(note)
+                height = 'fit';
+            end
+            if ~isequal(P.StepGrids(k).RowHeight{P.MessageRows(k)}, height)
+                P.StepGrids(k).RowHeight{P.MessageRows(k)} = height;
+            end
+            refreshConflicts(P, k, mine);
+        end
+
+        function refreshConflicts(P, k, mine)
+            % The conflicts mine of step k as a list of links (gbd.ui.conflictHtml) under
+            % its panel, its height from the lines of the list; none: no list.
+            view = P.ConflictViews(k);
+            if isempty(mine)
+                [body, height] = deal('', 0);
+            else
+                [body, lines] = gbd.ui.conflictHtml(P.Model.Reg, mine, language(P.Ctx), ...
+                    explanations(P, mine));
+                height = conflictHeight(lines, numel(mine));
+            end
+            setIf(view, 'HTMLSource', conflictPage(body));
+            row = view.Layout.Row;
+            if ~isequal(P.StepsGrid.RowHeight{row}, height)
+                P.StepsGrid.RowHeight{row} = height;
+            end
+        end
+
+        function E = explanations(P, C)
+            % Registry.explain of each conflict of C, kept while the inputs stay those of
+            % the revision they were made for (a language switch does not compute them
+            % again).
+            reg = P.Model.Reg;
+            if ~isequal(P.ExplainedRevision, reg.revision())
+                P.Explained = struct();
+                P.ExplainedRevision = reg.revision();
+            end
+            for m = 1:numel(C)
+                if ~isfield(P.Explained, C(m).id)
+                    P.Explained.(C(m).id) = reg.explain(C(m).id);
+                end
+                E(m) = P.Explained.(C(m).id); %#ok<AGROW>
+            end
+        end
+
+        function endHighlight(P)
+            % The highlight (if any) ended before its time: its timer stopped (and so
+            % deleted), the field back to its own colors.
+            stopTimer(P.HighlightTimer);
+            P.HighlightTimer = [];
+            unhighlight(P);
+        end
+
+        function endHighlightIfOpen(P)
+            % The timer of a highlight, which then ends by itself: the field back to its
+            % own colors unless the page is gone.
+            if isvalid(P)
+                P.HighlightTimer = [];
+                unhighlight(P);
+            end
+        end
+
+        function unhighlight(P)
+            % The highlighted field and its range back to their own colors.
+            id = P.Highlighted;
+            if isempty(id)
+                return
+            end
+            P.Highlighted = '';
+            defs = P.Model.Defs;
+            d = defs(strcmp({defs.id}, id));
+            refreshField(P, d, any(strcmp({P.Model.Reg.conflicts().id}, id)));
+            if isfield(P.Ranges, id)
+                P.Ranges.(id).BackgroundColor = 'none';
+            end
+        end
+
+        function s = sourceLabel(P, src)
+            % The source of a value in the language: the registry's words through the
+            % dictionary rows src_*; a library or an example value, "<prefix> <id>
+            % (<source>)", with the prefix of the language (src_library, src_example)
+            % and, in English, the English source of its row (source_en of the engines,
+            % the propellers or the examples); any other citation as written.
+            lang = language(P.Ctx);
+            if isempty(src)
+                s = gbd.ui.str('src_none', lang);
+                return
+            end
+            for id = {'src_user', 'src_default'}
+                if strcmp(src, gbd.ui.str(id{1}, 'tr'))
+                    s = gbd.ui.str(id{1}, lang);
+                    return
+                end
+            end
+            s = src;
+            M = P.Model;
+            rows = {'src_library', M.Engines.id, M.Engines.source, M.Engines.source_en
+                'src_library', M.Propellers.id, M.Propellers.source, M.Propellers.source_en
+                'src_example', M.Examples.example, M.Examples.source, M.Examples.source_en};
+            for j = 1:size(rows, 1)
+                prefix = gbd.ui.str(rows{j, 1}, 'tr');
+                if ~startsWith(src, prefix)
+                    continue
+                end
+                s = [gbd.ui.str(rows{j, 1}, lang) src(numel(prefix) + 1:end)];
+                k = find(prefix + " " + rows{j, 2} + " (" + rows{j, 3} + ")" == string(src), 1);
+                if ~strcmp(lang, 'tr') && ~isempty(k) && strlength(rows{j, 4}(k)) > 0
+                    s = sprintf('%s %s (%s)', gbd.ui.str(rows{j, 1}, lang), rows{j, 2}(k), rows{j, 4}(k));
+                    return
+                end
+            end
+        end
+
+        function items = choiceItems(P, d, lang)
+            % Names of the choices of d: the library names for the engines, each
+            % architecture code with its short name, "<code> · <short>"
+            % (gbd.arch.genericName: dictionary rows arch_<code>_short), as the conflict
+            % messages name the codes, the dictionary rows choice_<id>_<choice> for the
+            % others (auto included).
+            E = P.Model.Engines;
+            items = cell(1, numel(d.choices));
+            for j = 1:numel(d.choices)
+                c = d.choices{j};
+                k = find(E.id == c, 1);
+                if strcmp(d.id, 'engine_id') && ~isempty(k)
+                    items{j} = char(E.(['name_' lang])(k));
+                elseif strcmp(d.id, 'architecture') && ~strcmp(c, 'auto')
+                    items{j} = gbd.arch.genericName(c, lang);
+                else
+                    items{j} = gbd.ui.str(['choice_' d.id '_' c], lang);
+                end
+            end
+            items = [{gbd.ui.str('ui_choose', lang)}, items];
+        end
+
+        function items = exampleItems(P, lang)
+            X = P.Model.Examples;
+            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(X.value(X.param == "name_" + lang))'];
+        end
+
+        function items = propellerItems(P, lang)
+            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(P.Model.Propellers.(['name_' lang]))', ...
+                {gbd.ui.str('ui_custom_propeller', lang)}];
+        end
+    end
+
+    % ================================================================ callbacks
+    methods (Access = private)
+        function onConflictLink(P, event)
+            % A link of a conflict list (its page sends the id of the input clicked): the
+            % field of that input shown. An error is the red status line under Compute.
+            try
+                if strcmp(event.HTMLEventName, 'input')
+                    goToInput(P.Ctx, char(event.HTMLEventData));
+                end
+            catch err
+                showCallbackError(P.Ctx, err);
+            end
+        end
+
+        function onResetButton(P, kind)
+            % "Başlangıç değerleri" ('study') or "Hepsini temizle" ('blank'); an error is the
+            % red status line under Compute.
+            try
+                if strcmp(kind, 'study')
+                    loadInitialValues(P.Ctx);
+                else
+                    clearAll(P.Ctx);
+                end
+            catch err
+                showCallbackError(P.Ctx, err);
+            end
+        end
+    end
+end
+
+% ================================================================ local functions
+
+function h = place(h, row, column)
+h.Layout.Row = row;
+h.Layout.Column = column;
+end
+
+function setIf(h, prop, value)
+% Sets a property only when it changes (fewer redraws); an on/off state compares as text.
+current = h.(prop);
+if isa(current, 'matlab.lang.OnOffSwitchState')
+    current = char(current);
+end
+if ~isequal(current, value)
+    h.(prop) = value;
+end
+end
+
+function s = onOff(tf)
+if tf
+    s = 'on';
+else
+    s = 'off';
+end
+end
+
+function stopTimer(t)
+% Stops and deletes the timer t, if there is one.
+if ~isempty(t) && isvalid(t)
+    stop(t);
+end
+if ~isempty(t) && isvalid(t)                % its StopFcn deletes it
+    delete(t);
+end
+end
+
+function s = inputText(v, lang)
+% An input value in its field: up to ten significant digits; '' when it is not given; a
+% row of numbers with spaces.
+if isempty(v) || (isscalar(v) && isnan(v))
+    s = '';
+else
+    s = strjoin(arrayfun(@(x) gbd.ui.fmt(x, lang, 'Significant', 10), v, ...
+        'UniformOutput', false), ' ');
+end
+end
+
+function s = valueText(v, lang)
+% A derived value: five significant digits; '—' while it cannot be computed.
+if isempty(v) || any(isnan(v))
+    s = '—';
+else
+    s = gbd.ui.fmt(v, lang);
+end
+end
+
+function s = bound(x, direction, lang)
+% A bound of a live range, rounded inward; '?' while it is unknown.
+if isnan(x)
+    s = '?';
+else
+    s = gbd.ui.fmt(x, lang, 'Round', direction);
+end
+end
+
+function html = conflictPage(body)
+% The page of a conflict list (gbd.ui.conflictHtml): red text, its inputs links whose
+% click sends the input's id to MATLAB (event 'input', HTMLEventReceivedFcn).
+html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
+    'html,body{margin:0;background:#fff}body{padding:0 2px 2px;color:#b42318;' ...
+    'font:12.5px/1.45 "Segoe UI",Arial,sans-serif;overflow-y:auto}' ...
+    '.w{margin:0 0 6px}ul{margin:2px 0 0;padding-left:16px}li{margin:1px 0}' ...
+    'a{color:#b42318;text-decoration:underline;cursor:pointer}a:hover{color:#7a1710}' ...
+    'sub,sup{font-size:75%;line-height:0}</style><script>' ...
+    'function setup(htmlComponent){document.addEventListener("click",function(e){' ...
+    'var a=e.target.closest("a[data-id]");if(!a){return;}e.preventDefault();' ...
+    'htmlComponent.sendEventToMATLAB("input",a.getAttribute("data-id"));});}' ...
+    '</script></head><body>' body '</body></html>'];
+end
+
+function h = conflictHeight(lines, n)
+% The height [pixels] of a conflict list of n conflicts whose lines hold the texts lines:
+% 12.5 px text at a line height of 1.45, about 6.5 pixels a character over the 490 or
+% so pixels a step panel gives it, 6 px between conflicts and 4 px of margin.
+rows = sum(cellfun(@(s) max(1, ceil(numel(s) / 75)), lines));
+h = ceil(18.2 * rows + 8 * n + 4);
 end

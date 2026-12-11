@@ -494,8 +494,8 @@ classdef ShellTest < matlab.unittest.TestCase
             enterStudy(app);
             app.RunFcn = stubRun(struct('code', 'S1'));
             compute(app);
-            setValue(app, 'D_prop_m', 3.0);
             compute(app);
+            tc.assertEqual(app.RunCount, 2);
             tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
             listed = dir(folder);
             tc.verifyEqual(setdiff({listed.name}, {'.', '..'}), {'history.mat'});

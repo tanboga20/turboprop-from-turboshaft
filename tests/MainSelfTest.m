@@ -6,8 +6,9 @@ classdef MainSelfTest < matlab.unittest.TestCase
 %   JSON file in a temporary folder. The tests check the study inputs of
 %   gbd.lib.studyCase (the 31 non-derived inputs in definition order, the three optional
 %   ones not given, the helical first stage, the values studyRegistry holds), the JSON
-%   file and the struct the call returned (MATLAB not closed, every check passed, no
-%   figure left open) and the usage errors. No executable is needed: ExeSmokeTest runs
+%   file and the struct the call returned (MATLAB not closed, every one of the eight
+%   checks passed, the shell's and a calculator's among them, the tools of the menu
+%   those of the catalog, no figure left open) and the usage errors. No executable is needed: ExeSmokeTest runs
 %   the built one.
 
     properties
@@ -68,22 +69,32 @@ classdef MainSelfTest < matlab.unittest.TestCase
 end
 
 function F = verifySelftestJson(tc, file, ref)
-% The JSON file of a self-test: its fields in order, every check passed, the results of
-% the study (ref = gbd.run(gbd.lib.studyCase())) and the counts of the FEA set.
+% The JSON file of a self-test: its fields in order, every one of the eight checks
+% passed, the results of the study (ref = gbd.run(gbd.lib.studyCase())): 78,71 kg and
+% [2054 3158 521] valid designs, the counts of the FEA set (10 items, 18 results not
+% shown) and the tools of the menu: those of the catalog in menu order, the 3-D view
+% and at least one calculator among them.
 F = jsondecode(fileread(file, 'Encoding', 'UTF-8'));
 tc.assertEqual(fieldnames(F)', {'ok', 'best_mass_kg', 'n_designs', 'fea_items', ...
-    'fea_excluded', 'checks', 'matlabroot', 'message'});
+    'fea_excluded', 'tools', 'checks', 'matlabroot', 'message'});
 tc.verifyTrue(F.ok, F.message);
 tc.verifyEmpty(F.message);
 tc.assertTrue(ref.ok, ref.message_en);
 tc.verifyEqual(F.best_mass_kg, ref.R.best.mass.total, 'AbsTol', 1e-9);
-tc.verifyEqual(F.best_mass_kg, 78.71, 'AbsTol', 0.01);
+tc.verifyEqual(F.best_mass_kg, 78.71, 'AbsTol', 0.005);   % 78,711783 kg
 n = reshape(F.n_designs, 1, []);                    % jsondecode makes a number array a column
 tc.verifyEqual(n, [2054 3158 521]);
 tc.verifyEqual(n, ref.R.n_designs);
 tc.verifyEqual(F.fea_items, 10);
 tc.verifyEqual(F.fea_excluded, 18);
-tc.assertEqual(fieldnames(F.checks)', {'window', 'study', 'compute', 'formula', 'fea', 'report'});
+tc.assertClass(F.tools, 'cell');                    % jsondecode makes a text array a cellstr
+tools = reshape(F.tools, 1, []);
+tc.verifyTrue(any(strcmp(tools, 'design.view')), 'the menu lacks the 3-D view');
+tc.verifyTrue(any(startsWith(tools, 'calc.')), 'the menu lacks a calculator');
+T = gbd.tools.catalog();
+tc.verifyEqual(tools, {T.id});
+tc.assertEqual(fieldnames(F.checks)', {'window', 'study', 'compute', 'formula', 'fea', ...
+    'report', 'shell', 'tool'});
 for c = fieldnames(F.checks)'
     tc.verifyTrue(F.checks.(c{1}), c{1});
 end

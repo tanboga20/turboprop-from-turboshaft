@@ -14,6 +14,10 @@ classdef AcceptanceTest < matlab.unittest.TestCase
 %   with its own axis and the architecture automatic. What the searched architectures
 %   give is not fixed by the tests: the run decides it, the tests check that each
 %   candidate is accounted for with its state and reason.
+%   The whole toolbox once (testWholeToolboxOnce), in a hidden window of its own with
+%   the study entered and computed: every tool of the menu, a calculator taking from the
+%   design, the Excel workbook, the project saved and opened in a new window, and the
+%   report's PDF where Microsoft Edge is.
 %   The README's copies in docs/screenshots are made by make_screenshots with the same
 %   helper; no test writes a tracked file. The visible window (the progress dialog,
 %   "Seç…" with uigetdir) is tried by hand.
@@ -186,6 +190,84 @@ classdef AcceptanceTest < matlab.unittest.TestCase
                 end
                 tc.verifyEqual(height(t), numel(C));
             end
+        end
+
+        function testWholeToolboxOnce(tc)
+            % the study entered and computed in a hidden window of its own, then in turn:
+            % every tool of the menu opens, in menu order, each shown alone and none with
+            % an error; the first calculator that takes from a design takes the first
+            % input set of the study's design and computes it; the Excel workbook is
+            % written with nine sheets, the eight of the design and that calculator's;
+            % the project saved and opened in a new hidden window gives the same mass,
+            % the calculator's inputs and a result of them; last, where Microsoft Edge
+            % is on this computer, the report printed as a PDF (else the test ends
+            % Incomplete there, everything before it checked)
+            app = GearboxDesigner('Visible', 'off');
+            tc.addTeardown(@delete, app);
+            enterStudy(app);
+            compute(app);
+            res = app.Result;
+            tc.assertTrue(~isempty(res) && res.ok, app.StatusLabel.Text);
+            T = gbd.tools.catalog();
+            for e = T
+                openTool(app, e.id);
+                tc.verifyEqual(currentTool(app), e.id);
+                tc.verifyEqual(char(pageRoot(app, e.id).Visible), 'on', e.id);
+            end
+            tc.verifyEqual(builtTools(app), {T.id});
+            visible = cellfun(@(id) strcmp(char(pageRoot(app, id).Visible), 'on'), {T.id});
+            tc.verifyEqual(visible, strcmp({T.id}, T(end).id));
+            tc.verifyEmpty(app.LastError);
+            % a calculator takes from the design and computes
+            takes = arrayfun(@(e) ~isempty(e.calc) && ~isempty(e.calc().fromDesign), T);
+            k = find(takes, 1);
+            tc.assertNotEmpty(k, 'no calculator of the menu takes from a design');
+            e = T(k);
+            openTool(app, e.id);
+            P = toolPage(app, e.id);
+            sets = P.Spec.fromDesign(res);
+            tc.assertNotEmpty(sets, [e.id ': the study gives no input set']);
+            takeFromDesign(P, 1);
+            in = withSet(P.Spec, sets(1));
+            tc.verifyEqual(P.In, in, e.id);
+            compute(P);
+            out = toolResult(app, e.id);
+            tc.assertNotEmpty(out, [e.id ': no result from the design']);
+            tc.verifyEqual(out.headline, e.compute(in).headline, e.id);
+            tc.verifyEqual(toolInputs(app, e.id), in, e.id);
+            tc.verifyEmpty(app.LastError);
+            % the workbook: the eight sheets of the design and the calculator's
+            folder = newFolder(tc);
+            book = exportWorkbook(toolPage(app, 'reports.excel'), folder);
+            tc.assertEqual(book, fullfile(folder, gbd.tools.reports.ExcelPage.FILE));
+            tc.verifyEqual(cellstr(sheetnames(book))', {'Özet', 'Girdiler', 'Mimariler', ...
+                'Kademeler', 'Miller', 'Rulmanlar', 'Kütle', 'İz', e.title_tr});
+            % the project saved, then opened in a new window: the same design and tool
+            saved = saveProject(app, fullfile(folder, 'toolbox'));
+            tc.assertEqual(saved, fullfile(folder, 'toolbox.rgbproj.json'));
+            other = GearboxDesigner('Visible', 'off');
+            tc.addTeardown(@delete, other);
+            openProject(other, saved);
+            tc.verifyEqual(projectFile(other), saved);
+            tc.assertTrue(~isempty(other.Result) && other.Result.ok, other.StatusBar.Text);
+            tc.verifyEqual(other.Result.R.best.mass.total, res.R.best.mass.total, 'AbsTol', 1e-9);
+            tc.verifyEqual(other.Result.R.best.mass.total, 78.71, 'AbsTol', 0.005);   % 78,711783 kg
+            tc.verifyEqual(other.Result.R.n_designs, res.R.n_designs);
+            tc.verifyEqual(toolInputs(other, e.id), in, e.id);
+            again = toolResult(other, e.id);
+            tc.assertNotEmpty(again, [e.id ': no result after the opening']);
+            tc.verifyEqual(again.headline, out.headline, e.id);
+            tc.verifyFalse(projectChanged(other));
+            % the report as a PDF, through Microsoft Edge
+            tc.assumeNotEmpty(gbd.report.edgePath(), 'Microsoft Edge is not installed on this computer.');
+            pdf = exportPdf(app, folder);
+            tc.assertEqual(pdf, fullfile(folder, 'report', 'report.pdf'), app.OutputStatus.Text);
+            fid = fopen(pdf, 'r');
+            bytes = fread(fid, Inf, '*uint8').';
+            fclose(fid);
+            tc.verifyGreaterThan(numel(bytes), 1000);
+            tc.verifyEqual(char(bytes(1:5)), '%PDF-');
+            tc.verifyEmpty(app.LastError);
         end
 
         function testEveryExampleComparesItsArchitectures(tc, Example)

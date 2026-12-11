@@ -19,8 +19,11 @@ function out = compute(in)
 %   check whose inputs are missing or invalid is not evaluated and names them; a film
 %   that cannot be computed (no hydrodynamic speed, a clearance that closes when hot,
 %   So beyond the table) leaves the checks of the film not evaluated with the cause;
-%   a heat balance that does not converge leaves every check not evaluated. Each
-%   warning sits on the field to change and says which way. The headline is h_min [µm].
+%   a heat balance that does not converge leaves every check not evaluated. Every
+%   finding has a warning on the field to change that says which way: h_min on psi_pm,
+%   p̄ on B_mm (the width that meets p_lim), the temperature on pen_MPa with force feed
+%   (on pb_feed without pressure), the Reynolds number on psi_pm (about psi Re_cr/Re;
+%   on nJ_rpm when that lies below the least clearance the page takes). The headline is h_min [µm].
 %   Every text comes from data/strings/plainbearing.csv.
 
 RHO = 974.9;       % kg/m³, Eastman Turbo Oil 2380 at 15 °C (its data sheet): the Reynolds number
@@ -230,6 +233,44 @@ if strcmp(checks(1).state, 'finding')
     warnings(end + 1) = gbd.calc.warn('plainbearing_hmin', 'psi_pm', 'warning', ...
         say('plainbearing_hmin_msg', hmin, hlim), action);
 end
+if strcmp(checks(2).state, 'finding')
+    % p̄ = F/(D B): the width that brings it to the material's limit
+    warnings(end + 1) = gbd.calc.warn('plainbearing_pbar', 'B_mm', 'warning', ...
+        say('plainbearing_pbar_msg', pbar, plim), ...
+        say('plainbearing_pbar_action', label.B_mm, up(F / (in.D_mm * plim)), def.B_mm.hi, ...
+        label.pb_material));
+end
+if strcmp(checks(3).state, 'finding')
+    % hot oil: with force feed more flow (a higher feed pressure) or cooler feed oil;
+    % without pressure the oil carries no heat away, force feed does
+    if force
+        field = 'pen_MPa';
+        action = say('plainbearing_temperature_force_action', label.pen_MPa, def.pen_MPa.hi, ...
+            label.Ten_C, def.Ten_C.lo);
+    else
+        field = 'pb_feed';
+        action = say('plainbearing_temperature_convection_action', label.pb_feed, label.A_m2, ...
+            def.A_m2.hi);
+    end
+    warnings(end + 1) = gbd.calc.warn('plainbearing_temperature', field, 'warning', ...
+        say('plainbearing_temperature_msg', Tbearing, Tlim), action);
+end
+if strcmp(checks(4).state, 'finding')
+    % Re = rho U C_R/eta grows with the clearance C_R = psi D/2: about psi Re_cr/Re at the
+    % same viscosity
+    % same viscosity; below the least clearance the page takes, the speed (Re ∝ U)
+    psiTo = in.psi_pm * ReCr / Re;
+    if psiTo >= def.psi_pm.lo
+        warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'psi_pm', 'warning', ...
+            say('plainbearing_laminar_msg', Re, ReCr), ...
+            say('plainbearing_laminar_action', label.psi_pm, about(psiTo), def.psi_pm.lo, label.nJ_rpm));
+    else
+        warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'nJ_rpm', 'warning', ...
+            say('plainbearing_laminar_msg', Re, ReCr), ...
+            say('plainbearing_laminar_speed_action', label.nJ_rpm, about(in.nJ_rpm * ReCr / Re), ...
+            label.psi_pm, def.psi_pm.lo));
+    end
+end
 
 % ---------------------------------------------------------------- rows
 rows = gbd.calc.row();
@@ -262,11 +303,11 @@ elseif ~isempty(H)
         etaMethod = say('plainbearing_m_eta_eff_extrapolated');
     end
     rows = addRow(rows, 'eta_eff', '\eta_{eff}', H.eta_eff, 'Pa·s', etaMethod, ...
-        'ISO 7902-2:2020, 8; ISO 7902-1:2026, Ek A, Örnek 1 (ln η doğrusal)');
+        'ISO 7902-2:2020, 8; ISO 7902-1:2026, Annex A, Example 1');
     rows = addRow(rows, 'psi_eff', '\psi_{eff}', 1000 * H.psi_eff, '‰', say('plainbearing_m_psi_eff'), ...
         'ISO 7902-1:2026, (21), (23)');
     rows = addRow(rows, 'So', 'So', H.So, '–', say('plainbearing_m_So'), 'ISO 7902-1:2026, (4)');
-    numerical = 'ISO 7902-1:2026, 5.1–5.4; uygulamanın sonlu fark çözümü';
+    numerical = 'ISO 7902-1:2026, 5.1–5.4';
     rows = addRow(rows, 'eps', '\epsilon', H.eps, '–', say('plainbearing_m_eps'), numerical);
     rows = addRow(rows, 'beta', '\beta', H.beta_deg, '°', say('plainbearing_m_beta'), numerical);
     rows = addRow(rows, 'hmin', 'h_{min}', H.hmin * 1e6, 'µm', say('plainbearing_m_hmin'), ...
@@ -281,9 +322,9 @@ elseif ~isempty(H)
         'ISO 7902-1:2026, (10); ISO 7902-2:2020, 7.2, (6)');
     rows = addRow(rows, 'Q', 'Q', H.Q * 60000, 'L/min', say('plainbearing_m_Q'), 'ISO 7902-1:2026, (12)');
     rows = addRow(rows, 'Re', 'Re', H.Re, '–', say('plainbearing_m_Re', RHO), ...
-        'ISO 7902-1:2026, (3); ρ: Eastman Turbo Oil 2380 ürün föyü');
+        'ISO 7902-1:2026, (3); Eastman Turbo Oil 2380, TDS');
     rows = addRow(rows, 'Re_cr', 'Re_{cr}', H.Re_cr, '–', say('plainbearing_m_Re_cr'), ...
-        'ISO 7902-1:2026, (3); Ek A, Örnek 1');
+        'ISO 7902-1:2026, (3); Annex A, Example 1');
     rows = addRow(rows, 'iterations', 'n_{it}', H.iterations, '–', say('plainbearing_m_iterations'), ...
         'ISO 7902-1:2026, 7.4.3');
 end
@@ -359,6 +400,11 @@ if ~(isscalar(value) && isfinite(value))
     return
 end
 rows(end + 1) = gbd.calc.row(id, say(['plainbearing_row_' id]), symbol, value, unit, method, source);
+end
+
+function t = up(x)
+% A lower bound to reach, in both languages: five significant digits, rounded up.
+t = {gbd.ui.fmt(x, 'tr', 'Round', 'up'), gbd.ui.fmt(x, 'en', 'Round', 'up')};
 end
 
 function t = about(x)

@@ -1,0 +1,5 @@
+id;tr;en
+design_view_play;Oynat;Play
+design_view_pause;Duraklat;Pause
+design_view_speed_tip;Gösterim hızı: 1× giriş milinin 2 saniyede bir tur döndüğü hızdır;Playback speed: at 1× the input shaft turns once in 2 seconds
+design_view_motion_note;"Gösterim yavaşlatıldı; dişliler gerçek oranlarıyla döner. Yalnız kinematik.";"Shown slowed down; the gears turn at their true ratios. Kinematics only."

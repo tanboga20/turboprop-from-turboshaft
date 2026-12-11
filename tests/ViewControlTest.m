@@ -25,7 +25,10 @@ classdef ViewControlTest < matlab.unittest.TestCase
 %   with its CurrentPoint and SelectionType. The default interactions of both axes are
 %   off and the legend takes no mouse; it lives in the overlay axes with the look of
 %   the parts. The layout keeps the header out of the grid of the axes, which sits in a
-%   borderless panel. The hint shows only with a drawing and follows the language.
+%   borderless panel. The hint shows only with a drawing and follows the language. The
+%   play button and the speed list stand beside the hint, the note under them; the motion
+%   is tested by its angles (advance, no timer: the window is hidden), not by its frame
+%   rate.
 %   One hidden window, shared by the tests, shows the M4 case
 %   (archCase('M4', 9000, 1500)) at the start of each test; the study, an M2 design (its
 %   two planetary stages, the lower-speed case of M2Test) and a failed M4 run (no tooth
@@ -737,7 +740,93 @@ classdef ViewControlTest < matlab.unittest.TestCase
             tc.verifyEqual(app.ViewHint.Layout.Row, app.ViewCaption.Layout.Row + 1);
             tc.verifyEqual(app.ViewResetButton.Layout.Row, app.ViewHint.Layout.Row);
         end
+
+        function testPlayPauseAndSpeed(tc)
+            % the play button and the speed list in the header, beside the hint, with
+            % the note under them; at 1x the input shaft turns half a turn a second (a
+            % turn in 2 s), at 2x a whole one; a pause stops the motion; a new result
+            % starts a new animator from the drawing as drawn; a hidden window starts no
+            % timer; opening another tool stops the playing; the texts follow the
+            % language
+            app = tc.App;
+            P = toolPage(app, 'design.view');
+            tc.addTeardown(@pause, P);
+            tc.addTeardown(@setLanguage, app, 'tr');
+            head = app.ViewHint.Parent;
+            tc.verifyEqual([P.PlayButton.Parent, P.SpeedDropDown.Parent, P.MotionNote.Parent], ...
+                [head, head, head]);
+            tc.verifyEqual([P.PlayButton.Layout.Row, P.SpeedDropDown.Layout.Row], ...
+                repmat(app.ViewHint.Layout.Row, 1, 2));
+            tc.verifyGreaterThan(P.MotionNote.Layout.Row, app.ViewHint.Layout.Row);
+            tc.verifyEqual(P.PlayButton.Text, gbd.ui.str('design_view_play', 'tr'));
+            tc.verifyEqual(P.MotionNote.Text, gbd.ui.str('design_view_motion_note', 'tr'));
+            tc.verifyEqual(P.SpeedDropDown.ItemsData, [0.25 0.5 1 2 4]);
+            tc.verifyEqual(P.SpeedDropDown.Items, {'0,25×', '0,5×', '1×', '2×', '4×'});
+            tc.verifyEqual(P.SpeedDropDown.Value, 1);
+            A = P.Animator;
+            tc.assertNotEmpty(A);
+            k = find(strcmp({A.Motion.role}, 'input'), 1);
+            tc.assertNotEmpty(k);
+            % before any play the drawing is as drawn and advancing does nothing
+            advance(P, 1);
+            tc.verifyEmpty(A.Transforms);
+            play(P);
+            tc.verifyTrue(P.Playing);
+            tc.verifyEmpty(P.Timer);                                   % a hidden window
+            tc.verifyEqual(P.PlayButton.Text, gbd.ui.str('design_view_pause', 'tr'));
+            advance(P, 1);
+            tc.verifyEqual(A.Theta, pi, 'AbsTol', 1e-12);
+            tc.verifyEqual(inputAngle(A, k), pi, 'AbsTol', 1e-9);
+            P.SpeedDropDown.Value = 2;
+            advance(P, 1);
+            tc.verifyEqual(A.Theta, 3 * pi, 'AbsTol', 1e-12);          % a whole turn more
+            pause(P);
+            tc.verifyFalse(P.Playing);
+            tc.verifyEqual(P.PlayButton.Text, gbd.ui.str('design_view_play', 'tr'));
+            advance(P, 1);
+            tc.verifyEqual(A.Theta, 3 * pi, 'AbsTol', 1e-12);
+            % the button toggles
+            press(P.PlayButton);
+            tc.verifyTrue(P.Playing);
+            press(P.PlayButton);
+            tc.verifyFalse(P.Playing);
+            % a new result: a new animator, from the drawing as drawn
+            P.SpeedDropDown.Value = 1;
+            play(P);
+            show(app, tc.Study);
+            tc.verifyFalse(isvalid(A));
+            tc.verifyEqual(P.Animator.Theta, 0);
+            tc.verifyEmpty(P.Animator.Transforms);
+            tc.verifyTrue(P.Playing);
+            advance(P, 0.5);
+            tc.verifyEqual(P.Animator.Theta, pi / 2, 'AbsTol', 1e-12);
+            % another tool stops the playing
+            openTool(app, 'design.result');
+            tc.verifyFalse(P.Playing);
+            tc.verifyEqual(P.PlayButton.Text, gbd.ui.str('design_view_play', 'tr'));
+            openTool(app, 'design.view');
+            % a failed run: nothing to play
+            show(app, tc.Failed);
+            tc.verifyEmpty(P.Animator);
+            tc.verifyEqual(char(P.PlayButton.Enable), 'off');
+            play(P);
+            tc.verifyFalse(P.Playing);
+            show(app, tc.M4);
+            tc.verifyEqual(char(P.PlayButton.Enable), 'on');
+            % the language
+            setLanguage(app, 'en');
+            tc.verifyEqual(P.PlayButton.Text, gbd.ui.str('design_view_play', 'en'));
+            tc.verifyEqual(P.MotionNote.Text, gbd.ui.str('design_view_motion_note', 'en'));
+            tc.verifyEqual(P.SpeedDropDown.Items, {'0.25×', '0.5×', '1×', '2×', '4×'});
+            tc.verifyEqual(P.SpeedDropDown.Value, 1);
+        end
     end
+end
+
+function a = inputAngle(A, k)
+% The angle of the k-th hgtransform of the animator A about the x axis, in [0, 2 pi).
+M = A.Transforms(k).Matrix;
+a = mod(atan2(M(3, 2), M(2, 2)), 2 * pi);
 end
 
 % ---------------------------------------------------------------- helpers

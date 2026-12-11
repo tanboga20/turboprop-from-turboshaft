@@ -33,6 +33,23 @@ function p = drawM0(ax, L)
 %     output   [x y z] of the label of the output: 15 mm below the bottom of the
 %              propeller flange rim
 %   Every object of a part has the part id as its Tag.
+%   The motion of the drawing (kinematics only, from the design's tooth counts; the
+%   input shaft turns at +1 about +x):
+%     motion   one element per body that turns and per fixed ring (speed 0: its
+%              planets mesh with it), which gbd.viz.Animator turns, with the fields
+%              part (its part id), role ('input' for the input shaft and what
+%              turns with it, 'output' for the propeller shaft and what turns with it,
+%              '' for the others), h (every object of the body, a column), centre and
+%              pivot ([y z] of its own axis and of the axis its centre turns about, mm),
+%              speed (its angular speed about its own axis), orbit (the angular speed of
+%              its centre about the pivot, 0 for a fixed axis) and r (its pitch radius,
+%              mm; NaN for a body that is no gear)
+%     meshes   one element per mesh, with the fields a and b (the indices of its two
+%              bodies in motion), internal (true for a planet in its ring) and carrier
+%              (the angular speed of the carrier the two axes turn with, 0 for two
+%              fixed axes)
+%   M0: the pinion with the input shaft at +1, the gear with the propeller shaft and
+%   its flange at -z_1/z_2 (the output); one external mesh.
 
 s = L.s;  g = s.g;  b = s.b;
 xStage = 30;                            % the stage in its zone of b + 60
@@ -43,14 +60,17 @@ C = struct('pinion', [0.88 0.56 0.22], 'gear', [0.60 0.66 0.76], 'shaft', [0.55 
 cla(ax);
 hold(ax, 'on');
 h = gobjects(1, 3);                     % one object of each part, in the order of parts
-h(1) = gearPatch(ax, [0, g.a], xStage, g.d1 / 2, s.mn, L.t.z1, b, g.beta, C.pinion, 'pinion');
-h(2) = gearPatch(ax, [0, 0], xStage, g.d2 / 2, s.mn, L.t.z2, b, -g.beta, C.gear, 'gear');
-cylinderX(ax, [0, g.a], -60, zone, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
-h(3) = cylinderX(ax, [0, 0], 0, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
-cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
+[h(1), pinion] = gearPatch(ax, [0, g.a], xStage, g.d1 / 2, s.mn, L.t.z1, b, g.beta, C.pinion, 'pinion');
+[h(2), gear] = gearPatch(ax, [0, 0], xStage, g.d2 / 2, s.mn, L.t.z2, b, -g.beta, C.gear, 'gear');
+[~, inShaft] = cylinderX(ax, [0, g.a], -60, zone, L.inp.sh.d_o / 2, C.shaft, 1, 'shaft');
+[h(3), propShaft] = cylinderX(ax, [0, 0], 0, xFlange, L.prop.sh.d_o / 2, C.shaft, 1, 'shaft');
+[~, flange] = cylinderX(ax, [0, 0], xFlange, xFlange + 20, L.prop.sh.d_o, C.shaft, 1, 'shaft');
 p = struct('parts', {{'pinion', 'gear', 'shaft'}}, 'h', h, 'counts', struct(), ...
     'input', [-60, 0, g.a + L.inp.sh.d_o / 2 + 8], ...      % above the input shaft end
     'output', [xFlange + 10, 0, -L.prop.sh.d_o - 15]);      % below the flange rim
+p.motion = [motionBody('pinion', 'input', [pinion; inShaft], [0, g.a], 1, g.d1 / 2), ...
+    motionBody('gear', 'output', [gear; propShaft; flange], [0, 0], -L.t.z1 / L.t.z2, g.d2 / 2)];
+p.meshes = gearMesh(1, 2, false, 0);
 
 setView(ax);
 end

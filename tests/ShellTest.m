@@ -858,13 +858,19 @@ classdef ShellTest < matlab.unittest.TestCase
             % a tool the catalog lacks, an input the definitions lack and a field the
             % format does not know are left out, each with a note in the status bar in
             % the language of the interface; an input set to a value its definition
-            % refuses takes its fresh value with a note
+            % refuses takes its fresh value with a note. A known input is named by its
+            % label, one the app does not know by its name in the file without
+            % underscores; an unknown input of a calculator with the calculator's title
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             P = gbd.project.decode(gbd.project.encode(struct()));
             P.design.inputs.D_prop_m = struct('value', 3.2, 'source', 'kullanıcı');
             P.design.inputs.old_input = struct('value', 1, 'source', 'kullanıcı');
             P.design.inputs.engine_id = struct('value', 'no_such_engine', 'source', 'kullanıcı');
             P.tools('calc.gone') = struct('inputs', struct('x', 1));
+            T = gbd.tools.catalog();
+            calc = T(~cellfun(@isempty, {T.calc}));
+            calc = calc(1);
+            P.tools(calc.id) = struct('inputs', struct('old_factor', 2));
             text = strrep(gbd.project.encode(P), '"lastTool"', '"theme": "dark", "lastTool"');
             file = fullfile(folder, 'p.rgbproj.json');
             gbd.io.writeAtomic(file, text);
@@ -874,7 +880,9 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEqual(valueIn(app, 'D_prop_m'), 3.2);
             text = app.StatusBar.Text;
             tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_unknown', 'tr'), 'ui.theme'));
-            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_input', 'tr'), 'old_input'));
+            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_input', 'tr'), 'old input'));
+            tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_tool_input', 'tr'), calc.title_tr, 'old factor'));
+            tc.verifyFalse(contains(text, {'old_', [calc.id '.']}));
             tc.verifySubstring(text, sprintf(gbd.ui.str('project_note_tool', 'tr'), 'calc.gone'));
             defs = gbd.params.definitions();
             label = defs(strcmp({defs.id}, 'engine_id')).label_tr;
@@ -882,6 +890,84 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEmpty(toolInputs(app, 'calc.gone'));
             setLanguage(app, 'en');
             tc.verifySubstring(app.StatusBar.Text, sprintf(gbd.ui.str('project_note_tool', 'en'), 'calc.gone'));
+            tc.verifySubstring(app.StatusBar.Text, sprintf(gbd.ui.str('project_note_tool_input', 'en'), ...
+                calc.title_en, 'old factor'));
+        end
+
+        function testCalculatorAtItsDefaultsHoldsNoWork(tc)
+            % a calculator Reset to the defaults it already had leaves the project
+            % unchanged; one whose input differs from its default changes it, and a
+            % Reset back to the defaults makes it unchanged again
+            app = openShell(tc, 'Tools', [gbd.tools.catalog(), stubcalc.entry()]);
+            openTool(app, 'calc.stub');
+            P = toolPage(app, 'calc.stub');
+            app.ConfirmFcn = @(varargin) varargin{5}{1};          % Sıfırla
+            reset(P);
+            tc.verifyNotEmpty(toolInputs(app, 'calc.stub'));
+            tc.verifyFalse(projectChanged(app));
+            setInput(P, 'd_mm', 80);
+            tc.verifyTrue(projectChanged(app));
+            reset(P);
+            tc.verifyFalse(projectChanged(app));
+        end
+
+        function testSaveDialogsStartInTheirFolder(tc)
+            % a file to save starts in the output folder, not in the working folder; the
+            % project's Save as starts at its own file
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            app = openShell(tc);
+            seen = containers.Map();
+            app.SaveFileFcn = @(filter, title, name) answerFile(seen, 'save', {filter, title, name}, 0, 0);
+            askSaveFile(app, '.csv', 'stub.csv');
+            asked = seen('save');
+            tc.verifyEqual(asked{3}, 'stub.csv');                  % no output folder yet
+            app.FolderFcn = @(start, title) folder;
+            chooseOutputFolder(app);
+            askSaveFile(app, '.csv', 'stub.csv');
+            asked = seen('save');
+            tc.verifyEqual(asked{3}, fullfile(folder, 'stub.csv'));
+            saveProjectAs(app);                                     % given up
+            asked = seen('save');
+            tc.verifyEqual(asked{3}, fullfile(folder, gbd.ui.str('project_save_name', 'tr')));
+            mine = fullfile(folder, 'mine.rgbproj.json');
+            tc.assertNotEmpty(saveProject(app, mine));
+            saveProjectAs(app);
+            asked = seen('save');
+            tc.verifyEqual(asked{3}, mine);
+        end
+
+        function testExcelPageHearsTheSharedOutputLine(tc)
+            % the Excel page's message goes to the shell's output line and that line
+            % comes back to it: in the language of the interface, replaced by a message
+            % of another output page and emptied by a new run
+            app = openShell(tc);
+            openTool(app, 'reports.excel');
+            X = toolPage(app, 'reports.excel');
+            exportWorkbook(X, '');                                  % nothing to write
+            tc.verifyEqual(X.Message.Text, gbd.ui.str('export_wb_nothing', 'tr'));
+            tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('export_wb_nothing', 'tr'));
+            setLanguage(app, 'en');
+            tc.verifyEqual(X.Message.Text, gbd.ui.str('export_wb_nothing', 'en'));
+            tc.verifyEqual(app.OutputStatus.Text, gbd.ui.str('export_wb_nothing', 'en'));
+            setLanguage(app, 'tr');
+            showOutputMessage(app, 'Yazıldı: a.m', 'ok');
+            tc.verifyEqual(X.Message.Text, 'Yazıldı: a.m');
+            enterStudy(app);
+            app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
+            compute(app);
+            tc.verifyEmpty(X.Message.Text);
+        end
+
+        function testReportFolderButtonErrorIsShown(tc)
+            % an error of the folder dialog of the report's page is the red status bar
+            % and LastError, never one of the callback
+            app = openShell(tc);
+            openTool(app, 'reports.report');
+            P = toolPage(app, 'reports.report');
+            app.FolderFcn = @failingFolder;
+            P.FolderButton.ButtonPushedFcn(P.FolderButton, []);
+            tc.verifyEqual(app.LastError.identifier, 'test:folder');
+            tc.verifyTrue(isRed(app.StatusBar.FontColor));
         end
 
         function testToolValuesAProjectCannotHoldAreLeftOut(tc)
@@ -1223,6 +1309,27 @@ classdef ShellTest < matlab.unittest.TestCase
                 [file '.bad']));
         end
 
+        function testMaximisedWindowRemembered(tc)
+            % a window closed maximised opens maximised, its normal position kept; one
+            % closed normal opens normal
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            file = fullfile(folder, 'settings.json');
+            M = get(groot, 'MonitorPositions');
+            position = [M(1, 1) + 30, M(1, 2) + 40, 1000, 640];
+            gbd.io.writeSettings(file, struct('windowPosition', position, 'windowMaximized', true));
+            app = openShell(tc, 'SettingsFile', file);
+            tc.verifyEqual(char(app.UIFigure.WindowState), 'maximized');
+            tc.verifyEqual(char(app.UIFigure.Visible), 'off');
+            requestClose(app);
+            S = gbd.io.readSettings(file);
+            tc.verifyTrue(S.windowMaximized);
+            tc.verifyEqual(S.windowPosition, position);
+            app = openShell(tc, 'SettingsFile', file);
+            app.UIFigure.WindowState = 'normal';
+            requestClose(app);
+            tc.verifyFalse(gbd.io.readSettings(file).windowMaximized);
+        end
+
         function testHiddenWindowTouchesNoUserFile(tc)
             user = fullfile(getenv('LOCALAPPDATA'), 'GearboxDesigner');
             files = {fullfile(user, 'settings.json'), fullfile(user, 'recovery')};
@@ -1372,6 +1479,11 @@ if tf
 else
     s = 'off';
 end
+end
+
+function folder = failingFolder(~, ~) %#ok<STOUT>
+% A folder dialog that fails.
+error('test:folder', 'the dialog failed');
 end
 
 function tf = isRed(c)

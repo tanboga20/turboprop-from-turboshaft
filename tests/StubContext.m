@@ -26,7 +26,8 @@ classdef StubContext < handle
 %     PdfFcn        what printPdf calls, [ok, why] = f(htmlFile, pdfFile); by default
 %                   one that writes nothing and answers false and 'no_edge'
 %     OutputFolder  the output folder (outputFolder, chooseOutputFolder), ''
-%     OutputMessage the last showOutputMessage call, struct text and tone; [] before one
+%     OutputMessage the last showOutputMessage call, struct text (@(lang) or text of one
+%                   language, as given) and tone; [] before one
 %
 %   Shared helper of the tests (not a test itself).
 

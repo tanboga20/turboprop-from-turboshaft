@@ -44,7 +44,7 @@ classdef ReportPage < gbd.tools.Page
             bindText(P, label, 'Text', 'ui_out_folder');
             P.FolderField = place(uieditfield(g, 'text', 'Editable', 'off'), 2, 2);
             bindText(P, P.FolderField, 'Placeholder', 'ui_out_folder_none');
-            P.FolderButton = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseOutputFolder(ctx)), 2, 3);
+            P.FolderButton = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseFolder(P)), 2, 3);
             bindText(P, P.FolderButton, 'Text', 'ui_out_choose');
             for j = 1:n
                 outputRow(P, g, kinds{j}, 2 + j);
@@ -71,6 +71,16 @@ classdef ReportPage < gbd.tools.Page
     end
 
     methods (Access = private)
+        function chooseFolder(P)
+            % "Seç…": another output folder (chooseOutputFolder); an error is the red
+            % status bar (reportError), never one of the callback.
+            try
+                chooseOutputFolder(P.Ctx);
+            catch err
+                reportError(P.Ctx, err);
+            end
+        end
+
         function outputRow(P, g, kind, r)
             % The button of output kind in row r of g, what it writes beside it; the PDF
             % in the last column of the report's row.

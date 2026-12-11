@@ -1388,18 +1388,23 @@ classdef AppTest < matlab.unittest.TestCase
                 L = lang{1};
                 setLanguage(app, L);
                 notice = esc(gbd.lib.studyNotice(res.params, res.arch, L));
+                mtow = esc(sprintf(gbd.ui.str('note_study_mtow', L), gbd.ui.fmt(20000, L)));
                 tc.verifySubstring(notice, note(L), L);
-                tc.verifySubstring(notice, esc(sprintf(gbd.ui.str('note_study_mtow', L), gbd.ui.fmt(20000, L))), L);
-                tc.verifySubstring(app.ResultCard.HTMLSource, ['<div class="notice">' notice '</div>'], L);
+                tc.verifySubstring(notice, mtow, L);
+                % the card without the CS 23 sentence, which its warning row shows
+                card = esc(gbd.lib.studyNotice(res.params, res.arch, L, false));
+                tc.verifySubstring(app.ResultCard.HTMLSource, ['<div class="notice">' card '</div>'], L);
+                tc.verifyFalse(contains(app.ResultCard.HTMLSource, mtow), L);
                 html = readUtf8(exportReport(app, newFolder(tc)));
                 tc.verifySubstring(extractBefore(html, '<section class="card">'), notice, L);   % above the summary
             end
         end
 
         function testCardShowsALongNoticeWhole(tc)
-            % a long notice (the study's fixed assumptions and the sentence on CS 23) in a
-            % narrow window: the card's row grows by the notice's estimated height and
-            % the card's page scrolls, so no text is cut off where the estimate is short
+            % a long notice (the study's fixed assumptions; the sentence on CS 23 is the
+            % warning table's) in a narrow window: the card's row grows by the notice's
+            % estimated height and the card's page scrolls, so no text is cut off where
+            % the estimate is short
             app = openApp(tc);
             app.UIFigure.Position(3:4) = [900 700];
             enterStudy(app);
@@ -1409,7 +1414,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
             card = app.ResultCard.HTMLSource;
             tc.verifySubstring(card, esc(gbd.ui.str('note_study_fixed', 'tr')));
-            tc.verifySubstring(card, esc(sprintf(gbd.ui.str('note_study_mtow', 'tr'), gbd.ui.fmt(20000, 'tr'))));
+            tc.verifyFalse(contains(card, esc(sprintf(gbd.ui.str('note_study_mtow', 'tr'), gbd.ui.fmt(20000, 'tr')))));
             tc.verifyMatches(card, 'body\{[^}]*overflow-y:auto');
             tc.verifyMatches(card, 'html,body\{height:100%');
             tc.verifyGreaterThan(app.ResultCard.Parent.RowHeight{1}, 346 + 100);   % the card of a run, 346 px

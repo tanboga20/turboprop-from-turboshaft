@@ -147,7 +147,9 @@ classdef WorkbookTest < matlab.unittest.TestCase
             % a stale design: refused, the message says so on the page and on the shell's line
             tc.verifyEqual(exportWorkbook(P, folder), '');
             tc.verifyFalse(isfile(book));
-            tc.verifyEqual(ctx.OutputMessage, struct('text', gbd.ui.str('ui_out_need_fresh', 'tr'), 'tone', 'error'));
+            tc.verifyEqual(ctx.OutputMessage.tone, 'error');
+            tc.verifyEqual(ctx.OutputMessage.text('tr'), gbd.ui.str('ui_out_need_fresh', 'tr'));
+            tc.verifyEqual(ctx.OutputMessage.text('en'), gbd.ui.str('ui_out_need_fresh', 'en'));  % it follows the language
             tc.verifyEqual(P.Message.Text, gbd.ui.str('ui_out_need_fresh', 'tr'));
             tc.verifyEqual(P.Message.FontColor, P.RED);
             % no result at all: refused
@@ -157,7 +159,7 @@ classdef WorkbookTest < matlab.unittest.TestCase
             tc.verifySubstring(strjoin(P.Contents.Text, ' '), gbd.ui.str('export_wb_design_none', 'tr'));
             tc.verifySubstring(strjoin(P.Contents.Text, ' '), gbd.ui.str('export_wb_calcs_none', 'tr'));
             tc.verifyEqual(exportWorkbook(P, ''), '');
-            tc.verifyEqual(ctx.OutputMessage.text, gbd.ui.str('export_wb_nothing', 'tr'));
+            tc.verifyEqual(ctx.OutputMessage.text('tr'), gbd.ui.str('export_wb_nothing', 'tr'));
             tc.verifyFalse(isfile(book));
             % a fresh design and a calculator with a result: the book in the folder of
             % the context, the button doing the same
@@ -171,8 +173,8 @@ classdef WorkbookTest < matlab.unittest.TestCase
             tc.verifySubstring(list, calc.entry.title_tr);
             pushButton(P.WriteButton);
             tc.verifyTrue(isfile(book));
-            tc.verifyEqual(ctx.OutputMessage, struct('text', sprintf(gbd.ui.str('export_written', 'tr'), book), ...
-                'tone', 'ok'));
+            tc.verifyEqual(ctx.OutputMessage.text('tr'), sprintf(gbd.ui.str('export_written', 'tr'), book));
+            tc.verifyEqual(ctx.OutputMessage.tone, 'ok');
             tc.verifyEqual(P.Message.FontColor, P.GREEN);
             tc.verifyEqual(cellstr(sheetnames(book))', [{'Özet', 'Girdiler', 'Mimariler', 'Kademeler', ...
                 'Miller', 'Rulmanlar', 'Kütle', 'İz'}, {calc.entry.title_tr}]);

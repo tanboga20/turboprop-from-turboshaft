@@ -687,6 +687,10 @@ classdef ShellTest < matlab.unittest.TestCase
             app.PdfFcn = @failingPrinter;
             tc.verifyError(@() printPdf(app, 'a.html', 'a.pdf'), 'test:printer');
             tc.verifyEqual(app.StatusBar.Text, 'Önceki durum');
+            % a status set during the print (a callback while the printer waits) stays
+            app.PdfFcn = @(html, pdf) statusDuringPrint(app);
+            printPdf(app, 'a.html', 'a.pdf');
+            tc.verifyEqual(app.StatusBar.Text, 'Yeni durum');
             % the shared output folder and message of the output pages
             tc.verifyEqual(outputFolder(app), '');
             app.FolderFcn = @(start, title) 'C:\out';
@@ -883,7 +887,7 @@ classdef ShellTest < matlab.unittest.TestCase
         function testToolValuesAProjectCannotHoldAreLeftOut(tc)
             % a file (edited by hand, or of a later version) with values under a tool
             % without a calculator that a project file cannot hold (a matrix, a list of
-            % mixed values): each left out with a note naming the tool by its title in
+            % mixed values): left out with one note naming the tool by its title in
             % the language of the interface, the values it can hold kept; the work can
             % then be compared, copied for recovery and saved, and the window closes
             % after the question
@@ -905,7 +909,7 @@ classdef ShellTest < matlab.unittest.TestCase
             for lang = {'tr', 'en'}
                 setLanguage(app, lang{1});
                 note = sprintf(gbd.ui.str('project_note_tool_value', lang{1}), e.(['title_' lang{1}]));
-                tc.verifyNumElements(strfind(app.StatusBar.Text, note), 2, lang{1});
+                tc.verifyNumElements(strfind(app.StatusBar.Text, note), 1, lang{1});   % one per tool
                 tc.verifyFalse(contains(app.StatusBar.Text, {'design.view', 'matrix', 'mixed'}), lang{1});
             end
             setLanguage(app, 'tr');
@@ -1377,6 +1381,12 @@ end
 function [ok, why] = statusWhilePrinting(seen, app)
 % Stands in for Microsoft Edge: notes the text of the status bar while it prints.
 seen('printing') = app.StatusBar.Text; %#ok<NASGU> a handle: the test reads it
+[ok, why] = deal(true, '');
+end
+
+function [ok, why] = statusDuringPrint(app)
+% Stands in for Microsoft Edge while a callback sets a status during the print.
+setStatus(app, 'Yeni durum', 'ok');
 [ok, why] = deal(true, '');
 end
 

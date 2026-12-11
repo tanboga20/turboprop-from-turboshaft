@@ -1394,11 +1394,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function [ok, why] = printPdf(app, htmlFile, pdfFile)
             % htmlFile printed to pdfFile with PdfFcn; why '' or why it was not. While it
             % prints (up to a minute) the status bar says so, then shows again what it
-            % showed before.
+            % showed before, unless a status was set during the print (a callback run
+            % while the printer waits), which stays.
             before = app.StatusMessage;
             setJobStatus(app, @(lang) gbd.ui.str('shell_status_printing', lang), 'info');
+            printing = app.StatusMessage;
             drawnow;
-            restore = onCleanup(@() restoreStatus(app, before));   % also on an error
+            restore = onCleanup(@() restoreStatus(app, before, printing));   % also on an error
             [ok, why] = app.PdfFcn(htmlFile, pdfFile);
         end
 
@@ -1517,7 +1519,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         function historyAction(app, kind)
             % An action of the history page on its selected row ('load', 'show',
             % 'delete') or 'clear', 'load' and 'show' after the question on changed work
-            % (mayReplaceInputs); an error is the red status line under Compute.
+            % (mayReplaceInputs), 'show' only when the run's inputs are not those the
+            % window holds; an error is the red status line under Compute.
             try
                 r = selectedRun(toolPage(app, 'design.history'));
                 if isempty(r) && ~strcmp(kind, 'clear')
@@ -1530,8 +1533,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
                         if mayReplaceInputs(app)
                             loadHistoryInputs(app, r);
                         end
-                    case 'show'
-                        if mayReplaceInputs(app)
+                    case 'show'                     % asked only when its inputs differ
+                        e = app.History(r);
+                        if holdsInputs(app, e.inputs.values, e.inputs.sources) || mayReplaceInputs(app)
                             showHistoryResult(app, r);
                         end
                     otherwise
@@ -2161,9 +2165,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
             refreshStatus(app);
         end
 
-        function restoreStatus(app, message)
-            % The status bar back to message (a StatusMessage), in a window still open.
-            if isvalid(app)
+        function restoreStatus(app, message, shown)
+            % The status bar back to message (a StatusMessage), in a window still open,
+            % while it still shows the message shown; a newer one stays.
+            if isvalid(app) && isequal(app.StatusMessage, shown)
                 app.StatusMessage = message;
                 refreshStatus(app);
             end
@@ -2672,6 +2677,28 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 catch
                     setInput(app.Reg, d.id, fresh.value(d.id), fresh.source(d.id));
                     refused{end + 1} = d.id; %#ok<AGROW>
+                end
+            end
+        end
+
+        function tf = holdsInputs(app, values, sources)
+            % Whether the inputs are already those restoreInputs would set from values
+            % and sources (an input they lack at that of a fresh window), so that
+            % restoring them changes nothing.
+            tf = true;
+            fresh = gbd.params.Registry();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                [v, src] = deal(fresh.value(d.id), fresh.source(d.id));
+                if isfield(values, d.id)
+                    v = values.(d.id);
+                    src = '';
+                    if isfield(sources, d.id)
+                        src = char(sources.(d.id));
+                    end
+                end
+                if ~(isequaln(app.Reg.value(d.id), v) && strcmp(app.Reg.source(d.id), src))
+                    tf = false;
+                    return
                 end
             end
         end
@@ -3441,8 +3468,9 @@ function [kept, notes] = toolValues(e, S, notes)
 % The inputs S of a project for the tool of entry e, which has no calculator: each
 % value a project file can hold (gbd.project.encode: a number, a row of numbers, a
 % text, a table) kept as it is; any other (a matrix, a list of mixed values) left out
-% with a note naming the tool by its title, so the work can always be saved again.
+% with one note naming the tool by its title, so the work can always be saved again.
 kept = struct();
+dropped = false;
 for name = reshape(fieldnames(S), 1, [])
     one = containers.Map({e.id}, {struct('inputs', struct(name{1}, {S.(name{1})}))});
     try
@@ -3452,8 +3480,11 @@ for name = reshape(fieldnames(S), 1, [])
         if ~strcmp(err.identifier, 'gbd:project:value')
             rethrow(err);
         end
-        notes = addLabelNote(notes, 'project_note_tool_value', e.title_tr, e.title_en);
+        dropped = true;
     end
+end
+if dropped
+    notes = addLabelNote(notes, 'project_note_tool_value', e.title_tr, e.title_en);
 end
 end
 

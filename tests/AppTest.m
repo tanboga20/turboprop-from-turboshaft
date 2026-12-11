@@ -819,6 +819,14 @@ classdef AppTest < matlab.unittest.TestCase
             S = inputState(app);
             tc.verifyEqual(S.values.m_max_kg, run.m_max_kg);
             tc.verifyFalse(resultsStale(app));
+            % the run's inputs already held: Sonucu göster asks nothing, as nothing is lost
+            app.ChoiceFcn = @(text, options) noteChoice(asked, text, options, 3);    % Vazgeç
+            openTool(app, 'design.engine');
+            selectRow(app.HistoryTable, 1);
+            press(app.HistoryShowButton);
+            tc.verifyEqual(asked('n'), 6);
+            tc.verifyEqual(currentTool(app), 'design.result');
+            app.ChoiceFcn = @(text, options) noteChoice(asked, text, options, 2);    % Kaydetme
             choose(tc, app.ExampleDropDown, 'ct7_9');
             tc.verifyEqual(asked('n'), 7);
             tc.verifyEqual(app.Fields.engine_id.Value, 'ct7_9');

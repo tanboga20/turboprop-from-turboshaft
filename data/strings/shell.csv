@@ -8,5 +8,6 @@ shell_status_ready;Hazır;Ready
 shell_status_computing;Hesaplanıyor: %s;Computing: %s
 shell_status_last;Son sonuç: %s;Last result: %s
 shell_status_failed;Son hesap başarısız;The last run failed
+shell_status_printing;PDF yazdırılıyor… (bir dakikaya kadar sürebilir);Printing the PDF… (this can take up to a minute)
 shell_save_title;Farklı kaydet;Save as
 shell_open_title;Aç;Open

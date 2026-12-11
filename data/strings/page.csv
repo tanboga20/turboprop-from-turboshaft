@@ -23,6 +23,7 @@ page_source_design;tasarımdan: %s;from the design: %s
 page_no_result;Henüz sonuç yok: girdileri denetleyin ve Hesapla'ya basın.;No result yet: check the inputs and press Compute.
 page_bad_number;'%s' bir sayı olarak okunamadı. Beklenen biçim: ondalık virgül ve isteğe bağlı binlik nokta, örneğin %s.;'%s' could not be read as a number. Expected format: a decimal point and an optional thousands comma, for example %s.
 page_compute_error;Hesap beklenmeyen bir hatayla durdu: %s;The calculation stopped with an unexpected error: %s
+page_from_design_error;Tasarımdan değer alınamadı: %s;The values could not be taken from the design: %s
 page_draw_error;Çizim beklenmeyen bir hatayla durdu: %s;The drawing stopped with an unexpected error: %s
 page_formula_error;Formül çizilemedi: %s;The formula could not be drawn: %s
 page_taken;Değerler tasarımdan alındı: %s.;Values taken from the design: %s.

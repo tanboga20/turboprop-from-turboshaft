@@ -6,7 +6,9 @@ classdef EnginePage < gbd.tools.Page
 %   builds it with the window (it is the start tool) and refreshes it from the registry
 %   after every change (refreshInputs, showRun); the rules of the inputs are the
 %   window's and the registry's, the page only shows them and passes what the user
-%   enters to the window (enterInput, chooseInput, chooseExample, choosePropeller).
+%   enters to the window (enterInput, chooseInput, chooseExample, choosePropeller);
+%   "Başlangıç değerleri" and an example replace every input only after the window's
+%   question on changed work (mayReplaceInputs; Vazgeç sets the list of examples back).
 %
 %   In a column of ENGINE_WIDTH pixels the three input steps of the parameter model
 %   (gbd.params.Registry): 1 design drivers, 2 secondary data, 3 constraints and
@@ -74,6 +76,7 @@ classdef EnginePage < gbd.tools.Page
         UnlockedRevision = NaN  % inputs are those it was opened with
         Explained = struct()    % Registry.explain of each conflict, per id, while the
         ExplainedRevision = NaN % inputs are those of this revision
+        ShownExample = ''       % the example the list was last set to ('' its prompt)
     end
 
     properties (Constant, Access = private)
@@ -204,7 +207,8 @@ classdef EnginePage < gbd.tools.Page
             % The list of examples and that of propellers set to an id, '' for the
             % prompt; [] leaves a list as it is.
             if ~isnumeric(example)
-                setIf(P.ExampleDropDown, 'Value', char(example));
+                P.ShownExample = char(example);
+                setIf(P.ExampleDropDown, 'Value', P.ShownExample);
             end
             if ~isnumeric(propeller)
                 setIf(P.PropellerDropDown, 'Value', char(propeller));
@@ -319,7 +323,7 @@ classdef EnginePage < gbd.tools.Page
             named = X.example(X.param == "name_tr");
             P.ExampleDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(named)'], ...
                 'Items', exampleItems(P, 'tr'), 'Value', '', ...
-                'ValueChangedFcn', @(src, ~) chooseExample(P.Ctx, src.Value)), r, 2);
+                'ValueChangedFcn', @(src, ~) onExample(P, src.Value)), r, 2);
             bind(P, P.ExampleDropDown, 'Items', @(lang) exampleItems(P, lang));
             bindText(P, P.ExampleDropDown, 'Tooltip', 'ui_tip_example');
         end
@@ -586,13 +590,30 @@ classdef EnginePage < gbd.tools.Page
         end
 
         function onResetButton(P, kind)
-            % "Başlangıç değerleri" ('study') or "Hepsini temizle" ('blank'); an error is the
-            % red status line under Compute.
+            % "Başlangıç değerleri" ('study', after the question on changed work) or
+            % "Hepsini temizle" ('blank'); an error is the red status line under Compute.
             try
                 if strcmp(kind, 'study')
-                    loadInitialValues(P.Ctx);
+                    if mayReplaceInputs(P.Ctx)
+                        loadInitialValues(P.Ctx);
+                    end
                 else
                     clearAll(P.Ctx);
+                end
+            catch err
+                showCallbackError(P.Ctx, err);
+            end
+        end
+
+        function onExample(P, id)
+            % An example chosen in its list (chooseExample); when the inputs stay as they
+            % were (Vazgeç), the list shows again what it showed. An error is the red
+            % status line under Compute.
+            try
+                if ~chooseExample(P.Ctx, id)
+                    setIf(P.ExampleDropDown, 'Value', P.ShownExample);
+                elseif isempty(id)
+                    P.ShownExample = '';
                 end
             catch err
                 showCallbackError(P.Ctx, err);

@@ -18,7 +18,7 @@ function results = build_exe(outDir)
 %   folders are added whole (AdditionalFiles):
 %     data         everything the app reads at run time, by paths built from mfilename,
 %                  which the analysis does not follow: the dictionary (strings.csv and
-%                  the files of data/strings, one per tool), the libraries, the
+%                  the files of data/strings, one per tool group), the libraries, the
 %                  catalogs and tables of the calculators, the flat rating tables
 %                  (flat_rating_*.csv), the validation data and the FEA set;
 %     +gbd/+tools  the pages of the tools: the tool catalog lists a tool only when which

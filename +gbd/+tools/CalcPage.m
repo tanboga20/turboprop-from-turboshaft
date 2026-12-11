@@ -143,7 +143,8 @@ classdef CalcPage < gbd.tools.Page
 
         function designChanged(P)
             % The input sets of the shown design; none, and why, when there is no
-            % design, when it failed or went stale (fromDesign is then not called).
+            % design, when it failed or went stale (fromDesign is then not called). An
+            % error of fromDesign is the red message page_from_design_error.
             P.Sets = [];
             P.FromDesignWhy = '';
             if ~isempty(P.Spec.fromDesign)
@@ -159,7 +160,7 @@ classdef CalcPage < gbd.tools.Page
                         P.Sets = P.Spec.fromDesign(res);
                     catch err
                         P.Sets = [];
-                        failed(P, 'page_compute_error', err);
+                        failed(P, 'page_from_design_error', err);
                     end
                     if isempty(P.Sets)
                         P.FromDesignWhy = 'page_tip_from_design_empty';

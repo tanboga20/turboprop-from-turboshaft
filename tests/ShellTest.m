@@ -675,6 +675,22 @@ classdef ShellTest < matlab.unittest.TestCase
             [ok, why] = printPdf(app, 'a.html', 'a.pdf');
             tc.verifyFalse(ok);
             tc.verifyEqual(why, 'no_edge');
+            % while it prints the status bar says so, then shows what it showed before,
+            % after an error of the printer too
+            setStatus(app, 'Önceki durum', 'ok');
+            app.PdfFcn = @(html, pdf) statusWhilePrinting(seen, app);
+            [ok, why] = printPdf(app, 'a.html', 'a.pdf');
+            tc.verifyTrue(ok);
+            tc.verifyEmpty(why);
+            tc.verifyEqual(seen('printing'), gbd.ui.str('shell_status_printing', 'tr'));
+            tc.verifyEqual(app.StatusBar.Text, 'Önceki durum');
+            app.PdfFcn = @failingPrinter;
+            tc.verifyError(@() printPdf(app, 'a.html', 'a.pdf'), 'test:printer');
+            tc.verifyEqual(app.StatusBar.Text, 'Önceki durum');
+            % a status set during the print (a callback while the printer waits) stays
+            app.PdfFcn = @(html, pdf) statusDuringPrint(app);
+            printPdf(app, 'a.html', 'a.pdf');
+            tc.verifyEqual(app.StatusBar.Text, 'Yeni durum');
             % the shared output folder and message of the output pages
             tc.verifyEqual(outputFolder(app), '');
             app.FolderFcn = @(start, title) 'C:\out';
@@ -866,6 +882,78 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyEmpty(toolInputs(app, 'calc.gone'));
             setLanguage(app, 'en');
             tc.verifySubstring(app.StatusBar.Text, sprintf(gbd.ui.str('project_note_tool', 'en'), 'calc.gone'));
+        end
+
+        function testToolValuesAProjectCannotHoldAreLeftOut(tc)
+            % a file (edited by hand, or of a later version) with values under a tool
+            % without a calculator that a project file cannot hold (a matrix, a list of
+            % mixed values): left out with one note naming the tool by its title in
+            % the language of the interface, the values it can hold kept; the work can
+            % then be compared, copied for recovery and saved, and the window closes
+            % after the question
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            recovery = fullfile(folder, 'recovery');
+            P = gbd.project.decode(gbd.project.encode(struct()));
+            P.tools('design.view') = struct('inputs', struct('kept', 5));
+            text = gbd.project.encode(P);
+            edited = strrep(text, '"kept": 5', '"matrix": [[1,2],[3,4]], "mixed": [1,"a"], "kept": 5');
+            tc.assertNotEqual(edited, text);
+            file = fullfile(folder, 'p.rgbproj.json');
+            gbd.io.writeAtomic(file, edited);
+            app = openShell(tc, 'RecoveryFolder', recovery);
+            app.ChoiceFcn = @(varargin) error('test:asked', 'nothing changed, nothing to ask');
+            openProject(app, file);
+            tc.verifyEqual(projectFile(app), file);
+            tc.verifyEqual(toolInputs(app, 'design.view'), struct('kept', 5));
+            e = entryOf(gbd.tools.catalog(), 'design.view');
+            for lang = {'tr', 'en'}
+                setLanguage(app, lang{1});
+                note = sprintf(gbd.ui.str('project_note_tool_value', lang{1}), e.(['title_' lang{1}]));
+                tc.verifyNumElements(strfind(app.StatusBar.Text, note), 1, lang{1});   % one per tool
+                tc.verifyFalse(contains(app.StatusBar.Text, {'design.view', 'matrix', 'mixed'}), lang{1});
+            end
+            setLanguage(app, 'tr');
+            tc.verifyFalse(projectChanged(app));
+            setValue(app, 'D_prop_m', 3.3);
+            tc.verifyTrue(projectChanged(app));
+            writeRecoveryNow(app);
+            tc.verifyNumElements(copiesIn(recovery), 1);
+            tc.verifyNotEmpty(saveProject(app));
+            [Q, notes] = gbd.project.read(file);
+            tc.verifyEmpty(notes);
+            tc.verifyEqual(Q.tools('design.view').inputs, struct('kept', 5));
+            setValue(app, 'D_prop_m', 3.4);
+            app.ChoiceFcn = @(text, options) 2;                    % Kaydetme
+            fig = app.UIFigure;
+            requestClose(app);
+            tc.verifyFalse(isvalid(fig));
+        end
+
+        function testCloseWhenTheWorkCannotBeRead(tc)
+            % work a project file cannot hold (a page that kept a matrix): closing asks
+            % as on changed work and keeps the error as LastError; Vazgeç keeps the
+            % window, a Kaydet that cannot write keeps it too (the status bar says why),
+            % Kaydetme closes it
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            app = openShell(tc);
+            setToolInputs(app, 'design.view', struct('x', magic(3)));
+            tc.assertError(@() projectChanged(app), 'gbd:project:value');
+            asked = containers.Map();
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 3);    % Vazgeç
+            requestClose(app);
+            tc.verifyTrue(isvalid(app) && isvalid(app.UIFigure));
+            tc.verifyEqual(asked('text'), gbd.ui.str('project_question', 'tr'));
+            tc.verifyEqual(app.LastError.identifier, 'gbd:project:value');
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 1);    % Kaydet
+            app.SaveFileFcn = @(varargin) deal('mine.rgbproj.json', folder);
+            requestClose(app);
+            tc.verifyTrue(isvalid(app) && isvalid(app.UIFigure));
+            tc.verifyFalse(isfile(fullfile(folder, 'mine.rgbproj.json')));
+            tc.verifyTrue(isRed(app.StatusBar.FontColor));
+            app.ChoiceFcn = @(text, options) answerChoice(asked, text, options, 2);    % Kaydetme
+            fig = app.UIFigure;
+            app.UIFigure.CloseRequestFcn(app.UIFigure, []);         % the close button
+            tc.verifyFalse(isvalid(fig));
         end
 
         function testUnsavedWorkQuestionOnCloseAndOpen(tc)
@@ -1288,6 +1376,23 @@ end
 
 function tf = isRed(c)
 tf = c(1) > 0.5 && c(2) < 0.35 && c(3) < 0.35;
+end
+
+function [ok, why] = statusWhilePrinting(seen, app)
+% Stands in for Microsoft Edge: notes the text of the status bar while it prints.
+seen('printing') = app.StatusBar.Text; %#ok<NASGU> a handle: the test reads it
+[ok, why] = deal(true, '');
+end
+
+function [ok, why] = statusDuringPrint(app)
+% Stands in for Microsoft Edge while a callback sets a status during the print.
+setStatus(app, 'Yeni durum', 'ok');
+[ok, why] = deal(true, '');
+end
+
+function [ok, why] = failingPrinter(~, ~) %#ok<STOUT>
+% Stands in for Microsoft Edge that fails with an error.
+error('test:printer', 'the printer failed');
 end
 
 function k = answerChoice(asked, text, options, k)

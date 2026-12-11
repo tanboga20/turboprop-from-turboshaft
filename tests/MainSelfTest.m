@@ -4,7 +4,7 @@ classdef MainSelfTest < matlab.unittest.TestCase
 %   ref = gbd.run(gbd.lib.studyCase()), counts the open figures and runs the self-test
 %   of the executable in this MATLAB session, GearboxDesignerMain('--selftest', f), f a
 %   JSON file in a temporary folder. The tests check the study inputs of
-%   gbd.lib.studyCase (the 31 non-derived inputs in definition order, the three optional
+%   gbd.lib.studyCase (the 36 non-derived inputs in definition order, the three optional
 %   ones not given, the helical first stage, the values studyRegistry holds), the JSON
 %   file and the struct the call returned (MATLAB not closed, every one of the eight
 %   checks passed, the shell's and a calculator's among them, the tools of the menu
@@ -30,13 +30,14 @@ classdef MainSelfTest < matlab.unittest.TestCase
 
     methods (Test)
         function testStudyCase(tc)
-            % the non-derived inputs in definition order, the three optional ones not given,
+            % the non-derived inputs in definition order, the three optional ones not given
+            % (and the flat rating ones, FlatRatingParamsTest),
             % the study's architecture M1 forced with its helical first stage and no
             % propeller rotation asked for; the run passes with the values of studyRegistry
             S = gbd.lib.studyCase();
             defs = gbd.params.definitions();
             tc.verifyEqual(fieldnames(S)', {defs(~strcmp({defs.kind}, 'derived')).id});
-            tc.verifyEqual(numel(fieldnames(S)), 31);
+            tc.verifyEqual(numel(fieldnames(S)), 36);
             tc.verifyEqual(S.T_lim_Nm, NaN);
             tc.verifyEqual(S.M_tip_static_max, NaN);
             tc.verifyEqual(S.offset_min_mm, NaN);

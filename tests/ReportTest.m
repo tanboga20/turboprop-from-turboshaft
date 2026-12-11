@@ -396,7 +396,8 @@ classdef ReportTest < matlab.unittest.TestCase
                     tc.verifySubstring(row, ['<td>' esc(d.(['label_' L])) ' (' d.id ')</td>'], d.id);
                     if strcmp(d.kind, 'derived')
                         tc.verifySubstring(row, ['<td class="src">' esc(W.(L).computed)], d.id);
-                    elseif any(strcmp(d.id, {'T_lim_Nm', 'M_tip_static_max', 'offset_min_mm'}))   % not given
+                    elseif any(strcmp(d.id, {'T_lim_Nm', 'M_tip_static_max', 'offset_min_mm', 'P_req_kW', ...
+                            'T_corner_C', 'flat_pct'}))                       % not given
                         tc.verifySubstring(row, ['<td class="src">' W.(L).none '</td>'], d.id);
                         tc.verifySubstring(row, '<td class="num">—</td>', d.id);
                     else

@@ -80,6 +80,11 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'n_out_rpm'      'driver'     1 'rpm'   'number'
                 'T_lim_Nm'       'driver'     1 'N·m'   'number'
                 'K_transient'    'driver'     1 '–'     'number'
+                'P_req_kW'       'driver'     1 'kW'    'number'
+                'dT_hot_C'       'driver'     1 '°C'    'number'
+                'h_TO_m'         'driver'     1 'm'     'number'
+                'T_corner_C'     'driver'     1 '°C'    'number'
+                'flat_pct'       'driver'     1 '%'     'number'
                 'D_prop_m'       'driver'     1 'm'     'number'
                 'M_tip_max'      'driver'     1 '–'     'number'
                 'M_tip_static_max' 'driver'   1 '–'     'number'
@@ -93,9 +98,13 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'architecture'   'driver'     1 ''      'choice'
                 'prop_config'    'driver'     1 ''      'choice'
                 'omega_out_rads' 'derived'    1 'rad/s' 'number'
+                'P_rated_kW'     'derived'    1 'kW'    'number'
                 'T_TO_Nm'        'derived'    1 'N·m'   'number'
                 'T_MC_Nm'        'derived'    1 'N·m'   'number'
+                'T_lim_rated_Nm' 'derived'    1 'N·m'   'number'
                 'T_design_Nm'    'derived'    1 'N·m'   'number'
+                'flat_pct_min'   'derived'    1 '%'     'number'
+                'flat_pct_max'   'derived'    1 '%'     'number'
                 'a_cruise_ms'    'derived'    1 'm/s'   'number'
                 'n_prop_max_rpm' 'derived'    1 'rpm'   'number'
                 'i_min'          'derived'    1 '–'     'number'
@@ -211,7 +220,8 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
                 'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'M_tip_static_max', NaN, ...
                 'objective', 'min_mass', 'prop_rotation', 'any', 'offset_min_mm', NaN, ...
-                'architecture', 'auto', 'stage1_tooth', 'helical');   % NaN: optional, not given
+                'architecture', 'auto', 'stage1_tooth', 'helical', 'P_req_kW', NaN, ...
+                'dT_hot_C', 0, 'h_TO_m', 0, 'T_corner_C', NaN, 'flat_pct', NaN);   % NaN: optional, not given
             defs = gbd.params.definitions();
             for d = defs(~strcmp({defs.kind}, 'derived'))
                 if isfield(given, d.id)

@@ -730,7 +730,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
             kept = app.History(1).inputs.sources;                   % the inputs, no derived value
             tc.verifyEqual(kept, rmfield(example.sources, setdiff(fieldnames(example.sources), fieldnames(kept))));
-            tc.verifyNumElements(fieldnames(kept), 31);
+            tc.verifyNumElements(fieldnames(kept), 36);
             app.ConfirmFcn = @(varargin) varargin{5}{1};
             press(app.ClearAllButton);
             verifySameInputs(tc, app, openApp(tc));

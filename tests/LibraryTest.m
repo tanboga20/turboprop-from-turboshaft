@@ -177,7 +177,8 @@ classdef LibraryTest < matlab.unittest.TestCase
             E = gbd.lib.engines();
             P = gbd.lib.propellers();
             X = gbd.lib.examples();
-            engineColumns = {'P_TO_kW', 'P_MC_kW', 'n_out_rpm', 'T_lim_Nm', 'K_transient', 'n_cruise_pct'};
+            engineColumns = {'P_TO_kW', 'P_MC_kW', 'n_out_rpm', 'T_lim_Nm', 'K_transient', 'n_cruise_pct', ...
+                'T_corner_C'};
             propellerColumns = {'D_prop_m', 'D_m'; 'prop_mass_kg', 'mass_kg'; 'prop_Ip_kgm2', 'Ip_kgm2'; ...
                 'prop_blades', 'blades'};
             for id = ["pt6a_1971" "t56_a1" "ct7_9" "study_t700"]

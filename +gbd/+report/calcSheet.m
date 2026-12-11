@@ -31,7 +31,7 @@ function [C, name] = calcSheet(entry, S, in, out, lang)
 
 lang = checkLang(lang);
 T = texts(lang);
-cause = gbd.ui.causeOf(isfield(out, 'zero_load') && out.zero_load);
+cause = gbd.ui.resultCause(out);
 blocks = {
     head(entry, out, lang, T, cause)
     inputRows(S, in, lang, T)
@@ -141,16 +141,16 @@ end
 
 function c = number(x, lang, cause)
 % A value as a number cell; [] when it is not known (empty or NaN); a vector, which no
-% cell holds as a number, as text in the number format of lang; an infinite value (or a
-% vector with one) as text, ∞ with its reason read with cause ('unbounded' when none is
-% given), as the page shows it.
+% cell holds as a number, as text in the number format of lang with up to ten significant
+% digits; an infinite value (or a vector with one) as such text, ∞ with its reason read
+% with cause ('unbounded' when none is given), as the page shows it.
 if nargin < 3
     cause = 'unbounded';
 end
 if isempty(x) || (isscalar(x) && isnan(x))
     c = [];
 elseif any(isinf(x(:)))
-    c = gbd.ui.valueText(double(x(:).'), lang, 'Cause', cause);
+    c = gbd.ui.valueText(double(x(:).'), lang, 'Cause', cause, 'Significant', 10);
 elseif isscalar(x)
     c = double(x);
 else

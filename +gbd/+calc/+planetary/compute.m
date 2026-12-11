@@ -371,7 +371,14 @@ if strcmp(state('assembly'), 'finding') && strcmp(state('coaxial'), 'pass')
         n = n(gapOf(n) >= max([G(judged).limit]));
     end
     if isempty(n)
-        action = say('planetary_assembly_none_action', label.Np, total);
+        % two planets always assemble a coaxial stage; their clearance gapOf(2) =
+        % m (zs + zp) - m (zp + 2) = m (zs - 2) keeps the limit from about 2 + limit/m
+        % sun teeth on: the least whole number that does, by the check's own formula
+        need = max([G(judged).limit]);
+        gap2 = @(z) 2 * (m * (z + zp) / 2) * sin(pi / 2) - dap;
+        z = floor(2 + need / m) - 1:ceil(2 + need / m) + 1;
+        zsMin = z(find(gap2(z) >= need, 1));
+        action = say('planetary_assembly_none_action', label.Np, total, zsMin);
     else
         action = say('planetary_assembly_action', label.Np, listOf(n), total);
     end

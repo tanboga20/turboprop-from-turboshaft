@@ -333,6 +333,12 @@ classdef ExportTest < matlab.unittest.TestCase
             C = gbd.report.calcSheet(entry, S, in, out, 'en');
             tc.verifyTrue(any(contains(C(cellfun(@ischar, C)), mark)));
             tc.verifySubstring(textOf(gbd.report.calcHtml(entry, S, in, out, 'en')), mark);
+            % a vector with ∞ keeps the ten significant digits of the other vectors
+            [entry, S, in, out] = stubCase();
+            out.rows(1).value = [1.23456789 Inf];
+            C = gbd.report.calcSheet(entry, S, in, out, 'tr');
+            k = rowOf(C, gbd.ui.str('page_results', 'tr')) + 2;
+            tc.verifyEqual(C{k, 3}, '[1,23456789 ∞] (sınırsız)');
         end
 
         function testReportNumbersNeverWriteInf(tc)

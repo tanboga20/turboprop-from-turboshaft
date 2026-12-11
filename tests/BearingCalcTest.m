@@ -139,8 +139,7 @@ classdef BearingCalcTest < matlab.unittest.TestCase
                 tc.verifySubstring(w.action_en, range{2}, type{1});
                 tc.verifySubstring(w.action_tr, sprintf('örneğin %s mm', gbd.ui.fmt(next, 'tr')), type{1});
                 tc.verifySubstring(w.action_en, sprintf('for example %s mm', gbd.ui.fmt(next, 'en')), type{1});
-                tc.verifyFalse(contains(w.action_en, [' ' gbd.ui.fmt(max(bores(bores < in.d_mm)), 'en') ' ']), ...
-                    [type{1} ': ' w.action_en]);
+                verifyNumbers(tc, w, [bores(1), bores(end), in.d_mm, next], type{1});
                 % above the largest bore: no catalogue bearing fits, no bore is offered
                 in.d_mm = bores(end) + 5;
                 out = gbd.calc.bearing.compute(in);
@@ -152,6 +151,7 @@ classdef BearingCalcTest < matlab.unittest.TestCase
                 tc.verifySubstring(w.action_en, 'no catalogue bearing fits', type{1});
                 tc.verifyFalse(contains(w.action_tr, 'örneğin'), [type{1} ': ' w.action_tr]);
                 tc.verifyFalse(contains(w.action_en, 'for example'), [type{1} ': ' w.action_en]);
+                verifyNumbers(tc, w, [bores(1), bores(end), in.d_mm], type{1});
             end
         end
 
@@ -539,6 +539,15 @@ w = W(strcmp({W.code}, code));
 tc.verifyNumElements(w, 1, sprintf('%s on %s', code, field));
 if isscalar(w)
     tc.verifyEqual(w.severity, severity, code);
+end
+end
+
+function verifyNumbers(tc, w, allowed, what)
+% The numbers the action of warning w names, in either language, are among allowed (the
+% catalogue's range, the shaft's bore and the bore advised): no bore below the shaft's.
+for t = {w.action_tr, w.action_en}
+    found = str2double(regexp(t{1}, '\d+', 'match'));
+    tc.verifyTrue(all(ismember(found, allowed)), sprintf('%s: %s', what, t{1}));
 end
 end
 

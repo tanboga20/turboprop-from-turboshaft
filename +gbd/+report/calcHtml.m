@@ -30,12 +30,12 @@ function html = calcHtml(entry, S, in, out, lang)
 lang = checkLang(lang);
 T = texts(lang);
 title = entry.(['title_' lang]);
-cause = gbd.ui.causeOf(isfield(out, 'zero_load') && out.zero_load);
+[cause, value] = gbd.ui.resultCause(out, lang);
 parts = {
     sprintf('<header>\n<p class="kicker">%s</p>\n<h1>%s</h1>\n<p class="summary">%s</p>\n</header>\n', ...
         esc(T.html_kicker), esc(title), esc(out.(['summary_' lang])))
     inputSection(S, in, lang, T)
-    headlineSection(out.headline, lang, T, cause)
+    headlineSection(out.headline, value, lang, T)
     tableSection(T.page_results, {T.page_col_quantity, T.export_col_symbol, T.page_col_value, ...
         T.page_col_unit, T.page_col_method, T.page_col_source}, resultRows(out.rows, lang, cause), [0 0 1 0 0 0])
     tableSection(T.page_checks, {T.page_col_check, T.page_col_state, T.page_col_value, T.page_col_limit, ...
@@ -116,17 +116,11 @@ s = ['<table class="inner"><thead><tr><th class="num">' strjoin(head, '</th><th 
     '</th></tr></thead><tbody>' [body{:}] '</tbody></table>'];
 end
 
-function s = headlineSection(h, lang, T, cause)
-% The main result in the color of its state: its label, its value with its unit (∞ with
-% its reason when it has no bound; the word of its state when it has no value) and the
-% word of its state.
+function s = headlineSection(h, value, lang, T)
+% The main result in the color of its state: its label, its value as the page shows it
+% (gbd.ui.resultCause: with its unit, ∞ with its reason when it has no bound, the word
+% of its state when it has no value) and the word of its state.
 word = T.(['page_state_' h.state]);
-value = word;
-if isfinite(h.value)
-    value = strtrim([gbd.ui.fmt(h.value, lang) ' ' h.unit]);
-elseif isinf(h.value)
-    value = gbd.ui.valueText(h.value, lang, 'Cause', cause, 'Unit', h.unit);
-end
 s = sprintf(['<section class="card headline %s">\n<h2>%s</h2>\n<p class="big">%s: <strong>%s</strong></p>\n' ...
     '<p class="word">%s</p>\n</section>\n'], stateClass(h.state), esc(T.export_headline), ...
     esc(h.(['label_' lang])), esc(value), esc(word));

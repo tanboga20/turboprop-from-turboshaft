@@ -42,9 +42,11 @@ function F = flatRatingOf(S)
 %              stops the user: the engine is found insufficient, or the chosen rating
 %              is below the smallest one; and whenever the line is used (the hottest
 %              day and the airfield given, or a rating chosen) for an engine whose own
-%              corner temperature (15 °C when not given) lies outside the corners of
-%              the fit's models (corner_min to corner_max of gbd.phys.flatRatingData):
-%              k is the slope of those models. Elsewhere the line beyond its data changes no
+%              corner temperature lies above the highest corner of the fit's models
+%              (corner_max of gbd.phys.flatRatingData): k, the slope of those models
+%              taken relative to their highest power, is too shallow there, so the
+%              power on a hot day is optimistic (a corner below them errs on the safe
+%              side, and an assumed 15 °C has its own note). Elsewhere the line beyond its data changes no
 %              decision: below the corner, with the request within the corner power at
 %              the airfield, the engine holds its rating on the hottest day and the
 %              corner of the rating is above the present one, where the data are.
@@ -99,7 +101,7 @@ end
 beyond = any(strcmp(R.status, {'recommended', 'not_needed'})) ...
     && (above(R.T_hot - R.T_isa) || any(above(corners(~isnan(corners)))));
 used = ~isnan(R.T_hot) || ~isnan(R.T_corner_new_dT);       % the line gives a number
-foreign = used && (R.T_c < D.corner_min || R.T_c > D.corner_max);
+foreign = used && R.T_c > D.corner_max;                     % optimistic above the data
 F.notes = R.notes(~strcmp(R.notes, 'flat_outside_fit'));
 if F.extrapolated || F.chosenExtrapolated || beyond || foreign ...
         || (stops && ismember('flat_outside_fit', hot.notes))

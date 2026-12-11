@@ -30,11 +30,7 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(txt, ['%' gbd.ui.fmt(R.pct_min, 'tr', 'Significant', 3, 'Round', 'up')]);
             tc.verifySubstring(txt, '895 kW');                              % the flat-rated power
             tc.verifySubstring(txt, gbd.ui.str('flat_rec_why', 'tr'));      % why the largest
-            % the CT7's own corner, 34 °C, lies below the corners of the fit's models
-            % (gbd.phys.flatRatingData): the result is noted as outside the data
-            D = gbd.phys.flatRatingData();
-            tc.assertLessThan(tc.Tc_ct7, D.corner_min);
-            tc.verifySubstring(txt, gbd.ui.str('flat_outside_fit', 'tr'));
+            tc.verifyFalse(contains(txt, gbd.ui.str('flat_outside_fit', 'tr')));   % sea level
             rec = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, tc.P_req, tc.dT, 0, R.pct_rec);
             tc.verifySubstring(txt, sprintf('ISA+%s °C', gbd.ui.fmt(rec.T_corner_new_dT, 'tr', 'Significant', 3)));
             tc.verifyEqual(char(P.FlatApplyButton.Visible), 'on');
@@ -297,11 +293,7 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(bannerText(P), note);
             tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_banner_extrapolated', 'tr'), ...
                 gbd.ui.fmt(F.rec.T_corner_new_dT, 'tr', 'Significant', 3)));
-            % at 1500 m the corner power is enough (0.846 · 1305 = 1104 kW): no note for
-            % that, with the engine's corner within the corners of the fit's models (the
-            % CT7's own 34 °C is below them, which is noted by itself: testOwnCorner...)
-            D = gbd.phys.flatRatingData();
-            reg.set('T_corner_C', D.corner_min);
+            % at 1500 m the corner power is enough (0.846 · 1305 = 1104 kW): no note
             reg.set('h_TO_m', 1500);
             F = gbd.phys.flatRatingOf(reg.toStruct());
             tc.assertEqual(F.R.status, 'recommended');
@@ -337,17 +329,15 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(bannerText(P), note);
             % the hottest day within the data, the corner of the recommended rating above
             % it: the CT7 for 600 kW on an ISA+20 °C day rates at 600 kW, whose corner,
-            % 34.5 + (1 − 600/1305)/0.011839 = 80.1 °C, is 45.6 °C above its own (the
-            % corner the lowest of the fit's models, so that only this is noted)
+            % 34 + (1 − 600/1305)/0.011839 = 79.6 °C, is 45.6 °C above its own
             reg = studyRegistry();
             gbd.lib.applyEngine(reg, 'ct7_9');
-            reg.set('T_corner_C', D.corner_min);
             reg.set('dT_hot_C', tc.dT);
             reg.set('P_req_kW', 600);
             F = gbd.phys.flatRatingOf(reg.toStruct());
             tc.assertEqual(F.R.status, 'recommended');
-            tc.assertLessThanOrEqual(F.T_hot - D.corner_min, D.dT_fit_max);
-            tc.assertGreaterThan(F.rec.T_corner_new_dT + F.T_isa - D.corner_min, D.dT_fit_max);
+            tc.assertLessThanOrEqual(F.T_hot - tc.Tc_ct7, D.dT_fit_max);
+            tc.assertGreaterThan(F.rec.T_corner_new_dT + F.T_isa - tc.Tc_ct7, D.dT_fit_max);
             tc.verifyTrue(ismember('flat_outside_fit', F.notes));
             % within the data on both: no note (the visual check of the plan, 895 kW)
             reg.set('P_req_kW', tc.P_req);
@@ -442,8 +432,10 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
         function testOwnCornerOutsideTheFit(tc)
             % the slope k comes from models whose corners lie between corner_min and
             % corner_max of gbd.phys.flatRatingData (the PT6A-66 and -67 rows of
-            % data/flat_rating_lapse.csv): an engine whose own corner lies outside them
-            % has the result noted as outside the data, whatever its hottest day
+            % data/flat_rating_lapse.csv), taken relative to their highest power: for an
+            % engine rated to a corner above them it is too shallow (optimistic), so its
+            % result is noted as outside the data, whatever its hottest day; a corner
+            % below them errs on the safe side and is not noted (the CT7's 34 °C)
             D = gbd.phys.flatRatingData();
             L = D.lapse(D.lapse.kind == "point", :);
             tc.verifyEqual([D.corner_min, D.corner_max], [min(L.T_corner_C), max(L.T_corner_C)]);
@@ -451,18 +443,19 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             gbd.lib.applyEngine(reg, 'ct7_9');
             reg.set('P_req_kW', tc.P_req);
             reg.set('dT_hot_C', tc.dT);
-            for T_c = [D.corner_min, (D.corner_min + D.corner_max) / 2, D.corner_max]
+            for T_c = [tc.Tc_ct7, D.corner_min, (D.corner_min + D.corner_max) / 2, D.corner_max]
                 reg.set('T_corner_C', T_c);
                 F = gbd.phys.flatRatingOf(reg.toStruct());
                 tc.verifyFalse(ismember('flat_outside_fit', F.notes), sprintf('%g °C', T_c));
             end
-            for T_c = [D.corner_min - 0.5, D.corner_max + 1]
-                reg.set('T_corner_C', T_c);
-                F = gbd.phys.flatRatingOf(reg.toStruct());
-                tc.verifyTrue(ismember('flat_outside_fit', F.notes), sprintf('%g °C', T_c));
-            end
-            % the CT7's own corner, 34 °C, is below them: the panel and the trace note it
-            reg.set('T_corner_C', tc.Tc_ct7);
+            tc.assertLessThan(tc.Tc_ct7, D.corner_min);
+            % a corner above the highest of the data: noted in the model, the panel and
+            % the trace
+            reg.set('T_corner_C', D.corner_max + 1);
+            F = gbd.phys.flatRatingOf(reg.toStruct());
+            tc.assertEqual(F.R.status, 'recommended');
+            tc.verifyFalse(F.extrapolated);
+            tc.verifyTrue(ismember('flat_outside_fit', F.notes));
             P = page(tc, reg);
             showFlatPanel(P, true);
             note = gbd.ui.str('flat_outside_fit', 'tr');

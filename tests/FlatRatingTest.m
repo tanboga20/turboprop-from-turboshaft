@@ -47,6 +47,7 @@ classdef FlatRatingTest < matlab.unittest.TestCase
             P_req = tc.P_ct7 * (1 - 0.5 * D.pct_threshold / 100);
             R = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, P_req, 0, 0, NaN);
             tc.verifyTrue(R.status == "not_needed");
+            tc.verifyTrue(isnan(R.pct_rec));                % no rating recommended
         end
 
         function testMissingInputsNeedThem(tc)

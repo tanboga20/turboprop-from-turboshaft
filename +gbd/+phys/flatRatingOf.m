@@ -6,7 +6,14 @@ function F = flatRatingOf(S)
 %   given ([] or NaN) is NaN (gbd.params.numberOf). F is a struct:
 %     engine   true when the engine's take-off power is given; the fields below are
 %              those of gbd.phys.flatRating only then (R and rec empty otherwise)
-%     R        gbd.phys.flatRating of the engine, the aircraft and the chosen rating
+%     R        gbd.phys.flatRating of the engine, the aircraft and the chosen rating, its
+%              recommended rating R.pct_rec at most the upper bound of the input
+%              flat_pct (gbd.params.definitions), so that the app accepts it: at that
+%              bound the flat-rated power is above the power the aircraft needs. NaN
+%              when that bound is below the smallest rating R.pct_min (no rating the
+%              input allows holds the power on the hottest day)
+%     pct_hi   the upper end of the allowed range of ratings: R.pct_max, at most the
+%              upper bound of flat_pct; NaN without the power the aircraft needs
 %     rec      gbd.phys.flatRating at the recommended rating R.pct_rec, whose P_rated and
 %              T_corner_new_dT the engine's page names with it; [] when there is none
 %     pct      the chosen rating [%], NaN for none
@@ -33,15 +40,24 @@ function F = flatRatingOf(S)
 %              gbd.phys.flatRatingData); or, with the hottest day outside the data of
 %              the fit (gbd.phys.flatRating with no rating notes it), a verdict that
 %              stops the user: the engine is found insufficient, or the chosen rating
-%              is below the smallest one. Elsewhere the line beyond its data changes no
+%              is below the smallest one; and whenever the line is used (the hottest
+%              day and the airfield given, or a rating chosen) for an engine whose own
+%              corner temperature (15 °C when not given) lies outside the corners of
+%              the fit's models (corner_min to corner_max of gbd.phys.flatRatingData):
+%              k is the slope of those models. Elsewhere the line beyond its data changes no
 %              decision: below the corner, with the request within the corner power at
 %              the airfield, the engine holds its rating on the hottest day and the
 %              corner of the rating is above the present one, where the data are.
 
+persistent top                                              % the upper bound of flat_pct [%]
+if isempty(top)
+    defs = gbd.params.definitions();
+    top = defs(strcmp({defs.id}, 'flat_pct')).hi;
+end
 P_c = gbd.params.numberOf(S, 'P_TO_kW');
-F = struct('engine', ~isnan(P_c), 'R', [], 'rec', [], 'pct', gbd.params.numberOf(S, 'flat_pct'), ...
-    'T_isa', NaN, 'T_hot', NaN, 'delta', NaN, 'P_th_hot', NaN, 'extrapolated', false, ...
-    'chosenExtrapolated', false, 'notes', {{}});
+F = struct('engine', ~isnan(P_c), 'R', [], 'pct_hi', NaN, 'rec', [], ...
+    'pct', gbd.params.numberOf(S, 'flat_pct'), 'T_isa', NaN, 'T_hot', NaN, 'delta', NaN, ...
+    'P_th_hot', NaN, 'extrapolated', false, 'chosenExtrapolated', false, 'notes', {{}});
 if ~F.engine
     return
 end
@@ -50,6 +66,15 @@ P_req = gbd.params.numberOf(S, 'P_req_kW');
 dT = gbd.params.numberOf(S, 'dT_hot_C');
 h = gbd.params.numberOf(S, 'h_TO_m');
 R = gbd.phys.flatRating(P_c, T_c, P_req, dT, h, F.pct);
+if ~isnan(R.pct_max)                                        % min would drop a NaN
+    F.pct_hi = min(R.pct_max, top);
+end
+if R.pct_rec > top                                          % a rating the input accepts
+    R.pct_rec = top;
+    if top < R.pct_min
+        R.pct_rec = NaN;
+    end
+end
 F.R = R;
 if ~isnan(R.pct_rec)
     F.rec = gbd.phys.flatRating(P_c, T_c, P_req, dT, h, R.pct_rec);
@@ -73,8 +98,10 @@ if ~isempty(F.rec)
 end
 beyond = any(strcmp(R.status, {'recommended', 'not_needed'})) ...
     && (above(R.T_hot - R.T_isa) || any(above(corners(~isnan(corners)))));
+used = ~isnan(R.T_hot) || ~isnan(R.T_corner_new_dT);       % the line gives a number
+foreign = used && (R.T_c < D.corner_min || R.T_c > D.corner_max);
 F.notes = R.notes(~strcmp(R.notes, 'flat_outside_fit'));
-if F.extrapolated || F.chosenExtrapolated || beyond ...
+if F.extrapolated || F.chosenExtrapolated || beyond || foreign ...
         || (stops && ismember('flat_outside_fit', hot.notes))
     F.notes{end + 1} = 'flat_outside_fit';
 end

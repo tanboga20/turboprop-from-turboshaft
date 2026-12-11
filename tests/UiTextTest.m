@@ -149,6 +149,13 @@ classdef UiTextTest < matlab.unittest.TestCase
             % whole numbers and argument commas stay in both languages
             tc.verifyEqual(gbd.ui.texText('\omega_{out} = \frac{2\pi\,n_{out}}{60}', 'tr'), 'ω_out = (2π n_out)/60');
             tc.verifyEqual(gbd.ui.texText('T_{design} = \max(T_{TO},\, T_{lim})', 'tr'), 'T_design = max(T_TO, T_lim)');
+            % delta and Delta as letters; the argument of a function keeps its parentheses
+            % before a slash: p(h_TO)/p_0, the pressure at the airfield over that at sea level
+            defs = gbd.params.definitions();
+            tex = defs(strcmp({defs.id}, 'flat_pct_min')).formula_tex;
+            tc.verifyEqual(gbd.ui.texText(tex, 'en'), ['r_flat,min = max(0, 100 (1 - P_hot/P_TO)), ' ...
+                'P_hot = min(P_TO, δ P_TO (1 - k (T_ISA + ΔT_hot - T_c))), δ = p(h_TO)/p_0']);
+            tc.verifyEqual(gbd.ui.texText('x = (a)/b', 'en'), 'x = a/b');
             tc.verifyEqual(gbd.ui.texText('V = \frac{V_{cruise}}{3.6}', 'tr'), 'V = V_cruise/3,6');
             tc.verifyEqual(gbd.ui.texText('V = \frac{V_{cruise}}{3.6}', 'en'), 'V = V_cruise/3.6');
             % every formula of the definitions reads as text, without LaTeX commands

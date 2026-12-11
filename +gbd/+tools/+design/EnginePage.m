@@ -486,7 +486,11 @@ classdef EnginePage < gbd.tools.Page
             end
             setIf(h, 'Value', inputText(v, lang));
             [lo, hi] = gbd.params.rangeOf(reg, d.id);
-            setIf(P.Ranges.(d.id), 'Text', sprintf('%s – %s', bound(lo, 'up', lang), bound(hi, 'down', lang)));
+            if lo > hi                          % no value fits: the inputs behind it must change
+                setIf(P.Ranges.(d.id), 'Text', gbd.ui.str('ui_range_empty', lang));
+            else
+                setIf(P.Ranges.(d.id), 'Text', sprintf('%s – %s', bound(lo, 'up', lang), bound(hi, 'down', lang)));
+            end
         end
 
         function refreshStep(P, k, open, complete, C)
@@ -625,8 +629,10 @@ classdef EnginePage < gbd.tools.Page
         function [paragraphs, kind] = bannerText(P, F, S, lang)
             % The paragraphs (HTML, each a <p>) of the banner for the flat rating F of the
             % values S in lang, and its kind: 'recommended', 'stop' (the engine falls
-            % short), 'info' (the hottest day is not given) or '' for no banner (no
-            % engine, no power needed, no rating needed).
+            % short, or no rating the input allows holds the power on the hottest day),
+            % 'info' (the hottest day is not given) or '' for no banner (no engine, no
+            % power needed, no rating needed). The ends of the range are rounded inward
+            % and the hottest day a rating holds down, so a value read off is allowed.
             paragraphs = {};
             kind = '';
             if ~F.engine || any(strcmp(F.R.status, {'needs_request', 'not_needed'}))
@@ -635,30 +641,45 @@ classdef EnginePage < gbd.tools.Page
             R = F.R;
             T = gbd.ui.str(lang);
             f = @(x) gbd.ui.fmt(x, lang);
-            pct = @(x) gbd.ui.fmt(x, lang, 'Significant', 3);     % percents and the
-            dT = @(x) gbd.ui.fmt(x, lang, 'Significant', 3);      % hottest day, 3 digits
+            % percents and the hottest day, 3 digits; the ends of a range and the
+            % hottest day a rating holds rounded inward, so a value read off is allowed
+            pct = @(x, direction) gbd.ui.fmt(x, lang, 'Significant', 3, 'Round', direction);
+            dT = @(x) gbd.ui.fmt(x, lang, 'Significant', 3, 'Round', 'down');
             esc = @gbd.ui.esc;
             switch R.status
                 case 'recommended'
-                    kind = 'recommended';
-                    % the range, the recommended rating and why it is the largest; a
-                    % hottest day the line gives only below the corner is marked so
-                    paragraphs{1} = [sprintf(T.flat_banner_recommended, pct(R.pct_min), ...
-                        pct(R.pct_max), pct(R.pct_rec), f(F.rec.P_rated), dT(F.rec.T_corner_new_dT)), ...
-                        ' ' T.flat_rec_why];
-                    if F.extrapolated
-                        paragraphs{1} = [paragraphs{1} ' ' ...
-                            sprintf(T.flat_banner_extrapolated, dT(F.rec.T_corner_new_dT))];
+                    if isnan(R.pct_rec)
+                        % no rating the input allows holds the power on the hottest day
+                        kind = 'stop';
+                        paragraphs{1} = esc(sprintf(T.flat_banner_above_input, ...
+                            pct(R.pct_min, 'up'), pct(F.pct_hi, 'down')));
+                        % a corner from the engine library is certified data (fixList)
+                        ids = {'T_corner_C', 'dT_hot_C', 'h_TO_m', 'engine_id'};
+                        if startsWith(P.Model.Reg.source('T_corner_C'), 'kütüphane:')
+                            ids(1) = [];
+                        end
+                        paragraphs{2} = sprintf(esc(T.flat_banner_change), linkList(P, ids, lang));
+                    else
+                        kind = 'recommended';
+                        % the range, the recommended rating and why it is the largest;
+                        % a hottest day the line gives only below the corner is marked so
+                        paragraphs{1} = [sprintf(T.flat_banner_recommended, pct(R.pct_min, 'up'), ...
+                            pct(F.pct_hi, 'down'), pct(R.pct_rec, 'down'), f(F.rec.P_rated), ...
+                            dT(F.rec.T_corner_new_dT)), ' ' T.flat_rec_why];
+                        if F.extrapolated
+                            paragraphs{1} = [paragraphs{1} ' ' ...
+                                sprintf(T.flat_banner_extrapolated, dT(F.rec.T_corner_new_dT))];
+                        end
+                        paragraphs{1} = esc(paragraphs{1});
                     end
-                    paragraphs{1} = esc(paragraphs{1});
                     if ~isnan(R.T_corner_new_dT)
-                        paragraphs{2} = sprintf(T.flat_banner_chosen, pct(F.pct), f(R.P_rated), ...
-                            dT(R.T_corner_new_dT));
+                        paragraphs{end + 1} = sprintf(T.flat_banner_chosen, pct(F.pct, 'nearest'), ...
+                            f(R.P_rated), dT(R.T_corner_new_dT));
                         if F.chosenExtrapolated
-                            paragraphs{2} = [paragraphs{2} ' ' ...
+                            paragraphs{end} = [paragraphs{end} ' ' ...
                                 sprintf(T.flat_banner_extrapolated, dT(R.T_corner_new_dT))];
                         end
-                        paragraphs{2} = esc(paragraphs{2});
+                        paragraphs{end} = esc(paragraphs{end});
                     end
                 case 'insufficient'
                     kind = 'stop';

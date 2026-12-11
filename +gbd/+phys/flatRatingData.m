@@ -6,6 +6,8 @@ function D = flatRatingData()
 %                       relative to the rated power [1/°C]: P_th = P_c (1 - k (T - T_c))
 %     R2                coefficient of determination of the fit k comes from [-]
 %     dT_fit_min, dT_fit_max   the range of T - T_c the fit's data covers [°C]
+%     corner_min, corner_max   the range of the corner temperatures T_c of the fit's
+%                       models (its rows of kind "point") [°C]
 %     pct_threshold     the smallest rating reduction worth recommending [%]
 %     pct_examples_max  the largest reduction of the real examples [%]
 %     p0                the reference pressure of the pressure ratio delta = p/p0 [Pa]
@@ -32,6 +34,8 @@ if isempty(cached)
     result = @(kind) L.value(L.kind == kind);
     cached = struct('k', result("k"), 'R2', result("R2"), ...
         'dT_fit_min', result("dT_fit_min"), 'dT_fit_max', result("dT_fit_max"), ...
+        'corner_min', min(L.T_corner_C(L.kind == "point")), ...
+        'corner_max', max(L.T_corner_C(L.kind == "point")), ...
         'pct_threshold', result("pct_threshold"), 'p0', result("p0"), ...
         'pct_examples_max', max(E.derating_pct), 'lapse', L, 'examples', E);
 end

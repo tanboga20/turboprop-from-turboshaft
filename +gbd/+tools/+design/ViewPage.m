@@ -43,7 +43,8 @@ classdef ViewPage < gbd.tools.Page
 %   line says so. A timer draws MOTION_RATE frames a second, in a visible window only;
 %   it stops when the page is left (shown(P, false)) and when the window closes. A new
 %   drawing gets a new animator, from the drawing as drawn, and goes on playing; a
-%   result without a design stops the playing.
+%   result without a design, or a drawing without a motion (a draw that gives none),
+%   stops the playing and leaves the button off.
 %
 %   Besides the methods of gbd.tools.Page:
 %     render(P, res, stale)   the drawing of res ([] for none) with its fitted camera,
@@ -413,7 +414,9 @@ classdef ViewPage < gbd.tools.Page
                 ax.DataAspectRatio = ax.DataAspectRatio;    % kept as drawn: the camera's space
                 P.Cam = fittedCamera(P, lights);
                 applyCamera(P);
-                P.Animator = gbd.viz.Animator(ax, p.motion);
+                if isfield(p, 'motion') && ~isempty(p.motion)   % a drawing with no motion plays none
+                    P.Animator = gbd.viz.Animator(ax, p.motion);
+                end
             end
             if isempty(P.Animator)
                 pause(P);

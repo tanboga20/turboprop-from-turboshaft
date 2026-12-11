@@ -8,7 +8,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   run history in file ('' keeps it in memory only). Without it a visible window keeps
 %   it in the user's file, <LOCALAPPDATA>/GearboxDesigner/history.mat (under tempdir when
 %   that folder is not set), and a hidden one in memory only, so tests and the self-test
-%   of the executable never touch it. It starts in Turkish; English is the second language.
+%   of the executable never touch it. GearboxDesigner(..., 'SettingsFile', file) and
+%   GearboxDesigner(..., 'RecoveryFolder', folder) keep the settings of the window and
+%   the recovery copy of the work there ('' for none); without them a visible window
+%   keeps them in the user's folder (settings.json and recovery/ beside the history),
+%   a hidden one nowhere. GearboxDesigner(..., 'ChoiceFcn', f) sets ChoiceFcn before
+%   the window asks about a recovery copy at its start (tests). It starts in Turkish;
+%   English is the second language.
 %   Opened from the repository folder without gbd_setup (the legacy sizing not on the
 %   path), it runs gbd_setup itself; the executable has its path built in.
 %
@@ -147,6 +153,40 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   the files of data/strings, gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
 %   typed numbers are read with gbd.ui.parseNum).
 %
+%   The project is the work of the window in one file (gbd.project, .rgbproj.json):
+%   every input of the design with its source, the inputs of each tool and the tool
+%   open; never a result. The Project tool (reports.project, ProjectPage) shows its
+%   file and state and has New, Open, Save and Save as. Opening a file empties the
+%   parameter model and enters the inputs of the file with their sources, computes the
+%   design again when it can be computed, writes each tool's inputs to the context,
+%   computes the result of each calculator (its compute), passes the inputs to the
+%   pages built (setInputs) and opens the file's last tool; a tool the catalog lacks,
+%   an input the definitions lack, a value they refuse and a field the format does not
+%   know are left out with a note in the status bar; a file that cannot be taken (no
+%   project, a newer format) is a red message and the work stays as it was. The work
+%   has changed when the canonical text of its inputs and tools (gbd.project.encode
+%   without the language and the last tool, which are a view of the work, not work)
+%   differs from that of the file last saved or opened, or of a fresh window. With
+%   changed work, closing the window, New and Open ask first (ChoiceFcn): Kaydet (a
+%   file dialog given up stops the action), Kaydetme, or Vazgeç, which changes nothing.
+%   Saving completes the name to .rgbproj.json; when that file exists and is not the
+%   name the file dialog confirmed (nor the project's own file), the window asks before
+%   writing in its place (Üzerine yaz or Vazgeç).
+%   A window with a recovery folder writes the project to its own recovery copy there,
+%   recovery-<process id>-<time stamp>.rgbproj.json (RecoveryFile: the name records the
+%   process that owns it), every 60 s (a timer) while the work has changed and differs
+%   from the copy written; saving, New, Open and a clean close (requestClose) delete
+%   that copy only. At the start the copies whose owner process is no longer running
+%   (a window that ended without closing) are offered, newest first: Kurtar opens one
+%   as unsaved, changed work, which becomes this window's copy; Sil deletes it; Sonra
+%   leaves it as it is for the next start. The copy of a window still open is never
+%   offered, deleted or written over. A window with a settings file opens on the tool, the menu state,
+%   the collapsed groups and the position it was closed with (gbd.io.readSettings: a
+%   damaged file is renamed .bad, which the status bar says once; a position on no
+%   screen gives the default) and writes them when it closes. The title bar's
+%   "Hakkında" opens the About window (gbd.tools.AboutDialog): the version, the release
+%   notes and the error report of LastError with the settings file.
+%
 %   Public methods (test hooks):
 %     setValue(app, id, v)          enters a value as the user would: a number, a row of
 %                                   numbers or a choice; [] clears it. Errors of the
@@ -217,6 +257,26 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %                                   report/report.pdf; file '' when it was not printed
 %                                   (the HTML stays, the message of the outputs says
 %                                   why in red); refused as exportReport is
+%   The project, the window's closing and the About window:
+%     newProject(app)               a fresh project, after the question on changed work
+%     openProject(app, file)        the project file opened, after that question; without
+%                                   file the user is asked for one (askOpenFile)
+%     file = saveProject(app, file) the project written to file, else to its file, else
+%                                   to one asked for (askSaveFile); '' when none is
+%                                   given, another file in its place is not to be
+%                                   replaced or it cannot be written (the status bar
+%                                   says why). The file name ends in .rgbproj.json
+%     file = saveProjectAs(app)     the project written to a file asked for
+%     tf = projectChanged(app)      the work changed since it was saved or opened
+%     f = projectFile(app)          the file of the project, '' before one
+%     requestClose(app)             what closing the window does (its CloseRequestFcn):
+%                                   the question on changed work, then the settings
+%                                   written, the window's recovery copy deleted, the
+%                                   window gone
+%     writeRecoveryNow(app)         what the timer does: its recovery copy written when
+%                                   the work changed and differs from the copy
+%     D = aboutDialog(app)          the About window (gbd.tools.AboutDialog) with
+%                                   LastError and the settings file
 %   The shell (test hooks):
 %     openTool(app, id)             opens tool id (gbd:shell:tool for an id of no tool)
 %     id = currentTool(app)         the open tool
@@ -256,8 +316,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   pageCallback(app, fcn) runs fcn for a callback of a result page (a trace step
 %   chosen): its error is the red status line under Compute, as one of the language
 %   drop-down, until this or another such callback goes through.
-%   The shell's components are read-only properties (MenuButton, SearchButton, Menu,
-%   SearchField, SearchList, PageTitle, StatusBar and StatusSlots); those of the pages
+%   The shell's components are read-only properties (MenuButton, SearchButton,
+%   AboutButton, Menu, SearchField, SearchList, PageTitle, StatusBar and StatusSlots);
+%   those of the pages
 %   are dependent ones, reading one builds its page when it is not yet built:
 %   StepPanels, StepStatus, MessageLabels, ConflictViews, Fields, Units, Ranges,
 %   PropellerDropDown, ExampleDropDown, StatusLabel, ComputeButton,
@@ -286,7 +347,13 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %   or a press from, ClockFcn (default the time now) what the status bar reads the time
 %   of a result from, and ClipboardFcn (clipboard), SaveFileFcn (uiputfile), OpenFileFcn
 %   (uigetfile) and PdfFcn (gbd.report.printPdf) what copyText, askSaveFile, askOpenFile
-%   and printPdf act through: tests replace them.
+%   and printPdf act through, and ChoiceFcn what the questions on changed work, on a
+%   file to replace and on a recovery copy ask with: k = f(text, options), the number
+%   of the option chosen; empty (default) asks with uiconfirm, or, in a hidden window,
+%   which cannot ask, takes the last option (Vazgeç, Sonra): tests replace them. Hidden
+%   and read-only are SettingsFile and RecoveryFolder ('' for none), RecoveryFile (the
+%   window's own recovery copy, '' without a folder) and RecoveryTimer (the timer of
+%   the recovery copy, [] without a recovery folder).
 %   FORMULA_WIDTH is the widest formula line of the trace (TracePage's), HIGHLIGHT_COLOR
 %   the color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME,
 %   VIEW_ZOOM_RANGE, VIEW_ELEVATION and VIEW_DOUBLE_CLICK those of the mouse control of
@@ -298,6 +365,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
         LanguageDropDown
         MenuButton              % the title bar's button that collapses the menu (Ctrl+B)
         SearchButton            % the title bar's button that opens or closes the search (Ctrl+K)
+        AboutButton             % the title bar's "Hakkında": the About window
         Menu                    % uitree: a node per group, under it a node per tool
         SearchField             % the text of the search, over the list of its tools
         SearchList              % the tools found, in place of the menu while searching
@@ -367,6 +435,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
 
     properties (SetAccess = private, Hidden)
         ProgressLog = {}        % the codes the progress of the last run named, in order
+        SettingsFile = ''       % the settings file of the window, '' for none
+        RecoveryFolder = ''     % the folder of the recovery copy, '' for none
+        RecoveryFile = ''       % the window's own recovery copy in it, '' for none
+        RecoveryTimer = []      % writes the recovery copy every 60 s; [] without a folder
     end
 
     properties (Hidden)
@@ -382,6 +454,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
         SaveFileFcn = @uiputfile                % askSaveFile: (filter, title, name)
         OpenFileFcn = @uigetfile                % askOpenFile: (filter, title)
         PdfFcn = @gbd.report.printPdf           % printPdf: (htmlFile, pdfFile)
+        ChoiceFcn = []          % k = f(text, options): the questions on changed work and
+                                % on a recovery copy; [] asks with uiconfirm
     end
 
     properties (Constant)
@@ -435,6 +509,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
                                 % language, and its tone
         ResultVersion = 0       % counts the results shown and dropped
         DesignSeen = [0 0]      % ResultVersion and staleness the pages were last told of
+        ProjectPath = ''        % the file of the project, '' before one is saved or opened
+        SavedWork = ''          % the canonical text of the work saved or opened (workText)
+        RecoveryWork = ''       % that of the recovery copy last written, '' for none
+        CollapsedGroups = cell(1, 0)    % the groups of the menu the user collapsed
+        About = []              % the About window last opened
     end
 
     properties (Constant, Access = private)
@@ -459,6 +538,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
         STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
             'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
         START_TOOL = 'design.engine'
+        PROJECT_EXT = '.rgbproj.json'       % the extension of a project file
+        RECOVERY_NAME = '^recovery-(\d+)-\d+\.rgbproj\.json$'   % a recovery copy: its owner's process id
+        RECOVERY_PERIOD = 60                % seconds between two looks at the work
     end
 
     % ================================================================ public
@@ -469,6 +551,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             p.addParameter('FeaFolder', '');        % '' for the app's own FEA set
             p.addParameter('HistoryFile', '');      % '' keeps the history in memory only
             p.addParameter('Tools', []);            % [] for gbd.tools.catalog()
+            p.addParameter('SettingsFile', '');     % '' reads and writes no settings
+            p.addParameter('RecoveryFolder', '');   % '' writes no recovery copy
+            p.addParameter('ChoiceFcn', []);        % [] asks with uiconfirm
             p.parse(varargin{:});
             if ~isdeployed && exist('rgb_search', 'file') ~= 2
                 gbd_setup();                        % opened without it: the legacy sizing
@@ -488,9 +573,25 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.ToolResults = containers.Map('KeyType', 'char', 'ValueType', 'any');
             app.StatusMessage = struct('text', @(lang) gbd.ui.str('shell_status_ready', lang), ...
                 'tone', 'info');
+            visible = strcmp(char(p.Results.Visible), 'on');
             app.HistoryFile = char(p.Results.HistoryFile);
-            if any(strcmp(p.UsingDefaults, 'HistoryFile')) && strcmp(char(p.Results.Visible), 'on')
-                app.HistoryFile = defaultHistoryFile();     % the user's, for a visible window
+            app.SettingsFile = char(p.Results.SettingsFile);
+            app.RecoveryFolder = char(p.Results.RecoveryFolder);
+            if visible                              % the user's files, for a visible window
+                if any(strcmp(p.UsingDefaults, 'HistoryFile'))
+                    app.HistoryFile = fullfile(userFolder(), 'history.mat');
+                end
+                if any(strcmp(p.UsingDefaults, 'SettingsFile'))
+                    app.SettingsFile = fullfile(userFolder(), 'settings.json');
+                end
+                if any(strcmp(p.UsingDefaults, 'RecoveryFolder'))
+                    app.RecoveryFolder = fullfile(userFolder(), 'recovery');
+                end
+            end
+            app.ChoiceFcn = p.Results.ChoiceFcn;
+            if ~isempty(app.RecoveryFolder)         % its own copy: process id, time, chance
+                app.RecoveryFile = fullfile(app.RecoveryFolder, sprintf('recovery-%d-%s%04d.rgbproj.json', ...
+                    processId(), char(datetime('now', 'Format', 'yyyyMMddHHmmssSSS')), randi([0 9999])));
             end
             app.History = gbd.history.read(app.HistoryFile, app.HISTORY_SIZE);
             app.HistorySynced = historyKeys(app.History);
@@ -507,14 +608,39 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Examples = gbd.lib.examples();
             createComponents(app);
             registerApp(app, app.UIFigure);
-            openTool(app, app.START_TOOL);          % its page built and filled (fillPage)
+            settings = gbd.io.readSettings(app.SettingsFile);
+            applySettings(app, settings);           % its last tool built and filled (fillPage)
+            app.SavedWork = workText(app);          % a fresh window: nothing changed
+            if settings.recovered
+                bad = [app.SettingsFile '.bad'];
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_settings_bad', lang), bad), ...
+                    'error');
+            end
             app.UIFigure.Visible = char(p.Results.Visible);
+            if ~isempty(app.RecoveryFolder)
+                offerRecovery(app);
+                app.RecoveryTimer = timer('Name', 'GearboxDesigner recovery', ...
+                    'ExecutionMode', 'fixedSpacing', 'Period', app.RECOVERY_PERIOD, ...
+                    'StartDelay', app.RECOVERY_PERIOD, 'BusyMode', 'drop', ...
+                    'TimerFcn', @(~, ~) onRecoveryTimer(app));
+                start(app.RecoveryTimer);
+            end
             if nargout == 0
                 clear app
             end
         end
 
         function delete(app)
+            % The window gone, with its timer and its About window; nothing is asked or
+            % written (requestClose does that).
+            t = app.RecoveryTimer;
+            if ~isempty(t) && isvalid(t)
+                stop(t);
+                delete(t);
+            end
+            if ~isempty(app.About) && isvalid(app.About)
+                delete(app.About);
+            end
             if ~isempty(app.UIFigure) && isvalid(app.UIFigure)
                 delete(app.UIFigure);
             end
@@ -1005,6 +1131,137 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
     end
 
+    % ================================================================ the project
+    methods (Access = public)
+        function newProject(app)
+            % A fresh project after the question on changed work: every input as in a
+            % fresh window, no tool inputs or results, no file; the history stays.
+            if app.Busy || ~resolveUnsaved(app)
+                return
+            end
+            resetInputs(app);
+            refresh(app);
+            clearToolInputs(app);
+            app.ProjectPath = '';
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            setJobStatus(app, @(lang) gbd.ui.str('project_status_new', lang), 'info');
+            refreshProjectPage(app);
+        end
+
+        function openProject(app, file)
+            % The project file opened, after the question on changed work; without file
+            % the user is asked for one. A file that cannot be taken is a red message in
+            % the status bar and changes nothing.
+            if app.Busy || ~resolveUnsaved(app)
+                return
+            end
+            if nargin < 2 || isempty(file)
+                file = askOpenFile(app, app.PROJECT_EXT);
+                if isempty(file)
+                    return
+                end
+            end
+            file = char(file);
+            try
+                [P, notes] = gbd.project.read(file, app.Lang);
+            catch err
+                if ~startsWith(err.identifier, 'gbd:project:')
+                    rethrow(err);
+                end
+                why = readFailure(file, err);   % in both languages
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_open_failed', lang), why.(lang)), ...
+                    'error');
+                return
+            end
+            [notes, failed] = applyProject(app, P, notes);
+            app.ProjectPath = file;
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            [~, name, ext] = fileparts(file);
+            projectStatus(app, 'project_status_opened', [name ext], notes, failed);
+            refreshProjectPage(app);
+        end
+
+        function file = saveProject(app, file)
+            % The project written to file, else to its file, else to a file asked for
+            % (saveProjectAs); '' when none is given, a file in its place is not to be
+            % replaced, or it cannot be written (the status bar says why).
+            if nargin >= 2 && ~isempty(file)
+                file = writeProject(app, char(file), {app.ProjectPath});
+            elseif ~isempty(app.ProjectPath)
+                file = writeProject(app, app.ProjectPath, {app.ProjectPath});
+            else
+                file = saveProjectAs(app);
+            end
+        end
+
+        function file = saveProjectAs(app)
+            % The project written to a file asked for; '' when given up or not written.
+            file = '';
+            chosen = askProjectFile(app);
+            if ~isempty(chosen)
+                file = writeProject(app, chosen, {app.ProjectPath, chosen});
+            end
+        end
+
+        function tf = projectChanged(app)
+            % The work (the inputs of the design and the tools) differs from that of the
+            % file last saved or opened, or of a fresh window.
+            tf = ~strcmp(workText(app), app.SavedWork);
+        end
+
+        function f = projectFile(app)
+            f = app.ProjectPath;
+        end
+
+        function requestClose(app)
+            % Closing the window: the question on changed work (Vazgeç keeps it open, a
+            % file dialog given up after Kaydet too), then the settings written, the
+            % recovery copy deleted and the window gone.
+            if ~resolveUnsaved(app)
+                return
+            end
+            if ~isempty(app.SettingsFile)
+                try
+                    gbd.io.writeSettings(app.SettingsFile, currentSettings(app));
+                catch
+                end
+            end
+            deleteRecovery(app);
+            delete(app);
+        end
+
+        function writeRecoveryNow(app)
+            % The project written to the window's own recovery copy (RecoveryFile) when
+            % the work changed and is not what the copy holds already; nothing without a
+            % recovery folder. Another window's copy is never written.
+            if isempty(app.RecoveryFolder) || ~projectChanged(app)
+                return
+            end
+            work = workText(app);
+            if strcmp(work, app.RecoveryWork) && isfile(app.RecoveryFile)
+                return
+            end
+            if ~isfolder(app.RecoveryFolder)
+                mkdir(app.RecoveryFolder);
+            end
+            gbd.project.write(app.RecoveryFile, projectData(app));
+            app.RecoveryWork = work;
+        end
+
+        function D = aboutDialog(app)
+            % The About window: the version, the release notes and the error report of
+            % LastError with the settings file; hidden in a hidden window.
+            if ~isempty(app.About) && isvalid(app.About)
+                delete(app.About);
+            end
+            D = gbd.tools.AboutDialog(app, app.LastError, app.SettingsFile, ...
+                'Visible', char(app.UIFigure.Visible));
+            app.About = D;
+        end
+    end
+
     % ================================================================ the context API
     % What a page reaches the window by (StubContext stands in for it in the tests).
     methods (Access = public)
@@ -1488,7 +1745,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % The shell: the title bar, the menu column beside the content area, the
             % status bar. The pages come later, each in its panel (toolPage).
             fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
-            fig.CloseRequestFcn = @(~, ~) delete(app);
+            fig.CloseRequestFcn = @(~, ~) onCloseRequest(app);   % the question on changed work
             fig.WindowKeyPressFcn = @(~, e) onKey(app, e);
             % the mouse of the 3-D view: its page acts on it only (viewPress)
             fig.WindowButtonDownFcn = @(f, ~) viewPress(app, f.CurrentPoint, f.SelectionType);
@@ -1499,8 +1756,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
             main = uigridlayout(fig, [3 1], 'RowHeight', {56, '1x', 24}, 'Padding', [0 0 0 0], ...
                 'RowSpacing', 0, 'BackgroundColor', app.BG);
 
-            % ---- title bar: the menu button, the HTML header, the search, the language
-            top = uigridlayout(main, [1 4], 'ColumnWidth', {52, '1x', 150, 140}, 'Padding', [0 0 0 0], ...
+            % ---- title bar: the menu button, the HTML header, the search, About, the language
+            top = uigridlayout(main, [1 5], 'ColumnWidth', {52, '1x', 150, 112, 140}, 'Padding', [0 0 0 0], ...
                 'ColumnSpacing', 0, 'BackgroundColor', app.HEAD);
             box = uigridlayout(top, [1 1], 'Padding', [10 12 6 12], 'BackgroundColor', app.HEAD);
             app.MenuButton = uibutton(box, 'Text', '≡', 'FontSize', 18, 'FontWeight', 'bold', ...
@@ -1513,6 +1770,11 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 'BackgroundColor', [0.180 0.310 0.471], 'ButtonPushedFcn', @(~, ~) shortcut(app, 'ctrl+k'));
             bindText(app, app.SearchButton, 'Text', 'shell_search');
             bindText(app, app.SearchButton, 'Tooltip', 'shell_search_tip');
+            box = uigridlayout(top, [1 1], 'Padding', [0 14 6 14], 'BackgroundColor', app.HEAD);
+            app.AboutButton = uibutton(box, 'FontColor', app.WHITE, ...
+                'BackgroundColor', [0.180 0.310 0.471], 'ButtonPushedFcn', @(~, ~) onAbout(app));
+            bindText(app, app.AboutButton, 'Text', 'project_about_button');
+            bindText(app, app.AboutButton, 'Tooltip', 'project_about_button_tip');
             box = uigridlayout(top, [1 1], 'Padding', [10 14 18 14], 'BackgroundColor', app.HEAD);
             app.LanguageDropDown = uidropdown(box, 'ItemsData', {'tr', 'en'}, 'Value', 'tr', ...
                 'Items', {gbd.ui.str('ui_lang_tr', 'tr'), gbd.ui.str('ui_lang_en', 'tr')}, ...
@@ -1552,7 +1814,9 @@ classdef GearboxDesigner < matlab.apps.AppBase
             % The menu: a node per group of the catalog that has tools, in the order of
             % GROUPS, under it a node per tool; NodeData the id of either. Expanded.
             app.Menu = place(uitree(side, 'FontSize', 13, ...
-                'SelectionChangedFcn', @(~, e) onMenuSelected(app, e)), 2, 1);
+                'SelectionChangedFcn', @(~, e) onMenuSelected(app, e), ...
+                'NodeCollapsedFcn', @(~, e) onGroupToggled(app, e.Node, true), ...
+                'NodeExpandedFcn', @(~, e) onGroupToggled(app, e.Node, false)), 2, 1);
             app.MenuNodes = containers.Map('KeyType', 'char', 'ValueType', 'any');
             groups = gobjects(1, 0);
             for g = app.GROUPS
@@ -1882,6 +2146,368 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
     end
 
+    % ================================================================ project, settings, recovery
+    methods (Access = private)
+        function P = projectData(app)
+            % The project of the window (gbd.project.encode): every input of the design
+            % with its value ([] for one not given) and source, the inputs of each tool
+            % the context holds, the language and the open tool.
+            inputs = struct();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                v = app.Reg.value(d.id);
+                if isnumeric(v) && isscalar(v) && isnan(v)
+                    v = [];                         % an optional input not given
+                end
+                inputs.(d.id) = struct('value', {v}, 'source', char(app.Reg.source(d.id)));
+            end
+            tools = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            for id = reshape(keys(app.ToolInputs), 1, [])
+                S = app.ToolInputs(id{1});
+                if isstruct(S) && isscalar(S)
+                    tools(id{1}) = struct('inputs', S);
+                end
+            end
+            P = struct('schema', 'rgbproj', 'version', 1, 'units', 'SI-mm', 'language', app.Lang, ...
+                'design', struct('inputs', inputs), 'tools', tools, 'ui', struct('lastTool', app.Current));
+        end
+
+        function text = workText(app)
+            % The canonical text of the work: the project without its language and last
+            % tool, which are a view of the work.
+            P = projectData(app);
+            P.language = 'tr';
+            P.ui.lastTool = '';
+            text = gbd.project.encode(P);
+        end
+
+        function tf = resolveUnsaved(app)
+            % Whether an action that drops the work may go on: yes when the work has not
+            % changed; else the question: Kaydet (yes once saved; no when the file
+            % dialog is given up or the file cannot be written), Kaydetme (yes) or
+            % Vazgeç (no).
+            tf = true;
+            if ~projectChanged(app)
+                return
+            end
+            lang = app.Lang;
+            k = askChoice(app, gbd.ui.str('project_question', lang), gbd.ui.str('project_question_title', lang), ...
+                {gbd.ui.str('project_choice_save', lang), gbd.ui.str('project_choice_discard', lang), ...
+                gbd.ui.str('project_choice_cancel', lang)});
+            switch k
+                case 1
+                    tf = ~isempty(saveProject(app));
+                case 2
+                    tf = true;
+                otherwise
+                    tf = false;
+            end
+        end
+
+        function k = askChoice(app, text, title, options)
+            % The number of the option chosen: ChoiceFcn(text, options), or uiconfirm in
+            % a visible window; a hidden window, which cannot ask, takes the last option.
+            n = numel(options);
+            if ~isempty(app.ChoiceFcn)
+                k = app.ChoiceFcn(text, options);
+            elseif strcmp(app.UIFigure.Visible, 'on')
+                answer = uiconfirm(app.UIFigure, text, title, 'Options', options, ...
+                    'DefaultOption', 1, 'CancelOption', n, 'Icon', 'warning');
+                k = find(strcmp(options, answer), 1);
+            else
+                k = n;
+            end
+            if isempty(k) || ~isnumeric(k) || ~isscalar(k) || k < 1 || k > n
+                k = n;
+            end
+        end
+
+        function [notes, failed] = applyProject(app, P, notes)
+            % The project P in the window: the parameter model emptied and the inputs of
+            % P entered with their sources; each tool's inputs in the context and the
+            % result of each calculator computed (compute), the pages built given their
+            % inputs (setInputs); the design computed again when it can be; the last
+            % tool of P opened. notes gains a note for each input, tool or value left
+            % out; failed is true when the design was computed and the run failed.
+            resetInputs(app);
+            values = struct();
+            sources = struct();
+            inputs = P.design.inputs;
+            for id = reshape(fieldnames(inputs), 1, [])
+                d = app.Defs(strcmp({app.Defs.id}, id{1}));
+                if isempty(d) || strcmp(d.kind, 'derived')
+                    notes = addNote(notes, 'project_note_input', id{1});
+                    continue
+                end
+                values.(id{1}) = inputs.(id{1}).value;
+                sources.(id{1}) = inputs.(id{1}).source;
+            end
+            refused = restoreInputs(app, values, sources);
+            for id = refused
+                d = app.Defs(strcmp({app.Defs.id}, id{1}));
+                notes = addLabelNote(notes, 'project_note_value', d.label_tr, d.label_en);
+            end
+            refresh(app);
+            % the tools: their inputs and results in the context, then the pages
+            clearToolInputs(app);
+            for id = reshape(keys(P.tools), 1, [])
+                e = app.Tools(strcmp({app.Tools.id}, id{1}));
+                if isempty(e)
+                    notes = addNote(notes, 'project_note_tool', id{1});
+                    continue
+                end
+                S = P.tools(id{1}).inputs;
+                if isempty(e.calc)
+                    app.ToolInputs(e.id) = S;       % a page of its own reads them
+                    continue
+                end
+                [in, notes] = calcInputs(e, S, notes);
+                app.ToolInputs(e.id) = in;
+                try
+                    out = e.compute(in);
+                    gbd.calc.validateOut(out, e.calc());
+                    app.ToolResults(e.id) = out;
+                catch err
+                    app.LastError = err;            % for the error report
+                    note = struct('code', 'compute', ...
+                        'msg_tr', sprintf(gbd.ui.str('project_note_compute', 'tr'), e.title_tr), ...
+                        'msg_en', sprintf(gbd.ui.str('project_note_compute', 'en'), e.title_en));
+                    notes = [notes, note]; %#ok<AGROW> one per tool that fails
+                end
+            end
+            for id = reshape(keys(app.Pages), 1, [])
+                page = app.Pages(id{1});
+                if ismethod(page, 'setInputs')
+                    setInputs(page, toolInputs(app, id{1}));
+                end
+            end
+            % the design, computed again when it can be
+            failed = false;
+            if isempty(app.Reg.conflicts()) && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3))
+                compute(app);
+                failed = isempty(app.Result) || ~app.Result.ok;
+            end
+            last = P.ui.lastTool;
+            if ~isempty(last) && any(strcmp(last, {app.Tools.id}))
+                openTool(app, last);
+            end
+        end
+
+        function projectStatus(app, key, name, notes, failed)
+            % The status bar after a project came in: the text key with the name of the
+            % file, the failure of its run, its notes; red when the run failed.
+            tone = 'info';
+            if failed
+                tone = 'error';
+            end
+            setJobStatus(app, @(lang) projectMessage(key, name, notes, failed, lang), tone);
+        end
+
+        function clearToolInputs(app)
+            % No tool inputs or results in the context (the tool pages built keep
+            % theirs until setInputs).
+            app.ToolInputs = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.ToolResults = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            for id = reshape(keys(app.Pages), 1, [])
+                page = app.Pages(id{1});
+                if ismethod(page, 'setInputs')
+                    setInputs(page, []);
+                end
+            end
+        end
+
+        function file = askProjectFile(app)
+            % The file to save the project to as the file dialog gave it (askSaveFile;
+            % writeProject completes its name); '' when given up.
+            name = gbd.ui.str('project_save_name', app.Lang);
+            if ~isempty(app.ProjectPath)
+                [~, base, ext] = fileparts(app.ProjectPath);
+                name = [base ext];
+            end
+            file = askSaveFile(app, app.PROJECT_EXT, name);
+        end
+
+        function file = writeProject(app, file, confirmed)
+            % The project written to file, its name completed to .rgbproj.json; a file
+            % of that name that is none of confirmed (the name the file dialog confirmed,
+            % the project's own file) is replaced only after the question. '' when it is
+            % not to be replaced or cannot be written (the status bar says why).
+            file = projectName(char(file), app.PROJECT_EXT);
+            if isfile(file) && ~any(samePath(file, confirmed)) && ~askReplace(app, file)
+                file = '';
+                return
+            end
+            [~, name, ext] = fileparts(file);
+            shown = [name ext];
+            try
+                gbd.project.write(file, projectData(app));
+            catch err
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_save_failed', lang), ...
+                    writeFailure(err, file, lang)), 'error');
+                file = '';
+                return
+            end
+            app.ProjectPath = file;
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_saved', lang), shown), 'ok');
+            refreshProjectPage(app);
+        end
+
+        function tf = askReplace(app, file)
+            % Whether the project may be written in the place of file, which exists.
+            [~, name, ext] = fileparts(file);
+            lang = app.Lang;
+            k = askChoice(app, sprintf(gbd.ui.str('project_replace_question', lang), [name ext]), ...
+                gbd.ui.str('project_replace_title', lang), ...
+                {gbd.ui.str('project_choice_replace', lang), gbd.ui.str('project_choice_cancel', lang)});
+            tf = k == 1;
+        end
+
+        function deleteRecovery(app)
+            % The window's own recovery copy deleted (saved or given up work), never
+            % another window's; never raises.
+            app.RecoveryWork = '';
+            if isempty(app.RecoveryFile)
+                return
+            end
+            try
+                if isfile(app.RecoveryFile)
+                    delete(app.RecoveryFile);
+                end
+            catch
+            end
+        end
+
+        function offerRecovery(app)
+            % The recovery copies whose owner process is no longer running, newest
+            % first, each with the question: Kurtar opens it as unsaved, changed work,
+            % written at once as this window's own copy, then the old copy is deleted
+            % (the others stay for the next start); Sil deletes it; Sonra leaves it.
+            copies = orphanCopies(app.RecoveryFolder, app.RECOVERY_NAME, app.RecoveryFile);
+            lang = app.Lang;
+            for c = reshape(copies, 1, [])
+                question = [gbd.ui.str('project_recovery_question', lang) ' ' ...
+                    sprintf(gbd.ui.str('project_recovery_time', lang), c.time)];
+                k = askChoice(app, question, gbd.ui.str('project_recovery_title', lang), ...
+                    {gbd.ui.str('project_choice_recover', lang), gbd.ui.str('project_choice_delete', lang), ...
+                    gbd.ui.str('project_choice_later', lang)});
+                if k == 2
+                    try
+                        delete(c.file);
+                    catch
+                    end
+                elseif k == 1
+                    try
+                        [P, notes] = gbd.project.read(c.file, lang);
+                    catch err
+                        why = readFailure(c.file, err);    % the copy stays
+                        setJobStatus(app, @(l) sprintf(gbd.ui.str('project_status_open_failed', l), why.(l)), ...
+                            'error');
+                        continue
+                    end
+                    [notes, failed] = applyProject(app, P, notes);
+                    try
+                        writeRecoveryNow(app);          % the work safe in this window's copy
+                        delete(c.file);                 % before the old one goes
+                    catch
+                    end
+                    projectStatus(app, 'project_status_recovered', '', notes, failed);
+                    refreshProjectPage(app);
+                    return
+                end
+            end
+        end
+
+        function onRecoveryTimer(app)
+            % The timer of the recovery copy; a copy that cannot be written is said in
+            % the status bar.
+            if ~isvalid(app) || app.Busy
+                return
+            end
+            try
+                writeRecoveryNow(app);
+            catch err
+                folder = app.RecoveryFolder;
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_recovery_failed', lang), ...
+                    writeFailure(err, folder, lang)), 'error');
+            end
+        end
+
+        function applySettings(app, S)
+            % The settings S (gbd.io.readSettings): the position of the window, the menu
+            % and its collapsed groups, and the last tool opened (the start tool when it
+            % is no tool of the window or its page cannot be built).
+            if ~isempty(S.windowPosition)
+                app.UIFigure.Position = S.windowPosition;
+            end
+            app.MenuOpen = ~S.menuCollapsed;
+            layoutMenu(app);
+            groups = intersect(S.collapsedGroups, app.GROUPS, 'stable');
+            groups = groups(isKey(app.MenuNodes, groups));
+            for g = groups
+                collapse(app.MenuNodes(g{1}));
+            end
+            app.CollapsedGroups = reshape(groups, 1, []);
+            tool = app.START_TOOL;
+            if any(strcmp(S.lastTool, {app.Tools.id}))
+                tool = S.lastTool;
+            end
+            try
+                openTool(app, tool);
+            catch
+                openTool(app, app.START_TOOL);
+            end
+        end
+
+        function S = currentSettings(app)
+            % The settings of the window now, as gbd.io.writeSettings writes them.
+            S = struct('lastTool', app.Current, 'menuCollapsed', ~app.MenuOpen, ...
+                'collapsedGroups', {app.CollapsedGroups}, 'windowPosition', app.UIFigure.Position);
+        end
+
+        function onGroupToggled(app, node, collapsed)
+            % A group of the menu collapsed or expanded by the user: kept for the settings.
+            id = node.NodeData;
+            if ~any(strcmp(id, app.GROUPS))
+                return
+            end
+            groups = setdiff(app.CollapsedGroups, {id}, 'stable');
+            if collapsed
+                groups{end + 1} = id;
+            end
+            app.CollapsedGroups = reshape(groups, 1, []);
+        end
+
+        function refreshProjectPage(app)
+            % The project page, when it is built, shows the file and state of the project.
+            P = builtPage(app, 'reports.project');
+            if ~isempty(P)
+                showState(P);
+            end
+        end
+
+        function onCloseRequest(app)
+            % The close button of the window's title bar (requestClose); an error is the
+            % red status bar and the window stays.
+            try
+                requestClose(app);
+            catch err
+                if isvalid(app)
+                    reportError(app, err);
+                end
+            end
+        end
+
+        function onAbout(app)
+            % "Hakkında" of the title bar; an error is the red status bar.
+            try
+                aboutDialog(app);
+            catch err
+                reportError(app, err);
+            end
+        end
+    end
+
     % ================================================================ inputs
     methods (Access = private)
         function enter(app, id, v)
@@ -1962,10 +2588,12 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.Notes = {[], [], []};
         end
 
-        function restoreInputs(app, values, sources)
+        function refused = restoreInputs(app, values, sources)
             % Every input to its value and source in values and sources (an input they
             % lack, or a value the definitions no longer take, to that of a fresh window),
             % set only when it differs, so unchanged inputs keep a result current.
+            % refused: the ids of the values the definitions did not take.
+            refused = {};
             fresh = gbd.params.Registry();
             for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
                 [v, src] = deal(fresh.value(d.id), fresh.source(d.id));
@@ -1983,6 +2611,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     setInput(app.Reg, d.id, v, src);
                 catch
                     setInput(app.Reg, d.id, fresh.value(d.id), fresh.source(d.id));
+                    refused{end + 1} = d.id; %#ok<AGROW>
                 end
             end
         end
@@ -2563,14 +3192,208 @@ if isempty(M)
 end
 end
 
-function file = defaultHistoryFile()
-% The user's history file: <LOCALAPPDATA>/GearboxDesigner/history.mat, under the
-% temporary folder when that folder is not set.
+function folder = userFolder()
+% The user's folder of the app, where a visible window keeps its history (history.mat),
+% its settings (settings.json) and its recovery copy (recovery/):
+% <LOCALAPPDATA>/GearboxDesigner, under the temporary folder when that is not set.
 base = getenv('LOCALAPPDATA');
 if isempty(base)
     base = tempdir;
 end
-file = fullfile(base, 'GearboxDesigner', 'history.mat');
+folder = fullfile(base, 'GearboxDesigner');
+end
+
+function why = readFailure(file, err)
+% Why the project file file could not be opened, in both languages (struct tr, en): a
+% gbd:project error err read again in each language, any other the dictionary's
+% words that the file cannot be read.
+why = struct('tr', sprintf(gbd.ui.str('project_err_read', 'tr'), file), ...
+    'en', sprintf(gbd.ui.str('project_err_read', 'en'), file));
+if ~startsWith(err.identifier, 'gbd:project:')
+    return
+end
+for lang = {'tr', 'en'}
+    try
+        gbd.project.read(file, lang{1});
+    catch again
+        if startsWith(again.identifier, 'gbd:project:')
+            why.(lang{1}) = again.message;
+        end
+    end
+end
+end
+
+function text = writeFailure(err, place, lang)
+% Why a project file could not be written to place, in the words of the dictionary: a
+% value no project file holds, else the place that takes no file.
+if strcmp(err.identifier, 'gbd:project:value')
+    text = gbd.ui.str('project_err_store', lang);
+else
+    text = sprintf(gbd.ui.str('project_err_write', lang), place);
+end
+end
+
+function tf = samePath(file, others)
+% Whether file is each of the paths others (case ignored on Windows).
+if ispc
+    tf = strcmpi(file, others);
+else
+    tf = strcmp(file, others);
+end
+end
+
+function copies = orphanCopies(folder, pattern, own)
+% The recovery copies in folder (names matching pattern, the owner's process id its
+% token) but own whose owner process no longer runs, newest first: struct array file
+% and time (the time it was written, as text).
+copies = struct('file', {}, 'time', {}, 'date', {});
+listed = dir(fullfile(folder, 'recovery-*.rgbproj.json'));
+for f = reshape(listed, 1, [])
+    token = regexp(f.name, pattern, 'tokens', 'once');
+    file = fullfile(f.folder, f.name);
+    if isempty(token) || samePath(file, {own}) || processRunning(str2double(token{1}))
+        continue
+    end
+    copies(end + 1) = struct('file', file, 'time', ...
+        char(datetime(f.datenum, 'ConvertFrom', 'datenum', 'Format', 'dd.MM.yyyy HH:mm')), ...
+        'date', f.datenum); %#ok<AGROW> a few copies
+end
+[~, order] = sort([copies.date], 'descend');
+copies = copies(order);
+end
+
+function pid = processId()
+% The id of the process this window runs in.
+try
+    pid = double(feature('getpid'));
+catch
+    pid = double(System.Diagnostics.Process.GetCurrentProcess().Id);
+end
+end
+
+function tf = processRunning(pid)
+% Whether a process of id pid runs now. When that cannot be found out, true: a copy is
+% then left alone rather than taken from a window that may be open.
+if pid == processId()
+    tf = true;
+    return
+end
+tf = true;
+try
+    if ispc && NET.isNETSupported
+        try
+            p = System.Diagnostics.Process.GetProcessById(int32(pid));
+        catch
+            tf = false;                     % no process of that id
+            return
+        end
+        try
+            tf = ~p.HasExited;
+        catch
+        end                                 % another user's process: running
+    elseif ispc
+        [status, out] = system(sprintf('tasklist /FI "PID eq %d" /NH /FO CSV', pid));
+        tf = status ~= 0 || contains(out, sprintf('"%d"', pid));
+    else
+        tf = system(sprintf('kill -0 %d 2>/dev/null', pid)) == 0;
+    end
+catch
+end
+end
+
+function file = projectName(file, ext)
+% file ending in the extension of a project file, ext ('.rgbproj.json'): a name a file
+% dialog gave with part of it ('.json', '.rgbproj') or none gets the rest.
+if endsWith(file, ext, 'IgnoreCase', true)
+    return
+end
+for part = {'.json', '.rgbproj'}
+    if endsWith(file, part{1}, 'IgnoreCase', true)
+        file = file(1:end - numel(part{1}));
+        break
+    end
+end
+file = [file ext];
+end
+
+function notes = addNote(notes, key, name)
+% A note of the dictionary text key (a format of one %s) about name, in both languages.
+notes(end + 1) = struct('code', key, 'msg_tr', sprintf(gbd.ui.str(key, 'tr'), name), ...
+    'msg_en', sprintf(gbd.ui.str(key, 'en'), name));
+end
+
+function notes = addLabelNote(notes, key, label_tr, label_en)
+% A note of the dictionary text key about an input named by its label in each language.
+notes(end + 1) = struct('code', key, 'msg_tr', sprintf(gbd.ui.str(key, 'tr'), label_tr), ...
+    'msg_en', sprintf(gbd.ui.str(key, 'en'), label_en));
+end
+
+function text = projectMessage(key, name, notes, failed, lang)
+% The status of a project that came in: the text key (with name when it takes one),
+% the failure of its run, then its notes, in lang.
+text = gbd.ui.str(key, lang);
+if contains(text, '%s')
+    text = sprintf(text, name);
+end
+if failed
+    text = [text ' ' gbd.ui.str('shell_status_failed', lang)];
+end
+if ~isempty(notes)
+    text = [text ' ' sprintf(gbd.ui.str('project_status_notes', lang), ...
+        strjoin({notes.(['msg_' lang])}, ' '))];
+end
+end
+
+function [in, notes] = calcInputs(e, S, notes)
+% The inputs of the calculator of entry e from the inputs S of a project: the defaults
+% of its definition, each replaced by the value of S that fits the input (restoreValue);
+% a value that does not fit keeps the default with a note, an input S has and the
+% definition lacks is left out with one.
+spec = e.calc();
+in = gbd.calc.defaults(spec);
+ids = {spec.inputs.id};
+for name = reshape(fieldnames(S), 1, [])
+    d = spec.inputs(strcmp(ids, name{1}));
+    if isempty(d)
+        notes = addNote(notes, 'project_note_input', [e.id '.' name{1}]);
+        continue
+    end
+    [v, ok] = restoreValue(d, S.(name{1}));
+    if ok
+        in.(d.id) = v;
+    else
+        notes = addLabelNote(notes, 'project_note_value', d.label_tr, d.label_en);
+    end
+end
+end
+
+function [v, ok] = restoreValue(d, v)
+% The value v of a project file as the input d of a calculator takes it: a number or a
+% row of numbers ([] for a blank field), a text among the choices, or a table with the
+% columns of the default (its units and labels taken from it, a missing cell NaN); ok
+% false for a value of another kind.
+switch d.type
+    case 'number'
+        ok = isempty(v) || (isnumeric(v) && isreal(v) && isvector(v));
+        if ok && ~isempty(v)
+            v = reshape(double(v), 1, []);
+        elseif ok
+            v = [];
+        end
+    case 'choice'
+        ok = ischar(v) && (isempty(v) || any(strcmp(v, d.choices)));
+    otherwise
+        names = d.default.Properties.VariableNames;
+        ok = istable(v) && all(ismember(names, v.Properties.VariableNames));
+        if ok
+            v = v(:, names);
+            ok = all(cellfun(@(c) isnumeric(v.(c)), names));
+        end
+        if ok
+            t = d.default([], :);           % its properties, no rows
+            v = [t; v];
+        end
+end
 end
 
 function writeHistory(file, H)

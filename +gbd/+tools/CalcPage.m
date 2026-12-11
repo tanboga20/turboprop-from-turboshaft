@@ -26,8 +26,9 @@ classdef CalcPage < gbd.tools.Page
 %   The inputs and the last result live in the context, and the context's result is
 %   always that of the context's inputs: every change of an input writes setToolInputs
 %   and clears the context's result (the page itself keeps showing its result as stale
-%   until the next compute), compute writes setToolResult, and a page built again reads
-%   both. A
+%   until the next compute), compute writes setToolInputs and setToolResult (so a
+%   calculation at the defaults is kept in the project too), and a page built again
+%   reads both. A
 %   number the field cannot read is refused there with a red message and never reaches
 %   compute; a blank field is []. An error of compute or of a drawing is shown in red
 %   and given to reportError; nothing escapes a callback.
@@ -255,6 +256,7 @@ classdef CalcPage < gbd.tools.Page
             end
             P.Out = out;
             P.Stale = false;
+            setToolInputs(P.Ctx, P.Id, P.In);
             setToolResult(P.Ctx, P.Id, out);
             P.MessageFcn = [];
             showMessage(P);

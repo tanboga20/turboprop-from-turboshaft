@@ -16,8 +16,10 @@ function out = compute(in)
 %   theta_lim). Only the inputs of the chosen model are checked: x
 %   between supports, a overhung. A check whose inputs are missing or invalid is not
 %   evaluated and names them; an overhung disc without mass leaves the critical speed not
-%   evaluated (its model has no other mass). Each warning sits on the field to change and
-%   says which way. The headline is the strength margin, the least of n_f/n_f,min, n_y
+%   evaluated (its model has no other mass). Every finding has a warning on the field to
+%   change that says which way and how far: the outer diameter that meets n_f, n_y or
+%   n_u with the same bore and loads, or that brings the deflection or the slope (both
+%   with 1/I) to its limit. The headline is the strength margin, the least of n_f/n_f,min, n_y
 %   and n_u. Every text comes from data/strings/shaft.csv.
 
 S = gbd.calc.shaft.spec();
@@ -144,30 +146,44 @@ if any(strcmp(bad, 'thetalim_rad')) || (isfield(in, 'thetalim_rad') && ~isempty(
 end
 
 % ---------------------------------------------------------------- warnings on the result
-if strcmp(stateOf(checks, 'n_f'), 'finding')
-    dreq = fatigueDiameter(d_o, d_i, sload, lin, def.do_mm.hi);
+% each strength finding: the outer diameter, with the same bore and loads, that meets it
+strengthWarn = { ...
+    'n_f', 'shaft_fatigue', @(c) c.n_f >= lin.nf_min, sh.n_f, lin.nf_min, label.Malt_Nm
+    'n_y', 'shaft_yield', @(c) c.n_yield >= 1, sh.n_yield, 1, label.Mlim_Nm
+    'n_u', 'shaft_ultimate', @(c) c.n_ult >= 1, sh.n_ult, 1, label.Mlim_Nm};
+for k = 1:size(strengthWarn, 1)
+    [id, code, meets, value, least, loadLabel] = strengthWarn{k, :};
+    if ~strcmp(stateOf(checks, id), 'finding')
+        continue
+    end
+    dreq = strengthDiameter(d_o, d_i, sload, lin, def.do_mm.hi, meets);
     if isnan(dreq)
-        action = say('shaft_fatigue_action_none', label.do_mm, def.do_mm.hi, label.Malt_Nm);
+        action = say('shaft_fatigue_action_none', label.do_mm, def.do_mm.hi, loadLabel);
     else
         action = say('shaft_fatigue_action', label.do_mm, dreq, def.do_mm.hi);
     end
-    warnings(end + 1) = gbd.calc.warn('shaft_fatigue', 'do_mm', 'warning', ...
-        say('shaft_fatigue_msg', sh.n_f, lin.nf_min), action);
+    warnings(end + 1) = gbd.calc.warn(code, 'do_mm', 'warning', ...
+        say([code '_msg'], value, least), action); %#ok<AGROW>
 end
 if strcmp(stateOf(checks, 'critical'), 'finding')
     warnings(end + 1) = gbd.calc.warn('shaft_critical', 'L_mm', 'warning', ...
         say('shaft_critical_msg', n_crit, n_lim), ...
         say('shaft_critical_action', label.L_mm, def.L_mm.lo, label.do_mm, def.do_mm.hi));
 end
-if strcmp(stateOf(checks, 'deflection'), 'finding')
-    % y goes with 1/I: the outer diameter that gives the limit with the same bore; or
-    % the length that bends the shaft: the span between supports, the overhang
-    ylim = v(ylimId);
-    need_d = (d_i^4 + (d_o^4 - d_i^4) * y / ylim)^(1 / 4);
-    other = 'L_mm';
-    if strcmp(model, 'overhung')
-        other = 'a_mm';
+% the deflection and the slope go with 1/I: the outer diameter that gives the limit with
+% the same bore; or the length that bends the shaft: the span between supports, the
+% overhang
+other = 'L_mm';
+if strcmp(model, 'overhung')
+    other = 'a_mm';
+end
+bend = {'deflection', 'shaft_deflection', y, v(ylimId); 'slope', 'shaft_slope', theta, v('thetalim_rad')};
+for k = 1:size(bend, 1)
+    [id, code, value, lim] = bend{k, :};
+    if ~strcmp(stateOf(checks, id), 'finding')
+        continue
     end
+    need_d = (d_i^4 + (d_o^4 - d_i^4) * value / lim)^(1 / 4);
     if need_d <= def.do_mm.hi
         action = say('shaft_deflection_action', label.do_mm, up(need_d), def.do_mm.hi, ...
             label.(other), def.(other).lo);
@@ -175,26 +191,28 @@ if strcmp(stateOf(checks, 'deflection'), 'finding')
         action = say('shaft_deflection_action_none', label.do_mm, def.do_mm.hi, ...
             label.(other), def.(other).lo);
     end
-    warnings(end + 1) = gbd.calc.warn('shaft_deflection', 'do_mm', 'warning', ...
-        say('shaft_deflection_msg', y, ylim), action);
+    warnings(end + 1) = gbd.calc.warn(code, 'do_mm', 'warning', say([code '_msg'], value, lim), ...
+        action); %#ok<AGROW>
 end
 
 % ---------------------------------------------------------------- rows
-SH = 'Shigley 10. baskı, Marin katsayıları ve Goodman doğrusu; tasarımın mil denetimi';
-CR = 'tasarımın kritik hız modeli; Springer Handbook of Mechanical Engineering (2021), 15.3.5';
-BEAM = 'Shigley 10. baskı, Tablo A-9';
+% the sources are citations only, the same on both pages
+SHIG = 'Shigley''s Mechanical Engineering Design, 10th ed.';
+SH = [SHIG ' (Marin, Goodman); turboprop-from-turboshaft, Phase 1, Section 3'];
+CR = 'turboprop-from-turboshaft, DYN-01; Springer Handbook of Mechanical Engineering (2021), 15.3.5';
+BEAM = [SHIG ', Table A-9'];
 rows = gbd.calc.row();
 rows = addRow(rows, 'sigma_a', '\sigma_a', sh.sigma_a, 'MPa', say('shaft_m_sigma_a'), SH);
 rows = addRow(rows, 'sigma_m', '\sigma_m', sh.sigma_m, 'MPa', say('shaft_m_sigma_m'), SH);
-rows = addRow(rows, 'k_b', 'k_b', k_b, '–', say('shaft_m_k_b'), 'Shigley 10. baskı, boyut katsayısı');
+rows = addRow(rows, 'k_b', 'k_b', k_b, '–', say('shaft_m_k_b'), [SHIG ' (Marin)']);
 rows = addRow(rows, 'S_e', 'S_e', sh.S_e, 'MPa', say('shaft_m_S_e', lin.ka), SH);
 rows = addRow(rows, 'n_f', 'n_f', sh.n_f, '–', say('shaft_m_n_f'), SH);
 rows = addRow(rows, 'sigma_lim', '\sigma_{lim}', sh.sigma_lim, 'MPa', say('shaft_m_sigma_lim'), ...
-    'von Mises; tasarımın mil denetimi');
-rows = addRow(rows, 'n_y', 'n_y', sh.n_yield, '–', say('shaft_m_n_y'), 'tasarımın mil denetimi');
-rows = addRow(rows, 'n_u', 'n_u', sh.n_ult, '–', say('shaft_m_n_u'), 'tasarımın mil denetimi');
+    'von Mises; turboprop-from-turboshaft, Phase 1, Section 3');
+rows = addRow(rows, 'n_y', 'n_y', sh.n_yield, '–', say('shaft_m_n_y'), 'turboprop-from-turboshaft, Phase 1, Section 3, STR-03');
+rows = addRow(rows, 'n_u', 'n_u', sh.n_ult, '–', say('shaft_m_n_u'), 'turboprop-from-turboshaft, Phase 1, Section 3, STR-03');
 rows = addRow(rows, 'n_crit', 'n_{crit}', n_crit, 'rpm', say(['shaft_m_n_crit_' modelKey(model)]), CR);
-rows = addRow(rows, 'n_lim', 'n_{lim}', n_lim, 'rpm', say('shaft_m_n_lim'), 'tasarımın ölçütü (DYN-01)');
+rows = addRow(rows, 'n_lim', 'n_{lim}', n_lim, 'rpm', say('shaft_m_n_lim'), 'turboprop-from-turboshaft, DYN-01');
 rows = addRow(rows, 'n_disc', 'n_{disc}', n_disc, 'rpm', say(['shaft_m_n_disc_' modelKey(model)]), CR);
 rows = addRow(rows, 'n_shaft', 'n_{shaft}', n_shaft, 'rpm', say('shaft_m_n_shaft'), CR);
 if ~isempty(D)
@@ -265,13 +283,14 @@ else
 end
 end
 
-function d = fatigueDiameter(d_o, d_i, load, lin, dmax)
-% The least whole-millimetre outer diameter above d_o, at most dmax, at which the Goodman
-% safety reaches n_f,min with the same bore and loads; NaN when none up to dmax does.
+function d = strengthDiameter(d_o, d_i, load, lin, dmax, meets)
+% The least whole-millimetre outer diameter above d_o, at most dmax, whose safeties
+% (legacy shaft_check with the same bore and loads) meet the rule meets(sh); NaN when
+% none up to dmax does.
 d = NaN;
 for c = floor(d_o) + 1:dmax
     sh = shaft_check(c, d_i, load(1), load(2), load(3), load(4), load(5), load(6), lin);
-    if sh.n_f >= lin.nf_min
+    if meets(sh)
         d = c;
         return
     end

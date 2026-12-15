@@ -15,6 +15,10 @@ function F = flatRatingOf(S)
 %              'above_input' (the request needs a rating the input does not allow)
 %     pct_hi   the upper end of the allowed range of ratings: R.pct_max, at most the
 %              upper bound of flat_pct; NaN without the power the aircraft needs
+%     capped   true when that bound caps the recommended rating (R.pct_rec < R.pct_max)
+%     margin, marginPct   the power the capped rating leaves above the request [kW], and
+%              its share of the request [%]; NaN when not capped or when the request is
+%              zero or less (a value its field rejects)
 %     rec      gbd.phys.flatRating at the recommended rating R.pct_rec, whose P_rated and
 %              T_corner_new_dT the engine's page names with it; [] when there is none
 %     pct      the chosen rating [%], NaN for none
@@ -58,7 +62,8 @@ if isempty(top)
     top = defs(strcmp({defs.id}, 'flat_pct')).hi;
 end
 P_c = gbd.params.numberOf(S, 'P_TO_kW');
-F = struct('engine', ~isnan(P_c), 'R', [], 'pct_hi', NaN, 'rec', [], ...
+F = struct('engine', ~isnan(P_c), 'R', [], 'pct_hi', NaN, 'capped', false, 'margin', NaN, ...
+    'marginPct', NaN, 'rec', [], ...
     'pct', gbd.params.numberOf(S, 'flat_pct'), 'T_isa', NaN, 'T_hot', NaN, 'delta', NaN, ...
     'P_th_hot', NaN, 'extrapolated', false, 'chosenExtrapolated', false, 'notes', {{}});
 if ~F.engine
@@ -82,6 +87,11 @@ end
 F.R = R;
 if ~isnan(R.pct_rec)
     F.rec = gbd.phys.flatRating(P_c, T_c, P_req, dT, h, R.pct_rec);
+    F.capped = R.pct_rec < R.pct_max;
+    if F.capped && P_req > 0
+        F.margin = F.rec.P_rated - P_req;
+        F.marginPct = 100 * F.margin / P_req;
+    end
 end
 if ~isnan(h)
     F.T_isa = R.T_isa;

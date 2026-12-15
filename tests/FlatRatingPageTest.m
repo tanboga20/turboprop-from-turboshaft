@@ -225,10 +225,18 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
         function testNoRawUnderscore(tc)
             % neither the banner nor the panel shows an underscore, an id or Inf, in every
             % state of the banner and in both languages
-            cases = {tc.P_req, tc.dT, NaN; 1000, 40, NaN; tc.P_req, tc.dT, 50; tc.P_req, tc.dT, 31};
+            % (with case E, a recommendation capped by the rating input, and a smallest
+            % rating above that input)
+            cases = {tc.P_req, tc.dT, NaN; 1000, 40, NaN; tc.P_req, tc.dT, 50; tc.P_req, tc.dT, 31; ...
+                500, tc.dT, NaN; NaN, NaN, NaN};
             for j = 1:size(cases, 1)
-                [P, ctx] = ct7Page(tc, cases{j, 1}, cases{j, 2});
-                ctx.Reg.set('flat_pct', cases{j, 3});
+                if isnan(cases{j, 2})
+                    [P, ctx] = page(tc, aboveInputRegistry());
+                    tc.assertEqual(gbd.phys.flatRatingOf(ctx.Reg.toStruct()).R.status, 'above_input');
+                else
+                    [P, ctx] = ct7Page(tc, cases{j, 1}, cases{j, 2});
+                    ctx.Reg.set('flat_pct', cases{j, 3});
+                end
                 refresh(ctx);
                 showFlatPanel(P, true);
                 for lang = {'tr', 'en'}
@@ -239,7 +247,8 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
                     texts = [{bannerText(P), FP.Root.Title, FP.Intro.Text, FP.ModelLabel.Text, ...
                         FP.Typical.Text, FP.SourceLabel.Text, FP.ExamplesTitle.Text, FP.SummaryTitle.Text, ...
                         FP.Axes.Title.String, FP.Axes.XLabel.String, FP.Axes.YLabel.String, FP.Tabs.Title, ...
-                        P.FlatApplyButton.Text, P.FlatWhatButtons(1).Text}, row(FP.Summary.Text), ...
+                        P.FlatApplyButton.Text, P.FlatApplyButton.Tooltip, P.FlatWhatButtons(1).Text}, ...
+                        row(FP.Summary.Text), ...
                         row(FP.Notes.Text), row(FP.Axes.Legend.String), row(FP.Table.ColumnName), ...
                         row(FP.Table.Data)];
                     for t = texts
@@ -292,7 +301,7 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             note = gbd.ui.str('flat_outside_fit', 'tr');
             tc.verifySubstring(bannerText(P), note);
             tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_banner_extrapolated', 'tr'), ...
-                gbd.ui.fmt(F.rec.T_corner_new_dT, 'tr', 'Significant', 3)));
+                sprintf('ISA+%s °C', gbd.ui.fmt(F.rec.T_corner_new_dT, 'tr', 'Significant', 3, 'Round', 'down'))));
             % at 1500 m the corner power is enough (0.846 · 1305 = 1104 kW): no note
             reg.set('h_TO_m', 1500);
             F = gbd.phys.flatRatingOf(reg.toStruct());
@@ -371,9 +380,32 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             relabel(P);
             refresh(ctx);
             tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_rec_capped', 'en'), '60', '22', '4.4'));
+            tc.verifySubstring(P.FlatApplyButton.Tooltip, sprintf(gbd.ui.str('flat_rec_capped', 'en'), '60', '22', '4.4'));
             ctx.Lang = 'tr';
             relabel(P);
             refresh(ctx);
+            % the button's tooltip and the trace say the same, not "no margin"
+            capped = sprintf(gbd.ui.str('flat_rec_capped', 'tr'), '60', '22', '4,4');
+            tc.verifySubstring(P.FlatApplyButton.Tooltip, capped);
+            tc.verifyNotEqual(P.FlatApplyButton.Tooltip, gbd.ui.str('flat_apply_tip', 'tr'));
+            S = ctx.Reg.toStruct();
+            E = gbd.arch.sharedEntries(S, gbd.arch.baseInputs(S));
+            tc.verifyTrue(any(strcmp(E(1).guide_tr.meaning, capped)), strjoin(E(1).guide_tr.meaning, ' | '));
+            tc.verifyTrue(any(strcmp(E(1).guide_en.meaning, ...
+                sprintf(gbd.ui.str('flat_rec_capped', 'en'), '60', '22', '4.4'))));
+            % with no request above zero (a value its field rejects) no share of it: the
+            % bound alone, never ∞ or a negative percent
+            for P_req = [0, -100]
+                S.P_req_kW = P_req;
+                G = gbd.phys.flatRatingOf(S);
+                tc.verifyTrue(G.capped);
+                tc.verifyTrue(isnan(G.marginPct));
+                for lang = {'tr', 'en'}
+                    t = gbd.ui.flatCapText(G, lang{1}, 3);
+                    tc.verifyEqual(t, sprintf(gbd.ui.str('flat_rec_capped_bare', lang{1}), '60'));
+                    tc.verifyFalse(contains(t, {'∞', '-', 'Inf', 'NaN'}), t);
+                end
+            end
             press(P.FlatApplyButton);
             tc.verifyEmpty(ctx.Errors);
             tc.verifyEqual(ctx.Reg.value('flat_pct'), top);
@@ -386,15 +418,8 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(lines, [gbd.ui.str('flat_row_max', 'tr') ': %' gbd.ui.fmt(top, 'tr')]);
             % a hottest day so far above a typed corner that the smallest rating is above
             % that bound: no rating the input allows, said with both numbers, no button
-            % (an engine of 1000 kW with a corner of -10 °C on an ISA+50 °C day keeps
-            % 1000 (1 − 0.011839·75) = 112 kW, enough for 50 kW, at a rating of 88.8 %)
-            reg = studyRegistry();
-            reg.set('engine_id', 'custom');
-            reg.set('P_TO_kW', 1000);
-            reg.set('P_MC_kW', 1000);
-            reg.set('T_corner_C', -10);
-            reg.set('dT_hot_C', 50);
-            reg.set('P_req_kW', 50);
+            % (aboveInputRegistry); the airfield at sea level is not offered
+            reg = aboveInputRegistry();
             F = gbd.phys.flatRatingOf(reg.toStruct());
             tc.assertGreaterThan(F.R.pct_min, top);
             tc.verifyEqual(F.R.status, 'above_input');          % not "recommended"
@@ -415,7 +440,60 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(bannerText(P), sprintf(gbd.ui.str('flat_banner_above_input', 'tr'), ...
                 gbd.ui.fmt(F.R.pct_min, 'tr', 'Significant', 3, 'Round', 'up'), gbd.ui.fmt(top, 'tr')));
             tc.verifySubstring(P.FlatBannerText.HTMLSource, '<a data-id="T_corner_C">');
+            tc.verifyFalse(contains(P.FlatBannerText.HTMLSource, 'data-id="h_TO_m"'));
             tc.verifyEqual(P.Ranges.flat_pct.Text, gbd.ui.str('ui_range_empty', 'tr'));
+            % above sea level the airfield is offered
+            reg.set('h_TO_m', 500);
+            refresh(ctx);
+            tc.assertEqual(gbd.phys.flatRatingOf(reg.toStruct()).R.status, 'above_input');
+            tc.verifySubstring(P.FlatBannerText.HTMLSource, '<a data-id="h_TO_m">');
+        end
+
+        function testNarrowRangeShowsMoreDigits(tc)
+            % a range narrower than three digits show: the CT7 on an ISA+40 °C day at sea
+            % level gives 980.55 kW (smallest rating 24.8619 %); for 980.5 kW the largest
+            % is 24.8659 %. At three digits the ends would cross (24,9 to 24,8); the banner,
+            % the panel and the field's range show both ends and the recommended rating
+            % with the fewest digits that keep them in order, and each, typed as shown, is
+            % accepted
+            [P, ctx] = ct7Page(tc, 980.5, 40);
+            F = gbd.phys.flatRatingOf(ctx.Reg.toStruct());
+            tc.assertEqual(F.R.status, 'recommended');
+            tc.assertEqual([F.R.pct_min, F.R.pct_max], [24.8619, 24.8659], 'AbsTol', 1e-4);
+            tc.verifyEqual(gbd.ui.rangeDigits(F.R.pct_min, F.pct_hi, 3), 5);
+            shown = regexp(bannerText(P), 'İzinli aralık %([\d.,]+)–%([\d.,]+); önerilen %([\d.,]+)', ...
+                'tokens', 'once');
+            tc.assertNumElements(shown, 3);
+            tc.verifyEqual(shown, {'24,862', '24,865', '24,865'});
+            x = cellfun(@(t) gbd.ui.parseNum(t, 'tr'), shown);
+            tc.verifyLessThanOrEqual(x(1), x(2));
+            tc.verifyEqual(P.Ranges.flat_pct.Text, sprintf('%s – %s', shown{1}, shown{2}));
+            showFlatPanel(P, true);
+            lines = strjoin(cellstr(P.FlatPanel.Summary.Text), newline);
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_min', 'tr') ': %' shown{1}]);
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_max', 'tr') ': %' shown{2}]);
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_rec', 'tr') ': %' shown{3}]);
+            showFlatPanel(P, false);
+            for k = 1:3
+                enterInput(ctx, 'flat_pct', shown{k});
+                tc.verifyEqual(ctx.Reg.value('flat_pct'), x(k));
+                tc.verifyEmpty(ctx.Reg.conflicts(), shown{k});
+            end
+        end
+
+        function testLargestRoundsDown(tc)
+            % the CT7 for 894 kW on an ISA+20 °C day comes down by at most 31.494 %:
+            % rounded to nearest that reads 31,5, above it, which the input rejects; the
+            % banner rounds it down, 31,4, which it accepts
+            [P, ctx] = ct7Page(tc, 894, tc.dT);
+            F = gbd.phys.flatRatingOf(ctx.Reg.toStruct());
+            tc.assertEqual(F.R.pct_max, 31.494, 'AbsTol', 1e-3);
+            tc.verifyEqual(gbd.ui.fmt(F.R.pct_max, 'tr', 'Significant', 3), '31,5');
+            tc.verifySubstring(bannerText(P), '–%31,4; önerilen %31,4');
+            enterInput(ctx, 'flat_pct', '31,5');
+            tc.verifyNotEmpty(ctx.Reg.conflicts());
+            enterInput(ctx, 'flat_pct', '31,4');
+            tc.verifyEmpty(ctx.Reg.conflicts());
         end
 
         function testShownEndsAreAccepted(tc)
@@ -442,6 +520,10 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             enterInput(ctx, 'flat_pct', '1,18');
             tc.verifyNotEmpty(ctx.Reg.conflicts());
             tc.verifySubstring(bannerText(P), 'Seçilen oran %1,18: flat-rated güç 1.289,6 kW, ISA+19,9 °C');
+            showFlatPanel(P, true);
+            lines = strjoin(cellstr(P.FlatPanel.Summary.Text), newline);
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_corner_new', 'tr') ': 19,9 °C']);
+            showFlatPanel(P, false);
             % the panel rounds its range inward the same way
             showFlatPanel(P, true);
             lines = strjoin(cellstr(P.FlatPanel.Summary.Text), newline);
@@ -597,6 +679,19 @@ ctx = EngineStubContext(reg);
 P = gbd.tools.design.EnginePage(uipanel(fig, 'Position', [0 0 1180 760]), ctx);
 ctx.Page = P;
 refresh(ctx);
+end
+
+function reg = aboveInputRegistry()
+% A smallest rating above the rating input: an engine of 1000 kW with a corner of
+% -10 °C on an ISA+50 °C day at sea level keeps 1000 (1 − 0.011839·75) = 112 kW, enough
+% for 50 kW, at a rating of 88.8 %.
+reg = studyRegistry();
+reg.set('engine_id', 'custom');
+reg.set('P_TO_kW', 1000);
+reg.set('P_MC_kW', 1000);
+reg.set('T_corner_C', -10);
+reg.set('dT_hot_C', 50);
+reg.set('P_req_kW', 50);
 end
 
 function s = bannerText(P)

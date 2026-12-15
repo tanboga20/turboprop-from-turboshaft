@@ -650,7 +650,9 @@ end
 function g = flatRatingGuide(V, checks, F, binding, lang)
 % The guide of derived.flat in lang: the flat rating F (gbd.phys.flatRatingOf) of the
 % values whose rows V holds, with its checks (those of the rating in percentage points)
-% and, with a rating, binding: which value sets the design torque (bindingText).
+% and, with a rating, binding: which value sets the design torque (bindingText); when the
+% rating input's upper bound caps the recommended rating, that bound and the margin it
+% leaves (gbd.ui.flatCapText).
 R = F.R;
 n = @(x) gbd.ui.fmt(x, lang);
 items = {
@@ -692,7 +694,10 @@ if strcmp(lang, 'tr')
     meaning{end + 1} = sprintf('Durum: %s.', state);
     if ~isnan(R.T_corner_new_dT)
         meaning{end + 1} = sprintf(['Seçilen oranla flat-rated kalkış gücü %s kW; motor bu ' ...
-            'gücü ISA+%s °C''ye kadar korur. %s'], n(R.P_rated), n(R.T_corner_new_dT), binding);
+            'gücü %s''ye kadar korur. %s'], n(R.P_rated), gbd.ui.isaText(R.T_corner_new_dT, n), binding);
+    end
+    if F.capped
+        meaning{end + 1} = gbd.ui.flatCapText(F, lang, 3);
     end
     next = {['derived.torque (Tasarım torku): kalkış torku ve tasarım torku bir oran seçildiyse ' ...
         'flat-rated güçten ve aynı oranla inen tork sınırından, seçilmediyse motorun kendi anma ' ...
@@ -731,8 +736,11 @@ else
     meaning{end + 1} = sprintf('State: %s.', state);
     if ~isnan(R.T_corner_new_dT)
         meaning{end + 1} = sprintf(['With the chosen rating the flat-rated take-off power is %s kW; ' ...
-            'the engine holds this power up to ISA+%s °C. %s'], n(R.P_rated), n(R.T_corner_new_dT), ...
+            'the engine holds this power up to %s. %s'], n(R.P_rated), gbd.ui.isaText(R.T_corner_new_dT, n), ...
             binding);
+    end
+    if F.capped
+        meaning{end + 1} = gbd.ui.flatCapText(F, lang, 3);
     end
     next = {['derived.torque (Design torque): the take-off and the design torque come from the ' ...
         'flat-rated power and the torque limit lowered by the same share when a rating is chosen, from ' ...

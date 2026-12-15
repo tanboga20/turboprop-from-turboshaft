@@ -15,6 +15,10 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %             largest and the recommended one, the hottest day a rating holds and the
 %             power the engine gives on the hottest day (the upper bound of the power
 %             the aircraft may need, as its allowed range shows it); 'nearest' otherwise
+%     significant   the significant digits its number is shown with: for the ratings
+%             the fewest from three that keep the range from crossing once rounded
+%             inward (gbd.ui.rangeDigits), as the engine's banner shows them; three for
+%             the temperatures; five otherwise
 %   in this order: the state (flat_status_*), the hottest day above ISA and the power the
 %   engine gives on it, the smallest and the largest rating, the recommended and the
 %   chosen one, the flat-rated power, the hottest day it is held on, the take-off torque,
@@ -27,7 +31,7 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %   that of 'flat_beyond_examples' names the largest derating of the real examples). No
 %   rows and no notes without an engine (F.engine false).
 
-rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {});
+rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {}, 'significant', {});
 notes = {};
 if ~F.engine
     return
@@ -65,8 +69,14 @@ add('flat_row_k', R.k, '1/°C', '');
         if nargin < 5
             direction = 'nearest';
         end
+        digits = 5;
+        if strcmp(unit, '%')
+            digits = gbd.ui.rangeDigits(R.pct_min, F.pct_hi, 3);
+        elseif strcmp(unit, '°C')
+            digits = 3;
+        end
         rows(end + 1) = struct('label', T.(id), 'value', v, 'unit', unit, 'none', noneText, ...
-            'round', direction);
+            'round', direction, 'significant', digits);
     end
 
     function x = value(id)

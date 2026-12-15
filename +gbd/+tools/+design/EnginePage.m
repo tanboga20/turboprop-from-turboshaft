@@ -357,7 +357,7 @@ classdef EnginePage < gbd.tools.Page
             P.FlatApplyButton = uibutton(buttons, 'FontWeight', 'bold', 'BackgroundColor', P.BLUE, ...
                 'FontColor', P.WHITE, 'ButtonPushedFcn', @(~, ~) onFlatApply(P));
             bindText(P, P.FlatApplyButton, 'Text', 'flat_apply');
-            bindText(P, P.FlatApplyButton, 'Tooltip', 'flat_apply_tip');
+            bind(P, P.FlatApplyButton, 'Tooltip', @(lang) applyTip(P, lang));
             P.FlatWhatButtons(1) = whatButton(P, buttons);
         end
 
@@ -488,8 +488,14 @@ classdef EnginePage < gbd.tools.Page
             [lo, hi] = gbd.params.rangeOf(reg, d.id);
             if lo > hi                          % no value fits: the inputs behind it must change
                 setIf(P.Ranges.(d.id), 'Text', gbd.ui.str('ui_range_empty', lang));
-            else
-                setIf(P.Ranges.(d.id), 'Text', sprintf('%s – %s', bound(lo, 'up', lang), bound(hi, 'down', lang)));
+            else                                % enough digits that the ends do not cross;
+                n = 5;                          % the rating as its banner and panel show it
+                if strcmp(d.id, 'flat_pct')
+                    n = 3;
+                end
+                n = gbd.ui.rangeDigits(lo, hi, n);
+                setIf(P.Ranges.(d.id), 'Text', sprintf('%s – %s', bound(lo, 'up', lang, n), ...
+                    bound(hi, 'down', lang, n)));
             end
         end
 
@@ -609,6 +615,7 @@ classdef EnginePage < gbd.tools.Page
                     P.FlatApplyButton.Parent.ColumnWidth{1} = width;
                 end
                 setIf(P.FlatApplyButton, 'Enable', onOff(recommended && ~isequal(F.pct, F.R.pct_rec)));
+                setIf(P.FlatApplyButton, 'Tooltip', applyTip(P, lang));
             end
             if ~isequal(P.StepsGrid.RowHeight{1}, height)
                 P.StepsGrid.RowHeight{1} = height;
@@ -641,10 +648,13 @@ classdef EnginePage < gbd.tools.Page
             R = F.R;
             T = gbd.ui.str(lang);
             f = @(x) gbd.ui.fmt(x, lang);
-            % percents and the hottest day, 3 digits; the ends of a range and the
-            % hottest day a rating holds rounded inward, so a value read off is allowed
-            pct = @(x, direction) gbd.ui.fmt(x, lang, 'Significant', 3, 'Round', direction);
-            dT = @(x) gbd.ui.fmt(x, lang, 'Significant', 3, 'Round', 'down');
+            % percents and the hottest day, 3 digits (the percents more where a narrow
+            % range needs them not to cross, gbd.ui.rangeDigits); the ends of a range
+            % and the hottest day a rating holds rounded inward, so a value read off is
+            % allowed; a day below ISA with its minus sign (gbd.ui.isaText)
+            digits = gbd.ui.rangeDigits(R.pct_min, F.pct_hi, 3);
+            pct = @(x, direction) gbd.ui.fmt(x, lang, 'Significant', digits, 'Round', direction);
+            dT = @(x) gbd.ui.isaText(x, @(y) gbd.ui.fmt(y, lang, 'Significant', 3, 'Round', 'down'));
             esc = @gbd.ui.esc;
             switch R.status
                 case {'recommended', 'above_input'}
@@ -653,8 +663,12 @@ classdef EnginePage < gbd.tools.Page
                         kind = 'stop';
                         paragraphs{1} = esc(sprintf(T.flat_banner_above_input, ...
                             pct(R.pct_min, 'up'), pct(F.pct_hi, 'down')));
-                        % a corner from the engine library is certified data (fixList)
+                        % a corner from the engine library is certified data, and the
+                        % airfield is offered above sea level only (fixList)
                         ids = {'T_corner_C', 'dT_hot_C', 'h_TO_m', 'engine_id'};
+                        if ~(S.h_TO_m > 0)
+                            ids(3) = [];
+                        end
                         if startsWith(P.Model.Reg.source('T_corner_C'), 'kütüphane:')
                             ids(1) = [];
                         end
@@ -664,12 +678,8 @@ classdef EnginePage < gbd.tools.Page
                         % the range, the recommended rating and why it is the largest;
                         % a hottest day the line gives only below the corner is marked so
                         why = T.flat_rec_why;
-                        if R.pct_rec < R.pct_max
-                            % capped at the input's upper bound: a margin above the request
-                            margin = F.rec.P_rated - S.P_req_kW;
-                            why = sprintf(T.flat_rec_capped, pct(R.pct_rec, 'down'), ...
-                                gbd.ui.fmt(margin, lang, 'Round', 'down'), ...
-                                pct(100 * margin / S.P_req_kW, 'down'));
+                        if F.capped     % at the input's upper bound: a margin above the request
+                            why = gbd.ui.flatCapText(F, lang, digits);
                         end
                         paragraphs{1} = [sprintf(T.flat_banner_recommended, pct(R.pct_min, 'up'), ...
                             pct(F.pct_hi, 'down'), pct(R.pct_rec, 'down'), f(F.rec.P_rated), ...
@@ -698,7 +708,7 @@ classdef EnginePage < gbd.tools.Page
                     end
                     % the most the engine gives, rounded down as the allowed range of the
                     % power needed shows it
-                    paragraphs{1} = esc(sprintf(T.flat_banner_insufficient, f(S.dT_hot_C), airfield, ...
+                    paragraphs{1} = esc(sprintf(T.flat_banner_insufficient, gbd.ui.isaText(S.dT_hot_C, f), airfield, ...
                         gbd.ui.fmt(R.P_avail_hot, lang, 'Round', 'down'), f(S.P_req_kW)));
                     paragraphs{2} = sprintf(esc(T.flat_banner_change), fixList(P, lang));
                 otherwise                       % 'needs_hot_day'
@@ -711,6 +721,19 @@ classdef EnginePage < gbd.tools.Page
                 'UniformOutput', false)];
             paragraphs(1:end - numel(notes)) = cellfun(@(s) ['<p>' s '</p>'], ...
                 paragraphs(1:end - numel(notes)), 'UniformOutput', false);
+        end
+
+        function s = applyTip(P, lang)
+            % The tooltip of "Önerileni uygula" in lang: what it writes and why the
+            % rating is the largest allowed, or, when the rating input's upper bound caps
+            % the recommendation, that bound and the margin it leaves (gbd.ui.flatCapText).
+            F = P.Flat;
+            if isempty(F) || ~F.engine || ~F.capped
+                s = gbd.ui.str('flat_apply_tip', lang);
+            else
+                s = sprintf(gbd.ui.str('flat_apply_tip_capped', lang), ...
+                    gbd.ui.flatCapText(F, lang, gbd.ui.rangeDigits(F.R.pct_min, F.pct_hi, 3)));
+            end
         end
 
         function s = fixList(P, lang)
@@ -1014,12 +1037,13 @@ else
 end
 end
 
-function s = bound(x, direction, lang)
-% A bound of a live range, rounded inward; '?' while it is unknown.
+function s = bound(x, direction, lang, n)
+% A bound of a live range, rounded inward to n significant digits; '?' while it is
+% unknown.
 if isnan(x)
     s = '?';
 else
-    s = gbd.ui.fmt(x, lang, 'Round', direction);
+    s = gbd.ui.fmt(x, lang, 'Significant', n, 'Round', direction);
 end
 end
 

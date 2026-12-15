@@ -420,11 +420,7 @@ end
 
 function s = isaText(dT, f)
 % A day ISA + dT [°C] for a conflict text: 'ISA+19 °C', 'ISA−3 °C' below ISA.
-if dT < 0
-    s = sprintf('ISA−%s °C', f.num(-dT));
-else
-    s = sprintf('ISA+%s °C', f.num(dT));
-end
+s = gbd.ui.isaText(dT, f.num);
 end
 
 function s = hotDay(v, f)

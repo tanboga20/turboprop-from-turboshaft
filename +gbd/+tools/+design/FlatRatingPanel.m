@@ -286,8 +286,8 @@ end
 function s = valueText(r, lang)
 % A row of gbd.ui.flatRatingRows as its value reads: a text as it is, a number with its
 % unit (a percent in the order of the language), the row's none text for NaN; rounded
-% in the row's direction (a bound inward, as the allowed range shows it), percents and
-% temperatures to three significant digits.
+% in the row's direction (a bound inward, as the allowed range shows it) to the row's
+% significant digits.
 if ischar(r.value) || isstring(r.value)
     s = char(r.value);
     return
@@ -295,11 +295,7 @@ elseif isnan(r.value)
     s = r.none;
     return
 end
-if any(strcmp(r.unit, {'°C', '%'}))
-    n = gbd.ui.fmt(r.value, lang, 'Significant', 3, 'Round', r.round);
-else
-    n = gbd.ui.fmt(r.value, lang, 'Round', r.round);
-end
+n = gbd.ui.fmt(r.value, lang, 'Significant', r.significant, 'Round', r.round);
 if strcmp(r.unit, '%') && strcmp(lang, 'tr')
     s = ['%' n];
 else

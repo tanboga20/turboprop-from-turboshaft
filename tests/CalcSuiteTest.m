@@ -363,6 +363,7 @@ C = {
     'planetary', struct('zs', 40, 'zp', 14, 'zr', 68), {'undercut_p'}, F
     'planetary', struct('zs', 6, 'zp', 6, 'zr', 18, 'dar_mm', 48), {'ring_tip'}, F
     'planetary', struct('dar_mm', 282), {'ring_root_form'}, F
+    'planetary', struct('rim', 1), {'rim'}, F
     'planetary', struct('Ts_Nm', 5000), [strength, {'L10_mis', 's0'}], F
     'planetary', struct('ns_rpm', 40000), {'v_sp'}, F
     'bearing', struct('brg_mode', 'check', 'C_N', 5000), {'life'}, F

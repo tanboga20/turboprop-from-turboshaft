@@ -314,3 +314,11 @@ planetary_cov_5_item;Başka planet yatakları (kaymalı yatak);Other planet bear
 planetary_cov_5_reason;Kaymalı planet yatağı Kaymalı yatak aracında ayrıca hesaplanır.;A plain planet bearing is computed separately in the plain bearing tool.
 planetary_cov_6_item;Profil kaydırmalı ve çift helisel planet dişlileri;Profile-shifted and double helical planet gears
 planetary_cov_6_reason;Kademe kaydırmasız düz dişlerle kurulur: kaydırmalı bir kavrama Dişli çifti aracında hesaplanır.;The stage is built with unshifted spur teeth: a shifted mesh is computed in the gear pair tool.
+planetary_chk_rim;Planet çemberinin kalınlığı (sR/ht ≥ 0,5);Rim thickness of the planet (sR/ht ≥ 0.5)
+planetary_reason_rim;Planetin çemberi çok ince: sR/ht = %s, ISO 6336-3:2019, (68) bağıntısının 0,5 olan alt sınırının altında, planetin diş dibi değerlendirilmez.;The rim of the planet is too thin: sR/ht = %s, below 0.5, the lower limit of ISO 6336-3:2019, (68), so the root of the planet is not rated.
+planetary_rim_msg;Planet çemberi diş yüksekliğine göre çok ince: sR/ht = %s, 0,5'in altında (ISO 6336-3:2019, (68) bu aralığı kapsamaz).;The rim of the planet is too thin for its tooth depth: sR/ht = %s, below 0.5 (ISO 6336-3:2019, (68) does not cover it).
+planetary_rim_action;%s: artırın, en az %s (sR/ht = 0,5).;%s: increase it to at least %s (sR/ht = 0.5).
+planetary_r_sR_ht;Planet çemberinin diş yüksekliğine oranı;Rim thickness of the planet over its tooth depth
+planetary_m_sR_ht;"sR/ht = hrim/(2,25 m): planet deliği rulmanın dış bileziğidir, çember taban dairesinin altındadır; ht = haP + hfP (ISO 53 A)";"sR/ht = hrim/(2.25 m): the planet bore is the outer race of the bearing, the rim lies below the root circle; ht = haP + hfP (ISO 53 A)"
+planetary_r_Y_B;Planetin çember katsayısı;Rim factor of the planet
+planetary_m_Y_B;"YB = 1,6 ln(2,242 ht/sR) (0,5 ≤ sR/ht < 1,2), 1,2'den itibaren 1; planetin iki kavramadaki diş dibi gerilmesini (nominal ve statik) çarpar";"YB = 1.6 ln(2.242 ht/sR) for 0.5 ≤ sR/ht < 1.2, 1 from 1.2 on; it multiplies the root stress of the planet in both meshes (rated and static)"

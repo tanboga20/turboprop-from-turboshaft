@@ -598,6 +598,51 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             tc.verifyTrue(isnan(in.Kgam));
         end
 
+        function testThinPlanetRimTakesTheRimFactor(tc)
+            % the planet's bore is the bearing's outer race: its rim h_rim below the root
+            % circle against the tooth depth 2.25 m gives Y_B = 1.6 ln(2.242 h_t/s_R) for
+            % 0.5 <= s_R/h_t < 1.2 (ISO 6336-3:2019, (68)) on the planet's root stress in
+            % both meshes, rated and static; the design's rim of 3 modules keeps Y_B = 1
+            S = gbd.calc.planetary.spec();
+            in = gbd.calc.defaults(S);
+            base = gbd.calc.planetary.compute(in);
+            tc.verifyEqual(rowValue(base, 'sR_ht'), 3 / 2.25, 'RelTol', 1e-12);
+            tc.verifyEqual(rowValue(base, 'Y_B'), 1);
+            tc.verifyEqual(checkOf(base, 'rim').state, 'pass');
+            in.rim = 2;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            YB = 1.6 * log(2.242 * 2.25 / 2);
+            tc.verifyEqual(rowValue(out, 'Y_B'), YB, 'RelTol', 1e-12);
+            % 24 sun teeth, 36 planet teeth: the planet is gear 2 of the sun-planet mesh
+            % and gear 1 of the planet-ring mesh; the sun and the ring keep their values
+            for id = {'S_F2_sp', 'S_F2_sp_st', 'S_F1_pr', 'S_F1_pr_st'}
+                tc.verifyEqual(rowValue(out, id{1}), rowValue(base, id{1}) / YB, 'RelTol', 1e-12, id{1});
+            end
+            for id = {'sigma_F2_sp', 'sigma_F1_pr'}
+                tc.verifyEqual(rowValue(out, id{1}), rowValue(base, id{1}) * YB, 'RelTol', 1e-12, id{1});
+            end
+            for id = {'S_F1_sp', 'S_F1_sp_st', 'S_F2_pr', 'S_F2_pr_st', 'S_H_sp', 'S_H_pr'}
+                tc.verifyEqual(rowValue(out, id{1}), rowValue(base, id{1}), id{1});
+            end
+            % a rim of 1 module, s_R/h_t = 0.44: outside (68), the planet's root is not rated
+            in.rim = 1;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, S);
+            tc.verifyEqual(checkOf(out, 'rim').state, 'finding');
+            for id = {'S_F2_sp', 'S_F2_sp_st', 'S_F1_pr', 'S_F1_pr_st'}
+                c = checkOf(out, id{1});
+                tc.verifyEqual(c.state, 'not_evaluated', id{1});
+                tc.verifySubstring(c.reason_en, '(68)', id{1});
+            end
+            tc.verifyEqual(checkOf(out, 'S_F1_sp').state, 'pass');
+            w = out.warnings(strcmp({out.warnings.code}, 'planetary_rim'));
+            tc.verifyNumElements(w, 1);
+            tc.verifyEqual(w.field, 'rim');
+            tc.verifySubstring(w.action_en, 'increase');
+            tc.verifySubstring(w.action_en, gbd.ui.fmt(1.125, 'en'));
+        end
+
         function testStudyStageReproducesTheTrace(tc)
             res = designCase('M1');
             S = gbd.calc.planetary.spec();

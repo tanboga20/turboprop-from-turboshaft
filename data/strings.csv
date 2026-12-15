@@ -423,6 +423,8 @@ srcnote_46;ara mil çarkı ile pinyonu arası;between the idler gear and its pin
 srcnote_47;n_out/u_1, ara mil;n_out/u_1, idler shaft
 srcnote_48;en küçük eksen kaçıklığına ulaşan modülden başlayarak;from the module that reaches the smallest axis offset
 srcnote_49;giriş mili ön rulmanının dış çapı, 1,6·d_o,in + 20;outer diameter of the input shaft's front bearing, 1.6·d_o,in + 20
+srcnote_1p_scaled;T700 çalışmasının değeri, pervane torkuyla ölçeklenmiş: 1P momenti pervanenin yüküyle büyür;the T700 study's value, scaled with the propeller torque: the 1P moment grows with the propeller's load
+m1_limit_gear_fit;"M1, dişlilerinin millerine dip dairelerinin altında h_rim = 3 modül derinliğinde bir göbek duvarıyla oturduğunu denetlemez (öteki mimariler denetler): T700 çalışması önceki projeninkiyle aynı kalsın diye. Çalışmada bu denetim 9 tasarımı elerdi; hepsi 4 planetli, güneşleri z_s = 18 dişli, m = 4,5 mm ve 45 mm çaplı ara milde (h_hub = 12,38 mm < h_rim = 13,5 mm), kütleleri 97,8 ile 104,1 kg arasında; çalışmanın seçilen tasarımı bu denetimi geçer.";"M1 does not check that its gears sit on their shafts with a hub wall of h_rim = 3 modules below their root circles (the other architectures do), so that the T700 study stays that of the earlier project. In the study the check would remove 9 designs, all with 4 planets and a sun of z_s = 18 teeth at m = 4.5 mm on a 45 mm intermediate shaft (h_hub = 12.38 mm < h_rim = 13.5 mm), of 97.8 to 104.1 kg; the study's selected design passes it."
 part_M3_m_pinion_1;Giriş pinyonu;Input pinion
 part_M3_m_gear_2;Ara mil çarkları (2);Idler gears (2)
 part_M3_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)

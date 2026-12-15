@@ -46,6 +46,28 @@ classdef RegistryTest < matlab.unittest.TestCase
             tc.verifyEqual(reg.value('M_tip_static'), 0.6984, 'AbsTol', 1e-4);   % 237.66 / 340.29
         end
 
+        function testTwoBladedPropellerDoublesTheGyroscopicMoment(tc)
+            % AMC 23.371: the largest gyroscopic couple of a two-bladed propeller is
+            % 2 I_p ω Ω, that of three or more evenly spaced blades I_p ω Ω; all else equal,
+            % the derived moment doubles from three blades to two and stays from three up
+            reg = studyRegistry();
+            reg.set('prop_blades', 3);
+            three = reg.value('M_gyro_Nm');
+            tc.verifyEqual(three, 15 * 1700 * 2 * pi / 60 * hypot(2.5, 1.0), 'RelTol', 1e-12);
+            reg.set('prop_blades', 2);
+            tc.verifyEqual(reg.value('M_gyro_Nm'), 2 * three, 'RelTol', 1e-15);
+            for blades = [4 5 8]
+                reg.set('prop_blades', blades);
+                tc.verifyEqual(reg.value('M_gyro_Nm'), three, 'RelTol', 1e-15);
+            end
+            defs = gbd.params.definitions();
+            d = defs(strcmp({defs.id}, 'M_gyro_Nm'));
+            tc.verifyEqual(d.depends, {'prop_Ip_kgm2', 'n_prop_rpm', 'prop_blades'});
+            tc.verifyEqual(gbd.ui.texText(d.formula_tex, 'en'), ['M_gyro = k_B I_p ω_prop√(Ω_yaw² + ' ...
+                'Ω_pitch²), Ω_yaw = 2.5, Ω_pitch = 1.0 rad/s, k_B = 2 (B = 2), k_B = 1 (B > 2)']);
+            tc.verifyFalse(any(strcmp(gbd.arch.unusedInputs(), 'prop_blades')));   % it reaches the sizing
+        end
+
         function testDefinitionsTable(tc)
             defs = gbd.params.definitions();
             tc.verifyEqual(fieldnames(defs)', {'id', 'kind', 'step', 'unit', 'label_tr', ...
@@ -58,20 +80,31 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'n_out_rpm'      'driver'     1 'rpm'   'number'
                 'T_lim_Nm'       'driver'     1 'N·m'   'number'
                 'K_transient'    'driver'     1 '–'     'number'
+                'P_req_kW'       'driver'     1 'kW'    'number'
+                'dT_hot_C'       'driver'     1 '°C'    'number'
+                'h_TO_m'         'driver'     1 'm'     'number'
+                'T_corner_C'     'driver'     1 '°C'    'number'
+                'flat_pct'       'driver'     1 '%'     'number'
                 'D_prop_m'       'driver'     1 'm'     'number'
                 'M_tip_max'      'driver'     1 '–'     'number'
                 'M_tip_static_max' 'driver'   1 '–'     'number'
                 'n_cruise_pct'   'driver'     1 '%'     'number'
                 'V_cruise_kmh'   'driver'     1 'km/h'  'number'
                 'h_cruise_m'     'driver'     1 'm'     'number'
-                'aircraft_type'  'driver'     1 ''      'choice'
                 'MTOW_kg'        'driver'     1 'kg'    'number'
                 'axis_layout'    'driver'     1 ''      'choice'
+                'offset_min_mm'  'driver'     1 'mm'    'number'
+                'prop_rotation'  'driver'     1 ''      'choice'
+                'architecture'   'driver'     1 ''      'choice'
                 'prop_config'    'driver'     1 ''      'choice'
                 'omega_out_rads' 'derived'    1 'rad/s' 'number'
+                'P_rated_kW'     'derived'    1 'kW'    'number'
                 'T_TO_Nm'        'derived'    1 'N·m'   'number'
                 'T_MC_Nm'        'derived'    1 'N·m'   'number'
+                'T_lim_rated_Nm' 'derived'    1 'N·m'   'number'
                 'T_design_Nm'    'derived'    1 'N·m'   'number'
+                'flat_pct_min'   'derived'    1 '%'     'number'
+                'flat_pct_max'   'derived'    1 '%'     'number'
                 'a_cruise_ms'    'derived'    1 'm/s'   'number'
                 'n_prop_max_rpm' 'derived'    1 'rpm'   'number'
                 'i_min'          'derived'    1 '–'     'number'
@@ -83,6 +116,7 @@ classdef RegistryTest < matlab.unittest.TestCase
                 'L10_req_h'      'secondary'  2 'h'     'number'
                 'gear_steel'     'secondary'  2 ''      'choice'
                 'planet_counts'  'secondary'  2 '–'     'number'
+                'stage1_tooth'   'secondary'  2 ''      'choice'
                 'i_total'        'derived'    2 '–'     'number'
                 'T_prop_Nm'      'derived'    2 'N·m'   'number'
                 'M_tip_cruise'   'derived'    2 '–'     'number'
@@ -102,10 +136,13 @@ classdef RegistryTest < matlab.unittest.TestCase
             tc.verifyEqual([defs.step], [T{:, 3}]);
             tc.verifyEqual({defs.unit}, T(:, 4)');
             tc.verifyEqual({defs.type}, T(:, 5)');
-            choices = struct('engine_id', {{'study_t700', 'custom'}}, ...
-                'aircraft_type', {{'uav', 'crewed'}}, 'axis_layout', {{'offset', 'coaxial'}}, ...
+            % the architectures are those of the catalog, after auto
+            choices = struct('engine_id', {{'study_t700', 'pt6a_1971', 't56_a1', 'ct7_9', 'custom'}}, ...
+                'axis_layout', {{'offset', 'coaxial', 'any'}}, ...
+                'prop_rotation', {{'same', 'opposite', 'any'}}, ...
+                'architecture', {[{'auto'}, {gbd.arch.catalog().code}]}, ...
                 'prop_config', {{'tractor', 'pusher'}}, 'gear_steel', {{'carb_1500', 'carb_1300'}}, ...
-                'objective', {{'min_mass'}});
+                'stage1_tooth', {{'helical', 'spur'}}, 'objective', {{'min_mass'}});
             for d = defs
                 derived = strcmp(d.kind, 'derived');
                 tc.verifyNotEmpty(d.label_tr, d.id);
@@ -124,6 +161,21 @@ classdef RegistryTest < matlab.unittest.TestCase
                     tc.verifyEmpty([d.lo d.hi], d.id);
                 end
             end
+            % every engine but a custom one is an entry of the engine library, which
+            % names it; those of the examples are the examples' engines
+            E = gbd.lib.engines();
+            tc.verifyEqual(sort(cellstr(E.id))', sort(setdiff(choices.engine_id, {'custom'})));
+            X = gbd.lib.examples();
+            tc.verifyEqual(sort(X.value(X.param == "engine_id"))', sort(string(setdiff(choices.engine_id, {'custom'}))));
+            % the tooth of the first stage of M1, helical unless spur is chosen; the
+            % names of its choices give the helix angle
+            tooth = defs(strcmp({defs.id}, 'stage1_tooth'));
+            tc.verifyEqual({tooth.label_tr, tooth.label_en, tooth.default}, ...
+                {'M1 birinci kademe dişi', 'M1 first-stage teeth', 'helical'});
+            names = @(lang) cellfun(@(c) gbd.ui.str(['choice_stage1_tooth_' c], lang), tooth.choices, ...
+                'UniformOutput', false);
+            tc.verifyEqual(names('tr'), {'Helisel (β = 15°)', 'Düz (β = 0°)'});
+            tc.verifyEqual(names('en'), {'Helical (β = 15°)', 'Spur (β = 0°)'});
         end
 
         function testDependsMatchFormula(tc)
@@ -139,7 +191,7 @@ classdef RegistryTest < matlab.unittest.TestCase
 
         function testStudyAndDefaultsInsideStaticRanges(tc)
             % Values outside [lo, hi] are conflicts; the study itself must not conflict.
-            % NaN is an optional input left out (T_lim_Nm, M_tip_static_max).
+            % NaN is an optional input left out (T_lim_Nm, M_tip_static_max, offset_min_mm).
             reg = studyRegistry();
             defs = gbd.params.definitions();
             for d = defs(strcmp({defs.type}, 'number') & ~strcmp({defs.kind}, 'derived'))
@@ -167,7 +219,9 @@ classdef RegistryTest < matlab.unittest.TestCase
             given = struct('T_lim_Nm', NaN, 'K_transient', 1.375, 'n_cruise_pct', 100, ...
                 'thrust_N', 20000, 'L10_req_h', 12000, 'planet_counts', [3 4 5], ...
                 'm_max_kg', 100, 'SH_min', 1.2, 'SF_min', 1.5, 'M_tip_static_max', NaN, ...
-                'objective', 'min_mass');                    % NaN: optional, not given
+                'objective', 'min_mass', 'prop_rotation', 'any', 'offset_min_mm', NaN, ...
+                'architecture', 'auto', 'stage1_tooth', 'helical', 'P_req_kW', NaN, ...
+                'dT_hot_C', 0, 'h_TO_m', 0, 'T_corner_C', NaN, 'flat_pct', NaN);   % NaN: optional, not given
             defs = gbd.params.definitions();
             for d = defs(~strcmp({defs.kind}, 'derived'))
                 if isfield(given, d.id)
@@ -276,6 +330,47 @@ classdef RegistryTest < matlab.unittest.TestCase
                     toyEntry('q', 'derived', {'p'}, @(v) 2 * v.p, [])];
             tc.verifyError(@() gbd.params.Registry(defs), 'gbd:params:definitions');
         end
+
+        function testChoiceRuleWithComputedAllowedList(tc)
+            % A choice rule may compute its allowed choices from other values: it applies
+            % only once they are given, its conflict names the inputs behind them, and
+            % its reasons, functions of the values, give the whole text after the value.
+            % A rule with a fixed list keeps the advice to choose one of it.
+            defs = [toyChoice('shape', {'round', 'square'}, []), ...
+                    toyChoice('fit', {'loose', 'tight'}, 'tight'), ...
+                    toyChoice('finish', {'bare', 'painted'}, 'painted')];
+            rules = [toyChoiceRule('fit', @(v) toyFits(v.shape), {'shape'}, ...
+                         @(v, f) sprintf('%s parça %s ister', v.shape, strjoin(toyFits(v.shape), ' ya da ')), ...
+                         @(v, f) sprintf('a %s part takes %s', v.shape, strjoin(toyFits(v.shape), ' or '))), ...
+                     toyChoiceRule('finish', {'bare'}, {}, 'boyanamaz', 'cannot be painted')];
+            reg = gbd.params.Registry(defs, rules);
+            C = reg.conflicts();
+            tc.verifyEqual({C.id}, {'finish'});               % shape not given: fit is not checked
+            tc.verifyEqual(C.with, cell(1, 0));
+            tc.verifyEqual(C.msg_tr, 'finish = painted, boyanamaz. bare seçin.');
+            tc.verifyEqual(C.msg_en, 'finish = painted: cannot be painted. Choose bare.');
+            reg.set('finish', 'bare');
+            reg.set('shape', 'round');                        % round takes either fit
+            tc.verifyEmpty(reg.conflicts());
+            reg.set('shape', 'square');                       % square takes loose only
+            C = reg.conflicts();
+            tc.verifyEqual({C.id}, {'fit'});
+            tc.verifyEqual(C.with, {'shape'});
+            tc.verifyTrue(isnan(C.lo) && isnan(C.hi));
+            tc.verifyEqual(C.msg_tr, 'fit = tight, square parça loose ister.');
+            tc.verifyEqual(C.msg_en, 'fit = tight: a square part takes loose.');
+            tc.verifyFalse(reg.stepComplete(1));
+            reg.set('fit', 'loose');
+            tc.verifyEmpty(reg.conflicts());
+            tc.verifyTrue(reg.stepComplete(1));
+            % a computed list needs its depends and reasons that are functions
+            bad = rules(1); bad.depends = {};
+            tc.verifyError(@() gbd.params.Registry(defs, bad), 'gbd:params:definitions');
+            bad = rules(1); bad.reason_tr = 'boyanamaz';
+            tc.verifyError(@() gbd.params.Registry(defs, bad), 'gbd:params:definitions');
+            bad = rules(2); bad.allowed = {'glossy'};          % a fixed list holds choices only
+            tc.verifyError(@() gbd.params.Registry(defs, bad), 'gbd:params:definitions');
+        end
     end
 end
 
@@ -295,5 +390,31 @@ if strcmp(kind, 'derived')
 else
     e.lo = 0;
     e.hi = 10;
+end
+end
+
+function e = toyChoice(id, choices, default)
+% One choice input of step 1 with the fields of gbd.params.definitions.
+e = toyEntry(id, 'driver', {}, [], default);
+e.unit = '';
+e.type = 'choice';
+e.choices = choices;
+e.lo = [];
+e.hi = [];
+end
+
+function r = toyChoiceRule(id, allowed, depends, tr, en)
+% A choice rule with the fields of gbd.params.definitions: allowed a fixed list or a
+% function of the values.
+r = struct('id', id, 'kind', 'choice', 'op', '', 'depends', {depends}, 'bound', [], ...
+    'allowed', {allowed}, 'reason_tr', tr, 'reason_en', en);
+end
+
+function c = toyFits(shape)
+% The fits a toy part of the given shape takes.
+if strcmp(shape, 'round')
+    c = {'loose', 'tight'};
+else
+    c = {'loose'};
 end
 end

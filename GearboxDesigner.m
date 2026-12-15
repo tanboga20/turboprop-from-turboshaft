@@ -1,49 +1,191 @@
 classdef GearboxDesigner < matlab.apps.AppBase
 %GEARBOXDESIGNER Preliminary design of turboprop reduction gearboxes: the app window.
 %   GearboxDesigner() opens the window; app = GearboxDesigner('Visible', 'off') opens it
-%   hidden (tests), and GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
-%   folder (gbd.fea.load; tests). It starts in Turkish; English is the second language.
+%   hidden (tests), GearboxDesigner(..., 'FeaFolder', folder) reads the FEA set from
+%   folder (gbd.fea.load; tests), GearboxDesigner(..., 'Tools', T) lists the tools of T in
+%   place of gbd.tools.catalog() (tests; T holds the tools of PAGES and RESULT_PAGES,
+%   else gbd:shell:tool) and GearboxDesigner(..., 'HistoryFile', file) keeps the
+%   run history in file ('' keeps it in memory only). Without it a visible window keeps
+%   it in the user's file, <LOCALAPPDATA>/GearboxDesigner/history.mat (under tempdir when
+%   that folder is not set), and a hidden one in memory only, so tests and the self-test
+%   of the executable never touch it. GearboxDesigner(..., 'SettingsFile', file) and
+%   GearboxDesigner(..., 'RecoveryFolder', folder) keep the settings of the window and
+%   the recovery copy of the work there ('' for none); without them a visible window
+%   keeps them in the user's folder (settings.json and recovery/ beside the history),
+%   a hidden one nowhere. GearboxDesigner(..., 'ChoiceFcn', f) sets ChoiceFcn before
+%   the window asks about a recovery copy at its start (tests). It starts in Turkish;
+%   English is the second language.
 %   Opened from the repository folder without gbd_setup (the legacy sizing not on the
 %   path), it runs gbd_setup itself; the executable has its path built in.
 %
-%   Left: the three input steps of the parameter model (gbd.params.Registry): 1 design
+%   The window is a shell of tools. Its title bar holds the menu button (≡, as Ctrl+B),
+%   the header, the search button ("Ara (Ctrl+K)", as Ctrl+K) and the language; under it
+%   the menu (Menu, a uitree) stands beside the content area, and the status bar runs
+%   along the bottom. The menu lists the tools of the catalog (gbd.tools.catalog) under a
+%   node per group, in the order of GROUPS (design, calc, cad, production, reports; a
+%   group without tools is not shown), the NodeData of a node its id; a click on a tool
+%   opens it, a click on a group keeps the open tool. Ctrl+B or the menu button
+%   collapses the menu column to nothing and expands it again. Ctrl+K or the search
+%   button shows the search in place of the menu (a collapsed menu opens while it
+%   shows): the tools whose title, summary or keywords in the language of the interface
+%   hold the text typed, the case and the dotted and dotless i of Turkish folded
+%   (gbd.tools.search), a line each, the list following every key typed. Only an
+%   explicit act opens a tool from it: a click on a line, or Enter on the line chosen in
+%   the list with the arrow keys (where the window gets the key). Enter in the field
+%   and the field losing the focus open nothing (R2023b tells them apart by no event).
+%   Ctrl+K or the search button again, or Esc (where the window gets the key), closes
+%   the search, the line chosen in its list cleared (as a tool opened does), and changes
+%   nothing else. The content area shows the title and summary of the open tool
+%   (PageTitle) over its page; every page stands in a borderless panel in the one cell
+%   of the area, only the open tool's visible. Only the page of the start tool
+%   (START_TOOL, the engine and mission) is built with the window; the other pages of
+%   the inputs, the history, the FEA and the outputs (PAGES) at their first use (their
+%   opening, or a hook or a component property that reaches them), each then filled
+%   with what the window holds (fillPage); the pages that show the design result
+%   (RESULT_PAGES) at their first opening or at the first result the window shows,
+%   whichever comes first; any other page at its first opening, a calculator's as
+%   gbd.tools.CalcPage, any other by the build of its entry, and kept.
+%   Opening a tool tells the page left (shown(P, false)) and the one opened (shown(P,
+%   true)); a language switch relabels every page built, and a design result shown,
+%   dropped or gone stale is told to each (designChanged). The window opens on the
+%   engine and mission (design.engine); a run started there that gives a design opens
+%   the design result, one started on another tool leaves that tool open. While a
+%   result is stale, the tools that show it (STALE_TOOLS) carry the stale mark in the
+%   menu and in the page title. The status bar names the state of the job: "Hazır",
+%   during a run "Hesaplanıyor: M2 aranıyor (2/3)…" (the progress of gbd.run), then
+%   "Son sonuç: 14:32" (the time of ClockFcn; for a result shown from the history, the
+%   time of its run) or, in red, "Son hesap başarısız", and "Hazır" again when
+%   "Başlangıç değerleri" or "Hepsini temizle" drops the result; a page's text
+%   (setStatus) or error (reportError) stands until the next event of the job. The
+%   slots other tools add follow it at the right (addStatusSlot).
+%
+%   The window keeps the parameter model, the runs, the history and the writing of the
+%   outputs; the pages are classes of gbd.tools.design and gbd.tools.reports that show
+%   them. The engine's page (design.engine, EnginePage), a column of input steps that
+%   shows the registry and passes what is entered to the window: the three input
+%   steps of the parameter model (gbd.params.Registry): 1 design
 %   drivers, 2 secondary data, 3 constraints and objective. Step k+1 opens only when
 %   steps 1..k are complete (Registry.stepComplete); as a rule bounds an input only by
 %   inputs of its own or an earlier step (gbd.params.definitions), a conflict never
 %   closes the step its cause is entered in. Every number field shows its unit
 %   and its live allowed range (gbd.params.rangeOf, bounds rounded inward); the derived
 %   values under the inputs are read-only, with their formula as the tooltip; conflicts
-%   (Registry.conflicts) are shown in red under their step and mark their field. A number
+%   (Registry.conflicts) mark their field and are listed in red under their step
+%   (gbd.ui.conflictHtml in a uihtml): each names its input by its label and typeset
+%   symbol (gbd.ui.symbolHtml, never a raw id), its value and why it conflicts, then
+%   every input that alone resolves it within its own range (Registry.explain) with the
+%   direction and the bound or the choices; a click on an input (sendEventToMATLAB, then
+%   HTMLEventReceivedFcn) opens its step when it is locked, scrolls to its field, puts
+%   the focus in it and highlights it and its allowed range for about three seconds
+%   (Highlighted). The status line of a step names its conflicts the same way. A number
 %   typed with the group separator of the language and read outside the static range of
 %   its field gets a note on how it was read ("1.375" is 1375 in Turkish); the required
-%   inputs the M1 sizing of this version does not read say so in their tooltips
-%   (gbd.arch.m1.unusedInputs). Entering the value an input already holds changes
-%   nothing, so a result stays current.
+%   inputs no sizing of this version reads say so in their tooltips
+%   (gbd.arch.unusedInputs), and an input that architectures of the catalog read names
+%   them in its tooltip, from their reads ("yalnız M1", "M1, M2, M4"). Entering the
+%   value an input already holds changes nothing, so a result stays current.
+%   At the start of step 1 the list of examples (gbd.lib.examples: those with a name, by
+%   their name in the language of the interface) enters the example chosen as
+%   gbd.lib.applyExample does: every input of the three steps with its value and source,
+%   the propeller list naming its propeller; a value changed after it takes the user's
+%   source. The reset buttons and inputs loaded from the history set the list back to
+%   its prompt.
+%   Beside Compute, "Başlangıç değerleri" enters the T700 study (gbd.lib.studyCase: the
+%   engine study_t700 and the propeller study_pc12 from the library, then the other
+%   inputs, as a user would) and "Hepsini temizle", after asking, returns every input
+%   to the state of a fresh window; both drop the result shown and keep the history.
 %   "Hesapla" runs gbd.run once the three steps are complete and nothing conflicts; it is
-%   off during a run (with a progress dialog while the window is visible), and a failed
+%   off during a run, with a progress dialog while the window is visible that names the
+%   architecture being searched and how far the run is ("M2 aranıyor (2/3)…"; the
+%   progress function of gbd.run, which also notes each code in ProgressLog; a RunFcn of
+%   one input gets the registry alone). A failed
 %   run or an unexpected error is shown in red under it, without an error dialog; the
-%   app stays usable. So is an error while showing a trace step or switching the
-%   language, which the callbacks of the tree and the language drop-down catch. A result
-%   the app cannot show (an error while drawing it) is not taken: every result view
-%   shows the last result again (none before the first run; none either when even that
-%   cannot be shown, the last result then dropped), so no view shows a result the others
-%   do not; when the views fail after a run, the result is dropped, and when not even
-%   that can be shown the error alone stands in red under Compute. Middle: tabs with
-%   the summary (a card of the selected design and the lightest design per planet count;
-%   when the inputs leave the T700 study, gbd.lib.differsFromStudy, the card says that
-%   the study's fixed load and layout assumptions are not scaled), the 3-D view
-%   (gbd.viz.drawM1), the calculation trace (a tree of the steps and the selected entry
-%   rendered as in the HTML report, gbd.report.entryHtml, with its formula image from
-%   gbd.report.texImage) and the outputs (MATLAB script, HTML report, figures). After a
-%   run, any change of the inputs (Registry.revision) marks the results stale until the
-%   next run. The fifth tab, FEA (T700), needs no run and is never stale: for the engine
-%   study_t700 it shows the audited finite-element results of the earlier project's T700
-%   example (gbd.fea; its detailed design, not the app's preliminary design, as the
+%   app stays usable; an unexpected error of a run stays until the inputs change. So is
+%   an error while showing a trace step or switching the language, which the callbacks
+%   of the tree and the language drop-down catch, until the inputs change or the next
+%   of these callbacks goes through. A result the app cannot show (an error while
+%   drawing it) is not taken: every result view shows the last result again (none
+%   before the first run; none either when even that cannot be shown, the last result
+%   then dropped), so no view shows a result the others do not; when the views fail
+%   after a run, the result is dropped, and when not even that can be shown the error
+%   alone stands in red under Compute. The pages that show the design result, each its
+%   own class of gbd.tools.design: the design result (design.result, ResultPage: a card
+%   of the selected design and the selected design of each group of the result), the
+%   comparison of the architectures (design.arch, ArchPage, gbd.ui.architectureView: one
+%   row per candidate of the run, the row the user selects kept over a language
+%   switch), the 3-D view (design.view, ViewPage: the drawing of the selected design
+%   with its own mouse control, which the figure's mouse callbacks reach through the
+%   hooks below) and the calculation trace (design.trace, TracePage: a tree of the steps
+%   and the selected entry rendered as in the HTML report). A result shown is drawn on
+%   each of them (render; showResult builds those not yet built first,
+%   ensureResultPages); each shows a result of whichever architecture it holds
+%   (res.arch) through the describe and the draw of its entry in the catalog of the run
+%   (res.catalog, gbd.arch.catalog, found by gbd.arch.byCode). The outputs
+%   (reports.report: HTML report and figures; reports.script: MATLAB script) both show
+%   the output folder and the message of the outputs. The badge of the title bar names
+%   the architecture input ("Mimari: otomatik") until a result with a design is shown,
+%   then the short name of its architecture and the word of its label
+%   (gbd.arch.labelWord). After a run, any change of the inputs (Registry.revision)
+%   marks the results stale until the next run. The report's page (reports.report,
+%   ReportPage) also prints the report to PDF through Microsoft Edge (printPdf):
+%   report/report.pdf beside report/index.html; without Edge the message of the outputs
+%   says so in red and the HTML stays. The history (design.history, HistoryPage) lists every
+%   finished run, newest first, the last 50 (History): its time, inputs (values and
+%   sources) and summary (architecture and mode, teeth, N, mass, or the message of a run
+%   without a design), and for the runs of this session the result without the valid
+%   designs of its search. Its actions on the selected row: load the inputs (the result
+%   shown then stale), show the result (in every view at once, its inputs loaded; a run
+%   of an earlier session is computed again; the Design result tool then opens), delete,
+%   and clear the history after asking. Its file holds inputs and summaries only; a
+%   missing or unreadable one starts an empty history, and an entry of another form is
+%   left out. A summary that cannot be made (the description
+%   of the result fails) keeps the row with the mass and the messages, and its error is
+%   shown in red under Compute. Two windows may share one file: before each
+%   write a window reads the file again and merges it with its own list by entry (its
+%   time and a random id written with it), so the runs of the other window stay, and a
+%   run deleted or cleared in one window does not come back from the other; the file
+%   is written whole (gbd.io.writeAtomic; gbd.history reads it). The FEA (T700) page
+%   (design.fea, FeaPage) needs no run and is never stale: for the engine study_t700 it
+%   shows the audited finite-element results of the earlier project's T700 example (gbd.fea; its detailed design, not the app's preliminary design, as the
 %   sentences above the tree say) and the results not shown with their reasons, for any
 %   other engine a note; a set that cannot be read or a figure that cannot be drawn is a
-%   red message in the tab. Every text comes from the dictionary data/strings.csv
-%   (gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
+%   red message on the page. Every text comes from the dictionary (data/strings.csv and
+%   the files of data/strings, gbd.ui.str) and every number is written in the format of the language (gbd.ui.fmt;
 %   typed numbers are read with gbd.ui.parseNum).
+%
+%   The project is the work of the window in one file (gbd.project, .rgbproj.json):
+%   every input of the design with its source, the inputs of each tool and the tool
+%   open; never a result. The Project tool (reports.project, ProjectPage) shows its
+%   file and state and has New, Open, Save and Save as. Opening a file empties the
+%   parameter model and enters the inputs of the file with their sources, computes the
+%   design again when it can be computed, writes each tool's inputs to the context,
+%   computes the result of each calculator (its compute), passes the inputs to the
+%   pages built (setInputs) and opens the file's last tool; a tool the catalog lacks,
+%   an input the definitions lack, a value they refuse and a field the format does not
+%   know are left out with a note in the status bar; a file that cannot be taken (no
+%   project, a newer format) is a red message and the work stays as it was. The work
+%   has changed when the canonical text of its inputs and tools (gbd.project.encode
+%   without the language and the last tool, which are a view of the work, not work)
+%   differs from that of the file last saved or opened, or of a fresh window. With
+%   changed work, closing the window, New and Open ask first (ChoiceFcn): Kaydet (a
+%   file dialog given up stops the action), Kaydetme, or Vazgeç, which changes nothing.
+%   Saving completes the name to .rgbproj.json; when that file exists and is not the
+%   name the file dialog confirmed (nor the project's own file), the window asks before
+%   writing in its place (Üzerine yaz or Vazgeç).
+%   A window with a recovery folder writes the project to its own recovery copy there,
+%   recovery-<process id>-<time stamp>.rgbproj.json (RecoveryFile: the name records the
+%   process that owns it), every 60 s (a timer) while the work has changed and differs
+%   from the copy written; saving, New, Open and a clean close (requestClose) delete
+%   that copy only. At the start the copies whose owner process is no longer running
+%   (a window that ended without closing) are offered, newest first: Kurtar opens one
+%   as unsaved, changed work, which becomes this window's copy; Sil deletes it; Sonra
+%   leaves it as it is for the next start. The copy of a window still open is never
+%   offered, deleted or written over. A window with a settings file opens on the tool, the menu state,
+%   the collapsed groups and the position it was closed with (gbd.io.readSettings: a
+%   damaged file is renamed .bad, which the status bar says once; a position on no
+%   screen gives the default) and writes them when it closes. The title bar's
+%   "Hakkında" opens the About window (gbd.tools.AboutDialog): the version, the release
+%   notes and the error report of LastError with the settings file.
 %
 %   Public methods (test hooks):
 %     setValue(app, id, v)          enters a value as the user would: a number, a row of
@@ -53,88 +195,288 @@ classdef GearboxDesigner < matlab.apps.AppBase
 %     applyLibrary(app, engineId, propId)  sets engine_id and enters the library data
 %                                   of the engine (gbd.lib.applyEngine; none for
 %                                   'custom') and, when given, of the propeller
-%                                   (gbd.lib.applyPropeller)
+%                                   (gbd.lib.applyPropeller); the list of examples
+%                                   shows its prompt again
+%     applyExample(app, id)         enters the example id as the list of examples does
+%                                   (gbd.lib.applyExample) and names it and its
+%                                   propeller in the two lists
 %     compute(app)                  runs gbd.run; returns at once while a run is going
 %                                   on or when Compute is off
 %     C = getConflicts(app)         Registry.conflicts
 %     tf = isComputeEnabled(app)
 %     tf = resultsStale(app)        a result whose inputs changed after its run
 %     setLanguage(app, lang)        'tr' or 'en' (gbd:ui:lang otherwise)
-%     exportScreenshot(app, file)   PNG of the window (exportapp)
-%     t = summaryTable(app)         the data of the summary table, one row per planet
-%                                   count (text in the format of the language)
+%     exportScreenshot(app, file)   PNG of the window (exportapp, written whole)
+%     t = summaryTable(app)         the data of the summary table, one row per group of
+%                                   the result (columns group, teeth, modules, i, mass,
+%                                   state; text in the format of the language)
+%     t = architectureTable(app)    the data of the table of the architectures, one row
+%                                   per candidate of the result (gbd.ui.architectureRows)
+%     resetView(app)                "Görünümü sıfırla": the default view of the drawing
+%                                   shown (nothing without one)
+%     viewPress(app, pos, kind)     hidden: the mouse handlers of the 3-D view, as the
+%     viewMove(app, pos)            figure calls them, passed to its page, which acts
+%     viewRelease(app, pos)         only while its tool is open; pos the pointer [x y]
+%     viewScroll(app, pos, count)   in figure pixels, kind its SelectionType ('normal'
+%                                   rotates, 'alt' and 'extend' pan, 'open' resets),
+%                                   count the wheel's VerticalScrollCount (±1 in
+%                                   R2023b)
 %     n = traceNodeCount(app)       nodes of the trace tree (one per trace entry)
 %     showTraceStep(app, k)         shows trace entry k
+%   The hooks of the result pages build their page when it is not yet built;
+%   resetView, the mouse handlers and showTraceStep do nothing instead.
+%   The hooks of the FEA, the history and the outputs build their page when it is not
+%   yet built.
 %     n = feaNodeCount(app)         nodes of the FEA tree: N items and the results not
 %                                   shown for study_t700 with its set read, else 0
 %     showFeaItem(app, k)           shows FEA item k (1..N) or, for 0, the results not
 %                                   shown; nothing when no node stands for k
 %     html = feaDetailHtml(app)     the page of the FEA detail
+%     S = inputState(app)           values (Registry.toStruct) and sources of every
+%                                   parameter: S.values, S.sources
+%     loadInitialValues(app)        "Başlangıç değerleri"
+%     clearAll(app)                 "Hepsini temizle", after asking (ConfirmFcn)
+%     t = historyTable(app)         the history table, one row per run, newest first
+%                                   (columns no, time, inputs, arch, teeth, N, mass,
+%                                   state; text in the format of the language)
+%     loadHistoryInputs(app, r)     the actions of the history on its row r (History(r)):
+%     showHistoryResult(app, r)     load the inputs, show the result, delete; clear the
+%     deleteHistoryEntry(app, r)    history after asking (ConfirmFcn); nothing during
+%     clearHistory(app)             a run
 %     file = exportScript(app, folder)    the outputs of the current result into
 %     file = exportReport(app, folder)    folder: gearbox_design.m (in Turkish),
 %     files = exportFigures(app, folder)  report/index.html and figures/*.png (in the
 %                                   language of the interface). Without folder the
-%                                   folder chosen in the Outputs tab is used, else
+%                                   folder chosen on the output pages is used, else
 %                                   FolderFcn asks (nothing is written when it is
 %                                   cancelled). gbd:app:outputs when there is no
 %                                   result, it is stale, or (figures) it has nothing
 %                                   to draw (gbd.report.figures). A new run clears
 %                                   the status line of the outputs
-%   The components are read-only properties (the FEA tab's FeaTab, FeaIntro, FeaTree and
-%   FeaDetail too), as are Lang, Result (the last gbd.run result that was shown, [] before
-%   the first run or after a result was dropped), RunCount (gbd.run calls) and
-%   ProgressDialog (the progress dialog while a run is going on in a visible window).
-%   The hidden RunFcn (default @gbd.run) is what compute runs with the registry, and
-%   FolderFcn (default @uigetdir) what "Seç…" asks the output folder with: tests
-%   replace them. FORMULA_WIDTH is the widest formula line of the trace view.
+%     file = exportPdf(app, folder) the report written as exportReport writes it, then
+%                                   printed (printPdf) from report/index.html to
+%                                   report/report.pdf; file '' when it was not printed
+%                                   (the HTML stays, the message of the outputs says
+%                                   why in red); refused as exportReport is
+%   The project, the window's closing and the About window:
+%     newProject(app)               a fresh project, after the question on changed work
+%     openProject(app, file)        the project file opened, after that question; without
+%                                   file the user is asked for one (askOpenFile)
+%     file = saveProject(app, file) the project written to file, else to its file, else
+%                                   to one asked for (askSaveFile); '' when none is
+%                                   given, another file in its place is not to be
+%                                   replaced or it cannot be written (the status bar
+%                                   says why). The file name ends in .rgbproj.json
+%     file = saveProjectAs(app)     the project written to a file asked for
+%     tf = projectChanged(app)      the work changed since it was saved or opened
+%     f = projectFile(app)          the file of the project, '' before one
+%     requestClose(app)             what closing the window does (its CloseRequestFcn):
+%                                   the question on changed work, then the settings
+%                                   written, the window's recovery copy deleted, the
+%                                   window gone
+%     writeRecoveryNow(app)         what the timer does: its recovery copy written when
+%                                   the work changed and differs from the copy
+%     D = aboutDialog(app)          the About window (gbd.tools.AboutDialog) with
+%                                   LastError and the settings file
+%   The shell (test hooks):
+%     openTool(app, id)             opens tool id (gbd:shell:tool for an id of no tool)
+%     id = currentTool(app)         the open tool
+%     s = toolTitle(app, id)        the text of its menu node, with the stale mark
+%     P = toolPage(app, id)         its page, and the panel of the page; both build the
+%     h = pageRoot(app, id)         page when it is not yet built
+%     ids = toolIds(app, group)     the tools of group in menu order
+%     ids = builtTools(app)         the tools whose page is built, in menu order
+%     shortcut(app, keys)           'ctrl+k', 'ctrl+b', 'escape' or 'return'; others
+%                                   do nothing
+%     ids = searchTools(app, text)  opens the search with text: the tools it lists
+%     openSearchResult(app, k)      opens the k-th tool the search lists (a click on
+%                                   its line)
+%     tf = isMenuCollapsed(app)
+%     addStatusSlot(app, key, 'Action', fcn)    a slot of the status bar: a button
+%     setStatusSlot(app, key, text, tone, tip)  calling fcn() (a label without
+%     removeStatusSlot(app, key)    Action), its text in tone ('info', 'ok' or 'error')
+%                                   with its tooltip; gbd:shell:slot for a key added
+%                                   twice, unknown or no valid name (isvarname);
+%                                   StatusSlots holds them by key
+%   The context API, what a page reaches the window by (as StubContext.API lists it):
+%   language, designResult, designStale, toolInputs and setToolInputs, toolResult and
+%   setToolResult (by tool id, [] before any), setStatus(app, text, tone),
+%   reportError(app, err), copyText(app, text), askSaveFile(app, ext, name) and
+%   askOpenFile(app, ext) ('' when the user gives up), confirmAction(app, text, yes),
+%   openTool, currentTool, goToInput(app, id) (the engine's page opened, the field of
+%   input id shown as a conflict's link shows it), [ok, why] = printPdf(app, htmlFile,
+%   pdfFile), outputFolder, chooseOutputFolder and showOutputMessage(app, text, tone)
+%   (text @(lang) or of one language).
+%   The pages also reach the window by hidden methods: the engine's page gets the
+%   model it shows with M = inputModel(app) and passes what is entered with
+%   enterInput(app, id, text) (a typed number), chooseInput(app, id, value),
+%   choosePropeller(app, value), chooseExample(app, id) and enterRecommended(app, id, v)
+%   (the flat rating its banner recommends, source "öneri"), and asks
+%   mayReplaceInputs(app) before "Başlangıç değerleri" (the question on changed work,
+%   as chooseExample and the history's load and show ask it); the history's page passes
+%   its buttons with historyAction(app, kind) ('load', 'show', 'delete', 'clear'), the
+%   output pages theirs with outputAction(app, kind) ('report', 'pdf', 'figures',
+%   'script'); showCallbackError(app, err) shows the error of a page's callback (a
+%   conflict's link, a reset button) as the red status line under Compute, and
+%   pageCallback(app, fcn) runs fcn for a callback of a result page (a trace step
+%   chosen): its error is the red status line under Compute, as one of the language
+%   drop-down, until this or another such callback goes through.
+%   The shell's components are read-only properties (MenuButton, SearchButton,
+%   AboutButton, Menu, SearchField, SearchList, PageTitle, StatusBar and StatusSlots);
+%   those of the pages
+%   are dependent ones, reading one builds its page when it is not yet built:
+%   StepPanels, StepStatus, MessageLabels, ConflictViews, Fields, Units, Ranges,
+%   PropellerDropDown, ExampleDropDown, StatusLabel, ComputeButton,
+%   InitialValuesButton, ClearAllButton and Highlighted (the id of the field
+%   highlighted from a conflict, '' when none) of the engine's page; HistoryTable,
+%   HistoryLoadButton, HistoryShowButton, HistoryDeleteButton and HistoryClearButton
+%   of the history; OutputFolderField, OutputFolderButton, ReportButton, FiguresButton
+%   and OutputStatus of the report's page, ScriptFolderField, ScriptFolderButton,
+%   ScriptButton and ScriptStatus of the script's; FeaIntro, FeaTree and FeaDetail of
+%   the FEA page; ArchView, ArchitectureTable and ArchitectureDetail of the
+%   comparison, ResultCard and SummaryTable of the design result, ViewAxes,
+%   ViewCaption, ViewHint and ViewResetButton of the 3-D view, TraceTree and
+%   TraceDetail of the trace. Read-only too are
+%   Lang, LastError (the last unexpected error, of a page, a run or a callback),
+%   Result (the last gbd.run result that was shown, [] before the first run or after a
+%   result was dropped), RunCount (gbd.run calls),
+%   ProgressDialog (the progress dialog while a run is going on in a visible window),
+%   the hidden ProgressLog (the codes the progress of the last run named, in order),
+%   and History (the entries of the history, newest first: no, time as a datenum, a
+%   random id, inputs with values and sources, summary, result).
+%   The hidden RunFcn (default @gbd.run) is what compute runs with the registry,
+%   FolderFcn (default @uigetdir) what "Seç…" asks the output folder with, and
+%   ConfirmFcn (default @uiconfirm) what a clearing asks with, ViewFrameFcn (default
+%   drawnow limitrate) what the mouse handlers of the 3-D view draw a frame with, and
+%   ViewClockFcn (default the time in seconds) what they read the time of a wheel event
+%   or a press from, ClockFcn (default the time now) what the status bar reads the time
+%   of a result from, and ClipboardFcn (clipboard), SaveFileFcn (uiputfile), OpenFileFcn
+%   (uigetfile) and PdfFcn (gbd.report.printPdf) what copyText, askSaveFile, askOpenFile
+%   and printPdf act through, and ChoiceFcn what the questions on changed work, on a
+%   file to replace and on a recovery copy ask with: k = f(text, options), the number
+%   of the option chosen; empty (default) asks with uiconfirm, or, in a hidden window,
+%   which cannot ask, takes the last option (Vazgeç, Sonra): tests replace them. Hidden
+%   and read-only are SettingsFile and RecoveryFolder ('' for none), RecoveryFile (the
+%   window's own recovery copy, '' without a folder) and RecoveryTimer (the timer of
+%   the recovery copy, [] without a recovery folder).
+%   FORMULA_WIDTH is the widest formula line of the trace (TracePage's), HIGHLIGHT_COLOR
+%   the color of a highlighted field; VIEW_GAIN, VIEW_ZOOM, VIEW_ZOOM_TIME,
+%   VIEW_ZOOM_RANGE, VIEW_ELEVATION and VIEW_DOUBLE_CLICK those of the mouse control of
+%   the 3-D view (ViewPage's).
 
     properties (SetAccess = private)
         UIFigure
         Header                  % uihtml: the title bar
         LanguageDropDown
-        StepPanels              % 1x3 uipanel, one per input step
-        StepStatus              % 1x3 uilabel: complete, missing inputs, conflict or locked
-        MessageLabels           % 1x3 uilabel: messages of the step's inputs (red)
-        Fields = struct()       % id -> edit field or drop-down of each parameter
-        Units = struct()        % id -> unit label of each number parameter
-        Ranges = struct()       % id -> live range label of each number input
-        PropellerDropDown       % propeller library (not a parameter)
-        StatusLabel             % state of the run, under the Compute button
-        ComputeButton
-        TabGroup
-        SummaryTab
-        ViewTab
-        TraceTab
-        OutputTab
-        ResultCard              % uihtml card of the selected design
-        SummaryTable            % lightest design per planet count
-        ViewAxes
-        ViewCaption
-        TraceTree
-        TraceDetail             % uihtml: the selected trace entry
-        OutputFolderField
-        OutputFolderButton
-        ScriptButton
-        ReportButton
-        FiguresButton
-        OutputStatus
-        FeaTab
-        FeaIntro                % the sentences above the FEA tree: frame, source, reproduction
-        FeaTree
-        FeaDetail               % uihtml: the selected FEA item or the results not shown
+        MenuButton              % the title bar's button that collapses the menu (Ctrl+B)
+        SearchButton            % the title bar's button that opens or closes the search (Ctrl+K)
+        AboutButton             % the title bar's "Hakkında": the About window
+        Menu                    % uitree: a node per group, under it a node per tool
+        SearchField             % the text of the search, over the list of its tools
+        SearchList              % the tools found, in place of the menu while searching
+        PageTitle               % the title and summary of the open tool (HTML)
+        StatusBar               % the state of the job, at the left of the status bar
+        StatusSlots = struct()  % key -> the component of each slot of the status bar
+        LastError = []          % the last unexpected error (reportError, a run, a callback)
         Lang = 'tr'             % language of the interface
         Result = []             % last gbd.run result that was shown
         RunCount = 0            % gbd.run calls
         ProgressDialog = []     % the progress dialog while a run is going on, else []
+        History = []            % the run history, newest first (struct array)
+    end
+
+    properties (Dependent, SetAccess = private)
+        % the components of the pages (gbd.tools.design, gbd.tools.reports): reading one
+        % builds its page (toolPage) when it is not yet built
+        % the engine and mission (design.engine), built with the window
+        StepPanels              % 1x3 uipanel, one per input step
+        StepStatus              % 1x3 uilabel (HTML): complete, missing inputs, conflict or locked
+        MessageLabels           % 1x3 uilabel: notes on what a field could not take (red)
+        ConflictViews           % 1x3 uihtml: the conflicts of the step's inputs, as links
+        Fields                  % id -> edit field or drop-down of each parameter
+        Units                   % id -> unit label of each number parameter
+        Ranges                  % id -> live range label of each number input
+        PropellerDropDown       % propeller library (not a parameter)
+        ExampleDropDown         % example library (not a parameter)
+        StatusLabel             % state of the run, under the Compute button
+        ComputeButton
+        InitialValuesButton     % "Başlangıç değerleri": the T700 study
+        ClearAllButton          % "Hepsini temizle": a fresh window, after asking
+        Highlighted             % id of the field highlighted from a conflict, '' for none
+        % the pages of the design result
+        ArchView                % the comparison of the architectures (design.arch):
+                                % gbd.ui.architectureView, its components and update
+        ArchitectureTable       % one row per candidate of the run (gbd.ui.architectureRows)
+        ArchitectureDetail      % the whole state of the row selected in it
+        ResultCard              % uihtml: the card of the selected design (design.result)
+        SummaryTable            % the selected design of each group (planet count)
+        ViewAxes                % the 3-D view (design.view): the axes of its drawing
+        ViewCaption             % the line of the design drawn and its mass
+        ViewHint                % the mouse actions, under the caption
+        ViewResetButton         % "Görünümü sıfırla": the default view of the drawing
+        TraceTree               % the trace (design.trace): a node per trace entry
+        TraceDetail             % uihtml: the selected trace entry
+        % the components of the history (design.history): reading one builds its page
+        HistoryTable            % one row per run, newest first
+        HistoryLoadButton       % the actions on the selected run: load its inputs,
+        HistoryShowButton       % show its result, delete it
+        HistoryDeleteButton
+        HistoryClearButton      % clear the history, after asking
+        % the components of the output pages: reading one builds its page
+        OutputFolderField       % the output folder on the report's page (reports.report)
+        OutputFolderButton      % its "Seç…"
+        ReportButton            % the HTML report
+        FiguresButton           % the figures
+        OutputStatus            % the message of the outputs on the report's page
+        ScriptFolderField       % the output folder on the script's page (reports.script)
+        ScriptFolderButton      % its "Seç…"
+        ScriptButton            % the MATLAB script
+        ScriptStatus            % the message of the outputs on the script's page
+        % the components of the FEA page (design.fea): reading one builds it
+        FeaIntro                % the sentences above the FEA tree: frame, source, reproduction
+        FeaTree                 % a node per FEA item, the results not shown last
+        FeaDetail               % uihtml: the selected FEA item or the results not shown
+    end
+
+    properties (SetAccess = private, Hidden)
+        ProgressLog = {}        % the codes the progress of the last run named, in order
+        SettingsFile = ''       % the settings file of the window, '' for none
+        RecoveryFolder = ''     % the folder of the recovery copy, '' for none
+        RecoveryFile = ''       % the window's own recovery copy in it, '' for none
+        RecoveryTimer = []      % writes the recovery copy every 60 s; [] without a folder
+        NormalPosition = []     % the position of the window when it opened, kept as its
+                                % normal one while it is maximised
     end
 
     properties (Hidden)
         RunFcn = @gbd.run       % what compute runs with the registry (tests replace it)
         FolderFcn = @uigetdir   % what "Seç…" asks the output folder with (tests replace it)
+        ConfirmFcn = @uiconfirm % what a clearing asks with (tests replace it)
+        ViewFrameFcn = @() drawnow('limitrate')  % what the mouse handlers of the 3-D
+                                % view draw a frame with (tests replace it)
+        ViewClockFcn = @() posixtime(datetime('now'))  % the time in seconds the 3-D
+                                % view reads for a wheel event or a press (tests replace it)
+        ClockFcn = @() datetime('now')          % the time of the last result (status bar)
+        ClipboardFcn = @(text) clipboard('copy', text)  % copyText
+        SaveFileFcn = @uiputfile                % askSaveFile: (filter, title, name)
+        OpenFileFcn = @uigetfile                % askOpenFile: (filter, title)
+        PdfFcn = @gbd.report.printPdf           % printPdf: (htmlFile, pdfFile)
+        ChoiceFcn = []          % k = f(text, options): the questions on changed work and
+                                % on a recovery copy; [] asks with uiconfirm
     end
 
     properties (Constant)
-        FORMULA_WIDTH = 480     % widest formula line of the trace view, pixels (texImage)
+        FORMULA_WIDTH = gbd.tools.design.TracePage.FORMULA_WIDTH    % widest formula line
+                                % of the trace, pixels (texImage)
+        HIGHLIGHT_COLOR = [1 0.925 0.608]   % a field shown from a conflict (#ffec9b)
+        HISTORY_SIZE = 50       % runs the history keeps
+        % the mouse control of the 3-D view (gbd.tools.design.ViewPage)
+        VIEW_GAIN = gbd.tools.design.ViewPage.VIEW_GAIN
+        VIEW_ZOOM = gbd.tools.design.ViewPage.VIEW_ZOOM
+        VIEW_ZOOM_TIME = gbd.tools.design.ViewPage.VIEW_ZOOM_TIME
+        VIEW_ZOOM_RANGE = gbd.tools.design.ViewPage.VIEW_ZOOM_RANGE
+        VIEW_ELEVATION = gbd.tools.design.ViewPage.VIEW_ELEVATION
+        VIEW_DOUBLE_CLICK = gbd.tools.design.ViewPage.VIEW_DOUBLE_CLICK
     end
 
     properties (Access = private)
@@ -142,25 +484,43 @@ classdef GearboxDesigner < matlab.apps.AppBase
         Defs                    % gbd.params.definitions
         Engines                 % gbd.lib.engines
         Propellers              % gbd.lib.propellers
-        StepGrids               % 1x3 grid of each step panel
-        MessageRows = [0 0 0]   % row of the message label in each step grid
+        Examples                % gbd.lib.examples
         Notes = {[], [], []}    % per step, a note on an entry its field cannot take:
                                 % @(lang) text, written again when the language
                                 % changes, or text of one language (char), which goes
         OutputMessage = []      % status line of the outputs: text (as a note) and color
         Busy = false            % a run is going on
-        RunError = ''           % unexpected error of the last compute, shown while
-        RunErrorRevision = NaN  % the inputs are those it ran with
+        RunError = ''           % unexpected error of the last compute or of a callback,
+        RunErrorRevision = NaN  % shown while the inputs are those it came with
+        RunErrorKind = ''       % 'compute' or 'callback'; a callback's error also goes
+                                % when the next callback goes through
         Bindings = struct('h', {}, 'prop', {}, 'text', {})  % texts set by language
-        Formulas = struct('tr', {{}}, 'en', {{}})  % formula images per language (data
-                                % URI, width) of each trace entry, until the next run
         OutputFolder = ''
-        ViewLegend = []         % legend and labels of the 3-D view
-        ViewLabels = gobjects(1, 0)
         Fea                     % the FEA set (gbd.fea.load), or the MException of reading it
-        FeaShown = {}           % the {engine_id, Lang} the FEA tab was built for
-        FeaFigures = struct('tr', {{}}, 'en', {{}})  % figures per language of each FEA
-                                % item (gbd.fea.figureImage), kept for the session
+        HistoryFile = ''        % the file of the history, '' for none
+        HistorySynced = {}      % keys of the entries of the file when this window last
+                                % read or wrote it (historyKeys)
+        ReadBy = struct()       % input id -> the codes of the architectures that read it
+        Tools                   % the catalog of the window's tools, in menu order
+        Pages                   % tool id -> its page (gbd.tools.Page), once built
+        MenuNodes               % tool or group id -> its node of the menu
+        ToolInputs              % tool id -> its inputs (toolInputs)
+        ToolResults             % tool id -> its last result (toolResult)
+        Current = ''            % the id of the open tool
+        MenuOpen = true         % the menu as the user left it (Ctrl+B)
+        SearchOpen = false      % the search shows in place of the menu
+        Body                    % the grid of the menu column and the content area
+        SideGrid                % the grid of the menu column: the search field, the menu
+        PageArea                % the one cell every page's panel stands in
+        StatusMessage           % the text of the status bar: @(lang) or text of one
+                                % language, and its tone
+        ResultVersion = 0       % counts the results shown and dropped
+        DesignSeen = [0 0]      % ResultVersion and staleness the pages were last told of
+        ProjectPath = ''        % the file of the project, '' before one is saved or opened
+        SavedWork = ''          % the canonical text of the work saved or opened (workText)
+        RecoveryWork = ''       % that of the recovery copy last written, '' for none
+        CollapsedGroups = cell(1, 0)    % the groups of the menu the user collapsed
+        About = []              % the About window last opened
     end
 
     properties (Constant, Access = private)
@@ -168,17 +528,26 @@ classdef GearboxDesigner < matlab.apps.AppBase
         WHITE = [1 1 1]
         INK = [0.114 0.153 0.200]           % text (#1d2733)
         MUTED = [0.357 0.400 0.459]         % secondary text (#5b6675)
-        FAINT = [0.478 0.525 0.588]         % ranges and captions
         RED = [0.706 0.137 0.094]           % conflicts, failures (#b42318)
         GREEN = [0.086 0.475 0.290]         % complete, passed (#16794a)
         AMBER = [0.604 0.404 0]             % missing, stale (#9a6700)
-        BLUE = [0.106 0.361 0.659]          % the Compute button
         HEAD = [0.106 0.231 0.388]          % right end of the title bar (#1b3b63)
-        CONFLICT_BG = [0.992 0.925 0.918]   % field in conflict (#fdecea)
-        READONLY_BG = [0.945 0.953 0.965]   % derived value (#f1f3f6)
-        CARD_HEIGHT = struct('none', 104, 'failed', 210, 'ok', 280)   % summary card, pixels
-        NOTICE_HEIGHT = 84                  % added to the card by the notice on the study's assumptions
-        FEA_TREE_WIDTH = 320                % tree column of the FEA tab, pixels (detail 530)
+        STATUS_BG = [0.910 0.925 0.945]     % the status bar
+        MENU_WIDTH = 260                    % the menu column, pixels (0 collapsed)
+        GROUPS = {'design', 'calc', 'cad', 'production', 'reports'}  % the menu's order
+        PAGES = {'design.engine', 'design.history', 'design.fea', 'reports.report', ...
+            'reports.script'}               % the pages of the inputs, the history, the FEA
+                                % and the outputs, which the window's code reaches
+        RESULT_PAGES = {'design.result', 'design.arch', 'design.view', 'design.trace'}
+                                % the pages that show the design result, in the order
+                                % they render it, built at their first opening or the
+                                % first result
+        STALE_TOOLS = {'design.arch', 'design.result', 'design.view', 'design.trace', ...
+            'reports.report', 'reports.excel', 'reports.script'}  % marked when stale
+        START_TOOL = 'design.engine'
+        PROJECT_EXT = '.rgbproj.json'       % the extension of a project file
+        RECOVERY_NAME = '^recovery-(\d+)-\d+\.rgbproj\.json$'   % a recovery copy: its owner's process id
+        RECOVERY_PERIOD = 60                % seconds between two looks at the work
     end
 
     % ================================================================ public
@@ -187,30 +556,98 @@ classdef GearboxDesigner < matlab.apps.AppBase
             p = inputParser;
             p.addParameter('Visible', 'on', @(v) any(strcmp(char(v), {'on', 'off'})));
             p.addParameter('FeaFolder', '');        % '' for the app's own FEA set
+            p.addParameter('HistoryFile', '');      % '' keeps the history in memory only
+            p.addParameter('Tools', []);            % [] for gbd.tools.catalog()
+            p.addParameter('SettingsFile', '');     % '' reads and writes no settings
+            p.addParameter('RecoveryFolder', '');   % '' writes no recovery copy
+            p.addParameter('ChoiceFcn', []);        % [] asks with uiconfirm
             p.parse(varargin{:});
             if ~isdeployed && exist('rgb_search', 'file') ~= 2
                 gbd_setup();                        % opened without it: the legacy sizing
             end
+            T = p.Results.Tools;
+            if isempty(T)
+                T = gbd.tools.catalog();
+            end
+            missing = setdiff([app.PAGES, app.RESULT_PAGES], {T.id}, 'stable');
+            if ~isempty(missing)
+                error('gbd:shell:tool', 'Tools lacks %s, whose pages the window needs.', ...
+                    strjoin(missing, ', '));
+            end
+            app.Tools = menuOrder(T, app.GROUPS);
+            app.Pages = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.ToolInputs = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.ToolResults = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.StatusMessage = struct('text', @(lang) gbd.ui.str('shell_status_ready', lang), ...
+                'tone', 'info');
+            visible = strcmp(char(p.Results.Visible), 'on');
+            app.HistoryFile = char(p.Results.HistoryFile);
+            app.SettingsFile = char(p.Results.SettingsFile);
+            app.RecoveryFolder = char(p.Results.RecoveryFolder);
+            if visible                              % the user's files, for a visible window
+                if any(strcmp(p.UsingDefaults, 'HistoryFile'))
+                    app.HistoryFile = fullfile(userFolder(), 'history.mat');
+                end
+                if any(strcmp(p.UsingDefaults, 'SettingsFile'))
+                    app.SettingsFile = fullfile(userFolder(), 'settings.json');
+                end
+                if any(strcmp(p.UsingDefaults, 'RecoveryFolder'))
+                    app.RecoveryFolder = fullfile(userFolder(), 'recovery');
+                end
+            end
+            app.ChoiceFcn = p.Results.ChoiceFcn;
+            if ~isempty(app.RecoveryFolder)         % its own copy: process id, time, chance
+                app.RecoveryFile = fullfile(app.RecoveryFolder, sprintf('recovery-%d-%s%04d.rgbproj.json', ...
+                    processId(), char(datetime('now', 'Format', 'yyyyMMddHHmmssSSS')), randi([0 9999])));
+            end
+            app.History = gbd.history.read(app.HistoryFile, app.HISTORY_SIZE);
+            app.HistorySynced = historyKeys(app.History);
             app.Defs = gbd.params.definitions();
             app.Reg = gbd.params.Registry();
             app.Engines = gbd.lib.engines();
-            try                                     % a set it cannot read: its tab says why
+            try                                     % a set it cannot read: its page says why
                 app.Fea = gbd.fea.load(p.Results.FeaFolder);
             catch err
                 app.Fea = err;
             end
             app.Propellers = gbd.lib.propellers();
+            app.ReadBy = readBy(gbd.arch.catalog());
+            app.Examples = gbd.lib.examples();
             createComponents(app);
             registerApp(app, app.UIFigure);
-            refresh(app);
-            renderResults(app, []);
+            settings = gbd.io.readSettings(app.SettingsFile);
+            applySettings(app, settings);           % its last tool built and filled (fillPage)
+            app.SavedWork = workText(app);          % a fresh window: nothing changed
+            if settings.recovered
+                bad = [app.SettingsFile '.bad'];
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_settings_bad', lang), bad), ...
+                    'error');
+            end
             app.UIFigure.Visible = char(p.Results.Visible);
+            if ~isempty(app.RecoveryFolder)
+                offerRecovery(app);
+                app.RecoveryTimer = timer('Name', 'GearboxDesigner recovery', ...
+                    'ExecutionMode', 'fixedSpacing', 'Period', app.RECOVERY_PERIOD, ...
+                    'StartDelay', app.RECOVERY_PERIOD, 'BusyMode', 'drop', ...
+                    'TimerFcn', @(~, ~) onRecoveryTimer(app));
+                start(app.RecoveryTimer);
+            end
             if nargout == 0
                 clear app
             end
         end
 
         function delete(app)
+            % The window gone, with its timer and its About window; nothing is asked or
+            % written (requestClose does that).
+            t = app.RecoveryTimer;
+            if ~isempty(t) && isvalid(t)
+                stop(t);
+                delete(t);
+            end
+            if ~isempty(app.About) && isvalid(app.About)
+                delete(app.About);
+            end
             if ~isempty(app.UIFigure) && isvalid(app.UIFigure)
                 delete(app.UIFigure);
             end
@@ -235,10 +672,21 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if ~strcmp(engineId, 'custom')
                 gbd.lib.applyEngine(app.Reg, engineId);
             end
+            % the inputs no longer hold the values of an example: the list shows its prompt
             if nargin > 2 && ~isempty(propId)
                 gbd.lib.applyPropeller(app.Reg, propId);
-                app.PropellerDropDown.Value = char(propId);
+                showLists(app, '', char(propId));
+            else
+                showLists(app, '', []);
             end
+            app.Notes = {[], [], []};
+            refresh(app);
+        end
+
+        function applyExample(app, id)
+            gbd.lib.applyExample(app.Reg, id, app.Examples);
+            X = app.Examples(app.Examples.example == string(id), :);
+            showLists(app, char(id), X.typed{X.param == "propeller_id"});
             app.Notes = {[], [], []};
             refresh(app);
         end
@@ -247,21 +695,33 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if app.Busy || ~isComputeEnabled(app)
                 return
             end
+            from = app.Current;
             app.Busy = true;
             app.OutputMessage = [];                 % it named the files of the last run
-            showOutputMessage(app);
+            refreshOutputMessage(app);
+            setJobStatus(app, @(lang) gbd.ui.str('ui_computing', lang), 'info');
+            failed = false;
             try
                 app.RunError = '';
+                app.RunErrorKind = '';
                 refreshRun(app);                    % Compute off, "computing"
                 app.ProgressDialog = progressDialog(app);
                 drawnow;
                 app.RunCount = app.RunCount + 1;
-                showResult(app, app.RunFcn(app.Reg));
+                app.ProgressLog = {};
+                if nargin(app.RunFcn) == 1          % a stand-in of one input (tests)
+                    res = app.RunFcn(app.Reg);
+                else
+                    res = app.RunFcn(app.Reg, 'Progress', @(code, k, K) onProgress(app, code, k, K));
+                end
+                addHistory(app, res);               % whether it gave a design or not
+                showResult(app, res);
             catch err
                 if ~isvalid(app)                    % the window was closed during the run
                     return
                 end
-                noteRunError(app, err);
+                noteRunError(app, err, 'compute');
+                failed = true;
             end
             if ~isempty(app.ProgressDialog) && isvalid(app.ProgressDialog)
                 close(app.ProgressDialog);
@@ -271,7 +731,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
             try
                 refresh(app);
             catch err                               % the views of the result failed after
-                noteRunError(app, err);             % all: none is shown, the error in red
+                noteRunError(app, err, 'compute');  % all: none is shown, the error in red
+                failed = true;
                 try
                     dropResult(app);
                     refresh(app);
@@ -279,10 +740,128 @@ classdef GearboxDesigner < matlab.apps.AppBase
                     showErrorStatus(app, true);     % the error alone, Compute on again
                 end
             end
+            % the status bar: the time of the result, or the failure; a run started on
+            % the engine's page that gave a design opens its result
+            if ~failed && ~isempty(app.Result) && app.Result.ok
+                time = char(app.ClockFcn(), 'HH:mm');
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('shell_status_last', lang), time), 'info');
+                if strcmp(from, 'design.engine')
+                    openTool(app, 'design.result');
+                end
+            else
+                setJobStatus(app, @(lang) gbd.ui.str('shell_status_failed', lang), 'error');
+            end
         end
 
         function C = getConflicts(app)
             C = app.Reg.conflicts();
+        end
+
+        function S = inputState(app)
+            S.values = app.Reg.toStruct();
+            S.sources = struct();
+            for d = app.Defs
+                S.sources.(d.id) = app.Reg.source(d.id);
+            end
+        end
+
+        function loadInitialValues(app)
+            % The T700 study as a user enters it: a fresh window, the library entries of
+            % the engine and the propeller, then every other input of gbd.lib.studyCase
+            % (those the library already gave unchanged), so each value has the source
+            % the study gives it; the result shown goes, the history stays.
+            if app.Busy
+                return
+            end
+            resetInputs(app);
+            applyLibrary(app, 'study_t700', 'study_pc12');
+            S = gbd.lib.studyCase();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                enter(app, d.id, S.(d.id));
+            end
+            refresh(app);
+        end
+
+        function clearAll(app)
+            % After asking: every input as in a fresh window, steps 2 and 3 locked; the
+            % result shown goes, the history stays.
+            if app.Busy || ~confirmed(app, 'ui_confirm_clear_all', 'ui_reset_blank')
+                return
+            end
+            resetInputs(app);
+            refresh(app);
+        end
+
+        function t = historyTable(app)
+            t = app.HistoryTable.Data;
+        end
+
+        function loadHistoryInputs(app, r)
+            % The inputs of run r of the history in the registry and the fields; a result
+            % shown is then stale.
+            if app.Busy
+                return
+            end
+            e = app.History(r);
+            restoreInputs(app, e.inputs.values, e.inputs.sources);
+            showLists(app, '', '');
+            app.Notes = {[], [], []};
+            refresh(app);
+        end
+
+        function showHistoryResult(app, r)
+            % Run r of the history in every result view at once, its inputs loaded: the
+            % result it keeps (a run of this session), current as its inputs are again,
+            % the status bar giving the time of that run (or, for a run without a
+            % design, the failure); a run of an earlier session is computed again. Either
+            % way the Design result tool opens when there is a design to show.
+            if app.Busy
+                return
+            end
+            e = app.History(r);
+            loadHistoryInputs(app, r);
+            if isempty(e.result)                    % computed again: its design shown
+                compute(app);
+                if ~isempty(app.Result) && app.Result.ok && ~resultsStale(app)
+                    openTool(app, 'design.result');
+                end
+                return
+            end
+            res = e.result;
+            res.revision = app.Reg.revision();
+            app.RunError = '';
+            app.RunErrorKind = '';
+            app.OutputMessage = [];
+            refreshOutputMessage(app);
+            showResult(app, res);
+            refresh(app);
+            if res.ok
+                time = char(datetime(e.time, 'ConvertFrom', 'datenum'), 'HH:mm');
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('shell_status_last', lang), time), 'info');
+            else
+                setJobStatus(app, @(lang) gbd.ui.str('shell_status_failed', lang), 'error');
+            end
+            openTool(app, 'design.result');
+        end
+
+        function deleteHistoryEntry(app, r)
+            if app.Busy
+                return
+            end
+            app.History(r) = [];
+            saveHistory(app);
+            refreshHistory(app, false);
+        end
+
+        function clearHistory(app)
+            if app.Busy || isempty(app.History) ...
+                    || ~confirmed(app, 'ui_confirm_clear_history', 'ui_hist_clear')
+                return
+            end
+            syncHistory(app);                       % every run of the file goes too
+            app.History = gbd.history.empty();
+            saveHistory(app);
+            refreshHistory(app, false);
         end
 
         function tf = isComputeEnabled(app)
@@ -308,68 +887,69 @@ classdef GearboxDesigner < matlab.apps.AppBase
             app.LanguageDropDown.Value = app.Lang;
             applyTexts(app);
             refresh(app);                           % the notes under the steps too
-            relabelResults(app);
-            showOutputMessage(app);
+            for id = app.RESULT_PAGES               % the result's texts: an error (a formula
+                if isKey(app.Pages, id{1})          % that cannot be drawn) goes to the caller
+                    relabel(app.Pages(id{1}));
+                end
+            end
+            refreshOutputMessage(app);
+            refreshStatus(app);
+            for id = setdiff(keys(app.Pages), app.RESULT_PAGES)     % the other pages
+                try
+                    relabel(app.Pages(id{1}));
+                catch err
+                    reportError(app, err);
+                end
+            end
+            if app.SearchOpen
+                fillSearch(app, app.SearchField.Value);
+            end
         end
 
         function exportScreenshot(app, file)
             drawnow;
             pause(1);                               % let the embedded HTML finish drawing
-            exportapp(app.UIFigure, file);
+            gbd.io.writeAtomic(file, @(part) exportapp(app.UIFigure, part));
         end
 
         function t = summaryTable(app)
-            t = app.SummaryTable.Data;
+            P = toolPage(app, 'design.result');
+            t = P.summaryTable();
+        end
+
+        function t = architectureTable(app)
+            P = toolPage(app, 'design.arch');
+            t = P.architectureTable();
         end
 
         function n = traceNodeCount(app)
-            n = numel(findall(app.TraceTree, 'Type', 'uitreenode'));
+            P = toolPage(app, 'design.trace');
+            n = P.traceNodeCount();
         end
 
         function showTraceStep(app, k)
-            if ~isempty(app.Result)
-                showEntry(app, app.Result, k);
+            % Trace entry k of the result shown; nothing without a result.
+            P = builtPage(app, 'design.trace');
+            if ~isempty(P)
+                P.showTraceStep(k);
             end
         end
 
         function n = feaNodeCount(app)
-            n = numel(findall(app.FeaTree, 'Type', 'uitreenode'));
+            P = toolPage(app, 'design.fea');
+            n = P.feaNodeCount();
         end
 
         function showFeaItem(app, k)
-            % FEA item k (1..N) or the results not shown (0) in the detail, its node
-            % selected; nothing when no node stands for k. A figure is read or drawn once
-            % per language and item; one that fails is a red message, as is any error.
-            % Another item chosen while a figure is drawn (a click handled meanwhile) keeps
-            % the detail: this call then writes nothing, its figure kept for later.
-            nodes = app.FeaTree.Children;
-            if isempty(nodes) || ~any([nodes.NodeData] == k)
-                return
-            end
-            node = nodes([nodes.NodeData] == k);
-            app.FeaTree.SelectedNodes = node;
-            lang = app.Lang;
-            try
-                if k == 0
-                    section = gbd.fea.excludedHtml(app.Fea, lang);
-                else
-                    if numel(app.FeaFigures.(lang)) < k || isempty(app.FeaFigures.(lang){k})
-                        app.FeaFigures.(lang){k} = gbd.fea.figureImage(app.Fea, k, lang);
-                    end
-                    section = gbd.fea.itemHtml(app.Fea.items(k, :), lang, app.FeaFigures.(lang){k});
-                end
-                if isequal(app.FeaTree.SelectedNodes, node)
-                    app.FeaDetail.HTMLSource = tracePage(section);
-                end
-            catch err
-                if isequal(app.FeaTree.SelectedNodes, node)
-                    app.FeaDetail.HTMLSource = feaErrorPage(err.message, lang, app.RED);
-                end
-            end
+            % FEA item k (1..N) or the results not shown (0) shown on the FEA page
+            % (gbd.tools.design.FeaPage.showFeaItem).
+            P = toolPage(app, 'design.fea');
+            P.showFeaItem(k);
         end
 
         function html = feaDetailHtml(app)
-            html = app.FeaDetail.HTMLSource;
+            P = toolPage(app, 'design.fea');
+            html = P.feaDetailHtml();
         end
 
         function file = exportScript(app, folder)
@@ -392,251 +972,935 @@ classdef GearboxDesigner < matlab.apps.AppBase
             end
             files = writeOutput(app, 'figures', folder);
         end
+
+        function file = exportPdf(app, folder)
+            % The report written (exportReport), then printed by printPdf from
+            % report/index.html to report/report.pdf in folder; '' when it was not
+            % printed (the HTML stays, the message of the outputs says why).
+            if nargin < 2
+                folder = '';
+            end
+            file = writeOutput(app, 'pdf', folder);
+        end
+
+        function resetView(app)
+            % "Görünümü sıfırla" of the 3-D view; nothing before its page is built.
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.resetView();
+            end
+        end
+    end
+
+    % ================================================================ the shell (test hooks)
+    methods (Access = public)
+        function ids = toolIds(app, group)
+            % The tools of group in menu order.
+            ids = reshape({app.Tools(strcmp({app.Tools.group}, group)).id}, 1, []);
+        end
+
+        function ids = builtTools(app)
+            % The tools whose page is built, in menu order.
+            ids = reshape({app.Tools.id}, 1, []);
+            ids = ids(isKey(app.Pages, ids));
+        end
+
+        function P = toolPage(app, id)
+            % The page of tool id, built at its first call in a borderless panel, hidden,
+            % in the one cell of the content area: a calculator's as the standard page
+            % (gbd.tools.CalcPage), any other by the build of its entry. A page that
+            % cannot be built leaves no panel.
+            e = toolEntry(app, id);
+            if isKey(app.Pages, e.id)
+                P = app.Pages(e.id);
+                return
+            end
+            panel = uipanel(app.PageArea, 'BorderType', 'none', 'Visible', 'off', ...
+                'BackgroundColor', app.BG);
+            place(panel, 1, 1);
+            app.PageArea.RowHeight = {'1x'};    % the grid grew a row for the new panel
+            app.PageArea.ColumnWidth = {'1x'};
+            try
+                if isempty(e.build)
+                    P = gbd.tools.CalcPage(panel, app, e);
+                else
+                    P = e.build(panel, app);
+                end
+            catch err
+                delete(panel);
+                rethrow(err);
+            end
+            app.Pages(e.id) = P;
+            fillPage(app, e.id);
+        end
+
+        function h = pageRoot(app, id)
+            % The panel of tool id's page (built when it is not yet).
+            h = toolPage(app, id).Root;
+        end
+
+        function s = toolTitle(app, id)
+            % The text of tool id in the menu: its title, with the stale mark on a tool
+            % that shows the design result while that result is stale.
+            e = toolEntry(app, id);
+            s = app.MenuNodes(e.id).Text;
+        end
+
+        function shortcut(app, keys)
+            % The keys of a shortcut: 'ctrl+k' opens the search, empty, and closes it
+            % when it shows, changing nothing else (the search button is the same);
+            % 'ctrl+b' collapses or expands the menu (closing the search); 'escape'
+            % closes the search and changes nothing else; 'return', while the search
+            % shows, opens the line chosen in its list (none chosen: nothing). Other
+            % keys do nothing.
+            switch lower(char(keys))
+                case 'ctrl+k'
+                    if app.SearchOpen
+                        closeSearch(app);
+                    else
+                        searchTools(app, '');
+                    end
+                case 'ctrl+b'
+                    app.MenuOpen = ~app.MenuOpen;
+                    closeSearch(app);
+                case 'escape'
+                    closeSearch(app);
+                case 'return'
+                    openChosenResult(app);
+            end
+        end
+
+        function ids = searchTools(app, text)
+            % The search opened in place of the menu with text in its field: the tools
+            % found, as gbd.tools.search ranks them in the language of the interface.
+            openSearch(app);
+            app.SearchField.Value = char(text);
+            ids = fillSearch(app, text);
+        end
+
+        function openSearchResult(app, k)
+            % The k-th tool the search lists opened; nothing when there is no such tool.
+            ids = app.SearchList.ItemsData;
+            if app.SearchOpen && k >= 1 && k <= numel(ids) && ~isempty(ids{k})
+                openTool(app, ids{k});
+            end
+        end
+
+        function tf = isMenuCollapsed(app)
+            % The menu column has no width (the search opens it while it shows).
+            tf = isequal(app.Body.ColumnWidth{1}, 0);
+        end
+
+        function addStatusSlot(app, key, varargin)
+            % A slot of the status bar after the others: a button calling fcn() with
+            % ('Action', fcn), else a label; empty until setStatusSlot.
+            p = inputParser;
+            p.addParameter('Action', [], @(f) isempty(f) || isa(f, 'function_handle'));
+            p.parse(varargin{:});
+            key = char(key);
+            if ~isvarname(key) || isfield(app.StatusSlots, key)
+                error('gbd:shell:slot', 'The status bar has a slot %s already, or that is no key.', key);
+            end
+            grid = app.StatusBar.Parent;
+            n = numel(grid.ColumnWidth) + 1;
+            grid.ColumnWidth{n} = 'fit';
+            action = p.Results.Action;
+            if isempty(action)
+                h = uilabel(grid, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED);
+            else
+                h = uibutton(grid, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED, ...
+                    'ButtonPushedFcn', @(~, ~) onSlotPressed(app, action));
+            end
+            place(h, 1, n);
+            grid.RowHeight = {'1x'};
+            app.StatusSlots.(key) = h;
+        end
+
+        function setStatusSlot(app, key, text, tone, tip)
+            % The text, its tone ('info', 'ok' or 'error') and the tooltip of slot key.
+            h = statusSlot(app, key);
+            h.Text = text;
+            h.FontColor = toneColor(app, tone);
+            h.Tooltip = tip;
+        end
+
+        function removeStatusSlot(app, key)
+            % Slot key gone, the slots after it moved left.
+            h = statusSlot(app, key);
+            grid = h.Parent;
+            column = h.Layout.Column;
+            delete(h);
+            app.StatusSlots = rmfield(app.StatusSlots, char(key));
+            for f = reshape(fieldnames(app.StatusSlots), 1, [])
+                s = app.StatusSlots.(f{1});
+                if s.Layout.Column > column
+                    s.Layout.Column = s.Layout.Column - 1;
+                end
+            end
+            grid.ColumnWidth(end) = [];             % the slots' columns are all 'fit'
+        end
+    end
+
+    % ================================================================ the project
+    methods (Access = public)
+        function newProject(app)
+            % A fresh project after the question on changed work: every input as in a
+            % fresh window, no tool inputs or results, no file; the history stays.
+            if app.Busy || ~resolveUnsaved(app)
+                return
+            end
+            resetInputs(app);
+            refresh(app);
+            clearToolInputs(app);
+            app.ProjectPath = '';
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            setJobStatus(app, @(lang) gbd.ui.str('project_status_new', lang), 'info');
+            refreshProjectPage(app);
+        end
+
+        function openProject(app, file)
+            % The project file opened, after the question on changed work; without file
+            % the user is asked for one. A file that cannot be taken is a red message in
+            % the status bar and changes nothing.
+            if app.Busy || ~resolveUnsaved(app)
+                return
+            end
+            if nargin < 2 || isempty(file)
+                file = askOpenFile(app, app.PROJECT_EXT);
+                if isempty(file)
+                    return
+                end
+            end
+            file = char(file);
+            try
+                [P, notes] = gbd.project.read(file, app.Lang);
+            catch err
+                if ~startsWith(err.identifier, 'gbd:project:')
+                    rethrow(err);
+                end
+                why = readFailure(file, err);   % in both languages
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_open_failed', lang), why.(lang)), ...
+                    'error');
+                return
+            end
+            [notes, failed] = applyProject(app, P, notes);
+            app.ProjectPath = file;
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            [~, name, ext] = fileparts(file);
+            projectStatus(app, 'project_status_opened', [name ext], notes, failed);
+            refreshProjectPage(app);
+        end
+
+        function file = saveProject(app, file)
+            % The project written to file, else to its file, else to a file asked for
+            % (saveProjectAs); '' when none is given, a file in its place is not to be
+            % replaced, or it cannot be written (the status bar says why).
+            if nargin >= 2 && ~isempty(file)
+                file = writeProject(app, char(file), {app.ProjectPath});
+            elseif ~isempty(app.ProjectPath)
+                file = writeProject(app, app.ProjectPath, {app.ProjectPath});
+            else
+                file = saveProjectAs(app);
+            end
+        end
+
+        function file = saveProjectAs(app)
+            % The project written to a file asked for; '' when given up or not written.
+            file = '';
+            chosen = askProjectFile(app);
+            if ~isempty(chosen)
+                file = writeProject(app, chosen, {app.ProjectPath, chosen});
+            end
+        end
+
+        function tf = projectChanged(app)
+            % The work (the inputs of the design and the tools) differs from that of the
+            % file last saved or opened, or of a fresh window.
+            tf = ~strcmp(workText(app), app.SavedWork);
+        end
+
+        function f = projectFile(app)
+            f = app.ProjectPath;
+        end
+
+        function requestClose(app)
+            % Closing the window: the question on changed work (Vazgeç keeps it open, a
+            % file dialog given up or a save that failed after Kaydet too), then the
+            % settings written, the recovery copy deleted and the window gone. After the
+            % question nothing keeps it open: work that cannot be read is asked about as
+            % changed (resolveUnsaved), and an error of the settings is kept as LastError.
+            if ~resolveUnsaved(app)
+                return
+            end
+            if ~isempty(app.SettingsFile)
+                try
+                    gbd.io.writeSettings(app.SettingsFile, currentSettings(app));
+                catch err
+                    app.LastError = err;
+                end
+            end
+            deleteRecovery(app);
+            delete(app);
+        end
+
+        function writeRecoveryNow(app)
+            % The project written to the window's own recovery copy (RecoveryFile) when
+            % the work changed and is not what the copy holds already; nothing without a
+            % recovery folder. Another window's copy is never written.
+            if isempty(app.RecoveryFolder) || ~projectChanged(app)
+                return
+            end
+            work = workText(app);
+            if strcmp(work, app.RecoveryWork) && isfile(app.RecoveryFile)
+                return
+            end
+            if ~isfolder(app.RecoveryFolder)
+                mkdir(app.RecoveryFolder);
+            end
+            gbd.project.write(app.RecoveryFile, projectData(app));
+            app.RecoveryWork = work;
+        end
+
+        function D = aboutDialog(app)
+            % The About window: the version, the release notes and the error report of
+            % LastError with the settings file; hidden in a hidden window.
+            if ~isempty(app.About) && isvalid(app.About)
+                delete(app.About);
+            end
+            D = gbd.tools.AboutDialog(app, app.LastError, app.SettingsFile, ...
+                'Visible', char(app.UIFigure.Visible));
+            app.About = D;
+        end
+    end
+
+    % ================================================================ the context API
+    % What a page reaches the window by (StubContext stands in for it in the tests).
+    methods (Access = public)
+        function lang = language(app)
+            lang = app.Lang;
+        end
+
+        function res = designResult(app)
+            res = app.Result;
+        end
+
+        function tf = designStale(app)
+            tf = resultsStale(app);
+        end
+
+        function S = toolInputs(app, id)
+            % The inputs of tool id; [] before any.
+            S = [];
+            if isKey(app.ToolInputs, id)
+                S = app.ToolInputs(id);
+            end
+        end
+
+        function setToolInputs(app, id, S)
+            app.ToolInputs(id) = S;
+        end
+
+        function out = toolResult(app, id)
+            % The last result of tool id in this session; [] before any.
+            out = [];
+            if isKey(app.ToolResults, id)
+                out = app.ToolResults(id);
+            end
+        end
+
+        function setToolResult(app, id, out)
+            app.ToolResults(id) = out;
+        end
+
+        function setStatus(app, text, tone)
+            % The text of the status bar in tone ('info', 'ok' or 'error'), until the
+            % next event of the job.
+            setJobStatus(app, char(text), tone);
+        end
+
+        function reportError(app, err)
+            % An unexpected error of a page: kept as LastError, its message red in the
+            % status bar.
+            app.LastError = err;
+            message = err.message;
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('ui_status_error', lang), message), 'error');
+        end
+
+        function copyText(app, text)
+            app.ClipboardFcn(text);
+        end
+
+        function file = askSaveFile(app, ext, name)
+            % The file to write, asked with SaveFileFcn: the filter of the extension ext
+            % ('.csv'), name the name it suggests; '' when the user gives up. A name
+            % without a folder starts the dialog in the output folder when there is one
+            % (not in the working folder, which in the executable is where it started).
+            name = char(name);
+            if isempty(fileparts(name)) && ~isempty(app.OutputFolder) && isfolder(app.OutputFolder)
+                name = fullfile(app.OutputFolder, name);
+            end
+            [f, folder] = app.SaveFileFcn({['*' char(ext)]}, gbd.ui.str('shell_save_title', app.Lang), name);
+            file = pickedFile(app, f, folder);
+        end
+
+        function file = askOpenFile(app, ext)
+            % The file to read, asked with OpenFileFcn for the extension ext; '' when the
+            % user gives up.
+            [f, folder] = app.OpenFileFcn({['*' char(ext)]}, gbd.ui.str('shell_open_title', app.Lang));
+            file = pickedFile(app, f, folder);
+        end
+
+        function tf = confirmAction(app, text, yes)
+            % The user agrees (ConfirmFcn, uiconfirm by default) to the action text, whose
+            % button reads yes.
+            options = {char(yes), gbd.ui.str('ui_cancel', app.Lang)};
+            answer = app.ConfirmFcn(app.UIFigure, char(text), gbd.ui.str('ui_confirm_title', app.Lang), ...
+                'Options', options, 'DefaultOption', 2, 'CancelOption', 2, 'Icon', 'warning');
+            tf = strcmp(answer, options{1});
+        end
+
+        function openTool(app, id)
+            % Tool id opened: its page built when it is not yet, the page left hidden
+            % (shown(P, false)), this one shown (shown(P, true)), its menu node selected,
+            % the page title its own; the search closes. gbd:shell:tool for an unknown id.
+            e = toolEntry(app, id);
+            closeSearch(app);
+            if ~strcmp(e.id, app.Current)
+                P = toolPage(app, e.id);
+                if ~isempty(app.Current)
+                    Q = app.Pages(app.Current);
+                    Q.Root.Visible = 'off';
+                    shown(Q, false);
+                end
+                P.Root.Visible = 'on';
+                app.Current = e.id;
+                shown(P, true);
+            end
+            selectMenuNode(app);
+            refreshPageTitle(app);
+        end
+
+        function id = currentTool(app)
+            id = app.Current;
+        end
+
+        function goToInput(app, id)
+            % The field of input id shown on the engine's page, opened first
+            % (gbd.tools.design.EnginePage.focusField): its step opened when it is
+            % locked, scrolled into view, the focus in it (in a visible window) and the
+            % field and its allowed range highlighted for about three seconds; nothing for
+            % an id that is no input.
+            d = app.Defs(strcmp({app.Defs.id}, id));
+            if isempty(d) || strcmp(d.kind, 'derived')
+                return
+            end
+            openTool(app, 'design.engine');
+            focusField(app.Pages('design.engine'), id);
+        end
+
+        function [ok, why] = printPdf(app, htmlFile, pdfFile)
+            % htmlFile printed to pdfFile with PdfFcn; why '' or why it was not. While it
+            % prints (up to a minute) the status bar says so, then shows again what it
+            % showed before, unless a status was set during the print (a callback run
+            % while the printer waits), which stays.
+            before = app.StatusMessage;
+            setJobStatus(app, @(lang) gbd.ui.str('shell_status_printing', lang), 'info');
+            printing = app.StatusMessage;
+            drawnow;
+            restore = onCleanup(@() restoreStatus(app, before, printing));   % also on an error
+            [ok, why] = app.PdfFcn(htmlFile, pdfFile);
+        end
+
+        function folder = outputFolder(app)
+            % The output folder the report's and the script's pages share; '' for none.
+            folder = app.OutputFolder;
+        end
+
+        function folder = chooseOutputFolder(app)
+            % The output folder asked with FolderFcn; '' when the user gives up, the
+            % folder then as it was.
+            folder = chooseFolder(app);
+        end
+
+        function showOutputMessage(app, text, tone)
+            % The message of the output pages: text in tone ('info', 'ok' or 'error'),
+            % @(lang), which follows the language, or text of one language.
+            if ~isa(text, 'function_handle')
+                text = char(text);
+            end
+            setOutputMessage(app, text, toneColor(app, tone));
+        end
+    end
+
+    % ================================================================ what the pages call
+    methods (Hidden)
+        function M = inputModel(app)
+            % The parameter model the engine's page shows: the registry (Reg, a handle
+            % the page only reads), the definitions (Defs), the libraries (Engines,
+            % Propellers, Examples) and the architectures that read each input (ReadBy).
+            M = struct('Reg', app.Reg, 'Defs', app.Defs, 'Engines', app.Engines, ...
+                'Propellers', app.Propellers, 'Examples', app.Examples, 'ReadBy', app.ReadBy);
+        end
+
+        function enterInput(app, id, text)
+            % A number typed in the field of input id: read in the format of the
+            % language, then entered. What the field cannot take is a note under its
+            % step. One that counts the numbers is kept as the dictionary text and its
+            % arguments, so it follows the language; one on the format of the typed text
+            % (which holds for the language it was typed in) and a message of the
+            % registry are of one language and go when the language changes.
+            x = gbd.ui.parseNum(text, app.Lang);
+            d = app.Defs(strcmp({app.Defs.id}, id));
+            k = d.step;
+            typed = strtrim(text);
+            app.Notes = {[], [], []};
+            if isscalar(x) && isnan(x)
+                app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), typed);
+            elseif numel(x) > 1 && numel(d.default) <= 1
+                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), inputName(d, lang));
+            else
+                try
+                    enter(app, id, x);
+                    app.Notes{k} = groupNote(app, typed, x, d);
+                catch err
+                    app.Notes{k} = err.message;
+                end
+            end
+            refresh(app);
+        end
+
+        function chooseInput(app, id, value)
+            % A choice of input id in its list ('' clears it); an engine of the library
+            % enters its library data with it.
+            app.Notes = {[], [], []};
+            if strcmp(id, 'engine_id') && any(app.Engines.id == value)
+                applyLibrary(app, value);           % the engine with its library data
+                return
+            end
+            enter(app, id, value);                  % '' clears the choice
+            refresh(app);
+        end
+
+        function choosePropeller(app, value)
+            % A propeller of the library chosen in its list: its data entered, and the
+            % list of examples back to its prompt, as the inputs no longer hold the values
+            % of an example.
+            if any(app.Propellers.id == value)
+                gbd.lib.applyPropeller(app.Reg, value);
+                showLists(app, '', []);
+                app.Notes = {[], [], []};
+                refresh(app);
+            end
+        end
+
+        function tf = chooseExample(app, id)
+            % An example chosen in its list, entered as applyExample enters it after the
+            % question on changed work (mayReplaceInputs); the prompt enters nothing.
+            % tf is false when the inputs stay as they were (Vazgeç), the list then to
+            % be set back by the page.
+            tf = true;
+            if ~isempty(id)
+                tf = mayReplaceInputs(app);
+                if tf
+                    applyExample(app, id);
+                end
+            end
+        end
+
+        function enterRecommended(app, id, v)
+            % A value the engine's page recommends (the flat rating of its banner)
+            % entered in input id, its source "öneri" (src_recommended); nothing changes
+            % when the input already holds it with that source.
+            src = gbd.ui.str('src_recommended', 'tr');
+            app.Notes = {[], [], []};
+            if ~isUnchanged(app.Reg.value(id), v) || ~strcmp(app.Reg.source(id), src)
+                app.Reg.set(id, v, src);
+            end
+            refresh(app);
+        end
+
+        function tf = mayReplaceInputs(app)
+            % Whether an action of the user that replaces every design input
+            % ("Başlangıç değerleri", an example, the inputs of a run of the history)
+            % may go on: not during a run; else the question on changed work, asked
+            % only when the work has changed (Kaydet, Kaydetme or Vazgeç, as New and
+            % Open ask it).
+            tf = ~app.Busy && resolveUnsaved(app);
+        end
+
+        function showCallbackError(app, err)
+            % An error of a callback (the trace tree, the language drop-down, a page's
+            % link or button): the red status line under Compute; raises nothing.
+            noteRunError(app, err, 'callback');
+            try
+                refreshRun(app);
+            catch
+                showErrorStatus(app, false);
+            end
+        end
+
+        function historyAction(app, kind)
+            % An action of the history page on its selected row ('load', 'show',
+            % 'delete') or 'clear', 'load' and 'show' after the question on changed work
+            % (mayReplaceInputs), 'show' only when the run's inputs are not those the
+            % window holds; an error is the red status line under Compute.
+            try
+                r = selectedRun(toolPage(app, 'design.history'));
+                if isempty(r) && ~strcmp(kind, 'clear')
+                    return
+                end
+                switch kind
+                    case 'clear'
+                        clearHistory(app);
+                    case 'load'
+                        if mayReplaceInputs(app)
+                            loadHistoryInputs(app, r);
+                        end
+                    case 'show'                     % asked only when its inputs differ
+                        e = app.History(r);
+                        if holdsInputs(app, e.inputs.values, e.inputs.sources) || mayReplaceInputs(app)
+                            showHistoryResult(app, r);
+                        end
+                    otherwise
+                        deleteHistoryEntry(app, r);
+                end
+            catch err
+                showCallbackError(app, err);
+            end
+        end
+
+        function outputAction(app, kind)
+            % A button of the output pages ('script', 'report', 'pdf' or 'figures'):
+            % what cannot be written is said in red in the message of the outputs, never
+            % in a dialog; the reason follows the language, a message of the system (a
+            % folder that takes no files) goes when the language changes.
+            id = outputRefusal(app, kind);
+            if ~isempty(id)
+                setOutputMessage(app, @(lang) gbd.ui.str(id, lang), app.RED);
+                return
+            end
+            try
+                writeOutput(app, kind, '');
+            catch err
+                setOutputMessage(app, err.message, app.RED);
+            end
+        end
+
+        function pageCallback(app, fcn)
+            % A callback of a page of the design result (a step chosen in the trace
+            % tree): fcn run; its error is the red status line under Compute, not an
+            % error of the callback, until this or another callback goes through.
+            try
+                fcn();
+                clearCallbackError(app);
+            catch err
+                showCallbackError(app, err);
+            end
+        end
+    end
+
+    % ================================================================ the pages' components
+    methods
+        function h = get.StepPanels(app)
+            h = toolPage(app, 'design.engine').StepPanels;
+        end
+
+        function h = get.StepStatus(app)
+            h = toolPage(app, 'design.engine').StepStatus;
+        end
+
+        function h = get.MessageLabels(app)
+            h = toolPage(app, 'design.engine').MessageLabels;
+        end
+
+        function h = get.ConflictViews(app)
+            h = toolPage(app, 'design.engine').ConflictViews;
+        end
+
+        function h = get.Fields(app)
+            h = toolPage(app, 'design.engine').Fields;
+        end
+
+        function h = get.Units(app)
+            h = toolPage(app, 'design.engine').Units;
+        end
+
+        function h = get.Ranges(app)
+            h = toolPage(app, 'design.engine').Ranges;
+        end
+
+        function h = get.PropellerDropDown(app)
+            h = toolPage(app, 'design.engine').PropellerDropDown;
+        end
+
+        function h = get.ExampleDropDown(app)
+            h = toolPage(app, 'design.engine').ExampleDropDown;
+        end
+
+        function h = get.StatusLabel(app)
+            h = toolPage(app, 'design.engine').StatusLabel;
+        end
+
+        function h = get.ComputeButton(app)
+            h = toolPage(app, 'design.engine').ComputeButton;
+        end
+
+        function h = get.InitialValuesButton(app)
+            h = toolPage(app, 'design.engine').InitialValuesButton;
+        end
+
+        function h = get.ClearAllButton(app)
+            h = toolPage(app, 'design.engine').ClearAllButton;
+        end
+
+        function id = get.Highlighted(app)
+            id = toolPage(app, 'design.engine').Highlighted;
+        end
+
+        function v = get.ArchView(app)
+            v = toolPage(app, 'design.arch').ArchView;
+        end
+
+        function h = get.ArchitectureTable(app)
+            h = toolPage(app, 'design.arch').ArchitectureTable;
+        end
+
+        function h = get.ArchitectureDetail(app)
+            h = toolPage(app, 'design.arch').ArchitectureDetail;
+        end
+
+        function h = get.ResultCard(app)
+            h = toolPage(app, 'design.result').ResultCard;
+        end
+
+        function h = get.SummaryTable(app)
+            h = toolPage(app, 'design.result').SummaryTable;
+        end
+
+        function h = get.ViewAxes(app)
+            h = toolPage(app, 'design.view').ViewAxes;
+        end
+
+        function h = get.ViewCaption(app)
+            h = toolPage(app, 'design.view').ViewCaption;
+        end
+
+        function h = get.ViewHint(app)
+            h = toolPage(app, 'design.view').ViewHint;
+        end
+
+        function h = get.ViewResetButton(app)
+            h = toolPage(app, 'design.view').ViewResetButton;
+        end
+
+        function h = get.TraceTree(app)
+            h = toolPage(app, 'design.trace').TraceTree;
+        end
+
+        function h = get.TraceDetail(app)
+            h = toolPage(app, 'design.trace').TraceDetail;
+        end
+
+        function h = get.HistoryTable(app)
+            h = toolPage(app, 'design.history').HistoryTable;
+        end
+
+        function h = get.HistoryLoadButton(app)
+            h = toolPage(app, 'design.history').HistoryLoadButton;
+        end
+
+        function h = get.HistoryShowButton(app)
+            h = toolPage(app, 'design.history').HistoryShowButton;
+        end
+
+        function h = get.HistoryDeleteButton(app)
+            h = toolPage(app, 'design.history').HistoryDeleteButton;
+        end
+
+        function h = get.HistoryClearButton(app)
+            h = toolPage(app, 'design.history').HistoryClearButton;
+        end
+
+        function h = get.OutputFolderField(app)
+            h = toolPage(app, 'reports.report').FolderField;
+        end
+
+        function h = get.OutputFolderButton(app)
+            h = toolPage(app, 'reports.report').FolderButton;
+        end
+
+        function h = get.ReportButton(app)
+            h = toolPage(app, 'reports.report').Buttons.report;
+        end
+
+        function h = get.FiguresButton(app)
+            h = toolPage(app, 'reports.report').Buttons.figures;
+        end
+
+        function h = get.OutputStatus(app)
+            h = toolPage(app, 'reports.report').Status;
+        end
+
+        function h = get.ScriptFolderField(app)
+            h = toolPage(app, 'reports.script').FolderField;
+        end
+
+        function h = get.ScriptFolderButton(app)
+            h = toolPage(app, 'reports.script').FolderButton;
+        end
+
+        function h = get.ScriptButton(app)
+            h = toolPage(app, 'reports.script').Buttons.script;
+        end
+
+        function h = get.ScriptStatus(app)
+            h = toolPage(app, 'reports.script').Status;
+        end
+
+        function h = get.FeaIntro(app)
+            h = toolPage(app, 'design.fea').FeaIntro;
+        end
+
+        function h = get.FeaTree(app)
+            h = toolPage(app, 'design.fea').FeaTree;
+        end
+
+        function h = get.FeaDetail(app)
+            h = toolPage(app, 'design.fea').FeaDetail;
+        end
+    end
+
+    % ================================================================ mouse of the 3-D view
+    methods (Hidden)
+        function viewPress(app, pos, kind)
+            % The mouse handlers of the 3-D view, as the figure calls them, passed to its
+            % page (gbd.tools.design.ViewPage), which acts only while its tool is open;
+            % nothing before the page is built.
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewPress(pos, kind);
+            end
+        end
+
+        function viewMove(app, pos)
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewMove(pos);
+            end
+        end
+
+        function viewRelease(app, pos)
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewRelease(pos);
+            end
+        end
+
+        function viewScroll(app, pos, count)
+            P = builtPage(app, 'design.view');
+            if ~isempty(P)
+                P.viewScroll(pos, count);
+            end
+        end
     end
 
     % ================================================================ building
     methods (Access = private)
         function createComponents(app)
+            % The shell: the title bar, the menu column beside the content area, the
+            % status bar. The pages come later, each in its panel (toolPage).
             fig = uifigure('Visible', 'off', 'Color', app.BG, 'Position', windowPosition());
-            fig.CloseRequestFcn = @(~, ~) delete(app);
+            fig.CloseRequestFcn = @(~, ~) onCloseRequest(app);   % the question on changed work
+            fig.WindowKeyPressFcn = @(~, e) onKey(app, e);
+            % the mouse of the 3-D view: its page acts on it only (viewPress)
+            fig.WindowButtonDownFcn = @(f, ~) viewPress(app, f.CurrentPoint, f.SelectionType);
+            fig.WindowButtonUpFcn = @(f, ~) viewRelease(app, f.CurrentPoint);
+            fig.WindowScrollWheelFcn = @(f, e) viewScroll(app, f.CurrentPoint, e.VerticalScrollCount);
             app.UIFigure = fig;
             bindText(app, fig, 'Name', 'ui_title');
-            main = uigridlayout(fig, [2 2], 'RowHeight', {56, '1x'}, 'ColumnWidth', {560, '1x'}, ...
-                'Padding', [0 0 0 0], 'RowSpacing', 0, 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
+            main = uigridlayout(fig, [3 1], 'RowHeight', {56, '1x', 24}, 'Padding', [0 0 0 0], ...
+                'RowSpacing', 0, 'BackgroundColor', app.BG);
 
-            % ---- title bar: the HTML header and the language
-            top = uigridlayout(main, [1 2], 'ColumnWidth', {'1x', 140}, 'Padding', [0 0 0 0], ...
+            % ---- title bar: the menu button, the HTML header, the search, About, the language
+            top = uigridlayout(main, [1 5], 'ColumnWidth', {52, '1x', 150, 112, 140}, 'Padding', [0 0 0 0], ...
                 'ColumnSpacing', 0, 'BackgroundColor', app.HEAD);
-            top.Layout.Row = 1;
-            top.Layout.Column = [1 2];
-            app.Header = uihtml(top);
-            bind(app, app.Header, 'HTMLSource', @(lang) headerHtml(lang));
+            box = uigridlayout(top, [1 1], 'Padding', [10 12 6 12], 'BackgroundColor', app.HEAD);
+            app.MenuButton = uibutton(box, 'Text', '≡', 'FontSize', 18, 'FontWeight', 'bold', ...
+                'FontColor', app.WHITE, 'BackgroundColor', [0.180 0.310 0.471], ...
+                'ButtonPushedFcn', @(~, ~) shortcut(app, 'ctrl+b'));
+            bindText(app, app.MenuButton, 'Tooltip', 'shell_menu');
+            app.Header = uihtml(top);               % its badge follows the run (refreshHeader)
+            box = uigridlayout(top, [1 1], 'Padding', [6 14 6 14], 'BackgroundColor', app.HEAD);
+            app.SearchButton = uibutton(box, 'FontColor', app.WHITE, ...
+                'BackgroundColor', [0.180 0.310 0.471], 'ButtonPushedFcn', @(~, ~) shortcut(app, 'ctrl+k'));
+            bindText(app, app.SearchButton, 'Text', 'shell_search');
+            bindText(app, app.SearchButton, 'Tooltip', 'shell_search_tip');
+            box = uigridlayout(top, [1 1], 'Padding', [0 14 6 14], 'BackgroundColor', app.HEAD);
+            app.AboutButton = uibutton(box, 'FontColor', app.WHITE, ...
+                'BackgroundColor', [0.180 0.310 0.471], 'ButtonPushedFcn', @(~, ~) onAbout(app));
+            bindText(app, app.AboutButton, 'Text', 'project_about_button');
+            bindText(app, app.AboutButton, 'Tooltip', 'project_about_button_tip');
             box = uigridlayout(top, [1 1], 'Padding', [10 14 18 14], 'BackgroundColor', app.HEAD);
             app.LanguageDropDown = uidropdown(box, 'ItemsData', {'tr', 'en'}, 'Value', 'tr', ...
                 'Items', {gbd.ui.str('ui_lang_tr', 'tr'), gbd.ui.str('ui_lang_en', 'tr')}, ...
                 'FontColor', app.WHITE, 'BackgroundColor', [0.180 0.310 0.471], ...
                 'ValueChangedFcn', @(~, e) onLanguageChosen(app, e.Value));
 
-            % ---- left: the three steps, then the run
-            left = uigridlayout(main, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [0 0 0 0], ...
-                'RowSpacing', 0, 'BackgroundColor', app.WHITE);
-            left.Layout.Row = 2;
-            left.Layout.Column = 1;
-            steps = uigridlayout(left, [3 1], 'RowHeight', {'fit', 'fit', 'fit'}, 'Scrollable', 'on', ...
-                'Padding', [12 12 10 8], 'RowSpacing', 10, 'BackgroundColor', app.WHITE);
-            app.StepPanels = gobjects(1, 3);
-            app.StepStatus = gobjects(1, 3);
-            app.MessageLabels = gobjects(1, 3);
-            app.StepGrids = gobjects(1, 3);
-            for k = 1:3
-                createStep(app, steps, k);
-            end
-            run = uigridlayout(left, [2 1], 'RowHeight', {'fit', 44}, 'Padding', [12 8 12 12], ...
-                'RowSpacing', 8, 'BackgroundColor', app.WHITE);
-            app.StatusLabel = uilabel(run, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
-                'VerticalAlignment', 'top');
-            app.ComputeButton = uibutton(run, 'FontSize', 15, 'FontWeight', 'bold', ...
-                'BackgroundColor', app.BLUE, 'FontColor', app.WHITE, 'Enable', 'off', ...
-                'ButtonPushedFcn', @(~, ~) compute(app));
-            bindText(app, app.ComputeButton, 'Text', 'ui_compute');
+            % ---- body: the menu column (the search over it while it shows), the content
+            app.Body = uigridlayout(main, [1 2], 'ColumnWidth', {app.MENU_WIDTH, '1x'}, ...
+                'Padding', [0 0 0 0], 'ColumnSpacing', 0, 'BackgroundColor', app.BG);
+            side = uigridlayout(app.Body, [2 1], 'RowHeight', {0, '1x'}, 'Padding', [8 10 8 10], ...
+                'RowSpacing', 6, 'BackgroundColor', app.WHITE);
+            app.SideGrid = side;
+            app.SearchField = place(uieditfield(side, 'text', 'Visible', 'off', ...
+                'ValueChangingFcn', @(~, e) onSearchTyped(app, e.Value), ...
+                'ValueChangedFcn', @(~, e) onSearchTyped(app, e.Value)), 1, 1);
+            bindText(app, app.SearchField, 'Placeholder', 'shell_search_placeholder');
+            app.SearchList = place(uilistbox(side, 'Items', {}, 'Visible', 'off', 'FontSize', 12.5, ...
+                'ClickedFcn', @(~, e) onSearchClicked(app, e)), 2, 1);
+            buildMenu(app, side);
+            content = uigridlayout(app.Body, [2 1], 'RowHeight', {'fit', '1x'}, 'Padding', [0 0 0 0], ...
+                'RowSpacing', 0, 'BackgroundColor', app.BG);
+            head = uigridlayout(content, [1 1], 'Padding', [16 8 16 8], 'BackgroundColor', app.WHITE);
+            app.PageTitle = uilabel(head, 'Text', '', 'Interpreter', 'html', 'WordWrap', 'on', ...
+                'FontSize', 12.5, 'FontColor', app.INK);
+            app.PageArea = uigridlayout(content, [1 1], 'Padding', [0 0 0 0], 'BackgroundColor', app.BG);
 
-            % ---- middle: the results
-            app.TabGroup = uitabgroup(main);
-            app.TabGroup.Layout.Row = 2;
-            app.TabGroup.Layout.Column = 2;
-            createSummaryTab(app);
-            createViewTab(app);
-            createTraceTab(app);
-            createOutputTab(app);
-            createFeaTab(app);
+            % ---- status bar: the state of the job, then the slots other tools add
+            status = uigridlayout(main, [1 1], 'ColumnWidth', {'1x'}, 'Padding', [12 2 12 2], ...
+                'ColumnSpacing', 14, 'BackgroundColor', app.STATUS_BG);
+            app.StatusBar = uilabel(status, 'Text', '', 'FontSize', 12, 'FontColor', app.MUTED);
             applyTexts(app);
+            refreshMenu(app);
+            refreshStatus(app);
         end
 
-        function createStep(app, parent, k)
-            % Panel of input step k: status, inputs with unit and range, derived values,
-            % messages. Step 1 also holds the propeller library.
-            defs = app.Defs([app.Defs.step] == k);
-            inputs = defs(~strcmp({defs.kind}, 'derived'));
-            derived = defs(strcmp({defs.kind}, 'derived'));
-            nRows = 3 + numel(inputs) + (~isempty(derived)) * (1 + numel(derived));
-            panel = uipanel(parent, 'FontWeight', 'bold', 'FontSize', 13.5, 'ForegroundColor', app.INK, ...
-                'BackgroundColor', app.WHITE);
-            bindText(app, panel, 'Title', sprintf('ui_step%d', k));
-            g = uigridlayout(panel, [nRows 4], 'ColumnWidth', {'1x', 96, 46, 104}, ...
-                'RowHeight', repmat({'fit'}, 1, nRows), 'RowSpacing', 6, 'ColumnSpacing', 8, ...
-                'Padding', [10 8 10 10], 'BackgroundColor', app.WHITE);
-            app.StepPanels(k) = panel;
-            app.StepGrids(k) = g;
-            r = 1;
-            app.StepStatus(k) = place(uilabel(g, 'FontSize', 12, 'FontWeight', 'bold'), r, [1 4]);
-            captioned = false;
-            for d = inputs
-                if strcmp(d.type, 'number') && ~captioned
-                    r = r + 1;
-                    captionRow(app, g, r);
-                    captioned = true;
+        function buildMenu(app, side)
+            % The menu: a node per group of the catalog that has tools, in the order of
+            % GROUPS, under it a node per tool; NodeData the id of either. Expanded.
+            app.Menu = place(uitree(side, 'FontSize', 13, ...
+                'SelectionChangedFcn', @(~, e) onMenuSelected(app, e), ...
+                'NodeCollapsedFcn', @(~, e) onGroupToggled(app, e.Node, true), ...
+                'NodeExpandedFcn', @(~, e) onGroupToggled(app, e.Node, false)), 2, 1);
+            app.MenuNodes = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            groups = gobjects(1, 0);
+            for g = app.GROUPS
+                mine = app.Tools(strcmp({app.Tools.group}, g{1}));
+                if isempty(mine)
+                    continue
                 end
-                r = r + 1;
-                if strcmp(d.id, 'engine_id')
-                    % the library pickers, with room for the entries' names
-                    lib = place(uigridlayout(g, [2 2], 'ColumnWidth', {'fit', '1x'}, ...
-                        'RowHeight', {'fit', 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 6, ...
-                        'ColumnSpacing', 12, 'BackgroundColor', app.WHITE), r, [1 4]);
-                    inputRow(app, lib, 1, d, 2);
-                    propellerRow(app, lib, 2);
-                else
-                    inputRow(app, g, r, d, [2 4]);
+                node = uitreenode(app.Menu, 'NodeData', g{1});
+                app.MenuNodes(g{1}) = node;
+                groups(end + 1) = node; %#ok<AGROW>
+                for t = mine
+                    app.MenuNodes(t.id) = uitreenode(node, 'NodeData', t.id);
                 end
             end
-            if ~isempty(derived)
-                r = r + 1;
-                h = place(uilabel(g, 'FontSize', 11.5, 'FontWeight', 'bold', 'FontColor', app.MUTED), r, [1 4]);
-                bindText(app, h, 'Text', 'ui_derived');
-                for d = derived
-                    r = r + 1;
-                    derivedRow(app, g, r, d);
-                end
-            end
-            r = r + 1;
-            app.MessageLabels(k) = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontColor', app.RED), r, [1 4]);
-            app.MessageRows(k) = r;
-            g.RowHeight{r} = 0;
-        end
-
-        function captionRow(app, g, r)
-            % Headings of the value, unit and allowed range columns.
-            ids = {'ui_col_value', 'ui_col_unit', 'ui_col_range'};
-            for c = 1:3
-                h = place(uilabel(g, 'FontSize', 10.5, 'FontColor', app.FAINT), r, c + 1);
-                bindText(app, h, 'Text', ids{c});
-            end
-        end
-
-        function inputRow(app, g, r, d, choiceColumns)
-            % Label, then the field with its unit and live range, or the drop-down in
-            % choiceColumns.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
-            bind(app, label, 'Text', @(lang) d.(['label_' lang]));
-            if strcmp(d.type, 'choice')
-                h = place(uidropdown(g, 'ItemsData', [{''}, d.choices], ...
-                    'Items', choiceItems(app, d, 'tr'), 'Value', '', ...
-                    'ValueChangedFcn', @(src, ~) onChoiceChosen(app, d.id, src.Value)), r, choiceColumns);
-                bind(app, h, 'Items', @(lang) choiceItems(app, d, lang));
-            else
-                h = place(uieditfield(g, 'text', 'HorizontalAlignment', 'right', ...
-                    'ValueChangedFcn', @(src, ~) onNumberEntered(app, d.id, src.Value)), r, 2);
-                if isnumeric(d.default) && isscalar(d.default) && isnan(d.default)
-                    bindText(app, h, 'Placeholder', 'ui_optional');
-                else
-                    bindText(app, h, 'Placeholder', 'ui_required');
-                end
-                app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
-                app.Ranges.(d.id) = place(uilabel(g, 'FontSize', 11, 'FontColor', app.FAINT), r, 4);
-                bindText(app, app.Ranges.(d.id), 'Tooltip', 'ui_tip_range');
-            end
-            app.Fields.(d.id) = h;
-        end
-
-        function propellerRow(app, g, r)
-            % The propeller library: a choice of the interface, not a parameter.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.INK), r, 1);
-            bindText(app, label, 'Text', 'ui_propeller');
-            app.PropellerDropDown = place(uidropdown(g, 'ItemsData', [{''}, cellstr(app.Propellers.id)', {'custom'}], ...
-                'Items', propellerItems(app, 'tr'), 'Value', '', ...
-                'ValueChangedFcn', @(src, ~) onPropellerChosen(app, src.Value)), r, 2);
-            bind(app, app.PropellerDropDown, 'Items', @(lang) propellerItems(app, lang));
-            bindText(app, app.PropellerDropDown, 'Tooltip', 'ui_tip_propeller');
-        end
-
-        function derivedRow(app, g, r, d)
-            % Label, the read-only value with the formula as its tooltip, the unit.
-            label = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), r, 1);
-            bind(app, label, 'Text', @(lang) d.(['label_' lang]));
-            h = place(uieditfield(g, 'text', 'Editable', 'off', 'HorizontalAlignment', 'right', ...
-                'BackgroundColor', app.READONLY_BG, 'FontColor', app.INK), r, 2);
-            bind(app, h, 'Tooltip', @(lang) {sprintf('%s (%s)', d.(['label_' lang]), d.id), ...
-                sprintf('%s: %s', gbd.ui.str('ui_tip_formula', lang), gbd.ui.texText(d.formula_tex, lang)), ...
-                gbd.ui.str('ui_tip_derived', lang)});
-            app.Fields.(d.id) = h;
-            app.Units.(d.id) = place(uilabel(g, 'Text', d.unit, 'FontColor', app.MUTED), r, 3);
-        end
-
-        function createSummaryTab(app)
-            app.SummaryTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            g = uigridlayout(app.SummaryTab, [3 1], 'RowHeight', {app.CARD_HEIGHT.none, 'fit', '1x'}, ...
-                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', app.BG);
-            app.ResultCard = uihtml(g);
-            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', app.INK);
-            bindText(app, title, 'Text', 'ui_table_title');
-            app.SummaryTable = uitable(g, 'RowName', {}, 'FontSize', 13, 'Data', summaryRows([]), ...
-                'ColumnWidth', {60, 90, 120, 80, 80, 80, 100, 'auto'});
-            bind(app, app.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
-                {'ui_col_N', 'ui_col_z12', 'ui_col_zspr', 'ui_col_mn', 'ui_col_m', 'ui_col_i', ...
-                'ui_col_mass', 'ui_col_state'}, 'UniformOutput', false));
-        end
-
-        function createViewTab(app)
-            app.ViewTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
-            g = uigridlayout(app.ViewTab, [2 1], 'RowHeight', {'fit', '1x'}, ...
-                'Padding', [14 10 14 6], 'RowSpacing', 4, 'BackgroundColor', app.WHITE);
-            app.ViewCaption = uilabel(g, 'Text', '', 'WordWrap', 'on', 'FontSize', 12.5, ...
-                'FontColor', app.MUTED);
-            app.ViewAxes = uiaxes(g);
-            app.ViewAxes.Toolbar.Visible = 'off';
-            axis(app.ViewAxes, 'off');
-        end
-
-        function createTraceTab(app)
-            app.TraceTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            g = uigridlayout(app.TraceTab, [1 2], 'ColumnWidth', {250, '1x'}, ...
-                'Padding', [10 10 10 10], 'ColumnSpacing', 10, 'BackgroundColor', app.BG);
-            app.TraceTree = uitree(g, 'FontSize', 12.5, ...
-                'SelectionChangedFcn', @(~, e) onTraceSelected(app, e));
-            app.TraceDetail = uihtml(g);
-        end
-
-        function createOutputTab(app)
-            app.OutputTab = uitab(app.TabGroup, 'BackgroundColor', app.WHITE);
-            g = uigridlayout(app.OutputTab, [6 3], 'RowHeight', {'fit', 30, 36, 36, 36, '1x'}, ...
-                'ColumnWidth', {200, '1x', 110}, 'Padding', [18 16 18 16], 'RowSpacing', 12, ...
-                'ColumnSpacing', 12, 'BackgroundColor', app.WHITE);
-            intro = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 1, [1 3]);
-            bindText(app, intro, 'Text', 'ui_out_intro');
-            folder = place(uilabel(g, 'FontWeight', 'bold'), 2, 1);
-            bindText(app, folder, 'Text', 'ui_out_folder');
-            app.OutputFolderField = place(uieditfield(g, 'text', 'Editable', 'off'), 2, 2);
-            bindText(app, app.OutputFolderField, 'Placeholder', 'ui_out_folder_none');
-            app.OutputFolderButton = place(uibutton(g, 'ButtonPushedFcn', @(~, ~) chooseFolder(app)), 2, 3);
-            bindText(app, app.OutputFolderButton, 'Text', 'ui_out_choose');
-            kinds = {'script', 'report', 'figures'};
-            buttons = gobjects(1, 3);
-            for j = 1:3
-                kind = kinds{j};
-                buttons(j) = place(uibutton(g, 'FontWeight', 'bold', 'Enable', 'off', ...
-                    'ButtonPushedFcn', @(~, ~) onOutputButton(app, kind)), 2 + j, 1);
-                bindText(app, buttons(j), 'Text', ['ui_out_' kind]);
-                desc = place(uilabel(g, 'WordWrap', 'on', 'FontColor', app.MUTED), 2 + j, [2 3]);
-                bindText(app, desc, 'Text', ['ui_out_' kind '_desc']);
-            end
-            [app.ScriptButton, app.ReportButton, app.FiguresButton] = deal(buttons(1), buttons(2), buttons(3));
-            app.OutputStatus = place(uilabel(g, 'Text', '', 'WordWrap', 'on', 'VerticalAlignment', 'top'), ...
-                6, [1 3]);
-        end
-
-        function createFeaTab(app)
-            % The FEA (T700) tab: the sentences on its source over both columns, the tree
-            % of the items and the detail under them (refreshFea fills and sizes them).
-            app.FeaTab = uitab(app.TabGroup, 'BackgroundColor', app.BG);
-            bindText(app, app.FeaTab, 'Title', 'ui_tab_fea');
-            g = uigridlayout(app.FeaTab, [2 2], 'RowHeight', {'fit', '1x'}, ...
-                'ColumnWidth', {app.FEA_TREE_WIDTH, '1x'}, 'Padding', [10 10 10 10], 'RowSpacing', 8, ...
-                'ColumnSpacing', 10, 'BackgroundColor', app.BG);
-            app.FeaIntro = place(uilabel(g, 'WordWrap', 'on', 'FontSize', 12.5, 'FontColor', app.MUTED), 1, [1 2]);
-            bind(app, app.FeaIntro, 'Text', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
-                {'ui_fea_frame', 'ui_fea_source', 'ui_fea_repro'}, 'UniformOutput', false));
-            app.FeaTree = place(uitree(g, 'FontSize', 12.5, ...
-                'SelectionChangedFcn', @(~, e) onFeaSelected(app, e)), 2, 1);
-            app.FeaDetail = place(uihtml(g), 2, 2);
+            addStyle(app.Menu, uistyle('FontWeight', 'bold'), 'node', groups);
+            expand(app.Menu, 'all');
+            side.RowHeight = {0, '1x'};             % the grid grew a row for the tree
         end
 
         function bindText(app, h, prop, id)
@@ -656,35 +1920,708 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
     end
 
-    % ================================================================ inputs
+    % ================================================================ the shell
     methods (Access = private)
-        function onNumberEntered(app, id, text)
-            % A typed number: read in the format of the language, then entered. What the
-            % field cannot take is a note under its step. One that counts the numbers is
-            % kept as the dictionary text and its arguments, so it follows the language;
-            % one on the format of the typed text (which holds for the language it was
-            % typed in) and a message of the registry are of one language and go when
-            % the language changes.
-            x = gbd.ui.parseNum(text, app.Lang);
-            d = app.Defs(strcmp({app.Defs.id}, id));
-            k = d.step;
-            typed = strtrim(text);
-            app.Notes = {[], [], []};
-            if isscalar(x) && isnan(x)
-                app.Notes{k} = sprintf(gbd.ui.str('ui_bad_number', app.Lang), typed);
-            elseif numel(x) > 1 && numel(d.default) <= 1
-                app.Notes{k} = @(lang) sprintf(gbd.ui.str('ui_one_number', lang), id);
-            else
-                try
-                    enter(app, id, x);
-                    app.Notes{k} = groupNote(app, typed, x, d);
-                catch err
-                    app.Notes{k} = err.message;
-                end
+        function e = toolEntry(app, id)
+            % The catalog entry of tool id; gbd:shell:tool for an id of no tool.
+            [e, name] = deal([], '?');
+            if ischar(id) || (isstring(id) && isscalar(id))
+                name = char(id);
+                e = app.Tools(strcmp({app.Tools.id}, name));
             end
-            refresh(app);
+            if isempty(e)
+                error('gbd:shell:tool', 'There is no tool %s.', name);
+            end
         end
 
+        function P = builtPage(app, id)
+            % The page of tool id when it is built; [] when it is not (none is built).
+            P = [];
+            if isKey(app.Pages, id)
+                P = app.Pages(id);
+            end
+        end
+
+        function fillPage(app, id)
+            % A page of PAGES just built shows what the window holds now.
+            switch id
+                case 'design.engine'
+                    refresh(app);
+                case 'design.history'
+                    refreshHistory(app, false);
+                case {'reports.report', 'reports.script'}
+                    showFolder(app.Pages(id), app.OutputFolder);
+                    refreshOutputMessage(app);
+                    refreshOutputButtons(app);
+                case 'reports.excel'
+                    refreshOutputMessage(app);
+                case 'design.fea'
+                    refreshFea(app);
+            end
+        end
+
+        function ensureResultPages(app)
+            % The pages that show the design result (RESULT_PAGES), each built when it
+            % is not yet (toolPage), so that a result shown reaches every one of them;
+            % when one was built, the window is laid out before the result is drawn, so
+            % its components have the size of the window.
+            built = false;
+            for id = app.RESULT_PAGES
+                if ~isKey(app.Pages, id{1})
+                    toolPage(app, id{1});
+                    built = true;
+                end
+            end
+            if built
+                drawnow;
+            end
+        end
+
+        function refreshMenu(app)
+            % The texts of the menu in the language of the interface: the groups, the
+            % tools with the stale mark on those that show a stale design result.
+            lang = app.Lang;
+            for g = app.GROUPS
+                if isKey(app.MenuNodes, g{1})
+                    setIf(app.MenuNodes(g{1}), 'Text', gbd.ui.str(['group_' g{1}], lang));
+                end
+            end
+            for t = app.Tools
+                title = t.(['title_' lang]);
+                if isMarked(app, t.id)
+                    title = sprintf('%s %s', title, gbd.ui.str('ui_stale_mark', lang));
+                end
+                setIf(app.MenuNodes(t.id), 'Text', title);
+            end
+        end
+
+        function tf = isMarked(app, id)
+            % Tool id shows the design result, which is stale.
+            tf = ismember(id, app.STALE_TOOLS) && resultsStale(app);
+        end
+
+        function refreshPageTitle(app)
+            % The title of the open tool, with the stale mark, and its summary.
+            if isempty(app.Current)
+                setIf(app.PageTitle, 'Text', '');
+                return
+            end
+            lang = app.Lang;
+            e = toolEntry(app, app.Current);
+            mark = '';
+            if isMarked(app, e.id)
+                mark = sprintf(' <span style="color:#9a6700">%s</span>', ...
+                    gbd.ui.esc(gbd.ui.str('ui_stale_mark', lang)));
+            end
+            setIf(app.PageTitle, 'Text', sprintf(['<span style="font-size:17px"><b>%s</b></span>%s' ...
+                '<br><span style="color:#5b6675">%s</span>'], gbd.ui.esc(e.(['title_' lang])), mark, ...
+                gbd.ui.esc(e.(['summary_' lang]))));
+        end
+
+        function selectMenuNode(app)
+            % The node of the open tool selected in the menu.
+            if ~isempty(app.Current)
+                node = app.MenuNodes(app.Current);
+                if ~isequal(app.Menu.SelectedNodes, node)
+                    app.Menu.SelectedNodes = node;
+                end
+            end
+        end
+
+        function onMenuSelected(app, event)
+            % A node of the menu clicked: a tool opens; a group keeps the open tool
+            % selected. An error is the red status bar.
+            try
+                node = event.SelectedNodes;
+                if ~isempty(node) && any(strcmp(node(1).NodeData, {app.Tools.id}))
+                    openTool(app, node(1).NodeData);
+                else
+                    selectMenuNode(app);
+                end
+            catch err
+                reportError(app, err);
+                selectMenuNode(app);
+            end
+        end
+
+        function onKey(app, event)
+            % A key of the window: Ctrl with a letter, Esc or Enter, to the shortcuts.
+            mods = cellstr(event.Modifier);
+            if isequal(mods, {'control'})
+                keys = ['ctrl+' lower(char(event.Key))];
+            elseif isempty(event.Modifier) && any(strcmp(event.Key, {'escape', 'return'}))
+                keys = char(event.Key);
+            else
+                return
+            end
+            try
+                shortcut(app, keys);
+            catch err
+                reportError(app, err);
+            end
+        end
+
+        function layoutMenu(app)
+            % The menu column: MENU_WIDTH while the user keeps the menu or the search
+            % shows, else none; the search field and its list in place of the tree
+            % while the search shows.
+            width = 0;
+            if app.MenuOpen || app.SearchOpen
+                width = app.MENU_WIDTH;
+            end
+            if ~isequal(app.Body.ColumnWidth{1}, width)
+                app.Body.ColumnWidth{1} = width;
+            end
+            searching = onOff(app.SearchOpen);
+            setIf(app.SearchField, 'Visible', searching);
+            setIf(app.SearchList, 'Visible', searching);
+            setIf(app.Menu, 'Visible', onOff(~app.SearchOpen));
+            height = 0;
+            if app.SearchOpen
+                height = 28;
+            end
+            if ~isequal(app.SideGrid.RowHeight{1}, height)
+                app.SideGrid.RowHeight{1} = height;
+            end
+        end
+
+        function openSearch(app)
+            % The search in place of the menu, the focus in its field (visible window).
+            app.SearchOpen = true;
+            layoutMenu(app);
+            if strcmp(app.UIFigure.Visible, 'on')
+                focus(app.SearchField);
+            end
+        end
+
+        function closeSearch(app)
+            % The menu again, as the user left it; no line of the search's list chosen,
+            % so an Enter typed later elsewhere (where the window gets the key) opens
+            % nothing.
+            if app.SearchOpen
+                app.SearchOpen = false;
+                app.SearchField.Value = '';
+                app.SearchList.Value = {};
+            end
+            layoutMenu(app);
+        end
+
+        function ids = fillSearch(app, text)
+            % The tools found for text, a line each, "title — summary"; none: a line
+            % that says so, which opens nothing.
+            ids = gbd.tools.search(app.Tools, text, app.Lang);
+            lang = app.Lang;
+            list = app.SearchList;
+            if isempty(ids)
+                set(list, 'Items', {gbd.ui.str('shell_search_none', lang)}, 'ItemsData', {''}, ...
+                    'Enable', 'off');
+            else
+                [~, k] = ismember(ids, {app.Tools.id});
+                found = app.Tools(k);
+                items = arrayfun(@(e) [e.(['title_' lang]) ' — ' e.(['summary_' lang])], found, ...
+                    'UniformOutput', false);
+                set(list, 'Items', items, 'ItemsData', ids, 'Enable', 'on');
+            end
+            list.Value = {};                        % no line chosen
+        end
+
+        function onSearchTyped(app, text)
+            % The text of the search field changed: each key typed, Enter, or the field
+            % losing the focus after a change (R2023b tells these last two apart by no
+            % event); the list follows the text and nothing opens.
+            if app.SearchOpen
+                fillSearch(app, text);
+            end
+        end
+
+        function onSearchClicked(app, event)
+            % A click on the list of the search: the tool of the line clicked opens; a
+            % click beside the lines opens nothing.
+            k = event.InteractionInformation.Item;
+            if ~isempty(k)
+                try
+                    openSearchResult(app, k);
+                catch err
+                    reportError(app, err);
+                end
+            end
+        end
+
+        function openChosenResult(app)
+            % Enter while the search shows: the line chosen in its list (with the arrow
+            % keys) opens; none chosen, nothing.
+            id = app.SearchList.Value;
+            if app.SearchOpen && ischar(id) && ~isempty(id)
+                openTool(app, id);
+            end
+        end
+
+        function h = statusSlot(app, key)
+            % The component of slot key; gbd:shell:slot when there is none.
+            key = char(key);
+            if ~isvarname(key) || ~isfield(app.StatusSlots, key)
+                error('gbd:shell:slot', 'The status bar has no slot %s.', key);
+            end
+            h = app.StatusSlots.(key);
+        end
+
+        function onSlotPressed(app, action)
+            % The button of a slot pressed: its action; an error is the red status bar.
+            try
+                action();
+            catch err
+                reportError(app, err);
+            end
+        end
+
+        function c = toneColor(app, tone)
+            % The color of a tone: 'ok' green, 'error' red, any other muted.
+            switch char(tone)
+                case 'ok'
+                    c = app.GREEN;
+                case 'error'
+                    c = app.RED;
+                otherwise
+                    c = app.MUTED;
+            end
+        end
+
+        function setJobStatus(app, text, tone)
+            % The text of the status bar, @(lang) or of one language, and its tone.
+            app.StatusMessage = struct('text', {text}, 'tone', char(tone));
+            refreshStatus(app);
+        end
+
+        function restoreStatus(app, message, shown)
+            % The status bar back to message (a StatusMessage), in a window still open,
+            % while it still shows the message shown; a newer one stays.
+            if isvalid(app) && isequal(app.StatusMessage, shown)
+                app.StatusMessage = message;
+                refreshStatus(app);
+            end
+        end
+
+        function refreshStatus(app)
+            % The status bar in the language of the interface.
+            text = app.StatusMessage.text;
+            if isa(text, 'function_handle')
+                text = text(app.Lang);
+            end
+            setIf(app.StatusBar, 'Text', text);
+            setIf(app.StatusBar, 'FontColor', toneColor(app, app.StatusMessage.tone));
+        end
+
+        function file = pickedFile(app, f, folder)
+            % The file a file dialog gave (name and folder); '' when given up. The
+            % window back to the front after the dialog.
+            if strcmp(app.UIFigure.Visible, 'on')
+                figure(app.UIFigure);
+            end
+            file = '';
+            if ~isequal(f, 0) && ~isempty(f)
+                file = fullfile(char(folder), char(f));
+            end
+        end
+    end
+
+    % ================================================================ project, settings, recovery
+    methods (Access = private)
+        function P = projectData(app)
+            % The project of the window (gbd.project.encode): every input of the design
+            % with its value ([] for one not given) and source, the inputs of each tool
+            % the context holds, the language and the open tool.
+            inputs = struct();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                v = app.Reg.value(d.id);
+                if isnumeric(v) && isscalar(v) && isnan(v)
+                    v = [];                         % an optional input not given
+                end
+                inputs.(d.id) = struct('value', {v}, 'source', char(app.Reg.source(d.id)));
+            end
+            tools = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            for id = reshape(keys(app.ToolInputs), 1, [])
+                S = app.ToolInputs(id{1});
+                if isstruct(S) && isscalar(S)
+                    tools(id{1}) = struct('inputs', S);
+                end
+            end
+            P = struct('schema', 'rgbproj', 'version', 1, 'units', 'SI-mm', 'language', app.Lang, ...
+                'design', struct('inputs', inputs), 'tools', tools, 'ui', struct('lastTool', app.Current));
+        end
+
+        function text = workText(app)
+            % The canonical text of the work: the project without its language and last
+            % tool, which are a view of the work.
+            % A calculator whose inputs are its defaults holds no work: a Reset to the
+            % values it already had changes nothing.
+            P = projectData(app);
+            P.language = 'tr';
+            P.ui.lastTool = '';
+            for id = reshape(keys(P.tools), 1, [])
+                e = app.Tools(strcmp({app.Tools.id}, id{1}));
+                if ~isempty(e) && ~isempty(e.calc) && atDefaults(e, P.tools(id{1}).inputs)
+                    remove(P.tools, id{1});
+                end
+            end
+            text = gbd.project.encode(P);
+        end
+
+        function tf = resolveUnsaved(app)
+            % Whether an action that drops the work may go on: yes when the work has not
+            % changed; else the question: Kaydet (yes once saved; no when the file
+            % dialog is given up or the file cannot be written), Kaydetme (yes) or
+            % Vazgeç (no). Work that cannot be read is asked about as changed work, and a
+            % save that throws is one not written; either error is kept as LastError,
+            % so Kaydetme always lets the action go on.
+            tf = true;
+            try
+                changed = projectChanged(app);
+            catch err
+                app.LastError = err;
+                changed = true;
+            end
+            if ~changed
+                return
+            end
+            lang = app.Lang;
+            k = askChoice(app, gbd.ui.str('project_question', lang), gbd.ui.str('project_question_title', lang), ...
+                {gbd.ui.str('project_choice_save', lang), gbd.ui.str('project_choice_discard', lang), ...
+                gbd.ui.str('project_choice_cancel', lang)});
+            switch k
+                case 1
+                    try
+                        tf = ~isempty(saveProject(app));
+                    catch err
+                        reportError(app, err);      % LastError, the status bar red
+                        tf = false;
+                    end
+                case 2
+                    tf = true;
+                otherwise
+                    tf = false;
+            end
+        end
+
+        function k = askChoice(app, text, title, options)
+            % The number of the option chosen: ChoiceFcn(text, options), or uiconfirm in
+            % a visible window; a hidden window, which cannot ask, takes the last option.
+            n = numel(options);
+            if ~isempty(app.ChoiceFcn)
+                k = app.ChoiceFcn(text, options);
+            elseif strcmp(app.UIFigure.Visible, 'on')
+                answer = uiconfirm(app.UIFigure, text, title, 'Options', options, ...
+                    'DefaultOption', 1, 'CancelOption', n, 'Icon', 'warning');
+                k = find(strcmp(options, answer), 1);
+            else
+                k = n;
+            end
+            if isempty(k) || ~isnumeric(k) || ~isscalar(k) || k < 1 || k > n
+                k = n;
+            end
+        end
+
+        function [notes, failed] = applyProject(app, P, notes)
+            % The project P in the window: the parameter model emptied and the inputs of
+            % P entered with their sources; each tool's inputs in the context and the
+            % result of each calculator computed (compute), the pages built given their
+            % inputs (setInputs); the design computed again when it can be; the last
+            % tool of P opened. notes gains a note for each input, tool or value left
+            % out; failed is true when the design was computed and the run failed.
+            resetInputs(app);
+            values = struct();
+            sources = struct();
+            inputs = P.design.inputs;
+            for id = reshape(fieldnames(inputs), 1, [])
+                d = app.Defs(strcmp({app.Defs.id}, id{1}));
+                if isempty(d) || strcmp(d.kind, 'derived')
+                    notes = addNote(notes, 'project_note_input', plainName(id{1}));
+                    continue
+                end
+                values.(id{1}) = inputs.(id{1}).value;
+                sources.(id{1}) = inputs.(id{1}).source;
+            end
+            refused = restoreInputs(app, values, sources);
+            for id = refused
+                d = app.Defs(strcmp({app.Defs.id}, id{1}));
+                notes = addLabelNote(notes, 'project_note_value', d.label_tr, d.label_en);
+            end
+            refresh(app);
+            % the tools: their inputs and results in the context, then the pages
+            clearToolInputs(app);
+            for id = reshape(keys(P.tools), 1, [])
+                e = app.Tools(strcmp({app.Tools.id}, id{1}));
+                if isempty(e)
+                    notes = addNote(notes, 'project_note_tool', plainName(id{1}));
+                    continue
+                end
+                S = P.tools(id{1}).inputs;
+                if isempty(e.calc)                  % a page of its own reads them: only
+                    [S, notes] = toolValues(e, S, notes);  % what a project file holds
+                    app.ToolInputs(e.id) = S;
+                    continue
+                end
+                [in, notes] = calcInputs(e, S, notes);
+                app.ToolInputs(e.id) = in;
+                try
+                    out = e.compute(in);
+                    gbd.calc.validateOut(out, e.calc());
+                    app.ToolResults(e.id) = out;
+                catch err
+                    app.LastError = err;            % for the error report
+                    note = struct('code', 'compute', ...
+                        'msg_tr', sprintf(gbd.ui.str('project_note_compute', 'tr'), e.title_tr), ...
+                        'msg_en', sprintf(gbd.ui.str('project_note_compute', 'en'), e.title_en));
+                    notes = [notes, note]; %#ok<AGROW> one per tool that fails
+                end
+            end
+            for id = reshape(keys(app.Pages), 1, [])
+                page = app.Pages(id{1});
+                if ismethod(page, 'setInputs')
+                    setInputs(page, toolInputs(app, id{1}));
+                end
+            end
+            % the design, computed again when it can be
+            failed = false;
+            if isempty(app.Reg.conflicts()) && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3))
+                compute(app);
+                failed = isempty(app.Result) || ~app.Result.ok;
+            end
+            last = P.ui.lastTool;
+            if ~isempty(last) && any(strcmp(last, {app.Tools.id}))
+                openTool(app, last);
+            end
+        end
+
+        function projectStatus(app, key, name, notes, failed)
+            % The status bar after a project came in: the text key with the name of the
+            % file, the failure of its run, its notes; red when the run failed.
+            tone = 'info';
+            if failed
+                tone = 'error';
+            end
+            setJobStatus(app, @(lang) projectMessage(key, name, notes, failed, lang), tone);
+        end
+
+        function clearToolInputs(app)
+            % No tool inputs or results in the context (the tool pages built keep
+            % theirs until setInputs).
+            app.ToolInputs = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            app.ToolResults = containers.Map('KeyType', 'char', 'ValueType', 'any');
+            for id = reshape(keys(app.Pages), 1, [])
+                page = app.Pages(id{1});
+                if ismethod(page, 'setInputs')
+                    setInputs(page, []);
+                end
+            end
+        end
+
+        function file = askProjectFile(app)
+            % The file to save the project to as the file dialog gave it (askSaveFile;
+            % writeProject completes its name); '' when given up. The dialog starts at
+            % the project's own file, else in the output folder (askSaveFile).
+            name = gbd.ui.str('project_save_name', app.Lang);
+            if ~isempty(app.ProjectPath)
+                name = app.ProjectPath;
+            end
+            file = askSaveFile(app, app.PROJECT_EXT, name);
+        end
+
+        function file = writeProject(app, file, confirmed)
+            % The project written to file, its name completed to .rgbproj.json; a file
+            % of that name that is none of confirmed (the name the file dialog confirmed,
+            % the project's own file) is replaced only after the question. '' when it is
+            % not to be replaced or cannot be written (the status bar says why).
+            file = projectName(char(file), app.PROJECT_EXT);
+            if isfile(file) && ~any(samePath(file, confirmed)) && ~askReplace(app, file)
+                file = '';
+                return
+            end
+            [~, name, ext] = fileparts(file);
+            shown = [name ext];
+            try
+                gbd.project.write(file, projectData(app));
+            catch err
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_save_failed', lang), ...
+                    writeFailure(err, file, lang)), 'error');
+                file = '';
+                return
+            end
+            app.ProjectPath = file;
+            app.SavedWork = workText(app);
+            deleteRecovery(app);
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_saved', lang), shown), 'ok');
+            refreshProjectPage(app);
+        end
+
+        function tf = askReplace(app, file)
+            % Whether the project may be written in the place of file, which exists.
+            [~, name, ext] = fileparts(file);
+            lang = app.Lang;
+            k = askChoice(app, sprintf(gbd.ui.str('project_replace_question', lang), [name ext]), ...
+                gbd.ui.str('project_replace_title', lang), ...
+                {gbd.ui.str('project_choice_replace', lang), gbd.ui.str('project_choice_cancel', lang)});
+            tf = k == 1;
+        end
+
+        function deleteRecovery(app)
+            % The window's own recovery copy deleted (saved or given up work), never
+            % another window's; never raises.
+            app.RecoveryWork = '';
+            if isempty(app.RecoveryFile)
+                return
+            end
+            try
+                if isfile(app.RecoveryFile)
+                    delete(app.RecoveryFile);
+                end
+            catch
+            end
+        end
+
+        function offerRecovery(app)
+            % The recovery copies whose owner process is no longer running, newest
+            % first, each with the question: Kurtar opens it as unsaved, changed work,
+            % written at once as this window's own copy, then the old copy is deleted
+            % (the others stay for the next start); Sil deletes it; Sonra leaves it.
+            copies = orphanCopies(app.RecoveryFolder, app.RECOVERY_NAME, app.RecoveryFile);
+            lang = app.Lang;
+            for c = reshape(copies, 1, [])
+                question = [gbd.ui.str('project_recovery_question', lang) ' ' ...
+                    sprintf(gbd.ui.str('project_recovery_time', lang), c.time)];
+                k = askChoice(app, question, gbd.ui.str('project_recovery_title', lang), ...
+                    {gbd.ui.str('project_choice_recover', lang), gbd.ui.str('project_choice_delete', lang), ...
+                    gbd.ui.str('project_choice_later', lang)});
+                if k == 2
+                    try
+                        delete(c.file);
+                    catch
+                    end
+                elseif k == 1
+                    try
+                        [P, notes] = gbd.project.read(c.file, lang);
+                    catch err
+                        why = readFailure(c.file, err);    % the copy stays
+                        setJobStatus(app, @(l) sprintf(gbd.ui.str('project_status_open_failed', l), why.(l)), ...
+                            'error');
+                        continue
+                    end
+                    [notes, failed] = applyProject(app, P, notes);
+                    try
+                        writeRecoveryNow(app);          % the work safe in this window's copy
+                        delete(c.file);                 % before the old one goes
+                    catch
+                    end
+                    projectStatus(app, 'project_status_recovered', '', notes, failed);
+                    refreshProjectPage(app);
+                    return
+                end
+            end
+        end
+
+        function onRecoveryTimer(app)
+            % The timer of the recovery copy; a copy that cannot be written is said in
+            % the status bar.
+            if ~isvalid(app) || app.Busy
+                return
+            end
+            try
+                writeRecoveryNow(app);
+            catch err
+                folder = app.RecoveryFolder;
+                setJobStatus(app, @(lang) sprintf(gbd.ui.str('project_status_recovery_failed', lang), ...
+                    writeFailure(err, folder, lang)), 'error');
+            end
+        end
+
+        function applySettings(app, S)
+            % The settings S (gbd.io.readSettings): the position of the window, the menu
+            % and its collapsed groups, and the last tool opened (the start tool when it
+            % is no tool of the window or its page cannot be built).
+            if ~isempty(S.windowPosition)
+                app.UIFigure.Position = S.windowPosition;
+            end
+            app.NormalPosition = app.UIFigure.Position;
+            if S.windowMaximized
+                app.UIFigure.WindowState = 'maximized';
+            end
+            app.MenuOpen = ~S.menuCollapsed;
+            layoutMenu(app);
+            groups = intersect(S.collapsedGroups, app.GROUPS, 'stable');
+            groups = groups(isKey(app.MenuNodes, groups));
+            for g = groups
+                collapse(app.MenuNodes(g{1}));
+            end
+            app.CollapsedGroups = reshape(groups, 1, []);
+            tool = app.START_TOOL;
+            if any(strcmp(S.lastTool, {app.Tools.id}))
+                tool = S.lastTool;
+            end
+            try
+                openTool(app, tool);
+            catch
+                openTool(app, app.START_TOOL);
+            end
+        end
+
+        function S = currentSettings(app)
+            % The settings of the window now, as gbd.io.writeSettings writes them: a
+            % maximised window keeps that state and, as its position, the normal one it
+            % opened with (the position of the maximised window is the screen's).
+            maximized = strcmp(char(app.UIFigure.WindowState), 'maximized');
+            position = app.UIFigure.Position;
+            if maximized && ~isempty(app.NormalPosition)
+                position = app.NormalPosition;
+            end
+            S = struct('lastTool', app.Current, 'menuCollapsed', ~app.MenuOpen, ...
+                'collapsedGroups', {app.CollapsedGroups}, 'windowPosition', position, ...
+                'windowMaximized', maximized);
+        end
+
+        function onGroupToggled(app, node, collapsed)
+            % A group of the menu collapsed or expanded by the user: kept for the settings.
+            id = node.NodeData;
+            if ~any(strcmp(id, app.GROUPS))
+                return
+            end
+            groups = setdiff(app.CollapsedGroups, {id}, 'stable');
+            if collapsed
+                groups{end + 1} = id;
+            end
+            app.CollapsedGroups = reshape(groups, 1, []);
+        end
+
+        function refreshProjectPage(app)
+            % The project page, when it is built, shows the file and state of the project.
+            P = builtPage(app, 'reports.project');
+            if ~isempty(P)
+                showState(P);
+            end
+        end
+
+        function onCloseRequest(app)
+            % The close button of the window's title bar (requestClose); an error is the
+            % red status bar and the window stays.
+            try
+                requestClose(app);
+            catch err
+                if isvalid(app)
+                    reportError(app, err);
+                end
+            end
+        end
+
+        function onAbout(app)
+            % "Hakkında" of the title bar; an error is the red status bar.
+            try
+                aboutDialog(app);
+            catch err
+                reportError(app, err);
+            end
+        end
+    end
+
+    % ================================================================ inputs
+    methods (Access = private)
         function enter(app, id, v)
             % Input id takes v unless it already holds that value: an unchanged value is
             % no change, so the result stays current (the registry counts every set).
@@ -705,8 +2642,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [group, decimal] = deal(',', '.');
             end
             between = regexp(typed, ['(?<=\d)' regexptranslate('escape', group) '(?=\d)'], 'start');
-            if isempty(between) || ~any(x < d.lo | x > d.hi)
-                return
+            if isempty(between) || ~any(x < d.lo | x > d.hi) || ~all(isfinite(x))
+                return                      % an infinite reading has no digits to show
             end
             read = strjoin(arrayfun(@(v) strrep(gbd.ui.fmt(v, app.Lang, 'Significant', 15), group, ''), ...
                 x, 'UniformOutput', false), ' ');
@@ -715,24 +2652,6 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 example = [' (' strrep(typed, group, decimal) ')'];
             end
             note = sprintf(gbd.ui.str('ui_group_read', app.Lang), typed, read, example);
-        end
-
-        function onChoiceChosen(app, id, value)
-            app.Notes = {[], [], []};
-            if strcmp(id, 'engine_id') && any(app.Engines.id == value)
-                applyLibrary(app, value);           % the engine with its library data
-                return
-            end
-            enter(app, id, value);                  % '' clears the choice
-            refresh(app);
-        end
-
-        function onPropellerChosen(app, value)
-            if any(app.Propellers.id == value)
-                gbd.lib.applyPropeller(app.Reg, value);
-                app.Notes = {[], [], []};
-                refresh(app);
-            end
         end
 
         function k = stepOf(app, id)
@@ -744,186 +2663,157 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function refresh(app)
-            % Every view of the inputs from the registry, then the run controls.
-            C = app.Reg.conflicts();
-            complete = arrayfun(@(k) app.Reg.stepComplete(k), 1:3);
-            open = [true, complete(1), all(complete(1:2))];
-            for d = app.Defs
-                refreshField(app, d, any(strcmp({C.id}, d.id)));
-            end
-            for k = 1:3
-                refreshStep(app, k, open, complete, C);
+            % Every view of the inputs from the registry (the engine's page, when it is
+            % built: refreshInputs), then the run controls and the FEA page.
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                refreshInputs(P, app.Notes);
             end
             refreshRun(app);
             refreshFea(app);
         end
 
-        function refreshField(app, d, inConflict)
-            h = app.Fields.(d.id);
-            v = app.Reg.value(d.id);
-            if strcmp(d.kind, 'derived')
-                setIf(h, 'Value', app.valueText(v));
-                return
+        function showLists(app, example, propeller)
+            % The lists of examples and propellers of the engine's page set to an id
+            % ('' for their prompt; [] leaves a list as it is).
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                setLists(P, example, propeller);
             end
-            background = app.WHITE;
-            if inConflict
-                background = app.CONFLICT_BG;
-            end
-            setIf(h, 'BackgroundColor', background);
-            tip = {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', app.Lang), ...
-                sourceLabel(app, app.Reg.source(d.id)))};
-            if any(strcmp(d.id, gbd.arch.m1.unusedInputs()))
-                tip{end + 1} = gbd.ui.str('ui_tip_unused', app.Lang);   % required, not sized yet
-            end
-            setIf(h, 'Tooltip', tip);
-            if strcmp(d.type, 'choice')
-                setIf(h, 'Value', char(v));
-                return
-            end
-            setIf(h, 'Value', app.inputText(v));
-            [lo, hi] = gbd.params.rangeOf(app.Reg, d.id);
-            setIf(app.Ranges.(d.id), 'Text', sprintf('%s – %s', app.bound(lo, 'up'), app.bound(hi, 'down')));
         end
 
-        function refreshStep(app, k, open, complete, C)
-            % Lock, status line and messages of step k.
-            ids = {app.Defs([app.Defs.step] == k & ~strcmp({app.Defs.kind}, 'derived')).id};
-            mine = C(ismember({C.id}, ids));
-            setIf(app.StepPanels(k), 'Enable', onOff(open(k)));
-            if ~open(k)
-                text = sprintf(gbd.ui.str('ui_step_locked', app.Lang), find(~complete, 1));
-                color = app.FAINT;
-            elseif ~isempty(mine)
-                text = sprintf(gbd.ui.str('ui_step_conflict', app.Lang), strjoin({mine.id}, ', '));
-                color = app.RED;
-            elseif complete(k)
-                text = gbd.ui.str('ui_step_ok', app.Lang);
-                color = app.GREEN;
-            else
-                blank = nnz(cellfun(@(id) isempty(app.Reg.value(id)), ids));
-                if blank > 0
-                    text = sprintf(gbd.ui.str('ui_step_missing', app.Lang), gbd.ui.fmt(blank, app.Lang));
-                else
-                    text = gbd.ui.str('ui_step_unknown', app.Lang);
+        function resetInputs(app)
+            % Every input as in a fresh window, its source too; no result shown, no note,
+            % no highlight, no error, the status bar "Hazır" again; the history stays.
+            dropResult(app);
+            app.RunError = '';
+            app.RunErrorKind = '';
+            app.OutputMessage = [];
+            refreshOutputMessage(app);
+            setJobStatus(app, @(lang) gbd.ui.str('shell_status_ready', lang), 'info');
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                inputsReset(P);                     % no highlight, no step opened
+            end
+            restoreInputs(app, struct(), struct());
+            showLists(app, '', '');
+            app.Notes = {[], [], []};
+        end
+
+        function refused = restoreInputs(app, values, sources)
+            % Every input to its value and source in values and sources (an input they
+            % lack, or a value the definitions no longer take, to that of a fresh window),
+            % set only when it differs, so unchanged inputs keep a result current.
+            % refused: the ids of the values the definitions did not take.
+            refused = {};
+            fresh = gbd.params.Registry();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                [v, src] = deal(fresh.value(d.id), fresh.source(d.id));
+                if isfield(values, d.id)
+                    v = values.(d.id);
+                    src = '';
+                    if isfield(sources, d.id)
+                        src = char(sources.(d.id));
+                    end
                 end
-                color = app.AMBER;
-            end
-            setIf(app.StepStatus(k), 'Text', text);
-            setIf(app.StepStatus(k), 'FontColor', color);
-            note = app.Notes{k};
-            if isa(note, 'function_handle')
-                note = note(app.Lang);
-            end
-            messages = [{note}, {mine.(['msg_' app.Lang])}];
-            messages = messages(~cellfun(@isempty, messages));
-            setIf(app.MessageLabels(k), 'Text', strjoin(messages, newline));
-            height = 0;
-            if ~isempty(messages)
-                height = 'fit';
-            end
-            if ~isequal(app.StepGrids(k).RowHeight{app.MessageRows(k)}, height)
-                app.StepGrids(k).RowHeight{app.MessageRows(k)} = height;
+                if isequaln(app.Reg.value(d.id), v) && strcmp(app.Reg.source(d.id), src)
+                    continue
+                end
+                try
+                    setInput(app.Reg, d.id, v, src);
+                catch
+                    setInput(app.Reg, d.id, fresh.value(d.id), fresh.source(d.id));
+                    refused{end + 1} = d.id; %#ok<AGROW>
+                end
             end
         end
 
-        function s = sourceLabel(app, src)
-            % The source of a value in the language: the registry's words and the
-            % library prefix through the dictionary rows src_*; citations as written.
-            lang = app.Lang;
-            if isempty(src)
-                s = gbd.ui.str('src_none', lang);
-                return
-            end
-            for id = {'src_user', 'src_default'}
-                if strcmp(src, gbd.ui.str(id{1}, 'tr'))
-                    s = gbd.ui.str(id{1}, lang);
+        function tf = holdsInputs(app, values, sources)
+            % Whether the inputs are already those restoreInputs would set from values
+            % and sources (an input they lack at that of a fresh window), so that
+            % restoring them changes nothing.
+            tf = true;
+            fresh = gbd.params.Registry();
+            for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                [v, src] = deal(fresh.value(d.id), fresh.source(d.id));
+                if isfield(values, d.id)
+                    v = values.(d.id);
+                    src = '';
+                    if isfield(sources, d.id)
+                        src = char(sources.(d.id));
+                    end
+                end
+                if ~(isequaln(app.Reg.value(d.id), v) && strcmp(app.Reg.source(d.id), src))
+                    tf = false;
                     return
                 end
             end
-            prefix = gbd.ui.str('src_library', 'tr');
-            s = src;
-            if startsWith(src, prefix)
-                s = [gbd.ui.str('src_library', lang) src(numel(prefix) + 1:end)];
-            end
         end
 
-        function s = inputText(app, v)
-            % An input value in its field: up to ten significant digits; '' when it is
-            % not given; a row of numbers with spaces.
-            if isempty(v) || (isscalar(v) && isnan(v))
-                s = '';
-            else
-                s = strjoin(arrayfun(@(x) gbd.ui.fmt(x, app.Lang, 'Significant', 10), v, ...
-                    'UniformOutput', false), ' ');
-            end
-        end
-
-        function s = valueText(app, v)
-            % A derived value: five significant digits; '—' while it cannot be computed.
-            if isempty(v) || any(isnan(v))
-                s = '—';
-            else
-                s = gbd.ui.fmt(v, app.Lang);
-            end
-        end
-
-        function s = bound(app, x, direction)
-            % A bound of a live range, rounded inward; '?' while it is unknown.
-            if isnan(x)
-                s = '?';
-            else
-                s = gbd.ui.fmt(x, app.Lang, 'Round', direction);
-            end
-        end
-
-        function items = choiceItems(app, d, lang)
-            % Names of the choices of d: the library names for the engines, the
-            % dictionary rows choice_<id>_<choice> for the others.
-            items = cell(1, numel(d.choices));
-            for j = 1:numel(d.choices)
-                c = d.choices{j};
-                k = find(app.Engines.id == c, 1);
-                if strcmp(d.id, 'engine_id') && ~isempty(k)
-                    items{j} = char(app.Engines.(['name_' lang])(k));
-                else
-                    items{j} = gbd.ui.str(['choice_' d.id '_' c], lang);
-                end
-            end
-            items = [{gbd.ui.str('ui_choose', lang)}, items];
-        end
-
-        function items = propellerItems(app, lang)
-            items = [{gbd.ui.str('ui_choose', lang)}, cellstr(app.Propellers.(['name_' lang]))', ...
-                {gbd.ui.str('ui_custom_propeller', lang)}];
+        function tf = confirmed(app, messageId, yesId)
+            % The user agrees (ConfirmFcn, uiconfirm by default) to the action of the
+            % dictionary text messageId, whose button is the text yesId.
+            tf = confirmAction(app, gbd.ui.str(messageId, app.Lang), gbd.ui.str(yesId, app.Lang));
         end
     end
 
     % ================================================================ run and results
     methods (Access = private)
         function refreshRun(app)
-            % Compute, the status under it, the stale marks, the card and the outputs.
+            % Compute and the reset buttons, the status under them, the stale marks of the
+            % menu and the page title, the outputs, the badge of the title bar and the
+            % actions of the history; the pages told when the design result arrived, went
+            % or went stale.
             ready = ~app.Busy && isempty(app.Reg.conflicts()) ...
                 && all(arrayfun(@(k) app.Reg.stepComplete(k), 1:3));
-            setIf(app.ComputeButton, 'Enable', onOff(ready));
             stale = resultsStale(app);
             [text, color] = runStatus(app, ready, stale);
-            setIf(app.StatusLabel, 'Text', text);
-            setIf(app.StatusLabel, 'FontColor', color);
-            mark = '';
-            if stale
-                mark = [' ' gbd.ui.str('ui_stale_mark', app.Lang)];
+            P = builtPage(app, 'design.engine');
+            if ~isempty(P)
+                showRun(P, ready, app.Busy, text, color);
             end
-            tabs = {app.SummaryTab, 'ui_tab_summary'; app.ViewTab, 'ui_tab_view'; ...
-                app.TraceTab, 'ui_tab_trace'; app.OutputTab, 'ui_tab_outputs'};
-            for j = 1:size(tabs, 1)
-                setIf(tabs{j, 1}, 'Title', [gbd.ui.str(tabs{j, 2}, app.Lang) mark]);
+            H = builtPage(app, 'design.history');
+            if ~isempty(H)
+                setBusy(H, app.Busy);
             end
-            buttons = {app.ScriptButton, 'script'; app.ReportButton, 'report'; app.FiguresButton, 'figures'};
-            for j = 1:size(buttons, 1)
-                setIf(buttons{j, 1}, 'Enable', onOff(isempty(outputRefusal(app, buttons{j, 2}))));
+            refreshMenu(app);
+            refreshPageTitle(app);
+            refreshOutputButtons(app);
+            refreshHeader(app);
+            seen = [app.ResultVersion, stale];
+            if ~isequal(seen, app.DesignSeen)
+                app.DesignSeen = seen;
+                for P = values(app.Pages)
+                    try
+                        designChanged(P{1});
+                    catch err
+                        reportError(app, err);
+                    end
+                end
             end
-            renderCard(app, app.Result, stale);
-            labelView(app, app.Result, stale);
+        end
+
+        function refreshHeader(app)
+            % The title bar in the language of the interface, its badge naming the
+            % architecture input ("Mimari: otomatik", the code of a forced one) until a
+            % result with a design is shown, then the short name of the architecture of
+            % that result and the word of its label (gbd.arch.labelWord).
+            lang = app.Lang;
+            L = designOf(app.Result);
+            if isempty(L)
+                v = char(app.Reg.value('architecture'));
+                if strcmp(v, 'auto')
+                    v = gbd.ui.str('ui_badge_auto', lang);
+                elseif isempty(v)
+                    v = gbd.ui.str('ui_choose', lang);
+                end
+                badge = sprintf(gbd.ui.str('ui_badge_input', lang), v);
+            else
+                a = gbd.arch.byCode(app.Result.catalog, app.Result.arch);
+                d = a.describe(L, lang);
+                badge = [d.short ' · ' gbd.arch.labelWord(app.Result.arch, lang)];
+            end
+            setIf(app.Header, 'HTMLSource', headerHtml(lang, badge));
         end
 
         function [text, color] = runStatus(app, ready, stale)
@@ -937,8 +2827,10 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [text, color] = deal(gbd.ui.str('ui_status_stale', lang), app.AMBER);
             elseif ~isempty(res) && res.ok && ~isempty(designOf(res))
                 L = designOf(res);
-                text = sprintf(gbd.ui.str('ui_status_ok', lang), ...
-                    gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), gbd.ui.fmt(L.t.N, lang));
+                a = gbd.arch.byCode(res.catalog, res.arch);
+                d = a.describe(L, lang);
+                text = sprintf(gbd.ui.str('ui_status_ok', lang), d.short, ...
+                    gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
                 color = app.GREEN;
             elseif ~isempty(res)
                 [text, color] = deal(res.(messageField(lang)), app.RED);
@@ -947,6 +2839,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             else
                 [text, color] = deal(gbd.ui.str('ui_status_incomplete', lang), app.MUTED);
             end
+            text = gbd.ui.prose(text, 'plain');     % a plain line: its symbols zs, mn
         end
 
         function dlg = progressDialog(app)
@@ -956,22 +2849,37 @@ classdef GearboxDesigner < matlab.apps.AppBase
             if strcmp(app.UIFigure.Visible, 'on')
                 dlg = uiprogressdlg(app.UIFigure, 'Indeterminate', 'on', ...
                     'Title', gbd.ui.str('ui_progress_title', app.Lang), ...
-                    'Message', gbd.ui.str('ui_progress_msg', app.Lang));
+                    'Message', gbd.ui.str('ui_progress_start', app.Lang));
+            end
+        end
+
+        function onProgress(app, code, k, K)
+            % The progress function of a run, called before the run of each candidate:
+            % notes its code, names it in the status bar with how far the run is
+            % ("Hesaplanıyor: M2 aranıyor (2/3)…") and, in a visible window, in the
+            % dialog. A window closed during the run raises here, which stops the run.
+            app.ProgressLog{end + 1} = char(code);
+            code = char(code);
+            setJobStatus(app, @(lang) sprintf(gbd.ui.str('shell_status_computing', lang), ...
+                sprintf(gbd.ui.str('ui_progress_msg', lang), code, k, K)), 'info');
+            dlg = app.ProgressDialog;
+            if ~isempty(dlg) && isvalid(dlg)
+                dlg.Message = sprintf(gbd.ui.str('ui_progress_msg', app.Lang), code, k, K);
+                drawnow;
             end
         end
 
         function showResult(app, res)
-            % Shows res in every result view, then takes it as the result. When it cannot
-            % be shown, every view shows the last result again, with its formula images
-            % (nothing before the first run; nothing either when even that fails, the
-            % last result then dropped), so no view shows a result the others do not;
-            % the error goes on to compute.
-            kept = app.Formulas;
-            app.Formulas = struct('tr', {{}}, 'en', {{}});
+            % Shows res in every result view, then takes it as the result; the pages of
+            % the result are built first when they are not yet (ensureResultPages). When
+            % it cannot be shown, every view shows the last result again (nothing before
+            % the first run; nothing either when even that fails, the last result then
+            % dropped), so no view shows a result the others do not; the error goes on
+            % to compute.
+            ensureResultPages(app);
             try
                 renderResults(app, res);
             catch err
-                app.Formulas = kept;
                 try
                     renderResults(app, app.Result);
                 catch
@@ -980,30 +2888,35 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 rethrow(err);
             end
             app.Result = res;
+            app.ResultVersion = app.ResultVersion + 1;
         end
 
         function dropResult(app)
             % No result: every result view as before the first run.
             app.Result = [];
-            app.Formulas = struct('tr', {{}}, 'en', {{}});
+            app.ResultVersion = app.ResultVersion + 1;
             renderResults(app, []);
         end
 
-        function noteRunError(app, err)
-            % An unexpected error of compute or of a callback, shown in red while the
-            % inputs are those it came with.
+        function noteRunError(app, err, kind)
+            % An unexpected error of compute (kind 'compute') or of a callback
+            % ('callback'), shown in red while the inputs are those it came with; one of a
+            % callback also goes when the next callback goes through (clearCallbackError).
             app.RunError = err.message;
             app.RunErrorRevision = app.Reg.revision();
+            app.RunErrorKind = kind;
+            app.LastError = err;
         end
 
-        function showCallbackError(app, err)
-            % An error of a callback (the trace tree, the language drop-down): the red
-            % status line under Compute; raises nothing.
-            noteRunError(app, err);
-            try
+        function clearCallbackError(app)
+            % A callback of the trace tree or the language drop-down went through: the
+            % error of an earlier one no longer holds, so the status line under Compute
+            % shows the state of the run again. An error of compute stays until the
+            % inputs change.
+            if strcmp(app.RunErrorKind, 'callback')
+                app.RunError = '';
+                app.RunErrorKind = '';
                 refreshRun(app);
-            catch
-                showErrorStatus(app, false);
             end
         end
 
@@ -1022,259 +2935,34 @@ classdef GearboxDesigner < matlab.apps.AppBase
         end
 
         function renderResults(app, res)
-            % Every view of the result res as just run (not stale): the card, the table,
-            % the 3-D view and the trace; [] for none.
-            renderCard(app, res, false);
-            app.SummaryTable.Data = summaryRows(res, app.Lang);
-            styleSelectedRow(app);
-            drawView(app, res);
-            renderTrace(app, res);
-        end
-
-        function relabelResults(app)
-            % The result's texts in the language of the interface (setLanguage). Each
-            % tree node finds its trace entry by its NodeData.
-            app.SummaryTable.Data = summaryRows(app.Result, app.Lang);
-            styleSelectedRow(app);
-            labelView(app, app.Result, resultsStale(app));
-            nodes = app.TraceTree.Children;
-            for node = reshape(nodes, 1, [])
-                node.Text = nodeText(app.Result.trace(node.NodeData), node.NodeData, app.Lang);
-            end
-            if isempty(nodes)
-                app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
-            elseif isempty(app.TraceTree.SelectedNodes)
-                showEntry(app, app.Result, nodes(1).NodeData);
-            else
-                showEntry(app, app.Result, app.TraceTree.SelectedNodes(1).NodeData);
-            end
-        end
-
-        function renderCard(app, res, stale)
-            % The card of the summary tab for res, its height following its content.
-            lang = app.Lang;
-            if isempty(res)
-                kind = 'none';
-            elseif res.ok
-                kind = 'ok';
-            else
-                kind = 'failed';
-            end
-            % the T700 study's fixed assumptions, said when the inputs leave the study
-            notice = '';
-            if ~isempty(res) && ~isempty(res.trace) && gbd.lib.differsFromStudy(res.params)
-                notice = gbd.ui.str('note_study_fixed', lang);
-            end
-            grid = app.ResultCard.Parent;
-            height = app.CARD_HEIGHT.(kind) + app.NOTICE_HEIGHT * ~isempty(notice);
-            if ~isequal(grid.RowHeight{1}, height)
-                grid.RowHeight{1} = height;
-            end
-            if isempty(res)
-                html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_none_title', lang), ...
-                    'Badge', {}, 'Note', gbd.ui.str('ui_card_none_note', lang));
-            else
-                badge = {gbd.ui.str('ui_badge_current', lang), 'ok'};
-                if stale
-                    badge = {gbd.ui.str('ui_badge_stale', lang), 'warn'};
-                elseif ~res.ok
-                    badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
+            % The result res ([] for none) on each page of the design result that is
+            % built (RESULT_PAGES, render), stale when the inputs changed after its run
+            % (the last result drawn again after a newer one could not be shown).
+            stale = ~isempty(res) && res.revision ~= app.Reg.revision();
+            for id = app.RESULT_PAGES
+                if isKey(app.Pages, id{1})
+                    render(app.Pages(id{1}), res, stale);
                 end
-                if res.ok
-                    % the lines of the selected design: those before the first heading
-                    [~, rows] = gbd.report.summaryText(res, lang);
-                    heading = find(cellfun(@isempty, rows(:, 2)), 1);
-                    if ~isempty(heading)
-                        rows = rows(1:heading - 1, :);
-                    end
-                    html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_title', lang), 'Badge', badge, ...
-                        'Rows', rows, 'Notice', notice, 'Note', gbd.ui.str('ui_card_note', lang));
-                else
-                    html = gbd.ui.cardHtml('Title', gbd.ui.str('ui_card_fail_title', lang), 'Badge', badge, ...
-                        'Notice', notice, 'Note', res.(messageField(lang)), 'NoteKind', 'fail');
-                end
-            end
-            setIf(app.ResultCard, 'HTMLSource', html);
-        end
-
-        function styleSelectedRow(app)
-            % The row of the selected design, highlighted.
-            t = app.SummaryTable;
-            removeStyle(t);
-            k = find(t.Data.state == string(gbd.ui.str('ui_row_selected', app.Lang)));
-            if ~isempty(k)
-                addStyle(t, uistyle('BackgroundColor', [0.890 0.965 0.918], 'FontColor', app.GREEN, ...
-                    'FontWeight', 'bold'), 'row', k);
-            end
-        end
-
-        function drawView(app, res)
-            % The 3-D view of the selected design of res (gbd.viz.drawM1), with a legend
-            % and the directions of the power flow.
-            ax = app.ViewAxes;
-            delete(app.ViewLegend);
-            app.ViewLegend = [];
-            app.ViewLabels = gobjects(1, 0);
-            cla(ax);
-            L = designOf(res);
-            if isempty(L)
-                axis(ax, 'off');
-                app.ViewLabels = text(ax, 0.5, 0.5, '', 'Units', 'normalized', 'FontSize', 13, ...
-                    'Color', app.FAINT, 'HorizontalAlignment', 'center');
-            else
-                % The camera view angle stays automatic, fitted to tight limits when the
-                % axes is drawn: a zoom frozen while the tab is hidden (the axes not laid
-                % out yet) would show a different size than one frozen in view.
-                ax.CameraViewAngleMode = 'auto';
-                p = gbd.viz.drawM1(ax, L);
-                axis(ax, 'tight');
-                app.ViewLegend = legend(ax, [p.pinion, p.gear, p.sun, p.planet, p.ring, p.carrier, p.shaft], ...
-                    repmat({''}, 1, 7), 'Location', 'northeast', 'FontSize', 11, 'Box', 'off');
-                gray = [0.35 0.38 0.44];
-                app.ViewLabels = [ ...
-                    text(ax, p.input(1), p.input(2), p.input(3) + L.inp.sh.d_o / 2 + 8, '', ...
-                        'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontSize', 11, 'Color', gray), ...
-                    text(ax, p.output(1), p.output(2), p.output(3) - 15, '', 'HorizontalAlignment', 'center', ...
-                        'VerticalAlignment', 'top', 'FontSize', 11, 'Color', gray)];
-            end
-            labelView(app, res, false);             % a result just drawn is not stale
-        end
-
-        function labelView(app, res, stale)
-            % Caption, legend and labels of the 3-D view of res in the language of the
-            % interface; no caption when res has no design or none is drawn.
-            lang = app.Lang;
-            T = gbd.ui.str(lang);
-            L = designOf(res);
-            if isempty(L) || isempty(app.ViewLegend)
-                setIf(app.ViewCaption, 'Text', '');
-                if isempty(app.ViewLegend) && ~isempty(app.ViewLabels)
-                    hint = T.ui_view_none;
-                    if ~isempty(res)
-                        hint = T.ui_view_failed;            % a run without a design
-                    end
-                    setIf(app.ViewLabels(1), 'String', hint);
-                end
-                return
-            end
-            n = @(x) gbd.ui.fmt(x, lang);
-            n2 = @(x) gbd.ui.fmt(x, lang, 'Decimals', 2);
-            caption = sprintf(T.ui_view_caption, n(L.t.z1), n(L.t.z2), n2(L.s1.mn), n2(L.s1.g.a), ...
-                n(L.t.zs), n(L.t.zp), n(L.t.zr), n(L.t.N), n2(L.s2.m), n2(L.mass.total));
-            color = app.MUTED;
-            if stale
-                caption = [T.ui_stale_mark ' ' caption];
-                color = app.AMBER;
-            end
-            setIf(app.ViewCaption, 'Text', caption);
-            setIf(app.ViewCaption, 'FontColor', color);
-            setIf(app.ViewLegend, 'String', {T.fig_pinion, T.fig_gear, T.fig_sun, ...
-                sprintf(T.fig_planets, L.t.N), T.fig_ring, T.fig_carrier, T.fig_shafts});
-            setIf(app.ViewLabels(1), 'String', T.fig_from_turbine);
-            setIf(app.ViewLabels(2), 'String', T.fig_to_propeller);
-        end
-
-        function renderTrace(app, res)
-            % One tree node per trace entry of res, its number in NodeData, failed ones in
-            % red; the first failed entry (or the first one) is shown.
-            clearTrace(app);
-            if isempty(res) || isempty(res.trace)
-                return
-            end
-            E = res.trace;
-            nodes = gobjects(1, numel(E));
-            for k = 1:numel(E)
-                nodes(k) = uitreenode(app.TraceTree, 'Text', nodeText(E(k), k, app.Lang), 'NodeData', k);
-            end
-            failed = arrayfun(@(e) ~all([e.checks.pass]), E);
-            if any(failed)
-                addStyle(app.TraceTree, uistyle('FontColor', app.RED), 'node', nodes(failed));
-            end
-            first = find(failed, 1);
-            if isempty(first)
-                first = 1;
-            end
-            showEntry(app, res, first);
-        end
-
-        function clearTrace(app)
-            % No trace: no nodes, the placeholder in the detail.
-            delete(app.TraceTree.Children);
-            removeStyle(app.TraceTree);
-            app.TraceDetail.HTMLSource = tracePage(placeholder(gbd.ui.str('ui_trace_none', app.Lang)));
-        end
-
-        function showEntry(app, res, k)
-            % Trace entry k of res in the detail, its node (NodeData k) selected; nothing
-            % when no node stands for it.
-            nodes = app.TraceTree.Children;
-            if isempty(nodes)                       % (an empty list has no NodeData)
-                return
-            end
-            node = nodes([nodes.NodeData] == k);
-            if isempty(node)
-                return
-            end
-            app.TraceTree.SelectedNodes = node;
-            e = res.trace(k);
-            section = gbd.report.entryHtml(e, k, app.Lang, formulaImage(app, e, k), 'lang');
-            app.TraceDetail.HTMLSource = tracePage(section);
-        end
-
-        function onTraceSelected(app, event)
-            % A step chosen in the trace tree; an error while showing it (a formula that
-            % cannot be drawn) is the red status line, not an error of the callback.
-            if isempty(event.SelectedNodes)
-                return
-            end
-            try
-                showTraceStep(app, event.SelectedNodes(1).NodeData);
-            catch err
-                showCallbackError(app, err);
             end
         end
 
         function onLanguageChosen(app, lang)
             % The language drop-down; an error while the views take the language (a
-            % formula of the shown trace step that cannot be drawn) is the red status line.
+            % formula of the shown trace step that cannot be drawn) is the red status line,
+            % until this callback or that of the trace tree goes through.
             try
                 setLanguage(app, lang);
+                clearCallbackError(app);
             catch err
                 showCallbackError(app, err);
             end
-        end
-
-        function img = formulaImage(app, e, k)
-            % The formula image of trace entry e (number k) in the language of the
-            % interface as a data URI: gbd.report.texImage of the formula with the
-            % language's decimals (gbd.ui.texLocal), kept per language until the next run;
-            % [] when the entry has no formula.
-            lang = app.Lang;
-            if numel(app.Formulas.(lang)) >= k && ~isempty(app.Formulas.(lang){k})
-                img = app.Formulas.(lang){k};
-                return
-            end
-            img = [];
-            if isempty(strtrim(e.formula_tex))
-                return
-            end
-            file = [tempname '.png'];
-            cleaner = onCleanup(@() deleteIfThere(file));
-            gbd.report.texImage(gbd.ui.texLocal(e.formula_tex, lang), file, app.FORMULA_WIDTH);
-            fid = fopen(file, 'r');
-            bytes = fread(fid, Inf, '*uint8');
-            fclose(fid);
-            info = imfinfo(file);
-            img = struct('src', ['data:image/png;base64,' matlab.net.base64encode(bytes)], ...
-                'width', round(info.Width / 2));
-            app.Formulas.(lang){k} = img;
         end
     end
 
     % ================================================================ outputs
     methods (Access = private)
         function id = outputRefusal(app, kind)
-            % Why output kind ('script', 'report' or 'figures') cannot be written now, as
+            % Why output kind ('script', 'report', 'pdf' or 'figures') cannot be written now, as
             % a dictionary id, or '': no result yet or a run going on, stale results, or
             % figures of a result with nothing to draw (gbd.report.figures lists none: a
             % run stopped before its design, mass and safety checks). The script and the
@@ -1309,20 +2997,48 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 end
             end
             folder = char(folder);
-            app.OutputFolder = folder;
-            app.OutputFolderField.Value = folder;
+            setOutputFolder(app, folder);
+            relative = @(f) strrep(cellstr(f), [folder filesep], '');  % the folder is shown above
             switch kind
                 case 'script'                       % always in Turkish
                     out = fullfile(folder, 'gearbox_design.m');
                     gbd.report.writeScript(app.Result, out);
-                case 'report'
+                    files = out;
+                case {'report', 'pdf'}
                     out = gbd.report.writeHtml(app.Result, fullfile(folder, 'report'), app.Lang);
+                    files = out;
+                    if strcmp(kind, 'pdf')          % the report printed by Edge
+                        [out, files] = printReport(app, out, relative);
+                        if isempty(out)
+                            return
+                        end
+                    end
                 otherwise
                     out = gbd.report.figures(app.Result, fullfile(folder, 'figures'), app.Lang);
+                    files = out;
             end
-            files = strrep(cellstr(out), [folder filesep], '');      % the folder is shown above
-            written = strjoin(files, ', ');         % never none: outputRefusal refuses that
+            written = strjoin(relative(files), ', ');   % never none: outputRefusal refuses that
             setOutputMessage(app, @(lang) sprintf(gbd.ui.str('ui_out_written', lang), written), app.GREEN);
+        end
+
+        function [pdf, files] = printReport(app, html, relative)
+            % The report html printed (printPdf) to report.pdf beside it: pdf and the
+            % files written, html and pdf; when it cannot be, pdf '' and the message of
+            % the outputs in red says why and where the HTML is (and that a PDF of that
+            % name in the folder is an earlier one).
+            pdf = fullfile(fileparts(html), 'report.pdf');
+            old = isfile(pdf);
+            [ok, why] = printPdf(app, html, pdf);
+            files = {html, pdf};
+            if ok
+                return
+            end
+            if ~any(strcmp(why, {'no_edge', 'timeout', 'failed'}))
+                why = 'failed';
+            end
+            [shown, kept] = deal(char(relative(html)), char(relative(pdf)));
+            setOutputMessage(app, @(lang) pdfMessage(why, shown, kept, old, lang), app.RED);
+            pdf = '';
         end
 
         function folder = chooseFolder(app)
@@ -1335,108 +3051,176 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 folder = '';
                 return
             end
-            app.OutputFolder = char(folder);
-            app.OutputFolderField.Value = app.OutputFolder;
+            folder = char(folder);
+            setOutputFolder(app, folder);
         end
 
-        function onOutputButton(app, kind)
-            % An output button: what cannot be written is said in red under the buttons,
-            % never in a dialog; the reason follows the language, a message of the system
-            % (a folder that takes no files) goes when the language changes.
-            id = outputRefusal(app, kind);
-            if ~isempty(id)
-                setOutputMessage(app, @(lang) gbd.ui.str(id, lang), app.RED);
-                return
+        function setOutputFolder(app, folder)
+            % The output folder, shown on the report's and the script's pages.
+            app.OutputFolder = folder;
+            for P = outputPages(app)
+                showFolder(P{1}, folder);
             end
-            try
-                writeOutput(app, kind, '');
-            catch err
-                setOutputMessage(app, err.message, app.RED);
+        end
+
+        function refreshOutputButtons(app)
+            % The buttons of the output pages: each on while its output can be written.
+            % Whether each can be written is read even when no output page is built, so
+            % that a result whose outputs cannot be read fails the refresh after its run
+            % (and is not taken) whichever pages are built.
+            allowed = struct();
+            for kind = {'script', 'report', 'pdf', 'figures'}
+                allowed.(kind{1}) = isempty(outputRefusal(app, kind{1}));
             end
+            for P = outputPages(app)
+                enableOutputs(P{1}, @(kind) allowed.(kind));
+            end
+        end
+
+        function P = outputPages(app)
+            % The output pages that are built (reports.report, reports.script), a cell.
+            P = {builtPage(app, 'reports.report'), builtPage(app, 'reports.script')};
+            P = P(~cellfun(@isempty, P));
         end
 
         function setOutputMessage(app, text, color)
             % The status line of the outputs in color: text @(lang), which follows the
             % language, or text of one language (char), which goes when it changes.
             app.OutputMessage = struct('text', text, 'color', color);
-            showOutputMessage(app);
+            refreshOutputMessage(app);
         end
 
-        function showOutputMessage(app)
-            % The status line of the outputs in the language of the interface; empty
-            % without a message.
-            if isempty(app.OutputMessage)
-                setIf(app.OutputStatus, 'Text', '');
+        function refreshOutputMessage(app)
+            % The message of the outputs on the report's, the script's and the Excel
+            % workbook's pages, in the language of the interface; empty without a
+            % message (after a new run too).
+            [text, color] = deal('', app.INK);
+            if ~isempty(app.OutputMessage)
+                [text, color] = deal(app.OutputMessage.text, app.OutputMessage.color);
+                if isa(text, 'function_handle')
+                    text = text(app.Lang);
+                end
+            end
+            for P = outputPages(app)
+                showMessage(P{1}, text, color);
+            end
+            X = builtPage(app, 'reports.excel');
+            if ~isempty(X)
+                showSharedMessage(X, text, color);
+            end
+        end
+    end
+
+    % ================================================================ history
+    methods (Access = private)
+        function addHistory(app, res)
+            % A finished run in the history, newest first: its number, the time, a random
+            % id, the inputs (values and sources), its summary and, for this session, res
+            % itself without the valid designs of its search (withoutDesigns); the oldest
+            % beyond HISTORY_SIZE go. The runs another window wrote to the file meanwhile
+            % are merged in first, so the number follows theirs. The file does not stop a
+            % run: one that cannot be read or written is left as it is. A summary that
+            % fails (runSummary) keeps the row with what it has, the mass and the
+            % messages, and its error is raised once the row is in, so that compute shows
+            % it in red.
+            [summary, failed] = runSummary(res);
+            try
+                syncHistory(app);
+                no = 1;
+                if ~isempty(app.History)
+                    no = max([app.History.no]) + 1;
+                end
+                values = app.Reg.toStruct();
+                sources = struct();
+                for d = app.Defs(~strcmp({app.Defs.kind}, 'derived'))
+                    sources.(d.id) = app.Reg.source(d.id);
+                end
+                values = rmfield(values, {app.Defs(strcmp({app.Defs.kind}, 'derived')).id});
+                [~, id] = fileparts(tempname);      % random, whatever the state of rng
+                e = struct('no', no, 'time', convertTo(datetime('now'), 'datenum'), 'id', id, ...
+                    'inputs', struct('values', values, 'sources', sources), ...
+                    'summary', summary, 'result', {withoutDesigns(res)});
+                app.History = [e, app.History(1:min(end, app.HISTORY_SIZE - 1))];
+                try
+                    saveHistory(app);
+                catch
+                end
+                refreshHistory(app, false);
+            catch
+            end
+            if ~isempty(failed)
+                rethrow(failed);
+            end
+        end
+
+        function writable = syncHistory(app)
+            % The history merged with its file as it is now (mergeHistory): the runs
+            % another window added come in, those it deleted go. Only a file that was
+            % read counts: a missing file leaves the window's list whole, and so does a
+            % file that exists but cannot be read (another window in the middle of a
+            % write, a damaged file), whose missing entries are no deletions. writable
+            % says whether the file may be written now: not over a file that could not
+            % be read once this window has read entries from it (the next write tries
+            % again); a file unreadable since the window opened it is written over, as
+            % the window knows none of its runs. Nothing without a file.
+            writable = true;
+            if isempty(app.HistoryFile)
                 return
             end
-            text = app.OutputMessage.text;
-            if isa(text, 'function_handle')
-                text = text(app.Lang);
+            [F, state] = gbd.history.read(app.HistoryFile, Inf);
+            switch state
+                case 'read'
+                    app.History = mergeHistory(app.History, F, app.HistorySynced, app.HISTORY_SIZE);
+                    app.HistorySynced = historyKeys(F);
+                case 'failed'
+                    writable = isempty(app.HistorySynced);
             end
-            app.OutputStatus.Text = text;
-            app.OutputStatus.FontColor = app.OutputMessage.color;
+        end
+
+        function saveHistory(app)
+            % The history merged with its file just before the write (syncHistory), then
+            % written without the results, unless the file could not be read
+            % (syncHistory); nothing without a file. An error of the file goes to the
+            % caller.
+            if ~isempty(app.HistoryFile) && syncHistory(app)
+                writeHistory(app.HistoryFile, app.History);
+                app.HistorySynced = historyKeys(app.History);
+            end
+        end
+
+        function refreshHistory(app, keepSelection)
+            % The history page, when it is built, shows the history; the selected row
+            % kept when keepSelection, else none selected.
+            P = builtPage(app, 'design.history');
+            if ~isempty(P)
+                show(P, app.History, app.Busy, keepSelection);
+            end
         end
     end
 
     % ================================================================ FEA (T700)
     methods (Access = private)
         function refreshFea(app)
-            % The FEA tab for the engine and the language of the interface, built again
-            % only when one of them changed (refresh runs after every entry): for the T700
-            % study its items and the results not shown (gbd.fea), item 1 shown; a red
-            % message when its set could not be read; a note for any other engine, with
-            % the sentences above and the tree hidden. The language alone rewrites the
-            % nodes from their NodeData and shows the selected one again. Never raises.
-            engine = char(app.Reg.value('engine_id'));
-            if isequal(app.FeaShown, {engine, app.Lang})
-                return
-            end
-            relabel = ~isempty(app.FeaShown) && strcmp(app.FeaShown{1}, engine);
-            app.FeaShown = {engine, app.Lang};
-            nodes = app.FeaTree.Children;
-            try
-                if relabel && ~isempty(nodes)
-                    texts = gbd.fea.nodeTexts(app.Fea, app.Lang);
-                    for node = reshape(nodes, 1, [])     % NodeData 0, the results not shown, last
-                        node.Text = texts{node.NodeData + numel(texts) * (node.NodeData == 0)};
-                    end
-                    selected = [app.FeaTree.SelectedNodes; nodes(1)];
-                    showFeaItem(app, selected(1).NodeData);
-                    return
-                end
-                delete(nodes);
-                study = strcmp(engine, 'study_t700');
-                loaded = study && isstruct(app.Fea);
-                sizes = {0, 0; 'fit', 0; 'fit', app.FEA_TREE_WIDTH};  % other engine, unread, read
-                app.FeaTree.Parent.RowHeight{1} = sizes{1 + study + loaded, 1};
-                app.FeaTree.Parent.ColumnWidth{1} = sizes{1 + study + loaded, 2};
-                if loaded
-                    texts = gbd.fea.nodeTexts(app.Fea, app.Lang);
-                    for k = [1:numel(texts) - 1, 0]
-                        uitreenode(app.FeaTree, 'Text', texts{k + numel(texts) * (k == 0)}, 'NodeData', k);
-                    end
-                    showFeaItem(app, 1);
-                elseif study
-                    app.FeaDetail.HTMLSource = feaErrorPage(app.Fea.message, app.Lang, app.RED);
-                else                                % the note names the engine to choose
-                    name = app.Engines.(['name_' app.Lang])(app.Engines.id == "study_t700");
-                    app.FeaDetail.HTMLSource = tracePage(placeholder( ...
-                        sprintf(gbd.ui.str('ui_fea_other', app.Lang), char(name))));
-                end
-            catch err
-                app.FeaDetail.HTMLSource = feaErrorPage(err.message, app.Lang, app.RED);
-            end
-        end
-
-        function onFeaSelected(app, event)
-            if ~isempty(event.SelectedNodes)
-                showFeaItem(app, event.SelectedNodes(1).NodeData);
+            % The FEA page, when it is built, for the engine of the inputs (it is drawn
+            % again only when the engine or the language changed). Never raises.
+            P = builtPage(app, 'design.fea');
+            if ~isempty(P)
+                update(P, char(app.Reg.value('engine_id')), app.Fea);
             end
         end
     end
 end
 
 % ================================================================ local functions
+
+function T = menuOrder(T, groups)
+% The tools T in the order of the menu: group by group in the order of groups, each
+% group's tools in their order in T; a tool of another group left out.
+[~, g] = ismember({T.group}, groups);
+[~, order] = sort(g);                       % stable
+order = order(g(order) > 0);
+T = reshape(T(order), 1, []);
+end
 
 function pos = windowPosition()
 % 1440 x 800 pixels, smaller on a smaller screen, in the middle of it.
@@ -1479,73 +3263,22 @@ else
 end
 end
 
-function t = summaryRows(res, lang)
-% The summary table: one row per planet count of the search, the lightest design
-% within the mass limit (R.best_N) in the format of lang, the selected one marked.
-% Empty without a successful run.
-names = {'N', 'z12', 'zspr', 'mn', 'm', 'i', 'mass', 'state'};
-t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
-    'VariableNames', names);
-if isempty(res) || ~res.ok
-    return
-end
-R = res.R;
-for j = 1:numel(R.best_N)
-    d = R.best_N{j};
-    N = gbd.ui.fmt(R.in.N_list(j), lang);
-    if isempty(d)
-        row = {N, "", "", "", "", "", "", gbd.ui.str('sum_no_design', lang)};
-    else
-        state = "";
-        if isequal(d.t, R.best.t) && d.mass.total == R.best.mass.total
-            state = gbd.ui.str('ui_row_selected', lang);
+function R = readBy(C)
+% The architectures of the catalog C that read each input: a struct with a field per
+% input id that an entry reads (its reads), holding their codes in catalog order.
+R = struct();
+for a = reshape(C, 1, [])
+    for id = reshape(a.reads, 1, [])
+        if ~isfield(R, id{1})
+            R.(id{1}) = {};
         end
-        row = {N, sprintf('%d/%d', d.t.z1, d.t.z2), sprintf('%d/%d/%d', d.t.zs, d.t.zp, d.t.zr), ...
-            gbd.ui.fmt(d.s1.mn, lang, 'Decimals', 2), gbd.ui.fmt(d.s2.m, lang, 'Decimals', 2), ...
-            gbd.ui.fmt(d.t.i, lang, 'Decimals', 3), gbd.ui.fmt(d.mass.total, lang, 'Decimals', 2), state};
+        R.(id{1}){end + 1} = a.code;
     end
-    t(end + 1, :) = cellfun(@string, row, 'UniformOutput', false); %#ok<AGROW>
 end
 end
 
-function s = nodeText(e, k, lang)
-% A trace tree node: the verdict of its checks, its number and the head of its title
-% (up to the first ':', '(' or ','); the detail shows the whole title.
-if isempty(e.checks)
-    mark = '·';
-elseif all([e.checks.pass])
-    mark = '✓';
-else
-    mark = '✗';
-end
-s = sprintf('%s  %d. %s', mark, k, regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''));
-end
-
-function html = tracePage(section)
-% The page of the trace view: the sections' style sheet (gbd.report.entryHtml), with
-% the card padding of the narrower panel.
-html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
-    'body{margin:0;padding:2px 4px 10px;background:#f4f6f9;color:#1d2733;' ...
-    'font:14px/1.5 "Segoe UI",Arial,sans-serif}' gbd.report.entryHtml('css') ...
-    '.card{margin:0;padding:14px 16px}</style></head><body>' section '</body></html>'];
-end
-
-function s = placeholder(text, color)
-% A card of one muted line; in color (RGB) when given.
-style = '';
-if nargin > 1
-    style = sprintf(' style="color:#%02x%02x%02x"', round(255 * color));
-end
-s = ['<section class="card"><p class="muted"' style '>' gbd.ui.esc(text) '</p></section>'];
-end
-
-function html = feaErrorPage(message, lang, color)
-% The FEA detail of an error: its message after ui_fea_error, in color.
-html = tracePage(placeholder(sprintf(gbd.ui.str('ui_fea_error', lang), message), color));
-end
-
-function html = headerHtml(lang)
-% The title bar: the name of the app, its architecture and its promise.
+function html = headerHtml(lang, badge)
+% The title bar: the name of the app, the badge (the architecture) and its promise.
 html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     'body{margin:0;height:56px;display:flex;align-items:center;padding:0 20px;overflow:hidden;' ...
     'font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:linear-gradient(90deg,#0f2540,#1b3b63)}' ...
@@ -1554,7 +3287,7 @@ html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     'border-radius:12px;white-space:nowrap}' ...
     '.s{margin-left:auto;font-size:12.5px;opacity:.78;white-space:nowrap}</style></head><body>' ...
     '<div class="t">' gbd.ui.esc(gbd.ui.str('ui_title', lang)) '</div>' ...
-    '<div class="b">' gbd.ui.esc(gbd.ui.str('ui_badge', lang)) '</div>' ...
+    '<div class="b">' gbd.ui.prose(badge, 'html') '</div>' ...
     '<div class="s">' gbd.ui.esc(gbd.ui.str('ui_tagline', lang)) '</div></body></html>'];
 end
 
@@ -1566,9 +3299,372 @@ if ~isempty(res) && ~isempty(res.R) && isfield(res.R, 'best')
 end
 end
 
-function deleteIfThere(file)
-if isfile(file)
-    delete(file);
+function setInput(reg, id, v, src)
+% Input id of the registry reg to the value v with the source src; a value not given
+% ([], or NaN of an optional input) clears it, its source then ''.
+if isempty(v) || (isnumeric(v) && isscalar(v) && isnan(v))
+    reg.set(id, []);
+else
+    reg.set(id, v, src);
+end
+end
+
+function k = historyKeys(H)
+% The identity of each entry of the history H: its time (17 significant digits, as the
+% file gives the double back) and its id.
+k = arrayfun(@(e) sprintf('%.17g|%s', e.time, e.id), H, 'UniformOutput', false);
+end
+
+function M = mergeHistory(H, F, synced, n)
+% The history H of a window merged with F, the entries its file holds now, synced the
+% keys the file held when the window last read or wrote it: an entry of H that was in
+% the file then and is not now was deleted by another window and goes; an entry of F
+% that H lacks and that was not in the file then was added by another window and comes
+% in (one that was there then was deleted by this window and stays out). The newest n
+% by time, newest first; an entry of H keeps its result.
+kH = historyKeys(H);
+kF = historyKeys(F);
+M = [H(~(ismember(kH, synced) & ~ismember(kH, kF))), F(~ismember(kF, kH) & ~ismember(kF, synced))];
+[~, order] = sort([M.time], 'descend');
+M = M(order(1:min(end, n)));
+if isempty(M)
+    M = gbd.history.empty();
+end
+end
+
+function folder = userFolder()
+% The user's folder of the app, where a visible window keeps its history (history.mat),
+% its settings (settings.json) and its recovery copy (recovery/):
+% <LOCALAPPDATA>/GearboxDesigner, under the temporary folder when that is not set.
+base = getenv('LOCALAPPDATA');
+if isempty(base)
+    base = tempdir;
+end
+folder = fullfile(base, 'GearboxDesigner');
+end
+
+function why = readFailure(file, err)
+% Why the project file file could not be opened, in both languages (struct tr, en): a
+% gbd:project error err read again in each language, any other the dictionary's
+% words that the file cannot be read.
+why = struct('tr', sprintf(gbd.ui.str('project_err_read', 'tr'), file), ...
+    'en', sprintf(gbd.ui.str('project_err_read', 'en'), file));
+if ~startsWith(err.identifier, 'gbd:project:')
+    return
+end
+for lang = {'tr', 'en'}
+    try
+        gbd.project.read(file, lang{1});
+    catch again
+        if startsWith(again.identifier, 'gbd:project:')
+            why.(lang{1}) = again.message;
+        end
+    end
+end
+end
+
+function text = writeFailure(err, place, lang)
+% Why a project file could not be written to place, in the words of the dictionary: a
+% value no project file holds, else the place that takes no file.
+if strcmp(err.identifier, 'gbd:project:value')
+    text = gbd.ui.str('project_err_store', lang);
+else
+    text = sprintf(gbd.ui.str('project_err_write', lang), place);
+end
+end
+
+function tf = samePath(file, others)
+% Whether file is each of the paths others (case ignored on Windows).
+if ispc
+    tf = strcmpi(file, others);
+else
+    tf = strcmp(file, others);
+end
+end
+
+function copies = orphanCopies(folder, pattern, own)
+% The recovery copies in folder (names matching pattern, the owner's process id its
+% token) but own whose owner process no longer runs, newest first: struct array file
+% and time (the time it was written, as text).
+copies = struct('file', {}, 'time', {}, 'date', {});
+listed = dir(fullfile(folder, 'recovery-*.rgbproj.json'));
+for f = reshape(listed, 1, [])
+    token = regexp(f.name, pattern, 'tokens', 'once');
+    file = fullfile(f.folder, f.name);
+    if isempty(token) || samePath(file, {own}) || processRunning(str2double(token{1}))
+        continue
+    end
+    copies(end + 1) = struct('file', file, 'time', ...
+        char(datetime(f.datenum, 'ConvertFrom', 'datenum', 'Format', 'dd.MM.yyyy HH:mm')), ...
+        'date', f.datenum); %#ok<AGROW> a few copies
+end
+[~, order] = sort([copies.date], 'descend');
+copies = copies(order);
+end
+
+function pid = processId()
+% The id of the process this window runs in.
+try
+    pid = double(feature('getpid'));
+catch
+    pid = double(System.Diagnostics.Process.GetCurrentProcess().Id);
+end
+end
+
+function tf = processRunning(pid)
+% Whether a process of id pid runs now. When that cannot be found out, true: a copy is
+% then left alone rather than taken from a window that may be open.
+if pid == processId()
+    tf = true;
+    return
+end
+tf = true;
+try
+    if ispc && NET.isNETSupported
+        try
+            p = System.Diagnostics.Process.GetProcessById(int32(pid));
+        catch
+            tf = false;                     % no process of that id
+            return
+        end
+        try
+            tf = ~p.HasExited;
+        catch
+        end                                 % another user's process: running
+    elseif ispc
+        [status, out] = system(sprintf('tasklist /FI "PID eq %d" /NH /FO CSV', pid));
+        tf = status ~= 0 || contains(out, sprintf('"%d"', pid));
+    else
+        tf = system(sprintf('kill -0 %d 2>/dev/null', pid)) == 0;
+    end
+catch
+end
+end
+
+function file = projectName(file, ext)
+% file ending in the extension of a project file, ext ('.rgbproj.json'): a name a file
+% dialog gave with part of it ('.json', '.rgbproj') or none gets the rest.
+if endsWith(file, ext, 'IgnoreCase', true)
+    return
+end
+for part = {'.json', '.rgbproj'}
+    if endsWith(file, part{1}, 'IgnoreCase', true)
+        file = file(1:end - numel(part{1}));
+        break
+    end
+end
+file = [file ext];
+end
+
+function notes = addNote(notes, key, name)
+% A note of the dictionary text key (a format of one %s) about name, in both languages.
+notes(end + 1) = struct('code', key, 'msg_tr', sprintf(gbd.ui.str(key, 'tr'), name), ...
+    'msg_en', sprintf(gbd.ui.str(key, 'en'), name));
+end
+
+function s = inputName(d, lang)
+% The name of the input of definition d for a reader in lang: its label, then its
+% symbol in parentheses where it has one, as plain text (gbd.ui.symbolText).
+s = d.(['label_' lang]);
+sym = gbd.ui.symbolText(d.id);
+if ~isempty(sym)
+    s = [s ' (' sym ')'];
+end
+end
+
+function s = plainName(name)
+% A name as a project file writes it (an input or a tool the app does not know, so it
+% has no label), shown to a reader: its underscores spaces.
+s = strrep(char(name), '_', ' ');
+end
+
+function notes = addLabelNote(notes, key, label_tr, label_en)
+% A note of the dictionary text key about an input named by its label in each language.
+notes(end + 1) = struct('code', key, 'msg_tr', sprintf(gbd.ui.str(key, 'tr'), label_tr), ...
+    'msg_en', sprintf(gbd.ui.str(key, 'en'), label_en));
+end
+
+function text = projectMessage(key, name, notes, failed, lang)
+% The status of a project that came in: the text key (with name when it takes one),
+% the failure of its run, then its notes, in lang.
+text = gbd.ui.str(key, lang);
+if contains(text, '%s')
+    text = sprintf(text, name);
+end
+if failed
+    text = [text ' ' gbd.ui.str('shell_status_failed', lang)];
+end
+if ~isempty(notes)
+    text = [text ' ' sprintf(gbd.ui.str('project_status_notes', lang), ...
+        strjoin({notes.(['msg_' lang])}, ' '))];
+end
+end
+
+function [in, notes] = calcInputs(e, S, notes)
+% The inputs of the calculator of entry e from the inputs S of a project: the defaults
+% of its definition, each replaced by the value of S that fits the input (restoreValue);
+% a value that does not fit keeps the default with a note, an input S has and the
+% definition lacks is left out with one.
+spec = e.calc();
+in = gbd.calc.defaults(spec);
+ids = {spec.inputs.id};
+for name = reshape(fieldnames(S), 1, [])
+    d = spec.inputs(strcmp(ids, name{1}));
+    if isempty(d)
+        notes(end + 1) = struct('code', 'project_note_tool_input', ...
+            'msg_tr', sprintf(gbd.ui.str('project_note_tool_input', 'tr'), e.title_tr, plainName(name{1})), ...
+            'msg_en', sprintf(gbd.ui.str('project_note_tool_input', 'en'), e.title_en, plainName(name{1}))); %#ok<AGROW>
+        continue
+    end
+    [v, ok] = restoreValue(d, S.(name{1}));
+    if ok
+        in.(d.id) = v;
+    else
+        notes = addLabelNote(notes, 'project_note_value', d.label_tr, d.label_en);
+    end
+end
+end
+
+function tf = atDefaults(e, S)
+% The inputs S of the calculator of entry e are its defaults (an input S lacks at its
+% default), as a project file writes them (gbd.project.encode).
+spec = e.calc();
+D = gbd.calc.defaults(spec);
+in = D;
+for name = reshape(fieldnames(S), 1, [])
+    if ~isfield(D, name{1})
+        tf = false;
+        return
+    end
+    in.(name{1}) = S.(name{1});
+end
+text = @(X) gbd.project.encode(struct('tools', containers.Map({e.id}, {struct('inputs', orderfields(X))})));
+tf = strcmp(text(in), text(D));
+end
+
+function [kept, notes] = toolValues(e, S, notes)
+% The inputs S of a project for the tool of entry e, which has no calculator: each
+% value a project file can hold (gbd.project.encode: a number, a row of numbers, a
+% text, a table) kept as it is; any other (a matrix, a list of mixed values) left out
+% with one note naming the tool by its title, so the work can always be saved again.
+kept = struct();
+dropped = false;
+for name = reshape(fieldnames(S), 1, [])
+    one = containers.Map({e.id}, {struct('inputs', struct(name{1}, {S.(name{1})}))});
+    try
+        gbd.project.encode(struct('tools', one));
+        kept.(name{1}) = S.(name{1});
+    catch err
+        if ~strcmp(err.identifier, 'gbd:project:value')
+            rethrow(err);
+        end
+        dropped = true;
+    end
+end
+if dropped
+    notes = addLabelNote(notes, 'project_note_tool_value', e.title_tr, e.title_en);
+end
+end
+
+function [v, ok] = restoreValue(d, v)
+% The value v of a project file as the input d of a calculator takes it: a number or a
+% row of numbers ([] for a blank field), a text among the choices, or a table with the
+% columns of the default (its units and labels taken from it, a missing cell NaN); ok
+% false for a value of another kind.
+switch d.type
+    case 'number'
+        ok = isempty(v) || (isnumeric(v) && isreal(v) && isvector(v));
+        if ok && ~isempty(v)
+            v = reshape(double(v), 1, []);
+        elseif ok
+            v = [];
+        end
+    case 'choice'
+        ok = ischar(v) && (isempty(v) || any(strcmp(v, d.choices)));
+    otherwise
+        names = d.default.Properties.VariableNames;
+        ok = istable(v) && all(ismember(names, v.Properties.VariableNames));
+        if ok
+            v = v(:, names);
+            ok = all(cellfun(@(c) isnumeric(v.(c)), names));
+        end
+        if ok
+            t = d.default([], :);           % its properties, no rows
+            v = [t; v];
+        end
+end
+end
+
+function writeHistory(file, H)
+% The history H in file (a MAT file), its inputs and summaries without the results,
+% written whole (gbd.io.writeAtomic), so another window reading file finds the old
+% history or the new one, never half of it.
+folder = fileparts(file);
+if ~isempty(folder) && ~isfolder(folder)
+    mkdir(folder);
+end
+gbd.io.writeAtomic(file, @(part) saveHistoryFile(part, rmfield(H, 'result')));
+end
+
+function saveHistoryFile(file, history)
+% The history in the MAT file file, as the variable history.
+save(file, 'history', '-v7');
+end
+
+function [s, err] = runSummary(res)
+% The summary of a run result for the history: its architecture and mode, whether it
+% passed, the mass of its selected design, its tooth counts (the description of its
+% architecture without the planet counts) and its planet count: the count of its one
+% planetary stage as a number, or those of several stages as text ('3 + 5', as the 3-D
+% view writes them), all read from the description (the catalog's describe), its
+% messages. A result without a selected design keeps NaN and ''. err is [] or the error
+% that stopped the summary after its messages (the design, its mass or its
+% description): s then keeps what was read before it, and addHistory raises err.
+err = [];
+s = gbd.history.summaryWith(struct('arch', char(res.arch), 'mode', char(res.mode), 'ok', logical(res.ok), ...
+    'message_tr', char(res.message), 'message_en', char(res.message_en)));
+try
+    L = designOf(res);
+    if isempty(L)
+        return
+    end
+    s.mass = double(L.mass.total);          % before anything of the architecture
+    d = gbd.arch.byCode(res.catalog, res.arch).describe(L, 'tr');
+    counts = regexp(d.teeth, '·\s*N(?:_\d+)? = (\d+)', 'tokens');
+    teeth = strtrim(regexprep(d.teeth, '\s*·\s*N(?:_\d+)? = \d+', ''));
+    N = NaN;
+    if isscalar(counts)
+        N = str2double(counts{1}{1});
+    elseif ~isempty(counts)
+        N = strjoin(cellfun(@(c) c{1}, counts, 'UniformOutput', false), ' + ');
+    end
+    [s.teeth, s.N] = deal(teeth, N);
+catch err
+end
+end
+
+function res = withoutDesigns(res)
+% A run result without the valid designs of its search (R.designs, and those of the
+% candidates of an automatic run), which nothing reads after the run and which can hold
+% hundreds of megabytes; its selected designs (best, best_N) stay.
+if isfield(res, 'R') && isstruct(res.R) && isfield(res.R, 'designs')
+    res.R.designs = [];
+end
+if isfield(res, 'candidates') && isstruct(res.candidates) && isfield(res.candidates, 'R')
+    for k = 1:numel(res.candidates)
+        if isstruct(res.candidates(k).R) && isfield(res.candidates(k).R, 'designs')
+            res.candidates(k).R.designs = [];
+        end
+    end
+end
+end
+
+function text = pdfMessage(why, html, pdf, old, lang)
+% Why the report was not printed to PDF and where its HTML is; when a PDF of that name
+% was there already, that it is the earlier one.
+text = sprintf(gbd.ui.str(['export_pdf_' why], lang), html);
+if old
+    text = [text ' ' sprintf(gbd.ui.str('export_pdf_old_kept', lang), pdf)];
 end
 end
 

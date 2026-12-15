@@ -2,7 +2,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
 %FEAVIEWTEST The FEA (T700) view: the audited finite-element results of the earlier
 %   project's T700 example (data/fea_t700, read by gbd.fea.load), their cards, the list
 %   of the results not shown, the two figures drawn from the set's data files, the
-%   number format of the values (gbd.ui.fmtNumbers) and the fifth tab of the app.
+%   number format of the values (gbd.ui.fmtNumbers) and the last design tool of the app.
 %   The set is checked against the MD5 table of its KAYNAK.md; the error paths run on
 %   broken copies of it in a temporary folder. Expected numbers are written by hand.
 %   Each app test opens its own hidden window and closes it.
@@ -142,7 +142,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                     txt = textOf(html);
                     tc.verifySubstring(txt, [id ' · ' char(item.(['title_' L]))], what);
                     for f = {'caption', 'analytic_method', 'design_state', 'caveat'}
-                        tc.verifySubstring(txt, char(item.([f{1} '_' L])), [what ' ' f{1}]);
+                        tc.verifySubstring(txt, gbd.fea.prose(item.([f{1} '_' L]), 'plain', L), [what ' ' f{1}]);
                     end
                     tc.verifySubstring(txt, W.(L){1}, what);
                     tc.verifySubstring(html, '<details>', what);
@@ -160,7 +160,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                     tc.verifyEqual(isempty(e{column + 2}), strlength(item.analytic_value) == 0, what);
                     if strlength(item.analytic_value) == 0                  % the method alone
                         tc.verifyEqual(analytic, [gbd.ui.str('ui_fea_analytic', L) ' ' ...
-                            char(item.(['analytic_method_' L]))], what);
+                            gbd.fea.prose(item.(['analytic_method_' L]), 'plain', L)], what);
                     else
                         tc.verifySubstring(analytic, e{column + 2}, what);
                     end
@@ -191,8 +191,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
                 for j = 1:height(D.excluded)
                     id = char(D.excluded.id(j));
                     tc.verifyEqual(count(txt, [id ' · ']), 1, id);          % ids are cited in the texts too
-                    tc.verifySubstring(txt, [id ' · ' char(D.excluded.(['item_' L])(j))], id);
-                    tc.verifySubstring(txt, char(D.excluded.(['reason_' L])(j)), id);
+                    tc.verifySubstring(txt, [id ' · ' gbd.fea.prose(D.excluded.(['item_' L])(j), 'plain', L)], id);
+                    tc.verifySubstring(txt, gbd.fea.prose(D.excluded.(['reason_' L])(j), 'plain', L), id);
                 end
                 tc.verifySubstring(char(extractBetween(txt, 'X-05 · ', 'X-06 · ')), W.(L){2});
             end
@@ -250,15 +250,21 @@ classdef FeaViewTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(src, 'Düzlem dışı mod'));
         end
 
-        % ---- the tab of the app
+        % ---- the tool of the app
         function testAppTabForStudy(tc)
             D = gbd.fea.load();
             N = height(D.items);
             app = openApp(tc);
             applyLibrary(app, 'study_t700');                                % no run needed
-            tc.verifyNumElements(app.TabGroup.Children, 5);
-            tc.verifyTrue(app.TabGroup.Children(end) == app.FeaTab);       % fifth and last
-            tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'tr'));
+            T = gbd.tools.catalog();
+            ids = toolIds(app, 'design');
+            tc.verifyEqual(ids, {T(strcmp({T.group}, 'design')).id});      % the menu as the catalog
+            hosted = {'design.engine', 'design.arch', 'design.result', 'design.view', ...
+                'design.trace', 'design.history', 'design.fea'};            % today's design pages
+            tc.verifyEqual(numel(intersect(ids, hosted)), 7);
+            tc.verifyEqual(intersect(hosted, builtTools(app)), {'design.engine'});    % the others at first use
+            tc.verifyEqual(ids(end - 1:end), {'design.history', 'design.fea'});    % last, after the history
+            tc.verifyEqual(toolTitle(app, 'design.fea'), gbd.ui.str('tool_design_fea_title', 'tr'));
             verifyIntro(tc, app, 'tr');
             g = app.FeaTree.Parent;
             tc.verifyEqual(g.RowHeight{1}, 'fit');
@@ -282,7 +288,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             tc.verifyEqual(feaDetailHtml(app), html);
             tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);
             setLanguage(app, 'en');
-            tc.verifyEqual(app.FeaTab.Title, gbd.ui.str('ui_tab_fea', 'en'));
+            tc.verifyEqual(toolTitle(app, 'design.fea'), gbd.ui.str('tool_design_fea_title', 'en'));
             tc.verifyEqual(app.FeaTree.SelectedNodes.NodeData, 7);          % the selection is kept
             tc.verifySubstring(textOf(feaDetailHtml(app)), ['FE-06 · ' char(D.items.title_en(7))]);
             tc.verifyEqual({app.FeaTree.Children.Text}, gbd.fea.nodeTexts(D, 'en'));
@@ -325,7 +331,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             D = gbd.fea.load();
             N = height(D.items);
             head = @(lang) extractBefore(gbd.ui.str('ui_fea_error', lang), '%s');
-            % (a) a set that cannot be loaded: the window opens, the tab says why, in red
+            % (a) a set that cannot be loaded: the window opens, the page says why, in red
             app = openApp(tc, 'FeaFolder', brokenCopy(tc, 'items.csv', 'FE-02;2;', 'FE-01;2;'));
             applyLibrary(app, 'study_t700');
             tc.verifyEqual(feaNodeCount(app), 0);
@@ -469,9 +475,9 @@ end
 tc.verifyEqual(count(intro, '1d3a208'), 2, [lang ': the commit in the source and the reproduction']);
 tc.verifyFalse(contains(intro, 'f9147e8'), [lang ': the commit of the earlier set']);
 part = struct('tr', {{'(adım 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
-        'run_step28 ve run_step28v, run_step35 ve run_step36', 'yaklaşık 25 + 20, 25 ve 70 dk'}}, ...
+        'adım 2.8 (ve onun doğrulama koşusu), 3.5 ve 3.6 betiklerinin', 'yaklaşık 25 + 20, 25 ve 70 dk'}}, ...
     'en', {{'(step 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
-        'run_step28 and run_step28v, run_step35 and run_step36', 'about 25 + 20, 25 and 70 min'}});
+        'step 2.8 (and its verification run), 3.5 and 3.6 scripts', 'about 25 + 20, 25 and 70 min'}});
 sentence = [2 3 3];                                         % the source, then the reproduction twice
 for j = 1:3
     tc.verifySubstring(lines{sentence(j)}, part.(lang){j}, [lang ': ' part.(lang){j}]);
@@ -479,7 +485,7 @@ end
 end
 
 function verifyNote(tc, app, lang)
-% The tab of an engine other than the T700 study: no nodes, the sentences above and the
+% The page of an engine other than the T700 study: no nodes, the sentences above and the
 % tree hidden, the note in the detail, which names the engine to choose to see the results.
 tc.verifyEqual(feaNodeCount(app), 0);
 g = app.FeaTree.Parent;
@@ -518,18 +524,7 @@ E = {
 end
 
 % ---------------------------------------------------------------- text and bytes
-
-function s = textOf(html)
-% The text of an HTML part: the data URIs out first (their base64 may spell anything),
-% then the tags, then the five character references of gbd.ui.esc back.
-s = regexprep(html, 'src="data:[^"]*"', '');
-s = regexprep(s, '<[^>]*>', '');
-s = strrep(s, '&lt;', '<');
-s = strrep(s, '&gt;', '>');
-s = strrep(s, '&quot;', '"');
-s = strrep(s, '&#39;', '''');
-s = strrep(s, '&amp;', '&');
-end
+% textOf, the text of an HTML part, is a shared helper of the tests (tests/textOf.m).
 
 function s = blockOf(html, tag, id)
 % The inner HTML of the element <tag id="id">.

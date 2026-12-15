@@ -1,4 +1,4 @@
-classdef Registry < handle
+classdef Registry < matlab.mixin.Copyable
 %REGISTRY Parameter values of a design study: sources, derived values and conflicts.
 %   reg = gbd.params.Registry() starts from gbd.params.definitions(): an input with a
 %   default holds it (source 'varsayılan'), an optional input (default NaN) starts not
@@ -42,12 +42,52 @@ classdef Registry < handle
 %   tf = stepComplete(reg, k)    true when every input of step k is filled (optional
 %                                inputs may be left out), none is in conflict and every
 %                                bound they must keep is known
+%   P = explain(reg, id)         what a reader needs to resolve the conflict of input id
+%                                ([] when it has none), a struct with the fields
+%                                  id      the input
+%                                  why_tr, why_en  why it conflicts: the reasons of its
+%                                          message, without its value and its advice
+%                                  fixes   1xM struct, one per input that alone resolves
+%                                          it within its own live range, the others held:
+%                                          id itself, then the inputs of its with list
+%                                            id         the input
+%                                            direction  'down', 'up', 'choose' or
+%                                                       'whole' (id itself, inside its
+%                                                       range but not a whole number)
+%                                            bound      a value that resolves it, at its
+%                                                       edge: the most it may hold
+%                                                       ('down') or the least ('up');
+%                                                       rounded inward as gbd.ui.fmt
+%                                                       shows it (Round 'down' or 'up')
+%                                                       it still does; NaN otherwise
+%                                            choices    the choices that resolve it
+%                                                       ('choose'); for 'whole' a struct
+%                                                       array, one per value that is not
+%                                                       whole (value) with the whole
+%                                                       numbers next to it within the
+%                                                       range (numbers); {} otherwise
+%                                A value resolves it when id and the input changed are
+%                                clear, a side of the live range of id known before stays
+%                                known and no input clear before comes into conflict. An
+%                                input whose range cannot resolve it, a row of numbers
+%                                behind it and id itself when its range is empty, are left
+%                                out. Another number input is searched in steps from its
+%                                value towards both ends of its range, then by bisection
+%                                (on copies of reg; reg itself is not changed); the edge
+%                                nearest to its value is given. The edge of id's own range
+%                                (rounded inward to a whole number where one is needed) is
+%                                given when it resolves it, else the value nearest to it
+%                                inside the range that does. The reasons of a choice rule
+%                                that computes its list leave out what to choose or change.
+%   reg2 = copy(reg)             an independent copy (matlab.mixin.Copyable)
 %
 %   A number input conflicts when it lies outside its live range (its static [lo, hi]
-%   narrowed by the bound rules of the definitions), when it must be a whole number and
-%   is not, or when a choice rule does not allow it. A bound that cannot be computed
-%   because a value it needs is in conflict leaves its side of the range unknown (NaN)
-%   and unchecked until that conflict is fixed.
+%   narrowed by the bound rules of the definitions) or when it must be a whole number
+%   and is not; a choice input when a choice rule does not allow it. A bound that cannot
+%   be computed because a value it needs is in conflict leaves its side of the range
+%   unknown (NaN) and unchecked until that conflict is fixed. A choice rule may compute
+%   its allowed choices from other values: like a bound it applies once they are given,
+%   and its conflict names the inputs behind them.
 %
 %   Errors: gbd:params:derived (set on a derived id; the message names the inputs to
 %   change), gbd:params:value (value of the wrong type, shape or choice; NaN only for an
@@ -165,7 +205,7 @@ classdef Registry < handle
                 if strcmp(d.type, 'number')
                     c = obj.numberConflict(k, f);
                 else
-                    c = obj.choiceConflict(k);
+                    c = obj.choiceConflict(k, f);
                 end
                 C = [C, c]; %#ok<AGROW>
             end
@@ -196,6 +236,54 @@ classdef Registry < handle
                     tf = ~isnan(lo) && ~isnan(hi);
                 end
             end
+        end
+
+        function P = explain(obj, id)
+            k = obj.position(id);
+            d = obj.defs(k);
+            P = [];
+            if ~obj.violates(k)
+                return
+            end
+            f = struct('tr', obj.textTools('tr'), 'en', obj.textTools('en'));
+            x = obj.vals.(d.id);
+            if strcmp(d.type, 'choice')
+                r = obj.refusingRule(k);
+                rule = obj.rules(r);
+                if isa(rule.allowed, 'function_handle')
+                    % its reason without what to choose or change: the fixes say that
+                    [f.tr.advice, f.en.advice] = deal(false);
+                    why = {rule.reason_tr(obj.vals, f.tr), rule.reason_en(obj.vals, f.en)};
+                else
+                    why = {rule.reason_tr, rule.reason_en};
+                end
+            else
+                [B, broken, lo, hi, strictLo, strictHi] = obj.brokenBounds(k);
+                if any(broken)
+                    [why_tr, why_en] = obj.boundReasons(B, broken, f);
+                    if emptyRange(lo, hi, strictLo, strictHi)
+                        unit = unitText(d.unit);
+                        why_tr{end+1} = sprintf('izinli aralık boş (alt sınır %s%s, üst sınır %s%s)', ...
+                            f.tr.lo(lo), unit, f.tr.hi(hi), unit);
+                        why_en{end+1} = sprintf('the allowed range is empty (lower bound %s%s, upper bound %s%s)', ...
+                            f.en.lo(lo), unit, f.en.hi(hi), unit);
+                    end
+                    why = {strjoin(why_tr, '; '), strjoin(why_en, '; ')};
+                elseif isscalar(x)
+                    why = {'tam sayı olmalı', 'must be a whole number'};
+                else
+                    why = {'her eleman tam sayı olmalı', 'every element must be a whole number'};
+                end
+            end
+            C = obj.conflicts();
+            c = C(strcmp({C.id}, d.id));
+            ids = unique([{d.id}, c.with], 'stable');
+            before = obj.conflictMask();            % in conflict now
+            fixes = noFixes();
+            for m = 1:numel(ids)
+                fixes = [fixes, obj.fixOf(k, obj.index.(ids{m}), before)]; %#ok<AGROW>
+            end
+            P = struct('id', d.id, 'why_tr', why{1}, 'why_en', why{2}, 'fixes', fixes);
         end
     end
 
@@ -285,40 +373,347 @@ classdef Registry < handle
             end
         end
 
-        function c = numberConflict(obj, k, f)
-            % The conflict of number input k, or none; f.tr and f.en from textTools.
-            d = obj.defs(k);
-            x = obj.vals.(d.id);
+        function [B, broken, lo, hi, strictLo, strictHi] = brokenBounds(obj, k)
+            % The bounds of number input k (liveBounds), its live range and which bounds
+            % its value breaks; an unknown side is not checked.
+            x = obj.vals.(obj.defs(k).id);
             B = obj.liveBounds(k);
             [lo, hi, strictLo, strictHi] = boundsRange(B);
             known = ~isnan([lo, hi]);                      % lower side, upper side
             broken = false(size(B));
             for j = 1:numel(B)
-                if ~known(1 + (B(j).side > 0))             % an unknown side is not checked
+                if ~known(1 + (B(j).side > 0))
                     continue
                 end
                 beyond = B(j).side * (x - B(j).value);     % > 0 outside the bound
                 broken(j) = any(beyond > 0) || (B(j).strict && any(beyond == 0));
             end
-            unit = unitText(d.unit);
-            if any(broken)
-                why_tr = {};
-                why_en = {};
-                with = cell(1, 0);
-                for j = find(broken)
-                    r = B(j).rule;
-                    if r == 0
-                        why_tr{end+1} = 'izinli aralığın dışında'; %#ok<AGROW>
-                        why_en{end+1} = 'outside the allowed range'; %#ok<AGROW>
-                    else
-                        why_tr{end+1} = obj.rules(r).reason_tr(obj.vals, f.tr); %#ok<AGROW>
-                        why_en{end+1} = obj.rules(r).reason_en(obj.vals, f.en); %#ok<AGROW>
-                        with = [with, obj.ruleWith{r}]; %#ok<AGROW>
+        end
+
+        function [why_tr, why_en, with] = boundReasons(obj, B, broken, f)
+            % Why the value breaks the bounds B(broken), each reason once, in both
+            % languages (f from textTools), and the inputs behind the rules broken.
+            why_tr = {};
+            why_en = {};
+            with = cell(1, 0);
+            for j = find(broken)
+                r = B(j).rule;
+                if r == 0
+                    why_tr{end+1} = 'izinli aralığın dışında'; %#ok<AGROW>
+                    why_en{end+1} = 'outside the allowed range'; %#ok<AGROW>
+                else
+                    why_tr{end+1} = obj.rules(r).reason_tr(obj.vals, f.tr); %#ok<AGROW>
+                    why_en{end+1} = obj.rules(r).reason_en(obj.vals, f.en); %#ok<AGROW>
+                    with = [with, obj.ruleWith{r}]; %#ok<AGROW>
+                end
+            end
+            [why_tr, first] = unique(why_tr, 'stable');
+            why_en = why_en(first);
+        end
+
+        function r = refusingRule(obj, k)
+            % The first choice rule that does not allow the current choice of input k; 0
+            % when every rule allows it. A rule that computes its list applies once its
+            % depends are given.
+            x = obj.vals.(obj.defs(k).id);
+            for r = obj.ruleOf{k}
+                rule = obj.rules(r);
+                if ~strcmp(rule.kind, 'choice')
+                    continue
+                end
+                if isa(rule.allowed, 'function_handle')
+                    j = obj.ruleDeps{r};
+                    if ~any(arrayfun(@(p) obj.isBlank(p, obj.vals.(obj.defs(p).id)), j)) ...
+                            && ~any(strcmp(x, rule.allowed(obj.vals)))
+                        return
+                    end
+                elseif ~any(strcmp(x, rule.allowed))
+                    return
+                end
+            end
+            r = 0;
+        end
+
+        function tf = violates(obj, k)
+            % Input k is in conflict now: what conflicts reports, without its texts.
+            d = obj.defs(k);
+            x = obj.vals.(d.id);
+            if strcmp(d.kind, 'derived') || obj.isBlank(k, x)
+                tf = false;
+            elseif strcmp(d.type, 'number')
+                [~, broken] = obj.brokenBounds(k);
+                tf = any(broken) || (obj.whole(k) && any(x ~= round(x)));
+            else
+                tf = obj.refusingRule(k) > 0;
+            end
+        end
+
+        function fx = fixOf(obj, k, j, before)
+            % How input j alone, within its own live range and the others held, resolves
+            % the conflict of input k (explain; before: the inputs in conflict now): a
+            % fix, or none.
+            fx = noFixes();
+            d = obj.defs(j);
+            x = obj.vals.(d.id);
+            if strcmp(d.type, 'choice')
+                ok = {};
+                for c = reshape(d.choices, 1, [])
+                    if ~strcmp(c{1}, x) && obj.resolves(k, j, c{1}, before)
+                        ok{end+1} = c{1}; %#ok<AGROW>
                     end
                 end
-                [why_tr, first] = unique(why_tr, 'stable');
-                why_en = why_en(first);
-                if ~isnan(lo) && ~isnan(hi) && (lo > hi || (lo == hi && (strictLo || strictHi)))
+                if ~isempty(ok)
+                    fx = fixStruct(d.id, 'choose', NaN, ok);
+                end
+                return
+            end
+            [lo, hi, strictLo, strictHi] = boundsRange(obj.liveBounds(j));
+            if j == k                               % its own live range
+                fx = obj.ownFix(k, lo, hi, strictLo, strictHi, before);
+                return
+            end
+            if ~isscalar(x)                         % a row of numbers is left out
+                return
+            end
+            if isnan(lo)                            % an unknown side: the static one
+                [lo, strictLo] = deal(d.lo, false);
+            end
+            if isnan(hi)
+                [hi, strictHi] = deal(d.hi, false);
+            end
+            best = [];
+            for e = [inward(lo, strictLo, 1), inward(hi, strictHi, -1)]
+                if e == x
+                    continue
+                end
+                b = obj.search(k, j, x, e, before);
+                if isempty(b)
+                    continue
+                end
+                if obj.whole(j)                     % the nearest whole number that resolves it
+                    if e > x
+                        b = ceil(b - 1e-9);
+                    else
+                        b = floor(b + 1e-9);
+                    end
+                    if ~obj.resolves(k, j, b, before)
+                        continue
+                    end
+                end
+                if isempty(best) || abs(b - x) < abs(best - x)
+                    best = b;
+                end
+            end
+            if ~isempty(best)
+                fx = fixStruct(d.id, directionOf(best - x), best, {});
+            end
+        end
+
+        function fx = ownFix(obj, k, lo, hi, strictLo, strictHi, before)
+            % How input k itself resolves its conflict, its live range [lo, hi] (a side
+            % NaN while unknown, which then does not count): down to the most or up to
+            % the least the range allows, rounded inward to a whole number where one is
+            % needed; when that edge puts another input into conflict, the value nearest
+            % to it inside the range that does not (steps and bisection, as for the
+            % other inputs; over the whole numbers for an input that must be whole,
+            % wholeSearch). Inside its range but not whole: the whole numbers next to
+            % each value that is not. A row of numbers gets its edge as it is.
+            fx = noFixes();
+            d = obj.defs(k);
+            x = obj.vals.(d.id);
+            if emptyRange(lo, hi, strictLo, strictHi)
+                return
+            end
+            if ~isnan(hi) && any(x > hi | (strictHi & x == hi))
+                [direction, b, far] = deal('down', inward(hi, strictHi, -1), lo);
+                far(isnan(far)) = d.lo;
+            elseif ~isnan(lo) && any(x < lo | (strictLo & x == lo))
+                [direction, b, far] = deal('up', inward(lo, strictLo, 1), hi);
+                far(isnan(far)) = d.hi;
+            else
+                if obj.whole(k) && any(x ~= round(x))
+                    fx = obj.wholeFix(k, lo, hi, strictLo, strictHi, before);
+                end
+                return
+            end
+            if ~isscalar(x)
+                fx = fixStruct(d.id, direction, b, {});
+                return
+            end
+            b = obj.wholeInward(k, b, direction);
+            if ~obj.resolves(k, k, b, before)       % the edge breaks another input
+                if obj.whole(k)
+                    b = obj.wholeSearch(k, b, far, before);
+                else
+                    b = obj.search(k, k, b, far, before);
+                end
+                if isempty(b)
+                    return
+                end
+                b = obj.wholeInward(k, b, direction);
+                if ~obj.resolves(k, k, b, before)
+                    return
+                end
+            end
+            fx = fixStruct(d.id, direction, b, {});
+        end
+
+        function fx = wholeFix(obj, k, lo, hi, strictLo, strictHi, before)
+            % The whole numbers next to each value of input k that is not whole, within
+            % its live range (a NaN side does not count); for a single number only
+            % those that resolve the conflict. A fix 'whole' whose choices name each value
+            % and its whole numbers; none when a value has none.
+            fx = noFixes();
+            d = obj.defs(k);
+            x = obj.vals.(d.id);
+            choices = struct('value', {}, 'numbers', {});
+            for v = unique(x(x ~= round(x)))
+                c = [floor(v), ceil(v)];
+                c = c((isnan(lo) | c >= lo) & (isnan(hi) | c <= hi) ...
+                    & ~(strictLo & c == lo) & ~(strictHi & c == hi));
+                if isscalar(x)
+                    c = c(arrayfun(@(n) obj.resolves(k, k, n, before), c));
+                end
+                if isempty(c)
+                    return
+                end
+                choices(end + 1) = struct('value', v, 'numbers', c); %#ok<AGROW>
+            end
+            fx = fixStruct(d.id, 'whole', NaN, choices);
+        end
+
+        function b = wholeInward(obj, k, b, direction)
+            % A bound of input k rounded inward to a whole number where k must be whole:
+            % down for an upper bound ('down'), up for a lower one.
+            if obj.whole(k)
+                if strcmp(direction, 'down')
+                    b = floor(b + 1e-9);
+                else
+                    b = ceil(b - 1e-9);
+                end
+            end
+        end
+
+        function b = search(obj, k, j, x, e, before)
+            % The value of input j nearest to its value x towards the end e of its range
+            % at which the conflict of input k goes: steps from x to e, then bisection
+            % between the first step that resolves it and the one before; [] for none. The
+            % steps find a resolving part of the range that does not reach the end.
+            steps = 24;
+            last = x;
+            for i = 1:steps
+                v = x + (e - x) * i / steps;
+                if obj.resolves(k, j, v, before)
+                    b = obj.edge(k, j, last, v, before);
+                    return
+                end
+                last = v;
+            end
+            b = [];
+        end
+
+        function b = wholeSearch(obj, k, x, e, before)
+            % The whole number of input k nearest to the whole number x towards the end
+            % e of its range (rounded inward to a whole number) at which its conflict
+            % goes: whole steps from x to e, every whole number while there are at most
+            % as many as steps, then bisection over the whole numbers between the first
+            % step that resolves it and the one before; [] for none. search would try
+            % values that are not whole, which a whole input never resolves with.
+            steps = 24;
+            d = sign(e - x);
+            n = floor(abs(e - x) + 1e-9);
+            if ~isfinite(n)
+                n = 1e6;
+            end
+            last = 0;
+            for i = 1:steps
+                j = ceil(n * i / steps);
+                if j == last
+                    continue
+                end
+                if obj.resolves(k, k, x + d * j, before)
+                    while j - last > 1
+                        m = floor((last + j) / 2);
+                        if obj.resolves(k, k, x + d * m, before)
+                            j = m;
+                        else
+                            last = m;
+                        end
+                    end
+                    b = x + d * j;
+                    return
+                end
+                last = j;
+            end
+            b = [];
+        end
+
+        function b = edge(obj, k, j, a, b, before)
+            % Bisection between a value a of input j that leaves input k in conflict and
+            % a value b that resolves it: the resolving end. When the value shown for it
+            % (rounded inward as gbd.ui.fmt writes it) does not resolve it, the end moves
+            % a little further in, so that the value shown does.
+            for it = 1:80
+                m = (a + b) / 2;
+                if m == a || m == b || abs(b - a) <= 1e-10 * max(abs(b), 1)
+                    break
+                end
+                if obj.resolves(k, j, m, before)
+                    b = m;
+                else
+                    a = m;
+                end
+            end
+            shown = gbd.ui.parseNum(gbd.ui.fmt(b, 'en', 'Round', directionOf(b - a)), 'en');
+            further = b + sign(b - a) * 1e-8 * max(abs(b), 1);
+            if ~obj.resolves(k, j, shown, before) && obj.resolves(k, j, further, before)
+                b = further;
+            end
+        end
+
+        function tf = resolves(obj, k, j, v, before)
+            % With input j at v and the others held, on a copy of the registry: neither
+            % input k nor j is in conflict, a side of the live range of k (a number) that
+            % is known now stays known, and no input clear now (not in before) comes into
+            % conflict. A change of j reaches other inputs only through their rules.
+            t = copy(obj);
+            t.set(obj.defs(j).id, v);
+            tf = false;
+            if t.violates(k) || t.violates(j)
+                return
+            end
+            if strcmp(obj.defs(k).type, 'number')
+                [lo, hi] = boundsRange(obj.liveBounds(k));
+                [loNew, hiNew] = boundsRange(t.liveBounds(k));
+                if (~isnan(lo) && isnan(loNew)) || (~isnan(hi) && isnan(hiNew))
+                    return
+                end
+            end
+            for p = find(~before & ~cellfun(@isempty, obj.ruleOf))
+                if t.violates(p)
+                    return
+                end
+            end
+            tf = true;
+        end
+
+        function m = conflictMask(obj)
+            % The inputs in conflict now, by position (violates).
+            m = false(1, numel(obj.defs));
+            for p = find(~strcmp({obj.defs.kind}, 'derived'))
+                m(p) = obj.violates(p);
+            end
+        end
+
+        function c = numberConflict(obj, k, f)
+            % The conflict of number input k, or none; f.tr and f.en from textTools.
+            d = obj.defs(k);
+            x = obj.vals.(d.id);
+            [B, broken, lo, hi, strictLo, strictHi] = obj.brokenBounds(k);
+            unit = unitText(d.unit);
+            if any(broken)
+                [why_tr, why_en, with] = obj.boundReasons(B, broken, f);
+                if emptyRange(lo, hi, strictLo, strictHi)
                     % no value can satisfy every bound: the inputs behind them must change
                     binding = [B.rule] > 0 & (([B.side] < 0 & [B.value] == lo) | ([B.side] > 0 & [B.value] == hi));
                     with = [with, obj.ruleWith{[B(binding).rule]}];
@@ -379,19 +774,27 @@ classdef Registry < handle
             end
         end
 
-        function c = choiceConflict(obj, k)
-            % The first choice rule that does not allow the current choice.
+        function c = choiceConflict(obj, k, f)
+            % The first choice rule that does not allow the current choice; f.tr and
+            % f.en from textTools. A rule with a fixed list names its choices; one that
+            % computes its list applies once its depends are given, names the inputs
+            % behind them, and its reasons give the whole text after the value.
             d = obj.defs(k);
             x = obj.vals.(d.id);
             c = noConflicts();
-            for r = obj.ruleOf{k}
-                rule = obj.rules(r);
-                if strcmp(rule.kind, 'choice') && ~any(strcmp(x, rule.allowed))
-                    c = conflict(d, cell(1, 0), NaN, NaN, ...
-                        sprintf('%s = %s, %s. %s seçin.', d.id, x, rule.reason_tr, orList(rule.allowed, 'ya da')), ...
-                        sprintf('%s = %s: %s. Choose %s.', d.id, x, rule.reason_en, orList(rule.allowed, 'or')));
-                    return
-                end
+            r = obj.refusingRule(k);
+            if r == 0
+                return
+            end
+            rule = obj.rules(r);
+            if isa(rule.allowed, 'function_handle')
+                c = conflict(d, obj.ruleWith{r}, NaN, NaN, ...
+                    sprintf('%s = %s, %s.', d.id, x, rule.reason_tr(obj.vals, f.tr)), ...
+                    sprintf('%s = %s: %s.', d.id, x, rule.reason_en(obj.vals, f.en)));
+            else
+                c = conflict(d, cell(1, 0), NaN, NaN, ...
+                    sprintf('%s = %s, %s. %s seçin.', d.id, x, rule.reason_tr, orList(rule.allowed, 'ya da')), ...
+                    sprintf('%s = %s: %s. Choose %s.', d.id, x, rule.reason_en, orList(rule.allowed, 'or')));
             end
         end
 
@@ -497,8 +900,13 @@ for r = 1:numel(rules)
                 && isa(rule.bound, 'function_handle') && ~isempty(rule.depends) ...
                 && isa(rule.reason_tr, 'function_handle') && isa(rule.reason_en, 'function_handle');
         case 'choice'
-            ok = strcmp(d.type, 'choice') && ~isempty(rule.allowed) && all(ismember(rule.allowed, d.choices)) ...
-                && ischar(rule.reason_tr) && ischar(rule.reason_en);
+            if isa(rule.allowed, 'function_handle')        % computed from its depends
+                ok = strcmp(d.type, 'choice') && ~isempty(rule.depends) ...
+                    && isa(rule.reason_tr, 'function_handle') && isa(rule.reason_en, 'function_handle');
+            else
+                ok = strcmp(d.type, 'choice') && iscellstr(rule.allowed) && ~isempty(rule.allowed) ...
+                    && all(ismember(rule.allowed, d.choices)) && ischar(rule.reason_tr) && ischar(rule.reason_en);
+            end
         otherwise
             ok = false;
     end
@@ -572,6 +980,36 @@ lo = max([L.value], [], 'includenan');
 hi = min([H.value], [], 'includenan');
 strictLo = any([L([L.value] == lo).strict]);
 strictHi = any([H([H.value] == hi).strict]);
+end
+
+function tf = emptyRange(lo, hi, strictLo, strictHi)
+% No value lies in the known range [lo, hi]: lo above hi, or the one point not allowed.
+tf = ~isnan(lo) && ~isnan(hi) && (lo > hi || (lo == hi && (strictLo || strictHi)));
+end
+
+function b = inward(b, strict, direction)
+% A bound moved a little inward (direction +1 for a lower bound, -1 for an upper one)
+% when the bound itself is not allowed, so that it is shown rounded inward as a value
+% that is (gbd.ui.fmt counts 1e-9 of a value as binary error).
+if strict
+    b = b + direction * 1e-8 * max(abs(b), 1);
+end
+end
+
+function s = directionOf(change)
+if change < 0
+    s = 'down';
+else
+    s = 'up';
+end
+end
+
+function F = noFixes()
+F = reshape(struct('id', {}, 'direction', {}, 'bound', {}, 'choices', {}), 1, 0);
+end
+
+function f = fixStruct(id, direction, bound, choices)
+f = struct('id', id, 'direction', direction, 'bound', bound, 'choices', {choices});
 end
 
 function C = noConflicts()

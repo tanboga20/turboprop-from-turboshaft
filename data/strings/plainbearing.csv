@@ -1,0 +1,185 @@
+id;tr;en
+plainbearing_sec_geometry;Geometri;Geometry
+plainbearing_sec_load;Yük ve hız;Load and speed
+plainbearing_sec_oil;Yağ ve besleme;Oil and feed
+plainbearing_sec_limits;Sınırlar;Limits
+plainbearing_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+plainbearing_in_D_mm;Yatak çapı;Bearing diameter
+plainbearing_src_D_mm;Anma çapı (milin çapı). Örnek değer: uygulamanın varsayımı.;The nominal diameter (the shaft's). A sample value: the app's assumption.
+plainbearing_in_B_mm;Yatak genişliği;Bearing width
+plainbearing_src_B_mm;Örnek değer: uygulamanın varsayımı.;A sample value: the app's assumption.
+plainbearing_in_psi_pm;Göreli açıklık (20 °C);Relative clearance (20 °C)
+plainbearing_src_psi_pm;Ortalama göreli yatak açıklığı: delik ile mil çapının farkı, mil çapına bölünmüş, 20 °C’de (ISO 7902-1:2026, (18)–(20)). Örnek değer: uygulamanın varsayımı.;The mean relative bearing clearance: the difference of the bore and the shaft diameter over the shaft diameter, at 20 °C (ISO 7902-1:2026, (18)–(20)). A sample value: the app's assumption.
+plainbearing_in_alphaB;Burcun ısıl genleşme katsayısı;Thermal expansion coefficient of the bush
+plainbearing_src_alphaB;Bronz burcun genel malzeme değeri, 18·10⁻⁶ 1/K: uygulamanın varsayımı. Açıklığı sıcaklıkla değiştirir (ISO 7902-1:2026, (21)).;The general material value of a bronze bush, 18·10⁻⁶ 1/K: the app's assumption. It changes the clearance with temperature (ISO 7902-1:2026, (21)).
+plainbearing_in_alphaJ;Milin ısıl genleşme katsayısı;Thermal expansion coefficient of the shaft
+plainbearing_src_alphaJ;Çelik milin genel malzeme değeri, 11·10⁻⁶ 1/K: uygulamanın varsayımı.;The general material value of a steel shaft, 11·10⁻⁶ 1/K: the app's assumption.
+plainbearing_in_F_N;Yatak yükü;Bearing force
+plainbearing_src_F_N;Yönü sabit radyal yük. Örnek değer: uygulamanın varsayımı.;A radial load of fixed direction. A sample value: the app's assumption.
+plainbearing_in_nJ_rpm;Milin devri;Speed of the shaft
+plainbearing_src_nJ_rpm;Örnek değer: uygulamanın varsayımı.;A sample value: the app's assumption.
+plainbearing_in_nB_rpm;Burcun devri;Speed of the bush
+plainbearing_src_nB_rpm;Burç durursa 0. Planet yatağında pim durur, planet onun üstünde döner. Hidrodinamik açısal hız ISO 7902-1:2026, (17).;Zero for a bush at rest. In a planet bearing the pin stands still and the planet turns on it. The hydrodynamic angular velocity: ISO 7902-1:2026, (17).
+plainbearing_in_nF_rpm;Yük yönünün devri;Speed of the load direction
+plainbearing_src_nF_rpm;Yükün yönü sabitse 0 (ISO 7902-1:2026, (17)).;Zero for a load of fixed direction (ISO 7902-1:2026, (17)).
+plainbearing_in_pb_feed;Isının atılması;Heat dissipation
+plainbearing_src_pb_feed;Zorlamalı besleme: ısıyı yağ taşır (ISO 7902-1:2026, (14)). Basınçsız yağlama: ısı gövdeden konveksiyonla atılır ((13)). Varsayılan zorlamalı besleme: uygulamanın varsayımı (dişli kutusunda yağ basınçla dolaşır).;Force feed: the oil carries the heat away (ISO 7902-1:2026, (14)). Lubrication without pressure: the housing sheds the heat by convection ((13)). The default, force feed, is the app's assumption (the oil of a gearbox circulates under pressure).
+plainbearing_in_eta_table;Viskozite tablosu;Viscosity table
+plainbearing_src_eta_table;"Varsayılan Eastman Turbo Oil 2380, ürün föyü: ν40 = 24,2 ve ν100 = 4,97 mm²/s (ASTM D445), 15 °C’de yoğunluk 0,9749 kg/L (ASTM D1298); ara sıcaklıklarda ν Walther bağıntısıyla (ASTM D341), η = ρν; yoğunluğun sıcaklıkla değişimi ihmal edilir (uygulamanın varsayımı). https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71097793&pn=turbo-oil-2380 (okuma 2026-11-28).";"By default Eastman Turbo Oil 2380, its data sheet: ν40 = 24.2 and ν100 = 4.97 mm²/s (ASTM D445), density 0.9749 kg/L at 15 °C (ASTM D1298); between them ν by the Walther relation (ASTM D341), η = ρν; the change of the density with temperature is neglected (the app's assumption). https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71097793&pn=turbo-oil-2380 (read 2026-11-28)."
+plainbearing_col_T_C;Sıcaklık;Temperature
+plainbearing_col_eta_Pas;Dinamik viskozite;Dynamic viscosity
+plainbearing_in_rhoc;Yağın hacimsel ısı kapasitesi;Volumetric heat capacity of the oil
+plainbearing_src_rhoc;ISO 7902-1:2026, 7.4.3: madeni yağlarda 1,8·10⁶ J/(m³·K). Sentetik yağda da bu değerin alınması uygulamanın varsayımıdır.;ISO 7902-1:2026, 7.4.3: 1.8·10⁶ J/(m³·K) for mineral oils. Taking it for a synthetic oil too is the app's assumption.
+plainbearing_in_Ten_C;Yağ giriş sıcaklığı;Oil inlet temperature
+plainbearing_src_Ten_C;Yalnız zorlamalı beslemede. Örnek değer: uygulamanın varsayımı.;Force feed only. A sample value: the app's assumption.
+plainbearing_in_pen_MPa;Yağ besleme basıncı;Oil feed pressure
+plainbearing_src_pen_MPa;Yalnız zorlamalı beslemede. ISO 7902-1:2026, 7.3.2: genellikle 0,05–0,2 MPa. Örnek değer: uygulamanın varsayımı.;Force feed only. ISO 7902-1:2026, 7.3.2: usually 0.05–0.2 MPa. A sample value: the app's assumption.
+plainbearing_in_dL_mm;Besleme deliğinin çapı;Diameter of the feed hole
+plainbearing_src_dL_mm;Yalnız zorlamalı beslemede: yükün karşısında tek delik (ISO 7902-2:2020, (6)), yatak genişliğinden küçük. Örnek değer: uygulamanın varsayımı.;Force feed only: one hole opposite the load (ISO 7902-2:2020, (6)), narrower than the bearing. A sample value: the app's assumption.
+plainbearing_in_A_m2;Gövdenin ısı yayan yüzeyi;Heat-emitting surface of the housing
+plainbearing_src_A_m2;Basınçsız yağlamada gerekli. ISO 7902-1:2026, 7.4.2: makine gövdesindeki bir yatakta yaklaşık (15…20)·D·B.;Needed without pressure feed. ISO 7902-1:2026, 7.4.2: about (15…20)·D·B for a bearing in a machine structure.
+plainbearing_in_kA;Isı geçiş katsayısı;Heat transfer coefficient
+plainbearing_src_kA;Basınçsız yağlamada gerekli. ISO 7902-1:2026, 7.4.2: 15–20 W/(m²·K).;Needed without pressure feed. ISO 7902-1:2026, 7.4.2: 15–20 W/(m²·K).
+plainbearing_in_Tamb_C;Çevre sıcaklığı;Ambient temperature
+plainbearing_src_Tamb_C;Basınçsız yağlamada gerekli: gövdeyi çevreleyen havanın sıcaklığı.;Needed without pressure feed: the temperature of the air round the housing.
+plainbearing_in_pb_material;Yatak malzemesi;Bearing material
+plainbearing_src_pb_material;Ortalama basıncın sınırı, ISO 7902-3:2026, Tablo 3: Cu-Pb, Cu-Sn, Al-Sn ve Al-Zn alaşımları 7 MPa, Sn alaşımı 5 MPa. Varsayılan Cu-Pb: uygulamanın varsayımı.;The limit of the mean pressure, ISO 7902-3:2026, Table 3: Cu-Pb, Cu-Sn, Al-Sn and Al-Zn alloys 7 MPa, Sn alloy 5 MPa. The default, Cu-Pb, is the app's assumption.
+plainbearing_in_Tlim_C;Sıcaklık sınırı;Temperature limit
+plainbearing_src_Tlim_C;Boşsa ISO 7902-3:2026, Tablo 4: zorlamalı beslemede 100 °C (yağ hacmi dakikadaki debinin en çok 5 katı), basınçsız yağlamada 90 °C. Zorlamalı beslemede çıkış, basınçsız yağlamada yatak sıcaklığıyla karşılaştırılır.;When empty, ISO 7902-3:2026, Table 4: 100 °C with force feed (an oil volume of at most 5 times the flow per minute), 90 °C without pressure. Compared with the outlet temperature with force feed, with the bearing temperature without pressure.
+plainbearing_in_hlim_um;En küçük film kalınlığının sınırı;Limit of the minimum film thickness
+plainbearing_src_hlim_um;Boşsa 7 µm: ISO 7902-3:2026, Tablo 2’nin 24 < D ≤ 63 mm ve 10 < U ≤ 30 m/s hücresi. Yatak bu hücrenin dışındaysa tablonun kendi değerini girin.;When empty, 7 µm: the cell 24 < D ≤ 63 mm and 10 < U ≤ 30 m/s of ISO 7902-3:2026, Table 2. For a bearing outside that cell, enter the value of the table for it.
+choice_pb_feed_force_feed;Zorlamalı besleme (ısıyı yağ taşır);Force feed (the oil carries the heat)
+choice_pb_feed_convection;Basınçsız yağlama (gövdeden konveksiyon);Without pressure (convection from the housing)
+choice_pb_material_cu_pb;Cu-Pb alaşımı (7 MPa);Cu-Pb alloy (7 MPa)
+choice_pb_material_cu_sn;Cu-Sn alaşımı (7 MPa);Cu-Sn alloy (7 MPa)
+choice_pb_material_al_sn;Al-Sn alaşımı (7 MPa);Al-Sn alloy (7 MPa)
+choice_pb_material_al_zn;Al-Zn alaşımı (7 MPa);Al-Zn alloy (7 MPa)
+choice_pb_material_sn_alloy;Sn alaşımı, beyaz metal (5 MPa);Sn alloy, white metal (5 MPa)
+plainbearing_row_BD;Genişlik oranı;Width ratio
+plainbearing_row_U_J;Kayma hızı;Sliding speed
+plainbearing_row_omega_h;Hidrodinamik açısal hız;Hydrodynamic angular velocity
+plainbearing_row_pbar;Ortalama basınç;Mean pressure
+plainbearing_row_T_eff;Etkin sıcaklık;Effective temperature
+plainbearing_row_T_ex;Yağ çıkış sıcaklığı;Oil outlet temperature
+plainbearing_row_T_B;Yatak sıcaklığı;Bearing temperature
+plainbearing_row_eta_eff;Etkin viskozite;Effective viscosity
+plainbearing_row_psi_eff;Etkin göreli açıklık;Effective relative clearance
+plainbearing_row_So;Sommerfeld sayısı;Sommerfeld number
+plainbearing_row_eps;Göreli dış merkezlilik;Relative eccentricity
+plainbearing_row_beta;Yer açısı;Attitude angle
+plainbearing_row_hmin;En küçük film kalınlığı;Minimum film thickness
+plainbearing_row_fpsi;Özgül sürtünme katsayısı;Specific coefficient of friction
+plainbearing_row_f;Sürtünme katsayısı;Coefficient of friction
+plainbearing_row_Pf;Sürtünme gücü;Frictional power
+plainbearing_row_Q3;Hidrodinamik basınçtan yan debi;Side flow from the hydrodynamic pressure
+plainbearing_row_Qp;Besleme basıncından debi;Flow from the feed pressure
+plainbearing_row_Q;Toplam yağ debisi;Total lubricant flow
+plainbearing_row_Re;Reynolds sayısı;Reynolds number
+plainbearing_row_Re_cr;Laminer akışın sınırı;Limit of laminar flow
+plainbearing_row_iterations;Isı dengesinin adımları;Steps of the heat balance
+plainbearing_m_BD;B/D;B/D
+plainbearing_m_U_J;U = |ωJ − ωB| D/2: milin burca göre kayma hızı;U = |ωJ − ωB| D/2: the sliding speed of the shaft against the bush
+plainbearing_m_omega_h;ωh = |ωJ + ωB − 2 ωF|;ωh = |ωJ + ωB − 2 ωF|
+plainbearing_m_pbar;p̄ = F/(D B);p̄ = F/(D B)
+plainbearing_m_T_eff_force;Teff = (Ten + Tex)/2;Teff = (Ten + Tex)/2
+plainbearing_m_T_ex;Tex = Ten + Pf/(ρcp Q), ısı dengesinin yinelemesiyle;Tex = Ten + Pf/(ρcp Q), by iterating the heat balance
+plainbearing_m_T_eff_convection;Teff = TB;Teff = TB
+plainbearing_m_T_B;Pf = kA A (TB − Tamb), ısı dengesinin yinelemesiyle;Pf = kA A (TB − Tamb), by iterating the heat balance
+plainbearing_m_eta_eff;Tablodan: ln η sıcaklıkta doğrusal ara değer;From the table: ln η linear in temperature
+plainbearing_m_eta_eff_extrapolated;Tablonun son iki satırından dışa uzatma, ln η sıcaklıkta doğrusal;Extrapolated from the table's two end rows, ln η linear in temperature
+plainbearing_m_psi_eff;ψeff = ψ + (αB − αJ)(Teff − 20 °C);ψeff = ψ + (αB − αJ)(Teff − 20 °C)
+plainbearing_m_So;So = F ψeff²/(D B ηeff ωh);So = F ψeff²/(D B ηeff ωh)
+plainbearing_m_eps;So’dan: B/D’nin çözüm tablosunda log So üzerinde pchip ara değer;From So: pchip in log So in the table of solutions of the B/D
+plainbearing_m_beta;ε’dan, aynı tablodan;From ε, in the same table
+plainbearing_m_hmin;hmin = D ψeff (1 − ε)/2;hmin = D ψeff (1 − ε)/2
+plainbearing_m_fpsi;f/ψeff = π/(So √(1 − ε²)) + (ε/2) sin β: tüm aralık yağ dolu;f/ψeff = π/(So √(1 − ε²)) + (ε/2) sin β: the whole gap filled
+plainbearing_m_f;f = (f/ψeff) ψeff;f = (f/ψeff) ψeff
+plainbearing_m_Pf;Pf = f F D ωh/2;Pf = f F D ωh/2
+plainbearing_m_Q3;Q3 = D³ ψeff ωh Q3*, Q3* çözüm tablosundan;Q3 = D³ ψeff ωh Q3*, Q3* from the table of solutions
+plainbearing_m_Qp;Qp = D³ ψeff³ pen Qp*/ηeff: yükün karşısında tek delik;Qp = D³ ψeff³ pen Qp*/ηeff: one hole opposite the load
+plainbearing_m_Q;Q = Q3 + Qp;Q = Q3 + Qp
+plainbearing_m_Re;Re = ρ U D ψeff/(2 ηeff), ρ = %s kg/m³ (Eastman Turbo Oil 2380, 15 °C);Re = ρ U D ψeff/(2 ηeff), ρ = %s kg/m³ (Eastman Turbo Oil 2380, 15 °C)
+plainbearing_m_Re_cr;Recr = 41,3 √(1/ψeff);Recr = 41.3 √(1/ψeff)
+plainbearing_m_iterations;"Gevşetme 0,5; bir adım 0,01 K’den az değiştirene dek, en çok 200 adım";Relaxation 0.5, until a step changes less than 0.01 K, at most 200 steps
+plainbearing_check_hmin;En küçük film kalınlığı ≥ sınır;Minimum film thickness ≥ limit
+plainbearing_check_pbar;Ortalama basınç ≤ malzemenin sınırı;Mean pressure ≤ limit of the material
+plainbearing_check_temperature;Yatak sıcaklığı ≤ sınır;Bearing temperature ≤ limit
+plainbearing_check_laminar;Reynolds sayısı ≤ laminer akışın sınırı;Reynolds number ≤ limit of laminar flow
+plainbearing_check_eps_range;Sommerfeld sayısı çözüm tablosunun içinde;Sommerfeld number within the table of solutions
+plainbearing_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+plainbearing_reason_omega;Hidrodinamik açısal hız sıfır: milin, burcun ve yük yönünün devirleri birbirini götürüyor, film yük taşımaz.;The hydrodynamic angular velocity is zero: the speeds of the shaft, the bush and the load direction cancel, the film carries no load.
+plainbearing_reason_psi;Etkin göreli açıklık %s ‰ (etkin sıcaklık %s °C): açıklık sıcakken kapanıyor, film yok.;The effective relative clearance is %s ‰ (effective temperature %s °C): the clearance closes when hot, no film.
+plainbearing_reason_beyond;Sommerfeld sayısı %s, çözüm tablosunun ucunun (%s, ε = 0,98) üstünde: film bu yükü taşıyamıyor.;The Sommerfeld number, %s, is above the end of the table of solutions (%s, ε = 0.98): the film cannot carry this load.
+plainbearing_reason_noconv;Isı dengesi yakınsamadı (%s adım).;The heat balance did not converge (%s steps).
+plainbearing_convection_inputs_msg;Basınçsız yağlamada %s gerekli: ısı dengesi onsuz kurulamaz.;Without pressure feed %s is needed: the heat balance cannot be set up without it.
+plainbearing_convection_inputs_action;%s: girin, %s ile %s %s arasında.;%s: enter it, between %s and %s %s.
+plainbearing_eta_table_msg;Viskozite tablosunda en az iki satır, her sıcaklık bir kez ve sıfırdan büyük viskoziteler olmalı.;The viscosity table needs two rows or more, each temperature once and viscosities above zero.
+plainbearing_eta_table_action;%s: düzeltin, en az iki farklı sıcaklığın viskozitesini girin.;%s: correct it, enter the viscosity at two different temperatures or more.
+plainbearing_dl_width_msg;Besleme deliğinin çapı (%s mm) yatak genişliğinden (%s mm) küçük olmalı.;The diameter of the feed hole (%s mm) must be below the bearing width (%s mm).
+plainbearing_dl_width_action;%s: azaltın, %s mm’nin altına.;%s: decrease it below %s mm.
+plainbearing_omega_zero_msg;Hidrodinamik açısal hız sıfır: milin, burcun ve yük yönünün devirleri birbirini götürüyor, film yük taşımaz (ISO 7902-1:2026, (17)).;The hydrodynamic angular velocity is zero: the speeds of the shaft, the bush and the load direction cancel, the film carries no load (ISO 7902-1:2026, (17)).
+plainbearing_omega_zero_action;%s: artırın (en çok %s rpm) ya da burcun veya yük yönünün devrini değiştirin.;%s: increase it (at most %s rpm), or change the speed of the bush or of the load direction.
+plainbearing_psi_eff_msg;Etkin göreli açıklık %s ‰ (etkin sıcaklık %s °C): burç milden az genleşiyor ve açıklık sıcakken kapanıyor.;The effective relative clearance is %s ‰ (effective temperature %s °C): the bush expands less than the shaft and the clearance closes when hot.
+plainbearing_psi_eff_action;%s: artırın (en çok %s ‰) ya da burcun ısıl genleşme katsayısını milinkine yaklaştırın.;%s: increase it (at most %s ‰), or bring the bush's thermal expansion coefficient closer to the shaft's.
+plainbearing_eps_beyond_msg;Sommerfeld sayısı %s, çözüm tablosunun ucunun (%s, ε = 0,98) üstünde: film bu yükü taşıyamıyor.;The Sommerfeld number, %s, is above the end of the table of solutions (%s, ε = 0.98): the film cannot carry this load.
+plainbearing_eps_beyond_action;"%s: azaltın, en çok yaklaşık %s N; ya da %s: artırın.";%s: decrease it to about %s N at most, or increase %s.
+plainbearing_no_convergence_msg;Isı dengesi %s adımda yakınsamadı.;The heat balance did not converge in %s steps.
+plainbearing_no_convergence_action;"%s: azaltın; ya da %s: azaltın.";%s: decrease it, or decrease %s.
+plainbearing_eta_extrapolated_msg;Etkin sıcaklık %s °C, viskozite tablosunun (%s–%s °C) dışında: viskozite tablonun son iki satırından dışa uzatıldı.;The effective temperature, %s °C, lies outside the viscosity table (%s–%s °C): the viscosity is extrapolated from the table's two end rows.
+plainbearing_eta_extrapolated_action;%s: %s °C’yi kapsayan bir satır ekleyin.;%s: add a row that covers %s °C.
+plainbearing_hlim_cell_msg;"Yatak (D = %s mm, U = %s m/s), ISO 7902-3:2026, Tablo 2’nin varsayılan 7 µm’yi veren hücresinin (24 < D ≤ 63 mm, 10 < U ≤ 30 m/s) dışında; 7 µm yine de kullanıldı.";"The bearing (D = %s mm, U = %s m/s) lies outside the cell of ISO 7902-3:2026, Table 2 that gives the default 7 µm (24 < D ≤ 63 mm, 10 < U ≤ 30 m/s); 7 µm is used all the same."
+plainbearing_hlim_cell_action;%s: tablonun bu yatağa düşen değerini girin (%s ile %s µm arasında).;%s: enter the value of the table for this bearing (between %s and %s µm).
+plainbearing_hmin_msg;En küçük film kalınlığı %s µm, sınırın (%s µm) altında.;The minimum film thickness, %s µm, is below the limit of %s µm.
+plainbearing_hmin_action_up;"%s: artırın (en çok %s ‰) ya da %s: artırın; en küçük film kalınlığı en az %s µm olsun.";%s: increase it (at most %s ‰), or increase %s, until the minimum film thickness is at least %s µm.
+plainbearing_hmin_action_down;"%s: azaltın (en az %s ‰) ya da %s: artırın; en küçük film kalınlığı en az %s µm olsun. Bu yükte daha küçük açıklık filmi kalınlaştırır.";%s: decrease it (to at least %s ‰), or increase %s, until the minimum film thickness is at least %s µm. At this load a smaller clearance thickens the film.
+plainbearing_pbar_msg;Ortalama basınç %s MPa, malzemenin sınırının (%s MPa) üstünde.;The mean pressure, %s MPa, is above the limit of the material (%s MPa).
+plainbearing_pbar_action;"%s: artırın, en az %s mm (en çok %s mm); ya da sınırı daha yüksek bir malzeme seçin (%s).";%s: increase it to at least %s mm (at most %s mm), or choose a material with a higher limit (%s).
+plainbearing_temperature_msg;Yatak sıcaklığı %s °C, sınırın (%s °C) üstünde.;The bearing temperature, %s °C, is above its limit of %s °C.
+plainbearing_temperature_force_action;"%s: artırın (en çok %s MPa), daha çok yağ ısıyı taşısın; ya da %s: azaltın (en az %s °C).";"%s: increase it (at most %s MPa), so that more oil carries the heat away; or decrease %s (at least %s °C)."
+plainbearing_temperature_convection_action;"%s: basınçlı yağlamayı seçin, yağ ısıyı taşısın; ya da %s: artırın (en çok %s m²).";"%s: choose force feed, so that the oil carries the heat away; or increase %s (at most %s m²)."
+plainbearing_laminar_msg;Reynolds sayısı %s, laminer akışın sınırının (%s) üstünde.;The Reynolds number, %s, is above the limit of laminar flow (%s).
+plainbearing_laminar_action;"%s: azaltın, aynı viskozitede yaklaşık %s ‰ (en az %s ‰); ya da %s: azaltın.";"%s: decrease it, at the same viscosity to about %s ‰ (at least %s ‰); or decrease %s."
+plainbearing_laminar_speed_action;"%s: azaltın, aynı viskozitede yaklaşık %s rpm; açıklık tek başına yetmez (%s en az %s ‰).";"%s: decrease it, at the same viscosity to about %s rpm; the clearance alone does not suffice (%s at least %s ‰)."
+plainbearing_headline;En küçük film kalınlığı;Minimum film thickness
+plainbearing_summary_force;"En küçük film kalınlığı %s µm, göreli dış merkezlilik %s; yağ çıkışı %s °C, sürtünme gücü %s W, yağ debisi %s L/min.";"Minimum film thickness %s µm, relative eccentricity %s; oil outlet %s °C, frictional power %s W, lubricant flow %s L/min."
+plainbearing_summary_convection;"En küçük film kalınlığı %s µm, göreli dış merkezlilik %s; yatak sıcaklığı %s °C, sürtünme gücü %s W.";"Minimum film thickness %s µm, relative eccentricity %s; bearing temperature %s °C, frictional power %s W."
+plainbearing_summary_none;Film hesaplanamadı: %s;The film could not be computed: %s
+plainbearing_set_label;%s: planet yatağı kaymalı yatak olsaydı (deneme);%s: the planet bearing as if it were a plain bearing (a trial)
+plainbearing_fig_title;Film basıncı;Film pressure
+plainbearing_fig_phi;En geniş aralıktan açı φ [°];Angle φ from the widest gap [°]
+plainbearing_fig_p;Basınç p [MPa];Pressure p [MPa]
+plainbearing_fig_h;Film kalınlığı h [µm];Film thickness h [µm]
+plainbearing_fig_p_legend;Orta düzlemde basınç;Pressure in the middle plane
+plainbearing_fig_h_legend;Film kalınlığı;Film thickness
+plainbearing_howto_1;Yatağın çapını, genişliğini ve 20 °C’deki göreli açıklığını, yükü ve milin, burcun ve yük yönünün devirlerini girin.;Enter the diameter, the width and the relative clearance at 20 °C of the bearing, the load and the speeds of the shaft, the bush and the load direction.
+plainbearing_howto_2;"Isının atılmasını seçin: zorlamalı beslemede yağ taşır (giriş sıcaklığı, basınç, delik çapı); basınçsız yağlamada gövde konveksiyonla atar (yüzey, ısı geçiş katsayısı ve çevre sıcaklığı gerekli).";"Choose how the heat leaves: with force feed the oil carries it (inlet temperature, pressure, hole diameter); without pressure the housing sheds it by convection (its surface, the heat transfer coefficient and the ambient temperature are needed)."
+plainbearing_howto_3;"Viskozite tablosu sıcaklığa göre dinamik viskoziteyi verir; ara değer ln η’da doğrusaldır. Tablo, beklenen etkin sıcaklığı kapsamalı.";"The viscosity table gives the dynamic viscosity against temperature; between rows ln η is linear. The table should cover the expected effective temperature."
+plainbearing_howto_4;Ana sonuç en küçük film kalınlığıdır. Çizim, işletmedeki dış merkezlilikte orta düzlemin basıncını ve film kalınlığını gösterir.;The main result is the minimum film thickness. The drawing shows the pressure in the middle plane and the film thickness at the operating eccentricity.
+plainbearing_howto_5;Tasarımdan al, her planet kademesinin planet yatağını kaymalı yatak olsaydı diye dener: pim çapı, makara boyu genişlik olarak, yatak yükü ve planetin taşıyıcıya göre devri gelir. Bu bir denemedir: tasarım makaralı rulmanını korur, deneme tasarımı değiştirmez.;Take from the design tries the planet bearing of each planetary stage as if it were a plain bearing: the pin diameter, the roller length as the width, the bearing load and the planet's speed relative to the carrier come in. It is a trial: the design keeps its roller bearing and the trial changes nothing in it.
+plainbearing_sources_1;"Film: ISO 7902-1:2026, Reynolds denklemi (1) ve sınır koşulları, 5.3 (Reynolds/Gümbel kavitasyon koşulu); çözüm uygulamanın sonlu farklarıdır (kırmızı–siyah SOR, 144 × 24 ızgara, yarım genişlik).";"Film: ISO 7902-1:2026, the Reynolds equation (1) and its boundary conditions, 5.3 (the Reynolds/Gümbel cavitation condition); the solution is the app's finite differences (red–black SOR, 144 × 24 grid over the half width)."
+plainbearing_sources_2;İşletme durumu: ISO 7902-1:2026, Sommerfeld sayısı (4), sürtünme (5)–(8), debi (9)–(12), ısı dengesi 7.4 ((13), (14)), en küçük film kalınlığı (15), ortalama basınç (16), açısal hız (17), etkin açıklık (21), (23), laminer akış (3).;Operating state: ISO 7902-1:2026, Sommerfeld number (4), friction (5)–(8), flow (9)–(12), heat balance 7.4 ((13), (14)), minimum film thickness (15), mean pressure (16), angular velocity (17), effective clearance (21), (23), laminar flow (3).
+plainbearing_sources_3;Besleme deliğinin debisi: ISO 7902-2:2020, (6), yükün karşısında tek delik.;Flow of the feed hole: ISO 7902-2:2020, (6), one hole opposite the load.
+plainbearing_sources_4;Sınırlar: ISO 7902-3:2026, Tablo 2 (en küçük film kalınlığı), Tablo 3 (ortalama basınç), Tablo 4 (sıcaklık).;Limits: ISO 7902-3:2026, Table 2 (minimum film thickness), Table 3 (mean pressure), Table 4 (temperature).
+plainbearing_sources_5;Bağımsız denetim: ISO 7902-2:2020, Tablo 3 (B/D 1) ve Tablo 5 (B/D 0,5), 360° yatak, ε 0,6 ve 0,8: So, β, f’/ψ ve Q3* %1,5 içinde.;Independent check: ISO 7902-2:2020, Table 3 (B/D 1) and Table 5 (B/D 0.5), 360° bearing, ε 0.6 and 0.8: So, β, f’/ψ and Q3* within 1.5 %.
+plainbearing_sources_6;Bağımsız denetim: ISO 7902-1:2026, Ek A, Örnek 1, zorlamalı besleme, Tablo A.4, 4. adım. Örneğin verisi 70 °C sıcaklık sınırı koyar, sonucu ise yaklaşık 74,9 °C’lik çıkışı sınırın altında sayar: ikisi uyuşmaz. Varsayılan sınır ISO 7902-3’ün 100 °C’sidir.;Independent check: ISO 7902-1:2026, Annex A, Example 1, force feed, Table A.4, step 4. The data of the example set a temperature limit of 70 °C, while its result counts an outlet of about 74.9 °C as below the limit: the two do not agree. The default limit is the 100 °C of ISO 7902-3.
+plainbearing_sources_7;"Yağ: Eastman Turbo Oil 2380 ürün föyü (adres girdinin kaynağında); viskozite ile sıcaklık ilişkisi ASTM D341 (Walther). Yoğunluğu Reynolds sayısında da kullanılır.";"Oil: the Eastman Turbo Oil 2380 data sheet (address in the input's source); viscosity against temperature by ASTM D341 (Walther). Its density also enters the Reynolds number."
+plainbearing_formula_1;\frac{\partial}{\partial\varphi}\left(H^3\frac{\partial P}{\partial\varphi}\right) + \left(\frac{D}{B}\right)^2\frac{\partial}{\partial Z}\left(H^3\frac{\partial P}{\partial Z}\right) = 6\,\frac{\partial H}{\partial\varphi},\quad H = 1 + \varepsilon\cos\varphi,\quad P = \frac{p\,\psi_{eff}^2}{\eta_{eff}\,\omega_h} \ge 0;\frac{\partial}{\partial\varphi}\left(H^3\frac{\partial P}{\partial\varphi}\right) + \left(\frac{D}{B}\right)^2\frac{\partial}{\partial Z}\left(H^3\frac{\partial P}{\partial Z}\right) = 6\,\frac{\partial H}{\partial\varphi},\quad H = 1 + \varepsilon\cos\varphi,\quad P = \frac{p\,\psi_{eff}^2}{\eta_{eff}\,\omega_h} \ge 0
+plainbearing_formula_2;So = \frac{F\,\psi_{eff}^2}{D\,B\,\eta_{eff}\,\omega_h},\quad \omega_h = |\omega_J + \omega_B - 2\,\omega_F|,\quad h_{min} = \frac{D\,\psi_{eff}}{2}\,(1 - \varepsilon);So = \frac{F\,\psi_{eff}^2}{D\,B\,\eta_{eff}\,\omega_h},\quad \omega_h = |\omega_J + \omega_B - 2\,\omega_F|,\quad h_{min} = \frac{D\,\psi_{eff}}{2}\,(1 - \varepsilon)
+plainbearing_formula_3;\frac{f}{\psi_{eff}} = \frac{\pi}{So\,\sqrt{1 - \varepsilon^2}} + \frac{\varepsilon}{2}\,\sin\beta,\quad P_f = f\,F\,\frac{D}{2}\,\omega_h;\frac{f}{\psi_{eff}} = \frac{\pi}{So\,\sqrt{1 - \varepsilon^2}} + \frac{\varepsilon}{2}\,\sin\beta,\quad P_f = f\,F\,\frac{D}{2}\,\omega_h
+plainbearing_formula_4;Q = D^3\,\psi_{eff}\,\omega_h\,Q_3^* + \frac{D^3\,\psi_{eff}^3\,p_{en}}{\eta_{eff}}\,Q_p^*,\quad Q_p^* = \frac{\pi\,(1 + \varepsilon)^3}{48\,\ln(B/d_L)\,q_L};Q = D^3\,\psi_{eff}\,\omega_h\,Q_3^* + \frac{D^3\,\psi_{eff}^3\,p_{en}}{\eta_{eff}}\,Q_p^*,\quad Q_p^* = \frac{\pi\,(1 + \varepsilon)^3}{48\,\ln(B/d_L)\,q_L}
+plainbearing_formula_5;q_L = 1.204 + 0.368\,\frac{d_L}{B} - 1.046\left(\frac{d_L}{B}\right)^2 + 1.942\left(\frac{d_L}{B}\right)^3;q_L = 1.204 + 0.368\,\frac{d_L}{B} - 1.046\left(\frac{d_L}{B}\right)^2 + 1.942\left(\frac{d_L}{B}\right)^3
+plainbearing_formula_6;T_{ex} = T_{en} + \frac{P_f}{\rho c_p\,Q},\quad T_{eff} = \frac{T_{en} + T_{ex}}{2};T_{ex} = T_{en} + \frac{P_f}{\rho c_p\,Q},\quad T_{eff} = \frac{T_{en} + T_{ex}}{2}
+plainbearing_formula_7;P_f = k_A\,A\,(T_B - T_{amb}),\quad T_{eff} = T_B;P_f = k_A\,A\,(T_B - T_{amb}),\quad T_{eff} = T_B
+plainbearing_formula_8;\psi_{eff} = \psi + (\alpha_B - \alpha_J)(T_{eff} - 20),\quad Re = \frac{\rho\,U\,D\,\psi_{eff}}{2\,\eta_{eff}} \le Re_{cr} = 41.3\,\sqrt{1/\psi_{eff}};\psi_{eff} = \psi + (\alpha_B - \alpha_J)(T_{eff} - 20),\quad Re = \frac{\rho\,U\,D\,\psi_{eff}}{2\,\eta_{eff}} \le Re_{cr} = 41.3\,\sqrt{1/\psi_{eff}}
+plainbearing_scope_1;"360° radyal kaymalı yatak: laminer akış, rijit ve eksenleri hizalı; yükün yönü ve devirler sabit.";"360° plain journal bearing: laminar flow, rigid and with aligned axes; the load direction and the speeds constant."
+plainbearing_scope_2;"Kavitasyonda basınç sıfıra kırpılır (Reynolds/Gümbel); kütleyi koruyan kavitasyon modeli yoktur. Sürtünme tüm aralığın yağ dolu olduğu kabulüyle hesaplanır (ISO 7902-1’in f’/ψ’si).";"In the cavitation zone the pressure is clipped to zero (Reynolds/Gümbel); there is no mass-conserving cavitation model. The friction takes the whole gap as filled (the f’/ψ of ISO 7902-1)."
+plainbearing_scope_3;"Isı dengesi tek yoldan: ya bütün ısıyı yağ taşır ya gövde atar; ikisi birlikte hesaplanmaz.";"The heat balance takes one path: either the oil carries all the heat or the housing sheds it; the two together are not computed."
+plainbearing_scope_4;Tasarımdan gelen takım bir denemedir: tasarımın planet yatağı makaralı rulmandır ve bu sayfa tasarımı değiştirmez.;The set from the design is a trial: the design's planet bearing is a roller bearing and this page does not change the design.
+plainbearing_cov_1_item;"360° radyal yatak, laminer, rijit, eksenleri hizalı; sonlu farklarla Reynolds çözümü";"360° journal bearing, laminar, rigid, aligned axes; finite-difference solution of the Reynolds equation"
+plainbearing_cov_2_item;ISO 7902-1 ısı dengesi: zorlamalı besleme (yükün karşısında tek delik) ve konveksiyon;The heat balance of ISO 7902-1: force feed (one hole opposite the load) and convection
+plainbearing_cov_3_item;Viskozite tablosunun dışında dışa uzatma;Extrapolation beyond the viscosity table
+plainbearing_cov_3_reason;"Tablonun son iki satırından ln η doğrusal uzatılır ve uyarı verilir; sonuç ölçüme dayanmaz. Tabloya o sıcaklığın satırını ekleyin.";"ln η is extended linearly from the table's two end rows, with a warning; the result rests on no measurement. Add a row for that temperature to the table."
+plainbearing_cov_4_item;"Kısmi yay, çok loblu ve eğik pabuçlu yataklar; başka besleme oluğu biçimleri";"Partial arc, multi-lobe and tilting-pad bearings; other forms of feed groove"
+plainbearing_cov_4_reason;Çözüm tablosu yalnız 360° yatağı, debi yalnız yükün karşısındaki tek deliği kapsar.;The table of solutions covers the 360° bearing only, the flow the one hole opposite the load only.
+plainbearing_cov_5_item;Eksen kaçıklığı, elastik şekil değişimi, türbülans, dinamik katsayılar ve kararlılık;Misalignment, elastic deformation, turbulence, dynamic coefficients and stability
+plainbearing_cov_5_reason;"Yatak rijit, hizalı ve laminer kabul edilir; türbülans yalnız Reynolds sayısının kontrolüyle işaretlenir.";"The bearing is taken as rigid, aligned and laminar; turbulence is only flagged by the check of the Reynolds number."

@@ -3,65 +3,24 @@ function in = toLegacyInputs(S)
 %   in = gbd.arch.m1.toLegacyInputs(S)
 %
 %   S holds the parameter values with the parameter ids as field names
-%   (gbd.params.Registry toStruct). in starts from legacy rgb_inputs(), the verified
-%   step 1.3 inputs and assumptions, and takes from S:
-%     T_PT      = T_design_Nm, the design torque max(T_TO, T_lim)           [N·m]
-%     P         = T_design_Nm 2 pi n_out_rpm/60, the design power           [W]
-%                 (the take-off power while no torque limit is above T_TO)
-%     K_over    = K_transient
-%     n_PT      = n_out_rpm,  n_prop = n_prop_rpm,  i_target = n_PT/n_prop
-%     T_prop    = P/(2 pi n_prop/60)                                        [N·m]
-%     M_gyro    = M_gyro_Nm,  m_prop = prop_mass_kg,  Ip_prop = prop_Ip_kgm2,
-%     thrust    = thrust_N; the thrust column of thrust_spectrum is scaled by
-%                 thrust_N/20000 N, the legacy spectrum being that of 20 kN
-%     N_list    = unique(planet_counts): each planet count once, ascending (a repeated
-%                 count would be searched twice); Kgam = interp1([3 4 5],
-%                 [1.00 1.15 1.19], N_list) (the K_gamma table of rgb_inputs)
-%     L10_req   = L10_req_h
-%     f.sHlim1 = f.sHlim2 = the contact fatigue limit in the gear_steel id
-%                 (carb_1500: 1500 MPa, carb_1300: 1300 MPa)
-%     m_max     = m_max_kg,  SH_min,  SF_min
-%   Every other field keeps its rgb_inputs value. With the values of the
-%   turboprop-from-turboshaft study, in equals rgb_inputs() exactly.
-%
-%   The derived values T_design_Nm and M_gyro_Nm are used as S holds them, so S must
-%   come from one registry (its derived values agree with its inputs); the ratio and
-%   the torques computed here follow from the speeds and T_design_Nm in S.
-%   Error gbd:m1:steel when gear_steel names no contact fatigue limit.
+%   (gbd.params.Registry toStruct). in is gbd.arch.baseInputs(S), the mapping of the
+%   parameters onto legacy rgb_inputs() that every architecture shares (torques, speeds,
+%   propeller loads, planet counts, bearing life, gear steel and criteria; its header
+%   lists them), with the tooth-count search ranges of M1 from rgb_inputs: z1_range,
+%   u1_range, zs_range and zp_range, and the helix angle of the first stage from
+%   stage1_tooth (gbd.arch.stage.helixAngle): 'helical' gives rgb_inputs.beta1 (15 deg),
+%   'spur' gives 0. A spur first stage changes nothing else: its other factors are those
+%   of the helical stage (rgb_inputs), as the trace of M1 says. Its fields stand in the order of
+%   rgb_inputs. With the values of the turboprop-from-turboshaft study, in equals
+%   rgb_inputs() exactly.
+%   Errors: gbd:arch:steel when gear_steel names no gear steel grade,
+%   gbd:arch:tooth when stage1_tooth is neither 'helical' nor 'spur'.
 
 base = rgb_inputs();
-in = base;
-
-% Torques, power and speeds
-in.n_PT = S.n_out_rpm;
-in.n_prop = S.n_prop_rpm;
-in.i_target = in.n_PT / in.n_prop;
-in.T_PT = S.T_design_Nm;
-in.P = in.T_PT * (in.n_PT * 2 * pi / 60);
-in.T_prop = in.P / (in.n_prop * 2 * pi / 60);
-in.K_over = S.K_transient;
-
-% Propeller loads
-in.M_gyro = S.M_gyro_Nm;
-in.m_prop = S.prop_mass_kg;
-in.Ip_prop = S.prop_Ip_kgm2;
-in.thrust = S.thrust_N;
-in.thrust_spectrum(:, 2) = base.thrust_spectrum(:, 2) * (S.thrust_N / base.thrust);
-
-% Planet counts (each once, ascending) and their load sharing factors
-in.N_list = reshape(unique(S.planet_counts), 1, []);
-in.Kgam = interp1(base.N_list, base.Kgam, in.N_list);
-
-% Bearing life, gear steel and criteria
-in.L10_req = S.L10_req_h;
-tok = regexp(char(S.gear_steel), '^carb_(\d+)$', 'tokens', 'once');
-if isempty(tok)
-    error('gbd:m1:steel', 'gear_steel = %s names no contact fatigue limit (carb_1500 or carb_1300).', ...
-        char(S.gear_steel));
+in = gbd.arch.baseInputs(S);
+for f = {'z1_range', 'u1_range', 'zs_range', 'zp_range'}
+    in.(f{1}) = base.(f{1});
 end
-in.f.sHlim1 = str2double(tok{1});
-in.f.sHlim2 = in.f.sHlim1;
-in.m_max = S.m_max_kg;
-in.SH_min = S.SH_min;
-in.SF_min = S.SF_min;
+in.beta1 = gbd.arch.stage.helixAngle(S.stage1_tooth);
+in = orderfields(in, base);
 end

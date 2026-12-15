@@ -2,12 +2,17 @@ classdef RunTest < matlab.unittest.TestCase
 %RUNTEST The top-level run API gbd.run and the summary text gbd.report.summaryText.
 %   The first three tests cover the study run, a conflict that blocks the run and the
 %   mass in the summary. The others cover both input forms
-%   (registry and struct), the revision, the sources of the values (res.sources, which
+%   (registry and struct), the study with either propeller axis allowed (axis_layout
+%   'any'), the revision, the sources of the values (res.sources, which
 %   the generated script names), every way a run stops before or in M1 (each
-%   with its Turkish and English message), the English summary, the number formats of
-%   the summary (each language's, or a decimal point for the report), a planet count
-%   without a design within the mass limit and an invalid language (shared study run of the
-%   class setup).
+%   with its Turkish and English message; a value the parameter model refuses in
+%   English words), the English summary, the number formats of the summary (each
+%   language's, or a decimal point for the report), the lines of the study's summary as
+%   the description of M1 gives them, the summary of an automatic run of stand-ins (its
+%   candidates, no safety factor or axis offset of a stand-in), a planet count without a
+%   design within the mass limit, an invalid language (shared study run of the class
+%   setup) and the T56-A-1 case (the shaft safety its summary names, the notice of an
+%   aeroplane above CS 23).
 
     properties
         Reg     % study registry
@@ -32,9 +37,12 @@ classdef RunTest < matlab.unittest.TestCase
             S = tc.Reg.toStruct(); S.n_prop_rpm = 1750;
             res = gbd.run(S);
             tc.verifyFalse(res.ok);
-            tc.verifySubstring(res.message, 'M_tip');
-            tc.verifySubstring(res.message_en, 'M_tip');
-            tc.verifySubstring(res.message, 'n_prop_rpm');
+            % the inputs by their labels, never by their ids
+            tc.verifySubstring(res.message, labelOf('M_tip_max', 'tr'));
+            tc.verifySubstring(res.message_en, labelOf('M_tip_max', 'en'));
+            tc.verifySubstring(res.message, labelOf('n_prop_rpm', 'tr'));
+            tc.verifySubstring(res.message_en, labelOf('n_prop_rpm', 'en'));
+            tc.verifyEmpty(rawIds(res.message, 'tr')); tc.verifyEmpty(rawIds(res.message_en, 'en'));
         end
 
         function testSummaryHasMass(tc)
@@ -65,6 +73,21 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifyEqual(res.revision, nnz(~strcmp({defs.kind}, 'derived')));
         end
 
+        function testEitherAxisRunsTheStudy(tc)
+            % axis_layout 'any' asks for no particular axis: the study's M1 still runs,
+            % the screening passes its axis and M1, and the design is the study's
+            reg = studyRegistry();
+            reg.set('axis_layout', 'any');
+            tc.assertEmpty(reg.conflicts());
+            res = gbd.run(reg);
+            tc.assertTrue(res.ok, res.message_en);
+            tc.verifyEqual(res.R.best.mass.total, 78.71, 'AbsTol', 0.01);
+            e = entryOf(res.trace, 'arch.screen');
+            tc.verifyEqual(valueOf(e.outputs, 'axis_ok,M1'), 1);
+            tc.verifyEqual(valueOf(e.outputs, 'pass,M1'), 1);
+            tc.verifyTrue(all([e.checks.pass]));
+        end
+
         function testSourcesOfParameters(tc)
             % the source of every value at run time (the generated script names them)
             res = tc.Study;
@@ -91,16 +114,20 @@ classdef RunTest < matlab.unittest.TestCase
             res = gbd.run(reg);
             tc.verifyFalse(res.ok);
             tc.verifyEqual(res.revision, reg.revision());
-            tc.verifySubstring(res.message, 'M_tip_max');
+            tc.verifySubstring(res.message, labelOf('M_tip_max', 'tr'));
             tc.verifyEmpty(res.R);
             tc.verifyEmpty(res.trace);
             % both messages list the input in conflict and the inputs it conflicts with
+            % (each by its label)
             C = reg.conflicts();
-            ids = strjoin([{C(1).id}, C(1).with], ', ');
-            tc.verifySubstring(res.message, ['- ' ids ': ']);
-            tc.verifySubstring(res.message_en, ['- ' ids ': ']);
-            tc.verifySubstring(res.message, 'h_cruise_m');          % named only in that list
+            ids = [{C(1).id}, C(1).with];
+            tc.verifySubstring(res.message, ['- ' strjoin(cellfun(@(id) labelOf(id, 'tr'), ids, ...
+                'UniformOutput', false), ', ') ': ']);
+            tc.verifySubstring(res.message_en, ['- ' strjoin(cellfun(@(id) labelOf(id, 'en'), ids, ...
+                'UniformOutput', false), ', ') ': ']);
+            tc.verifySubstring(res.message, labelOf('h_cruise_m', 'tr'));   % named only in that list
             tc.verifyFalse(contains(C(1).msg_tr, 'h_cruise_m'));
+            tc.verifyEmpty(rawIds(res.message, 'tr')); tc.verifyEmpty(rawIds(res.message_en, 'en'));
         end
 
         % ---- stops before M1
@@ -127,9 +154,9 @@ classdef RunTest < matlab.unittest.TestCase
             S = tc.Reg.toStruct(); S.D_prop_m = [];
             res = gbd.run(S);
             tc.verifyFalse(res.ok);
-            tc.verifySubstring(res.message, 'D_prop_m');
+            tc.verifySubstring(res.message, ['boş girdiler: ' labelOf('D_prop_m', 'tr') '.']);
             tc.verifySubstring(res.message, '1. adım');
-            tc.verifySubstring(res.message_en, 'D_prop_m');
+            tc.verifySubstring(res.message_en, ['blank inputs: ' labelOf('D_prop_m', 'en') '.']);
             tc.verifySubstring(res.message_en, 'Step 1');
             tc.verifyEmpty(res.R);
             tc.verifyEmpty(res.trace);
@@ -144,6 +171,8 @@ classdef RunTest < matlab.unittest.TestCase
 
         % ---- stop inside M1
         function testM1FailureReturnsItsMessages(tc)
+            % the forced run ends with M1's own message; its trace holds the three shared
+            % entries, the screening and M1's entries up to the stop
             reg = studyRegistry(); reg.set('m_max_kg', 60);
             res = gbd.run(reg);
             tc.verifyFalse(res.ok);
@@ -153,7 +182,7 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifyEqual(res.message, msg);
             tc.verifyEqual(res.message_en, msg_en);
             tc.verifyEmpty(res.R);
-            tc.verifyEqual(numel(res.trace), numel(rec.entries()));
+            tc.verifyEqual(numel(res.trace), numel(rec.entries()) + 4);
             tc.verifyEqual(gbd.report.summaryText(res, 'tr'), msg);
             tc.verifyEqual(gbd.report.summaryText(res, 'en'), msg_en);
         end
@@ -172,7 +201,9 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifySubstring(txt, comma(sprintf('%.2f', minSH(b))));
             tc.verifySubstring(txt, comma(sprintf('%.2f', minSF(b))));
             tc.verifySubstring(txt, comma(sprintf('%.2f kg', b.mass.total)));
-            tc.verifyFalse(contains(txt, 'kütle sınırı içinde tasarım yok'));
+            for w = {'diş takımı yok', 'geçerli tasarım yok', 'sınırlar içinde tasarım yok'}   % every group has a design
+                tc.verifyFalse(contains(txt, w{1}), w{1});
+            end
         end
 
         function testSummaryWithDecimalPoint(tc)
@@ -207,21 +238,212 @@ classdef RunTest < matlab.unittest.TestCase
             end
         end
 
+        function testSummaryLinesOfTheStudy(tc)
+            % the lines before the first heading, which the card of the app shows: the
+            % architecture with its label, the tooth counts and the modules as the
+            % description of M1 gives them (the catalog's fixed handle), the axis offset
+            % of the offset first stage, the total mass, the lowest gear safety factors
+            % and the shaft safety nearest to its limit (from layout.shafts); then, under
+            % the heading of the selected design of each group, its mass for each planet
+            % count of M1 (the N = 5 row the selected 78.71 kg, not the lightest 78.52 kg
+            % of that count)
+            res = tc.Study;
+            C = gbd.arch.catalog();
+            M1 = C(strcmp({C.code}, 'M1'));
+            tc.verifyEqual(func2str(M1.describe), 'gbd.arch.m1.describe');
+            tc.verifyEqual(func2str(M1.draw), 'gbd.viz.drawM1');
+            b = res.R.best;
+            d = gbd.arch.m1.describe(b, 'tr');
+            comma = @(s) strrep(s, '.', ',');
+            tc.verifyEqual(d.name, 'M1, kaçık helisel birinci kademe + planet kademesi');
+            tc.verifyEqual(d.short, 'kaçık birinci kademe + planet');
+            tc.verifyEqual(d.teeth, sprintf('z_1/z_2 = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', ...
+                b.t.z1, b.t.z2, b.t.zs, b.t.zp, b.t.zr, b.t.N));
+            tc.verifyEqual(d.modules, comma(sprintf('m_n = %.2f mm · m = %.2f mm', b.s1.mn, b.s2.m)));
+            tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
+            tc.verifyEqual([d.offset, d.ratio], [b.s1.g.a, b.t.i]);
+            tc.verifyEqual(gbd.arch.m1.describe(b, 'en').name, 'M1, offset helical first stage + planetary stage');
+            [~, rows] = gbd.report.summaryText(res, 'tr');
+            T = gbd.ui.str('tr');
+            tc.verifyEqual(rows(1:8, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, ...
+                T.sum_offset, T.sum_mass, T.sum_safety, T.sum_shaft_safety, T.sum_per_group});
+            tc.verifyEqual(rows(1:5, 2)', {[d.name ' · ' gbd.arch.labelWord('M1', 'tr')], d.teeth, d.modules, ...
+                comma(sprintf('%.2f mm', b.s1.g.a)), comma(sprintf('%.2f kg', b.mass.total))});
+            tc.verifyEqual(rows{6, 2}, sprintf(T.sum_safety_value, comma(sprintf('%.2f', minSH(b))), ...
+                comma(sprintf('%.2f', minSF(b)))));
+            [name, shaft, value, limit] = lowestShaft(b, res.R.in);
+            tc.verifyEqual(rows{7, 2}, sprintf(T.sum_shaft_value, T.(['sum_shaft_' shaft]), name, ...
+                comma(sprintf('%.3f', value)), comma(sprintf('%g', limit))));
+            tc.verifyEqual(rows(9:end, 1)', {'  N = 3', '  N = 4', '  N = 5'});
+            tc.verifyFalse(any(strcmp(rows(:, 1), T.sum_architectures)));     % a forced run
+            % the heading names the selected design of each group
+            tc.verifyEqual(T.sum_per_group, 'Gruplara göre seçilen tasarım');
+            tc.verifyEqual(gbd.ui.str('sum_per_group', 'en'), 'Selected design per group');
+            tc.verifyEqual(rows(11, :), {'  N = 5', '78,71 kg'});
+            N5 = arrayfun(@(D) D.t.N == 5, res.R.designs);
+            tc.verifyLessThan(min(arrayfun(@(D) D.mass.total, res.R.designs(N5))), 78.53);   % the lightest N = 5 is 78.52 kg
+            [txt, rows] = gbd.report.summaryText(res, 'en');
+            tc.verifySubstring(txt, sprintf('Selected design per group:\n  N = 3: '));
+            tc.verifyEqual(rows(11, :), {'  N = 5', '78.71 kg'});
+        end
+
+        function testRefusedValueInEnglish(tc)
+            % a value the parameter model refuses: the English message says in English
+            % what the input takes, from the kind of its definition (a finite real
+            % number, a row of them, one of the listed choices), with no Turkish letter;
+            % the Turkish one keeps the registry's text
+            S = tc.Reg.toStruct(); S.n_prop_rpm = 'fast';
+            res = gbd.run(S);
+            tc.verifyFalse(res.ok); tc.verifyEmpty(res.trace);
+            tc.verifyEqual(res.message_en, 'Invalid value (n_prop_rpm): expected a finite real number.');
+            tc.verifyEmpty(regexp(res.message_en, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
+            tc.verifyEqual(res.message, 'Geçersiz değer (n_prop_rpm): n_prop_rpm için geçersiz değer; beklenen: sonlu bir gerçel sayı.');
+            S = tc.Reg.toStruct(); S.stage1_tooth = 'double_helical';
+            res = gbd.run(S);
+            tc.verifyEqual(res.message_en, 'Invalid value (stage1_tooth): expected one of the listed choices: helical, spur.');
+            S = tc.Reg.toStruct(); S.planet_counts = {3, 4};
+            res = gbd.run(S);
+            tc.verifyEqual(res.message_en, 'Invalid value (planet_counts): expected a row of finite real numbers.');
+            S = tc.Reg.toStruct(); S.P_TO_kW = NaN;               % a required number not given
+            res = gbd.run(S);
+            tc.verifyEqual(res.message_en, 'Invalid value (P_TO_kW): expected a finite real number.');
+        end
+
+        function testT56CaseNamesTheShaftAndTheManoeuvre(tc)
+            % the T56-A-1 inputs (power, speeds, torque limit, propeller, thrust, MTOW)
+            % with a spur first stage, forced to M1: the summary names the shaft safety
+            % nearest to its limit, and the notice on the study's fixed assumptions adds
+            % that its gyroscopic manoeuvre is a CS 23 rule, as the MTOW of 56,000 kg is
+            % above the 8,618 kg of that code. With the 1P moment scaled with the
+            % propeller torque, the propeller shaft's n_u is 2.0598 and the input shaft's
+            % fatigue safety n_f 1.5572; the propeller shaft's fatigue safety n_f = 1.5325
+            % against its minimum of 1.5 is both the lowest of the safeties of
+            % layout.shafts and the nearest to its limit, and the row names that one
+            S = gbd.lib.studyCase();
+            values = {'P_TO_kW', 2580.1; 'P_MC_kW', 2580.1; 'n_out_rpm', 13800; 'n_prop_rpm', 1104; ...
+                'T_lim_Nm', 2322; 'prop_blades', 4; 'D_prop_m', 4.115; 'prop_mass_kg', 453.6; ...
+                'prop_Ip_kgm2', 203.4; 'stage1_tooth', 'spur'; 'thrust_N', 38477; 'MTOW_kg', 56000; ...
+                'm_max_kg', 1000};
+            for j = 1:size(values, 1)
+                S.(values{j, 1}) = values{j, 2};
+            end
+            res = gbd.run(S);
+            tc.assertTrue(res.ok, res.message_en);
+            e = entryOf(res.trace, 'layout.shafts');
+            q = {e.checks.quantity};
+            value = @(id) e.checks(strcmp(q, id)).value;
+            tc.verifyEqual([value('n_u,prop'), value('n_f,in'), value('n_f,prop')], [2.0598 1.5572 1.5325], ...
+                'AbsTol', 5e-5);
+            tc.verifyEqual(min([e.checks.value]), value('n_f,prop'));            % the lowest value
+            [~, k] = min([e.checks.value] ./ [e.checks.limit]);                 % nearest to its limit
+            tc.verifyEqual(q{k}, 'n_f,prop');
+            [name, shaft] = lowestShaft(res.R.best, res.R.in);                  % from the design itself
+            tc.verifyEqual(q{k}, [name ',' shaft]);
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                T = gbd.ui.str(L);
+                [~, rows] = gbd.report.summaryText(res, L);
+                row = rows(strcmp(rows(:, 1), T.sum_shaft_safety), 2);
+                tc.verifyEqual(row, {sprintf(T.sum_shaft_value, T.sum_shaft_prop, 'n_f', ...
+                    gbd.ui.fmt(value('n_f,prop'), L, 'Decimals', 3), gbd.ui.fmt(1.5, L))}, L);
+                tc.verifyTrue(gbd.lib.differsFromStudy(res.params, res.arch), L);
+                tc.verifyEqual(gbd.lib.studyNotice(res.params, res.arch, L), ...
+                    [T.note_study_fixed ' ' sprintf(T.note_study_mtow, gbd.ui.fmt(56000, L))], L);
+            end
+            % the shaft safety has three decimals, so a value just above its limit does
+            % not read as the limit (1,004 against 1 would read 1,00 with two)
+            [~, rows] = gbd.report.summaryText(res, 'tr');
+            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'tr')), 2}, '1,533');
+            [~, rows] = gbd.report.summaryText(res, 'en', 'point');
+            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'en')), 2}, '1.533');
+            tc.verifySubstring(gbd.lib.studyNotice(res.params, res.arch, 'tr'), 'MTOW = 56.000 kg bu sınırın üstünde.');
+            tc.verifySubstring(gbd.lib.studyNotice(res.params, res.arch, 'en'), 'MTOW = 56,000 kg is above this limit.');
+        end
+
+        function testSummaryOfAnAutoRun(tc)
+            % an automatic run of stand-ins (A screened out by its axis, B without a tooth
+            % set, C ranked and shown): the heading of the architectures and a line for
+            % each, the screened out one with its reason; a stand-in's trace holds no
+            % stage entry and its offset is NaN, so the summary has no safety factor and
+            % no axis offset
+            C = stubCatalog(struct('code', {'A', 'B', 'C'}, 'axis', {'coaxial', 'offset', 'offset'}, ...
+                'fail', {'', 'noset', ''}));
+            S = gbd.lib.studyCase();
+            S.architecture = 'auto';
+            res = gbd.run(S, 'Catalog', C);
+            tc.assertTrue(res.ok, res.message_en);
+            tc.assertEqual(res.arch, 'C');
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                T = gbd.ui.str(L);
+                [txt, rows] = gbd.report.summaryText(res, L);
+                lines = splitlines(txt);
+                tc.verifyEqual(nnz(strcmp(lines, [T.sum_architectures ':'])), 1, L);
+                head = find(strcmp(lines, [T.sum_architectures ':']));
+                for code = {'A', 'B', 'C'}
+                    tc.verifyEqual(nnz(startsWith(lines(head + 1:end), ['  ' code{1} ': '])), 1, [L ' ' code{1}]);
+                end
+                c = res.candidates;
+                tc.verifySubstring(lines{startsWith(lines, '  A: ')}, c(1).(['reason_' L]), L);
+                tc.verifySubstring(lines{startsWith(lines, '  B: ')}, c(2).(['reason_' L]), L);
+                tc.verifySubstring(lines{startsWith(lines, '  C: ')}, gbd.ui.fmt(50, L, 'Decimals', 2), L);
+                tc.verifyEqual(rows(1:5, 1)', {T.sum_architecture, T.sum_teeth, T.sum_modules, ...
+                    T.sum_mass, T.sum_per_group}, L);
+                tc.verifyEqual(rows{1, 2}, [C(3).describe(res.R.best, L).name ' · ' ...
+                    T.arch_label_experimental], L);
+                tc.verifyFalse(contains(txt, T.sum_safety), L);
+                tc.verifyFalse(contains(txt, T.sum_offset), L);
+            end
+        end
+
         function testPlanetCountWithoutDesignWithinMassLimit(tc)
             reg = studyRegistry(); reg.set('m_max_kg', 80);   % the lightest N = 3 design is 80.78 kg
             res = gbd.run(reg);
             tc.assertTrue(res.ok);
             tc.assertEmpty(res.R.best_N{1});
             tc.assertGreaterThan(res.R.n_designs(1), 0);
-            tc.verifySubstring(gbd.report.summaryText(res, 'tr'), 'kütle sınırı içinde tasarım yok');
-            tc.verifySubstring(gbd.report.summaryText(res, 'en'), 'no design within the mass limit');
+            % its valid designs are all above the limit: the group says so, not that it
+            % has no design or no tooth set
+            [~, rows] = gbd.report.summaryText(res, 'tr');
+            tc.verifyEqual(rows(strcmp(rows(:, 1), '  N = 3'), 2), {'sınırlar içinde tasarım yok'});
+            [~, rows] = gbd.report.summaryText(res, 'en');
+            tc.verifyEqual(rows(strcmp(rows(:, 1), '  N = 3'), 2), {'no design within the limits'});
             % the notes of the selection name that value as the trace shows it: a dash
             k = find(strcmp({res.trace.id}, 'select'));
             e = res.trace(k);
             tc.verifyFalse(contains([e.note_tr e.note_en], 'NaN'));
             tc.verifySubstring(e.note_tr, 'tire (—)');
             tc.verifySubstring(e.note_en, 'a dash (—)');
-            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), '<td>m_total,N=3</td><td class="num">—</td>');
+            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), ...
+                ['<td>' gbd.ui.prose('m_total,N=3', 'html') '</td><td class="num">—</td>']);
+        end
+
+        function testGearSteelGradeSetsBothFatigueLimits(tc)
+            % each gear steel choice is a grade of ISO 6336-5 with its own contact and
+            % bending fatigue limits: carb_1500 MQ (1,500 and 500 MPa, those of
+            % rgb_inputs), carb_1300 ML (1,300 and 312 MPa). The study with carb_1300
+            % keeps its design, whose stage-1 pinion then has S_F,1 of about 1.87 (it
+            % was about 3.00 with the 500 MPa of the other grade)
+            S = tc.Reg.toStruct();
+            in = gbd.arch.baseInputs(S);
+            tc.verifyEqual([in.f.sHlim1, in.f.sHlim2, in.f.sFlim1, in.f.sFlim2], [1500 1500 500 500]);
+            S.gear_steel = 'carb_1300';
+            in = gbd.arch.baseInputs(S);
+            tc.verifyEqual([in.f.sHlim1, in.f.sHlim2, in.f.sFlim1, in.f.sFlim2], [1300 1300 312 312]);
+            res = gbd.run(S);
+            tc.assertTrue(res.ok, res.message_en);
+            e = entryOf(res.trace, 'stage1');
+            tc.verifyEqual(valueOf(e.outputs, 'S_F,1'), 1.87, 'AbsTol', 0.01);
+            tc.verifyEqual(valueOf(e.inputs, 'σ_Flim'), 312);
+            % the names of the choices give the grade and both limits
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1300', 'tr'), ...
+                'Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 MPa)');
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1300', 'en'), ...
+                'Case-carburised steel, ML (σHlim 1,300, σFlim 312 MPa)');
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1500', 'tr'), ...
+                'Sementasyon çeliği, MQ (σHlim 1.500, σFlim 500 MPa)');
+            tc.verifyEqual(gbd.ui.str('choice_gear_steel_carb_1500', 'en'), ...
+                'Case-carburised steel, MQ (σHlim 1,500, σFlim 500 MPa)');
         end
 
         function testInvalidLanguage(tc)
@@ -237,4 +459,23 @@ end
 
 function s = minSF(b)
 s = min([b.s1.r.S_F1, b.s1.r.S_F2, b.s2.S_F_sun, b.s2.S_F_planet_sp, b.s2.S_F_planet_pr, b.s2.S_F_ring]);
+end
+
+function [name, shaft, value, limit] = lowestShaft(b, in)
+% The shaft safety of design b nearest to its limit (STR-03: n_f >= nf_min, n_y >= 1,
+% n_u >= 1 on the input, intermediate and propeller shafts), from the design itself.
+shafts = {'in', b.inp.sh; 'mid', b.mid.sh; 'prop', b.prop.sh};
+rows = cell(0, 4);
+for j = 1:3
+    [code, sh] = shafts{j, :};
+    rows = [rows; {'n_f', code, sh.n_f, in.nf_min; 'n_y', code, sh.n_yield, 1; 'n_u', code, sh.n_ult, 1}]; %#ok<AGROW>
+end
+[~, k] = min(cell2mat(rows(:, 3)) ./ cell2mat(rows(:, 4)));
+[name, shaft, value, limit] = rows{k, :};
+end
+
+function s = labelOf(id, lang)
+% The label of input id in lang (gbd.params.definitions).
+defs = gbd.params.definitions();
+s = defs(strcmp({defs.id}, id)).(['label_' lang]);
 end

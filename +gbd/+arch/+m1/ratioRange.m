@@ -8,10 +8,10 @@ function [lo, hi] = ratioRange(in)
 %       lo = min(u1_range) (2 + 2 min(zp_range)/max(zs_range))
 %       hi = max(u1_range) (2 + 2 max(zp_range)/min(zs_range)),
 %   rounded outward to 0.001. For rgb_inputs: 2.6 x 2.667 = 6.933 and
-%   3.8 x 9.778 = 37.156, the M1 ratio limits of gbd.params.definitions that bound the
-%   propeller speed; the rounding makes the two equal, so a ratio the parameter model
-%   accepts is never screened out here. M1 is screened out for a target ratio outside
-%   [lo, hi] (gbd.arch.m1.run).
+%   3.8 x 9.778 = 37.156, the window of M1 in gbd.arch.catalog by which the parameter
+%   model bounds the propeller speed and the screening (gbd.arch.screen) screens M1 for
+%   a target ratio outside it; the rounding makes the two equal. The messages of
+%   gbd.arch.m1.run give [lo, hi] as the allowed ratio range of M1.
 %
 %   Source: turboprop-from-turboshaft calc/rgb_sizing/rgb_inputs.m:36-41 (tooth-count
 %   search ranges); Lynwander, Gear Drive Systems, chapter 9 (planetary tooth-count

@@ -5,13 +5,19 @@ html_status_ok;Hesap tamamlandı: bütün kontroller geçti.;The run completed: 
 html_status_fail;Hesap tamamlanmadı.;The run did not complete.
 html_summary;Özet;Summary
 html_steps;Adımlar;Steps
-html_no_trace;Hesap izi yok: hesap M1 adımlarına başlamadan durdu.;No calculation trace: the run stopped before the M1 steps.
+html_no_trace;Hesap izi yok: hesap ilk adımından önce, girdilerin denetiminde durdu.;No calculation trace: the run stopped before its first step, at the check of its inputs.
 html_formula;Formül;Formula
 html_note;Not:;Note:
 html_inputs;Girdiler;Inputs
 html_outputs;Çıktılar;Outputs
 html_checks;Kontroller;Checks
 html_reference;Yöntemin kaynağı:;Reference of the method:
+html_guide_purpose;Amaç;Purpose
+html_guide_method;Yöntem;Method
+html_guide_design;Bu tasarımda;For this design
+html_guide_meaning;Sonuç ne anlama geliyor;What the result means
+html_guide_next;Sonraki adım;Next step
+html_guide_assumptions;Varsayımlar;Assumptions
 html_quantity;Büyüklük;Quantity
 html_value;Değer;Value
 html_unit;Birim;Unit
@@ -24,24 +30,104 @@ html_pass;geçti;pass
 html_fail;kaldı;fail
 html_no_checks;Bu adımda kontrol yok.;This step has no checks.
 html_no_checks_short;kontrol yok;no checks
-html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardaki ve özetteki sayılarda ondalık ayırıcı noktadır; notlar ve kaynaklar ile başarısız bir hesabın mesajı, hesabın yazdığı gibi, Türkçe sayı biçimindedir (2,5; 1.703,5).";"The values come from the run itself and are read-only. Numbers in the tables and the summary use a decimal point; the message of a failed run keeps the number format of its language, as the run wrote it."
+html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardaki ve özetteki sayılarda ondalık ayırıcı noktadır; notlar, kaynaklar, adayların gerekçeleri ve başarısız bir hesabın mesajı, hesabın yazdığı gibi, Türkçe sayı biçimindedir (2,5; 1.703,5).";"The values come from the run itself and are read-only. Numbers in the tables and the summary use a decimal point; the notes, the sources, the reasons of the candidates and the message of a failed run are as the run wrote them, in the English number format (2.5; a comma between thousands)."
 html_params;Girdiler ve kısıtlar;Inputs and constraints
 html_parameter;Parametre;Parameter
+html_compare;Mimarilerin karşılaştırması;Architectures compared
+html_compare_note;"Sıra, hesap izindeki seçim adımının kuralıdır; Δm, en hafif sıralanan adaydan kütle farkıdır. Kütle modeli kabadır ve kalibre edilmemiştir: küçük bir kütle farkı kesin bir üstünlük değildir.";"The order is the rule of the selection step of the calculation trace; Δm is the mass above the lightest ranked candidate. The mass model is rough and uncalibrated: a small mass difference is no sure advantage."
+html_code;Kod;Code
+html_architecture;Mimari;Architecture
+html_state;Durum;State
+html_rank;Sıra;Rank
+html_mass;Kütle;Mass
+html_label;Etiket;Label
+html_reason;Gerekçe;Reason
+html_cand_title;%s adayının hesap izi (gösterilmedi);Calculation trace of candidate %s (not shown)
+html_cand_no_trace;Bu adayın hesap izi yok: koşusu ilk adımından önce durdu.;This candidate has no calculation trace: its run stopped before its first step.
 label_selected;seçilen tasarım (iz: select);selected design (trace: select)
-label_lightest;"en hafif geçerli tasarım (m_max_kg sınırının üstünde; iz: mass)";"lightest valid design (above the m_max_kg limit; trace: mass)"
+label_lightest;"en hafif geçerli tasarım (dişli kutusu kütle üst sınırının üstünde; iz: mass)";"lightest valid design (above the gearbox mass limit; trace: mass)"
+label_lightest_plv;"kütle sınırı içindeki en hafif tasarım (çevre hızı sınırının üstünde; iz: stage1, stage2)";"lightest design within the mass limit (above the pitch line speed limit; trace: stage1, stage2)"
+label_lightest_offset;"sınırlar içindeki en hafif tasarım (en küçük eksen kaçıklığının altında; iz: select)";"lightest design within the limits (below the minimum axis offset; trace: select)"
+label_lightest_plv_stage1;"kütle sınırı içindeki en hafif tasarım (çevre hızı sınırının üstünde; iz: stage1)";"lightest design within the mass limit (above the pitch line speed limit; trace: stage1)"
 prefix_parameter;parametre:;parameter:
 prefix_assumption;varsayım:;assumption:
 prefix_trace;iz:;trace:
+prefix_app;uygulamanın varsayımı:;assumption of the app:
+prefix_earlier;önceki çalışmanın varsayımı:;assumption of the earlier project:
+src_app_catalog;uygulamanın mimari kataloğu;the architecture catalogue of the app
+src_app_calc;uygulamanın hesabı;calculation of the app
+src_step;%d. adım;step %d
+src_step_other;başka bir adım;another step
+earlier_file;önceki T700 çalışmasının bir dosyası;a file of the earlier T700 study
+earlier_file_rgb_inputs;önceki T700 çalışmasının girdi dosyası;the earlier T700 study's input file
+earlier_file_rgb_layout;önceki T700 çalışmasının yerleşim betiği;the earlier T700 study's layout script
+earlier_file_rgb_mass;önceki T700 çalışmasının kütle betiği;the earlier T700 study's mass script
+earlier_file_rgb_search;önceki T700 çalışmasının arama betiği;the earlier T700 study's search script
+earlier_file_run_rgb_sizing;önceki T700 çalışmasının ana boyutlandırma betiği;the earlier T700 study's main sizing script
+earlier_file_test_rgb_sizing;önceki T700 çalışmasının test betiği;the earlier T700 study's test script
+earlier_file_size_shaft;önceki T700 çalışmasının mil boyutlandırma betiği;the earlier T700 study's shaft sizing script
+earlier_file_shaft_check;önceki T700 çalışmasının mil kontrol betiği;the earlier T700 study's shaft check script
+earlier_file_critical_speed;önceki T700 çalışmasının kritik hız betiği;the earlier T700 study's critical speed script
+earlier_file_bearing_req;önceki T700 çalışmasının rulman betiği;the earlier T700 study's bearing script
+earlier_file_planet_bearing;önceki T700 çalışmasının planet rulmanı betiği;the earlier T700 study's planet bearing script
+earlier_file_planet_stage;önceki T700 çalışmasının planet kademesi betiği;the earlier T700 study's planetary stage script
+earlier_file_size_stage1;önceki T700 çalışmasının birinci kademe betiği;the earlier T700 study's first-stage script
+earlier_file_size_stage2;önceki T700 çalışmasının ikinci kademe betiği;the earlier T700 study's second-stage script
+earlier_file_tooth_sets;önceki T700 çalışmasının diş takımı betiği;the earlier T700 study's tooth set script
+earlier_file_tooth_set_check;önceki T700 çalışmasının diş takımı kontrol betiği;the earlier T700 study's tooth set check script
+earlier_file_gear_geometry;önceki T700 çalışmasının dişli geometrisi betiği;the earlier T700 study's gear geometry script
+earlier_file_iso6336_lite;önceki T700 çalışmasının ISO 6336 betiği;the earlier T700 study's ISO 6336 script
 src_not_given;(verilmedi);(not given)
-fig_view_title;M1: kaçık helisel birinci kademe + planet kademesi (seçilen tasarım);M1: offset helical first stage + planetary stage (selected design)
-fig_view_line;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   toplam kütle %.2f kg;z_1/z_2 = %d/%d, m_n = %s mm, a_1 = %.2f mm   |   z_s/z_p/z_r = %d/%d/%d, N = %d, m = %s mm   |   total mass %.2f kg
-fig_pinion;pinyon (kaçık, helisel);pinion (offset, helical)
-fig_gear;birinci kademe çarkı (helisel);first-stage gear (helical)
+srcnote_1;ISA, deniz seviyesi (gbd.phys.isa);ISA, sea level (gbd.phys.isa)
+srcnote_2;arama aralığı;search range
+srcnote_3;her biri bir kez;each once
+srcnote_4;statik kontrol;static check
+srcnote_5;ISO 6336-2:2019 Tablo 3;ISO 6336-2:2019 Table 3
+srcnote_6;birinci kademede planet yok;no planets in the first stage
+srcnote_7;ISO 6336-1:2019 Tablo 4;ISO 6336-1:2019 Table 4
+srcnote_8;AGMA 6123-C16 Tablo 7, seviye 3;AGMA 6123-C16 Table 7, level 3
+srcnote_9;güneş ve çember;sun and ring
+srcnote_10;iki yönlü eğilme;two-way bending
+srcnote_11;nitrürlenmiş çember;nitrided ring
+srcnote_12;giriş mili;input shaft
+srcnote_13;ara mil torku T_design u_1;intermediate shaft torque T_design u_1
+srcnote_14;pervane mili;propeller shaft
+srcnote_15;sınır yük;limit load
+srcnote_16;taşlanmış yüzey;ground surface
+srcnote_17;güvenilirlik;reliability
+srcnote_18;statik yük;static load
+srcnote_19;"zaman payları; A-05";"time shares; A-05"
+srcnote_20;"tork payları; A-05";"torque shares; A-05"
+srcnote_21;zaman payı, itki;time share, thrust
+srcnote_22;planet_stage: planet ve makaraları;planet_stage: planet and its rollers
+srcnote_23;n_s, ara mil;n_s, intermediate shaft
+srcnote_24;planet ve makaraları;planet and its rollers
+srcnote_25;A357 döküm gövde;A357 cast housing
+srcnote_26;kaburga, flanş, yatak yuvaları;ribs, flanges, bearing seats
+srcnote_27;arama (rgb_search): geçerli tasarımlar;search (rgb_search): valid designs
+srcnote_28;Tablo 1, PDF s. 9;Table 1, PDF p. 9
+srcnote_29;bölüm 9;chapter 9
+srcnote_30;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Table 7
+srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF p. 9, footnote a
+srcnote_33;yüzer güneş mili;floating sun shaft
+srcnote_34;geçerli tasarımlar;valid designs
+srcnote_35;ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML;ISO 6336-5:2016, case-carburised steel, quality grade ML
+srcnote_36;pencerenin üst ucundaki tork;torque at the upper end of the window
+srcnote_37;seçilen çiftin gerçek torku;actual torque of the selected pair
+srcnote_38;n_c, ara mil;n_c, intermediate shaft
+srcnote_39;ara mil torku T_design i_1;intermediate shaft torque T_design i_1
+srcnote_40;pencerenin alt ucundaki devir;speed at the lower end of the window
+srcnote_41;değerlendirilen geçerli tasarımlar;evaluated valid designs
+srcnote_42;tek güç yolu;one power path
+fig_view_title;%s (seçilen tasarım);%s (selected design)
+fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
+fig_pinion;pinyon;pinion
+fig_gear;çark;gear
 fig_sun;güneş dişlisi;sun gear
-fig_planets;planetler (%d);planets (%d)
+fig_planet;planetler (%s);planets (%s)
 fig_ring;çember dişli (saydam);ring gear (transparent)
 fig_carrier;taşıyıcı ve planet pimleri (saydam);carrier and planet pins (transparent)
-fig_shafts;miller ve pervane flanşı;shafts and propeller flange
+fig_shaft;miller ve pervane flanşı;shafts and propeller flange
 fig_from_turbine;güç türbininden;from the power turbine
 fig_to_propeller;pervaneye;to the propeller
 fig_mass_title;Kütle dökümü: toplam %.2f kg%s;Mass breakdown: total %.2f kg%s
@@ -59,6 +145,12 @@ fig_value_fail;değer (kaldı);value (fail)
 fig_minimum;en düşük değer (sınır);minimum (limit)
 fig_selected;Seçilen tasarım.;Selected design.
 fig_trace_design;"Hesap tamamlanmadı; değerler hesap izindeki tasarımındır.";"The run did not complete; the values are those of the design in the trace."
+fig_arch_title;Mimariler: seçilen tasarımlarının toplam kütlesi;Architectures: total mass of their selected designs
+fig_arch_note;"Gölgeli bandın içindekiler en hafif kadar hafif sayılır; sıra, hesap izindeki seçim adımının kuralıdır. Kütle modeli kabadır ve kalibre edilmemiştir.";"The candidates within the shaded band count as light as the lightest; the order is the rule of the selection step of the calculation trace. The mass model is rough and uncalibrated."
+fig_arch_dropped;Elenen ve düşen adaylar:;Screened out and failed candidates:
+fig_arch_shown;gösterilen (sırada birinci);shown (first in the order)
+fig_arch_ranked;sıralanan öteki adaylar;other ranked candidates
+fig_arch_band;seçim bandı: en hafifin Δm = %.2f kg yakını;selection band: within Δm = %.2f kg of the lightest
 part_m_pinion;Pinyon;Pinion
 part_m_gear;Birinci kademe çarkı;First-stage gear
 part_m_sun;Güneş dişlisi;Sun gear
@@ -70,12 +162,15 @@ part_m_bearings;Ana rulmanlar;Main bearings
 part_m_housing;Gövde (döküm alüminyum);Housing (cast aluminium)
 part_m_accessory;Aksesuar tahrikleri;Accessory drives
 part_m_misc;Diğer (sızdırmazlık, jet, boru, cıvata, sensör);Misc (seals, jets, tubes, bolts, sensors)
-group_stage1;Birinci kademe (kaçık helisel);First stage (offset helical)
-group_stage2;Planet kademesi;Planetary stage
+group_stage1;Birinci kademe;First stage
+group_stage2;İkinci kademe;Second stage
 group_layout_shafts;Miller;Shafts
-group_layout_bearings;Planet rulmanı;Planet bearing
-script_title;Turboprop redüksiyon dişli kutusu ön tasarımı (M1): hesabı yeniden üreten betik.;Preliminary design of a turboprop reduction gearbox (M1): script that reproduces the run.
-script_about;"gbd.report.writeScript ile yazıldı. S, parametre modelinin bağımsız girdilerini tutar; gbd.run(S) türetilen değerleri yeniden hesaplar ve M1 tasarımını hesap iziyle birlikte verir; özet ekrana yazılır. Bir değeri değiştirip betiği yeniden çalıştırarak sonucun nasıl değiştiğini görebilirsiniz.";"Written by gbd.report.writeScript. S holds the independent inputs of the parameter model; gbd.run(S) computes the derived values again and gives the M1 design with its calculation trace; the summary is shown. Change a value and run the script again to see how the result changes."
+group_layout_bearings;Rulmanlar;Bearings
+script_title;Turboprop redüksiyon dişli kutusu ön tasarımı (%s): hesabı yeniden üreten betik.;Preliminary design of a turboprop reduction gearbox (%s): script that reproduces the run.
+script_about;"gbd.report.writeScript ile yazıldı. S, parametre modelinin bağımsız girdilerini tutar; gbd.run(S) türetilen değerleri yeniden hesaplar, S.architecture'ın istediği mimariyi (otomatik koşuda elemeden geçen her mimariyi) arar ve gösterilen tasarımı hesap iziyle birlikte verir; özet ekrana yazılır. Bir değeri değiştirip betiği yeniden çalıştırarak sonucun nasıl değiştiğini görebilirsiniz.";"Written by gbd.report.writeScript. S holds the independent inputs of the parameter model; gbd.run(S) computes the derived values again, searches the architecture S.architecture asks for (in an automatic run every architecture that passes the screening) and gives the design shown with its calculation trace; the summary is shown. Change a value and run the script again to see how the result changes."
+script_run_forced;zorlanmış koşu;forced run
+script_run_auto;otomatik koşu;automatic run
+script_run_unknown;mimari ve koşu türü bilinmiyor;architecture and kind of run not known
 script_path;"turboprop-gearbox-designer klasörü MATLAB yolunda olmalı ya da betik o klasörden çalıştırılmalı; gbd_setup diğer klasörleri yola ekler.";"The turboprop-gearbox-designer folder must be on the MATLAB path, or the script run from it; gbd_setup adds the other folders."
 script_decimal;Sayılarda ondalık ayırıcı noktadır.;Numbers use a decimal point.
 script_step1;Adım 1: tasarım sürücüleri;Step 1: design drivers
@@ -86,18 +181,33 @@ script_choices;seçenekler;choices
 script_source;kaynak;source
 script_not_given;verilmedi;not given
 sum_architecture;Mimari;Architecture
-sum_architecture_value;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset helical first stage + planetary stage
-sum_teeth;Seçilen dişli sayıları;Selected tooth counts
-sum_teeth_value;z1 = %d, z2 = %d, zs = %d, zp = %d, zr = %d, N = %d planet;z1 = %d, z2 = %d, zs = %d, zp = %d, zr = %d, N = %d planets
+sum_teeth;Diş sayıları;Tooth counts
 sum_modules;Modüller;Modules
-sum_modules_value;birinci kademe mn = %s mm, planet kademesi m = %s mm;first stage mn = %s mm, planetary stage m = %s mm
+sum_offset;Eksen kaçıklığı;Axis offset
+sum_hunt;Hunting diş;Hunting teeth
+sum_hunt_none;yok (z_1 ile z_2'nin en büyük ortak böleni: %s);none (greatest common divisor of z_1 and z_2: %s)
+sum_hunt_near1;en yakın hunting oranı %s;nearest hunting ratio %s
+sum_hunt_near2;en yakın hunting oranları %s ve %s;nearest hunting ratios %s and %s
+sum_hunt_ratio;i = %s (pervane %s rpm);i = %s (propeller %s rpm)
+sum_hunt_planet;Planet kademesinde hunting diş;Hunting teeth of the planetary stage
+sum_hunt_planet_none;yok (z_s ile z_p'nin ve z_p ile z_r'nin en büyük ortak böleni: %s);none (greatest common divisor of z_s and z_p and of z_p and z_r: %s)
 sum_mass;Toplam kütle;Total mass
-sum_safety;En düşük emniyet katsayıları;Lowest safety factors
+sum_safety;En düşük dişli emniyet katsayıları;Lowest gear safety factors
 sum_safety_value;S_H = %s, S_F = %s (seçilen tasarım);S_H = %s, S_F = %s (selected design)
-sum_per_N;Planet sayısına göre en hafif kütle;Lightest mass per planet count
-sum_no_design;kütle sınırı içinde tasarım yok;no design within the mass limit
+sum_shaft_safety;Sınırına en yakın mil emniyeti;Shaft safety nearest its limit
+sum_shaft_value;%s %s = %s (≥ %s);%s %s = %s (≥ %s)
+sum_shaft_in;Giriş mili;Input shaft
+sum_shaft_mid;Ara mil;Intermediate shaft
+sum_shaft_prop;Pervane mili;Propeller shaft
+sum_per_group;Gruplara göre seçilen tasarım;Selected design per group
+sum_no_set;diş takımı yok;no tooth set
+sum_no_valid;geçerli tasarım yok;no valid design
+sum_no_within;sınırlar içinde tasarım yok;no design within the limits
+sum_architectures;Mimariler;Architectures
+sum_rank_value;%s. sıra · %s kg;rank %s · %s kg
 ui_title;Turboprop Dişli Kutusu Ön Tasarımı;Turboprop Gearbox Preliminary Design
-ui_badge;M1 · kaçık helisel + planet;M1 · offset helical + planetary
+ui_badge_input;Mimari: %s;Architecture: %s
+ui_badge_auto;otomatik;automatic
 ui_tagline;Her adım formülü, birimi ve kaynağıyla;Every step with its formula, unit and source
 ui_lang_tr;Türkçe;Türkçe
 ui_lang_en;English;English
@@ -118,12 +228,24 @@ ui_step_locked;Kilitli: önce %d. adımı tamamlayın;Locked: complete step %d f
 ui_step_missing;Eksik girdi: %s;Missing inputs: %s
 ui_step_conflict;Çelişki: %s;Conflict: %s
 ui_step_unknown;Bir sınır hesaplanamıyor: önceki adımdaki çelişkiyi giderin;A bound cannot be computed: fix the conflict of an earlier step
+ui_conflict_lead;%s = %s, %s.;%s = %s: %s.
+ui_fix_down;%s = %s → düşürün: en çok %s;%s = %s → decrease it: at most %s
+ui_fix_up;%s = %s → yükseltin: en az %s;%s = %s → increase it: at least %s
+ui_fix_choose;%s = %s → şunlardan birini seçin: %s;%s = %s → choose one of: %s
+ui_fix_whole;%s = %s → tam sayı girin: %s;%s = %s → enter a whole number: %s
+ui_fix_whole_row;%s = %s → %s;%s = %s → %s
+ui_fix_replace;%s yerine %s girin;replace %s with %s
+ui_fix_or;ya da;or
+ui_fix_none;Hiçbir girdi tek başına, kendi aralığında çözemiyor: birkaç girdiyi birlikte değiştirin.;No input resolves it alone within its own range: change several inputs together.
+ui_tip_goto;Alana gitmek için tıklayın;Click to go to the field
 ui_tip_source;Kaynak;Source
 ui_tip_formula;Formül;Formula
 ui_tip_derived;Türetilen değer: girdilerden hesaplanır, değiştirilemez;Derived value: computed from the inputs, read-only
 ui_tip_range;İzinli aralık: öteki girdilerden canlı hesaplanır;Allowed range: computed live from the other inputs
 ui_tip_propeller;Seçilen pervanenin çapını, kütlesini, ataletini ve kanat sayısını girer;Enters the diameter, mass, inertia and blade count of the chosen propeller
-ui_tip_unused;"Plan 1'de boyutlandırmaya girmez; sonraki aşamalarda kullanılır";"Not used by the sizing in Plan 1; later stages use it"
+ui_tip_unused;"Bu sürümde boyutlandırmaya girmez; sonraki aşamalarda kullanılır";"Not used by the sizing in this version; later stages use it"
+ui_tip_read_one;Bu girdiyi kullanan mimari: yalnız %s;Used by architecture %s only
+ui_tip_read_many;Bu girdiyi kullanan mimariler: %s;Used by architectures %s
 ui_bad_number;“%s” sayı olarak okunamadı. Ondalık ayırıcı virgül, binlik ayırıcı noktadır: 1.703,5;“%s” could not be read as a number. The decimal separator is a point, thousands are grouped by commas: 1,703.5
 ui_one_number;%s tek bir sayı ister.;%s takes a single number.
 ui_group_read;"“%s” %s olarak okundu: Türkçede nokta binlik ayırıcıdır; ondalık için virgül kullanın%s";"“%s” was read as %s: in English the comma groups thousands; use a point for decimals%s"
@@ -134,42 +256,78 @@ src_library;kütüphane:;library:
 src_script;betik;script
 src_computed;hesap;computed
 ui_compute;Hesapla;Compute
-ui_computing;Hesaplanıyor: M1 tasarımları aranıyor…;Computing: searching the M1 designs…
+ui_reset_study;Başlangıç değerleri;Initial values
+ui_reset_blank;Hepsini temizle;Clear all
+ui_tip_reset_study;T700 çalışmasının girdileri: motor ve pervane kütüphaneden, ötekiler çalışmanın değerleri. Kaydedilmemiş değişiklik varsa önce sorar.;The inputs of the T700 study: the engine and the propeller from the library, the others the study's values. Asks first when there are unsaved changes.
+ui_tip_reset_blank;Bütün girdiler açılıştaki gibi: boş ya da varsayılan değerinde, 2. ve 3. adım kilitli;Every input as on opening: blank or at its default, steps 2 and 3 locked
+ui_confirm_title;Onay;Confirm
+ui_cancel;Vazgeç;Cancel
+ui_confirm_clear_all;"Bütün girdiler silinsin ve pencere açılıştaki haline dönsün mü? Gösterilen sonuç da kalkar; geçmiş korunur.";"Clear every input and return the window to its opening state? The result shown goes too; the history is kept."
+ui_confirm_clear_history;Geçmişteki bütün hesaplar silinsin mi? Bu geri alınamaz.;Delete every run of the history? This cannot be undone.
+ui_computing;Hesaplanıyor: tasarımlar aranıyor…;Computing: searching for designs…
 ui_progress_title;Hesap;Run
-ui_progress_msg;"M1 tasarımları aranıyor; birkaç saniye sürer.";"Searching the M1 designs; this takes a few seconds."
+ui_progress_msg;%s aranıyor (%d/%d)…;Searching %s (%d/%d)…
+ui_progress_start;Girdiler denetleniyor, mimariler eleniyor…;Checking the inputs and screening the architectures…
 ui_status_ready;Girdiler tamam: Hesapla'ya basın.;The inputs are complete: press Compute.
 ui_status_incomplete;Hesapla, üç adım tamamlanıp çelişki kalmayınca açılır.;Compute opens once the three steps are complete and nothing conflicts.
-ui_status_ok;Hesap tamamlandı: seçilen tasarım %s kg, %s planet.;The run completed: the selected design is %s kg with %s planets.
+ui_status_ok;Hesap tamamlandı: %s, seçilen tasarım %s kg.;The run completed: %s, the selected design is %s kg.
 ui_status_stale;Girdiler hesaptan sonra değişti: sonuçlar eski. Yeniden hesaplayın.;The inputs changed after the run: the results are stale. Compute again.
 ui_status_error;Beklenmeyen hata: %s;Unexpected error: %s
-ui_tab_summary;Özet;Summary
-ui_tab_view;3B görünüm;3-D view
-ui_tab_trace;Hesap izi;Calculation trace
-ui_tab_outputs;Çıktılar;Outputs
-ui_tab_fea;FEA (T700);FEA (T700)
+ui_arch_intro;"Hesap her mimariyi eksenine, dönüş yönüne ve oran penceresine göre eler, geçenlerin tasarımlarını arar ve onları sıralar (kural Hesap izi aracının seçim adımında). Vurgulu satır seçilen tasarımdır; Δm bir adayın kütlesinin en hafif adayınkinden farkıdır, raporda olduğu gibi: seçim kuralı Δm'si kütle bandının içinde kalan adayları eşit hafif sayar. Zorlanan bir mimari tek başına gösterilir.";"The run screens every architecture by its axis, direction of rotation and ratio window, searches the designs of those that pass and ranks them (the rule is in the selection step of the Calculation trace tool). The highlighted row is the selected design; Δm is the mass of a candidate minus that of the lightest one, as in the report: the selection rule counts the candidates whose Δm lies within its mass band as equally light. A forced architecture is shown alone."
+ui_arch_pick;Bir satır seçin: adayın tam durumu burada görünür.;Select a row: the full state of the candidate appears here.
+ui_arch_none;"Henüz hesap yok; Hesapla'ya basın, mimariler burada karşılaştırılır.";"No run yet; press Compute and the architectures are compared here."
+ui_arch_unscreened;"Hesap mimarileri elemeden durdu; nedeni Tasarım sonucu sayfasında.";"The run stopped before it screened the architectures; the Design result page says why."
+ui_arch_col_code;Kod;Code
+ui_arch_col_name;Mimari;Architecture
+ui_arch_col_axis;Eksen;Axis
+ui_arch_col_rotation;Dönüş;Rotation
+ui_arch_col_status;Durum;State
+ui_arch_col_rank;Sıra;Rank
+ui_arch_col_mass;Kütle [kg];Mass [kg]
+ui_arch_col_dm;Δm [kg];Δm [kg]
+ui_arch_col_label;Etiket;Label
+ui_arch_col_reason;Gerekçe;Reason
+ui_hist_intro;"Son 50 hesap, en yenisi üstte. Girdileri ve özetleri bu bilgisayarda saklanır; tam sonucu yalnız bu oturumun hesaplarında vardır, daha önceki bir hesap gösterilmek için yeniden hesaplanır.";"The last 50 runs, newest first. Their inputs and summaries are kept on this computer; the full result is held only for the runs of this session, and an earlier run is computed again to be shown."
+ui_hist_col_no;No.;No.
+ui_hist_col_time;Zaman;Time
+ui_hist_col_inputs;Girdiler (güç · devirler · oran);Inputs (power · speeds · ratio)
+ui_hist_col_arch;Mimari;Architecture
+ui_hist_col_teeth;Diş sayıları;Tooth counts
+ui_hist_col_n;N;N
+ui_hist_col_mass;Kütle [kg];Mass [kg]
+ui_hist_col_state;Durum;State
+ui_hist_load;Girdileri yükle;Load inputs
+ui_hist_show;Sonucu göster;Show result
+ui_hist_delete;Sil;Delete
+ui_hist_clear;Geçmişi temizle;Clear history
+ui_hist_ok;Tasarım bulundu;Design found
+ui_hist_failed;Tasarım yok;No design
+ui_hist_forced;zorlanan;forced
+ui_hist_auto;otomatik;automatic
 ui_stale_mark;(eski);(stale)
 ui_card_title;Seçilen tasarım;Selected design
 ui_card_none_title;Henüz hesap yok;No run yet
 ui_card_none_note;"Üç adımı tamamlayıp Hesapla'ya basın; seçilen tasarım burada görünür.";"Complete the three steps and press Compute; the selected design appears here."
 ui_card_fail_title;Hesap tamamlanmadı;The run did not complete
-ui_card_note;Ön tasarım: kütle modeli kabadır. Her adımın formülü ve kaynağı Hesap izi sekmesinde.;Preliminary design: the mass model is rough. The formula and source of every step are in the Calculation trace tab.
-note_study_fixed;Girdiler T700 çalışmasınınkinden farklı, ancak sabit yük ve yerleşim kabulleri (1P eğilme momenti, rulman açıklıkları, görev profili ve itki spektrumu, aksesuar kütlesi) T700 çalışmasınındır ve bu girdilere göre ölçeklenmez. Hesap izinde layout.shafts, layout.bearings ve mass adımlarına bakın.;The inputs differ from the T700 study, but the fixed load and layout assumptions (1P bending moment, bearing spans, mission and thrust spectrum, accessory mass) are those of the T700 study and are not scaled to them. See the layout.shafts, layout.bearings and mass steps of the calculation trace.
+ui_card_note;Ön tasarım: kütle modeli kabadır. Her adımın formülü ve kaynağı Hesap izi aracında.;Preliminary design: the mass model is rough. The formula and source of every step are in the Calculation trace tool.
+note_study_fixed;"Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ve yerleşim kabulleri T700 çalışmasınındır ve ölçeklenmez: jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, yük katsayısı 2,5; CS 23.371 tabanı), rulman açıklıkları ve pervane konsol boyu (250 mm), görev profili ve itki spektrumunun biçimi (seviyeleri itkiyi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). 1P eğilme momenti ise T700 çalışmasının 2.000 N·m'sinden pervane torkuyla ölçeklenir. Hesap izinde yerleşim ve kütle adımlarına bakın.";"The inputs or the architecture differ from those of the T700 study (M1), but the fixed load and layout assumptions are those of the T700 study and are not scaled: the gyroscopic manoeuvre (2.5 rad/s yaw, 1.0 rad/s pitch, load factor 2.5; CS 23.371 basis), the bearing spans and the propeller overhang (250 mm), the mission profile and the shape of the thrust spectrum (its levels follow the thrust), the housing wall and the length allowances, the accessory mass (6 kg). The 1P bending moment is scaled from the T700 study's 2,000 N·m with the propeller torque. See the layout and mass steps of the calculation trace."
+note_study_mtow;"Jiroskopik manevra CS 23 (normal ve commuter kategorisi, en çok 8.618 kg) uçaklarının kuralıdır; MTOW = %s kg bu sınırın üstünde.";"The gyroscopic manoeuvre is the rule of CS 23 aeroplanes (normal and commuter category, at most 8,618 kg); MTOW = %s kg is above this limit."
 ui_badge_current;güncel;current
 ui_badge_stale;eski;stale
 ui_badge_failed;kaldı;failed
-ui_table_title;Planet sayısına göre en hafif tasarımlar;Lightest designs per planet count
-ui_col_N;N [–];N [–]
-ui_col_z12;z₁/z₂ [–];z₁/z₂ [–]
-ui_col_zspr;z_s/z_p/z_r [–];z_s/z_p/z_r [–]
-ui_col_mn;m_n [mm];m_n [mm]
-ui_col_m;m [mm];m [mm]
+ui_table_title;Gruplara göre seçilen tasarımlar;Selected designs per group
+ui_col_group;Grup;Group
+ui_col_teeth;Diş sayıları [–];Tooth counts [–]
+ui_col_modules;Modüller;Modules
 ui_col_i;i [–];i [–]
 ui_col_mass;Kütle [kg];Mass [kg]
 ui_col_state;Durum;State
 ui_row_selected;seçilen;selected
-ui_view_caption;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = %s/%s/%s, N = %s, m = %s mm  ·  toplam kütle %s kg;z₁/z₂ = %s/%s, m_n = %s mm, a₁ = %s mm  ·  z_s/z_p/z_r = %s/%s/%s, N = %s, m = %s mm  ·  total mass %s kg
+ui_view_caption;%s  ·  toplam kütle %s kg;%s  ·  total mass %s kg
 ui_view_none;Seçilen tasarım hesaptan sonra burada üç boyutlu görünür.;The selected design appears here in 3-D after a run.
 ui_view_failed;Hesap tamamlanmadı: çizilecek bir tasarım yok.;The run did not complete: there is no design to draw.
+ui_view_hint;Sol tuşla sürükle: döndür · Tekerlek: yakınlaştır/uzaklaştır · Sağ tuşla sürükle: kaydır · Çift tıklama: sıfırla;Left-drag: rotate · Wheel: zoom · Right-drag: pan · Double-click: reset
+ui_view_reset;Görünümü sıfırla;Reset view
 ui_trace_none;Hesap izi hesaptan sonra burada görünür: her adım formülü, girdileri, çıktıları, kontrolleri ve yönteminin kaynağıyla.;The calculation trace appears here after a run: every step with its formula, inputs, outputs, checks and the reference of its method.
 ui_out_intro;"Çıktılar son hesaptan yazılır: rapor ve görseller arayüzün dilinde, MATLAB betiği Türkçe. Betikte ve raporun tablolarıyla özetinde ondalık ayırıcı noktadır; rapordaki notlar ve kaynaklar ile başarısız bir hesabın mesajı kendi dilinin sayı biçimindedir.";"The outputs are written from the last run: the report and the figures in the language of the interface, the MATLAB script in Turkish. Numbers in the script and in the tables and summary of the report use a decimal point; the notes and references of the report and the message of a failed run keep the number format of their language."
 ui_out_folder;Klasör;Folder
@@ -181,14 +339,14 @@ ui_out_script_desc;gearbox_design.m: hesabı aynı girdilerle yeniden üreten a�
 ui_out_report;HTML rapor;HTML report
 ui_out_report_desc;report/index.html: hesap izi raporu, formül görselleriyle;report/index.html: the calculation trace report with its formula images
 ui_out_figures;Görseller (PNG);Figures (PNG)
-ui_out_figures_desc;figures/: 3B görünüm, kütle dökümü ve emniyet katsayıları;figures/: 3-D view, mass breakdown and safety factors
+ui_out_figures_desc;figures/: 3B görünüm, kütle dökümü, emniyet katsayıları ve otomatik koşuda mimarilerin karşılaştırması;figures/: 3-D view, mass breakdown, safety factors and, in an automatic run, the architectures compared
 ui_out_written;Yazıldı: %s;Written: %s
 ui_out_need_run;Çıktılar için önce hesaplayın.;Compute first to write the outputs.
 ui_out_need_fresh;Sonuçlar eski: çıktılar için yeniden hesaplayın.;The results are stale: compute again to write the outputs.
 ui_out_nothing_to_draw;Görseller için veri yok: bu hesap bir tasarıma, kütle dökümüne ya da emniyet katsayılarına ulaşmadı.;Nothing to draw: this run reached no design, mass breakdown or safety factors.
-ui_fea_frame;"Bu sekmedeki sonlu eleman sonuçları önceki projenin T700 örneğinin ayrıntılı tasarımına (Faz 2–3) aittir. Uygulamanın Hesapla ile bulduğu T700 ön tasarımı (önceki projenin adım 1.3 boyutlandırması) farklı bir geometridir; bu değerler onun parçalarıyla aynı parçaymış gibi karşılaştırılmaz.";"The finite-element results in this tab belong to the detailed design (Phases 2–3) of the earlier project's T700 example. The T700 preliminary design that the app finds with Compute (the earlier project's step 1.3 sizing) has a different geometry; these values are not to be compared with its parts as if they were the same parts."
+ui_fea_frame;"Bu sayfadaki sonlu eleman sonuçları önceki projenin T700 örneğinin ayrıntılı tasarımına (Faz 2–3) aittir. Uygulamanın Hesapla ile bulduğu T700 ön tasarımı (önceki projenin adım 1.3 boyutlandırması) farklı bir geometridir; bu değerler onun parçalarıyla aynı parçaymış gibi karşılaştırılmaz.";"The finite-element results on this page belong to the detailed design (Phases 2–3) of the earlier project's T700 example. The T700 preliminary design that the app finds with Compute (the earlier project's step 1.3 sizing) has a different geometry; these values are not to be compared with its parts as if they were the same parts."
 ui_fea_source;"Kaynak: turboprop-from-turboshaft, commit 1d3a208 (github.com/tanboga20/turboprop-from-turboshaft). Metinlerdeki adım numaraları (adım 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9) ve dosya yolları o projenindir; uygulamanın Adım 1–3 girdi adımlarıyla ilgileri yoktur. Uygulamanın M1 hesabı o projenin adım 1.3 boyutlandırma motorunu kullanır.";"Source: turboprop-from-turboshaft, commit 1d3a208 (github.com/tanboga20/turboprop-from-turboshaft). Step numbers in the texts (step 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9) and file paths belong to that project, not to the app's input Steps 1–3. The app's M1 run uses that project's step 1.3 sizing engine."
-ui_fea_repro;"Kayıtlı sonuçlar (calc/results/step28, step35 ve step36) git'te izlenmez; turboprop-from-turboshaft'ın 1d3a208 commit'inde run_step28 ve run_step28v, run_step35 ve run_step36 tam koşularıyla yeniden üretilir (MATLAB R2023b, PDE Toolbox; run_step35 önce run_step32 ve run_step34 ister; yaklaşık 25 + 20, 25 ve 70 dk).";"The stored results (calc/results/step28, step35 and step36) are not tracked by git; they are reproduced by full runs of run_step28 and run_step28v, run_step35 and run_step36 at commit 1d3a208 of turboprop-from-turboshaft (MATLAB R2023b with the PDE Toolbox; run_step35 needs run_step32 and run_step34 first; about 25 + 20, 25 and 70 min)."
+ui_fea_repro;"Kayıtlı sonuçlar (calc/results/step28, step35 ve step36) git'te izlenmez; turboprop-from-turboshaft'ın 1d3a208 commit'inde adım 2.8 (ve onun doğrulama koşusu), 3.5 ve 3.6 betiklerinin tam koşularıyla yeniden üretilir; her sonucun betiği ve satırları kendi kaynak notundadır (MATLAB R2023b, PDE Toolbox; adım 3.5 önce adım 3.2 ve 3.4 betiklerini ister; yaklaşık 25 + 20, 25 ve 70 dk).";"The stored results (calc/results/step28, step35 and step36) are not tracked by git; they are reproduced by full runs of the step 2.8 (and its verification run), 3.5 and 3.6 scripts at commit 1d3a208 of turboprop-from-turboshaft; the script and lines of each result are in its source notes (MATLAB R2023b with the PDE Toolbox; the step 3.5 script needs the step 3.2 and 3.4 scripts first; about 25 + 20, 25 and 70 min)."
 ui_fea_other;"FEA sonuçları yalnızca T700 çalışması için var; görmek için Adım 1'de motor olarak “%s” seçin. Diğer motorlar için isteğe bağlı 'FEA ile doğrula' adımı sonraki bir aşamada.";"Finite-element results exist only for the T700 study; to see them, choose “%s” as the engine in Step 1. An optional 'Verify with FEA' step for other engines comes in a later stage."
 ui_fea_error;FEA sonuçları gösterilemiyor: %s;The FEA results cannot be shown: %s
 ui_fea_value;Değer;Value
@@ -217,12 +375,192 @@ fea_fe10_legend3;1× bandındaki aile;Family in the 1× band
 fea_fe10_legend4;1× kavrama bandı (± n × 103,3 Hz);1× mesh band (± n × 103.3 Hz)
 fea_fe10_legend5;Adım 2.8 3B model (karşılaştırma);Step 2.8 3-D model (comparison)
 choice_engine_id_custom;Kendi motorum;Custom engine
-choice_aircraft_type_uav;İHA (insansız);UAV (uncrewed)
-choice_aircraft_type_crewed;İnsanlı;Crewed
 choice_axis_layout_offset;Kaçık (motor eksenine paralel);Offset (parallel to the engine axis)
 choice_axis_layout_coaxial;Eş eksenli;Coaxial
+choice_axis_layout_any;Fark etmez;Either
+choice_prop_rotation_same;Aynı yön;Same direction
+choice_prop_rotation_opposite;Ters yön;Opposite direction
+choice_prop_rotation_any;Fark etmez;Either
+choice_architecture_auto;Otomatik (elemeden geçen her mimari);Automatic (every architecture that passes the screening)
 choice_prop_config_tractor;Çekici;Tractor
 choice_prop_config_pusher;İtici;Pusher
-choice_gear_steel_carb_1500;Sementasyon çeliği, σHlim 1.500 MPa;Carburized steel, σHlim 1,500 MPa
-choice_gear_steel_carb_1300;Sementasyon çeliği, σHlim 1.300 MPa;Carburized steel, σHlim 1,300 MPa
+choice_gear_steel_carb_1500;Sementasyon çeliği, MQ (σHlim 1.500, σFlim 500 MPa);Case-carburised steel, MQ (σHlim 1,500, σFlim 500 MPa)
+choice_gear_steel_carb_1300;Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 MPa);Case-carburised steel, ML (σHlim 1,300, σFlim 312 MPa)
+choice_stage1_tooth_helical;Helisel (β = 15°);Helical (β = 15°)
+choice_stage1_tooth_spur;Düz (β = 0°);Spur (β = 0°)
 choice_objective_min_mass;En düşük kütle;Minimum mass
+arch_M0_name;M0, tek kaçık helisel kademe;M0, single offset helical stage
+arch_M0_short;kaçık helisel kademe;offset helical stage
+arch_M1_name;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset helical first stage + planetary stage
+arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
+arch_M1_name_spur;M1, kaçık düz birinci kademe + planet kademesi;M1, offset spur first stage + planetary stage
+arch_M1_short_spur;kaçık düz birinci kademe + planet;offset spur first stage + planetary
+arch_M2_name;M2, eş eksenli iki planet kademesi;M2, two coaxial planetary stages
+arch_M2_short;iki planet kademesi;two planetary stages
+arch_M4_name;M4, eş eksenli tek planet kademesi;M4, coaxial single planetary stage
+arch_M4_short;tek planet kademesi;single planetary stage
+arch_label_validated;doğrulanmış;validated
+arch_label_experimental;deneysel;experimental
+arch_status_ranked;sıralandı;ranked
+arch_status_failed;düştü;failed
+arch_status_screened;elendi;screened out
+arch_status_not_run;hesaplanmadı;not run
+arch_axis_offset;kaçık;offset
+arch_axis_coaxial;eş eksenli;coaxial
+arch_rotation_opposite;ters;opposite
+arch_rotation_same;aynı;same
+ui_example;Örnek;Example
+ui_tip_example;Seçilen örneğin değerlerini ve kaynaklarını üç adıma girer. Kaydedilmemiş değişiklik varsa önce sorar.;Enters the values and sources of the chosen example into the three steps. Asks first when there are unsaved changes.
+src_example;örnek:;example:
+arch_M3_name;M3, iki yollu kaçık bileşik dişli;M3, offset compound gearbox with two paths
+arch_M3_short;iki yollu bileşik dişli;two-path compound gearbox
+fig_idler_gear;ara mil çarkları (2);idler gears (2)
+fig_idler_pinion;ara mil pinyonları (2);idler pinions (2)
+srcnote_43;iki güç yolu, eşit paylaşım;two power paths, equal sharing
+srcnote_44;iki güç yolu, eşit paylaşım, yüzer giriş pinyonu: US 4,312,244;two power paths, equal sharing, floating input pinion: US 4,312,244
+srcnote_45;M3: düz kademeler;M3: spur stages
+srcnote_46;ara mil çarkı ile pinyonu arası;between the idler gear and its pinion
+srcnote_47;n_out/u_1, ara mil;n_out/u_1, idler shaft
+srcnote_48;en küçük eksen kaçıklığına ulaşan modülden başlayarak;from the module that reaches the smallest axis offset
+srcnote_49;giriş mili ön rulmanının dış çapı, 1,6·d_o,in + 20;outer diameter of the input shaft's front bearing, 1.6·d_o,in + 20
+srcnote_1p_scaled;T700 çalışmasının değeri, pervane torkuyla ölçeklenmiş: 1P momenti pervanenin yüküyle büyür;the T700 study's value, scaled with the propeller torque: the 1P moment grows with the propeller's load
+m1_limit_gear_fit;"M1, dişlilerinin millerine dip dairelerinin altında h_rim = 3 modül derinliğinde bir göbek duvarıyla oturduğunu denetlemez (öteki mimariler denetler): T700 çalışması önceki projeninkiyle aynı kalsın diye. Çalışmada bu denetim 9 tasarımı elerdi; hepsi 4 planetli, güneşleri z_s = 18 dişli, m = 4,5 mm ve 45 mm çaplı ara milde (h_hub = 12,38 mm < h_rim = 13,5 mm), kütleleri 97,8 ile 104,1 kg arasında; çalışmanın seçilen tasarımı bu denetimi geçer.";"M1 does not check that its gears sit on their shafts with a hub wall of h_rim = 3 modules below their root circles (the other architectures do), so that the T700 study stays that of the earlier project. In the study the check would remove 9 designs, all with 4 planets and a sun of z_s = 18 teeth at m = 4.5 mm on a 45 mm intermediate shaft (h_hub = 12.38 mm < h_rim = 13.5 mm), of 97.8 to 104.1 kg; the study's selected design passes it."
+part_M3_m_pinion_1;Giriş pinyonu;Input pinion
+part_M3_m_gear_2;Ara mil çarkları (2);Idler gears (2)
+part_M3_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)
+part_M3_m_gear_4;Çıkış çarkı (pervane milinde);Output gear (on the propeller shaft)
+cause_offset;%s = %s mm → düşürün: en çok %s mm (boşluk, açı ve fazlama kurallarını sağlayan en büyük eksen kaçıklığı).;%s = %s mm → decrease it: at most %s mm (the largest axis offset that meets the clearance, angle and phasing rules).
+val_no_data;veri yok;no data
+val_no_stage_ratio;yayımlanmış kademe oranı yok;no published stage ratio
+val_free_rank;serbest koşu (mimari otomatik, eksen farketmez): %s sırası %d, %d aday sıralandı;free run (architecture automatic, either axis): %s ranks %d, %d candidates ranked
+val_free_unranked;serbest koşu (mimari otomatik, eksen farketmez): %s sıralanmadı: %s;free run (architecture automatic, either axis): %s is not ranked: %s
+val_ranked;sıralanan adaylar, sırasıyla: %s;the candidates ranked, in order: %s
+val_none;yok;none
+val_free_pass;gerçek mimari %s ilk ikide;the real architecture %s is among the first two
+val_free_fail;gerçek mimari %s ilk ikide değil;the real architecture %s is not among the first two
+val_free_error;serbest koşu tamamlanamadı;the free run could not be completed
+val_forced_pass;puanlanan her satır geçti: kademe oranları yüzde 10 içinde, sayılar birebir;every scored row passed: stage ratios within 10 per cent, counts exact
+val_forced_fail;kalan satırlar: %s;rows that failed: %s
+val_forced_no_design;zorlanmış koşu tasarım vermedi;the forced run gave no design
+val_row_stage;%s (kademe %d);%s (stage %d)
+val_error;doğrulama hata verdi: %s;the validation raised an error: %s
+val_no_set;pencere içinde diş takımı yok;no tooth set within the window
+val_none_sized;"pencere içindeki %d diş takımının hiçbiri boyutlanmadı; en yakını %s, N = %d: %s = %s %s (sınır %s %s %s)";"none of the %d tooth sets within the window could be sized; the nearest, %s with N = %d: %s = %s %s (limit %s %s %s)"
+val_pass;geçti;passed
+val_fail;kaldı;failed
+val_basis_example;"%s: serbest koşu %s (%s); zorlanmış koşu %s (%s).";"%s: free run %s (%s); forced run %s (%s)."
+val_basis_none;Gerçek bir örnek yok: iki doğrulama koşusu yapılamadı.;No real example: the two validation runs cannot be made.
+val_basis_stage;Kademe düzeyindeki sınama etiket vermez: %s.;The stage-level check gives no label: %s.
+val_basis_few;serbest koşuda yalnız %d mimari sıralandı, ilk ikide olmak bundan kendiliğinden çıkar;only %d architectures were ranked in the free run, so a place among the first two follows from that alone
+val_note_t56;T56'nın planet sayısı (5) bir patentten çıkarımdır: US 2,936,655 T56'yı anmaz.;The planet count of the T56 (5) is an inference from a patent: US 2,936,655 does not name the T56.
+val_note_pt6a_bearing;"M2'nin planet yatağı makaralı alınır; PT6A'nın planetleri kaymalı yataklardadır (burç, SAE 710433, PDF s. 2–3).";"M2 takes roller planet bearings; the planets of the PT6A run on plain bearings (bushings, SAE 710433, PDF pp. 2–3)."
+val_note_pt6a_module;"Uygulamanın modül serisi 2 mm'den başlar; PT6A'nın birinci kademesi 1,323 mm'dir (SAE 710433, Tablo 2, PDF s. 5).";"The module series of the app starts at 2 mm; the first stage of the PT6A has 1.323 mm (SAE 710433, Table 2, PDF p. 5)."
+val_run_free;serbest;free
+val_run_forced;zorlanmış;forced
+val_run_partial;kademe düzeyi;stage level
+val_q_rank;Gerçek mimarinin sırası;Rank of the real architecture
+val_q_n_ranked;Sıralanan aday sayısı;Candidates ranked
+val_q_verdict;Koşunun sonucu;Result of the run
+val_q_design;Tasarım;Design
+val_q_ratio;Kademe oranı;Stage ratio
+val_q_ratio_total;Toplam oran;Overall ratio
+val_q_planets;Planet sayısı;Planets
+val_q_paths;Güç yolu sayısı;Power paths
+val_q_z_s;Güneş diş sayısı;Sun teeth
+val_q_z_p;Planet diş sayısı;Planet teeth
+val_q_z_r;Çember diş sayısı;Ring teeth
+val_q_module;Modül;Module
+val_q_pressure_angle;Kavrama açısı;Pressure angle
+val_q_face_width;Diş genişliği;Face width
+val_q_helix_angle;Helis açısı;Helix angle
+html_validation;Doğrulama;Validation
+html_validation_note;Bu bölüm etiketin kayıtlı dayanağıdır: gösterilen mimarinin doğrulama kaydındaki (data/validation.csv) satırları. Bu hesabın kendisiyle karşılaştırılmaz.;This section is the recorded basis of the label: the rows of the validation record (data/validation.csv) for the architecture shown. It is not compared with this run.
+html_validation_none;Doğrulama kaydında bu mimarinin satırı yok.;The validation record holds no row of this architecture.
+html_label_basis;Dayanak;Basis
+html_example;Örnek;Example
+html_run;Koşu;Run
+html_stage;Kademe;Stage
+html_published;Yayımlanan;Published
+html_app;Uygulama;App
+html_deviation;Sapma;Deviation
+val_case_pt6_ts1;PT6 turboşaftı, birinci kademe (SAE 710433, ilk üretim);PT6 turboshaft, first stage (SAE 710433, Initial Production)
+val_basis_expected_differs;"Bu mimarinin, gerçek örneğin yayımlanmış diş verisiyle doğrulanması bekleniyordu; koşular bunu vermedi ve kayıt koşuların verdiğini yazar.";"The published tooth data of the real example were expected to validate this architecture; the runs did not, and the record holds what they gave."
+val_basis_expected_limits;"Bu mimarinin, gerçek örneğin yayımlanmış diş verisiyle doğrulanması bekleniyordu; model yukarıda yazılı noktalarda gerçek dişli kutusundan ayrıldığı için koşular bunu vermedi ve kayıt koşuların verdiğini yazar.";"The published tooth data of the real example were expected to validate this architecture; the runs did not, as the model departs from the real gearbox where said above, and the record holds what they gave."
+src_recommended;öneri;recommended
+srcnote_flat_corner;ISA deniz seviyesi kabulü, 15 °C;ISA sea level taken, 15 °C
+ui_hist_flat;%s kW (flat rating %%%s);%s kW (flat rated %s %%)
+flat_status_needs_request;Uçağın istediği kalkış gücü girilmedi;The take-off power the aircraft needs is not given
+flat_status_needs_hot_day;En sıcak gün ya da pist irtifası girilmedi;The hottest day or the airfield altitude is not given
+flat_status_insufficient;Motor en sıcak günde yetmez;The engine falls short on the hottest day
+flat_status_recommended;Flat rating önerilir;A flat rating is recommended
+flat_status_not_needed;Flat rating gerekmez;No flat rating is needed
+flat_status_above_input;İstek, oran girdisinin izin vermediği bir oran gerektirir;The request needs a rating the rating input does not allow
+flat_corner_assumed;"Motorun köşe sıcaklığı girilmedi: 15 °C (ISA deniz seviyesi) alındı, yani motorun bugün flat-rated olmadığı kabul edildi.";"The corner temperature of the engine is not given: 15 °C (ISA sea level) is taken, that is, the engine is taken as not flat rated today."
+flat_pct_invalid;"Flat rating oranı 0 ile 100 arasında olmalı (100 hariç): bu oran uygulanmadı, motor kendi anma gücüyle hesaplandı.";"The flat rating must be at least 0 and below 100: this rating is not applied, the engine is taken at its own rating."
+flat_outside_fit;"Bu sonuç, gücün sıcaklıkla düşüş doğrusunun dayandığı veri aralığının dışından gelir (model veri aralığı dışında): gerçek motorun verisiyle doğrulayın.";"This result comes from outside the data range the line of the power drop rests on (the model is outside its data): check it against the data of the real engine."
+flat_beyond_examples;"Seçilen oran, gerçek örneklerin en büyük indiriminden (%%%s) büyük: motor bu uçak için gereğinden büyük olabilir.";"The chosen rating is larger than the largest derating of the real examples (%s %%): the engine may be larger than this aircraft needs."
+flat_row_status;Durum;State
+flat_row_hot_day;En sıcak gün, ISA üstü;Hottest day, above ISA
+flat_row_hot_power;Motorun en sıcak günde verebildiği güç;Power the engine gives on the hottest day
+flat_row_min;En küçük oran;Smallest rating
+flat_row_max;En büyük oran;Largest rating
+flat_row_rec;Önerilen oran;Recommended rating
+flat_row_chosen;Seçilen oran;Chosen rating
+flat_row_rated;Flat-rated güç;Flat-rated power
+flat_row_corner_new;Gücün korunduğu en sıcak gün;Hottest day the power is held on
+flat_row_takeoff_torque;Kalkış torku;Take-off torque
+flat_row_torque_limit;Tork sınırı (flat-rated);Torque limit (flat rated)
+flat_row_design_torque;Tasarım torku;Design torque
+flat_row_k;Gücün sıcaklıkla düşüşü k;Drop of the power with temperature k
+flat_not_given;girilmedi;not given
+flat_none_chosen;seçilmedi;none chosen
+flat_none;yok;none
+flat_banner_recommended;"Bu motor sizin uçağınız için flat rating ile kullanılabilir. İzinli aralık %%%s–%%%s; önerilen %%%s (flat-rated güç %s kW, %s'ye kadar korunur).";"This engine can serve your aircraft with a flat rating. Allowed range %s–%s %%; recommended %s %% (flat-rated power %s kW, held up to %s)."
+flat_banner_chosen;"Seçilen oran %%%s: flat-rated güç %s kW, %s'ye kadar korunur.";"Chosen rating %s %%: flat-rated power %s kW, held up to %s."
+flat_banner_insufficient;"Bu motor %s'de%s en çok %s kW verebilir; uçağın istediği %s kW'a yetmez.";"On a day of %s%s this engine gives at most %s kW; it falls short of the %s kW the aircraft needs."
+flat_banner_altitude;ve %s m pist irtifasında;at an airfield of %s m
+flat_banner_change;Değiştirilebilecek girdiler: %s.;Inputs you can change: %s.
+flat_banner_needs_hot_day;Flat rating denetimi için en sıcak gün ve pist irtifası gerekir: %s.;The flat rating check needs the hottest day and the airfield altitude: %s.
+flat_or;ya da;or
+flat_apply;Önerileni uygula;Apply the recommended rating
+flat_apply_tip;"Flat rating oranı alanına önerilen oranı yazar (kaynağı öneri olur). Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz. Alana kendi oranınızı da yazabilirsiniz.";Writes the recommended rating into the flat rating field (its source becomes recommended). The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs. You can also type a rating of your own.
+flat_what;Flat rating nedir?;What is flat rating?
+flat_what_tip;Flat rating'in ne olduğunu, bu motor için hesabı ve gerçek motor örneklerini gösterir.;Shows what flat rating is, the calculation for this engine and real engine examples.
+flat_close;Kapat;Close
+flat_panel_intro;"Flat rating, motorun kalkış gücünün, verebileceğinden düşük bir değerde sabitlenmesidir: köşeye kadar yakıt kontrolü gücü flat-rated tork sınırında tutar, türbin sıcaklığı sınırının altında kalır; köşenin üstünde türbin sıcaklığı sınırı gücü belirler. Motor bu gücü bir köşe sıcaklığına kadar korur: sıcak günde ve yüksek pistte kalkış gücü düşmez, normal günlerde türbin sıcaklığı düşük kalır ve sıcak bölümün ömrü uzar. Dişli kutusu indirilmiş güç ve torkla boyutlandırıldığından daha hafif olur. Değişen motor verileri: kalkış ve azami sürekli güç, çıkış mili tork sınırı (bu uygulamada güçle aynı oranla iner) ve köşe sıcaklığı (yükselir). Gaz üreteci ve güç türbini devirleri ile türbin sıcaklığı sınırı değişmez. Kaynak: Gudmundsson, General Aviation Aircraft Design, 2. baskı, bölüm 7.1.";"Flat rating fixes the take-off power of an engine below what it could give: up to the corner the fuel control holds the power at the flat-rated torque, below the turbine temperature limit; above the corner the turbine temperature limit governs the power. The engine holds this power up to a corner temperature: on a hot day and at a high airfield the take-off power does not fall, on normal days the turbine temperature stays low and the hot section lives longer. As the gearbox is sized with the lowered power and torque, it is lighter. The engine data that change: the take-off and maximum continuous power, the torque limit of the output shaft (in this app it falls by the same share as the power) and the corner temperature (it rises). The speeds of the gas generator and the power turbine and the turbine temperature limit do not change. Source: Gudmundsson, General Aviation Aircraft Design, 2nd edition, chapter 7.1."
+flat_panel_model;Bu uygulamada köşenin üstünde güç doğrusal düşer: P = P(köşe) (1 − k (T − T(köşe))). k, kalkış ITT sınırı 830–855 °C olan PT6A-66 ve -67 serisinin on bir modelinin kalkış gücü ve köşe sıcaklığından bulunur (EASA TCDS IM.E.008, PDF s. 8, 10, 15). Pist irtifasında güç basınç oranıyla ölçeklenir (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF s. 32–34). Doğrunun verisi köşeden başlar: köşenin altına uzatılan doğru veri dışıdır.;In this app the power falls linearly above the corner: P = P(corner) (1 − k (T − T(corner))). k comes from the take-off power and corner temperature of eleven PT6A-66 and -67 series models with a take-off ITT limit of 830 to 855 °C (EASA TCDS IM.E.008, PDF p. 8, 10, 15). At an airfield above sea level the power scales with the pressure ratio (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF p. 32–34). The data of the line start at the corner: the line taken below the corner is outside them.
+flat_plot_title;Güç ve dış hava sıcaklığı (pist irtifası %s m, ISA %s °C);Power and ambient temperature (airfield %s m, ISA %s °C)
+flat_axis_T;Dış hava sıcaklığı [°C];Ambient temperature [°C]
+flat_axis_P;Mil gücü [kW];Shaft power [kW]
+flat_legend_th;Türbin sıcaklık sınırındaki güç (model doğrusu);Power at the turbine temperature limit (model line)
+flat_legend_own;Motorun bugünkü gücü;Present power of the engine
+flat_legend_rated;Flat-rated güç;Flat-rated power
+flat_legend_corner;Yeni köşe;New corner
+flat_legend_req;İstenen güç, en sıcak gün;Power needed, hottest day
+flat_examples_title;Gerçek motorlar: kalkış gücü, köşe sıcaklığı ve indirim;Real engines: take-off power, corner temperature and derating
+flat_col_engine;Motor;Engine
+flat_col_power;Kalkış gücü [kW];Take-off power [kW]
+flat_col_corner;Köşe [°C];Corner [°C]
+flat_col_derating;İndirim [%];Derating [%]
+flat_col_source;Kaynak;Source
+flat_typical;"Tipik aralık (bu tablodan): indirim uygulanan motorlarda %%%s–%%%s, köşe sıcaklığı %s–%s °C. İndirim aynı çekirdeğin en yüksek kalkış gücüne göredir; 0 olan satırlar karşılaştırmanın dayandığı motorlardır. Aynı güçte farklı indirimler farklı çekirdek gruplarındandır (ör. PT6A-66 ile PT6A-66A): her satırın karşılaştırıldığı motor kaynağında yazar.";"Typical range (from this table): %s–%s %% for the derated engines, corner temperature %s–%s °C. The derating is against the highest take-off power of the same core; the rows of 0 are the engines it is measured against. Different deratings at the same power belong to different core groups (for example the PT6A-66 and the PT6A-66A): the source of each row names the engine it is measured against."
+flat_source_pick;Bir satır seçin: kaynağının tamamı burada görünür.;Choose a row: its full source shows here.
+flat_summary_title;Bu motor için hesap;The calculation for this engine
+flat_report_title;Flat rating;Flat rating
+flat_report_intro;"Motorun uçak için flat rating hesabı: en sıcak günde verebildiği güç, izinli oran aralığı, seçilen oran, onunla flat-rated kalkış gücü ve dişli kutusunu boyutlandıran tasarım torku (flat-rated tork sınırı kalkış torkundan büyükse o belirler). Köşenin üstünde güç doğrusal düşer; düşüş katsayısı k, PT6A-66 ve -67 serisinin on bir modelinden bulunur (EASA TCDS IM.E.008, PDF s. 8, 10, 15). Pist irtifasında güç basınç oranıyla ölçeklenir (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF s. 32–34).";"The flat rating of the engine for the aircraft: the power it gives on the hottest day, the allowed range of ratings, the chosen rating and with it the flat-rated take-off power and the design torque that sizes the gearbox (the flat-rated torque limit sets it when it is above the take-off torque). Above the corner the power falls linearly; the drop k comes from eleven PT6A-66 and -67 series models (EASA TCDS IM.E.008, PDF p. 8, 10, 15). At an airfield above sea level the power scales with the pressure ratio (W. Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF p. 32–34)."
+flat_tab_what;Nedir?;What it is
+flat_tab_plot;Güç ve sıcaklık;Power and temperature
+flat_tab_examples;Gerçek motorlar;Real engines
+flat_tab_summary;Hesap;Calculation
+flat_legend_corner_now;Bugünkü köşe;Present corner
+flat_rec_why;"Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz. Bu yüzden uçağın istediği güç kurulum kayıplarını, yaşlanma payını ve varsa APR ya da OEI gücünü içermelidir.";"The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs. So the aircraft's request must include the installation losses, the ageing margin and any APR or OEI power."
+flat_rec_capped;"Önerilen oran, oran girdisinin üst sınırıdır (%%%s): flat-rated güç uçağın istediğinin %s kW (%%%s) üstünde kalır, yani tasarım torku izinli en düşük olur ve isteğin üstünde bu kadar güç payı kalır.";"The recommended rating is the upper bound of the rating input (%s %%): the flat-rated power stays %s kW (%s %%) above what the aircraft needs, so the design torque is the lowest allowed and this power margin above the request remains."
+flat_rec_capped_bare;"Önerilen oran, oran girdisinin üst sınırıdır (%%%s).";"The recommended rating is the upper bound of the rating input (%s %%)."
+flat_apply_tip_capped;"Flat rating oranı alanına önerilen oranı yazar (kaynağı öneri olur). %s Alana kendi oranınızı da yazabilirsiniz.";"Writes the recommended rating into the flat rating field (its source becomes recommended). %s You can also type a rating of your own."
+flat_banner_extrapolated;%s, doğrunun köşenin altına uzatılmasından gelir (veri dışı).;%s comes from the line taken below the corner (outside its data).
+flat_fix_engine;%s → daha güçlü bir motor seçin;%s → choose a more powerful engine
+flat_status_no_engine;Motorun kalkış gücü girilmedi;The take-off power of the engine is not given
+flat_none_insufficient;"yok: hiçbir oran isteği karşılamaz, çünkü en küçük oran en büyüğünü aşar; uçağın istediği gücü %s kW ya da altına indirin, en sıcak günü düşürün ya da daha güçlü bir motor seçin";"none: no rating meets the request, as the smallest rating is above the largest; lower the power the aircraft needs to %s kW or less, lower the hottest day or choose a more powerful engine"
+flat_banner_above_input;"Bu motorun gücünü en sıcak günde koruyan en küçük oran %%%s, flat rating oranı ise en çok %%%s olabilir: bu girdilerle izin verilen bir oran yok.";"The smallest rating that holds the power of this engine on the hottest day is %s %%, and the flat rating can be at most %s %%: no rating is allowed with these inputs."
+ui_range_empty;yok: aralık boş;none: empty range
+ui_tip_range_p_req;İzinli aralık: üst sınır, en sıcak günde motorun verebileceği en büyük güçtür (öteki girdilerden canlı hesaplanır).;Allowed range: the upper bound is the most power the engine can give on the hottest day (computed live from the other inputs).

@@ -2,7 +2,7 @@ function S = spec()
 %SPEC The page definition of the rolling bearing calculator.
 %   S = gbd.calc.bearing.spec() follows the calculator contract (gbd.calc.validateSpec):
 %   the inputs in five sections (mode and type, the bearing of the check mode, load and
-%   speed, requirements, oil and cleanliness), the four panels, the six coverage items
+%   speed, requirements, oil and cleanliness), the four panels, the seven coverage items
 %   and fromDesign, gbd.calc.bearing.designSets (one input set per main bearing of a
 %   design). Every text comes from data/strings/bearing.csv: the label of input <id> is
 %   bearing_in_<id>, its source bearing_src_<id> followed, for a number, by the note on
@@ -86,7 +86,8 @@ for name = {'howto', 'sources', 'formula', 'scope'}
     [panels.([field '_tr']), panels.([field '_en'])] = numbered(['bearing_' name{1} '_']);
 end
 
-states = {'supported', 'partial', 'supported', 'partial', 'unsupported', 'unsupported'};
+states = {'supported', 'partial', 'supported', 'partial', 'unsupported', 'unsupported', ...
+    'unsupported'};
 coverage = cell(1, numel(states));
 for k = 1:numel(states)
     item = texts(sprintf('bearing_cov_%d_item', k));

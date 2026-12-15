@@ -3,7 +3,7 @@ function r = rate(G, T1, n1, f, root)
 %   r = gbd.calc.gearpair.rate(G, T1, n1, f, root) rates the pair of geometry G
 %   (gbd.calc.gearpair.geometry) under the torque T1 [N·m] and speed n1 [rpm] of gear 1
 %   with the factor struct f of legacy iso6336_lite (KA Kv KHb KHa Kgam ZNT YNT ZLvR ZE
-%   sHlim1 sFlim1 sHlim2 sFlim2 YM1 YM2; optional ZNT2, YNT2 and fZCa). root names the
+%   sHlim1 sFlim1 sHlim2 sFlim2 YM1 YM2; optional ZNT2, YNT2, fZCa and YX). root names the
 %   tooth root method:
 %     'design'  the design's tooth form and stress correction factor Y_FS = 3.47 +
 %               13.2/z_n with Y_eps, which leaves the profile shift out;
@@ -40,8 +40,10 @@ function r = rate(G, T1, n1, f, root)
 %       tolerance class above 4; below it Y_DT would only lower the stress)
 %   Both methods: Y_beta = (1 - eps_beta beta/120 deg)/cos(beta)^3 with eps_beta at most
 %   1 and beta at most 30 deg (ISO 6336-3:2019, (66), (67)), and S_F = sigma_Flim Y_ST
-%   Y_NT Y_M Y_deltarelT Y_RrelT Y_X/sigma_F with Y_ST = 2 (ISO 6336-3:2019, (5)) and the
-%   three relative factors 1, the design's assumption.
+%   Y_NT Y_M Y_deltarelT Y_RrelT Y_X/sigma_F with Y_ST = 2 (ISO 6336-3:2019, (5)), the
+%   two relative factors 1, the design's assumption, and the size factor Y_X of the
+%   optional field f.YX (gbd.calc.gearpair.compute gives gbd.calc.shared.sizeFactor for
+%   the rated check, 1 for the static one), 1 when f has none.
 %   At zero shift on the standard rack (h = 2.25 mn) with b/h of at least 3, alpha_wt is
 %   alpha_t and the 'design' rating equals iso6336_lite(gear_geometry(...)) to rounding.
 %   A square root of a negative number (a contact ratio or a single pair factor outside
@@ -161,9 +163,14 @@ else
     tail.Y_DT = Y_DT;
 end
 
-% bending safeties (Y_ST = 2, ISO 6336-3:2019, (5); the relative factors 1)
-S_F1 = 2 * f.sFlim1 * f.YNT * f.YM1 / sigma_F1;
-S_F2 = 2 * f.sFlim2 * YNT2 * f.YM2 / sigma_F2;
+% bending safeties (Y_ST = 2, ISO 6336-3:2019, (5); the relative factors 1; the size
+% factor f.YX when given, else 1)
+Y_X = 1;
+if isfield(f, 'YX')
+    Y_X = f.YX;
+end
+S_F1 = 2 * f.sFlim1 * f.YNT * f.YM1 * Y_X / sigma_F1;
+S_F2 = 2 * f.sFlim2 * YNT2 * f.YM2 * Y_X / sigma_F2;
 r = head;
 for name = reshape(fieldnames(tail), 1, [])
     r.(name{1}) = tail.(name{1});

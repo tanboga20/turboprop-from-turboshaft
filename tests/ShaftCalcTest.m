@@ -163,6 +163,39 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             end
         end
 
+        function testSizeFactorHeldToItsRange(tc)
+            % Shigley's k_b (6-20) holds from 2.79 to 254 mm: below, its value at 2.79 mm
+            % (1.24 2.79^-0.107), above, 0.6; S_e and n_f follow, with an info note on d_o.
+            % Inside the range nothing changes (the hand case of 30 mm above)
+            S = gbd.calc.shaft.spec();
+            in = gbd.calc.defaults(S);
+            in.di_mm = 0;
+            ref = gbd.calc.shaft.compute(in);
+            tc.verifyEmpty(warningsOn(ref, 'do_mm'));
+            for c = [2, 1.24 * 2.79^(-0.107), 1.24 * 2^(-0.107); 400, 0.6, 1.51 * 400^(-0.157)]'
+                in.do_mm = c(1);
+                out = gbd.calc.shaft.compute(in);
+                gbd.calc.validateOut(out, S);
+                what = sprintf('d_o %g', c(1));
+                tc.verifyEqual(rowValue(out, 'k_b'), c(2), 'RelTol', 1e-12, what);
+                % S_e = min(0.5 S_u, 700) k_a k_b k_e: legacy's S_e scaled to the held k_b
+                lin = struct('shaft_su', in.Su_MPa, 'shaft_sy', in.Sy_MPa, 'Kf', in.Kf, ...
+                    'Kfs', in.Kfs, 'ka', 1.38 * in.Su_MPa^(-0.067), 'ke', in.ke, ...
+                    'nf_min', in.nfmin, 'ult_factor', in.kult);
+                if ~isempty(in.ka)
+                    lin.ka = in.ka;
+                end
+                sh = shaft_check(c(1), 0, in.T_Nm, in.Malt_Nm, in.Fa_N, in.Tlim_Nm, in.Mlim_Nm, ...
+                    in.Falim_N, lin);
+                Se = sh.S_e * c(2) / c(3);
+                tc.verifyEqual(rowValue(out, 'S_e'), Se, 'RelTol', 1e-12, what);
+                tc.verifyEqual(rowValue(out, 'n_f'), 1 / (sh.sigma_a / Se + sh.sigma_m / in.Su_MPa), ...
+                    'RelTol', 1e-12, what);
+                w = theWarning(tc, out, 'do_mm', 'shaft_kb_range', 'info');
+                tc.verifySubstring(w.msg_en, '2.79–254 mm', what);
+            end
+        end
+
         function testCriticalSpeedHandCases(tc)
             % E 205e3 MPa, rho 7,85e-6 kg/mm^3. d 40, L 500 without a disc: the shaft's own
             % mass alone, (pi/0,5)^2 sqrt(E I/mu) = 19265,1866448 rpm; a disc of 10 kg at

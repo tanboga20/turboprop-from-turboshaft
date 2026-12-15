@@ -14,7 +14,10 @@ function out = compute(in)
 %   for every external gear with the basic rack of the inputs as the tool's, the ring of
 %   an internal pair by the design's approach (an info note on root_method says so), or
 %   'design'. The static check rates again at Kst·T1 with the static life factors (ZNTst,
-%   YNTst; gear 2's own as ZNT2, YNT2, as the design does for its ring).
+%   YNTst; gear 2's own as ZNT2, YNT2, as the design does for its ring). The rated bending
+%   safeties take the size factor Y_X of ISO 6336-3 for case-hardened steel
+%   (gbd.calc.shared.sizeFactor: 1 up to mn = 5 mm, 1.05 - 0.01 mn above, 0.8 from 25 mm
+%   on) on either path; the static ones its static value, 1.
 %   ISO 6336-1:2019, Clause 1 leaves out pairs with a contact ratio below 1, pointed
 %   teeth, tips that meet the mate's root fillet (g_f < 0 or dNf < dFf) and meshes
 %   without backlash (j_bn of at most 1e-9 mm from the deviations, or, when the
@@ -33,8 +36,13 @@ function out = compute(in)
 %   Checks: S_H, S_F1, S_F2, S_H_st, S_F1_st, S_F2_st (at least SHmin, SFmin); v (at
 %   most vmax_ms); eps_alpha (at least 1); undercut1 (x1 at least x_min1), mesh_start1
 %   (g_f1 at least 0), root_form1 (dNf1 at least dFf1), and in an external pair the same
-%   for gear 2; tip_base2 in an internal pair (da2 at least db2); pointed1, pointed2
-%   (normal tip thickness at least 0); shift_sum when aw_mm is given (the given shifts
+%   for gear 2; tip_base2 in an internal pair (da2 at least db2) and trochoid2 (the tip
+%   clearance of private trochoid at least 0: the pinion's tip leaving mesh clear of the
+%   ring's tip, KHK Gear Technical Reference; below it the pair counts as interference and
+%   its strength is not evaluated); pointed1, pointed2
+%   (normal tip thickness at least 0); tip_thick1, tip_thick2 (normal tip thickness at least
+%   0.4 mn, the least tip of case-carburised teeth by common design practice; a finding,
+%   the strength still rated); shift_sum when aw_mm is given (the given shifts
 %   no thicker than a_w takes at zero backlash, ISO 21771-1:2024, (77); within 0.0001,
 %   the precision a shift is given with, they count as equal); backlash (jn at least
 %   jmin_mm) when jmin_mm is given. Backlash rows jt, jn when both thickness deviations
@@ -177,9 +185,16 @@ if built
     end
     pointed = [G.s_an1 < 0, G.s_an2 < 0];
 end
+% an internal pair: the pinion's tip leaving mesh sweeps through the ring's tip
+% (trochoid interference, KHK Gear Technical Reference), an interference too
+troch = NaN;
+if built && internal
+    troch = trochoid(G);
+end
+tipClash = troch < 0;
 epsLow = built && G.eps_alpha < 1;
 noBacklash = jn <= 1e-9;
-outside = any(clash) || epsLow || any(pointed) || (tight && isnan(jn)) || noBacklash;
+outside = any(clash) || tipClash || epsLow || any(pointed) || (tight && isnan(jn)) || noBacklash;
 ratable = isempty(whyRate);
 noLoad = ratable && in.T1_Nm == 0;
 whyStrength = whyRate;
@@ -201,7 +216,12 @@ if ratable
         'ZNT', in.ZNT1, 'YNT', in.YNT1, 'ZNT2', in.ZNT2, 'YNT2', in.YNT2, 'fZCa', in.fZCa, ...
         'ZLvR', in.ZLvR, 'ZE', in.ZE, 'sHlim1', in.sHlim1_MPa, 'sFlim1', in.sFlim1_MPa, ...
         'sHlim2', in.sHlim2_MPa, 'sFlim2', in.sFlim2_MPa, 'YM1', in.YM1, 'YM2', in.YM2);
+    % the size factor of ISO 6336-3 (case-hardened steel), 1 up to mn = 5 mm; its static
+    % value is 1
+    YX = gbd.calc.shared.sizeFactor(in.mn_mm);
+    f.YX = YX;
     fs = f;
+    fs.YX = 1;
     fs.ZNT = in.ZNTst1;
     fs.YNT = in.YNTst1;
     fs.ZNT2 = in.ZNTst2;
@@ -213,6 +233,11 @@ if ratable
         g = gear_geometry(in.z1, in.z2, in.mn_mm, in.beta_deg, in.b_mm, internal, in.alphan_deg);
         r = iso6336_lite(g, in.T1_Nm, n1, f);
         rs = iso6336_lite(g, in.Kst * in.T1_Nm, n1, fs);
+        if YX ~= 1
+            % iso6336_lite takes Y_X = 1: the size factor on its rated bending safeties
+            r.S_F1 = r.S_F1 * YX;
+            r.S_F2 = r.S_F2 * YX;
+        end
     else
         % the basic rack of the inputs is the tool's (Method B, ISO 6336-3:2019, 6.2.1 d))
         Gr = G;
@@ -277,7 +302,7 @@ if ratable
             rs.(name{1}) = NaN;
         end
     end
-    [forces, rating] = ratingRows(r, rs, internal);
+    [forces, rating] = ratingRows(r, rs, internal, YX);
     rows = [rows, forces];
 end
 if isempty(whySpeed)
@@ -337,10 +362,26 @@ if ~internal
         formReason(whyGeo, geo.g_f2, geo.dFf2));
 else
     checks(end + 1) = check('tip_base2', geo.da2, geo.db2, 'mm', 'min', whyGeo);
+    trochWhy = whyGeo;
+    if isempty(trochWhy) && ~(geo.da2 >= geo.db2)
+        trochWhy = say('gearpair_reason_notip');
+    elseif isempty(trochWhy)
+        trochWhy = say('gearpair_reason_notrochoid');
+    end
+    checks(end + 1) = check('trochoid2', troch, 0, '°', 'min', trochWhy);
 end
 tipWhy = pick(whyGeo, say('gearpair_reason_notip'));
 checks(end + 1) = check('pointed1', geo.s_an1, 0, 'mm', 'min', tipWhy);
 checks(end + 1) = check('pointed2', geo.s_an2, 0, 'mm', 'min', tipWhy);
+% the least tip of case-carburised teeth, 0.4 mn (common design practice): a thinner tip
+% is hardened through and chips; pointed stays the hard limit
+sanMin = NaN;
+if built
+    sanMin = 0.4 * in.mn_mm;
+end
+checks(end + 1) = check('tip_thick1', geo.s_an1, sanMin, 'mm', 'min', tipWhy);
+checks(end + 1) = check('tip_thick2', geo.s_an2, sanMin, 'mm', 'min', tipWhy);
+thin = [geo.s_an1, geo.s_an2] < sanMin & ~pointed;
 
 % the shift sum check and the backlash rows, computed before the rating
 if ~isempty(shiftCheck)
@@ -358,7 +399,7 @@ end
 % ---------------------------------------------------------------- warnings on the result
 shiftInput = S.inputs(strcmp({S.inputs.id}, 'x2'));
 R = struct('label', label, 'internal', internal, 'clash', clash, 'epsLow', epsLow, ...
-    'pointed', pointed, 'tight', tight, 'aw0', aw0, 'noBacklash', noBacklash, ...
+    'pointed', pointed, 'thin', thin, 'trochoid', troch, 'tight', tight, 'aw0', aw0, 'noBacklash', noBacklash, ...
     'shift', shift, 'checks', checks, 'v', v, 'vmax', vmax, 'd1', d1, 'noLoad', noLoad, ...
     'pair', pairOf(in, internal), 'x2max', shiftInput.hi);
 if ~built

@@ -67,7 +67,7 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             S = gbd.calc.gearpair.spec();
             C = S.coverage;
             tc.verifyEqual({C.state}, {'supported', 'partial', 'partial', 'supported', ...
-                'partial', 'unsupported', 'supported', 'unsupported', 'unsupported', 'partial'});
+                'partial', 'partial', 'supported', 'unsupported', 'unsupported', 'partial'});
             items = {'profil kaydırma', 'temas gerilmesi', 'Diş dibi', 'alttan kesilme', ...
                 'Uç kalınlığı', 'ikincil girişim', 'Diş boşluğu', 'uç kısaltması', ...
                 'mikro çukurlaşma', 'iç dişlinin diş dibi'};
@@ -76,6 +76,9 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             end
             % the least tip thickness for a material: ISO 21771-1:2024, 9.10 gives no value
             tc.verifySubstring(C(5).reason_en, '9.10');
+            % the tip clash of an internal pair is checked (KHK), the pinion cutter is not
+            tc.verifySubstring(C(6).reason_en, 'trochoid interference');
+            tc.verifySubstring(C(6).reason_en, 'pinion cutter');
             % a pair outside ISO 6336-1:2019, Clause 1 is not rated, without backlash too
             tc.verifySubstring(C(2).reason_en, 'no backlash');
         end
@@ -712,6 +715,125 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             sat = da * (pi / 50 + involute(at) - involute(acos(d * cos(at) / da)));
             tc.verifyEqual(rowValue(out, 's_an1'), sat * cos(atan(da / d * tand(15))), 'AbsTol', 1e-9);
             tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
+        end
+
+        function testSizeFactorAboveFiveMillimetres(tc)
+            % ISO 6336-3, case-hardened steel, long life: Y_X = 1 up to mn = 5 mm, 1.05 -
+            % 0.01 mn above, 0.8 from 25 mm on, on the rated bending safety; the static
+            % check takes 1. S_F = 2 sigma_Flim Y_NT Y_M Y_X/sigma_F
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct());
+            tc.verifyEqual(rowValue(out, 'Y_X'), 1);
+            for method = {'iso_b', 'design'}
+                for c = [8, 0.97; 30, 0.8]'
+                    what = sprintf('%s mn %g', method{1}, c(1));
+                    out = computeWith(S, struct('mn_mm', c(1), 'b_mm', 3 * 2.25 * c(1), ...
+                        'root_method', method{1}));
+                    gbd.calc.validateOut(out, S);
+                    tc.verifyEqual(rowValue(out, 'Y_X'), c(2), 'AbsTol', 1e-12, what);
+                    for k = 1:2
+                        n = sprintf('%d', k);
+                        tc.verifyEqual(rowValue(out, ['S_F' n]) * rowValue(out, ['sigma_F' n]), ...
+                            2 * 500 * 0.85 * c(2), 'RelTol', 1e-12, [what ' S_F' n]);
+                        % the static check: Y_X = 1, the stress Kst times the rated one
+                        tc.verifyEqual(rowValue(out, ['S_F' n '_st']), ...
+                            rowValue(out, ['S_F' n]) * 2.5 / (0.85 * c(2) * 1.375), 'RelTol', 1e-12, ...
+                            [what ' S_F' n '_st']);
+                    end
+                end
+            end
+            % the planetary stage: the same factor on its rated bending safeties
+            P = gbd.calc.planetary.spec();
+            in = gbd.calc.defaults(P);
+            out = gbd.calc.planetary.compute(in);
+            tc.verifyEqual(rowValue(out, 'Y_X'), 1);
+            in.m_mm = 8;
+            in.b_mm = 120;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, P);
+            tc.verifyEqual(rowValue(out, 'Y_X'), 0.97, 'AbsTol', 1e-12);
+            % the sun, gear 1 of the sun-planet mesh: sigma_Flim 500, Y_NT 0.85, Y_M 1
+            tc.verifyEqual(rowValue(out, 'S_F1_sp') * rowValue(out, 'sigma_F1_sp'), ...
+                2 * 500 * 0.85 * 0.97, 'RelTol', 1e-12);
+        end
+
+        function testLeastTipThickness(tc)
+            % case-carburised teeth keep at least 0.4 mn at the tip (common design
+            % practice); a thinner tip that is not pointed is a finding, the strength is
+            % still rated. z 20, x1 0.8, m 3, spur: s_at = d_a (psi + inv(alpha_t) -
+            % inv(alpha_at)) (ISO 21771-1:2024, (43)), about 0.91 mm against 1.2 mm
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('z1', 20, 'z2', 60, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0.8, 'x2', 0));
+            gbd.calc.validateOut(out, S);
+            c0 = pi / 40 + 2 * 0.8 * tand(20) / 20 + involute(deg2rad(20));
+            db = 60 * cosd(20);
+            s = @(d) d * (c0 - involute(acos(db / d)));
+            tc.verifyEqual(rowValue(out, 's_an1'), s(70.8), 'AbsTol', 1e-9);
+            c = checkOf(out, 'tip_thick1');
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(c.limit, 1.2, 'AbsTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
+            tc.verifyEqual(checkOf(out, 'tip_thick2').state, 'pass');
+            tc.verifyNotEqual(checkOf(out, 'S_H').state, 'not_evaluated');
+            % the tip diameter that keeps 1.2 mm, rounded down, or a smaller shift
+            w = onlyWarning(tc, out, 'gearpair_tip_thin', 'x1', 'warning');
+            verifyAction(tc, w, 'decrease', fzero(@(d) s(d) - 1.2, [db, 70.8]), 'down');
+            tc.verifySubstring(w.msg_en, 'case-carburised');
+            % the pinion's tip given: that field, down to the same diameter
+            out = computeWith(S, struct('z1', 20, 'z2', 60, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0.8, ...
+                'x2', 0, 'da1_mm', 70.8));
+            w = onlyWarning(tc, out, 'gearpair_tip_thin', 'da1_mm', 'warning');
+            verifyAction(tc, w, 'decrease', fzero(@(d) s(d) - 1.2, [db, 70.8]), 'down');
+            % a pointed tooth keeps the pointed warning only; the default pair passes
+            out = computeWith(S, struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0));
+            tc.verifyEqual(checkOf(out, 'tip_thick1').state, 'finding');
+            tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'gearpair_tip_thin')));
+            out = computeWith(S, struct());
+            tc.verifyEqual({checkOf(out, 'tip_thick1').state, checkOf(out, 'tip_thick2').state}, ...
+                {'pass', 'pass'});
+        end
+
+        function testTrochoidInterferenceOfAnInternalPair(tc)
+            % KHK Gear Technical Reference, internal gears: the pinion's tip leaving mesh
+            % keeps clear of the ring's tip when theta1 z1/z2 + inv(alpha_w) - inv(alpha_a2)
+            % - theta2 >= 0. An unshifted spur pair 30/34, m 3: r_a1 = r_a2 = 48 mm, a = 6 mm
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x1', 0, 'x2', 0));
+            gbd.calc.validateOut(out, S);
+            a = 20;
+            aw = 6;
+            ra = 48;
+            rb1 = 45 * cosd(a);
+            rb2 = 51 * cosd(a);
+            theta1 = acos((ra^2 - ra^2 - aw^2) / (2 * aw * ra)) + involute(acos(rb1 / ra)) - involute(deg2rad(a));
+            theta2 = acos((aw^2 + ra^2 - ra^2) / (2 * aw * ra));
+            c = rad2deg(theta1 * 30 / 34 + involute(deg2rad(a)) - involute(acos(rb2 / ra)) - theta2);
+            tc.verifyLessThan(c, 0);
+            k = checkOf(out, 'trochoid2');
+            tc.verifyEqual(k.state, 'finding');
+            tc.verifyEqual(k.value, c, 'AbsTol', 1e-9);
+            % an interference: the strength is not rated
+            s = checkOf(out, 'S_H');
+            tc.verifyEqual(s.state, 'not_evaluated');
+            tc.verifySubstring(s.reason_en, 'interference');
+            % the ring's tip that clears it, rounded up, passes
+            w = onlyWarning(tc, out, 'gearpair_trochoid', 'da2_mm', 'warning');
+            tc.verifySubstring(w.action_en, 'increase');
+            da2 = regexp(w.action_en, 'at least ([\d.,]+) mm', 'tokens', 'once');
+            out2 = computeWith(S, struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x1', 0, 'x2', 0, 'da2_mm', gbd.ui.parseNum(da2{1}, 'en')));
+            tc.verifyEqual(checkOf(out2, 'trochoid2').state, 'pass');
+            % KHK's own internal pair 16/24, x2 0.516 and a pair of a large tooth difference
+            % keep clear
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 16, 'z2', 24, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x1', 0, 'x2', 0.516));
+            tc.verifyEqual(checkOf(out, 'trochoid2').state, 'pass');
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 20, 'z2', 70, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x2', 0.3));
+            tc.verifyEqual(checkOf(out, 'trochoid2').state, 'pass');
+            % an external pair has no such check
+            tc.verifyFalse(any(strcmp({computeWith(S, struct()).checks.id}, 'trochoid2')));
         end
 
         function testZeroTorqueIsNotEvaluated(tc)

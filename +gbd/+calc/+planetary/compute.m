@@ -31,6 +31,10 @@ function out = compute(in)
 %   at least at its root form point g_Ff, gbd.calc.gearpair.geometry with the ring's
 %   tip; ISO 6336-1:2019, Clause 1 leaves such interference out) or when its contact
 %   ratio is below 1; in these two cases its rows stay on the page for information. The
+%   planet's bore is the bearing's outer race, so its rim below the root circle is h_rim:
+%   the planet's root stress in both meshes takes the rim factor Y_B of ISO 6336-3:2019,
+%   (68) with s_R/h_t = h_rim/(2.25 m) (1 from 1.2 on); below 0.5, where (68) does not
+%   hold, the rim check is a finding and the planet's bending checks are not evaluated. The
 %   ring's tip dar_mm left empty is the full addendum m (z_r − 2) shortened to d_Na,r,
 %   just clear of the planet's root fillet (an unshifted ring with a full addendum meets
 %   it); the design's sets give the design's full addendum. A tip other than the full
@@ -38,7 +42,7 @@ function out = compute(in)
 %   row carries a complex value.
 %
 %   Checks: assembly, coaxial, neighbour, post_gap, undercut_s, undercut_p, ring_tip,
-%   ring_root_form;
+%   ring_root_form, rim (s_R/h_t at least 0.5);
 %   S_H, S_F1, S_F2 of the sun-planet (_sp) and planet-ring (_pr) meshes and of their
 %   static checks (_st) against SHmin and SFmin; v_sp (at most vmax_ms); L10_mis (at least L10req_h)
 %   and s0 (at least s0min) of the planet bearing. Gear 1 of the sun-planet mesh is the
@@ -146,6 +150,23 @@ if isempty(why([GEO, {'rim'}])) && Dor <= 0
         {label.zp, floor(2.5 + 2 * p.rim) + 1});
     fitWhy = say('planetary_reason_fit');
 end
+% the planet's rim: its bore is the bearing's outer race, so the rim below the root
+% circle is s_R = h_rim, against the tooth depth h_t = h_aP + h_fP = 2.25 m of the ISO 53 A
+% rack. ISO 6336-3:2019, (68): Y_B = 1.6 ln(2.242 h_t/s_R) for 0.5 <= s_R/h_t < 1.2, 1 from
+% 1.2 on; below 0.5 the relation does not hold and the planet's root is not rated. The
+% planet is gear 1 of the sun-planet mesh when it is the smaller gear, and gear 1 of the
+% planet-ring mesh.
+sRht = p.rim / 2.25;
+YB = 1;
+if sRht < 1.2
+    YB = 1.6 * log(2.242 / sRht);
+end
+rimWhy = why({'rim'});
+if isempty(rimWhy) && sRht < 0.5
+    rimWhy = say('planetary_reason_rim', sRht);
+end
+planetGear = [1 + (zs <= zp), 1];
+YX = gbd.calc.shared.sizeFactor(m);
 % the planet-ring mesh: the ring's tip has to keep clear of the planet's root fillet.
 % The contact starts on the planet's flank at g_f, on the line of action from its base
 % tangent point, and the involute the rack cut reaches down to g_Ff (ISO 21771-1:2024,
@@ -209,6 +230,25 @@ if isempty(why(GEO)) && coaxial && ~isnan(L.Kgam)
         [s.g_pr, s.r_pr, s.rs_pr] = rateRing(s.g_pr, Gpr, Ts_planet(p), s.n_p_rel, L);
     end
     R = {realOrNaN(s.r_sp), realOrNaN(s.rs_sp); realOrNaN(s.r_pr), realOrNaN(s.rs_pr)};
+    % the planet's rim below its root circle: Y_B on its root stress in both meshes,
+    % rated and static (1 at s_R/h_t of at least 1.2, the design's rim of 3 modules)
+    if YB ~= 1
+        for j = 1:2
+            k = planetGear(j);
+            for c = 1:2
+                R{j, c}.(sprintf('sigma_F%d', k)) = R{j, c}.(sprintf('sigma_F%d', k)) * YB;
+                R{j, c}.(sprintf('S_F%d', k)) = R{j, c}.(sprintf('S_F%d', k)) / YB;
+            end
+        end
+    end
+    % the size factor of ISO 6336-3 on the rated bending safeties (1 up to m = 5 mm; its
+    % static value is 1)
+    if YX ~= 1
+        for j = 1:2
+            R{j, 1}.S_F1 = R{j, 1}.S_F1 * YX;
+            R{j, 1}.S_F2 = R{j, 1}.S_F2 * YX;
+        end
+    end
     brg = s.brg;
     mp = s.m_planet;
     if ~isempty(p.mplanet_kg)
@@ -285,6 +325,11 @@ if ~isempty(s) && isempty(gate(why([RATE, LIFE])))
     if isempty(ringWhy)
         rows = [rows, meshRows(s.g_pr, R{2, 1}, R{2, 2}, names(2, :))];
     end
+    if isempty(why({'rim'}))
+        rows = [rows, row('sR_ht', 's_R/h_t', sRht, '–', 'sR_ht', 'ISO 6336-3:2019, (68); ISO 53:1998'), ...
+            row('Y_B', 'Y_B', YB, '–', 'Y_B', 'ISO 6336-3:2019, (68)')];
+    end
+    rows(end + 1) = row('Y_X', 'Y_X', YX, '–', 'Y_X', 'ISO 6336-3:2019, YX (case-hardened steel)');
 end
 if ~isempty(s) && isempty(gateBrg(why([BRG, {'Kst', 'kos'}])))
     rows = [rows, bearingRows(brg, mp)];
@@ -331,22 +376,28 @@ for j = 1:2
     whyF = gates{j}(why([RATE, {'YNT', 'SFmin'}]));
     whyHst = gates{j}(why([RATE, {'Kst', 'ZNTst', 'ZNTstR', 'SHmin'}]));
     whyFst = gates{j}(why([RATE, {'Kst', 'YNTst', 'YNTstR', 'SFmin'}]));
+    % the planet's root also needs its rim inside the relation of Y_B
+    whyFk = {whyF, whyF};
+    whyFstk = {whyFst, whyFst};
+    whyFk{planetGear(j)} = pick(whyF, rimWhy);
+    whyFstk{planetGear(j)} = pick(whyFst, rimWhy);
     mesh = say(['planetary_mesh_' t]);
     [r, rs] = R{j, :};
     checks = [checks, ...
         limit(['S_H_' t], say('planetary_r_S_H', mesh), r.S_H, p.SHmin, '–', 'min', whyH, ...
             noLoad), ...
         limit(['S_F1_' t], say('planetary_r_S_F', names{j, 1}, mesh), r.S_F1, p.SFmin, '–', ...
-            'min', whyF, noLoad), ...
+            'min', whyFk{1}, noLoad), ...
         limit(['S_F2_' t], say('planetary_r_S_F', names{j, 2}, mesh), r.S_F2, p.SFmin, '–', ...
-            'min', whyF, noLoad), ...
+            'min', whyFk{2}, noLoad), ...
         limit(['S_H_' t '_st'], say('planetary_r_S_H_st', mesh), rs.S_H, p.SHmin, '–', 'min', ...
             whyHst, noLoad), ...
         limit(['S_F1_' t '_st'], say('planetary_r_S_F_st', names{j, 1}, mesh), rs.S_F1, p.SFmin, ...
-            '–', 'min', whyFst, noLoad), ...
+            '–', 'min', whyFstk{1}, noLoad), ...
         limit(['S_F2_' t '_st'], say('planetary_r_S_F_st', names{j, 2}, mesh), rs.S_F2, p.SFmin, ...
-            '–', 'min', whyFst, noLoad)]; %#ok<AGROW>
+            '–', 'min', whyFstk{2}, noLoad)]; %#ok<AGROW>
 end
+checks(end + 1) = limit('rim', say('planetary_chk_rim'), sRht, 0.5, '–', 'min', why({'rim'}));
 checks(end + 1) = limit('v_sp', say('planetary_chk_v_sp'), vsp, p.vmax_ms, 'm/s', 'max', ...
     why({'zs', 'zr', 'm_mm', 'ns_rpm', 'vmax_ms'}));
 checks(end + 1) = limit('L10_mis', say('planetary_chk_L10_mis'), brg.L10_mission, p.L10req_h, 'h', ...
@@ -437,6 +488,10 @@ for k = 1:2
         warnings(end + 1) = warnOf('planetary_undercut', U{k, 2}, 'warning', ...
             {say(U{k, 4}), U{k, 3}, zlim}, {label.(U{k, 2}), zlim}); %#ok<AGROW>
     end
+end
+if strcmp(state('rim'), 'finding')
+    % s_R/h_t = 0.5 at h_rim = 0.5 · 2.25 = 1.125 modules
+    warnings(end + 1) = warnOf('planetary_rim', 'rim', 'warning', {sRht}, {label.rim, 1.125});
 end
 S12 = checks(ismember({checks.id}, strengthIds()) & strcmp({checks.state}, 'finding'));
 if ~isempty(S12)
@@ -552,8 +607,8 @@ list = {
     'Y_FS2',     'Y_{FS2}',           r.Y_FS2,      '–',   'Y_FS',      {names{2}, M},   design
     'sigma_F1',  '\sigma_{F1}',       r.sigma_F1,   'MPa', 'sigma_F',   {names{1}, M},   design
     'sigma_F2',  '\sigma_{F2}',       r.sigma_F2,   'MPa', 'sigma_F',   {names{2}, M},   design
-    'S_F1',      'S_{F1}',            r.S_F1,       '–',   'S_F',       {names{1}, M},   'ISO 6336-3:2019, (1), (5)'
-    'S_F2',      'S_{F2}',            r.S_F2,       '–',   'S_F',       {names{2}, M},   'ISO 6336-3:2019, (2), (5)'
+    'S_F1',      'S_{F1}',            r.S_F1,       '–',   'S_F_YX',    {names{1}, M},   'ISO 6336-3:2019, (1), (5)'
+    'S_F2',      'S_{F2}',            r.S_F2,       '–',   'S_F_YX',    {names{2}, M},   'ISO 6336-3:2019, (2), (5)'
     'S_H_st',    'S_{H,st}',          rs.S_H,       '–',   'S_H_st',    {M},             [iso2 '(1), (2)']
     'S_F1_st',   'S_{F1,st}',         rs.S_F1,      '–',   'S_F_st',    {names{1}, M},   'ISO 6336-3:2019, (1), (5)'
     'S_F2_st',   'S_{F2,st}',         rs.S_F2,      '–',   'S_F_st',    {names{2}, M},   'ISO 6336-3:2019, (2), (5)'

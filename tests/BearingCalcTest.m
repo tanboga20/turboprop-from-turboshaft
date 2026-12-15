@@ -207,11 +207,17 @@ classdef BearingCalcTest < matlab.unittest.TestCase
         function testCoverage(tc)
             C = gbd.calc.bearing.spec().coverage;
             tc.verifyEqual({C.state}, {'supported', 'partial', 'supported', 'partial', ...
-                'unsupported', 'unsupported'});
+                'unsupported', 'unsupported', 'unsupported'});
             tc.verifySubstring(C(1).item_tr, 'ISO 281');
             tc.verifySubstring(C(3).item_tr, 'ISO 76');
             tc.verifySubstring(C(5).item_en, '16281');
             tc.verifySubstring(C(6).item_en, 'planet');
+            % the least radial load of a cylindrical roller bearing (skidding) is not
+            % checked: the maker's factor k_r is not in the catalogue rows
+            tc.verifySubstring(C(7).item_en, 'minimum radial load');
+            tc.verifySubstring(C(7).reason_en, 'kr');
+            S = gbd.calc.bearing.spec();
+            tc.verifyTrue(any(contains(S.panels.scope_en, 'skidding')));
         end
 
         function testKoyoExample2DeepGroove(tc)

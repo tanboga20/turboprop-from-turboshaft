@@ -641,6 +641,33 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(w.field, 'rim');
             tc.verifySubstring(w.action_en, 'increase');
             tc.verifySubstring(w.action_en, gbd.ui.fmt(1.125, 'en'));
+            % there the Y_B row and the planet's rows still show (68) outside its range:
+            % the scope says so (a known limit), and that the rim check flags it
+            tc.verifyEqual(rowValue(out, 'Y_B'), 1.6 * log(2.242 * 2.25), 'RelTol', 1e-12);
+            tc.verifyTrue(any(contains(S.panels.scope_en, ...
+                'Below sR/ht = 0.5, ISO 6336-3:2019, (68) does not hold. The rim check flags this')));
+            tc.verifyTrue(any(contains(S.panels.scope_tr, ...
+                'sR/ht 0,5''in altındayken ISO 6336-3:2019, (68) bağıntısı geçerli değildir')));
+        end
+
+        function testFormulasRateTheRootAsTheCodeDoes(tc)
+            % the formula panel has one S_F relation, with Y_X and without Y_B: Y_B is a
+            % factor of the planet's σF (the σF row holds it), and Y_X has its floor 0.8
+            % as gbd.calc.shared.sizeFactor
+            S = gbd.calc.planetary.spec();
+            for lang = {'tr', 'en'}
+                F = S.panels.(['formulas_' lang{1}]);
+                sf = F(contains(F, 'S_F ='));
+                tc.verifyNumElements(sf, 1, lang{1});
+                tc.verifySubstring(sf{1}, '\frac{2\,\sigma_{Flim} Y_{NT} Y_M Y_X}{\sigma_F}', lang{1});
+                tc.verifyFalse(contains(sf{1}, '\sigma_F\,Y_{B'), lang{1});
+                yx = struct('tr', 'Y_X = \max(1{,}05 - 0{,}01\,m,\ 0{,}8)', ...
+                    'en', 'Y_X = \max(1.05 - 0.01\,m,\ 0.8)');
+                tc.verifySubstring(sf{1}, yx.(lang{1}), lang{1});
+                sigma = F(contains(F, '\sigma_F = '));
+                tc.verifyNumElements(sigma, 1, lang{1});
+                tc.verifySubstring(sigma{1}, 'Y_\varepsilon Y_B K_A', lang{1});
+            end
         end
 
         function testStudyStageReproducesTheTrace(tc)

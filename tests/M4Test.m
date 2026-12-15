@@ -139,7 +139,8 @@ classdef M4Test < matlab.unittest.TestCase
             % below replaced. What the rating and the propeller model leave out are assumptions,
             % which the guide states, no longer in the notes; the note of layout.critical
             % says that the sun at mid-span is at the most flexible place, conservative
-            % against its real place: with that part taken out it is the fixture's again.
+            % against its real place, and names the model of critical_speed.m in words, not
+            % by its id: with those parts taken out it is the fixture's again.
             % Each mesh of stage1 adds its limit of the face load factor,
             % K_Hβ,lim,sp and K_Hβ,lim,pr, which are taken out (each must be there). The
             % note of layout.bearings gives the basis of the planet bearing's ratings as it
@@ -277,10 +278,17 @@ classdef M4Test < matlab.unittest.TestCase
                 'was_en', 'with the sun m_d,in as a disc at mid-span, the shaft''s own mass', ...
                 'now_en', ['with the sun m_d,in as a disc at mid-span, the most flexible place (conservative against ' ...
                 'its real place near the end of the shaft), the shaft''s own mass']);
+            % the model of critical_speed.m in a reader's words, not its id
+            model = struct('was_tr', 'critical_speed ''simply_supported''', ...
+                'now_tr', 'iki mesnet arasında disk modeli, critical_speed.m:22-27', ...
+                'was_en', 'critical_speed ''simply_supported''', ...
+                'now_en', 'the disc-between-two-supports model of critical_speed.m:22-27');
             for lang = {'tr', 'en'}
                 f = ['note_' lang{1}];
                 tc.verifySubstring(was.(f), span.(['was_' lang{1}]));
-                tc.verifyEqual(E(k).(f), strrep(was.(f), span.(['was_' lang{1}]), span.(['now_' lang{1}])), f);
+                tc.verifySubstring(was.(f), model.(['was_' lang{1}]));
+                tc.verifyEqual(E(k).(f), strrep(strrep(was.(f), span.(['was_' lang{1}]), ...
+                    span.(['now_' lang{1}])), model.(['was_' lang{1}]), model.(['now_' lang{1}])), f);
                 E(k).(f) = was.(f);
             end
             k = find(strcmp({E.id}, 'select'));

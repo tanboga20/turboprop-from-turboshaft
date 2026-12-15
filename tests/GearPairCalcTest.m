@@ -757,6 +757,21 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
                 2 * 500 * 0.85 * 0.97, 'RelTol', 1e-12);
         end
 
+        function testFormulasHoldOneBendingSafety(tc)
+            % the formula panel has one S_F relation, the one the code applies: with Y_X
+            % and its floor 0.8 (gbd.calc.shared.sizeFactor)
+            S = gbd.calc.gearpair.spec();
+            yx = struct('tr', 'Y_X = \max(1{,}05 - 0{,}01\,m_n,\ 0{,}8)', ...
+                'en', 'Y_X = \max(1.05 - 0.01\,m_n,\ 0.8)');
+            for lang = {'tr', 'en'}
+                F = S.panels.(['formulas_' lang{1}]);
+                sf = F(contains(F, 'S_F ='));
+                tc.verifyNumElements(sf, 1, lang{1});
+                tc.verifySubstring(sf{1}, '\frac{2\,\sigma_{Flim} Y_{NT} Y_M Y_X}{\sigma_F}', lang{1});
+                tc.verifySubstring(sf{1}, yx.(lang{1}), lang{1});
+            end
+        end
+
         function testLeastTipThickness(tc)
             % case-carburised teeth keep at least 0.4 mn at the tip (common design
             % practice); a thinner tip that is not pointed is a finding, the strength is

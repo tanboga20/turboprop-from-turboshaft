@@ -129,7 +129,7 @@ classdef TracePage < gbd.tools.Page
             e = P.Res.trace(k);
             lang = language(P.Ctx);
             section = gbd.report.entryHtml(e, k, lang, formulaImage(P, e, lang), 'lang', ...
-                'Steps', {P.Res.trace.id});
+                'Steps', {P.Res.trace.id}, 'Cause', gbd.ui.resultCause(P.Res));
             P.TraceDetail.HTMLSource = P.pageHtml(section);
         end
     end

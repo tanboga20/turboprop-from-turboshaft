@@ -388,6 +388,77 @@ classdef NotationTest < matlab.unittest.TestCase
                 end
             end
         end
+
+        function testDesignWarningSymbols(tc)
+            % the symbols of the design warnings (gbd.report.designWarnings; the dictionary
+            % keeps them in TeX form, C_{req}) as a reader sees them: subscripts in the
+            % report (HTML), the ISO plain form on the result page (gbd.ui.prose plain)
+            pins = struct('code', {'bearing_capacity', 'prop_moment'}, ...
+                'html', {{'C<sub>req</sub>', 'C<sub>0,req</sub>', 'C<sub>0</sub> ='}, ...
+                {'M<sub>alt</sub>', 'M<sub>lim</sub>', 'M<sub>1P</sub>'}}, ...
+                'plain', {{'Creq =', 'C0,req =', 'C0 ='}, {'Malt =', 'Mlim =', 'M1P ='}});
+            C = designCases();
+            for j = 1:numel(pins)
+                c = C(strcmp({C.name}, strrep(pins(j).code, '_', ' ')));
+                W = gbd.report.designWarnings(gbd.run(c.inputs));
+                W = W(strcmp({W.code}, pins(j).code));
+                tc.assertNotEmpty(W, c.name);
+                for lang = {'tr', 'en'}
+                    what = sprintf('%s (%s)', c.name, lang{1});
+                    text = [W(1).(['msg_' lang{1}]) ' ' W(1).(['action_' lang{1}])];
+                    html = gbd.ui.prose(text, 'html');
+                    plain = gbd.ui.prose(text, 'plain');
+                    for p = pins(j).html
+                        tc.verifySubstring(html, p{1}, what);
+                    end
+                    for p = pins(j).plain
+                        tc.verifySubstring(plain, p{1}, what);
+                    end
+                    verifyHtml(tc, html, lang{1}, what);
+                    verifyShown(tc, plain, lang{1}, what);
+                end
+            end
+        end
+
+        function testInfiniteTraceValueReadsWithItsReason(tc)
+            % an infinite value of the calculation trace in the entry the trace page and
+            % the report draw (gbd.report.entryHtml) and in the report (gbd.report.writeHtml):
+            % ∞ (numHtml) with its reason in the reader's language, read with the cause of
+            % the run (gbd.ui.resultCause; a design run has no zero load), never the text
+            % Inf; its check is neither passed nor failed but not evaluated, its reason in
+            % the badge's tooltip
+            res = gbd.run(gbd.lib.studyCase());
+            tc.assertTrue(res.ok);
+            tc.assertEqual(gbd.ui.resultCause(res), 'unbounded');
+            k = find(arrayfun(@(e) ~isempty(e.checks) && any(cellfun(@(v) isnumeric(v) && isscalar(v), ...
+                e.outputs.value)), res.trace), 1);
+            e = res.trace(k);
+            r = find(cellfun(@(v) isnumeric(v) && isscalar(v), e.outputs.value), 1);
+            e.outputs.value{r} = Inf;
+            e.checks(1).value = Inf;
+            res.trace(k) = e;
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                unbounded = ['∞ (' gbd.ui.str('value_cause_unbounded', L) ')'];
+                zero = ['∞ (' gbd.ui.str('value_cause_zero_load', L) ')'];
+                html = gbd.report.entryHtml(e, k, L, [], 'lang', 'Steps', {res.trace.id}, ...
+                    'Cause', gbd.ui.resultCause(res));
+                tc.verifyEqual(count(html, unbounded), 2, L);        % the output and the check
+                tc.verifySubstring(html, ['<span class="badge na" title="' ...
+                    gbd.ui.str('value_reason_unbounded', L) '">' gbd.ui.str('page_state_not_evaluated', L)], L);
+                verifyHtml(tc, html, L, [L ' entry']);
+                % a zero load reads as such (a calculator's result, gbd.ui.resultCause)
+                html = gbd.report.entryHtml(e, k, L, [], 'lang', 'Cause', 'zero_load');
+                tc.verifyEqual(count(html, zero), 2, L);
+                tc.verifyFalse(contains(html, unbounded), L);
+                file = gbd.report.writeHtml(res, fullfile(folder, ['infinite_' L]), L);
+                html = fileread(file);
+                tc.verifyGreaterThanOrEqual(count(html, unbounded), 2, L);
+                tc.verifySubstring(html, gbd.ui.str('page_state_not_evaluated', L), L);
+                verifyHtml(tc, html, L, [L ' report']);
+            end
+        end
     end
 end
 
@@ -480,9 +551,10 @@ end
 
 function C = designCases()
 % The runs the guard of the design side reads: the shipped examples (gbd.lib.examples,
-% automatic runs) and three edge cases of the study: no design within a mass limit of
+% automatic runs), three edge cases of the study: no design within a mass limit of
 % 1 kg (a failed run and its message), the smallest loads the inputs allow (50 kW,
-% 100 N thrust) and a flat rating (the power the aircraft needs below the engine's).
+% 100 N thrust) and a flat rating (the power the aircraft needs below the engine's),
+% and two runs whose design warnings carry symbols.
 % Each has a name, its inputs (a registry or a struct for gbd.run), whether it gives a
 % design ([] for an example: as it comes, a design or the message of none) and whether
 % its report and workbook are written too (the images of a report take the time).
@@ -503,6 +575,18 @@ C(end + 1) = struct('name', 'smallest loads', 'inputs', S, 'ok', true, 'report',
 S = gbd.lib.studyCase();
 [S.P_req_kW, S.flat_pct] = deal(700, 15);
 C(end + 1) = struct('name', 'flat rating', 'inputs', S, 'ok', true, 'report', true);
+% the design warnings that carry symbols: the study at the thrust maximum (a propeller
+% bearing beyond the catalogue's ratings) and a 60 kW engine with a small propeller, M1
+% forced (its own moment above its limit moment)
+S = gbd.lib.studyCase();
+[S.thrust_N, S.K_transient, S.prop_blades, S.m_max_kg] = deal(200000, 2, 2, 1000);
+C(end + 1) = struct('name', 'bearing capacity', 'inputs', S, 'ok', true, 'report', false);
+S = gbd.lib.studyCase();
+[S.engine_id, S.architecture, S.m_max_kg] = deal('custom', 'M1', 1000);
+[S.P_TO_kW, S.P_MC_kW, S.n_out_rpm, S.n_prop_rpm] = deal(60, 60, 40000, 2600);
+[S.D_prop_m, S.prop_mass_kg, S.prop_Ip_kgm2, S.prop_blades] = deal(1.5, 8, 0.5, 3);
+[S.thrust_N, S.V_cruise_kmh, S.h_cruise_m, S.prop_config] = deal(1000, 300, 3000, 'tractor');
+C(end + 1) = struct('name', 'prop moment', 'inputs', S, 'ok', true, 'report', true);
 end
 
 function H = historyOf(res)

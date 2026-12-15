@@ -89,7 +89,7 @@ body = {header(res, lang, T), summary(res, lang, T), warnings(res, lang, T), ...
     contents(E, lang, T)};
 for k = 1:numel(E)
     body{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, ''), 'point', ...
-        'Steps', {E.id}); %#ok<AGROW>
+        'Steps', {E.id}, 'Cause', gbd.ui.resultCause(res)); %#ok<AGROW>
 end
 for c = hidden
     body{end + 1} = candidateSection(c, lang, T, folder); %#ok<AGROW>
@@ -293,7 +293,8 @@ parts = {sprintf('<section id="cand-%s">\n<div class="card">\n<h2>%s</h2>\n<p cl
     esc(c.code), esc(sprintf(T.html_cand_title, c.code)), prose(gbd.report.candidateText(c, lang, 'point')))};
 for k = 1:numel(E)
     parts{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, lower(c.code)), ...
-        'point', 'IdPrefix', ['cand-' c.code '-'], 'Steps', {c.trace.id}); %#ok<AGROW>
+        'point', 'IdPrefix', ['cand-' c.code '-'], 'Steps', {c.trace.id}, ...
+        'Cause', gbd.ui.resultCause(res)); %#ok<AGROW>
 end
 if isempty(E)
     parts{end + 1} = sprintf('<section class="card">\n<p class="muted">%s</p>\n</section>\n', ...

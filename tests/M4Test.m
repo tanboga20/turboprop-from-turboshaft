@@ -147,7 +147,8 @@ classdef M4Test < matlab.unittest.TestCase
             % layout.bearings adds the operands of the propeller shaft reactions as input
             % rows and mass the propeller shaft's share m_shaft,prop, taken out in turn. The
             % formula and the notes of select name the sets of the limits D_m and D_v, so
-            % that K_v stays the dynamic factor's symbol, and its v_max,1 row cites its
+            % that K_v stays the dynamic factor's symbol, and its notes give Δi/i as the
+            % size of the ratio error, 100 |i/i_target − 1|; its v_max,1 row cites its
             % source as the stage entry does: these must differ from the fixture's as
             % checked here. The fixture's texts then take their places.
             res = tc.Res;
@@ -289,7 +290,8 @@ classdef M4Test < matlab.unittest.TestCase
             for f = {'formula_tex', 'note_tr', 'note_en'}
                 tc.verifyNotEqual(now.(f{1}), was.(f{1}), f{1});
                 tc.verifyEmpty(regexp(now.(f{1}), 'K_(m|v)\>', 'match', 'once'), f{1});
-                tc.verifyEqual(regexprep(now.(f{1}), 'D_(m|v)\>', 'K_$1'), was.(f{1}), f{1});   % the names alone
+                tc.verifyEqual(strrep(regexprep(now.(f{1}), 'D_(m|v)\>', 'K_$1'), ...   % the names alone
+                    '100 |i/i_target − 1|', '100 (i/i_target − 1)'), was.(f{1}), f{1});  % and the size of Δi/i
                 E(k).(f{1}) = was.(f{1});
             end
             row = strcmp(now.inputs.name, 'v_max,1');

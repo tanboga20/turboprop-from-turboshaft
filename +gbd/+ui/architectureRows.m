@@ -22,7 +22,8 @@ function [t, selected, detail] = architectureRows(res, lang)
 %     label     the word of its validation label (gbd.arch.labelWord)
 %     reason    why it was screened out, failed or did not run, as the run wrote it,
 %               without the code it may start with (gbd.arch.reasonText)
-%   Numbers are in the format of lang (gbd.ui.fmt). selected is the row of the selected
+%   Numbers are in the format of lang (gbd.ui.fmt); every text of t and detail is plain,
+%   its symbols in the plain form (gbd.ui.prose: zs, mn). selected is the row of the selected
 %   design (the architecture the run shows); [] when the run shows none. detail (n x 1
 %   string) holds for each row its code and the state of the candidate as the summary
 %   writes it, '<code>: <state>' (gbd.report.candidateText). Without a result, or for a
@@ -68,9 +69,9 @@ for k = 1:n
         T.(['arch_status_' c.status]), rank, mass, dm, gbd.arch.labelWord(c.code, lang), ...
         gbd.arch.reasonText(c, lang)};
     for j = 1:numel(names)
-        cols{j}(k) = string(row{j});
+        cols{j}(k) = string(gbd.ui.prose(row{j}, 'plain'));
     end
-    detail(k) = string(c.code) + ": " + string(gbd.report.candidateText(c, lang));
+    detail(k) = string(c.code) + ": " + string(gbd.ui.prose(gbd.report.candidateText(c, lang), 'plain'));
 end
 t = table(cols{:}, 'VariableNames', names);
 end

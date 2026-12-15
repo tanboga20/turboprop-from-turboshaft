@@ -218,7 +218,7 @@ for j = 1:numel(R.groups)
         row = {R.groups(j).label, d.teeth, d.modules, gbd.ui.fmt(d.ratio, lang, 'Decimals', 3), ...
             gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), state};
     end
-    t(end + 1, :) = cellfun(@string, row, 'UniformOutput', false); %#ok<AGROW>
+    t(end + 1, :) = cellfun(@(x) string(gbd.ui.prose(x, 'plain')), row, 'UniformOutput', false); %#ok<AGROW>
 end
 end
 

@@ -451,7 +451,8 @@ classdef ViewPage < gbd.tools.Page
             end
             a = gbd.arch.byCode(res.catalog, res.arch);
             d = a.describe(L, lang);
-            caption = sprintf(T.ui_view_caption, d.line, gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
+            caption = sprintf(T.ui_view_caption, gbd.ui.prose(d.line, 'plain'), ...
+                gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2));
             color = P.MUTED;
             if P.Stale
                 caption = [T.ui_stale_mark ' ' caption];

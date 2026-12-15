@@ -6,7 +6,8 @@ function t = rows(H, lang)
 %   (the summary's word, or the first line of the message of a run without a design);
 %   '—' for what the run did not give. With a flat rating (flat_pct given, 0 to below
 %   100) the power is the flat-rated one, P_TO_kW (1 − flat_pct/100), with the rating
-%   (ui_hist_flat), as it sized the gearbox.
+%   (ui_hist_flat), as it sized the gearbox. Every cell is plain text, its symbols in the
+%   plain form (gbd.ui.prose: zs, mn).
 
 names = {'no', 'time', 'inputs', 'arch', 'teeth', 'N', 'mass', 'state'};
 t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
@@ -58,7 +59,8 @@ for e = H
         end
     end
     time = char(datetime(e.time, 'ConvertFrom', 'datenum', 'Format', formats.(lang)));
-    t(end + 1, :) = cellfun(@string, {sprintf('%d', e.no), time, inputs, arch, teeth, N, mass, state}, ...
+    t(end + 1, :) = cellfun(@(x) string(gbd.ui.prose(x, 'plain')), ...
+        {sprintf('%d', e.no), time, inputs, arch, teeth, N, mass, state}, ...
         'UniformOutput', false); %#ok<AGROW>
 end
 end

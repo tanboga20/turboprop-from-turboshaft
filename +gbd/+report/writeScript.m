@@ -11,7 +11,8 @@ function writeScript(res, file)
 %   the struct S, each with a comment giving its Turkish name, its unit (the choices for
 %   a choice) and its source at run time (res.sources; not named when res has no
 %   sources), runs res = gbd.run(S) and shows gbd.report.summaryText(res, 'tr',
-%   'point'), the summary with a decimal point like the rest of the script; only the
+%   'point') in plain text (gbd.ui.prose: its symbols SH, zs), the summary with a
+%   decimal point like the rest of the script; only the
 %   message of a failed run, which the summary quotes as the run wrote it, keeps the
 %   Turkish decimal comma. The derived values appear as comments only, each with its
 %   unit ([–] for a pure number): gbd.run ignores derived fields and computes them
@@ -70,7 +71,7 @@ end
 tail = {
     ''
     'res = gbd.run(S);'
-    'disp(gbd.report.summaryText(res, ''tr'', ''point''));'
+    'disp(gbd.ui.prose(gbd.report.summaryText(res, ''tr'', ''point''), ''plain''));'
     };
 txt = strjoin([head; body(:); tail], newline);
 

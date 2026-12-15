@@ -8,9 +8,16 @@ function s = readableText(text, lang)
 %   languages; architecture and objective, which are English words too, only in the
 %   Turkish text, where they can only be ids. The message of gbd.run for inputs in
 %   conflict writes the reasons of the registry with it, as the conflict list of the
-%   app (gbd.ui.conflictHtml) writes them with their symbols.
+%   app (gbd.ui.conflictHtml) writes them with their symbols. The definitions are read
+%   once and kept for the MATLAB session ('clear functions' reads them again): the
+%   report and the trace call it for every source, note and guide line
+%   (gbd.report.sourceText).
 
-defs = gbd.params.definitions();
+persistent cache
+if isempty(cache)
+    cache = gbd.params.definitions();
+end
+defs = cache;
 ids = {defs.id};
 if ~strcmp(lang, 'tr')
     ids = ids(contains(ids, '_'));

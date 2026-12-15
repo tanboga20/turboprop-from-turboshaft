@@ -2642,8 +2642,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [group, decimal] = deal(',', '.');
             end
             between = regexp(typed, ['(?<=\d)' regexptranslate('escape', group) '(?=\d)'], 'start');
-            if isempty(between) || ~any(x < d.lo | x > d.hi)
-                return
+            if isempty(between) || ~any(x < d.lo | x > d.hi) || ~all(isfinite(x))
+                return                      % an infinite reading has no digits to show
             end
             read = strjoin(arrayfun(@(v) strrep(gbd.ui.fmt(v, app.Lang, 'Significant', 15), group, ''), ...
                 x, 'UniformOutput', false), ' ');
@@ -2839,6 +2839,7 @@ classdef GearboxDesigner < matlab.apps.AppBase
             else
                 [text, color] = deal(gbd.ui.str('ui_status_incomplete', lang), app.MUTED);
             end
+            text = gbd.ui.prose(text, 'plain');     % a plain line: its symbols zs, mn
         end
 
         function dlg = progressDialog(app)
@@ -3286,7 +3287,7 @@ html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' ...
     'border-radius:12px;white-space:nowrap}' ...
     '.s{margin-left:auto;font-size:12.5px;opacity:.78;white-space:nowrap}</style></head><body>' ...
     '<div class="t">' gbd.ui.esc(gbd.ui.str('ui_title', lang)) '</div>' ...
-    '<div class="b">' gbd.ui.esc(badge) '</div>' ...
+    '<div class="b">' gbd.ui.prose(badge, 'html') '</div>' ...
     '<div class="s">' gbd.ui.esc(gbd.ui.str('ui_tagline', lang)) '</div></body></html>'];
 end
 
@@ -3629,8 +3630,8 @@ try
     end
     s.mass = double(L.mass.total);          % before anything of the architecture
     d = gbd.arch.byCode(res.catalog, res.arch).describe(L, 'tr');
-    counts = regexp(d.teeth, '·\s*N[₀-₉]* = (\d+)', 'tokens');
-    teeth = strtrim(regexprep(d.teeth, '\s*·\s*N[₀-₉]* = \d+', ''));
+    counts = regexp(d.teeth, '·\s*N(?:_\d+)? = (\d+)', 'tokens');
+    teeth = strtrim(regexprep(d.teeth, '\s*·\s*N(?:_\d+)? = \d+', ''));
     N = NaN;
     if isscalar(counts)
         N = str2double(counts{1}{1});

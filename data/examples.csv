@@ -42,11 +42,11 @@ pt6a_1971;dT_hot_C;0;varsayılan;default
 pt6a_1971;h_TO_m;0;varsayılan;default
 pt6a_1971;T_corner_C;NaN;"örnek varsayımı: verilmedi; köşe sıcaklığı yayımlanmadı (15 °C, ISA deniz seviyesi, alınır)";"example assumption: not given; no corner temperature is published (15 °C, ISA sea level, is taken)"
 pt6a_1971;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
-pt6a_1971;M_tip_max;0.85;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+pt6a_1971;M_tip_max;0.85;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 pt6a_1971;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
 pt6a_1971;n_cruise_pct;85;"örnek varsayımı: seyirde düşük pervane devri (değer yayımlanmadı); %100'de PT6A ve CT7 örnekleri seyir uç Mach sınırını aşar";"example assumption: a lower propeller speed in cruise (no value is published); at 100 % the PT6A and CT7 examples exceed the cruise tip Mach limit"
-pt6a_1971;V_cruise_kmh;450;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
-pt6a_1971;h_cruise_m;6000;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+pt6a_1971;V_cruise_kmh;450;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+pt6a_1971;h_cruise_m;6000;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 pt6a_1971;MTOW_kg;4500;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
 pt6a_1971;axis_layout;coaxial;SAE 710433, Şekil 1, PDF s. 3;SAE 710433, Fig. 1, PDF p. 3
 pt6a_1971;offset_min_mm;NaN;"örnek varsayımı: verilmedi; en küçük eksen kaçıklığı şartı yayımlanmadı";"example assumption: not given; no smallest axis offset is published"
@@ -77,11 +77,11 @@ t56_a1;h_TO_m;0;varsayılan;default
 t56_a1;T_corner_C;NaN;"örnek varsayımı: verilmedi; köşe sıcaklığı yayımlanmadı (15 °C, ISA deniz seviyesi, alınır)";"example assumption: not given; no corner temperature is published (15 °C, ISA sea level, is taken)"
 t56_a1;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
 t56_a1;D_prop_m;4.035;"örnek varsayımı: makale çap vermez; D = √(I_p/(0,02754·m)), öbür örneklerin I_p kuralıyla (I_p ve m: SAE 550075, PDF s. 2)";"example assumption: the paper gives no diameter; D = √(I_p/(0.02754·m)), by the I_p rule of the other examples (I_p and m: SAE 550075, PDF p. 2)"
-t56_a1;M_tip_max;0.85;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+t56_a1;M_tip_max;0.85;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 t56_a1;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
 t56_a1;n_cruise_pct;85;"örnek varsayımı: seyirde düşük pervane devri (değer yayımlanmadı); %100'de PT6A ve CT7 örnekleri seyir uç Mach sınırını aşar";"example assumption: a lower propeller speed in cruise (no value is published); at 100 % the PT6A and CT7 examples exceed the cruise tip Mach limit"
-t56_a1;V_cruise_kmh;450;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
-t56_a1;h_cruise_m;6000;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+t56_a1;V_cruise_kmh;450;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+t56_a1;h_cruise_m;6000;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 t56_a1;MTOW_kg;56000;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
 t56_a1;axis_layout;offset;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
 t56_a1;offset_min_mm;NaN;"örnek varsayımı: verilmedi; en küçük eksen kaçıklığı şartı yayımlanmadı";"example assumption: not given; no smallest axis offset is published"
@@ -107,11 +107,11 @@ ct7_9;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış 
 ct7_9;dT_hot_C;0;varsayılan;default
 ct7_9;h_TO_m;0;varsayılan;default
 ct7_9;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
-ct7_9;M_tip_max;0.85;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+ct7_9;M_tip_max;0.85;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 ct7_9;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
 ct7_9;n_cruise_pct;85;"örnek varsayımı: seyirde düşük pervane devri (değer yayımlanmadı); %100'de PT6A ve CT7 örnekleri seyir uç Mach sınırını aşar";"example assumption: a lower propeller speed in cruise (no value is published); at 100 % the PT6A and CT7 examples exceed the cruise tip Mach limit"
-ct7_9;V_cruise_kmh;450;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
-ct7_9;h_cruise_m;6000;"örnek varsayımı: study_t700 örneğinin uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+ct7_9;V_cruise_kmh;450;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
+ct7_9;h_cruise_m;6000;"örnek varsayımı: T700 çalışmasının uçuş koşulu (seçilen değer; çalışma vermez)";"example assumption: the flight condition of the study example (a chosen value; the study gives none)"
 ct7_9;MTOW_kg;13000;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
 ct7_9;axis_layout;offset;"ASME 84-GT-257, PDF s. 6 (CT7-5A/7/7E kutusu); -9'a TCDS üzerinden uygulandı: TCDS bu modellerin PGB verisini aynı 0,06291 oranıyla birlikte verir (EASA TCDS IM.E.010, PDF s. 15)";"ASME 84-GT-257, PDF p. 6 (the gearbox of the CT7-5A/7/7E); applied to the -9 through the TCDS, which gives the PGB data of these models together, with the same ratio 0.06291 (EASA TCDS IM.E.010, PDF p. 15)"
 ct7_9;offset_min_mm;NaN;"örnek varsayımı: verilmedi; en küçük eksen kaçıklığı şartı yayımlanmadı";"example assumption: not given; no smallest axis offset is published"

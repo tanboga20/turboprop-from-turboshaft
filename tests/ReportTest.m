@@ -79,12 +79,14 @@ classdef ReportTest < matlab.unittest.TestCase
 
         function testHtmlHasEveryStep(tc)
             % every entry with the reference of its method in the language of the page,
-            % as the page writes it (HTML-escaped)
+            % as the page writes it (as a reader sees it, HTML-escaped)
+            ids = {tc.Study.trace.id};
             for lang = {'tr', 'en'}
                 html = readUtf8(fullfile(tc.Out, lang{1}, 'index.html'));
                 for e = reshape(tc.Study.trace, 1, [])
                     tc.verifySubstring(html, e.id);
-                    tc.verifySubstring(html, esc(e.(['reference_' lang{1}])), [e.id ' ' lang{1}]);
+                    tc.verifySubstring(html, shownHtml(e.(['reference_' lang{1}]), lang{1}, ids), ...
+                        [e.id ' ' lang{1}]);
                 end
             end
             tc.verifyGreaterThanOrEqual(numel(dir(fullfile(tc.Out, 'tr', 'img', '*.png'))), 12);
@@ -211,7 +213,7 @@ classdef ReportTest < matlab.unittest.TestCase
             html = readUtf8(file);
             tc.verifySubstring(html, '<meta charset="utf-8">');
             tc.verifySubstring(html, '<html lang="tr">');
-            for s = {'σ_H', 'ω_out', 'N·m', '±', 'İkinci kademe', 'Kütle dökümü', '√MPa'}
+            for s = {'σ<sub>H</sub>', 'ω<sub>out</sub>', 'N·m', '±', 'İkinci kademe', 'Kütle dökümü', '√MPa'}
                 tc.verifySubstring(html, s{1});
             end
             bytes = readBytes(file);
@@ -221,21 +223,24 @@ classdef ReportTest < matlab.unittest.TestCase
         function testHtmlShowsNotes(tc)
             tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
             en = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
+            ids = {tc.Study.trace.id};
             for e = reshape(tc.Study.trace, 1, [])
                 tc.assertNotEmpty(e.note_tr, e.id);
-                tc.verifySubstring(tr, esc(e.note_tr), e.id);
-                tc.verifySubstring(en, esc(e.note_en), e.id);
-                tc.verifySubstring(tr, esc(e.title_tr), e.id);
-                tc.verifySubstring(en, esc(e.title_en), e.id);
+                tc.verifySubstring(tr, shownHtml(e.note_tr, 'tr', ids, true), e.id);
+                tc.verifySubstring(en, shownHtml(e.note_en, 'en', ids, true), e.id);
+                tc.verifySubstring(tr, gbd.ui.prose(e.title_tr, 'html'), e.id);
+                tc.verifySubstring(en, gbd.ui.prose(e.title_en, 'html'), e.id);
             end
         end
 
         function testHtmlEnglish(tc)
             html = readUtf8(fullfile(tc.Out, 'en', 'index.html'));
             tc.verifySubstring(html, '<html lang="en">');
-            for s = {'Inputs', 'Outputs', 'Checks', '>pass<', 'parameter: P_TO_kW', ...
-                    'assumption: rgb_inputs.i_tol', 'trace: derived.ratio', ...
-                    'selected design (trace: select)'}
+            E = tc.Study.trace;
+            for s = {'Inputs', 'Outputs', 'Checks', '>pass<', ['parameter: ' esc(gbd.ui.readableText('P_TO_kW', 'en'))], ...
+                    'assumption of the earlier project: <code>rgb_inputs.m</code>', ...
+                    sprintf('trace: step %d', find(strcmp({E.id}, 'derived.ratio'))), ...
+                    sprintf('selected design (trace: step %d)', find(strcmp({E.id}, 'select')))}
                 tc.verifySubstring(html, s{1});
             end
             src = regexp(html, '<td class="src">(.*?)</td>', 'tokens');
@@ -246,7 +251,8 @@ classdef ReportTest < matlab.unittest.TestCase
             tc.verifyFalse(contains(html, 'seçilen tasarım'));
             tc.verifyFalse(contains(html, 'Girdiler'));
             % a parameter not given says so in English; the references are English
-            tc.verifySubstring(html, 'parameter: T_lim_Nm (not given)');
+            tc.verifySubstring(html, ['parameter: ' esc(gbd.ui.readableText('T_lim_Nm', 'en')) ' (not given)']);
+            tc.verifyEmpty(regexp(textOf(html), '\<(P_TO_kW|T_lim_Nm|gbd\.\w+)', 'match'));
             tc.verifySubstring(html, 'Design rule of this app');
         end
 
@@ -268,14 +274,20 @@ classdef ReportTest < matlab.unittest.TestCase
 
         function testEnglishNotesInEveryPartOfASource(tc)
             % a note of a source reads in English as a part of it between '; ' as well as
-            % the whole of it, and in parentheses after a prefix of its part
-            k = find(strcmp({tc.Study.trace.id}, 'derived.tip'));
-            e = tc.Study.trace(k);
+            % the whole of it, and in parentheses after a prefix of its part; the reader
+            % sees no code name: a parameter by its label, the code name of the app in
+            % parentheses left out, a field of the earlier project's inputs as its file
+            % and a step of the trace by its number
+            E = tc.Study.trace;
+            k = find(strcmp({E.id}, 'derived.tip'));
+            e = E(k);
             e.inputs.source{1} = 'parametre: D_prop_m; ISA, deniz seviyesi (gbd.phys.isa)';
             e.inputs.source{2} = 'varsayım: rgb_inputs.x (statik kontrol); iz: stage1 (giriş mili)';
-            txt = textOf(gbd.report.entryHtml(e, k, 'en', [], 'lang'));
-            tc.verifySubstring(txt, 'parameter: D_prop_m; ISA, sea level (gbd.phys.isa)');
-            tc.verifySubstring(txt, 'assumption: rgb_inputs.x (static check); trace: stage1 (input shaft)');
+            txt = textOf(gbd.report.entryHtml(e, k, 'en', [], 'lang', 'Steps', {E.id}));
+            tc.verifySubstring(txt, ['parameter: ' gbd.ui.readableText('D_prop_m', 'en') '; ISA, sea level']);
+            tc.verifyFalse(contains(txt, 'gbd.phys.isa') || contains(txt, 'D_prop_m'));
+            tc.verifySubstring(txt, sprintf(['assumption of the earlier project: rgb_inputs.m (static check); ' ...
+                'trace: step %d (input shaft)'], find(strcmp({E.id}, 'stage1'))));
         end
 
         function testEnglishTextsHoldNoTurkishWords(tc)
@@ -319,11 +331,12 @@ classdef ReportTest < matlab.unittest.TestCase
             num = regexp(html, '<td class="num">(.*?)</td>', 'tokens');
             num = [num{:}];
             tc.verifyNotEmpty(num);
-            one = '-?\d+(\.\d+)?(×10<sup>−?\d+</sup>)?|—|-?Inf';
+            % an infinite number is ∞ with its reason, never Inf
+            one = '-?\d+(\.\d+)?(×10<sup>−?\d+</sup>)?|—|-?∞ \((sınırsız|yük sıfır)\)';
             ok = ~cellfun(@isempty, regexp(num, ['^(' one ')$|^\[((' one ')[ ;]*)*\]$'], 'once'));
             tc.verifyTrue(all(ok), strjoin(unique(num(~ok)), ' | '));
             % a value not given (an optional parameter, NaN) reads as a dash
-            tc.verifySubstring(html, '<td>T_lim</td><td class="num">—</td><td class="unit">N·m</td>');
+            tc.verifySubstring(html, '<td>T<sub>lim</sub></td><td class="num">—</td><td class="unit">N·m</td>');
             tc.verifyFalse(contains(html, '>NaN<'));
             % every row with a number shows its unit
             rows = regexp(html, '<tr>(.*?)</tr>|<tr class="[a-z]+">(.*?)</tr>', 'match');
@@ -331,9 +344,9 @@ classdef ReportTest < matlab.unittest.TestCase
             unit = regexp(rows, '<td class="unit">([^<]+)</td>', 'tokens', 'once');
             tc.verifyFalse(any(cellfun(@isempty, unit)), 'a row with a number but no unit');
             % the checks take their unit from the entry's tables
-            tc.verifyMatches(html, '<td>L_10,mis</td><td class="num">[^<]+</td><td class="op">≥</td><td class="num">[^<]+</td><td class="unit">h</td>');
-            tc.verifyMatches(html, '<td>DN_in</td><td class="num">[^<]+</td><td class="op">≤</td><td class="num">[^<]+</td><td class="unit">mm·rpm</td>');
-            tc.verifyMatches(html, '<td>m_total</td><td class="num">[^<]+</td><td class="op">≤</td><td class="num">[^<]+</td><td class="unit">kg</td>');
+            tc.verifyMatches(html, '<td>L<sub>10,mis</sub></td><td class="num">[^<]+</td><td class="op">≥</td><td class="num">[^<]+</td><td class="unit">h</td>');
+            tc.verifyMatches(html, '<td>DN<sub>in</sub></td><td class="num">[^<]+</td><td class="op">≤</td><td class="num">[^<]+</td><td class="unit">mm·rpm</td>');
+            tc.verifyMatches(html, '<td>m<sub>total</sub></td><td class="num">[^<]+</td><td class="op">≤</td><td class="num">[^<]+</td><td class="unit">kg</td>');
         end
 
         function testHtmlHasNoDecimalComma(tc)              % decimal point in the report
@@ -346,22 +359,32 @@ classdef ReportTest < matlab.unittest.TestCase
             % other. The notes and references of the Turkish page are Turkish text and write
             % their decimals with a comma, as the footer says. The
             % subscripts of a symbol continue its name and are no number: L_10,100 is L10
-            % at 100 % torque. The validation section is left out: it shows the recorded
-            % run messages and published citations, with their grouped thousands and the
-            % patent number US 2,936,655 (testValidationSectionInTheReport checks it).
+            % at 100 % torque, and the page typesets them (L<sub>10,100</sub>): they are
+            % left out. The validation section is left out: it shows the recorded run
+            % messages and published citations, with their grouped thousands and the
+            % patent number US 2,936,655 (testValidationSectionInTheReport checks it); so
+            % is the section of the design warnings, whose messages are text in the
+            % number format of their language, as the notes. The names the sources and
+            % values give (an engine of 1,200 shp, a steel of σHlim 1,500) are English
+            % text too: on the English page a number with a comma is whole groups of
+            % three, the thousands, and never a decimal comma.
             for lang = {'tr', 'en'}
                 html = withoutValidation(readUtf8(fullfile(tc.Out, lang{1}, 'index.html')));
+                tc.verifySubstring(html, '<td>L<sub>10,100</sub></td>');
+                html = regexprep(html, '<sub>.*?</sub>', '');
                 parts = [regexp(html, '<td[^>]*>.*?</td>', 'match'), ...
                     regexp(html, '<pre class="summary">.*?</pre>', 'match')];
                 hits = regexp([parts{:}], '(?<![\w.])\d+,\d+', 'match');
+                if strcmp(lang{1}, 'en')
+                    hits = notThousands(hits);
+                end
                 tc.verifyEmpty(hits, [lang{1} ': ' strjoin(hits, ' | ')]);
-                tc.verifySubstring(html, '<td>L_10,100</td>');
             end
             en = withoutValidation(readUtf8(fullfile(tc.Out, 'en', 'index.html')));
             guides = regexp(en, '<div class="guide">.*?</div>', 'match');
             tc.assertNotEmpty(guides);
-            page = regexprep(en, '<div class="guide">.*?</div>', '');
-            hits = regexp(page, '(?<![\w.,])\d+,\d+', 'match');
+            page = regexprep(regexprep(en, '<div class="guide">.*?</div>', ''), '<sub>.*?</sub>', '');
+            hits = notThousands(regexp(page, '(?<![\w.,])\d+(,\d+)+', 'match'));
             tc.verifyEmpty(hits, ['en: ' strjoin(hits, ' | ')]);
             words = regexprep([guides{:}], '<sub>.*?</sub>', ' ');           % subscripts name, not number
             numbers = regexp(words, '(?<![\w.,])\d+(,\d+)+(\.\d+)?(?![\d,])', 'match');
@@ -393,7 +416,8 @@ classdef ReportTest < matlab.unittest.TestCase
                 for d = defs
                     row = rowOf(sec, d.id);
                     tc.assertNotEmpty(row, [L ' ' d.id]);
-                    tc.verifySubstring(row, ['<td>' esc(d.(['label_' L])) ' (' d.id ')</td>'], d.id);
+                    tc.verifySubstring(row, ['<td>' gbd.ui.symbolHtml(d.id, L) '</td>'], d.id);
+                    tc.verifyFalse(contains(d.id, '_') && contains(regexprep(row, '<tr id="[^"]*">', ''), d.id), d.id);
                     if strcmp(d.kind, 'derived')
                         tc.verifySubstring(row, ['<td class="src">' esc(W.(L).computed)], d.id);
                     elseif any(strcmp(d.id, {'T_lim_Nm', 'M_tip_static_max', 'offset_min_mm', 'P_req_kW', ...
@@ -405,8 +429,10 @@ classdef ReportTest < matlab.unittest.TestCase
                     end
                 end
                 % the gyroscopic moment with its formula and its assumed rates
-                tc.verifySubstring(rowOf(sec, 'M_gyro_Nm'), 'Ω_yaw = 2.5, Ω_pitch = 1.0 rad/s');
-                tc.verifySubstring(rowOf(sec, 'gear_steel'), '<td class="txt">carb_1500</td>');
+                tc.verifySubstring(rowOf(sec, 'M_gyro_Nm'), ...
+                    'Ω<sub>yaw</sub> = 2.5, Ω<sub>pitch</sub> = 1.0 rad/s');
+                tc.verifySubstring(rowOf(sec, 'gear_steel'), ...
+                    ['<td class="txt">' esc(gbd.ui.choiceName('gear_steel', 'carb_1500', L)) '</td>']);
             end
             % the sources of the library, a default and the script, on both pages
             reg = gbd.params.Registry();
@@ -416,9 +442,13 @@ classdef ReportTest < matlab.unittest.TestCase
             S = gbd.lib.studyCase();
             S.n_prop_rpm = 1750;
             script = gbd.run(S);                                    % stops: a conflict
+            E = gbd.lib.engines();
+            engine = E(E.id == "study_t700", :);
+            Pr = gbd.lib.propellers();
+            prop = Pr(Pr.id == "study_pc12", :);
             expected = {
-                lib,     'P_TO_kW',    'kütüphane: study_t700 (',  'library: study_t700 ('
-                lib,     'D_prop_m',   'kütüphane: study_pc12 (',  'library: study_pc12 ('
+                lib,     'P_TO_kW',    ['kütüphane: ' char(engine.name_tr) ' ('],  ['library: ' char(engine.name_en) ' (']
+                lib,     'D_prop_m',   ['kütüphane: ' char(prop.name_tr) ' ('],    ['library: ' char(prop.name_en) ' (']
                 lib,     'thrust_N',   'varsayılan',               'default'
                 lib,     'engine_id',  'girilmedi',                'not entered'
                 script,  'P_TO_kW',    'betik',                    'script'};
@@ -431,17 +461,18 @@ classdef ReportTest < matlab.unittest.TestCase
                         [expected{j, 2} ' ' L{k}]);
                 end
             end
-            % the English page names the document of a library value in English
+            % the English page names the engine or propeller of a library value by its
+            % name (no id) and its document in English
             sec = inputsSection(readUtf8(gbd.report.writeHtml(lib, newFolder(tc), 'en')));
-            tc.verifySubstring(rowOf(sec, 'P_TO_kW'), ['<td class="src">library: study_t700 ' ...
-                '(turboprop-from-turboshaft requirements v1, SYS-01, SYS-02 and LD-01)</td>']);
-            tc.verifySubstring(rowOf(sec, 'D_prop_m'), ['<td class="src">library: study_pc12 ' ...
-                '(turboprop-from-turboshaft assumption A-04 (Hartzell Pilatus catalogue; Ip estimated))</td>']);
+            tc.verifySubstring(rowOf(sec, 'P_TO_kW'), ['<td class="src">' esc(['library: ' char(engine.name_en) ...
+                ' (turboprop-from-turboshaft requirements v1, SYS-01, SYS-02 and LD-01)']) '</td>']);
+            tc.verifySubstring(rowOf(sec, 'D_prop_m'), ['<td class="src">' esc(['library: ' char(prop.name_en) ...
+                ' (turboprop-from-turboshaft assumption A-04 (Hartzell Pilatus catalogue; Ip estimated))']) '</td>']);
         end
 
         function testExampleSourcesInEnglish(tc)
-            % a value of an example reads "örnek: <id> (<source>)" on the Turkish page and
-            % "example: <id> (<source_en>)" with the English source of its row on the
+            % a value of an example reads "örnek: <name> (<source>)" on the Turkish page and
+            % "example: <name> (<source_en>)" with the English source of its row on the
             % English page, a library value of it with the English source of its library
             % row; the English page holds no Turkish letter and no Turkish word of the
             % report texts (a stand-in run of the example ct7_9)
@@ -453,15 +484,18 @@ classdef ReportTest < matlab.unittest.TestCase
             row = X(X.example == "ct7_9" & X.param == "axis_layout", :);
             E = gbd.lib.engines();
             engine = E(E.id == "ct7_9", :);
-            pages = struct('tr', {{['örnek: ct7_9 (' char(row.source) ')'], ...
-                ['kütüphane: ct7_9 (' char(engine.source) ')']}}, ...
-                'en', {{['example: ct7_9 (' char(row.source_en) ')'], ...
-                ['library: ct7_9 (' char(engine.source_en) ')']}});
+            name = @(L) char(X.value(X.example == "ct7_9" & X.param == "name_" + L));
+            pages = struct('tr', {{['örnek: ' name('tr') ' (' char(row.source) ')'], ...
+                ['kütüphane: ' char(engine.name_tr) ' (' char(engine.source) ')']}}, ...
+                'en', {{['example: ' name('en') ' (' char(row.source_en) ')'], ...
+                ['library: ' char(engine.name_en) ' (' char(engine.source_en) ')']}});
             for lang = {'tr', 'en'}
                 html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), lang{1}));
                 sec = inputsSection(html);
-                tc.verifySubstring(rowOf(sec, 'axis_layout'), ['<td class="src">' esc(pages.(lang{1}){1}) '</td>'], lang{1});
-                tc.verifySubstring(rowOf(sec, 'P_TO_kW'), ['<td class="src">' esc(pages.(lang{1}){2}) '</td>'], lang{1});
+                tc.verifySubstring(rowOf(sec, 'axis_layout'), ['<td class="src">' ...
+                    gbd.ui.prose(pages.(lang{1}){1}, 'html') '</td>'], lang{1});
+                tc.verifySubstring(rowOf(sec, 'P_TO_kW'), ['<td class="src">' ...
+                    gbd.ui.prose(pages.(lang{1}){2}, 'html') '</td>'], lang{1});
             end
             txt = textOf(html);                                     % the English page
             tc.verifyEmpty(regexp(txt, '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'));
@@ -475,7 +509,7 @@ classdef ReportTest < matlab.unittest.TestCase
             % message keeps the number format of its language
             folder = newFolder(tc);
             html = readUtf8(gbd.report.writeHtml(tc.Conflict, folder));
-            tc.verifySubstring(html, esc(tc.Conflict.message));
+            tc.verifySubstring(html, gbd.ui.prose(tc.Conflict.message, 'html'));
             tc.verifySubstring(html, 'Hesap izi yok');
             tc.verifyEmpty(dir(fullfile(folder, 'img', '*.png')));
             tc.verifySubstring(html, ['<footer>' esc(gbd.ui.str('html_footer', 'tr')) '</footer>']);
@@ -484,13 +518,14 @@ classdef ReportTest < matlab.unittest.TestCase
             % stopped by the mass limit: the entries it reached, the failed check
             folder = newFolder(tc);
             html = readUtf8(gbd.report.writeHtml(tc.MassLimit, folder, 'en'));
-            tc.verifySubstring(html, esc(tc.MassLimit.message_en));
+            tc.verifySubstring(html, gbd.ui.prose(tc.MassLimit.message_en, 'html'));
             for e = reshape(tc.MassLimit.trace, 1, [])
                 tc.verifySubstring(html, ['id="' e.id '"']);
             end
             tc.verifyFalse(contains(html, 'id="select"'));
             tc.verifySubstring(html, '>fail<');
-            tc.verifySubstring(html, 'lightest valid design (above the gearbox mass limit; trace: mass)');
+            tc.verifySubstring(html, sprintf('lightest valid design (above the gearbox mass limit; trace: step %d)', ...
+                find(strcmp({tc.MassLimit.trace.id}, 'mass'))));
             tc.verifyEqual(numel(dir(fullfile(folder, 'img', '*.png'))), numel(tc.MassLimit.trace));
         end
 
@@ -577,14 +612,12 @@ classdef ReportTest < matlab.unittest.TestCase
         end
 
         function testValidationSectionInTheReport(tc)
-            % the report of a run that shows M1 (the study on a stand-in M1: no search)
-            % has its validation: the word of the label data/labels.csv records for M1,
+            % the report of a run that shows M1 (the study) has its validation: the word of the label data/labels.csv records for M1,
             % its basis and the rows of M1 in data/validation.csv, one table row each
             % with its published value and its source (source_en on the English page),
             % and no row of another architecture. The English section holds no Turkish
             % letter or word
-            res = gbd.run(gbd.lib.studyCase(), 'Catalog', stubCatalog(struct('code', 'M1')));
-            tc.assertTrue(res.ok, res.message_en);
+            res = tc.Study;
             tc.assertEqual(res.arch, 'M1');
             L = gbd.arch.label('M1');
             root = fileparts(fileparts(mfilename('fullpath')));
@@ -598,7 +631,7 @@ classdef ReportTest < matlab.unittest.TestCase
                 sec = regexp(html, '<section class="card" id="validation">.*?</section>', 'match', 'once');
                 tc.assertNotEmpty(sec, g);
                 tc.verifySubstring(sec, esc(gbd.arch.labelWord('M1', g)), g);
-                tc.verifySubstring(sec, esc(L.(['basis_' g])), g);
+                tc.verifySubstring(sec, gbd.ui.prose(L.(['basis_' g]), 'html'), g);
                 body = regexp(sec, '<tbody>.*</tbody>', 'match', 'once');
                 tc.verifyNumElements(strfind(body, '<tr>'), height(mine), g);
                 src = mine.source;
@@ -606,7 +639,8 @@ classdef ReportTest < matlab.unittest.TestCase
                     src = mine.source_en;
                 end
                 for k = 1:height(mine)
-                    tc.verifySubstring(sec, ['<td class="src">' esc(char(src(k))) '</td>'], sprintf('%s %d', g, k));
+                    tc.verifySubstring(sec, ['<td class="src">' gbd.ui.prose(char(src(k)), 'html') '</td>'], ...
+                        sprintf('%s %d', g, k));
                 end
                 tc.verifySubstring(sec, '<td class="num">3.125</td>', g);       % the published first stage of the T56
                 for other = {'PT6A', 'CT7', 'pt6_ts1'}                    % the examples of M2, M3 and M4
@@ -621,14 +655,11 @@ classdef ReportTest < matlab.unittest.TestCase
             % M1 is validated, as the published data of the T56-A-1 were expected to
             % validate it: its basis says nothing of an expectation
             tc.verifyFalse(contains(sec, {'expected to validate', 'design document'}));
-            % a run that shows M4 (an automatic run over a stand-in M4: no search; the
-            % parameter model reads the real catalog, so M4 is not forced on the study's
-            % offset axis) names its stage-level case by its dictionary name, in the
-            % table and the basis, and shows no raw identifier
-            S = gbd.lib.studyCase();
-            S.architecture = 'auto';
-            res = gbd.run(S, 'Catalog', stubCatalog(struct('code', 'M4')));
-            tc.assertTrue(res.ok, res.message_en);
+            % a run that shows M4 (the design case of M4: a stand-in named after a real
+            % architecture would give the design warnings of the report no design of it
+            % to read) names its stage-level case by its dictionary name, in the table
+            % and the basis, and shows no raw identifier
+            res = designCase('M4');
             tc.assertEqual(res.arch, 'M4');
             for lang = {'tr', 'en'}
                 g = lang{1};
@@ -637,7 +668,7 @@ classdef ReportTest < matlab.unittest.TestCase
                 tc.assertNotEmpty(sec, g);
                 name = esc(gbd.ui.str('val_case_pt6_ts1', g));
                 tc.verifySubstring(sec, ['<tr><td>' name '</td>'], g);
-                tc.verifySubstring(sec, esc(gbd.arch.label('M4').(['basis_' g])), g);
+                tc.verifySubstring(sec, gbd.ui.prose(gbd.arch.label('M4').(['basis_' g]), 'html'), g);
                 tc.verifySubstring(gbd.arch.label('M4').(['basis_' g]), gbd.ui.str('val_case_pt6_ts1', g), g);
                 tc.verifyEmpty(regexp(textOf(sec), '[a-z]_[a-z0-9]', 'match', 'once'), g);
             end
@@ -665,13 +696,13 @@ classdef ReportTest < matlab.unittest.TestCase
             folder = newFolder(tc);
             html = readUtf8(gbd.report.writeHtml(res, folder));
             cmp = regexp(html, '<section class="card" id="arch-compare">.*?</section>', 'match', 'once');
-            tc.verifySubstring(cmp, esc(res.candidates.reason_tr));
+            tc.verifySubstring(cmp, gbd.ui.prose(res.candidates.reason_tr, 'html'));
             tc.verifySubstring(cmp, gbd.ui.str('arch_status_failed', 'tr'));
             tc.verifySubstring(cmp, '<td>M1 · kaçık birinci kademe + planet</td>');
             tc.verifyFalse(contains(cmp, 'helisel'));
             tc.verifySubstring(html, 'id="cand-M1"');
             tc.verifySubstring(html, sprintf('<p class="muted">%s (%s)</p>', ...
-                esc(gbd.ui.str('arch_status_failed', 'tr')), esc(res.candidates.reason_tr)));
+                esc(gbd.ui.str('arch_status_failed', 'tr')), gbd.ui.prose(res.candidates.reason_tr, 'html')));
             for e = reshape(res.candidates.trace, 1, [])
                 tc.verifySubstring(html, ['id="cand-M1-' e.id '"']);
             end
@@ -839,7 +870,7 @@ classdef ReportTest < matlab.unittest.TestCase
             [~, shown] = gbd.report.figures(res, folder);
             tc.verifyEqual({shown.safety_factors.quantity}, {'S_F,1', 'S_F,2', 'S_H,st', 'S_F,1,st', 'S_F,2,st'});
             html = readUtf8(gbd.report.writeHtml(res, folder));
-            tc.verifyMatches(html, '<td>S_H</td><td class="num">[^<]+</td><td class="op">≥</td><td class="num">[^<]+</td><td class="unit">MPa</td>');
+            tc.verifyMatches(html, '<td>S<sub>H</sub></td><td class="num">[^<]+</td><td class="op">≥</td><td class="num">[^<]+</td><td class="unit">MPa</td>');
         end
 
         function testStaleOutputsRemoved(tc)                % outputs of an earlier run
@@ -867,7 +898,7 @@ classdef ReportTest < matlab.unittest.TestCase
             left = setdiff({pngs.name}, own);
             tc.verifyNumElements(left, numel(tc.MassLimit.trace));
             tc.verifyFalse(isfile(fullfile(folder, 'img', '12_select.png')));
-            tc.verifySubstring(readUtf8(fullfile(folder, 'index.html')), esc(tc.MassLimit.message));
+            tc.verifySubstring(readUtf8(fullfile(folder, 'index.html')), gbd.ui.prose(tc.MassLimit.message, 'html'));
             tc.verifyTrue(isfile(fullfile(folder, 'notes.txt')));
             tc.verifyTrue(all(isfile(fullfile(folder, 'img', own))), 'a picture of the user''s was removed');
         end
@@ -939,7 +970,7 @@ classdef ReportTest < matlab.unittest.TestCase
             txt = strjoin(lines, newline);
             tc.verifySubstring(txt, 'gbd_setup');
             tc.verifySubstring(txt, 'res = gbd.run(S);');
-            tc.verifySubstring(txt, 'disp(gbd.report.summaryText(res, ''tr'', ''point''));');
+            tc.verifySubstring(txt, 'disp(gbd.ui.prose(gbd.report.summaryText(res, ''tr'', ''point''), ''plain''));');
             tc.verifyFalse(contains(txt, 'iz:'));
         end
 
@@ -973,9 +1004,27 @@ classdef ReportTest < matlab.unittest.TestCase
     end
 end
 
+function hits = notThousands(hits)
+% The numbers with a comma that are no English thousands (whole groups of three).
+hits = hits(cellfun(@isempty, regexp(hits, '^[1-9]\d{0,2}(,\d{3})+$', 'once')));
+end
+
+function s = shownHtml(text, lang, ids, prose)
+% A note, reference or source of the trace of ids as the report shows it in lang: named
+% for a reader (gbd.report.sourceText), its symbols typeset (gbd.ui.prose); a note
+% (prose true), no source place, with a file of the earlier study in words
+% (gbd.report.citationWords).
+s = gbd.report.sourceText(text, lang, ids);
+if nargin > 3 && prose
+    s = gbd.report.citationWords(s, lang);
+end
+s = gbd.ui.prose(s, 'html');
+end
+
 function html = withoutValidation(html)
-% A report page without its validation section (the recorded rows of the label).
-html = regexprep(html, '<section class="card" id="validation">.*?</section>', '');
+% A report page without its validation section (the recorded rows of the label) and its
+% design warnings (messages in the number format of the language).
+html = regexprep(html, '<section class="card" id="(validation|design-warnings)">.*?</section>', '');
 end
 
 function w = asciiTurkish()
@@ -999,8 +1048,9 @@ s = regexp(html, '<section class="card" id="inputs">.*?</section>', 'match', 'on
 end
 
 function row = rowOf(section, id)
-% The table row of parameter id in the inputs section; '' when it has none.
-row = regexp(section, ['<tr><td>[^<]*\(' id '\)</td>.*?</tr>'], 'match', 'once');
+% The table row of parameter id in the inputs section (its anchor param-<id>); '' when
+% it has none.
+row = regexp(section, ['<tr id="param-' id '">.*?</tr>'], 'match', 'once');
 end
 
 function folder = newFolder(tc)

@@ -12,8 +12,10 @@ function html = cardHtml(opts)
 %     'Note'      small text under the rows ('' for none); its line breaks stay, as in
 %                 the lines "- <code>: <reason>" of the message of a run that stopped
 %     'NoteKind'  'muted' (default, grey) or 'fail' (red: the message of a failed run)
-%   Every text is HTML-escaped (gbd.ui.esc). The card has the look of the app: white on
-%   the light window background, rounded, with a soft shadow, Segoe UI. The page fills
+%   Every text is HTML-escaped (gbd.ui.esc); the rows, the notice and the note have their
+%   symbols typeset and their file citations in code font (gbd.ui.prose). The card has
+%   the look of the app: white on the light window background, rounded, with a soft
+%   shadow, Segoe UI. The page fills
 %   its component and scrolls when its content is taller (overflow-y auto), so no text
 %   is cut off where the component is lower than the card.
 
@@ -37,17 +39,17 @@ end
 for k = 1:size(opts.Rows, 1)
     [name, value] = opts.Rows{k, :};
     if isempty(value)
-        parts{end + 1} = sprintf('<div class="row heading">%s</div>', gbd.ui.esc(name)); %#ok<AGROW>
+        parts{end + 1} = sprintf('<div class="row heading">%s</div>', gbd.ui.prose(name, 'html')); %#ok<AGROW>
     else
         parts{end + 1} = sprintf('<div class="row"><span class="k">%s</span><span class="v">%s</span></div>', ...
-            gbd.ui.esc(name), gbd.ui.esc(value)); %#ok<AGROW>
+            gbd.ui.prose(name, 'html'), gbd.ui.prose(value, 'html')); %#ok<AGROW>
     end
 end
 if ~isempty(opts.Notice)
-    parts{end + 1} = sprintf('<div class="notice">%s</div>', gbd.ui.esc(opts.Notice));
+    parts{end + 1} = sprintf('<div class="notice">%s</div>', gbd.ui.prose(opts.Notice, 'html'));
 end
 if ~isempty(opts.Note)
-    parts{end + 1} = sprintf('<div class="note %s">%s</div>', opts.NoteKind, gbd.ui.esc(opts.Note));
+    parts{end + 1} = sprintf('<div class="note %s">%s</div>', opts.NoteKind, gbd.ui.prose(opts.Note, 'html'));
 end
 html = ['<!DOCTYPE html><html><head><meta charset="utf-8"><style>' css() '</style></head>' ...
     '<body><div class="card">' [parts{:}] '</div></body></html>'];

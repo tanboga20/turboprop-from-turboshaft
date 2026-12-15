@@ -8,7 +8,8 @@ function s = texText(tex, lang)
 %   argument of a function (p(h_TO)/p_0 keeps it). Never raw LaTeX:
 %   other commands lose their backslash, braces go. Decimals take the separator of lang
 %   (gbd.ui.texLocal): in Turkish 288.15 reads 288,15; whole numbers and the commas
-%   between arguments stay.
+%   between arguments stay. \left and \right go; an operator keeps its index run on
+%   (\sum_j: Σj, \prod_j: ∏j, \min_k: mink, \arg\min_k: argmink).
 %   Error gbd:ui:lang when lang is not 'tr' or 'en'.
 
 s = regexprep(char(tex), '\\mathrm\{([^{}]*)\}', '$1');
@@ -19,6 +20,12 @@ while ~strcmp(before, s)
     s = regexprep(s, '\\sqrt\{([^{}]*)\}', '√($1)');
     s = regexprep(s, '\\frac\{([^{}]*)\}\{([^{}]*)\}', '($1)/($2)');
 end
+s = regexprep(s, '\\(left|right)(?![a-zA-Z])', '');
+% an operator with its index run on, as a plain text writes it: Σj, ∏j, mink, argmink
+s = regexprep(s, '\\arg\s*\\min', 'argmin');
+s = regexprep(s, '\\sum_', 'Σ');
+s = regexprep(s, '\\prod_', '∏');
+s = regexprep(s, '(?<![\w\\])(\\?)(argmin|min|max)_(\w+)', '$2$3');
 pairs = {'\omega', 'ω'; '\Omega', 'Ω'; '\pi', 'π'; '\delta', 'δ'; '\Delta ', 'Δ'; '\Delta', 'Δ'; '\max', 'max'; ...
     '\quad', ' '; '\;', ' '; '\,', ' '; '\ ', ' '; '^2', '²'};
 for k = 1:size(pairs, 1)

@@ -80,7 +80,7 @@ classdef TracePage < gbd.tools.Page
             for k = 1:numel(E)
                 nodes(k) = uitreenode(P.TraceTree, 'Text', nodeText(E(k), k, lang), 'NodeData', k);
             end
-            failed = arrayfun(@(e) ~all([e.checks.pass]), E);
+            failed = arrayfun(@(e) strcmp(verdictOf(e), 'fail'), E);
             if any(failed)
                 addStyle(P.TraceTree, uistyle('FontColor', P.RED), 'node', nodes(failed));
             end
@@ -128,7 +128,8 @@ classdef TracePage < gbd.tools.Page
             P.TraceTree.SelectedNodes = node;
             e = P.Res.trace(k);
             lang = language(P.Ctx);
-            section = gbd.report.entryHtml(e, k, lang, formulaImage(P, e, lang), 'lang');
+            section = gbd.report.entryHtml(e, k, lang, formulaImage(P, e, lang), 'lang', ...
+                'Steps', {P.Res.trace.id}, 'Cause', gbd.ui.resultCause(P.Res));
             P.TraceDetail.HTMLSource = P.pageHtml(section);
         end
     end
@@ -208,16 +209,17 @@ end
 % ================================================================ local functions
 
 function s = nodeText(e, k, lang)
-% A node of the tree: the verdict of its checks, its number and the head of its title
-% (up to the first ':', '(' or ','); the detail shows the whole title.
-if isempty(e.checks)
-    mark = '·';
-elseif all([e.checks.pass])
-    mark = '✓';
-else
-    mark = '✗';
+% A node of the tree: the verdict of its checks (gbd.trace.checkStates: ✓ passed, ✗
+% failed, – not evaluated, · none), its number and the head of its title (up to the
+% first ':', '(' or ','); the detail shows the whole title.
+marks = struct('none', '·', 'pass', '✓', 'fail', '✗', 'not_evaluated', '–');
+mark = marks.(verdictOf(e));
+s = sprintf('%s  %d. %s', mark, k, gbd.ui.prose(regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''), 'plain'));
 end
-s = sprintf('%s  %d. %s', mark, k, regexprep(e.(['title_' lang]), '\s*[:(,].*$', ''));
+
+function v = verdictOf(e)
+% The verdict of an entry's checks (gbd.trace.checkStates); a design run has no zero load.
+[~, ~, v] = gbd.trace.checkStates(e.checks);
 end
 
 function deleteIfThere(file)

@@ -39,8 +39,10 @@ classdef WorkbookTest < matlab.unittest.TestCase
                 tc.verifySize(Z, [numel(tc.Study.trace) + 1, 5]);
                 e = tc.Study.trace(2);
                 tc.verifyEqual(Z(3, 1:2), {2, e.(['title_' lang{1}])});
-                tc.verifyEqual(Z{3, 3}, gbd.ui.texText(e.formula_tex, lang{1}));
-                tc.verifySubstring(Z{3, 4}, e.outputs.name{1});
+                % its symbols in plain form, as every text of the design sheets
+                tc.verifyEqual(Z{3, 3}, gbd.ui.prose(strrep(gbd.ui.texText(e.formula_tex, lang{1}), '\_', '_'), ...
+                    'plain'));
+                tc.verifySubstring(Z{3, 4}, gbd.ui.prose(e.outputs.name{1}, 'plain'));
             end
             tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
             % a written workbook is replaced whole: no sheet of the earlier one stays
@@ -79,7 +81,7 @@ classdef WorkbookTest < matlab.unittest.TestCase
             gbd.report.writeWorkbook(file, res, [], 'tr');
             % the total mass, a number cell
             M = readcell(file, 'Sheet', 'Kütle');
-            k = rowOf(M, 'm_total');
+            k = rowOf(M, gbd.ui.prose('m_total', 'plain'));
             tc.assertGreaterThan(k, 0);
             tc.verifyClass(M{k, 2}, 'double');
             tc.verifyEqual(M{k, 2}, res.R.best.mass.total, 'AbsTol', 1e-9);
@@ -98,7 +100,7 @@ classdef WorkbookTest < matlab.unittest.TestCase
             K = readcell(file, 'Sheet', 'Kademeler');
             stage1 = entryOf(res.trace, 'stage1');
             tc.verifyEqual(K{1, 1}, stage1.title_tr);
-            k = rowOf(K, 'm_n');
+            k = rowOf(K, gbd.ui.prose('m_n', 'plain'));
             tc.assertGreaterThan(k, 0);
             tc.verifyEqual(K{k, 2}, stage1.outputs.value{strcmp(stage1.outputs.name, 'm_n')}, 'AbsTol', 1e-12);
             tc.verifyGreaterThan(rowOf(K, entryOf(res.trace, 'stage2').title_tr), k);

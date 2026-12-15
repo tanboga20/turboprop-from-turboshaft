@@ -16,8 +16,8 @@ function [order, e, near] = rank(cands, S)
 %   empty when no candidate has a result). near (1xK logical) marks the candidates within
 %   select_band of the lightest.
 %   e is the trace entry arch.select: for each candidate its mass m_total,<code> [kg],
-%   rank,<code>, hunting h,<code> (0/1) and ratio error Δi/i,<code> = 100 ratio_err [%]
-%   (a dash without a result), then n_ranked, m_min and n_band; its check is
+%   rank,<code>, hunting h,<code> (0/1) and ratio error Δi/i,<code> = 100 ratio_err [%],
+%   its size, as the select step of each architecture writes it (a dash without a result), then n_ranked, m_min and n_band; its check is
 %   n_ranked >= 1. Its note lists each candidate screened out or failed in the form of
 %   the run's message, one line "- <code>: <reason>" each, and says that the mass model
 %   is uncalibrated. Its guide (gbd.trace.guide) reads the ranking with the numbers of

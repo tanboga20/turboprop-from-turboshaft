@@ -837,7 +837,7 @@ classdef GuideTest < matlab.unittest.TestCase
             % the substituted part of every English relation of the study's, the coaxial
             % case's, M2's, M0's and M3's guides (M2's tagged symbols N,1 and m,2 substituted whole),
             % evaluated (thousands separators, ·, −, √, powers, °,
-            % ⌈⌉, ⌊⌋ and π translated), gives the printed result within the rounding of its
+            % ⌈⌉, ⌊⌋, |x| and π translated), gives the printed result within the rounding of its
             % five-significant-digit operands and of the result: the bound is the sum of
             % the changes each operand makes when it moves by half a unit of its fifth
             % significant digit, with half a unit of the result's fifth. A relation whose printed text is wrong while its function is right
@@ -932,7 +932,8 @@ classdef GuideTest < matlab.unittest.TestCase
             tc.verifyEqual(e.inputs.source{row}, ...
                 'parametre: gear_steel (ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML)');
             tc.verifySubstring(textOf(gbd.report.entryHtml(e, 1, 'en', [], 'lang')), ...
-                'parameter: gear_steel (ISO 6336-5:2016, case-carburised steel, quality grade ML)');
+                ['parameter: ' gbd.ui.readableText('gear_steel', 'en') ...
+                ' (ISO 6336-5:2016, case-carburised steel, quality grade ML)']);
             tc.verifySubstring(strjoin(e.guide_tr.assumptions, ' '), 'σ_Hlim = 1.300 ve σ_Flim = 312 MPa');
             tc.verifySubstring(strjoin(e.guide_en.assumptions, ' '), 'grade ML');
             tc.verifyFalse(contains(strjoin(e.guide_en.assumptions, ' '), 'core hardness'));
@@ -998,6 +999,7 @@ pairs = {'·', '*'; '−', '-'; '√', 'sqrt'; 'π', 'pi'; '°', '*pi/180'; '⌈
 for k = 1:size(pairs, 1)
     s = strrep(s, pairs{k, 1}, pairs{k, 2});
 end
+s = regexprep(s, '\|([^|]*)\|', 'abs($1)');      % |x|, as the guide writes an absolute value
 end
 
 function y = evaluated(expr)

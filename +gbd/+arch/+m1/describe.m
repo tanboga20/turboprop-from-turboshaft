@@ -14,7 +14,7 @@ function d = describe(L, lang)
 %              the tooth type, as the architecture's choice in the app reads; the row
 %              arch_M1_short_spur, which names the spur stage, when it is spur
 %     teeth    the tooth counts of both stages and the planet count, in symbols the
-%              same in both languages: 'z₁/z₂ = 31/112 · z_s/z_p/z_r = 39/31/101 · N = 5'
+%              same in both languages: 'z_1/z_2 = 31/112 · z_s/z_p/z_r = 39/31/101 · N = 5'
 %     modules  the normal module of the first stage and the module of the planetary
 %              stage with two decimals in the number format of lang (gbd.ui.fmt):
 %              'm_n = 2,00 mm · m = 2,25 mm' in Turkish
@@ -27,7 +27,7 @@ function d = describe(L, lang)
 
 T = gbd.ui.str(lang);
 t = L.t;
-teeth = sprintf('z₁/z₂ = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', t.z1, t.z2, t.zs, t.zp, t.zr, t.N);
+teeth = sprintf('z_1/z_2 = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', t.z1, t.z2, t.zs, t.zp, t.zr, t.N);
 modules = sprintf('m_n = %s mm · m = %s mm', gbd.ui.fmt(L.s1.mn, lang, 'Decimals', 2), ...
     gbd.ui.fmt(L.s2.m, lang, 'Decimals', 2));
 if L.s1.g.beta == 0

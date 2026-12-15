@@ -26,6 +26,9 @@ switch char(numbers)
     otherwise
         error('gbd:report:numbers', 'numbers must be ''lang'' or ''point''.');
 end
+if isinf(c.mass)                            % never Inf: ∞ with its reason
+    mass = gbd.ui.valueText(c.mass, lang);
+end
 if strcmp(c.status, 'ranked') && ~isnan(c.rank)
     s = sprintf(T.sum_rank_value, sprintf('%d', c.rank), mass);
     return

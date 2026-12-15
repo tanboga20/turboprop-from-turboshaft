@@ -342,8 +342,8 @@ classdef ExportTest < matlab.unittest.TestCase
         end
 
         function testReportNumbersNeverWriteInf(tc)
-            % a trace entry's check with an infinite value: ∞ in the report's number
-            % format and in the language's, never the text Inf
+            % a trace entry's check with an infinite value: ∞ with its reason in the
+            % report's number format and in the language's, never the text Inf
             E = tc.Study.trace;
             k = find(arrayfun(@(e) ~isempty(e.checks), E), 1);
             tc.assertNotEmpty(k);
@@ -353,8 +353,9 @@ classdef ExportTest < matlab.unittest.TestCase
             for numbers = {'point', 'lang'}
                 html = gbd.report.entryHtml(e, k, 'en', [], numbers{1});
                 tc.verifyFalse(contains(textOf(html), 'Inf'), numbers{1});
-                tc.verifySubstring(html, '<td class="num">∞</td>');
-                tc.verifySubstring(html, '<td class="num">-∞</td>');
+                why = [' (' gbd.ui.str('value_cause_unbounded', 'en') ')'];
+                tc.verifySubstring(html, ['<td class="num">∞' why '</td>']);
+                tc.verifySubstring(html, ['<td class="num">-∞' why '</td>']);
             end
         end
 

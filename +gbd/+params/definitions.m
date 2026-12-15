@@ -89,8 +89,7 @@ defs = [
     % flat rating (gbd.phys.flatRating): what the aircraft asks of the engine, and the
     % rating chosen. The power the aircraft needs, the engine's corner temperature and
     % the rating are optional (NaN: not given); the hot day and the airfield start at
-    % ISA sea level. The ranges are those of the flat rating plan (docs/plans/
-    % 2026-12-11-plan-flat-rating.md, Task 2): the power that of P_TO_kW; the corners of
+    % ISA sea level. The ranges: the power that of P_TO_kW; the corners of
     % the type certificates, 26.1-73 °C (EASA TCDS IM.E.008, PDF p. 15) and 33-41 °C
     % (EASA TCDS IM.E.010, PDF p. 24), lie inside -10-80 °C, and the largest reduction
     % of the real examples, 40.3 % (data/flat_rating_examples.csv), inside 0-60 %
@@ -149,7 +148,7 @@ defs = [
         {'P_MC_kW', 'P_rated_kW', 'omega_out_rads'}, ...
         'T_{MC} = \frac{1000\,\min(P_{MC},\, P_{rated})}{\omega_{out}}', ...
         @(v) 1000 * min(v.P_MC_kW, v.P_rated_kW) / v.omega_out_rads)
-    % decision of the flat rating plan: the rating lowers the certified torque limit by
+    % the flat rating lowers the certified torque limit by
     % the same share, so the margin between the rating and the limit stays. NaN while
     % the limit is not given
     der(1, 'T_lim_rated_Nm', 'N·m', 'Flat-rated tork sınırı (çıkış mili)', ...
@@ -250,10 +249,10 @@ defs = [
 
     % ---- Step 3: constraints and objective
     num(3, 'm_max_kg', 'kg', 'Dişli kutusu kütle üst sınırı', 'Gearbox mass limit', 100, 5, 5000)
-    num(3, 'SH_min', '–', 'En düşük çukurlaşma emniyet katsayısı S_H', ...
-        'Minimum pitting safety factor S_H', 1.2, 1, 3)
-    num(3, 'SF_min', '–', 'En düşük diş dibi eğilme emniyet katsayısı S_F', ...
-        'Minimum tooth root bending safety factor S_F', 1.5, 1, 3)
+    num(3, 'SH_min', '–', 'En düşük çukurlaşma emniyet katsayısı', ...
+        'Minimum pitting safety factor', 1.2, 1, 3)
+    num(3, 'SF_min', '–', 'En düşük diş dibi eğilme emniyet katsayısı', ...
+        'Minimum tooth root bending safety factor', 1.5, 1, 3)
     pick(3, 'objective', 'Optimizasyon hedefi', 'Optimization objective', {'min_mass'}, 'min_mass')
     ].';
 

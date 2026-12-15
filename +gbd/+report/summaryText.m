@@ -60,12 +60,12 @@ if ~res.ok
     return
 end
 if strcmp(numbers, 'point')
-    num = @(x, d) sprintf('%.*f', d, x);
-    short = @(x) sprintf('%g', x);
+    num = @(x, d) finite(x, lang, @() sprintf('%.*f', d, x));
+    short = @(x) finite(x, lang, @() sprintf('%g', x));
     symbols = 'en';                          % the decimal point of the description
 else
-    num = @(x, d) gbd.ui.fmt(x, lang, 'Decimals', d);
-    short = @(x) gbd.ui.fmt(x, lang);
+    num = @(x, d) finite(x, lang, @() gbd.ui.fmt(x, lang, 'Decimals', d));
+    short = @(x) finite(x, lang, @() gbd.ui.fmt(x, lang));
     symbols = lang;
 end
 
@@ -166,4 +166,14 @@ end
 [~, k] = min([c(use).value] ./ [c(use).limit]);
 k = use(k);
 s = struct('name', tok{k}{1}, 'shaft', tok{k}{2}, 'value', c(k).value, 'limit', c(k).limit);
+end
+
+function s = finite(x, lang, f)
+% A number as f writes it; an infinite one as ∞ with its reason in lang
+% (gbd.ui.valueText), never Inf.
+if isnumeric(x) && any(isinf(x(:)))
+    s = gbd.ui.valueText(double(x), lang);
+else
+    s = f();
+end
 end

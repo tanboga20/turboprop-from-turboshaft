@@ -257,7 +257,7 @@ classdef RunTest < matlab.unittest.TestCase
             comma = @(s) strrep(s, '.', ',');
             tc.verifyEqual(d.name, 'M1, kaçık helisel birinci kademe + planet kademesi');
             tc.verifyEqual(d.short, 'kaçık birinci kademe + planet');
-            tc.verifyEqual(d.teeth, sprintf('z₁/z₂ = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', ...
+            tc.verifyEqual(d.teeth, sprintf('z_1/z_2 = %d/%d · z_s/z_p/z_r = %d/%d/%d · N = %d', ...
                 b.t.z1, b.t.z2, b.t.zs, b.t.zp, b.t.zr, b.t.N));
             tc.verifyEqual(d.modules, comma(sprintf('m_n = %.2f mm · m = %.2f mm', b.s1.mn, b.s2.m)));
             tc.verifyEqual(d.line, [d.teeth ' · ' d.modules]);
@@ -412,7 +412,8 @@ classdef RunTest < matlab.unittest.TestCase
             tc.verifyFalse(contains([e.note_tr e.note_en], 'NaN'));
             tc.verifySubstring(e.note_tr, 'tire (—)');
             tc.verifySubstring(e.note_en, 'a dash (—)');
-            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), '<td>m_total,N=3</td><td class="num">—</td>');
+            tc.verifySubstring(gbd.report.entryHtml(e, k, 'tr', []), ...
+                ['<td>' gbd.ui.prose('m_total,N=3', 'html') '</td><td class="num">—</td>']);
         end
 
         function testGearSteelGradeSetsBothFatigueLimits(tc)

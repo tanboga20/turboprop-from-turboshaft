@@ -10,7 +10,7 @@ function d = describe(L, lang)
 %     short    short name, the row arch_M0_short, as the architecture's choice in the
 %              app reads
 %     teeth    the tooth counts of the pinion and the gear, in symbols the same in both
-%              languages, as the first stage of M1 writes them: 'z₁/z₂ = 23/69'
+%              languages, as the first stage of M1 writes them: 'z_1/z_2 = 23/69'
 %     modules  the normal module of the stage with two decimals in the number format of
 %              lang (gbd.ui.fmt): 'm_n = 2,00 mm' in Turkish
 %     offset   the axis offset, the centre distance a of the stage [mm]
@@ -26,7 +26,7 @@ function d = describe(L, lang)
 
 T = gbd.ui.str(lang);
 t = L.t;
-teeth = sprintf('z₁/z₂ = %d/%d', t.z1, t.z2);
+teeth = sprintf('z_1/z_2 = %d/%d', t.z1, t.z2);
 modules = sprintf('m_n = %s mm', gbd.ui.fmt(L.s.mn, lang, 'Decimals', 2));
 hunt = struct('hunts', t.hunt, 'divisor', gcd(t.z1, t.z2), 'near', t.near, 'speed', L.inp.n ./ t.near);
 d = struct('name', T.arch_M0_name, 'short', T.arch_M0_short, 'teeth', teeth, 'modules', modules, ...

@@ -4,7 +4,8 @@ function W = resultWarnings(in, G, R)
 %   W = resultWarnings(in, G, R) for the inputs in, the geometry G ([] when it was not
 %   built) and R with the fields label (the input labels by id, {tr, en}), internal,
 %   clash (1x2: the mate's tip meets the root of gear k below its involute), epsLow,
-%   pointed (1x2), tight (the given shifts too thick for the given a_w), aw0 (the centre
+%   pointed (1x2), trochoid (the tip clearance of an internal pair, private trochoid; NaN
+%   in an external pair), tight (the given shifts too thick for the given a_w), aw0 (the centre
 %   distance of the given shifts), noBacklash (j_bn not above zero), shift (the field of
 %   the first shift the design's root method leaves out, or ''), checks, v, vmax and d1
 %   (the pitch line velocity, its limit and the pinion's reference diameter), noLoad,
@@ -13,7 +14,8 @@ function W = resultWarnings(in, G, R)
 %   Limits: the mate's active tip diameter that keeps clear of a root form circle,
 %   ISO 21771-1:2024, (82) and (89); the tip diameter for eps_alpha = 1, (94) and (113);
 %   the ring's tip at its base circle, (36); the tip diameter where the flanks meet, (43);
-%   the shift sum a_w takes, (77); the pinion's thickness deviation of zero backlash,
+%   the shift sum a_w takes, (77); the ring's tip that clears trochoid interference (KHK
+%   Gear Technical Reference, private tipAt); the pinion's thickness deviation of zero backlash,
 %   ISO 21771-2:2025, (219)-(226).
 
 label = R.label;
@@ -155,6 +157,19 @@ if internal && G.da2 < G.db2
         % d_a2 = d2 - 2 m_n (h_aP - x2) reaches d_b2
         W(end + 1) = warnOf('gearpair_tip_base', 'x2', 'warning', {}, ...
             {label.x2, rounded(in.haP - (G.d2 - G.db2) / (2 * G.mn), 'up')});
+    end
+end
+
+if internal && R.trochoid < 0
+    % the pinion's tip sweeps through the ring's tip: a shorter ring tooth (a larger
+    % tip diameter, up to its root circle) or a larger tooth difference
+    da2 = tipAt(R.pair, 2, 'trochoid');
+    if isfinite(da2)
+        W(end + 1) = warnOf('gearpair_trochoid', 'da2_mm', 'warning', {R.trochoid}, ...
+            {label.da2_mm, rounded(da2, 'up')});
+    else
+        W(end + 1) = warnOf('gearpair_trochoid', 'z2', 'warning', {R.trochoid}, ...
+            {label.z2}, 'gearpair_trochoid_teeth_action');
     end
 end
 

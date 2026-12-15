@@ -67,7 +67,7 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             S = gbd.calc.gearpair.spec();
             C = S.coverage;
             tc.verifyEqual({C.state}, {'supported', 'partial', 'partial', 'supported', ...
-                'partial', 'unsupported', 'supported', 'unsupported', 'unsupported', 'partial'});
+                'partial', 'partial', 'supported', 'unsupported', 'unsupported', 'partial'});
             items = {'profil kaydırma', 'temas gerilmesi', 'Diş dibi', 'alttan kesilme', ...
                 'Uç kalınlığı', 'ikincil girişim', 'Diş boşluğu', 'uç kısaltması', ...
                 'mikro çukurlaşma', 'iç dişlinin diş dibi'};
@@ -76,6 +76,9 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             end
             % the least tip thickness for a material: ISO 21771-1:2024, 9.10 gives no value
             tc.verifySubstring(C(5).reason_en, '9.10');
+            % the tip clash of an internal pair is checked (KHK), the pinion cutter is not
+            tc.verifySubstring(C(6).reason_en, 'trochoid interference');
+            tc.verifySubstring(C(6).reason_en, 'pinion cutter');
             % a pair outside ISO 6336-1:2019, Clause 1 is not rated, without backlash too
             tc.verifySubstring(C(2).reason_en, 'no backlash');
         end
@@ -712,6 +715,49 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             sat = da * (pi / 50 + involute(at) - involute(acos(d * cos(at) / da)));
             tc.verifyEqual(rowValue(out, 's_an1'), sat * cos(atan(da / d * tand(15))), 'AbsTol', 1e-9);
             tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
+        end
+
+        function testTrochoidInterferenceOfAnInternalPair(tc)
+            % KHK Gear Technical Reference, internal gears: the pinion's tip leaving mesh
+            % keeps clear of the ring's tip when theta1 z1/z2 + inv(alpha_w) - inv(alpha_a2)
+            % - theta2 >= 0. An unshifted spur pair 30/34, m 3: r_a1 = r_a2 = 48 mm, a = 6 mm
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x1', 0, 'x2', 0));
+            gbd.calc.validateOut(out, S);
+            a = 20;
+            aw = 6;
+            ra = 48;
+            rb1 = 45 * cosd(a);
+            rb2 = 51 * cosd(a);
+            theta1 = acos((ra^2 - ra^2 - aw^2) / (2 * aw * ra)) + involute(acos(rb1 / ra)) - involute(deg2rad(a));
+            theta2 = acos((aw^2 + ra^2 - ra^2) / (2 * aw * ra));
+            c = rad2deg(theta1 * 30 / 34 + involute(deg2rad(a)) - involute(acos(rb2 / ra)) - theta2);
+            tc.verifyLessThan(c, 0);
+            k = checkOf(out, 'trochoid2');
+            tc.verifyEqual(k.state, 'finding');
+            tc.verifyEqual(k.value, c, 'AbsTol', 1e-9);
+            % an interference: the strength is not rated
+            s = checkOf(out, 'S_H');
+            tc.verifyEqual(s.state, 'not_evaluated');
+            tc.verifySubstring(s.reason_en, 'interference');
+            % the ring's tip that clears it, rounded up, passes
+            w = onlyWarning(tc, out, 'gearpair_trochoid', 'da2_mm', 'warning');
+            tc.verifySubstring(w.action_en, 'increase');
+            da2 = regexp(w.action_en, 'at least ([\d.,]+) mm', 'tokens', 'once');
+            out2 = computeWith(S, struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x1', 0, 'x2', 0, 'da2_mm', gbd.ui.parseNum(da2{1}, 'en')));
+            tc.verifyEqual(checkOf(out2, 'trochoid2').state, 'pass');
+            % KHK's own internal pair 16/24, x2 0.516 and a pair of a large tooth difference
+            % keep clear
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 16, 'z2', 24, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x1', 0, 'x2', 0.516));
+            tc.verifyEqual(checkOf(out, 'trochoid2').state, 'pass');
+            out = computeWith(S, struct('pair_type', 'internal', 'z1', 20, 'z2', 70, 'mn_mm', 3, ...
+                'beta_deg', 0, 'x2', 0.3));
+            tc.verifyEqual(checkOf(out, 'trochoid2').state, 'pass');
+            % an external pair has no such check
+            tc.verifyFalse(any(strcmp({computeWith(S, struct()).checks.id}, 'trochoid2')));
         end
 
         function testZeroTorqueIsNotEvaluated(tc)

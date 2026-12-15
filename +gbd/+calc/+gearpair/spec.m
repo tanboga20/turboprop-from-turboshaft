@@ -8,7 +8,7 @@ function S = spec()
 %   gearpair_in_<id>, its source gearpair_src_<id> followed, for a number, by the note
 %   on its range (gearpair_src_range); the panels are the numbered rows gearpair_howto_k,
 %   gearpair_sources_k, gearpair_formula_k and gearpair_scope_k, the coverage items
-%   gearpair_cov_k_item and gearpair_cov_k_reason.
+%   gearpair_cov_k_item and gearpair_cov_k_reason (item 6: gearpair_cov_6_reason_trochoid).
 %   The defaults: a helical external pair of the design's first stage kind, 25/80 teeth,
 %   module 3 mm, 15 deg, 60 mm wide, unshifted, on the standard basic rack of ISO 53:1998,
 %   Table 2 (Annex A, Table A.1, profile A: 20 deg, 1, 1.25, 0.38 modules), 400 N·m at
@@ -102,14 +102,18 @@ for name = {'howto', 'sources', 'formula', 'scope'}
     [panels.([field '_tr']), panels.([field '_en'])] = numbered(['gearpair_' name{1} '_']);
 end
 
-states = {'supported', 'partial', 'partial', 'supported', 'partial', 'unsupported', ...
+states = {'supported', 'partial', 'partial', 'supported', 'partial', 'partial', ...
     'supported', 'unsupported', 'unsupported', 'partial'};
+% the reason rows: gearpair_cov_k_reason, or the row named here
+reasons = arrayfun(@(k) sprintf('gearpair_cov_%d_reason', k), 1:numel(states), ...
+    'UniformOutput', false);
+reasons{6} = 'gearpair_cov_6_reason_trochoid';
 coverage = cell(1, numel(states));
 for k = 1:numel(states)
     item = texts(sprintf('gearpair_cov_%d_item', k));
     reason = {'', ''};
     if ~strcmp(states{k}, 'supported')
-        reason = texts(sprintf('gearpair_cov_%d_reason', k));
+        reason = texts(reasons{k});
     end
     coverage{k} = struct('item_tr', item{1}, 'item_en', item{2}, 'state', states{k}, ...
         'reason_tr', reason{1}, 'reason_en', reason{2});

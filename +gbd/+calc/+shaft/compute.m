@@ -7,7 +7,8 @@ function out = compute(in)
 %   Strength by the design's method: legacy shaft_check (Shigley 10th ed., Marin factors
 %   and the Goodman line; von Mises at limit load) with the page's material, notch and
 %   Marin factors and criteria; k_a empty is the ground surface 1.38 S_u^-0.067 (Shigley
-%   10th ed., Table 6-2). The critical speed from gbd.calc.shaft.critical, the deflection
+%   10th ed., Table 6-2); k_b held to the 2.79 to 254 mm of its relation (an info note on
+%   d_o outside it; the design's own shafts, 20 to 200 mm, stay inside). The critical speed from gbd.calc.shaft.critical, the deflection
 %   and slopes from gbd.calc.shaft.deflection (the transverse load F_r at the disc).
 %   Checks: n_f (n_f >= n_f,min), n_y (>= 1), n_u (>= 1), critical (n_crit >= k_crit
 %   k_cont n), deflection (between supports the deflection under the load at most y_lim,
@@ -94,8 +95,13 @@ ds = d_o;
 if any(strcmp(bad, 'shaft_method'))          % no strength without a valid method
     ds = NaN;
 end
-sh = shaft_check(ds, d_i, sload(1), sload(2), sload(3), sload(4), sload(5), sload(6), lin);
+sh = heldCheck(ds, d_i, sload, lin);
 k_b = sizeFactor(ds);
+if ds < 2.79 || ds > 254
+    % Shigley's k_b relation holds from 2.79 to 254 mm: held at its end values outside
+    warnings(end + 1) = gbd.calc.warn('shaft_kb_range', 'do_mm', 'info', ...
+        say('shaft_kb_range_msg', ds, k_b), say('shaft_kb_range_action', label.do_mm));
+end
 
 % ---------------------------------------------------------------- critical speed, deflection
 n_crit = NaN;
@@ -280,13 +286,38 @@ if ~isempty(c)
 end
 end
 
-function k_b = sizeFactor(d_o)
-% The size factor of legacy shaft_check (Shigley 10th ed., Marin size factor in bending
-% and torsion, d in mm).
+function k_b = sizeFactor(d_o, raw)
+% The size factor of legacy shaft_check (Shigley 10th ed., (6-20), Marin size factor in
+% bending and torsion, d in mm): 1.24 d^-0.107 up to 51 mm, 1.51 d^-0.157 above. The
+% relation holds from 2.79 to 254 mm: below, its value at 2.79 mm; above, 0.6, the lower
+% end of Shigley's 0.6 to 0.75 for larger sizes. sizeFactor(d_o, true) is the relation
+% as legacy shaft_check applies it at every diameter.
+if nargin < 2
+    raw = false;
+end
+if ~raw && d_o < 2.79
+    d_o = 2.79;
+end
 if d_o <= 51
     k_b = 1.24 * d_o^(-0.107);
-else
+elseif raw || ~(d_o > 254)
     k_b = 1.51 * d_o^(-0.157);
+else
+    k_b = 0.6;
+end
+end
+
+function sh = heldCheck(d_o, d_i, load, lin)
+% legacy shaft_check at the outer diameter d_o with k_b held to its range (sizeFactor):
+% outside 2.79 to 254 mm S_e and n_f are scaled to the held k_b; inside, shaft_check's
+% own result, unchanged.
+sh = shaft_check(d_o, d_i, load(1), load(2), load(3), load(4), load(5), load(6), lin);
+k = sizeFactor(d_o);
+k0 = sizeFactor(d_o, true);
+if k ~= k0 && isfinite(k0)
+    sh.S_e = sh.S_e * k / k0;
+    sh.n_f = 1 / (sh.sigma_a / sh.S_e + sh.sigma_m / lin.shaft_su);
+    sh.ok = sh.n_f >= lin.nf_min && sh.n_yield >= 1 && sh.n_ult >= 1;
 end
 end
 
@@ -296,7 +327,7 @@ function d = strengthDiameter(d_o, d_i, load, lin, dmax, meets)
 % none up to dmax does.
 d = NaN;
 for c = floor(d_o) + 1:dmax
-    sh = shaft_check(c, d_i, load(1), load(2), load(3), load(4), load(5), load(6), lin);
+    sh = heldCheck(c, d_i, load, lin);
     if meets(sh)
         d = c;
         return

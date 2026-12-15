@@ -301,6 +301,63 @@ classdef ExportTest < matlab.unittest.TestCase
             tc.verifyEqual(gbd.ui.fmt([1.5 2.25], 'tr'), '[1,5 2,25]');
         end
 
+        function testInfiniteValuesReadAsThePageShowsThem(tc)
+            % a gear pair without torque: its safeties are unbounded; the calculation
+            % sheet and its HTML page show them as ∞ with the reason, never Inf, in both
+            % languages, and a limit or a value without a zero load reads unbounded
+            T = gbd.tools.catalog();
+            entry = T(strcmp({T.id}, 'calc.gearpair'));
+            S = entry.calc();
+            in = gbd.calc.defaults(S);
+            in.T1_Nm = 0;
+            out = entry.compute(in);
+            tc.assertTrue(out.zero_load);
+            tc.assertTrue(any(arrayfun(@(r) any(isinf(r.value(:))), out.rows)));
+            for lang = {'tr', 'en'}
+                mark = ['∞ (' gbd.ui.str('value_cause_zero_load', lang{1}) ')'];
+                C = gbd.report.calcSheet(entry, S, in, out, lang{1});
+                tc.verifyFalse(any(cellfun(@(c) isnumeric(c) && any(isinf(c(:))), C(:))), lang{1});
+                cells = C(cellfun(@ischar, C));
+                tc.verifyTrue(any(contains(cells, mark)), lang{1});
+                text = textOf(gbd.report.calcHtml(entry, S, in, out, lang{1}));
+                tc.verifySubstring(text, mark, lang{1});
+                for t = [cells(:).', {text}]
+                    found = notationLeaks(t{1});
+                    found = found(~contains(found, '_'));     % here only Inf and ∞, not the symbols
+                    tc.verifyEmpty(found, sprintf('%s: %s', lang{1}, t{1}));
+                end
+            end
+            % without a zero load an infinite value reads unbounded
+            out.zero_load = false;
+            mark = ['∞ (' gbd.ui.str('value_cause_unbounded', 'en') ')'];
+            C = gbd.report.calcSheet(entry, S, in, out, 'en');
+            tc.verifyTrue(any(contains(C(cellfun(@ischar, C)), mark)));
+            tc.verifySubstring(textOf(gbd.report.calcHtml(entry, S, in, out, 'en')), mark);
+            % a vector with ∞ keeps the ten significant digits of the other vectors
+            [entry, S, in, out] = stubCase();
+            out.rows(1).value = [1.23456789 Inf];
+            C = gbd.report.calcSheet(entry, S, in, out, 'tr');
+            k = rowOf(C, gbd.ui.str('page_results', 'tr')) + 2;
+            tc.verifyEqual(C{k, 3}, '[1,23456789 ∞] (sınırsız)');
+        end
+
+        function testReportNumbersNeverWriteInf(tc)
+            % a trace entry's check with an infinite value: ∞ in the report's number
+            % format and in the language's, never the text Inf
+            E = tc.Study.trace;
+            k = find(arrayfun(@(e) ~isempty(e.checks), E), 1);
+            tc.assertNotEmpty(k);
+            e = E(k);
+            e.checks(1).value = Inf;
+            e.checks(1).limit = -Inf;
+            for numbers = {'point', 'lang'}
+                html = gbd.report.entryHtml(e, k, 'en', [], numbers{1});
+                tc.verifyFalse(contains(textOf(html), 'Inf'), numbers{1});
+                tc.verifySubstring(html, '<td class="num">∞</td>');
+                tc.verifySubstring(html, '<td class="num">-∞</td>');
+            end
+        end
+
         function testCsvInTheLanguageOfTheInterface(tc)
             [entry, S, in, out] = stubCase();
             folder = newFolder(tc);

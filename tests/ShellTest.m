@@ -911,6 +911,31 @@ classdef ShellTest < matlab.unittest.TestCase
             tc.verifyFalse(projectChanged(app));
         end
 
+        function testCalculatorComputedAtItsDefaultsIsSaved(tc)
+            % a calculator computed at its defaults is kept in the project: saved and
+            % opened in a new window, it comes back with its inputs and its result
+            % computed again; computing at the defaults alone does not change the work
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            tools = [gbd.tools.catalog(), stubcalc.entry()];
+            app = openShell(tc, 'Tools', tools);
+            openTool(app, 'calc.stub');
+            compute(toolPage(app, 'calc.stub'));
+            tc.verifyEqual(toolInputs(app, 'calc.stub'), gbd.calc.defaults(stubcalc.spec()));
+            tc.verifyNotEmpty(toolResult(app, 'calc.stub'));
+            tc.verifyFalse(projectChanged(app));
+            saved = saveProject(app, fullfile(folder, 'defaults'));
+            other = openShell(tc, 'Tools', tools);
+            openProject(other, saved);
+            in = toolInputs(other, 'calc.stub');
+            tc.assertNotEmpty(in);
+            tc.verifyEqual(in.d_mm, gbd.calc.defaults(stubcalc.spec()).d_mm);
+            tc.verifyNotEmpty(toolResult(other, 'calc.stub'));
+            openTool(other, 'calc.stub');
+            P = toolPage(other, 'calc.stub');
+            tc.verifyNotEmpty(P.Out);
+            tc.verifyFalse(P.Stale);
+        end
+
         function testSaveDialogsStartInTheirFolder(tc)
             % a file to save starts in the output folder, not in the working folder; the
             % project's Save as starts at its own file

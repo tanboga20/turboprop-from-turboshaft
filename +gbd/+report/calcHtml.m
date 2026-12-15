@@ -19,7 +19,10 @@ function html = calcHtml(entry, S, in, out, lang)
 %       of lang; a drawing or formula that cannot be drawn is a line saying why;
 %     - Where the values come from and Assumptions and scope, the panels of S.
 %   The page holds no date (the images neither: their time and text chunks are left
-%   out), so the same calculation gives the same page. Every text is HTML-escaped;
+%   out), so the same calculation gives the same page. An infinite value reads as the
+%   page shows it, never Inf: ∞ with its reason (gbd.ui.valueText; '∞ (yük sıfır)' when
+%   the result's load is zero, out.zero_load, '∞ (sınırsız)' otherwise and for a limit
+%   or an input). Every text is HTML-escaped;
 %   symbols are typeset (gbd.ui.symbolHtml), never shown as ids. The PDF of a tool page
 %   is this page printed by Edge (gbd.report.printPdf), and its HTML when there is no
 %   Edge. Error gbd:report:lang for a language other than 'tr' and 'en'.
@@ -27,15 +30,16 @@ function html = calcHtml(entry, S, in, out, lang)
 lang = checkLang(lang);
 T = texts(lang);
 title = entry.(['title_' lang]);
+[cause, value] = gbd.ui.resultCause(out, lang);
 parts = {
     sprintf('<header>\n<p class="kicker">%s</p>\n<h1>%s</h1>\n<p class="summary">%s</p>\n</header>\n', ...
         esc(T.html_kicker), esc(title), esc(out.(['summary_' lang])))
     inputSection(S, in, lang, T)
-    headlineSection(out.headline, lang, T)
+    headlineSection(out.headline, value, lang, T)
     tableSection(T.page_results, {T.page_col_quantity, T.export_col_symbol, T.page_col_value, ...
-        T.page_col_unit, T.page_col_method, T.page_col_source}, resultRows(out.rows, lang), [0 0 1 0 0 0])
+        T.page_col_unit, T.page_col_method, T.page_col_source}, resultRows(out.rows, lang, cause), [0 0 1 0 0 0])
     tableSection(T.page_checks, {T.page_col_check, T.page_col_state, T.page_col_value, T.page_col_limit, ...
-        T.page_col_unit, T.page_col_reason}, checkRows(out.checks, lang, T), [0 0 1 1 0 0])
+        T.page_col_unit, T.page_col_reason}, checkRows(out.checks, lang, T, cause), [0 0 1 1 0 0])
     tableSection(T.page_warnings, {T.page_col_severity, T.page_col_message, T.page_col_action, ...
         T.page_col_field}, warningRows(out.warnings, S, lang, T), [0 0 0 0])
     tableSection(T.page_coverage, {T.page_col_item, T.page_col_state, T.page_col_why}, ...
@@ -112,14 +116,11 @@ s = ['<table class="inner"><thead><tr><th class="num">' strjoin(head, '</th><th 
     '</th></tr></thead><tbody>' [body{:}] '</tbody></table>'];
 end
 
-function s = headlineSection(h, lang, T)
-% The main result in the color of its state: its label, its value with its unit (the
-% word of its state when it has no value) and the word of its state.
+function s = headlineSection(h, value, lang, T)
+% The main result in the color of its state: its label, its value as the page shows it
+% (gbd.ui.resultCause: with its unit, ∞ with its reason when it has no bound, the word
+% of its state when it has no value) and the word of its state.
 word = T.(['page_state_' h.state]);
-value = word;
-if isfinite(h.value)
-    value = strtrim([gbd.ui.fmt(h.value, lang) ' ' h.unit]);
-end
 s = sprintf(['<section class="card headline %s">\n<h2>%s</h2>\n<p class="big">%s: <strong>%s</strong></p>\n' ...
     '<p class="word">%s</p>\n</section>\n'], stateClass(h.state), esc(T.export_headline), ...
     esc(h.(['label_' lang])), esc(value), esc(word));
@@ -139,23 +140,23 @@ s = sprintf('<section class="card">\n<h2>%s</h2>\n<table>\n<thead><tr>%s</tr></t
     esc(heading), [heads{:}], [rows{:}]);
 end
 
-function rows = resultRows(R, lang)
+function rows = resultRows(R, lang, cause)
 rows = cell(1, numel(R));
 for k = 1:numel(R)
     r = R(k);
     rows{k} = sprintf(['<tr><td>%s</td><td class="sym">%s</td><td class="num">%s</td><td class="unit">%s</td>' ...
         '<td>%s</td><td class="src">%s</td></tr>\n'], esc(r.(['label_' lang])), gbd.ui.symbolHtml(r.symbol), ...
-        numberHtml(r.value, lang), esc(r.unit), esc(r.(['method_' lang])), esc(r.source));
+        numberHtml(r.value, lang, cause), esc(r.unit), esc(r.(['method_' lang])), esc(r.source));
 end
 end
 
-function rows = checkRows(K, lang, T)
+function rows = checkRows(K, lang, T, cause)
 rows = cell(1, numel(K));
 for k = 1:numel(K)
     c = K(k);
     rows{k} = sprintf(['<tr><td>%s</td><td class="%s">%s</td><td class="num">%s</td><td class="num">%s</td>' ...
         '<td class="unit">%s</td><td>%s</td></tr>\n'], esc(c.(['label_' lang])), stateClass(c.state), ...
-        esc(T.(['page_state_' c.state])), numberHtml(c.value, lang), numberHtml(c.limit, lang), esc(c.unit), ...
+        esc(T.(['page_state_' c.state])), numberHtml(c.value, lang, cause), numberHtml(c.limit, lang), esc(c.unit), ...
         esc(c.(['reason_' lang])));
 end
 end
@@ -246,12 +247,16 @@ end
 
 % ---------------------------------------------------------------- helpers
 
-function s = numberHtml(x, lang)
-% A value in the number format of lang; a dash when it is not known.
+function s = numberHtml(x, lang, cause)
+% A value in the number format of lang, an infinite one as ∞ with its reason read with
+% cause ('unbounded' when none is given; gbd.ui.valueText); a dash when it is not known.
+if nargin < 3
+    cause = 'unbounded';
+end
 if isempty(x) || all(isnan(x))
     s = '—';
 else
-    s = esc(gbd.ui.fmt(x, lang));
+    s = esc(gbd.ui.valueText(x, lang, 'Cause', cause));
 end
 end
 

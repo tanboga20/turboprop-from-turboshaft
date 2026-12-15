@@ -1,15 +1,14 @@
 function s = numHtml(x, nf)
 %NUMHTML A number as HTML with nf (pointText or the app's language format).
 %   s = numHtml(x, nf): whole numbers in full, six significant digits in [0.001, 1e9),
-%   else a power of ten with such a mantissa; NaN, a value not given, as a dash.
+%   else a power of ten with such a mantissa; NaN, a value not given, as a dash; an
+%   infinite value as ∞ or -∞, never the text Inf (gbd.ui.fmt).
 %   Shared by gbd.report.entryHtml and gbd.report.writeHtml (valueHtml).
 
 if isnan(x)
     s = '—';
-elseif isinf(x) && x > 0
-    s = 'Inf';
 elseif isinf(x)
-    s = '-Inf';
+    s = gbd.ui.fmt(x, 'en');
 elseif (x == round(x) && abs(x) < 1e15) || (abs(x) >= 1e-3 && abs(x) < 1e9)
     s = nf(x);
 else

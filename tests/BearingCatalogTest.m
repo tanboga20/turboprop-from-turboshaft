@@ -1,29 +1,38 @@
 classdef BearingCatalogTest < matlab.unittest.TestCase
 %BEARINGCATALOGTEST The bearing catalogue (gbd.calc.bearing.catalog) and the life
-%   factor tables (gbd.calc.bearing.factors): seven kinds of bearing in fifteen bores
-%   each, read from manufacturer pages, every row with its sources and read date, the
+%   factor tables (gbd.calc.bearing.factors): seven kinds of bearing in bores of 20 to
+%   200 mm, read from manufacturer pages, every row with its sources and read date, the
 %   dimensions against ISO 15 and the factors against ISO 281 and ISO 76 (a few check
 %   values only).
 
     methods (Test)
         function testCatalogRowsAndSeries(tc)
             T = gbd.calc.bearing.catalog();
-            tc.verifyEqual(height(T), 105);
-            % each group holds fifteen bores; a four-point group is split by its outer
-            % ring: N2 (two locating slots) or MPA (no slots)
-            groups = {"62", "deep_groove"; "63", "deep_groove";
-                "NU 2 ECP", "cyl_roller"; "NU 3 ECP", "cyl_roller";
-                ["QJ 2 N2MA", "QJ 2 MPA"], "four_point"; ["QJ 3 N2MA", "QJ 3 MPA"], "four_point";
-                "72 BECBP", "angular_40"};
+            tc.verifyEqual(height(T), 176);
+            % each group holds the bores its manufacturer publishes: 30 to 100 mm in all,
+            % 20, 25 and 105 to 200 mm where the page exists; a four-point group is split
+            % by its outer ring: N2 (two locating slots) or MPA (no slots)
+            core = 30:5:100;
+            big = [105 110 120:10:200];
+            groups = {"62", "deep_groove", [20 25 core setdiff(big, [180 200])];
+                "63", "deep_groove", [20 25 core setdiff(big, [190 200])];
+                "NU 2 ECP", "cyl_roller", [20 25 core 105 110 120 130];
+                "NU 3 ECP", "cyl_roller", [20 25 core 105 110 120 130];
+                ["QJ 2 N2MA", "QJ 2 MPA"], "four_point", [25 core big];
+                ["QJ 3 N2MA", "QJ 3 MPA"], "four_point", [20 25 core setdiff(big, 105)];
+                ["72 BECBP", "72 BCBM"], "angular_40", [20 25 core big]};
             tc.verifyEqual(sort(unique(T.series))', sort([groups{:, 1}]));
             for k = 1:size(groups, 1)
                 S = T(ismember(T.series, groups{k, 1}), :);
                 name = strjoin(groups{k, 1}, ' + ');
-                % name the missing bores, not only the count
-                missing = setdiff(30:5:100, S.d);
+                % name the missing and the extra bores, not only the count
+                missing = setdiff(groups{k, 3}, S.d);
                 tc.verifyEmpty(missing, sprintf('series %s lacks bores %s mm', ...
                     name, mat2str(missing)));
-                tc.verifyEqual(height(S), 15, sprintf('series %s', name));
+                extra = setdiff(S.d, groups{k, 3});
+                tc.verifyEmpty(extra, sprintf('series %s has extra bores %s mm', ...
+                    name, mat2str(extra)));
+                tc.verifyEqual(height(S), numel(groups{k, 3}), sprintf('series %s', name));
                 tc.verifyEqual(unique(S.type), groups{k, 2}, sprintf('series %s', name));
             end
             % the series label says what the designation is: slotted or not

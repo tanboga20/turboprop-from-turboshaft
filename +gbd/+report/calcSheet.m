@@ -17,7 +17,9 @@ function [C, name] = calcSheet(entry, S, in, out, lang)
 %   next row. Numbers are number cells (double), a value not known an empty cell ([]),
 %   a vector, which no cell holds as a number, text in the number format of lang with
 %   up to ten significant digits (gbd.ui.fmt: [1,5 2,25] in Turkish, [1.5 2.25] in
-%   English);
+%   English), and an infinite value, which a reader must not see as Inf, text as the page
+%   shows it: ∞ with its reason (gbd.ui.valueText; '∞ (yük sıfır)' when the result's load
+%   is zero, out.zero_load, '∞ (sınırsız)' otherwise and for a limit or an input);
 %   every other cell is text in lang: the words of the states and severities as the page
 %   shows them, a symbol typeset as plain text (\tau_{eq}: τeq). The CSV of the page
 %   (gbd.report.writeCalcCsv), its Excel sheet and the sheet of each calculator in the
@@ -29,11 +31,12 @@ function [C, name] = calcSheet(entry, S, in, out, lang)
 
 lang = checkLang(lang);
 T = texts(lang);
+cause = gbd.ui.resultCause(out);
 blocks = {
-    head(entry, out, lang, T)
+    head(entry, out, lang, T, cause)
     inputRows(S, in, lang, T)
-    resultRows(out.rows, lang, T)
-    checkRows(out.checks, lang, T)
+    resultRows(out.rows, lang, T, cause)
+    checkRows(out.checks, lang, T, cause)
     warningRows(out.warnings, S, lang, T)
     coverageRows(S.coverage, lang, T)
     };
@@ -54,10 +57,10 @@ end
 
 % ---------------------------------------------------------------- blocks
 
-function L = head(entry, out, lang, T)
+function L = head(entry, out, lang, T, cause)
 h = out.headline;
 L = {{entry.(['title_' lang])}, {out.(['summary_' lang])}, ...
-    {T.export_headline, h.(['label_' lang]), number(h.value, lang), h.unit, T.(['page_state_' h.state])}};
+    {T.export_headline, h.(['label_' lang]), number(h.value, lang, cause), h.unit, T.(['page_state_' h.state])}};
 end
 
 function L = inputRows(S, in, lang, T)
@@ -93,20 +96,20 @@ for d = reshape(S.inputs, 1, [])
 end
 end
 
-function L = resultRows(R, lang, T)
+function L = resultRows(R, lang, T, cause)
 L = {{T.page_results}, {T.page_col_quantity, T.export_col_symbol, T.page_col_value, T.page_col_unit, ...
     T.page_col_method, T.page_col_source}};
 for r = reshape(R, 1, [])
-    L{end + 1} = {r.(['label_' lang]), gbd.ui.symbolText(r.symbol), number(r.value, lang), r.unit, ...
+    L{end + 1} = {r.(['label_' lang]), gbd.ui.symbolText(r.symbol), number(r.value, lang, cause), r.unit, ...
         r.(['method_' lang]), r.source}; %#ok<AGROW>
 end
 end
 
-function L = checkRows(K, lang, T)
+function L = checkRows(K, lang, T, cause)
 L = {{T.page_checks}, {T.page_col_check, T.page_col_state, T.page_col_value, T.page_col_limit, ...
     T.page_col_unit, T.page_col_reason}};
 for c = reshape(K, 1, [])
-    L{end + 1} = {c.(['label_' lang]), T.(['page_state_' c.state]), number(c.value, lang), number(c.limit, lang), ...
+    L{end + 1} = {c.(['label_' lang]), T.(['page_state_' c.state]), number(c.value, lang, cause), number(c.limit, lang), ...
         c.unit, c.(['reason_' lang])}; %#ok<AGROW>
 end
 end
@@ -136,11 +139,18 @@ end
 
 % ---------------------------------------------------------------- helpers
 
-function c = number(x, lang)
+function c = number(x, lang, cause)
 % A value as a number cell; [] when it is not known (empty or NaN); a vector, which no
-% cell holds as a number, as text in the number format of lang.
+% cell holds as a number, as text in the number format of lang with up to ten significant
+% digits; an infinite value (or a vector with one) as such text, ∞ with its reason read
+% with cause ('unbounded' when none is given), as the page shows it.
+if nargin < 3
+    cause = 'unbounded';
+end
 if isempty(x) || (isscalar(x) && isnan(x))
     c = [];
+elseif any(isinf(x(:)))
+    c = gbd.ui.valueText(double(x(:).'), lang, 'Cause', cause, 'Significant', 10);
 elseif isscalar(x)
     c = double(x);
 else

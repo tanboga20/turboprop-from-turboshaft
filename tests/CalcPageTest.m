@@ -420,6 +420,17 @@ classdef CalcPageTest < matlab.unittest.TestCase
             tc.verifyEqual(Q.Sources.n_rpm, gbd.ui.str('src_default', 'tr'));
         end
 
+        function testComputeAtTheDefaultsKeepsTheInputs(tc)
+            % a calculation at the defaults, no input changed, is kept in the context with
+            % its inputs, so the project holds it
+            ctx = StubContext();
+            P = openPage(tc, ctx);
+            tc.assertFalse(isKey(ctx.Inputs, 'calc.stub'));
+            compute(P);
+            tc.verifyEqual(ctx.Inputs('calc.stub'), gbd.calc.defaults(stubcalc.spec()));
+            tc.verifyEqual(ctx.Results('calc.stub'), P.Out);
+        end
+
         function testInputChangeClearsTheContextResult(tc)
             % the context's result is always that of the context's inputs: an input
             % change clears it, while the page keeps showing its own result as stale

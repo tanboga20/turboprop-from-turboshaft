@@ -110,6 +110,30 @@ classdef NotationTest < matlab.unittest.TestCase
             tc.verifyError(@() v(Inf, 'de'), 'gbd:ui:lang');
         end
 
+        function testResultCauseAndHeadline(tc)
+            % one rule for the page and its exports: the cause from out.zero_load, the
+            % main value with its unit, ∞ with its reason, or the word of its state
+            h = struct('label_tr', 'L', 'label_en', 'L', 'value', 12.5, 'unit', 'h', 'state', 'pass');
+            out = struct('headline', h);
+            tc.verifyEqual(gbd.ui.resultCause(out), 'unbounded');      % no flag
+            out.zero_load = true;
+            [cause, text] = gbd.ui.resultCause(out, 'tr');
+            tc.verifyEqual({cause, text}, {'zero_load', '12,5 h'});
+            out.headline.value = Inf;
+            out.headline.state = 'not_evaluated';
+            [~, text] = gbd.ui.resultCause(out, 'en');
+            tc.verifyEqual(text, '∞ h (zero load)');
+            out.zero_load = false;
+            [~, text] = gbd.ui.resultCause(out, 'tr');
+            tc.verifyEqual(text, '∞ h (sınırsız)');
+            out.headline.value = NaN;
+            [~, text] = gbd.ui.resultCause(out, 'en');
+            tc.verifyEqual(text, gbd.ui.str('page_state_not_evaluated', 'en'));
+            % the value as a reader sees it keeps the digits asked for
+            tc.verifyEqual(gbd.ui.valueText([1.23456789 Inf], 'en', 'Significant', 10), ...
+                '[1.23456789 ∞] (unbounded)');
+        end
+
         function testCheckOfInfinityIsNotEvaluated(tc)
             % the rule in one place: an infinite value or limit has nothing to compare
             tc.verifyEqual(gbd.ui.notEvaluated([1.4 1.2]), {});

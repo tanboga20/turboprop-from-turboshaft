@@ -15,6 +15,7 @@ function s = valueText(x, lang, opts)
 %              always reads as unbounded.
 %     'Unit'   the unit written after the number ('' by default: a table with a unit
 %              column)
+%     'Significant'  n  at most n significant digits (gbd.ui.fmt; 5 by default)
 %
 %   Every place that shows a checked value writes it with this function: the tool pages
 %   (gbd.tools.CalcPage, gbd.tools.CheckTable). A check of such a value is not evaluated,
@@ -26,9 +27,10 @@ arguments
     lang
     opts.Cause = 'unbounded'
     opts.Unit {mustBeTextScalar} = ''
+    opts.Significant (1, 1) {mustBeInteger, mustBePositive} = 5
 end
 cause = signedCause(x, opts.Cause);
-s = gbd.ui.fmt(x, lang);
+s = gbd.ui.fmt(x, lang, 'Significant', opts.Significant);
 unit = char(opts.Unit);
 if ~isempty(unit)
     s = [s ' ' unit];

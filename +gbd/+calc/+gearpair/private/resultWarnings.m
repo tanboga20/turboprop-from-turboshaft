@@ -191,6 +191,28 @@ for k = find(R.pointed)
     end
 end
 
+for k = find(R.thin)
+    % a tip thinner than 0.4 mn, not pointed: the tip diameter that keeps 0.4 mn (the
+    % ring's tooth thins towards its tip: a larger one), else less shift
+    field = sprintf('da%d_mm', k);
+    x = sprintf('x%d', k);
+    d = tipAt(R.pair, k, 'thick');
+    msg = {say(sprintf('gearpair_gear%d', k)), G.(sprintf('s_an%d', k)), 0.4 * G.mn};
+    if ~isfinite(d)
+        W(end + 1) = warnOf('gearpair_tip_thin', x, 'warning', msg, {label.(x)}, ...
+            'gearpair_tip_thin_shift_action'); %#ok<AGROW>
+    elseif internal && k == 2
+        W(end + 1) = warnOf('gearpair_tip_thin', field, 'warning', msg, ...
+            {label.(field), rounded(d, 'up')}, 'gearpair_act_up_mm'); %#ok<AGROW>
+    elseif ~isempty(in.(field))
+        W(end + 1) = warnOf('gearpair_tip_thin', field, 'warning', msg, ...
+            {label.(field), rounded(d, 'down')}, 'gearpair_act_down_mm'); %#ok<AGROW>
+    else
+        W(end + 1) = warnOf('gearpair_tip_thin', x, 'warning', msg, ...
+            {label.(x), rounded(d, 'down')}); %#ok<AGROW>
+    end
+end
+
 if R.tight
     % x1 down to the sum a_w takes, or a_w to the one of the given shifts
     xsum = round(G.xsum_aw, 9);

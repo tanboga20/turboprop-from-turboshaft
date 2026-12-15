@@ -717,6 +717,42 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
         end
 
+        function testLeastTipThickness(tc)
+            % case-carburised teeth keep at least 0.4 mn at the tip (common design
+            % practice); a thinner tip that is not pointed is a finding, the strength is
+            % still rated. z 20, x1 0.8, m 3, spur: s_at = d_a (psi + inv(alpha_t) -
+            % inv(alpha_at)) (ISO 21771-1:2024, (43)), about 0.91 mm against 1.2 mm
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct('z1', 20, 'z2', 60, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0.8, 'x2', 0));
+            gbd.calc.validateOut(out, S);
+            c0 = pi / 40 + 2 * 0.8 * tand(20) / 20 + involute(deg2rad(20));
+            db = 60 * cosd(20);
+            s = @(d) d * (c0 - involute(acos(db / d)));
+            tc.verifyEqual(rowValue(out, 's_an1'), s(70.8), 'AbsTol', 1e-9);
+            c = checkOf(out, 'tip_thick1');
+            tc.verifyEqual(c.state, 'finding');
+            tc.verifyEqual(c.limit, 1.2, 'AbsTol', 1e-12);
+            tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
+            tc.verifyEqual(checkOf(out, 'tip_thick2').state, 'pass');
+            tc.verifyNotEqual(checkOf(out, 'S_H').state, 'not_evaluated');
+            % the tip diameter that keeps 1.2 mm, rounded down, or a smaller shift
+            w = onlyWarning(tc, out, 'gearpair_tip_thin', 'x1', 'warning');
+            verifyAction(tc, w, 'decrease', fzero(@(d) s(d) - 1.2, [db, 70.8]), 'down');
+            tc.verifySubstring(w.msg_en, 'case-carburised');
+            % the pinion's tip given: that field, down to the same diameter
+            out = computeWith(S, struct('z1', 20, 'z2', 60, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0.8, ...
+                'x2', 0, 'da1_mm', 70.8));
+            w = onlyWarning(tc, out, 'gearpair_tip_thin', 'da1_mm', 'warning');
+            verifyAction(tc, w, 'decrease', fzero(@(d) s(d) - 1.2, [db, 70.8]), 'down');
+            % a pointed tooth keeps the pointed warning only; the default pair passes
+            out = computeWith(S, struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0));
+            tc.verifyEqual(checkOf(out, 'tip_thick1').state, 'finding');
+            tc.verifyEmpty(out.warnings(strcmp({out.warnings.code}, 'gearpair_tip_thin')));
+            out = computeWith(S, struct());
+            tc.verifyEqual({checkOf(out, 'tip_thick1').state, checkOf(out, 'tip_thick2').state}, ...
+                {'pass', 'pass'});
+        end
+
         function testTrochoidInterferenceOfAnInternalPair(tc)
             % KHK Gear Technical Reference, internal gears: the pinion's tip leaving mesh
             % keeps clear of the ring's tip when theta1 z1/z2 + inv(alpha_w) - inv(alpha_a2)

@@ -353,8 +353,8 @@ C = {
     'gearpair', struct('da1_mm', 75), {'eps_alpha'}, F
     'gearpair', struct('z1', 12, 'z2', 24, 'beta_deg', 0), {'undercut1', 'mesh_start1'}, F
     'gearpair', struct('z1', 24, 'z2', 8, 'beta_deg', 0), {'undercut2', 'mesh_start2'}, F
-    'gearpair', struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0), {'root_form1', 'pointed1'}, F
-    'gearpair', struct('z1', 24, 'z2', 12, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0, 'x2', 1), {'root_form2', 'pointed2'}, F
+    'gearpair', struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0), {'root_form1', 'pointed1', 'tip_thick1'}, F
+    'gearpair', struct('z1', 24, 'z2', 12, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0, 'x2', 1), {'root_form2', 'pointed2', 'tip_thick2'}, F
     'gearpair', struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'beta_deg', 0), {'trochoid2'}, F
     'planetary', struct('zs', 25, 'zr', 97), {'assembly'}, F
     'planetary', struct('zr', 95), {'coaxial'}, F

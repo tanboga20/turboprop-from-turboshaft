@@ -37,7 +37,9 @@ function out = compute(in)
 %   clearance of private trochoid at least 0: the pinion's tip leaving mesh clear of the
 %   ring's tip, KHK Gear Technical Reference; below it the pair counts as interference and
 %   its strength is not evaluated); pointed1, pointed2
-%   (normal tip thickness at least 0); shift_sum when aw_mm is given (the given shifts
+%   (normal tip thickness at least 0); tip_thick1, tip_thick2 (normal tip thickness at least
+%   0.4 mn, the least tip of case-carburised teeth by common design practice; a finding,
+%   the strength still rated); shift_sum when aw_mm is given (the given shifts
 %   no thicker than a_w takes at zero backlash, ISO 21771-1:2024, (77); within 0.0001,
 %   the precision a shift is given with, they count as equal); backlash (jn at least
 %   jmin_mm) when jmin_mm is given. Backlash rows jt, jn when both thickness deviations
@@ -358,6 +360,15 @@ end
 tipWhy = pick(whyGeo, say('gearpair_reason_notip'));
 checks(end + 1) = check('pointed1', geo.s_an1, 0, 'mm', 'min', tipWhy);
 checks(end + 1) = check('pointed2', geo.s_an2, 0, 'mm', 'min', tipWhy);
+% the least tip of case-carburised teeth, 0.4 mn (common design practice): a thinner tip
+% is hardened through and chips; pointed stays the hard limit
+sanMin = NaN;
+if built
+    sanMin = 0.4 * in.mn_mm;
+end
+checks(end + 1) = check('tip_thick1', geo.s_an1, sanMin, 'mm', 'min', tipWhy);
+checks(end + 1) = check('tip_thick2', geo.s_an2, sanMin, 'mm', 'min', tipWhy);
+thin = [geo.s_an1, geo.s_an2] < sanMin & ~pointed;
 
 % the shift sum check and the backlash rows, computed before the rating
 if ~isempty(shiftCheck)
@@ -375,7 +386,7 @@ end
 % ---------------------------------------------------------------- warnings on the result
 shiftInput = S.inputs(strcmp({S.inputs.id}, 'x2'));
 R = struct('label', label, 'internal', internal, 'clash', clash, 'epsLow', epsLow, ...
-    'pointed', pointed, 'trochoid', troch, 'tight', tight, 'aw0', aw0, 'noBacklash', noBacklash, ...
+    'pointed', pointed, 'thin', thin, 'trochoid', troch, 'tight', tight, 'aw0', aw0, 'noBacklash', noBacklash, ...
     'shift', shift, 'checks', checks, 'v', v, 'vmax', vmax, 'd1', d1, 'noLoad', noLoad, ...
     'pair', pairOf(in, internal), 'x2max', shiftInput.hi);
 if ~built

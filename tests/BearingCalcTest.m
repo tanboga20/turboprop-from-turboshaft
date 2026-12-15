@@ -155,6 +155,33 @@ classdef BearingCalcTest < matlab.unittest.TestCase
             end
         end
 
+        function testNoLoadReadsNoBound(tc)
+            % a bearing without load (the idler QJ of M3, a spur shaft without thrust: its
+            % design set has no load in any step) has a life without bound: its life check
+            % and the summary read "no load: no bound", never a life of Inf hours and never
+            % a life that "could not be computed"; in the selector and in the check mode
+            S = gbd.calc.bearing.spec();
+            for mode = {'select', 'check'}
+                in = gbd.calc.defaults(S);
+                if strcmp(mode{1}, 'check')
+                    in = koyo6308();
+                end
+                in.load_spectrum.Fr_N(:) = 0;
+                in.load_spectrum.Fa_N(:) = 0;
+                out = gbd.calc.bearing.compute(in);
+                gbd.calc.validateOut(out, S);
+                life = checkOf(out, 'life');
+                tc.verifyEqual(life.state, 'not_evaluated', mode{1});
+                tc.verifyTrue(startsWith(life.reason_en, 'No load: no bound.'), life.reason_en);
+                tc.verifyTrue(startsWith(life.reason_tr, 'Yük yok: sınır yok.'), life.reason_tr);
+                tc.verifyTrue(startsWith(out.summary_en, 'No load: no bound.'), out.summary_en);
+                tc.verifyTrue(startsWith(out.summary_tr, 'Yük yok: sınır yok.'), out.summary_tr);
+                tc.verifyFalse(contains(out.summary_en, 'Inf'), out.summary_en);
+                tc.verifyFalse(contains(out.summary_en, 'could not be computed'), out.summary_en);
+                tc.verifyFalse(contains(out.summary_tr, 'hesaplanamadı'), out.summary_tr);
+            end
+        end
+
         function testNoRatedLifeLeavesTheSelectionOpen(tc)
             % An oil too thin at 200 °C: kappa < 0.1, no candidate's life can be rated, so
             % the page does not say that no bearing fits.

@@ -1,0 +1,13 @@
+item_tr;item_en;state;reason_tr;reason_en
+Mimari eleme;Architecture screening;supported;;
+Diş sayısı ve planet sayısı araması;Tooth count and planet count search;supported;;
+ISO 6336 diş mukavemeti;ISO 6336 tooth strength;partial;Sade yöntem: profil kaydırma yok, faktörler kabul değerleriyle;Simplified method: no profile shift, factors at assumed values
+Planet yük paylaşımı Kγ;Planet load sharing Kγ;supported;;
+ISO 281 rulman ömrü;ISO 281 bearing life;partial;"Gerekli L10 ve yük sayısından boyutlama; aISO ve katalog seçimi yok (Rulman ömrü ve seçici aracında var)";"Sizing from the required L10 and load rating; no aISO and no catalogue choice (both in the Bearing life and selector tool)"
+Miller (statik, yorulma, kritik hız);Shafts (static, fatigue, critical speed);partial;Sadeleştirilmiş model: tek kesit, tek disk ya da konsol;Simplified model: one section, one disc or an overhang
+Kaymalı planet yatağı;Plain planet bearing;unsupported;"Sonraki sürümde; planet yatağı makaralı rulman alınır";"In a later version; the planet bearing is taken as a roller bearing"
+Verim ve ısı;Efficiency and heat;unsupported;Sonraki sürümde;In a later version
+Kütle;Mass;partial;"Dişliler ve millerin çekirdeği ile kaba bir gövde modeli; gerçek dişli kutularına göre kalibre edilmedi";"The core of gears and shafts with a rough housing model; not calibrated against real gearboxes"
+Pervane yükleri;Propeller loads;partial;1P momenti, jiroskopik manevra ve açıklıklar T700 çalışmasının sabit kabulleridir, ölçeklenmez;The 1P moment, the gyroscopic manoeuvre and the spans are fixed assumptions of the T700 study, not scaled
+FEA;FEA;partial;"Yalnız T700 çalışmasının tasarımı için; başka tasarımda yeniden koşulmaz";"Only for the design of the T700 study; not run again for another design"
+Doğrulama etiketi;Validation label;partial;"Yayımlanmış örneklerle sınırlı; Doğrulama aracında her karşılaştırma";"Limited to the published examples; every comparison in the Validation tool"

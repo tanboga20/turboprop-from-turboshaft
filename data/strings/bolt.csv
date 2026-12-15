@@ -59,13 +59,13 @@ bolt_m_d;Seçilen diş;The thread chosen
 bolt_row_P;Hatve;Pitch
 bolt_m_P;ISO 261 kaba diş;ISO 261 coarse thread
 bolt_row_d2;Bölüm çapı;Pitch diameter
-bolt_m_d2;d₂ = d − 0,6495 P (ISO 724: d − (3/4) H, H = (√3/2) P);d₂ = d − 0.6495 P (ISO 724: d − (3/4) H, H = (√3/2) P)
+bolt_m_d2;d2 = d − 0,6495 P (ISO 724: d − (3/4) H, H = (√3/2) P);d2 = d − 0.6495 P (ISO 724: d − (3/4) H, H = (√3/2) P)
 bolt_row_d3;Diş dibi çapı;Minor diameter
-bolt_m_d3;d₃ = d − 1,2269 P (ISO 724: d − (17/12) H);d₃ = d − 1.2269 P (ISO 724: d − (17/12) H)
+bolt_m_d3;d3 = d − 1,2269 P (ISO 724: d − (17/12) H);d3 = d − 1.2269 P (ISO 724: d − (17/12) H)
 bolt_row_d0;Gerilme çapı;Stress diameter
-bolt_m_d0;d₀ = (d₂ + d₃)/2;d₀ = (d₂ + d₃)/2
+bolt_m_d0;d0 = (d2 + d3)/2;d0 = (d2 + d3)/2
 bolt_row_As;Gerilme kesiti;Stress area
-bolt_m_As;As = π d₀²/4;As = π d₀²/4
+bolt_m_As;As = π d0²/4;As = π d0²/4
 bolt_row_DKm;Ortalama oturma çapı;Mean bearing diameter
 bolt_m_DKm;DKm = (dw,min + Dh)/2 ya da girilen değer;DKm = (dw,min + Dh)/2 or the value given
 bolt_row_mu;Diş sürtünme katsayısı;Thread friction coefficient
@@ -75,11 +75,11 @@ bolt_m_muK;Sınıfın alt ucu ya da özel değer;The lower end of the class or t
 bolt_row_Rp02;Akma sınırı;Proof strength
 bolt_m_Rp02;ISO 898-1, Rp0,2’nin alt değeri;ISO 898-1, the minimum Rp0.2
 bolt_row_F_M;Montaj ön yükü;Assembly preload
-bolt_m_F_M;FM = As ν Rp0,2 / √(1 + 3 [(3/2)(d₂/d₀)(P/(π d₂) + 1,155 μG)]²);FM = As ν Rp0.2 / √(1 + 3 [(3/2)(d₂/d₀)(P/(π d₂) + 1.155 μG)]²)
+bolt_m_F_M;FM = As ν Rp0,2 / √(1 + 3 [(3/2)(d2/d0)(P/(π d2) + 1,155 μG)]²);FM = As ν Rp0.2 / √(1 + 3 [(3/2)(d2/d0)(P/(π d2) + 1.155 μG)]²)
 bolt_row_M_A;Sıkma torku;Tightening torque
-bolt_m_M_A;MA = FM [(d₂/2) tan(φ + ρ′) + μK DKm/2], tan φ = P/(π d₂), tan ρ′ = μG/cos 30°;MA = FM [(d₂/2) tan(φ + ρ′) + μK DKm/2], tan φ = P/(π d₂), tan ρ′ = μG/cos 30°
+bolt_m_M_A;MA = FM [(d2/2) tan(φ + ρ′) + μK DKm/2], tan φ = P/(π d2), tan ρ′ = μG/cos 30°;MA = FM [(d2/2) tan(φ + ρ′) + μK DKm/2], tan φ = P/(π d2), tan ρ′ = μG/cos 30°
 bolt_row_M_A_apx;Sıkma torku, yaklaşık biçim;Tightening torque, approximate form
-bolt_m_M_A_apx;"MA ≈ FM (0,16 P + 0,58 d₂ μG + DKm μK/2): tan(φ + ρ′)’yü doğrusallaştırır; diş mekaniğinin torkundan farkı %%%s";"MA ≈ FM (0.16 P + 0.58 d₂ μG + DKm μK/2): it linearises tan(φ + ρ′); it differs from the torque of the thread mechanics by %s %%"
+bolt_m_M_A_apx;"MA ≈ FM (0,16 P + 0,58 d2 μG + DKm μK/2): tan(φ + ρ′)’yü doğrusallaştırır; diş mekaniğinin torkundan farkı %%%s";"MA ≈ FM (0.16 P + 0.58 d2 μG + DKm μK/2): it linearises tan(φ + ρ′); it differs from the torque of the thread mechanics by %s %%"
 bolt_row_F_Mmin;En küçük montaj ön yükü;Minimum assembly preload
 bolt_m_F_Mmin;FM,min = FM/αA;FM,min = FM/αA
 bolt_row_F_S;Cıvata kuvveti;Bolt force
@@ -122,7 +122,7 @@ bolt_howto_1;"Dişi, dayanım sınıfını ve sürtünme sınıfını seçin. S�
 bolt_howto_2;Ana sonuç sıkma torkudur: cıvatayı akma sınırının ν katına (varsayılan %90) dek germek için anahtarın vereceği moment. Altında montaj ön yükü, yaklaşık biçimle tork ve statik kontrol vardır.;The main result is the tightening torque: the moment the wrench gives to stress the bolt to ν times its yield point (90 % by default). Below it are the assembly preload, the torque by the approximate form and the static check.
 bolt_howto_3;"Eksenel yüklemede işletme yükü cıvata başınadır; Φ’si kadarı cıvataya geçer, gerisi sıkılan parçaları gevşetir. Bağlantı ayrılmamalı, cıvata akmamalı.";"With axial loading the working load is per bolt; its share Φ passes into the bolt, the rest relieves the clamped parts. The joint must not open and the bolt must not yield."
 bolt_howto_4;Flanşta moment cıvata dairesinde yüzeylerin sürtünmesiyle geçer: her cıvatanın kalan sıkma kuvveti gerekeni karşılamalı. Uyarı gereken cıvata sayısını söyler.;In a flange the torque passes by the friction of the faces on the bolt circle: the residual clamp load of each bolt must cover the required one. The warning gives the number of bolts needed.
-bolt_sources_1;"Diş ölçüleri: BS ISO 68-1:2023, 5 (temel profil, H = (√3/2) P) ve BS ISO 724:2023, 5 (d₂, d₃ bağıntıları); katsayılar ortak kararın dört haneye yuvarlanmışıdır.";"Thread dimensions: BS ISO 68-1:2023, 5 (basic profile, H = (√3/2) P) and BS ISO 724:2023, 5 (the relations of d₂ and d₃); the coefficients are those of the shared decision, rounded to four places."
+bolt_sources_1;"Diş ölçüleri: BS ISO 68-1:2023, 5 (temel profil, H = (√3/2) P) ve BS ISO 724:2023, 5 (d2, d3 bağıntıları); katsayılar ortak kararın dört haneye yuvarlanmışıdır.";"Thread dimensions: BS ISO 68-1:2023, 5 (basic profile, H = (√3/2) P) and BS ISO 724:2023, 5 (the relations of d2 and d3); the coefficients are those of the shared decision, rounded to four places."
 bolt_sources_2;"Montaj ön yükü: VDI 2230-1’in bağıntısı; ilkesi Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 535, (15.56), (15.57): eşdeğer gerilme ≤ ν Rp0,2. VDI 2230-1 burulma payında kitabın elastik biçimindeki 2 yerine 3/2 alır.";"Assembly preload: the relation of VDI 2230-1; its principle Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 535, (15.56), (15.57): equivalent stress ≤ ν Rp0.2. VDI 2230-1 takes 3/2 for the torsion share in place of the 2 of the book's elastic form."
 bolt_sources_3;Sıkma torku: Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 533–535, (15.19), (15.49)–(15.55): diş momenti, baş altı momenti ve yaklaşık biçim.;Tightening torque: Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 533–535, (15.19), (15.49)–(15.55): the thread torque, the head friction torque and the approximate form.
 bolt_sources_4;"Statik kontrol: Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 531–532, (15.42)–(15.47) (FM,max = αA FM,min, ek cıvata kuvveti Φ FA, kalan sıkma kuvveti); işletmede ek cıvata kuvveti s. 535, (15.58); flanşta s. 527–528, (15.20), kaymaya karşı güvenlik SH ile. αA: Tablo 15.19, s. 532.";"Static check: Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 531–532, (15.42)–(15.47) (FM,max = αA FM,min, the additional bolt force Φ FA, the residual clamp load); the additional bolt force in service p. 535, (15.58); for a flange pp. 527–528, (15.20), with the adhesion safety SH. αA: Table 15.19, p. 532."

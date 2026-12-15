@@ -412,7 +412,7 @@ classdef M2Test < matlab.unittest.TestCase
         function testGroupsWithoutAPairAndWhatStopsTheOthers(tc)
             % a group without a pair of tooth sets is named as such, never as a group whose
             % pairs a shaft stops: at 3,310 rpm and 500 rpm (i = 6.62, at the lower end of
-            % M2's window) only N₁ = 4, N₂ = 4 has a pair; at 15,000 rpm and 500 rpm
+            % M2's window) only N_1 = 4, N_2 = 4 has a pair; at 15,000 rpm and 500 rpm
             % (i = 30) three groups have none, four give designs and two are stopped by
             % what the search records. A run that prunes nothing says that every candidate
             % pair was evaluated, in both languages
@@ -713,7 +713,7 @@ classdef M2Test < matlab.unittest.TestCase
             N = R.in.N_list;
             [N2, N1] = meshgrid(N, N);
             tc.verifyEqual(vertcat(R.groups.key), [reshape(N1', [], 1), reshape(N2', [], 1)]);
-            tc.verifyEqual({R.groups.label}, arrayfun(@(a, b) sprintf('N₁ = %d, N₂ = %d', a, b), ...
+            tc.verifyEqual({R.groups.label}, arrayfun(@(a, b) sprintf('N_1 = %d, N_2 = %d', a, b), ...
                 reshape(N1', 1, []), reshape(N2', 1, []), 'UniformOutput', false));
             group = @(d) find(arrayfun(@(g) isequal(g.key, [d.t1.N, d.t2.N]), R.groups));
             tc.verifyEqual(R.n_designs, arrayfun(@(g) nnz(arrayfun(@(d) group(d) == g, R.designs)), 1:numel(R.groups)));
@@ -946,9 +946,9 @@ classdef M2Test < matlab.unittest.TestCase
                 T = gbd.ui.str(lang{1});
                 d = gbd.arch.m2.describe(L, lang{1});
                 tc.verifyEqual({d.name, d.short}, {T.arch_M2_name, T.arch_M2_short}, lang{1});
-                tc.verifyEqual(d.teeth, sprintf('z_s/z_p/z_r = %d/%d/%d · N₁ = %d · %d/%d/%d · N₂ = %d', ...
+                tc.verifyEqual(d.teeth, sprintf('z_s/z_p/z_r = %d/%d/%d · N_1 = %d · %d/%d/%d · N_2 = %d', ...
                     t1.zs, t1.zp, t1.zr, t1.N, t2.zs, t2.zp, t2.zr, t2.N));
-                tc.verifyEqual(d.modules, ['m₁ = ' gbd.ui.fmt(L.s1.m, lang{1}, 'Decimals', 2) ' mm · m₂ = ' ...
+                tc.verifyEqual(d.modules, ['m_1 = ' gbd.ui.fmt(L.s1.m, lang{1}, 'Decimals', 2) ' mm · m_2 = ' ...
                     gbd.ui.fmt(L.s2.m, lang{1}, 'Decimals', 2) ' mm']);
                 tc.verifyTrue(isnan(d.offset));
                 tc.verifyEqual(d.ratio, L.key.ratio);

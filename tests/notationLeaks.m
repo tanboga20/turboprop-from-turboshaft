@@ -11,9 +11,12 @@ function found = notationLeaks(txt)
 %       cause of the dictionary (value_cause_*, in either language) in parentheses after
 %       it and its unit, or stands itself in parentheses inside a reason ('değer
 %       sınırsız (∞)'); '∞ (SH)' is a leak.
-%   A web address is no symbol, nor is a file citation (gbd.ui.citationPattern:
-%   rgb_layout.m:48, tooth_sets, rgb_inputs.s0_min, which an HTML page sets in code
-%   font): their underscores are left out. Any text in either
+%   A web address is no symbol, nor is a file citation (gbd.ui.citationPattern: a file
+%   with its extension, rgb_layout.m:48, tooth_sets.m, which an HTML page sets in code
+%   font; NotationTest allows one of the earlier T700 study only in a source column or
+%   line, earlierCitations): their underscores are left
+%   out. A library or example id (study_t700, ct7_9) is a word with an underscore, so a
+%   leak. Any text in either
 %   language can be checked, a dictionary row as well as what a page shows.
 %   NotationTest checks the calculator tools and the design side with it.
 %

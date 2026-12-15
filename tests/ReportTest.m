@@ -226,8 +226,8 @@ classdef ReportTest < matlab.unittest.TestCase
             ids = {tc.Study.trace.id};
             for e = reshape(tc.Study.trace, 1, [])
                 tc.assertNotEmpty(e.note_tr, e.id);
-                tc.verifySubstring(tr, shownHtml(e.note_tr, 'tr', ids), e.id);
-                tc.verifySubstring(en, shownHtml(e.note_en, 'en', ids), e.id);
+                tc.verifySubstring(tr, shownHtml(e.note_tr, 'tr', ids, true), e.id);
+                tc.verifySubstring(en, shownHtml(e.note_en, 'en', ids, true), e.id);
                 tc.verifySubstring(tr, gbd.ui.prose(e.title_tr, 'html'), e.id);
                 tc.verifySubstring(en, gbd.ui.prose(e.title_en, 'html'), e.id);
             end
@@ -331,7 +331,8 @@ classdef ReportTest < matlab.unittest.TestCase
             num = regexp(html, '<td class="num">(.*?)</td>', 'tokens');
             num = [num{:}];
             tc.verifyNotEmpty(num);
-            one = '-?\d+(\.\d+)?(×10<sup>−?\d+</sup>)?|—|-?Inf';
+            % an infinite number is ∞ with its reason, never Inf
+            one = '-?\d+(\.\d+)?(×10<sup>−?\d+</sup>)?|—|-?∞ \((sınırsız|yük sıfır)\)';
             ok = ~cellfun(@isempty, regexp(num, ['^(' one ')$|^\[((' one ')[ ;]*)*\]$'], 'once'));
             tc.verifyTrue(all(ok), strjoin(unique(num(~ok)), ' | '));
             % a value not given (an optional parameter, NaN) reads as a dash
@@ -1008,10 +1009,16 @@ function hits = notThousands(hits)
 hits = hits(cellfun(@isempty, regexp(hits, '^[1-9]\d{0,2}(,\d{3})+$', 'once')));
 end
 
-function s = shownHtml(text, lang, ids)
+function s = shownHtml(text, lang, ids, prose)
 % A note, reference or source of the trace of ids as the report shows it in lang: named
-% for a reader (gbd.report.sourceText), its symbols typeset (gbd.ui.prose).
-s = gbd.ui.prose(gbd.report.sourceText(text, lang, ids), 'html');
+% for a reader (gbd.report.sourceText), its symbols typeset (gbd.ui.prose); a note
+% (prose true), no source place, with a file of the earlier study in words
+% (gbd.report.citationWords).
+s = gbd.report.sourceText(text, lang, ids);
+if nargin > 3 && prose
+    s = gbd.report.citationWords(s, lang);
+end
+s = gbd.ui.prose(s, 'html');
 end
 
 function html = withoutValidation(html)

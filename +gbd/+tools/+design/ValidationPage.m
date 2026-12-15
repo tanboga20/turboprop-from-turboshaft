@@ -13,7 +13,8 @@ classdef ValidationPage < gbd.tools.Page
 %   with its basis (gbd.arch.label); the rows of the validation table, columns example
 %   (its name in examples.csv), architecture, run, stage, quantity (the dictionary row
 %   design_valq_<quantity>), published value, the app's value, unit, deviation %, pass
-%   and source (source or source_en by language), the numbers in the format of the
+%   and source (source or source_en by language; its symbols in plain form, gbd.ui.prose:
+%   L10,mis,1), the numbers in the format of the
 %   language (gbd.ui.fmt), a row that does not pass in red. The page is static: no
 %   stale mark, nothing follows the design result. A missing file leaves the table
 %   empty, and the text under the description says so.
@@ -145,7 +146,7 @@ classdef ValidationPage < gbd.tools.Page
                         word('design_valq_', r.quantity, lang), number(r.published, lang, {}), ...
                         number(r.app, lang, {}), text(r.unit), ...
                         number(r.deviation_pct, lang, {'Decimals', 2}), passWord(r.pass, lang), ...
-                        text(r.(source))};
+                        gbd.ui.prose(text(r.(source)), 'plain')};
                 end
                 failing = find(D.pass == 0);
             end

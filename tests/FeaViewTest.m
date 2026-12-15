@@ -142,7 +142,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                     txt = textOf(html);
                     tc.verifySubstring(txt, [id ' · ' char(item.(['title_' L]))], what);
                     for f = {'caption', 'analytic_method', 'design_state', 'caveat'}
-                        tc.verifySubstring(txt, char(item.([f{1} '_' L])), [what ' ' f{1}]);
+                        tc.verifySubstring(txt, gbd.fea.prose(item.([f{1} '_' L]), 'plain', L), [what ' ' f{1}]);
                     end
                     tc.verifySubstring(txt, W.(L){1}, what);
                     tc.verifySubstring(html, '<details>', what);
@@ -160,7 +160,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                     tc.verifyEqual(isempty(e{column + 2}), strlength(item.analytic_value) == 0, what);
                     if strlength(item.analytic_value) == 0                  % the method alone
                         tc.verifyEqual(analytic, [gbd.ui.str('ui_fea_analytic', L) ' ' ...
-                            char(item.(['analytic_method_' L]))], what);
+                            gbd.fea.prose(item.(['analytic_method_' L]), 'plain', L)], what);
                     else
                         tc.verifySubstring(analytic, e{column + 2}, what);
                     end
@@ -191,8 +191,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
                 for j = 1:height(D.excluded)
                     id = char(D.excluded.id(j));
                     tc.verifyEqual(count(txt, [id ' · ']), 1, id);          % ids are cited in the texts too
-                    tc.verifySubstring(txt, [id ' · ' char(D.excluded.(['item_' L])(j))], id);
-                    tc.verifySubstring(txt, char(D.excluded.(['reason_' L])(j)), id);
+                    tc.verifySubstring(txt, [id ' · ' gbd.fea.prose(D.excluded.(['item_' L])(j), 'plain', L)], id);
+                    tc.verifySubstring(txt, gbd.fea.prose(D.excluded.(['reason_' L])(j), 'plain', L), id);
                 end
                 tc.verifySubstring(char(extractBetween(txt, 'X-05 · ', 'X-06 · ')), W.(L){2});
             end
@@ -475,9 +475,9 @@ end
 tc.verifyEqual(count(intro, '1d3a208'), 2, [lang ': the commit in the source and the reproduction']);
 tc.verifyFalse(contains(intro, 'f9147e8'), [lang ': the commit of the earlier set']);
 part = struct('tr', {{'(adım 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
-        'run_step28 ve run_step28v, run_step35 ve run_step36', 'yaklaşık 25 + 20, 25 ve 70 dk'}}, ...
+        'adım 2.8 (ve onun doğrulama koşusu), 3.5 ve 3.6 betiklerinin', 'yaklaşık 25 + 20, 25 ve 70 dk'}}, ...
     'en', {{'(step 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
-        'run_step28 and run_step28v, run_step35 and run_step36', 'about 25 + 20, 25 and 70 min'}});
+        'step 2.8 (and its verification run), 3.5 and 3.6 scripts', 'about 25 + 20, 25 and 70 min'}});
 sentence = [2 3 3];                                         % the source, then the reproduction twice
 for j = 1:3
     tc.verifySubstring(lines{sentence(j)}, part.(lang){j}, [lang ': ' part.(lang){j}]);

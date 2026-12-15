@@ -11,9 +11,9 @@ function d = describe(L, lang)
 %              app reads
 %     teeth    the tooth counts of each planetary stage with its planet count after
 %              them, the first stage first, in symbols the same in both languages:
-%              'z_s/z_p/z_r = 27/45/117 · N₁ = 3 · 46/19/84 · N₂ = 5'
+%              'z_s/z_p/z_r = 27/45/117 · N_1 = 3 · 46/19/84 · N_2 = 5'
 %     modules  the module of each stage with two decimals in the number format of lang
-%              (gbd.ui.fmt): 'm₁ = 2,50 mm · m₂ = 3,00 mm' in Turkish
+%              (gbd.ui.fmt): 'm_1 = 2,50 mm · m_2 = 3,00 mm' in Turkish
 %     offset   NaN: M2 is coaxial, it has no axis offset
 %     ratio    the overall ratio i = i_1 i_2 of the design [–]
 %     line     teeth and modules on one line, joined by ' · '
@@ -21,9 +21,9 @@ function d = describe(L, lang)
 
 T = gbd.ui.str(lang);
 [t1, t2] = deal(L.t1, L.t2);
-teeth = sprintf('z_s/z_p/z_r = %d/%d/%d · N₁ = %d · %d/%d/%d · N₂ = %d', t1.zs, t1.zp, t1.zr, t1.N, ...
+teeth = sprintf('z_s/z_p/z_r = %d/%d/%d · N_1 = %d · %d/%d/%d · N_2 = %d', t1.zs, t1.zp, t1.zr, t1.N, ...
     t2.zs, t2.zp, t2.zr, t2.N);
-modules = sprintf('m₁ = %s mm · m₂ = %s mm', gbd.ui.fmt(L.s1.m, lang, 'Decimals', 2), ...
+modules = sprintf('m_1 = %s mm · m_2 = %s mm', gbd.ui.fmt(L.s1.m, lang, 'Decimals', 2), ...
     gbd.ui.fmt(L.s2.m, lang, 'Decimals', 2));
 d = struct('name', T.arch_M2_name, 'short', T.arch_M2_short, 'teeth', teeth, 'modules', modules, ...
     'offset', NaN, 'ratio', t1.i * t2.i, 'line', [teeth ' · ' modules]);

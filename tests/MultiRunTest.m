@@ -349,8 +349,9 @@ classdef MultiRunTest < matlab.unittest.TestCase
             c = tip.checks(strcmp({tip.checks.quantity}, 'M_tip'));
             tc.verifyFalse(c.pass); tc.verifyEqual(c.value, 0.9);
             [msg, msg_en] = gbd.trace.checkMessage(tip);
-            tc.verifySubstring(msg, 'derived.tip'); tc.verifySubstring(msg, 'M_tip = 0,9');
-            tc.verifySubstring(msg_en, 'A check failed in step derived.tip: M_tip = 0.9');
+            tc.verifySubstring(msg, 'Pervane uç Mach sayısı adımında'); tc.verifySubstring(msg, 'M_tip = 0,9');
+            tc.verifySubstring(msg_en, 'A check failed in step Propeller tip Mach number: M_tip = 0.9');
+            tc.verifyFalse(contains([msg msg_en], 'derived.tip'));
         end
 
         % ---- what the notes say about the inputs

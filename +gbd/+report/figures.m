@@ -133,7 +133,7 @@ for k = 1:n
     text(ax, m(k) + 0.01 * max(m), y(k), sprintf('%.2f kg (%.1f %%)', m(k), 100 * m(k) / total), ...
         'VerticalAlignment', 'middle', 'FontSize', 10.5);
 end
-labels = arrayfun(@(r) sprintf('%s (%s)', r.label, r.name), parts, 'UniformOutput', false);
+labels = arrayfun(@(r) sprintf('%s (%s)', r.label, gbd.ui.sym(r.name, 'plain')), parts, 'UniformOutput', false);
 set(ax, 'YDir', 'reverse', 'YTick', y, 'YTickLabel', labels, 'TickLabelInterpreter', 'none', ...
     'FontSize', 11, 'Box', 'off');
 ylim(ax, [0.4, n + 0.6]);

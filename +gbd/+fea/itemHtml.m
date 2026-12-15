@@ -21,7 +21,10 @@ function html = itemHtml(item, lang, img)
 %       written in English in both languages, without the drawing specification of
 %       figure_source (from 'Drawing spec:' on, gbd.fea.drawFigure's).
 %   The texts of the set are written in the number format of their language already;
-%   only value and analytic_value are converted. Every text is HTML-escaped.
+%   only value and analytic_value are converted. Every text is HTML-escaped; the
+%   caption, the method, the state and the audit note have their symbols typeset and
+%   their names of stored results in code font (gbd.fea.prose), and each source note, a
+%   reference to reproduce the number, is in code font whole.
 
 T = gbd.ui.str(lang);                                   % gbd:ui:lang for another language
 lang = char(lang);
@@ -34,8 +37,8 @@ if ~isempty(img)
     parts{end + 1} = sprintf('<img src="%s" alt="%s" style="max-width:100%%;height:auto">\n', ...
         img.src, gbd.ui.esc([T.ui_fea_figure ': ' char(item.id)]));
 end
-parts{end + 1} = sprintf('<p>%s</p>\n', gbd.ui.esc(text('caption')));
-method = gbd.ui.esc(text('analytic_method'));
+parts{end + 1} = sprintf('<p>%s</p>\n', gbd.fea.prose(text('caption'), 'html', lang));
+method = gbd.fea.prose(text('analytic_method'), 'html', lang);
 if strlength(item.analytic_value) == 0
     analytic = sprintf('<p>%s</p>', label('ui_fea_analytic', method));
 else
@@ -43,15 +46,15 @@ else
         gbd.ui.esc(counterparts(item.analytic_value, lang))), method);
 end
 parts{end + 1} = sprintf('<div id="fea-analytic">%s</div>\n', analytic);
-parts{end + 1} = sprintf('<p>%s</p>\n', label('ui_fea_state', gbd.ui.esc(text('design_state'))));
-parts{end + 1} = sprintf('<p class="note">%s</p>\n', label('ui_fea_caveat', gbd.ui.esc(text('caveat'))));
+parts{end + 1} = sprintf('<p>%s</p>\n', label('ui_fea_state', gbd.fea.prose(text('design_state'), 'html', lang)));
+parts{end + 1} = sprintf('<p class="note">%s</p>\n', label('ui_fea_caveat', gbd.fea.prose(text('caveat'), 'html', lang)));
 sources = {'ui_fea_value', item.value_source; 'ui_fea_analytic', item.analytic_source; ...
     'ui_fea_figure', extractBefore(item.figure_source + "Drawing spec:", "Drawing spec:")};
 notes = '';
 for j = 1:size(sources, 1)
     if strlength(strtrim(sources{j, 2})) > 0
         notes = [notes sprintf('<p class="ref">%s</p>\n', ...
-            label(sources{j, 1}, gbd.ui.esc(strtrim(sources{j, 2}))))]; %#ok<AGROW>
+            label(sources{j, 1}, ['<code>' gbd.ui.esc(strtrim(sources{j, 2})) '</code>']))]; %#ok<AGROW>
     end
 end
 parts{end + 1} = sprintf(['<details><summary class="label" style="cursor:pointer;margin-top:12px">' ...

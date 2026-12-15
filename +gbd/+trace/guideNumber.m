@@ -31,6 +31,14 @@ arguments
     opts.Plain (1, 1) logical = false
 end
 unit = char(opts.Unit);
+if isinf(x)                                 % never a bare ∞: with its reason
+    if opts.Attach && ~isempty(unit) && ~strcmp(unit, '–')
+        s = gbd.ui.valueText(x, lang, 'Unit', unit);
+    else
+        s = gbd.ui.valueText(x, lang);
+    end
+    return
+end
 if strcmp(unit, '%') && abs(x) < 1e-9
     x = 0;
 end

@@ -123,8 +123,17 @@ classdef TraceTest < matlab.unittest.TestCase
             e = makeEntry('derived.tip');
             e.checks = [gbd.trace.check('M_tip', 0.8, '<=', 0.85); gbd.trace.check('M_tip,0', 1.25, '<', 1)];
             [tr, en] = gbd.trace.checkMessage(e);
-            tc.verifyEqual(tr, 'derived.tip adımında kontrol geçmedi: M_tip,0 = 1,25, sınır < 1.');
-            tc.verifyEqual(en, 'A check failed in step derived.tip: M_tip,0 = 1.25, limit < 1.');
+            tc.verifyEqual(tr, 'Baslik adımında kontrol geçmedi: M_tip,0 = 1,25, sınır < 1.');
+            tc.verifyEqual(en, 'A check failed in step Title: M_tip,0 = 1.25, limit < 1.');
+            % the step by the head of its title, the operator as a sign
+            e.title_en = 'Propeller tip Mach number (cruise and static)';
+            e.checks = gbd.trace.check('M_tip', 0.9, '<=', 0.85);
+            [~, en] = gbd.trace.checkMessage(e);
+            tc.verifyEqual(en, 'A check failed in step Propeller tip Mach number: M_tip = 0.9, limit ≤ 0.85.');
+            % a check not evaluated (an infinite value) is passed over for one that failed
+            e.checks = [gbd.trace.check('S', Inf, '<=', 2); gbd.trace.check('M_tip', 0.9, '<=', 0.85)];
+            [~, en] = gbd.trace.checkMessage(e);
+            tc.verifySubstring(en, 'M_tip = 0.9');
         end
 
         function testGuidesOptional(tc)

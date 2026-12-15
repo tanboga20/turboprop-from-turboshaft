@@ -4,6 +4,7 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   html = gbd.report.entryHtml(e, k, lang, img, numbers)
 %   html = gbd.report.entryHtml(e, k, lang, img, numbers, 'IdPrefix', prefix)
 %   html = gbd.report.entryHtml(..., 'Steps', ids)
+%   html = gbd.report.entryHtml(..., 'OtherSteps', ids)
 %   html = gbd.report.entryHtml(..., 'Cause', cause)
 %   css = gbd.report.entryHtml('css')
 %
@@ -31,7 +32,8 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   source prefixes, design labels, notes and the words of a parameter not given of
 %   the trace (label_*, prefix_*, srcnote_*, src_not_given); a parameter id is its
 %   label, a code name of the app its words, a step of the trace its number in ids (the
-%   entry ids of the trace in order, 'Steps'; {} by default: "another step"), and a
+%   entry ids of the trace in order, 'Steps'; {} by default: "another step"; a step of
+%   the run's other trace, 'OtherSteps', reads "another step" too), and a
 %   file of the earlier project stays a citation, in code font. A row named after a
 %   parameter of the model (architecture) shows its label (gbd.ui.symbolHtml). Every
 %   symbol of the title, note, reference, sources, quantity names and check names is
@@ -46,7 +48,7 @@ function html = entryHtml(e, k, lang, img, numbers, varargin)
 %   with its reason in lang (infReason: gbd.ui.valueText for cause, 'zero_load' or
 %   'unbounded' as gbd.ui.resultCause gives it for the run; default 'unbounded'), never
 %   as Inf. A check whose value or limit is infinite is not evaluated
-%   (gbd.ui.notEvaluated): its result reads "Değerlendirilemedi" / "Not evaluated", its
+%   (gbd.trace.checkStates): its result reads "Değerlendirilemedi" / "Not evaluated", its
 %   reason as the badge's tooltip. Each number stands next to its
 %   unit: the unit column of the entry's tables, or for a check the unit of its quantity
 %   in those tables (unitOf). Every inserted text is HTML-escaped. The formula box keeps
@@ -64,9 +66,11 @@ opts = inputParser;
 opts.FunctionName = 'gbd.report.entryHtml';
 opts.addParameter('IdPrefix', '', @(s) (ischar(s) && (isrow(s) || isempty(s))) || (isstring(s) && isscalar(s)));
 opts.addParameter('Steps', {}, @iscellstr);
+opts.addParameter('OtherSteps', {}, @iscellstr);
 opts.addParameter('Cause', 'unbounded', @(c) any(strcmp(c, {'zero_load', 'unbounded'})));
 opts.parse(varargin{:});
 steps = opts.Results.Steps;
+src = @(t) gbd.report.sourceText(t, lang, steps, opts.Results.OtherSteps);
 cause = opts.Results.Cause;
 lang = checkLang(lang);
 T = texts(lang);
@@ -84,21 +88,24 @@ if ~isempty(img)
     parts{end + 1} = sprintf('<div class="formula"><img src="%s" width="%d" alt="%s"></div>\n', ...
         img.src, img.width, esc([T.html_formula ': ' e.(['title_' lang])]));
 end
+% the guide and the note in words: a file of the earlier study is cited only in the
+% sources and the reference (gbd.report.citationWords)
+words = @(t) gbd.report.citationWords(src(t), lang);
 g = e.(['guide_' lang]);
 for p = reshape(fieldnames(g), 1, [])
-    g.(p{1}) = cellfun(@(t) gbd.report.sourceText(t, lang, steps), g.(p{1}), 'UniformOutput', false);
+    g.(p{1}) = cellfun(words, g.(p{1}), 'UniformOutput', false);
 end
 parts{end + 1} = guideHtml(g, T);
 note = e.(['note_' lang]);
 if ~isempty(strtrim(note))
     parts{end + 1} = sprintf('<p class="note"><span class="label">%s</span> %s</p>\n', esc(T.html_note), ...
-        typeset(gbd.report.sourceText(note, lang, steps)));
+        typeset(words(note)));
 end
-parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_inputs), ioTable(e.inputs, true, lang, T, nf, steps, cause));
-parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_outputs), ioTable(e.outputs, false, lang, T, nf, steps, cause));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_inputs), ioTable(e.inputs, true, lang, T, nf, src, cause));
+parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_outputs), ioTable(e.outputs, false, lang, T, nf, src, cause));
 parts{end + 1} = sprintf('<h3>%s</h3>\n%s', esc(T.html_checks), checkTable(e, T, nf, lang, cause));
 parts{end + 1} = sprintf('<p class="ref"><span class="label">%s</span> %s</p>\n</section>\n', ...
-    esc(T.html_reference), typeset(gbd.report.sourceText(e.(['reference_' lang]), lang, steps)));
+    esc(T.html_reference), typeset(src(e.(['reference_' lang]))));
 html = [parts{:}];
 end
 
@@ -110,7 +117,7 @@ end
 
 % ---------------------------------------------------------------- tables
 
-function s = ioTable(t, withSource, lang, T, nf, steps, cause)
+function s = ioTable(t, withSource, lang, T, nf, src, cause)
 head = sprintf('<th>%s</th><th class="num">%s</th><th>%s</th>', esc(T.html_quantity), ...
     esc(T.html_value), esc(T.html_unit));
 if withSource
@@ -118,16 +125,29 @@ if withSource
 end
 rows = cell(1, height(t));
 for r = 1:height(t)
-    [v, cls] = valueHtml(t.value{r}, nf);
+    [v, cls] = valueHtml(choiceOf(t.name{r}, t.value{r}, lang), nf);
     v = [v esc(infReason(t.value{r}, lang, cause))]; %#ok<AGROW>
     cells = sprintf('<td>%s</td><td class="%s">%s</td><td class="unit">%s</td>', ...
         nameHtml(t.name{r}, lang), cls, v, esc(t.unit{r}));
     if withSource
-        cells = [cells sprintf('<td class="src">%s</td>', typeset(gbd.report.sourceText(t.source{r}, lang, steps)))]; %#ok<AGROW>
+        cells = [cells sprintf('<td class="src">%s</td>', typeset(src(t.source{r})))]; %#ok<AGROW>
     end
     rows{r} = sprintf('<tr>%s</tr>\n', cells);
 end
 s = sprintf('<table>\n<thead><tr>%s</tr></thead>\n<tbody>\n%s</tbody>\n</table>\n', head, [rows{:}]);
+end
+
+function v = choiceOf(name, v, lang)
+% The value of a row named after a choice input (axis_layout = offset) by the name of
+% that choice, as the drop-down names it (gbd.ui.choiceName); any other value as it is.
+persistent choices
+if isempty(choices)
+    defs = gbd.params.definitions();
+    choices = {defs(strcmp({defs.type}, 'choice')).id};
+end
+if (ischar(v) || isstring(v)) && any(strcmp(name, choices))
+    v = gbd.ui.choiceName(name, char(v), lang);
+end
 end
 
 function s = nameHtml(name, lang)
@@ -152,21 +172,21 @@ if isempty(c)
 end
 ops = struct('ge', '≥', 'le', '≤', 'eq', '=', 'lt', '<', 'gt', '>');
 rows = cell(1, numel(c));
+[states, why] = gbd.trace.checkStates(c, cause);
 for j = 1:numel(c)
     op = esc(ops.(opKey(c(j).op)));
-    why = gbd.ui.notEvaluated([c(j).value, c(j).limit], cause);
     tip = '';
-    if ~isempty(why)                    % an infinite value or limit: nothing to compare
+    if strcmp(states{j}, 'not_evaluated')   % an infinite value or limit: nothing to compare
         [cls, word] = deal('na', gbd.ui.str('page_state_not_evaluated', lang));
-        tip = sprintf(' title="%s"', esc(why{1 + strcmp(lang, 'en')}));
-    elseif c(j).pass
+        tip = sprintf(' title="%s"', esc(why{j}{1 + strcmp(lang, 'en')}));
+    elseif strcmp(states{j}, 'pass')
         [cls, word] = deal('pass', T.html_pass);
     else
         [cls, word] = deal('fail', T.html_fail);
     end
     rows{j} = sprintf(['<tr class="%s"><td>%s</td><td class="num">%s</td><td class="op">%s</td>' ...
         '<td class="num">%s</td><td class="unit">%s</td><td><span class="badge %s"%s>%s</span></td></tr>\n'], ...
-        cls, typeset(c(j).quantity), [numHtml(c(j).value, nf) esc(infReason(c(j).value, lang, cause))], ...
+        cls, typeset(gbd.report.quantityText(c(j).quantity, lang)), [numHtml(c(j).value, nf) esc(infReason(c(j).value, lang, cause))], ...
         op, [numHtml(c(j).limit, nf) esc(infReason(c(j).limit, lang, 'unbounded'))], ...
         esc(unitOf(e, c(j).quantity)), cls, tip, esc(word));
 end

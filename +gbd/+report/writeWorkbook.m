@@ -96,7 +96,7 @@ for k = 1:3
     for d = reshape(D, 1, [])
         v = P.(d.id);
         if ischar(v) || isstring(v)
-            value = choiceName(d.id, char(v), T);
+            value = gbd.ui.choiceName(d.id, char(v), lang);   % as the drop-down names it
         elseif isempty(v)
             value = '—';                                % an input not filled
         else
@@ -139,7 +139,10 @@ end
 end
 
 function C = entryCells(res, ids, lang, T)
-% The trace entries ids, one block each, in trace order.
+% The trace entries ids, one block each, in trace order. An infinite value reads as ∞
+% with its reason, read with the cause of the run (gbd.ui.resultCause); a check of one
+% is not evaluated (gbd.trace.checkStates).
+cause = gbd.ui.resultCause(res);
 rows = {};
 E = [];
 if ~isempty(res.trace)
@@ -152,22 +155,22 @@ for e = reshape(E, 1, [])
     rows{end + 1} = {e.(['title_' lang])}; %#ok<AGROW>
     rows = [rows, {{T.html_inputs}, {T.html_quantity, T.html_value, T.html_unit, T.html_source}}]; %#ok<AGROW>
     for k = 1:height(e.inputs)
-        rows{end + 1} = {e.inputs.name{k}, cellValue(e.inputs.value{k}, lang), e.inputs.unit{k}, ...
+        rows{end + 1} = {e.inputs.name{k}, cellValue(e.inputs.value{k}, lang, cause), e.inputs.unit{k}, ...
             gbd.report.sourceText(e.inputs.source{k}, lang, {res.trace.id})}; %#ok<AGROW>
     end
     rows = [rows, {{T.html_outputs}, {T.html_quantity, T.html_value, T.html_unit}}]; %#ok<AGROW>
     for k = 1:height(e.outputs)
-        rows{end + 1} = {e.outputs.name{k}, cellValue(e.outputs.value{k}, lang), e.outputs.unit{k}}; %#ok<AGROW>
+        rows{end + 1} = {e.outputs.name{k}, cellValue(e.outputs.value{k}, lang, cause), e.outputs.unit{k}}; %#ok<AGROW>
     end
     rows = [rows, {{T.html_checks}, {T.html_check, T.html_value, T.html_condition, T.html_limit, ...
         T.html_unit, T.html_result}}]; %#ok<AGROW>
-    for c = reshape(e.checks, 1, [])
-        word = T.html_fail;
-        if c.pass
-            word = T.html_pass;
-        end
-        rows{end + 1} = {c.quantity, cellValue(c.value, lang), opSign(c.op), cellValue(c.limit, lang), ...
-            unitOf(e, c.quantity), word}; %#ok<AGROW>
+    states = gbd.trace.checkStates(e.checks, cause);
+    words = struct('pass', T.html_pass, 'fail', T.html_fail, ...
+        'not_evaluated', gbd.ui.str('page_state_not_evaluated', lang));
+    for j = 1:numel(e.checks)
+        c = e.checks(j);
+        rows{end + 1} = {gbd.report.quantityText(c.quantity, lang), cellValue(c.value, lang, cause), opSign(c.op), ...
+            cellValue(c.limit, lang), unitOf(e, c.quantity), words.(states{j})}; %#ok<AGROW>
     end
 end
 if isempty(rows)
@@ -184,16 +187,17 @@ if isempty(res.trace)
     return
 end
 E = reshape(res.trace, 1, []);
+cause = gbd.ui.resultCause(res);
 C = cell(numel(E) + 1, 5);
 C(1, :) = {T.export_col_order, T.export_col_title, T.html_formula, T.html_outputs, T.html_source};
 for k = 1:numel(E)
     e = E(k);
     outputs = cell(1, height(e.outputs));
     for j = 1:height(e.outputs)
-        outputs{j} = strtrim(sprintf('%s = %s %s', e.outputs.name{j}, valueText(e.outputs.value{j}, lang), ...
-            e.outputs.unit{j}));
+        outputs{j} = strtrim(sprintf('%s = %s %s', e.outputs.name{j}, ...
+            valueText(e.outputs.value{j}, lang, cause), e.outputs.unit{j}));
     end
-    formula = gbd.ui.prose(strrep(gbd.ui.texText(e.formula_tex, lang), '\_', '_'), 'plain');
+    formula = strrep(gbd.ui.texText(e.formula_tex, lang), '\_', '_');   % plain (plainCells)
     C(k + 1, :) = {k, e.(['title_' lang]), formula, strjoin(outputs, '; '), ...
         gbd.report.sourceText(e.(['reference_' lang]), lang, {E.id})};
 end
@@ -238,12 +242,18 @@ for r = 1:numel(rows)
 end
 end
 
-function c = cellValue(v, lang)
+function c = cellValue(v, lang, cause)
 % A value of the trace or of the run as a cell: a number as a number ([] when it is not
 % known), a vector as text in the number format of lang (as gbd.report.calcSheet
-% writes it), a text as it is.
+% writes it), a text as it is. An infinite value is text: ∞ with its reason
+% (gbd.ui.valueText, read with cause, default 'unbounded'), never Inf.
+if nargin < 3
+    cause = 'unbounded';
+end
 if ischar(v) || isstring(v)
     c = char(v);
+elseif (isnumeric(v) || islogical(v)) && ~isempty(v) && any(isinf(double(v(:))))
+    c = gbd.ui.valueText(double(v(:).'), lang, 'Cause', cause);
 elseif (isnumeric(v) || islogical(v)) && isscalar(v)
     if isnan(v)
         c = [];
@@ -257,24 +267,21 @@ else
 end
 end
 
-function s = valueText(v, lang)
-% A value of the trace as text in the number format of lang; a dash when not known.
+function s = valueText(v, lang, cause)
+% A value of the trace as text in the number format of lang; a dash when not known; an
+% infinite one as ∞ with its reason (gbd.ui.valueText, read with cause, default
+% 'unbounded').
+if nargin < 3
+    cause = 'unbounded';
+end
 if ischar(v) || isstring(v)
     s = char(v);
+elseif (isnumeric(v) || islogical(v)) && ~isempty(v) && any(isinf(double(v(:))))
+    s = gbd.ui.valueText(double(v), lang, 'Cause', cause);
 elseif (isnumeric(v) || islogical(v)) && ~isempty(v) && ~all(isnan(v))
     s = gbd.ui.fmt(double(v), lang);
 else
     s = '—';
-end
-end
-
-function s = choiceName(id, value, T)
-% The name of value of the choice id, from the dictionary (choice_<id>_<value>); the
-% value itself when the dictionary does not name it.
-key = ['choice_' id '_' value];
-s = value;
-if isvarname(key) && isfield(T, key)
-    s = T.(key);
 end
 end
 

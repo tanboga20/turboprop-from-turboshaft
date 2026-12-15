@@ -174,11 +174,11 @@ planetary_m_Kgam_table;alan boş: tasarımın tablosu;the field is empty: the de
 planetary_m_Kgam_entered;girilen değer;as entered
 planetary_m_F_t;Ft = 2000 Ts/(N ds), Kγ katılmadan;Ft = 2000 Ts/(N ds), without Kγ
 planetary_m_v_sp;vsp = π ds (ns − nc)/60000, taşıyıcıya göre;vsp = π ds (ns − nc)/60000, relative to the carrier
-planetary_m_eps_alpha;εα = gα/(π m cos α), gα = √(ra₁² − rb₁²) ± √(ra₂² − rb₂²) ∓ a sin α;εα = gα/(π m cos α), gα = √(ra₁² − rb₁²) ± √(ra₂² − rb₂²) ∓ a sin α
+planetary_m_eps_alpha;εα = gα/(π m cos α), gα = √(ra1² − rb1²) ± √(ra2² − rb2²) ∓ a sin α;εα = gα/(π m cos α), gα = √(ra1² − rb1²) ± √(ra2² − rb2²) ∓ a sin α
 planetary_m_Z_H;ZH = √(2/(cos α sin α));ZH = √(2/(cos α sin α))
 planetary_m_Z_eps;Zε = √((4 − εα)/3);Zε = √((4 − εα)/3)
-planetary_m_Z_BD;dış düz çiftte M₁, M₂ ya da 1, iç çiftte 1;M₁, M₂ or 1 in an external spur pair, 1 in an internal pair
-planetary_m_sigma_H;σH = ZH ZE Zε √(Ft (u ± 1)/(d₁ b u)) √(KA Kγ Kv KHβ KHα);σH = ZH ZE Zε √(Ft (u ± 1)/(d₁ b u)) √(KA Kγ Kv KHβ KHα)
+planetary_m_Z_BD;dış düz çiftte M1, M2 ya da 1, iç çiftte 1;M1, M2 or 1 in an external spur pair, 1 in an internal pair
+planetary_m_sigma_H;σH = ZH ZE Zε √(Ft (u ± 1)/(d1 b u)) √(KA Kγ Kv KHβ KHα);σH = ZH ZE Zε √(Ft (u ± 1)/(d1 b u)) √(KA Kγ Kv KHβ KHα)
 planetary_m_S_H;SH = σHlim ZNT ZLvR/(ZB,D σH), iki dişlinin küçüğü;SH = σHlim ZNT ZLvR/(ZB,D σH), the smaller of the two gears
 planetary_m_K_Fbeta;KFβ = KHβ^NF, NF = (b/h)²/(1 + b/h + (b/h)²), h = 2,25 m;KFβ = KHβ^NF, NF = (b/h)²/(1 + b/h + (b/h)²), h = 2.25 m
 planetary_m_Y_eps;Yε = 0,25 + 0,75/εα;Yε = 0.25 + 0.75/εα

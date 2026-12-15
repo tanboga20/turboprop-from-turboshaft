@@ -438,7 +438,7 @@ classdef EnginePage < gbd.tools.Page
             bind(P, label, 'Text', @(lang) d.(['label_' lang]));
             h = place(uieditfield(g, 'text', 'Editable', 'off', 'HorizontalAlignment', 'right', ...
                 'BackgroundColor', P.READONLY_BG, 'FontColor', P.INK), r, 2);
-            bind(P, h, 'Tooltip', @(lang) {sprintf('%s (%s)', d.(['label_' lang]), d.id), ...
+            bind(P, h, 'Tooltip', @(lang) {tipName(d, lang), ...
                 sprintf('%s: %s', gbd.ui.str('ui_tip_formula', lang), ...
                 gbd.ui.prose(gbd.ui.texText(d.formula_tex, lang), 'plain')), ...
                 gbd.ui.str('ui_tip_derived', lang)});
@@ -467,7 +467,8 @@ classdef EnginePage < gbd.tools.Page
                 background = P.CONFLICT_BG;
             end
             setIf(h, 'BackgroundColor', background);
-            tip = {d.id, sprintf('%s: %s', gbd.ui.str('ui_tip_source', lang), ...
+            tip = {tipName(d, lang), ...
+                sprintf('%s: %s', gbd.ui.str('ui_tip_source', lang), ...
                 sourceLabel(P, reg.source(d.id)))};
             if any(strcmp(d.id, gbd.arch.unusedInputs()))
                 tip{end + 1} = gbd.ui.str('ui_tip_unused', lang);   % required, not sized yet
@@ -791,10 +792,12 @@ classdef EnginePage < gbd.tools.Page
 
         function s = sourceLabel(P, src)
             % The source of a value in the language: the registry's words through the
-            % dictionary rows src_*; a library or an example value, "<prefix> <id>
-            % (<source>)", with the prefix of the language (src_library, src_example)
-            % and, in English, the English source of its row (source_en of the engines,
-            % the propellers or the examples); any other citation as written.
+            % dictionary rows src_*; any other source as the report writes it
+            % (gbd.report.sourceText): a library or an example value, "<prefix> <name>
+            % (<source>)", with the prefix of the language (src_library, src_example),
+            % the name of its engine, propeller or example and, in English, the English
+            % source of its row; a parameter id its label, a file a citation; its
+            % symbols in plain form (gbd.ui.prose: PMC, Ip).
             lang = language(P.Ctx);
             if isempty(src)
                 s = gbd.ui.str('src_none', lang);
@@ -806,23 +809,7 @@ classdef EnginePage < gbd.tools.Page
                     return
                 end
             end
-            s = src;
-            M = P.Model;
-            rows = {'src_library', M.Engines.id, M.Engines.source, M.Engines.source_en
-                'src_library', M.Propellers.id, M.Propellers.source, M.Propellers.source_en
-                'src_example', M.Examples.example, M.Examples.source, M.Examples.source_en};
-            for j = 1:size(rows, 1)
-                prefix = gbd.ui.str(rows{j, 1}, 'tr');
-                if ~startsWith(src, prefix)
-                    continue
-                end
-                s = [gbd.ui.str(rows{j, 1}, lang) src(numel(prefix) + 1:end)];
-                k = find(prefix + " " + rows{j, 2} + " (" + rows{j, 3} + ")" == string(src), 1);
-                if ~strcmp(lang, 'tr') && ~isempty(k) && strlength(rows{j, 4}(k)) > 0
-                    s = sprintf('%s %s (%s)', gbd.ui.str(rows{j, 1}, lang), rows{j, 2}(k), rows{j, 4}(k));
-                    return
-                end
-            end
+            s = gbd.ui.prose(gbd.report.sourceText(src, lang), 'plain');   % its symbols plain
         end
 
         function items = choiceItems(P, d, lang)
@@ -1039,4 +1026,22 @@ function h = conflictHeight(lines, n)
 % so pixels a step panel gives it, 6 px between conflicts and 4 px of margin.
 rows = sum(cellfun(@(s) max(1, ceil(numel(s) / 75)), lines));
 h = ceil(18.2 * rows + 8 * n + 4);
+end
+
+function s = tipName(d, lang)
+% The first line of the tooltip of a field: its label with its symbol in plain form and
+% its unit, "Kalkış gücü (PTO, kW)", "Kalkış torku (TTO, N·m)"; a parameter without a
+% symbol (a choice) its label and unit alone; never the parameter's id.
+s = d.(['label_' lang]);
+extra = {};
+symbol = gbd.ui.sym(d.id, 'plain');
+if ~isempty(symbol) && ~contains(s, symbol)
+    extra{end + 1} = symbol;
+end
+if ~isempty(d.unit) && ~any(strcmp(d.unit, {'–', '-'}))
+    extra{end + 1} = d.unit;
+end
+if ~isempty(extra)
+    s = sprintf('%s (%s)', s, strjoin(extra, ', '));
+end
 end

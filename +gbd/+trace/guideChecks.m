@@ -8,7 +8,9 @@ function [items, k, margin] = guideChecks(checks, lang, counts, opts)
 %   one text per check, its value against its limit in the number format of lang
 %   (gbd.trace.guideNumber) and its margin: "S_H = 1,2369 ≥ 1,2: pay %3,1" ("S_H = 1.2369
 %   ≥ 1.2: margin 3.1 %"); a failed check says how far it is short ("%4,2 eksik", "short
-%   by 4.2 %"), a check of '==' names its required value ("pass,M1 = 1 (gereken 1)"). The
+%   by 4.2 %"), a check of '==' names its required value ("pass,M1 = 1 (gereken 1)"), a
+%   check whose value or limit is infinite is not evaluated (gbd.ui.notEvaluated:
+%   "değerlendirilemedi", its number ∞ with its reason, gbd.trace.guideNumber). The
 %   margin of a lower limit is value/limit − 1, of an upper limit 1 − value/limit.
 %   counts (a cellstr, default none) names the checks of a count or a flag (n_gap ≥ 1),
 %   whose ratio to their limit means nothing: they and a check of '==' say only whether
@@ -66,7 +68,9 @@ for j = 1:numel(c)
     elseif ~isnan(m(j))
         pct = pctText(abs(m(j)), lang);
     end
-    if isnan(m(j))
+    if ~isempty(gbd.ui.notEvaluated([x.value, x.limit]))   % an infinite value: nothing to compare
+        tail = lower(gbd.ui.str('page_state_not_evaluated', lang));
+    elseif isnan(m(j))
         words = {'sağlanmıyor', 'not met'; 'sağlanıyor', 'met'};
         tail = words{1 + x.pass, 2 - tr};
     elseif x.pass && tr

@@ -12,7 +12,7 @@ function item = ratioItems(stages)
 %                zr = zs + 2·zp, u = 1 + zr/zs
 %   A design of one stage names its ratio i (u = 'i'); with more stages i is the product
 %   of their ratios. item is an item of gbd.trace.guideCalc: the ring tooth counts first,
-%   then the stage ratios, the overall ratio and Δi/i = 100·abs(i/i_target − 1), the size
+%   then the stage ratios, the overall ratio and Δi/i = 100·|i/i_target − 1|, the size
 %   of the ratio error as every step writes it (its sign in words in the label: i against
 %   i_target), the numbers from the rows of the entry. gbd.arch.m0.run, gbd.arch.m1.run and gbd.arch.m4.run give
 %   it in txt.guide.
@@ -36,5 +36,5 @@ u = {stages.u};
 if numel(stages) > 1
     item{end + 1} = {'i', strjoin(u, '·'), @(v) prod(cellfun(@(x) v(x), u))};
 end
-item{end + 1} = {'Δi/i', '100·abs(i/i_target − 1)', @(v) 100 * abs(v('i') / v('i_target') - 1)};
+item{end + 1} = {'Δi/i', '100·|i/i_target − 1|', @(v) 100 * abs(v('i') / v('i_target') - 1)};
 end

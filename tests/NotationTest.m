@@ -8,17 +8,21 @@ classdef NotationTest < matlab.unittest.TestCase
     %   results, and every text their pages show with the defaults and with a load of
     %   zero (notationLeaks over visibleTexts and the drawings).
     %
-    %   The design side next: the rows of its dictionaries as they are shown (in plain
-    %   form, gbd.ui.prose), and for each shipped example and the edge cases
-    %   (designCases: no design within the mass limit, the smallest loads, a flat rating)
-    %   every text a reader sees of the run in both languages: each trace entry as the
-    %   trace page and the report draw it (gbd.report.entryHtml), the HTML report
+    %   The design side next: the rows of its dictionaries as they are shown (through
+    %   gbd.ui.prose for PROSE_ROWS, as written for the others), and for each shipped
+    %   example and the edge cases (designCases: no design within the mass limit, the
+    %   smallest loads, a flat rating, two runs whose warnings carry symbols) every text
+    %   a reader sees of the run in both languages: each trace entry as the trace page
+    %   and the report draw it (gbd.report.entryHtml), the HTML report
     %   (gbd.report.writeHtml) with its design-warnings section, the result page
     %   (card, tables, warnings), the trace tree, the comparison of the architectures,
-    %   the history rows and the design sheets of the workbook. Besides notationLeaks,
-    %   none of them names a parameter id (rawIds), a code name of the app or a step of
-    %   the trace by its id (codeNames); a file of the earlier project is a citation,
-    %   set in code font in HTML (left out before the check).
+    %   the history rows and the design sheets of the workbook in both languages; then
+    %   the Validation, FEA, 3-D view and Engine pages and the status line as they show
+    %   their texts, and an infinite trace value through the entry, the report, the
+    %   workbook and the tree. Besides notationLeaks, none of them names a parameter id
+    %   (rawIds), a code name of the app or a step of the trace by its id (stepLeaks);
+    %   a file of the earlier project is a citation, set in code font in HTML (left out
+    %   before the check).
     %
     %   To guard another part of the app, add its dictionaries to DICTIONARIES (a path
     %   under data without .csv: 'strings' is data/strings.csv, 'strings/design' a file
@@ -34,9 +38,14 @@ classdef NotationTest < matlab.unittest.TestCase
         % the rows that are TeX, drawn typeset and never as plain text: the formula lines
         % (images) and the axis labels of the drawings (the TeX interpreter)
         TEX_ROWS = '_formula_\d+$|_fig_ylabel$'
-        % the dictionaries of the design side, whose rows keep symbols in their source
-        % form and are shown through gbd.ui.prose
+        % the dictionaries of the design side
         DESIGN_DICTIONARIES = {'strings', 'strings/design'}
+        % the rows of the design dictionaries that keep their symbols in source form,
+        % each shown only through gbd.ui.prose (the notes of the trace sources through
+        % gbd.report.sourceText, the summary's safety line, the design warnings) or
+        % drawn by the TeX interpreter (the mass limit of the mass figure); every other
+        % row is shown as it is written and is checked so
+        PROSE_ROWS = '^(srcnote_\d+|sum_safety_value|sum_hunt_none|design_warn_\w+|fig_mass_limit)$'
     end
 
     methods (Test)
@@ -297,10 +306,12 @@ classdef NotationTest < matlab.unittest.TestCase
 
         % ---- the design side
         function testDesignDictionaries(tc)
-            % every row of the design dictionaries as a reader sees it, in plain form
-            % (gbd.ui.prose): no underscore, no Inf, no parameter id, no code name; the
-            % comments of the generated script are code, and a source note is shown
-            % without the code name in its parentheses (as the report shows it)
+            % every row of the design dictionaries as a reader sees it: no underscore, no
+            % Inf, no parameter id, no code name. A row of PROSE_ROWS is shown through
+            % gbd.ui.prose and is checked in its plain form, a source note through
+            % gbd.report.sourceText first (as the report shows it); every other row is
+            % checked as written, as the pages show it (the FEA page's run_step28.m is a
+            % citation). The comments of the generated script are code.
             root = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'data');
             for name = tc.DESIGN_DICTIONARIES
                 T = gbd.lib.readLibrary(fullfile(root, [strrep(name{1}, '/', filesep) '.csv']), {});
@@ -314,10 +325,15 @@ classdef NotationTest < matlab.unittest.TestCase
                     end
                     for lang = {'tr', 'en'}
                         text = char(T.(lang{1})(k));
-                        if startsWith(id, 'srcnote_')      % a source: its code name is left out
-                            text = regexprep(text, ' \(gbd\.[\w.]+\)', '');
+                        if ~isempty(regexp(id, tc.PROSE_ROWS, 'once'))
+                            if startsWith(id, 'srcnote_')  % a source: as the trace shows it,
+                                % in a source place, where a file of the earlier study is
+                                % cited; its notation is checked
+                                text = gbd.report.citationWords( ...
+                                    gbd.report.sourceText(text, lang{1}), lang{1});
+                            end
+                            text = gbd.ui.prose(text, 'plain');   % an unknown id stays as written
                         end
-                        text = gbd.ui.prose(text, 'plain');
                         verifyShown(tc, text, lang{1}, sprintf('%s.csv %s (%s)', name{1}, id, lang{1}));
                     end
                 end
@@ -339,6 +355,10 @@ classdef NotationTest < matlab.unittest.TestCase
                     tc.assertEqual(res.ok, c.ok, [c.name ': ' res.message]);
                 end
                 ctx.Result = res;
+                steps = {res.trace.id};             % the ids of the run's traces
+                for x = reshape(res.candidates, 1, [])
+                    steps = [steps, {x.trace.id}]; %#ok<AGROW>
+                end
                 for lang = {'tr', 'en'}
                     ctx.Lang = lang{1};
                     what = sprintf('%s (%s)', c.name, lang{1});
@@ -347,15 +367,36 @@ classdef NotationTest < matlab.unittest.TestCase
                     for E = runs
                         E = reshape(E{1}, 1, []); %#ok<FXSET>
                         for k = 1:numel(E)
-                            html = gbd.report.entryHtml(E(k), k, lang{1}, [], 'lang', 'Steps', {E.id});
-                            verifyHtml(tc, html, lang{1}, [what ' ' E(k).id]);
+                            html = gbd.report.entryHtml(E(k), k, lang{1}, [], 'lang', 'Steps', {E.id}, ...
+                                'OtherSteps', {res.trace.id});
+                            verifyHtml(tc, html, lang{1}, [what ' ' E(k).id], steps);
                         end
                     end
                     % the report, its warnings in a section of their own
                     if c.report
+                        % its figures as drawn (gbd.report.figures): the texts of each
+                        % figure as it closes
+                        setappdata(groot, 'NotationTestDrawn', {});
+                        old = get(groot, 'DefaultFigureDeleteFcn');
+                        set(groot, 'DefaultFigureDeleteFcn', @noteDrawn);
+                        restore = onCleanup(@() set(groot, 'DefaultFigureDeleteFcn', old));
                         file = gbd.report.writeHtml(res, fullfile(folder, [c.name '_' lang{1}]), lang{1});
+                        clear restore
+                        drawn = getappdata(groot, 'NotationTestDrawn');
+                        if res.ok                                       % a design draws
+                            tc.verifyNotEmpty(drawn, [what ' figures']);
+                        end
+                        for d = drawn
+                            for t = d{1}.plain
+                                verifyShown(tc, t{1}, lang{1}, [what ' figure: ' t{1}], steps);
+                            end
+                            for t = d{1}.tex            % an underscore there is a subscript
+                                tc.verifyEmpty(regexp(t{1}, '(?<![A-Za-z])-?Inf(?![A-Za-z])', 'match'), ...
+                                    [what ' figure: ' t{1}]);
+                            end
+                        end
                         html = fileread(file);
-                        verifyHtml(tc, html, lang{1}, [what ' report']);
+                        verifyHtml(tc, html, lang{1}, [what ' report'], steps);
                         tc.verifyEqual(contains(html, 'id="design-warnings"'), ...
                             ~isempty(gbd.report.designWarnings(res)), [what ' report']);
                     end
@@ -372,17 +413,25 @@ classdef NotationTest < matlab.unittest.TestCase
                         reshape(cellstr(table2cell(gbd.history.rows(historyOf(res), lang{1}))), 1, []), ...
                         gbd.ui.prose(gbd.report.summaryText(res, lang{1}), 'plain')];
                     for t = texts(~cellfun(@isempty, texts))
-                        verifyShown(tc, t{1}, lang{1}, [what ': ' t{1}]);
+                        verifyShown(tc, t{1}, lang{1}, [what ': ' t{1}], steps);
                     end
                 end
                 % the design sheets of the workbook
                 if c.report
-                    file = gbd.report.writeWorkbook(fullfile(folder, [c.name '.xlsx']), res, [], 'en');
-                    for sheet = reshape(sheetnames(file), 1, [])
-                        C = readcell(file, 'Sheet', sheet{1});
-                        C = C(cellfun(@(x) ischar(x) || isstring(x), C));
-                        for t = reshape(C, 1, [])
-                            verifyShown(tc, char(t{1}), 'en', sprintf('%s workbook %s: %s', c.name, sheet{1}, t{1}));
+                    for lang = {'tr', 'en'}
+                        file = gbd.report.writeWorkbook(fullfile(folder, [c.name '_' lang{1} '.xlsx']), res, [], lang{1});
+                        for sheet = reshape(sheetnames(file), 1, [])
+                            C = readcell(file, 'Sheet', sheet{1});
+                            [C, sources] = withoutSources(C, lang{1});
+                            for t = sources                 % a source place: its notation alone
+                                tc.verifyEmpty(notationLeaks(t{1}), sprintf('%s workbook %s (%s): %s', ...
+                                    c.name, sheet{1}, lang{1}, t{1}));
+                            end
+                            C = C(cellfun(@(x) ischar(x) || isstring(x), C));
+                            for t = reshape(C, 1, [])
+                                verifyShown(tc, char(t{1}), lang{1}, sprintf('%s workbook %s (%s): %s', ...
+                                    c.name, sheet{1}, lang{1}, t{1}), steps);
+                            end
                         end
                     end
                 end
@@ -420,21 +469,129 @@ classdef NotationTest < matlab.unittest.TestCase
             end
         end
 
+        function testDesignPagesAsShown(tc)
+            % the design pages beside the result and the trace, as they show their texts
+            % (not their rows through gbd.ui.prose), in both languages: the Validation
+            % page (all examples), the FEA page (each item and the results not shown), the
+            % 3-D view (its caption and legend), the Engine page for each shipped example
+            % and the study (its fields and every tooltip: the source of a value, the
+            % field's name in the script, the formula of a derived value) and the status
+            % line of the window after a run and after a failed one
+            fig = uifigure('Visible', 'off', 'Position', [60 60 1280 860]);
+            tc.addTeardown(@() delete(fig));
+            ctx = StubContext();
+            validation = gbd.tools.design.ValidationPage(uipanel(fig), ctx);
+            fea = gbd.tools.design.FeaPage(uipanel(fig), ctx);
+            update(fea, 'study_t700', gbd.fea.load());
+            view = gbd.tools.design.ViewPage(uipanel(fig), ctx);
+            res = gbd.run(gbd.lib.studyCase());
+            ctx.Result = res;
+            for lang = {'tr', 'en'}
+                ctx.Lang = lang{1};
+                relabel(validation);
+                % the source column of the validation table: a source place, its notation
+                % alone; the rest of the page as shown
+                tables = findall(validation.Root, 'Type', 'uitable');
+                sources = {};
+                for h = reshape(tables, 1, [])
+                    names = cellstr(h.ColumnName);
+                    if ~isempty(h.Data) && iscell(h.Data) && ...
+                            strcmp(names{end}, gbd.ui.str('design_val_col_source', lang{1}))
+                        sources = [sources, reshape(cellstr(h.Data(:, end)), 1, [])]; %#ok<AGROW>
+                    end
+                end
+                for t = sources
+                    tc.verifyEmpty(notationLeaks(t{1}), sprintf('validation source (%s): %s', lang{1}, t{1}));
+                end
+                texts = setdiff(visibleTexts(validation.Root), sources, 'stable');
+                relabel(fea);
+                tc.assertGreaterThan(feaNodeCount(fea), 1);
+                for k = [1:feaNodeCount(fea) - 1, 0]
+                    showFeaItem(fea, k);
+                    verifyHtml(tc, feaDetailHtml(fea), lang{1}, sprintf('FEA %d (%s)', k, lang{1}));
+                    texts = [texts, visibleTexts(fea.Root)]; %#ok<AGROW>
+                end
+                render(view, res, false);
+                relabel(view);
+                texts = [texts, visibleTexts(view.Root)]; %#ok<AGROW>
+                for t = unique(texts)
+                    verifyShown(tc, t{1}, lang{1}, sprintf('(%s): %s', lang{1}, t{1}));
+                end
+            end
+            % the Engine page of each example and of the study
+            E = gbd.lib.examples();
+            ids = unique(E.example(E.param == "name_tr"), 'stable');
+            for id = [reshape(cellstr(ids), 1, []), {''}]
+                if isempty(id{1})
+                    reg = studyRegistry();
+                else
+                    reg = gbd.params.Registry();
+                    gbd.lib.applyExample(reg, id{1});
+                end
+                ectx = EngineStubContext(reg);
+                engine = gbd.tools.design.EnginePage(uipanel(fig, 'Position', [0 0 1180 760]), ectx);
+                ectx.Page = engine;
+                for lang = {'tr', 'en'}
+                    ectx.Lang = lang{1};
+                    relabel(engine);
+                    refresh(ectx);
+                    for t = unique(visibleTexts(engine.Root))
+                        verifyShown(tc, t{1}, lang{1}, sprintf('Engine %s (%s): %s', id{1}, lang{1}, t{1}));
+                    end
+                end
+            end
+            % the status line, after a run and after a failed one
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            app = GearboxDesigner('Visible', 'off', 'HistoryFile', fullfile(folder, 'history.mat'), ...
+                'SettingsFile', fullfile(folder, 'settings.json'), 'RecoveryFolder', fullfile(folder, 'recovery'));
+            tc.addTeardown(@delete, app);
+            C = designCases();
+            for c = C(ismember({C.name}, {'no design', 'prop moment', 'conflict'}))
+                run = gbd.run(c.inputs);
+                app.RunFcn = @(varargin) run;
+                enterStudy(app);
+                compute(app);
+                for lang = {'tr', 'en'}
+                    setLanguage(app, lang{1});
+                    verifyShown(tc, app.StatusLabel.Text, lang{1}, ...
+                        sprintf('status %s (%s): %s', c.name, lang{1}, app.StatusLabel.Text), {run.trace.id});
+                end
+                setLanguage(app, 'tr');
+            end
+            % the message of a failed check of a shared step (gbd.trace.checkMessage), as
+            % the status line and the card show it
+            S = studyRegistry().toStruct();
+            S.M_tip_cruise = 0.9;
+            E = gbd.arch.sharedEntries(S, gbd.arch.m1.toLegacyInputs(S));
+            [msg.tr, msg.en] = gbd.trace.checkMessage(E(strcmp({E.id}, 'derived.tip')));
+            for lang = {'tr', 'en'}
+                verifyShown(tc, gbd.ui.prose(msg.(lang{1}), 'plain'), lang{1}, msg.(lang{1}), {E.id});
+                verifyHtml(tc, gbd.ui.prose(msg.(lang{1}), 'html'), lang{1}, msg.(lang{1}), {E.id});
+            end
+        end
+
         function testInfiniteTraceValueReadsWithItsReason(tc)
             % an infinite value of the calculation trace in the entry the trace page and
-            % the report draw (gbd.report.entryHtml) and in the report (gbd.report.writeHtml):
-            % ∞ (numHtml) with its reason in the reader's language, read with the cause of
-            % the run (gbd.ui.resultCause; a design run has no zero load), never the text
-            % Inf; its check is neither passed nor failed but not evaluated, its reason in
-            % the badge's tooltip
+            % the report draw (gbd.report.entryHtml), in the report (gbd.report.writeHtml),
+            % in the workbook (gbd.report.writeWorkbook) and in the tree of the trace page:
+            % ∞ with its reason in the reader's language, read with the cause of the run
+            % (gbd.ui.resultCause; a design run has no zero load), never the text Inf; its
+            % check is neither passed nor failed but not evaluated (gbd.trace.checkStates),
+            % its reason in the badge's tooltip, its node marked – (neither ✓ nor ✗)
             res = gbd.run(gbd.lib.studyCase());
             tc.assertTrue(res.ok);
             tc.assertEqual(gbd.ui.resultCause(res), 'unbounded');
-            k = find(arrayfun(@(e) ~isempty(e.checks) && any(cellfun(@(v) isnumeric(v) && isscalar(v), ...
-                e.outputs.value)), res.trace), 1);
+            inWorkbook = {'stage1', 'stage2', 'layout.shafts', 'layout.critical', 'layout.bearings', 'mass'};
+            k = find(arrayfun(@(e) ismember(e.id, inWorkbook) && numel(e.checks) == 1 && ...
+                any(cellfun(@(v) isnumeric(v) && isscalar(v), e.outputs.value)), res.trace), 1);
+            tc.assertNotEmpty(k);
             e = res.trace(k);
-            r = find(cellfun(@(v) isnumeric(v) && isscalar(v), e.outputs.value), 1);
-            e.outputs.value{r} = Inf;
+            r = find(cellfun(@(v) isnumeric(v) && isscalar(v), e.outputs.value), 2);
+            e.outputs.value{r(1)} = Inf;
+            minus = numel(r) > 1;                   % a second value, -Inf, where there is one
+            if minus
+                e.outputs.value{r(2)} = -Inf;
+            end
             e.checks(1).value = Inf;
             res.trace(k) = e;
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
@@ -444,20 +601,42 @@ classdef NotationTest < matlab.unittest.TestCase
                 zero = ['∞ (' gbd.ui.str('value_cause_zero_load', L) ')'];
                 html = gbd.report.entryHtml(e, k, L, [], 'lang', 'Steps', {res.trace.id}, ...
                     'Cause', gbd.ui.resultCause(res));
-                tc.verifyEqual(count(html, unbounded), 2, L);        % the output and the check
+                tc.verifyEqual(count(html, unbounded), 2 + minus, L); % the outputs and the check
                 tc.verifySubstring(html, ['<span class="badge na" title="' ...
                     gbd.ui.str('value_reason_unbounded', L) '">' gbd.ui.str('page_state_not_evaluated', L)], L);
                 verifyHtml(tc, html, L, [L ' entry']);
                 % a zero load reads as such (a calculator's result, gbd.ui.resultCause)
                 html = gbd.report.entryHtml(e, k, L, [], 'lang', 'Cause', 'zero_load');
                 tc.verifyEqual(count(html, zero), 2, L);
-                tc.verifyFalse(contains(html, unbounded), L);
+                % -∞ is no zero load: it reads unbounded whatever the cause
+                tc.verifyEqual(count(html, unbounded), double(minus), L);
                 file = gbd.report.writeHtml(res, fullfile(folder, ['infinite_' L]), L);
                 html = fileread(file);
                 tc.verifyGreaterThanOrEqual(count(html, unbounded), 2, L);
                 tc.verifySubstring(html, gbd.ui.str('page_state_not_evaluated', L), L);
                 verifyHtml(tc, html, L, [L ' report']);
+                % the workbook: the value as text, the check's result not evaluated
+                file = gbd.report.writeWorkbook(fullfile(folder, ['infinite_' L '.xlsx']), res, [], L);
+                cells = {};
+                for sheet = reshape(sheetnames(file), 1, [])
+                    C = readcell(file, 'Sheet', sheet{1});
+                    cells = [cells, reshape(C(cellfun(@(x) ischar(x) || isstring(x), C)), 1, [])]; %#ok<AGROW>
+                end
+                cells = cellfun(@char, cells, 'UniformOutput', false);
+                tc.verifyGreaterThanOrEqual(nnz(strcmp(cells, unbounded)), 2, L);
+                tc.verifyTrue(any(strcmp(cells, gbd.ui.str('page_state_not_evaluated', L))), L);
+                tc.verifyFalse(any(strcmp(cells, 'Inf')), L);
             end
+            % the tree of the Calculation trace page
+            fig = uifigure('Visible', 'off');
+            tc.addTeardown(@() delete(fig));
+            ctx = StubContext();
+            ctx.Result = res;
+            trace = gbd.tools.design.TracePage(uipanel(fig), ctx);
+            render(trace, res, false);
+            nodes = findall(trace.Root, 'Type', 'uitreenode');
+            node = nodes([nodes.NodeData] == k);
+            tc.verifyTrue(startsWith(node.Text, '–'), node.Text);
         end
     end
 end
@@ -554,7 +733,7 @@ function C = designCases()
 % automatic runs), three edge cases of the study: no design within a mass limit of
 % 1 kg (a failed run and its message), the smallest loads the inputs allow (50 kW,
 % 100 N thrust) and a flat rating (the power the aircraft needs below the engine's),
-% and two runs whose design warnings carry symbols.
+% two runs whose design warnings carry symbols and a run of inputs in conflict.
 % Each has a name, its inputs (a registry or a struct for gbd.run), whether it gives a
 % design ([] for an example: as it comes, a design or the message of none) and whether
 % its report and workbook are written too (the images of a report take the time).
@@ -587,6 +766,35 @@ S = gbd.lib.studyCase();
 [S.D_prop_m, S.prop_mass_kg, S.prop_Ip_kgm2, S.prop_blades] = deal(1.5, 8, 0.5, 3);
 [S.thrust_N, S.V_cruise_kmh, S.h_cruise_m, S.prop_config] = deal(1000, 300, 3000, 'tractor');
 C(end + 1) = struct('name', 'prop moment', 'inputs', S, 'ok', true, 'report', true);
+% inputs in conflict: the continuous power above the take-off power
+S = gbd.lib.studyCase();
+S.P_MC_kW = S.P_TO_kW + 100;
+C(end + 1) = struct('name', 'conflict', 'inputs', S, 'ok', false, 'report', false);
+end
+
+function [C, sources] = withoutSources(C, lang)
+% A sheet of the workbook without its source columns, where a file of the earlier study
+% may be cited: below each cell that heads a column of sources (html_source), that
+% column's text cells are taken out into sources, which the caller checks for their
+% notation alone.
+head = gbd.ui.str('html_source', lang);
+[r, c] = find(cellfun(@(x) (ischar(x) || isstring(x)) && strcmp(char(x), head), C));
+sources = {};
+for k = 1:numel(r)
+    for j = r(k) + 1:size(C, 1)
+        if ischar(C{j, c(k)}) || isstring(C{j, c(k)})
+            sources{end + 1} = char(C{j, c(k)}); %#ok<AGROW>
+            C{j, c(k)} = missing;
+        end
+    end
+end
+end
+
+function noteDrawn(f, ~)
+% Notes the texts of figure f as it is deleted (figureTexts), for testDesignTexts.
+[plain, tex] = figureTexts(f);
+setappdata(groot, 'NotationTestDrawn', [getappdata(groot, 'NotationTestDrawn'), ...
+    {struct('plain', {plain}, 'tex', {tex})}]);
 end
 
 function H = historyOf(res)
@@ -603,19 +811,52 @@ H = struct('no', 1, 'time', now, 'id', 'x', 'inputs', struct('values', res.param
     'summary', s, 'result', []);
 end
 
-function verifyHtml(tc, html, lang, what)
-% An HTML part a reader sees: its code font (file citations) and style left out, its
-% cells apart, then as text.
+function verifyHtml(tc, html, lang, what, steps)
+% An HTML part a reader sees: its source places (the source cells, the reference and
+% source-note lines) left out, where a file of the earlier study may be cited; then no
+% such file anywhere else, not even in code font (Hamit's decision); then its code font
+% (the other citations) and style left out, its cells apart, as text.
+if nargin < 5
+    steps = {};
+end
+html = regexprep(html, '<td class="src">.*?</td>|<p class="ref">.*?</p>', '');
+[~, found] = gbd.report.citationWords(textOf(regexprep(html, '<style>.*?</style>', '')), lang);
+tc.verifyEmpty(found, [what ': a file of the earlier study outside a source place']);
 html = regexprep(html, '<code>.*?</code>|<style>.*?</style>', '');
 html = regexprep(html, '</?(td|th|p|li|h\d|div|span|tr|pre)[^>]*>', ' ');
-verifyShown(tc, textOf(html), lang, what);
+verifyShown(tc, textOf(html), lang, what, steps);
 end
 
-function verifyShown(tc, text, lang, what)
+function verifyShown(tc, text, lang, what, steps)
 % A text a reader sees in lang: no underscore of a symbol, no Inf, no parameter id, no
-% code name of the app and no step of the trace by its id.
+% code name of the app and no step of the trace by its id: a dotted one anywhere, and
+% each of steps, the ids of the run's traces (stepLeaks).
+if nargin < 5
+    steps = {};
+end
 tc.verifyEmpty(notationLeaks(text), what);
+[~, found] = gbd.report.citationWords(text, lang);   % cited only in a source place
+tc.verifyEmpty(found, what);
 tc.verifyEmpty(rawIds(text, lang), what);
 tc.verifyEmpty(regexp(text, ['(?<![\w.])(gbd\.\w[\w.]*|(arch|derived|layout|teeth)\.[a-z]+)' ...
     '(?![\w])'], 'match'), what);
+tc.verifyEmpty(stepLeaks(text, steps), what);
+end
+
+function leaks = stepLeaks(text, steps)
+% The ids of steps a text names its steps by: one with a dot, a digit or an underscore
+% (stage1) as a word anywhere; one of letters only (select, mass), which is also a word
+% of the language, in parentheses alone or first in a list, "(select)", "(mass, …",
+% or before the title of its step in parentheses, "mass (Kütle dökümü)" (not "the
+% accessory mass (6 kg)").
+leaks = {};
+for id = reshape(unique(steps), 1, [])
+    name = regexptranslate('escape', id{1});
+    if isempty(regexp(id{1}, '[._\d]', 'once'))
+        pattern = ['(?<=\()' name '(?=[),])|(?<![\w.])' name '(?= \([A-ZÇĞİÖŞÜ])'];
+    else
+        pattern = ['(?<![\w.])' name '(?![\w.])'];
+    end
+    leaks = [leaks, regexp(text, pattern, 'match')]; %#ok<AGROW>
+end
 end

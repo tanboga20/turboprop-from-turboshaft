@@ -2642,8 +2642,8 @@ classdef GearboxDesigner < matlab.apps.AppBase
                 [group, decimal] = deal(',', '.');
             end
             between = regexp(typed, ['(?<=\d)' regexptranslate('escape', group) '(?=\d)'], 'start');
-            if isempty(between) || ~any(x < d.lo | x > d.hi)
-                return
+            if isempty(between) || ~any(x < d.lo | x > d.hi) || ~all(isfinite(x))
+                return                      % an infinite reading has no digits to show
             end
             read = strjoin(arrayfun(@(v) strrep(gbd.ui.fmt(v, app.Lang, 'Significant', 15), group, ''), ...
                 x, 'UniformOutput', false), ' ');
@@ -3630,8 +3630,8 @@ try
     end
     s.mass = double(L.mass.total);          % before anything of the architecture
     d = gbd.arch.byCode(res.catalog, res.arch).describe(L, 'tr');
-    counts = regexp(d.teeth, '·\s*N[₀-₉]* = (\d+)', 'tokens');
-    teeth = strtrim(regexprep(d.teeth, '\s*·\s*N[₀-₉]* = \d+', ''));
+    counts = regexp(d.teeth, '·\s*N(?:_\d+)? = (\d+)', 'tokens');
+    teeth = strtrim(regexprep(d.teeth, '\s*·\s*N(?:_\d+)? = \d+', ''));
     N = NaN;
     if isscalar(counts)
         N = str2double(counts{1}{1});

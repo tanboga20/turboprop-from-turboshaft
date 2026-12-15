@@ -195,8 +195,8 @@ classdef M3Test < matlab.unittest.TestCase
             d = defs(strcmp({defs.id}, 'offset_min_mm'));
             res = gbd.run(ct7Like('offset_min_mm', 2000));
             tc.verifyFalse(res.ok);
-            tc.verifySubstring(res.message_en, [d.label_en ' offset_min = 2,000.00 mm → decrease it: at most ']);
-            tc.verifySubstring(res.message, [d.label_tr ' offset_min = 2.000,00 mm → düşürün: en çok ']);
+            tc.verifySubstring(res.message_en, [d.label_en ' = 2,000.00 mm → decrease it: at most ']);
+            tc.verifySubstring(res.message, [d.label_tr ' = 2.000,00 mm → düşürün: en çok ']);
             X = regexp(res.message_en, 'at most ([\d,]+\.\d\d) mm', 'tokens', 'once');
             tc.assertNotEmpty(X, res.message_en);
             X = gbd.ui.parseNum(X{1}, 'en');
@@ -437,8 +437,8 @@ classdef M3Test < matlab.unittest.TestCase
                 d = gbd.arch.m3.describe(L, lang{1});
                 T = gbd.ui.str(lang{1});
                 tc.verifyEqual({d.name, d.short}, {T.arch_M3_name, T.arch_M3_short});
-                teeth = sprintf('z₁/z₂ = %d/%d · z₃/z₄ = %d/%d', L.t.z1, L.t.z2, L.t.z3, L.t.z4);
-                modules = sprintf('m₁ = %s mm · m₂ = %s mm', gbd.ui.fmt(L.s1.mn, lang{1}, 'Decimals', 2), ...
+                teeth = sprintf('z_1/z_2 = %d/%d · z_3/z_4 = %d/%d', L.t.z1, L.t.z2, L.t.z3, L.t.z4);
+                modules = sprintf('m_1 = %s mm · m_2 = %s mm', gbd.ui.fmt(L.s1.mn, lang{1}, 'Decimals', 2), ...
                     gbd.ui.fmt(L.s2.mn, lang{1}, 'Decimals', 2));
                 tc.verifyEqual({d.teeth, d.modules, d.line}, {teeth, modules, [teeth ' · ' modules]});
                 tc.verifyEqual([d.offset, d.ratio], [L.g.e, L.t.i]);

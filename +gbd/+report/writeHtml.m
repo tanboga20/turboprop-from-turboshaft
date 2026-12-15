@@ -92,7 +92,7 @@ for k = 1:numel(E)
         'Steps', {E.id}, 'Cause', gbd.ui.resultCause(res)); %#ok<AGROW>
 end
 for c = hidden
-    body{end + 1} = candidateSection(c, lang, T, folder); %#ok<AGROW>
+    body{end + 1} = candidateSection(c, res, lang, T, folder); %#ok<AGROW>
 end
 body{end + 1} = sprintf('<footer>%s</footer>\n', esc(T.html_footer));
 html = [sprintf(['<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n' ...
@@ -146,13 +146,8 @@ rows = cell(1, numel(W));
 for k = 1:numel(W)
     w = W(k);
     field = '—';
-    d = defs(strcmp({defs.id}, w.field));
-    if ~isempty(d)
-        field = esc(d.(['label_' lang]));
-        symbol = gbd.ui.sym(d.id, 'html');
-        if ~isempty(symbol)
-            field = sprintf('%s (%s)', field, symbol);
-        end
+    if any(strcmp({defs.id}, w.field))
+        field = gbd.ui.symbolHtml(w.field, lang);      % its label and symbol, escaped
     end
     rows{k} = sprintf(['<tr class="%s"><td><span class="badge %s">%s</span></td><td>%s</td>' ...
         '<td>%s</td><td>%s</td></tr>\n'], w.severity, w.severity, ...
@@ -163,6 +158,12 @@ s = sprintf(['<section class="card" id="design-warnings">\n<h2>%s</h2>\n<table>\
     '<th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead>\n<tbody>\n%s</tbody>\n</table>\n' ...
     '</section>\n'], esc(T.design_result_warnings), esc(T.page_col_severity), ...
     esc(T.page_col_message), esc(T.page_col_action), esc(T.page_col_field), [rows{:}]);
+end
+
+function s = numberHtml(x, lang)
+% A number of a table of the report (numHtml, a decimal point), an infinite one as ∞
+% with its reason in lang (infReason), never Inf.
+s = [numHtml(x, @pointText) esc(infReason(x, lang, 'unbounded'))];
 end
 
 function s = prose(text)
@@ -201,7 +202,7 @@ for k = 1:numel(C)
     rows{k} = sprintf(['<tr%s><td>%s</td><td>%s</td><td>%s</td><td class="num">%s</td>' ...
         '<td class="num">%s</td><td class="num">%s</td><td class="unit">kg</td><td>%s</td><td>%s</td></tr>\n'], ...
         shown, code, prose(nameOf(c, res, lang)), esc(T.(['arch_status_' c.status])), ...
-        numHtml(c.rank, @pointText), numHtml(c.mass, @pointText), numHtml(c.mass - m_min, @pointText), ...
+        numberHtml(c.rank, lang), numberHtml(c.mass, lang), numberHtml(c.mass - m_min, lang), ...
         esc(gbd.arch.labelWord(c.code, lang)), prose(gbd.arch.reasonText(c, lang)));
 end
 s = sprintf(['<section class="card" id="arch-compare">\n<h2>%s</h2>\n<table>\n%s\n<tbody>\n%s' ...
@@ -256,9 +257,9 @@ for k = 1:height(R)
     rows{k} = sprintf(['<tr><td>%s</td><td>%s</td><td class="num">%s</td><td>%s</td><td class="num">%s</td>' ...
         '<td class="num">%s</td><td class="unit">%s</td><td class="num">%s</td><td>%s</td>' ...
         '<td class="src">%s</td></tr>\n'], esc(name), esc(T.(['val_run_' char(R.run(k))])), ...
-        numHtml(R.stage(k), @pointText), esc(T.(['val_q_' char(R.quantity(k))])), ...
-        numHtml(R.published(k), @pointText), numHtml(R.app(k), @pointText), esc(R.unit(k)), ...
-        numHtml(R.deviation_pct(k), @pointText), esc(result), prose(src));
+        numberHtml(R.stage(k), lang), esc(T.(['val_q_' char(R.quantity(k))])), ...
+        numberHtml(R.published(k), lang), numberHtml(R.app(k), lang), esc(R.unit(k)), ...
+        numberHtml(R.deviation_pct(k), lang), esc(result), prose(src));
 end
 s = sprintf('%s<table>\n%s\n<tbody>\n%s</tbody>\n</table>\n<p class="muted">%s</p>\n</section>\n', ...
     head, cols, [rows{:}], prose(T.html_validation_note));
@@ -284,7 +285,7 @@ C = res.candidates(ismember({res.candidates.status}, {'ranked', 'failed'}) ...
 C = reshape(C, 1, []);
 end
 
-function s = candidateSection(c, lang, T, folder)
+function s = candidateSection(c, res, lang, T, folder)
 % The section of candidate c, which the page does not show: its state as the summary
 % writes it, then its own trace entries with the ids of their sections prefixed and its
 % own formula images.
@@ -294,7 +295,7 @@ parts = {sprintf('<section id="cand-%s">\n<div class="card">\n<h2>%s</h2>\n<p cl
 for k = 1:numel(E)
     parts{end + 1} = gbd.report.entryHtml(E(k), k, lang, formulaImage(E(k), k, folder, lower(c.code)), ...
         'point', 'IdPrefix', ['cand-' c.code '-'], 'Steps', {c.trace.id}, ...
-        'Cause', gbd.ui.resultCause(res)); %#ok<AGROW>
+        'OtherSteps', {res.trace.id}, 'Cause', gbd.ui.resultCause(res)); %#ok<AGROW>
 end
 if isempty(E)
     parts{end + 1} = sprintf('<section class="card">\n<p class="muted">%s</p>\n</section>\n', ...
@@ -383,7 +384,7 @@ for j = 1:numel(R)
     elseif isnan(r.value)
         [value, cls] = deal(esc(r.none), 'txt');
     else
-        [value, cls] = deal(pointText(r.value), 'num');
+        [value, cls] = deal(numberHtml(r.value, lang), 'num');
     end
     rows{j} = sprintf('<tr><td>%s</td><td class="%s">%s</td><td class="unit">%s</td></tr>\n', ...
         prose(r.label), cls, value, esc(r.unit));
@@ -403,7 +404,7 @@ end
 items = cell(1, numel(E));
 for k = 1:numel(E)
     items{k} = sprintf('<li><a href="#%s">%s</a> %s</li>\n', esc(E(k).id), ...
-        prose(E(k).(['title_' lang])), verdict(E(k).checks, T));
+        prose(E(k).(['title_' lang])), verdict(E(k).checks, T, lang));
 end
 s = sprintf('<nav class="card">\n<h2>%s</h2>\n<ol>\n%s</ol>\n</nav>\n', esc(T.html_steps), [items{:}]);
 end
@@ -427,14 +428,19 @@ info = imfinfo(png);
 img = struct('src', ['img/' name], 'width', round(info.Width / 2));
 end
 
-function s = verdict(checks, T)
-% Badge of an entry in the list of steps.
-if isempty(checks)
-    s = sprintf('<span class="badge none">%s</span>', esc(T.html_no_checks_short));
-elseif all([checks.pass])
-    s = sprintf('<span class="badge pass">%s</span>', esc(T.html_pass));
-else
-    s = sprintf('<span class="badge fail">%s</span>', esc(T.html_fail));
+function s = verdict(checks, T, lang)
+% Badge of an entry in the list of steps (gbd.trace.checkStates): a check not evaluated
+% (an infinite value) is neither passed nor failed.
+[~, ~, v] = gbd.trace.checkStates(checks);
+switch v
+    case 'none'
+        s = sprintf('<span class="badge none">%s</span>', esc(T.html_no_checks_short));
+    case 'pass'
+        s = sprintf('<span class="badge pass">%s</span>', esc(T.html_pass));
+    case 'fail'
+        s = sprintf('<span class="badge fail">%s</span>', esc(T.html_fail));
+    otherwise
+        s = sprintf('<span class="badge na">%s</span>', esc(gbd.ui.str('page_state_not_evaluated', lang)));
 end
 end
 

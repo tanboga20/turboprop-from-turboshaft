@@ -40,9 +40,11 @@ s = [parts{:}];
 end
 
 function s = symbols(text, html)
-% A part of the text without citations: its TeX symbols with braces by gbd.ui.sym, the
-% rest typeset (HTML) or its trace symbols in plain form.
-[tex, at, to] = regexp(text, '(?<![\w\\])\\?[A-Za-zα-ωΑ-Ω]{1,3}_\{[^{}]*\}', 'match', 'start', 'end');
+% A part of the text without citations: its TeX symbols with braces (C_{0,req}, and a
+% command of any length, \sigma_{H,lim}, \Delta_{i}) by gbd.ui.sym, the rest typeset
+% (HTML) or its trace symbols in plain form.
+[tex, at, to] = regexp(text, '(?<![\w\\])(\\[A-Za-z]+|[A-Za-zα-ωΑ-Ω]{1,3})_\{[^{}]*\}', ...
+    'match', 'start', 'end');
 parts = cell(1, 2 * numel(tex) + 1);
 from = 1;
 for k = 1:numel(tex)
@@ -55,24 +57,44 @@ s = [parts{:}];
 end
 
 function s = rest(text, html)
-% The text between TeX symbols. A word with an underscore that is no trace symbol of one
-% or two letters (axis_ok,M0, n_hunt_1, offset_min; a parameter id, its own symbol) and
-% the subscript of a group, ')_j', go through gbd.ui.sym; the rest is typeset (HTML) or
+% The text between TeX symbols. A word with an underscore that is a symbol but no trace
+% symbol of one subscript (n_hunt_1, axis_ok,M0: gbd.ui.knownSymbol) and the subscript
+% of a group, ')_j', go through gbd.ui.sym; any other word with an underscore (an id, a
+% name of code: engine_id, study_t700) stays exactly as written, so that it shows, the
+% guard of the tests finds it and its source is fixed; the rest is typeset (HTML) or
 % has each trace symbol with an underscore in its plain form.
-L = 'A-Za-zα-ωΑ-Ω';
+L = 'A-Za-zα-ωΑ-Ωçğıöşü';                      % a Turkish subscript too: R_iç
 word = ['(?<![' L '0-9_])[' L '][' L '0-9]*(_[' L '0-9]+(,[' L '0-9]+)*)+(?![' L '0-9_])|(?<=\))_[' L '0-9]+'];
 [tok, at, to] = regexp(text, word, 'match', 'start', 'end');
 symbol = ['^' gbd.trace.symbolPattern() '$'];
 parts = {};
 from = 1;
 for k = 1:numel(tok)
-    if isempty(regexp(tok{k}, symbol, 'once')) || tok{k}(1) == '_'
-        parts{end + 1} = [line(text(from:at(k) - 1), html) wordOf(tok{k}, html)]; %#ok<AGROW>
-        from = to(k) + 1;
+    if ~isempty(regexp(tok{k}, symbol, 'once')) && tok{k}(1) ~= '_'
+        continue                            % a trace symbol: typeset with the rest
     end
+    shown = '';
+    if tok{k}(1) == '_' || gbd.ui.knownSymbol(tok{k})
+        shown = wordOf(tok{k}, html);
+    end
+    if ~isempty(shown)
+        parts{end + 1} = [line(text(from:at(k) - 1), html) shown]; %#ok<AGROW>
+    else                                    % no symbol: as written
+        parts{end + 1} = [line(text(from:at(k) - 1), html) asWritten(tok{k}, html)]; %#ok<AGROW>
+    end
+    from = to(k) + 1;
 end
 parts{end + 1} = line(text(from:end), html);
 s = [parts{:}];
+end
+
+function s = asWritten(tok, html)
+% A word that is no symbol, as written (escaped in HTML).
+if html
+    s = gbd.ui.esc(tok);
+else
+    s = tok;
+end
 end
 
 function s = wordOf(tok, html)

@@ -10,10 +10,10 @@ function d = describe(L, lang)
 %     short    short name, the row arch_M3_short, as the architecture's choice in the
 %              app reads
 %     teeth    the tooth counts of the two stages, the first (input pinion, idler gear)
-%              first, in symbols the same in both languages: 'z₁/z₂ = 23/61 · z₃/z₄ =
+%              first, in symbols the same in both languages: 'z_1/z_2 = 23/61 · z_3/z_4 =
 %              19/77'
 %     modules  the normal module of each stage with two decimals in the number format of
-%              lang (gbd.ui.fmt): 'm₁ = 2,00 mm · m₂ = 3,00 mm' in Turkish
+%              lang (gbd.ui.fmt): 'm_1 = 2,00 mm · m_2 = 3,00 mm' in Turkish
 %     offset   the axis offset e of the propeller axis from the engine axis [mm]
 %              (gbd.arch.m3.offset)
 %     ratio    the overall ratio i = (z2/z1)(z4/z3) of the design [–]
@@ -22,8 +22,8 @@ function d = describe(L, lang)
 
 T = gbd.ui.str(lang);
 t = L.t;
-teeth = sprintf('z₁/z₂ = %d/%d · z₃/z₄ = %d/%d', t.z1, t.z2, t.z3, t.z4);
-modules = sprintf('m₁ = %s mm · m₂ = %s mm', gbd.ui.fmt(L.s1.mn, lang, 'Decimals', 2), ...
+teeth = sprintf('z_1/z_2 = %d/%d · z_3/z_4 = %d/%d', t.z1, t.z2, t.z3, t.z4);
+modules = sprintf('m_1 = %s mm · m_2 = %s mm', gbd.ui.fmt(L.s1.mn, lang, 'Decimals', 2), ...
     gbd.ui.fmt(L.s2.mn, lang, 'Decimals', 2));
 d = struct('name', T.arch_M3_name, 'short', T.arch_M3_short, 'teeth', teeth, 'modules', modules, ...
     'offset', L.g.e, 'ratio', t.i, 'line', [teeth ' · ' modules]);

@@ -309,7 +309,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyTrue(matches(t.time(1), regexpPattern('\d\d\.\d\d\.\d{4} \d\d:\d\d:\d\d')), t.time(1));
             tc.verifyEqual(t.inputs(1), "895 kW · 22.000 → 1.700 rpm · i = 12,941");
             tc.verifyEqual(t.arch(1), "M1 (" + gbd.ui.str('ui_hist_forced', 'tr') + ")");
-            tc.verifyEqual(t.teeth(1), "z₁/z₂ = 31/112 · zs/zp/zr = 39/31/101");
+            tc.verifyEqual(t.teeth(1), "z1/z2 = 31/112 · zs/zp/zr = 39/31/101");
             tc.verifyEqual([t.N(1), t.mass(1)], ["5", "78,71"]);
             tc.verifyEqual(t.state(1), string(gbd.ui.str('ui_hist_ok', 'tr')));
             % a run without a design is kept as well, with its message; newest first
@@ -690,27 +690,39 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(states(app.StepPanels, 'Enable'), {'on', 'on', 'on'});
             tc.verifyEmpty(getConflicts(app));
             tc.verifyTrue(isComputeEnabled(app));
-            % the source in the tooltip names the example, or the library row it took, in
-            % the language of the interface: in English the English source of its row, so
-            % no tooltip of an input shows a Turkish sentence
+            % the source in the tooltip names the example, or the library row it took, by
+            % its name (as the report does, gbd.report.sourceText), in the language of the
+            % interface: in English the English source of its row, so no tooltip of an
+            % input shows a Turkish sentence; no tooltip names a parameter by its id
             E = gbd.lib.engines();
             P = gbd.lib.propellers();
             row = X(X.example == "ct7_9" & X.param == "axis_layout", :);
+            name = @(lang) X.value(X.example == "ct7_9" & X.param == "name_" + lang);
             tip = @(id) strjoin(cellstr(app.Fields.(id).Tooltip), newline);
-            tc.verifySubstring(tip('axis_layout'), sprintf('%s: örnek: ct7_9 (%s)', ...
-                gbd.ui.str('ui_tip_source', 'tr'), row.source));
-            tc.verifySubstring(tip('P_TO_kW'), sprintf('%s: kütüphane: ct7_9 (%s)', ...
-                gbd.ui.str('ui_tip_source', 'tr'), E.source(E.id == "ct7_9")));
+            tc.verifySubstring(tip('axis_layout'), sprintf('%s: örnek: %s (%s)', ...
+                gbd.ui.str('ui_tip_source', 'tr'), name('tr'), row.source));
+            tc.verifySubstring(tip('P_TO_kW'), sprintf('%s: kütüphane: %s (%s)', ...
+                gbd.ui.str('ui_tip_source', 'tr'), E.name_tr(E.id == "ct7_9"), E.source(E.id == "ct7_9")));
+            % the field by its label, symbol and unit, never by its id (Hamit's decision)
+            tc.verifyTrue(startsWith(tip('P_TO_kW'), 'Kalkış gücü (PTO, kW)'), tip('P_TO_kW'));
+            tc.verifyFalse(contains(tip('P_TO_kW'), 'P_TO_kW'));
             setLanguage(app, 'en');
-            tc.verifySubstring(tip('axis_layout'), sprintf('%s: example: ct7_9 (%s)', ...
-                gbd.ui.str('ui_tip_source', 'en'), row.source_en));
-            tc.verifySubstring(tip('P_TO_kW'), sprintf('%s: library: ct7_9 (%s)', ...
-                gbd.ui.str('ui_tip_source', 'en'), E.source_en(E.id == "ct7_9")));
-            tc.verifySubstring(tip('D_prop_m'), sprintf('%s: library: hc_e5b5_e12902 (%s)', ...
-                gbd.ui.str('ui_tip_source', 'en'), P.source_en(P.id == "hc_e5b5_e12902")));
+            tc.verifySubstring(tip('axis_layout'), sprintf('%s: example: %s (%s)', ...
+                gbd.ui.str('ui_tip_source', 'en'), name('en'), row.source_en));
+            tc.verifySubstring(tip('P_TO_kW'), sprintf('%s: library: %s (%s)', ...
+                gbd.ui.str('ui_tip_source', 'en'), E.name_en(E.id == "ct7_9"), E.source_en(E.id == "ct7_9")));
+            tc.verifySubstring(tip('D_prop_m'), sprintf('%s: library: %s (%s)', ...
+                gbd.ui.str('ui_tip_source', 'en'), P.name_en(P.id == "hc_e5b5_e12902"), ...
+                P.source_en(P.id == "hc_e5b5_e12902")));
+            tc.verifyTrue(startsWith(tip('P_TO_kW'), 'Take-off power (PTO, kW)'), tip('P_TO_kW'));
             defs = gbd.params.definitions();
-            for d = defs(~strcmp({defs.kind}, 'derived'))
-                tc.verifyEmpty(regexp(tip(d.id), '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), d.id);
+            for d = reshape(defs, 1, [])
+                if ~strcmp(d.kind, 'derived')
+                    tc.verifyEmpty(regexp(tip(d.id), '[ığşçöüİĞŞÇÖÜ]', 'match', 'once'), d.id);
+                end
+                if any(d.id == '_')        % an id that is no plain word (architecture is one)
+                    tc.verifyFalse(contains(tip(d.id), d.id), [d.id ': no id in its tooltip']);
+                end
             end
             setLanguage(app, 'tr');
             app.RunFcn = @(reg, varargin) gbd.run(reg, 'Catalog', stubCatalog(struct('code', 'S1')), varargin{:});
@@ -1521,7 +1533,9 @@ classdef AppTest < matlab.unittest.TestCase
             setLanguage(app, 'tr');
             choose(tc, app.Fields.engine_id, 'study_t700');
             tc.verifyEqual(app.Fields.P_TO_kW.Value, '895');
-            tc.verifySubstring(strjoin(cellstr(app.Fields.P_TO_kW.Tooltip), ' '), 'kütüphane: study_t700');
+            E = gbd.lib.engines();
+            tc.verifySubstring(strjoin(cellstr(app.Fields.P_TO_kW.Tooltip), ' '), ...
+                "kütüphane: " + E.name_tr(E.id == "study_t700"));
             choose(tc, app.PropellerDropDown, 'study_pc12');
             tc.verifyEqual(app.Fields.D_prop_m.Value, '2,67');
             tc.verifyEqual(app.Fields.prop_mass_kg.Value, '76,4');
@@ -1571,7 +1585,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual([nodes.NodeData], 1:numel(E));           % each node knows its entry
             html = app.TraceDetail.HTMLSource;                      % the first step is shown
             tc.verifySubstring(html, gbd.ui.prose(E(1).title_tr, 'html'));
-            tc.verifySubstring(html, gbd.ui.prose(gbd.report.sourceText(E(1).note_tr, 'tr', {E.id}), 'html'));
+            tc.verifySubstring(html, gbd.ui.prose(gbd.report.citationWords(gbd.report.sourceText(E(1).note_tr, 'tr', {E.id}), 'tr'), 'html'));
             tc.verifySubstring(html, 'src="data:image/png;base64,');  % its formula (texImage)
             % an optional parameter not given reads as a dash, not NaN
             tc.verifySubstring(html, '<td>T<sub>lim</sub></td><td class="num">—</td>');
@@ -1598,7 +1612,7 @@ classdef AppTest < matlab.unittest.TestCase
             end
             html = app.TraceDetail.HTMLSource;                      % step 6 again, in English
             tc.verifySubstring(html, gbd.ui.prose(E(6).title_en, 'html'));
-            tc.verifySubstring(html, gbd.ui.prose(gbd.report.sourceText(E(6).note_en, 'en', {E.id}), 'html'));
+            tc.verifySubstring(html, gbd.ui.prose(gbd.report.citationWords(gbd.report.sourceText(E(6).note_en, 'en', {E.id}), 'en'), 'html'));
             tc.verifySubstring(html, 'parameter: ');                % translated source prefixes
             tc.verifyFalse(contains(html, 'parametre: '));
             tc.verifyNotEmpty(regexp(html, english, 'once'));

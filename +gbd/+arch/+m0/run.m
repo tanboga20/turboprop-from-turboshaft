@@ -33,15 +33,18 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %       summary name when the selected set does not hunt;
 %     - each set sized at the design torque and the engine output speed, which drive the
 %       pinion directly: gbd.arch.stage.parallelSize(z1, z2, T_design, n_out, in,
-%       'helical');
+%       'helical', offset_min_mm): with the smallest axis offset given, from the first
+%       module whose centre distance reaches it (a heavier stage than the smallest
+%       passing one), else from the first module of the list;
 %     - the pinion shaft, the pinion midway between two rollers with a QJ, span
 %       b + span1_extra (b + 50 mm, as the first-stage shafts of legacy rgb_layout;
 %       gbd.arch.layout.gearShaft), and the propeller shaft that carries the gear
 %       (gbd.arch.layout.gearPropShaft, the gear's mass its disc);
 %     - a design is valid when the stage passes with a module of the list, both shafts
 %       find a diameter, the bearings of both keep DN <= DN_max and both shafts their
-%       critical speed margin (gbd.arch.layout.shaftFailure), as legacy rgb_search takes
-%       a design of M1;
+%       critical speed margin, as legacy rgb_search takes a design of M1, and the pinion
+%       and the gear fit on their shafts, a hub wall of h_rim = rim m_n below their root
+%       circles (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit);
 %     - its mass from the main dimensions (legacy rgb_mass, gbd.arch.layout.boxMass with
 %       the bearings of the pinion shaft) and a housing of stadium section around the two
 %       axes: a the centre distance, D_z = d_2 + 2 m_n + 30 (the gear's tip circle),
@@ -123,7 +126,7 @@ try
     if ~passed
         return
     end
-    [D, c] = search(sets, in);
+    [D, c] = search(sets, in, S.offset_min_mm);
     if isempty(D)
         [msg, msg_en] = gbd.arch.select.causes('M0', c, a.window);
         return
@@ -133,7 +136,7 @@ try
     [sel, L, who, empty, speed] = gbd.arch.select.apply(D, group, 1, lim, 'label_lightest_plv_stage1');
     auto = strcmp(char(S.architecture), 'auto');   % arch.select ranks the selected design
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {
-        @() stageEntry(in, L, who, a),              speed
+        @() stageEntry(in, L, who, a, lim.offset_min), speed
         @() shaftEntry(in, L),                      []
         @() bearingEntry(in, L),                    []
         @() criticalEntry(in, L),                   []
@@ -187,7 +190,7 @@ end
 sets = reshape(sets, 1, []);
 end
 
-function [D, c] = search(sets, in)
+function [D, c] = search(sets, in, e_min)
 % The valid designs of the tooth sets, in the order of the sets, and the count of the
 % causes that stop the others, each set at the first step it fails, with the best value
 % each cause reaches against its limit (gbd.arch.select.countCause, the causes of
@@ -195,20 +198,23 @@ function [D, c] = search(sets, in)
 % sets are sized again for it only when no set gives a valid design, and c is complete
 % then); shaft, the pinion shaft or the propeller shaft finds no diameter (its check at
 % the largest diameter); DN, a bearing of either above DN_max; critical, a critical
-% speed below its margin (gbd.arch.layout.shaftFailure).
-c = gbd.arch.select.countCause({'stage_gears', 'shaft', 'DN', 'critical'});
+% speed below its margin; fit, the pinion or the gear leaves too thin a hub wall on its
+% shaft (gbd.arch.layout.shaftFailure). e_min is offset_min_mm (NaN: not given), the
+% centre distance each stage is sized to reach (gbd.arch.stage.parallelSize).
+c = gbd.arch.select.countCause({'stage_gears', 'shaft', 'DN', 'critical', 'fit'});
 D = cell(1, 0);
 stopped = false(1, numel(sets));            % the sets no module of the stage passes
 for k = 1:numel(sets)
     t = sets(k);
-    s = gbd.arch.stage.parallelSize(t.z1, t.z2, in.T_PT, in.n_PT, in, 'helical');
+    s = gbd.arch.stage.parallelSize(t.z1, t.z2, in.T_PT, in.n_PT, in, 'helical', e_min);
     if isempty(s)
         stopped(k) = true;
         continue
     end
     [inp, itop] = pinionShaft(s, in);
     [prop, ptop] = propellerShaft(s, in);
-    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', inp, 'top', itop), prop, ptop, in);
+    gears = struct('name', {'1', '2'}, 'shaft', {'in', 'prop'}, 'd', {s.g.d1, s.g.d2}, 'm', s.mn);
+    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', inp, 'top', itop), prop, ptop, in, gears);
     if isempty(why)
         D{end + 1} = design(t, s, inp, prop, in); %#ok<AGROW>
     else
@@ -350,7 +356,9 @@ e = gbd.trace.entry('teeth.rules', ...
      'helical stage, 1–10); no limit rule of its own is needed.'], G{:});
 end
 
-function e = stageEntry(in, L, who, a)
+function e = stageEntry(in, L, who, a, e_min)
+% e_min is offset_min_mm (NaN: not given): the stage shows the module list it was sized
+% from (gbd.arch.stage.offsetModules).
 t = L.t;
 lead = {
     'z_1',         t.z1,         '–',    who
@@ -362,6 +370,7 @@ r = gbd.arch.m0.ranges();
 opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', gbd.arch.stage.helixAngle('helical'), ...
     'beta_src', 'varsayım: rgb_inputs.beta1', 'v_max', L.key.v_max, 'v_max_src', gbd.arch.entries.plvSource(), ...
     'floor', struct('name', 'z_1', 'value', t.z1, 'min', min(r.z1)), 'paths', a.paths);
+opt.modules = gbd.arch.stage.offsetModules(t.z1, t.z2, opt.beta, in.modules, e_min, L.s);
 v = gbd.ui.fmt(vMax(), 'tr');
 txt = gbd.arch.entries.parallelTexts(struct('stage', '1', 'name_tr', 'Kaçık helisel kademe', ...
     'name_en', 'Offset helical stage', ...
@@ -608,7 +617,8 @@ txt = gbd.arch.entries.texts('Tasarım seçimi', 'Design selection', ...
     [gbd.arch.entries.sharedNotes('limits', 'tr') ' Çevre hızı sınırı: v_1,k ≤ v_max,1 (D_v), helisel kademe, ' ...
      'v_max,1 = 200 m/s (NASA RP-1152, Tablo 1, PDF s. 9, dipnot a: uçak, yüksek hassasiyet). En ' ...
      'küçük eksen kaçıklığı: a_1,k ≥ offset_min (D_e; a_1 kademenin eksen aralığı; en küçük eksen kaçıklığı ' ...
-     'verilmediyse uygulanmaz, D_e = D_v). ' gbd.arch.entries.sharedNotes('counts', 'tr') ...
+     'verilmediyse uygulanmaz, D_e = D_v; verildiyse her kademe, eksen aralığı ona ulaşan ilk modülden ' ...
+     'boyutlandırılır). ' gbd.arch.entries.sharedNotes('counts', 'tr') ...
      '. Hunting diş M0''da kural değil, tercihtir: h_1 pinyon-çark ' ...
      'kavramasının hunting bayrağıdır (h = 1, diş sayılarının ortak böleni yok; teeth.rules); değerler ' ...
      'sözlük sırasıyla karşılaştırılır: önce hunting diş, sonra en küçük oran hatası, sonra kütle. Oran ' ...
@@ -618,7 +628,8 @@ txt = gbd.arch.entries.texts('Tasarım seçimi', 'Design selection', ...
     [gbd.arch.entries.sharedNotes('limits', 'en') ' The pitch line speed limit: v_1,k ≤ v_max,1 (D_v), a ' ...
      'helical stage, v_max,1 = 200 m/s (NASA RP-1152, Table 1, PDF p. 9, footnote a: aircraft, high ' ...
      'precision). The minimum axis offset: a_1,k ≥ offset_min (D_e; a_1 is the centre distance of ' ...
-     'the stage; not applied when the minimum axis offset is not given, D_e = D_v). ' ...
+     'the stage; not applied when the minimum axis offset is not given, D_e = D_v; when it is given, each ' ...
+     'stage is sized from the first module whose centre distance reaches it). ' ...
      gbd.arch.entries.sharedNotes('counts', 'en') '. Hunting ' ...
      'teeth are a preference of M0, not a rule: h_1 is the hunting flag of the pinion-gear mesh ' ...
      '(h = 1, no common divisor of the tooth counts; teeth.rules); the values are compared in ' ...

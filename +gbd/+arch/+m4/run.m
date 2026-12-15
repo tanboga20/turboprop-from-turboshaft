@@ -34,7 +34,9 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %       (gbd.arch.layout.propShaft), the same for every set;
 %     - a design is valid when the stage passes with a module of the list, both shafts
 %       find a diameter, the propeller shaft bearings keep DN <= DN_max and both shafts
-%       their critical speed margin, as legacy rgb_search takes a design of M1;
+%       their critical speed margin, as legacy rgb_search takes a design of M1, and the
+%       sun fits on the quill shaft with a hub wall of h_rim = rim m below its root circle
+%       (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit);
 %     - its mass from the main dimensions (legacy rgb_mass) and a cylindrical housing
 %       around the one axis: a = 0, D_z = D_h + 30, L_g = (b + 2 t_c + 30) + 200 (the
 %       carrier and propeller bearing zones of legacy rgb_layout without its first
@@ -156,9 +158,10 @@ function [D, c] = search(sets, in)
 % set gives a valid design, and c is complete then); shaft, the quill shaft or the
 % propeller shaft finds no diameter (its check at the largest diameter); DN, the
 % propeller shaft bearings above DN_max; critical, a critical speed below its margin
-% (the shaft furthest below it).
+% (the shaft furthest below it); fit, the sun leaves too thin a hub wall on the quill shaft
+% (gbd.arch.layout.gearFit).
 c = gbd.arch.select.countCause({'stage_gears', 'stage_gap', 'stage_L10', 'stage_s0', 'shaft', ...
-    'DN', 'critical'});
+    'DN', 'critical', 'fit'});
 [prop, top] = gbd.arch.layout.propShaft(in);   % the carrier gives the same shaft to every set
 D = cell(1, 0);
 stopped = false(1, numel(sets));            % the sets no module of the stage passes
@@ -171,7 +174,8 @@ for k = 1:numel(sets)
     end
     m_sun = rgb_mass('sun', in, s.ds, s.b);
     [quill, qtop] = gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, s.b + quillExtra(), m_sun, in);
-    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', quill, 'top', qtop), prop, top, in);
+    sun = struct('name', 's', 'shaft', 'in', 'd', s.ds, 'm', s.m);
+    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', quill, 'top', qtop), prop, top, in, sun);
     if isempty(why)
         D{end + 1} = design(t, s, quill, prop, m_sun, in); %#ok<AGROW>
     else

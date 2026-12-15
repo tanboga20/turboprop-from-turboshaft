@@ -22,6 +22,11 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %               with name ('z_1'), value and min, the smallest of its search range
 %     torque, speed  (optional) the names of the lead rows of the pinion torque and speed,
 %               'T_design' and 'n_out' by default
+%     modules   (optional) the module list the stage was sized from when it is not
+%               in.modules: the tail of it a stage was sized from to reach the smallest
+%               axis offset offset_min_mm (gbd.arch.stage.offsetModules, M0 and M1; the
+%               second stage of M3 stepped up to a heavier module); the row {m_n} and the
+%               words of the module choice then take it, its source naming offset_min_mm
 %     paths     (optional) the number of power paths the torque of the stage takes, as the
 %               architecture has them (gbd.arch.catalog, paths): with one path the source of
 %               K_gamma and the item of the contact stress say that there is no load to
@@ -55,6 +60,11 @@ function e = parallelStage(id, txt, lead, s, in, opt)
 %   the architecture's own items.
 
 st = opt.stage;
+msrc = 'varsayım: rgb_inputs.modules (ISO 54)';
+if isfield(opt, 'modules') && ~isequal(opt.modules, in.modules)   % sized from a heavier module up
+    in.modules = opt.modules;
+    msrc = [msrc '; ' gbd.ui.str('srcnote_48', 'tr')];
+end
 [k1, k2] = opt.gear{:};                     % the gears of the stage in the names of their rows
 g = s.g;  r = s.r;  rs = s.rs;
 inputs = [lead; {
@@ -62,7 +72,7 @@ inputs = [lead; {
     ['β_' st],     opt.beta,     '°',    opt.beta_src
     'α_n',         in.alpha_n,   '°',    'varsayım: rgb_inputs.alpha_n'
     ['ψ_' st],     in.psi1,      '–',    'varsayım: rgb_inputs.psi1'
-    '{m_n}',       in.modules,   'mm',   'varsayım: rgb_inputs.modules (ISO 54)'
+    '{m_n}',       in.modules,   'mm',   msrc
     'f_ZCa',       in.f.fZCa,    '–',    'varsayım: rgb_inputs.f.fZCa (ISO 6336-2:2019 Tablo 3)'
     'K_γ',         in.f.Kgam,    '–',    kgamSource(opt)
     'Y_M',         in.f.YM1,     '–',    'varsayım: rgb_inputs.f.YM1'}

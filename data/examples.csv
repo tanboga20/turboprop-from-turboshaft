@@ -35,7 +35,7 @@ pt6a_1971;engine_id;pt6a_1971;SAE 710433, PDF s. 7: 750 shp, dişli kutusunun se
 pt6a_1971;propeller_id;hc_d4n3_d9290;"örnek varsayımı: eşleme; pervanenin kendi anma değeri 559,3 kW ve 2200 rpm (EASA TCDS IM.P.133, PDF s. 8)";"example assumption: the pairing; the propeller's own rating is 559.3 kW at 2200 rpm (EASA TCDS IM.P.133, PDF p. 8)"
 pt6a_1971;P_MC_kW;559.3;"örnek varsayımı: P_MC = P_TO; belge azami sürekli gücü sayı olarak vermez; boyutlandırma okumaz (yalnız T_MC ve P_MC ≤ P_TO kuralı)";"example assumption: P_MC = P_TO; the document gives no maximum continuous power as a number; the sizing does not read it (only T_MC and the rule P_MC ≤ P_TO)"
 pt6a_1971;n_out_rpm;33000;"SAE 630042 (ön baskı 624B), Tablo 1, PDF s. 3; 1971 kutusunun tasarım devrindeki kavrama frekansları da bu devri verir (SAE 710433, PDF s. 6)";"SAE 630042 (preprint 624B), Table 1, PDF p. 3; the mesh frequencies of the 1971 gearbox at its design speed give this speed too (SAE 710433, PDF p. 6)"
-pt6a_1971;T_lim_Nm;NaN;"örnek varsayımı: verilmedi; tork sınırı sayı olarak yayımlanmadı";"example assumption: not given; no torque limit is published as a number"
+pt6a_1971;T_lim_Nm;NaN;"örnek varsayımı: verilmedi; SAE 710433 tork sınırı vermez";"example assumption: not given; SAE 710433 gives no torque limit"
 pt6a_1971;K_transient;1.375;varsayılan;default
 pt6a_1971;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
 pt6a_1971;dT_hot_C;0;varsayılan;default

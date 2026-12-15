@@ -190,7 +190,8 @@ function s = why(cands, a, b, near, V, lang)
 % Why candidate a is shown before candidate b, the second of the ranking, with the
 % values of their keys: outside the band by mass; within it by hunting teeth, then by
 % the ratio error |i/i_target − 1|, then by mass, the keys compared as the ranking
-% compares them (gbd.arch.select.order: ratio_err and mass of the design keys, exactly).
+% compares them (gbd.arch.select.order: ratio_err as gbd.arch.select.ratioKey rounds it,
+% and the mass of the design keys, exactly).
 % The sentence names the key that decided; two values of it that print alike are said
 % to print alike, the ranking comparing the unrounded ones; only keys that are equal
 % throughout give the sentence that the ranking keeps their order.
@@ -199,7 +200,7 @@ pct = @(x) gbd.trace.guideNumber(100 * x, lang, 'Unit', '%', 'Attach', true);
 A = cands(a).code;  B = cands(b).code;
 ka = cands(a).R.best.key;  kb = cands(b).R.best.key;
 ma = ka.mass;  mb = kb.mass;
-ea = ka.ratio_err;  eb = kb.ratio_err;
+ea = gbd.arch.select.ratioKey(ka.ratio_err);  eb = gbd.arch.select.ratioKey(kb.ratio_err);
 d = gbd.ui.fmt(abs(mb - ma), lang, 'Decimals', 2);
 tr = strcmp(lang, 'tr');
 if ~near(b) && tr

@@ -19,6 +19,8 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %             the fewest from three that keep the range from crossing once rounded
 %             inward (gbd.ui.rangeDigits), as the engine's banner shows them; three for
 %             the temperatures; five otherwise
+%   The hottest day a rating holds is a text, ISA+20 °C or ISA−25 °C below ISA
+%   (gbd.ui.isaText, three digits rounded down), as the engine's banner writes it.
 %   in this order: the state (flat_status_*), the hottest day above ISA and the power the
 %   engine gives on it, the smallest and the largest rating, the recommended and the
 %   chosen one, the flat-rated power, the hottest day it is held on, the take-off torque,
@@ -59,7 +61,12 @@ end
 add('flat_row_rec', R.pct_rec, '%', none, 'down');
 add('flat_row_chosen', F.pct, '%', chosen);
 add('flat_row_rated', value('P_rated_kW'), 'kW', notGiven);
-add('flat_row_corner_new', R.T_corner_new_dT, '°C', chosen, 'down');
+if isnan(R.T_corner_new_dT)
+    add('flat_row_corner_new', NaN, '°C', chosen, 'down');
+else                                       % a day below ISA as ISA−25 °C, as the banner writes it
+    add('flat_row_corner_new', gbd.ui.isaText(R.T_corner_new_dT, @(y) gbd.ui.fmt(y, lang, ...
+        'Significant', 3, 'Round', 'down')), '', '');
+end
 add('flat_row_takeoff_torque', value('T_TO_Nm'), 'N·m', notGiven);
 add('flat_row_torque_limit', value('T_lim_rated_Nm'), 'N·m', notGiven);
 add('flat_row_design_torque', value('T_design_Nm'), 'N·m', notGiven);

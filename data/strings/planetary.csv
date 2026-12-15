@@ -184,7 +184,6 @@ planetary_m_K_Fbeta;KFβ = KHβ^NF, NF = (b/h)²/(1 + b/h + (b/h)²), h = 2,25 m
 planetary_m_Y_eps;Yε = 0,25 + 0,75/εα;Yε = 0.25 + 0.75/εα
 planetary_m_Y_FS;YFS = 3,47 + 13,2/z, halkada z = 400;YFS = 3.47 + 13.2/z, z = 400 for the ring
 planetary_m_sigma_F;σF = Ft/(b m) YFS Yε KA Kγ Kv KFβ KHα;σF = Ft/(b m) YFS Yε KA Kγ Kv KFβ KHα
-planetary_m_S_F;SF = 2 σFlim YNT YM/σF;SF = 2 σFlim YNT YM/σF
 planetary_m_S_H_st;Kst Ts ve statik ömür katsayılarıyla SH;SH at Kst Ts with the static life factors
 planetary_m_S_F_st;Kst Ts ve statik ömür katsayılarıyla SF;SF at Kst Ts with the static life factors
 planetary_m_D_or;Dor = dp − m (2,5 + 2 hrim/m);Dor = dp − m (2.5 + 2 hrim/m)

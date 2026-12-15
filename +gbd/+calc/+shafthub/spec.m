@@ -27,25 +27,25 @@ mat = texts('shafthub_sec_material');
 
 % id, symbol, unit, type, choices, default, lo, hi, section
 defs = {
-    'joint',       'J',             '',      'choice', {'spline', 'key', 'press'}, 'spline', [], [], joint
+    'joint',       '',              '',      'choice', {'spline', 'key', 'press'}, 'spline', [], [], joint
     'T_Nm',        'T',             'N·m',   'number', {}, 500,     0,      1e7,   joint
     'm_mm',        'm',             'mm',    'number', {}, 2,       0.25,   10,    spl
     'z',           'z_s',           '–',     'number', {}, 20,      6,      100,   spl
     'Ls_mm',       'L',             'mm',    'number', {}, 30,      1,      1000,  spl
-    'spline_root', 'R_{root}',      '',      'choice', {'flat', 'fillet'}, 'flat', [], [], spl
+    'spline_root', '',              '',      'choice', {'flat', 'fillet'}, 'flat', [], [], spl
     'esv_mm',      'es_v',          'mm',    'number', {}, 0,       -0.5,   0.5,   spl
     'Kphi',        'K_\varphi',     '–',     'number', {}, 0.75,    0.1,    1,     spl
     'dis_mm',      'd_i',           'mm',    'number', {}, 0,       0,      999,   spl
     'dk_mm',       'd',             'mm',    'number', {}, 40,      1,      1000,  key
     'lk_mm',       'l',             'mm',    'number', {}, 50,      1,      1000,  key
-    'key_form',    'F_{key}',       '',      'choice', {'A', 'B'}, 'A', [], [], key
+    'key_form',    '',              '',      'choice', {'A', 'B'}, 'A', [], [], key
     'Rmk_MPa',     'R_{m,k}',       'MPa',   'number', {}, 500,     100,    2000,  key
     'DF_mm',       'D_F',           'mm',    'number', {}, 50,      1,      1000,  press
     'DAa_mm',      'D_{Aa}',        'mm',    'number', {}, 100,     1,      2000,  press
     'DIi_mm',      'D_{Ii}',        'mm',    'number', {}, 0,       0,      999,   press
     'LF_mm',       'L_F',           'mm',    'number', {}, 40,      1,      1000,  press
-    'fit_hole',    'cls_A',           '',      'choice', {'H6', 'H7', 'H8'}, 'H7', [], [], press
-    'fit_shaft',   'cls_I',           '',      'choice', {'p6', 'r6', 's6', 't6', 'u6', 'x6'}, 's6', [], [], press
+    'fit_hole',    '',                '',      'choice', {'H6', 'H7', 'H8'}, 'H7', [], [], press
+    'fit_shaft',   '',                '',      'choice', {'p6', 'r6', 's6', 't6', 'u6', 'x6'}, 's6', [], [], press
     'ES_um',       'ES',            'µm',    'number', {}, [],      -3000,  3000,  press
     'EI_um',       'EI',            'µm',    'number', {}, [],      -3000,  3000,  press
     'es_um',       'es',            'µm',    'number', {}, [],      -3000,  3000,  press

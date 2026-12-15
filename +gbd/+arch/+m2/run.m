@@ -70,8 +70,9 @@ function [R, ok, msg, msg_en] = run(S, rec, varargin)
 %       L.inter.L, which the drawing and the tests read); and the propeller shaft the
 %       second carrier drives (gbd.arch.layout.propShaft, the same for every pair). It
 %       is valid when the three shafts find a diameter, the propeller shaft bearings
-%       keep DN <= DN_max and the three shafts their critical speed margin
-%       (gbd.arch.layout.shaftFailure);
+%       keep DN <= DN_max and the three shafts their critical speed margin, and each sun
+%       fits on its quill shaft with a hub wall of h_rim = rim m below its root circle
+%       (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit);
 %     - its mass from the main dimensions (legacy rgb_mass, gbd.arch.layout.boxMass) and
 %       a cylindrical housing around the one axis: a = 0, D_z = max(D_h1, D_h2) + 30,
 %       L_g = (b_1 + 2 t_c1 + 30) + (b_2 + 2 t_c2 + 30) + 200 (the zones of the two stages
@@ -207,7 +208,8 @@ function [D, group, n_pruned, c, stops] = search(sets, P, gp, in, lim, prune)
 %       gbd.arch.stage.planetarySize names it, the set sized again for it; a planet
 %       bearing's reading by the row of its stage, L_10,mis,1), with the distinct sets
 %       of that stage it stopped (sets);
-%   shaft, DN, critical: the shafts of the pair (gbd.arch.layout.shaftFailure).
+%   shaft, DN, critical: the shafts of the pair; fit: a sun whose root circle leaves too
+%       thin a hub wall on its quill shaft (gbd.arch.layout.shaftFailure).
 G = numel(in.N_list)^2;
 n = numel(sets);
 s1 = cell(1, n);                            % the stages, each set once
@@ -245,7 +247,7 @@ if ~isempty(D)
     return
 end
 ids = {'stage1_gears', 'stage1_gap', 'stage1_L10', 'stage1_s0', 'stage2_gears', 'stage2_gap', 'stage2_L10', ...
-    'stage2_s0', 'shaft', 'DN', 'critical'};
+    'stage2_s0', 'shaft', 'DN', 'critical', 'fit'};
 c = gbd.arch.select.pairCauses(ids, P, {ok1, ok2}, {@(k) stageWhy(sets(k), in, 1), @(k) stageWhy(sets(k), in, 2)}, ...
     cand, why);
 
@@ -271,8 +273,10 @@ c = gbd.arch.select.pairCauses(ids, P, {ok1, ok2}, {@(k) stageWhy(sets(k), in, 1
             [mid, mtop] = gbd.arch.layout.quillShaft(in.T_PT * t1.i, in.n_PT / t1.i, ...
                 interLength(s2{j2}.b, p2.t_c), p2.sun, in);
         end
+        suns = struct('name', {'s,1', 's,2'}, 'shaft', {'in', 'mid'}, 'd', {s1{j1}.ds, s2{j2}.ds}, ...
+            'm', {s1{j1}.m, s2{j2}.m});
         why{q} = gbd.arch.layout.shaftFailure(struct('name', {'in', 'mid'}, 'x', {quill{j1}, mid}, ...
-            'top', {qtop{j1}, mtop}), prop, ptop, in);
+            'top', {qtop{j1}, mtop}), prop, ptop, in, suns);
         if isempty(why{q})
             L = design(t1, t2, s1{j1}, s2{j2}, p1, p2, quill{j1}, mid, prop, in);
         end
@@ -281,17 +285,18 @@ end
 
 function s = stopsOf(P, gp, ok1, ok2, G, cand, why)
 % What stops the pairs of each group as the search records it, each pair at its first
-% failing step (search, output stops.by): a G x 5 logical whose columns are the first
+% failing step (search, output stops.by): a G x 6 logical whose columns are the first
 % stage (no module passes it), the second stage (the first passing), a shaft without a
-% diameter, the DN limit and a critical speed (gbd.arch.layout.shaftFailure, the cause
+% diameter, the DN limit, a critical speed and a sun's fit on its shaft
+% (gbd.arch.layout.shaftFailure, the cause
 % why{q} of an evaluated candidate cand(q) without a valid design). A pair that gives a
 % valid design or that the search pruned is in none.
-s = false(G, 5);
+s = false(G, 6);
 s(gp(~ok1(P(:, 1))), 1) = true;
 s(gp(ok1(P(:, 1)) & ~ok2(P(:, 2))), 2) = true;
 for q = 1:numel(cand)
     if ~isempty(why{q})
-        s(gp(cand(q)), 2 + find(strcmp(why{q}{1}, {'shaft', 'DN', 'critical'}))) = true;
+        s(gp(cand(q)), 2 + find(strcmp(why{q}{1}, {'shaft', 'DN', 'critical', 'fit'}))) = true;
     end
 end
 end

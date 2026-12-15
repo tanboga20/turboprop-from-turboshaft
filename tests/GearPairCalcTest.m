@@ -88,7 +88,7 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             % a choice has no symbol and no unit
             for id = {'pair_type', 'root_method'}
                 d = S.inputs(strcmp({S.inputs.id}, id{1}));
-                tc.verifyEqual({d.symbol, d.unit}, {'–', '–'}, id{1});
+                tc.verifyEqual({d.symbol, d.unit}, {'', ''}, id{1});
             end
             % the basic rack: ISO 53:1998, Table 2 and its profile A in Annex A, Table A.1
             for id = {'alphan_deg', 'haP', 'hfP', 'rhofP'}

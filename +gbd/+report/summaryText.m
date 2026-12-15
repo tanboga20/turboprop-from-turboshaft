@@ -11,7 +11,10 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   res.catalog, gbd.arch.byCode), for a set without hunting teeth where hunting is a
 %   preference (a description with the field hunt, gbd.arch.m0.describe) the line of
 %   hunting teeth (the greatest common divisor of the tooth counts and the nearest
-%   hunting ratios with the propeller speed each gives), the axis offset when the
+%   hunting ratios with the propeller speed each gives), for a selected set whose
+%   planetary meshes do not hunt (a description with the field hunt_planet,
+%   gbd.arch.m1.describe) the line of the hunting teeth of the planet meshes (the
+%   greatest common divisor of z_s and z_p, which is that of z_p and z_r), the axis offset when the
 %   architecture has one (not NaN), the total mass, the lowest
 %   gear safety factors S_H and S_F of the design when its trace holds a stage entry
 %   (the smallest values of the '>=' checks of the entries stage1 and stage2 whose
@@ -79,6 +82,9 @@ rows = {
     T.sum_modules,       s.modules};
 if isfield(d, 'hunt') && ~d.hunt.hunts               % a set without hunting teeth (M0)
     rows(end + 1, :) = {T.sum_hunt, huntText(d.hunt, T, short)};
+end
+if isfield(d, 'hunt_planet') && ~d.hunt_planet.hunts   % planetary meshes without hunting teeth (M1)
+    rows(end + 1, :) = {T.sum_hunt_planet, sprintf(T.sum_hunt_planet_none, sprintf('%d', d.hunt_planet.divisor))};
 end
 if ~isnan(d.offset)
     rows(end + 1, :) = {T.sum_offset, sprintf('%s mm', num(d.offset, 2))};

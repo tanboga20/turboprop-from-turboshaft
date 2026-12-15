@@ -532,6 +532,12 @@ classdef M2Test < matlab.unittest.TestCase
                 'çiftlerinin hiçbiri geçerli tasarım vermiyor (onları durduran: bir kritik hız).']);
             [tr, en] = gbd.arch.m2.emptyGroups(labels(1:2), true(1, 2), [1 1], [0 0], [2 2], false(2, 5));
             tc.verifyEqual({tr, en}, {cell(1, 0), cell(1, 0)});
+            % a sixth column: a sun whose root circle leaves too thin a hub wall on its quill shaft
+            [tr, en] = gbd.arch.m2.emptyGroups(labels(1), false, 0, 0, 2, logical([0 0 0 0 1 1]));
+            tc.verifyEqual(en, {['The group N,1 = 3, N,2 = 3 has no valid design: none of its pairs gives a ' ...
+                'valid design (what stops them: a critical speed or a sun''s fit on its shaft).']});
+            tc.verifyEqual(tr, {['N,1 = 3, N,2 = 3 grubunda geçerli tasarım yok: hiçbir çifti geçerli tasarım ' ...
+                'vermiyor (onları durduran: bir kritik hız ya da bir güneşin miline oturması).']});
         end
 
         function testStepsSayWhatTheyAssumeAndWhatMovesThem(tc)

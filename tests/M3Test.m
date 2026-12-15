@@ -187,10 +187,9 @@ classdef M3Test < matlab.unittest.TestCase
             % offset_min_mm = 2000 mm, above every offset the layout of the CT7-like case
             % reaches: the run stops, and its message names the input by its label (the
             % parameter definitions) with its value and X, the largest offset that meets the
-            % rules of the layout, as the value to decrease it to, in both languages;
-            % offset_min_mm = X + 0.01 mm stops the run with the same X, and X gives a
-            % design at or above X: X is the largest offset the layout reaches, to the
-            % 0.01 mm the message shows
+            % rules of the layout, as the value to decrease it to, in both languages (the
+            % second stages stepped up to the heaviest module); offset_min_mm = X + 0.01 mm
+            % stops the run with the same X
             defs = gbd.params.definitions();
             d = defs(strcmp({defs.id}, 'offset_min_mm'));
             res = gbd.run(ct7Like('offset_min_mm', 2000));
@@ -204,10 +203,24 @@ classdef M3Test < matlab.unittest.TestCase
             above = gbd.run(ct7Like('offset_min_mm', X + 0.01));
             tc.verifyFalse(above.ok);
             tc.verifySubstring(above.message_en, ['at most ' gbd.ui.fmt(X, 'en', 'Decimals', 2) ' mm']);
-            at = gbd.run(ct7Like('offset_min_mm', X));
+            % 500 mm, above every offset of the second stages at their smallest passing
+            % module (the run without it has 278.6 mm): the second stage is sized from a
+            % tail of the module list, from the next heavier module up until an offset
+            % reaches it (a larger a_2 widens the triangle of the axes), which stage2
+            % lists; the first stage keeps its smallest passing module
+            at = gbd.run(ct7Like('offset_min_mm', 500));
             tc.assertTrue(at.ok, at.message_en);
-            tc.verifyGreaterThanOrEqual(at.R.best.g.e, X);
-            tc.verifyLessThan(at.R.best.g.e, X + 0.01);
+            tc.verifyGreaterThanOrEqual(at.R.best.g.e, 500);
+            L = at.R.best;
+            in = at.R.in;
+            tc.verifyLessThan(numel(L.modules2), numel(in.modules));
+            tc.verifyEqual(L.modules2, in.modules(end - numel(L.modules2) + 1:end));
+            [T, ns] = gbd.arch.stage.sizingPoint(in, L.t.u2, 2);
+            list = in;
+            list.modules = L.modules2;
+            tc.verifyEqual(L.s2, gbd.arch.stage.parallelSize(L.t.z3, L.t.z4, T, ns, list, 'spur'));
+            tc.verifyEqual(valueOf(entryOf(at.trace, 'stage2').inputs, '{m_n}'), L.modules2);
+            tc.verifyEqual(L.s1, gbd.arch.stage.parallelSize(L.t.z1, L.t.z2, in.T_PT / 2, in.n_PT, in, 'spur'));
         end
 
         % ---- the CT7-like case
@@ -328,9 +341,14 @@ classdef M3Test < matlab.unittest.TestCase
             c = [(norm(Q - P) - v('d_a2') / 2 - o('d_o,prop') / 2) / v('m_n,1'), ...
                 (norm(Q) - v('d_a3') / 2 - o('d_o,in') / 2) / v('m_n,2')];
             tc.verifyEqual([o('c_2,prop'), o('c_3,in')], c, 'RelTol', 1e-9);
+            % the output gear's tips (d_a4) pass the input shaft's front bearing, its outer
+            % diameter that of the mass model, e away: c_4,in
+            tc.verifyEqual(o('D_brg,in'), 1.6 * o('d_o,in') + 20, 'RelTol', 1e-12);
+            tc.verifyEqual(v('e'), valueOf(off, 'e'));
+            tc.verifyEqual(o('c_4,in'), (2 * v('e') - v('d_a4') - o('D_brg,in')) / (2 * v('m_n,2')), 'RelTol', 1e-9);
             in0 = rgb_inputs();
             tc.verifyEqual(v('c_min'), in0.tip_clear_min);
-            for name = {'c_2,prop', 'c_3,in'}
+            for name = {'c_2,prop', 'c_3,in', 'c_4,in'}
                 k = strcmp({sh.checks.quantity}, name{1});
                 tc.assertEqual(nnz(k), 1, name{1});
                 tc.verifyEqual({sh.checks(k).value, sh.checks(k).op, sh.checks(k).limit, sh.checks(k).pass}, ...

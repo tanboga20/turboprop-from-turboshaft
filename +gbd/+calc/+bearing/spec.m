@@ -35,8 +35,8 @@ classes = {'extreme', 'high', 'normal', 'slight', 'typical', 'severe', 'very_sev
 
 % id, symbol, unit, type, choices, default, lo, hi, section
 defs = {
-    'brg_mode',      '\rightarrow',            '',       'choice', {'select', 'check'}, 'select', [], [], mode
-    'brg_type',      '\circ',                  '',       'choice', types, 'deep_groove', [], [], mode
+    'brg_mode',      '',                       '',       'choice', {'select', 'check'}, 'select', [], [], mode
+    'brg_type',      '',                       '',       'choice', types, 'deep_groove', [], [], mode
     'd_mm',          'd',                      'mm',     'number', {}, 40,     3,    1000, mode
     'C_N',           'C',                      'N',      'number', {}, 50900,  1,    1e7,  brg
     'C0_N',          'C_0',                    'N',      'number', {}, 24000,  1,    1e7,  brg

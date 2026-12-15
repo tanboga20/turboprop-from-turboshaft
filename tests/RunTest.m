@@ -314,10 +314,11 @@ classdef RunTest < matlab.unittest.TestCase
             % with a spur first stage, forced to M1: the summary names the shaft safety
             % nearest to its limit, and the notice on the study's fixed assumptions adds
             % that its gyroscopic manoeuvre is a CS 23 rule, as the MTOW of 56,000 kg is
-            % above the 8,618 kg of that code. Of the safeties of layout.shafts the
-            % propeller shaft's n_u = 1.0875 is the lowest; the fatigue safety n_f of the
-            % input shaft, 1.557 against its minimum of 1.5 (value/limit 1.038 against
-            % 1.0875), comes nearer to its limit, and the row names that one
+            % above the 8,618 kg of that code. With the 1P moment scaled with the
+            % propeller torque, the propeller shaft's n_u is 2.0598 and the input shaft's
+            % fatigue safety n_f 1.5572; the propeller shaft's fatigue safety n_f = 1.5325
+            % against its minimum of 1.5 is both the lowest of the safeties of
+            % layout.shafts and the nearest to its limit, and the row names that one
             S = gbd.lib.studyCase();
             values = {'P_TO_kW', 2580.1; 'P_MC_kW', 2580.1; 'n_out_rpm', 13800; 'n_prop_rpm', 1104; ...
                 'T_lim_Nm', 2322; 'prop_blades', 4; 'D_prop_m', 4.115; 'prop_mass_kg', 453.6; ...
@@ -331,10 +332,11 @@ classdef RunTest < matlab.unittest.TestCase
             e = entryOf(res.trace, 'layout.shafts');
             q = {e.checks.quantity};
             value = @(id) e.checks(strcmp(q, id)).value;
-            tc.verifyEqual([value('n_u,prop'), value('n_f,in')], [1.0875 1.5572], 'AbsTol', 5e-5);
-            tc.verifyEqual(min([e.checks.value]), value('n_u,prop'));            % the lowest value
+            tc.verifyEqual([value('n_u,prop'), value('n_f,in'), value('n_f,prop')], [2.0598 1.5572 1.5325], ...
+                'AbsTol', 5e-5);
+            tc.verifyEqual(min([e.checks.value]), value('n_f,prop'));            % the lowest value
             [~, k] = min([e.checks.value] ./ [e.checks.limit]);                 % nearest to its limit
-            tc.verifyEqual(q{k}, 'n_f,in');
+            tc.verifyEqual(q{k}, 'n_f,prop');
             [name, shaft] = lowestShaft(res.R.best, res.R.in);                  % from the design itself
             tc.verifyEqual(q{k}, [name ',' shaft]);
             for lang = {'tr', 'en'}
@@ -342,8 +344,8 @@ classdef RunTest < matlab.unittest.TestCase
                 T = gbd.ui.str(L);
                 [~, rows] = gbd.report.summaryText(res, L);
                 row = rows(strcmp(rows(:, 1), T.sum_shaft_safety), 2);
-                tc.verifyEqual(row, {sprintf(T.sum_shaft_value, T.sum_shaft_in, 'n_f', ...
-                    gbd.ui.fmt(value('n_f,in'), L, 'Decimals', 3), gbd.ui.fmt(1.5, L))}, L);
+                tc.verifyEqual(row, {sprintf(T.sum_shaft_value, T.sum_shaft_prop, 'n_f', ...
+                    gbd.ui.fmt(value('n_f,prop'), L, 'Decimals', 3), gbd.ui.fmt(1.5, L))}, L);
                 tc.verifyTrue(gbd.lib.differsFromStudy(res.params, res.arch), L);
                 tc.verifyEqual(gbd.lib.studyNotice(res.params, res.arch, L), ...
                     [T.note_study_fixed ' ' sprintf(T.note_study_mtow, gbd.ui.fmt(56000, L))], L);
@@ -351,9 +353,9 @@ classdef RunTest < matlab.unittest.TestCase
             % the shaft safety has three decimals, so a value just above its limit does
             % not read as the limit (1,004 against 1 would read 1,00 with two)
             [~, rows] = gbd.report.summaryText(res, 'tr');
-            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'tr')), 2}, '1,557');
+            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'tr')), 2}, '1,533');
             [~, rows] = gbd.report.summaryText(res, 'en', 'point');
-            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'en')), 2}, '1.557');
+            tc.verifySubstring(rows{strcmp(rows(:, 1), gbd.ui.str('sum_shaft_safety', 'en')), 2}, '1.533');
             tc.verifySubstring(gbd.lib.studyNotice(res.params, res.arch, 'tr'), 'MTOW = 56.000 kg bu sınırın üstünde.');
             tc.verifySubstring(gbd.lib.studyNotice(res.params, res.arch, 'en'), 'MTOW = 56,000 kg is above this limit.');
         end

@@ -1,6 +1,7 @@
-function why = shaftFailure(shafts, prop, ptop, in)
+function why = shaftFailure(shafts, prop, ptop, in, gears)
 %SHAFTFAILURE The first check the shafts of a design fail, with its reading; none when they pass.
 %   why = gbd.arch.layout.shaftFailure(shafts, prop, ptop, in)
+%   why = gbd.arch.layout.shaftFailure(shafts, prop, ptop, in, gears)
 %
 %   The validity of the own shafts of a design and of its propeller shaft, in the order
 %   the architecture runs check them. An own shaft floats without a bearing in the
@@ -24,6 +25,11 @@ function why = shaftFailure(shafts, prop, ptop, in)
 %     critical  a critical speed below its margin k_cr n, k_cr = ncr_margin n_cont_max
 %               (DYN-01): the reading of every shaft, the one furthest below its margin
 %               named (gbd.arch.select.reading)
+%     fit       a gear whose root circle leaves too thin a wall on its shaft
+%               (gbd.arch.layout.gearFit: d_f - d_o >= 2 h_rim), checked last; gears
+%               (optional, none when left out) are the gears of the design as gearFit
+%               takes them, each on one of these shafts by its name or on the
+%               propeller shaft ('prop')
 %   gbd.arch.m0.run, gbd.arch.m2.run, gbd.arch.m3.run and gbd.arch.m4.run check their
 %   candidates with it.
 
@@ -48,5 +54,11 @@ elseif ~(all(arrayfun(@(s) s.x.ncr_ok, shafts)) && prop.ncr_ok)
     rows = [arrayfun(@(s) {'n_crit', s.x.n_cr, '>=', k_cr * s.x.n, 'rpm'}, reshape(shafts, [], 1), ...
         'UniformOutput', false); {{'n_crit', prop.n_cr, '>=', k_cr * in.n_prop, 'rpm'}}];
     why = {'critical', gbd.arch.select.reading(vertcat(rows{:}), [{shafts.name}, {'prop'}])};
+elseif nargin > 4 && ~isempty(gears)
+    d_o = struct('prop', prop.sh.d_o);
+    for s = reshape(shafts, 1, [])
+        d_o.(s.name) = s.x.sh.d_o;
+    end
+    why = gbd.arch.layout.gearFit(gears, d_o, in);
 end
 end

@@ -45,7 +45,7 @@ classdef NotationTest < matlab.unittest.TestCase
         % gbd.report.sourceText, the summary's safety line, the design warnings) or
         % drawn by the TeX interpreter (the mass limit of the mass figure); every other
         % row is shown as it is written and is checked so
-        PROSE_ROWS = '^(srcnote_\d+|sum_safety_value|sum_hunt_none|design_warn_\w+|fig_mass_limit)$'
+        PROSE_ROWS = '^(srcnote_\d+|m1_limit_gear_fit|sum_safety_value|sum_hunt_none|sum_hunt_planet_none|design_warn_\w+|fig_mass_limit)$'
     end
 
     methods (Test)
@@ -755,14 +755,15 @@ S = gbd.lib.studyCase();
 [S.P_req_kW, S.flat_pct] = deal(700, 15);
 C(end + 1) = struct('name', 'flat rating', 'inputs', S, 'ok', true, 'report', true);
 % the design warnings that carry symbols: the study at the thrust maximum (a propeller
-% bearing beyond the catalogue's ratings) and a 60 kW engine with a small propeller, M1
-% forced (its own moment above its limit moment)
+% bearing beyond the catalogue's ratings) and a 1,500 kW engine at 8,000 -> 2,000 rpm with
+% a small propeller, M0 forced (its own moment, the 1P moment scaled with its torque, above
+% its limit moment; DesignWarningsTest.testPropellerMomentOnAGearCarryingShaft)
 S = gbd.lib.studyCase();
 [S.thrust_N, S.K_transient, S.prop_blades, S.m_max_kg] = deal(200000, 2, 2, 1000);
 C(end + 1) = struct('name', 'bearing capacity', 'inputs', S, 'ok', true, 'report', false);
 S = gbd.lib.studyCase();
-[S.engine_id, S.architecture, S.m_max_kg] = deal('custom', 'M1', 1000);
-[S.P_TO_kW, S.P_MC_kW, S.n_out_rpm, S.n_prop_rpm] = deal(60, 60, 40000, 2600);
+[S.engine_id, S.architecture, S.m_max_kg] = deal('custom', 'M0', 2000);
+[S.P_TO_kW, S.P_MC_kW, S.n_out_rpm, S.n_prop_rpm] = deal(1500, 1500, 8000, 2000);
 [S.D_prop_m, S.prop_mass_kg, S.prop_Ip_kgm2, S.prop_blades] = deal(1.5, 8, 0.5, 3);
 [S.thrust_N, S.V_cruise_kmh, S.h_cruise_m, S.prop_config] = deal(1000, 300, 3000, 'tractor');
 C(end + 1) = struct('name', 'prop moment', 'inputs', S, 'ok', true, 'report', true);

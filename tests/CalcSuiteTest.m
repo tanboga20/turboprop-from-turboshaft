@@ -197,8 +197,9 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
 
         function testEveryFindingSendsTheUserToAField(tc)
             % Every check of every calculator, driven to a finding by the cases of
-            % findingCases: the output carries a warning (not an info note) on a field of
-            % the page with an action in both languages, and every check a calculator gives
+            % findingCases: the output carries, for each driven check, its own warning (not
+            % an info note) on a field of the page with an action in both languages, and
+            % every check a calculator gives
             % in any of its modes has a case. eps_range of the plain bearing is never a
             % finding (beyond the table the film is not computed), so its case is the
             % check not evaluated, with the warning that says why.
@@ -210,7 +211,7 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
                 own = cases(strcmp(cases(:, 1), name), :);
                 driven = {};
                 for k = 1:size(own, 1)
-                    [~, set, ids, state] = own{k, :};
+                    [~, set, ids, state, codes] = own{k, :};
                     what = sprintf('%s (%s)', name, strjoin(ids, ', '));
                     in = gbd.calc.defaults(S);
                     for f = reshape(fieldnames(set), 1, [])
@@ -230,6 +231,14 @@ classdef CalcSuiteTest < matlab.unittest.TestCase
                         W = W(~strcmp({W.severity}, 'info'));
                     end
                     tc.verifyNotEmpty(W, [what ': a warning on a field']);
+                    % one warning per driven check, not one per case: the warning of each
+                    % check is there (a case that drives two checks with one warning
+                    % would pass a guard of the case alone)
+                    tc.assertNumElements(codes, numel(ids), [what ': a warning code per check']);
+                    for j = 1:numel(ids)
+                        tc.verifyTrue(any(strcmp({W.code}, codes{j})), ...
+                            sprintf('%s: %s gives no warning %s', what, ids{j}, codes{j}));
+                    end
                     for j = 1:numel(W)
                         tc.verifyTrue(any(strcmp(W(j).field, fields)), [what ': ' W(j).code ' on a field of the page']);
                         tc.verifyNotEmpty(strtrim(W(j).action_tr), [what ': ' W(j).code ' action (tr)']);
@@ -343,53 +352,97 @@ end
 
 function C = findingCases()
 % The inputs (changed from the defaults) that drive the checks of each calculator: tool,
-% inputs, the checks they drive, the state those reach.
+% inputs, the checks they drive, the state those reach, and for each driven check the
+% code of the warning that sends the user to a field for it (one per check, in order; a
+% warning may serve several checks).
 F = 'finding';
 strength = {'S_H_sp', 'S_F1_sp', 'S_F2_sp', 'S_H_sp_st', 'S_F1_sp_st', 'S_F2_sp_st', ...
     'S_H_pr', 'S_F1_pr', 'S_F2_pr', 'S_H_pr_st', 'S_F1_pr_st', 'S_F2_pr_st'};
 C = {
-    'gearpair', struct('T1_Nm', 20000), {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}, F
-    'gearpair', struct('vmax_ms', 10), {'v'}, F
-    'gearpair', struct('da1_mm', 75), {'eps_alpha'}, F
-    'gearpair', struct('z1', 12, 'z2', 24, 'beta_deg', 0), {'undercut1', 'mesh_start1'}, F
-    'gearpair', struct('z1', 24, 'z2', 8, 'beta_deg', 0), {'undercut2', 'mesh_start2'}, F
-    'gearpair', struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0), {'root_form1', 'pointed1', 'tip_thick1'}, F
-    'gearpair', struct('z1', 24, 'z2', 12, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0, 'x2', 1), {'root_form2', 'pointed2', 'tip_thick2'}, F
-    'gearpair', struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'beta_deg', 0), {'trochoid2'}, F
-    'planetary', struct('zs', 25, 'zr', 97), {'assembly'}, F
-    'planetary', struct('zr', 95), {'coaxial'}, F
-    'planetary', struct('Np', 6), {'neighbour'}, F
-    'planetary', struct('gpostmin_mm', 60), {'post_gap'}, F
-    'planetary', struct('zs', 12), {'undercut_s'}, F
-    'planetary', struct('zs', 40, 'zp', 14, 'zr', 68), {'undercut_p'}, F
-    'planetary', struct('zs', 6, 'zp', 6, 'zr', 18, 'dar_mm', 48), {'ring_tip'}, F
-    'planetary', struct('dar_mm', 282), {'ring_root_form'}, F
-    'planetary', struct('rim', 1), {'rim'}, F
-    'planetary', struct('Ts_Nm', 5000), [strength, {'L10_mis', 's0'}], F
-    'planetary', struct('ns_rpm', 40000), {'v_sp'}, F
-    'bearing', struct('brg_mode', 'check', 'C_N', 5000), {'life'}, F
-    'bearing', struct('brg_mode', 'check', 'Fr0_N', 30000), {'static'}, F
-    'bearing', struct('brg_mode', 'check', 'nlim_rpm', 500), {'speed'}, F
-    'bearing', struct('brg_mode', 'check', 'n_rpm', 60000), {'DN'}, F
-    'bearing', struct('n_rpm', 60000), {'candidates'}, F
-    'plainbearing', struct('F_N', 25000, 'B_mm', 15), {'hmin', 'pbar'}, F
-    'plainbearing', struct('nJ_rpm', 30000, 'pen_MPa', 0.02), {'temperature'}, F
-    'plainbearing', struct('D_mm', 400, 'B_mm', 300, 'nJ_rpm', 6000, 'F_N', 100000, 'psi_pm', 3), {'laminar'}, F
-    'plainbearing', struct('F_N', 1e6), {'eps_range'}, 'not_evaluated'
-    'shaft', struct('Malt_Nm', 3000), {'n_f'}, F
-    'shaft', struct('Tlim_Nm', 10000), {'n_y', 'n_u'}, F
-    'shaft', struct('n_rpm', 1e5), {'critical'}, F
-    'shaft', struct('ylim_mm', 1e-6), {'deflection'}, F
-    'shaft', struct('thetalim_rad', 1e-5), {'slope'}, F
-    'shafthub', struct('T_Nm', 8000), {'spline_pressure', 'spline_shaft_shear'}, F
-    'shafthub', struct('T_Nm', 4000, 'Ls_mm', 10), {'spline_tooth_shear'}, F
-    'shafthub', struct('joint', 'key', 'T_Nm', 1500), {'key_hub', 'key_shaft', 'key_shear'}, F
-    'shafthub', struct('joint', 'press', 'es_um', 5, 'ei_um', 0), {'press_interference'}, F
-    'shafthub', struct('joint', 'press', 'T_Nm', 5000), {'press_slip'}, F
-    'shafthub', struct('joint', 'press', 'fit_shaft', 'x6', 'DAa_mm', 56, 'Re_MPa', 300), {'press_hub_stress'}, F
-    'shafthub', struct('joint', 'press', 'fit_shaft', 'x6', 'DIi_mm', 40, 'Re_MPa', 300), {'press_shaft_stress'}, F
-    'bolt', struct('FA_N', 1e5), {'bolt_load', 'separation'}, F
-    'bolt', struct('bolt_mode', 'flange'), {'slip'}, F
+    'gearpair', struct('T1_Nm', 20000), {'S_H', 'S_F1', 'S_F2', 'S_H_st', 'S_F1_st', 'S_F2_st'}, F, ...
+        {'gearpair_strength_H', 'gearpair_strength_F', 'gearpair_strength_F', 'gearpair_strength_H', 'gearpair_strength_F', 'gearpair_strength_F'}
+    'gearpair', struct('vmax_ms', 10), {'v'}, F, ...
+        {'gearpair_speed'}
+    'gearpair', struct('da1_mm', 75), {'eps_alpha'}, F, ...
+        {'gearpair_eps_low'}
+    'gearpair', struct('z1', 12, 'z2', 24, 'beta_deg', 0), {'undercut1', 'mesh_start1'}, F, ...
+        {'gearpair_undercut', 'gearpair_interference'}
+    'gearpair', struct('z1', 24, 'z2', 8, 'beta_deg', 0), {'undercut2', 'mesh_start2'}, F, ...
+        {'gearpair_undercut', 'gearpair_interference'}
+    'gearpair', struct('z1', 12, 'z2', 24, 'mn_mm', 3, 'beta_deg', 0, 'x1', 1, 'x2', 0), {'root_form1', 'pointed1', 'tip_thick1'}, F, ...
+        {'gearpair_interference', 'gearpair_pointed', 'gearpair_pointed'}
+    'gearpair', struct('z1', 24, 'z2', 12, 'mn_mm', 3, 'beta_deg', 0, 'x1', 0, 'x2', 1), {'root_form2', 'pointed2', 'tip_thick2'}, F, ...
+        {'gearpair_interference', 'gearpair_pointed', 'gearpair_pointed'}
+    'gearpair', struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'beta_deg', 0), {'trochoid2'}, F, ...
+        {'gearpair_trochoid'}
+    'planetary', struct('zs', 25, 'zr', 97), {'assembly'}, F, ...
+        {'planetary_assembly'}
+    'planetary', struct('zr', 95), {'coaxial'}, F, ...
+        {'planetary_coaxial'}
+    'planetary', struct('Np', 6), {'neighbour'}, F, ...
+        {'planetary_neighbour'}
+    'planetary', struct('gpostmin_mm', 60), {'post_gap'}, F, ...
+        {'planetary_neighbour'}
+    'planetary', struct('zs', 12), {'undercut_s'}, F, ...
+        {'planetary_undercut'}
+    'planetary', struct('zs', 40, 'zp', 14, 'zr', 68), {'undercut_p'}, F, ...
+        {'planetary_undercut'}
+    'planetary', struct('zs', 6, 'zp', 6, 'zr', 18, 'dar_mm', 48), {'ring_tip'}, F, ...
+        {'planetary_ring_tip'}
+    'planetary', struct('dar_mm', 282), {'ring_root_form'}, F, ...
+        {'planetary_ring_root_form'}
+    'planetary', struct('rim', 1), {'rim'}, F, ...
+        {'planetary_rim'}
+    'planetary', struct('Ts_Nm', 5000), [strength, {'L10_mis', 's0'}], F, ...
+        [repmat({'planetary_strength'}, 1, 12), {'planetary_bearing_life', 'planetary_s0'}]
+    'planetary', struct('ns_rpm', 40000), {'v_sp'}, F, ...
+        {'planetary_v_sp'}
+    'bearing', struct('brg_mode', 'check', 'C_N', 5000), {'life'}, F, ...
+        {'bearing_life_short'}
+    'bearing', struct('brg_mode', 'check', 'Fr0_N', 30000), {'static'}, F, ...
+        {'bearing_static_low'}
+    'bearing', struct('brg_mode', 'check', 'nlim_rpm', 500), {'speed'}, F, ...
+        {'bearing_speed_high'}
+    'bearing', struct('brg_mode', 'check', 'n_rpm', 60000), {'DN'}, F, ...
+        {'bearing_dn_high'}
+    'bearing', struct('n_rpm', 60000), {'candidates'}, F, ...
+        {'bearing_no_fit'}
+    'plainbearing', struct('F_N', 25000, 'B_mm', 15), {'hmin', 'pbar'}, F, ...
+        {'plainbearing_hmin', 'plainbearing_pbar'}
+    'plainbearing', struct('nJ_rpm', 30000, 'pen_MPa', 0.02), {'temperature'}, F, ...
+        {'plainbearing_temperature'}
+    'plainbearing', struct('D_mm', 400, 'B_mm', 300, 'nJ_rpm', 6000, 'F_N', 100000, 'psi_pm', 3), {'laminar'}, F, ...
+        {'plainbearing_laminar'}
+    'plainbearing', struct('F_N', 1e6), {'eps_range'}, 'not_evaluated', ...
+        {'plainbearing_eps_beyond'}
+    'shaft', struct('Malt_Nm', 3000), {'n_f'}, F, ...
+        {'shaft_fatigue'}
+    'shaft', struct('Tlim_Nm', 10000), {'n_y', 'n_u'}, F, ...
+        {'shaft_yield', 'shaft_ultimate'}
+    'shaft', struct('n_rpm', 1e5), {'critical'}, F, ...
+        {'shaft_critical'}
+    'shaft', struct('ylim_mm', 1e-6), {'deflection'}, F, ...
+        {'shaft_deflection'}
+    'shaft', struct('thetalim_rad', 1e-5), {'slope'}, F, ...
+        {'shaft_slope'}
+    'shafthub', struct('T_Nm', 8000), {'spline_pressure', 'spline_shaft_shear'}, F, ...
+        {'shafthub_spline_pressure', 'shafthub_spline_shaft_shear'}
+    'shafthub', struct('T_Nm', 4000, 'Ls_mm', 10), {'spline_tooth_shear'}, F, ...
+        {'shafthub_spline_tooth_shear'}
+    'shafthub', struct('joint', 'key', 'T_Nm', 1500), {'key_hub', 'key_shaft', 'key_shear'}, F, ...
+        {'shafthub_key_load', 'shafthub_key_load', 'shafthub_key_load'}
+    'shafthub', struct('joint', 'press', 'es_um', 5, 'ei_um', 0), {'press_interference'}, F, ...
+        {'shafthub_no_interference'}
+    'shafthub', struct('joint', 'press', 'T_Nm', 5000), {'press_slip'}, F, ...
+        {'shafthub_slip'}
+    'shafthub', struct('joint', 'press', 'fit_shaft', 'x6', 'DAa_mm', 56, 'Re_MPa', 300), {'press_hub_stress'}, F, ...
+        {'shafthub_hub_stress'}
+    'shafthub', struct('joint', 'press', 'fit_shaft', 'x6', 'DIi_mm', 40, 'Re_MPa', 300), {'press_shaft_stress'}, F, ...
+        {'shafthub_shaft_stress'}
+    'bolt', struct('FA_N', 1e5), {'bolt_load', 'separation'}, F, ...
+        {'bolt_overload', 'bolt_separation'}
+    'bolt', struct('bolt_mode', 'flange'), {'slip'}, F, ...
+        {'bolt_slip'}
     };
 end
 

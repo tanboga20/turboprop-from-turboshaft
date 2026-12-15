@@ -31,10 +31,11 @@ function W = designWarnings(res)
 %                    catalogue for its type: not verified, never passed; the catalogue's
 %                    bore range and the required ratings named
 %     prop_moment    warning, no field, when the propeller's own moment at the outer
-%                    bearing in fatigue (the study's fixed 1P bending moment, legacy
-%                    rgb_inputs M_1P, not scaled, and the 1 g weight) is above its own
-%                    limit-load moment (the weight at the load factor and the gyroscopic
-%                    moment), gbd.arch.layout.propMoments, a gear on the shaft left out:
+%                    bearing in fatigue (the 1P bending moment, the study's scaled with
+%                    the propeller torque by gbd.arch.baseInputs, and the 1 g weight) is
+%                    above its own limit-load moment (the weight at the load factor and
+%                    the gyroscopic moment), gbd.arch.layout.propMoments, a gear on the
+%                    shaft left out:
 %                    a load set that contradicts itself, by which the shaft and its
 %                    bearings were sized; the action gives the largest consistent 1P
 %                    moment
@@ -198,7 +199,7 @@ end
 
 function W = propellerMoment(P, T)
 % The prop_moment warning when the propeller's own fatigue moment at the outer bearing,
-% with the study's fixed 1P moment, is above its own limit-load moment
+% with the 1P moment scaled from the study's, is above its own limit-load moment
 % (gbd.arch.layout.propMoments): the gear a propeller shaft may carry is left out of both.
 W = gbd.calc.warn();
 k = find(strcmp({P.shafts.key}, 'prop'), 1);

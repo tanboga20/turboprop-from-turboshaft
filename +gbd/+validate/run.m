@@ -2,11 +2,14 @@ function V = run(id, varargin)
 %RUN The validation of the app against one published gearbox of the example library.
 %   V = gbd.validate.run(id)
 %   V = gbd.validate.run(id, 'Catalog', C)
+%   V = gbd.validate.run(id, 'Entered', rows)
 %
 %   id names an example with published gear data (data/gearboxes.csv: gbd.lib.gearboxes),
 %   whose architecture is the arch of its rows there. The option 'Catalog' gives the
 %   architectures the runs screen and search (gbd.arch.catalog by default; the tests give
-%   stand-ins). V is a table, one row per compared value, in the columns of
+%   stand-ins). The option 'Entered' gives inputs entered on top of the example in
+%   every run, rows {id, value} (none by default; the tests give a requirement the
+%   published examples do not hold). V is a table, one row per compared value, in the columns of
 %   data/validation.csv: example, arch (the architecture of the published gearbox), run,
 %   stage (NaN for a value of the whole gearbox), quantity, published, app, unit,
 %   deviation_pct, pass (1, 0, or NaN for a row that is not scored), source and source_en.
@@ -18,8 +21,11 @@ function V = run(id, varargin)
 %   An example of the list (it has a name, gbd.lib.examples) gets the two runs of the
 %   validation, each a gbd.run of the example entered into a new registry
 %   (gbd.lib.applyExample):
-%     free     (run 'free') the example with architecture 'auto' and axis_layout 'any',
-%              so that neither the architecture nor the axis is given: does the app find
+%     free     (run 'free') the example with architecture 'auto', axis_layout 'any',
+%              prop_rotation 'any' and offset_min_mm not given, so that neither the
+%              architecture nor any requirement that would screen or remove an
+%              architecture by its layout is given (a fixed axis, direction of rotation
+%              or least offset would decide the ranking by itself): does the app find
 %              the real architecture among the first two? Rows: rank, the place of the
 %              real architecture in the ranking (published empty; NaN when it is not
 %              ranked; pass = rank <= 2), and n_ranked, the number of candidates ranked
@@ -58,19 +64,22 @@ function V = run(id, varargin)
 %   speeds the app takes); the tooth sets of the stage of M4 within the target ratio
 %   n_out/n_prop (1 ± i_tol) are each sized at the design torque and the output speed
 %   (gbd.arch.stage.planetarySize), and the value of the app is the set the lightest
-%   stage (sun, planets, ring and carrier of legacy rgb_mass) of those that size takes.
+%   stage (sun, planets, ring and carrier of legacy rgb_mass) of those that size within
+%   the pitch line speed limit of M4 takes (gbd.validate.lightestSet).
 %   Its rows are those of a stage of M4, stage 1, compared as above; it has no verdict
-%   and gives no label. When no set sizes, one row 'design' says why: the number of sets
-%   and the check that stops the set nearest to passing (the largest margin of its
-%   reading), with its value and limit.
+%   and gives no label. When no set sizes within the limit, one row 'design' says why:
+%   the number of sets and the check that stops the set nearest to passing (the largest
+%   margin of its reading), with its value and limit.
 %
 %   make_validation runs every example and writes data/validation.csv and the labels.
 
 p = inputParser;
 p.FunctionName = 'gbd.validate.run';
 p.addParameter('Catalog', []);
+p.addParameter('Entered', cell(0, 2));
 p.parse(varargin{:});
 C = p.Results.Catalog;
+extra = p.Results.Entered;
 if isempty(C)
     C = gbd.arch.catalog();
 end
@@ -83,23 +92,25 @@ end
 arch = char(G.arch(1));
 E = gbd.lib.examples();
 if any(E.example == id & E.param == "name_tr")
-    rows = [freeRun(id, arch, C), forcedRun(id, arch, G, C)];
+    rows = [freeRun(id, arch, C, extra), forcedRun(id, arch, G, C, extra)];
 else
-    rows = partialRun(id, arch, G, E);
+    rows = partialRun(id, arch, G, E, extra);
 end
 V = struct2table(reshape([rows{:}], [], 1));
 end
 
 % ---------------------------------------------------------------- the runs
 
-function rows = freeRun(id, arch, C)
+function rows = freeRun(id, arch, C, extra)
 % The free run: the place of the real architecture arch in the ranking of an automatic
-% run with either axis, and its verdict.
+% run with either axis, either direction of rotation and no least offset, and its
+% verdict.
 T = gbd.ui.str('tr');
 N = gbd.ui.str('en');
 row = @(q, app, pass, tr, en) newRow(id, arch, 'free', NaN, q, NaN, app, '–', NaN, pass, tr, en);
 try
-    res = gbd.run(entered(id, {'architecture', 'auto'; 'axis_layout', 'any'}), 'Catalog', C);
+    res = gbd.run(entered(id, [extra; {'architecture', 'auto'; 'axis_layout', 'any'; ...
+        'prop_rotation', 'any'; 'offset_min_mm', NaN}]), 'Catalog', C);
     c = res.candidates;
     ranked = c(~isnan([c.rank]));
     [~, order] = sort([ranked.rank]);
@@ -139,14 +150,14 @@ catch err
 end
 end
 
-function rows = forcedRun(id, arch, G, C)
+function rows = forcedRun(id, arch, G, C, extra)
 % The forced run: the design of the real architecture arch on the example's own axis,
 % value by value against the published gearbox G, and its verdict.
 T = gbd.ui.str('tr');
 N = gbd.ui.str('en');
 row = @(q, pass, tr, en) newRow(id, arch, 'forced', NaN, q, NaN, NaN, '–', NaN, pass, tr, en);
 try
-    res = gbd.run(entered(id, {'architecture', arch}), 'Catalog', C);
+    res = gbd.run(entered(id, [extra; {'architecture', arch}]), 'Catalog', C);
     if ~res.ok
         rows = {row('design', 0, oneLine(res.message), oneLine(res.message_en)), ...
             row('verdict', 0, T.val_forced_no_design, N.val_forced_no_design)};
@@ -188,9 +199,10 @@ if ~isnan(x.stage)
 end
 end
 
-function rows = partialRun(id, arch, G, E)
+function rows = partialRun(id, arch, G, E, extra)
 % The stage-level check of the example id (pt6_ts1): its tooth sets sized at the design
-% torque and the output speed, the lightest stage compared with the published one.
+% torque and the output speed, the lightest stage within the pitch line speed limit
+% compared with the published one.
 T = gbd.ui.str('tr');
 N = gbd.ui.str('en');
 try
@@ -200,21 +212,19 @@ try
     for k = find(E.example == id)'
         S.(char(E.param(k))) = E.typed{k};
     end
+    for k = 1:size(extra, 1)
+        S.(extra{k, 1}) = extra{k, 2};
+    end
     S = gbd.params.derive(S);
     in = gbd.arch.baseInputs(S);
     r = gbd.arch.m4.ranges();
     sets = gbd.arch.stage.planetarySets(r, in.i_target * [1 - in.i_tol, 1 + in.i_tol], S.planet_counts, ...
         r.c_min);
-    best = [];
-    near = [];                              % the set nearest to passing, when none does
-    for t = sets
-        [s, why] = gbd.arch.stage.planetarySize(t, in.T_PT, S.n_out_rpm, in);
-        if ~isempty(s) && (isempty(best) || coreMass(t, s, in) < best.mass)
-            best = struct('t', t, 's', s, 'mass', coreMass(t, s, in));
-        elseif isempty(s) && (isempty(near) || why.reading.margin > near.why.reading.margin)
-            near = struct('t', t, 'why', why);
-        end
-    end
+    % the lightest set within the pitch line speed limit of a spur stage (NASA RP-1152,
+    % Table 1, PDF p. 9, footnote a: 100 m/s, the limit of gbd.arch.m4.run), and the
+    % set nearest to passing when none is
+    [best, near] = gbd.validate.lightestSet(sets, ...
+        @(t) gbd.arch.stage.planetarySize(t, in.T_PT, S.n_out_rpm, in), @(t, s) coreMass(t, s, in), 100);
     if isempty(sets)
         [tr, en] = deal(T.val_no_set, N.val_no_set);
     elseif isempty(best)

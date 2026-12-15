@@ -71,6 +71,29 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             tc.verifyEmpty(strfind(w.action_en, 'decrease'));
         end
 
+        function testLaminarAdviceKeepsTheLimitMoving(tc)
+            % Re ∝ psi but Re_cr = 41.3 sqrt(1/psi) falls as psi grows, so at the same
+            % viscosity Re = Re_cr at psi (Re_cr/Re)^(2/3), not at psi Re_cr/Re. A 400 x
+            % 300 mm bearing at 10,000 rpm, 100 kN and 2 per mille: Re about 12,240 against
+            % Re_cr about 844, so the clearance to advise is about 0.34 per mille, above
+            % the least the page takes (0.3): the advice is on the clearance, not on the
+            % speed (psi Re_cr/Re, about 0.14, would have sent it to the speed)
+            S = gbd.calc.plainbearing.spec();
+            in = gbd.calc.defaults(S);
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(400, 300, 10000, 1e5, 2);
+            out = gbd.calc.plainbearing.compute(in);
+            c = checkOf(out, 'laminar');
+            tc.assertEqual(c.state, 'finding');
+            psiTo = in.psi_pm * (c.limit / c.value)^(2/3);
+            lo = S.inputs(strcmp({S.inputs.id}, 'psi_pm')).lo;
+            tc.assertGreaterThan(psiTo, lo);
+            tc.assertLessThan(in.psi_pm * c.limit / c.value, lo);
+            w = theWarning(tc, out, 'psi_pm', 'plainbearing_laminar', 'warning');
+            for L = {'tr', 'en'}
+                tc.verifySubstring(w.(['action_' L{1}]), gbd.ui.fmt(psiTo, L{1}, 'Significant', 2, 'Round', 'down'));
+            end
+        end
+
         function testNumbersFollowTheLanguage(tc)
             S = gbd.calc.plainbearing.spec();
             out = gbd.calc.plainbearing.compute(gbd.calc.defaults(S));

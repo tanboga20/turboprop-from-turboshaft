@@ -49,7 +49,7 @@ inputs = [lead; {
     'g',              in.g,                                    'm/s²',  'varsayım: rgb_inputs.g'
     'n_z',            in.nz_gyro,                              '–',     'varsayım: rgb_inputs.nz_gyro (LD-05)'
     'M_gyro',         in.M_gyro,                               'N·m',   'parametre: M_gyro_Nm'
-    'M_1P',           in.M_1P,                                 'N·m',   'varsayım: rgb_inputs.M_1P'
+    'M_1P',           in.M_1P,                                 'N·m',   ['varsayım: rgb_inputs.M_1P (' gbd.ui.str('srcnote_1p_scaled', 'tr') ')']
     'F_thrust',       in.thrust,                               'N',     'parametre: thrust_N'
     'a_p',            in.prop_overhang,                        'mm',    'varsayım: rgb_inputs.prop_overhang'
     'L_p',            in.prop_span,                            'mm',    'varsayım: rgb_inputs.prop_span'

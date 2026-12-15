@@ -392,6 +392,9 @@ elseif judged && ~isempty(nearest)
         reasonText(c, T(T.designation == c.designation, :), in, L));
 elseif judged
     t = say('bearing_summary_nobore', in.d_mm);
+elseif dynamicZero
+    % no load: the life has no bound, which is no failure to compute it
+    t = say('value_reason_zero_load');
 else
     t = say('bearing_summary_none', {first.reason_tr, first.reason_en});
 end

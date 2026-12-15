@@ -163,7 +163,7 @@ shafthub_m_F_t;Ft = 2000 T/D;Ft = 2000 T/D
 shafthub_row_p;Yanak basıncı;Flank pressure
 shafthub_m_p;p = Ft/(z hw L Kφ);p = Ft/(z hw L Kφ)
 shafthub_row_tau_tooth;Diş kesme gerilmesi;Tooth shear stress
-shafthub_m_tau_tooth;τt = Ft/(z Kφ L S);τt = Ft/(z Kφ L S)
+shafthub_m_tau_tooth;τt = Ft/(z Kφ L S): uygulamanın kendi bağıntısı, standart vermez (S = π m/2 yalnız ISO 4156-1:2021, A.4'ten).;τt = Ft/(z Kφ L S): the app's own relation, not one of the standard (only S = π m/2 is from ISO 4156-1:2021, A.4).
 shafthub_row_tau_shaft;Milin burulma gerilmesi;Shaft torsional stress
 shafthub_m_tau_shaft;τs = 16000 T Die/(π (Die⁴ − di⁴));τs = 16000 T Die/(π (Die⁴ − di⁴))
 shafthub_row_b;Kama genişliği;Key width

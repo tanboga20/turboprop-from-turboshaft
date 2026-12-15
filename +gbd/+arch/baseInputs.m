@@ -13,6 +13,13 @@ function in = baseInputs(S)
 %     K_over    = K_transient
 %     n_PT      = n_out_rpm,  n_prop = n_prop_rpm,  i_target = n_PT/n_prop
 %     T_prop    = P/(2 pi n_prop/60)                                        [N·m]
+%     M_1P      = the steady 1P bending moment of the T700 study (rgb_inputs M_1P,
+%                 2000 N·m) times T_prop/T_prop,T700, the propeller torque over that of
+%                 the study (rgb_inputs T_prop): the 1P moment comes from the propeller's
+%                 own load, which grows with its torque, so a fixed value would be far too
+%                 large for a small engine and too small for a large one. No input sets
+%                 it; the study's torque gives the ratio 1 exactly, so the study keeps
+%                 2000 N·m bit for bit
 %     M_gyro    = M_gyro_Nm,  m_prop = prop_mass_kg,  Ip_prop = prop_Ip_kgm2,
 %     thrust    = thrust_N; the thrust column of thrust_spectrum is scaled by
 %                 thrust_N/20000 N, the legacy spectrum being that of 20 kN
@@ -49,7 +56,8 @@ in.P = in.T_PT * (in.n_PT * 2 * pi / 60);
 in.T_prop = in.P / (in.n_prop * 2 * pi / 60);
 in.K_over = S.K_transient;
 
-% Propeller loads
+% Propeller loads; the study's own torque keeps its 1P moment as written
+in.M_1P = base.M_1P * (in.T_prop / base.T_prop);
 in.M_gyro = S.M_gyro_Nm;
 in.m_prop = S.prop_mass_kg;
 in.Ip_prop = S.prop_Ip_kgm2;

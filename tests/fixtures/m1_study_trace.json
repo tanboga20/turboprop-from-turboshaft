@@ -255,7 +255,7 @@
   {"name": "g", "value": 9.8100000000000005, "unit": "m/s²", "source": "varsayım: rgb_inputs.g"},
   {"name": "n_z", "value": 2.5, "unit": "–", "source": "varsayım: rgb_inputs.nz_gyro (LD-05)"},
   {"name": "M_gyro", "value": 7190.147533497222, "unit": "N·m", "source": "parametre: M_gyro_Nm"},
-  {"name": "M_1P", "value": 2000, "unit": "N·m", "source": "varsayım: rgb_inputs.M_1P"},
+  {"name": "M_1P", "value": 2000, "unit": "N·m", "source": "varsayım: rgb_inputs.M_1P (T700 çalışmasının değeri, pervane torkuyla ölçeklenmiş: 1P momenti pervanenin yüküyle büyür)"},
   {"name": "F_thrust", "value": 20000, "unit": "N", "source": "parametre: thrust_N"},
   {"name": "a_p", "value": 250, "unit": "mm", "source": "varsayım: rgb_inputs.prop_overhang"},
   {"name": "L_p", "value": 300, "unit": "mm", "source": "varsayım: rgb_inputs.prop_span"},

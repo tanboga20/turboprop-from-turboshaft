@@ -153,6 +153,17 @@ classdef ShaftHubCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(g.D_ie, 23.13, 'AbsTol', 1e-2);
         end
 
+        function testToothShearRelationIsTheAppsOwn(tc)
+            % the tooth shear relation tau_t = F_t/(z K_phi L S) is the app's own: the
+            % standard gives only S (ISO 4156-1:2021, A.4), and the method says so in
+            % both languages
+            out = gbd.calc.shafthub.compute(gbd.calc.defaults(gbd.calc.shafthub.spec()));
+            tc.verifySubstring(methodOf(out, 'tau_tooth'), "the app's own relation");
+            tc.verifySubstring(methodOf(out, 'tau_tooth'), 'ISO 4156-1:2021, A.4');
+            r = out.rows(strcmp({out.rows.id}, 'tau_tooth'));
+            tc.verifySubstring(r.method_tr, 'uygulamanın kendi bağıntısı');
+        end
+
         function testSplineHandCase(tc)
             % the relations by hand with the defaults: T 500 N m, m 2, z 20, L 30 mm,
             % K_phi 0,75, solid shaft. F_t = 2000 T/(m z) = 25000 N;

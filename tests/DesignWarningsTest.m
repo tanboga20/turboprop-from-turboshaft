@@ -83,16 +83,17 @@ classdef DesignWarningsTest < matlab.unittest.TestCase
         end
 
         function testBoreOutsideTheCatalogue(tc)
-            % M0 forced at 3,000 kW, 5,600 -> 1,600 rpm: a found design whose propeller
-            % bearings (bore 110 mm) the catalogue (30-100 mm) does not hold; each is
-            % warned as not in the catalogue and not verified, never as passed, with the
-            % required ratings to choose by
+            % M0 forced at 7,000 kW, 5,600 -> 1,600 rpm: a found design whose propeller
+            % bearings (bore 155 mm, with the 1P moment scaled to its propeller torque) the
+            % catalogue does not hold (it has 150 and 160 mm); each is warned as not in the
+            % catalogue and not verified, never as passed, with the required ratings to
+            % choose by and the bores its own kind covers
             S = gbd.lib.studyCase();
             S.engine_id = 'custom';
-            S.m_max_kg = 1000;
+            S.m_max_kg = 2000;
             S.architecture = 'M0';
-            S.P_TO_kW = 3000;
-            S.P_MC_kW = 3000;
+            S.P_TO_kW = 7000;
+            S.P_MC_kW = 7000;
             S.n_out_rpm = 5600;
             S.n_prop_rpm = 1600;
             S.D_prop_m = 2.67;
@@ -101,23 +102,28 @@ classdef DesignWarningsTest < matlab.unittest.TestCase
             W = gbd.report.designWarnings(res);
             P = gbd.arch.parts(res);
             prop = P.bearings(startsWith({P.bearings.key}, 'prop_'));
-            tc.assertEqual(unique([prop.d]), 110);
+            tc.assertEqual(unique([prop.d]), 155);
             k = find(strcmp({W.code}, 'bearing_bore'));
             tc.verifyNumElements(k, numel(prop));
             up = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6, 'Round', 'up');
+            C = gbd.calc.bearing.catalog();
+            types = struct('roller', 'cyl_roller', 'QJ', 'four_point');
             for j = 1:numel(prop)
                 w = W(k(j));
                 b = prop(j);
+                kind = C.d(C.type == string(types.(b.type)));
+                tc.assertEmpty(find(kind == b.d, 1), b.key);
+                span = sprintf('%d–%d mm', min(kind), max(kind));
                 tc.verifyEqual({w.severity, w.field}, {'warning', ''});
                 tc.verifyTrue(startsWith(w.msg_tr, [b.label_tr ':']), b.key);
                 tc.verifySubstring(w.msg_tr, 'katalogda yok, doğrulanmadı');
                 tc.verifySubstring(w.msg_en, 'not in the catalogue, not verified');
-                tc.verifySubstring(w.msg_tr, '30–100 mm');
-                tc.verifySubstring(w.msg_en, '30–100 mm');
+                tc.verifySubstring(w.msg_tr, span);
+                tc.verifySubstring(w.msg_en, span);
                 [Creq, C0req] = toolRequirements(res, b.key);
                 tc.verifySubstring(w.action_tr, up(Creq, 'tr'));
                 tc.verifySubstring(w.action_en, up(C0req, 'en'));
-                tc.verifySubstring(w.action_en, '110 mm');
+                tc.verifySubstring(w.action_en, '155 mm');
             end
             % a bore off the catalogue has no capacity or speed verdict of its own
             msg = [{W(strcmp({W.code}, 'bearing_capacity')).msg_tr}, ...
@@ -125,13 +131,36 @@ classdef DesignWarningsTest < matlab.unittest.TestCase
             tc.verifyFalse(any(contains(msg, 'Pervane mili')));
         end
 
-        function testPropellerMomentAboveItsLimit(tc)
-            % the 60 kW engine, M1 forced (the review's automatic run selects M1): the
-            % propeller's own moment at the outer bearing with the study's fixed 1P moment
-            % (2,000 N·m) is 2,020 N·m in fatigue against its own limit moment of 416 N·m;
-            % one warning names both and the fixed moment, and gives the largest 1P moment
-            % of a consistent load set. On this carrier-driven shaft the propeller's moments
-            % are the shaft's
+        function testOnePMomentScalesWithThePropellerTorque(tc)
+            % the 1P bending moment is the T700 study's 2,000 N·m times the propeller
+            % torque over the study's (gbd.arch.baseInputs): the study keeps 2,000 N·m bit
+            % for bit; the PT6A (559.3 kW at 2,189.4 rpm) gets about 970 N·m and the
+            % T56-A-1 (its design torque at 1,104 rpm) more than 2.5 times the study's
+            base = rgb_inputs();
+            in = gbd.arch.baseInputs(studyRegistry().toStruct());
+            tc.verifyEqual(in.M_1P, base.M_1P);
+            tc.verifyEqual(in.M_1P, 2000);
+            for id = {'pt6a_1971', 't56_a1'}
+                reg = gbd.params.Registry();
+                gbd.lib.applyExample(reg, id{1});
+                in = gbd.arch.baseInputs(reg.toStruct());
+                tc.verifyEqual(in.M_1P, base.M_1P * in.T_prop / base.T_prop, 'RelTol', 1e-12, id{1});
+            end
+            reg = gbd.params.Registry();
+            gbd.lib.applyExample(reg, 'pt6a_1971');
+            tc.verifyEqual(gbd.arch.baseInputs(reg.toStruct()).M_1P, 970, 'RelTol', 0.01);
+            reg = gbd.params.Registry();
+            gbd.lib.applyExample(reg, 't56_a1');
+            tc.verifyGreaterThan(gbd.arch.baseInputs(reg.toStruct()).M_1P, 2.5 * base.M_1P);
+        end
+
+        function testSmallPropellerKeepsAConsistentLoadSet(tc)
+            % the 60 kW engine, M1 forced (the review's automatic run selects M1): with the
+            % 1P moment scaled to its propeller torque (220.4 N·m: 2,000 · 220.4/5,027 =
+            % 87.7 N·m) the propeller's own moment at the outer bearing is about 107 N·m in
+            % fatigue, below its own limit moment of 416 N·m, so no prop_moment warning
+            % (the study's fixed 2,000 N·m gave 2,020 N·m and the warning). On this
+            % carrier-driven shaft the propeller's moments are the shaft's
             S = smallPropeller(60, 40000, 2600);
             S.architecture = 'M1';
             res = gbd.run(S);
@@ -140,18 +169,20 @@ classdef DesignWarningsTest < matlab.unittest.TestCase
             s = P.shafts(strcmp({P.shafts.key}, 'prop'));
             [Malt, Mlim] = gbd.arch.layout.propMoments(s.in);
             tc.verifyEqual([Malt, Mlim], [s.M_alt, s.M_lim]);
-            tc.verifyEqual(Malt, 2020, 'AbsTol', 1);
+            tc.verifyEqual(s.in.M_1P, 2000 * (60e3 / (2600 * pi / 30)) / (895e3 / (1700 * pi / 30)), 'RelTol', 1e-9);
+            tc.verifyEqual(Malt, 107.3, 'AbsTol', 0.5);
             tc.verifyEqual(Mlim, 416, 'AbsTol', 1);
             W = gbd.report.designWarnings(res);
-            verifyPropMoment(tc, W, s.in, 'Pervane mili', 'Propeller shaft');
+            tc.verifyFalse(any(strcmp({W.code}, 'prop_moment')));
         end
 
         function testPropellerMomentOnAGearCarryingShaft(tc)
             % M0 forced at 1,500 kW, 8,000 -> 2,000 rpm with the same small propeller: the
-            % propeller shaft also carries the output gear, whose moment makes the shaft's
-            % M_lim (about 4,560 N·m) larger than its M_alt; the propeller's own moments
-            % still contradict each other (2,020 N·m against 331 N·m), so it warns with the
-            % propeller's own values, not the shaft's
+            % propeller shaft also carries the output gear, whose moment enters the shaft's
+            % M_alt and M_lim; the propeller's own moments contradict each other (the 1P
+            % moment scaled to 7,162 N·m of propeller torque, 2,849 N·m, gives 2,869 N·m
+            % against 331 N·m), so it warns with the propeller's own values, not the
+            % shaft's
             S = smallPropeller(1500, 8000, 2000);
             S.architecture = 'M0';
             S.m_max_kg = 2000;
@@ -159,9 +190,9 @@ classdef DesignWarningsTest < matlab.unittest.TestCase
             tc.assertTrue(res.ok);
             P = gbd.arch.parts(res);
             s = P.shafts(strcmp({P.shafts.key}, 'prop'));
-            tc.assertGreaterThan(s.M_lim, s.M_alt);
             [Malt, Mlim] = gbd.arch.layout.propMoments(s.in);
-            tc.verifyEqual(Malt, 2020, 'AbsTol', 1);
+            tc.assertNotEqual([Malt, Mlim], [s.M_alt, s.M_lim]);          % the gear's share counts
+            tc.verifyEqual(Malt, 2869, 'AbsTol', 1);
             tc.verifyEqual(Mlim, 331, 'AbsTol', 1);
             W = gbd.report.designWarnings(res);
             w = verifyPropMoment(tc, W, s.in, 'Pervane mili', 'Propeller shaft');
@@ -195,8 +226,6 @@ classdef DesignWarningsTest < matlab.unittest.TestCase
             tc.verifySubstring(w.msg_en, '0.02558');
             tc.verifySubstring(w.action_tr, 'artırın');
             tc.verifySubstring(w.action_en, 'increase');
-            % the propeller bearings of this example (bore 105 mm) are off the catalogue
-            tc.verifyTrue(any(strcmp({W.code}, 'bearing_bore')));
             % the CS 23 information reaches the user once, without asking to lower MTOW
             c = find(strcmp({W.code}, 'cs23_mtow'));
             tc.assertNumElements(c, 1);
@@ -231,22 +260,24 @@ end
 
 function w = verifyPropMoment(tc, W, in, tr, en)
 % The one prop_moment warning of W: the propeller's own moments of the inputs in with the
-% fixed 1P moment, by the shaft's label (tr, en), and the largest consistent 1P moment,
-% M_lim less the weight's share of M_alt, rounded down, as the allowed value.
+% 1P moment scaled from the study's, by the shaft's label (tr, en), and the largest
+% consistent 1P moment, M_lim less the weight's share of M_alt, rounded down, as the
+% allowed value.
 k = find(strcmp({W.code}, 'prop_moment'));
 tc.assertNumElements(k, 1);
 w = W(k);
 tc.verifyEqual({w.severity, w.field}, {'warning', ''});
 [Malt, Mlim] = gbd.arch.layout.propMoments(in);
 M1P = Mlim - (Malt - in.M_1P);
-tc.verifyEqual(in.M_1P, 2000);
+base = rgb_inputs();
+tc.verifyEqual(in.M_1P, base.M_1P * in.T_prop / base.T_prop, 'RelTol', 1e-12);
 f = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6);
 down = @(x, l) gbd.ui.fmt(x, l, 'Significant', 6, 'Round', 'down');
 for l = {'tr', 'en'}
     m = w.(['msg_' l{1}]);
     tc.verifySubstring(m, f(Malt, l{1}));
     tc.verifySubstring(m, down(Mlim, l{1}));
-    tc.verifySubstring(m, f(2000, l{1}));
+    tc.verifySubstring(m, f(in.M_1P, l{1}));
     tc.verifySubstring(w.(['action_' l{1}]), down(M1P, l{1}));
 end
 tc.verifyTrue(startsWith(w.msg_tr, tr));

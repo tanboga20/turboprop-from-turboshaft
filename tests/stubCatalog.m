@@ -10,6 +10,10 @@ function C = stubCatalog(spec)
 %     mass      total mass of its one design [kg], default 50
 %     hunt      hunting teeth in every mesh, default false
 %     err       relative ratio error of its design, default 0
+%     offset    axis offset of its design [mm], default NaN (none); a run whose
+%               offset_min_mm is given gives no design when the offset is not at least
+%               that (as gbd.arch.select.pick), the message "eksen kaçıklığı yetmiyor" /
+%               "axis offset too small"
 %     fail      '' (default: a design), 'noset' (no tooth set: the run is not ok, message
 %               "takım yok" / "no tooth set"), 'error' (the run raises stub:boom) or
 %               'describe' (a design, whose describe raises stub:describe)
@@ -18,7 +22,7 @@ function C = stubCatalog(spec)
 %   and draw. Without a failure the run writes two valid trace entries with formulas
 %   (teeth.rules, select) and returns one design: R.best.mass.total = mass and R.best.key
 %   with mass, ratio = i_target (1 + err), ratio_err = err, hunt, v = 10, v_max = 100 and
-%   offset NaN (i_target = n_out_rpm/n_prop_rpm of S); R.groups is the one group '—',
+%   offset (i_target = n_out_rpm/n_prop_rpm of S); R.groups is the one group '—',
 %   designs = best, best_N = {best}, n_sets = n_designs = 1, n_pruned = 0 and in =
 %   struct(). describe gives fixed texts (name "Taslak <code>", in English "Stub <code>");
 %   draw draws one cylinder (Tag 'shaft', parts {'shaft'}).
@@ -28,7 +32,7 @@ function C = stubCatalog(spec)
 %   Shared helper of the tests (not a test itself).
 
 defaults = struct('axis', 'offset', 'rotation', 'opposite', 'window', [2 100], 'mass', 50, ...
-    'hunt', false, 'err', 0, 'fail', '');
+    'hunt', false, 'err', 0, 'offset', NaN, 'fail', '');
 noStages = reshape(struct('kind', {}, 'tooth', {}, 'search', {}, 'published', {}, ...
     'ref_tr', {}, 'ref_en', {}), 1, 0);
 C = struct('code', {}, 'axis', {}, 'rotation', {}, 'paths', {}, 'stages', {}, 'window', {}, ...
@@ -62,9 +66,14 @@ switch s.fail
     case 'error'
         error('stub:boom', 'boom');
 end
+if isfield(S, 'offset_min_mm') && ~isnan(S.offset_min_mm) && ~(s.offset >= S.offset_min_mm)
+    msg = 'eksen kaçıklığı yetmiyor';
+    msg_en = 'axis offset too small';
+    return
+end
 i_target = S.n_out_rpm / S.n_prop_rpm;
 key = struct('mass', s.mass, 'ratio', i_target * (1 + s.err), 'ratio_err', s.err, ...
-    'hunt', s.hunt, 'v', 10, 'v_max', 100, 'offset', NaN);
+    'hunt', s.hunt, 'v', 10, 'v_max', 100, 'offset', s.offset);
 best = struct('mass', struct('total', s.mass), 'key', key);
 ref_tr = 'tests/stubCatalog.m (taslak mimari, gbd.arch.catalog gibi)';
 ref_en = 'tests/stubCatalog.m (stand-in architecture, as gbd.arch.catalog)';

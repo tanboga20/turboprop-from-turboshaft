@@ -189,6 +189,8 @@ sum_hunt_none;yok (z_1 ile z_2'nin en büyük ortak böleni: %s);none (greatest 
 sum_hunt_near1;en yakın hunting oranı %s;nearest hunting ratio %s
 sum_hunt_near2;en yakın hunting oranları %s ve %s;nearest hunting ratios %s and %s
 sum_hunt_ratio;i = %s (pervane %s rpm);i = %s (propeller %s rpm)
+sum_hunt_planet;Planet kademesinde hunting diş;Hunting teeth of the planetary stage
+sum_hunt_planet_none;yok (z_s ile z_p'nin ve z_p ile z_r'nin en büyük ortak böleni: %s);none (greatest common divisor of z_s and z_p and of z_p and z_r: %s)
 sum_mass;Toplam kütle;Total mass
 sum_safety;En düşük dişli emniyet katsayıları;Lowest gear safety factors
 sum_safety_value;S_H = %s, S_F = %s (seçilen tasarım);S_H = %s, S_F = %s (selected design)
@@ -308,7 +310,7 @@ ui_card_none_title;Henüz hesap yok;No run yet
 ui_card_none_note;"Üç adımı tamamlayıp Hesapla'ya basın; seçilen tasarım burada görünür.";"Complete the three steps and press Compute; the selected design appears here."
 ui_card_fail_title;Hesap tamamlanmadı;The run did not complete
 ui_card_note;Ön tasarım: kütle modeli kabadır. Her adımın formülü ve kaynağı Hesap izi aracında.;Preliminary design: the mass model is rough. The formula and source of every step are in the Calculation trace tool.
-note_study_fixed;"Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ve yerleşim kabulleri T700 çalışmasınındır ve ölçeklenmez: 1P eğilme momenti (2.000 N·m), jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, yük katsayısı 2,5; CS 23.371 tabanı), rulman açıklıkları ve pervane konsol boyu (250 mm), görev profili ve itki spektrumunun biçimi (seviyeleri itkiyi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). Hesap izinde yerleşim ve kütle adımlarına bakın.";"The inputs or the architecture differ from those of the T700 study (M1), but the fixed load and layout assumptions are those of the T700 study and are not scaled: the 1P bending moment (2,000 N·m), the gyroscopic manoeuvre (2.5 rad/s yaw, 1.0 rad/s pitch, load factor 2.5; CS 23.371 basis), the bearing spans and the propeller overhang (250 mm), the mission profile and the shape of the thrust spectrum (its levels follow the thrust), the housing wall and the length allowances, the accessory mass (6 kg). See the layout and mass steps of the calculation trace."
+note_study_fixed;"Girdiler ya da mimari T700 çalışmasınınkinden (M1) farklı, ancak sabit yük ve yerleşim kabulleri T700 çalışmasınındır ve ölçeklenmez: jiroskopik manevra (2,5 rad/s sapma, 1,0 rad/s yunuslama, yük katsayısı 2,5; CS 23.371 tabanı), rulman açıklıkları ve pervane konsol boyu (250 mm), görev profili ve itki spektrumunun biçimi (seviyeleri itkiyi izler), gövde eti ve boy payları, aksesuar kütlesi (6 kg). 1P eğilme momenti ise T700 çalışmasının 2.000 N·m'sinden pervane torkuyla ölçeklenir. Hesap izinde yerleşim ve kütle adımlarına bakın.";"The inputs or the architecture differ from those of the T700 study (M1), but the fixed load and layout assumptions are those of the T700 study and are not scaled: the gyroscopic manoeuvre (2.5 rad/s yaw, 1.0 rad/s pitch, load factor 2.5; CS 23.371 basis), the bearing spans and the propeller overhang (250 mm), the mission profile and the shape of the thrust spectrum (its levels follow the thrust), the housing wall and the length allowances, the accessory mass (6 kg). The 1P bending moment is scaled from the T700 study's 2,000 N·m with the propeller torque. See the layout and mass steps of the calculation trace."
 note_study_mtow;"Jiroskopik manevra CS 23 (normal ve commuter kategorisi, en çok 8.618 kg) uçaklarının kuralıdır; MTOW = %s kg bu sınırın üstünde.";"The gyroscopic manoeuvre is the rule of CS 23 aeroplanes (normal and commuter category, at most 8,618 kg); MTOW = %s kg is above this limit."
 ui_badge_current;güncel;current
 ui_badge_stale;eski;stale
@@ -419,6 +421,8 @@ srcnote_44;iki güç yolu, eşit paylaşım, yüzer giriş pinyonu: US 4,312,244
 srcnote_45;M3: düz kademeler;M3: spur stages
 srcnote_46;ara mil çarkı ile pinyonu arası;between the idler gear and its pinion
 srcnote_47;n_out/u_1, ara mil;n_out/u_1, idler shaft
+srcnote_48;en küçük eksen kaçıklığına ulaşan modülden başlayarak;from the module that reaches the smallest axis offset
+srcnote_49;giriş mili ön rulmanının dış çapı, 1,6·d_o,in + 20;outer diameter of the input shaft's front bearing, 1.6·d_o,in + 20
 part_M3_m_pinion_1;Giriş pinyonu;Input pinion
 part_M3_m_gear_2;Ara mil çarkları (2);Idler gears (2)
 part_M3_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)
@@ -501,7 +505,7 @@ flat_row_max;En büyük oran;Largest rating
 flat_row_rec;Önerilen oran;Recommended rating
 flat_row_chosen;Seçilen oran;Chosen rating
 flat_row_rated;Flat-rated güç;Flat-rated power
-flat_row_corner_new;Gücün korunduğu en sıcak gün, ISA üstü;Hottest day the power is held on, above ISA
+flat_row_corner_new;Gücün korunduğu en sıcak gün;Hottest day the power is held on
 flat_row_takeoff_torque;Kalkış torku;Take-off torque
 flat_row_torque_limit;Tork sınırı (flat-rated);Torque limit (flat rated)
 flat_row_design_torque;Tasarım torku;Design torque
@@ -547,7 +551,7 @@ flat_tab_plot;Güç ve sıcaklık;Power and temperature
 flat_tab_examples;Gerçek motorlar;Real engines
 flat_tab_summary;Hesap;Calculation
 flat_legend_corner_now;Bugünkü köşe;Present corner
-flat_rec_why;"Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz.";The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs.
+flat_rec_why;"Önerilen oran izinli en büyük orandır: tasarım torku en düşük, köşe en yüksek olur; ama uçağın istediği gücün üstünde güç payı bırakmaz. Bu yüzden uçağın istediği güç kurulum kayıplarını, yaşlanma payını ve varsa APR ya da OEI gücünü içermelidir.";"The recommended rating is the largest allowed: the lowest design torque and the highest corner, but no power margin above what the aircraft needs. So the aircraft's request must include the installation losses, the ageing margin and any APR or OEI power."
 flat_rec_capped;"Önerilen oran, oran girdisinin üst sınırıdır (%%%s): flat-rated güç uçağın istediğinin %s kW (%%%s) üstünde kalır, yani tasarım torku izinli en düşük olur ve isteğin üstünde bu kadar güç payı kalır.";"The recommended rating is the upper bound of the rating input (%s %%): the flat-rated power stays %s kW (%s %%) above what the aircraft needs, so the design torque is the lowest allowed and this power margin above the request remains."
 flat_rec_capped_bare;"Önerilen oran, oran girdisinin üst sınırıdır (%%%s).";"The recommended rating is the upper bound of the rating input (%s %%)."
 flat_apply_tip_capped;"Flat rating oranı alanına önerilen oranı yazar (kaynağı öneri olur). %s Alana kendi oranınızı da yazabilirsiniz.";"Writes the recommended rating into the flat rating field (its source becomes recommended). %s You can also type a rating of your own."

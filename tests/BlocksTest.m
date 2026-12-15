@@ -631,10 +631,10 @@ classdef BlocksTest < matlab.unittest.TestCase
                 'the minimum axis offset: 2; no axis offset meets the clearance, angle and phasing rules: ' ...
                 '1. Best value of the dominant cause: propeller shaft, c_2,prop = 0.8 < 1. ' d.label_en ...
                 ' = 700.00 mm']);
-            tc.verifySubstring(en, ['Causes (with the number of pairs): an idler''s tip comes nearer than ' ...
-                'c_min to a shaft that passes it: 3;']);
-            tc.verifySubstring(tr, ['bir ara mil dişlisinin diş başıyla yanından geçen mil arasında c_min boşluk ' ...
-                'kalmıyor: 3;']);
+            tc.verifySubstring(en, ['Causes (with the number of pairs): a gear''s tip comes nearer than ' ...
+                'c_min to a shaft or bearing that it passes: 3;']);
+            tc.verifySubstring(tr, ['bir dişlinin diş başıyla yanından geçen mil ya da rulman arasında c_min ' ...
+                'boşluk kalmıyor: 3;']);
             tc.verifySubstring(tr, 'Baskın nedenin en iyi değeri: pervane mili, c_2,prop = 0,8 < 1. ');
             % the pinion's clearance the nearer one: the input shaft
             c = gbd.arch.select.countCause({'tip'});
@@ -1568,6 +1568,31 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(why{1}, 'critical');
             tc.verifyEqual({why{2}.shaft, why{2}.name, why{2}.op}, {'mid', 'n_crit', '>='});
             tc.verifyEqual([why{2}.value, why{2}.limit], [slow.n_cr, k_cr * slow.n], 'RelTol', 1e-15);
+            % each gear on its shaft with a hub wall of h_rim = rim m between its root circle
+            % (d - 2.5 m) and the shaft, checked last: the gear nearest to failing is named,
+            % with its shaft (gbd.arch.layout.gearFit); without gears there is no such check
+            onIn = setfield(ok, 'sh', struct('d_o', 60)); %#ok<SFLD>
+            pr = setfield(prop, 'sh', struct('d_o', 80)); %#ok<SFLD>
+            m = 3;
+            gears = struct('name', {'1', '2'}, 'shaft', {'in', 'prop'}, ...
+                'd', {60 + 2.5 * m + 2 * in.rim * m, 400}, 'm', m);
+            shaftIn = struct('name', 'in', 'x', onIn, 'top', []);
+            tc.verifyEmpty(gbd.arch.layout.shaftFailure(shaftIn, pr, [], in, gears));
+            tight = gears;
+            tight(1).d = tight(1).d - 1;
+            why = gbd.arch.layout.shaftFailure(shaftIn, pr, [], in, tight);
+            tc.verifyEqual({why{1}, why{2}.shaft, why{2}.name, why{2}.op}, {'fit', 'in', 'h_hub,1', '>='});
+            tc.verifyEqual([why{2}.value, why{2}.limit], [in.rim * m - 0.5, in.rim * m], 'RelTol', 1e-12);
+            tc.verifyEmpty(gbd.arch.layout.shaftFailure(shaftIn, pr, [], in));
+            why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', setfield(onIn, 'ncr_ok', false), ...
+                'top', []), pr, [], in, tight); %#ok<SFLD>
+            tc.verifyEqual(why{1}, 'critical');                        % a shaft's cause comes first
+            w = gbd.arch.layout.gearFit(tight, struct('in', 60, 'prop', 80), in);
+            [tr, en] = gbd.arch.select.causes('M0', gbd.arch.select.countCause( ...
+                gbd.arch.select.countCause({'fit'}), w{:}), [3 4]);
+            tc.verifySubstring(en, 'leaves no hub wall of depth h_rim over its shaft');
+            tc.verifySubstring(tr, 'göbek duvarı bırakmıyor');
+            tc.verifySubstring(en, 'h_hub,1 = 8.5 < 9');
             % the mass tail: the propeller shaft and flange, its three bearings, the housing,
             % the accessory drives and the misc share on the subtotal, in that order
             parts = struct('a', 3, 'b', 4);

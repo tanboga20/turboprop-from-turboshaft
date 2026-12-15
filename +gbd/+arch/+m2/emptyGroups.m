@@ -10,21 +10,23 @@ function [tr, en] = emptyGroups(labels, selected, designs, pruned, pairs, stops)
 %   did not evaluate, pairs(g) its pairs of tooth sets, and the row stops(g, :) says what
 %   stops its pairs as the search records it, each pair at its first failing step: the
 %   first stage (no module passes it), the second stage (the first passing), a shaft
-%   without a diameter, the DN limit and a critical speed (in this order). A group
+%   without a diameter, the DN limit, a critical speed and a sun's fit on its shaft (in
+%   this order; a row of five has no fit). A group
 %   without a selected design is read as one
 %     - without a pair of tooth sets (pairs 0);
 %     - without a design within the limits: a valid design was evaluated, or a pair
 %       pruned (whose mass lies above the mass limit: gbd.arch.select.prunedSearch);
 %     - whose pairs stages alone stop: its first stage in every pair, its second, or one
 %       stage or the other in each pair;
-%     - whose pairs a shaft, the DN limit or a critical speed stops, some of them at
-%       least: none of its pairs gives a valid design, and the parentheses name what
-%       stops them, of the five above those the search recorded.
+%     - whose pairs a shaft, the DN limit, a critical speed or a sun's fit stops, some of
+%       them at least: none of its pairs gives a valid design, and the parentheses name
+%       what stops them, of the six above those the search recorded.
 %   Groups read the same way share one item, named in their order.
 
 tr = cell(1, 0);
 en = cell(1, 0);
 G = numel(labels);
+stops(:, end + 1:6) = false;                % a row of five: no fit recorded
 why = zeros(1, G);
 for g = find(~reshape(selected, 1, []))
     x = stops(g, :);
@@ -32,7 +34,7 @@ for g = find(~reshape(selected, 1, []))
         why(g) = 4;
     elseif designs(g) > 0 || pruned(g) > 0
         why(g) = 6;
-    elseif any(x(3:5))
+    elseif any(x(3:6))
         why(g) = 5;
     elseif x(1) && x(2)
         why(g) = 3;
@@ -52,8 +54,8 @@ causes = {
     'çiftlerinin her birinde kademelerden biri hiçbir modülle geçmiyor', ...
         'her çiftinde kademelerden biri hiçbir modülle geçmiyor', ...
         'in each of their pairs one stage passes with no module', 'in each of its pairs one stage passes with no module'};
-what = {'birinci kademe', 'ikinci kademe', 'bir mil', 'DN sınırı', 'bir kritik hız'
-    'the first stage', 'the second stage', 'a shaft', 'the DN limit', 'a critical speed'};
+what = {'birinci kademe', 'ikinci kademe', 'bir mil', 'DN sınırı', 'bir kritik hız', 'bir güneşin miline oturması'
+    'the first stage', 'the second stage', 'a shaft', 'the DN limit', 'a critical speed', 'a sun''s fit on its shaft'};
 for w = 1:6
     in = find(why == w);
     if isempty(in)

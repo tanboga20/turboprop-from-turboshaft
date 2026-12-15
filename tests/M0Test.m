@@ -611,12 +611,39 @@ classdef M0Test < matlab.unittest.TestCase
             verifyTraceTexts(tc, res.trace);
         end
 
-        function testOffsetMinimumStopsTheRun(tc)
-            % M0 reads offset_min_mm: a smallest axis offset above the centre distance of
-            % every design leaves none; the entries describe the lightest within the other
-            % limits, whose offset select checks, and the run stops at select (n_keep >= 1)
+        function testOffsetMinimumSizesFromAHeavierModule(tc)
+            % M0 reads offset_min_mm. Above the centre distance of every design of the run
+            % without it, each set is sized from the first module whose centre distance
+            % reaches it (m_n >= 2 offset_min cos(beta)/(z_1 + z_2)): the run passes with a
+            % heavier stage, its offset at or above the minimum, and stage1 lists the
+            % modules it was sized from, its module the first of them that passes
             a = arrayfun(@(d) d.key.offset, tc.Res.R.designs);
-            res = gbd.run(archCase('M0', 4500, 1500, 'offset_min_mm', ceil(max(a)) + 10));
+            e_min = ceil(max(a)) + 10;
+            res = gbd.run(archCase('M0', 4500, 1500, 'offset_min_mm', e_min));
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;
+            in = res.R.in;
+            tc.verifyGreaterThanOrEqual(L.key.offset, e_min);
+            tc.verifyTrue(isequaln(L.s, gbd.arch.stage.parallelSize(L.t.z1, L.t.z2, in.T_PT, in.n_PT, in, ...
+                'helical', e_min)));
+            m = gbd.arch.stage.offsetModules(L.t.z1, L.t.z2, gbd.arch.stage.helixAngle('helical'), in.modules, e_min);
+            tc.assertNotEmpty(m);
+            tc.verifyGreaterThan(m(1), min(in.modules));
+            tc.verifyGreaterThanOrEqual(L.s.mn, m(1));
+            e = entryOf(res.trace, 'stage1');
+            tc.verifyEqual(valueOf(e.inputs, '{m_n}'), m);
+            tc.verifyEqual(valueOf(e.outputs, 'm_n'), L.s.mn);
+            verifyGuide(tc, res.trace);
+            verifyTraceTexts(tc, res.trace);
+        end
+
+        function testOffsetMinimumStopsTheRun(tc)
+            % a smallest axis offset above the centre distance the largest module gives every
+            % set leaves no design: each set is sized as without it, the entries describe
+            % the lightest within the other limits, whose offset select checks, and the run
+            % stops at select (n_keep >= 1)
+            a = arrayfun(@(d) d.key.offset, tc.Res.R.designs);
+            res = gbd.run(archCase('M0', 4500, 1500, 'offset_min_mm', 2000));
             tc.verifyFalse(res.ok);
             tc.verifyEqual(res.trace(end).id, 'select');
             e = res.trace(end);

@@ -795,6 +795,49 @@ classdef M1Test < matlab.unittest.TestCase
         end
 
         % ---- what the notes say about the inputs
+        function testOffsetMinimumSizesTheFirstStageUp(tc)
+            % with offset_min_mm given, the search sizes each first stage from the first
+            % module whose centre distance reaches it (a loop of the arch layer, legacy
+            % rgb_search untouched): 250 mm, above the largest centre distance of a 2 mm
+            % first stage (z_1 40, z_2 152: 198.8 mm), gives a design at or above it, its
+            % first stage listing the modules it was sized from, over the same tooth sets
+            S = studyRegistry().toStruct();
+            S.offset_min_mm = 250;
+            rec = gbd.trace.Recorder();
+            [R, ok, ~, msg_en] = gbd.arch.m1.run(S, rec);
+            tc.assertTrue(ok, msg_en);
+            L = R.best;
+            tc.verifyGreaterThanOrEqual(L.s1.g.a, 250);
+            m = gbd.arch.stage.offsetModules(L.t.z1, L.t.z2, R.in.beta1, R.in.modules, 250);
+            tc.assertNotEmpty(m);
+            tc.verifyGreaterThan(m(1), min(R.in.modules));
+            tc.verifyGreaterThanOrEqual(L.s1.mn, m(1));
+            E = rec.entries();
+            tc.verifyEqual(valueOf(E(strcmp({E.id}, 'stage1')).inputs, '{m_n}'), m);
+            tc.verifyEqual(R.n_sets, tc.Study.R.n_sets);
+        end
+
+        function testSummaryFlagsPlanetaryMeshesWithoutHunting(tc)
+            % the Phase 1 rule prefers hunting planetary meshes but may select a set
+            % without them (the T56 example's 45/45/135): the summary then says so, with
+            % the greatest common divisor; the study's 39/31/101 hunts and has no such line
+            res = struct('ok', true, 'R', tc.Study.R, 'catalog', gbd.arch.catalog(), 'arch', 'M1', ...
+                'trace', tc.Study.E, 'mode', 'forced', 'candidates', struct([]));
+            for lang = {'tr', 'en'}
+                T = gbd.ui.str(lang{1});
+                [~, rows] = gbd.report.summaryText(res, lang{1});
+                tc.verifyFalse(any(strcmp(rows(:, 1), T.sum_hunt_planet)), lang{1});
+            end
+            [res.R.best.t.zs, res.R.best.t.zp, res.R.best.t.zr] = deal(45, 45, 135);
+            for lang = {'tr', 'en'}
+                T = gbd.ui.str(lang{1});
+                [~, rows] = gbd.report.summaryText(res, lang{1});
+                line = rows(strcmp(rows(:, 1), T.sum_hunt_planet), 2);
+                tc.assertNumElements(line, 1, lang{1});
+                tc.verifyEqual(line{1}, sprintf(T.sum_hunt_planet_none, '45'), lang{1});
+            end
+        end
+
         function testGearSteelChoosesItsGrade(tc)
             % the gear steel input chooses a grade with both limits; the notes of both stages say so
             % (the study's grade, MQ, keeps the values of rgb_inputs)

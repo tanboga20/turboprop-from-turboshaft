@@ -1,7 +1,8 @@
-function [e, g, e_top] = offset(z, a1, a2, da, m, c_min, e_min)
+function [e, g, e_top] = offset(z, a1, a2, da, m, c_min, e_min, D_in)
 %OFFSET The smallest offset of M3 at which its two idlers clear and its four meshes phase.
 %   [e, g] = gbd.arch.m3.offset(z, a1, a2, da, m, c_min, e_min)
 %   [e, g, e_top] = gbd.arch.m3.offset(z, a1, a2, da, m, c_min, e_min)
+%   [...] = gbd.arch.m3.offset(z, a1, a2, da, m, c_min, e_min, D_in)
 %
 %   The input pinion (z1 teeth) at O drives the gears (z2) of two identical idler shafts,
 %   whose pinions (z3) drive the output gear (z4) on the propeller shaft at P, the offset
@@ -17,8 +18,12 @@ function [e, g, e_top] = offset(z, a1, a2, da, m, c_min, e_min)
 %     - |a1 − a2| < e < a1 + a2 (the triangle);
 %     - 2y >= d_a2 + c_min m1 and 2y >= d_a3 + c_min m2 (the two idlers clear each other
 %       in both planes);
-%     - e >= (d_a1 + d_a4)/2 + c_min m2 (the input shaft passes the output gear and the
-%       propeller shaft the input pinion);
+%     - e >= (D_1 + d_a4)/2 + c_min m2 (the input shaft passes the output gear and the
+%       propeller shaft the input pinion), D_1 = max(d_a1, D_in): D_in (optional; NaN or
+%       left out: none) is the outer diameter of the front bearing of the input shaft
+%       [mm], which lies within the face of the output gear in the axial layout, so that
+%       the output gear's tip clears it as well as the input pinion's; gbd.arch.m3.run
+%       gives it once the input shaft is sized (its offset found first with d_a1);
 %     - α <= 90° and β <= 90°, that is e >= √|a1² − a2²| (the idlers lie between O and P,
 %       as the housing envelope of gbd.arch.m3.run takes them: a clamp of the search, so
 %       that no offset with an idler behind O or beyond P is taken);
@@ -57,7 +62,10 @@ if y_m >= min(a1, a2)
 end
 x1 = sqrt(a1^2 - y_m^2);
 x2 = sqrt(a2^2 - y_m^2);
-lo = max([abs(x1 - x2), (da(1) + da(4)) / 2 + c_min * m(2), sqrt(abs(a1^2 - a2^2))]);
+if nargin < 8
+    D_in = NaN;
+end
+lo = max([abs(x1 - x2), (max(da(1), D_in) + da(4)) / 2 + c_min * m(2), sqrt(abs(a1^2 - a2^2))]);   % NaN D_in: d_a1
 hi = x1 + x2;
 gg = gcd(z(2), z(3));
 H = @(x) (z(2) / gg) * (z(3) + z(4)) * cornerAngle(a2, a1, x) / pi ...

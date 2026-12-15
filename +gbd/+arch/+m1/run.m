@@ -24,7 +24,16 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   factor of the helical one, which the note of stage1 says; the title and the note of
 %   stage1, the notes of layout.bearings and select and the pitch line speed limit of the
 %   first stage follow the tooth (toothTexts below).
-%   The legacy search runs once: rgb_search on gbd.arch.m1.toLegacyInputs(S). Every valid
+%   The legacy search runs once: rgb_search on gbd.arch.m1.toLegacyInputs(S). With the
+%   smallest axis offset offset_min_mm given, the same search runs in the arch layer
+%   instead (search below, legacy untouched): each first stage is sized from the first
+%   module whose centre distance reaches offset_min_mm (gbd.arch.stage.parallelSize),
+%   so that a heavier first stage gives the offset; a set no module lifts to it is sized
+%   as rgb_search sizes it, and the offset limit of the selection removes its design.
+%   A valid design of the search must also seat its gears on their shafts: the pinion
+%   on the input shaft, the first-stage gear and the sun on the intermediate shaft, each
+%   with a hub wall of h_rim = rim m below its root circle (gbd.arch.layout.gearFit, a
+%   check of the arch layer on the designs of the search). Every valid
 %   design then gets its key (below), and gbd.arch.select.apply (pick) selects among the
 %   designs that pass three limits, in this order: the mass limit m_max_kg, the pitch
 %   line speed limit of each stage and the smallest axis offset offset_min_mm (optional:
@@ -104,13 +113,14 @@ try
             [n.ratio, n.hunt, n.assembly, n.gap], [lo, hi])});
         return
     end
-    found = rgb_search(in);
+    found = fitted(search(in, char(S.stage1_tooth), S.offset_min_mm), in);
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {@() teethEntry(in, n, found), []});
     if ~passed
         return
     end
     if isempty(found.designs)
-        [msg, msg_en] = gbd.arch.select.causes('M1', causeCounts(in, char(S.stage1_tooth)), [lo, hi]);
+        [msg, msg_en] = gbd.arch.select.causes('M1', causeCounts(in, char(S.stage1_tooth), S.offset_min_mm), ...
+            [lo, hi]);
         return
     end
     D = withKeys(found.designs, in, tooth.v_max);
@@ -119,7 +129,7 @@ try
     [sel, L, who, empty, speed] = gbd.arch.select.apply(D, group, numel(in.N_list), lim, 'label_lightest_plv');
     auto = strcmp(char(S.architecture), 'auto');   % arch.select ranks the selected design
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {
-        @() stage1Entry(in, L, who, tooth),              speed
+        @() stage1Entry(in, L, who, tooth, lim.offset_min), speed
         @() stage2Entry(in, L, who),                     speed
         @() shaftEntry(in, L),                           []
         @() bearingEntry(in, L, tooth),                  []
@@ -209,7 +219,9 @@ e = gbd.trace.entry('teeth.rules', ...
      'm times it, is checked as g_post in stage2 (tooth_set_check.m:14, 20).'], G{:});
 end
 
-function e = stage1Entry(in, L, who, tooth)
+function e = stage1Entry(in, L, who, tooth, e_min)
+% e_min is offset_min_mm (NaN: not given): the stage shows the module list it was sized
+% from (gbd.arch.stage.offsetModules).
 t = L.t;
 lead = {
     'z_1',         t.z1,         '–',    who
@@ -220,6 +232,7 @@ lead = {
 opt = struct('stage', '1', 'gear', {{'1', '2'}}, 'beta', in.beta1, ...
     'beta_src', tooth.beta_src, 'v_max', L.key.v_max(1), 'v_max_src', gbd.arch.entries.plvSource(), ...
     'floor', struct('name', 'z_1', 'value', t.z1, 'min', min(in.z1_range)));
+opt.modules = gbd.arch.stage.offsetModules(t.z1, t.z2, in.beta1, in.modules, e_min, L.s1);
 txt = gbd.arch.entries.parallelTexts(struct('stage', '1', 'name_tr', ['Birinci kademe (kaçık ' tooth.tr ')'], ...
     'name_en', ['First stage (offset ' tooth.en ')'], 'drive_tr', '', 'drive_en', '', ...
     'tail_tr', tooth.stage1_tr, 'tail_en', tooth.stage1_en));
@@ -501,7 +514,8 @@ txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve gen
      '(D_v); j = 1 birinci kademe (v_1, ' tooth.select_tr '), j = 2 planet kademesinin ' ...
      'güneş-planet teması (v_sp, düz, v_max,2 = 100 m/s); sınırlar NASA RP-1152, Tablo 1, PDF s. 9, ' ...
      'dipnot a (uçak, yüksek hassasiyet). En küçük eksen kaçıklığı: a_1,k ≥ offset_min (D_e; ' ...
-     'a_1 birinci kademenin eksen aralığı; en küçük eksen kaçıklığı verilmediyse uygulanmaz, D_e = D_v). ' ...
+     'a_1 birinci kademenin eksen aralığı; en küçük eksen kaçıklığı verilmediyse uygulanmaz, D_e = D_v; ' ...
+     'verildiyse her birinci kademe, eksen aralığı ona ulaşan ilk modülden boyutlandırılır). ' ...
      gbd.arch.entries.sharedNotes('counts', 'tr') '; değerler sözlük sırasıyla karşılaştırılır: önce iki ' ...
      'planet temasında da hunting (h = 1), sonra en küçük oran hatası, sonra kütle. k* ' ...
      'seçilen tasarımdır: h_sp,k* = h_sp, h_pr,k* = h_pr, i_k* = i, m_k* = m_total; ' ...
@@ -513,7 +527,8 @@ txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve gen
      'sun-planet mesh of the planetary stage (v_sp, spur, v_max,2 = 100 m/s); the limits are ' ...
      'those of NASA RP-1152, Table 1, PDF p. 9, footnote a (aircraft, high precision). The ' ...
      'minimum axis offset: a_1,k ≥ offset_min (D_e; a_1 is the centre distance of the first ' ...
-     'stage; not applied when the minimum axis offset is not given, D_e = D_v). ' ...
+     'stage; not applied when the minimum axis offset is not given, D_e = D_v; when it is given, each ' ...
+     'first stage is sized from the first module whose centre distance reaches it). ' ...
      gbd.arch.entries.sharedNotes('counts', 'en') '; the values are compared in lexicographic ' ...
      'order: hunting teeth in both planet meshes first (h = 1), then the smallest ratio ' ...
      'error, then the mass. k* is the selected design: h_sp,k* = h_sp, h_pr,k* = h_pr, ' ...
@@ -523,6 +538,67 @@ txt = gbd.arch.entries.texts('Tasarım seçimi (her planet sayısı için ve gen
      'mass limit alone).'], ownGuide('select', in, t, auto));
 e = gbd.arch.entries.select('select', txt, 'arama (rgb_search): geçerli tasarımlar', D, group, tags, ...
     lim, sel, rows, in);
+end
+
+% ---------------------------------------------------------------- the search
+
+function found = search(in, tooth, e_min)
+% The search of M1: legacy rgb_search on in without a smallest axis offset (e_min NaN),
+% else the same search in the arch layer with each first stage sized to reach e_min
+% (gbd.arch.stage.parallelSize with the tooth of stage1_tooth, which sizes it as
+% size_stage1 on in does), the planetary stage by size_stage2 and the layout by
+% rgb_layout as rgb_search takes them; found has the fields of rgb_search that the run
+% reads: in, n_sets and n_designs (per planet count) and designs.
+if isnan(e_min)
+    found = rgb_search(in);
+    return
+end
+sets = tooth_sets(in);
+designs = {};
+pair = [];
+for t = reshape(sets, 1, [])
+    if ~isequal(pair, [t.z1, t.z2])         % stage 1 depends only on the first-stage pair
+        pair = [t.z1, t.z2];
+        s1 = gbd.arch.stage.parallelSize(t.z1, t.z2, in.T_PT, in.n_PT, in, tooth, e_min);
+    end
+    if isempty(s1), continue, end
+    s2 = size_stage2(t, in);
+    if isempty(s2), continue, end
+    L = rgb_layout(t, s1, s2, in);
+    if ~isempty(L) && L.checks_ok
+        designs{end + 1} = L;               %#ok<AGROW>
+    end
+end
+D = [designs{:}];
+N_sets = [];
+if ~isempty(sets)
+    N_sets = [sets.N];
+end
+N_of = arrayfun(@(d) d.t.N, D);
+found = struct('in', in, 'n_sets', arrayfun(@(N) sum(N_sets == N), in.N_list), ...
+    'n_designs', arrayfun(@(N) sum(N_of == N), in.N_list), 'designs', D);
+end
+
+function found = fitted(found, in)
+% The search found without the designs whose gears do not fit on their shafts
+% (fitFailure), its counts of valid designs per planet count with them.
+D = found.designs;
+if isempty(D)
+    return
+end
+D = D(arrayfun(@(L) isempty(fitFailure(L, in)), D));
+N_of = arrayfun(@(d) d.t.N, D);
+found.designs = D;
+found.n_designs = arrayfun(@(N) sum(N_of == N), in.N_list);
+end
+
+function why = fitFailure(L, in)
+% {} when the gears of the design L (an rgb_layout output) fit on their shafts, else
+% {'fit', reading} (gbd.arch.layout.gearFit): the pinion (1) on the input shaft, the
+% first-stage gear (2) and the sun (s) on the intermediate shaft.
+gears = struct('name', {'1', '2', 's'}, 'shaft', {'in', 'mid', 'mid'}, ...
+    'd', {L.s1.g.d1, L.s1.g.d2, L.s2.ds}, 'm', {L.s1.mn, L.s1.mn, L.s2.m});
+why = gbd.arch.layout.gearFit(gears, struct('in', L.inp.sh.d_o, 'mid', L.mid.sh.d_o), in);
 end
 
 % ---------------------------------------------------------------- result
@@ -590,7 +666,7 @@ n = struct('space', n_space, 'ratio', n_ratio, 'hunt', n_hunt, 'assembly', n_ass
     'gap', sum(per_N), 'per_N', per_N);
 end
 
-function c = causeCounts(in, tooth)
+function c = causeCounts(in, tooth, e_min)
 % The tooth sets of in by the first step of the sizing that stops them, counted for the
 % message when none gives a valid design (the search itself keeps no count), each cause
 % with the best value it reaches against its limit (gbd.arch.select.countCause): the
@@ -602,15 +678,17 @@ function c = causeCounts(in, tooth)
 % planet bearing life or static safety); shaft: rgb_layout finds no shaft diameter (the
 % shaft and its check at the largest diameter, shaftReading); DN: a main bearing above
 % DN_max (the shaft whose bearings are furthest above it); critical: a critical speed
-% below its margin (the shaft furthest below it).
+% below its margin (the shaft furthest below it); fit: a gear without its hub wall on its
+% shaft (fitFailure). Each first stage is sized as the search sizes it, to reach e_min
+% (offset_min_mm, NaN: not given).
 c = gbd.arch.select.countCause({'stage1_gears', 'stage2_gears', 'stage2_gap', 'stage2_L10', ...
-    'stage2_s0', 'shaft', 'DN', 'critical'});
+    'stage2_s0', 'shaft', 'DN', 'critical', 'fit'});
 k = in.ncr_margin * in.n_cont_max;          % the margin of the critical speeds (DYN-01)
 pair = [];
 for t = tooth_sets(in)
     if ~isequal(pair, [t.z1, t.z2])         % stage 1 depends only on the first-stage pair
         pair = [t.z1, t.z2];
-        [s1, why1] = gbd.arch.stage.parallelSize(t.z1, t.z2, in.T_PT, in.n_PT, in, tooth);
+        [s1, why1] = gbd.arch.stage.parallelSize(t.z1, t.z2, in.T_PT, in.n_PT, in, tooth, e_min);
     end
     if isempty(s1)
         c = gbd.arch.select.countCause(c, 'stage1_gears', why1.reading);
@@ -634,6 +712,11 @@ for t = tooth_sets(in)
             'n_crit',  L.inp.n_cr,   '>=', k * L.inp.n,    'rpm'
             'n_crit',  L.mid.n_cr,   '>=', k * L.mid.n,    'rpm'
             'n_crit',  L.prop.n_cr,  '>=', k * in.n_prop,  'rpm'}, {'in', 'mid', 'prop'}));
+    else
+        why = fitFailure(L, in);
+        if ~isempty(why)
+            c = gbd.arch.select.countCause(c, why{:});
+        end
     end
 end
 end

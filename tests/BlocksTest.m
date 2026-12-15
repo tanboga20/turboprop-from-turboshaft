@@ -1592,7 +1592,7 @@ classdef BlocksTest < matlab.unittest.TestCase
                 gbd.arch.select.countCause({'fit'}), w{:}), [3 4]);
             tc.verifySubstring(en, 'leaves no hub wall of depth h_rim over its shaft');
             tc.verifySubstring(tr, 'göbek duvarı bırakmıyor');
-            tc.verifySubstring(en, 'h_hub,1 = 8.5 < 9');
+            tc.verifySubstring(en, 'input shaft, h_hub,1 = 8.5 mm < 9 mm');
             % the mass tail: the propeller shaft and flange, its three bearings, the housing,
             % the accessory drives and the misc share on the subtotal, in that order
             parts = struct('a', 3, 'b', 4);

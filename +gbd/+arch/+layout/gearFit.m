@@ -15,8 +15,9 @@ function why = gearFit(gears, d_o, in)
 %   (its rim). why is {} when every gear fits, else {'fit', reading} for
 %   gbd.arch.select.countCause: the reading (gbd.arch.select.reading) of the gear nearest
 %   to failing, h_hub,<name> against h_rim [mm] with its shaft.
-%   gbd.arch.layout.shaftFailure checks the gears of M0, M2, M3 and M4 with it; M1 checks
-%   its designs from legacy rgb_search with it (gbd.arch.m1.run).
+%   gbd.arch.layout.shaftFailure checks the gears of M0, M2, M3 and M4 with it. M1 does
+%   not, so that the T700 study stays that of the earlier project (gbd.arch.m1.run: a limit
+%   its guide of layout.shafts states).
 
 why = {};
 if isempty(gears)

@@ -795,14 +795,29 @@ classdef M1Test < matlab.unittest.TestCase
         end
 
         % ---- what the notes say about the inputs
+        function testGuideStatesTheGearFitLimit(tc)
+            % M1 does not check that its gears fit on their shafts (gbd.arch.layout.gearFit,
+            % which the other architectures apply), so that the study stays that of the
+            % earlier project: the guide of layout.shafts states it in both languages
+            E = tc.Study.E;
+            e = E(strcmp({E.id}, 'layout.shafts'));
+            tc.verifyTrue(any(strcmp(e.guide_en.assumptions, gbd.ui.str('m1_limit_gear_fit', 'en'))));
+            tc.verifyTrue(any(strcmp(e.guide_tr.assumptions, gbd.ui.str('m1_limit_gear_fit', 'tr'))));
+            tc.verifySubstring(gbd.ui.str('m1_limit_gear_fit', 'en'), '9 designs');
+            tc.verifyEqual(sum(tc.Study.R.n_designs), 5733);              % the study's count, unchanged
+        end
+
         function testOffsetMinimumSizesTheFirstStageUp(tc)
             % with offset_min_mm given, the search sizes each first stage from the first
             % module whose centre distance reaches it (a loop of the arch layer, legacy
             % rgb_search untouched): 250 mm, above the largest centre distance of a 2 mm
             % first stage (z_1 40, z_2 152: 198.8 mm), gives a design at or above it, its
-            % first stage listing the modules it was sized from, over the same tooth sets
+            % first stage listing the modules it was sized from, over the same tooth sets;
+            % the heavier first stages weigh more than the study's 100 kg limit (the lightest
+            % about 130 kg), which is raised to 200 kg
             S = studyRegistry().toStruct();
             S.offset_min_mm = 250;
+            S.m_max_kg = 200;
             rec = gbd.trace.Recorder();
             [R, ok, ~, msg_en] = gbd.arch.m1.run(S, rec);
             tc.assertTrue(ok, msg_en);

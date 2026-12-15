@@ -30,10 +30,11 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %   module whose centre distance reaches offset_min_mm (gbd.arch.stage.parallelSize),
 %   so that a heavier first stage gives the offset; a set no module lifts to it is sized
 %   as rgb_search sizes it, and the offset limit of the selection removes its design.
-%   A valid design of the search must also seat its gears on their shafts: the pinion
-%   on the input shaft, the first-stage gear and the sun on the intermediate shaft, each
-%   with a hub wall of h_rim = rim m below its root circle (gbd.arch.layout.gearFit, a
-%   check of the arch layer on the designs of the search). Every valid
+%   M1 does not check that its gears fit on their shafts with a hub wall of h_rim = rim m
+%   below their root circles (gbd.arch.layout.gearFit, which M0, M2, M3 and M4 apply): the
+%   T700 study stays that of the earlier project, a limit the guide of layout.shafts
+%   states (9 designs of the study, all of 4 planets, would fail it; the selected design
+%   passes it). Every valid
 %   design then gets its key (below), and gbd.arch.select.apply (pick) selects among the
 %   designs that pass three limits, in this order: the mass limit m_max_kg, the pitch
 %   line speed limit of each stage and the smallest axis offset offset_min_mm (optional:
@@ -113,7 +114,7 @@ try
             [n.ratio, n.hunt, n.assembly, n.gap], [lo, hi])});
         return
     end
-    found = fitted(search(in, char(S.stage1_tooth), S.offset_min_mm), in);
+    found = search(in, char(S.stage1_tooth), S.offset_min_mm);
     [passed, msg, msg_en] = gbd.arch.entries.record(rec, {@() teethEntry(in, n, found), []});
     if ~passed
         return
@@ -579,28 +580,6 @@ found = struct('in', in, 'n_sets', arrayfun(@(N) sum(N_sets == N), in.N_list), .
     'n_designs', arrayfun(@(N) sum(N_of == N), in.N_list), 'designs', D);
 end
 
-function found = fitted(found, in)
-% The search found without the designs whose gears do not fit on their shafts
-% (fitFailure), its counts of valid designs per planet count with them.
-D = found.designs;
-if isempty(D)
-    return
-end
-D = D(arrayfun(@(L) isempty(fitFailure(L, in)), D));
-N_of = arrayfun(@(d) d.t.N, D);
-found.designs = D;
-found.n_designs = arrayfun(@(N) sum(N_of == N), in.N_list);
-end
-
-function why = fitFailure(L, in)
-% {} when the gears of the design L (an rgb_layout output) fit on their shafts, else
-% {'fit', reading} (gbd.arch.layout.gearFit): the pinion (1) on the input shaft, the
-% first-stage gear (2) and the sun (s) on the intermediate shaft.
-gears = struct('name', {'1', '2', 's'}, 'shaft', {'in', 'mid', 'mid'}, ...
-    'd', {L.s1.g.d1, L.s1.g.d2, L.s2.ds}, 'm', {L.s1.mn, L.s1.mn, L.s2.m});
-why = gbd.arch.layout.gearFit(gears, struct('in', L.inp.sh.d_o, 'mid', L.mid.sh.d_o), in);
-end
-
 % ---------------------------------------------------------------- result
 
 function R = result(found, D, sel, in)
@@ -678,11 +657,10 @@ function c = causeCounts(in, tooth, e_min)
 % planet bearing life or static safety); shaft: rgb_layout finds no shaft diameter (the
 % shaft and its check at the largest diameter, shaftReading); DN: a main bearing above
 % DN_max (the shaft whose bearings are furthest above it); critical: a critical speed
-% below its margin (the shaft furthest below it); fit: a gear without its hub wall on its
-% shaft (fitFailure). Each first stage is sized as the search sizes it, to reach e_min
-% (offset_min_mm, NaN: not given).
+% below its margin (the shaft furthest below it). Each first stage is sized as the search
+% sizes it, to reach e_min (offset_min_mm, NaN: not given).
 c = gbd.arch.select.countCause({'stage1_gears', 'stage2_gears', 'stage2_gap', 'stage2_L10', ...
-    'stage2_s0', 'shaft', 'DN', 'critical', 'fit'});
+    'stage2_s0', 'shaft', 'DN', 'critical'});
 k = in.ncr_margin * in.n_cont_max;          % the margin of the critical speeds (DYN-01)
 pair = [];
 for t = tooth_sets(in)
@@ -712,11 +690,6 @@ for t = tooth_sets(in)
             'n_crit',  L.inp.n_cr,   '>=', k * L.inp.n,    'rpm'
             'n_crit',  L.mid.n_cr,   '>=', k * L.mid.n,    'rpm'
             'n_crit',  L.prop.n_cr,  '>=', k * in.n_prop,  'rpm'}, {'in', 'mid', 'prop'}));
-    else
-        why = fitFailure(L, in);
-        if ~isempty(why)
-            c = gbd.arch.select.countCause(c, why{:});
-        end
     end
 end
 end
@@ -880,6 +853,8 @@ switch id
                      {'K_tr·T_design·u_1', @(v) v('K_tr') * v('T_design') * v('u_1')}}, ...
             'Mlim', {{'K_tr·M_in', @(v) v('K_tr') * v('M_in')}, {'K_tr·M_mid', @(v) v('K_tr') * v('M_mid')}}, ...
             'Falim', {{'K_tr·F_a1', @(v) v('K_tr') * v('F_a1')}, {'K_tr·F_a1', @(v) v('K_tr') * v('F_a1')}});
+        g.assumptions_tr = {gbd.ui.str('m1_limit_gear_fit', 'tr')};
+        g.assumptions_en = {gbd.ui.str('m1_limit_gear_fit', 'en')};
     case 'layout.bearings'
         g.method_tr = {['Dişli millerinin tepkileri: birinci kademe dişlisi iki makaralı rulmanın ' ...
             'ortasındadır; daha yüklü rulmanın tepkisi teğetsel kuvvetin yarısı ile radyal kuvvetin ' ...

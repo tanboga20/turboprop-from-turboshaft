@@ -13,7 +13,7 @@ function [txt, rows] = summaryText(res, lang, numbers)
 %   hunting teeth (the greatest common divisor of the tooth counts and the nearest
 %   hunting ratios with the propeller speed each gives), for a selected set whose
 %   planetary meshes do not hunt (a description with the field hunt_planet,
-%   gbd.arch.m1.describe) the line of the hunting teeth of the planetary stage (the
+%   gbd.arch.m1.describe) the line of the hunting teeth of the planet meshes (the
 %   greatest common divisor of z_s and z_p, which is that of z_p and z_r), the axis offset when the
 %   architecture has one (not NaN), the total mass, the lowest
 %   gear safety factors S_H and S_F of the design when its trace holds a stage entry

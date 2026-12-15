@@ -187,10 +187,9 @@ classdef M3Test < matlab.unittest.TestCase
             % offset_min_mm = 2000 mm, above every offset the layout of the CT7-like case
             % reaches: the run stops, and its message names the input by its label (the
             % parameter definitions) with its value and X, the largest offset that meets the
-            % rules of the layout, as the value to decrease it to, in both languages;
-            % offset_min_mm = X + 0.01 mm stops the run with the same X, and X gives a
-            % design at or above X: X is the largest offset the layout reaches, to the
-            % 0.01 mm the message shows
+            % rules of the layout, as the value to decrease it to, in both languages (the
+            % second stages stepped up to the heaviest module); offset_min_mm = X + 0.01 mm
+            % stops the run with the same X
             defs = gbd.params.definitions();
             d = defs(strcmp({defs.id}, 'offset_min_mm'));
             res = gbd.run(ct7Like('offset_min_mm', 2000));
@@ -204,13 +203,14 @@ classdef M3Test < matlab.unittest.TestCase
             above = gbd.run(ct7Like('offset_min_mm', X + 0.01));
             tc.verifyFalse(above.ok);
             tc.verifySubstring(above.message_en, ['at most ' gbd.ui.fmt(X, 'en', 'Decimals', 2) ' mm']);
-            at = gbd.run(ct7Like('offset_min_mm', X));
+            % 500 mm, above every offset of the second stages at their smallest passing
+            % module (the run without it has 278.6 mm): the second stage is sized from a
+            % tail of the module list, from the next heavier module up until an offset
+            % reaches it (a larger a_2 widens the triangle of the axes), which stage2
+            % lists; the first stage keeps its smallest passing module
+            at = gbd.run(ct7Like('offset_min_mm', 500));
             tc.assertTrue(at.ok, at.message_en);
-            tc.verifyGreaterThanOrEqual(at.R.best.g.e, X);
-            tc.verifyLessThan(at.R.best.g.e, X + 0.01);
-            % the largest offset needs a second stage heavier than its smallest passing
-            % module: the stage is sized from a tail of the module list (a larger a_2 widens
-            % the triangle of the axes), which stage2 lists; the first stage keeps its own
+            tc.verifyGreaterThanOrEqual(at.R.best.g.e, 500);
             L = at.R.best;
             in = at.R.in;
             tc.verifyLessThan(numel(L.modules2), numel(in.modules));

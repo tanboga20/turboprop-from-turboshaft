@@ -717,6 +717,46 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(checkOf(out, 'pointed1').state, 'pass');
         end
 
+        function testSizeFactorAboveFiveMillimetres(tc)
+            % ISO 6336-3, case-hardened steel, long life: Y_X = 1 up to mn = 5 mm, 1.05 -
+            % 0.01 mn above, 0.8 from 25 mm on, on the rated bending safety; the static
+            % check takes 1. S_F = 2 sigma_Flim Y_NT Y_M Y_X/sigma_F
+            S = gbd.calc.gearpair.spec();
+            out = computeWith(S, struct());
+            tc.verifyEqual(rowValue(out, 'Y_X'), 1);
+            for method = {'iso_b', 'design'}
+                for c = [8, 0.97; 30, 0.8]'
+                    what = sprintf('%s mn %g', method{1}, c(1));
+                    out = computeWith(S, struct('mn_mm', c(1), 'b_mm', 3 * 2.25 * c(1), ...
+                        'root_method', method{1}));
+                    gbd.calc.validateOut(out, S);
+                    tc.verifyEqual(rowValue(out, 'Y_X'), c(2), 'AbsTol', 1e-12, what);
+                    for k = 1:2
+                        n = sprintf('%d', k);
+                        tc.verifyEqual(rowValue(out, ['S_F' n]) * rowValue(out, ['sigma_F' n]), ...
+                            2 * 500 * 0.85 * c(2), 'RelTol', 1e-12, [what ' S_F' n]);
+                        % the static check: Y_X = 1, the stress Kst times the rated one
+                        tc.verifyEqual(rowValue(out, ['S_F' n '_st']), ...
+                            rowValue(out, ['S_F' n]) * 2.5 / (0.85 * c(2) * 1.375), 'RelTol', 1e-12, ...
+                            [what ' S_F' n '_st']);
+                    end
+                end
+            end
+            % the planetary stage: the same factor on its rated bending safeties
+            P = gbd.calc.planetary.spec();
+            in = gbd.calc.defaults(P);
+            out = gbd.calc.planetary.compute(in);
+            tc.verifyEqual(rowValue(out, 'Y_X'), 1);
+            in.m_mm = 8;
+            in.b_mm = 120;
+            out = gbd.calc.planetary.compute(in);
+            gbd.calc.validateOut(out, P);
+            tc.verifyEqual(rowValue(out, 'Y_X'), 0.97, 'AbsTol', 1e-12);
+            % the sun, gear 1 of the sun-planet mesh: sigma_Flim 500, Y_NT 0.85, Y_M 1
+            tc.verifyEqual(rowValue(out, 'S_F1_sp') * rowValue(out, 'sigma_F1_sp'), ...
+                2 * 500 * 0.85 * 0.97, 'RelTol', 1e-12);
+        end
+
         function testLeastTipThickness(tc)
             % case-carburised teeth keep at least 0.4 mn at the tip (common design
             % practice); a thinner tip that is not pointed is a finding, the strength is

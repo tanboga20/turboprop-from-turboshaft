@@ -1,6 +1,7 @@
-function [F, R] = ratingRows(r, rs, internal)
+function [F, R] = ratingRows(r, rs, internal, YX)
 %RATINGROWS The result rows of a rating: F the forces of r, R the factors, stresses and
-%   safeties of r and of the static rating rs, each with its source.
+%   safeties of r and of the static rating rs, each with its source; YX the size factor
+%   of the rated bending safeties (the static ones take 1).
 %   The root method follows from r (gbd.calc.gearpair.rate): Method B of ISO 6336-3:2019
 %   when r has Y_F1, the design's root model otherwise. The design's root model, DIN
 %   3990-3 method C type with Y_FS and Y_eps from the turboprop-from-turboshaft final
@@ -72,8 +73,9 @@ else
         sigma2];
 end
 safety = {
-    'S_F1',     'S_{F1}',            r.S_F1,      '–',   'S_F',      'ISO 6336-3:2019, (1), (5)'
-    'S_F2',     'S_{F2}',            r.S_F2,      '–',   'S_F',      'ISO 6336-3:2019, (2), (5)'
+    'Y_X',      'Y_X',               YX,          '–',   'Y_X',      'ISO 6336-3:2019, YX (case-hardened steel)'
+    'S_F1',     'S_{F1}',            r.S_F1,      '–',   'S_F_YX',   'ISO 6336-3:2019, (1), (5)'
+    'S_F2',     'S_{F2}',            r.S_F2,      '–',   'S_F_YX',   'ISO 6336-3:2019, (2), (5)'
     'S_H_st',   'S_{H,st}',          rs.S_H,      '–',   'S_H_st',   'ISO 6336-2:2019, (1), (2)'
     'S_F1_st',  'S_{F1,st}',         rs.S_F1,     '–',   'S_F_st',   'ISO 6336-3:2019, (1), (5)'
     'S_F2_st',  'S_{F2,st}',         rs.S_F2,     '–',   'S_F_st',   'ISO 6336-3:2019, (2), (5)'

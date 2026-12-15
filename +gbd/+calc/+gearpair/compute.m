@@ -14,7 +14,10 @@ function out = compute(in)
 %   for every external gear with the basic rack of the inputs as the tool's, the ring of
 %   an internal pair by the design's approach (an info note on root_method says so), or
 %   'design'. The static check rates again at Kst·T1 with the static life factors (ZNTst,
-%   YNTst; gear 2's own as ZNT2, YNT2, as the design does for its ring).
+%   YNTst; gear 2's own as ZNT2, YNT2, as the design does for its ring). The rated bending
+%   safeties take the size factor Y_X of ISO 6336-3 for case-hardened steel
+%   (gbd.calc.shared.sizeFactor: 1 up to mn = 5 mm, 1.05 - 0.01 mn above, 0.8 from 25 mm
+%   on) on either path; the static ones its static value, 1.
 %   ISO 6336-1:2019, Clause 1 leaves out pairs with a contact ratio below 1, pointed
 %   teeth, tips that meet the mate's root fillet (g_f < 0 or dNf < dFf) and meshes
 %   without backlash (j_bn of at most 1e-9 mm from the deviations, or, when the
@@ -213,7 +216,12 @@ if ratable
         'ZNT', in.ZNT1, 'YNT', in.YNT1, 'ZNT2', in.ZNT2, 'YNT2', in.YNT2, 'fZCa', in.fZCa, ...
         'ZLvR', in.ZLvR, 'ZE', in.ZE, 'sHlim1', in.sHlim1_MPa, 'sFlim1', in.sFlim1_MPa, ...
         'sHlim2', in.sHlim2_MPa, 'sFlim2', in.sFlim2_MPa, 'YM1', in.YM1, 'YM2', in.YM2);
+    % the size factor of ISO 6336-3 (case-hardened steel), 1 up to mn = 5 mm; its static
+    % value is 1
+    YX = gbd.calc.shared.sizeFactor(in.mn_mm);
+    f.YX = YX;
     fs = f;
+    fs.YX = 1;
     fs.ZNT = in.ZNTst1;
     fs.YNT = in.YNTst1;
     fs.ZNT2 = in.ZNTst2;
@@ -225,6 +233,11 @@ if ratable
         g = gear_geometry(in.z1, in.z2, in.mn_mm, in.beta_deg, in.b_mm, internal, in.alphan_deg);
         r = iso6336_lite(g, in.T1_Nm, n1, f);
         rs = iso6336_lite(g, in.Kst * in.T1_Nm, n1, fs);
+        if YX ~= 1
+            % iso6336_lite takes Y_X = 1: the size factor on its rated bending safeties
+            r.S_F1 = r.S_F1 * YX;
+            r.S_F2 = r.S_F2 * YX;
+        end
     else
         % the basic rack of the inputs is the tool's (Method B, ISO 6336-3:2019, 6.2.1 d))
         Gr = G;
@@ -289,7 +302,7 @@ if ratable
             rs.(name{1}) = NaN;
         end
     end
-    [forces, rating] = ratingRows(r, rs, internal);
+    [forces, rating] = ratingRows(r, rs, internal, YX);
     rows = [rows, forces];
 end
 if isempty(whySpeed)

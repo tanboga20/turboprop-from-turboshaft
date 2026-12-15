@@ -166,6 +166,7 @@ if isempty(rimWhy) && sRht < 0.5
     rimWhy = say('planetary_reason_rim', sRht);
 end
 planetGear = [1 + (zs <= zp), 1];
+YX = gbd.calc.shared.sizeFactor(m);
 % the planet-ring mesh: the ring's tip has to keep clear of the planet's root fillet.
 % The contact starts on the planet's flank at g_f, on the line of action from its base
 % tangent point, and the involute the rack cut reaches down to g_Ff (ISO 21771-1:2024,
@@ -238,6 +239,14 @@ if isempty(why(GEO)) && coaxial && ~isnan(L.Kgam)
                 R{j, c}.(sprintf('sigma_F%d', k)) = R{j, c}.(sprintf('sigma_F%d', k)) * YB;
                 R{j, c}.(sprintf('S_F%d', k)) = R{j, c}.(sprintf('S_F%d', k)) / YB;
             end
+        end
+    end
+    % the size factor of ISO 6336-3 on the rated bending safeties (1 up to m = 5 mm; its
+    % static value is 1)
+    if YX ~= 1
+        for j = 1:2
+            R{j, 1}.S_F1 = R{j, 1}.S_F1 * YX;
+            R{j, 1}.S_F2 = R{j, 1}.S_F2 * YX;
         end
     end
     brg = s.brg;
@@ -320,6 +329,7 @@ if ~isempty(s) && isempty(gate(why([RATE, LIFE])))
         rows = [rows, row('sR_ht', 's_R/h_t', sRht, '–', 'sR_ht', 'ISO 6336-3:2019, (68); ISO 53:1998'), ...
             row('Y_B', 'Y_B', YB, '–', 'Y_B', 'ISO 6336-3:2019, (68)')];
     end
+    rows(end + 1) = row('Y_X', 'Y_X', YX, '–', 'Y_X', 'ISO 6336-3:2019, YX (case-hardened steel)');
 end
 if ~isempty(s) && isempty(gateBrg(why([BRG, {'Kst', 'kos'}])))
     rows = [rows, bearingRows(brg, mp)];
@@ -597,8 +607,8 @@ list = {
     'Y_FS2',     'Y_{FS2}',           r.Y_FS2,      '–',   'Y_FS',      {names{2}, M},   design
     'sigma_F1',  '\sigma_{F1}',       r.sigma_F1,   'MPa', 'sigma_F',   {names{1}, M},   design
     'sigma_F2',  '\sigma_{F2}',       r.sigma_F2,   'MPa', 'sigma_F',   {names{2}, M},   design
-    'S_F1',      'S_{F1}',            r.S_F1,       '–',   'S_F',       {names{1}, M},   'ISO 6336-3:2019, (1), (5)'
-    'S_F2',      'S_{F2}',            r.S_F2,       '–',   'S_F',       {names{2}, M},   'ISO 6336-3:2019, (2), (5)'
+    'S_F1',      'S_{F1}',            r.S_F1,       '–',   'S_F_YX',    {names{1}, M},   'ISO 6336-3:2019, (1), (5)'
+    'S_F2',      'S_{F2}',            r.S_F2,       '–',   'S_F_YX',    {names{2}, M},   'ISO 6336-3:2019, (2), (5)'
     'S_H_st',    'S_{H,st}',          rs.S_H,       '–',   'S_H_st',    {M},             [iso2 '(1), (2)']
     'S_F1_st',   'S_{F1,st}',         rs.S_F1,      '–',   'S_F_st',    {names{1}, M},   'ISO 6336-3:2019, (1), (5)'
     'S_F2_st',   'S_{F2,st}',         rs.S_F2,      '–',   'S_F_st',    {names{2}, M},   'ISO 6336-3:2019, (2), (5)'

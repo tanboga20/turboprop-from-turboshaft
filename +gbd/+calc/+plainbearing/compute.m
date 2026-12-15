@@ -22,7 +22,7 @@ function out = compute(in)
 %   a heat balance that does not converge leaves every check not evaluated. Every
 %   finding has a warning on the field to change that says which way: h_min on psi_pm,
 %   p̄ on B_mm (the width that meets p_lim), the temperature on pen_MPa with force feed
-%   (on pb_feed without pressure), the Reynolds number on psi_pm (about psi Re_cr/Re;
+%   (on pb_feed without pressure), the Reynolds number on psi_pm (about psi (Re_cr/Re)^(2/3);
 %   on nJ_rpm when that lies below the least clearance the page takes). The headline is h_min [µm].
 %   Every text comes from data/strings/plainbearing.csv.
 
@@ -256,10 +256,11 @@ if strcmp(checks(3).state, 'finding')
         say('plainbearing_temperature_msg', Tbearing, Tlim), action);
 end
 if strcmp(checks(4).state, 'finding')
-    % Re = rho U C_R/eta grows with the clearance C_R = psi D/2: about psi Re_cr/Re at the
-    % same viscosity
-    % same viscosity; below the least clearance the page takes, the speed (Re ∝ U)
-    psiTo = in.psi_pm * ReCr / Re;
+    % Re = rho U C_R/eta grows with the clearance C_R = psi D/2 (Re ∝ psi), while the
+    % limit Re_cr = 41.3 sqrt(1/psi) falls with it (Re_cr ∝ psi^(-1/2)): at the same
+    % viscosity the clearance with Re = Re_cr is psi (Re_cr/Re)^(2/3); below the least
+    % clearance the page takes, the speed (Re ∝ U, Re_cr does not change)
+    psiTo = in.psi_pm * (ReCr / Re)^(2/3);
     if psiTo >= def.psi_pm.lo
         warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'psi_pm', 'warning', ...
             say('plainbearing_laminar_msg', Re, ReCr), ...

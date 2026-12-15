@@ -1,7 +1,7 @@
 function results = run_tests()
 %RUN_TESTS Run every test of the repository; an error when one fails.
 %   run_tests() adds the repository folders to the path (gbd_setup), runs every test
-%   class of the tests folder (about ten minutes) and prints the totals. It raises an
+%   class of the tests folder (about two hours) and prints the totals. It raises an
 %   error when a test fails (assertSuccess); a test filtered by its assumption (the
 %   visible-window test where MATLAB cannot show windows) is reported, not an error.
 %   results = run_tests() also returns the results (matlab.unittest.TestResult).

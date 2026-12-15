@@ -62,7 +62,7 @@ defs = {
     'A_m2',        'A',             'm²',        'number', {}, [],     1e-3,  100,  oil
     'kA',          'k_A',           'W/(m²·K)',  'number', {}, [],     1,     1000, oil
     'Tamb_C',      'T_{amb}',       '°C',        'number', {}, [],     -60,   100,  oil
-    'pb_material', 'p_{lim}',       '',          'choice', materials, 'cu_pb', [], [], lim
+    'pb_material', '',              '',          'choice', materials, 'cu_pb', [], [], lim
     'Tlim_C',      'T_{lim}',       '°C',        'number', {}, [],     20,    200,  lim
     'hlim_um',     'h_{lim}',       'µm',        'number', {}, [],     1,     100,  lim
     };

@@ -7,8 +7,8 @@ function validateSpec(S)
 %     - S has the four fields inputs, panels, coverage and fromDesign;
 %     - each input has the fields id, label_tr, label_en, symbol, unit, type, choices,
 %       default, lo, hi, section_tr, section_en, source_tr and source_en; its id is a
-%       MATLAB name used once; its labels hold no underscore; its symbol is not empty
-%       and is not its id; its type is 'number', 'choice' or 'table'; the optional
+%       MATLAB name used once; its labels hold no underscore; its symbol is not its id,
+%       and not empty but for a choice, which has no symbol (''); its type is 'number', 'choice' or 'table'; the optional
 %       field integer, when the inputs have it, is true or false, true only for a number
 %       (an input that takes whole numbers only, gbd.calc.shared.checkInputs);
 %     - a choice has a value list whose every value has its dictionary row
@@ -77,8 +77,9 @@ for k = 1:numel(inputs)
             fail('Input ''%s'', field ''%s'': a label holds no underscore.', id, f{1});
         end
     end
-    if ~isFilled(d.symbol) || strcmp(strtrim(d.symbol), id)
-        fail('Input ''%s'', field ''symbol'': the symbol must be filled TeX, not the id.', id);
+    if ~(isFilled(d.symbol) || (strcmp(d.type, 'choice') && isText(d.symbol) && isempty(strtrim(d.symbol)))) ...
+            || strcmp(strtrim(d.symbol), id)
+        fail('Input ''%s'', field ''symbol'': the symbol must be filled TeX, not the id (empty for a choice).', id);
     end
     if ~isText(d.unit)
         fail('Input ''%s'', field ''unit'': the unit must be text.', id);

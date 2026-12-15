@@ -40,6 +40,28 @@ classdef CalcContractTest < matlab.unittest.TestCase
             % no design to take from is allowed too
             S.fromDesign = [];
             tc.verifyWarningFree(@() gbd.calc.validateSpec(S));
+            % a choice may have no symbol (the choice and input symbol sweep), a number may not
+            k = @(id) find(strcmp({S.inputs.id}, id));
+            T = S; T.inputs(k('gear_steel')).symbol = '';
+            tc.verifyWarningFree(@() gbd.calc.validateSpec(T));
+            T = S; T.inputs(k('d_mm')).symbol = '';
+            tc.verifyError(@() gbd.calc.validateSpec(T), 'gbd:calc:spec');
+        end
+
+        function testChoicesWithoutMeaninglessSymbols(tc)
+            % a choice that stands for no quantity has no symbol and no unit: no arrow,
+            % circle, letter or class name of the code as its symbol
+            none = {'bearing', {'brg_mode', 'brg_type'}; 'shaft', {'shaft_model', 'shaft_method'}; ...
+                'plainbearing', {'pb_material'}; 'shafthub', {'joint', 'spline_root', 'key_form', ...
+                'fit_hole', 'fit_shaft'}; 'gearpair', {'pair_type', 'root_method'}};
+            for j = 1:size(none, 1)
+                S = feval(['gbd.calc.' none{j, 1} '.spec']);
+                for id = none{j, 2}
+                    d = S.inputs(strcmp({S.inputs.id}, id{1}));
+                    tc.assertNumElements(d, 1, id{1});
+                    tc.verifyEqual({d.type, d.symbol, d.unit}, {'choice', '', ''}, id{1});
+                end
+            end
         end
 
         function testValidateSpecNamesWhatIsWrong(tc)

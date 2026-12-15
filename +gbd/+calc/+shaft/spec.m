@@ -21,7 +21,7 @@ crit = texts('shaft_sec_criteria');
 
 % id, symbol, unit, type, choices, default, lo, hi, section
 defs = {
-    'shaft_model',  '\circ',            '',       'choice', {'simply_supported', 'overhung'}, 'simply_supported', [], [], geo
+    'shaft_model',  '',                 '',       'choice', {'simply_supported', 'overhung'}, 'simply_supported', [], [], geo
     'do_mm',        'd_o',              'mm',     'number', {}, 40,     1,     1000,  geo
     'di_mm',        'd_i',              'mm',     'number', {}, 0,      0,     999,   geo
     'L_mm',         'L',                'mm',     'number', {}, 200,    1,     1e4,   geo
@@ -44,7 +44,7 @@ defs = {
     'Kfs',          'K_{fs}',           '–',      'number', {}, 1.6,    1,     5,     mat
     'ka',           'k_a',              '–',      'number', {}, [],     0.1,   1,     mat
     'ke',           'k_e',              '–',      'number', {}, 0.753,  0.5,   1,     mat
-    'shaft_method', '\rightarrow',      '',       'choice', {'design'}, 'design', [], [], crit
+    'shaft_method', '',                 '',       'choice', {'design'}, 'design', [], [], crit
     'nfmin',        'n_{f,min}',        '–',      'number', {}, 1.5,    1,     5,     crit
     'kult',         'k_{ult}',          '–',      'number', {}, 1.5,    1,     3,     crit
     'ncrmargin',    'k_{crit}',         '–',      'number', {}, 1.2,    1,     3,     crit

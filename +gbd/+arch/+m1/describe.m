@@ -21,6 +21,12 @@ function d = describe(L, lang)
 %     offset   the axis offset, the centre distance a_1 of the first stage [mm]
 %     ratio    the overall ratio i of the design [–]
 %     line     teeth and modules on one line, joined by ' · '
+%     hunt_planet  the hunting teeth of the planetary stage, a preference of the
+%              selection (the Phase 1 rule ranks a set whose sun-planet and planet-ring
+%              meshes both hunt first): a struct with hunts (true when gcd(z_s, z_p) =
+%              gcd(z_p, z_r) = 1; the two are equal, as z_r = z_s + 2 z_p) and divisor
+%              (that greatest common divisor); the summary shows it for a selected set
+%              whose planetary meshes do not hunt
 %   The summary, the report, the figures and the window describe a design only through
 %   this function (and the describe of any other architecture of the catalog).
 %   Error gbd:ui:lang for a language other than 'tr' and 'en'.
@@ -35,6 +41,7 @@ if L.s1.g.beta == 0
 else
     [name, short] = deal(T.arch_M1_name, T.arch_M1_short);
 end
+hunt = struct('hunts', gcd(t.zs, t.zp) == 1 && gcd(t.zp, t.zr) == 1, 'divisor', gcd(t.zs, t.zp));
 d = struct('name', name, 'short', short, 'teeth', teeth, 'modules', modules, ...
-    'offset', L.s1.g.a, 'ratio', t.i, 'line', [teeth ' · ' modules]);
+    'offset', L.s1.g.a, 'ratio', t.i, 'line', [teeth ' · ' modules], 'hunt_planet', hunt);
 end

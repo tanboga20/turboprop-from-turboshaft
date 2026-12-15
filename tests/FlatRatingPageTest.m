@@ -30,6 +30,9 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(txt, ['%' gbd.ui.fmt(R.pct_min, 'tr', 'Significant', 3, 'Round', 'up')]);
             tc.verifySubstring(txt, '895 kW');                              % the flat-rated power
             tc.verifySubstring(txt, gbd.ui.str('flat_rec_why', 'tr'));      % why the largest
+            % the request must hold what the margin is not there for
+            tc.verifySubstring(gbd.ui.str('flat_rec_why', 'tr'), 'kurulum kayıplarını, yaşlanma payını ve varsa APR ya da OEI gücünü');
+            tc.verifySubstring(gbd.ui.str('flat_rec_why', 'en'), 'installation losses, the ageing margin and any APR or OEI power');
             tc.verifyFalse(contains(txt, gbd.ui.str('flat_outside_fit', 'tr')));   % sea level
             rec = gbd.phys.flatRating(tc.P_ct7, tc.Tc_ct7, tc.P_req, tc.dT, 0, R.pct_rec);
             tc.verifySubstring(txt, sprintf('ISA+%s °C', gbd.ui.fmt(rec.T_corner_new_dT, 'tr', 'Significant', 3)));
@@ -522,13 +525,34 @@ classdef FlatRatingPageTest < matlab.unittest.TestCase
             tc.verifySubstring(bannerText(P), 'Seçilen oran %1,18: flat-rated güç 1.289,6 kW, ISA+19,9 °C');
             showFlatPanel(P, true);
             lines = strjoin(cellstr(P.FlatPanel.Summary.Text), newline);
-            tc.verifySubstring(lines, [gbd.ui.str('flat_row_corner_new', 'tr') ': 19,9 °C']);
+            tc.verifySubstring(lines, [gbd.ui.str('flat_row_corner_new', 'tr') ': ISA+19,9 °C']);
             showFlatPanel(P, false);
             % the panel rounds its range inward the same way
             showFlatPanel(P, true);
             lines = strjoin(cellstr(P.FlatPanel.Summary.Text), newline);
             tc.verifySubstring(lines, [gbd.ui.str('flat_row_min', 'tr') ': %' ends{1}]);
             tc.verifySubstring(lines, [gbd.ui.str('flat_row_max', 'tr') ': %' ends{2}]);
+        end
+
+        function testCornerRowBelowIsa(tc)
+            % the panel's row of the hottest day a rating holds reads as the banner does:
+            % ISA+19,9 °C, and a day below ISA as ISA−25 °C, never -25 °C
+            reg = studyRegistry();
+            gbd.lib.applyEngine(reg, 'ct7_9');
+            reg.set('P_req_kW', tc.P_req);
+            reg.set('dT_hot_C', tc.dT);
+            reg.set('flat_pct', 10);
+            S = reg.toStruct();
+            F = gbd.phys.flatRatingOf(S);
+            tc.assertFalse(isnan(F.R.T_corner_new_dT));
+            F.R.T_corner_new_dT = -25;
+            for l = {'tr', 'en'}
+                rows = gbd.ui.flatRatingRows(F, S, l{1});
+                r = rows(strcmp({rows.label}, gbd.ui.str('flat_row_corner_new', l{1})));
+                tc.assertNumElements(r, 1);
+                tc.verifyEqual(r.value, 'ISA−25 °C', l{1});
+                tc.verifyEqual(r.unit, '', l{1});
+            end
         end
 
         function testOwnCornerOutsideTheFit(tc)

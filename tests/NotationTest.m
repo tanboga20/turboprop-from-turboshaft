@@ -45,7 +45,7 @@ classdef NotationTest < matlab.unittest.TestCase
         % gbd.report.sourceText, the summary's safety line, the design warnings) or
         % drawn by the TeX interpreter (the mass limit of the mass figure); every other
         % row is shown as it is written and is checked so
-        PROSE_ROWS = '^(srcnote_\d+|sum_safety_value|sum_hunt_none|design_warn_\w+|fig_mass_limit)$'
+        PROSE_ROWS = '^(srcnote_\d+|sum_safety_value|sum_hunt_none|sum_hunt_planet_none|design_warn_\w+|fig_mass_limit)$'
     end
 
     methods (Test)

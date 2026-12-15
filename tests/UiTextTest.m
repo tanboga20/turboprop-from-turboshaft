@@ -149,6 +149,13 @@ classdef UiTextTest < matlab.unittest.TestCase
             % whole numbers and argument commas stay in both languages
             tc.verifyEqual(gbd.ui.texText('\omega_{out} = \frac{2\pi\,n_{out}}{60}', 'tr'), 'ω_out = (2π n_out)/60');
             tc.verifyEqual(gbd.ui.texText('T_{design} = \max(T_{TO},\, T_{lim})', 'tr'), 'T_design = max(T_TO, T_lim)');
+            % delta and Delta as letters; the argument of a function keeps its parentheses
+            % before a slash: p(h_TO)/p_0, the pressure at the airfield over that at sea level
+            defs = gbd.params.definitions();
+            tex = defs(strcmp({defs.id}, 'flat_pct_min')).formula_tex;
+            tc.verifyEqual(gbd.ui.texText(tex, 'en'), ['r_flat,min = max(0, 100 (1 - P_hot/P_TO)), ' ...
+                'P_hot = min(P_TO, δ P_TO (1 - k (T_ISA + ΔT_hot - T_c))), δ = p(h_TO)/p_0']);
+            tc.verifyEqual(gbd.ui.texText('x = (a)/b', 'en'), 'x = a/b');
             tc.verifyEqual(gbd.ui.texText('V = \frac{V_{cruise}}{3.6}', 'tr'), 'V = V_cruise/3,6');
             tc.verifyEqual(gbd.ui.texText('V = \frac{V_{cruise}}{3.6}', 'en'), 'V = V_cruise/3.6');
             % every formula of the definitions reads as text, without LaTeX commands
@@ -566,6 +573,29 @@ classdef UiTextTest < matlab.unittest.TestCase
                     tc.verifyEmpty(regexp(s, 'M\d', 'once'), [id{1} ' ' lang{1}]);
                 end
             end
+        end
+
+        function testIsaOffsetWithItsSign(tc)
+            % a day ISA + dT: a plus above ISA, a true minus (−) below it, the number in
+            % the language and rounding of the function given
+            tr = @(x) gbd.ui.fmt(x, 'tr');
+            tc.verifyEqual(gbd.ui.isaText(20, tr), 'ISA+20 °C');
+            tc.verifyEqual(gbd.ui.isaText(-25, tr), 'ISA−25 °C');
+            tc.verifyEqual(gbd.ui.isaText(19.94, @(x) gbd.ui.fmt(x, 'tr', 'Significant', 3, 'Round', 'down')), ...
+                'ISA+19,9 °C');
+            tc.verifyEqual(gbd.ui.isaText(-2.51, @(x) gbd.ui.fmt(x, 'en', 'Significant', 2)), 'ISA−2.5 °C');
+            tc.verifyFalse(contains(gbd.ui.isaText(-25, tr), {'+-', '+−', '-'}));
+        end
+
+        function testRangeDigitsKeepTheEndsInOrder(tc)
+            % the fewest significant digits from the start at which the lower end rounded
+            % up is not above the upper end rounded down
+            tc.verifyEqual(gbd.ui.rangeDigits(1.1839, 31.42, 3), 3);
+            tc.verifyEqual(gbd.ui.rangeDigits(24.8619, 24.8659, 3), 5);     % 24,9 > 24,8 at three
+            tc.verifyEqual(gbd.ui.rangeDigits(24.8619, 24.8659, 5), 5);
+            tc.verifyEqual(gbd.ui.rangeDigits(5, 5, 3), 3);                 % exact ends do not move
+            tc.verifyEqual(gbd.ui.rangeDigits(2, 1, 3), 3);                 % an empty range: no mending
+            tc.verifyEqual(gbd.ui.rangeDigits(NaN, 1, 4), 4);
         end
     end
 end

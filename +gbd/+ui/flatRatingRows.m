@@ -7,22 +7,31 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %     unit    the unit of the number, '' for a text
 %     none    the text in lang a NaN value is shown as: "girilmedi" (not given) for a
 %             value that waits for an input, "seçilmedi" (none chosen) for the rating
-%             and what follows from it, "yok" (none) for a recommendation there is not
-%     round   the rounding its number is shown with (gbd.ui.fmt 'Round'): 'down' for the
-%             power the engine gives on the hottest day, the upper bound of the power
-%             the aircraft may need, as its allowed range shows it; 'nearest' otherwise
+%             and what follows from it, "yok" (none) for a recommendation there is not;
+%             when the engine falls short, that no rating meets the request and what
+%             resolves it (flat_none_insufficient)
+%     round   the rounding its number is shown with (gbd.ui.fmt 'Round'), inward for a
+%             value read off as a bound: 'up' for the smallest rating, 'down' for the
+%             largest and the recommended one, the hottest day a rating holds and the
+%             power the engine gives on the hottest day (the upper bound of the power
+%             the aircraft may need, as its allowed range shows it); 'nearest' otherwise
+%     significant   the significant digits its number is shown with: for the ratings
+%             the fewest from three that keep the range from crossing once rounded
+%             inward (gbd.ui.rangeDigits), as the engine's banner shows them; three for
+%             the temperatures; five otherwise
 %   in this order: the state (flat_status_*), the hottest day above ISA and the power the
 %   engine gives on it, the smallest and the largest rating, the recommended and the
 %   chosen one, the flat-rated power, the hottest day it is held on, the take-off torque,
 %   the flat-rated torque limit, the design torque and the drop of the power k. The
-%   derived values are those of S (P_rated_kW, flat_pct_min, flat_pct_max, T_TO_Nm,
-%   T_lim_rated_Nm, T_design_Nm), the others those of F. The engine's page shows them
+%   largest rating is F.pct_hi, the one the input allows; the other derived values are
+%   those of S (P_rated_kW, flat_pct_min, T_TO_Nm, T_lim_rated_Nm, T_design_Nm), the
+%   others those of F. The engine's page shows them
 %   in its panel "Flat rating nedir?", the HTML report under the inputs of step 1.
 %   notes holds the text in lang of each note of F.notes (the dictionary row of its code;
 %   that of 'flat_beyond_examples' names the largest derating of the real examples). No
 %   rows and no notes without an engine (F.engine false).
 
-rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {});
+rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {}, 'significant', {});
 notes = {};
 if ~F.engine
     return
@@ -42,12 +51,15 @@ none = T.flat_none;
 add('flat_row_status', T.(['flat_status_' R.status]), '', '');
 add('flat_row_hot_day', value('dT_hot_C'), '°C', notGiven);
 add('flat_row_hot_power', R.P_avail_hot, 'kW', notGiven, 'down');
-add('flat_row_min', value('flat_pct_min'), '%', notGiven);
-add('flat_row_max', value('flat_pct_max'), '%', notGiven);
-add('flat_row_rec', R.pct_rec, '%', none);
+add('flat_row_min', value('flat_pct_min'), '%', notGiven, 'up');
+add('flat_row_max', F.pct_hi, '%', notGiven, 'down');
+if strcmp(R.status, 'insufficient')         % the range is empty: say so, and what resolves it
+    none = sprintf(T.flat_none_insufficient, gbd.ui.fmt(R.P_avail_hot, lang, 'Round', 'down'));
+end
+add('flat_row_rec', R.pct_rec, '%', none, 'down');
 add('flat_row_chosen', F.pct, '%', chosen);
 add('flat_row_rated', value('P_rated_kW'), 'kW', notGiven);
-add('flat_row_corner_new', R.T_corner_new_dT, '°C', chosen);
+add('flat_row_corner_new', R.T_corner_new_dT, '°C', chosen, 'down');
 add('flat_row_takeoff_torque', value('T_TO_Nm'), 'N·m', notGiven);
 add('flat_row_torque_limit', value('T_lim_rated_Nm'), 'N·m', notGiven);
 add('flat_row_design_torque', value('T_design_Nm'), 'N·m', notGiven);
@@ -57,8 +69,14 @@ add('flat_row_k', R.k, '1/°C', '');
         if nargin < 5
             direction = 'nearest';
         end
+        digits = 5;
+        if strcmp(unit, '%')
+            digits = gbd.ui.rangeDigits(R.pct_min, F.pct_hi, 3);
+        elseif strcmp(unit, '°C')
+            digits = 3;
+        end
         rows(end + 1) = struct('label', T.(id), 'value', v, 'unit', unit, 'none', noneText, ...
-            'round', direction);
+            'round', direction, 'significant', digits);
     end
 
     function x = value(id)

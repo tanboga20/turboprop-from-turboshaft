@@ -285,22 +285,20 @@ end
 
 function s = valueText(r, lang)
 % A row of gbd.ui.flatRatingRows as its value reads: a text as it is, a number with its
-% unit (a percent in the order of the language), the row's none text for NaN.
+% unit (a percent in the order of the language), the row's none text for NaN; rounded
+% in the row's direction (a bound inward, as the allowed range shows it) to the row's
+% significant digits.
 if ischar(r.value) || isstring(r.value)
     s = char(r.value);
+    return
 elseif isnan(r.value)
     s = r.none;
-elseif strcmp(r.round, 'down')                  % as the allowed range shows it
-    s = [gbd.ui.fmt(r.value, lang, 'Round', 'down') ' ' r.unit];
-elseif strcmp(r.unit, '°C')
-    s = [gbd.ui.fmt(r.value, lang, 'Significant', 3) ' °C'];
-elseif strcmp(r.unit, '%')
-    if strcmp(lang, 'tr')
-        s = ['%' gbd.ui.fmt(r.value, lang, 'Significant', 3)];
-    else
-        s = [gbd.ui.fmt(r.value, lang, 'Significant', 3) ' %'];
-    end
+    return
+end
+n = gbd.ui.fmt(r.value, lang, 'Significant', r.significant, 'Round', r.round);
+if strcmp(r.unit, '%') && strcmp(lang, 'tr')
+    s = ['%' n];
 else
-    s = [gbd.ui.fmt(r.value, lang) ' ' r.unit];
+    s = [n ' ' r.unit];
 end
 end

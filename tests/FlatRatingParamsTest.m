@@ -138,6 +138,22 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
             tc.verifySubstring(conflictOn(reg, 'P_req_kW').msg_tr, 'ISA+40 °C, 1.500 m');
         end
 
+        function testShortByLittleReadsShort(tc)
+            % 1289.58 kW against the 1289.55 kW the CT7 gives on an ISA+20 °C day: the
+            % reason gives the engine's power rounded down, as its advice does, so the two
+            % numbers of the message never read equal (to nearest both are 1.289,6)
+            reg = ct7Registry(tc);
+            reg.set('dT_hot_C', 20);
+            reg.set('P_req_kW', 1289.58);
+            c = conflictOn(reg, 'P_req_kW');
+            tc.assertNotEmpty(c);
+            tc.assertLessThan(c.hi, 1289.58);
+            tc.assertEqual(gbd.ui.fmt(c.hi, 'tr'), gbd.ui.fmt(1289.58, 'tr'));
+            tc.verifySubstring(c.msg_tr, ['en çok ' gbd.ui.fmt(c.hi, 'tr', 'Round', 'down') ' kW verebilir']);
+            tc.verifySubstring(c.msg_en, ['gives at most ' gbd.ui.fmt(c.hi, 'en', 'Round', 'down') ' kW']);
+            tc.verifyFalse(contains(c.msg_tr, ['en çok ' gbd.ui.fmt(c.hi, 'tr') ' kW']));
+        end
+
         function testRatingOnlyNeedsNoRequest(tc)
             % a rating given alone, without the power the aircraft needs, completes step 1
             reg = studyRegistry();
@@ -192,30 +208,53 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
 
         function testTorqueEntryFollowsTheRating(tc)
             % the first trace entry with a rating: its rows, relations and texts, in the
-            % study's trace, with and without a torque limit
+            % study's trace, without a torque limit, with one above the flat-rated take-off
+            % torque (it sets the design torque) and with one below it (Review Focus 4: the
+            % take-off torque sets it); the note says which, with both numbers
             T = tc.Study.trace;
-            for withLimit = [false true]
+            T_TO = tc.Study.params.T_TO_Nm;                % the study's, without a rating
+            for limit = [NaN 1.2 0.9]
                 reg = studyRegistry();
-                if withLimit
-                    reg.set('T_lim_Nm', 1.2 * tc.Study.params.T_TO_Nm);
+                if ~isnan(limit)
+                    reg.set('T_lim_Nm', limit * T_TO);
                 end
                 reg.set('flat_pct', 10);
                 S = reg.toStruct();
-                E = gbd.arch.sharedEntries(S, gbd.arch.baseInputs(S));
+                in = gbd.arch.baseInputs(S);
+                E = gbd.arch.sharedEntries(S, in);
                 tc.verifyEqual(E(1).id, 'derived.flat');                    % the rating first
                 e = gbd.arch.sharedEntries('stages', entryOf(E, 'derived.torque'), ...
                     T(startsWith({T.id}, 'stage')));
                 tc.verifyEqual(rowOf(e, 'r_flat'), 10);
                 tc.verifyEqual(rowOf(e, 'P_rated'), 0.9 * tc.P_study, 'RelTol', 1e-12);
+                tc.verifyEqual(rowOf(e, 'T_TO'), 0.9 * T_TO, 'RelTol', 1e-12);
                 tc.verifyEqual(rowOf(e, 'T_design'), S.T_design_Nm);
                 tc.verifySubstring(e.note_tr, 'Flat rating uygulandı');
                 tc.verifySubstring(e.note_en, 'A flat rating applies');
+                tc.verifyFalse(contains(e.note_tr, 'dişli kutusunu boyutlandıran güç P_rated'));
+                tc.verifyFalse(contains(e.note_en, 'the power that sizes the gearbox P_rated'));
                 tc.verifySubstring(e.formula_tex, 'P_{rated}');
-                if withLimit
-                    tc.verifyEqual(rowOf(e, 'T_lim,rated'), 1.08 * tc.Study.params.T_TO_Nm, 'RelTol', 1e-12);
-                    tc.verifyEqual(S.T_design_Nm, S.T_lim_rated_Nm);
-                else
-                    tc.verifyEqual(S.T_design_Nm, S.T_TO_Nm);
+                % the binding sentence, built here from the numbers of the rule
+                % T_design = max(T_TO, T_lim,rated) and P_design = T_design ω_out/1000
+                w = 2 * pi * S.n_out_rpm / 60;
+                switch limit
+                    case 1.2                                   % 1.08 T_TO above 0.9 T_TO
+                        tc.verifyEqual(rowOf(e, 'T_lim,rated'), 1.08 * T_TO, 'RelTol', 1e-12);
+                        tc.verifyEqual(S.T_design_Nm, S.T_lim_rated_Nm);
+                        expect = bindsLimit(1.08 * T_TO, 0.9 * T_TO, 0.9 * tc.P_study, 1.08 * T_TO * w / 1000);
+                    case 0.9                                   % 0.81 T_TO below 0.9 T_TO
+                        tc.verifyEqual(rowOf(e, 'T_lim,rated'), 0.81 * T_TO, 'RelTol', 1e-12);
+                        tc.verifyEqual(S.T_design_Nm, S.T_TO_Nm);
+                        expect = bindsTakeoff(0.9 * T_TO, 0.81 * T_TO, 0.9 * T_TO * w / 1000);
+                    otherwise
+                        tc.verifyEqual(S.T_design_Nm, S.T_TO_Nm);
+                        expect = bindsTakeoff(0.9 * T_TO, NaN, 0.9 * T_TO * w / 1000);
+                end
+                for lang = {'tr', 'en'}
+                    tc.verifyTrue(any(strcmp(sentences(e.(['note_' lang{1}])), expect.(lang{1}))), ...
+                        sprintf('%s | %s', expect.(lang{1}), e.(['note_' lang{1}])));
+                    tc.verifyTrue(any(contains(E(1).(['guide_' lang{1}]).meaning, expect.(lang{1}))), ...
+                        strjoin(E(1).(['guide_' lang{1}]).meaning, ' | '));
                 end
                 U = T;
                 U(strcmp({U.id}, 'derived.torque')) = e;
@@ -227,7 +266,79 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
                     strjoin(e.guide_en.design, ' | '));
             end
         end
+
+        function testRecommendedRatingNamesTheBindingLimit(tc)
+            % the visual check of the plan, the CT7 for 895 kW on an ISA+20 °C day at its
+            % recommended rating (case A of the final review): the flat-rated torque limit,
+            % 692 (1 − r/100) N·m (EASA TCDS IM.E.010 PDF p. 20), is above the take-off
+            % torque of 895 kW at 22 000 rpm, so it sets the design torque and the gearbox
+            % is sized with more power than 895 kW; the trace says so with both numbers
+            reg = ct7Registry(tc);
+            reg.set('P_req_kW', 895);
+            reg.set('dT_hot_C', 20);
+            F = gbd.phys.flatRatingOf(reg.toStruct());
+            tc.assertEqual(F.R.status, 'recommended');
+            reg.set('flat_pct', F.R.pct_rec);
+            S = reg.toStruct();
+            w = 2 * pi * tc.n_ct7 / 60;
+            T_lim = tc.T_lim_ct7 * (1 - F.R.pct_rec / 100);
+            T_TO = 1000 * 895 / w;
+            tc.assertGreaterThan(T_lim, T_TO);
+            tc.verifyEqual(S.T_design_Nm, T_lim, 'RelTol', 1e-12);
+            E = gbd.arch.sharedEntries(S, gbd.arch.baseInputs(S));
+            expect = bindsLimit(T_lim, T_TO, 895, T_lim * w / 1000);
+            tc.verifyEqual(expect.tr, ['Tasarım torkunu T_lim,rated = 474,59 N·m belirler (T_TO = ' ...
+                '1000 P_rated/ω_out = 388,48 N·m''den büyük): dişli kutusu P_rated = 895 kW ile değil, ' ...
+                'P_design = 1.093,4 kW ile boyutlandırılır.']);
+            t = entryOf(E, 'derived.torque');
+            for lang = {'tr', 'en'}
+                tc.verifyTrue(any(strcmp(sentences(t.(['note_' lang{1}])), expect.(lang{1}))), ...
+                    t.(['note_' lang{1}]));
+                tc.verifyTrue(any(contains(E(1).(['guide_' lang{1}]).meaning, expect.(lang{1}))), ...
+                    strjoin(E(1).(['guide_' lang{1}]).meaning, ' | '));
+            end
+            tc.verifyEqual(valueOf(t.outputs, 'P_design'), T_lim * w / 1000, 'RelTol', 1e-12);
+        end
     end
+end
+
+function s = bindsLimit(T_lim, T_TO, P_rated, P_design)
+% The sentence of the trace, in both languages, when the flat-rated torque limit T_lim
+% [N·m] sets the design torque above the take-off torque T_TO [N·m].
+n = @(x, lang) gbd.ui.fmt(x, lang);
+s.tr = sprintf(['Tasarım torkunu T_lim,rated = %s N·m belirler (T_TO = 1000 P_rated/ω_out = ' ...
+    '%s N·m''den büyük): dişli kutusu P_rated = %s kW ile değil, P_design = %s kW ile ' ...
+    'boyutlandırılır.'], n(T_lim, 'tr'), n(T_TO, 'tr'), n(P_rated, 'tr'), n(P_design, 'tr'));
+s.en = sprintf(['The design torque is set by T_lim,rated = %s N·m (above T_TO = 1000 ' ...
+    'P_rated/ω_out = %s N·m): the gearbox is sized with P_design = %s kW, not with P_rated = ' ...
+    '%s kW.'], n(T_lim, 'en'), n(T_TO, 'en'), n(P_design, 'en'), n(P_rated, 'en'));
+end
+
+function s = bindsTakeoff(T_TO, T_lim, P_design)
+% The sentence of the trace, in both languages, when the take-off torque T_TO [N·m]
+% sets the design torque: the flat-rated torque limit T_lim [N·m] not above it, or not
+% given (NaN).
+n = @(x, lang) gbd.ui.fmt(x, lang);
+if isnan(T_lim)
+    s.tr = sprintf(['Tork sınırı verilmediği için tasarım torkunu T_TO = 1000 P_rated/ω_out = ' ...
+        '%s N·m belirler: dişli kutusu P_design = P_rated = %s kW ile boyutlandırılır.'], ...
+        n(T_TO, 'tr'), n(P_design, 'tr'));
+    s.en = sprintf(['As no torque limit is given, the design torque is set by T_TO = 1000 ' ...
+        'P_rated/ω_out = %s N·m: the gearbox is sized with P_design = P_rated = %s kW.'], ...
+        n(T_TO, 'en'), n(P_design, 'en'));
+else
+    s.tr = sprintf(['Tasarım torkunu T_TO = 1000 P_rated/ω_out = %s N·m belirler (T_lim,rated = ' ...
+        '%s N·m bundan büyük değil): dişli kutusu P_design = P_rated = %s kW ile ' ...
+        'boyutlandırılır.'], n(T_TO, 'tr'), n(T_lim, 'tr'), n(P_design, 'tr'));
+    s.en = sprintf(['The design torque is set by T_TO = 1000 P_rated/ω_out = %s N·m (T_lim,rated = ' ...
+        '%s N·m is not above it): the gearbox is sized with P_design = P_rated = %s kW.'], ...
+        n(T_TO, 'en'), n(T_lim, 'en'), n(P_design, 'en'));
+end
+end
+
+function c = sentences(text)
+% The sentences of a note: split after a full stop followed by a capital letter.
+c = regexp(text, '(?<=\.)\s+(?=[A-ZÇĞİÖŞÜ])', 'split');
 end
 
 function reg = ct7Registry(tc)

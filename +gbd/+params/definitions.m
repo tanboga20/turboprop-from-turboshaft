@@ -271,12 +271,13 @@ rules = [
     % the engine gives on the hottest day, P_avail,hot = P_TO (1 - flat_pct_min/100) (its
     % status 'insufficient' otherwise); the rating lies between the smallest reduction
     % that holds the power on that day and the largest that keeps the power the aircraft
-    % needs, which applies once that is given
+    % needs, which applies once that is given. The most the engine gives is rounded down,
+    % as its advice shows it, so the two never read equal while they conflict
     boundRule('P_req_kW', '<=', {'P_TO_kW', 'flat_pct_min'}, @(v) v.P_TO_kW * (1 - v.flat_pct_min / 100), ...
         @(v, f) sprintf('motor en sıcak günde (%s) en çok %s kW verebilir', hotDay(v, f), ...
-            f.num(v.P_TO_kW * (1 - v.flat_pct_min / 100))), ...
+            f.hi(v.P_TO_kW * (1 - v.flat_pct_min / 100))), ...
         @(v, f) sprintf('on the hottest day (%s) the engine gives at most %s kW', hotDay(v, f), ...
-            f.num(v.P_TO_kW * (1 - v.flat_pct_min / 100))))
+            f.hi(v.P_TO_kW * (1 - v.flat_pct_min / 100))))
     boundRule('flat_pct', '>=', {'flat_pct_min'}, @(v) v.flat_pct_min, ...
         @(v, f) heldReason(v, f), @(v, f) heldReason(v, f))
     boundRule('flat_pct', '<=', {'P_TO_kW', 'P_req_kW'}, @(v) pctMax(v.P_TO_kW, v.P_req_kW), ...
@@ -419,11 +420,7 @@ end
 
 function s = isaText(dT, f)
 % A day ISA + dT [°C] for a conflict text: 'ISA+19 °C', 'ISA−3 °C' below ISA.
-if dT < 0
-    s = sprintf('ISA−%s °C', f.num(-dT));
-else
-    s = sprintf('ISA+%s °C', f.num(dT));
-end
+s = gbd.ui.isaText(dT, f.num);
 end
 
 function s = hotDay(v, f)

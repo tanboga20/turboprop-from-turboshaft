@@ -23,6 +23,11 @@ function [items, k, margin] = guideChecks(checks, lang, counts, opts)
 %              load to the power −p, so its margin in load, (L/L_req)^(1/p) − 1, is the
 %              one compared with the margins of the other checks; its text gives both,
 %              "pay %69 (yükte %17)" ("margin 69 % (17 % in load)") (default none)
+%     'Points' a cellstr naming the checks of a percentage (r_flat ≥ r_flat,min), whose
+%              margin is their difference in percentage points, value − limit for a
+%              lower limit and limit − value for an upper one: "pay 30 puan" ("margin 30
+%              percentage points"); it is compared with the others as a share,
+%              points/100 (default none)
 
 arguments
     checks
@@ -30,6 +35,7 @@ arguments
     counts = {}
     opts.Units = []
     opts.Lives cell = cell(0, 2)
+    opts.Points = {}
 end
 tr = strcmp(lang, 'tr');
 ops = struct('ge', '≥', 'le', '≤', 'eq', '=', 'lt', '<', 'gt', '>');
@@ -39,11 +45,16 @@ items = cell(1, numel(c));
 m = NaN(1, numel(c));
 for j = 1:numel(c)
     x = c(j);
+    points = any(strcmp(x.quantity, opts.Points));
+    scale = abs(x.limit);
+    if points
+        scale = 100;                                 % the difference in points, as a share
+    end
     switch x.op
         case {'>=', '>'}
-            m(j) = (x.value - x.limit) / abs(x.limit);
+            m(j) = (x.value - x.limit) / scale;
         case {'<=', '<'}
-            m(j) = (x.limit - x.value) / abs(x.limit);
+            m(j) = (x.limit - x.value) / scale;
     end
     if any(strcmp(x.quantity, counts)) || strcmp(x.op, '==') || ~isfinite(m(j))
         m(j) = NaN;
@@ -57,7 +68,9 @@ for j = 1:numel(c)
     end
     load = '';
     p = lifeExponent(opts.Lives, x.quantity);
-    if ~isnan(m(j)) && ~isempty(p) && x.value > 0 && x.limit > 0
+    if ~isnan(m(j)) && points
+        pct = gbd.ui.fmt(100 * abs(m(j)), lang, 'Significant', 2);
+    elseif ~isnan(m(j)) && ~isempty(p) && x.value > 0 && x.limit > 0
         q = (x.value / x.limit)^(1 / p) - 1;
         load = gbd.ui.byLang(lang, sprintf(' (yükte %%%s)', pctText(abs(q), lang)), ...
             sprintf(' (%s %% in load)', pctText(abs(q), lang)));
@@ -69,6 +82,14 @@ for j = 1:numel(c)
     if isnan(m(j))
         words = {'sağlanmıyor', 'not met'; 'sağlanıyor', 'met'};
         tail = words{1 + x.pass, 2 - tr};
+    elseif points && x.pass && tr
+        tail = ['pay ' pct ' puan'];
+    elseif points && x.pass
+        tail = ['margin ' pct ' percentage points'];
+    elseif points && tr
+        tail = ['sağlanmıyor, ' pct ' puan eksik'];
+    elseif points
+        tail = ['not met, short by ' pct ' percentage points'];
     elseif x.pass && tr
         tail = ['pay %' pct load];
     elseif x.pass

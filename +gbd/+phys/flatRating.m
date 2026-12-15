@@ -26,11 +26,12 @@ function R = flatRating(P_c, T_c, P_req, dT_hot, h, pct)
 %     pct_max          the largest reduction that keeps the power at P_req,
 %                      100 (1 - P_req/P_c) [%]
 %     pct_rec          the recommended reduction, pct_max; NaN unless the status is
-%                      'recommended' or 'not_needed' [%]
+%                      'recommended' (no rating is recommended when none is needed) [%]
 %     status           'needs_request' (P_req is NaN), 'needs_hot_day' (dT_hot or h is
 %                      NaN: the hot-day check cannot be made), 'insufficient'
 %                      (P_avail_hot < P_req), 'recommended' (pct_max at least the threshold
-%                      of gbd.phys.flatRatingData) or 'not_needed'
+%                      of gbd.phys.flatRatingData) or 'not_needed' (gbd.phys.flatRatingOf
+%                      adds 'above_input' for a rating the input does not allow)
 %     P_rated          the flat-rated power, P_c (1 - pct/100); P_c if pct is NaN or not
 %                      valid [kW]
 %     T_corner_new_dT  the hottest day the rated power is held on, as ISA + dT at h [°C];
@@ -84,9 +85,9 @@ elseif isnan(P_avail_hot)
 elseif P_avail_hot < P_req
     status = 'insufficient';
 else
-    pct_rec = pct_max;
     if pct_max >= D.pct_threshold
         status = 'recommended';
+        pct_rec = pct_max;
     else
         status = 'not_needed';
     end

@@ -9,7 +9,9 @@ classdef ValidationTest < matlab.unittest.TestCase
 %   recomputed from the verdict rows of the record, the deviation and the verdict of one
 %   value against hand-computed cases, the forced run of the CT7-9, which cannot pass,
 %   the stage-level check, which gives no label, and a run that gives no design, which is
-%   recorded and not raised. The independent checks are the published values of
+%   recorded and not raised; the free run leaves the direction of rotation and the least
+%   axis offset free, and the stage-level check keeps the pitch line speed limit. The
+%   independent checks are the published values of
 %   data/gearboxes.csv, the hand cases of compare and the label rule.
 %   Beside the validation: the derived values computed without a registry against those
 %   of a registry, the study at half, once and twice its power (the mass rises, its parts
@@ -226,6 +228,51 @@ classdef ValidationTest < matlab.unittest.TestCase
             tc.verifyTrue(isnan(V.app(V.run == "free" & V.quantity == "rank")));
             tc.verifyEqual(V.app(V.run == "free" & V.quantity == "n_ranked"), 0);
             tc.verifyError(@() gbd.validate.run('study_t700'), 'gbd:validate:unknown');
+        end
+
+        function testFreeRunLeavesEveryLayoutRequirementFree(tc)
+            % the free run gives no requirement that screens or removes an architecture
+            % by its layout: like the axis, the direction of rotation and the least axis
+            % offset are left free. With a direction the stand-in M1 does not turn and a
+            % least offset its design does not reach, entered on top of the example, the
+            % free run still ranks the real architecture (M1, the lighter) first of two
+            C = stubCatalog(struct('code', {'M1', 'M3'}, 'rotation', {'opposite', 'same'}, ...
+                'offset', {200, 200}, 'mass', {50, 60}));
+            V = gbd.validate.run('t56_a1', 'Catalog', C, ...
+                'Entered', {'prop_rotation', 'same'; 'offset_min_mm', 500});
+            F = V(V.run == "free", :);
+            tc.verifyEqual(F.app(F.quantity == "rank"), 1);
+            tc.verifyEqual(F.app(F.quantity == "n_ranked"), 2);
+            tc.verifyEqual(F.pass(F.quantity == "verdict"), 1);
+            % the forced run keeps them, and gives no design under them
+            P = V(V.run == "forced", :);
+            tc.verifyEqual(P.pass(P.quantity == "verdict"), 0);
+        end
+
+        function testStageLevelCheckKeepsThePitchLineSpeedLimit(tc)
+            % the stage-level check takes the lightest set within the pitch line speed
+            % limit of the architecture, not the lightest that sizes: a lighter set at
+            % 120 m/s gives way to a heavier one at 80 m/s; when every set runs too fast,
+            % none is taken and the one nearest to the limit is named with v_sp
+            sets = struct('zs', {20, 30}, 'zp', {30, 40}, 'zr', {80, 110}, 'N', {3, 3});
+            v = [120 80];
+            m = [10 12];
+            k = @(t) find([sets.zs] == t.zs);
+            sizeOf = @(t) deal(struct('r_sp', struct('v', v(k(t)))), []);
+            massOf = @(t, s) m(k(t));
+            [best, near] = gbd.validate.lightestSet(sets, sizeOf, massOf, 100);
+            tc.assertNotEmpty(best);
+            tc.verifyEqual(best.t.zs, 30);
+            tc.verifyEqual(best.mass, 12);
+            tc.verifyEqual(near.t.zs, 20);
+            tc.verifyEqual(near.why.reading.name, 'v_sp');
+            v = [120 110];
+            sizeOf = @(t) deal(struct('r_sp', struct('v', v(k(t)))), []);
+            [best, near] = gbd.validate.lightestSet(sets, sizeOf, massOf, 100);
+            tc.verifyEmpty(best);
+            tc.verifyEqual(near.t.zs, 30);
+            tc.verifyEqual(near.why.reading.value, 110);
+            tc.verifyEqual(near.why.reading.limit, 100);
         end
 
         % ---- beside the validation

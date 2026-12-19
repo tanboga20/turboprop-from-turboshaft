@@ -7,8 +7,10 @@ function out = compute(in)
 %   Strength by the design's method: legacy shaft_check (Shigley 10th ed., Marin factors
 %   and the Goodman line; von Mises at limit load) with the page's material, notch and
 %   Marin factors and criteria; k_a empty is the ground surface 1.38 S_u^-0.067 (Shigley
-%   10th ed., Table 6-2); k_b held to the 2.79 to 254 mm of its relation (an info note on
-%   d_o outside it; the design's own shafts, 20 to 200 mm, stay inside). The critical speed from gbd.calc.shaft.critical, the deflection
+%   10th ed., Table 6-2); k_b by its relation from 2.79 to 254 mm, below it its value at
+%   2.79 mm, above it 0.6, the lower end of the 0.60 to 0.75 Shigley gives for larger sizes
+%   (Shigley 10th ed., after (6-20)), with an info note on d_o outside the range that says
+%   which (the design's own shafts, 20 to 200 mm, stay inside). The critical speed from gbd.calc.shaft.critical, the deflection
 %   and slopes from gbd.calc.shaft.deflection (the transverse load F_r at the disc).
 %   Checks: n_f (n_f >= n_f,min), n_y (>= 1), n_u (>= 1), critical (n_crit >= k_crit
 %   k_cont n), deflection (between supports the deflection under the load at most y_lim,
@@ -98,9 +100,15 @@ end
 sh = heldCheck(ds, d_i, sload, lin);
 k_b = sizeFactor(ds);
 if ds < 2.79 || ds > 254
-    % Shigley's k_b relation holds from 2.79 to 254 mm: held at its end values outside
+    % Shigley's k_b relation (6-20) holds from 2.79 to 254 mm: below, held at its value at
+    % 2.79 mm; above, 0.6, the lower end of the 0.60 to 0.75 Shigley gives for larger sizes
+    % (sizeFactor). The note says which
+    key = 'shaft_kb_range_low_msg';
+    if ds > 254
+        key = 'shaft_kb_range_high_msg';
+    end
     warnings(end + 1) = gbd.calc.warn('shaft_kb_range', 'do_mm', 'info', ...
-        say('shaft_kb_range_msg', ds, k_b), say('shaft_kb_range_action', label.do_mm));
+        say(key, ds, k_b), say('shaft_kb_range_action', label.do_mm));
 end
 
 % ---------------------------------------------------------------- critical speed, deflection
@@ -290,8 +298,10 @@ function k_b = sizeFactor(d_o, raw)
 % The size factor of legacy shaft_check (Shigley 10th ed., (6-20), Marin size factor in
 % bending and torsion, d in mm): 1.24 d^-0.107 up to 51 mm, 1.51 d^-0.157 above. The
 % relation holds from 2.79 to 254 mm: below, its value at 2.79 mm; above, 0.6, the lower
-% end of Shigley's 0.6 to 0.75 for larger sizes. sizeFactor(d_o, true) is the relation
-% as legacy shaft_check applies it at every diameter.
+% end of the 0.60 to 0.75 Shigley gives for larger sizes in bending and torsion (Shigley
+% 10th ed., after (6-20)), not the relation's own end value, 1.51 254^-0.157 = 0.633: the
+% lower end is the safe side and has a source. sizeFactor(d_o, true) is the relation as
+% legacy shaft_check applies it at every diameter.
 if nargin < 2
     raw = false;
 end

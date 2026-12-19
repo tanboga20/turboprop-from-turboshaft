@@ -165,8 +165,10 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
 
         function testSizeFactorHeldToItsRange(tc)
             % Shigley's k_b (6-20) holds from 2.79 to 254 mm: below, its value at 2.79 mm
-            % (1.24 2.79^-0.107), above, 0.6; S_e and n_f follow, with an info note on d_o.
-            % Inside the range nothing changes (the hand case of 30 mm above)
+            % (1.24 2.79^-0.107), above, 0.6, the lower end of the 0.60 to 0.75 Shigley gives
+            % for larger sizes after (6-20), not the relation's 1.51 254^-0.157 = 0.633; S_e
+            % and n_f follow, with an info note on d_o that says which. Inside the range
+            % nothing changes (the hand case of 30 mm above)
             S = gbd.calc.shaft.spec();
             in = gbd.calc.defaults(S);
             in.di_mm = 0;
@@ -193,7 +195,26 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
                     'RelTol', 1e-12, what);
                 w = theWarning(tc, out, 'do_mm', 'shaft_kb_range', 'info');
                 tc.verifySubstring(w.msg_en, '2.79–254 mm', what);
+                tc.verifySubstring(w.msg_tr, gbd.ui.fmt(c(2), 'tr'), what);
+                tc.verifySubstring(w.msg_en, gbd.ui.fmt(c(2), 'en'), what);
+                tc.verifyEmpty(strfind(w.msg_en, 'end value'), what);
             end
+            % the note says which: held at the value at 2.79 mm below, Shigley's lower end
+            % of 0.60–0.75 for larger sizes above
+            in.do_mm = 2;
+            w = theWarning(tc, gbd.calc.shaft.compute(in), 'do_mm', 'shaft_kb_range', 'info');
+            tc.verifySubstring(w.msg_en, 'below the range');
+            tc.verifySubstring(w.msg_en, 'held at the relation''s value at 2.79 mm');
+            tc.verifySubstring(w.msg_tr, 'altında');
+            tc.verifySubstring(w.msg_tr, '2,79 mm''deki değerinde');
+            in.do_mm = 400;
+            w = theWarning(tc, gbd.calc.shaft.compute(in), 'do_mm', 'shaft_kb_range', 'info');
+            tc.verifySubstring(w.msg_en, 'above the range');
+            tc.verifySubstring(w.msg_en, 'the lower end of the 0.60–0.75 Shigley gives for larger sizes (Shigley, 10th ed., after (6-20))');
+            tc.verifySubstring(w.msg_tr, 'üstünde');
+            tc.verifySubstring(w.msg_tr, '0,60–0,75 aralığının alt ucu');
+            tc.verifyLessThan(0.6, 1.51 * 254^(-0.157));
+            tc.verifyEqual(1.51 * 254^(-0.157), 0.633, 'AbsTol', 5e-4);
         end
 
         function testCriticalSpeedHandCases(tc)

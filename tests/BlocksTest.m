@@ -1568,31 +1568,47 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(why{1}, 'critical');
             tc.verifyEqual({why{2}.shaft, why{2}.name, why{2}.op}, {'mid', 'n_crit', '>='});
             tc.verifyEqual([why{2}.value, why{2}.limit], [slow.n_cr, k_cr * slow.n], 'RelTol', 1e-15);
-            % each gear on its shaft with a hub wall of h_rim = rim m between its root circle
-            % (d - 2.5 m) and the shaft, checked last: the gear nearest to failing is named,
-            % with its shaft (gbd.arch.layout.gearFit); without gears there is no such check
+            % each gear on its shaft, checked last: a root circle (d - 2.5 m) inside the
+            % shaft fails, the gear furthest inside named with its shaft; a rim under the
+            % root s_R = (d_f - d_o)/2 between 0 and 1.2 h_t = 2.7 m passes as an integral
+            % pinion (gbd.arch.layout.gearFit); without gears there is no such check
             onIn = setfield(ok, 'sh', struct('d_o', 60)); %#ok<SFLD>
             pr = setfield(prop, 'sh', struct('d_o', 80)); %#ok<SFLD>
             m = 3;
             gears = struct('name', {'1', '2'}, 'shaft', {'in', 'prop'}, ...
-                'd', {60 + 2.5 * m + 2 * in.rim * m, 400}, 'm', m);
+                'd', {60 + 2.5 * m, 400}, 'm', m);              % d_f,1 = d_o,in: s_R,1 = 0
             shaftIn = struct('name', 'in', 'x', onIn, 'top', []);
             tc.verifyEmpty(gbd.arch.layout.shaftFailure(shaftIn, pr, [], in, gears));
             tight = gears;
             tight(1).d = tight(1).d - 1;
             why = gbd.arch.layout.shaftFailure(shaftIn, pr, [], in, tight);
-            tc.verifyEqual({why{1}, why{2}.shaft, why{2}.name, why{2}.op}, {'fit', 'in', 'h_hub,1', '>='});
-            tc.verifyEqual([why{2}.value, why{2}.limit], [in.rim * m - 0.5, in.rim * m], 'RelTol', 1e-12);
+            tc.verifyEqual({why{1}, why{2}.shaft, why{2}.name, why{2}.op}, {'fit', 'in', 'd_f,1', '>='});
+            tc.verifyEqual([why{2}.value, why{2}.limit], [59, 60], 'RelTol', 1e-12);
             tc.verifyEmpty(gbd.arch.layout.shaftFailure(shaftIn, pr, [], in));
             why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', setfield(onIn, 'ncr_ok', false), ...
                 'top', []), pr, [], in, tight); %#ok<SFLD>
             tc.verifyEqual(why{1}, 'critical');                        % a shaft's cause comes first
-            w = gbd.arch.layout.gearFit(tight, struct('in', 60, 'prop', 80), in);
+            w = gbd.arch.layout.gearFit(tight, struct('in', 60, 'prop', 80));
             [tr, en] = gbd.arch.select.causes('M0', gbd.arch.select.countCause( ...
                 gbd.arch.select.countCause({'fit'}), w{:}), [3 4]);
-            tc.verifySubstring(en, 'leaves no hub wall of depth h_rim over its shaft');
-            tc.verifySubstring(tr, 'göbek duvarı bırakmıyor');
-            tc.verifySubstring(en, 'input shaft, h_hub,1 = 8.5 mm < 9 mm');
+            tc.verifySubstring(en, 'a gear''s root circle lies inside its shaft');
+            tc.verifySubstring(tr, 'bir dişlinin dip dairesi milinin içinde kalıyor');
+            tc.verifySubstring(en, 'input shaft, d_f,1 = 59 mm < 60 mm');
+            % the rims: s_R,1 = 0 is an integral pinion (below 1.2·2.25·3 = 8.1 mm), the
+            % gear's s_R,2 = (400 - 7.5 - 80)/2 is not; 8.1 mm is the first rim that is not
+            [w, rims] = gbd.arch.layout.gearFit(gears, struct('in', 60, 'prop', 80));
+            tc.verifyEmpty(w);
+            tc.verifyEqual({rims.name; rims.shaft}, {'1', '2'; 'in', 'prop'});
+            tc.verifyEqual([rims.d_f; rims.d_o; rims.s_R; rims.s_min], [60, 392.5; 60, 80; 0, 156.25; 8.1, 8.1], ...
+                'AbsTol', 1e-12);
+            tc.verifyEqual([rims.integral], [true, false]);
+            at = gears;
+            at(1).d = 60 + 2.5 * m + 2 * 1.2 * 2.25 * m;
+            [~, rims] = gbd.arch.layout.gearFit(at, struct('in', 60, 'prop', 80));
+            tc.verifyEqual([rims.integral], [false, false]);
+            at(1).d = at(1).d - 0.01;
+            [~, rims] = gbd.arch.layout.gearFit(at, struct('in', 60, 'prop', 80));
+            tc.verifyEqual([rims.integral], [true, false]);
             % the mass tail: the propeller shaft and flange, its three bearings, the housing,
             % the accessory drives and the misc share on the subtotal, in that order
             parts = struct('a', 3, 'b', 4);

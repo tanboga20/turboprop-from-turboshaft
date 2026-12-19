@@ -35,8 +35,10 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %     - a design is valid when the stage passes with a module of the list, both shafts
 %       find a diameter, the propeller shaft bearings keep DN <= DN_max and both shafts
 %       their critical speed margin, as legacy rgb_search takes a design of M1, and the
-%       sun fits on the quill shaft with a hub wall of h_rim = rim m below its root circle
-%       (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit);
+%       root circle of the sun lies outside the quill shaft, d_f >= d_o
+%       (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit: a sun whose rim under
+%       the root, s_R = (d_f - d_o)/2, is below 1.2 h_t, the bound of Y_B = 1 of ISO
+%       6336-3:2019, (68), is an integral pinion, a note of the guide of layout.shafts);
 %     - its mass from the main dimensions (legacy rgb_mass) and a cylindrical housing
 %       around the one axis: a = 0, D_z = D_h + 30, L_g = (b + 2 t_c + 30) + 200 (the
 %       carrier and propeller bearing zones of legacy rgb_layout without its first
@@ -158,8 +160,8 @@ function [D, c] = search(sets, in)
 % set gives a valid design, and c is complete then); shaft, the quill shaft or the
 % propeller shaft finds no diameter (its check at the largest diameter); DN, the
 % propeller shaft bearings above DN_max; critical, a critical speed below its margin
-% (the shaft furthest below it); fit, the sun leaves too thin a hub wall on the quill shaft
-% (gbd.arch.layout.gearFit).
+% (the shaft furthest below it); fit, the root circle of the sun lies inside the quill
+% shaft (gbd.arch.layout.gearFit).
 c = gbd.arch.select.countCause({'stage_gears', 'stage_gap', 'stage_L10', 'stage_s0', 'shaft', ...
     'DN', 'critical', 'fit'});
 [prop, top] = gbd.arch.layout.propShaft(in);   % the carrier gives the same shaft to every set
@@ -174,8 +176,7 @@ for k = 1:numel(sets)
     end
     m_sun = rgb_mass('sun', in, s.ds, s.b);
     [quill, qtop] = gbd.arch.layout.quillShaft(in.T_PT, in.n_PT, s.b + quillExtra(), m_sun, in);
-    sun = struct('name', 's', 'shaft', 'in', 'd', s.ds, 'm', s.m);
-    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', quill, 'top', qtop), prop, top, in, sun);
+    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', quill, 'top', qtop), prop, top, in, sunOf(s));
     if isempty(why)
         D{end + 1} = design(t, s, quill, prop, m_sun, in); %#ok<AGROW>
     else
@@ -189,6 +190,12 @@ if isempty(D)
         c = gbd.arch.select.countCause(c, ['stage_' why.cause], why.reading);
     end
 end
+end
+
+function g = sunOf(s)
+% The sun of the stage s on its quill shaft, the input shaft, as gbd.arch.layout.gearFit
+% takes it.
+g = struct('name', 's', 'shaft', 'in', 'd', s.ds, 'm', s.m);
 end
 
 function L = design(t, s, quill, prop, m_sun, in)
@@ -335,6 +342,8 @@ function e = shaftEntry(in, L)
 lead = {
     'T_design',    in.T_PT,     'N·m',   'iz: derived.torque (giriş mili)'
     };
+g = ownGuide('layout.shafts', L.t, in);
+[~, g.rims] = gbd.arch.layout.gearFit(sunOf(L.s), struct('in', L.quill.sh.d_o));   % the sun on its shaft
 moments = {
     'M_in',        L.quill.M,   'N·m'
     };
@@ -375,7 +384,7 @@ txt = gbd.arch.entries.texts('Miller: en küçük çap, Goodman yorulma ve sın�
      'F_thrust (rgb_layout.m:56-61; gbd.arch.layout.propShaft). d_o grows from d_o,0 in ' ...
      'steps of Δd_o (d_i = (d_i/d_o) d_o), from shaft_d0_stage1 on the input shaft and from ' ...
      'shaft_d0_prop on the propeller shaft; the first diameter meeting the three criteria is ' ...
-     'taken, the search stops at d_o,max (size_shaft.m:14-20).'], ownGuide('layout.shafts', L.t, in));
+     'taken, the search stops at d_o,max (size_shaft.m:14-20).'], g);
 e = gbd.arch.entries.shafts('layout.shafts', txt, lead, moments, {'in', L.quill.sh}, L.prop, in);
 end
 

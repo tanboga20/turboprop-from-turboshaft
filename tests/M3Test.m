@@ -223,6 +223,90 @@ classdef M3Test < matlab.unittest.TestCase
             tc.verifyEqual(L.s1, gbd.arch.stage.parallelSize(L.t.z1, L.t.z2, in.T_PT / 2, in.n_PT, in, 'spur'));
         end
 
+        function testOffsetMinBelowEveryOffsetChangesNothing(tc)
+            % offset_min_mm = 1 mm, below every offset, changes nothing: a pair whose
+            % layout has offsets, all below offset_min_mm, is tried again with a heavier
+            % second stage, but a pair whose layout has no offset at all stays a layout
+            % failure, as without offset_min_mm (gbd.arch.m3.run, search). At 50 kW and
+            % i = 24 (33,216/1384 rpm) such pairs, stepped up, would give other designs and
+            % another selection (6 designs, 56.24 kg without it; 5 designs, 55.46 kg with
+            % it); with the propeller of 1500 kg and 5000 kg·m² every pair is stopped, and
+            % the 767 pairs without a layout would all have counted as pairs whose shaft
+            % finds no diameter. Both runs give the same designs and counts with and
+            % without it, and the same message, the counts of the causes in it
+            low = {'M3', 33216, 1384, 'P_TO_kW', 50, 'P_MC_kW', 50};
+            a = gbd.run(archCase(low{:}));
+            b = gbd.run(archCase(low{:}, 'offset_min_mm', 1));
+            tc.assertTrue(a.ok, a.message_en);
+            tc.assertTrue(b.ok, b.message_en);
+            tc.verifyEqual([b.R.n_sets, b.R.n_designs, b.R.n_pruned], [a.R.n_sets, a.R.n_designs, a.R.n_pruned]);
+            tc.verifyEqual(b.R.best.key, a.R.best.key);
+            tc.verifyTrue(isequaln(b.R.best, a.R.best));
+            tc.verifyEqual(a.R.n_designs, 6);
+            heavy = [low, {'prop_mass_kg', 1500, 'prop_Ip_kgm2', 5000}];
+            a = gbd.run(archCase(heavy{:}));
+            b = gbd.run(archCase(heavy{:}, 'offset_min_mm', 1));
+            tc.verifyFalse(a.ok);
+            tc.verifyFalse(b.ok);
+            tc.verifySubstring(a.message_en, 'no axis offset meets the clearance, angle and phasing rules: 767');
+            tc.verifyEqual({b.message_en, b.message}, {a.message_en, a.message});
+        end
+
+        function testGuideStatesTheFirstStageLimit(tc)
+            % with offset_min_mm given only the second stage is stepped up to heavier
+            % modules, the first keeping its smallest passing module, so that a minimum
+            % offset only a heavier first stage could reach is not searched: a limit of
+            % the app the guide of select states in both languages, as it does for M1's
+            % (the dictionary row m3_limit_stage1_step); the guide of layout.shafts states
+            % the rule of a gear on its shaft (fit_rule), the same in every architecture
+            res = tc.CT7;
+            tc.assertTrue(res.ok, res.message_en);
+            e = entryOf(res.trace, 'select');
+            for lang = {'tr', 'en'}
+                g = e.(['guide_' lang{1}]);
+                tc.verifyTrue(any(strcmp(g.assumptions, gbd.ui.str('m3_limit_stage1_step', lang{1}))), lang{1});
+                g = entryOf(res.trace, 'layout.shafts').(['guide_' lang{1}]);
+                tc.verifyTrue(any(strcmp(g.method, gbd.ui.str('fit_rule', lang{1}))), lang{1});
+            end
+            tc.verifySubstring(gbd.ui.str('m3_limit_stage1_step', 'en'), ...
+                'the first stage keeps its smallest passing module');
+            tc.verifySubstring(gbd.ui.str('m3_limit_stage1_step', 'tr'), ...
+                'birinci kademe geçen en küçük modülünde kalır');
+        end
+
+        function testOneBearingOfTheInputShaft(tc)
+            % when the output gear's tips do not clear the input shaft's front bearing,
+            % the offset is found again with it and the input shaft sized again; the
+            % bearing of the design is then that of the input shaft as sized last, which
+            % the clearance is checked with: over every design of the search without
+            % pruning (100 kW, i = 24, where the bearing moves the offsets), D_in is NaN
+            % (the offset found with d_a1) or 1.6 d_o,in + 20 of the design's own input
+            % shaft, and the rows of layout.offset and layout.shafts show one D_brg,in,
+            % c_14 being c_4,in. A larger bearing only narrows the offsets that meet the
+            % rules, so the offset found again with the design's bearing is the design's
+            S = archCase('M3', 33216, 1384, 'P_TO_kW', 100, 'P_MC_kW', 100);
+            R = gbd.arch.m3.run(S, gbd.trace.Recorder(), 'Prune', false);
+            tc.assertNotEmpty(R);
+            D_in = arrayfun(@(L) L.g.D_in, R.designs);
+            D_fin = arrayfun(@(L) 1.6 * L.inp.sh.d_o + 20, R.designs);
+            moved = ~isnan(D_in);
+            tc.assertGreaterThan(nnz(moved), 0);
+            tc.verifyEqual(D_in(moved), D_fin(moved), 'AbsTol', 1e-9);
+            res = gbd.run(S);
+            tc.assertTrue(res.ok, res.message_en);
+            L = res.R.best;
+            tc.assertFalse(isnan(L.g.D_in));                         % this design's offset moved
+            off = entryOf(res.trace, 'layout.offset');
+            sh = entryOf(res.trace, 'layout.shafts');
+            tc.verifyEqual(valueOf(off.inputs, 'D_brg,in'), valueOf(sh.outputs, 'D_brg,in'), 'AbsTol', 1e-9);
+            tc.verifyEqual(valueOf(off.outputs, 'c_14'), valueOf(sh.outputs, 'c_4,in'), 'RelTol', 1e-9);
+            r = gbd.arch.m3.ranges();
+            [~, g] = gbd.arch.m3.offset([L.t.z1, L.t.z2, L.t.z3, L.t.z4], L.s1.g.a, L.s2.g.a, ...
+                [L.s1.g.da1, L.s1.g.da2, L.s2.g.da1, L.s2.g.da2], [L.s1.mn, L.s2.mn], r.c_min, NaN, ...
+                valueOf(sh.outputs, 'D_brg,in'));
+            tc.verifyEqual(g.e, L.g.e, 'RelTol', 1e-12);
+        end
+
         % ---- the CT7-like case
         function testSplitTorque(tc)                           % T_path = T_design/2 among the inputs of stage1
             % the torque of each path is half the design torque, a row of stage1 with the

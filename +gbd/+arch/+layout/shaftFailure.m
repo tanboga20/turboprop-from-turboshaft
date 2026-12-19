@@ -25,13 +25,13 @@ function why = shaftFailure(shafts, prop, ptop, in, gears)
 %     critical  a critical speed below its margin k_cr n, k_cr = ncr_margin n_cont_max
 %               (DYN-01): the reading of every shaft, the one furthest below its margin
 %               named (gbd.arch.select.reading)
-%     fit       a gear whose root circle leaves too thin a wall on its shaft
-%               (gbd.arch.layout.gearFit: d_f - d_o >= 2 h_rim), checked last; gears
-%               (optional, none when left out) are the gears of the design as gearFit
-%               takes them, each on one of these shafts by its name or on the
-%               propeller shaft ('prop')
+%     fit       a gear whose root circle lies inside its shaft (gbd.arch.layout.gearFit:
+%               d_f >= d_o; a thinner rim than ISO 6336-3's bound of Y_B = 1 is an
+%               integral pinion, not a failure), checked last; gears (optional, none
+%               when left out) are the gears of the design as gearFit takes them, each
+%               on one of these shafts by its name or on the propeller shaft ('prop')
 %   gbd.arch.m0.run, gbd.arch.m2.run, gbd.arch.m3.run and gbd.arch.m4.run check their
-%   candidates with it.
+%   candidates with it (gbd.arch.m1.run checks the gears of its designs with gearFit).
 
 why = {};
 for s = reshape(shafts, 1, [])
@@ -59,6 +59,6 @@ elseif nargin > 4 && ~isempty(gears)
     for s = reshape(shafts, 1, [])
         d_o.(s.name) = s.x.sh.d_o;
     end
-    why = gbd.arch.layout.gearFit(gears, d_o, in);
+    why = gbd.arch.layout.gearFit(gears, d_o);
 end
 end

@@ -22,8 +22,11 @@ function out = compute(in)
 %   a heat balance that does not converge leaves every check not evaluated. Every
 %   finding has a warning on the field to change that says which way: h_min on psi_pm,
 %   p̄ on B_mm (the width that meets p_lim), the temperature on pen_MPa with force feed
-%   (on pb_feed without pressure), the Reynolds number on psi_pm (about psi (Re_cr/Re)^(2/3);
-%   on nJ_rpm when that lies below the least clearance the page takes). The headline is h_min [µm].
+%   (on pb_feed without pressure), the Reynolds number on psi_pm (the clearance at which
+%   Re = Re_cr by the heat balance; at the same viscosity that would be psi - psi_eff (1 -
+%   (Re_cr/Re)^(2/3)), but the smaller clearance runs hotter); when no clearance down to the
+%   least the page takes brings Re to Re_cr, on the faster of nJ_rpm and nB_rpm (the sliding
+%   speed U Re_cr/Re at the same viscosity). The headline is h_min [µm].
 %   Every text comes from data/strings/plainbearing.csv.
 
 RHO = 974.9;       % kg/m³, Eastman Turbo Oil 2380 at 15 °C (its data sheet): the Reynolds number
@@ -256,19 +259,31 @@ if strcmp(checks(3).state, 'finding')
         say('plainbearing_temperature_msg', Tbearing, Tlim), action);
 end
 if strcmp(checks(4).state, 'finding')
-    % Re = rho U C_R/eta grows with the clearance C_R = psi D/2 (Re ∝ psi), while the
-    % limit Re_cr = 41.3 sqrt(1/psi) falls with it (Re_cr ∝ psi^(-1/2)): at the same
-    % viscosity the clearance with Re = Re_cr is psi (Re_cr/Re)^(2/3); below the least
-    % clearance the page takes, the speed (Re ∝ U, Re_cr does not change)
-    psiTo = in.psi_pm * (ReCr / Re)^(2/3);
-    if psiTo >= def.psi_pm.lo
+    % Re = rho U C_R/eta grows with the operating clearance C_R = psi_eff D/2 (Re ∝ psi_eff),
+    % while its limit Re_cr = 41.3 sqrt(1/psi_eff) falls (Re_cr ∝ psi_eff^(-1/2)): at the
+    % same viscosity Re = Re_cr at psi_eff (Re_cr/Re)^(2/3), the given clearance at 20 °C
+    % psi - psi_eff (1 - (Re_cr/Re)^(2/3)). A smaller clearance runs hotter, though (more
+    % friction, less flow), and the thinner oil raises Re again: the clearance comes from
+    % the heat balance itself (laminarClearance). When no clearance down to the least the
+    % page takes brings Re to Re_cr, the speed: Re ∝ U, the sliding speed, and Re_cr does
+    % not depend on it, so at the same viscosity U Re_cr/Re, from the faster of the shaft
+    % and the bearing (U ∝ |n_J - n_B|); at the lower speed the oil runs cooler, which
+    % lowers Re further
+    fast = 'nJ_rpm';
+    nTo = in.nB_rpm + (in.nJ_rpm - in.nB_rpm) * ReCr / Re;
+    if in.nB_rpm > in.nJ_rpm
+        fast = 'nB_rpm';
+        nTo = in.nJ_rpm + (in.nB_rpm - in.nJ_rpm) * ReCr / Re;
+    end
+    psiTo = laminarClearance(p, def.psi_pm.lo, in.psi_pm);
+    if isfinite(psiTo)
         warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'psi_pm', 'warning', ...
             say('plainbearing_laminar_msg', Re, ReCr), ...
-            say('plainbearing_laminar_action', label.psi_pm, about(psiTo), def.psi_pm.lo, label.nJ_rpm));
+            say('plainbearing_laminar_action', label.psi_pm, about(psiTo), def.psi_pm.lo, label.(fast)));
     else
-        warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'nJ_rpm', 'warning', ...
+        warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', fast, 'warning', ...
             say('plainbearing_laminar_msg', Re, ReCr), ...
-            say('plainbearing_laminar_speed_action', label.nJ_rpm, about(in.nJ_rpm * ReCr / Re), ...
+            say('plainbearing_laminar_speed_action', label.(fast), about(nTo), ...
             label.psi_pm, def.psi_pm.lo));
     end
 end
@@ -402,6 +417,37 @@ if ~(isscalar(value) && isfinite(value))
     return
 end
 rows(end + 1) = gbd.calc.row(id, say(['plainbearing_row_' id]), symbol, value, unit, method, source);
+end
+
+function psi = laminarClearance(p, lo, hi)
+% The relative clearance at 20 °C [‰], between lo and hi, at which Re = Re_cr by the heat
+% balance (gbd.calc.plainbearing.heatBalance) of the bearing p: the root, which the page
+% shows rounded down (about); NaN when Re stays above Re_cr down to lo, when a film is
+% not found there or when the value as shown does not keep Re at or below Re_cr.
+psi = NaN;
+if ~(excess(p, lo) <= 0)
+    return
+end
+try
+    [x, ~, flag] = fzero(@(x) excess(p, x), [lo, hi], optimset('TolX', 1e-6));
+catch
+    return
+end
+if flag > 0 && isfinite(x) && excess(p, gbd.ui.parseNum(gbd.ui.fmt(x, 'en', 'Significant', 2, ...
+        'Round', 'down'), 'en')) <= 0
+    psi = x;
+end
+end
+
+function e = excess(p, x)
+% Re/Re_cr - 1 of the bearing p at the relative clearance x [‰] at 20 °C; NaN when its
+% heat balance finds no film or does not converge.
+p.psi = x / 1000;
+H = gbd.calc.plainbearing.heatBalance(p);
+e = NaN;
+if H.converged && H.psi_eff > 0 && ~isnan(H.eps)
+    e = H.Re / H.Re_cr - 1;
+end
 end
 
 function t = up(x)

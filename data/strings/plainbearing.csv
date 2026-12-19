@@ -138,7 +138,7 @@ plainbearing_temperature_msg;Yatak sıcaklığı %s °C, sınırın (%s °C) üs
 plainbearing_temperature_force_action;"%s: artırın (en çok %s MPa), daha çok yağ ısıyı taşısın; ya da %s: azaltın (en az %s °C).";"%s: increase it (at most %s MPa), so that more oil carries the heat away; or decrease %s (at least %s °C)."
 plainbearing_temperature_convection_action;"%s: basınçlı yağlamayı seçin, yağ ısıyı taşısın; ya da %s: artırın (en çok %s m²).";"%s: choose force feed, so that the oil carries the heat away; or increase %s (at most %s m²)."
 plainbearing_laminar_msg;Reynolds sayısı %s, laminer akışın sınırının (%s) üstünde.;The Reynolds number, %s, is above the limit of laminar flow (%s).
-plainbearing_laminar_action;"%s: azaltın, aynı viskozitede yaklaşık %s ‰ (en az %s ‰); ya da %s: azaltın.";"%s: decrease it, at the same viscosity to about %s ‰ (at least %s ‰); or decrease %s."
+plainbearing_laminar_action;"%s: azaltın, yaklaşık %s ‰ (en az %s ‰): o açıklığın ısı dengesiyle Reynolds sayısı orada sınırına iner; ya da %s: azaltın.";"%s: decrease it to about %s ‰ (at least %s ‰): with the heat balance of that clearance the Reynolds number meets its limit there; or decrease %s."
 plainbearing_laminar_speed_action;"%s: azaltın, aynı viskozitede yaklaşık %s rpm; açıklık tek başına yetmez (%s en az %s ‰).";"%s: decrease it, at the same viscosity to about %s rpm; the clearance alone does not suffice (%s at least %s ‰)."
 plainbearing_headline;En küçük film kalınlığı;Minimum film thickness
 plainbearing_summary_force;"En küçük film kalınlığı %s µm, göreli dış merkezlilik %s; yağ çıkışı %s °C, sürtünme gücü %s W, yağ debisi %s L/min.";"Minimum film thickness %s µm, relative eccentricity %s; oil outlet %s °C, frictional power %s W, lubricant flow %s L/min."

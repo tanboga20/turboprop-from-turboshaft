@@ -329,7 +329,7 @@ if ~isempty(s) && isempty(gate(why([RATE, LIFE])))
         rows = [rows, row('sR_ht', 's_R/h_t', sRht, '–', 'sR_ht', 'ISO 6336-3:2019, (68); ISO 53:1998'), ...
             row('Y_B', 'Y_B', YB, '–', 'Y_B', 'ISO 6336-3:2019, (68)')];
     end
-    rows(end + 1) = row('Y_X', 'Y_X', YX, '–', 'Y_X', 'ISO 6336-3:2019, YX (case-hardened steel)');
+    rows(end + 1) = row('Y_X', 'Y_X', YX, '–', 'Y_X', 'ISO 6336-3:2019, YX');
 end
 if ~isempty(s) && isempty(gateBrg(why([BRG, {'Kst', 'kos'}])))
     rows = [rows, bearingRows(brg, mp)];

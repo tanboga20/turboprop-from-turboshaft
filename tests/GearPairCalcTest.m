@@ -81,6 +81,15 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(C(6).reason_en, 'pinion cutter');
             % a pair outside ISO 6336-1:2019, Clause 1 is not rated, without backlash too
             tc.verifySubstring(C(2).reason_en, 'no backlash');
+            % the scope agrees with the checks: the trochoid interference of an internal
+            % pair is checked (one row says so), so no row puts it outside the scope
+            P = S.panels;
+            tc.verifyEmpty(P.scope_en(contains(P.scope_en, 'Secondary interference')));
+            tc.verifyEmpty(P.scope_tr(contains(P.scope_tr, 'ikincil girişim')));
+            tc.verifyNumElements(P.scope_en(contains(P.scope_en, '(trochoid interference) is checked')), 1);
+            tc.verifyNumElements(P.scope_tr(contains(P.scope_tr, '(trokoid girişimi) denetlenir')), 1);
+            % no subscript digit (Kst T1, as the method rows write it)
+            tc.verifyEmpty(regexp(strjoin([P.scope_tr, P.scope_en]), '[₀-₉]', 'match'));
         end
 
         function testSymbolsAndCitations(tc)
@@ -742,6 +751,40 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
                     end
                 end
             end
+            % the row's source is a citation, free of words (the method names the steel)
+            src = @(o, id) o.rows(strcmp({o.rows.id}, id)).source;
+            tc.verifyEqual(src(out, 'Y_X'), 'ISO 6336-3:2019, YX');
+            % the design rates with Y_X = 1 at every module (legacy iso6336_lite, its own
+            % rating, which the design's path of this page takes and then multiplies by Y_X):
+            % at 8 mm the design's S_F is 1/0.97 times the page's, about 3 % higher, and
+            % the static ones agree. The scope says so, the coverage and the how-to too
+            in = gbd.calc.defaults(S);
+            [in.mn_mm, in.b_mm, in.root_method] = deal(8, 3 * 2.25 * 8, 'design');
+            out = gbd.calc.gearpair.compute(in);
+            [f, fs] = factorsOf(in);
+            g = gear_geometry(in.z1, in.z2, in.mn_mm, in.beta_deg, in.b_mm, false, in.alphan_deg);
+            r = iso6336_lite(g, in.T1_Nm, in.n1_rpm, f);
+            rs = iso6336_lite(g, in.Kst * in.T1_Nm, in.n1_rpm, fs);
+            for n = {'1', '2'}
+                tc.verifyEqual(r.(['S_F' n{1}]) / rowValue(out, ['S_F' n{1}]), 1 / 0.97, 'RelTol', 1e-12, n{1});
+                tc.verifyEqual(rowValue(out, ['S_F' n{1} '_st']), rs.(['S_F' n{1}]), 'RelTol', 1e-12, n{1});
+            end
+            tc.verifyEqual(round(100 * (1 / 0.97 - 1)), 3);
+            panels = S.panels;
+            tc.verifyNumElements(panels.scope_en(contains(panels.scope_en, 'YX = 1 at every module') ...
+                & contains(panels.scope_en, 'about 3 % at 8 mm')), 1);
+            tc.verifyNumElements(panels.scope_tr(contains(panels.scope_tr, 'her modülde YX = 1') ...
+                & contains(panels.scope_tr, '8 mm''de yaklaşık %3')), 1);
+            C = S.coverage;
+            tc.verifyFalse(contains(C(3).reason_en, 'YX 1'));
+            tc.verifySubstring(C(3).reason_en, 'YX follows ISO 6336-3 (case-hardened steel) on both methods');
+            tc.verifySubstring(C(3).reason_tr, 'tasarım ise her modülde 1 alır');
+            for L = {'tr', 'en'}
+                take = gbd.ui.str('gearpair_howto_5', L{1});
+                tc.verifySubstring(take, 'YX');
+                tc.verifySubstring(gbd.ui.str('gearpair_src_root_method', L{1}), 'YX');
+            end
+            tc.verifySubstring(gbd.ui.str('gearpair_howto_5', 'en'), 'above mn = 5 mm the bending safeties come out lower');
             % the planetary stage: the same factor on its rated bending safeties
             P = gbd.calc.planetary.spec();
             in = gbd.calc.defaults(P);
@@ -752,6 +795,11 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             out = gbd.calc.planetary.compute(in);
             gbd.calc.validateOut(out, P);
             tc.verifyEqual(rowValue(out, 'Y_X'), 0.97, 'AbsTol', 1e-12);
+            tc.verifyEqual(src(out, 'Y_X'), 'ISO 6336-3:2019, YX');
+            % its how-to names the bending safeties above 5 mm among what differs from the trace
+            line = P.panels.howto_en(contains(P.panels.howto_en, 'Take from the design'));
+            tc.verifyNumElements(line, 1);
+            tc.verifySubstring(line{1}, 'above m = 5 mm, the bending safeties');
             % the sun, gear 1 of the sun-planet mesh: sigma_Flim 500, Y_NT 0.85, Y_M 1
             tc.verifyEqual(rowValue(out, 'S_F1_sp') * rowValue(out, 'sigma_F1_sp'), ...
                 2 * 500 * 0.85 * 0.97, 'RelTol', 1e-12);

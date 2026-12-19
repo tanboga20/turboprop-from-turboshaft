@@ -24,7 +24,8 @@ function file = writeHtml(res, folder, lang)
 %   source; a derived value is marked computed, with its formula as text; after step 1,
 %   when the power the aircraft needs or a flat rating is given, the flat rating of the
 %   engine for the aircraft, section flat-rating: a paragraph with its sources, the rows
-%   of gbd.ui.flatRatingRows and the notes that apply), the list of
+%   of gbd.ui.flatRatingRows with every number a decimal point, those in a text too, and
+%   the notes that apply), the list of
 %   steps with their checks' verdict and one section per trace entry, in trace order
 %   (gbd.report.entryHtml, the rendering the app shows too): the title, the formula
 %   image, the note (symbol definitions and caveats), the inputs (quantity, value, unit,
@@ -366,6 +367,10 @@ function s = flatRating(P, lang, T)
 % power the aircraft needs or a rating is given: what it is computed from and its
 % sources (flat_report_intro), then its rows (gbd.ui.flatRatingRows: label, value with a
 % decimal point, unit; a value not known as the row's word) and the notes that apply.
+% A text written from a number (the row's number: the hottest day a rating holds,
+% ISA+19.9437 °C, and the power the engine gives on the hottest day in the text of an
+% engine that falls short) is written again here with a decimal point, as the table's
+% other numbers, never with the decimal comma or thousands separator of the app's text.
 s = '';
 if ~any(cellfun(@(id) isfield(P, id) && isnumeric(P.(id)) && isscalar(P.(id)) && ~isnan(P.(id)), ...
         {'P_req_kW', 'flat_pct'}))
@@ -379,8 +384,12 @@ end
 rows = cell(1, numel(R));
 for j = 1:numel(R)
     r = R(j);
-    if ischar(r.value)
+    if ischar(r.value) && ~isnan(r.number)       % ISA+19.9437 °C, ISA−25 °C
+        [value, cls] = deal(esc(gbd.ui.isaText(r.number, @pointText)), 'txt');
+    elseif ischar(r.value)
         [value, cls] = deal(esc(r.value), 'txt');
+    elseif isnan(r.value) && ~isnan(r.number)    % the engine falls short: its power on the day
+        [value, cls] = deal(esc(sprintf(T.flat_none_insufficient, pointText(r.number))), 'txt');
     elseif isnan(r.value)
         [value, cls] = deal(esc(r.none), 'txt');
     else

@@ -396,6 +396,40 @@ classdef ReportTest < matlab.unittest.TestCase
             tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
             tc.verifySubstring(tr, 'en hafif tasarımın 0,5 kg yakınında');
             tc.verifySubstring(tr, '2,5 m');                                      % a note
+            % a flat-rated engine: the CT7-9B (1305 kW, corner 34 °C) at a rating of 1.18 %
+            % for 1300 kW on an ISA+20 °C day, where it holds 1289.5 kW only. Its table
+            % writes every number with a decimal point and no thousands separator, the
+            % texts written from a number too: the hottest day the rating holds
+            % (ISA+19.9… °C, not ISA+19,9) and the power the engine gives on the hottest
+            % day in the text of an engine that falls short (1289.5…, not 1.289,5 or 1,289.5)
+            reg = studyRegistry();
+            gbd.lib.applyEngine(reg, 'ct7_9');
+            reg.set('P_req_kW', 1300);
+            reg.set('dT_hot_C', 20);
+            reg.set('flat_pct', 1.18);
+            res = gbd.run(reg);                                     % stops at its inputs
+            F = gbd.phys.flatRatingOf(res.params);
+            tc.assertEqual(F.R.status, 'insufficient');
+            tc.assertGreaterThan(F.R.P_avail_hot, 1000);
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), L));
+                sec = regexp(html, '<h3 id="flat-rating">.*?</table>', 'match', 'once');
+                tc.assertNotEmpty(sec, L);
+                cells = regexp(sec, '<td[^>]*>.*?</td>', 'match');
+                hits = regexp([cells{:}], '[\d.,]*\d,\d[\d.,]*', 'match');
+                tc.verifyEmpty(hits, [L ' flat rating: ' strjoin(hits, ' | ')]);
+                label = regexptranslate('escape', gbd.ui.prose(gbd.ui.str('flat_row_corner_new', L), 'html'));
+                day = regexp(sec, ['<td>' label '</td><td class="txt">ISA\+(\d+\.\d+) °C</td>'], ...
+                    'tokens', 'once');
+                tc.assertNotEmpty(day, [L ' the hottest day the rating holds']);
+                tc.verifyEqual(str2double(day{1}), F.R.T_corner_new_dT, 'RelTol', 1e-5, L);
+                [before, after] = strtok(esc(gbd.ui.str('flat_none_insufficient', L)), '%');
+                power = regexp(sec, [regexptranslate('escape', before) '(\d+\.\d+)' ...
+                    regexptranslate('escape', after(3:end))], 'tokens', 'once');
+                tc.assertNotEmpty(power, [L ' the power on the hottest day']);
+                tc.verifyEqual(str2double(power{1}), F.R.P_avail_hot, 'RelTol', 1e-5, L);
+            end
         end
 
         function testHtmlListsTheInputsWithTheirSources(tc)

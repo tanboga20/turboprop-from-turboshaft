@@ -94,7 +94,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
                 tc.verifyEqual(gbd.ui.fmtNumbers(written{j, 1}, 'tr'), written{j, 2}, written{j, 1});
                 tc.verifyEqual(gbd.ui.fmtNumbers(written{j, 1}, 'en'), written{j, 3}, written{j, 1});
             end
-            for s = {'T700', 'LD-08', 'FE-06', 'f9147e8', '1d3a208', '≤1 / ≤3', '—', 'kavrama bandı', ...
+            for s = {'T700', 'LD-08', 'FE-06', '4d723c5', '0c5336e', '≤1 / ≤3', '—', 'kavrama bandı', ...
                     '', '1.2.3', 'v2.10.4'}            % no number next to a point and a digit
                 tc.verifyEqual(gbd.ui.fmtNumbers(s{1}, 'tr'), s{1}, s{1});
                 tc.verifyEqual(gbd.ui.fmtNumbers(s{1}, 'en'), s{1}, s{1});
@@ -181,8 +181,8 @@ classdef FeaViewTest < matlab.unittest.TestCase
 
         function testExcludedHtml(tc)
             D = gbd.fea.load();
-            W = struct('tr', {{'Gösterilmeyen sonuçlar', 'Rapor: EN s. 34, 50 · TR s. 35, 51'}}, ...
-                'en', {{'Results not shown', 'Report: EN p. 34, 50 · TR p. 35, 51'}});
+            W = struct('tr', {{'Gösterilmeyen sonuçlar', 'Rapor: EN s. 33, 49 · TR s. 35, 51'}}, ...
+                'en', {{'Results not shown', 'Report: EN p. 33, 49 · TR p. 35, 51'}});
             for lang = {'tr', 'en'}
                 L = lang{1};
                 txt = textOf(gbd.fea.excludedHtml(D, L));
@@ -198,7 +198,7 @@ classdef FeaViewTest < matlab.unittest.TestCase
             end
             txt = textOf(gbd.fea.excludedHtml(D, 'tr'));
             tc.verifySubstring(char(extractBetween(txt, 'X-12 · ', 'X-13 · ')), ...
-                'Rapor: EN s. 1, 22, 33, 50–51 · TR s. 1, 21, 34, 51–52');
+                'Rapor: EN s. 1, 21, 32, 49–50 · TR s. 1, 21, 34, 51–52');
         end
 
         % ---- the drawn figures
@@ -463,7 +463,7 @@ end
 
 function verifyIntro(tc, app, lang)
 % The three sentences above the cards, in the language; the source and the reproduction
-% cite the commit of the set, 1d3a208, and no longer that of the earlier set. Parts of
+% cite the commit of the set, 0c5336e, and no longer that of the earlier set. Parts of
 % them as the set's note (KAYNAK.md) words them, written here by hand: the step list in
 % the source, the runs and their times in the reproduction.
 lines = cellstr(app.FeaIntro.Text);
@@ -472,8 +472,8 @@ intro = strjoin(lines, newline);
 for id = {'ui_fea_frame', 'ui_fea_source', 'ui_fea_repro'}
     tc.verifySubstring(intro, gbd.ui.str(id{1}, lang), id{1});
 end
-tc.verifyEqual(count(intro, '1d3a208'), 2, [lang ': the commit in the source and the reproduction']);
-tc.verifyFalse(contains(intro, 'f9147e8'), [lang ': the commit of the earlier set']);
+tc.verifyEqual(count(intro, '0c5336e'), 2, [lang ': the commit in the source and the reproduction']);
+tc.verifyFalse(contains(intro, '4d723c5'), [lang ': the commit of the earlier set']);
 part = struct('tr', {{'(adım 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...
         'adım 2.8 (ve onun doğrulama koşusu), 3.5 ve 3.6 betiklerinin', 'yaklaşık 25 + 20, 25 ve 70 dk'}}, ...
     'en', {{'(step 1.3, 2.1, 2.4, 2.5, 2.8, 3.1, 3.5, 3.6, 3.9)', ...

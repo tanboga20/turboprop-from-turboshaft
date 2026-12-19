@@ -3,7 +3,7 @@ function s = fmtNumbers(text, lang)
 %   s = gbd.ui.fmtNumbers(text, lang)    lang 'tr' or 'en'
 %
 %   A number is \d+(\.\d+)?(e[+-]?\d+)? next to no letter or digit on either side, so
-%   names such as T700, LD-08, FE-06 or f9147e8 stay as written. Each is written again
+%   names such as T700, LD-08, FE-06 or 4d723c5 stay as written. Each is written again
 %   digit for digit, never rounded: the integer part grouped in threes from four digits
 %   on, as gbd.ui.fmt does (Turkish 1.363,13, English 1,363.13), the decimals as written,
 %   trailing zeros too (913.0 is 913,0 in Turkish), and an exponent as a power of ten

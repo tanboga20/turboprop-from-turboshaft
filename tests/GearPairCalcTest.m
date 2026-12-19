@@ -828,17 +828,10 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             k = checkOf(out, 'trochoid2');
             tc.verifyEqual(k.state, 'finding');
             tc.verifyEqual(k.value, c, 'AbsTol', 1e-9);
-            % an interference: the strength is not rated
+            % an interference: the strength is not rated (the advice: the next test)
             s = checkOf(out, 'S_H');
             tc.verifyEqual(s.state, 'not_evaluated');
             tc.verifySubstring(s.reason_en, 'interference');
-            % the ring's tip that clears it, rounded up, passes
-            w = onlyWarning(tc, out, 'gearpair_trochoid', 'da2_mm', 'warning');
-            tc.verifySubstring(w.action_en, 'increase');
-            da2 = regexp(w.action_en, 'at least ([\d.,]+) mm', 'tokens', 'once');
-            out2 = computeWith(S, struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, ...
-                'beta_deg', 0, 'x1', 0, 'x2', 0, 'da2_mm', gbd.ui.parseNum(da2{1}, 'en')));
-            tc.verifyEqual(checkOf(out2, 'trochoid2').state, 'pass');
             % KHK's own internal pair 16/24, x2 0.516 and a pair of a large tooth difference
             % keep clear
             out = computeWith(S, struct('pair_type', 'internal', 'z1', 16, 'z2', 24, 'mn_mm', 3, ...
@@ -849,6 +842,56 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(checkOf(out, 'trochoid2').state, 'pass');
             % an external pair has no such check
             tc.verifyFalse(any(strcmp({computeWith(S, struct()).checks.id}, 'trochoid2')));
+        end
+
+        function testTrochoidAdviceKeepsTheContactRatio(tc)
+            % A larger tip of the ring clears the trochoid but shortens the path of contact.
+            % In the 30/34 pair (m 3, spur, unshifted) the tip that clears the tips leaves
+            % eps_alpha below 1, and the contact ratio's own warning sends the tip back down
+            % into the clash: the trochoid warning asks for more teeth on the ring instead,
+            % naming that tip and its contact ratio. At 35 teeth the tip that clears the
+            % tips keeps eps_alpha above 1: that warning is on the tip, and entered as shown
+            % both checks pass
+            S = gbd.calc.gearpair.spec();
+            pair = struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, 'beta_deg', 0, ...
+                'x1', 0, 'x2', 0);
+            out = computeWith(S, pair);
+            tc.assertEqual(checkOf(out, 'trochoid2').state, 'finding');
+            w = onlyWarning(tc, out, 'gearpair_trochoid', 'z2', 'warning');
+            tc.verifySubstring(w.action_tr, 'artırın');
+            tc.verifySubstring(w.action_en, 'increase');
+            t = regexp(w.action_en, '([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            tip = pair;
+            tip.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            tc.verifySubstring(w.action_tr, gbd.ui.fmt(tip.da2_mm, 'tr'));
+            at = computeWith(S, tip);
+            c = checkOf(at, 'trochoid2');
+            tc.verifyEqual(c.state, 'pass');
+            tc.verifyLessThan(c.value, 0.01);         % the tip that just clears, rounded up
+            e = checkOf(at, 'eps_alpha');
+            tc.verifyEqual(e.state, 'finding');
+            for L = {'tr', 'en'}
+                tc.verifySubstring(w.(['action_' L{1}]), gbd.ui.fmt(e.value, L{1}));
+            end
+            % there the contact ratio's warning sends the tip back down, into the clash
+            back = onlyWarning(tc, at, 'gearpair_eps_low', 'da2_mm', 'warning');
+            t = regexp(back.action_en, 'at most ([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            tip.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            tc.verifyEqual(checkOf(computeWith(S, tip), 'trochoid2').state, 'finding');
+            % one ring tooth more: the advice is the tip, and at it both pass
+            pair.z2 = 35;
+            out = computeWith(S, pair);
+            tc.assertEqual(checkOf(out, 'trochoid2').state, 'finding');
+            w = onlyWarning(tc, out, 'gearpair_trochoid', 'da2_mm', 'warning');
+            t = regexp(w.action_en, 'at least ([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            pair.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            out = computeWith(S, pair);
+            tc.verifyEqual({checkOf(out, 'trochoid2').state, checkOf(out, 'eps_alpha').state}, ...
+                {'pass', 'pass'});
+            tc.verifyEmpty(out.warnings(ismember({out.warnings.code}, {'gearpair_trochoid', 'gearpair_eps_low'})));
         end
 
         function testZeroTorqueIsNotEvaluated(tc)

@@ -15,7 +15,8 @@ function W = resultWarnings(in, G, R)
 %   ISO 21771-1:2024, (82) and (89); the tip diameter for eps_alpha = 1, (94) and (113);
 %   the ring's tip at its base circle, (36); the tip diameter where the flanks meet, (43);
 %   the shift sum a_w takes, (77); the ring's tip that clears trochoid interference (KHK
-%   Gear Technical Reference, private tipAt); the pinion's thickness deviation of zero backlash,
+%   Gear Technical Reference, private tipAt), or the ring's teeth when that tip leaves
+%   eps_alpha below 1; the pinion's thickness deviation of zero backlash,
 %   ISO 21771-2:2025, (219)-(226).
 
 label = R.label;
@@ -162,11 +163,23 @@ end
 
 if internal && R.trochoid < 0
     % the pinion's tip sweeps through the ring's tip: a shorter ring tooth (a larger
-    % tip diameter, up to its root circle) or a larger tooth difference
+    % tip diameter, up to its root circle) or a larger tooth difference. The larger tip
+    % shortens the path of contact: when the tip that clears the tips, entered as shown,
+    % leaves eps_alpha below 1, the contact ratio's warning would send it back down, so
+    % the warning asks for more teeth on the ring instead
     da2 = tipAt(R.pair, 2, 'trochoid');
+    epsAt = NaN;
     if isfinite(da2)
+        p = R.pair;
+        p.da2 = gbd.ui.parseNum(gbd.ui.fmt(da2, 'en', 'Round', 'up'), 'en');
+        epsAt = gbd.calc.gearpair.geometry(p).eps_alpha;
+    end
+    if epsAt >= 1
         W(end + 1) = warnOf('gearpair_trochoid', 'da2_mm', 'warning', {R.trochoid}, ...
             {label.da2_mm, rounded(da2, 'up')});
+    elseif isfinite(epsAt)
+        W(end + 1) = warnOf('gearpair_trochoid', 'z2', 'warning', {R.trochoid}, ...
+            {label.z2, rounded(da2, 'up'), epsAt}, 'gearpair_trochoid_eps_action');
     else
         W(end + 1) = warnOf('gearpair_trochoid', 'z2', 'warning', {R.trochoid}, ...
             {label.z2}, 'gearpair_trochoid_teeth_action');

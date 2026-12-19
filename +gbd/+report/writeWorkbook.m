@@ -197,7 +197,7 @@ for k = 1:numel(E)
         outputs{j} = strtrim(sprintf('%s = %s %s', e.outputs.name{j}, ...
             valueText(e.outputs.value{j}, lang, cause), e.outputs.unit{j}));
     end
-    formula = strrep(gbd.ui.texText(e.formula_tex, lang), '\_', '_');   % plain (plainCells)
+    formula = gbd.ui.texText(e.formula_tex, lang);       % plain (plainCells)
     C(k + 1, :) = {k, e.(['title_' lang]), formula, strjoin(outputs, '; '), ...
         gbd.report.sourceText(e.(['reference_' lang]), lang, {E.id})};
 end

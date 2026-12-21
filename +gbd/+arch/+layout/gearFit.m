@@ -12,9 +12,10 @@ function [why, rims] = gearFit(gears, d_o)
 %     d_f < d_o (s_R < 0)   its root circle lies inside the shaft: the gear can be neither
 %                           fitted on the shaft nor cut on it, and the design is not valid
 %                           (cause fit);
-%     0 <= s_R < 1.2 h_t    it fits as an integral pinion: it has to be cut on its shaft,
-%                           or rated with Y_B > 1 (a note of the guide of layout.shafts,
-%                           not a failure);
+%     0 <= s_R < 1.2 h_t    it fits as an integral pinion: it has to be cut on its shaft;
+%                           only with s_R/h_t >= 0.5, the lower limit of (68), can it
+%                           instead be rated with Y_B > 1 (a note of the guide of
+%                           layout.shafts, not a failure);
 %     s_R >= 1.2 h_t        it sits on its shaft with the rim its rating takes.
 %   gears is a struct array, one element per gear, with the fields name (its tag in the
 %   readings: '1' gives d_f,1 and s_R,1), shaft (the code of the shaft it sits on: 'in',

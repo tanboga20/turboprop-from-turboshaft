@@ -83,10 +83,11 @@ function [R, ok, msg, msg_en] = run(S, rec, varargin)
 %       layout, its outer diameter that of the mass model, 1.6 d_o,in + 20: when the
 %       offset found with d_a1 does not leave it, the offset is found again with this
 %       bearing (gbd.arch.m3.offset, D_in) and the input shaft sized again, at most four
-%       times. The bearing of the design (D_in, which the clearance is checked with and
-%       layout.offset and layout.shafts show) is then that of the input shaft as sized
-%       last: a larger shaft has a larger bearing, which only narrows the offsets that
-%       meet the rules, so an offset whose tips clear it is still the smallest that does.
+%       times. The bearing of the design (g.D_in, which the clearance is checked with and
+%       layout.offset and layout.shafts show) is that of the input shaft as sized last,
+%       whether it moved the offset or not: a larger bearing only narrows the offsets that
+%       meet the rules, so an offset whose tips clear it is the smallest that meets them
+%       with it too.
 %       A candidate is valid when the shafts find a diameter, the bearings keep DN
 %       <= DN_max and the shafts their critical speed margin, the root circles of the
 %       four gears lie outside their shafts, d_f >= d_o (gbd.arch.layout.shaftFailure,
@@ -336,8 +337,7 @@ c = gbd.arch.select.pairCauses({'stage1_gears', 'stage2_gears', 'layout', 'offse
         q = fit(j);
         [j1, j2] = deal(P(cand(q), 1), P(cand(q), 2));
         [a, b, g] = deal(s1{j1}, S2{q}, G{q});
-        [inp, itop] = inputShaft(a, g, in);
-        g.D_in = NaN;                       % the offset found with d_a1 at the input axis
+        [inp, itop] = inputShaft(a, g, in);   % g found with d_a1 at the input axis
         for pass = 1:4                      % the output gear's tip clears the input bearing
             if isempty(inp)
                 break
@@ -346,18 +346,16 @@ c = gbd.arch.select.pairCauses({'stage1_gears', 'stage2_gears', 'layout', 'offse
             if cl(3) >= r.c_min
                 break
             end
-            D_in = bearingOD(inp.sh.d_o);   % the offset again, with this bearing at the input axis
-            g2 = offsetOf(sets(j1), sets(j2), a, b, r, lim.offset_min, D_in);
+            g2 = offsetOf(sets(j1), sets(j2), a, b, r, lim.offset_min, bearingOD(inp.sh.d_o));
             if isnan(g2.e)
                 break
             end
-            g = g2;
-            g.D_in = D_in;
+            g = g2;                         % the offset again, with this bearing at the input axis
             [inp, itop] = inputShaft(a, g, in);
         end
-        if ~isempty(inp) && ~isnan(g.D_in)  % the bearing moved the offset: that of the input
-            g.D_in = bearingOD(inp.sh.d_o); % shaft as sized last, whose clearance tipFailure
-        end                                 % checks again (cause tip, as after the last pass)
+        if ~isempty(inp)                    % the bearing of the design: that of the input shaft
+            g.D_in = bearingOD(inp.sh.d_o); % as sized last, whose clearance tipFailure checks
+        end                                 % (cause tip, as after the last pass)
         [mid, mtop, prop, ptop] = deal([]);
         if ~isempty(inp)                    % the shafts are checked in turn
             [mid, mtop] = idlerShaft(a, b, sets(j1).i, g, in);
@@ -372,7 +370,7 @@ c = gbd.arch.select.pairCauses({'stage1_gears', 'stage2_gears', 'layout', 'offse
         end
         if isempty(why{q})
             x = LB(j);
-            if ~isnan(g.D_in)               % the offset moved: the bound of the design at it
+            if g.e ~= G{q}.e                % the offset moved: the bound of the design at it
                 x = boundAt(q, g);
             end
             L = design(sets(j1), sets(j2), a, b, g, inp, mid, prop, x, in, from2{q});
@@ -717,10 +715,6 @@ given = 'parametre: offset_min_mm';
 if isnan(lim.offset_min)
     given = [given ' ' gbd.ui.str('src_not_given', 'tr')];
 end
-bearing = ['iz: layout.shafts (' gbd.ui.str('srcnote_49', 'tr') ')'];
-if isnan(g.D_in)                            % the offset found with d_a1 cleared the bearing
-    bearing = [bearing ' ' gbd.ui.str('src_not_given', 'tr')];
-end
 inputs = gbd.trace.inTable({
     'z_1',     t.z1,             '–',   who
     'z_2',     t.z2,             '–',   who
@@ -736,11 +730,11 @@ inputs = gbd.trace.inTable({
     'a_2',     s2.g.a,           'mm',  'iz: stage2'
     'c_min',   r.c_min,          '–',   'uygulamanın varsayımı: rgb_inputs.tip_clear_min'
     'e_min',   lim.offset_min,   'mm',  given
-    'D_brg,in', g.D_in,          'mm',  bearing
+    'D_brg,in', g.D_in,          'mm',  ['iz: layout.shafts (' gbd.ui.str('srcnote_49', 'tr') ')']
     });
 c2 = (2 * g.y - s1.g.da2) / s1.mn;
 c3 = (2 * g.y - s2.g.da1) / s2.mn;
-c14 = (2 * g.e - max(s1.g.da1, g.D_in) - s2.g.da2) / (2 * s2.mn);   % max ignores a NaN D_in
+c14 = (2 * g.e - max(s1.g.da1, g.D_in) - s2.g.da2) / (2 * s2.mn);
 dH = abs(g.H - g.k);
 outputs = gbd.trace.outTable({
     'd_a1',    s1.g.da1,           'mm'
@@ -802,9 +796,8 @@ e = gbd.trace.entry('layout.offset', ...
      '(D_brg,in = 1,6 d_o,in + 20, rgb_mass.m, bearing) büyüğüdür; kaçıklık önce d_a1 ile bulunur, rulman ' ...
      'çarkın diş başına c_min modülden yakın kalırsa kaçıklık o rulmanla yeniden bulunur ve giriş mili ' ...
      'yeniden boyutlandırılır (layout.shafts, c_4,in). D_brg,in son boyutlandırılan giriş milininkidir: ' ...
-     'daha büyük bir mil daha büyük bir rulman, dolayısıyla daha dar bir kaçıklık aralığı verir; diş ' ...
-     'başları onu da geçtiğinden e onunla da kuralları sağlayan en küçük kaçıklıktır. D_brg,in ' ...
-     'verilmediyse kaçıklık d_a1 ile bulunmuştur.'], ...
+     'daha büyük bir rulman kuralları sağlayan kaçıklık aralığını yalnız daraltır; diş başları onu da ' ...
+     'c_min modül boşlukla geçtiğinden e onunla da kuralları sağlayan en küçük kaçıklıktır.'], ...
     ['d_a = d + 2 m_n, the tip diameter of a spur gear without profile shift (gear_geometry.m:39, ' ...
      '49). The place of the idlers follows from the triangle O (input pinion), P (output gear) and Q ' ...
      '(an idler): OQ = a_1, QP = a_2, OP = e; the two idlers are symmetric about OP (Q±), α and β are ' ...
@@ -822,9 +815,8 @@ e = gbd.trace.entry('layout.offset', ...
      'd_o,in + 20, rgb_mass.m, bearing); the offset is found with d_a1 first, and when the bearing comes ' ...
      'nearer than c_min modules to the gear''s tips it is found again with that bearing and the input shaft ' ...
      'sized again (layout.shafts, c_4,in). D_brg,in is that of the input shaft as sized last: a larger ' ...
-     'shaft gives a larger bearing and so a narrower interval of offsets; as the tips clear it too, e is ' ...
-     'still the smallest offset that meets the rules with it. Without D_brg,in the offset was found with ' ...
-     'd_a1.'], G{:});
+     'bearing only narrows the interval of offsets that meet the rules; as the tips clear it by c_min ' ...
+     'modules too, e is the smallest offset that meets the rules with it as well.'], G{:});
 end
 
 function e = shaftEntry(in, L)
@@ -1751,12 +1743,7 @@ tr = strcmp(lang, 'tr');
 V = gbd.trace.guideValues(inputs, outputs);
 n = @(name) gbd.ui.fmt(V(name).x, lang);
 given = ~isnan(V('e_min').x);
-D1 = 'd_a1';                                % the diameter the output gear passes at O
-D1v = @(v) v('d_a1');
-if ~isnan(V('D_brg,in').x)
-    D1 = 'max(d_a1, D_brg,in)';
-    D1v = @(v) max(v('d_a1'), v('D_brg,in'));
-end
+D1v = @(v) max(v('d_a1'), v('D_brg,in'));   % the diameter the output gear passes at O
 lower = {'e_lo', 'max(max(e_1, e_3), e_4)', @(v) max(max(v('e_1'), v('e_3')), v('e_4')), 'mm'};
 if given
     lower = {'e_lo', 'max(max(e_1, e_3), max(e_4, e_min))', ...
@@ -1775,7 +1762,8 @@ design = gbd.trace.guideCalc(V, {
      {'l_2', '√(a_2² − y_m²)', @(v) sqrt(v('a_2')^2 - v('y_m')^2), 'mm'}, ...
      {'e_1', 'abs(l_1 − l_2)', @(v) abs(v('l_1') - v('l_2')), 'mm'}, ...
      {'e_2', 'l_1 + l_2', @(v) v('l_1') + v('l_2'), 'mm'}, ...
-     {'e_3', ['(' D1 ' + d_a4)/2 + c_min·m_n,2'], @(v) (D1v(v) + v('d_a4')) / 2 + v('c_min') * v('m_n,2'), 'mm'}, ...
+     {'e_3', '(max(d_a1, D_brg,in) + d_a4)/2 + c_min·m_n,2', ...
+      @(v) (D1v(v) + v('d_a4')) / 2 + v('c_min') * v('m_n,2'), 'mm'}, ...
      {'e_4', '√(abs(a_1² − a_2²))', @(v) sqrt(abs(v('a_1')^2 - v('a_2')^2)), 'mm'}, ...
      lower}
     {'Kaçıklıkta açılar ve ara millerin yüksekliği.', 'The angles and the height of the idlers at the offset.', ...
@@ -1787,7 +1775,8 @@ design = gbd.trace.guideCalc(V, {
     {'Diş başı boşlukları (modül katı).', 'Tip clearances (in modules).', ...
      {'c_2', '(2·y − d_a2)/m_n,1', @(v) (2 * v('y') - v('d_a2')) / v('m_n,1')}, ...
      {'c_3', '(2·y − d_a3)/m_n,2', @(v) (2 * v('y') - v('d_a3')) / v('m_n,2')}, ...
-     {'c_14', ['(2·e − ' D1 ' − d_a4)/(2·m_n,2)'], @(v) (2 * v('e') - D1v(v) - v('d_a4')) / (2 * v('m_n,2'))}}
+     {'c_14', '(2·e − max(d_a1, D_brg,in) − d_a4)/(2·m_n,2)', ...
+      @(v) (2 * v('e') - D1v(v) - v('d_a4')) / (2 * v('m_n,2'))}}
     {'Fazlama.', 'Phasing.', ...
      {'H', '(z_2/g)·(z_3 + z_4)·β/π + (z_3/g)·(z_1 + z_2)·α/π', ...
       @(v) v('z_2') / v('g') * (v('z_3') + v('z_4')) * v('β') / 180 + v('z_3') / v('g') * (v('z_1') + v('z_2')) ...

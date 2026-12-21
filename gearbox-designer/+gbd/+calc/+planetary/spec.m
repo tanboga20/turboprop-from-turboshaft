@@ -51,7 +51,7 @@ defs = {
     'Kv',          'K_v',               '–',      'number', 1.1,     1,     3,     loads
     'KHb',         'K_{H\beta}',        '–',      'number', 1.15,    1,     3,     loads
     'KHa',         'K_{H\alpha}',       '–',      'number', 1,       1,     3,     loads
-    'mission',     't_i, T_i',          '%',      'table',  mission, [],    [],    loads
+    'mission',     't_{i}, T_{i}',      '%',      'table',  mission, [],    [],    loads
     'ZE',          'Z_E',               '√MPa',   'number', 189.8,   100,   300,   mat
     'sHlim_MPa',   '\sigma_{Hlim}',     'MPa',    'number', 1500,    200,   2000,  mat
     'sFlim_MPa',   '\sigma_{Flim}',     'MPa',    'number', 500,     100,   1000,  mat
@@ -67,8 +67,8 @@ defs = {
     'ZLvR',        'Z_{LvR}',           '–',      'number', 0.95,    0.5,   1.2,   mat
     'fZCa',        'f_{ZCa}',           '–',      'number', 1,       1,     1.5,   mat
     'brgDw',       'D_w/D_{or}',        '–',      'number', 0.138,   0.05,  0.23,  brg
-    'brgPitch',    'p_w/D_w',           '–',      'number', 1.2,     1,     2,     brg
-    'brgLw',       'L_w/b',             '–',      'number', 0.8,     0.2,   1,     brg
+    'brgPitch',    'p_{w}/D_{w}',       '–',      'number', 1.2,     1,     2,     brg
+    'brgLw',       'L_{w}/b',           '–',      'number', 0.8,     0.2,   1,     brg
     'rim',         'h_{rim}/m',         '–',      'number', 3,       1,     6,     brg
     'mplanet_kg',  'm_p',               'kg',     'number', [],      0,     1000,  brg
     'SHmin',       'S_{H,min}',         '–',      'number', 1.2,     0.5,   5,     crit

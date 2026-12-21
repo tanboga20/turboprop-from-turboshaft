@@ -396,6 +396,80 @@ classdef ReportTest < matlab.unittest.TestCase
             tr = readUtf8(fullfile(tc.Out, 'tr', 'index.html'));
             tc.verifySubstring(tr, 'en hafif tasarımın 0,5 kg yakınında');
             tc.verifySubstring(tr, '2,5 m');                                      % a note
+            % a flat-rated engine: the CT7-9B (1305 kW, corner 34 °C) at a rating of 1.18 %
+            % for 1300 kW on an ISA+20 °C day, where it holds 1289.5 kW only. Its table
+            % writes every number with a decimal point and no thousands separator, the
+            % texts written from a number too: the hottest day the rating holds
+            % (ISA+19.9… °C, not ISA+19,9) and the power the engine gives on the hottest
+            % day in the text of an engine that falls short (1289.5…, not 1.289,5 or 1,289.5)
+            reg = studyRegistry();
+            gbd.lib.applyEngine(reg, 'ct7_9');
+            reg.set('P_req_kW', 1300);
+            reg.set('dT_hot_C', 20);
+            reg.set('flat_pct', 1.18);
+            res = gbd.run(reg);                                     % stops at its inputs
+            F = gbd.phys.flatRatingOf(res.params);
+            tc.assertEqual(F.R.status, 'insufficient');
+            tc.assertGreaterThan(F.R.P_avail_hot, 1000);
+            for lang = {'tr', 'en'}
+                L = lang{1};
+                html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), L));
+                sec = regexp(html, '<h3 id="flat-rating">.*?</table>', 'match', 'once');
+                tc.assertNotEmpty(sec, L);
+                cells = regexp(sec, '<td[^>]*>.*?</td>', 'match');
+                hits = regexp([cells{:}], '[\d.,]*\d,\d[\d.,]*', 'match');
+                tc.verifyEmpty(hits, [L ' flat rating: ' strjoin(hits, ' | ')]);
+                label = regexptranslate('escape', gbd.ui.prose(gbd.ui.str('flat_row_corner_new', L), 'html'));
+                day = regexp(sec, ['<td>' label '</td><td class="txt">ISA\+(\d+\.\d+) °C</td>'], ...
+                    'tokens', 'once');
+                tc.assertNotEmpty(day, [L ' the hottest day the rating holds']);
+                tc.verifyEqual(str2double(day{1}), F.R.T_corner_new_dT, 'RelTol', 1e-5, L);
+                [before, after] = strtok(esc(gbd.ui.str('flat_none_insufficient', L)), '%');
+                power = regexp(sec, [regexptranslate('escape', before) '(\d+\.\d+)' ...
+                    regexptranslate('escape', after(3:end))], 'tokens', 'once');
+                tc.assertNotEmpty(power, [L ' the power on the hottest day']);
+                tc.verifyEqual(str2double(power{1}), F.R.P_avail_hot, 'RelTol', 1e-5, L);
+            end
+        end
+
+        function testFlatRatingTableRoundsBoundsInward(tc)
+            % the report's flat rating table rounds a bound inward, as the app does, so that a
+            % value typed in as shown is allowed. The CT7-9B for 1300 kW on an ISA+21.5 °C day
+            % at a rating of 1.2 %: the power it gives then, 1266.3752… kW, reads 1266.37 in
+            % its row and in the text that says to lower the aircraft's power to it (1266.38
+            % would still be too much), and the hottest day the rating holds, ISA+20.01359… °C,
+            % reads 20.0135. From an airfield at 3500 m that day is ISA−2.36236… °C: down is
+            % the lower temperature, −2.36237. The largest rating goes down, the smallest up.
+            % Each value going down here would go up when rounded to nearest
+            for h = [0 3500]
+                reg = studyRegistry();
+                gbd.lib.applyEngine(reg, 'ct7_9');
+                reg.set('P_req_kW', 1300);
+                reg.set('dT_hot_C', 21.5);
+                reg.set('h_TO_m', h);
+                reg.set('flat_pct', 1.2);
+                res = gbd.run(reg);                                 % stops at its inputs
+                F = gbd.phys.flatRatingOf(res.params);
+                tc.assertEqual(F.R.status, 'insufficient');
+                down = {'flat_row_rec', F.R.P_avail_hot                 % the text of none
+                    'flat_row_hot_power', F.R.P_avail_hot
+                    'flat_row_corner_new', F.R.T_corner_new_dT
+                    'flat_row_max', F.pct_hi};
+                for lang = {'tr', 'en'}
+                    html = readUtf8(gbd.report.writeHtml(res, newFolder(tc), lang{1}));
+                    for k = 1:size(down, 1)
+                        [id, x] = down{k, :};
+                        at = sprintf('%s, h = %d m, %s', id, h, lang{1});
+                        tc.assertGreaterThan(round(x, 6, 'significant'), x, at);
+                        shown = flatNumber(html, id, lang{1});
+                        tc.verifyLessThanOrEqual(shown, x, at);
+                        tc.verifyEqual(shown, x, 'RelTol', 1e-5, at);
+                    end
+                    shown = flatNumber(html, 'flat_row_min', lang{1});
+                    tc.verifyGreaterThanOrEqual(shown, F.R.pct_min - 1e-9, lang{1});
+                    tc.verifyEqual(shown, F.R.pct_min, 'RelTol', 1e-5, lang{1});
+                end
+            end
         end
 
         function testHtmlListsTheInputsWithTheirSources(tc)
@@ -1064,6 +1138,16 @@ function [res, printed] = runScript(file) %#ok<INUSD,STOUT> both used through th
 % which the script assigns, and what it printed (gbd_setup and the summary), which is
 % kept out of the test log.
 printed = evalc('run(file)');
+end
+
+function x = flatNumber(html, id, lang)
+% The number the row id (flat_row_*) shows in the flat rating table of a report: that of
+% its cell, or in a text the one before °C or kW (ISA−2.4 °C is -2.4); NaN for none.
+table = regexp(html, '<h3 id="flat-rating">.*?</table>', 'match', 'once');
+label = regexptranslate('escape', gbd.ui.prose(gbd.ui.str(id, lang), 'html'));
+value = regexp(table, ['<td>' label '</td><td class="\w+">(.*?)</td>'], 'tokens', 'once');
+number = regexp(char(value), '(−?\d+(?:\.\d+)?)(?: °C| kW|$)', 'tokens', 'once');
+x = str2double(strrep(char(number), '−', '-'));
 end
 
 function txt = readUtf8(file)

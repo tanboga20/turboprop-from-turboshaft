@@ -795,16 +795,31 @@ classdef M1Test < matlab.unittest.TestCase
         end
 
         % ---- what the notes say about the inputs
-        function testGuideStatesTheGearFitLimit(tc)
-            % M1 does not check that its gears fit on their shafts (gbd.arch.layout.gearFit,
-            % which the other architectures apply), so that the study stays that of the
-            % earlier project: the guide of layout.shafts states it in both languages
+        function testGearsAreCheckedOnTheirShafts(tc)
+            % M1 checks its gears on their shafts as the other architectures do
+            % (gbd.arch.layout.gearFit: the first-stage pinion on the input shaft, its gear
+            % and the sun on the intermediate shaft), and the study is unchanged by it: no
+            % design has a root circle inside its shaft or a rim under the root below
+            % 1.2 h_t = 2.7 m_n, the thinnest being 2.75 m_n (the sun, z_s = 18, m = 4.5 mm,
+            % on a 45 mm shaft, of 9 designs of 4 planets). The guide of layout.shafts states
+            % the rule in both languages, and names no integral pinion in the study
+            D = tc.Study.R.designs;
+            rims = arrayfun(@(L) [L.s1.g.d1 - 2.5 * L.s1.mn - L.inp.sh.d_o, ...
+                L.s1.g.d2 - 2.5 * L.s1.mn - L.mid.sh.d_o, L.s2.ds - 2.5 * L.s2.m - L.mid.sh.d_o] / 2 ...
+                ./ [L.s1.mn, L.s1.mn, L.s2.m], D, 'UniformOutput', false);
+            rims = vertcat(rims{:});                                 % s_R/m_n of each gear
+            tc.verifyEqual(min(rims(:)), 2.75, 'AbsTol', 1e-12);
+            thin = any(rims < 3 - 1e-12, 2);
+            tc.verifyEqual(nnz(thin), 9);
+            tc.verifyEqual(unique(arrayfun(@(L) L.t.N, D(thin))), 4);
+            tc.verifyEqual(sum(tc.Study.R.n_designs), 5733);              % the study's count, unchanged
             E = tc.Study.E;
             e = E(strcmp({E.id}, 'layout.shafts'));
-            tc.verifyTrue(any(strcmp(e.guide_en.assumptions, gbd.ui.str('m1_limit_gear_fit', 'en'))));
-            tc.verifyTrue(any(strcmp(e.guide_tr.assumptions, gbd.ui.str('m1_limit_gear_fit', 'tr'))));
-            tc.verifySubstring(gbd.ui.str('m1_limit_gear_fit', 'en'), '9 designs');
-            tc.verifyEqual(sum(tc.Study.R.n_designs), 5733);              % the study's count, unchanged
+            tc.verifyTrue(any(strcmp(e.guide_en.method, gbd.ui.str('fit_rule', 'en'))));
+            tc.verifyTrue(any(strcmp(e.guide_tr.method, gbd.ui.str('fit_rule', 'tr'))));
+            tc.verifySubstring(gbd.ui.str('fit_rule', 'en'), 'the same check in every architecture');
+            tc.verifyFalse(any(contains(e.guide_en.meaning, 'Integral pinion')));
+            tc.verifyFalse(any(contains(e.guide_tr.meaning, 'Entegre pinyon')));
         end
 
         function testOffsetMinimumSizesTheFirstStageUp(tc)

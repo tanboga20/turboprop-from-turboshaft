@@ -4,7 +4,7 @@ function D = load(folder)
 %   D = gbd.fea.load(folder)    a set in another folder ('' for the app's)
 %
 %   The set holds the finite-element results of the T700 example of the earlier project
-%   (turboprop-from-turboshaft, commit 1d3a208, its corrected version) that an
+%   (turboprop-from-turboshaft, commit 0c5336e, its corrected version) that an
 %   independent audit found reliable or conditional, or whose audit defect was fixed,
 %   rerun and then checked independently, and whose every number traces to a stored
 %   result, a test row, a report page or a closed form of those; the results of the

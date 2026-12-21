@@ -3,13 +3,13 @@ function [F, R] = ratingRows(r, rs, internal, YX)
 %   safeties of r and of the static rating rs, each with its source; YX the size factor
 %   of the rated bending safeties (the static ones take 1).
 %   The root method follows from r (gbd.calc.gearpair.rate): Method B of ISO 6336-3:2019
-%   when r has Y_F1, the design's root model otherwise. The design's root model, DIN
-%   3990-3 method C type with Y_FS and Y_eps from the turboprop-from-turboshaft final
-%   report, IV.C, pp. 16-17, and the design's Z_B = 1 for the pinion of an internal pair:
-%   a row has one source for both languages, so these citations are kept free of words
-%   (the sources panel says them in full). Under Method B the ring of an internal pair
-%   keeps the design's root model.
-design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft, IV.C, 16–17';
+%   when r has Y_F1, the design's root model otherwise. The design's root model, of the
+%   DIN 3990-3 method C type, with Y_FS and Y_eps (turboprop-from-turboshaft
+%   calc/rgb_sizing/iso6336_lite.m:43-45, 90-104), and the design's Z_B = 1 for the pinion
+%   of an internal pair: a row has one source for both languages, so these citations are
+%   kept free of words (the sources panel says them in full). Under Method B the ring of
+%   an internal pair keeps the design's root model.
+design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft calc/rgb_sizing/iso6336_lite.m:43-45, 90-104';
 srcB = 'ISO 6336-2:2019, (17)–(23)';
 srcD = srcB;
 if internal
@@ -44,7 +44,7 @@ else
     b = 'ISO 6336-3:2019, ';
     bending = {
         'Y_beta',     'Y_\beta',             r.Y_beta,                '–',   'Y_beta',     [b '(66), (67)']
-        'eps_alphan', '\epsilon_{\alpha n}', r.eps_alphan,            '–',   'eps_alphan', [b '(15), (17)']
+        'eps_alphan', '\epsilon_{αn}',       r.eps_alphan,            '–',   'eps_alphan', [b '(15), (17)']
         'f_eps',      'f_\epsilon',          r.f_eps,                 '–',   'f_eps',      [b '(10)–(14)']
         };
     for k = 1:2 - internal
@@ -73,7 +73,7 @@ else
         sigma2];
 end
 safety = {
-    'Y_X',      'Y_X',               YX,          '–',   'Y_X',      'ISO 6336-3:2019, YX (case-hardened steel)'
+    'Y_X',      'Y_X',               YX,          '–',   'Y_X',      'ISO 6336-3:2019, YX'
     'S_F1',     'S_{F1}',            r.S_F1,      '–',   'S_F_YX',   'ISO 6336-3:2019, (1), (5)'
     'S_F2',     'S_{F2}',            r.S_F2,      '–',   'S_F_YX',   'ISO 6336-3:2019, (2), (5)'
     'S_H_st',   'S_{H,st}',          rs.S_H,      '–',   'S_H_st',   'ISO 6336-2:2019, (1), (2)'

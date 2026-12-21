@@ -1,6 +1,6 @@
 classdef PlainBearingCalcTest < matlab.unittest.TestCase
     %PLAINBEARINGCALCTEST The plain journal bearing calculator: the finite-difference
-    %   solution of the Reynolds equation with the Reynolds/Gümbel cavitation condition,
+    %   solution of the Reynolds equation with the Reynolds cavitation condition,
     %   its characteristics per B/D, the heat balance of ISO 7902-1 (force feed and
     %   convection), the checks against the limits of ISO 7902-3 and the trial of the
     %   planet bearings of a design (gbd.calc.plainbearing).
@@ -72,26 +72,161 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
         end
 
         function testLaminarAdviceKeepsTheLimitMoving(tc)
-            % Re ∝ psi but Re_cr = 41.3 sqrt(1/psi) falls as psi grows, so at the same
-            % viscosity Re = Re_cr at psi (Re_cr/Re)^(2/3), not at psi Re_cr/Re. A 400 x
-            % 300 mm bearing at 10,000 rpm, 100 kN and 2 per mille: Re about 12,240 against
-            % Re_cr about 844, so the clearance to advise is about 0.34 per mille, above
-            % the least the page takes (0.3): the advice is on the clearance, not on the
-            % speed (psi Re_cr/Re, about 0.14, would have sent it to the speed)
+            % Re ∝ psi_eff but Re_cr = 41.3 sqrt(1/psi_eff) falls as psi_eff grows, so at
+            % the same viscosity Re = Re_cr at psi_eff (Re_cr/Re)^(2/3): the clearance given
+            % at 20 °C psi - psi_eff (1 - (Re_cr/Re)^(2/3)). The viscosity changes with it,
+            % though, so the advice is the heat balance's own limit: entered as the page
+            % shows it, Re is at or below Re_cr when the page computes again, and one step
+            % of its last digit further it is not (atItsLimit).
             S = gbd.calc.plainbearing.spec();
-            in = gbd.calc.defaults(S);
+            base = gbd.calc.defaults(S);
+            lo = S.inputs(strcmp({S.inputs.id}, 'psi_pm')).lo;
+            speed = @(id) S.inputs(strcmp({S.inputs.id}, id));
+
+            % 400 x 300 mm at 10,000 rpm, 100 kN and 2 per mille: Re about 12,240 against
+            % Re_cr about 844 at psi_eff about 2.4 per mille. At the same viscosity the
+            % clearance would be about 0.0065 per mille, and the least the page takes, 0.3,
+            % still leaves Re above Re_cr: the advice is the speed. At the same viscosity
+            % that would be n Re_cr/Re, 689 rpm; the slower bearing runs cooler, so the
+            % limit lies higher
+            in = base;
             [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(400, 300, 10000, 1e5, 2);
             out = gbd.calc.plainbearing.compute(in);
             c = checkOf(out, 'laminar');
             tc.assertEqual(c.state, 'finding');
-            psiTo = in.psi_pm * (c.limit / c.value)^(2/3);
-            lo = S.inputs(strcmp({S.inputs.id}, 'psi_pm')).lo;
-            tc.assertGreaterThan(psiTo, lo);
-            tc.assertLessThan(in.psi_pm * c.limit / c.value, lo);
+            tc.verifyLessThan(in.psi_pm - rowValue(out, 'psi_eff') * (1 - (c.limit / c.value)^(2/3)), lo);
+            tc.verifyEqual(laminarState(in, 'psi_pm', lo), 'finding');
+            w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
+            directed(tc, w, 'azaltın', 'decrease', lo);
+            tc.verifySubstring(w.action_en, 'the clearance alone does not suffice');
+            n = atItsLimit(tc, in, w, 'rpm');
+            tc.verifyGreaterThan(n, in.nJ_rpm * c.limit / c.value);
+            tc.verifyEqual(n, 829);
+
+            % the bearing turning at 10,000 rpm and the shaft still: the same sliding speed
+            % and the same state, the advice on the bearing's speed
+            turned = in;
+            [turned.nJ_rpm, turned.nB_rpm] = deal(0, 10000);
+            out = gbd.calc.plainbearing.compute(turned);
+            tc.verifyEqual(checkOf(out, 'laminar').value, c.value, 'RelTol', 1e-12);
+            w = theWarning(tc, out, 'nB_rpm', 'plainbearing_laminar', 'warning');
+            directed(tc, w, 'azaltın', 'decrease', lo);
+            tc.verifyEqual(atItsLimit(tc, turned, w, 'rpm'), n);
+
+            % 200 x 150 mm at 6000 rpm, 100 kN and 2 per mille: at the same viscosity the
+            % clearance would be about 1.11 per mille, but there the oil runs hotter and Re
+            % stays above Re_cr. The advised clearance is smaller
+            in = base;
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(200, 150, 6000, 1e5, 2);
+            out = gbd.calc.plainbearing.compute(in);
+            c = checkOf(out, 'laminar');
+            tc.assertEqual(c.state, 'finding');
+            same = in.psi_pm - rowValue(out, 'psi_eff') * (1 - (c.limit / c.value)^(2/3));
+            tc.verifyEqual(laminarState(in, 'psi_pm', floor(100 * same) / 100), 'finding');
             w = theWarning(tc, out, 'psi_pm', 'plainbearing_laminar', 'warning');
-            for L = {'tr', 'en'}
-                tc.verifySubstring(w.(['action_' L{1}]), gbd.ui.fmt(psiTo, L{1}, 'Significant', 2, 'Round', 'down'));
+            directed(tc, w, 'azaltın', 'decrease', lo);
+            psi = atItsLimit(tc, in, w, '‰');
+            tc.verifyGreaterThanOrEqual(psi, lo);
+            tc.verifyLessThan(psi, same);
+            % its other way is the faster speed: the shaft's here, the bush's when it turns
+            % and the shaft stands
+            tc.verifySubstring(w.action_en, ['or decrease ' speed('nJ_rpm').label_en]);
+            turned = in;
+            [turned.nJ_rpm, turned.nB_rpm] = deal(0, in.nJ_rpm);
+            w = theWarning(tc, gbd.calc.plainbearing.compute(turned), 'psi_pm', 'plainbearing_laminar', 'warning');
+            tc.verifySubstring(w.action_en, ['or decrease ' speed('nB_rpm').label_en]);
+            tc.verifySubstring(w.action_tr, ['ya da ' speed('nB_rpm').label_tr]);
+            tc.verifyEmpty(strfind(w.action_en, speed('nJ_rpm').label_en));
+        end
+
+        function testLaminarAdviceAtTheEdgesOfTheFilm(tc)
+            % the bearings in which one end of the range tells nothing about its middle
+            S = gbd.calc.plainbearing.spec();
+            base = gbd.calc.defaults(S);
+            lo = S.inputs(strcmp({S.inputs.id}, 'psi_pm')).lo;
+
+            % 100 x 75 mm at 10,000 rpm, 1 kN and 3 per mille: at the least clearance the
+            % heat balance finds no state at all, but a clearance between the two is laminar
+            in = base;
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(100, 75, 10000, 1000, 3);
+            out = gbd.calc.plainbearing.compute(in);
+            tc.assertEqual(checkOf(out, 'laminar').state, 'finding');
+            tc.verifyEqual(laminarState(in, 'psi_pm', lo), 'not_evaluated');
+            w = theWarning(tc, out, 'psi_pm', 'plainbearing_laminar', 'warning');
+            psi = atItsLimit(tc, in, w, '‰');
+            tc.verifyGreaterThan(psi, 3 * lo);
+
+            % 200 x 150 mm, 10 kN and 2 per mille, the load turning with the shaft at 6000
+            % rpm: a slower shaft raises omega_h = |omega_J - 2 omega_F| and runs hotter, so
+            % the speed of the same viscosity, n Re_cr/Re, does not bring Re to Re_cr
+            in = base;
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.nF_rpm, in.F_N, in.psi_pm] = deal(200, 150, 6000, 6000, 1e4, 2);
+            out = gbd.calc.plainbearing.compute(in);
+            c = checkOf(out, 'laminar');
+            tc.assertEqual(c.state, 'finding');
+            same = in.nJ_rpm * c.limit / c.value;
+            tc.verifyEqual(laminarState(in, 'nJ_rpm', floor(same)), 'finding');
+            w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
+            tc.verifyLessThan(atItsLimit(tc, in, w, 'rpm'), same);
+
+            % 300 x 225 mm at 6000 rpm, 100 kN and 5 per mille: Re is above Re_cr at every
+            % clearance down to the least, and the slower shaft loses the film (eps beyond
+            % the table) before Re falls to Re_cr. The advice names both, and no value
+            in = base;
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(300, 225, 6000, 1e5, 5);
+            out = gbd.calc.plainbearing.compute(in);
+            tc.assertEqual(checkOf(out, 'laminar').state, 'finding');
+            for psi = [0.3 0.5 1 2 3 4]
+                tc.verifyEqual(laminarState(in, 'psi_pm', psi), 'finding', sprintf('psi %g', psi));
             end
+            for n = {100, 'not_evaluated'; 500, 'not_evaluated'; 800, 'not_evaluated'; 1000, 'finding'; 3000, 'finding'}'
+                tc.verifyEqual(laminarState(in, 'nJ_rpm', n{1}), n{2}, sprintf('n %g', n{1}));
+            end
+            w = theWarning(tc, out, 'psi_pm', 'plainbearing_laminar', 'warning');
+            directed(tc, w, 'azaltın', 'decrease', lo);
+            speed = S.inputs(strcmp({S.inputs.id}, 'nJ_rpm'));
+            tc.verifySubstring(w.action_tr, ['onunla birlikte ' speed.label_tr ': azaltın']);
+            tc.verifySubstring(w.action_en, ['decrease ' speed.label_en ' with it']);
+            tc.verifyEmpty(regexp(w.action_en, 'to about', 'once'));
+        end
+
+        function testLaminarAdviceAtTheLeastClearance(tc)
+            % at the least clearance the page takes only the speed is left: no text asks for
+            % a smaller clearance, and each says that the clearance is already at its least
+            S = gbd.calc.plainbearing.spec();
+            in = gbd.calc.defaults(S);
+            lo = S.inputs(strcmp({S.inputs.id}, 'psi_pm')).lo;
+
+            % 400 x 300 mm at 10,000 rpm and 100 kN: a lower speed passes
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(400, 300, 10000, 1e5, lo);
+            out = gbd.calc.plainbearing.compute(in);
+            tc.assertEqual(checkOf(out, 'laminar').state, 'finding');
+            w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
+            tc.verifyEqual(atItsLimit(tc, in, w, 'rpm'), 2813);
+            tc.verifySubstring(w.action_en, 'is already at its least (0.3 ‰)');
+            tc.verifySubstring(w.action_tr, 'zaten en küçük değerinde (0,3 ‰)');
+            tc.verifyEmpty(strfind(w.action_en, 'does not suffice'));
+
+            % the same bearing at 200 kN, fed at 55 °C, the load turning with the shaft: a
+            % slower shaft raises omega_h = |omega_J - 2 omega_F|, and below about 6000 rpm
+            % the heat balance has no state. No lower speed passes: the text says so with
+            % the lowest speed tried, a tenth of n Re_cr/Re, and asks for no decrease
+            [in.F_N, in.nF_rpm, in.Ten_C, in.pen_MPa, in.dL_mm] = deal(2e5, 10000, 55, 0.2, 4);
+            out = gbd.calc.plainbearing.compute(in);
+            c = checkOf(out, 'laminar');
+            tc.assertEqual(c.state, 'finding');
+            lowest = floor(in.nJ_rpm * c.limit / c.value / 10);
+            tc.verifyEqual(lowest, 186);
+            for n = [9000 7000 5000 3000 1000 500 lowest]
+                tc.verifyNotEqual(laminarState(in, 'nJ_rpm', n), 'pass', sprintf('n %g', n));
+            end
+            w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
+            tc.verifySubstring(w.action_en, ['no lower speed was found that brings the Reynolds number to its limit ' ...
+                '(the lowest speed tried is about 186 rpm)']);
+            tc.verifySubstring(w.action_tr, 'daha düşük bir devir bulunamadı (denenen en düşük devir yaklaşık 186 rpm)');
+            tc.verifySubstring(w.action_en, 'is already at its least (0.3 ‰)');
+            tc.verifySubstring(w.action_tr, 'zaten en küçük değerinde (0,3 ‰)');
+            tc.verifyEmpty(regexp([w.action_en ' ' w.action_tr], 'decrease|azalt', 'once'));
         end
 
         function testNumbersFollowTheLanguage(tc)
@@ -164,6 +299,9 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
                 tc.verifyEqual(R.Z([1 end]), [0 1], what);
                 % the cavitation condition and the zero pressure at the feed line and the rims
                 tc.verifyGreaterThanOrEqual(min(R.P(:)), 0, what);
+                % it is the Reynolds condition: the film runs on past the narrowest gap
+                % (phi = pi), where a finished solution clipped at zero would end
+                tc.verifyGreaterThan(R.phi(find(R.P(:, 1) > 0, 1, 'last')), pi + 0.1, what);
                 tc.verifyEqual(max(abs([R.P(1, :), R.P(end, :), R.P(:, end).'])), 0, what);
                 tc.verifyGreaterThan(R.iterations, 0, what);
             end
@@ -373,6 +511,25 @@ if isscalar(w)
 else
     w = gbd.calc.warn(code, field, severity, {'', ''}, {'', ''});
 end
+end
+
+function v = atItsLimit(tc, in, w, unit)
+% The value v that the action of w advises for its field ("to about v unit", the same number
+% in both languages), entered in the inputs in as shown: the laminar check passes there and
+% is a finding one step of its last digit further (two digits, the integer part in full).
+t = regexp(w.action_en, ['to about ([\d.,]+) ' unit], 'tokens', 'once');
+tc.assertNotEmpty(t, w.action_en);
+v = gbd.ui.parseNum(t{1}, 'en');
+tc.verifySubstring(w.action_tr, ['yaklaşık ' gbd.ui.fmt(v, 'tr') ' ' unit]);
+step = 10^min(0, floor(log10(v)) - 1);
+tc.verifyEqual(laminarState(in, w.field, v), 'pass', sprintf('%s %g', w.field, v));
+tc.verifyEqual(laminarState(in, w.field, v + step), 'finding', sprintf('%s %g', w.field, v + step));
+end
+
+function state = laminarState(in, field, value)
+% The state of the laminar check of the inputs in with field set to value.
+in.(field) = value;
+state = checkOf(gbd.calc.plainbearing.compute(in), 'laminar').state;
 end
 
 function directed(tc, w, tr, en, limit)

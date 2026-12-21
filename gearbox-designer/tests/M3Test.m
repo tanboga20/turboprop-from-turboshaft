@@ -223,6 +223,92 @@ classdef M3Test < matlab.unittest.TestCase
             tc.verifyEqual(L.s1, gbd.arch.stage.parallelSize(L.t.z1, L.t.z2, in.T_PT / 2, in.n_PT, in, 'spur'));
         end
 
+        function testOffsetMinBelowEveryOffsetChangesNothing(tc)
+            % offset_min_mm = 1 mm, below every offset, changes nothing: a pair whose
+            % layout has offsets, all below offset_min_mm, is tried again with a heavier
+            % second stage, but a pair whose layout has no offset at all stays a layout
+            % failure, as without offset_min_mm (gbd.arch.m3.run, search). Stepped up too,
+            % such pairs gave other designs and another selection at 50 kW and i = 24
+            % (33,216/1384 rpm); and with the propeller of 1500 kg and 5000 kg·m², which
+            % stops every pair, the 767 pairs without a layout counted as pairs whose shaft
+            % finds no diameter. Both runs give the same designs and counts with and
+            % without it, and the same message, the counts of the causes in it
+            low = {'M3', 33216, 1384, 'P_TO_kW', 50, 'P_MC_kW', 50};
+            a = gbd.run(archCase(low{:}));
+            b = gbd.run(archCase(low{:}, 'offset_min_mm', 1));
+            tc.assertTrue(a.ok, a.message_en);
+            tc.assertTrue(b.ok, b.message_en);
+            tc.verifyEqual([b.R.n_sets, b.R.n_designs, b.R.n_pruned], [a.R.n_sets, a.R.n_designs, a.R.n_pruned]);
+            tc.verifyEqual(b.R.best.key, a.R.best.key);
+            tc.verifyTrue(isequaln(b.R.best, a.R.best));
+            tc.verifyEqual(a.R.n_designs, 4);
+            heavy = [low, {'prop_mass_kg', 1500, 'prop_Ip_kgm2', 5000}];
+            a = gbd.run(archCase(heavy{:}));
+            b = gbd.run(archCase(heavy{:}, 'offset_min_mm', 1));
+            tc.verifyFalse(a.ok);
+            tc.verifyFalse(b.ok);
+            tc.verifySubstring(a.message_en, 'no axis offset meets the clearance, angle and phasing rules: 767');
+            tc.verifyEqual({b.message_en, b.message}, {a.message_en, a.message});
+        end
+
+        function testGuideStatesTheFirstStageLimit(tc)
+            % with offset_min_mm given only the second stage is stepped up to heavier
+            % modules, the first keeping its smallest passing module, so that a minimum
+            % offset only a heavier first stage could reach is not searched: a limit of
+            % the app the guide of select states in both languages, as it does for M1's
+            % (the dictionary row m3_limit_stage1_step); the guide of layout.shafts states
+            % the rule of a gear on its shaft (fit_rule), the same in every architecture
+            res = tc.CT7;
+            tc.assertTrue(res.ok, res.message_en);
+            e = entryOf(res.trace, 'select');
+            for lang = {'tr', 'en'}
+                g = e.(['guide_' lang{1}]);
+                tc.verifyTrue(any(strcmp(g.assumptions, gbd.ui.str('m3_limit_stage1_step', lang{1}))), lang{1});
+                g = entryOf(res.trace, 'layout.shafts').(['guide_' lang{1}]);
+                tc.verifyTrue(any(strcmp(g.method, gbd.ui.str('fit_rule', lang{1}))), lang{1});
+            end
+            tc.verifySubstring(gbd.ui.str('m3_limit_stage1_step', 'en'), ...
+                'the first stage keeps its smallest passing module');
+            tc.verifySubstring(gbd.ui.str('m3_limit_stage1_step', 'tr'), ...
+                'birinci kademe geçen en küçük modülünde kalır');
+        end
+
+        function testOneBearingOfTheInputShaft(tc)
+            % the output gear's tips clear the input shaft's front bearing, of outer diameter
+            % 1.6 d_o,in + 20: an offset found with d_a1 that leaves it too little room is
+            % found again with it and the input shaft sized again. The bearing of a design is
+            % that of its input shaft as sized last, whether it moved the offset or not: of
+            % every design of the search without pruning at 100 kW and i = 24, and of the
+            % selected designs of that case, whose offset it moves, and of the CT7-like case,
+            % whose offset it does not. The rows of layout.offset and layout.shafts then show
+            % one D_brg,in, and c_14 takes the larger of it and d_a1. A larger bearing only
+            % narrows the offsets that meet the rules, so the offset of a design is the
+            % smallest one with its own bearing
+            S = archCase('M3', 33216, 1384, 'P_TO_kW', 100, 'P_MC_kW', 100);
+            R = gbd.arch.m3.run(S, gbd.trace.Recorder(), 'Prune', false);
+            tc.assertNotEmpty(R);
+            tc.verifyEqual(arrayfun(@(L) L.g.D_in, R.designs), ...
+                arrayfun(@(L) 1.6 * L.inp.sh.d_o + 20, R.designs), 'AbsTol', 1e-9);
+            r = gbd.arch.m3.ranges();
+            runs = {gbd.run(S), tc.CT7};
+            moved = [true, false];
+            for k = 1:2
+                tc.assertTrue(runs{k}.ok, runs{k}.message_en);
+                L = runs{k}.R.best;
+                D = 1.6 * L.inp.sh.d_o + 20;
+                off = entryOf(runs{k}.trace, 'layout.offset');
+                sh = entryOf(runs{k}.trace, 'layout.shafts');
+                tc.verifyEqual([L.g.D_in, valueOf(off.inputs, 'D_brg,in'), valueOf(sh.outputs, 'D_brg,in')], ...
+                    [D, D, D], 'AbsTol', 1e-9);
+                tc.verifyEqual(valueOf(off.outputs, 'c_14'), ...
+                    (2 * L.g.e - max(L.s1.g.da1, D) - L.s2.g.da2) / (2 * L.s2.mn), 'RelTol', 1e-12);
+                at = @(D_in) gbd.arch.m3.offset([L.t.z1, L.t.z2, L.t.z3, L.t.z4], L.s1.g.a, L.s2.g.a, ...
+                    [L.s1.g.da1, L.s1.g.da2, L.s2.g.da1, L.s2.g.da2], [L.s1.mn, L.s2.mn], r.c_min, NaN, D_in);
+                tc.verifyEqual(at(NaN) < L.g.e - 1e-6, moved(k));      % against the offset found with d_a1
+                tc.verifyEqual(at(D), L.g.e, 'RelTol', 1e-12);
+            end
+        end
+
         % ---- the CT7-like case
         function testSplitTorque(tc)                           % T_path = T_design/2 among the inputs of stage1
             % the torque of each path is half the design torque, a row of stage1 with the

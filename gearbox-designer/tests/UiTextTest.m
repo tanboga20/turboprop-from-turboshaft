@@ -168,6 +168,98 @@ classdef UiTextTest < matlab.unittest.TestCase
             end
         end
 
+        function testFormulaTextMapsEveryCommand(tc)
+            % the signs, delimiters, fonts and Greek letters of the app's formulas read as
+            % their characters, never as their command names (b_1 = lceil psi_1 d_1
+            % rceil, M_tip,0 le M_tip,0,max); the set braces stay, a function keeps its
+            % argument whole and stands apart from a name next to it; English, then
+            % Turkish where the decimals differ
+            cases = {
+                'b_1 = \lceil \psi_1 d_1 \rceil',                  'b_1 = ⌈ψ_1 d_1⌉'
+                '\lfloor u_{max} z_1 \rfloor',                      '⌊u_max z_1⌋'
+                'M_{tip,0} \le M_{tip,0,max}',                      'M_tip,0 ≤ M_tip,0,max'
+                'a_{1,k} \ge offset_{min}',                         'a_1,k ≥ offset_min'
+                'K = \{k \in D_e:\ m_k \le m_{min} + \Delta m\}',  'K = {k ∈ D_e: m_k ≤ m_min + Δm}'
+                'k^{*} = \arg\min_{k \in K} m_k',                   'k^* = argmink ∈ K m_k'
+                'K_A K_\gamma K_{H\beta} K_{H\alpha}',              'K_A K_γ K_Hβ K_Hα'
+                'Z_\varepsilon Y_{\varepsilon} \vartheta_A K_\varphi', 'Z_ε Y_ε θ_A K_φ'
+                'h = 1 \Leftrightarrow \gcd(z_1, z_2) = 1',         'h = 1 ⇔ gcd(z_1, z_2) = 1'
+                'LB_k > m_v \vee LB_k > m_b',                       'LB_k > m_v ∨ LB_k > m_b'
+                '(x_2 \pm x_1) \mp a',                              '(x_2 ± x_1) ∓ a'
+                'M_A \approx F_M \cdot d \times 2',                 'M_A ≈ F_M · d × 2'
+                'N \in \mathbf{Z},\quad n \to \infty',              'N ∈ Z, n → ∞'
+                '\text{ratio} = \operatorname{round}(x)',           'ratio = round(x)'
+                '\mathrm{ratio\_ok}_k',                             'ratio_ok_k'
+                '\sin\frac{\pi}{N}',                                'sin(π/N)'
+                'a_w\sin\alpha_{wt}',                               'a_w sin α_wt'
+                '\tan\varphi = P',                                  'tan φ = P'
+                '\tan(\varphi + \rho^\prime),\ 30^\circ',           'tan(φ + ρ′), 30°'
+                '\frac{\partial P}{\partial Z}',                    '(∂ P)/(∂ Z)'
+                'T_{\max}',                                         'T_max'
+                'ω\sin x',                                          'ω sin x'
+                '\frac{z_2}{z_1}\left(1 + \frac{z_r}{z_s}\right)',  '(z_2/z_1)(1 + z_r/z_s)'
+                '\bigl(\frac{a}{b}\bigr)',                          '(a/b)'
+                '\Big[\frac{a}{b}\Big]',                            '[a/b]'
+                '\frac{a}{b}\bigl(1 + u\bigr)',                     '(a/b)(1 + u)'
+                '\frac{60\,\omega}{2\pi}',                          '(60 ω)/(2π)'
+                'D_w^{29/27} + 10^{-6}',                            'D_w^(29/27) + 10^-6'
+                'q_s^{1/(1.21 + 2.3/L)}',                           'q_s^(1/(1.21 + 2.3/L))'
+                '1.6 \ln\frac{2.242\,h_t}{s_R}',                    '1.6 ln((2.242 h_t)/s_R)'
+                '\foo x \\ y',                                      'foo x y'};
+            for k = 1:size(cases, 1)
+                tc.verifyEqual(gbd.ui.texText(cases{k, 1}, 'en'), cases{k, 2}, cases{k, 1});
+            end
+            % a Turkish formula row writes its decimals for TeX, 1{,}6: read as 1,6
+            tc.verifyEqual(gbd.ui.texText('q_s^{1/(1.21 + 2.3/L)}', 'tr'), 'q_s^(1/(1,21 + 2,3/L))');
+            tc.verifyEqual(gbd.ui.texText('1{,}6 \ln\frac{2{,}242\,h_t}{s_R}', 'tr'), '1,6 ln((2,242 h_t)/s_R)');
+            tc.verifyEqual(gbd.ui.texText('1{,}6 \ln\frac{2{,}242\,h_t}{s_R}', 'en'), '1.6 ln((2.242 h_t)/s_R)');
+            tc.verifyEqual(gbd.ui.texText('R_{p0{,}2},\ \max(a,\, b)', 'tr'), 'R_p0,2, max(a, b)');
+        end
+
+        function testEveryShippedFormulaAsText(tc)
+            % every formula the app ships reads as plain text in both languages, as the
+            % workbook, the tooltips and the report write it: no backslash, no brace but
+            % those of a set (\{ \}), and no LaTeX command left as a word. The formulas:
+            % those of the definitions, the calculators' formula rows, the dictionary rows
+            % with TeX and the traces of a design of every architecture, of an automatic
+            % run and of a flat-rated engine (shippedFormulas). The command names are those
+            % the formulas use, written out here; a function (min, sin, gcd, ...) stays a
+            % word as often as the formula names it.
+            commands = {'alpha', 'approx', 'arg', 'beta', 'cdot', 'circ', 'cos', 'delta', ...
+                'Delta', 'eta', 'frac', 'gamma', 'gcd', 'ge', 'in', 'kappa', 'lceil', 'ldots', 'le', ...
+                'left', 'Leftrightarrow', 'lfloor', 'ln', 'mathbf', 'mathrm', 'max', 'min', 'mp', ...
+                'mu', 'nu', 'omega', 'Omega', 'partial', 'Phi', 'pi', 'pm', 'prime', 'prod', 'psi', ...
+                'qquad', 'quad', 'rceil', 'rfloor', 'rho', 'right', 'Rightarrow', 'sigma', 'sin', ...
+                'sqrt', 'sum', 'tan', 'tau', 'theta', 'varepsilon', 'varphi', 'vartheta', 'vee', ...
+                'text', 'operatorname'};
+            named = {'arg', 'cos', 'gcd', 'ln', 'max', 'min', 'sin', 'tan'};      % functions
+            [F, from] = shippedFormulas();
+            tc.assertGreaterThan(numel(F), 100);
+            for id = {'derived.flat', 'derived.tip', 'teeth.rules', 'layout.offset', 'arch.select'}
+                tc.assertTrue(any(endsWith(from, [', ' id{1}])), ['no formula of ' id{1}]);
+            end
+            for k = 1:numel(F)
+                tex = F{k};
+                words = regexprep(tex, ['\\(?!(' strjoin(named, '|') ')(?![a-zA-Z]))[a-zA-Z]+'], ' ');
+                for lang = {'tr', 'en'}
+                    s = gbd.ui.texText(tex, lang{1});
+                    found = {};
+                    if contains(s, '\')
+                        found{end + 1} = '\'; %#ok<AGROW>
+                    end
+                    if count(s, '{') ~= count(tex, '\{') || count(s, '}') ~= count(tex, '\}')
+                        found{end + 1} = '{ }'; %#ok<AGROW>
+                    end
+                    for c = commands
+                        if timesIn(s, c{1}) > timesIn(words, c{1})
+                            found{end + 1} = c{1}; %#ok<AGROW>
+                        end
+                    end
+                    tc.verifyEmpty(found, sprintf('%s (%s): %s', from{k}, lang{1}, s));
+                end
+            end
+        end
+
         % ---- gbd.ui.str, data/strings.csv and the files of data/strings
         function testDictionaryRows(tc)
             % every row of every file of the dictionary
@@ -607,6 +699,70 @@ function res = autoRun(C)
 S = gbd.lib.studyCase();
 S.architecture = 'auto';
 res = gbd.run(S, 'Catalog', C);
+end
+
+function [F, from] = shippedFormulas()
+% Every TeX formula the app ships, once, and where it was found first: the formulas of
+% the definitions, the calculators' formula rows in both languages, the rows of the
+% dictionaries with a TeX command or a braced subscript or superscript, and the traces
+% of a design of every architecture (designCase, its candidates' too) and of an
+% automatic run on stand-ins for a flat-rated engine, whose trace starts with its flat
+% rating (derived.flat) and ends with the ranking (arch.select).
+F = {};
+from = {};
+defs = gbd.params.definitions();
+for d = defs(~cellfun(@isempty, {defs.formula_tex}))
+    F{end + 1} = char(d.formula_tex); %#ok<AGROW>
+    from{end + 1} = ['definition ' d.id]; %#ok<AGROW>
+end
+tools = gbd.tools.catalog();
+for t = tools(strcmp({tools.group}, 'calc'))
+    P = t.calc().panels;
+    for lang = {'tr', 'en'}
+        rows = P.(['formulas_' lang{1}]);
+        for k = 1:numel(rows)
+            F{end + 1} = char(rows{k}); %#ok<AGROW>
+            from{end + 1} = sprintf('%s formula %d (%s)', t.id, k, lang{1}); %#ok<AGROW>
+        end
+    end
+end
+T = readDictionary();
+for lang = {'tr', 'en'}
+    for k = 1:height(T)
+        row = char(T.(lang{1})(k));
+        if ~isempty(regexp(row, '\\[A-Za-z]+|[_^]\{', 'once'))
+            F{end + 1} = row; %#ok<AGROW>
+            from{end + 1} = sprintf('dictionary %s (%s)', T.id(k), lang{1}); %#ok<AGROW>
+        end
+    end
+end
+S = gbd.lib.studyCase();
+S.architecture = 'auto';
+[S.P_req_kW, S.flat_pct] = deal(700, 15);
+runs = {'M0', designCase('M0'); 'M1', designCase('M1'); 'M2', designCase('M2'); ...
+    'M3', designCase('M3'); 'M4', designCase('M4'); ...
+    'auto, flat rating', gbd.run(S, 'Catalog', stubCatalog(struct('code', {'S1', 'S2'}, 'mass', {52, 50})))};
+for r = 1:size(runs, 1)
+    res = runs{r, 2};
+    traces = [{res.trace}, arrayfun(@(c) c.trace, reshape(res.candidates, 1, []), 'UniformOutput', false)];
+    for E = traces
+        for e = reshape(E{1}, 1, [])
+            F{end + 1} = char(e.formula_tex); %#ok<AGROW>
+            from{end + 1} = sprintf('trace of %s, %s', runs{r, 1}, e.id); %#ok<AGROW>
+        end
+    end
+end
+keep = ~cellfun(@(f) isempty(strtrim(f)), F);
+[F, first] = unique(F(keep), 'stable');
+from = from(keep);
+from = from(first);
+end
+
+function n = timesIn(s, word)
+% How often word stands in the letters of s: within a run of letters, as a command name
+% left without its backslash would (lceil in "lceilx", le in "le").
+runs = regexp(s, '[A-Za-z]+', 'match');
+n = sum(cellfun(@(r) numel(strfind(r, word)), runs));
 end
 
 function [T, files] = readDictionary()

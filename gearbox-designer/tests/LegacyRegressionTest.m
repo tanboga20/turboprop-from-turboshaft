@@ -6,8 +6,9 @@ classdef LegacyRegressionTest < matlab.unittest.TestCase
 %   blob hash, computed from the file's bytes with CRLF line ends made LF, which is how
 %   git stores them (a Windows checkout with core.autocrlf true has CRLF in the working
 %   folder), so the test holds in any checkout. The 17 copies have the blob hashes of
-%   calc/rgb_sizing at commit f9147e8 of turboprop-from-turboshaft (git ls-tree there);
-%   rgb_search.m is this repository's own and is pinned as it is.
+%   calc/rgb_sizing at commit 4d723c5 of turboprop-from-turboshaft (git ls-tree there;
+%   f9147e8 before that repository's history was rewritten, the id legacy/README.md still
+%   names); rgb_search.m is this repository's own and is pinned as it is.
 
     methods (Test)
         function testLegacyFilesUnchanged(tc)

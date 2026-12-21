@@ -22,8 +22,12 @@ function out = compute(in)
 %   a heat balance that does not converge leaves every check not evaluated. Every
 %   finding has a warning on the field to change that says which way: h_min on psi_pm,
 %   p̄ on B_mm (the width that meets p_lim), the temperature on pen_MPa with force feed
-%   (on pb_feed without pressure), the Reynolds number on psi_pm (about psi (Re_cr/Re)^(2/3);
-%   on nJ_rpm when that lies below the least clearance the page takes). The headline is h_min [µm].
+%   (on pb_feed without pressure), the Reynolds number on psi_pm (the largest clearance that
+%   keeps Re at or below Re_cr), on the faster of nJ_rpm and nB_rpm when no clearance the
+%   page takes does (the largest such speed), and on both when neither alone does. Both
+%   limits are the heat balance's own (laminarLimit): entered as shown, they pass. At the
+%   least clearance only the speed is left, and when no lower one passes the warning says
+%   so. The headline is h_min [µm].
 %   Every text comes from data/strings/plainbearing.csv.
 
 RHO = 974.9;       % kg/m³, Eastman Turbo Oil 2380 at 15 °C (its data sheet): the Reynolds number
@@ -256,21 +260,55 @@ if strcmp(checks(3).state, 'finding')
         say('plainbearing_temperature_msg', Tbearing, Tlim), action);
 end
 if strcmp(checks(4).state, 'finding')
-    % Re = rho U C_R/eta grows with the clearance C_R = psi D/2 (Re ∝ psi), while the
-    % limit Re_cr = 41.3 sqrt(1/psi) falls with it (Re_cr ∝ psi^(-1/2)): at the same
-    % viscosity the clearance with Re = Re_cr is psi (Re_cr/Re)^(2/3); below the least
-    % clearance the page takes, the speed (Re ∝ U, Re_cr does not change)
-    psiTo = in.psi_pm * (ReCr / Re)^(2/3);
-    if psiTo >= def.psi_pm.lo
-        warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'psi_pm', 'warning', ...
-            say('plainbearing_laminar_msg', Re, ReCr), ...
-            say('plainbearing_laminar_action', label.psi_pm, about(psiTo), def.psi_pm.lo, label.nJ_rpm));
-    else
-        warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', 'nJ_rpm', 'warning', ...
-            say('plainbearing_laminar_msg', Re, ReCr), ...
-            say('plainbearing_laminar_speed_action', label.nJ_rpm, about(in.nJ_rpm * ReCr / Re), ...
-            label.psi_pm, def.psi_pm.lo));
+    % Re = rho U C_R/eta ∝ psi_eff U and Re_cr = 41.3 sqrt(1/psi_eff): at the same viscosity
+    % Re = Re_cr at psi_eff (Re_cr/Re)^(2/3), which is psi - psi_eff (1 - (Re_cr/Re)^(2/3)) at
+    % 20 °C, or at the sliding speed U Re_cr/Re. The viscosity does not stay, though: a
+    % smaller clearance runs hotter and a slower bearing cooler (under a turning load it may
+    % run hotter too, as omega_h grows). So the heat balance gives the limit (laminarLimit):
+    % of the clearance, down to the least the page takes; when none passes, of the faster of
+    % the shaft's and the bush's speed (U ∝ |n_J - n_B|), searched down to a tenth of the
+    % speed at the same viscosity; when none passes either (the slower film no longer
+    % carries the load, or its heat balance has no state), the two have to come down
+    % together. A clearance already at the least cannot: then no way was found, and the
+    % warning says that
+    least = def.psi_pm.lo;
+    tightest = in.psi_pm <= least;
+    [fast, slow, omega] = deal('nJ_rpm', 'nB_rpm', 'omegaJ');
+    if in.nB_rpm > in.nJ_rpm
+        [fast, slow, omega] = deal('nB_rpm', 'nJ_rpm', 'omegaB');
     end
+    psiTo = NaN;
+    if ~tightest
+        clearances = logspace(log10(in.psi_pm), log10(least), 40);
+        clearances(end) = least;
+        psiTo = laminarLimit(@(x) excess(p, 'psi', shown(x) / 1000), clearances);
+    end
+    speed = @(share) in.(slow) + share * (in.(fast) - in.(slow));
+    lowest = ReCr / Re / 10;
+    shareTo = NaN;
+    if isnan(psiTo)
+        shareTo = laminarLimit(@(x) excess(p, omega, 2 * pi * shown(speed(x)) / 60), ...
+            logspace(0, log10(lowest), 60));
+    end
+    field = fast;
+    if ~isnan(psiTo)
+        field = 'psi_pm';
+        action = say('plainbearing_laminar_action', label.psi_pm, about(psiTo), least, label.(fast));
+    elseif ~isnan(shareTo)
+        key = 'plainbearing_laminar_speed_action';
+        if tightest
+            key = 'plainbearing_laminar_speed_least_action';
+        end
+        action = say(key, label.(fast), about(speed(shareTo)), label.psi_pm, least);
+    elseif tightest
+        action = say('plainbearing_laminar_none_action', label.(fast), about(speed(lowest)), ...
+            label.psi_pm, least);
+    else
+        field = 'psi_pm';
+        action = say('plainbearing_laminar_both_action', label.psi_pm, least, label.(fast));
+    end
+    warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', field, 'warning', ...
+        say('plainbearing_laminar_msg', Re, ReCr), action);
 end
 
 % ---------------------------------------------------------------- rows
@@ -402,6 +440,58 @@ if ~(isscalar(value) && isfinite(value))
     return
 end
 rows(end + 1) = gbd.calc.row(id, say(['plainbearing_row_' id]), symbol, value, unit, method, source);
+end
+
+function x = laminarLimit(e, grid)
+% The largest value below grid(1) at which e, Re/Re_cr - 1 of the bearing there, is at most
+% zero; NaN when there is none. Re is above Re_cr at grid(1): the values of grid (positive,
+% descending) are tried in turn, and where one no longer lies above the limit, because it
+% passes or because the film is lost (e NaN), 12 bisections find the largest passing value
+% between it and the one before it, if there is any.
+x = NaN;
+before = 1;
+for k = 2:numel(grid)
+    v = e(grid(k));
+    if v <= 0 || (isnan(v) && before > 0)
+        low = grid(k);
+        high = grid(k - 1);
+        if v <= 0
+            x = low;
+        end
+        for step = 1:12
+            mid = sqrt(low * high);
+            w = e(mid);
+            if w <= 0
+                x = mid;
+                low = mid;
+            elseif w > 0 || v <= 0
+                high = mid;
+            else
+                low = mid;
+            end
+        end
+        if ~isnan(x)
+            return
+        end
+    end
+    before = v;
+end
+end
+
+function e = excess(p, field, value)
+% Re/Re_cr - 1 of the bearing p with its field set to value, by the heat balance
+% (gbd.calc.plainbearing.heatBalance); NaN when that finds no film or does not converge.
+p.(field) = value;
+H = gbd.calc.plainbearing.heatBalance(p);
+e = NaN;
+if H.converged && H.psi_eff > 0 && ~isnan(H.eps)
+    e = H.Re / H.Re_cr - 1;
+end
+end
+
+function x = shown(x)
+% The number x as an action shows it (about), read back: what the user enters.
+x = gbd.ui.parseNum(gbd.ui.fmt(x, 'en', 'Significant', 2, 'Round', 'down'), 'en');
 end
 
 function t = up(x)

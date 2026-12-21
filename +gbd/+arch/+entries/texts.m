@@ -18,13 +18,14 @@ function txt = texts(title_tr, title_en, formula_tex, reference_tr, reference_en
 %     meaning_tr, meaning_en          items after the builder's meaning
 %     next_tr, next_en                items after the builder's next step
 %     assumptions_tr, assumptions_en  items after the builder's assumptions
-%   and the data some builders read: shafts of gbd.arch.entries.shafts (the loads of each
-%   shaft), spans of gbd.arch.entries.critical (the span and the disc of each shaft), hunt
-%   and ranked of gbd.arch.entries.select (the meshes whose hunting teeth the architecture
-%   names, each a rule or a preference, and whether an automatic run ranks the selected
-%   design). A text field is a text or a cell of texts (items). A builder's own items
-%   cannot be replaced, only added to; what a builder cannot derive from its rows comes
-%   from these fields (gbd.arch.catalog states the contract).
+%   and the data some builders read: shafts and rims of gbd.arch.entries.shafts (the loads
+%   of each shaft; the rims of the gears on the shafts, gbd.arch.layout.gearFit), spans of
+%   gbd.arch.entries.critical (the span and the disc of each shaft), hunt and ranked of
+%   gbd.arch.entries.select (the meshes whose hunting teeth the architecture names, each a
+%   rule or a preference, and whether an automatic run ranks the selected design). A text
+%   field is a text or a cell of texts (items). A builder's own items cannot be replaced,
+%   only added to; what a builder cannot derive from its rows comes from these fields
+%   (gbd.arch.catalog states the contract).
 
 if nargin < 8
     guide = struct();

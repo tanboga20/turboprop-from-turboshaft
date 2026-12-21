@@ -597,6 +597,67 @@ classdef M0Test < matlab.unittest.TestCase
             tc.verifySubstring(res.message_en, 'Allowed ratio range of M0: 2 – 4.');
         end
 
+        function testGearInsideItsShaftIsNamedAsTheCause(tc)
+            % cause fit: a gear whose root circle lies inside its shaft, d_f = d - 2.5 m_n <
+            % d_o (gbd.arch.layout.gearFit), can be neither fitted nor cut. At 50 kW and
+            % i = 2 (3400/1700 rpm) a propeller of 300 kg and 700 kg·m² needs a propeller
+            % shaft thicker than the root circle of every set's gear: the message counts
+            % them all under that cause and gives its best value in both languages
+            res = gbd.run(archCase('M0', 3400, 1700, 'P_TO_kW', 50, 'P_MC_kW', 50, ...
+                'prop_mass_kg', 300, 'prop_Ip_kgm2', 700));
+            tc.verifyFalse(res.ok); tc.verifyEmpty(res.R);
+            n = valueOf(res.trace(end).outputs, 'n_ratio');
+            tc.verifyGreaterThan(n, 0);
+            tc.verifySubstring(res.message, sprintf('bir dişlinin dip dairesi milinin içinde kalıyor: %d.', n));
+            tc.verifySubstring(res.message_en, sprintf('a gear''s root circle lies inside its shaft: %d.', n));
+            tc.verifySubstring(res.message, 'pervane mili, d_f,2 = ');
+            v = regexp(res.message_en, 'propeller shaft, d_f,2 = ([\d.]+) mm < ([\d.]+) mm', 'tokens', 'once');
+            tc.assertNumElements(v, 2, res.message_en);
+            tc.verifyLessThan(str2double(v{1}), str2double(v{2}));
+        end
+
+        function testIntegralPinionIsANote(tc)
+            % a gear whose root circle lies outside its shaft with a rim under the root,
+            % s_R = (d_f - d_o)/2, below 1.2 h_t, h_t = 2.25 m_n, the bound of Y_B = 1 of ISO
+            % 6336-3:2019, (68), fits as an integral pinion (gbd.arch.layout.gearFit): the
+            % design is valid, and the guide of layout.shafts names the gear with its
+            % numbers in both languages. It offers the rating with Y_B > 1 only from
+            % s_R/h_t = 0.5 on, the lower limit of (68), so its text holds on both sides of
+            % it: at 50 kW and i = 4 (6000/1500 rpm) the pinion on the 25 mm input shaft has
+            % s_R,1 = 4.67 mm at h_t = 4.5 mm; at i = 3 (4500/1500 rpm) with a propeller of
+            % 300 kg and 300 kg·m² the gear on the 125 mm propeller shaft has s_R,2 = 0.22 mm.
+            % The other gear of each design has a rim above the bound and is not named
+            S = {archCase('M0', 6000, 1500, 'P_TO_kW', 50, 'P_MC_kW', 50), ...
+                archCase('M0', 4500, 1500, 'P_TO_kW', 50, 'P_MC_kW', 50, 'prop_mass_kg', 300, 'prop_Ip_kgm2', 300)};
+            shafts = {'in', 'prop'};                            % of the gears 1 and 2
+            for k = 1:2                                         % the integral gear of S{k}
+                res = gbd.run(S{k});
+                tc.assertTrue(res.ok, res.message_en);
+                L = res.R.best;
+                d_f = [L.s.g.d1, L.s.g.d2] - 2.5 * L.s.mn;
+                d_o = [L.inp.sh.d_o, L.prop.sh.d_o];
+                s_R = (d_f - d_o) / 2;
+                h_t = 2.25 * L.s.mn;
+                tc.verifyGreaterThanOrEqual(s_R, [0 0]);
+                tc.assertEqual(s_R < 1.2 * h_t, [1 2] == k);
+                tc.verifyEqual(s_R(k) >= 0.5 * h_t, k == 1);
+                e = entryOf(res.trace, 'layout.shafts');
+                for lang = {'tr', 'en'}
+                    n = @(x) gbd.ui.fmt(x, lang{1});
+                    m = e.(['guide_' lang{1}]).meaning;
+                    m = m(contains(m, gbd.ui.byLang(lang{1}, 'Entegre pinyon', 'Integral pinion')));
+                    tc.assertNumElements(m, 1, lang{1});
+                    for part = {sprintf('s_R,%d = %s mm', k, n(s_R(k))), sprintf('h_t = %s mm', n(1.2 * h_t)), ...
+                            sprintf('d_f,%d = %s mm', k, n(d_f(k))), ['d_o,' shafts{k} ' = ' n(d_o(k)) ' mm'], ...
+                            ['s_R/h_t ≥ ' n(0.5)], 'Y_B > 1'}
+                        tc.verifySubstring(m{1}, part{1}, lang{1});
+                    end
+                end
+                verifyGuide(tc, res.trace);
+                verifyTraceTexts(tc, res.trace);
+            end
+        end
+
         function testMassLimitStopsTheRun(tc)
             % a mass limit below the lightest valid design: the entries describe the
             % lightest valid design and the run stops at the mass entry with the message of

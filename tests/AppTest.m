@@ -36,8 +36,9 @@ classdef AppTest < matlab.unittest.TestCase
 
     methods (Test)
         % ---- the main flow
-        function testStudyFlow(tc)
+        function testStudyFlow(tc)                               % the window's own run: gbd.run
             app = openApp(tc);
+            app.RunFcn = @gbd.run;
             enterStudy(app);
             tc.verifyEmpty(getConflicts(app));
             tc.verifyTrue(isComputeEnabled(app));
@@ -107,6 +108,27 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifyEqual(T.ui_table_title, 'Gruplara göre seçilen tasarımlar');
             tc.verifyEqual(gbd.ui.str('ui_table_title', 'en'), 'Selected designs per group');
             tc.verifyNumElements(findall(app.UIFigure, 'Type', 'uilabel', 'Text', T.ui_table_title), 1);
+        end
+
+        function testCachedRunEqualsTheRun(tc)
+            % the run the other tests of this class share is the one gbd.run gives, its
+            % progress calls and the registry's revision too, kept or not
+            reg = studyRegistry();
+            seen = containers.Map('KeyType', 'double', 'ValueType', 'any');
+            kept = containers.Map('KeyType', 'double', 'ValueType', 'any');
+            expected = gbd.run(reg, 'Progress', @(varargin) noteCall(seen, varargin));
+            cachedRun(reg);
+            res = cachedRun(reg, 'Progress', @(varargin) noteCall(kept, varargin));
+            tc.verifyTrue(expected.ok, expected.message);
+            tc.verifyEqual(rmfield(res, 'catalog'), rmfield(expected, 'catalog'));
+            tc.verifyEqual({res.catalog.code}, {expected.catalog.code});
+            tc.verifyNotEmpty(seen.values);
+            tc.verifyEqual(kept.values, seen.values);
+            % other inputs are another run
+            reg.set('m_max_kg', 1, 'test');
+            res = cachedRun(reg);
+            tc.verifyFalse(res.ok);
+            tc.verifyEqual(res.revision, reg.revision());
         end
 
         function testUnchangedValueKeepsTheResultCurrent(tc)
@@ -1237,7 +1259,7 @@ classdef AppTest < matlab.unittest.TestCase
             few = cardRowHeight(app);
             setValue(app, 'architecture', 'M1');
             setValue(app, 'prop_rotation', 'any');
-            app.RunFcn = @gbd.run;
+            app.RunFcn = @cachedRun;
             compute(app);
             tc.assertTrue(app.Result.ok, app.StatusLabel.Text);
             tc.assertEqual(gbd.lib.studyNotice(app.Result.params, app.Result.arch, 'tr'), notice);
@@ -1682,7 +1704,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(app.StatusLabel.Text, 'boom');
             tc.verifyTrue(isRed(app.StatusLabel.FontColor));
             % the next run goes through (a quick one that stops at the tooth sets)
-            app.RunFcn = @gbd.run;
+            app.RunFcn = @cachedRun;
             setValue(app, 'planet_counts', 5);
             setValue(app, 'n_prop_rpm', 660);
             compute(app);
@@ -1698,7 +1720,7 @@ classdef AppTest < matlab.unittest.TestCase
             % of these callbacks that goes through clears it, the status of the run is back
             app = openApp(tc);
             enterStudy(app);
-            app.RunFcn = @(reg) undrawableEntry(gbd.run(reg), 2);   % entry 1 still draws
+            app.RunFcn = @(reg) undrawableEntry(cachedRun(reg), 2);   % entry 1 still draws
             compute(app);
             tc.assertTrue(~isempty(app.Result) && app.Result.ok, app.StatusLabel.Text);
             nodes = app.TraceTree.Children;
@@ -1725,14 +1747,14 @@ classdef AppTest < matlab.unittest.TestCase
             % view shows none, the error is the red status line, nothing escapes compute
             app = openApp(tc);
             enterStudy(app);
-            app.RunFcn = @(reg) brokenForTheFigures(gbd.run(reg));
+            app.RunFcn = @(reg) brokenForTheFigures(cachedRun(reg));
             compute(app);
             tc.verifyEmpty(app.Result);
             verifyErrorStatus(tc, app);
             verifyNoResultShown(tc, app);
             tc.verifyTrue(isComputeEnabled(app));
             goOn(app);
-            app.RunFcn = @gbd.run;
+            app.RunFcn = @cachedRun;
             compute(app);
             tc.verifyTrue(app.Result.ok);
         end
@@ -1755,7 +1777,7 @@ classdef AppTest < matlab.unittest.TestCase
             % status line, nothing escapes compute and the app goes on
             app = openApp(tc);
             enterStudy(app);
-            app.RunFcn = @(reg) undrawable(gbd.run(reg));
+            app.RunFcn = @(reg) undrawable(cachedRun(reg));
             compute(app);
             tc.verifyEqual(app.RunCount, 1);
             tc.verifyEmpty(app.Result);
@@ -1763,7 +1785,7 @@ classdef AppTest < matlab.unittest.TestCase
             verifyNoResultShown(tc, app);
             goOn(app);                                              % no view raises
             verifyNoResultShown(tc, app);
-            app.RunFcn = @gbd.run;                                  % a good run shows in full
+            app.RunFcn = @cachedRun;                                % a good run shows in full
             compute(app);
             res = app.Result;
             tc.assertTrue(res.ok);
@@ -1788,7 +1810,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.assertTrue(before.ok);
             shown = viewsOf(app);
             setValue(app, 'planet_counts', [3 4]);                  % another design: N = 4
-            app.RunFcn = @(reg) undrawable(gbd.run(reg));
+            app.RunFcn = @(reg) undrawable(cachedRun(reg));
             compute(app);
             tc.verifyEqual(app.RunCount, 2);
             tc.verifyEqual(app.Result, before);
@@ -1805,7 +1827,7 @@ classdef AppTest < matlab.unittest.TestCase
             tc.verifySubstring(kept.card, gbd.ui.str('ui_badge_stale', 'tr'));
             goOn(app);                                              % no view raises
             tc.verifyEqual(viewsOf(app).planets, before.R.best.t.N);
-            app.RunFcn = @gbd.run;                                  % a good run shows in full
+            app.RunFcn = @cachedRun;                                % a good run shows in full
             compute(app);
             res = app.Result;
             tc.assertTrue(res.ok);
@@ -1992,8 +2014,10 @@ end
 
 function app = openApp(tc, varargin)
 % A new app window, invisible, closed after the test; varargin as GearboxDesigner takes
-% it ('HistoryFile').
+% it ('HistoryFile'). It searches each set of inputs once in the session (cachedRun); a
+% test of the window's own run sets RunFcn to gbd.run.
 app = GearboxDesigner('Visible', 'off', varargin{:});
+app.RunFcn = @cachedRun;
 tc.addTeardown(@delete, app);
 end
 
@@ -2069,7 +2093,7 @@ t = tic;
 compute(app);
 seen('elapsed') = toc(t);
 seen('count') = app.RunCount; %#ok<NASGU> a handle: the caller reads it
-res = gbd.run(reg);
+res = cachedRun(reg);
 end
 
 function res = noteDialogThenRun(app, reg, seen, name, f)
@@ -2092,6 +2116,11 @@ f(code, k, K);
 seen('message') = d.Message; %#ok<NASGU> a handle: the caller reads it
 end
 
+function noteCall(calls, args)
+% The arguments of one call of a progress function, noted in calls (a containers.Map).
+calls(calls.Count + 1) = args; %#ok<NASGU> a handle: the caller reads it
+end
+
 function res = undrawableEntry(res, k)
 % A result whose trace entry k has a formula the interpreter cannot draw; the others draw.
 res.trace(k).formula_tex = '\notacommand{x}';
@@ -2107,7 +2136,7 @@ function res = breakWindowThenRun(app, reg)
 % Stands in for gbd.run: removes a part of the window every refresh writes (the status
 % line of step 1), then runs.
 delete(app.StepStatus(1));
-res = gbd.run(reg);
+res = cachedRun(reg);
 end
 
 function v = viewsOf(app)

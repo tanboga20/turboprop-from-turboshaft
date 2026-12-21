@@ -20,12 +20,12 @@ classdef FlatRatingParamsTest < matlab.unittest.TestCase
     end
 
     properties
-        Study             % the study's run, gbd.run(gbd.lib.studyCase())
+        Study             % the study's run, designCase('M1')
     end
 
     methods (TestClassSetup)
         function runStudy(tc)
-            tc.Study = gbd.run(gbd.lib.studyCase());
+            tc.Study = designCase('M1');
             tc.assertTrue(tc.Study.ok, tc.Study.message);
         end
     end

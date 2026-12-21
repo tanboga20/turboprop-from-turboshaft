@@ -1537,7 +1537,7 @@ classdef BlocksTest < matlab.unittest.TestCase
             tc.verifyEqual(rows, {'n_space', 100, '–'; 'n_ratio', 50, '–'; 'n_published', 40, '–'; ...
                 'n_assembly', 30, '–'; 'n_gap', 20, '–'; 'n_sets,N=3', 2, '–'; 'n_sets,N=4', 1, '–'; ...
                 'n_sets,N=5', 0, '–'});
-            E = gbd.run(gbd.lib.studyCase()).trace;
+            E = designCase('M1').trace;
             for id = {'layout.shafts', 'layout.bearings', 'layout.critical', 'mass'}
                 [tr, en] = gbd.arch.entries.stepReference(id{1});
                 tc.verifyEqual({tr, en}, {entryOf(E, id{1}).reference_tr, entryOf(E, id{1}).reference_en}, id{1});

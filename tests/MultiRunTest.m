@@ -13,14 +13,14 @@ classdef MultiRunTest < matlab.unittest.TestCase
 %   this version reads.
 
     properties
-        Forced      % gbd.run(gbd.lib.studyCase()): the study, a forced M1 run
+        Forced      % designCase('M1'): the study, a forced M1 run
         ForcedTime  % its run time [s]
     end
 
     methods (TestClassSetup)
         function runTheStudy(tc)
             t = tic;
-            tc.Forced = gbd.run(gbd.lib.studyCase());
+            tc.Forced = designCase('M1');
             tc.ForcedTime = toc(t);
         end
     end

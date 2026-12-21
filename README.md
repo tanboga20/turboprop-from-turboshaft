@@ -68,7 +68,7 @@ GearboxDesigner    % uygulamayı açar
 
 **Gereksinim:** MATLAB R2023b. Araç kutusu ve internet bağlantısı gerekmez.
 
-**Testler:** `run_tests` bütün testleri (900'ü aşkın test) çalıştırır ve bir test geçmezse hata verir; tam paket yaklaşık 1 saat 55 dakika sürer (15 Aralık 2026 ölçümü: 6.833 s). `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir; `make_validation` doğrulama kaydını ve etiketleri yeniden yazar.
+**Testler:** `run_tests` bütün testleri (900'ü aşkın test) çalıştırır ve bir test geçmezse hata verir; tam paket yaklaşık 1 saat 35 dakika sürer (21 Aralık 2026, sınıfların toplamı: 5.632 s). `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir; `make_validation` doğrulama kaydını ve etiketleri yeniden yazar.
 
 **Deneme .exe (Windows).** Derlemek için MATLAB Compiler gerekir (uygulamanın kendisi gerektirmez): MATLAB'da depo klasöründe `build_exe` `out/exe/GearboxDesigner.exe` dosyasını yazar; `out/` depoya girmez, .exe dağıtılmaz. MATLAB R2023b kurulu ve kurulum klasöründeki `runtime\win64` PATH'te olan bir bilgisayarda (`where.exe mclmcrrt23_2.dll` bunu gösterir) .exe çift tıklanınca ayrı bir MATLAB Runtime kurmadan açılır; yanında bir komut penceresi de açılır. MATLAB R2023b'si olmayan bir bilgisayarda ücretsiz MATLAB Runtime R2023b gerekir; bu yol denenmedi. Kurulum paketi ve indirme sayfası yol haritasında.
 
@@ -82,6 +82,7 @@ GearboxDesigner    % uygulamayı açar
 - Sabit kabullerin ölçeklenmesi: T700 çalışmasından alınan sabit kabullerin (1P momenti, yatak açıklıkları, görev ve itki spektrumu, aksesuar kütlesi) motora göre ölçeklenmesi.
 - Pervane ataleti tahmini.
 - "FEA ile doğrula": seçilen tasarımın sonlu eleman analiziyle doğrulanması.
+- Burulma dinamiği: seçilen tasarımın burulma titreşimi ve ani yüklere yanıtı (isteğe bağlı, Simscape Driveline ile).
 - Paketleme: kurulum paketi (.mlappinstall), .exe ve indirme sayfası.
 
 **Yöntem notu:** gereksinimler ve kararlar Hamit Tanboğa'ya aittir. Boyutlandırma testlerle doğrulanır (`tests/` klasörü, `run_tests`); bunların arasında önceki projenin doğrulanmış Faz 1 aramasıyla birebir karşılaştırma ve doğrulama kaydının yayımlanmış dişli kutularıyla denetimi de vardır. FEA (T700) aracındaki sonlu eleman sonuçları uygulamaya alınmadan önce bağımsız olarak denetlendi: denetim notları her kartta, gösterilmeyen sonuçların gerekçeleri araçtaki listede, kaynaklar [data/fea_t700/KAYNAK.md](data/fea_t700/KAYNAK.md) dosyasında.
@@ -140,7 +141,7 @@ GearboxDesigner    % opens the app
 
 **Requirements:** MATLAB R2023b. No toolbox or internet connection is needed.
 
-**Tests:** `run_tests` runs every test (over 900) and raises an error if one fails; the full suite takes about 1 h 55 min (measured 15 Dec 2026: 6,833 s). `make_screenshots` makes the screenshots above again; `make_validation` writes the validation record and the labels again.
+**Tests:** `run_tests` runs every test (over 900) and raises an error if one fails; the full suite takes about 1 h 35 min (21 Dec 2026, the sum of its classes: 5,632 s). `make_screenshots` makes the screenshots above again; `make_validation` writes the validation record and the labels again.
 
 **Trial .exe (Windows).** Building it needs MATLAB Compiler (the app itself does not): in MATLAB, in the repository folder, `build_exe` writes `out/exe/GearboxDesigner.exe`; `out/` is not part of the repository and the .exe is not distributed. On a computer with MATLAB R2023b installed and the `runtime\win64` folder of the installation on the PATH (`where.exe mclmcrrt23_2.dll` shows it), a double click opens the .exe without a separate MATLAB Runtime; a command window opens beside it. A computer without MATLAB R2023b needs the free MATLAB Runtime R2023b; this has not been tried. The installer and the download page are on the roadmap.
 
@@ -154,6 +155,7 @@ GearboxDesigner    % opens the app
 - Scaling of the fixed assumptions: the fixed assumptions taken from the T700 study (1P moment, bearing spans, duty and thrust spectrum, accessory mass) scaled to the engine.
 - Propeller inertia estimate.
 - "Verify with FEA": the selected design checked by a finite-element analysis.
+- Torsional dynamics: the torsional vibration of the selected design and its response to sudden loads (optional, with Simscape Driveline).
 - Packaging: an installer (.mlappinstall), the .exe and a download page.
 
 **Method note:** the requirements and decisions are Hamit Tanboğa's. The sizing is verified by tests (the `tests/` folder, `run_tests`), among them an exact comparison with the earlier project's verified Phase 1 search and a check of the validation record against the published gearboxes. The finite-element results of the FEA (T700) tool were audited independently before they were included: the audit notes are on each card, the reasons for the results not shown in the tool's list and the sources in [data/fea_t700/KAYNAK.md](data/fea_t700/KAYNAK.md).

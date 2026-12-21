@@ -1,7 +1,7 @@
 classdef MainSelfTest < matlab.unittest.TestCase
 %MAINSELFTEST The entry point of the trial executable, GearboxDesignerMain, run in MATLAB.
 %   The class setup computes the study once through the script path,
-%   ref = gbd.run(gbd.lib.studyCase()), counts the open figures and runs the self-test
+%   ref = designCase('M1'), counts the open figures and runs the self-test
 %   of the executable in this MATLAB session, GearboxDesignerMain('--selftest', f), f a
 %   JSON file in a temporary folder. The tests check the study inputs of
 %   gbd.lib.studyCase (the 36 non-derived inputs in definition order, the three optional
@@ -12,7 +12,7 @@ classdef MainSelfTest < matlab.unittest.TestCase
 %   the built one.
 
     properties
-        Ref     % gbd.run(gbd.lib.studyCase())
+        Ref     % designCase('M1')
         Open    % figures open before the self-test
         File    % the JSON file of the self-test
         J       % what GearboxDesignerMain('--selftest', File) returned
@@ -20,7 +20,7 @@ classdef MainSelfTest < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function runSelftest(tc)
-            tc.Ref = gbd.run(gbd.lib.studyCase());
+            tc.Ref = designCase('M1');
             tc.Open = numel(findall(groot, 'Type', 'figure'));
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             tc.File = fullfile(folder, 'selftest.json');
@@ -71,7 +71,7 @@ end
 
 function F = verifySelftestJson(tc, file, ref)
 % The JSON file of a self-test: its fields in order, every one of the eight checks
-% passed, the results of the study (ref = gbd.run(gbd.lib.studyCase())): 78,71 kg and
+% passed, the results of the study (ref = designCase('M1')): 78,71 kg and
 % [2054 3158 521] valid designs, the counts of the FEA set (10 items, 18 results not
 % shown) and the tools of the menu: those of the catalog in menu order, the 3-D view
 % and at least one calculator among them.

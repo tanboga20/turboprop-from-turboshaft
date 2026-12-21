@@ -15,7 +15,7 @@ classdef WorkbookTest < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function runStudy(tc)
-            tc.Study = gbd.run(gbd.lib.studyCase());
+            tc.Study = designCase('M1');
         end
     end
 

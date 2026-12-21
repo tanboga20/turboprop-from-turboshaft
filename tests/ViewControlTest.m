@@ -40,8 +40,8 @@ classdef ViewControlTest < matlab.unittest.TestCase
 
     properties
         App         % the hidden window, shared by the tests
-        M4          % gbd.run(archCase('M4', 9000, 1500))
-        Study       % gbd.run(gbd.lib.studyCase())
+        M4          % designCase('M4')
+        Study       % designCase('M1')
         M2          % the lower-speed case of M2 (M2Test): two planetary stages on the axis
         Failed      % gbd.run(archCase('M4', 14250, 1500, 'planet_counts', 5)): no design
         Frame       % the window's own ViewFrameFcn
@@ -54,8 +54,8 @@ classdef ViewControlTest < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function openWindow(tc)
-            tc.M4 = gbd.run(archCase('M4', 9000, 1500));
-            tc.Study = gbd.run(gbd.lib.studyCase());
+            tc.M4 = designCase('M4');
+            tc.Study = designCase('M1');
             tc.M2 = gbd.run(archCase('M2', 15000, 1000, 'P_TO_kW', 559.3, 'P_MC_kW', 559.3, 'D_prop_m', 2.362, ...
                 'n_cruise_pct', 85));
             tc.Failed = gbd.run(archCase('M4', 14250, 1500, 'planet_counts', 5));

@@ -1,6 +1,6 @@
 classdef GuideTest < matlab.unittest.TestCase
 %GUIDETEST The guide of each calculation trace step: purpose, method, numbers, meaning, next step, assumptions.
-%   The class setup runs the study (gbd.run(gbd.lib.studyCase()), a forced M1 run), the
+%   The class setup runs the study (designCase, a forced M1 run), the
 %   coaxial case of M4 (archCase('M4', 9000, 1500)), the lower-speed case of M2 (the
 %   PT6A's power and ratio at 15,000 rpm, where its roller planet bearings pass; forced,
 %   and automatic on a coaxial axis, where M2 is the one candidate of the real catalog),
@@ -24,8 +24,8 @@ classdef GuideTest < matlab.unittest.TestCase
 %   with its symbols typeset; and the source and texts of the gear steel grade.
 
     properties
-        Study   % gbd.run(gbd.lib.studyCase()): the study, a forced M1 run
-        Coax    % gbd.run(archCase('M4', 9000, 1500)): the coaxial case, a forced M4 run
+        Study   % designCase('M1'): the study, a forced M1 run
+        Coax    % designCase('M4'): the coaxial case, a forced M4 run
         Two     % the lower-speed case of M2, a forced M2 run (two planetary stages)
         TwoAuto % the same case as an automatic run on a coaxial axis: M2 its one candidate
         Offset  % the offset case of M0, a forced M0 run (one helical stage, the gear on the propeller shaft)
@@ -38,8 +38,8 @@ classdef GuideTest < matlab.unittest.TestCase
 
     methods (TestClassSetup)
         function runTheCases(tc)
-            tc.Study = gbd.run(gbd.lib.studyCase());
-            tc.Coax = gbd.run(archCase('M4', 9000, 1500));
+            tc.Study = designCase('M1');
+            tc.Coax = designCase('M4');
             two = {'M2', 15000, 1000, 'P_TO_kW', 559.3, 'P_MC_kW', 559.3, 'D_prop_m', 2.362, 'n_cruise_pct', 85};
             tc.Two = gbd.run(archCase(two{:}));
             tc.TwoAuto = gbd.run(archCase(two{:}, 'architecture', 'auto'));

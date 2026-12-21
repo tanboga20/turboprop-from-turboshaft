@@ -40,10 +40,11 @@ FONTS = ['mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathbb|boldsymbol|text|text
 FUNCTIONS = ['arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|exp|ln|lg|log|' ...
     'det|gcd|min|max|sup|inf|lim'];
 % what starts a factor: a parenthesis, a bracket, a name, a number or a command that is
-% no sign, space or closing delimiter
+% no sign, space or closing delimiter (\right, \bigr, a \big before a closing one)
 FACTOR = ['(?=[\(\[A-Za-z0-9]|\\(?!(?:right|quad|qquad|le|leq|ge|geq|ne|neq|in|notin|cdot|' ...
     'times|pm|mp|approx|vee|wedge|Leftrightarrow|Rightarrow|Leftarrow|leftrightarrow|' ...
-    'rightarrow|to|leftarrow|ldots|cdots|dots|rceil|rfloor)(?![a-zA-Z]))[a-zA-Z])'];
+    'rightarrow|to|leftarrow|ldots|cdots|dots|rceil|rfloor|' ...
+    '[Bb]igg?(?:r|(?= *(?:[\)\]' CLOSE ']|\\r(?:ceil|floor)))))(?![a-zA-Z]))[a-zA-Z])'];
 
 s = char(tex);
 s = regexprep(s, '(?<=\d)\{,\}(?=\d)', '.');    % a decimal comma written for TeX: localized below
@@ -72,8 +73,9 @@ s = regexprep(s, '\\arg\s*\\(min|max)(?![a-zA-Z])', 'arg$1');
 s = regexprep(s, '\\sum_', 'Σ');
 s = regexprep(s, '\\prod_', '∏');
 s = regexprep(s, '(?<![\w\\])(\\?)(argmin|argmax|min|max)_(\w+)', '$2$3');
-% a function by its name, set apart from a name before and after it
-s = regexprep(s, ['(?<=[\w\)\]])\\(' FUNCTIONS ')(?![a-zA-Z])'], ' \\$1');
+% a function by its name, set apart from a name before and after it, but not from the
+% underscore of a subscript it begins: T_max
+s = regexprep(s, ['(?<=[\w\)\]])(?<!_)\\(' FUNCTIONS ')(?![a-zA-Z])'], ' \\$1');
 s = regexprep(s, ['\\(' FUNCTIONS ')(?![a-zA-Z]) *(?=[A-Za-z0-9\\])'], '$1 ');
 s = regexprep(s, ['\\(' FUNCTIONS ')(?![a-zA-Z])'], '$1');
 % the Greek letters, Δ run on to what follows

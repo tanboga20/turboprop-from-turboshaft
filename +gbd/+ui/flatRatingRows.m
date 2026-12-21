@@ -20,11 +20,11 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %             inward (gbd.ui.rangeDigits), as the engine's banner shows them; three for
 %             the temperatures; five otherwise
 %     number  the number a text of the row is written from, for a reader that writes
-%             numbers its own way (the HTML report, with a decimal point): the offset
-%             from ISA [°C] of the hottest day a rating holds, which its value writes,
-%             and the power the engine gives on the hottest day [kW], which its none
-%             text writes when the engine falls short (flat_none_insufficient); NaN for
-%             the other rows
+%             numbers its own way (the HTML report, with a decimal point), to be rounded
+%             as round says: the offset from ISA [°C] of the hottest day a rating holds,
+%             which its value writes, and the power the engine gives on the hottest day
+%             [kW], which its none text writes when the engine falls short
+%             (flat_none_insufficient); NaN for the other rows
 %   The hottest day a rating holds is a text, ISA+20 °C or ISA−25 °C below ISA
 %   (gbd.ui.isaText, three digits rounded down), as the engine's banner writes it.
 %   in this order: the state (flat_status_*), the hottest day above ISA and the power the
@@ -74,7 +74,7 @@ if isnan(R.T_corner_new_dT)
     add('flat_row_corner_new', NaN, '°C', chosen, 'down');
 else                                       % a day below ISA as ISA−25 °C, as the banner writes it
     add('flat_row_corner_new', gbd.ui.isaText(R.T_corner_new_dT, @(y) gbd.ui.fmt(y, lang, ...
-        'Significant', 3, 'Round', 'down')), '', '', 'nearest', R.T_corner_new_dT);
+        'Significant', 3, 'Round', 'down')), '', '', 'down', R.T_corner_new_dT);
 end
 add('flat_row_takeoff_torque', value('T_TO_Nm'), 'N·m', notGiven);
 add('flat_row_torque_limit', value('T_lim_rated_Nm'), 'N·m', notGiven);

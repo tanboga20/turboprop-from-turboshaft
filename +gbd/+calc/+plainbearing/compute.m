@@ -25,8 +25,9 @@ function out = compute(in)
 %   (on pb_feed without pressure), the Reynolds number on psi_pm (the largest clearance that
 %   keeps Re at or below Re_cr), on the faster of nJ_rpm and nB_rpm when no clearance the
 %   page takes does (the largest such speed), and on both when neither alone does. Both
-%   limits are the heat balance's own (laminarLimit): entered as shown, they pass. The
-%   headline is h_min [µm].
+%   limits are the heat balance's own (laminarLimit): entered as shown, they pass. At the
+%   least clearance only the speed is left, and when no lower one passes the warning says
+%   so. The headline is h_min [µm].
 %   Every text comes from data/strings/plainbearing.csv.
 
 RHO = 974.9;       % kg/m³, Eastman Turbo Oil 2380 at 15 °C (its data sheet): the Reynolds number
@@ -267,29 +268,43 @@ if strcmp(checks(4).state, 'finding')
     % of the clearance, down to the least the page takes; when none passes, of the faster of
     % the shaft's and the bush's speed (U ∝ |n_J - n_B|), searched down to a tenth of the
     % speed at the same viscosity; when none passes either (the slower film no longer
-    % carries the load), the two have to come down together
+    % carries the load, or its heat balance has no state), the two have to come down
+    % together. A clearance already at the least cannot: then no way was found, and the
+    % warning says that
     least = def.psi_pm.lo;
+    tightest = in.psi_pm <= least;
     [fast, slow, omega] = deal('nJ_rpm', 'nB_rpm', 'omegaJ');
     if in.nB_rpm > in.nJ_rpm
         [fast, slow, omega] = deal('nB_rpm', 'nJ_rpm', 'omegaB');
     end
-    clearances = logspace(log10(in.psi_pm), log10(least), 40);
-    clearances(end) = least;
-    psiTo = laminarLimit(@(x) excess(p, 'psi', shown(x) / 1000), clearances);
+    psiTo = NaN;
+    if ~tightest
+        clearances = logspace(log10(in.psi_pm), log10(least), 40);
+        clearances(end) = least;
+        psiTo = laminarLimit(@(x) excess(p, 'psi', shown(x) / 1000), clearances);
+    end
     speed = @(share) in.(slow) + share * (in.(fast) - in.(slow));
+    lowest = ReCr / Re / 10;
     shareTo = NaN;
     if isnan(psiTo)
         shareTo = laminarLimit(@(x) excess(p, omega, 2 * pi * shown(speed(x)) / 60), ...
-            logspace(0, log10(ReCr / Re / 10), 60));
+            logspace(0, log10(lowest), 60));
     end
-    field = 'psi_pm';
+    field = fast;
     if ~isnan(psiTo)
+        field = 'psi_pm';
         action = say('plainbearing_laminar_action', label.psi_pm, about(psiTo), least, label.(fast));
     elseif ~isnan(shareTo)
-        field = fast;
-        action = say('plainbearing_laminar_speed_action', label.(fast), about(speed(shareTo)), ...
+        key = 'plainbearing_laminar_speed_action';
+        if tightest
+            key = 'plainbearing_laminar_speed_least_action';
+        end
+        action = say(key, label.(fast), about(speed(shareTo)), label.psi_pm, least);
+    elseif tightest
+        action = say('plainbearing_laminar_none_action', label.(fast), about(speed(lowest)), ...
             label.psi_pm, least);
     else
+        field = 'psi_pm';
         action = say('plainbearing_laminar_both_action', label.psi_pm, least, label.(fast));
     end
     warnings(end + 1) = gbd.calc.warn('plainbearing_laminar', field, 'warning', ...

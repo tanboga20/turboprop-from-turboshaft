@@ -98,6 +98,7 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(laminarState(in, 'psi_pm', lo), 'finding');
             w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
             directed(tc, w, 'azaltın', 'decrease', lo);
+            tc.verifySubstring(w.action_en, 'the clearance alone does not suffice');
             n = atItsLimit(tc, in, w, 'rpm');
             tc.verifyGreaterThan(n, in.nJ_rpm * c.limit / c.value);
             tc.verifyEqual(n, 829);
@@ -187,6 +188,45 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(w.action_tr, ['onunla birlikte ' speed.label_tr ': azaltın']);
             tc.verifySubstring(w.action_en, ['decrease ' speed.label_en ' with it']);
             tc.verifyEmpty(regexp(w.action_en, 'to about', 'once'));
+        end
+
+        function testLaminarAdviceAtTheLeastClearance(tc)
+            % at the least clearance the page takes only the speed is left: no text asks for
+            % a smaller clearance, and each says that the clearance is already at its least
+            S = gbd.calc.plainbearing.spec();
+            in = gbd.calc.defaults(S);
+            lo = S.inputs(strcmp({S.inputs.id}, 'psi_pm')).lo;
+
+            % 400 x 300 mm at 10,000 rpm and 100 kN: a lower speed passes
+            [in.D_mm, in.B_mm, in.nJ_rpm, in.F_N, in.psi_pm] = deal(400, 300, 10000, 1e5, lo);
+            out = gbd.calc.plainbearing.compute(in);
+            tc.assertEqual(checkOf(out, 'laminar').state, 'finding');
+            w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
+            tc.verifyEqual(atItsLimit(tc, in, w, 'rpm'), 2813);
+            tc.verifySubstring(w.action_en, 'is already at its least (0.3 ‰)');
+            tc.verifySubstring(w.action_tr, 'zaten en küçük değerinde (0,3 ‰)');
+            tc.verifyEmpty(strfind(w.action_en, 'does not suffice'));
+
+            % the same bearing at 200 kN, fed at 55 °C, the load turning with the shaft: a
+            % slower shaft raises omega_h = |omega_J - 2 omega_F|, and below about 6000 rpm
+            % the heat balance has no state. No lower speed passes: the text says so with
+            % the lowest speed tried, a tenth of n Re_cr/Re, and asks for no decrease
+            [in.F_N, in.nF_rpm, in.Ten_C, in.pen_MPa, in.dL_mm] = deal(2e5, 10000, 55, 0.2, 4);
+            out = gbd.calc.plainbearing.compute(in);
+            c = checkOf(out, 'laminar');
+            tc.assertEqual(c.state, 'finding');
+            lowest = floor(in.nJ_rpm * c.limit / c.value / 10);
+            tc.verifyEqual(lowest, 186);
+            for n = [9000 7000 5000 3000 1000 500 lowest]
+                tc.verifyNotEqual(laminarState(in, 'nJ_rpm', n), 'pass', sprintf('n %g', n));
+            end
+            w = theWarning(tc, out, 'nJ_rpm', 'plainbearing_laminar', 'warning');
+            tc.verifySubstring(w.action_en, ['no lower speed was found that brings the Reynolds number to its limit ' ...
+                '(the lowest speed tried is about 186 rpm)']);
+            tc.verifySubstring(w.action_tr, 'daha düşük bir devir bulunamadı (denenen en düşük devir yaklaşık 186 rpm)');
+            tc.verifySubstring(w.action_en, 'is already at its least (0.3 ‰)');
+            tc.verifySubstring(w.action_tr, 'zaten en küçük değerinde (0,3 ‰)');
+            tc.verifyEmpty(regexp([w.action_en ' ' w.action_tr], 'decrease|azalt', 'once'));
         end
 
         function testNumbersFollowTheLanguage(tc)

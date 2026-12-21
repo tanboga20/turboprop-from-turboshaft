@@ -920,7 +920,7 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             e = checkOf(at, 'eps_alpha');
             tc.verifyEqual(e.state, 'finding');
             for L = {'tr', 'en'}
-                tc.verifySubstring(w.(['action_' L{1}]), gbd.ui.fmt(e.value, L{1}));
+                tc.verifySubstring(w.(['action_' L{1}]), gbd.ui.fmt(e.value, L{1}, 'Round', 'down'));
             end
             % there the contact ratio's warning sends the tip back down, into the clash
             back = onlyWarning(tc, at, 'gearpair_eps_low', 'da2_mm', 'warning');
@@ -940,6 +940,20 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual({checkOf(out, 'trochoid2').state, checkOf(out, 'eps_alpha').state}, ...
                 {'pass', 'pass'});
             tc.verifyEmpty(out.warnings(ismember({out.warnings.code}, {'gearpair_trochoid', 'gearpair_eps_low'})));
+            % 16/19 at alpha_n 25° and beta 25°, m 3.5: the tip that clears the tips leaves
+            % eps_alpha about 0.999998. The text rounds it down: rounded to the nearest it
+            % would say "down to 1, below 1"
+            pair = struct('pair_type', 'internal', 'z1', 16, 'z2', 19, 'mn_mm', 3.5, 'alphan_deg', 25, ...
+                'beta_deg', 25, 'x1', 0, 'x2', 0);
+            w = onlyWarning(tc, computeWith(S, pair), 'gearpair_trochoid', 'z2', 'warning');
+            t = regexp(w.action_en, '([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            pair.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            e = checkOf(computeWith(S, pair), 'eps_alpha').value;
+            tc.verifyLessThan(e, 1);
+            tc.verifyEqual(gbd.ui.fmt(e, 'en'), '1');
+            tc.verifySubstring(w.action_en, 'contact ratio down to 0.99999, below 1');
+            tc.verifySubstring(w.action_tr, 'kavrama oranını 0,99999 değerine');
         end
 
         function testZeroTorqueIsNotEvaluated(tc)

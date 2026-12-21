@@ -166,7 +166,8 @@ if internal && R.trochoid < 0
     % tip diameter, up to its root circle) or a larger tooth difference. The larger tip
     % shortens the path of contact: when the tip that clears the tips, entered as shown,
     % leaves eps_alpha below 1, the contact ratio's warning would send it back down, so
-    % the warning asks for more teeth on the ring instead
+    % the warning asks for more teeth on the ring instead (that eps_alpha rounded down:
+    % one just below 1 must not read as 1)
     da2 = tipAt(R.pair, 2, 'trochoid');
     epsAt = NaN;
     if isfinite(da2)
@@ -179,7 +180,7 @@ if internal && R.trochoid < 0
             {label.da2_mm, rounded(da2, 'up')});
     elseif isfinite(epsAt)
         W(end + 1) = warnOf('gearpair_trochoid', 'z2', 'warning', {R.trochoid}, ...
-            {label.z2, rounded(da2, 'up'), epsAt}, 'gearpair_trochoid_eps_action');
+            {label.z2, rounded(da2, 'up'), rounded(epsAt, 'down')}, 'gearpair_trochoid_eps_action');
     else
         W(end + 1) = warnOf('gearpair_trochoid', 'z2', 'warning', {R.trochoid}, ...
             {label.z2}, 'gearpair_trochoid_teeth_action');

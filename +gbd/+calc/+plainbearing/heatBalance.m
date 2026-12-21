@@ -61,6 +61,11 @@ HALVINGS = 40;     % halvings of a step that leaves the film
 
 force = strcmp(p.feed, 'force_feed');
 K = gbd.calc.plainbearing.characteristics(p.B / p.D);
+% the interpolants of the table, built once for every state of the film: the advice on the
+% Reynolds number asks for about a hundred balances
+K.epsOf = pchip(log(K.So), K.eps);
+K.betaOf = pchip(K.eps, K.beta_deg);
+K.Q3of = pchip(K.eps, K.Q3);
 if force
     cool = p.Ten;
 else
@@ -145,12 +150,12 @@ if ~(psi > 0) || ~(So <= K.So(end)) || ~isfinite(So)
     return
 end
 if So >= K.So(1)
-    e = pchip(log(K.So), K.eps, log(So));
+    e = ppval(K.epsOf, log(So));
 else
     e = K.eps(1) * So / K.So(1);
 end
-beta = pchip(K.eps, K.beta_deg, e);
-Q3s = pchip(K.eps, K.Q3, e);
+beta = ppval(K.betaOf, e);
+Q3s = ppval(K.Q3of, e);
 s.eps = e;
 s.beta_deg = beta;
 s.hmin = p.D * psi * (1 - e) / 2;

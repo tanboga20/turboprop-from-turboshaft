@@ -44,7 +44,7 @@ else
     b = 'ISO 6336-3:2019, ';
     bending = {
         'Y_beta',     'Y_\beta',             r.Y_beta,                '–',   'Y_beta',     [b '(66), (67)']
-        'eps_alphan', '\epsilon_{\alpha n}', r.eps_alphan,            '–',   'eps_alphan', [b '(15), (17)']
+        'eps_alphan', '\epsilon_{αn}',       r.eps_alphan,            '–',   'eps_alphan', [b '(15), (17)']
         'f_eps',      'f_\epsilon',          r.f_eps,                 '–',   'f_eps',      [b '(10)–(14)']
         };
     for k = 1:2 - internal
@@ -73,7 +73,7 @@ else
         sigma2];
 end
 safety = {
-    'Y_X',      'Y_X',               YX,          '–',   'Y_X',      'ISO 6336-3:2019, YX (case-hardened steel)'
+    'Y_X',      'Y_X',               YX,          '–',   'Y_X',      'ISO 6336-3:2019, YX'
     'S_F1',     'S_{F1}',            r.S_F1,      '–',   'S_F_YX',   'ISO 6336-3:2019, (1), (5)'
     'S_F2',     'S_{F2}',            r.S_F2,      '–',   'S_F_YX',   'ISO 6336-3:2019, (2), (5)'
     'S_H_st',   'S_{H,st}',          rs.S_H,      '–',   'S_H_st',   'ISO 6336-2:2019, (1), (2)'

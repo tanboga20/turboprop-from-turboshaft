@@ -432,8 +432,8 @@ part_M3_m_gear_4;Çıkış çarkı (pervane milinde);Output gear (on the propell
 cause_offset;%s = %s mm → düşürün: en çok %s mm (boşluk, açı ve fazlama kurallarını sağlayan en büyük eksen kaçıklığı).;%s = %s mm → decrease it: at most %s mm (the largest axis offset that meets the clearance, angle and phasing rules).
 val_no_data;veri yok;no data
 val_no_stage_ratio;yayımlanmış kademe oranı yok;no published stage ratio
-val_free_rank;serbest koşu (mimari otomatik, eksen farketmez): %s sırası %d, %d aday sıralandı;free run (architecture automatic, either axis): %s ranks %d, %d candidates ranked
-val_free_unranked;serbest koşu (mimari otomatik, eksen farketmez): %s sıralanmadı: %s;free run (architecture automatic, either axis): %s is not ranked: %s
+val_free_rank;serbest koşu (mimari otomatik, eksen fark etmez): %s sırası %d, %d aday sıralandı;free run (architecture automatic, either axis): %s ranks %d, %d candidates ranked
+val_free_unranked;serbest koşu (mimari otomatik, eksen fark etmez): %s sıralanmadı: %s;free run (architecture automatic, either axis): %s is not ranked: %s
 val_ranked;sıralanan adaylar, sırasıyla: %s;the candidates ranked, in order: %s
 val_none;yok;none
 val_free_pass;gerçek mimari %s ilk ikide;the real architecture %s is among the first two

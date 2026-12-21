@@ -81,6 +81,15 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(C(6).reason_en, 'pinion cutter');
             % a pair outside ISO 6336-1:2019, Clause 1 is not rated, without backlash too
             tc.verifySubstring(C(2).reason_en, 'no backlash');
+            % the scope agrees with the checks: the trochoid interference of an internal
+            % pair is checked (one row says so), so no row puts it outside the scope
+            P = S.panels;
+            tc.verifyEmpty(P.scope_en(contains(P.scope_en, 'Secondary interference')));
+            tc.verifyEmpty(P.scope_tr(contains(P.scope_tr, 'ikincil girişim')));
+            tc.verifyNumElements(P.scope_en(contains(P.scope_en, '(trochoid interference) is checked')), 1);
+            tc.verifyNumElements(P.scope_tr(contains(P.scope_tr, '(trokoid girişimi) denetlenir')), 1);
+            % no subscript digit (Kst T1, as the method rows write it)
+            tc.verifyEmpty(regexp(strjoin([P.scope_tr, P.scope_en]), '[₀-₉]', 'match'));
         end
 
         function testSymbolsAndCitations(tc)
@@ -742,6 +751,40 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
                     end
                 end
             end
+            % the row's source is a citation, free of words (the method names the steel)
+            src = @(o, id) o.rows(strcmp({o.rows.id}, id)).source;
+            tc.verifyEqual(src(out, 'Y_X'), 'ISO 6336-3:2019, YX');
+            % the design rates with Y_X = 1 at every module (legacy iso6336_lite, its own
+            % rating, which the design's path of this page takes and then multiplies by Y_X):
+            % at 8 mm the design's S_F is 1/0.97 times the page's, about 3 % higher, and
+            % the static ones agree. The scope says so, the coverage and the how-to too
+            in = gbd.calc.defaults(S);
+            [in.mn_mm, in.b_mm, in.root_method] = deal(8, 3 * 2.25 * 8, 'design');
+            out = gbd.calc.gearpair.compute(in);
+            [f, fs] = factorsOf(in);
+            g = gear_geometry(in.z1, in.z2, in.mn_mm, in.beta_deg, in.b_mm, false, in.alphan_deg);
+            r = iso6336_lite(g, in.T1_Nm, in.n1_rpm, f);
+            rs = iso6336_lite(g, in.Kst * in.T1_Nm, in.n1_rpm, fs);
+            for n = {'1', '2'}
+                tc.verifyEqual(r.(['S_F' n{1}]) / rowValue(out, ['S_F' n{1}]), 1 / 0.97, 'RelTol', 1e-12, n{1});
+                tc.verifyEqual(rowValue(out, ['S_F' n{1} '_st']), rs.(['S_F' n{1}]), 'RelTol', 1e-12, n{1});
+            end
+            tc.verifyEqual(round(100 * (1 / 0.97 - 1)), 3);
+            panels = S.panels;
+            tc.verifyNumElements(panels.scope_en(contains(panels.scope_en, 'YX = 1 at every module') ...
+                & contains(panels.scope_en, 'about 3 % at 8 mm')), 1);
+            tc.verifyNumElements(panels.scope_tr(contains(panels.scope_tr, 'her modülde YX = 1') ...
+                & contains(panels.scope_tr, '8 mm''de yaklaşık %3')), 1);
+            C = S.coverage;
+            tc.verifyFalse(contains(C(3).reason_en, 'YX 1'));
+            tc.verifySubstring(C(3).reason_en, 'YX follows ISO 6336-3 (case-hardened steel) on both methods');
+            tc.verifySubstring(C(3).reason_tr, 'tasarım ise her modülde 1 alır');
+            for L = {'tr', 'en'}
+                take = gbd.ui.str('gearpair_howto_5', L{1});
+                tc.verifySubstring(take, 'YX');
+                tc.verifySubstring(gbd.ui.str('gearpair_src_root_method', L{1}), 'YX');
+            end
+            tc.verifySubstring(gbd.ui.str('gearpair_howto_5', 'en'), 'above mn = 5 mm the bending safeties come out lower');
             % the planetary stage: the same factor on its rated bending safeties
             P = gbd.calc.planetary.spec();
             in = gbd.calc.defaults(P);
@@ -752,6 +795,11 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             out = gbd.calc.planetary.compute(in);
             gbd.calc.validateOut(out, P);
             tc.verifyEqual(rowValue(out, 'Y_X'), 0.97, 'AbsTol', 1e-12);
+            tc.verifyEqual(src(out, 'Y_X'), 'ISO 6336-3:2019, YX');
+            % its how-to names the bending safeties above 5 mm among what differs from the trace
+            line = P.panels.howto_en(contains(P.panels.howto_en, 'Take from the design'));
+            tc.verifyNumElements(line, 1);
+            tc.verifySubstring(line{1}, 'above m = 5 mm, the bending safeties');
             % the sun, gear 1 of the sun-planet mesh: sigma_Flim 500, Y_NT 0.85, Y_M 1
             tc.verifyEqual(rowValue(out, 'S_F1_sp') * rowValue(out, 'sigma_F1_sp'), ...
                 2 * 500 * 0.85 * 0.97, 'RelTol', 1e-12);
@@ -828,17 +876,10 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             k = checkOf(out, 'trochoid2');
             tc.verifyEqual(k.state, 'finding');
             tc.verifyEqual(k.value, c, 'AbsTol', 1e-9);
-            % an interference: the strength is not rated
+            % an interference: the strength is not rated (the advice: the next test)
             s = checkOf(out, 'S_H');
             tc.verifyEqual(s.state, 'not_evaluated');
             tc.verifySubstring(s.reason_en, 'interference');
-            % the ring's tip that clears it, rounded up, passes
-            w = onlyWarning(tc, out, 'gearpair_trochoid', 'da2_mm', 'warning');
-            tc.verifySubstring(w.action_en, 'increase');
-            da2 = regexp(w.action_en, 'at least ([\d.,]+) mm', 'tokens', 'once');
-            out2 = computeWith(S, struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, ...
-                'beta_deg', 0, 'x1', 0, 'x2', 0, 'da2_mm', gbd.ui.parseNum(da2{1}, 'en')));
-            tc.verifyEqual(checkOf(out2, 'trochoid2').state, 'pass');
             % KHK's own internal pair 16/24, x2 0.516 and a pair of a large tooth difference
             % keep clear
             out = computeWith(S, struct('pair_type', 'internal', 'z1', 16, 'z2', 24, 'mn_mm', 3, ...
@@ -849,6 +890,70 @@ classdef GearPairCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(checkOf(out, 'trochoid2').state, 'pass');
             % an external pair has no such check
             tc.verifyFalse(any(strcmp({computeWith(S, struct()).checks.id}, 'trochoid2')));
+        end
+
+        function testTrochoidAdviceKeepsTheContactRatio(tc)
+            % A larger tip of the ring clears the trochoid but shortens the path of contact.
+            % In the 30/34 pair (m 3, spur, unshifted) the tip that clears the tips leaves
+            % eps_alpha below 1, and the contact ratio's own warning sends the tip back down
+            % into the clash: the trochoid warning asks for more teeth on the ring instead,
+            % naming that tip and its contact ratio. At 35 teeth the tip that clears the
+            % tips keeps eps_alpha above 1: that warning is on the tip, and entered as shown
+            % both checks pass
+            S = gbd.calc.gearpair.spec();
+            pair = struct('pair_type', 'internal', 'z1', 30, 'z2', 34, 'mn_mm', 3, 'beta_deg', 0, ...
+                'x1', 0, 'x2', 0);
+            out = computeWith(S, pair);
+            tc.assertEqual(checkOf(out, 'trochoid2').state, 'finding');
+            w = onlyWarning(tc, out, 'gearpair_trochoid', 'z2', 'warning');
+            tc.verifySubstring(w.action_tr, 'artırın');
+            tc.verifySubstring(w.action_en, 'increase');
+            t = regexp(w.action_en, '([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            tip = pair;
+            tip.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            tc.verifySubstring(w.action_tr, gbd.ui.fmt(tip.da2_mm, 'tr'));
+            at = computeWith(S, tip);
+            c = checkOf(at, 'trochoid2');
+            tc.verifyEqual(c.state, 'pass');
+            tc.verifyLessThan(c.value, 0.01);         % the tip that just clears, rounded up
+            e = checkOf(at, 'eps_alpha');
+            tc.verifyEqual(e.state, 'finding');
+            for L = {'tr', 'en'}
+                tc.verifySubstring(w.(['action_' L{1}]), gbd.ui.fmt(e.value, L{1}, 'Round', 'down'));
+            end
+            % there the contact ratio's warning sends the tip back down, into the clash
+            back = onlyWarning(tc, at, 'gearpair_eps_low', 'da2_mm', 'warning');
+            t = regexp(back.action_en, 'at most ([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            tip.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            tc.verifyEqual(checkOf(computeWith(S, tip), 'trochoid2').state, 'finding');
+            % one ring tooth more: the advice is the tip, and at it both pass
+            pair.z2 = 35;
+            out = computeWith(S, pair);
+            tc.assertEqual(checkOf(out, 'trochoid2').state, 'finding');
+            w = onlyWarning(tc, out, 'gearpair_trochoid', 'da2_mm', 'warning');
+            t = regexp(w.action_en, 'at least ([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            pair.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            out = computeWith(S, pair);
+            tc.verifyEqual({checkOf(out, 'trochoid2').state, checkOf(out, 'eps_alpha').state}, ...
+                {'pass', 'pass'});
+            tc.verifyEmpty(out.warnings(ismember({out.warnings.code}, {'gearpair_trochoid', 'gearpair_eps_low'})));
+            % 16/19 at alpha_n 25° and beta 25°, m 3.5: the tip that clears the tips leaves
+            % eps_alpha about 0.999998. The text rounds it down: rounded to the nearest it
+            % would say "down to 1, below 1"
+            pair = struct('pair_type', 'internal', 'z1', 16, 'z2', 19, 'mn_mm', 3.5, 'alphan_deg', 25, ...
+                'beta_deg', 25, 'x1', 0, 'x2', 0);
+            w = onlyWarning(tc, computeWith(S, pair), 'gearpair_trochoid', 'z2', 'warning');
+            t = regexp(w.action_en, '([\d.,]+) mm', 'tokens', 'once');
+            tc.assertNotEmpty(t);
+            pair.da2_mm = gbd.ui.parseNum(t{1}, 'en');
+            e = checkOf(computeWith(S, pair), 'eps_alpha').value;
+            tc.verifyLessThan(e, 1);
+            tc.verifyEqual(gbd.ui.fmt(e, 'en'), '1');
+            tc.verifySubstring(w.action_en, 'contact ratio down to 0.99999, below 1');
+            tc.verifySubstring(w.action_tr, 'kavrama oranını 0,99999 değerine');
         end
 
         function testZeroTorqueIsNotEvaluated(tc)

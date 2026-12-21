@@ -5,7 +5,7 @@ function R = reynolds(eps, BD, grid)
 %
 %   Solves the Reynolds equation of a rigid, aligned, circular cylindrical bearing of
 %   relative eccentricity eps (0 < eps < 1) and relative width BD = B/D, with the
-%   lubricant fed at the widest gap and the Reynolds/Gümbel cavitation condition (the
+%   lubricant fed at the widest gap and the Reynolds cavitation condition (the
 %   film ends where the pressure gradient vanishes, p >= 0), as ISO 7902-1:2026, 5.1
 %   to 5.4 describes. In dimensionless form, with the pressure P = p psi²/(eta omega_h),
 %   the film H = h/(D psi/2) = 1 + eps cos(phi), phi measured from the widest gap in

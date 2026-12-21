@@ -49,7 +49,7 @@ choice_strength_class_c12_9;12.9;12.9
 choice_friction_class_A;A: μ 0,04–0,10, katı yağlayıcı ya da mum;A: μ 0.04–0.10, solid lubricant or wax
 choice_friction_class_B;B: μ 0,08–0,16, katı yağlayıcı, mum, gres ya da yağ;B: μ 0.08–0.16, solid lubricant, wax, grease or oil
 choice_friction_class_C;C: μ 0,14–0,24, çıplak ya da fosfatlı, teslim hali (hafif yağlı);C: μ 0.14–0.24, bright or phosphated, as delivered (lightly oiled)
-choice_friction_class_D;D: μ 0,20–0,35, paslanmaz çelik, yağlı;D: μ 0.20–0.35, austenitic steel, oiled
+choice_friction_class_D;D: μ 0,20–0,35, östenitik çelik, yağlı;D: μ 0.20–0.35, austenitic steel, oiled
 choice_friction_class_E;E: μ ≥ 0,30, galvanik kaplama ya da Al, Mg alaşımı, kuru;E: μ ≥ 0.30, galvanic coating or Al, Mg alloy, dry
 choice_friction_class_custom;Özel: μG ve μK girilir;Custom: enter μG and μK
 choice_bolt_mode_axial;Eksenel yük;Axial load

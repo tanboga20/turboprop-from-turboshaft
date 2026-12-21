@@ -640,7 +640,7 @@ end
 
 function R = bearingRows(b, mp)
 % The rows of the planet bearing b (legacy planet_bearing) and the planet mass mp.
-model = 'turboprop-from-turboshaft, IV.C, 16 (ISO/TR 1281-1)';
+model = 'turboprop-from-turboshaft, IV.C, TR 16, EN 15 (ISO/TR 1281-1)';
 lyn = 'Lynwander, Gear Drive Systems, 320–322';
 list = {
     'D_or',     'D_{or}',       b.D_or,         'mm',     model

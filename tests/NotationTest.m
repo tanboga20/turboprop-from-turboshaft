@@ -217,6 +217,9 @@ classdef NotationTest < matlab.unittest.TestCase
                     what = sprintf('%s %s', e.id, s{1});
                     tc.verifyEmpty(notationLeaks(textOf(html)), [what ': ' html]);
                     tc.verifyEmpty(regexp(plain, '[_\\{}<>]', 'once'), [what ': ' plain]);
+                    % a subscript ends where it should: without braces (z_s + z_r)/N is read as
+                    % one trace symbol and shows as (zs + z,r)/N
+                    tc.verifyEmpty(regexp(html, '<sub>[^<]*[ +/()−-][^<]*</sub>', 'once'), [what ': ' plain]);
                 end
             end
         end

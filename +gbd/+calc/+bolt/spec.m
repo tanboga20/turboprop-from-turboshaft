@@ -35,7 +35,7 @@ defs = {
     'DKm_mm',         'D_{Km}',        'mm',  'number', {},        [],     1,    200,  fric
     'alphaA',         '\alpha_A',      '–',   'number', {},        1.6,    1,    4,    fric
     'Phi',            '\Phi',          '–',   'number', {},        0.2,    0.01, 1,    load
-    'bolt_mode',      'F_A / T',       '',    'choice', {'axial', 'flange'}, 'axial', [], [], load
+    'bolt_mode',      'F_{A} / T',     '',    'choice', {'axial', 'flange'}, 'axial', [], [], load
     'FA_N',           'F_A',           'N',   'number', {},        10000,  0,    1e7,  load
     'Tf_Nm',          'T',             'N·m', 'number', {},        1.375 * 5027.42379061, 0, 1e7, load
     'nb',             'n',             '–',   'number', {},        12,     1,    100,  load

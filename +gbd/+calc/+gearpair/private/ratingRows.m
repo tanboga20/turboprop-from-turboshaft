@@ -44,7 +44,7 @@ else
     b = 'ISO 6336-3:2019, ';
     bending = {
         'Y_beta',     'Y_\beta',             r.Y_beta,                '–',   'Y_beta',     [b '(66), (67)']
-        'eps_alphan', '\epsilon_{\alpha n}', r.eps_alphan,            '–',   'eps_alphan', [b '(15), (17)']
+        'eps_alphan', '\epsilon_{αn}',       r.eps_alphan,            '–',   'eps_alphan', [b '(15), (17)']
         'f_eps',      'f_\epsilon',          r.f_eps,                 '–',   'f_eps',      [b '(10)–(14)']
         };
     for k = 1:2 - internal

@@ -277,9 +277,9 @@ if isempty(why({'zs', 'zp', 'zr', 'ns_rpm'}))
         row('n_p_abs', 'n_p', nc - nrel, 'rpm', 'n_p_abs', lyn)];
 end
 if isempty(why(TEETH))
-    rows = [rows, row('asm_q', '(z_s + z_r)/N', q, '–', 'asm_q', ...
+    rows = [rows, row('asm_q', '(z_{s} + z_{r})/N', q, '–', 'asm_q', ...
         [dudley '(22.1), 1076; Lynwander, Gear Drive Systems, 312–313']), ...
-        row('coax_d', 'z_r - z_s - 2 z_p', coax, '–', 'coax_d', [dudley '(22.2), 1076'])];
+        row('coax_d', 'z_{r} - z_{s} - 2 z_{p}', coax, '–', 'coax_d', [dudley '(22.2), 1076'])];
 end
 iso = 'ISO 21771-1:2024, ';
 if isempty(why(GEO))
@@ -326,7 +326,7 @@ if ~isempty(s) && isempty(gate(why([RATE, LIFE])))
         rows = [rows, meshRows(s.g_pr, R{2, 1}, R{2, 2}, names(2, :))];
     end
     if isempty(why({'rim'}))
-        rows = [rows, row('sR_ht', 's_R/h_t', sRht, '–', 'sR_ht', 'ISO 6336-3:2019, (68); ISO 53:1998'), ...
+        rows = [rows, row('sR_ht', 's_{R}/h_{t}', sRht, '–', 'sR_ht', 'ISO 6336-3:2019, (68); ISO 53:1998'), ...
             row('Y_B', 'Y_B', YB, '–', 'Y_B', 'ISO 6336-3:2019, (68)')];
     end
     rows(end + 1) = row('Y_X', 'Y_X', YX, '–', 'Y_X', 'ISO 6336-3:2019, YX');

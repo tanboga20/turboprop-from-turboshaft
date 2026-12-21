@@ -100,6 +100,18 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(out.summary_en, gbd.ui.fmt(out.headline.value, 'en'));
         end
 
+        function testSurfaceFactorCitesItsEdition(tc)
+            % 1.38 S_u^-0.067 is the ground surface of Table 6-2 in Shigley's 11th edition,
+            % the one the design's layout.shafts cites: the page cites it for this factor,
+            % the 10th for the rest of the method
+            S = gbd.calc.shaft.spec();
+            ka = S.inputs(strcmp({S.inputs.id}, 'ka'));
+            tc.verifySubstring(ka.source_tr, '1,38·Su^(−0,067), Su MPa olarak (Shigley 11. baskı, Tablo 6-2)');
+            tc.verifySubstring(ka.source_en, '1.38·Su^(−0.067) with Su in MPa (Shigley, 11th ed., Table 6-2)');
+            tc.verifySubstring(S.panels.sources_tr{1}, 'yüzey katsayısı 11. baskıdan, Tablo 6-2');
+            tc.verifySubstring(S.panels.sources_en{1}, 'the surface factor from the 11th ed., Table 6-2');
+        end
+
         function testCoverage(tc)
             C = gbd.calc.shaft.spec().coverage;
             tc.verifyEqual({C.state}, {'supported', 'unsupported', 'partial', 'unsupported', ...
@@ -110,6 +122,12 @@ classdef ShaftCalcTest < matlab.unittest.TestCase
             tc.verifySubstring(C(2).reason_en, 'Fallback');
             tc.verifySubstring(C(3).item_en, 'stepped');
             tc.verifySubstring(C(4).item_en, 'gyroscopic');
+            % a propeller's gyroscopic effect raises the forward critical speed and lowers
+            % the backward one: the reason gives a direction for the bearings alone
+            tc.verifySubstring(C(4).reason_tr, ['Esnek yataklar kritik hızı düşürür; pervanenin jiroskopik ' ...
+                'etkisi modelde yoktur.']);
+            tc.verifySubstring(C(4).reason_en, ['Flexible bearings lower the critical speed; the propeller''s ' ...
+                'gyroscopic effect is not in the model.']);
             tc.verifySubstring(C(5).item_en, 'Torsional');
             % the second transverse load of a design's shaft that the one-load model leaves out
             tc.verifySubstring(C(6).reason_en, 'M0');

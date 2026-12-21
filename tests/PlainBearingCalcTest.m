@@ -1,6 +1,6 @@
 classdef PlainBearingCalcTest < matlab.unittest.TestCase
     %PLAINBEARINGCALCTEST The plain journal bearing calculator: the finite-difference
-    %   solution of the Reynolds equation with the Reynolds/Gümbel cavitation condition,
+    %   solution of the Reynolds equation with the Reynolds cavitation condition,
     %   its characteristics per B/D, the heat balance of ISO 7902-1 (force feed and
     %   convection), the checks against the limits of ISO 7902-3 and the trial of the
     %   planet bearings of a design (gbd.calc.plainbearing).
@@ -299,6 +299,9 @@ classdef PlainBearingCalcTest < matlab.unittest.TestCase
                 tc.verifyEqual(R.Z([1 end]), [0 1], what);
                 % the cavitation condition and the zero pressure at the feed line and the rims
                 tc.verifyGreaterThanOrEqual(min(R.P(:)), 0, what);
+                % it is the Reynolds condition: the film runs on past the narrowest gap
+                % (phi = pi), where a finished solution clipped at zero would end
+                tc.verifyGreaterThan(R.phi(find(R.P(:, 1) > 0, 1, 'last')), pi + 0.1, what);
                 tc.verifyEqual(max(abs([R.P(1, :), R.P(end, :), R.P(:, end).'])), 0, what);
                 tc.verifyGreaterThan(R.iterations, 0, what);
             end

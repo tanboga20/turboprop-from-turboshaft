@@ -7,7 +7,7 @@ function out = compute(in)
 %   Strength by the design's method: legacy shaft_check (Shigley 10th ed., Marin factors
 %   and the Goodman line; von Mises at limit load) with the page's material, notch and
 %   Marin factors and criteria; k_a empty is the ground surface 1.38 S_u^-0.067 (Shigley
-%   10th ed., Table 6-2); k_b by its relation from 2.79 to 254 mm, below it its value at
+%   11th ed., Table 6-2); k_b by its relation from 2.79 to 254 mm, below it its value at
 %   2.79 mm, above it 0.6, the lower end of the 0.60 to 0.75 Shigley gives for larger sizes
 %   (Shigley 10th ed., after (6-20)), with an info note on d_o outside the range that says
 %   which (the design's own shafts, 20 to 200 mm, stay inside). The critical speed from gbd.calc.shaft.critical, the deflection
@@ -90,7 +90,7 @@ m_d = v('md_kg');
 lin = struct('shaft_su', v('Su_MPa'), 'shaft_sy', v('Sy_MPa'), 'Kf', v('Kf'), 'Kfs', v('Kfs'), ...
     'ka', v('ka'), 'ke', v('ke'), 'nf_min', v('nfmin'), 'ult_factor', v('kult'));
 if isnan(lin.ka) && ~any(strcmp(bad, 'ka'))
-    lin.ka = 1.38 * lin.shaft_su^(-0.067);   % ground surface, Shigley 10th ed., Table 6-2
+    lin.ka = 1.38 * lin.shaft_su^(-0.067);   % ground surface, Shigley 11th ed., Table 6-2
 end
 sload = [v('T_Nm'), v('Malt_Nm'), v('Fa_N'), v('Tlim_Nm'), v('Mlim_Nm'), v('Falim_N')];
 ds = d_o;

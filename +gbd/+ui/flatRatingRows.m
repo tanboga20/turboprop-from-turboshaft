@@ -19,6 +19,12 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %             the fewest from three that keep the range from crossing once rounded
 %             inward (gbd.ui.rangeDigits), as the engine's banner shows them; three for
 %             the temperatures; five otherwise
+%     number  the number a text of the row is written from, for a reader that writes
+%             numbers its own way (the HTML report, with a decimal point), to be rounded
+%             as round says: the offset from ISA [°C] of the hottest day a rating holds,
+%             which its value writes, and the power the engine gives on the hottest day
+%             [kW], which its none text writes when the engine falls short
+%             (flat_none_insufficient); NaN for the other rows
 %   The hottest day a rating holds is a text, ISA+20 °C or ISA−25 °C below ISA
 %   (gbd.ui.isaText, three digits rounded down), as the engine's banner writes it.
 %   in this order: the state (flat_status_*), the hottest day above ISA and the power the
@@ -33,7 +39,8 @@ function [rows, notes] = flatRatingRows(F, S, lang)
 %   that of 'flat_beyond_examples' names the largest derating of the real examples). No
 %   rows and no notes without an engine (F.engine false).
 
-rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {}, 'significant', {});
+rows = struct('label', {}, 'value', {}, 'unit', {}, 'none', {}, 'round', {}, 'significant', {}, ...
+    'number', {});
 notes = {};
 if ~F.engine
     return
@@ -57,24 +64,29 @@ add('flat_row_min', value('flat_pct_min'), '%', notGiven, 'up');
 add('flat_row_max', F.pct_hi, '%', notGiven, 'down');
 if strcmp(R.status, 'insufficient')         % the range is empty: say so, and what resolves it
     none = sprintf(T.flat_none_insufficient, gbd.ui.fmt(R.P_avail_hot, lang, 'Round', 'down'));
+    add('flat_row_rec', R.pct_rec, '%', none, 'down', R.P_avail_hot);
+else
+    add('flat_row_rec', R.pct_rec, '%', none, 'down');
 end
-add('flat_row_rec', R.pct_rec, '%', none, 'down');
 add('flat_row_chosen', F.pct, '%', chosen);
 add('flat_row_rated', value('P_rated_kW'), 'kW', notGiven);
 if isnan(R.T_corner_new_dT)
     add('flat_row_corner_new', NaN, '°C', chosen, 'down');
 else                                       % a day below ISA as ISA−25 °C, as the banner writes it
     add('flat_row_corner_new', gbd.ui.isaText(R.T_corner_new_dT, @(y) gbd.ui.fmt(y, lang, ...
-        'Significant', 3, 'Round', 'down')), '', '');
+        'Significant', 3, 'Round', 'down')), '', '', 'down', R.T_corner_new_dT);
 end
 add('flat_row_takeoff_torque', value('T_TO_Nm'), 'N·m', notGiven);
 add('flat_row_torque_limit', value('T_lim_rated_Nm'), 'N·m', notGiven);
 add('flat_row_design_torque', value('T_design_Nm'), 'N·m', notGiven);
 add('flat_row_k', R.k, '1/°C', '');
 
-    function add(id, v, unit, noneText, direction)
+    function add(id, v, unit, noneText, direction, number)
         if nargin < 5
             direction = 'nearest';
+        end
+        if nargin < 6
+            number = NaN;                   % no text written from a number
         end
         digits = 5;
         if strcmp(unit, '%')
@@ -83,7 +95,7 @@ add('flat_row_k', R.k, '1/°C', '');
             digits = 3;
         end
         rows(end + 1) = struct('label', T.(id), 'value', v, 'unit', unit, 'none', noneText, ...
-            'round', direction, 'significant', digits);
+            'round', direction, 'significant', digits, 'number', number);
     end
 
     function x = value(id)

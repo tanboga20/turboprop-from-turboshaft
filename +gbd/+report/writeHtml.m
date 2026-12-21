@@ -24,7 +24,8 @@ function file = writeHtml(res, folder, lang)
 %   source; a derived value is marked computed, with its formula as text; after step 1,
 %   when the power the aircraft needs or a flat rating is given, the flat rating of the
 %   engine for the aircraft, section flat-rating: a paragraph with its sources, the rows
-%   of gbd.ui.flatRatingRows and the notes that apply), the list of
+%   of gbd.ui.flatRatingRows with every number a decimal point, those in a text too, a
+%   bound rounded inward, and the notes that apply), the list of
 %   steps with their checks' verdict and one section per trace entry, in trace order
 %   (gbd.report.entryHtml, the rendering the app shows too): the title, the formula
 %   image, the note (symbol definitions and caveats), the inputs (quantity, value, unit,
@@ -160,10 +161,13 @@ s = sprintf(['<section class="card" id="design-warnings">\n<h2>%s</h2>\n<table>\
     esc(T.page_col_message), esc(T.page_col_action), esc(T.page_col_field), [rows{:}]);
 end
 
-function s = numberHtml(x, lang)
-% A number of a table of the report (numHtml, a decimal point), an infinite one as ∞
-% with its reason in lang (infReason), never Inf.
-s = [numHtml(x, @pointText) esc(infReason(x, lang, 'unbounded'))];
+function s = numberHtml(x, lang, nf)
+% A number of a table of the report (numHtml, a decimal point; written with nf when
+% given), an infinite one as ∞ with its reason in lang (infReason), never Inf.
+if nargin < 3
+    nf = @pointText;
+end
+s = [numHtml(x, nf) esc(infReason(x, lang, 'unbounded'))];
 end
 
 function s = prose(text)
@@ -366,6 +370,12 @@ function s = flatRating(P, lang, T)
 % power the aircraft needs or a rating is given: what it is computed from and its
 % sources (flat_report_intro), then its rows (gbd.ui.flatRatingRows: label, value with a
 % decimal point, unit; a value not known as the row's word) and the notes that apply.
+% A text written from a number (the row's number: the hottest day a rating holds,
+% ISA+19.9967 °C, and the power the engine gives on the hottest day in the text of an
+% engine that falls short) is written again here with a decimal point, as the table's
+% other numbers, never with the decimal comma or thousands separator of the app's text.
+% Every number is rounded as its row says (round), a bound inward: the power typed in as
+% shown is one the engine gives, which 1266.38 for 1266.3753 kW would not be.
 s = '';
 if ~any(cellfun(@(id) isfield(P, id) && isnumeric(P.(id)) && isscalar(P.(id)) && ~isnan(P.(id)), ...
         {'P_req_kW', 'flat_pct'}))
@@ -379,12 +389,17 @@ end
 rows = cell(1, numel(R));
 for j = 1:numel(R)
     r = R(j);
-    if ischar(r.value)
+    num = @(x) pointText(x, r.round);
+    if ischar(r.value) && ~isnan(r.number)       % ISA+19.9967 °C, ISA−25 °C
+        [value, cls] = deal(esc(gbd.ui.isaText(r.number, num)), 'txt');
+    elseif ischar(r.value)
         [value, cls] = deal(esc(r.value), 'txt');
+    elseif isnan(r.value) && ~isnan(r.number)    % the engine falls short: its power on the day
+        [value, cls] = deal(esc(sprintf(T.flat_none_insufficient, num(r.number))), 'txt');
     elseif isnan(r.value)
         [value, cls] = deal(esc(r.none), 'txt');
     else
-        [value, cls] = deal(numberHtml(r.value, lang), 'num');
+        [value, cls] = deal(numberHtml(r.value, lang, num), 'num');
     end
     rows{j} = sprintf('<tr><td>%s</td><td class="%s">%s</td><td class="unit">%s</td></tr>\n', ...
         prose(r.label), cls, value, esc(r.unit));

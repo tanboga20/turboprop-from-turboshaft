@@ -18,14 +18,22 @@ function [s, found] = citationWords(s, lang)
 %   a citation. found lists the citations replaced, in order: the guard of the tests
 %   (NotationTest) calls a text that still holds one, outside a source place, a leak.
 
-persistent own
+persistent own repeats
 if isempty(own)
     root = fileparts(fileparts(fileparts(mfilename('fullpath'))));
     files = [dir(fullfile(root, 'data', '*.csv')); dir(fullfile(root, 'data', 'strings', '*.csv'))];
     own = [{files.name}, {'gearbox_design.m', 'gearbox_workbook.xlsx', 'gearbox_3d.png', ...
         'mass_breakdown.png', 'safety_factors.png', 'architectures.png', 'settings.json'}];
+    repeats = struct();
 end
 T = gbd.ui.str(lang);
+if ~isfield(repeats, lang)                      % the words of the earlier files, twice in a row
+    w = reshape(struct2cell(T), 1, []);
+    w = w(startsWith(w, {'önceki T700 çalışmasının', 'the earlier T700 study'''}) | ...
+        strcmp(w, T.earlier_file));
+    repeats.(lang) = cellfun(@(x) ['(' regexptranslate('escape', x) ')(?:[;,] ' ...
+        regexptranslate('escape', x) ')+'], w, 'UniformOutput', false);
+end
 s = char(s);
 pattern = ['(legacy |önceki çalışmanın )?(?<![\w./*-])(?:[\w./*-]*/)?([\w*-]*_[\w*-]*)' ...
     '\.(m|py|mat|txt|csv|png|pdf|json)(:\d+(?:[-–]\d+)?(?:, ?\d+(?:[-–]\d+)?)*)?(?![\w])' ...
@@ -47,12 +55,8 @@ for k = numel(tok):-1:1
     s = [s(1:at(k) - 1) inflected(words, tok{k}{5}) s(to(k) + 1:end)];
 end
 % the same words twice in a row, as "rgb_layout; rgb_layout.m:42" leaves them
-for w = reshape(struct2cell(T), 1, [])
-    if startsWith(w{1}, {'önceki T700 çalışmasının', 'the earlier T700 study'''}) || ...
-            strcmp(w{1}, T.earlier_file)
-        e = regexptranslate('escape', w{1});
-        s = regexprep(s, ['(' e ')(?:[;,] ' e ')+'], '$1');
-    end
+for p = repeats.(lang)
+    s = regexprep(s, p{1}, '$1');
 end
 end
 

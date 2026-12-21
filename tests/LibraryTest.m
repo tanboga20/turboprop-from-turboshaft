@@ -358,6 +358,23 @@ classdef LibraryTest < matlab.unittest.TestCase
             tc.verifyEqual(reg.value('planet_counts'), [3 4 5]);
         end
 
+        function testChangedLibraryFileIsReadAgain(tc)
+            % a table is kept while its file is unchanged; a change is seen at once, one of
+            % the same length too, and the number columns asked for are part of the question
+            folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            file = fullfile(folder, 'x.csv');
+            writelines(["id;v"; "a;1.5"], file);
+            T = gbd.lib.readLibrary(file, {'v'});
+            tc.verifyEqual(T.v, 1.5);
+            tc.verifyEqual(gbd.lib.readLibrary(file, {'v'}), T);
+            tc.verifyEqual(gbd.lib.readLibrary(file, {}).v, "1.5");
+            pause(0.05);                                % the file system's clock moves on
+            writelines(["id;v"; "a;2.5"], file);
+            tc.verifyEqual(gbd.lib.readLibrary(file, {'v'}).v, 2.5);
+            delete(file);
+            tc.verifyError(@() gbd.lib.readLibrary(file, {'v'}), ?MException);
+        end
+
         function testExampleThenEditKeepsSources(tc)
             % a value the user changes after an example takes the user's source; the
             % others keep theirs

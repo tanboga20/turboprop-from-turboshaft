@@ -1,4 +1,4 @@
-function s = pointText(x)
+function s = pointText(x, mode)
 %POINTTEXT A number of the report: a decimal point and six significant digits.
 %   s = pointText(x): trailing zeros dropped; whole numbers in full. Shared by
 %   gbd.report.entryHtml and gbd.report.writeHtml.

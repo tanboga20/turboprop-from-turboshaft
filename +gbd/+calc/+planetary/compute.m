@@ -591,7 +591,7 @@ if g.internal
     mesh = 'planetary_mesh_pr';
 end
 M = say(mesh);
-design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft, IV.C, 16–17';
+design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft calc/rgb_sizing/iso6336_lite.m:43-45, 90-104';
 iso2 = 'ISO 6336-2:2019, ';
 list = {
     'eps_alpha', '\epsilon_\alpha',   g.eps_alpha,  '–',   'eps_alpha', {M},             'ISO 21771-1:2024, (94), (113)'
@@ -640,7 +640,7 @@ end
 
 function R = bearingRows(b, mp)
 % The rows of the planet bearing b (legacy planet_bearing) and the planet mass mp.
-model = 'turboprop-from-turboshaft, IV.C, 16 (ISO/TR 1281-1)';
+model = 'turboprop-from-turboshaft, IV.C, TR 16, EN 15 (ISO/TR 1281-1)';
 lyn = 'Lynwander, Gear Drive Systems, 320–322';
 list = {
     'D_or',     'D_{or}',       b.D_or,         'mm',     model

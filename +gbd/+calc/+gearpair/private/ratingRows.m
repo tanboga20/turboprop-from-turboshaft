@@ -3,13 +3,13 @@ function [F, R] = ratingRows(r, rs, internal, YX)
 %   safeties of r and of the static rating rs, each with its source; YX the size factor
 %   of the rated bending safeties (the static ones take 1).
 %   The root method follows from r (gbd.calc.gearpair.rate): Method B of ISO 6336-3:2019
-%   when r has Y_F1, the design's root model otherwise. The design's root model, DIN
-%   3990-3 method C type with Y_FS and Y_eps from the turboprop-from-turboshaft final
-%   report, IV.C, pp. 16-17, and the design's Z_B = 1 for the pinion of an internal pair:
-%   a row has one source for both languages, so these citations are kept free of words
-%   (the sources panel says them in full). Under Method B the ring of an internal pair
-%   keeps the design's root model.
-design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft, IV.C, 16–17';
+%   when r has Y_F1, the design's root model otherwise. The design's root model, of the
+%   DIN 3990-3 method C type, with Y_FS and Y_eps (turboprop-from-turboshaft
+%   calc/rgb_sizing/iso6336_lite.m:43-45, 90-104), and the design's Z_B = 1 for the pinion
+%   of an internal pair: a row has one source for both languages, so these citations are
+%   kept free of words (the sources panel says them in full). Under Method B the ring of
+%   an internal pair keeps the design's root model.
+design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft calc/rgb_sizing/iso6336_lite.m:43-45, 90-104';
 srcB = 'ISO 6336-2:2019, (17)–(23)';
 srcD = srcB;
 if internal

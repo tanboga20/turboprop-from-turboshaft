@@ -354,7 +354,7 @@ classdef NotationTest < matlab.unittest.TestCase
             trace = gbd.tools.design.TracePage(uipanel(g), ctx);
             folder = tc.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
             for c = designCases()
-                res = gbd.run(c.inputs);
+                res = runOf(c);
                 if ~isempty(c.ok)
                     tc.assertEqual(res.ok, c.ok, [c.name ': ' res.message]);
                 end
@@ -453,7 +453,7 @@ classdef NotationTest < matlab.unittest.TestCase
             C = designCases();
             for j = 1:numel(pins)
                 c = C(strcmp({C.name}, strrep(pins(j).code, '_', ' ')));
-                W = gbd.report.designWarnings(gbd.run(c.inputs));
+                W = gbd.report.designWarnings(runOf(c));
                 W = W(strcmp({W.code}, pins(j).code));
                 tc.assertNotEmpty(W, c.name);
                 for lang = {'tr', 'en'}
@@ -488,7 +488,7 @@ classdef NotationTest < matlab.unittest.TestCase
             fea = gbd.tools.design.FeaPage(uipanel(fig), ctx);
             update(fea, 'study_t700', gbd.fea.load());
             view = gbd.tools.design.ViewPage(uipanel(fig), ctx);
-            res = gbd.run(gbd.lib.studyCase());
+            res = designCase('M1');
             ctx.Result = res;
             for lang = {'tr', 'en'}
                 ctx.Lang = lang{1};
@@ -551,7 +551,7 @@ classdef NotationTest < matlab.unittest.TestCase
             tc.addTeardown(@delete, app);
             C = designCases();
             for c = C(ismember({C.name}, {'no design', 'prop moment', 'conflict'}))
-                run = gbd.run(c.inputs);
+                run = runOf(c);
                 app.RunFcn = @(varargin) run;
                 enterStudy(app);
                 compute(app);
@@ -582,7 +582,7 @@ classdef NotationTest < matlab.unittest.TestCase
             % (gbd.ui.resultCause; a design run has no zero load), never the text Inf; its
             % check is neither passed nor failed but not evaluated (gbd.trace.checkStates),
             % its reason in the badge's tooltip, its node marked – (neither ✓ nor ✗)
-            res = gbd.run(gbd.lib.studyCase());
+            res = designCase('M1');
             tc.assertTrue(res.ok);
             tc.assertEqual(gbd.ui.resultCause(res), 'unbounded');
             inWorkbook = {'stage1', 'stage2', 'layout.shafts', 'layout.critical', 'layout.bearings', 'mass'};
@@ -777,6 +777,18 @@ S.P_MC_kW = S.P_TO_kW + 100;
 C(end + 1) = struct('name', 'conflict', 'inputs', S, 'ok', false, 'report', false);
 end
 
+function res = runOf(c)
+% The run of the case c of designCases, searched once in the session: three tests read it.
+persistent kept
+if isempty(kept)
+    kept = containers.Map();
+end
+if ~isKey(kept, c.name)
+    kept(c.name) = gbd.run(c.inputs);
+end
+res = kept(c.name);
+end
+
 function [C, sources] = withoutSources(C, lang)
 % A sheet of the workbook without its source columns, where a file of the earlier study
 % may be cited: below each cell that heads a column of sources (html_source), that
@@ -839,13 +851,27 @@ function verifyShown(tc, text, lang, what, steps)
 if nargin < 5
     steps = {};
 end
-tc.verifyEmpty(notationLeaks(text), what);
-[~, found] = gbd.report.citationWords(text, lang);   % cited only in a source place
-tc.verifyEmpty(found, what);
-tc.verifyEmpty(rawIds(text, lang), what);
-tc.verifyEmpty(regexp(text, ['(?<![\w.])(gbd\.\w[\w.]*|(arch|derived|layout|teeth)\.[a-z]+)' ...
-    '(?![\w])'], 'match'), what);
-tc.verifyEmpty(stepLeaks(text, steps), what);
+%
+% A text found clean is not read again for the same language and steps: the runs share
+% most of their texts (labels, guides, headings). One with a leak is reported each time.
+persistent clean
+if isempty(clean)
+    clean = containers.Map('KeyType', 'char', 'ValueType', 'logical');
+end
+key = sprintf('%s|%s|%s', lang, strjoin(reshape(unique(steps), 1, []), ','), char(text));
+if isKey(clean, key)
+    return
+end
+leaks = {notationLeaks(text), {}, rawIds(text, lang), ...
+    regexp(text, ['(?<![\w.])(gbd\.\w[\w.]*|(arch|derived|layout|teeth)\.[a-z]+)(?![\w])'], 'match'), ...
+    stepLeaks(text, steps)};
+[~, leaks{2}] = gbd.report.citationWords(text, lang);   % cited only in a source place
+for k = 1:numel(leaks)
+    tc.verifyEmpty(leaks{k}, what);
+end
+if all(cellfun(@isempty, leaks))
+    clean(key) = true;
+end
 end
 
 function leaks = stepLeaks(text, steps)

@@ -217,11 +217,17 @@ end
 
 function s = english(s)
 % The Turkish words of a source in English (the first part of the help).
+persistent labels notes prefixes
 tr = texts('tr');
 en = texts('en');
-ids = fieldnames(tr);
-words = {'src_user', 'src_default', 'src_script', 'src_recommended'};
-for id = [reshape(ids(startsWith(ids, 'label_')), 1, []), words]
+if isempty(labels)
+    ids = fieldnames(tr);
+    labels = [reshape(ids(startsWith(ids, 'label_')), 1, []), ...
+        {'src_user', 'src_default', 'src_script', 'src_recommended'}];
+    notes = reshape(ids(startsWith(ids, 'srcnote_')), 1, []);
+    prefixes = [reshape(ids(startsWith(ids, 'prefix_')), 1, []), {'src_library', 'src_example'}];
+end
+for id = labels
     if strcmp(s, tr.(id{1}))
         s = en.(id{1});
         return
@@ -237,12 +243,18 @@ if ~isempty(lib)
     s = lib;
     return
 end
-for id = reshape(ids(startsWith(ids, 'srcnote_')), 1, [])
+for id = notes
+    if ~contains(s, tr.(id{1}))
+        continue
+    end
     s = regexprep(s, ['(^|;\s*)' regexptranslate('escape', tr.(id{1})) '(?=\s*;|$)'], ...
         ['$1' en.(id{1})]);
     s = strrep(s, ['(' tr.(id{1}) ')'], ['(' en.(id{1}) ')']);
 end
-for id = [reshape(ids(startsWith(ids, 'prefix_')), 1, []), {'src_library', 'src_example'}]
+for id = prefixes
+    if ~contains(s, tr.(id{1}))
+        continue
+    end
     s = regexprep(s, ['(^|;\s*)' regexptranslate('escape', tr.(id{1}))], ['$1' en.(id{1})]);
 end
 s = strrep(s, tr.src_not_given, en.src_not_given);

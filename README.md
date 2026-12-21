@@ -68,7 +68,7 @@ GearboxDesigner    % uygulamayı açar
 
 **Gereksinim:** MATLAB R2023b. Araç kutusu ve internet bağlantısı gerekmez.
 
-**Testler:** `run_tests` bütün testleri (900'ü aşkın test) çalıştırır ve bir test geçmezse hata verir; tam paket yaklaşık 1 saat 55 dakika sürer (15 Aralık 2026 ölçümü: 6.833 s). `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir; `make_validation` doğrulama kaydını ve etiketleri yeniden yazar.
+**Testler:** `run_tests` bütün testleri (900'ü aşkın test) çalıştırır ve bir test geçmezse hata verir; tam paket yaklaşık 1 saat 35 dakika sürer (21 Aralık 2026, sınıfların toplamı: 5.632 s). `make_screenshots` yukarıdaki ekran görüntülerini yeniden üretir; `make_validation` doğrulama kaydını ve etiketleri yeniden yazar.
 
 **Deneme .exe (Windows).** Derlemek için MATLAB Compiler gerekir (uygulamanın kendisi gerektirmez): MATLAB'da depo klasöründe `build_exe` `out/exe/GearboxDesigner.exe` dosyasını yazar; `out/` depoya girmez, .exe dağıtılmaz. MATLAB R2023b kurulu ve kurulum klasöründeki `runtime\win64` PATH'te olan bir bilgisayarda (`where.exe mclmcrrt23_2.dll` bunu gösterir) .exe çift tıklanınca ayrı bir MATLAB Runtime kurmadan açılır; yanında bir komut penceresi de açılır. MATLAB R2023b'si olmayan bir bilgisayarda ücretsiz MATLAB Runtime R2023b gerekir; bu yol denenmedi. Kurulum paketi ve indirme sayfası yol haritasında.
 
@@ -141,7 +141,7 @@ GearboxDesigner    % opens the app
 
 **Requirements:** MATLAB R2023b. No toolbox or internet connection is needed.
 
-**Tests:** `run_tests` runs every test (over 900) and raises an error if one fails; the full suite takes about 1 h 55 min (measured 15 Dec 2026: 6,833 s). `make_screenshots` makes the screenshots above again; `make_validation` writes the validation record and the labels again.
+**Tests:** `run_tests` runs every test (over 900) and raises an error if one fails; the full suite takes about 1 h 35 min (21 Dec 2026, the sum of its classes: 5,632 s). `make_screenshots` makes the screenshots above again; `make_validation` writes the validation record and the labels again.
 
 **Trial .exe (Windows).** Building it needs MATLAB Compiler (the app itself does not): in MATLAB, in the repository folder, `build_exe` writes `out/exe/GearboxDesigner.exe`; `out/` is not part of the repository and the .exe is not distributed. On a computer with MATLAB R2023b installed and the `runtime\win64` folder of the installation on the PATH (`where.exe mclmcrrt23_2.dll` shows it), a double click opens the .exe without a separate MATLAB Runtime; a command window opens beside it. A computer without MATLAB R2023b needs the free MATLAB Runtime R2023b; this has not been tried. The installer and the download page are on the roadmap.
 

@@ -591,7 +591,7 @@ if g.internal
     mesh = 'planetary_mesh_pr';
 end
 M = say(mesh);
-design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft, IV.C, 16–17';
+design = 'DIN 3990-3, C (YFS·Yε); turboprop-from-turboshaft calc/rgb_sizing/iso6336_lite.m:43-45, 90-104';
 iso2 = 'ISO 6336-2:2019, ';
 list = {
     'eps_alpha', '\epsilon_\alpha',   g.eps_alpha,  '–',   'eps_alpha', {M},             'ISO 21771-1:2024, (94), (113)'

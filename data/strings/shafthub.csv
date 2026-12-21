@@ -251,7 +251,7 @@ shafthub_deviation_order_msg;%s (%s µm) %s değerinin (%s µm) altında.;%s (%s
 shafthub_deviation_order_action;%s: değeri artırın, en az %s kadar (%s µm).;%s: increase the value, to at least the %s (%s µm).
 shafthub_no_interference_msg;Etkin en küçük sıkılık %s mm: geçme boşluklu kalabilir, sürtünme bağı kurulmaz.;The smallest effective interference is %s mm: the fit may have clearance and grips by no friction.
 shafthub_no_interference_action;"Mil sapmalarını artırın: alt sapma (ei) %s µm'nin üstünde olmalı (ES ve düzleşme kaybı); daha sıkı bir mil sınıfı seçin ya da es ve ei'yi girin.";"The shaft deviations: increase them, the lower deviation (ei) must be above %s µm (ES and the loss by smoothing); choose a tighter shaft class or enter es and ei."
-shafthub_slip_msg;Geçmenin iletebildiği en küçük tork %s N·m, gereken %s N·m (kayma güvenliğiyle).;The smallest torque the fit carries is %s N·m, %s N·m are needed (with the safety against slipping).
+shafthub_slip_msg;Geçmenin iletebildiği en küçük tork %s N·m, gereken %s N·m (kayma güvenliğiyle).;The smallest torque the fit carries is %s N·m, %s N·m is needed (with the safety against slipping).
 shafthub_slip_action;"%s: değeri artırın, en az %s mm (izinli en çok %s mm); ya da sıkılığı artırın.";"%s: increase the value, to at least %s mm (allowed up to %s mm); or increase the interference."
 shafthub_hub_stress_msg;Göbek deliğindeki eşdeğer gerilme %s MPa, akma sınırı %s MPa.;The equivalent stress at the hub bore is %s MPa, the yield strength %s MPa.
 shafthub_hub_stress_action;"%s: değeri artırın (izinli en çok %s mm) ya da sıkılığı azaltın; gerilme en çok Re = %s MPa olmalı.";"%s: increase the value (allowed up to %s mm) or decrease the interference; the stress must be at most Re = %s MPa."

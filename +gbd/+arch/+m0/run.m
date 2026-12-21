@@ -42,9 +42,11 @@ function [R, ok, msg, msg_en] = run(S, rec)
 %       (gbd.arch.layout.gearPropShaft, the gear's mass its disc);
 %     - a design is valid when the stage passes with a module of the list, both shafts
 %       find a diameter, the bearings of both keep DN <= DN_max and both shafts their
-%       critical speed margin, as legacy rgb_search takes a design of M1, and the pinion
-%       and the gear fit on their shafts, a hub wall of h_rim = rim m_n below their root
-%       circles (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit);
+%       critical speed margin, as legacy rgb_search takes a design of M1, and the root
+%       circles of the pinion and the gear lie outside their shafts, d_f >= d_o
+%       (gbd.arch.layout.shaftFailure, gbd.arch.layout.gearFit: a gear whose rim under
+%       the root, s_R = (d_f - d_o)/2, is below 1.2 h_t, the bound of Y_B = 1 of ISO
+%       6336-3:2019, (68), is an integral pinion, a note of the guide of layout.shafts);
 %     - its mass from the main dimensions (legacy rgb_mass, gbd.arch.layout.boxMass with
 %       the bearings of the pinion shaft) and a housing of stadium section around the two
 %       axes: a the centre distance, D_z = d_2 + 2 m_n + 30 (the gear's tip circle),
@@ -198,8 +200,8 @@ function [D, c] = search(sets, in, e_min)
 % sets are sized again for it only when no set gives a valid design, and c is complete
 % then); shaft, the pinion shaft or the propeller shaft finds no diameter (its check at
 % the largest diameter); DN, a bearing of either above DN_max; critical, a critical
-% speed below its margin; fit, the pinion or the gear leaves too thin a hub wall on its
-% shaft (gbd.arch.layout.shaftFailure). e_min is offset_min_mm (NaN: not given), the
+% speed below its margin; fit, the root circle of the pinion or of the gear lies inside
+% its shaft (gbd.arch.layout.shaftFailure). e_min is offset_min_mm (NaN: not given), the
 % centre distance each stage is sized to reach (gbd.arch.stage.parallelSize).
 c = gbd.arch.select.countCause({'stage_gears', 'shaft', 'DN', 'critical', 'fit'});
 D = cell(1, 0);
@@ -213,8 +215,7 @@ for k = 1:numel(sets)
     end
     [inp, itop] = pinionShaft(s, in);
     [prop, ptop] = propellerShaft(s, in);
-    gears = struct('name', {'1', '2'}, 'shaft', {'in', 'prop'}, 'd', {s.g.d1, s.g.d2}, 'm', s.mn);
-    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', inp, 'top', itop), prop, ptop, in, gears);
+    why = gbd.arch.layout.shaftFailure(struct('name', 'in', 'x', inp, 'top', itop), prop, ptop, in, gearsOf(s));
     if isempty(why)
         D{end + 1} = design(t, s, inp, prop, in); %#ok<AGROW>
     else
@@ -249,6 +250,12 @@ function [x, top] = propellerShaft(s, in)
 r = s.r;
 loads = struct('F1', r.Ft, 'F2', r.Fr, 'C1', 0, 'C2', r.Fa * s.g.d2 / 2 / 1e3);
 [x, top] = gbd.arch.layout.gearPropShaft(loads, r.Fa, rgb_mass('gear2', in, s.g.d2, s.b), in);
+end
+
+function g = gearsOf(s)
+% The pinion and the gear of the stage s on their shafts, as gbd.arch.layout.gearFit
+% takes them.
+g = struct('name', {'1', '2'}, 'shaft', {'in', 'prop'}, 'd', {s.g.d1, s.g.d2}, 'm', s.mn);
 end
 
 function L = design(t, s, inp, prop, in)
@@ -325,7 +332,7 @@ e = gbd.trace.entry('teeth.rules', ...
      'of Practical Gear Design and Manufacture, 4. baskı, bölüm 9 (alttan kesilmeyen en az diş ' ...
      'sayısı); NASA RP-1152, Tablo 1, PDF s. 9 (helisel kademenin anma oran aralığı); ' ...
      'gbd.arch.catalog (M0: arama aralıkları ve oran penceresi)'], ...
-    ['turboprop-from-turboshaft final report (docs/final_report_en.pdf), Section IV.C, p. 16, ' ...
+    ['turboprop-from-turboshaft final report (docs/final_report_en.pdf), Section IV.C, p. 15, ' ...
      'Table 7 (tooth-count rules), and calc/rgb_sizing/tooth_set_check.m; ' ...
      'turboprop-from-turboshaft requirements v1, SYS-02 (ratio tolerance); Dudley''s Handbook ' ...
      'of Practical Gear Design and Manufacture, 4th edition, chapter 9 (smallest tooth count ' ...
@@ -713,6 +720,7 @@ switch id
             'M', {{'M_in', @(v) v('M_in')}}, 'Fa', {{'F_a1', @(v) v('F_a1')}}, ...
             'Tlim', {{'K_tr·T_design', @(v) v('K_tr') * v('T_design')}}, ...
             'Mlim', {{'K_tr·M_in', @(v) v('K_tr') * v('M_in')}}, 'Falim', {{'K_tr·F_a1', @(v) v('K_tr') * v('F_a1')}});
+        [~, g.rims] = gbd.arch.layout.gearFit(gearsOf(L.s), struct('in', L.inp.sh.d_o, 'prop', L.prop.sh.d_o));
     case 'layout.bearings'
         g.method_tr = {
             ['Pinyon milinin tepkisi: pinyon iki makaralı rulmanın ortasındadır; daha yüklü rulmanın ' ...

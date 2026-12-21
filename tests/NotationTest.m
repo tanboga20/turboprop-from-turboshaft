@@ -42,10 +42,11 @@ classdef NotationTest < matlab.unittest.TestCase
         DESIGN_DICTIONARIES = {'strings', 'strings/design'}
         % the rows of the design dictionaries that keep their symbols in source form,
         % each shown only through gbd.ui.prose (the notes of the trace sources through
-        % gbd.report.sourceText, the summary's safety line, the design warnings) or
+        % gbd.report.sourceText, the summary's safety line, the design warnings, the
+        % guides' rule of a gear on its shaft and limit of M3) or
         % drawn by the TeX interpreter (the mass limit of the mass figure); every other
         % row is shown as it is written and is checked so
-        PROSE_ROWS = '^(srcnote_\d+|m1_limit_gear_fit|sum_safety_value|sum_hunt_none|sum_hunt_planet_none|design_warn_\w+|fig_mass_limit)$'
+        PROSE_ROWS = '^(srcnote_\d+|fit_rule|fit_integral|m3_limit_stage1_step|sum_safety_value|sum_hunt_none|sum_hunt_planet_none|design_warn_\w+|fig_mass_limit)$'
     end
 
     methods (Test)
@@ -217,6 +218,9 @@ classdef NotationTest < matlab.unittest.TestCase
                     what = sprintf('%s %s', e.id, s{1});
                     tc.verifyEmpty(notationLeaks(textOf(html)), [what ': ' html]);
                     tc.verifyEmpty(regexp(plain, '[_\\{}<>]', 'once'), [what ': ' plain]);
+                    % a subscript ends where it should: without braces (z_s + z_r)/N is read as
+                    % one trace symbol and shows as (zs + z,r)/N
+                    tc.verifyEmpty(regexp(html, '<sub>[^<]*[ +/()−-][^<]*</sub>', 'once'), [what ': ' plain]);
                 end
             end
         end

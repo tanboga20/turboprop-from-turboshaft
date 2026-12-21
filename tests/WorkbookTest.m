@@ -2,7 +2,8 @@ classdef WorkbookTest < matlab.unittest.TestCase
 %WORKBOOKTEST The Excel workbook (gbd.report.writeWorkbook) and its page
 %   (gbd.tools.reports.ExcelPage with StubContext): the sheets in the language of the
 %   interface, then one per calculator named after its title (without what no sheet
-%   name may hold, a name taken numbered); the numbers of the study's result as number
+%   name may hold, a name taken numbered); the formulas of the trace sheet as plain
+%   text, a few of them written out; the numbers of the study's result as number
 %   cells (total mass, the module of the first stage) and one row per architecture of
 %   the comparison; without a design the design sheets saying so and the calculator's
 %   sheet whole; the page refusing a stale design or no result at all, and writing the
@@ -25,6 +26,28 @@ classdef WorkbookTest < matlab.unittest.TestCase
             names = struct('tr', {{'Özet', 'Girdiler', 'Mimariler', 'Kademeler', 'Miller', 'Rulmanlar', ...
                 'Kütle', 'İz'}}, 'en', {{'Summary', 'Inputs', 'Architectures', 'Stages', 'Shafts', ...
                 'Bearings', 'Mass', 'Trace'}});
+            % formulas of the study's trace as the trace sheet writes them, plain text with
+            % the subscripts run on as every text of the design sheets, written out here:
+            % the signs, delimiters, set braces and Greek letters as characters, the
+            % decimals of the language
+            tip = @(d) ['Mtip = (√((π D nprop (ncr/100)/60)² + (Vcruise/3' d '6)²))/a ≤ Mtip,max, ' ...
+                'Mtip,0 = (π D nprop/60)/a0 < 1, Mtip,0 ≤ Mtip,0,max, ' ...
+                'nprop,max = (60√((Mtip,max a)² - (Vcruise/3' d '6)²))/(π D (ncr/100)), ' ...
+                'imin = nout/(nprop,max)'];
+            teeth = ['⌈u1,min z1⌉ ≤ z2 ≤ ⌊u1,max z1⌋, zr = zs + 2 zp, i = (z2/z1)(1 + zr/zs): ' ...
+                '|i/itarget - 1| ≤ itol, gcd(z1, z2) = 1, (zs + zr)/N ∈ Z, ' ...
+                '(zs + zp) sin(π/N) - (zp + 2) ≥ cmin'];
+            stage1 = ['Ft1 = (2000 Tdesign)/d1, b1 = ⌈ψ1 d1⌉, ' ...
+                'σH = ZH ZE Zε Zβ √(Ft1/(d1 b1) (z1 + z2)/z2 KA Kγ Kv KHβ KHα), ' ...
+                'SH = min((σHlim ZNT ZLvR)/(ZB σH), (σHlim ZNT ZLvR)/(ZD σH)), ' ...
+                'σF,k = Ft1/(b1 mn) YFS,k Yε Yβ KA Kγ Kv KFβ KHα, SF,k = (2 σFlim YNT YM)/(σF,k), k = 1, 2'];
+            ranking = ['Dm = {k: mk ≤ mmax}, Dv = {k ∈ Dm: vj,k ≤ vmax,j, j = 1, 2}, ' ...
+                'De = {k ∈ Dv: a1,k ≥ offsetmin}, nwithin = |Dm|, nplv = |Dm| - |Dv|, ' ...
+                'noffset = |Dv| - |De|, nkeep = |De|, mmin = mink ∈ De mk, K = {k ∈ De: mk ≤ mmin + Δm}, ' ...
+                'k^* = argmink ∈ K (1 - hsp,k hpr,k, |ik/itarget - 1|, mk)'];
+            formulas = struct('tr', {{'derived.tip', tip(','); 'teeth.rules', teeth; 'stage1', stage1; ...
+                'select', ranking}}, 'en', {{'derived.tip', tip('.'); 'teeth.rules', teeth; ...
+                'stage1', stage1; 'select', ranking}});
             for lang = {'tr', 'en'}
                 file = fullfile(folder, ['book ' lang{1} '.xlsx']);
                 tc.verifyEqual(gbd.report.writeWorkbook(file, tc.Study, calc, lang{1}), file);
@@ -39,10 +62,13 @@ classdef WorkbookTest < matlab.unittest.TestCase
                 tc.verifySize(Z, [numel(tc.Study.trace) + 1, 5]);
                 e = tc.Study.trace(2);
                 tc.verifyEqual(Z(3, 1:2), {2, e.(['title_' lang{1}])});
-                % its symbols in plain form, as every text of the design sheets
-                tc.verifyEqual(Z{3, 3}, gbd.ui.prose(strrep(gbd.ui.texText(e.formula_tex, lang{1}), '\_', '_'), ...
-                    'plain'));
                 tc.verifySubstring(Z{3, 4}, gbd.ui.prose(e.outputs.name{1}, 'plain'));
+                F = formulas.(lang{1});
+                for f = 1:size(F, 1)
+                    k = find(strcmp({tc.Study.trace.id}, F{f, 1}));
+                    tc.assertNumElements(k, 1, F{f, 1});
+                    tc.verifyEqual(Z{k + 1, 3}, F{f, 2}, [lang{1} ' ' F{f, 1}]);
+                end
             end
             tc.verifyEmpty(dir(fullfile(folder, '*.tmp-*')));
             % a written workbook is replaced whole: no sheet of the earlier one stays

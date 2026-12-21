@@ -41,6 +41,12 @@ function e = shafts(id, txt, lead, moments, sh, prop, in)
 %   relations of the gear's rows in its own
 %   symbols are the architecture's (txt.guide.design). The margins of the checks carry
 %   the units of their rows (gbd.trace.guideChecks).
+%   The architecture gives in txt.guide.rims the rims of the gears of the design on its
+%   shafts (the second output of gbd.arch.layout.gearFit): the method then states the
+%   rule of a gear on its shaft (the dictionary row fit_rule: s_R = (d_f - d_o)/2, a
+%   root circle inside the shaft not valid, a rim below the bound of Y_B = 1 of ISO
+%   6336-3:2019, (68) an integral pinion), and the meaning names each integral pinion
+%   with its numbers (fit_integral). Without the field neither is written.
 
 inputs = [lead; {
     'T_prop,design',  in.T_prop,                               'N·m',   'iz: derived.torque (pervane mili)'
@@ -109,12 +115,17 @@ if isfield(txt, 'guide') && isfield(txt.guide, 'shafts')
     loads = [arrayfun(@(x) orderfields(x, loads), reshape(txt.guide.shafts, 1, [])), loads];
 end
 zeroLoads(V, loads);
+rims = [];                                  % the gears on the shafts, when the architecture gives them
+if isfield(txt, 'guide') && isfield(txt.guide, 'rims')
+    rims = txt.guide.rims;
+end
 G = cell(1, 2);
 for k = 1:2
     lang = {'tr', 'en'};
     lang = lang{k};
-    base = struct('purpose', purpose(V, lang), 'method', {method(gear, lang)}, ...
-        'design', {design(loads, V, gear)}, 'meaning', {meaning(V, checks, sh(:, 1), lang)}, ...
+    base = struct('purpose', purpose(V, lang), 'method', {[reshape(method(gear, lang), 1, []), ...
+        fitRule(rims, lang)]}, 'design', {design(loads, V, gear)}, 'meaning', ...
+        {[reshape(meaning(V, checks, sh(:, 1), lang), 1, []), integralPinions(rims, lang)]}, ...
         'next', {next(lang)}, 'assumptions', {assumptions(V, gear, lang)});
     G{k} = guideOf(V, txt, base, lang);
 end
@@ -360,6 +371,28 @@ c = gbd.ui.byLang(lang, {
     'layout.critical (Critical speeds): d_o and d_i give the bending stiffness and the mass of the shafts.'
     'mass (Mass breakdown): the diameters enter the masses of the shafts, the propeller flange and the main bearings.'});
 c = reshape(c, 1, []);
+end
+
+function c = fitRule(rims, lang)
+% The rule of a gear on its shaft (gbd.arch.layout.gearFit), when the architecture gives
+% the rims of its gears; none otherwise.
+c = cell(1, 0);
+if ~isempty(rims)
+    c = {gbd.ui.str('fit_rule', lang)};
+end
+end
+
+function c = integralPinions(rims, lang)
+% One text for each gear of rims that fits only as an integral pinion (gbd.arch.layout.
+% gearFit: 0 <= s_R < 1.2 h_t), with its rim, its bound, its root circle and its shaft.
+c = cell(1, 0);
+n = @(x) gbd.ui.fmt(x, lang);
+for r = reshape(rims, 1, [])
+    if r.integral
+        c{end + 1} = sprintf(gbd.ui.str('fit_integral', lang), ['s_R,' r.name], n(r.s_R), n(r.s_min), ...
+            ['d_f,' r.name], n(r.d_f), ['d_o,' r.shaft], n(r.d_o)); %#ok<AGROW>
+    end
+end
 end
 
 function M = gearMoment(v, k, Mp)

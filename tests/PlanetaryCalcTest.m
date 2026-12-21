@@ -387,7 +387,7 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             % Lynwander's 6/6/18 stage (pp. 312-313) has a ring of 18 teeth. Cut with a full
             % addendum, its tip circle m (z_r − 2) = 16 m lies inside its base circle
             % m z_r cos α_n = 16.91 m, where no involute exists (ISO 21771-1:2024, 4.4.2):
-            % z_r > 2/(1 − cos α_n), 34 at 20° and 63 at 14.5°. The planet-ring mesh is then
+            % z_r ≥ 2/(1 − cos α_n), 34 at 20° and 63 at 14.5°. The planet-ring mesh is then
             % not rated, no row carries a complex value, and the page shows the result.
             % The tip is given: left empty it is shortened from the full addendum to clear
             % the planet's root, which also puts it outside the base circle.
@@ -420,6 +420,9 @@ classdef PlanetaryCalcTest < matlab.unittest.TestCase
             tc.verifyEqual(w.field, 'dar_mm');
             dNa = sqrt((2 * 18 * sind(20))^2 + (54 * cosd(20))^2);
             tc.verifySubstring(w.action_en, gbd.ui.fmt(dNa, 'en', 'Round', 'up'));
+            % the empty tip is the least diameter that clears it: the longest addendum
+            tc.verifySubstring(w.action_tr, 'planetin tabanına değmeyen en uzun diş başı');
+            tc.verifySubstring(w.action_en, 'the longest addendum clear of the planet''s root');
             in.dar_mm = [];
             tc.verifyEqual(checkOf(gbd.calc.planetary.compute(in), 'ring_tip').state, 'pass');
             in.dar_mm = 3 * 16;

@@ -6,8 +6,8 @@ function html = excludedHtml(D, lang)
 %   the reason of each: a <section class="card"> part as gbd.fea.itemHtml gives one. Its
 %   title 'Gösterilmeyen sonuçlar' / 'Results not shown', the line on the audit's own
 %   estimates in the reasons, then per row its 'id · item', the report pages under the
-%   label of the language ('EN 34, 50 | TR 35, 51' reads 'Rapor: EN s. 34, 50 · TR s.
-%   35, 51' in Turkish, 'Report: EN p. 34, 50 · TR p. 35, 51' in English) and the reason.
+%   label of the language ('EN 33, 49 | TR 35, 51' reads 'Rapor: EN s. 33, 49 · TR s.
+%   35, 51' in Turkish, 'Report: EN p. 33, 49 · TR p. 35, 51' in English) and the reason.
 %   Every text is HTML-escaped; the item and the reason have their symbols typeset
 %   and their names of stored results in code font (gbd.fea.prose).
 

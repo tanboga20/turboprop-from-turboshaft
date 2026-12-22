@@ -1,0 +1,213 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+
+#### study_t700: ok 1  arch M1
+z_1/z_2 = 31/112 · z_s/z_p/z_r = 39/31/101 · N = 5 · m_n = 2.00 mm · m = 2.25 mm
+    z1    z2     mn_mm    beta_deg    b_mm    ring    T1_Nm     n1_rpm    count    z_c
+    __    ___    _____    ________    ____    ____    ______    ______    _____    ___
+
+    31    112       2        15        52      0      388.48     22000      1        0
+    31     39    2.25         0        56      0      223.13    5526.7      5       39
+    31    101    2.25         0        56      1      223.13    5526.7      5      101
+
+P 895.0 kW, n_prop 1700.0 rpm, cruise share 50.0 %
+Seyirdeki gürültü göstergesi 2,59 dB. Dişli kutusunun ses gücü 99 ile 125 dB arasında tahmin edilir. Tek sayı verilmez, çünkü sesi gövdenin titreşimi belirler ve gövde henüz kesin değildir.
+The noise index in cruise is 2.59 dB. The sound power of the gearbox is estimated between 99 and 125 dB. No single number is given, because the vibration of the housing sets the sound and the housing is not final yet.
+I_c               2.592 dB   Noise index in cruise | The contributions of all meshes are added at the cruise torque. The zero is test gear pair no. 1 of NASA.
+I_mc              -2.02 dB   Noise index at the maximum continuous torque | The same calculation at the maximum continuous torque
+L_lo                 99 dB   Range of the sound power, lower end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_hi                125 dB   Range of the sound power, upper end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_heli            124.4 dB   Sound power, helicopter method (1978) | From the mesh frequency and the torque, the sum of the valid meshes. It counts for the range.
+L_trend           104.3 dB   Sound power, measured helicopter gearboxes | The power is not in the range of the measured gearboxes (1,890–5,030 hp). It does not count for the range.
+L_ratio_lo        99.52 dB   Sound power, 10⁻⁸ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_ratio_hi        109.5 dB   Sound power, 10⁻⁷ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_general         116.9 dB   Sound power, method for general gearboxes | For industrial gearboxes from speed and power, converted to sound power. It counts for the range.
+dI_none          -1.449 dB   Change: without tip relief | the same calculation with this change alone, minus the index in cruise
+dI_fit           -7.562 dB   Change: with a relief that fits the cruise torque | the same calculation with this change alone, minus the index in cruise
+dI_slow          -1.387 dB   Change: with all speeds 10  | the same calculation with this change alone, minus the index in cruise
+dI_helix         -14.01 dB   Change: with helical instead of spur teeth | the same calculation with this change alone, minus the index in cruise
+f_1           1.137e+04 Hz   Gear pair 31/112, mesh frequency | tooth count times speed
+eps_1             3.816 –    Gear pair 31/112, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_1              12.07 µm   Gear pair 31/112, tip relief | largest bending of the teeth at the maximum continuous torque
+e_1             0.09747 µm   Gear pair 31/112, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_1               106.8 N    Gear pair 31/112, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_1                   0 dB   Gear pair 31/112, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_1               3.967 %    Gear pair 31/112, share of the noise | share of this mesh in the sum
+f_2                2855 Hz   Sun–planet 31/39, mesh frequency | tooth count times speed
+eps_2             1.685 –    Sun–planet 31/39, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_2              8.791 µm   Sun–planet 31/39, tip relief | largest bending of the teeth at the maximum continuous torque
+e_2               1.397 µm   Sun–planet 31/39, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_2                1364 N    Sun–planet 31/39, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_2                   6 dB   Sun–planet 31/39, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_2               49.86 %    Sun–planet 31/39, share of the noise | share of this mesh in the sum
+f_3                2855 Hz   Planet–ring 31/101, mesh frequency | tooth count times speed
+eps_3             1.911 –    Planet–ring 31/101, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_3              7.857 µm   Planet–ring 31/101, tip relief | largest bending of the teeth at the maximum continuous torque
+e_3              0.9402 µm   Planet–ring 31/101, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_3                1150 N    Planet–ring 31/101, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_3                   6 dB   Planet–ring 31/101, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_3               46.17 %    Planet–ring 31/101, share of the noise | share of this mesh in the sum
+check eps pass 1.67406 (1)
+check contact pass 0.507026 (1)
+warning noise_range [info] Gear pair 31/112 lies outside the field in which the helicopter method was tested (11,367 Hz, 388 N·m). It was therefore left out of the sum of this method.
+M1: 5733 designs, 0.650 ms each; lightest 78.5 kg index 10.3/5.4; all -3.8 to 10.6; within 10% mass -0.8 to 10.6 (596 designs)
+
+#### pt6a_1971: ok 1  arch M2
+z_s/z_p/z_r = 35/52/139 · N_1 = 3 · 53/27/107 · N_2 = 5 · m_1 = 1.25 mm · m_2 = 2.00 mm
+    z1    z2     mn_mm    beta_deg    b_mm    ring    T1_Nm     n1_rpm    count    z_c
+    __    ___    _____    ________    ____    ____    ______    ______    _____    ___
+
+    35     52    1.25        0         35      0      53.949     26362      3       35
+    52    139    1.25        0         35      1      80.152     17744      3      139
+    27     53       2        0         44      0      82.743    8720.1      5       53
+    27    107       2        0         44      1      82.743    8720.1      5      107
+
+P 559.3 kW, n_prop 2189.4 rpm, cruise share 100.0 %
+Seyirdeki gürültü göstergesi -4,53 dB. Dişli kutusunun ses gücü 96 ile 117 dB arasında tahmin edilir. Tek sayı verilmez, çünkü sesi gövdenin titreşimi belirler ve gövde henüz kesin değildir.
+The noise index in cruise is -4.53 dB. The sound power of the gearbox is estimated between 96 and 117 dB. No single number is given, because the vibration of the housing sets the sound and the housing is not final yet.
+I_c              -4.534 dB   Noise index in cruise | The contributions of all meshes are added at the cruise torque. The zero is test gear pair no. 1 of NASA.
+I_mc             -4.534 dB   Noise index at the maximum continuous torque | The same calculation at the maximum continuous torque
+L_lo                 96 dB   Range of the sound power, lower end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_hi                117 dB   Range of the sound power, upper end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_heli            140.2 dB   Sound power, helicopter method (1978) | No mesh lies in the field in which the method was tested. It does not count for the range.
+L_trend           100.7 dB   Sound power, measured helicopter gearboxes | The power is not in the range of the measured gearboxes (1,890–5,030 hp). It does not count for the range.
+L_ratio_lo        97.48 dB   Sound power, 10⁻⁸ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_ratio_hi        107.5 dB   Sound power, 10⁻⁷ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_general         116.4 dB   Sound power, method for general gearboxes | For industrial gearboxes from speed and power, converted to sound power. It counts for the range.
+dI_none           7.563 dB   Change: without tip relief | the same calculation with this change alone, minus the index in cruise
+dI_slow               0 dB   Change: with all speeds 10  | the same calculation with this change alone, minus the index in cruise
+dI_helix           -137 dB   Change: with helical instead of spur teeth | the same calculation with this change alone, minus the index in cruise
+f_1           1.538e+04 Hz   Sun–planet 35/52, mesh frequency | tooth count times speed
+eps_1             1.724 –    Sun–planet 35/52, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_1              5.687 µm   Sun–planet 35/52, tip relief | largest bending of the teeth at the maximum continuous torque
+e_1              0.2912 µm   Sun–planet 35/52, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_1               198.4 N    Sun–planet 35/52, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_1                   6 dB   Sun–planet 35/52, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_1               27.68 %    Sun–planet 35/52, share of the noise | share of this mesh in the sum
+f_2           1.538e+04 Hz   Planet–ring 52/139, mesh frequency | tooth count times speed
+eps_2             1.933 –    Planet–ring 52/139, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_2              5.092 µm   Planet–ring 52/139, tip relief | largest bending of the teeth at the maximum continuous torque
+e_2              0.1628 µm   Planet–ring 52/139, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_2               137.8 N    Planet–ring 52/139, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_2                   6 dB   Planet–ring 52/139, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_2               19.36 %    Planet–ring 52/139, share of the noise | share of this mesh in the sum
+f_3                3924 Hz   Sun–planet 27/53, mesh frequency | tooth count times speed
+eps_3             1.697 –    Sun–planet 27/53, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_3              5.763 µm   Sun–planet 27/53, tip relief | largest bending of the teeth at the maximum continuous torque
+e_3              0.3123 µm   Sun–planet 27/53, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_3               257.7 N    Sun–planet 27/53, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_3                  11 dB   Sun–planet 27/53, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_3               25.75 %    Sun–planet 27/53, share of the noise | share of this mesh in the sum
+f_4                3924 Hz   Planet–ring 27/107, mesh frequency | tooth count times speed
+eps_4             1.889 –    Planet–ring 27/107, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_4              5.313 µm   Planet–ring 27/107, tip relief | largest bending of the teeth at the maximum continuous torque
+e_4              0.1901 µm   Planet–ring 27/107, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_4               187.5 N    Planet–ring 27/107, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_4                  11 dB   Planet–ring 27/107, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_4                27.2 %    Planet–ring 27/107, share of the noise | share of this mesh in the sum
+check eps pass 1.69714 (1)
+check contact pass 0.0879988 (1)
+M2: 11 designs, 0.932 ms each; lightest 42.4 kg index -4.5/-4.5; all -4.6 to 3.3; within 10% mass -4.6 to 2.4 (7 designs)
+
+#### t56_a1: ok 1  arch M1
+z_1/z_2 = 37/116 · z_s/z_p/z_r = 45/45/135 · N = 5 · m_n = 3.50 mm · m = 3.00 mm
+    z1    z2     mn_mm    beta_deg    b_mm    ring    T1_Nm     n1_rpm    count    z_c
+    __    ___    _____    ________    ____    ____    ______    ______    _____    ___
+
+    37    116     3.5        0        104      0      1785.4     13800      1        0
+    45     45       3        0        108      0      1119.5    3301.3      5       45
+    45    135       3        0        108      1      1119.5    3301.3      5      135
+
+P 2580.1 kW, n_prop 1104.0 rpm, cruise share 63.0 %
+Seyirdeki gürültü göstergesi 13,5 dB. Dişli kutusunun ses gücü 104 ile 130 dB arasında tahmin edilir. Tek sayı verilmez, çünkü sesi gövdenin titreşimi belirler ve gövde henüz kesin değildir.
+The noise index in cruise is 13.5 dB. The sound power of the gearbox is estimated between 104 and 130 dB. No single number is given, because the vibration of the housing sets the sound and the housing is not final yet.
+I_c               13.55 dB   Noise index in cruise | The contributions of all meshes are added at the cruise torque. The zero is test gear pair no. 1 of NASA.
+I_mc               7.95 dB   Noise index at the maximum continuous torque | The same calculation at the maximum continuous torque
+L_lo                104 dB   Range of the sound power, lower end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_hi                130 dB   Range of the sound power, upper end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_heli            129.8 dB   Sound power, helicopter method (1978) | From the mesh frequency and the torque, the sum of the valid meshes. It counts for the range.
+L_trend           112.3 dB   Sound power, measured helicopter gearboxes | The trend of measured helicopter gearboxes against power. It counts for the range.
+L_ratio_lo        104.1 dB   Sound power, 10⁻⁸ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_ratio_hi        114.1 dB   Sound power, 10⁻⁷ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_general         118.2 dB   Sound power, method for general gearboxes | The power or the speed is not in the table of the source (50–2,000 hp, 600–4,800 rpm). It does not count for the range.
+dI_none          0.4343 dB   Change: without tip relief | the same calculation with this change alone, minus the index in cruise
+dI_fit           -7.568 dB   Change: with a relief that fits the cruise torque | the same calculation with this change alone, minus the index in cruise
+dI_slow         -0.5959 dB   Change: with all speeds 10  | the same calculation with this change alone, minus the index in cruise
+dI_helix         -143.6 dB   Change: with helical instead of spur teeth | the same calculation with this change alone, minus the index in cruise
+f_1                8510 Hz   Gear pair 37/116, mesh frequency | tooth count times speed
+eps_1             1.783 –    Gear pair 37/116, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_1               18.6 µm   Gear pair 37/116, tip relief | largest bending of the teeth at the maximum continuous torque
+e_1               2.435 µm   Gear pair 37/116, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_1                5844 N    Gear pair 37/116, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_1                   0 dB   Gear pair 37/116, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_1               20.57 %    Gear pair 37/116, share of the noise | share of this mesh in the sum
+f_2                2476 Hz   Sun–planet 45/45, mesh frequency | tooth count times speed
+eps_2             1.736 –    Sun–planet 45/45, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_2              11.31 µm   Sun–planet 45/45, tip relief | largest bending of the teeth at the maximum continuous torque
+e_2                1.55 µm   Sun–planet 45/45, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_2                3561 N    Sun–planet 45/45, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_2                   0 dB   Sun–planet 45/45, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_2               37.06 %    Sun–planet 45/45, share of the noise | share of this mesh in the sum
+f_3                2476 Hz   Planet–ring 45/135, mesh frequency | tooth count times speed
+eps_3             1.922 –    Planet–ring 45/135, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_3              10.25 µm   Planet–ring 45/135, tip relief | largest bending of the teeth at the maximum continuous torque
+e_3               1.036 µm   Planet–ring 45/135, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_3                2888 N    Planet–ring 45/135, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_3                   0 dB   Planet–ring 45/135, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_3               42.37 %    Planet–ring 45/135, share of the noise | share of this mesh in the sum
+check eps pass 1.73585 (1)
+check contact pass 0.422059 (1)
+warning noise_range [info] Gear pair 37/116 lies outside the field in which the helicopter method was tested (8,510 Hz, 1,785 N·m). It was therefore left out of the sum of this method.
+M1: 5576 designs, 0.484 ms each; lightest 285.3 kg index 13.5/7.9; all 6.7 to 14.7; within 10% mass 7.4 to 14.7 (262 designs)
+M3: 836 designs, 0.296 ms each; lightest 339.8 kg index 12.5/7.5; all 10.0 to 12.7; within 10% mass 10.0 to 12.7 (738 designs)
+
+#### ct7_9: ok 1  arch M1
+z_1/z_2 = 33/125 · z_s/z_p/z_r = 44/48/140 · N = 4 · m_n = 2.25 mm · m = 2.25 mm
+    z1    z2     mn_mm    beta_deg    b_mm    ring    T1_Nm     n1_rpm    count    z_c
+    __    ___    _____    ________    ____    ____    ______    ______    _____    ___
+
+    33    125    2.25        15        62      0      566.45     22000      1        0
+    44     48    2.25         0        80      0      536.41    4419.1      4       44
+    48    140    2.25         0        80      1      585.17    4050.9      4      140
+
+P 1305.0 kW, n_prop 1384.0 rpm, cruise share 100.0 %
+Seyirdeki gürültü göstergesi 6,6 dB. Dişli kutusunun ses gücü 99 ile 120 dB arasında tahmin edilir. Tek sayı verilmez, çünkü sesi gövdenin titreşimi belirler ve gövde henüz kesin değildir.
+The noise index in cruise is 6.6 dB. The sound power of the gearbox is estimated between 99 and 120 dB. No single number is given, because the vibration of the housing sets the sound and the housing is not final yet.
+I_c               6.599 dB   Noise index in cruise | The contributions of all meshes are added at the cruise torque. The zero is test gear pair no. 1 of NASA.
+I_mc              6.599 dB   Noise index at the maximum continuous torque | The same calculation at the maximum continuous torque
+L_lo                 99 dB   Range of the sound power, lower end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_hi                120 dB   Range of the sound power, upper end | from the lowest to the highest valid method, at least 10 dB to each side of the middle
+L_heli              139 dB   Sound power, helicopter method (1978) | No mesh lies in the field in which the method was tested. It does not count for the range.
+L_trend           107.1 dB   Sound power, measured helicopter gearboxes | The power is not in the range of the measured gearboxes (1,890–5,030 hp). It does not count for the range.
+L_ratio_lo        101.2 dB   Sound power, 10⁻⁸ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_ratio_hi        111.2 dB   Sound power, 10⁻⁷ of the power | A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+L_general         117.3 dB   Sound power, method for general gearboxes | For industrial gearboxes from speed and power, converted to sound power. It counts for the range.
+dI_none           7.104 dB   Change: without tip relief | the same calculation with this change alone, minus the index in cruise
+dI_slow         -0.6268 dB   Change: with all speeds 10  | the same calculation with this change alone, minus the index in cruise
+dI_helix         -26.03 dB   Change: with helical instead of spur teeth | the same calculation with this change alone, minus the index in cruise
+f_1            1.21e+04 Hz   Gear pair 33/125, mesh frequency | tooth count times speed
+eps_1             3.955 –    Gear pair 33/125, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_1              12.88 µm   Gear pair 33/125, tip relief | largest bending of the teeth at the maximum continuous torque
+e_1             0.01226 µm   Gear pair 33/125, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_1               16.26 N    Gear pair 33/125, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_1                   0 dB   Gear pair 33/125, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_1              0.2492 %    Gear pair 33/125, share of the noise | share of this mesh in the sum
+f_2                3241 Hz   Sun–planet 44/48, mesh frequency | tooth count times speed
+eps_2              1.74 –    Sun–planet 44/48, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_2              9.932 µm   Sun–planet 44/48, tip relief | largest bending of the teeth at the maximum continuous torque
+e_2              0.4927 µm   Sun–planet 44/48, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_2               851.5 N    Sun–planet 44/48, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_2                   0 dB   Sun–planet 44/48, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_2               53.53 %    Sun–planet 44/48, share of the noise | share of this mesh in the sum
+f_3                3241 Hz   Planet–ring 48/140, mesh frequency | tooth count times speed
+eps_3             1.925 –    Planet–ring 48/140, total contact ratio | sum of the contact ratios along the profile and across the width
+Ca_3              9.007 µm   Planet–ring 48/140, tip relief | largest bending of the teeth at the maximum continuous torque
+e_3              0.2936 µm   Planet–ring 48/140, transmission error | amplitude at the mesh frequency, at the cruise torque
+F_3               614.9 N    Planet–ring 48/140, swing of the tooth force | c_γ b e, at the cruise torque and the mesh frequency
+R_3                   0 dB   Planet–ring 48/140, gain from the planet phase | from z_c and the number of planets, at the mesh frequency
+q_3               46.22 %    Planet–ring 48/140, share of the noise | share of this mesh in the sum
+check eps pass 1.68474 (1)
+check contact pass 0.0837256 (1)
+M1: 5517 designs, 0.545 ms each; lightest 118.5 kg index 6.6/6.6; all -8.0 to 6.6; within 10% mass -2.6 to 6.6 (459 designs)
+M3: 395 designs, 0.400 ms each; lightest 149.9 kg index 4.6/4.6; all 2.8 to 5.1; within 10% mass 2.8 to 5.1 (394 designs)
+
+@@ statement done

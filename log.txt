@@ -1,0 +1,1782 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running ChoiceTest
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+ChoiceTest: M0, a run with a choice takes 0.53 s (longest 0.95)
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+ChoiceTest: M1, a run with a choice takes 2.16 s (longest 2.35)
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M1).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+       2.163162850000000
+    Maximum Value (Exclusive):
+       1.500000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 53
+================================================================================
+.
+================================================================================
+Assertion failed in ChoiceTest/testEveryDesignCanBeChosen(code=M2) and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M2, design 1 of 1: The M2 calculation could not be completed: Dot indexing is not supported for variables of this type.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 39
+================================================================================
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+ChoiceTest: M3, a run with a choice takes 0.72 s (longest 0.90)
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testEveryDesignCanBeChosen (line 49)]
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testEveryDesignCanBeChosen(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testEveryDesignCanBeChosen) at 49
+================================================================================
+ChoiceTest: M4, a run with a choice takes 0.46 s (longest 0.55)
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    does not say 'chosen design': "S_H = 1.504 ≥ 1.2: margin 25 % S_F,1 = 2.3725 ≥ 1.5: margin 58 % S_F,2 = 2.5128 ≥ 1.5: margin 68 % S_H,st = 2.4144 ≥ 1.2: margin 101 % S_F,1,st = 5.0749 ≥ 1.5: margin 238 % S_F,2,st = 5.375 ≥ 1.5: margin 258 % v_1 = 32.875 m/s ≤ 200 m/s: margin 84 % The check that governs is S_H (margin 25 %): the contact (pitting) safety. As σ_H varies with √(T/(d²·b)), S_H grows in proportion to the pitch diameter (tooth count or module) and with the square root of the face width; a steel of higher σ_Hlim and a lower K_Hβ raise it too. K_Hβ,lim = 1.8065: were the face load factor this value instead of K_Hβ = 1.15, S_H would just reach S_H,min; the margin in K_Hβ is 57 %. m_n = 3.5 mm is the smallest module that passes every check with this width."
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'does not say 'chosen design': "S_H = 1.504 ≥ 1.2: margin 25 % S_F,1 = 2.3725 ≥ 1.5: margin 58 % S_F,2 = 2.5128 ≥ 1.5: margin 68 % S_H,st = 2.4144 ≥ 1.2: margin 101 % S_F,1,st = 5.0749 ≥ 1.5: margin 238 % S_F,2,st = 5.375 ≥ 1.5: margin 258 % v_1 = 32.875 m/s ≤ 200 m/s: margin 84 % The check that governs is S_H (margin 25 %): the contact (pitting) safety. As σ_H varies with √(T/(d²·b)), S_H grows in proportion to the pitch diameter (tooth count or module) and with the square root of the face width; a steel of higher σ_Hlim and a lower K_Hβ raise it too. K_Hβ,lim = 1.8065: were the face load factor this value instead of K_Hβ = 1.15, S_H would just reach S_H,min; the margin in K_Hβ is 57 %. m_n = 3.5 mm is the smallest module that passes every check with this width."'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifySays.m (verifySays) at 34
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 89
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    does not say 'seçilen tasarım': "S_H = 1,504 ≥ 1,2: pay %25 S_F,1 = 2,3725 ≥ 1,5: pay %58 S_F,2 = 2,5128 ≥ 1,5: pay %68 S_H,st = 2,4144 ≥ 1,2: pay %101 S_F,1,st = 5,0749 ≥ 1,5: pay %238 S_F,2,st = 5,375 ≥ 1,5: pay %258 v_1 = 32,875 m/s ≤ 200 m/s: pay %84 Belirleyici kontrol S_H (pay %25): temas (çukurlaşma) emniyeti. σ_H, √(T/(d²·b)) ile değiştiğinden S_H bölüm çapıyla (diş sayısı ya da modül) doğru orantılı, diş genişliğinin kareköküyle artar; σ_Hlim'i yüksek bir çelik ve daha düşük bir K_Hβ de onu büyütür. K_Hβ,lim = 1,8065: yüz yük katsayısı K_Hβ = 1,15 yerine bu değere çıkarsa S_H tam S_H,min'e iner; K_Hβ'daki pay %57. m_n = 3,5 mm, bu genişlikte bütün kontrollerden geçen en küçük modüldür."
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'does not say 'seçilen tasarım': "S_H = 1,504 ≥ 1,2: pay %25 S_F,1 = 2,3725 ≥ 1,5: pay %58 S_F,2 = 2,5128 ≥ 1,5: pay %68 S_H,st = 2,4144 ≥ 1,2: pay %101 S_F,1,st = 5,0749 ≥ 1,5: pay %238 S_F,2,st = 5,375 ≥ 1,5: pay %258 v_1 = 32,875 m/s ≤ 200 m/s: pay %84 Belirleyici kontrol S_H (pay %25): temas (çukurlaşma) emniyeti. σ_H, √(T/(d²·b)) ile değiştiğinden S_H bölüm çapıyla (diş sayısı ya da modül) doğru orantılı, diş genişliğinin kareköküyle artar; σ_Hlim'i yüksek bir çelik ve daha düşük bir K_Hβ de onu büyütür. K_Hβ,lim = 1,8065: yüz yük katsayısı K_Hβ = 1,15 yerine bu değere çıkarsa S_H tam S_H,min'e iner; K_Hβ'daki pay %57. m_n = 3,5 mm, bu genişlikte bütün kontrollerden geçen en küçük modüldür."'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifySays.m (verifySays) at 34
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 90
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+.
+================================================================================
+Assertion failed in ChoiceTest/testWiderStage(code=M2) and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M2: The M2 calculation could not be completed: Dot indexing is not supported for variables of this type.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 71
+================================================================================
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M3).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+. [Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testWiderStage (line 87)]
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testWiderStage(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testWiderStage) at 87
+================================================================================
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testHigherFaceLoad (line 119)]
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M0).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testHigherFaceLoad (line 119)]
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+.
+================================================================================
+Assertion failed in ChoiceTest/testHigherFaceLoad(code=M2) and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    The chosen design does not suit these inputs: L_10,mis = 6,525.5 h, but it must be at least 12,000 h. This value belongs to the first stage.The chosen design does not suit these inputs: L_10,mis = 6,525.5 h, but it must be at least 12,000 h. This value belongs to the first stage.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 107
+================================================================================
+.
+================================================================================
+Assertion failed in ChoiceTest/testHigherFaceLoad(code=M3) and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1 valid design was found, but it does not meet the limits of the choice. The pitch line speed is above its limit. It is 107.7 m/s and may be at most 100 m/s (v/v_max = 1.08). Reduce the output speed or the power of the engine. Both lower the pitch line speed.1 valid design was found, but it does not meet the limits of the choice. The pitch line speed is above its limit. It is 107.7 m/s and may be at most 100 m/s (v/v_max = 1.08). Reduce the output speed or the power of the engine. Both lower the pitch line speed.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 107
+================================================================================
+.[Warning: Error updating Text.
+
+ String scalar or character vector must have valid interpreter syntax:
+$v_j \le v_{max,j},\quad m_{total} = m(\text{z},\ m_n,\ \psi,\ K_{H\beta})$
+] 
+[> In defaulterrorcallback (line 12)
+In verifyTraceTexts>verifyFormulasRender (line 127)
+In verifyTraceTexts (line 49)
+In ChoiceTest/testHigherFaceLoad (line 119)]
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  43].
+    
+    Actual char:
+        MATLAB:handle_graphics:exceptions:SceneNode
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 129
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyFormulasRender) at 130
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 49
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+
+================================================================================
+Verification failed in ChoiceTest/testHigherFaceLoad(code=M4).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    select
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual char:
+        ç
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\verifyTraceTexts.m (verifyTraceTexts) at 81
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testHigherFaceLoad) at 119
+================================================================================
+....
+================================================================================
+Assertion failed in ChoiceTest/testChoiceSurvivesTheProjectFile(code=M2) and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    The M2 calculation could not be completed: Dot indexing is not supported for variables of this type.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ChoiceTest.m (ChoiceTest.testChoiceSurvivesTheProjectFile) at 157
+================================================================================
+. .........
+Done ChoiceTest
+__________
+
+Failure Summary:
+
+     Name                                                  Failed  Incomplete  Reason(s)
+    ===================================================================================================
+     ChoiceTest/testEveryDesignCanBeChosen(code=M0)          X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testEveryDesignCanBeChosen(code=M1)          X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testEveryDesignCanBeChosen(code=M2)          X         X       Failed by assertion.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testEveryDesignCanBeChosen(code=M3)          X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testEveryDesignCanBeChosen(code=M4)          X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testWiderStage(code=M0)                      X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testWiderStage(code=M1)                      X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testWiderStage(code=M2)                      X         X       Failed by assertion.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testWiderStage(code=M3)                      X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testWiderStage(code=M4)                      X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testHigherFaceLoad(code=M0)                  X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testHigherFaceLoad(code=M1)                  X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testHigherFaceLoad(code=M2)                  X         X       Failed by assertion.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testHigherFaceLoad(code=M3)                  X         X       Failed by assertion.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testHigherFaceLoad(code=M4)                  X                 Failed by verification.
+    ---------------------------------------------------------------------------------------------------
+     ChoiceTest/testChoiceSurvivesTheProjectFile(code=M2)    X         X       Failed by assertion.
+
+@@ ChoiceTest: passed 13 failed 16 incomplete 5 (300 s)
+Running PlainDesignTest
+
+[Terse] Diagnostic logged (2026-12-22 18:21:50): M0.R: not the digest of Intel64 Family 6 Model 154 Stepping 3, GenuineIntel (R2023b), so compared by its numbers: 0 of 465 differ, by at most 0.0e+00 (M0.R.in.P)
+
+[Terse] Diagnostic logged (2026-12-22 18:21:53): M3.R: not the digest of Intel64 Family 6 Model 154 Stepping 3, GenuineIntel (R2023b), so compared by its numbers: 18 of 1554 differ, by at most 2.0e-16 (M3.R.best_N{1}.inp.R)
+
+[Terse] Diagnostic logged (2026-12-22 18:21:53): M3.trace: not the digest of Intel64 Family 6 Model 154 Stepping 3, GenuineIntel (R2023b), so compared by its numbers: 9 of 619 differ, by at most 2.0e-16 (M3.trace(10).outputs.value{1})
+.......... ..gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Düzen: M4, eş eksenli tek planet kademesi · deneysel
+Diş sayıları: zs/zp/zr = 35/70/175 · N = 3
+Modüller: m = 2.00 mm
+Hesaplanan kütle: 87.81 kg
+En küçük dişli emniyet katsayıları: çukurlaşma SH = 1.24, diş dibi SF = 1.90
+Sınırına en yakın mil emniyet katsayısı: Pervane mili, nf = 1.610 (en az 1.5 olmalı)
+Her grup için seçilen tasarım:
+  N = 3: 87.81 kg
+  N = 4: geçerli tasarım yok
+  N = 5: diş sayısı kurallarına uyan bileşim yok
+....
+Done PlainDesignTest
+__________
+
+
+@@ PlainDesignTest: passed 16 failed 0 incomplete 0 (115 s)
+Running M0Test
+.......... .......... .
+Done M0Test
+__________
+
+
+@@ M0Test: passed 21 failed 0 incomplete 0 (38 s)
+Running M4Test
+.......... ........
+Done M4Test
+__________
+
+
+@@ M4Test: passed 18 failed 0 incomplete 0 (63 s)
+Running M2Test
+.......... .......... ...
+Done M2Test
+__________
+
+
+@@ M2Test: passed 23 failed 0 incomplete 0 (87 s)
+Running PartsTest
+......
+Done PartsTest
+__________
+
+
+@@ PartsTest: passed 6 failed 0 incomplete 0 (14 s)
+Running BlocksTest
+.......... .......... .......... .......... ..........
+.
+Done BlocksTest
+__________
+
+
+@@ BlocksTest: passed 51 failed 0 incomplete 0 (43 s)
+@@ total: passed 148 failed 16 incomplete 5
+@@ failed: ChoiceTest/testEveryDesignCanBeChosen(code=M0)
+@@ failed: ChoiceTest/testEveryDesignCanBeChosen(code=M1)
+@@ failed: ChoiceTest/testEveryDesignCanBeChosen(code=M2)
+@@ failed: ChoiceTest/testEveryDesignCanBeChosen(code=M3)
+@@ failed: ChoiceTest/testEveryDesignCanBeChosen(code=M4)
+@@ failed: ChoiceTest/testWiderStage(code=M0)
+@@ failed: ChoiceTest/testWiderStage(code=M1)
+@@ failed: ChoiceTest/testWiderStage(code=M2)
+@@ failed: ChoiceTest/testWiderStage(code=M3)
+@@ failed: ChoiceTest/testWiderStage(code=M4)
+@@ failed: ChoiceTest/testHigherFaceLoad(code=M0)
+@@ failed: ChoiceTest/testHigherFaceLoad(code=M1)
+@@ failed: ChoiceTest/testHigherFaceLoad(code=M2)
+@@ failed: ChoiceTest/testHigherFaceLoad(code=M3)
+@@ failed: ChoiceTest/testHigherFaceLoad(code=M4)
+@@ failed: ChoiceTest/testChoiceSurvivesTheProjectFile(code=M2)

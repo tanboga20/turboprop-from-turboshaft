@@ -1,0 +1,111 @@
+id;tr;en
+accept_title;Bütün motorların denemesi;Trial of every engine
+accept_lead;Uygulama her motorun dişli kutusunu hesapladı. Sonra hesap sayfalarını o tasarımla çalıştırdı ve çıktı dosyalarını yazdı. Yazdığı dosyaları geri okuyup karşılaştırdı. Tablo, her adımın nasıl bittiğini gösterir.;The app designed the gearbox of every engine. Then it ran the calculation pages with that design and wrote the output files. It read the files back and compared them. The table shows how each step ended.
+accept_when;Tarih: %s. Süre: %s dakika.;Date: %s. Duration: %s minutes.
+accept_was_cancelled;Deneme sonuna kadar gitmedi. Kalan adımlar atlandı.;The trial did not go to its end. The remaining steps were skipped.
+accept_h_words;Sözcüklerin anlamı;What the words mean
+accept_h_table;Adımlar ve motorlar;Steps and engines
+accept_h_attention;Dikkat isteyen adımlar;Steps that need attention
+accept_h_absent;Uygulamada henüz olmayan adımlar;Steps the app does not have yet
+accept_all_fine;Bu tasarımda dikkat isteyen adım yok.;No step of this design needs attention.
+accept_col_engine;Motor;Engine
+accept_col_arrangement;Düzen;Arrangement
+accept_col_step;Adım;Step
+accept_col_entry;Kayıt;Entry
+accept_col_state;Durum;State
+accept_col_seconds;Süre [s];Time [s]
+accept_col_reason;Neden;Reason
+accept_col_where;Hatanın yeri;Place of the error
+accept_col_count;Sayı;Number
+accept_sheet_overview;Özet;Summary
+accept_sheet_details;Ayrıntılar;Details
+accept_state_error;Hata;Error
+accept_state_finding;Uyarı var;Has warnings
+accept_state_not_evaluated;Değerlendirilemedi;Not evaluated
+accept_state_ok;Tamam;Done
+accept_state_skipped;Atlandı;Skipped
+accept_mean_error;Uygulama bu adımda durdu ya da yanlış bir dosya yazdı. Uygulamanın düzeltilmesi gerekir.;The app stopped in this step or wrote a wrong file. The app needs to be corrected.
+accept_mean_finding;Adım çalıştı. Tasarımda bakılması gereken bir şey buldu.;The step ran. It found something in the design to look at.
+accept_mean_not_evaluated;Adım sonuç vermedi, çünkü bir girdi ya da önceki bir sonuç eksik.;The step gave no result, because an input or an earlier result is missing.
+accept_mean_ok;Adım çalıştı ve sorun bulmadı.;The step ran and found no problem.
+accept_mean_skipped;Adım çalıştırılmadı. Nedeni ayrıntılarda yazar.;The step was not run. The details say why.
+accept_items_none;Bu adımda bakılacak kayıt yok.;This step has no entries to look at.
+accept_items_ok;Bakılan kayıt sayısı: %s.;Entries looked at: %s.
+accept_items_error;%s kaydın %s tanesinde hata var. İlki “%s”. %s;%s entries, %s of them with an error. The first is “%s”. %s
+accept_items_finding;%s kaydın %s tanesinde uyarı var. İlki “%s”. %s;%s entries, %s of them with warnings. The first is “%s”. %s
+accept_items_not_evaluated;%s kaydın %s tanesi değerlendirilemedi. İlki “%s”. %s;%s entries, %s of them not evaluated. The first is “%s”. %s
+accept_items_skipped;%s kaydın %s tanesi atlandı. İlki “%s”. %s;%s entries, %s of them skipped. The first is “%s”. %s
+accept_why_cancelled;Deneme bu adımdan önce durduruldu.;The trial was stopped before this step.
+accept_why_absent;Bu adım uygulamada henüz yok.;The app does not have this step yet.
+accept_why_needs;Bu adım “%s” adımının sonucunu kullanır. O adım sonuç vermedi.;This step uses the result of the step “%s”. That step gave no result.
+accept_why_error;Uygulama bu adımda hata verdi: %s;The app gave an error in this step: %s
+accept_why_missing;Tasarım başlayamadı, çünkü şu girdiler eksik: %s. Uygulama bunların yerine başka bir motorun değerini koymaz.;The design could not start, because these inputs are missing: %s. The app puts no value of another engine in their place.
+accept_missing_input;Bu motor için bir değer yok.;There is no value for this engine.
+accept_missing_example;Örnek tasarım;Example design
+accept_missing_example_why;Kütüphanede bu motorla kurulmuş bir örnek tasarım yok. Pervane, uçak ve görev girdileri bu yüzden boş.;The library has no example design with this engine. The inputs of the propeller, the aircraft and the mission are therefore blank.
+accept_design_mass;Kütlesi %s kg.;Its mass is %s kg.
+accept_design_text;%s düzeni seçildi. Dişli kutusunun kütlesi %s kg.;Arrangement %s was chosen. The mass of the gearbox is %s kg.
+accept_design_no_reason;Hesap tasarım vermedi ve nedenini söylemedi.;The calculation gave no design and did not say why.
+accept_warning;Uyarı %s;Warning %s
+accept_calc_by_hand;Bu sayfa değerlerini tasarımdan almaz. Girdileri elle girilir.;This page takes no values from the design. Its inputs are entered by hand.
+accept_calc_no_part;Bu tasarımda bu sayfanın hesapladığı parça yok.;This design has no part that this page calculates.
+accept_calc_tried;Bu tasarımda rulman var. Kaymalı yatak yalnız denendi. %s;This design has rolling bearings. The plain bearing was only tried. %s
+accept_check_value;değer %s, sınır %s %s;value %s, limit %s %s
+accept_plan_whole;Parça planı;Part plan
+accept_plan_mass;Parçaların kütlesi;Mass of the parts
+accept_plan_mass_text;%s parçanın toplamı %s kg. Kütle hesabı %s kg vermişti.;The %s parts add up to %s kg. The mass estimate gave %s kg.
+accept_plan_no_arch;Parça planı %s düzenini henüz desteklemiyor.;The part plan does not support arrangement %s yet.
+accept_file_differs;Dosya geri okununca yazılandan farklı çıktı.;The file read back differs from what was written.
+accept_file_missing;Dosya yazılmadı.;The file was not written.
+accept_cell_differs;Sayfa geri okununca yazılandan farklı çıktı. İlk fark %s. satırda, %s. sütunda.;The sheet read back differs from what was written. The first difference is in row %s, column %s.
+accept_data_differs;Dosya geri okununca %s hücre yazılandan farklı çıktı. İlki “%s” sayfasında, “%s” sütununda, %s. satırda. Yazılan: %s. Okunan: %s.;%s cells read back differ from what was written. The first is on the sheet “%s”, column “%s”, row %s. Written: %s. Read: %s.
+accept_data_rows;Dosya geri okununca yazılandan farklı çıktı. Fark sayısı: %s. İlki “%s” sayfası. Yazılan satır sayısı %s, okunan satır sayısı %s.;The file read back differs from what was written. Differences: %s. The first is the sheet “%s”. Rows written: %s, rows read: %s.
+accept_script_differs;Betikteki şu girdiler tasarımdakinden farklı: %s.;These inputs of the script differ from those of the design: %s.
+accept_report_incomplete;Rapor eksik. Bulunamayan resim sayısı %s, bulunamayan hesap adımı sayısı %s.;The report is incomplete. Missing pictures: %s, missing calculation steps: %s.
+accept_blank_unknown;Kesilen hacim bilinmiyor.;The volume cut away is not known.
+accept_blank_small;Parça, yapılacağı kütükten büyük çıktı.;The part is larger than the blank it is made from.
+accept_no_calcs;Hiçbir hesap sayfası sonuç vermedi.;No calculation page gave a result.
+accept_pdf_no_edge;PDF yazılamadı, çünkü bu bilgisayarda Microsoft Edge yok. HTML dosyası yazıldı.;The PDF could not be written, because this computer has no Microsoft Edge. The HTML file was written.
+accept_pdf_timeout;PDF yazılamadı, çünkü Edge süresinde bitirmedi. HTML dosyası yazıldı.;The PDF could not be written, because Edge did not finish in time. The HTML file was written.
+accept_pdf_failed;PDF yazılamadı. HTML dosyası yazıldı.;The PDF could not be written. The HTML file was written.
+accept_change_conflict;Bu değişiklik başka bir girdiyle çelişiyor. %s;This change contradicts another input. %s
+accept_change_no_design;Değişen girdilerle tasarım bulunamadı. %s;No design was found with the changed inputs. %s
+accept_change_text;İlk tasarım: %s, %s kg. Yeni tasarım: %s, %s kg.;First design: %s, %s kg. New design: %s, %s kg.
+accept_explain_none;İki sonucun neden farklı ya da neden aynı olduğu yazılmadı.;Nothing says why the two results differ or why they are the same.
+accept_explain_cause;Neden %s;Reason %s
+accept_step_inputs;Motorun girdileri;Inputs of the engine
+accept_step_design;Dişli kutusunun tasarımı;Design of the gearbox
+accept_step_design_warnings;Tasarımın uyarıları;Warnings of the design
+accept_step_design_sensitivity;Duyarlılık;Sensitivity
+accept_step_calc_thermal;Sıcaklık ve genleşme;Temperature and expansion
+accept_step_advanced_toothfea;Diş dibi, sonlu eleman analizi;Tooth root, finite element analysis
+accept_step_advanced_carrierfea;Planet taşıyıcı, sonlu eleman analizi;Planet carrier, finite element analysis
+accept_step_advanced_torsion;Burulma titreşimi;Torsional vibration
+accept_step_advanced_housingfea;Gövde, sonlu eleman analizi;Housing, finite element analysis
+accept_step_advanced_housingtherm;Gövdenin ısıl şekil değiştirmesi;Thermal deformation of the housing
+accept_step_cad_plan;Parça planı;Part plan
+accept_step_cad_bom;Parça listesi;Parts list
+accept_step_cad_dxf;Diş profilleri (DXF);Tooth profiles (DXF)
+accept_step_cad_oil;Yağlama sistemi parçaları;Parts of the lubrication system
+accept_step_cad_assembly;Montaj planı;Assembly plan
+accept_step_cad_scripts;CATIA betikleri;CATIA scripts
+accept_step_cad_drawings;Teknik resimler;Drawings
+accept_step_production_blanks;Kütükler;Blanks
+accept_step_production_plan;Üretim planı;Production plan
+accept_step_maintenance;Bakım planı;Maintenance plan
+accept_maint_period;Büyük bakımın süresi;Period of the overhaul
+accept_maint_files;Bakım el kitabı ve verileri;Maintenance handbook and data
+accept_maint_open;Dosyalar geri okundu. Kitapta açık kalan nokta sayısı: %s.;The files were read back. Open points in the handbook: %s.
+accept_maint_temps;Parçaların sıcaklığı;Temperatures of the parts
+accept_step_report_calcs;Hesap raporları (PDF, HTML, CSV);Calculation reports (PDF, HTML, CSV)
+accept_step_report_design;Tasarım raporu;Design report
+accept_step_report_figures;Tasarımın resimleri;Pictures of the design
+accept_step_report_excel;Excel çalışma kitabı;Excel workbook
+accept_step_report_data;Bütün veriler (Excel, CSV);All data (Excel, CSV)
+accept_step_report_script;MATLAB betiği;MATLAB script
+accept_step_report_project;Proje dosyası;Project file
+accept_step_report_package;Hepsi tek klasörde;Everything in one folder
+accept_step_change_power;Güç yüzde 10 artınca tasarım;Design with 10 percent more power
+accept_step_change_speed;Pervane devri yüzde 5 azalınca tasarım;Design with 5 percent less propeller speed
+accept_step_explain_power;Güç artınca sonuç neden değişti?;Why did the result change with the power?
+accept_step_explain_speed;Pervane devri azalınca sonuç neden değişti?;Why did the result change with the propeller speed?

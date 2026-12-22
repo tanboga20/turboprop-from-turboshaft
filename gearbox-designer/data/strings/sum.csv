@@ -1,0 +1,26 @@
+id;tr;en
+sum_architecture;Düzen;Arrangement
+sum_teeth;Diş sayıları;Tooth counts
+sum_modules;Modüller;Modules
+sum_offset;Eksen kaçıklığı;Axis offset
+sum_hunt;Diş sayıları aralarında asal (hunting);Hunting tooth
+sum_hunt_none;hayır, z_1 ve z_2 sayılarının en büyük ortak böleni %s;no, the greatest common divisor of z_1 and z_2 is %s
+sum_hunt_near1;aralarında asal en yakın oran: %s;nearest ratio with a hunting tooth: %s
+sum_hunt_near2;aralarında asal en yakın oranlar: %s ve %s;nearest ratios with a hunting tooth: %s and %s
+sum_hunt_ratio;i = %s (pervane %s rpm);i = %s (propeller %s rpm)
+sum_hunt_planet;Planet kademesinde diş sayıları aralarında asal (hunting);Hunting tooth in the planetary stage
+sum_hunt_planet_none;hayır, z_s ve z_p sayılarının en büyük ortak böleni %s (z_p ve z_r için de aynı);no, the greatest common divisor of z_s and z_p is %s (the same for z_p and z_r)
+sum_mass;Hesaplanan kütle;Calculated mass
+sum_safety;En küçük dişli emniyet katsayıları;Smallest gear safety factors
+sum_safety_value;çukurlaşma S_H = %s, diş dibi S_F = %s;pitting S_H = %s, tooth root S_F = %s
+sum_shaft_safety;Sınırına en yakın mil emniyet katsayısı;Shaft safety factor closest to its limit
+sum_shaft_value;%s, %s = %s (en az %s olmalı);%s, %s = %s (must be at least %s)
+sum_shaft_in;Giriş mili;Input shaft
+sum_shaft_mid;Ara mil;Intermediate shaft
+sum_shaft_prop;Pervane mili;Propeller shaft
+sum_per_group;Her grup için seçilen tasarım;Design chosen for each group
+sum_no_set;diş sayısı kurallarına uyan bileşim yok;no combination of tooth counts meets the rules
+sum_no_valid;geçerli tasarım yok;no valid design
+sum_no_within;geçerli tasarımların hepsi seçim sınırlarının dışında;every valid design is outside the limits of the choice
+sum_architectures;Düzenler;Arrangements
+sum_rank_value;%s. sırada, kütlesi %s kg;number %s, mass %s kg

@@ -1,0 +1,128 @@
+id;tr;en
+production_sheet_summary;Özet;Summary
+production_sheet_materials;Malzemeler;Materials
+production_sheet_heat;Isıl işlem;Heat treatment
+production_sheet_route;Rota;Route
+production_sheet_dfm;İmalat uygunluğu;Manufacturability
+production_sheet_inspection;Muayene;Inspection
+production_sheet_cost;Süre ve maliyet;Time and cost
+production_sheet_missing;Eksik kalemler;Missing items
+production_sheet_sources;Kaynaklar;Sources
+production_col_part_no;Parça no;Part no.
+production_col_name;Parça;Part
+production_col_qty;Adet;Quantity
+production_col_grade;Malzeme;Material
+production_col_mfg;Kaba parça;Blank
+production_col_heat;Isıl işlem;Heat treatment
+production_col_n_ops;İşlem sayısı;Operations
+production_col_n_finding;Bulgu sayısı;Findings
+production_col_n_not_evaluated;Değerlendirilemeyen;Not evaluated
+production_col_mass_kg;Kütle [kg];Mass [kg]
+production_col_time_min;Süre [min];Time [min]
+production_col_cost;Tutar;Cost
+production_col_currency;Para birimi;Currency
+production_col_state;Durum;State
+production_col_wnr;Werkstoff no.;Werkstoff no.
+production_col_uns;UNS;UNS
+production_col_ams;AMS;AMS
+production_col_en;EN;EN
+production_col_condition;Hâli;Condition
+production_col_Rm_MPa;Çekme dayanımı [MPa];Tensile strength [MPa]
+production_col_Rp02_MPa;Akma dayanımı [MPa];Yield strength [MPa]
+production_col_E_MPa;Elastisite modülü [MPa];Young's modulus [MPa]
+production_col_rho_kg_mm3;Yoğunluk [kg/mm³];Density [kg/mm³]
+production_col_case_HRC_lo;Yüzey sertliği, alt [HRC];Surface hardness, low [HRC]
+production_col_case_HRC_hi;Yüzey sertliği, üst [HRC];Surface hardness, high [HRC]
+production_col_core_HRC_lo;Çekirdek sertliği, alt [HRC];Core hardness, low [HRC]
+production_col_core_HRC_hi;Çekirdek sertliği, üst [HRC];Core hardness, high [HRC]
+production_col_Tmax_C;En yüksek sıcaklık [°C];Highest temperature [°C]
+production_col_note;Not;Note
+production_col_source;Kaynak;Source
+production_col_basis;Dayanak;Basis
+production_col_depth_lo;Sertleşme derinliği, alt [mm];Case depth, low [mm]
+production_col_depth_hi;Sertleşme derinliği, üst [mm];Case depth, high [mm]
+production_col_limit_HV;Sınır sertliği [HV];Limit hardness [HV]
+production_col_stock;Taşlama payı [mm];Grinding stock [mm]
+production_col_before_lo;Taşlamadan önce, alt [mm];Before grinding, low [mm]
+production_col_before_hi;Taşlamadan önce, üst [mm];Before grinding, high [mm]
+production_col_time_h;Fırın süresi [h];Furnace time [h]
+production_col_iso_grade;ISO 6336-5 kalitesi;ISO 6336-5 grade
+production_col_no;No;No.
+production_col_op;İşlem;Operation
+production_col_machine;Tezgâh;Machine
+production_col_why;Neden;Reason
+production_col_gate;Kabul ölçütü;Acceptance criterion
+production_col_spec;Şartname;Specification
+production_col_origin;Köken;Origin
+production_col_group;Konu;Subject
+production_col_check;Kontrol;Check
+production_col_value;Değer;Value
+production_col_limit;Sınır;Limit
+production_col_unit;Birim;Unit
+production_col_formula;Formül;Formula
+production_col_evidence;Kanıt;Evidence
+production_col_action;Ne yapılabilir;What can be done
+production_col_symbol;Sembol;Symbol
+production_col_lo;Alt sınır;Lower limit
+production_col_hi;Üst sınır;Upper limit
+production_col_method;Yöntem;Method
+production_col_sample;Örnek;Sample
+production_col_after_op;Hangi işlemden sonra;After operation
+production_col_reason;Açıklama;Explanation
+production_col_item;Kalem;Item
+production_col_amount;Miktar;Amount
+production_col_price;Birim fiyat;Unit price
+production_col_main_min;Ana süre [min];Machining time [min]
+production_col_aux_min;Yardımcı süre [min];Auxiliary time [min]
+production_col_setup_min;Hazırlık [min];Set-up [min]
+production_state_pass;geçti;passed
+production_state_finding;bulgu var;finding
+production_state_not_evaluated;değerlendirilemedi;not evaluated
+production_state_planned;planlandı;planned
+production_state_skipped;yapılmaz;left out
+production_state_missing;eksik;missing
+production_state_given;tam;complete
+production_mfg_forged;dövme;forging
+production_mfg_bar;çubuk;bar
+production_mfg_casting;döküm;casting
+production_mfg_bought;satın alma;bought
+production_heat_carburize;sementasyon;carburized
+production_heat_nitride;nitrürleme;nitrided
+production_heat_through;ıslah;quenched and tempered
+production_heat_t6;T6 yaşlandırma;T6 aged
+production_heat_none;yok;none
+production_basis_source;kaynak;source
+production_basis_assumption;varsayım;assumption
+production_basis_missing;eksik;missing
+production_origin_rule;kural;rule
+production_origin_user;kullanıcı;user
+production_group_teeth;Dişler;Teeth
+production_group_hardness;Sertlik;Hardness
+production_group_ndt;Tahribatsız muayene;Non-destructive testing
+production_group_size;Boyut;Size
+production_group_gdt;Geometrik tolerans;Geometric tolerance
+production_group_surface;Yüzey;Surface
+production_group_material;Malzeme;Material
+production_group_blank;Kaba parça;Blank
+production_group_heat;Isıl işlem;Heat treatment
+production_group_route;Rota;Route
+production_group_dfm;İmalat uygunluğu;Manufacturability
+production_group_inspection;Muayene;Inspection
+production_group_cost;Süre ve maliyet;Time and cost
+production_group_rules;Kural dosyası;Rule file
+production_kind_gear;Dişli;Gear
+production_kind_ring;Halka dişli;Ring gear
+production_kind_shaft;Mil;Shaft
+production_kind_pin;Pim;Pin
+production_kind_carrier;Planet taşıyıcı;Planet carrier
+production_kind_housing;Gövde yarısı;Housing half
+production_kind_bearing;Rulman;Bearing
+production_unit_h;h;h
+production_unit_kg;kg;kg
+production_unit_piece;adet;piece
+production_unit_sample;numune;sample
+production_total;Toplam;Total
+production_version;%s.csv, sürüm %s;%s.csv, version %s
+production_disclaimer;"Ön tasarım çıktısıdır; üretim onayı değildir.";"Preliminary design output; not a production release."
+production_finding_manual_carrier;Hacim girilmedi: iki plakanın hacmi alındı, dikmeler ve delikler hesaba katılmadı.;No volume was given: the volume of the two plates was taken, without posts and holes.
+production_finding_manual_housing;Hacim girilmedi: bir ucu kapalı silindirik kabuğun hacmi alındı, flanş, göbekler ve delikler hesaba katılmadı.;No volume was given: the volume of a cylindrical shell closed at one end was taken, without flange, bosses and holes.

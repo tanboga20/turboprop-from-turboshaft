@@ -1,0 +1,176 @@
+id;tr;en
+carrierfea_sec_stage;Kademe;Stage
+carrierfea_sec_carrier;Taşıyıcı;Carrier
+carrierfea_sec_posts;Direkler;Posts
+carrierfea_sec_load;Yük ve düzeltme;Load and correction
+carrierfea_sec_mesh;Malzeme ve ağ;Material and mesh
+carrierfea_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+carrierfea_in_zs;Güneşin diş sayısı;Number of teeth of the sun
+carrierfea_src_zs;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft).
+carrierfea_in_zp;Planetin diş sayısı;Number of teeth of a planet
+carrierfea_src_zp;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Halkanın diş sayısı zs + 2 zp alınır.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). The ring has zs + 2 zp teeth.
+carrierfea_in_Np;Planet sayısı;Number of planets
+carrierfea_src_Np;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Planetler, pimler ve direkler eşit aralıklıdır.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). The planets, the pins and the posts are evenly spaced.
+carrierfea_in_m_mm;Modül;Module
+carrierfea_src_m_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft).
+carrierfea_in_alphan_deg;Kavrama açısı;Pressure angle
+carrierfea_src_alphan_deg;Tasarımın değeri 20°. Dişler düz ve kaydırmasız, tasarımdaki gibi.;The value of the design, 20°. The teeth are spur and unshifted, as in the design.
+carrierfea_in_b_mm;Diş genişliği;Face width
+carrierfea_src_b_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft).
+carrierfea_in_dpin_mm;Pim çapı;Pin diameter
+carrierfea_src_dpin_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: planet rulmanının pimi, kaymalı planet yatağında yatağın çapı.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: the pin of the planet bearing, with a plain planet bearing the bearing's diameter.
+carrierfea_in_dbore_mm;Pimin delik çapı;Bore of the pin
+carrierfea_src_dbore_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: pim çapının yarısı, kütle modelindeki gibi.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: half the pin diameter, as in the mass model.
+carrierfea_in_tA_mm;A plakasının kalınlığı (güneş mili tarafı, serbest);Thickness of plate A (side of the sun shaft, free)
+carrierfea_src_tA_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: diş genişliğinin 0,25 katı, kütle modelindeki gibi.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: 0.25 times the face width, as in the mass model.
+carrierfea_in_tB_mm;B plakasının kalınlığı (çıkış mili tarafı);Thickness of plate B (side of the output shaft)
+carrierfea_src_tB_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: diş genişliğinin 0,25 katı, kütle modelindeki gibi.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: 0.25 times the face width, as in the mass model.
+carrierfea_in_gap_mm;Planet ile plaka arasındaki eksenel boşluk;Axial space between planet and plate
+carrierfea_src_gap_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan 0 gelir: kütle modelinde plakaların arası diş genişliği kadardır. Gerçek boşluk pimi uzatır: denenen tasarımlarda 3 mm eğikliği yüzde 8–14 artırdı. Biliyorsanız girin.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design it comes as 0: in the mass model the plates stand one face width apart. A real space makes the pin longer: in the designs tried 3 mm made the tilt 8 to 14 per cent larger. Enter it when you know it.
+carrierfea_in_Dc_mm;Taşıyıcının dış çapı;Outer diameter of the carrier
+carrierfea_src_Dc_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: ds + 2 dp, kütle modelindeki gibi.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: ds + 2 dp, as in the mass model.
+carrierfea_in_dA_mm;A plakasının delik çapı;Bore of plate A
+carrierfea_src_dA_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: güneşin uç çapı artı iki açıklık, güneş içinden takılabilsin diye (uygulamanın varsayımı).;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: the tip diameter of the sun plus twice the clearance, so that the sun can be fitted through it (the app's assumption).
+carrierfea_in_dB_mm;B plakasının göbek çapı (sabit);Hub diameter of plate B (held)
+carrierfea_src_dB_mm;Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: taşıyıcının çevirdiği milin dış çapı. Plaka bu çapta mile bağlı ve sabit sayılır.;A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: the outer diameter of the shaft the carrier drives. The plate is held at this diameter.
+carrierfea_in_post_w_mm;Direğin genişliği (teğetsel);Width of a post (tangential)
+carrierfea_src_post_w_mm;Boşsa planetlerin arasına sığan en büyük genişlik: 2 a sin(π/N) − dap − 2c. Tasarımın kütle modelinde direk yoktur. 0: direksiz taşıyıcı.;When empty, the largest width that fits between the planets: 2 a sin(π/N) − dap − 2c. The mass model of the design has no posts. 0: a carrier without posts.
+carrierfea_in_post_t_mm;Direğin kalınlığı (radyal);Thickness of a post (radial)
+carrierfea_src_post_t_mm;Boşsa güneş ile halkanın uç daireleri arasına sığan en büyük kalınlık: m (zp − 2) − 2c. 0: direksiz taşıyıcı.;When empty, the largest thickness that fits between the tip circles of the sun and the ring: m (zp − 2) − 2c. 0: a carrier without posts.
+carrierfea_in_clear_mm;Direk ile dişler arasındaki açıklık;Clearance between post and teeth
+carrierfea_src_clear_mm;Uygulamanın varsayımı, 2 mm: dönen diş uçlarıyla direk arasındaki boşluk, ön tasarım için. Bununla kural önceki projenin 32 × 60 mm'lik direği yerine 34 × 66 mm verir.;The app's assumption, 2 mm: the clearance of the turning tooth tips to the post, for a preliminary design. With it the rule gives 34 × 66 mm for the 32 × 60 mm post of the earlier project.
+carrierfea_in_T_Nm;Taşıyıcının torku;Torque of the carrier
+carrierfea_src_T_Nm;Anma torku. Örnek değer: önceki projenin (turboprop-from-turboshaft) T700 taşıyıcısı. Tasarımdan: güneşin torku çarpı 1 + zr/zs.;The rated torque. A sample value: the T700 carrier of the earlier project (turboprop-from-turboshaft). From the design: the sun's torque times 1 + zr/zs.
+carrierfea_in_Kgam;Planetler arası yük paylaşım katsayısı;Load sharing factor between planets
+carrierfea_src_Kgam;Tasarımın değeri: 3, 4 ve 5 planette 1,00, 1,15 ve 1,19 (tasarım bunları AGMA 6123-C16'dan alır, bu araç o belgeyi kullanmaz). Pim yükünü artırır.;The design's value: 1.00, 1.15 and 1.19 for 3, 4 and 5 planets (the design takes them from AGMA 6123-C16, this tool does not use that document). It raises the pin load.
+carrierfea_in_KA;Uygulama katsayısı;Application factor
+carrierfea_src_KA;Tasarımın değeri 1,25. Dayanağı Planet kademesi aracında yazar.;The value of the design, 1.25. Its basis is given in the Planetary stage tool.
+carrierfea_in_Kv;Dinamik katsayı;Dynamic factor
+carrierfea_src_Kv;Tasarımın değeri 1,1 (uygulamanın varsayımı).;The value of the design, 1.1 (the app's assumption).
+carrierfea_in_KHb;Boyutlandırmanın yüz yük katsayısı;Face load factor of the sizing
+carrierfea_src_KHb;Tasarımın değeri 1,15 (uygulamanın varsayımı). 1'in üstündeki kısmı, yani 0,15, yükün diş genişliğine eşit dağılmaması için ayrılan paydır.;The value of the design, 1.15 (the app's assumption). Its part above 1, that is 0.15, is the allowance for a load that is not even over the face width.
+carrierfea_in_corr_um;Dişlere verilen helis düzeltmesi;Helix correction given to the teeth
+carrierfea_src_corr_um;Diş genişliği boyunca, kavrama doğrusu yönünde. Örnek değer: bu taşıyıcının eğikliğini boyutlandırma yükünde karşılayan düzeltme. Tasarımdan 0 gelir: tasarımda düzeltme yoktur.;Over the face width, along the line of action. A sample value: the correction that cancels the tilt of this carrier at the load of the sizing. From the design it comes as 0: the design has no correction.
+carrierfea_in_E_MPa;Esneklik modülü;Modulus of elasticity
+carrierfea_src_E_MPa;Çelik (AISI 4340), önceki projenin taşıyıcı hesabındaki değer.;Steel (AISI 4340), the value of the earlier project's carrier analysis.
+carrierfea_in_nu;Poisson oranı;Poisson's ratio
+carrierfea_src_nu;Çelik (AISI 4340), önceki projenin taşıyıcı hesabındaki değer.;Steel (AISI 4340), the value of the earlier project's carrier analysis.
+carrierfea_in_Hmax_mm;En büyük eleman boyu;Largest element size
+carrierfea_src_Hmax_mm;Boşsa araç seçer (taşıyıcının dış çapının 1/36'sı). Küçültmek sonucu iyileştirir, süreyi uzatır.;When empty the tool chooses it (1/36 of the carrier's outer diameter). A smaller one improves the result and takes longer.
+carrierfea_row_a;Pim merkezlerinin yarıçapı;Radius of the pin centres
+carrierfea_m_a;a = m (zs + zp)/2;a = m (zs + zp)/2
+carrierfea_row_post_w;Hesaptaki direk genişliği;Width of the post used
+carrierfea_m_post_w;Girilen değer ya da planetlerin arasına sığan: 2 a sin(π/N) − dap − 2c;The value entered, or what fits between the planets: 2 a sin(π/N) − dap − 2c
+carrierfea_row_post_t;Hesaptaki direk kalınlığı;Thickness of the post used
+carrierfea_m_post_t;Girilen değer ya da güneş ile halka arasına sığan: m (zp − 2) − 2c. Dış kenar eksen çevresinde bir yaydır, köşeler halkaya değmez;The value entered, or what fits between sun and ring: m (zp − 2) − 2c. The outer side is an arc about the axis, so that the corners clear the ring
+carrierfea_row_F;Bir pimin yükü;Load of one pin
+carrierfea_m_F;F = 2 Ft Kγ, Ft = 1000 T/(2 N a): iki kavrama pimi aynı teğetsel yönde iter;F = 2 Ft Kγ, Ft = 1000 T/(2 N a): both meshes push the pin in the same tangential direction
+carrierfea_row_tilt;Pim eğikliği, FEA;Pin tilt, FEA
+carrierfea_m_tilt;Pim ekseninin teğetsel yer değiştirmesine uydurulan doğrunun diş genişliği boyunca yükselmesi, F yükünde;The rise over the face width of the straight line fitted to the tangential displacement of the pin axis, at the load F
+carrierfea_row_tilt_no_posts;Pim eğikliği direksiz, FEA;Pin tilt without posts, FEA
+carrierfea_m_tilt_no_posts;Aynı taşıyıcı, aynı eleman boyu, direkler çıkarılmış;The same carrier and element size, the posts removed
+carrierfea_row_tilt_beams;Pim eğikliği, kiriş modeli;Pin tilt, beam model
+carrierfea_m_tilt_beams;Rijit iki plaka arasında ankastre pim ve direk: δb = uA b/L. Plakaların eğilmesini saymaz;Pins and posts clamped between two rigid plates: δb = uA b/L. It leaves out the bending of the plates
+carrierfea_row_tilt_beams_no_posts;Pim eğikliği direksiz, kiriş modeli;Pin tilt without posts, beam model
+carrierfea_m_tilt_beams_no_posts;Aynı bağıntı, direk rijitliği sıfır;The same relation, the stiffness of the posts zero
+carrierfea_row_ratio;FEA eğikliği bölü kiriş modeli;FEA tilt over the beam model
+carrierfea_m_ratio;İki yöntemin oranı: 1'in üstü, plakaların eğilmesinin payıdır;The ratio of the two methods: what lies above 1 is the bending of the plates
+carrierfea_row_windup;Taşıyıcının burulması, FEA;Wind-up of the carrier, FEA
+carrierfea_m_windup;Pimlerin çıkış miline göre ortalama dönmesi. Dişleri eğmez, yalnız açıyı değiştirir;The mean rotation of the pins against the output shaft. It does not tilt the teeth, it only shifts the angle
+carrierfea_row_f;Dişteki kaçıklık, T torkunda;Misalignment at the teeth, at the torque T
+carrierfea_m_f;f = δ cos αn, kavrama doğrusu boyunca;f = δ cos αn, along the line of action
+carrierfea_row_fm;Kaçıklık, boyutlandırma yükünde (gereken helis düzeltmesi);Misalignment at the load of the sizing (helix correction needed)
+carrierfea_m_fm;fm = f KA Kv: dişler Fm = Ft KA Kγ Kv yüküyle boyutlandırılır;fm = f KA Kv: the teeth are sized with the load Fm = Ft KA Kγ Kv
+carrierfea_row_KHbt_sp;Yüz yük katsayısı, yalnız taşıyıcıdan (güneş–planet);Face load factor from the carrier alone (sun–planet)
+carrierfea_m_KHbt_sp;"q = |fm − CHβ| cγβ/(2 Fm/b); q < 1 iken 1 + q, yoksa √(4 q)";"q = |fm − CHβ| cγβ/(2 Fm/b); 1 + q for q < 1, else √(4 q)"
+carrierfea_row_KHbt_pr;Yüz yük katsayısı, yalnız taşıyıcıdan (planet–halka);Face load factor from the carrier alone (planet–ring)
+carrierfea_m_KHbt_pr;Aynı bağıntı, planet–halka kavramasının cγβ değeriyle;The same relation with the cγβ of the planet–ring mesh
+carrierfea_row_share;Ayrılan payın taşıyıcının kullandığı bölümü;Part of the allowance the carrier uses
+carrierfea_m_share;(KHβ,t − 1)/(KHβ − 1), iki kavramanın büyüğüyle;(KHβ,t − 1)/(KHβ − 1), with the larger of the two meshes
+carrierfea_row_h;En büyük eleman boyu;Largest element size
+carrierfea_m_h;Girilen ya da aracın seçtiği;Entered, or chosen by the tool
+carrierfea_row_nodes;Malzemedeki düğüm sayısı;Nodes in the material
+carrierfea_m_nodes;Karesel dört yüzlü elemanlar;Quadratic tetrahedra
+carrierfea_row_change;İki ağın eğiklik farkı;Difference of the tilt between two meshes
+carrierfea_m_change;1,4 h ile h boyundaki elemanların sonuçları;The results of elements of 1.4 h and h
+carrierfea_check_post_fit;Direk planetlerin arasına sığıyor;The post fits between the planets
+carrierfea_check_mesh_convergence;Eğiklik ağdan bağımsız;The tilt does not depend on the mesh
+carrierfea_check_tilt_share;Taşıyıcı tek başına ayrılan payı aşmıyor;The carrier alone stays within the allowance
+carrierfea_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+carrierfea_reason_geometry;Bu ölçülerle taşıyıcı modellenemez: %s alanındaki uyarıya bakın.;The carrier cannot be modelled with these sizes: see the warning on %s.
+carrierfea_reason_mesh;Sonlu eleman ağı kurulamadı ya da çözülemedi.;The finite element mesh could not be made or solved.
+carrierfea_reason_same_mesh;İki ağın düğüm sayıları (%s ve %s) neredeyse aynı: karşılaştırma ağdan bağımsızlığı göstermez.;The two meshes have nearly the same number of nodes (%s and %s): the comparison does not show that the tilt is independent of the mesh.
+carrierfea_no_room_msg;Direk için yer yok: planetlerin arasında %s mm kalıyor, en az %s mm gerekir. Taşıyıcı direksiz hesaplandı.;There is no room for posts: %s mm is left between the planets, at least %s mm is needed. The carrier is computed without posts.
+carrierfea_no_room_action;"%s: azaltın (en az 3), planetler arasında yer açılsın; ya da %s: azaltın (en az 0 mm).";"%s: decrease it (at least 3), so that the planets leave room; or decrease %s (at least 0 mm)."
+carrierfea_thin_msg;Girilen direk ölçüsü %s mm, direk sayılması için en az %s mm gerekir. Taşıyıcı direksiz hesaplandı.;The post size entered is %s mm, a post needs at least %s mm. The carrier is computed without posts.
+carrierfea_thin_action;%s: artırın (en az %s mm), ya da direksiz bir taşıyıcı için 0 girin.;%s: increase it (at least %s mm), or enter 0 for a carrier without posts.
+carrierfea_wide_msg;Girilen direk ölçüsü %s mm, dişlere değmeden sığan en büyük ölçü %s mm. Taşıyıcı direksiz hesaplandı.;The post size entered is %s mm, the largest that clears the teeth is %s mm. The carrier is computed without posts.
+carrierfea_wide_action;%s: azaltın (en çok %s mm), ya da %s: azaltın. Boş bırakılırsa sığan en büyük ölçü alınır.;%s: decrease it (at most %s mm), or decrease %s. Left empty it takes the largest size that fits.
+carrierfea_pin_size_msg;Pim (%s mm) planetin diş dibi dairesinden (%s mm) büyük.;The pin (%s mm) is larger than the root circle of the planet (%s mm).
+carrierfea_pin_size_action;%s: azaltın (en çok %s mm).;%s: decrease it (at most %s mm).
+carrierfea_pins_touch_msg;Pimler birbirine değiyor: çapları %s mm, merkezleri arası %s mm.;The pins touch each other: they are %s mm in diameter and %s mm apart.
+carrierfea_pins_touch_action;%s: azaltın, ya da %s: azaltın (en çok %s mm).;%s: decrease it, or decrease %s (at most %s mm).
+carrierfea_bore_msg;Pimin deliği (%s mm) pime (%s mm) göre fazla büyük: et kalınlığı kalmıyor.;The bore of the pin (%s mm) is too large for the pin (%s mm): no wall is left.
+carrierfea_bore_action;%s: azaltın (en çok %s mm).;%s: decrease it (at most %s mm).
+carrierfea_hub_msg;%s (%s mm) pime giriyor: pimlerin iç kenarları %s mm çapında.;%s (%s mm) runs into the pin: the inner edges of the pins lie on a diameter of %s mm.
+carrierfea_hub_action;%s: azaltın (en çok %s mm), ya da %s: azaltın.;%s: decrease it (at most %s mm), or decrease %s.
+carrierfea_rim_msg;Plaka pimi çevrelemiyor: dış çapı %s mm, pimlerin dış kenarları %s mm çapında.;The plate does not enclose the pin: its outer diameter is %s mm, the outer edges of the pins lie on %s mm.
+carrierfea_rim_action;%s: artırın (en az %s mm).;%s: increase it (at least %s mm).
+carrierfea_fine_msg;Girilen eleman boyu (%s mm) bu taşıyıcı için fazla küçük, hesap çok uzun sürer: %s mm kullanıldı.;The element size entered (%s mm) is too small for this carrier, the run would take very long: %s mm is used.
+carrierfea_fine_action;%s: artırın (en az %s mm), ya da boş bırakın.;%s: increase it (at least %s mm), or leave it empty.
+carrierfea_toolbox_action;Kiriş modelinin satırları geçerlidir, ama plakaların eğilmesini saymaz: gerçek eğiklik onlardan büyüktür. FEA için adı geçen toolbox'ı kurun.;The rows of the beam model hold, but they leave out the bending of the plates: the true tilt is larger. For the FEA install the toolbox named.
+carrierfea_mesh_msg;%s mm'lik elemanlarla sonlu eleman ağı kurulamadı ya da çözülemedi.;With elements of %s mm the finite element mesh could not be made or solved.
+carrierfea_mesh_action;%s: değiştirin (aracın seçimi %s mm), ya da taşıyıcının ince kalan ölçülerini büyütün.;%s: change it (the choice of the tool is %s mm), or enlarge the sizes of the carrier that are thin.
+carrierfea_convergence_msg;Sonuç ağa bağlı olabilir: %s ve %s mm'lik elemanlarla eğiklik yüzde %s ayrılıyor, ağların düğüm sayıları %s ve %s (sınır yüzde %s fark, ağ belirgin incelmiş olmalı).;The result may depend on the mesh: with elements of %s and %s mm the tilt differs by %s per cent, the meshes have %s and %s nodes (limit %s per cent, with a mesh clearly finer).
+carrierfea_convergence_action;%s: azaltın (örneğin %s mm).;%s: decrease it (for example to %s mm).
+carrierfea_share_msg;Taşıyıcının eğikliği tek başına yüz yük katsayısını %s yapıyor: ayrılan payın yüzde %s kadarı. Bu haliyle boyutlandırmanın KHβ = %s değeri tutmaz.;The tilt of the carrier alone makes the face load factor %s: %s per cent of the allowance. As it is, the KHβ = %s of the sizing does not hold.
+carrierfea_share_action;"%s: yaklaşık %s µm girin; dişler eğikliğin tersine bu kadar düzeltilir. Eğikliği küçültmek için plakaları (tA, tB) ya da pimi (dpin) kalınlaştırın.";"%s: enter about %s µm; the teeth are corrected by this much against the tilt. To make the tilt smaller, make the plates (tA, tB) or the pin (dpin) thicker."
+carrierfea_share_no_posts_action;"%s: yaklaşık %s µm girin; dişler eğikliğin tersine bu kadar düzeltilir. Eğikliği küçültmenin en etkili yolu plakaların arasına direk koymaktır; plakalar (tA, tB) ve pim (dpin) de kalınlaştırılabilir.";"%s: enter about %s µm; the teeth are corrected by this much against the tilt. The most effective way to make the tilt smaller is posts between the plates; the plates (tA, tB) and the pin (dpin) can be made thicker too."
+carrierfea_headline;Pim eğikliği (FEA);Pin tilt (FEA)
+carrierfea_summary;"Pim diş genişliği boyunca %s µm eğiliyor. Bunu karşılayan helis düzeltmesi %s µm; girilen düzeltmeyle taşıyıcının yüz yük katsayısı %s.";"The pin tilts by %s µm over the face width. The helix correction that cancels it is %s µm; with the correction entered the face load factor of the carrier is %s."
+carrierfea_summary_tilt;Pim diş genişliği boyunca %s µm eğiliyor. Dişe etkisi hesaplanamadı: %s;The pin tilts by %s µm over the face width. Its effect on the teeth could not be computed: %s
+carrierfea_summary_beams;Kiriş modeline göre pim en az %s µm eğiliyor. Sonlu eleman sonucu yok. %s;By the beam model the pin tilts by at least %s µm. There is no finite element result. %s
+carrierfea_summary_none;Taşıyıcı hesaplanamadı: %s;The carrier could not be computed: %s
+carrierfea_fig_ut;Teğetsel yer değiştirme [µm];Tangential displacement [µm]
+carrierfea_fig_plate_a;A plakası;Plate A
+carrierfea_fig_plate_b;B plakası (göbeği sabit);Plate B (held at its hub)
+carrierfea_fig_sector_title;Şekil değiştirmiş dilim (%s kat büyütülmüş);Deformed sector (enlarged %s times)
+carrierfea_fig_axis_title;Pim ekseni;Pin axis
+carrierfea_fig_z;A plakası tarafındaki uçtan diş genişliği boyunca [mm];Along the face width from the end at plate A [mm]
+carrierfea_fig_fea;FEA;FEA
+carrierfea_fig_fit;Uydurulan doğru: %s µm;Fitted line: %s µm
+carrierfea_fig_none;FEA, direksiz: %s µm;FEA without posts: %s µm
+carrierfea_fig_beams;Kiriş modeli: %s µm;Beam model: %s µm
+carrierfea_howto_1;Taşıyıcı iki plakadır: B plakası çıkış miline oturur, güneş mili tarafındaki A plakasını yalnız pimler ve direkler taşır. Tork altında A plakası dönüş yönünde B plakasının önüne geçer, planet pimleri de bu yüzden eğilir.;The carrier is two plates: plate B sits on the output shaft, plate A, on the side of the sun shaft, is carried by the pins and the posts only. Under torque plate A runs ahead of plate B in the direction of rotation, and so the planet pins tilt.
+carrierfea_howto_2;"Eğik pimdeki planetin dişleri güneşe ve halkaya paralel durmaz: yük B plakası tarafındaki diş ucunda toplanır. Yüz yük katsayısı KHβ bu toplanmayı ölçer; boyutlandırma ona 1,15 gibi bir değer ayırır.";"The teeth of a planet on a tilted pin are not parallel to the sun and the ring: the load gathers at the tooth end next to plate B. The face load factor KHβ measures this; the sizing sets aside a value such as 1.15 for it."
+carrierfea_howto_3;"Tasarımdan al, her planet kademesinin taşıyıcısını getirir. Direk ölçüleri boş gelir: planetlerin arasına sığan en büyük direk alınır. Hesapla'ya basın; FEA bilgisayara göre 10–40 saniye sürer.";"Take from the design brings the carrier of each planetary stage. The post sizes come empty: the largest post that fits between the planets is taken. Press Compute; the FEA takes 10 to 40 seconds, depending on the computer."
+carrierfea_howto_4;Pim eğikliği δ, T torkunda ve en çok yüklenen planetin yükünde (Kγ) geçerlidir. Tork yarıya inerse eğiklik de yarıya iner. Dişler ise KA ve Kv ile artırılmış yükle boyutlandırılır: fm o yükteki kaçıklıktır. Düzeltme yokken KHβ,t yükle hemen hiç değişmez, çünkü kaçıklık da yük de birlikte büyür.;The pin tilt δ holds at the torque T and the load of the most heavily loaded planet (Kγ). At half the torque the tilt is half. The teeth are sized with a load raised by KA and Kv: fm is the misalignment at that load. Without a correction KHβ,t hardly changes with the load, since the misalignment and the load grow together.
+carrierfea_howto_5;Direkler neden gerekli: direksiz satıra bakın. Direk olmayınca A plakasını yalnız pimler tutar ve eğiklik katlanır. İnce uzun pimde fark en büyüktür.;Why posts are needed: look at the row without posts. Without them only the pins hold plate A, and the tilt multiplies. The difference is largest with slender pins.
+carrierfea_howto_6;Pay aşılırsa iki yol vardır. Birincisi helis düzeltmesi: fm kadar düzeltmeyi girin ve yeniden hesaplayın. Düzeltme bir yük için doğrudur, başka yükte artan kısım kalır. İkincisi rijitlik: denenen altı taşıyıcıda pimi yüzde 15 kalınlaştırmak eğikliği yüzde 17–27, iki plakayı birden yarı kat kalınlaştırmak yüzde 12–34 azalttı. Direk zaten sığan en büyük ölçüde değilse onu büyütün.;"When the allowance is exceeded there are two ways. The first is a helix correction: enter fm as the correction and compute again. A correction is right for one load; at another load the rest remains. The second is stiffness: in six carriers tried, a pin 15 per cent thicker made the tilt 17 to 27 per cent smaller, both plates half as thick again 12 to 34 per cent. Enlarge the post too, unless it already fills its room."
+carrierfea_howto_7;Bu sayfa tasarımı değiştirmez: diş sayıları, modül ve boyutlandırmanın KHβ değeri olduğu gibi kalır.;This page does not change the design: the tooth counts, the module and the KHβ of the sizing stay as they are.
+carrierfea_sources_1;"Taşıyıcının kiriş modeli, eğikliğin dişe izdüşümü ve direk ölçüleri: turboprop-from-turboshaft calc/gear_detail/gd_meshes.m:67-69, gd_inputs.m:75-79. Pimin payı uygulamanın eklediğidir; kesme düzeltme katsayısı direkte 5/6, delikli pimde Cowper’ın katsayısıdır (J. Appl. Mech. 33, 1966; Wikipedia’nın “Timoshenko–Ehrenfest beam theory” maddesinin verdiği biçimiyle). Kirişte direk, iki ölçüsünün dikdörtgeni sayılır.";"Beam model of the carrier, projection of the tilt onto the teeth and the post sizes: turboprop-from-turboshaft calc/gear_detail/gd_meshes.m:67-69, gd_inputs.m:75-79. The part of the pin is added by the app; the shear correction is 5/6 for the post and, for the pin with its bore, Cowper’s coefficient (J. Appl. Mech. 33, 1966, as given by Wikipedia’s article “Timoshenko–Ehrenfest beam theory”). As a beam the post counts as the rectangle of its two sizes."
+carrierfea_sources_2;"Sonlu eleman modelinin yükü ve eğikliğin tanımı: turboprop-from-turboshaft calc/structures/st_carrier3d.m:54-91. O projenin CAD taşıyıcısında (oyuklu plakalar, pervane miliyle) eğiklik Kγ = 1 ile 25,78 µm bulunmuştu; bu araç aynı ölçülerde oyuksuz ve milsiz model ile 23,3 µm verir.";"Load of the finite element model and the definition of the tilt: turboprop-from-turboshaft calc/structures/st_carrier3d.m:54-91. For the CAD carrier of that project (scalloped plates, with the propeller shaft) the tilt was 25.78 µm at Kγ = 1; this tool gives 23.3 µm for the same sizes without the scallops and the shaft."
+carrierfea_sources_3;Yüz yük katsayısı: ISO 6336-1:2019, 7.5 (C yöntemi), turboprop-from-turboshaft calc/gear_detail/gd_rate.m:57-75 dosyasındaki biçimiyle. Kavrama rijitliği cγβ: ISO 6336-1:2019, (82)–(94), aynı dosyadan.;Face load factor: ISO 6336-1:2019, 7.5 (Method C), in the form of turboprop-from-turboshaft calc/gear_detail/gd_rate.m:57-75. Mesh stiffness cγβ: ISO 6336-1:2019, (82)–(94), from the same file.
+carrierfea_sources_4;Plaka kalınlığı, dış çap ve pim deliği: uygulamanın kütle modeli (turboprop-from-turboshaft calc/rgb_sizing/rgb_mass.m).;Plate thickness, outer diameter and pin bore: the mass model of the app (turboprop-from-turboshaft calc/rgb_sizing/rgb_mass.m).
+carrierfea_formula_1;F_t = \frac{1000\,T}{2\,N\,a},\quad F = 2\,F_t\,K_\gamma,\quad a = \frac{m\,(z_s + z_p)}{2};F_t = \frac{1000\,T}{2\,N\,a},\quad F = 2\,F_t\,K_\gamma,\quad a = \frac{m\,(z_s + z_p)}{2}
+carrierfea_formula_2;w_p = 2\,a\,\sin\frac{\pi}{N} - d_{ap} - 2\,c,\quad t_p = m\,(z_p - 2) - 2\,c;w_p = 2\,a\,\sin\frac{\pi}{N} - d_{ap} - 2\,c,\quad t_p = m\,(z_p - 2) - 2\,c
+carrierfea_formula_3;k = \frac{12\,E\,I}{L^3\,(1 + \Phi)},\quad \Phi = \frac{12\,E\,I}{\kappa\,G\,A\,L^2},\quad L = b + 2\,s;k = \frac{12\,E\,I}{L^3\,(1 + \Phi)},\quad \Phi = \frac{12\,E\,I}{\kappa\,G\,A\,L^2},\quad L = b + 2\,s
+carrierfea_formula_4;u_A = \frac{F/2}{k_{pin} + k_{p}},\quad \delta_b = u_A\,\frac{b}{L};u_A = \frac{F/2}{k_{pin} + k_{p}},\quad \delta_b = u_A\,\frac{b}{L}
+carrierfea_formula_5;f = \delta\,\cos\alpha_n,\quad f_m = f\,K_A\,K_v,\quad F_m = F_t\,K_A\,K_\gamma\,K_v;f = \delta\,\cos\alpha_n,\quad f_m = f\,K_A\,K_v,\quad F_m = F_t\,K_A\,K_\gamma\,K_v
+carrierfea_formula_6;q = \frac{|f_m - C_{H\beta}|\,c_{\gamma\beta}}{2\,F_m/b},\quad K_{H\beta,t} = 1 + q\ (q < 1),\quad K_{H\beta,t} = \sqrt{4\,q}\ (q \ge 1);q = \frac{|f_m - C_{H\beta}|\,c_{\gamma\beta}}{2\,F_m/b},\quad K_{H\beta,t} = 1 + q\ (q < 1),\quad K_{H\beta,t} = \sqrt{4\,q}\ (q \ge 1)
+carrierfea_scope_1;Basit planet kademesi: halka sabit, taşıyıcı çıkışta, düz ve kaydırmasız dişler. İki plakalı taşıyıcı, pimler iki uçtan tutulur, direkler planetlerin arasında ve pim yarıçapındadır. Direğin yanları paralel, iç kenarı düz, dış kenarı eksen çevresinde bir yaydır.;A simple planetary stage: the ring fixed, the carrier the output, spur and unshifted teeth. A carrier of two plates, the pins held at both ends, the posts between the planets at the radius of the pins. A post has parallel sides, a flat inner side and an arc about the axis as its outer side.
+carrierfea_scope_2;FEA doğrusal elastiktir ve bütün pimleri eşit yükler (Kγ ile artırılmış). Yük bakışımlı olduğundan taşıyıcının 1/(2N) dilimi çözülür. Yük, plakalar arasındaki pim boyunca düzgün yayılır.;The FEA is linear elastic and loads all pins alike (raised by Kγ). Thanks to the symmetry of the load, 1/(2N) of the carrier is solved. The load is even along the pin between the plates.
+carrierfea_scope_3;"Pimler plakalarla tek parça sayılır: ayrı ve sıkı geçme pimler biraz daha çok eğilir. Plakalarda hafifletme penceresi ve oyuk yoktur. B plakası göbeğinde rijit tutulur; çıkış milinin kendi burulması eğikliğe girmez.";"The pins are taken as one piece with the plates: separate, pressed-in pins tilt somewhat more. The plates have no lightening windows or scallops. Plate B is held rigidly at its hub; the twist of the output shaft itself does not enter the tilt."
+carrierfea_scope_4;"KHβ,t yalnız taşıyıcının payıdır. Boyutlandırmanın KHβ değeri üretim sapmalarını, güneşin burulmasını ve yatak boşluklarını da taşır; bu yüzden payın yüzde 100'ün altında kalması gerekli ama yeterli değildir.";"KHβ,t is the part of the carrier alone. The KHβ of the sizing also carries the manufacturing errors, the twist of the sun and the bearing clearances; so a share below 100 per cent is necessary but not sufficient."
+carrierfea_scope_5;Ağ yakınsaması iki ağın eğikliğiyle ölçülür, sınır yüzde 3 (uygulamanın varsayımı: denenen yedi taşıyıcıda iki kat ince bir ağ eğikliği yüzde 1–3 artırdı). Direksiz satır yalnız ince ağla hesaplanır.;The convergence is measured by the tilt of two meshes, limit 3 per cent (the app's assumption: in seven carriers tried, a mesh twice as fine made the tilt 1 to 3 per cent larger). The row without posts is computed with the fine mesh only.
+carrierfea_scope_6;5 mm'den ince bir direk modellenmez (uygulamanın varsayımı).;A post thinner than 5 mm is not modelled (the app's assumption).
+carrierfea_cov_1_item;Pim eğikliği ve taşıyıcının burulması, FEA (iki ağ) ve kiriş modeliyle;Pin tilt and wind-up of the carrier, by FEA (two meshes) and by the beam model
+carrierfea_cov_2_item;Eğikliğin iki kavramanın yük dağılımına etkisi ve gereken helis düzeltmesi;The effect of the tilt on the load distribution of both meshes, and the helix correction needed
+carrierfea_cov_3_item;Yüz yük katsayısı KHβ;Face load factor KHβ
+carrierfea_cov_3_reason;"Yalnız taşıyıcının payı hesaplanır; üretim sapmaları, güneşin burulması ve yatak boşlukları dışarıdadır.";"Only the part of the carrier is computed; manufacturing errors, the twist of the sun and bearing clearances are left out."
+carrierfea_cov_4_item;Pimlerin plakalara geçmesi;The fit of the pins in the plates
+carrierfea_cov_4_reason;"Pimler plakalarla tek parça sayılır; ayrı pimlerin yuvasındaki esneme hesaba girmez.";"The pins are taken as one piece with the plates; the give in the seats of separate pins is not computed."
+carrierfea_cov_5_item;Taşıyıcının gerilmesi ve yorulması;Stress and fatigue of the carrier
+carrierfea_cov_5_reason;"Model direk ve pim köşelerinde yuvarlatma taşımaz; oradaki gerilme ağa bağlı olurdu.";"The model has no fillets at the corners of posts and pins; the stress there would depend on the mesh."
+carrierfea_cov_6_item;Helisel planetler, tek plakalı taşıyıcı ve esnek pimler;Helical planets, single-plate carriers and flexible pins
+carrierfea_cov_6_reason;"Helisel dişin eksenel kuvveti pimi başka yönde de eğer; kullanılan bakışım o yük için geçerli değildir.";"The axial force of helical teeth also tilts the pin in the other direction; the symmetry used here does not hold for that load."

@@ -1,0 +1,39 @@
+id;tr;en
+drwsheet_basic;(TEMEL);(BASIC)
+drwsheet_spline;Kama, sınıf %s (ISO 4156-1);Spline, class %s (ISO 4156-1)
+drwsheet_turned;%s° döndürülmüş;turned by %s°
+drwsheet_notes;Notlar;Notes
+drwsheet_gear_title;Dişli verisi;Gear data
+drwsheet_gear_z;Diş sayısı z;Number of teeth z
+drwsheet_gear_mn;Normal modül;Normal module
+drwsheet_gear_alpha_n;Normal kavrama açısı;Normal pressure angle
+drwsheet_gear_beta;Helis açısı β;Helix angle β
+drwsheet_gear_lead;Helis adımı;Lead
+drwsheet_gear_x;Profil kaydırma katsayısı x;Profile shift coefficient x
+drwsheet_gear_depth;Diş başı / diş dibi yüksekliği;Addendum / dedendum
+drwsheet_gear_d;Bölüm dairesi çapı d;Reference diameter d
+drwsheet_gear_da;Diş üstü çapı;Tip diameter
+drwsheet_gear_df;Diş dibi çapı;Root diameter
+drwsheet_gear_db;Temel daire çapı;Base diameter
+drwsheet_gear_b;Diş genişliği b;Face width b
+drwsheet_gear_span;%d diş üzerinden ölçü, boşluksuz;Base tangent length over %d teeth, no backlash
+drwsheet_gear_class;Doğruluk sınıfı, ISO 1328-1;Accuracy class, ISO 1328-1
+drwsheet_gear_mate;Eş dişli, parça no.;Mating gear, part no.
+drwsheet_gear_mate_z;Eş dişlinin diş sayısı;Teeth of the mating gear
+drwsheet_gear_centre;Eksenler arası a;Centre distance a
+drwsheet_hand_right;sağ;right
+drwsheet_hand_left;sol;left
+drwsheet_hand_none;düz;spur
+drwsheet_note_unit;Ölçüler mm’dir. Yüzey pürüzlülüğü Ra µm’dir.;Dimensions are in mm. Surface roughness Ra is in µm.
+drwsheet_note_chamfer;Uç kenarlardaki pahlar %s × 45°’dir.;The end edges have chamfers of %s × 45°.
+drwsheet_note_fillet;Omuz diplerinin yuvarlatması R%s’dir.;The shoulders have fillets of R%s.
+drwsheet_note_pins;%s pim deliği eşit aralıklıdır. Delikler iki plakada birlikte işlenir.;The %s pin holes are evenly spaced. They are machined through both plates together.
+drwsheet_note_other;Bu yüzeyin toleransı ayrıdır: %s, %s.;This surface has tolerances of its own: %s, %s.
+drwsheet_note_posts;%s direğin her biri iki pim deliğinin tam ortasındadır. Dış yüzü eksen merkezli bir yaydır.;Each of the %s posts stands midway between two pin holes. Its outer side is an arc about the axis.
+drwsheet_note_wall;Ölçüsü yazılmayan et kalınlığı %s mm’dir.;Walls without a dimension are %s mm thick.
+drwsheet_note_boss;Yuva göbeğinin dış çapı yuva çapından %s mm büyüktür.;The boss round a seat is %s mm larger in diameter than the seat.
+drwsheet_note_bolts;%s cıvata deliği flanş genişliğinin ortasındadır ve eşit aralıklıdır.;The %s bolt holes lie on the middle line of the flange, evenly spaced.
+drwsheet_note_teeth;Dişler şematik çizilmiştir. Dişli verisi tablodadır.;The teeth are drawn schematically. The gear data are in the table.
+drwsheet_note_spline;Kama şematik çizilmiştir. Kamanın diş sayısı ve modülü henüz belirlenmemiştir.;The splines are drawn schematically. Their number of teeth and module are not chosen yet.
+drwsheet_note_no_class;Yanında sınıf ya da tolerans çerçevesi olmayan ölçünün toleransı henüz belirlenmemiştir.;A size without a class or a tolerance frame has no tolerance yet.
+drwsheet_overflow;%s en büyük paftaya (A1) en küçük ölçekte (%s) bile sığmıyor. Paftada yazılar ve çizgiler üst üste gelebilir. Paftayı CATIA’da elle düzenle ya da daha küçük bir tasarım seç.;%s does not fit on the largest sheet (A1) even at the smallest scale (%s). Texts and lines may overlap on this sheet. Tidy it by hand in CATIA, or choose a smaller design.

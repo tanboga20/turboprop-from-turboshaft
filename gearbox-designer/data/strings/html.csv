@@ -1,0 +1,54 @@
+id;tr;en
+html_kicker;Turboprop redüksiyon dişli kutusu ön tasarımı;Preliminary design of a turboprop reduction gearbox
+html_title;Hesap izi raporu;Calculation trace report
+html_status_ok;Hesap tamamlandı: bütün kontroller geçti.;The run completed: every check passed.
+html_status_fail;Hesap tamamlanmadı.;The run did not complete.
+html_summary;Özet;Summary
+html_steps;Adımlar;Steps
+html_no_trace;Hesap izi yok: hesap ilk adımından önce, girdilerin denetiminde durdu.;No calculation trace: the run stopped before its first step, at the check of its inputs.
+html_formula;Formül;Formula
+html_note;Not:;Note:
+html_inputs;Girdiler;Inputs
+html_outputs;Çıktılar;Outputs
+html_checks;Kontroller;Checks
+html_reference;Yöntemin kaynağı:;Reference of the method:
+html_guide_purpose;Amaç;Purpose
+html_guide_method;Yöntem;Method
+html_guide_design;Bu tasarımda;For this design
+html_guide_meaning;Sonuç ne anlama geliyor;What the result means
+html_guide_next;Sonraki adım;Next step
+html_guide_assumptions;Varsayımlar;Assumptions
+html_quantity;Büyüklük;Quantity
+html_value;Değer;Value
+html_unit;Birim;Unit
+html_source;Kaynak;Source
+html_check;Kontrol;Check
+html_condition;Koşul;Condition
+html_limit;Sınır;Limit
+html_result;Sonuç;Result
+html_no_checks;Bu adımda kontrol yok.;This step has no checks.
+html_no_checks_short;kontrol yok;no checks
+html_footer;"Değerler hesabın kendisinden gelir ve salt okunurdur. Tablolardaki ve özetteki sayılarda ondalık ayırıcı noktadır; notlar, kaynaklar, adayların gerekçeleri ve başarısız bir hesabın mesajı, hesabın yazdığı gibi, Türkçe sayı biçimindedir (2,5; 1.703,5).";"The values come from the run itself and are read-only. Numbers in the tables and the summary use a decimal point; the notes, the sources, the reasons of the candidates and the message of a failed run are as the run wrote them, in the English number format (2.5; a comma between thousands)."
+html_params;Girdiler ve kısıtlar;Inputs and constraints
+html_parameter;Parametre;Parameter
+html_compare;Mimarilerin karşılaştırması;Architectures compared
+html_compare_note;"Sıra, hesap izindeki seçim adımının kuralıdır; Δm, en hafif sıralanan adaydan kütle farkıdır. Kütle modeli kabadır ve kalibre edilmemiştir: küçük bir kütle farkı kesin bir üstünlük değildir.";"The order is the rule of the selection step of the calculation trace; Δm is the mass above the lightest ranked candidate. The mass model is rough and uncalibrated: a small mass difference is no sure advantage."
+html_code;Kod;Code
+html_architecture;Mimari;Architecture
+html_state;Durum;State
+html_rank;Sıra;Rank
+html_mass;Kütle;Mass
+html_label;Etiket;Label
+html_reason;Gerekçe;Reason
+html_cand_title;%s adayının hesap izi (gösterilmedi);Calculation trace of candidate %s (not shown)
+html_cand_no_trace;Bu adayın hesap izi yok: koşusu ilk adımından önce durdu.;This candidate has no calculation trace: its run stopped before its first step.
+html_validation;Doğrulama;Validation
+html_validation_note;Bu bölüm etiketin kayıtlı dayanağıdır: gösterilen mimarinin doğrulama kaydındaki (data/validation.csv) satırları. Bu hesabın kendisiyle karşılaştırılmaz.;This section is the recorded basis of the label: the rows of the validation record (data/validation.csv) for the architecture shown. It is not compared with this run.
+html_validation_none;Doğrulama kaydında bu mimarinin satırı yok.;The validation record holds no row of this architecture.
+html_label_basis;Dayanak;Basis
+html_example;Örnek;Example
+html_run;Koşu;Run
+html_stage;Kademe;Stage
+html_published;Yayımlanan;Published
+html_app;Uygulama;App
+html_deviation;Sapma;Deviation

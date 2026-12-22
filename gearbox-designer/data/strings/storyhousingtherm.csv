@@ -1,0 +1,32 @@
+id;tr;en
+storyhousingtherm_purpose_1;Isınan alüminyum gövde büyür. Rulman yuvaları diğer yerlerden sıcak olduğu için gövde biraz da çarpılır.;A warm aluminium housing grows. Its bearing seats are hotter than the rest, so it also bends a little.
+storyhousingtherm_purpose_2;Bu hesap çarpılmayı bulur. Millerin birbirine göre ne kadar eğildiğini ve bunun dişlere ne yaptığını gösterir.;This calculation finds the bending. It shows how much the shafts tilt against each other and what that does to the teeth.
+storyhousingtherm_1_title;Gövdenin her yeri ne kadar sıcak?;How hot is each place of the housing?
+storyhousingtherm_1_text;Gövde küçük elemanlara bölünür. Rulmanlar yuvalara ısı verir, içerideki yağ ve dışarıdaki hava bu ısıyı alır. Uygulama her elemanda giren ve çıkan ısıyı eşitler. Sıcaklıklar bilinince her eleman kendi sıcaklığı kadar genleşir. Komşu elemanlar birbirini iter ve gövde çarpılır.;The housing is divided into small elements. The bearings give heat to their seats, and the oil inside and the air outside take it away. The app balances the heat in every element. Once the temperatures are known, each element expands with its own temperature. Neighbouring elements push each other, and the housing bends.
+storyhousingtherm_2_title;Basit bağıntı ne verir?;What does the simple rule give?
+storyhousingtherm_2_text;Her yer aynı sıcaklıkta olsaydı bir yuvanın çapı yalnız kendi sıcaklığıyla büyürdü. Aşağıdaki sayı ilk yuva içindir. Tablodaki ayrıntılı sonuçla karşılaştırılır.;With one temperature everywhere, the diameter of a seat would grow with its own temperature alone. The number below is for the first seat. Compare it with the detailed result in the table.
+storyhousingtherm_2_label;İlk yuvanın büyümesi, basit bağıntıyla;Growth of the first seat by the simple rule
+storyhousingtherm_2_source;Doğrusal genleşme;Linear expansion
+storyhousingtherm_3_title;Eğilme dişlere ne yapar?;What does the tilt do to the teeth?
+storyhousingtherm_3_text;Eğilen dişlerin bir ucu daha çok yük alır. ISO 6336-1 bunu KHβ katsayısıyla sayar. Boyutlandırma bu katsayı için bir pay ayırmıştır. Aşağıdaki yüzde, ısının bu payın ne kadarını kullandığıdır.;One end of tilted teeth carries more load. ISO 6336-1 counts this with the factor KHβ. The sizing has allowed for it. The percentage below tells how much of this allowance the heat uses.
+storyhousingtherm_D;Yuvanın çapı;Diameter of the seat
+storyhousingtherm_w;Diş genişliğinin milimetresine düşen yük;Load per millimetre of face width
+storyhousingtherm_c;Diş çiftinin rijitliği;Stiffness of the tooth pair
+storyhousingtherm_K;Boyutlandırmanın yük dağılımı katsayısı;Load distribution factor of the sizing
+storyhousingtherm_limit_1;Sıcaklıklar bu hesapla daha kesin olmaz. Yağın ve havanın ısı geçişi belirsizdir.;This calculation does not make the temperatures more certain. The heat transfer to oil and air is uncertain.
+storyhousingtherm_limit_2;Motorun gövdeyi zorlaması ve yağ kanalları hesapta yoktur.;The force of the engine on the housing and the oilways are left out.
+storyhousingtherm_mesh_convergence_pass;Daha küçük elemanlar sonucu değiştirmez.;Smaller elements do not change the result.
+storyhousingtherm_mesh_convergence_finding;Sonuç eleman boyuna bağlıdır ve daha küçük elemanlarla değişir.;The result depends on the element size and changes with smaller elements.
+storyhousingtherm_mesh_convergence_next;Eleman boyu küçültülmeli.;The elements must be smaller.
+storyhousingtherm_heat_balance_pass;Gövdeye giren ısı ile çıkan ısı eşittir.;The heat into the housing equals the heat out of it.
+storyhousingtherm_heat_balance_finding;Isılar birbirini tutmaz.;The heats do not agree.
+storyhousingtherm_heat_balance_next;Isı geçiş değerleri kontrol edilmeli.;The heat transfer values must be checked.
+storyhousingtherm_tilt_pass;Isınan gövde milleri, boyutlandırmanın izin verdiğinden az eğer.;The warm housing tilts the shafts less than the sizing allows.
+storyhousingtherm_tilt_finding;Dişin bir ucu çok yük alır ve erken yorulur.;One end of the tooth carries too much load and tires early.
+storyhousingtherm_tilt_next;Gövdedeki sıcaklık farkı azaltılmalı.;The temperature differences in the housing must be smaller.
+storyhousingtherm_stress_pass;Sıcaklık farkının yarattığı gerilme gövdeye zarar vermez.;The stress of the temperature differences does no harm to the housing.
+storyhousingtherm_stress_finding;Gövde kalıcı olarak çarpılabilir ya da çatlayabilir.;The housing may stay distorted or crack.
+storyhousingtherm_stress_next;Gövdedeki sıcaklık farkı azaltılmalı.;The temperature differences in the housing must be smaller.
+storyhousingtherm_second_method_pass;MATLAB’in kendi çözücüsü aynı sonucu verir.;The solver of MATLAB gives the same result.
+storyhousingtherm_second_method_finding;İki çözücü farklı sonuç verir.;The two solvers give different results.
+storyhousingtherm_second_method_next;Eleman boyu değiştirilip hesap yinelenmeli.;The element size must be changed and the calculation repeated.

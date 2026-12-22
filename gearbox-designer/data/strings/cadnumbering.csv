@@ -1,0 +1,17 @@
+id;tr;en
+cadnumbering_sequence;Şablonda sıra numarası yok. Bu yüzden iki parça aynı numarayı alır.;The template has no sequence number. So two parts would get the same number.
+cadnumbering_sequence_action;Şablona <sıra> ekle, örneğin %s.;Add <sıra> to the template, for example %s.
+cadnumbering_token;"Şablonda bilinmeyen simge: %s. İzinli simgeler: %s.";"Unknown symbol in the template: %s. Allowed symbols: %s."
+cadnumbering_token_action;Simgeyi izinli olanlardan biriyle değiştir ya da sil. Basamak sayısını yalnız grup ve sıra alır, örneğin <grup:2> ve <sıra:3>.;Replace the symbol by one of the allowed ones or delete it. Only the group and the sequence take a number of digits, for example <grup:2> and <sıra:3>.
+cadnumbering_width;%s simgesinin basamak sayısı %s ile %s arasında bir tam sayı değil.;The number of digits of %s is not a whole number from %s to %s.
+cadnumbering_width_action;Basamak sayısı olarak %s ile %s arasında bir tam sayı yaz, örneğin %s.;Write a whole number from %s to %s for the digits, for example %s.
+cadnumbering_template_character;"Şablonda dosya adında kullanılamayan karakter var: %s";"The template holds a character that a file name cannot have: %s"
+cadnumbering_template_character_action;Bu karakteri sil ya da yerine - yaz. Kullanılamayanlar: %s (< ve > yalnız simgelerin iki yanında durur).;Delete the character or write - in its place. Not allowed: %s (< and > only around a symbol).
+cadnumbering_project_character;"Proje adında dosya adında kullanılamayan karakter var: %s";"The project name holds a character that a file name cannot have: %s"
+cadnumbering_project_character_action;Bu karakteri proje adından sil ya da yerine - yaz. Kullanılamayanlar: %s;Delete the character from the project name or write - in its place. Not allowed: %s
+cadnumbering_long;En uzun dosya adı %s karakter, önerilen en çok %s. Uzun adlar klasör yoluyla birlikte Windows’un sınırını aşabilir.;The longest file name has %s characters, at most %s are advised. With the path of their folder, long names can go beyond the limit of Windows.
+cadnumbering_long_action;Proje adını ya da şablondaki sabit metni kısalt. Dosya adı en çok %s karakter olsun.;Shorten the project name or the fixed text of the template. The file name should have at most %s characters.
+cadnumbering_project_empty;Proje adı boş, parça numaralarında %s kullanıldı.;The project name is empty, so the part numbers use %s.
+cadnumbering_project_empty_action;Numaralarda kendi adını görmek istersen proje adını yaz.;Enter a project name to see your own in the numbers.
+cadnumbering_dxf_data;"z = %s; mn = %s mm; αn = %s°; β = %s°; x = %s";"z = %s; mn = %s mm; αn = %s°; β = %s°; x = %s"
+cadnumbering_dxf_limits;"Enine kesit, ölçüler mm. Taban dairesinin altında yanak radyal çizgidir; diş dibi radyüsü ve diş boşluğu çizilmemiştir.";"Transverse section, dimensions in mm. Below the base circle the flank is a radial line; the root fillet and the backlash are not drawn."

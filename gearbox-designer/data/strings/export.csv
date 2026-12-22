@@ -1,0 +1,42 @@
+id;tr;en
+export_need_compute;Dışa aktarılacak bir sonuç yok: önce Hesapla'ya basın.;There is no result to export: press Compute first.
+export_need_fresh;Girdiler sonuçtan sonra değişti, gösterilen sonuç eski: dışa aktarmadan önce Hesapla'ya basın.;The inputs changed after the result, so the result shown is stale: press Compute before exporting.
+export_tip_copy;Ana sonucu, özeti ve sonuç satırlarını sekmeyle ayrılmış metin olarak panoya kopyalar: bir hesap tablosuna ya da bir belgeye yapıştırılabilir.;Copies the main result, the summary and the result rows to the clipboard as text separated by tabs, ready to paste into a spreadsheet or a document.
+export_tip_pdf_report;"Raporu (report/index.html) Microsoft Edge ile report/report.pdf olarak yazdırır; HTML önce yazılır ve kalır.";"Prints the report (report/index.html) to report/report.pdf through Microsoft Edge; the HTML is written first and stays."
+export_copied;Sonuç panoya kopyalandı.;The result was copied to the clipboard.
+export_written;Yazıldı: %s;Written: %s
+export_write_failed;%s yazılamadı: klasör yazmaya kapalı ya da dosya başka bir programda açık. Başka bir klasör seçin ya da dosyayı kapatıp yeniden deneyin.;%s could not be written: the folder is closed to writing or the file is open in another program. Choose another folder, or close the file and try again.
+export_error;Dışa aktarım beklenmeyen bir hatayla durdu: %s;The export stopped with an unexpected error: %s
+export_pdf_no_edge;PDF yazılamadı: Microsoft Edge bu bilgisayarda bulunamadı. Sayfa HTML olarak yazıldı: %s. Onu bir tarayıcıda açıp PDF olarak yazdırabilirsiniz.;The PDF could not be written: Microsoft Edge was not found on this computer. The page was written as HTML: %s. Open it in a browser to print it to PDF.
+export_pdf_timeout;PDF yazılamadı: Microsoft Edge sayfayı ona tanınan süre içinde yazdırmadı ve durduruldu. Sayfa HTML olarak yazıldı: %s. Yeniden deneyin ya da onu bir tarayıcıda açıp yazdırın.;The PDF could not be written: Microsoft Edge did not print the page in the time allowed and was stopped. The page was written as HTML: %s. Try again, or open it in a browser to print it.
+export_pdf_failed;PDF yazılamadı: Microsoft Edge başlatılamadı, PDF üretmedi ya da PDF dosyası yerine konamadı. Sayfa HTML olarak yazıldı: %s. Aynı adlı PDF bir PDF görüntüleyicide açıksa onu kapatıp yeniden deneyin.;The PDF could not be written: Microsoft Edge could not be started, made no PDF, or the PDF file could not be put in place. The page was written as HTML: %s. If a PDF of the same name is open in a PDF viewer, close it and try again.
+export_pdf_old_kept;Klasördeki %s bu sonucun değil, önceki bir dışa aktarımındır.;The %s in the folder is from an earlier export, not from this result.
+export_copy_failed;Sonuç panoya kopyalanamadı (%s). Pano başka bir programda meşgul olabilir: biraz sonra yeniden deneyin.;The result could not be copied to the clipboard (%s). Another program may be holding the clipboard: try again in a moment.
+export_ask_failed;Kaydedilecek dosya sorulamadı: %s;The file to save could not be asked for: %s
+export_default_name;Hesap;Calculation
+export_headline;Ana sonuç;Main result
+export_figures;Çizimler;Drawings
+export_col_input;Girdi;Input
+export_col_symbol;Sembol;Symbol
+export_col_order;Sıra;No.
+export_col_title;Başlık;Title
+export_sheet_summary;Özet;Summary
+export_sheet_inputs;Girdiler;Inputs
+export_sheet_arch;Mimariler;Architectures
+export_sheet_stages;Kademeler;Stages
+export_sheet_shafts;Miller;Shafts
+export_sheet_bearings;Rulmanlar;Bearings
+export_sheet_mass;Kütle;Mass
+export_sheet_trace;İz;Trace
+export_wb_no_design;Tasarım sonucu yok.;No design result.
+export_wb_none_here;Bu tasarım sonucunun izinde bu sayfanın adımları yok.;The trace of this design result holds none of the steps of this sheet.
+export_wb_intro;"Çalışma kitabı, gösterilen tasarımın sonuçlarını ve sonucu olan her hesap aracının hesap sayfasını tek bir Excel dosyasında toplar; Excel kurulu olmasa da yazılır. Tasarımın sayfaları Özet, Girdiler, Mimariler, Kademeler, Miller, Rulmanlar, Kütle ve İz'dir: değerler hesap izinden gelir ve sayılar sayı hücresidir, böylece kendi tablolarınızda doğrudan kullanılabilir. Her hesap aracı girdileri, sonuçları, kontrolleri, uyarıları ve kapsamıyla kendi sayfasında yer alır. Kitap çıktı klasörüne yazılır; aynı adlı eski bir kitap bütünüyle yenilenir.";"The workbook gathers the results of the shown design and the calculation sheet of every calculator with a result in one Excel file; it is written without Excel being installed. The design sheets are Summary, Inputs, Architectures, Stages, Shafts, Bearings, Mass and Trace: the values come from the calculation trace and the numbers are number cells, ready for your own tables. Each calculator has a sheet of its own with its inputs, results, checks, warnings and coverage. The workbook is written to the output folder; an earlier workbook of the same name is replaced whole."
+export_wb_write;Çalışma kitabını yaz;Write the workbook
+export_wb_tip_write;"Kitabı çıktı klasörüne yazar; klasör seçilmemişse önce onu sorar.";"Writes the workbook to the output folder; asks for the folder first when none is chosen."
+export_wb_contents;Kitabın sayfaları:;The sheets of the workbook:
+export_wb_design;Tasarım: %s.;Design: %s.
+export_wb_design_none;Tasarım sonucu yok: tasarım sayfaları yalnız bunu söyler. Tasarım için Motor ve görev aracında Hesapla'ya basın.;No design result: the design sheets say only that. For a design, press Compute in the Engine and mission tool.
+export_wb_design_stale;Tasarım sonucu eski: kitabı yazmadan önce Motor ve görev aracında yeniden Hesapla'ya basın.;The design result is stale: press Compute again in the Engine and mission tool before writing the workbook.
+export_wb_calcs;Hesap araçları, her biri kendi sayfasında: %s.;Calculators, each on a sheet of its own: %s.
+export_wb_calcs_none;Sonucu olan bir hesap aracı yok: bir hesap aracında Hesapla'ya basınca sayfası kitaba eklenir.;No calculator has a result: once you press Compute in a calculator, its sheet is added to the workbook.
+export_wb_nothing;Çalışma kitabına yazılacak bir sonuç yok: önce bir tasarımı ya da bir hesap aracını hesaplayın.;There is no result to write to the workbook: compute a design or a calculator first.

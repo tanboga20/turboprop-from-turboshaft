@@ -1,0 +1,58 @@
+id;tr;en
+srcnote_1;ISA, deniz seviyesi (gbd.phys.isa);ISA, sea level (gbd.phys.isa)
+srcnote_2;arama aralığı;search range
+srcnote_3;her biri bir kez;each once
+srcnote_4;statik kontrol;static check
+srcnote_5;ISO 6336-2:2019 Tablo 3;ISO 6336-2:2019 Table 3
+srcnote_6;birinci kademede planet yok;no planets in the first stage
+srcnote_7;ISO 6336-1:2019 Tablo 4;ISO 6336-1:2019 Table 4
+srcnote_8;AGMA 6123-C16 Tablo 7, seviye 3;AGMA 6123-C16 Table 7, level 3
+srcnote_9;güneş ve çember;sun and ring
+srcnote_10;iki yönlü eğilme;two-way bending
+srcnote_11;nitrürlenmiş çember;nitrided ring
+srcnote_12;giriş mili;input shaft
+srcnote_13;ara mil torku T_design u_1;intermediate shaft torque T_design u_1
+srcnote_14;pervane mili;propeller shaft
+srcnote_15;sınır yük;limit load
+srcnote_16;taşlanmış yüzey;ground surface
+srcnote_17;güvenilirlik;reliability
+srcnote_18;statik yük;static load
+srcnote_19;"zaman payları; A-05";"time shares; A-05"
+srcnote_20;"tork payları; A-05";"torque shares; A-05"
+srcnote_21;zaman payı, itki;time share, thrust
+srcnote_22;planet_stage: planet ve makaraları;planet_stage: planet and its rollers
+srcnote_23;n_s, ara mil;n_s, intermediate shaft
+srcnote_24;planet ve makaraları;planet and its rollers
+srcnote_25;A357 döküm gövde;A357 cast housing
+srcnote_26;kaburga, flanş, yatak yuvaları;ribs, flanges, bearing seats
+srcnote_27;arama (rgb_search): geçerli tasarımlar;search (rgb_search): valid designs
+srcnote_28;Tablo 1, PDF s. 9;Table 1, PDF p. 9
+srcnote_29;bölüm 9;chapter 9
+srcnote_30;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Tablo 7;3–5: rgb_inputs.Kgam, AGMA 6123-C16 Table 7
+srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF p. 9, footnote a
+srcnote_33;yüzer güneş mili;floating sun shaft
+srcnote_34;geçerli tasarımlar;valid designs
+srcnote_35;ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML;ISO 6336-5:2016, case-carburised steel, quality grade ML
+srcnote_36;pencerenin üst ucundaki tork;torque at the upper end of the window
+srcnote_37;seçilen çiftin gerçek torku;actual torque of the selected pair
+srcnote_38;n_c, ara mil;n_c, intermediate shaft
+srcnote_39;ara mil torku T_design i_1;intermediate shaft torque T_design i_1
+srcnote_40;pencerenin alt ucundaki devir;speed at the lower end of the window
+srcnote_41;değerlendirilen geçerli tasarımlar;evaluated valid designs
+srcnote_42;tek güç yolu;one power path
+srcnote_43;iki güç yolu, eşit paylaşım;two power paths, equal sharing
+srcnote_44;iki güç yolu, eşit paylaşım, yüzer giriş pinyonu: US 4,312,244;two power paths, equal sharing, floating input pinion: US 4,312,244
+srcnote_45;M3: düz kademeler;M3: spur stages
+srcnote_46;ara mil çarkı ile pinyonu arası;between the idler gear and its pinion
+srcnote_47;n_out/u_1, ara mil;n_out/u_1, idler shaft
+srcnote_48;en küçük eksen kaçıklığına ulaşan modülden başlayarak;from the module that reaches the smallest axis offset
+srcnote_49;giriş mili ön rulmanının dış çapı, 1,6·d_o,in + 20;outer diameter of the input shaft's front bearing, 1.6·d_o,in + 20
+srcnote_1p_scaled;T700 çalışmasının değeri, pervane torkuyla ölçeklenmiş: 1P momenti pervanenin yüküyle büyür;the T700 study's value, scaled with the propeller torque: the 1P moment grows with the propeller's load
+srcnote_51;ISO 7902-3:1998, Tablo 1 (yatağın D ve U aralığı);ISO 7902-3:1998, Table 1 (the D and U range of the bearing)
+srcnote_53;US 12,173,661 B2: planet yataklarında 0,001–0,003;US 12,173,661 B2: 0.001–0.003 in planet bearings
+srcnote_54;çelik planet;steel planet
+srcnote_55;çelik pim;steel pin
+srcnote_57;genellikle 0,05–0,2 MPa, ISO 7902-1:2026;usually 0.05–0.2 MPa, ISO 7902-1:2026
+srcnote_58;yükün karşısında tek yağ deliği;one oil hole opposite the load
+srcnote_59;ürün föyü;product data sheet
+srcnote_flat_corner;ISA deniz seviyesi kabulü, 15 °C;ISA sea level taken, 15 °C

@@ -1,0 +1,44 @@
+id;tr;en
+cadmaterial_text;%s Yoğunluk %s kg/m³. Uygulama kütleyi bu değerle hesaplar. Isıl genleşme %s–%s °C arasındaki ortalamadır. Kaynak: %s.;%s The density is %s kg/m³. The app calculates the mass with this value. The thermal expansion is the mean between %s and %s °C. Source: %s.
+cadmaterial_envelope;Bu katı model bütün bir rulmanın ya da makara takımının yerini tutar. Bilezikler, makaralar ya da bilyalar ve aralarındaki boşluk tek parça gibi modellenir. Yoğunluk çeliğinkinin %s katıdır, böylece kütle doğru çıkar. Rijitlik gerçek rulmanınki değildir. Gerilme analizinde bu modeli çıkar, yerine rulman bağlantısı kullan.;This solid stands for a whole bearing or a set of rollers. The rings, the rollers or balls and the gaps between them are modelled as one piece. The density is %s times that of steel, so that the mass is right. The stiffness is not that of the real bearing. In a stress analysis remove this solid and use a bearing connection instead.
+cadmaterial_check;Malzeme;Material
+cadmaterial_mass;CATIA'nın hesapladığı kütle;Mass calculated by CATIA
+cadmaterial_no_row;Raporda malzeme satırı yok. Betikler uygulamanın eski bir sürümünden kalmış olabilir. Bu tasarım için yeni bir CATIA işi oluştur.;The report has no row for the material. The scripts may come from an older version of the app. Make a new CATIA job for this design.
+cadmaterial_other;CATIA'daki malzeme %s, planlanan %s.;The material in CATIA is %s, planned %s.
+cadmaterial_values;CATIA'daki malzemenin bu değerleri plandan farklı: %s.;These values of the material in CATIA differ from the plan: %s.
+cadmaterial_value_rho;yoğunluk;density
+cadmaterial_value_e;elastisite modülü;Young's modulus
+cadmaterial_value_nu;Poisson oranı;Poisson's ratio
+cadmaterial_value_alpha;ısıl genleşme;thermal expansion
+cadmaterial_value_rp02;akma dayanımı;yield strength
+cadmaterial_ansys_done;%s cisimden (body) %s tanesine malzeme atandı.;Of %s bodies, %s now have their material.
+cadmaterial_ansys_volume;Bu cisimlerin adında parça numarası yok. Malzemeleri hacimlerine göre seçildi: %s. parca-malzeme.csv dosyasına bakıp kontrol et.;The names of these bodies hold no part number. Their material was chosen by their volume: %s. Check them against the file parca-malzeme.csv.
+cadmaterial_ansys_unknown;Bu cisimlerin hangi parça olduğu bulunamadı: %s. Malzemeleri değişmedi. parca-malzeme.csv dosyasına bakıp malzemelerini elle seç.;It was not found which part these bodies are: %s. Their material was not changed. Look into the file parca-malzeme.csv and choose their material by hand.
+cadmaterial_ansys_refused;ANSYS bu malzemeleri bulamadı: %s. malzemeler.xml dosyasındaki malzemeleri Engineering Data bölümünde projeye ekle, Model hücresini güncelle ve betiği yeniden çalıştır.;ANSYS did not find these materials: %s. Add the materials of malzemeler.xml to the project in Engineering Data, update the Model cell and run the script again.
+cadmaterial_col_part_no;Parça no;Part no.
+cadmaterial_col_name;Ad;Name
+cadmaterial_col_qty;Adet;Quantity
+cadmaterial_col_material;Malzeme;Material
+cadmaterial_col_rho;Yoğunluk (kg/m³);Density (kg/m³)
+cadmaterial_col_e;Elastisite modülü (MPa);Young's modulus (MPa)
+cadmaterial_col_nu;Poisson oranı;Poisson's ratio
+cadmaterial_col_alpha;Isıl genleşme (1/K);Thermal expansion (1/K)
+cadmaterial_col_rp02;Akma dayanımı (MPa);Yield strength (MPa)
+cadmaterial_col_rm;Çekme dayanımı (MPa);Tensile strength (MPa)
+cadmaterial_col_volume;Hacim (mm³);Volume (mm³)
+cadmaterial_col_mass;Bir parçanın kütlesi (kg);Mass of one part (kg)
+cadmaterial_col_note;Açıklama;Note
+cadmaterial_howto_title;Tasarımı ANSYS'te malzemeleriyle açma;Opening the design in ANSYS with its materials
+cadmaterial_howto_files;Bu klasörde üç dosya var:;This folder holds three files:
+cadmaterial_howto_file_xml;   malzemeler.xml: tasarımın malzemeleri. ANSYS bu dosyayı Engineering Data bölümünde okur.;   malzemeler.xml: the materials of the design. ANSYS reads this file in Engineering Data.
+cadmaterial_howto_file_py;   malzeme-ata.py: her cisme (body) kendi malzemesini veren betik.;   malzeme-ata.py: the script that gives each body its own material.
+cadmaterial_howto_file_csv;   parca-malzeme.csv: hangi parçanın hangi malzemeden olduğunu gösteren liste. Excel'de açılır.;   parca-malzeme.csv: the list of the parts and their materials. It opens in Excel.
+cadmaterial_howto_project;1. ANSYS Workbench'i aç ve bir analiz ekle, örneğin Static Structural.;1. Open ANSYS Workbench and add an analysis, for example Static Structural.
+cadmaterial_howto_import;2. Malzemeleri al. Engineering Data hücresine çift tıkla ve Engineering Data Sources düğmesine bas. Listenin son satırındaki “...” düğmesiyle malzemeler.xml dosyasını seç. Sonra bu satıra tıkla ve her malzemenin yanındaki artı düğmesine bas.;2. Take in the materials. Double-click the cell Engineering Data and press the button Engineering Data Sources. Choose malzemeler.xml with the button “...” in the last row of the list. Then click that row and press the plus button beside each material.
+cadmaterial_howto_geometry;3. Geometriyi al. Geometry hücresine sağ tıkla ve Import Geometry ile Aktarım klasöründeki STEP dosyasını seç. STEP dosyası malzeme taşımaz, bu yüzden 4. adım gerekir.;3. Take in the geometry. Right-click the cell Geometry and choose the STEP file of the folder Aktarım with Import Geometry. A STEP file carries no materials, so step 4 is needed.
+cadmaterial_howto_assign;4. Malzemeleri ata. Model hücresine çift tıkla. Açılan Mechanical penceresinde Automation sekmesindeki Run Macro düğmesine bas ve malzeme-ata.py dosyasını seç. Betik kaç cisme malzeme verdiğini Messages bölümüne yazar.;4. Assign the materials. Double-click the cell Model. In the window of Mechanical press the button Run Macro of the tab Automation and choose malzeme-ata.py. The script writes to Messages how many bodies have their material.
+cadmaterial_howto_check;5. Kontrol et. Ağaçta Geometry altındaki bir cisme tıkla. Assignment satırı malzemesini, Mass satırı kütlesini gösterir. Kütle, parca-malzeme.csv dosyasındaki değerle aynı olmalı.;5. Check. Click a body under Geometry in the tree. The line Assignment shows its material, the line Mass its mass. The mass must be the one in parca-malzeme.csv.
+cadmaterial_howto_direct;CATIA dosyasını doğrudan açma: bu yolda STEP dosyası gerekmez. ANSYS'in CATIA V5 okuyucusu açık olmalı. Başlat menüsünde Product & CAD Configuration programını aç. CATIA V5 satırını işaretle ve Reader seçeneğini seç.;Opening the CATIA file itself: this way needs no STEP file. The CATIA V5 reader of ANSYS must be switched on for it. Open the program Product & CAD Configuration from the Start menu. Tick the line CATIA V5 and choose the option Reader.
+cadmaterial_howto_direct_use;Sonra 3. adımda Geometry hücresinin Properties bölümünde Material Properties kutusunu işaretle ve CAD klasöründeki CATProduct dosyasını seç. ANSYS malzemeleri CATIA parçalarından alır, 4. adımı atla. 2. adımı yine yap. ANSYS'in CATIA'dan aldığı değerler arasında akma dayanımı yoktur, bu değer malzemeler.xml dosyasından gelir.;Then, in step 3, open the Properties of the cell Geometry and tick the box Material Properties. Choose the CATProduct file of the folder CAD. ANSYS takes the materials from the CATIA parts, so leave out step 4. Do step 2 all the same. The yield strength is not among the values ANSYS takes from CATIA, it comes from malzemeler.xml.
+cadmaterial_howto_bearings;Rulmanlar: adında “envelope” geçen malzemeler rulmanların yerini tutan dolu modeller içindir. Bu modellerin kütlesi doğrudur, rijitliği gerçek rulmanınki değildir. Gerilme analizinde onları Suppress ile çıkar ve yerlerine rulman bağlantısı kullan.;Bearings: the materials with “envelope” in their name are for the solids that stand for the bearings. The mass of these solids is right, their stiffness is not that of the real bearing. In a stress analysis take them out with Suppress and use bearing connections instead.
+cadmaterial_howto_untried;Bu adımlar ANSYS'in yardım sayfalarına ve 2023 R1 sürümünün dosyalarına göre yazıldı. ANSYS'in içinde henüz denenmedi.;These steps were written from the help pages of ANSYS and the files of its version 2023 R1. They have not been tried inside ANSYS yet.

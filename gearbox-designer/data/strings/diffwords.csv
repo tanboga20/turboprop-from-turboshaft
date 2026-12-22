@@ -1,0 +1,211 @@
+id;tr;en
+diffwords_q_S_H;%s çukurlaşma emniyet katsayısı;pitting safety factor of %s
+diffwords_q_S_F;%s diş dibi emniyet katsayısı;tooth root safety factor of %s
+diffwords_q_v;dişlerin çevre hızı;pitch line speed of the teeth
+diffwords_q_m;modül;module
+diffwords_q_b;diş genişliği;face width
+diffwords_q_a;eksen aralığı;centre distance
+diffwords_q_g_post;komşu planetler arasındaki boşluk;gap between neighbouring planets
+diffwords_q_L_10;planet rulmanının ömrü;life of the planet bearing
+diffwords_q_s_0;planet rulmanının statik emniyet katsayısı;static safety factor of the planet bearing
+diffwords_q_p_m;kaymalı planet yatağındaki ortalama basınç;mean pressure in the plain planet bearing
+diffwords_q_h_min;kaymalı planet yatağındaki en ince yağ filmi;thinnest oil film in the plain planet bearing
+diffwords_q_T_ex;kaymalı planet yatağından çıkan yağın sıcaklığı;temperature of the oil leaving the plain planet bearing
+diffwords_q_Re;kaymalı planet yatağındaki akışın Reynolds sayısı;Reynolds number of the flow in the plain planet bearing
+diffwords_q_So;kaymalı planet yatağının Sommerfeld sayısı;Sommerfeld number of the plain planet bearing
+diffwords_q_BD;kaymalı planet yatağının genişliğinin çapına oranı;ratio of width to diameter of the plain planet bearing
+diffwords_q_DN;%s rulmanlarının DN değeri;DN value of the bearings of %s
+diffwords_q_n_crit;%s kritik devri;critical speed of %s
+diffwords_q_n_f;%s yorulma emniyet katsayısı;fatigue safety factor of %s
+diffwords_q_n_y;%s akma emniyet katsayısı;yield safety factor of %s
+diffwords_q_n_u;%s kırılma emniyet katsayısı;safety factor of %s against breaking
+diffwords_q_d_o;%s dış çapı;outer diameter of %s
+diffwords_q_T_design;motor milindeki tasarım torku;design torque on the engine shaft
+diffwords_q_T_prop_design;pervane milindeki tasarım torku;design torque on the propeller shaft
+diffwords_q_n_out;motor devri;engine speed
+diffwords_q_n_prop;pervane devri;propeller speed
+diffwords_q_i_target;istenen dişli oranı;required gear ratio
+diffwords_q_i;dişlilerin oranı;ratio of the gears
+diffwords_q_e;eksen kaçıklığı;axis offset
+diffwords_q_m_total;toplam kütle;total mass
+diffwords_q_c_2;iki ara mil çarkı arasındaki boşluğun modüle oranı;gap between the two idler gears over the module
+diffwords_q_c_3;iki ara mil pinyonu arasındaki boşluğun modüle oranı;gap between the two idler pinions over the module
+diffwords_q_c_14;çıkış çarkı ile giriş mili arasındaki boşluğun modüle oranı;gap between the output gear and the input shaft over the module
+diffwords_q_c_2_prop;ara mil çarkı ile pervane mili arasındaki boşluğun modüle oranı;gap between an idler gear and the propeller shaft over the module
+diffwords_q_c_3_in;ara mil pinyonu ile giriş mili arasındaki boşluğun modüle oranı;gap between an idler pinion and the input shaft over the module
+diffwords_q_c_4_in;çıkış çarkı ile giriş milinin rulmanı arasındaki boşluğun modüle oranı;gap between the output gear and the bearing of the input shaft over the module
+diffwords_q_M_tip;pervane ucunun seyirdeki Mach sayısı;Mach number of the propeller tip in cruise
+diffwords_q_M_tip_0;pervane ucunun uçak dururkenki Mach sayısı;Mach number of the propeller tip with the aircraft at rest
+diffwords_q_r_flat;kalkış gücünün kısma oranı;reduction of the take-off power
+diffwords_q_P_req;uçağın istediği kalkış gücü;take-off power the aircraft needs
+diffwords_of_pair;dişlerin;the teeth
+diffwords_of_sp;güneş–planet kavramasının;the sun–planet mesh
+diffwords_of_pr;planet–halka kavramasının;the planet–ring mesh
+diffwords_of_pair_1;pinyonun;the pinion
+diffwords_of_pair_2;çarkın;the gear
+diffwords_of_sp_1;güneş–planet kavramasındaki küçük dişlinin;the smaller gear of the sun–planet mesh
+diffwords_of_sp_2;güneş–planet kavramasındaki büyük dişlinin;the larger gear of the sun–planet mesh
+diffwords_of_pr_1;halkayla çalışan planetin;the planet in mesh with the ring
+diffwords_of_pr_2;halkanın;the ring gear
+diffwords_of_in;giriş milinin;the input shaft
+diffwords_of_mid;ara milin;the intermediate shaft
+diffwords_of_prop;pervane milinin;the propeller shaft
+diffwords_static;kısa süreli torkta %s;%s at the short-time torque
+diffwords_in_stage;%2$s %1$s;%1$s in the %2$s
+diffwords_and;ve;and
+diffwords_no_input;Hiçbir girdi değişmedi.;No input changed.
+diffwords_in_engine;Motor değişti: %s yerine %s.;The engine changed from %s to %s.
+diffwords_in_given;%s bu kez girildi: %s. Önceki hesapta boştu.;%s was entered this time: %s. It was blank in the earlier calculation.
+diffwords_in_removed;%s bu kez boş. Önceki hesapta %s idi.;%s is blank this time. It was %s in the earlier calculation.
+diffwords_in_other;%s değişti: %s yerine %s.;%s changed from %s to %s.
+diffwords_in_up;%s %s arttı: %s yerine %s.;%s rose by %s, from %s to %s.
+diffwords_in_down;%s %s azaldı: %s yerine %s.;%s fell by %s, from %s to %s.
+diffwords_idle_P_MC;%s dişlilerin ölçülerini etkilemez. Uygulama yalnız kayıpları ve verimi bu güçte hesaplar.;%s does not affect the size of the gears. The app only calculates the losses and the efficiency at this power.
+diffwords_idle_flat;%s yalnız kalkış gücünün en az ne kadar kısılması gerektiğini etkiler (flat rating). Bu hesaplarda güç kısılmadı, bu yüzden dişli kutusunun yükü aynı kaldı.;%s only affects how much the take-off power must be reduced at least (flat rating). These calculations reduce no power, so the load of the gearbox stayed the same.
+diffwords_idle_flat_many;Şu girdiler yalnız kalkış gücünün en az ne kadar kısılması gerektiğini etkiler (flat rating): %s. Bu hesaplarda güç kısılmadı, bu yüzden dişli kutusunun yükü aynı kaldı.;These inputs only affect how much the take-off power must be reduced at least (flat rating): %s. These calculations reduce no power, so the load of the gearbox stayed the same.
+diffwords_idle_unread_many;Şu girdiler sonucu etkilemez, çünkü hesabın hiçbir adımında kullanılmaz: %s.;These inputs do not affect the result, because no step of the calculation uses them: %s.
+diffwords_idle_alone_many;Şu girdilerin hiçbiri tek başına eski tasarımın kontrollerini değiştirmiyor: %s.;None of these inputs changes a check of the old design on its own: %s.
+diffwords_label_dT_hot_C;En sıcak gün (ISA + ΔT);Hottest day (ISA + ΔT)
+diffwords_label_flat_pct;Kalkış gücünün kısma oranı (flat rating);Reduction of the take-off power (flat rating)
+diffwords_idle_unread;%s sonucu etkilemez, çünkü hesabın hiçbir adımında kullanılmaz.;%s does not affect the result, because no step of the calculation uses it.
+diffwords_idle_alone;%s tek başına eski tasarımın hiçbir kontrolünü değiştirmiyor.;%s on its own changes no check of the old design.
+diffwords_torque_up;Motor milindeki tork %s arttı: %s N·m yerine %s N·m. Tork, gücün devre bölümüdür.;The torque on the engine shaft rose by %s, from %s N·m to %s N·m. Torque is power divided by speed.
+diffwords_torque_down;Motor milindeki tork %s azaldı: %s N·m yerine %s N·m. Tork, gücün devre bölümüdür.;The torque on the engine shaft fell by %s, from %s N·m to %s N·m. Torque is power divided by speed.
+diffwords_torque_same;Dişli kutusunu boyutlandıran motor torku aynı kaldı: %s N·m.;The engine torque that sizes the gearbox stayed the same: %s N·m.
+diffwords_torque_limit;Dişli kutusunu boyutlandıran motor torku aynı kaldı: %s N·m. Bu değeri kalkış gücü değil, motorun sertifikalı tork sınırı belirliyor.;The engine torque that sizes the gearbox stayed the same: %s N·m. The certified torque limit of the engine sets it, not the take-off power.
+diffwords_ratio;İstenen dişli oranı %s yerine %s oldu. Oran, motor devrinin pervane devrine bölümüdür.;The required gear ratio changed from %s to %s. The ratio is the engine speed divided by the propeller speed.
+diffwords_prop_torque_up;Pervane milindeki tork %s arttı: %s N·m yerine %s N·m.;The torque on the propeller shaft rose by %s, from %s N·m to %s N·m.
+diffwords_prop_torque_down;Pervane milindeki tork %s azaldı: %s N·m yerine %s N·m.;The torque on the propeller shaft fell by %s, from %s N·m to %s N·m.
+diffwords_cause_one;Bunun tek nedeni şu girdi: %s.;The only reason is this input: %s.
+diffwords_cause_whole;Bu farkın tamamını şu girdi tek başına yapıyor: %s.;One input makes the whole difference on its own: %s.
+diffwords_cause_joint;Değişen girdilerin hiçbiri bunu tek başına yapmıyor, birlikte yapıyorlar.;None of the changed inputs does this on its own, they do it together.
+diffwords_cause_many;Bu fark birden çok girdiden birlikte geliyor.;This difference comes from several inputs together.
+diffwords_what_torque;torku;the torque
+diffwords_what_ratio;oranı;the ratio
+diffwords_what_prop_torque;bu torku;this torque
+diffwords_alone_up;%s tek başına %s %s artırırdı.;%s alone would raise %s by %s.
+diffwords_alone_down;%s tek başına %s %s azaltırdı.;%s alone would lower %s by %s.
+diffwords_old_tried;Uygulama eski tasarımı hiç değiştirmeden yeni koşullarda denedi.;The app tried the old design, unchanged, in the new conditions.
+diffwords_old_passes;Eski tasarım yeni koşullarda da bütün kontrollerden geçiyor.;The old design passes every check in the new conditions too.
+diffwords_old_strong;Dayanım buna engel değil: eski tasarım yeni koşullarda da bütün kontrollerden geçiyor.;Strength is not the reason: the old design passes every check in the new conditions too.
+diffwords_old_ratio;Eski dişlilerin oranı %s, yeni hedef %s. Fark %s, en çok %s olabilir.;The ratio of the old gears is %s and the new target is %s. The difference is %s, and at most %s is allowed.
+diffwords_old_more_one;Aynı adımda bir kontrol daha uygun değil.;One more check of the same step fails.
+diffwords_old_more;Aynı adımda %s kontrol daha uygun değil.;%s more checks of the same step fail.
+diffwords_old_out;Eski tasarım bu yüzden yeni koşullarda kullanılamaz.;So the old design cannot be used in the new conditions.
+diffwords_blame_one;Buna tek başına yeten değişiklik: %s.;One change is enough for this on its own: %s.
+diffwords_blame_each;Buna tek başına yeten değişiklikler: %s.;Each of these changes is enough for this on its own: %s.
+diffwords_blame_joint;Değişen girdilerin hiçbiri buna tek başına yol açmıyor, birlikte yol açıyorlar.;None of the changed inputs causes this on its own, they cause it together.
+diffwords_rule_planet_counts;Eski tasarımda %s planet var. Yeni girdilerde izin verilen planet sayıları: %s.;The old design has %s planets. The planet counts allowed by the new inputs: %s.
+diffwords_rule_m_min_mm;Eski tasarımın en küçük modülü %s mm. Yeni girdilere göre en az %s mm olmalı.;The smallest module of the old design is %s mm. The new inputs require at least %s mm.
+diffwords_rule_offset_min_mm;Eski tasarımın eksen kaçıklığı %s mm. Yeni girdilere göre en az %s mm olmalı.;The axis offset of the old design is %s mm. The new inputs require at least %s mm.
+diffwords_rule_bearing_plain;Eski tasarımın planetleri makaralı rulmanla dönüyor. Yeni girdilerde kaymalı yatak seçili.;The planets of the old design turn on roller bearings. The new inputs ask for plain bearings.
+diffwords_rule_bearing_roller;Eski tasarımın planetleri kaymalı yatakla dönüyor. Yeni girdilerde makaralı rulman seçili.;The planets of the old design turn on plain bearings. The new inputs ask for roller bearings.
+diffwords_rule_tooth_spur;Eski tasarımın birinci kademesi helisel dişli. Yeni girdilerde düz dişli seçili.;The first stage of the old design has helical gears. The new inputs ask for spur gears.
+diffwords_rule_tooth_helical;Eski tasarımın birinci kademesi düz dişli. Yeni girdilerde helisel dişli seçili.;The first stage of the old design has spur gears. The new inputs ask for helical gears.
+diffwords_check_low;%s %s çıkıyor, en az %s olmalı.;The %s is %s and must be at least %s.
+diffwords_check_high;%s %s çıkıyor, en çok %s olmalı.;The %s is %s and must be at most %s.
+diffwords_check_low_before;%s %s çıkardı, en az %s olmalıydı.;The %s would have been %s and had to be at least %s.
+diffwords_check_high_before;%s %s çıkardı, en çok %s olmalıydı.;The %s would have been %s and had to be at most %s.
+diffwords_check_low_shaft;Eski çapla %s %s çıkıyor, en az %s olmalı.;With the old diameter the %s is %s and must be at least %s.
+diffwords_check_high_shaft;Eski çapla %s %s çıkıyor, en çok %s olmalı.;With the old diameter the %s is %s and must be at most %s.
+diffwords_check_low_same;Aynı diş sayıları ve modülle %s %s çıkıyor, en az %s olmalı.;With the same tooth counts and module the %s is %s and must be at least %s.
+diffwords_check_high_same;Aynı diş sayıları ve modülle %s %s çıkıyor, en çok %s olmalı.;With the same tooth counts and module the %s is %s and must be at most %s.
+diffwords_bearing_fits;Aynı diş sayıları ve modülle bu yatak da bütün kontrollerden geçiyor.;With the same tooth counts and module this bearing passes every check too.
+diffwords_kept;Eski tasarım yeni koşullarda da bütün kontrollerden geçiyor. Uygulama yine onu seçti.;The old design passes every check in the new conditions too. The app chose it again.
+diffwords_lighter_old;Uygulama bütün kontrollerden geçen en hafif tasarımı arar. Yeni tasarım %s kg, eski tasarım %s kg. Yeni tasarım %s kg daha hafif olduğu için seçildi.;The app looks for the lightest design that passes every check. The new design is %s kg and the old one %s kg. The new design was chosen because it is %s kg lighter.
+diffwords_lighter_twin;Seçilen tasarım %s kg ve ondan %s kg daha hafif.;The chosen design is %s kg, which is %s kg lighter.
+diffwords_lighter_before;O zaman seçilen eski tasarım %s kg idi ve ondan %s kg daha hafifti.;The old design chosen then was %s kg, which was %s kg lighter.
+diffwords_band;İki tasarımın kütlesi çok yakın: %s kg ve %s kg. Kütle hesabı kaba olduğu için aralarında en çok %s kg olan tasarımlar eşit hafif sayılır.;The masses of the two designs are very close: %s kg and %s kg. The mass estimate is rough, so designs at most %s kg apart count as equally light.
+diffwords_hunt_old;Yeni tasarım öne geçti, çünkü birlikte çalışan dişlilerinin diş sayıları aralarında asal (hunting).;The new design came first, because the tooth counts of its gears in mesh share no divisor (hunting tooth).
+diffwords_hunt_twin;Yeni diş sayıları öne geçti, çünkü birlikte çalışan dişlilerin diş sayıları aralarında asal (hunting).;The new tooth counts came first, because those of the gears in mesh share no divisor (hunting tooth).
+diffwords_hunt_before;O zaman eski tasarım öne geçti, çünkü birlikte çalışan dişlilerinin diş sayıları aralarında asal (hunting).;The old design came first then, because the tooth counts of its gears in mesh share no divisor (hunting tooth).
+diffwords_hunt_arch;Yeni düzen öne geçti, çünkü birlikte çalışan dişlilerinin diş sayıları aralarında asal (hunting).;The new arrangement came first, because the tooth counts of its gears in mesh share no divisor (hunting tooth).
+diffwords_closer_old;Yeni tasarım öne geçti, çünkü oranı hedefe daha yakın. Hedeften farkı %s, eski tasarımınki %s.;The new design came first, because its ratio is closer to the target. It differs from the target by %s, the old design by %s.
+diffwords_closer_twin;Yeni diş sayıları öne geçti, çünkü oranları hedefe daha yakın. Hedeften farkları %s, eski diş sayılarınınki %s.;The new tooth counts came first, because their ratio is closer to the target. It differs from the target by %s, that of the old tooth counts by %s.
+diffwords_closer_before;O zaman eski tasarım öne geçti, çünkü oranı hedefe daha yakındı. Hedeften farkı %s, yeni diş sayılarınınki %s idi.;The old design came first then, because its ratio was closer to the target. It differed from the target by %s, that of the new tooth counts by %s.
+diffwords_closer_arch;Yeni düzen öne geçti, çünkü oranı hedefe daha yakın. Hedeften farkı %s, eski düzeninki %s.;The new arrangement came first, because its ratio is closer to the target. It differs from the target by %s, the old one by %s.
+diffwords_mass_old;Yeni tasarım öne geçti, çünkü biraz daha hafif.;The new design came first, because it is slightly lighter.
+diffwords_mass_twin;Yeni diş sayıları öne geçti, çünkü tasarım biraz daha hafif.;The new tooth counts came first, because the design is slightly lighter.
+diffwords_mass_before;O zaman eski tasarım öne geçti, çünkü biraz daha hafifti.;The old design came first then, because it was slightly lighter.
+diffwords_mass_arch;Yeni düzen öne geçti, çünkü biraz daha hafif.;The new arrangement came first, because it is slightly lighter.
+diffwords_unread_choice;Bu seçimin nedeni iki sonucun sayılarından bulunamadı.;The reason for this choice could not be found from the numbers of the two results.
+diffwords_twin;Eski diş sayılarıyla yeni koşullarda da geçerli bir tasarım var. Modülü %s mm yerine %s mm olur. Bu tasarımın kütlesi %s kg.;The old tooth counts also give a valid design in the new conditions. Its module changes from %s mm to %s mm. The mass of this design is %s kg.
+diffwords_twin_two;Eski diş sayılarıyla yeni koşullarda da geçerli bir tasarım var. İki kademenin modülleri %s mm yerine %s mm olur. Bu tasarımın kütlesi %s kg.;The old tooth counts also give a valid design in the new conditions. The modules of its two stages change from %s mm to %s mm. The mass of this design is %s kg.
+diffwords_twin_same;Eski diş sayılarıyla yeni koşullarda da geçerli bir tasarım var. Kütlesi %s kg.;The old tooth counts also give a valid design in the new conditions. Its mass is %s kg.
+diffwords_twin_none;Eski diş sayılarıyla yeni koşullarda geçerli bir tasarım yok. Uygulama bütün modülleri denedi, hiçbiri kontrollerin hepsinden geçmedi.;The old tooth counts give no valid design in the new conditions. The app tried every module, and none passed all the checks.
+diffwords_before_out;Yeni tasarım eski koşullarda kullanılamazdı.;The new design could not have been used in the old conditions.
+diffwords_before_ratio;Yeni dişlilerin oranı %s, o zaman istenen oran %s idi.;The ratio of the new gears is %s, and the ratio required then was %s.
+diffwords_before_rule;Eski girdiler böyle bir tasarıma izin vermiyordu.;The old inputs did not allow such a design.
+diffwords_before_twin;Yeni diş sayılarıyla eski koşullarda da geçerli bir tasarım vardı. Kütlesi %s kg idi.;The new tooth counts gave a valid design in the old conditions too. Its mass was %s kg.
+diffwords_the_stage;kademenin;stage
+diffwords_teeth_parallel;%s diş sayıları %s yerine %s oldu.;The tooth counts of the %s changed from %s to %s.
+diffwords_teeth_planetary;%s güneş/planet/halka diş sayıları %s yerine %s oldu.;The sun/planet/ring tooth counts of the %s changed from %s to %s.
+diffwords_stage_sizes;%s diş sayıları aynı, ölçüleri değişti.;The tooth counts of the %s stayed the same, its sizes changed.
+diffwords_size_N;Planet sayısı %s yerine %s oldu.;The number of planets changed from %s to %s.
+diffwords_size_m;Modülü %s mm yerine %s mm oldu.;Its module changed from %s mm to %s mm.
+diffwords_size_b;Diş genişliği %s mm yerine %s mm oldu.;Its face width changed from %s mm to %s mm.
+diffwords_shaft;%s dış çapı %s mm yerine %s mm oldu.;The outer diameter of %s changed from %s mm to %s mm.
+diffwords_shafts_follow;Uygulama milleri yeni dişlilerin kuvvetlerine göre yeniden boyutlandırdı.;The app sized the shafts again for the forces of the new gears.
+diffwords_mass_same;Toplam kütle aynı kaldı: %s kg.;The total mass stayed the same: %s kg.
+diffwords_mass_near;Toplam kütle neredeyse aynı kaldı: %s kg yerine %s kg.;The total mass stayed nearly the same: it changed from %s kg to %s kg.
+diffwords_mass_up;Toplam kütle %s kg arttı (%s): %s kg yerine %s kg.;The total mass rose by %s kg (%s), from %s kg to %s kg.
+diffwords_mass_down;Toplam kütle %s kg azaldı (%s): %s kg yerine %s kg.;The total mass fell by %s kg (%s), from %s kg to %s kg.
+diffwords_mass_parts_up;En çok ağırlaşan parçalar: %s.;The parts that gained most: %s.
+diffwords_mass_parts_down;En çok hafifleyen parçalar: %s.;The parts that lost most: %s.
+diffwords_mass_joint;Kütle farkı %s girdiden birlikte geliyor: %s. Uygulama her birinin payını ayrıca hesaplayabilir.;The difference in mass comes from %s inputs together: %s. The app can calculate the share of each separately.
+diffwords_shares;Uygulama her girdiyi tek başına değiştirip tasarımı yeniden hesapladı. Kütle farkları:;The app changed each input on its own and calculated the design again. The differences in mass:
+diffwords_share_mass;%s: %s kg.;%s: %s kg.
+diffwords_share_none;%s için sonuç yok. %s.;There is no result for this input: %s. %s.
+diffwords_share_together;Kalan %s kg, girdilerin birlikte yarattığı farktır. Diş sayıları ve modüller adım adım değiştiği için paylar toplam farkı tek başına vermez.;The remaining %s kg is what the inputs do together. Tooth counts and modules change in steps, so the shares alone do not give the total difference.
+diffwords_share_left_out;Bu girdi denenmedi. Bir hesapta denenecek girdi sayısı sınırlı;This input was not tried. One calculation tries a limited number of inputs
+diffwords_share_cancelled;Hesap bu girdiden önce durduruldu;The calculation was stopped before this input
+diffwords_eta;Verim %s yerine %s oldu.;The efficiency changed from %s to %s.
+diffwords_limit_low;Sınırına en yakın değer şimdi şu: %s. %s çıktı, en az %s olmalı.;The value closest to its limit is now the %s. It is %s and must be at least %s.
+diffwords_limit_high;Sınırına en yakın değer şimdi şu: %s. %s çıktı, en çok %s olmalı.;The value closest to its limit is now the %s. It is %s and must be at most %s.
+diffwords_limit_same;Önceki sonuçta da en yakın değer buydu ve %s çıkmıştı.;It was the closest one in the earlier result too, at %s.
+diffwords_limit_moved;Önceki sonuçta da en yakın değer buydu. O zaman %s çıkmıştı, sınırı %s idi.;It was the closest one in the earlier result too. It was %s then, and its limit was %s.
+diffwords_limit_was;Önceki sonuçta sınırına en yakın değer başkaydı: %s.;In the earlier result the value closest to its limit was the %s.
+diffwords_arch_forced;Girdilerde başka bir düzen seçildi: %s yerine %s.;The inputs ask for another arrangement: from %s to %s.
+diffwords_arch_screened;Eski düzen: %s. Bu düzen yeni girdilere uymuyor. Nedeni: %s.;The old arrangement: %s. It does not suit the new inputs. The reason: %s.
+diffwords_arch_failed;Eski düzen: %s. Yeni girdilerle bu düzende tasarım bulunamadı. Uygulamanın mesajı: %s.;The old arrangement: %s. No design was found in it with the new inputs. The message of the app: %s.
+diffwords_arch_not_asked;Eski düzen: %s. Yeni girdilerle bu düzen hesaplanmadı.;The old arrangement: %s. It was not calculated with the new inputs.
+diffwords_arch_both;Yeni girdilerle iki düzende de geçerli bir tasarım var. %s: %s kg. %s: %s kg.;Both arrangements give a valid design with the new inputs. %s: %s kg. %s: %s kg.
+diffwords_arch_lighter;%s düzeni %s kg daha hafif olduğu için öne geçti.;Arrangement %s came first because it is %s kg lighter.
+diffwords_arch_unsure;Bu fark küçük. Kütle hesabı kabadır, gerçek kütleden yaklaşık %s kg farklı çıkabilir. Bu yüzden bu fark, yeni düzenin gerçekten daha hafif olduğunu göstermez.;This difference is small. The mass estimate is rough and can miss the real mass by about %s kg. This difference therefore does not show that the new arrangement is really lighter.
+diffwords_arch_before;Eski girdilerle sıra tersineydi. %s: %s kg. %s: %s kg.;With the old inputs the order was the other way round. %s: %s kg. %s: %s kg.
+diffwords_arch_before_screened;Yeni düzen: %s. Bu düzen eski girdilere uymuyordu. Nedeni: %s.;The new arrangement: %s. It did not suit the old inputs. The reason: %s.
+diffwords_arch_before_failed;Yeni düzen: %s. Eski girdilerle bu düzende tasarım bulunamamıştı. Uygulamanın mesajı: %s.;The new arrangement: %s. No design had been found in it with the old inputs. The message of the app: %s.
+diffwords_none_a;Eski girdilerle tasarım bulunamamıştı. Uygulamanın mesajı: %s.;No design had been found with the old inputs. The message of the app: %s.
+diffwords_none_b;Yeni girdilerle tasarım bulunamadı. Uygulamanın mesajı: %s.;No design was found with the new inputs. The message of the app: %s.
+diffwords_term_valid;Geçerli tasarım: bütün dayanım ve ölçü kontrollerini geçen tasarım.;Valid design: a design that passes every strength and size check.
+diffwords_term_short;Kısa süreli tork: anma torkunu aşan ve en çok 20 saniye süren tork.;Short-time torque: a torque above the rated one that lasts at most 20 seconds.
+diffwords_term_DN;DN değeri: rulman delik çapı (mm) ile devrin (rpm) çarpımı. Rulmanın ne kadar hızlı çalıştığını gösterir.;DN value: bearing bore (mm) times speed (rpm). It shows how fast the bearing runs.
+diffwords_term_critical;Kritik devir: milin titreşiminin hızla büyüdüğü devir. Çalışma devri bundan uzak olmalı.;Critical speed: the speed at which the vibration of the shaft grows quickly. The running speed must stay away from it.
+diffwords_term_plain;Kaymalı yatak: mili bilya yerine ince bir yağ filmi taşır.;Plain bearing: a thin oil film carries the shaft instead of balls or rollers.
+diffwords_term_offset;Eksen kaçıklığı: pervane milinin ekseni ile motor milinin ekseni arasındaki uzaklık.;Axis offset: the distance between the propeller shaft axis and the engine shaft axis.
+diffwords_term_hunting;Aralarında asal: iki dişlinin diş sayılarının ortak böleni yok. Her diş karşı dişlinin bütün dişlerine sırayla değer ve aşınma eşit dağılır.;Hunting tooth: the two tooth counts share no divisor. Each tooth meets every tooth of the other gear in turn, so the wear is even.
+diffwords_term_flat;Flat rating: motorun kalkış gücünü bilerek kısmak. Motor bu düşük gücü sıcak günde de verebilir.;Flat rating: reducing the take-off power on purpose. The engine can also give this lower power on a hot day.
+diffwords_term_arrangement;Düzen: dişlilerin ve millerin kutu içindeki yerleşimi.;Arrangement: how the gears and shafts are arranged in the gearbox.
+diffwords_mass_part_pinion;pinyon;pinion
+diffwords_mass_part_gear2;çark;gear
+diffwords_mass_part_gear;çıkış çarkı;output gear
+diffwords_mass_part_idler_gears;ara mil çarkları;idler gears
+diffwords_mass_part_idler_pinions;ara mil pinyonları;idler pinions
+diffwords_mass_part_sun;güneş;sun
+diffwords_mass_part_planets;planetler;planets
+diffwords_mass_part_ring;halka;ring
+diffwords_mass_part_carrier;taşıyıcı;carrier
+diffwords_mass_part_sun1;birinci güneş;first sun
+diffwords_mass_part_planets1;birinci kademenin planetleri;planets of the first stage
+diffwords_mass_part_ring1;birinci halka;first ring
+diffwords_mass_part_carrier1;birinci taşıyıcı;first carrier
+diffwords_mass_part_sun2;ikinci güneş;second sun
+diffwords_mass_part_planets2;ikinci kademenin planetleri;planets of the second stage
+diffwords_mass_part_ring2;ikinci halka;second ring
+diffwords_mass_part_carrier2;ikinci taşıyıcı;second carrier
+diffwords_mass_part_gears;dişliler;gears
+diffwords_mass_part_shafts;miller;shafts
+diffwords_mass_part_bearings;ana rulmanlar;main bearings
+diffwords_mass_part_housing;gövde;housing
+diffwords_mass_part_accessory;aksesuar tahrikleri;accessory drives
+diffwords_mass_part_misc;küçük parçalar;small parts

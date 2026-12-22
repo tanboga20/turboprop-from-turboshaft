@@ -1,0 +1,15 @@
+id;tr;en
+script_title;Turboprop redüksiyon dişli kutusu ön tasarımı (%s): hesabı yeniden üreten betik.;Preliminary design of a turboprop reduction gearbox (%s): script that reproduces the run.
+script_about;"gbd.report.writeScript ile yazıldı. S, parametre modelinin bağımsız girdilerini tutar; gbd.run(S) türetilen değerleri yeniden hesaplar, S.architecture'ın istediği mimariyi (otomatik koşuda elemeden geçen her mimariyi) arar ve gösterilen tasarımı hesap iziyle birlikte verir; özet ekrana yazılır. Bir değeri değiştirip betiği yeniden çalıştırarak sonucun nasıl değiştiğini görebilirsiniz.";"Written by gbd.report.writeScript. S holds the independent inputs of the parameter model; gbd.run(S) computes the derived values again, searches the architecture S.architecture asks for (in an automatic run every architecture that passes the screening) and gives the design shown with its calculation trace; the summary is shown. Change a value and run the script again to see how the result changes."
+script_run_forced;zorlanmış koşu;forced run
+script_run_auto;otomatik koşu;automatic run
+script_run_unknown;mimari ve koşu türü bilinmiyor;architecture and kind of run not known
+script_path;"turboprop-gearbox-designer klasörü MATLAB yolunda olmalı ya da betik o klasörden çalıştırılmalı; gbd_setup diğer klasörleri yola ekler.";"The turboprop-gearbox-designer folder must be on the MATLAB path, or the script run from it; gbd_setup adds the other folders."
+script_decimal;Sayılarda ondalık ayırıcı noktadır.;Numbers use a decimal point.
+script_step1;Adım 1: tasarım sürücüleri;Step 1: design drivers
+script_step2;Adım 2: ikincil veriler;Step 2: secondary data
+script_step3;Adım 3: kısıtlar ve hedef;Step 3: constraints and objective
+script_derived;"Türetilen değerler (gbd.run bunları yeniden hesaplar; burada yalnızca bilgi için):";"Derived values (gbd.run computes them again; shown for information only):"
+script_choices;seçenekler;choices
+script_source;kaynak;source
+script_not_given;verilmedi;not given

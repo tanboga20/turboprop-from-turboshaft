@@ -1,0 +1,92 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+@@ M0 inp_roller d60 n4560 standard [NU 312 ECP] row 1 warn 
+@@ M0 inp_QJ d60 n4560 standard [QJ212-XL-N2-MPA] row 1 warn bearing_qj_design_p0
+@@ M0 prop_QJ d90 n1500 standard [QJ218-XL-N2-MPA] row 1 warn bearing_qj_design_p0
+@@ M0 prop_roller_out d90 n1500 standard [NU 318 ECP] row 1 warn 
+@@ M0 prop_roller_in d90 n1500 standard [NU 318 ECP] row 1 warn 
+@@ M1 inp_roller d40 n22000 order [RUB 308] row 1 warn bearing_order
+@@ M1 inp_QJ d40 n22000 ask [QJ208-XL-MPA] row 1 warn bearing_qj_design_p0,bearing_ask
+@@ M1 mid_roller d45 n7142.86 standard [NU 209 ECP] row 1 warn 
+@@ M1 mid_QJ d45 n7142.86 standard [QJ209-XL-MPA] row 1 warn bearing_qj_design_p0
+@@ M1 prop_QJ d75 n1700 standard [QJ215-XL-N2-MPA] row 1 warn bearing_qj_design_p0
+@@ M1 prop_roller_out d75 n1700 standard [NU 215 ECP] row 1 warn 
+@@ M1 prop_roller_in d75 n1700 standard [NU 215 ECP] row 1 warn 
+@@ M2 prop_QJ d100 n625 standard [QJ220-N2-MPA] row 1 warn bearing_qj_design_p0
+@@ M2 prop_roller_out d100 n625 standard [NU 220 ECP] row 1 warn 
+@@ M2 prop_roller_in d100 n625 standard [NU 220 ECP] row 1 warn 
+@@ M3 inp_roller d30 n22000 order [RUB 106] row 1 warn bearing_order
+@@ M3 inp_QJ d30 n22000 unloaded [QJ206-XL-MPA] row 1 warn bearing_qj_design_p0,bearing_unloaded
+@@ M3 idler_roller d55 n6738.74 order [RUB 411] row 1 warn bearing_order
+@@ M3 idler_QJ d55 n6738.74 unloaded [QJ211-XL-N2-MPA] row 1 warn bearing_qj_design_p0,bearing_unloaded
+@@ M3 prop_QJ d100 n1384 standard [QJ220-N2-MPA] row 1 warn bearing_qj_design_p0
+@@ M3 prop_roller_out d100 n1384 standard [NU 320 ECP] row 1 warn 
+@@ M3 prop_roller_in d100 n1384 standard [NU 320 ECP] row 1 warn 
+@@ M4 prop_QJ d75 n1500 standard [QJ215-XL-N2-MPA] row 1 warn bearing_qj_design_p0
+@@ M4 prop_roller_out d75 n1500 standard [NU 215 ECP] row 1 warn 
+@@ M4 prop_roller_in d75 n1500 standard [NU 215 ECP] row 1 warn 
+@@@ M0
+@@ housing_rear: seat_1[bearing_seat_housing 164.00 roller] seat_2[bearing_seat_housing 116.00 qj] seat_3[bearing_seat_housing 116.00 roller] joint[joint_face NaN ] flange[flange_face NaN ] fit housing_rear/seat_1/fit H7; fit housing_rear/seat_2/fit G6; fit housing_rear/seat_3/fit H7;
+@@   ! fit_basis housing_rear/seat_1/fit: Rear housing half: the bearing makers give the fits for housings of cast iron or steel. This one is aluminium: when it warms up the bore grows more than the outer ring and the fit gets looser.
+@@@ M2
+@@ ring1: outer[outer_seat 370.50 ] teeth[gear_teeth 336.73 ] face_a[gear_face NaN ] face_b[gear_face NaN ] fit ring1/outer/fit h5;
+@@ ring2: outer[outer_seat 506.25 ] teeth[gear_teeth 455.88 ] face_a[gear_face NaN ] face_b[gear_face NaN ]
+@@   ! fit_class ring2/outer/fit: Ring gear (stage 2), outer seat: the class h5 cannot be computed for Ø506.25 mm.
+@@ housing_rear: ring_seat_1[ring_seat 370.50 ] joint[joint_face NaN ] flange[flange_face NaN ]
+@@@ thermal CN
+@@ W “Input shaft, rear roller bearing” jams. Its smallest clearance is -8.05 µm and must be larger than 0 µm. Without clearance the balls or rollers are crushed and the bearing heats up quickly. Most of the clearance is taken by “Temperature difference between the inner and the outer ring”: 11.7 µm. This is in minute 4 of the idle that warms the oil before a cold start. The same holds for: Input shaft, front roller bearing, Propeller shaft, inner roller bearing, Propeller shaft, outer roller bearing. | Choose a bearing of a larger clearance class. Its smallest clearance before mounting must be larger than 33.1 µm. Even C4, the largest of the common classes, is not enough for every bearing. Cool the oil at the inlet or choose a lighter fit on the shaft.
+@@ W The outer ring of “Propeller shaft, outer roller bearing” gets too loose in its seat. The largest clearance is 177 µm and may be at most 51 µm. A loose ring turns in its seat and wears it. This is at take-off power once the parts are warm. The same holds for: Input shaft, rear roller bearing, Input shaft, front roller bearing, Intermediate shaft, rear roller bearing, Intermediate shaft, front roller bearing, Propeller shaft, inner roller bearing. | Put a steel liner into the seat and enter “Wall of the steel liner”. If the ring still comes loose, hold it with a pin or a slot and change “Stop on the outer ring”.
+@@ W The result for “Input shaft, ball bearing: rollers or balls” is not certain. It is 150 °C with the middle coefficients and 192 °C with the worst ones. It may be at most 150 °C. The place to measure in a test: Input shaft, ball bearing: rollers or balls. Above this temperature the rings of a standard bearing change their size and the clearance goes wrong. | Cooler oil alone is not enough here, because a cooler cannot make the oil colder than the outside air (53 °C). One and a half times the oil flow cools this place by about 10.6 K. For that raise “Oil flow”. You can also choose an aircraft bearing of heat-resistant steel (M50). Then raise the limit of the bearings.
+@@ chk Clearance left in the bearings = -8.0415 lim 0 finding
+@@@ thermal C3
+@@ W “Input shaft, rear roller bearing” jams. Its smallest clearance is -19.1 µm and must be larger than 0 µm. Without clearance the balls or rollers are crushed and the bearing heats up quickly. Most of the clearance is taken by “Temperature difference between the inner and the outer ring”: 31.7 µm. This is not certain in this design. With the middle coefficients it is 12 µm, which is enough. With the worst ones it is not. The place to measure in a test: Input pinion: under the rear bearing. The same holds for: Input shaft, front roller bearing. | Choose a bearing of a larger clearance class. Its smallest clearance before mounting must be larger than 64.1 µm. Even C4, the largest of the common classes, is not enough for every bearing. Cool the oil at the inlet or choose a lighter fit on the shaft.
+@@ W The outer ring of “Propeller shaft, outer roller bearing” gets too loose in its seat. The largest clearance is 177 µm and may be at most 51 µm. A loose ring turns in its seat and wears it. This is at take-off power once the parts are warm. The same holds for: Input shaft, rear roller bearing, Input shaft, front roller bearing, Intermediate shaft, rear roller bearing, Intermediate shaft, front roller bearing, Propeller shaft, inner roller bearing. | Put a steel liner into the seat and enter “Wall of the steel liner”. If the ring still comes loose, hold it with a pin or a slot and change “Stop on the outer ring”.
+@@ W The result for “Input shaft, ball bearing: rollers or balls” is not certain. It is 150 °C with the middle coefficients and 192 °C with the worst ones. It may be at most 150 °C. The place to measure in a test: Input shaft, ball bearing: rollers or balls. Above this temperature the rings of a standard bearing change their size and the clearance goes wrong. | Cooler oil alone is not enough here, because a cooler cannot make the oil colder than the outside air (53 °C). One and a half times the oil flow cools this place by about 10.6 K. For that raise “Oil flow”. You can also choose an aircraft bearing of heat-resistant steel (M50). Then raise the limit of the bearings.
+@@ chk Clearance left in the bearings = -19.0903 lim 0 finding
+@@@ thermal C4
+@@ W “Input shaft, rear roller bearing” jams. Its smallest clearance is -4.1 µm and must be larger than 0 µm. Without clearance the balls or rollers are crushed and the bearing heats up quickly. Most of the clearance is taken by “Temperature difference between the inner and the outer ring”: 31.7 µm. This is not certain in this design. With the middle coefficients it is 27 µm, which is enough. With the worst ones it is not. The place to measure in a test: Input pinion: under the rear bearing. The same holds for: Input shaft, front roller bearing. | Choose a bearing of a larger clearance class. Its smallest clearance before mounting must be larger than 64.1 µm. Even C4, the largest of the common classes, is not enough for every bearing. Cool the oil at the inlet or choose a lighter fit on the shaft.
+@@ W The outer ring of “Propeller shaft, outer roller bearing” gets too loose in its seat. The largest clearance is 177 µm and may be at most 51 µm. A loose ring turns in its seat and wears it. This is at take-off power once the parts are warm. The same holds for: Input shaft, rear roller bearing, Input shaft, front roller bearing, Intermediate shaft, rear roller bearing, Intermediate shaft, front roller bearing, Propeller shaft, inner roller bearing. | Put a steel liner into the seat and enter “Wall of the steel liner”. If the ring still comes loose, hold it with a pin or a slot and change “Stop on the outer ring”.
+@@ W The result for “Input shaft, ball bearing: rollers or balls” is not certain. It is 150 °C with the middle coefficients and 192 °C with the worst ones. It may be at most 150 °C. The place to measure in a test: Input shaft, ball bearing: rollers or balls. Above this temperature the rings of a standard bearing change their size and the clearance goes wrong. | Cooler oil alone is not enough here, because a cooler cannot make the oil colder than the outside air (53 °C). One and a half times the oil flow cools this place by about 10.6 K. For that raise “Oil flow”. You can also choose an aircraft bearing of heat-resistant steel (M50). Then raise the limit of the bearings.
+@@ chk Clearance left in the bearings = -4.0903 lim 0 finding
+
+ans = 
+
+  BearingCalcTest with no properties.
+
+
+ans = 
+
+  PlanetaryCalcTest with no properties.
+
+
+ans = 
+
+  CadBomTest with properties:
+
+    Plan: []
+
+
+ans = 
+
+  GuideTest with properties:
+
+         Study: []
+          Coax: []
+           Two: []
+       TwoAuto: []
+        Offset: []
+    OffsetAuto: []
+         Three: []
+     ThreeAuto: []
+          Auto: []
+          Real: []
+
+
+ans = 
+
+  DrwProposalTest with properties:
+
+    arch: {'M0'  'M1'  'M2'  'M4'}
+
+
+@@ statement done

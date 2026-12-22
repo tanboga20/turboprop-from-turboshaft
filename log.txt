@@ -1,0 +1,208 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+study_t700: ok 1, M1, 38 s
+production.route gear: 17 adım var, sırası doğru | Yapım “Dövme” ile başlar ve “Markalama” ile biter. Bir parça yaklaşık 38 saat sürer. Bunun fırında geçen bölümü 25 saat.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_route_gear_tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_route_gear_en.pdf
+production.dfm : 2 parçada 2 uyarı var | Burada bütün üretim sayfalarının uyarıları bir arada durur. Bir uyarıya tıklarsan düzeltebileceğin sayfa açılır. Bir parçanın bütün kontrollerini görmek için onu soldan seç.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_dfm__tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_dfm__en.pdf
+production.dfm pinion: Uygun olmayan bir şey yok, 1 kontrol değerlendirilemedi | 8 kontrol uygun, 0 uygun değil, 1 değerlendirilemedi.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_dfm_pinion_tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_dfm_pinion_en.pdf
+production.inspection planet: 20 ölçüm ve kontrol var | Kontroller, rotadaki sırayla yazılıdır. 2 satırın sınırı bilinmiyor. Bu satırlar uygun sayılmaz.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_inspection_planet_tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_inspection_planet_en.pdf
+production.materials planet: Pyrowear 53, bu parçaya uygun | Bu malzeme uygulamanın baştaki seçimidir, tasarımın sonucu değildir. Aynı tür parçalar her motorda bu malzemeyle başlar.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_materials_planet_tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_materials_planet_en.pdf
+production.cost gear: Bir parça yaklaşık 38 saat sürer. Maliyeti yok, 4 fiyat eksik | Fiyatların kaynağı: genel model. Bu maliyette şunlar yoktur: özel kesiciler ve bağlama aparatı, program yazımı, montaj, nakliye, vergi ve kâr.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_cost_gear_tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_cost_gear_en.pdf
+production.cost : Yaklaşık 461 saat sürer. Toplam maliyet yok, 19 fiyat eksik | Fiyatların kaynağı: genel model. Bu maliyette şunlar yoktur: özel kesiciler ve bağlama aparatı, program yazımı, montaj, nakliye, vergi ve kâr.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_cost__tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_cost__en.pdf
+production.sheet ring: Föy hazır ama 4 konu değerlendirilemedi | Bu bir ön tasarım çıktısıdır, üretim onayı değildir.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_sheet_ring_tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_sheet_ring_en.pdf
+Paket hazır. 102 dosya yazıldı ve kontrol edildi. 5 çıktı pakette yok, nedenleri “Sonuç” sekmesinde yazar. Klasör: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\RGB-uretim-paketi-20261222
+C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\RGB-uretim-paketi-20261222
+  \OKU_BENI.txt 1669
+  \README.txt 1590
+  \icindekiler.csv 8034
+  \Aktarım\RGB-01-001-dis-profili.dxf 212517
+  \Aktarım\RGB-01-002-dis-profili.dxf 747066
+  \Aktarım\RGB-02-004-dis-profili.dxf 266891
+  \Aktarım\RGB-02-005-dis-profili.dxf 212475
+  \Aktarım\RGB-02-008-dis-profili.dxf 673997
+  \CAD\Betik paketi\NASIL_CALISTIRILIR.txt 5164
+  \CAD\Betik paketi\job.json 316981
+  \CAD\Betik paketi\run_all.bat 3191
+  \CAD\Betik paketi\ANSYS\ANSYS_NASIL_ACILIR.txt 4598
+  \CAD\Betik paketi\ANSYS\malzeme-ata.py 5530
+  \CAD\Betik paketi\ANSYS\malzemeler.xml 83272
+  \CAD\Betik paketi\ANSYS\parca-malzeme.csv 12461
+  \CAD\Betik paketi\Betikler\RGB-01-001.vbs 3334
+  \CAD\Betik paketi\Betikler\RGB-01-002.vbs 2709
+  \CAD\Betik paketi\Betikler\RGB-02-004.vbs 2347
+  \CAD\Betik paketi\Betikler\RGB-02-005.vbs 2337
+  \CAD\Betik paketi\Betikler\RGB-02-006.vbs 1231
+  \CAD\Betik paketi\Betikler\RGB-02-008.vbs 2794
+  \CAD\Betik paketi\Betikler\RGB-02-009.vbs 2513
+  \CAD\Betik paketi\Betikler\RGB-03-003.vbs 1563
+  \CAD\Betik paketi\Betikler\RGB-03-010.vbs 2362
+  \CAD\Betik paketi\Betikler\RGB-03-011.vbs 1453
+  \CAD\Betik paketi\Betikler\RGB-04-012.vbs 5159
+  \CAD\Betik paketi\Betikler\RGB-04-013.vbs 3907
+  \CAD\Betik paketi\Betikler\RGB-04-014.vbs 6826
+  \CAD\Betik paketi\Betikler\RGB-09-007.vbs 1416
+  \CAD\Betik paketi\Betikler\RGB-09-015.vbs 1391
+  \CAD\Betik paketi\Betikler\RGB-09-016.vbs 1462
+  \CAD\Betik paketi\Betikler\RGB-09-017.vbs 1395
+  \CAD\Betik paketi\Betikler\RGB-09-018.vbs 1466
+  \CAD\Betik paketi\Betikler\RGB-09-019.vbs 1388
+  \CAD\Betik paketi\Betikler\RGB-09-020.vbs 1468
+  \CAD\Betik paketi\Betikler\RGB-hareket.vbs 11117
+  \CAD\Betik paketi\Betikler\RGB-montaj-patlatilmis.vbs 10356
+  \CAD\Betik paketi\Betikler\RGB-montaj.vbs 16595
+  \CAD\Betik paketi\Betikler\aktar-RGB-01-001.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-01-002.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-02-004.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-02-005.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-02-006.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-02-008.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-02-009.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-03-003.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-03-010.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-03-011.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-04-012.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-04-013.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-04-014.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-007.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-015.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-016.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-017.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-018.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-019.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-09-020.vbs 818
+  \CAD\Betik paketi\Betikler\aktar-RGB-montaj.vbs 704
+  \CAD\Betik paketi\Betikler\catlib.vbs 58062
+  \CAD\Betik paketi\Betikler\kontrol.vbs 731
+  \CAD\Betik paketi\Betikler\malzemeler.vbs 1479
+  \Excel\RGB-parca-listesi.csv 9082
+  \Excel\RGB-parca-listesi.xlsx 10691
+  \Excel\cubuk-kesim-plani.xlsx 6381
+  \Excel\gearbox_workbook.xlsx 36360
+  \Raporlar\RGB.rgbproj.json 9723
+  \Raporlar\gearbox_design.m 12329
+  \Raporlar\Tasarım raporu\index.html 246682
+  \Raporlar\Tasarım raporu\report.pdf 9277969
+  \Raporlar\Tasarım raporu\img\01_derived_torque.png 28887
+  \Raporlar\Tasarım raporu\img\02_derived_ratio.png 7834
+  \Raporlar\Tasarım raporu\img\03_derived_tip.png 28057
+  \Raporlar\Tasarım raporu\img\04_arch_screen.png 23937
+  \Raporlar\Tasarım raporu\img\05_teeth_rules.png 24085
+  \Raporlar\Tasarım raporu\img\06_stage1.png 35198
+  \Raporlar\Tasarım raporu\img\07_stage2.png 47483
+  \Raporlar\Tasarım raporu\img\08_layout_shafts.png 37334
+  \Raporlar\Tasarım raporu\img\09_layout_bearings.png 63474
+  \Raporlar\Tasarım raporu\img\10_layout_critical.png 28971
+  \Raporlar\Tasarım raporu\img\11_mass.png 23174
+  \Raporlar\Tasarım raporu\img\12_select.png 36770
+  \Üretim\RGB-01-001-uretim-foyu.pdf 434167
+  \Üretim\RGB-01-002-uretim-foyu.pdf 363465
+  \Üretim\RGB-02-004-uretim-foyu.pdf 350810
+  \Üretim\RGB-02-005-uretim-foyu.pdf 359458
+  \Üretim\RGB-02-006-uretim-foyu.pdf 248860
+  \Üretim\RGB-02-008-uretim-foyu.pdf 331620
+  \Üretim\RGB-02-009-uretim-foyu.pdf 304754
+  \Üretim\RGB-03-003-uretim-foyu.pdf 275385
+  \Üretim\RGB-03-010-uretim-foyu.pdf 282296
+  \Üretim\RGB-03-011-uretim-foyu.pdf 201282
+  \Üretim\RGB-04-012-uretim-foyu.pdf 310219
+  \Üretim\RGB-04-013-uretim-foyu.pdf 272072
+  \Üretim\RGB-04-014-uretim-foyu.pdf 295450
+  \Üretim\RGB-09-007-uretim-foyu.pdf 119728
+  \Üretim\RGB-09-015-uretim-foyu.pdf 119651
+  \Üretim\RGB-09-016-uretim-foyu.pdf 121274
+  \Üretim\RGB-09-017-uretim-foyu.pdf 119594
+  \Üretim\RGB-09-018-uretim-foyu.pdf 120725
+  \Üretim\RGB-09-019-uretim-foyu.pdf 119678
+  \Üretim\RGB-09-020-uretim-foyu.pdf 120561
+  \Üretim\RGB-uretim-plani.xlsx 103816
+  not_evaluated CAD: Dosya yazılmadı. Neden: Parçalar CATIA’da daha kurulmadı. “Parça modelleri” sayfası onları açık bir CATIA’da kurar.
+  not_evaluated CAD/Betik paketi/NASIL_CALISTIRILIR.txt: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/job.json: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/run_all.bat: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/ANSYS/ANSYS_NASIL_ACILIR.txt: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/ANSYS/malzeme-ata.py: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/ANSYS/malzemeler.xml: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-01-001.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-01-002.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-02-004.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-02-005.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-02-006.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-02-008.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-02-009.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-03-003.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-03-010.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-03-011.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-04-012.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-04-013.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-04-014.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-007.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-015.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-016.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-017.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-018.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-019.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-09-020.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-hareket.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-montaj-patlatilmis.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/RGB-montaj.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-01-001.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-01-002.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-02-004.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-02-005.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-02-006.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-02-008.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-02-009.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-03-003.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-03-010.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-03-011.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-04-012.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-04-013.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-04-014.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-007.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-015.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-016.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-017.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-018.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-019.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-09-020.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/aktar-RGB-montaj.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/catlib.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/kontrol.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated CAD/Betik paketi/Betikler/malzemeler.vbs: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Resimler: Dosya yazılmadı. Neden: Bu parçalar için CATIA’da çizilmiş bir teknik resim yok.
+  not_evaluated Aktarım: Dosya yazılmadı. Neden: CATIA’dan alınmış bir aktarım dosyası yok. Bu dosyalar parçalar CATIA’da kurulduktan sonra alınır.
+  not_evaluated Raporlar/Tasarım raporu/img/01_derived_torque.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/02_derived_ratio.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/03_derived_tip.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/04_arch_screen.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/05_teeth_rules.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/06_stage1.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/07_stage2.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/08_layout_shafts.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/09_layout_bearings.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/10_layout_critical.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/11_mass.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/Tasarım raporu/img/12_select.png: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar/gearbox_design.m: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated Raporlar: Dosya yazılmadı. Neden: Hesap sayfalarının hiçbirinde bir sonuç yok. Pakete girmesi istenen hesaplar önce kendi sayfalarında yapılır.
+  not_evaluated Üretim: Dosya yazılmadı. Neden: Hiç fiyat girilmedi. Fiyatlar “Maliyet ve süre” sayfasında girilir.
+  not_evaluated OKU_BENI.txt: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  not_evaluated README.txt: Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.
+  report 1: Yazıldı: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_package__tr.pdf
+  report 1: Written: C:\Users\runneradmin\AppData\Local\Temp\tp0271c43d_03f8_4664_9c94_808855cc564c\rapor_package__en.pdf
+
+@@ statement done

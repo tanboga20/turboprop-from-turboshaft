@@ -1,0 +1,23 @@
+﻿RGB dişli kutusu, üretim paketi
+
+Bu klasör, bir turboprop dişli kutusunun ön tasarımından çıkan bütün belgeleri içerir. Belgeleri Turboprop Dişli Kutusu Ön Tasarımı uygulaması yazdı.
+Tasarım: z1/z2 = 31/112 · zs/zp/zr = 39/31/101 · N = 5 · mn = 2,00 mm · m = 2,25 mm
+
+Klasörler:
+- CAD: CATIA parçaları ya da onları kuran betikler (dosya sayısı 54)
+- Resimler: teknik resimler (dosya sayısı 0)
+- Aktarım: diğer programların okuduğu dosyalar (STEP, IGES, STL, DXF) (dosya sayısı 5)
+- Excel: tasarımın tabloları, parça listesi ve kesim planı (dosya sayısı 4)
+- Raporlar: tasarım raporu, hesaplar, MATLAB betiği ve proje dosyası (dosya sayısı 16)
+- Üretim: parça başına bir üretim föyü ve üretim planı (dosya sayısı 21)
+
+Pakette olmayanlar ve nedenleri:
+- CAD/ CATIA parçaları ve montajı: Parçalar CATIA’da daha kurulmadı. “Parça modelleri” sayfası onları açık bir CATIA’da kurar.
+- Resimler/ Teknik resimler: Bu parçalar için CATIA’da çizilmiş bir teknik resim yok.
+- Aktarım/ STEP, IGES ve STL dosyaları: CATIA’dan alınmış bir aktarım dosyası yok. Bu dosyalar parçalar CATIA’da kurulduktan sonra alınır.
+- Raporlar/ Hesap sayfalarının PDF’leri: Hesap sayfalarının hiçbirinde bir sonuç yok. Pakete girmesi istenen hesaplar önce kendi sayfalarında yapılır.
+- Üretim/ Girilen fiyatlar: Hiç fiyat girilmedi. Fiyatlar “Maliyet ve süre” sayfasında girilir.
+
+icindekiler.csv dosyası her dosyayı boyutuyla listeler. Bir dosya sonradan değişirse boyutu listeye uymaz.
+
+Bu bir ön tasarım çıktısıdır, üretim onayı değildir.

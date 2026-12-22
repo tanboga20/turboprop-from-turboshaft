@@ -1,0 +1,33 @@
+id;tr;en
+accessorypage_intro;Bu liste, dişli kutusunun döndüreceği pompaları, jeneratörü ve regülatörleri gösterir. Liste, motorunun yayımlanmış değerleriyle açılır. Bir hücreye tıklayıp değeri değiştirebilirsin. Soluk satırlardaki aksesuarları motorun kendi dişli kutusu döndürür, uygulama o kutuyu tasarlamaz.;This list shows the pumps, the generator and the governors the gearbox drives. It opens with the published values of your engine. Click a cell to change a value. The accessories in the faint rows are driven by the gearbox of the engine itself, which the app does not design.
+accessorypage_count;Dişli kutusu %d aksesuarı döndürecek. Birlikte %s kW güç alıyorlar.;The gearbox will drive %d accessories. Together they take %s kW.
+accessorypage_add_kind;Aksesuar ekle:;Add an accessory:
+accessorypage_add_pad;Standart ped:;Standard pad:
+accessorypage_add;Ekle;Add
+accessorypage_remove;Seçili satırı sil;Delete the selected row
+accessorypage_restore;Motorun listesine dön;Back to the list of the engine
+accessorypage_warnings;Uyarılar;Warnings
+accessorypage_pick;Bir satır seç, değerlerinin hangi belgeden geldiği burada yazar.;Select a row to see which document its values come from.
+accessorypage_no_source;Bu satırın değerlerini sen girdin.;You entered the values of this row.
+accessorypage_col_use;Kullan;Use
+accessorypage_col_name;Aksesuar;Accessory
+accessorypage_col_n_lo;En az rpm;Least rpm
+accessorypage_col_n_hi;En çok rpm;Most rpm
+accessorypage_col_T;Tork (N·m);Torque (N·m)
+accessorypage_col_T_static;Statik tork (N·m);Static torque (N·m)
+accessorypage_col_pad;Ped;Pad
+accessorypage_col_side;Baktığı yön;Faces
+accessorypage_col_D;Çap (mm);Diameter (mm)
+accessorypage_col_L;Boy (mm);Length (mm)
+accessorypage_col_m;Kütle (kg);Mass (kg)
+accessorypage_col_cg;Ağırlık merkezi (mm);Centre of gravity (mm)
+accessorypage_col_origin;Devir ve torkun kaynağı;Origin of speed and torque
+accessorypage_side_any;Fark etmez;Either way
+accessorypage_side_rear;Arkaya;Rear
+accessorypage_side_front;Öne;Front
+accessorypage_origin_published;Yayımlanmış;Published
+accessorypage_origin_study;T700 örneği;T700 example
+accessorypage_origin_standard;Pedin sınırı;Limit of the pad
+accessorypage_origin_user;Senin değerin;Your value
+accessorypage_origin_calculated;Yağlama hesabı;Lubrication calculation
+accessorypage_origin_none;Bilinmiyor;Not known

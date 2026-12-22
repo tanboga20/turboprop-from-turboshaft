@@ -1,0 +1,514 @@
+id;tr;en
+thermal_part_air;Dış hava;Outside air
+thermal_part_feed;Giren yağ;Oil at the inlet
+thermal_part_mist;Gövdenin içindeki yağ sisi;Oil mist inside the housing
+thermal_part_sump;Karterdeki yağ;Oil in the sump
+thermal_part_engine;Motorun bağlantı flanşı;Mounting flange of the engine
+thermal_part_thrown;Planetlerden savrulan yağ;Oil thrown off the planets
+thermal_part_thrown1;Planetlerden savrulan yağ (1. kademe);Oil thrown off the planets (stage 1)
+thermal_part_thrown2;Planetlerden savrulan yağ (2. kademe);Oil thrown off the planets (stage 2)
+thermal_part_case_rear;Gövde, arka duvar;Housing, rear wall
+thermal_part_case_nose;Gövde, arka burnun ucu;Housing, end of the rear nose
+thermal_part_case_stage;Gövde, kademeler arası plaka;Housing, plate between the stages
+thermal_part_case_ring;Gövde, halkayı tutan duvar;Housing, wall holding the ring gear
+thermal_part_case_ring_1;Gövde, birinci halkayı tutan duvar;Housing, wall holding the first ring gear
+thermal_part_case_ring_2;Gövde, ikinci halkayı tutan duvar;Housing, wall holding the second ring gear
+thermal_part_case_inner;Gövde, pervane milinin iç duvarı;Housing, inner wall of the propeller shaft
+thermal_part_case_front;Gövde, ön duvar;Housing, front wall
+thermal_part_case_shell_1;Gövde, dış kabuk (arkadan 1. bölüm);Housing, outer shell (section 1 from the rear)
+thermal_part_case_shell_2;Gövde, dış kabuk (arkadan 2. bölüm);Housing, outer shell (section 2 from the rear)
+thermal_part_case_shell_3;Gövde, dış kabuk (arkadan 3. bölüm);Housing, outer shell (section 3 from the rear)
+thermal_part_case_shell_4;Gövde, dış kabuk (arkadan 4. bölüm);Housing, outer shell (section 4 from the rear)
+thermal_part_case_shell_5;Gövde, dış kabuk (arkadan 5. bölüm);Housing, outer shell (section 5 from the rear)
+thermal_part_case_shell_6;Gövde, dış kabuk (arkadan 6. bölüm);Housing, outer shell (section 6 from the rear)
+thermal_part_pinion;Giriş pinyonu;Input pinion
+thermal_part_gear;Çark;Gear
+thermal_part_idler_gear;Ara mil çarkı;Idler gear
+thermal_part_idler_pinion;Ara mil pinyonu;Idler pinion
+thermal_part_sun;Güneş dişli;Sun gear
+thermal_part_planet;Planet dişli;Planet gear
+thermal_part_ring;Halka dişli;Ring gear
+thermal_part_planet_pin;Planet pimi;Planet pin
+thermal_part_planet_rollers;Planet rulmanı;Planet bearing
+thermal_part_planet_film;Planetin kaymalı yatağı;Plain bearing of the planet
+thermal_part_carrier;Planet taşıyıcı;Planet carrier
+thermal_part_sun1;Güneş dişli (1. kademe);Sun gear (stage 1)
+thermal_part_planet1;Planet dişli (1. kademe);Planet gear (stage 1)
+thermal_part_ring1;Halka dişli (1. kademe);Ring gear (stage 1)
+thermal_part_planet_pin1;Planet pimi (1. kademe);Planet pin (stage 1)
+thermal_part_planet_rollers1;Planet rulmanı (1. kademe);Planet bearing (stage 1)
+thermal_part_planet_film1;Planetin kaymalı yatağı (1. kademe);Plain bearing of the planet (stage 1)
+thermal_part_carrier1;Planet taşıyıcı (1. kademe);Planet carrier (stage 1)
+thermal_part_sun2;Güneş dişli (2. kademe);Sun gear (stage 2)
+thermal_part_planet2;Planet dişli (2. kademe);Planet gear (stage 2)
+thermal_part_ring2;Halka dişli (2. kademe);Ring gear (stage 2)
+thermal_part_planet_pin2;Planet pimi (2. kademe);Planet pin (stage 2)
+thermal_part_planet_rollers2;Planet rulmanı (2. kademe);Planet bearing (stage 2)
+thermal_part_planet_film2;Planetin kaymalı yatağı (2. kademe);Plain bearing of the planet (stage 2)
+thermal_part_carrier2;Planet taşıyıcı (2. kademe);Planet carrier (stage 2)
+thermal_part_mid_shaft;Ara mil;Intermediate shaft
+thermal_part_prop_shaft;Pervane mili;Propeller shaft
+thermal_part_quill;Güneş dişlinin mili;Shaft of the sun gear
+thermal_part_inter;Kademeler arası mil;Interstage shaft
+thermal_part_coupling;Bombeli kamalı kaplin;Crowned spline coupling
+thermal_part_brg_pinion_roller_rear;Giriş milinin arka makaralı rulmanı;Input shaft, rear roller bearing
+thermal_part_brg_pinion_roller_front;Giriş milinin ön makaralı rulmanı;Input shaft, front roller bearing
+thermal_part_brg_pinion_qj;Giriş milinin bilyalı rulmanı;Input shaft, ball bearing
+thermal_part_brg_mid_roller_rear;Ara milin arka makaralı rulmanı;Intermediate shaft, rear roller bearing
+thermal_part_brg_mid_roller_front;Ara milin ön makaralı rulmanı;Intermediate shaft, front roller bearing
+thermal_part_brg_mid_qj;Ara milin bilyalı rulmanı;Intermediate shaft, ball bearing
+thermal_part_brg_idler_roller_rear;Ara milin arka makaralı rulmanı;Idler shaft, rear roller bearing
+thermal_part_brg_idler_roller_front;Ara milin ön makaralı rulmanı;Idler shaft, front roller bearing
+thermal_part_brg_idler_qj;Ara milin bilyalı rulmanı;Idler shaft, ball bearing
+thermal_part_brg_prop_roller_in;Pervane milinin iç makaralı rulmanı;Propeller shaft, inner roller bearing
+thermal_part_brg_prop_roller_out;Pervane milinin dış makaralı rulmanı;Propeller shaft, outer roller bearing
+thermal_part_brg_prop_qj;Pervane milinin bilyalı rulmanı;Propeller shaft, ball bearing
+thermal_spot_whole;tamamı;all of it
+thermal_spot_teeth;dişler;teeth
+thermal_spot_body;dişlerin altı;body under the teeth
+thermal_spot_inner;iç bilezik;inner ring
+thermal_spot_roller;makara ya da bilyalar;rollers or balls
+thermal_spot_outer;dış bilezik;outer ring
+thermal_spot_oil;içindeki yağ;oil inside
+thermal_spot_boss;gövdedeki yuvası;its seat in the housing
+thermal_spot_under_rear;arka rulmanın altı;under the rear bearing
+thermal_spot_under_front;ön rulmanın altı;under the front bearing
+thermal_spot_under_qj;bilyalı rulmanın altı;under the ball bearing
+thermal_spot_under_in;iç rulmanın altı;under the inner bearing
+thermal_spot_under_out;dış rulmanın altı;under the outer bearing
+thermal_spot_under_gear;çarkın altı;under the gear
+thermal_spot_under_idler_gear;ara mil çarkının altı;under the idler gear
+thermal_spot_under_carrier;taşıyıcının altı;under the carrier
+thermal_spot_under_sun;güneş dişlinin altı;under the sun gear
+thermal_spot_under_coupling;kaplinin altı;under the coupling
+thermal_spot_spline;kamalı uç;splined end
+thermal_spot_flange;pervane flanşı;propeller flange
+thermal_way_conduction;metalin içinden;through the metal
+thermal_way_mesh_film;değen dişlerden;through touching teeth
+thermal_way_roller_film;makara ile bilezik arasında;between roller and ring
+thermal_way_bearing_oil;rulmandan yağına;bearing to its oil
+thermal_way_thrown_oil;savrulan yağa;to thrown oil
+thermal_way_turning_air;dönen milden havaya;turning shaft to air
+thermal_way_seat;geçmeden;through a fit
+thermal_way_case_air;gövdeden dış havaya;housing to outside air
+thermal_way_film_wall;yağ filmine;to the oil film
+thermal_way_engine_flange;motor flanşından;from the engine flange
+thermal_share_all;hepsi;all of it
+thermal_share_into;rulmana giren;what enters the bearing
+thermal_share_past;rulmanın yanından geçen;what passes the bearing
+thermal_pair_stage1;Birinci kademe: pinyon ve çark;First stage: pinion and gear
+thermal_pair_stage2;İkinci kademe: pinyon ve çark;Second stage: pinion and gear
+thermal_pair_stage1_sp;Birinci kademe: güneş ve planet;First stage: sun and planet
+thermal_pair_stage1_pr;Birinci kademe: planet ve halka;First stage: planet and ring
+thermal_pair_stage2_sp;İkinci kademe: güneş ve planet;Second stage: sun and planet
+thermal_pair_stage2_pr;İkinci kademe: planet ve halka;Second stage: planet and ring
+thermal_kind_external;gövdede, dıştan dişli;external, in the housing
+thermal_kind_sun;taşıyıcıda, güneş ve planet;in the carrier, sun and planet
+thermal_kind_ring;taşıyıcıda, planet ve halka;in the carrier, planet and ring
+thermal_type_roller;makaralı;roller
+thermal_type_ball;dört noktalı bilyalı;four-point ball
+thermal_type_planet;planet makaraları;planet rollers
+thermal_type_film;kaymalı;plain
+thermal_col_part;Parça;Part
+thermal_col_spot;Yeri;Place
+thermal_col_C_JK;Isı kapasitesi;Heat capacity
+thermal_col_Qmesh_W;Diş sürtünmesi;Tooth friction
+thermal_col_Qload_W;Rulman yükü, torktan;Bearing load, from torque
+thermal_col_Qfix_W;Rulman yükü, diğer;Bearing load, other
+thermal_col_Qdrag_W;Rulmanda yağ direnci;Oil drag in bearing
+thermal_col_Qwind_W;Hava sürtünmesi;Windage
+thermal_col_Qfilm_W;Kaymalı yatak;Plain bearing
+thermal_col_y_mm;Eksen yüksekliği;Height of axis
+thermal_col_r0_mm;İç yarıçap;Inner radius
+thermal_col_r1_mm;Dış yarıçap;Outer radius
+thermal_col_z0_mm;Başlangıç z;Start z
+thermal_col_z1_mm;Bitiş z;End z
+thermal_col_i;Birinci satır;First row
+thermal_col_j;İkinci satır;Second row
+thermal_col_way;Isının yolu;Path of the heat
+thermal_col_R_KW;Metalin direnci;Resistance of the metal
+thermal_col_A_mm2;Yüzey;Surface
+thermal_col_from;Geldiği satır;From row
+thermal_col_past;Yaladığı satır;Past row
+thermal_col_to;Gittiği satır;To row
+thermal_col_c_WK;Debi × özgül ısı;Flow × specific heat
+thermal_col_share;Hangi yağ;Which oil
+thermal_col_pair;Dişli çifti;Gear pair
+thermal_col_kind;Türü;Kind
+thermal_col_g1;Dişli 1 satırı;Gear 1 row
+thermal_col_g2;Dişli 2 satırı;Gear 2 row
+thermal_col_t1;Diş 1 satırı;Teeth 1 row
+thermal_col_t2;Diş 2 satırı;Teeth 2 row
+thermal_col_f1;Eksen tutan 1;Axis holder 1
+thermal_col_f2;Eksen tutan 2;Axis holder 2
+thermal_col_z1;Diş sayısı 1;Teeth 1
+thermal_col_z2;Diş sayısı 2;Teeth 2
+thermal_col_mn_mm;Modül;Module
+thermal_col_alphan_deg;Kavrama açısı;Pressure angle
+thermal_col_beta_deg;Helis açısı;Helix angle
+thermal_col_x1;Profil kaydırma 1;Profile shift 1
+thermal_col_x2;Profil kaydırma 2;Profile shift 2
+thermal_col_b_mm;Diş genişliği;Face width
+thermal_col_da1_mm;Diş ucu çapı 1;Tip diameter 1
+thermal_col_da2_mm;Diş ucu çapı 2;Tip diameter 2
+thermal_col_T1_Nm;Dişli 1 torku;Torque of gear 1
+thermal_col_n1_rpm;Dişli 1 devri;Speed of gear 1
+thermal_col_K;Yük katsayısı;Load factor
+thermal_col_Es1_um;Diş kalınlığı sapması 1;Tooth thickness deviation 1
+thermal_col_Ts1_um;Diş kalınlığı toleransı 1;Tooth thickness tolerance 1
+thermal_col_Es2_um;Diş kalınlığı sapması 2;Tooth thickness deviation 2
+thermal_col_Ts2_um;Diş kalınlığı toleransı 2;Tooth thickness tolerance 2
+thermal_col_Aa_um;Eksen aralığı toleransı ±;Centre distance tolerance ±
+thermal_col_Fr1_um;Salgı 1;Runout 1
+thermal_col_Fr2_um;Salgı 2;Runout 2
+thermal_col_type;Türü;Type
+thermal_col_ni;İç bilezik satırı;Inner ring row
+thermal_col_nw;Makara satırı;Roller row
+thermal_col_no;Dış bilezik satırı;Outer ring row
+thermal_col_ns;Mil satırı;Shaft row
+thermal_col_nh;Yuva satırı;Seat row
+thermal_col_d_mm;Delik çapı d;Bore d
+thermal_col_D_mm;Dış çap D;Outside diameter D
+thermal_col_Di_mm;İç yuvarlanma çapı;Inner raceway
+thermal_col_De_mm;Dış yuvarlanma çapı;Outer raceway
+thermal_col_Dw_mm;Makara çapı;Roller diameter
+thermal_col_bore_mm;Milin deliği;Bore of the shaft
+thermal_col_boss_mm;Yuvanın dış çapı;Outside of the boss
+thermal_col_n_rpm;İç bileziğin devri;Speed of the inner ring
+thermal_col_Ilo_um;Mile en az sıkılık;Least fit on shaft
+thermal_col_Ihi_um;Mile en çok sıkılık;Most fit on shaft
+thermal_col_Olo_um;Yuvaya en az sıkılık;Least fit in seat
+thermal_col_Ohi_um;Yuvaya en çok sıkılık;Most fit in seat
+thermal_col_Slo_um;En küçük boşluğu;Smallest clearance
+thermal_col_Shi_um;En büyük boşluğu;Largest clearance
+thermal_col_L_mm;Rulmanlar arası mesafe;Bearing span
+thermal_col_s1;Mil, serbest uç;Shaft, free end
+thermal_col_s2;Mil, sabit uç;Shaft, fixed end
+thermal_col_h1;Gövde, serbest uç;Housing, free end
+thermal_col_h2;Gövde, sabit uç;Housing, fixed end
+choice_thermal_oil_mil23699;MIL-PRF-23699 (Eastman Turbo Oil 2380);MIL-PRF-23699 (Eastman Turbo Oil 2380)
+choice_thermal_oil_mil7808;MIL-PRF-7808 (AeroShell Turbine Oil 308);MIL-PRF-7808 (AeroShell Turbine Oil 308)
+choice_brg_class_unknown;Bilinmiyor;Not known
+choice_brg_class_CN;CN (normal);CN (normal)
+choice_brg_class_C3;C3 (normalden büyük);C3 (larger than normal)
+choice_brg_class_C4;C4 (C3’ten büyük);C4 (larger than C3)
+choice_tip_relief_yes;Var;Yes
+choice_tip_relief_no;Yok;No
+choice_ring_held_no;Yok;None
+choice_ring_held_yes;Var, pim ya da kanal;Yes, a pin or a slot
+thermal_sec_oil;Yağ ve çevre;Oil and surroundings
+thermal_sec_power;Güç ve devir;Power and speed
+thermal_sec_cold;Soğuk kalkış;Cold start
+thermal_sec_brg;Rulmanlar ve yuvaları;Bearings and their seats
+thermal_sec_limit;Sınırlar;Limits
+thermal_sec_box;Dişli kutusu;The gearbox
+thermal_in_thermal_oil;Yağ;Oil
+thermal_help_thermal_oil;Dişli kutusunda dolaşan yağ. Yağın cinsi kayıpları ve yağın dayandığı en yüksek sıcaklığı değiştirir.;The oil that flows through the gearbox. The kind of oil changes the losses and the highest temperature the oil bears.
+thermal_src_thermal_oil;Yağ kütüphanesi: üreticilerin veri sayfaları.;Oil library: the data sheets of the makers.
+thermal_in_Tin_C;Giren yağın sıcaklığı;Oil inlet temperature
+thermal_help_Tin_C;Yağ soğutucudan bu sıcaklıkta çıkar ve dişli kutusuna girer. Bütün parçalar bu sıcaklığın üzerinde çalışır. Onu 10 K düşürürsen parçalar da yaklaşık 10 K soğur.;The temperature of the oil that leaves the cooler and enters the gearbox. Every part runs above it. If you lower it by 10 K, the parts get cooler by about 10 K too.
+thermal_src_Tin_C;Tasarımdan alınca Yağlama sistemi sayfasının değeri gelir. Alandaki değer bir örnektir.;Taken from the design it is the value of the Lubrication system page. The value in the field is an example.
+thermal_in_flow_pct;Yağ debisi;Oil flow
+thermal_help_flow_pct;Gereken debinin yüzdesi. Yüzde 100, yağlama hesabının her parça için bulduğu debidir. Daha çok yağ parçaları soğutur, ama daha büyük pompa ve soğutucu ister.;A percentage of the flow needed. 100 percent is the flow the lubrication calculation found for each part. More oil cools the parts, but it needs a larger pump and cooler.
+thermal_src_flow_pct;Uygulamanın varsayımı: gereken debi kadar yağ dolaşır.;Assumption of the app: as much oil flows as is needed.
+thermal_in_margin;Pompanın fazlası;Margin of the pump
+thermal_help_margin;Pompanın tam devirdeki debisi, gereken debinin bu kadar katıdır. Pompa dişli kutusuyla birlikte döner. Bu yüzden rölantide daha az yağ basar.;The flow of the pump at full speed over the flow needed. The pump turns with the gearbox, so it delivers less at idle.
+thermal_src_margin;Tasarımdan alınca Yağlama sistemi sayfasının değeri gelir.;Taken from the design it is the value of the Lubrication system page.
+thermal_in_Tair_C;Dış havanın sıcaklığı;Outside air temperature
+thermal_help_Tair_C;Bu, motor kaportasının içinde, dişli kutusunun çevresindeki havadır. Isının küçük bir bölümü bu havaya geçer.;The temperature of the air round the gearbox, inside the nacelle. A small part of the heat goes into this air.
+thermal_src_Tair_C;Tasarımdan alınca Yağlama sistemi sayfasının değeri gelir. Alandaki değer bir örnektir.;Taken from the design it is the value of the Lubrication system page. The value in the field is an example.
+thermal_in_Teng_C;Motor flanşının sıcaklığı;Engine flange temperature
+thermal_help_Teng_C;Dişli kutusunun bağlandığı motor flanşının sıcaklığı. Motorun kitapçığında ya da ölçümünde bulunur. Boş bırakırsan motordan ısı gelmediği varsayılır.;The temperature of the engine flange the gearbox is bolted to. Look for it in the manual or in measurements of the engine. If you leave it empty, no heat comes from the engine.
+thermal_src_Teng_C;Varsayılan değer yok. Uygulama hiçbir motorun flanş sıcaklığını bilmiyor.;No default value. The app does not know the flange temperature of any engine.
+thermal_in_top_pct;Kalkış gücü;Take-off power
+thermal_help_top_pct;Azami sürekli gücün yüzdesi. Dişli kutusu bu güçte en sıcak hâline gelir.;A percentage of the maximum continuous power. The gearbox gets hottest at this power.
+thermal_src_top_pct;Tasarımdan alınca motorun iki gücünün oranı gelir. Alandaki 100 bir örnektir.;Taken from the design it is the ratio of the two powers of the engine. The 100 in the field is an example.
+thermal_in_cruise_pct;Seyir torku;Torque in cruise
+thermal_help_cruise_pct;Azami sürekli torkun yüzdesi. Boş bırakırsan seyir hesaplanmaz.;A percentage of the torque at the maximum continuous power. If you leave it empty, cruise is not calculated.
+thermal_src_cruise_pct;Tasarımdan yalnız T700 örneğinde gelir. Diğer motorların seyir torku bilinmiyor.;Only the T700 example gives it from the design. The torque in cruise of the other engines is not known.
+thermal_in_idleT_pct;Rölantide tork;Torque at idle
+thermal_help_idleT_pct;Uçak yerde beklerken pervane bu torku çeker. Değer, azami sürekli torkun yüzdesidir.;The torque the propeller takes while the aircraft waits on the ground, as a percentage of the maximum continuous torque.
+thermal_src_idleT_pct;Uygulamanın varsayımı: küçük hatveli pervane az tork çeker.;Assumption of the app: a propeller at low pitch takes little torque.
+thermal_in_idlen_pct;Rölantide devir;Speed at idle
+thermal_help_idlen_pct;Dişli kutusu rölantide bu devirde döner. Değer, tam devrin yüzdesidir.;The speed at idle as a percentage of the full speed.
+thermal_src_idlen_pct;Uygulamanın varsayımı: serbest türbin rölantide tam devrin çok altında döner.;Assumption of the app: a free turbine idles far below its full speed.
+thermal_in_Tcold_C;Gecenin sıcaklığı;Temperature of the night
+thermal_help_Tcold_C;Uçak geceyi açıkta geçirir ve bütün parçalar bu sıcaklığa iner. Soğuk kalkış buradan başlar.;The aircraft spends the night outside and every part cools to this temperature. The cold start begins here.
+thermal_src_Tcold_C;Uygulamanın varsayımı: soğuk bir kış gecesi. MIL-PRF-23699 yağı −40 °C’ye kadar kullanılır (Mobil Jet Oil II veri sayfası).;Assumption of the app: a cold winter night. A MIL-PRF-23699 oil is used down to −40 °C (data sheet of Mobil Jet Oil II).
+thermal_in_Tok_C;Kalkış için en soğuk yağ;Coldest oil for take-off
+thermal_help_Tok_C;Yağ bu sıcaklığa gelmeden güç verilmez. Daha soğuk yağ çok koyudur ve memelerden yeterince akmaz.;No power is set before the oil reaches this temperature. Colder oil is too thick to flow well through the jets.
+thermal_src_Tok_C;Önceki T700 çalışması: bu sıcaklıkta memelerden debinin yarısı geçer.;Earlier T700 study: at this temperature half of the flow passes the jets.
+thermal_in_twarm_min;Isınma süresi;Time to warm up
+thermal_help_twarm_min;Motor rölantide döner ve yağ kalkışa hazır olana kadar ısınır. Bu süre o ısınmadır.;The time the oil needs at idle until it is ready for take-off.
+thermal_src_twarm_min;Uygulamanın varsayımı: yaklaşık on dakika.;Assumption of the app: some ten minutes.
+thermal_in_brg_class;Rulmanların boşluk sınıfı;Bearing clearance class
+thermal_help_brg_class;Yeni bir rulmanda makaralarla bilezikler arasında küçük bir boşluk vardır. Bu boşluk sınıflara ayrılır: CN normaldir, C3 ve C4 daha büyüktür. Rulman ısınınca boşluk küçülür. Sınıfı bilmiyorsan “Bilinmiyor”u seç. Uygulama o zaman ne kadar boşluk gerektiğini söyler.;A new bearing has a small clearance between its rollers and its rings. The clearance comes in classes: CN is normal, C3 and C4 are larger. It shrinks as the bearing warms up. If you do not know the class, choose “Not known”. The app then tells how much clearance is needed.
+thermal_src_brg_class;Boşluklar: Schaeffler medias ve JTEKT, Tablo 10-8. Tasarımdan alınca CN gelir, çünkü ek harf yazılmadan ısmarlanan rulman bu sınıftadır.;Clearances: Schaeffler medias and JTEKT, Table 10-8. Taken from the design it is CN, because a bearing ordered without a suffix has this class.
+thermal_in_liner_mm;Çelik gömleğin et kalınlığı;Wall of the steel liner
+thermal_help_liner_mm;Alüminyum gövde ısınınca rulmanın dış bileziğinden çok genleşir ve bilezik yuvasında gevşer. Yuvaya sıkı geçen çelik gömlek bu farkın bir bölümünü tutar. Gömlek yoksa 0 yaz.;A warm aluminium housing grows more than the outer ring of the bearing, and the ring comes loose in its seat. A steel liner pressed into the seat holds back part of the difference. Enter 0 for no liner.
+thermal_src_liner_mm;Tasarımdan alınca CAD modelindeki gömlek gelir, yoksa 0.;Taken from the design it is the liner of the CAD model, or 0 without one.
+thermal_in_liner_pm;Gömleğin sıkılığı;Tightness of the liner
+thermal_help_liner_pm;Gömlek yuvasından biraz büyük yapılır. Bu değer, büyüklüğün dış çapın binde kaçı olduğunu söyler. Az olursa gömlek sıcakta gevşer. Çok olursa yuvayı fazla gerer.;How many thousandths larger than its seat the liner is made. With too little, the liner comes loose when hot. With too much, it overstresses the seat.
+thermal_src_liner_pm;Uygulamanın varsayımı: 130 °C’ye ısınan alüminyumda çelik gömleğin gevşememesi için gereken değerin biraz üstü.;Assumption of the app: a little more than a steel liner needs to stay tight in aluminium at 130 °C.
+thermal_in_ring_held;Dış bilezikte durdurucu;Stop on the outer ring
+thermal_help_ring_held;Dış bilezik sıcakta gevşerse yuvasında yavaşça dönebilir ve yuvayı aşındırır. Bir pim ya da kanal bunu önler. Böyle bir durdurucu varsa gevşeme tek başına sorun olmaz.;If the outer ring comes loose when hot, it can turn slowly in its seat and wear it. A pin or a slot prevents this. With such a stop, a loose ring alone is not a problem.
+thermal_src_ring_held;Tasarımdan alınca gömlekli yuvada “Var” gelir.;Taken from the design it is “Yes” for a seat with a liner.
+thermal_in_room_mm;Serbest rulmanda kayma payı;Slide room in free bearing
+thermal_help_room_mm;Her mil bir rulmanla eksen boyunca sabitlenir. Diğer rulman milin uzamasına izin verir. Buraya milin o rulmanda her iki yana ne kadar kayabildiğini gir. Rulmanın kataloğunda s harfiyle yazar.;One bearing holds each shaft along its axis. The other one lets the shaft grow. Enter how far the shaft may slide in that bearing to each side. The catalogue of the bearing gives it as s.
+thermal_src_room_mm;SKF, silindirik makaralı rulmanlar kataloğu: 55–65 mm delikli NU rulmanlarda 0,5–3,6 mm. Varsayılan değer bunların en küçüğü.;SKF, cylindrical roller bearings catalogue: 0.5 to 3.6 mm for NU bearings of 55 to 65 mm bore. The default value is the smallest of them.
+thermal_in_Tgear_C;Dişli ve mil çeliğinin sınırı;Gear and shaft steel limit
+thermal_help_Tgear_C;Bu sıcaklığın üstünde çelik yumuşar ve dişin yüzeyi dayanımını yitirir. Üreticinin menevişleme sıcaklığından gelir.;Above this temperature the steel softens and the surface of the tooth loses its strength. It comes from the tempering temperature the maker gives.
+thermal_src_Tgear_C;Malzeme kataloğu: Pyrowear 53, 200 °C (Carpenter Technology).;Material catalogue: Pyrowear 53, 200 °C (Carpenter Technology).
+thermal_in_Tring_C;Halka dişli çeliğinin sınırı;Limit of the ring gear steel
+thermal_help_Tring_C;Halka dişli başka bir çeliktendir ve nitrürlenir. Bu çelik daha yüksek sıcaklığa dayanır.;The ring gear is made of another steel and is nitrided. This steel bears a higher temperature.
+thermal_src_Tring_C;Malzeme kataloğu: 32CrMoV13, 450 °C (Aubert & Duval).;Material catalogue: 32CrMoV13, 450 °C (Aubert & Duval).
+thermal_in_Tbrg_C;Rulmanın sınırı;Limit of the bearings
+thermal_help_Tbrg_C;Bu sıcaklığın üstünde standart bir rulmanın bilezikleri ölçüsünü yitirir. Isıya dayanıklı çelikten (M50) yapılmış uçak rulmanlarında daha yüksek bir değer gir.;Above this temperature the rings of a standard bearing change their size. For aircraft bearings of heat-resistant steel (M50) enter a higher value.
+thermal_src_Tbrg_C;Schaeffler medias: pirinç kafesli silindirik makaralı rulmanlar, −30 ile 150 °C.;Schaeffler medias: cylindrical roller bearings with a brass cage, −30 to 150 °C.
+thermal_in_Tcase_C;Gövde alaşımının sınırı;Limit of the housing alloy
+thermal_help_Tcase_C;Bu sıcaklığın üstünde uzun süre kalan alüminyum döküm yaşlanır ve dayanımı düşer.;Cast aluminium that stays above this temperature for long ages and loses strength.
+thermal_src_Tcase_C;Malzeme kataloğu: A357-T6, 150 °C.;Material catalogue: A357-T6, 150 °C.
+thermal_in_Toil_C;Yağın sınırı;Limit of the oil
+thermal_help_Toil_C;Yağ bu sıcaklığın üstünde bozulur ve tortu bırakır. Boş bırakırsan yağın üreticisinin değeri kullanılır.;Above this temperature the oil breaks down and leaves deposits. If you leave it empty, the value of the maker of the oil is used.
+thermal_src_Toil_C;Boş alanda MIL-PRF-23699 için 204 °C (Mobil Jet Oil II), MIL-PRF-7808 için 176 °C (Mobil Avrex S Turbo 256).;With an empty field 204 °C for MIL-PRF-23699 (Mobil Jet Oil II) and 176 °C for MIL-PRF-7808 (Mobil Avrex S Turbo 256).
+thermal_in_Tscuff_C;Yenme sıcaklığı;Scuffing temperature
+thermal_help_Tscuff_C;Yenme (scuffing), yağ filmi yırtılınca dişlerin bir an birbirine kaynayıp kopmasıdır. Dişler arasındaki sıcaklık bu değere gelirse dişlilerin yarısında yenme görülür. Boş bırakırsan yağın değeri kullanılır.;Scuffing means that the oil film breaks and the teeth weld and tear for an instant. When the temperature between the teeth reaches this value, half of the gears scuff. If you leave it empty, the value of the oil is used.
+thermal_src_Tscuff_C;Boş alanda MIL-PRF-23699 için 218 °C, MIL-PRF-7808 için 204 °C (Errichello, Gear Technology 05/1991, Tablo 2).;With an empty field 218 °C for MIL-PRF-23699 and 204 °C for MIL-PRF-7808 (Errichello, Gear Technology 05/1991, Table 2).
+thermal_in_Ra_um;Diş yanağının pürüzlülüğü;Roughness of the tooth flanks
+thermal_help_Ra_um;Dişlerin temas eden yüzeyinin ortalama pürüzlülüğü (Ra). Pürüzlü yüzey daha çok sürtünür ve dişlerin arası daha çok ısınır.;The mean roughness (Ra) of the surfaces of the teeth that touch. A rough surface has more friction, and the contact gets hotter.
+thermal_src_Ra_um;Uygulamanın varsayımı: taşlanmış diş.;Assumption of the app: a ground tooth.
+thermal_in_tip_relief;Diş ucu düzeltmesi;Tip relief
+thermal_help_tip_relief;Dişin ucu birkaç mikrometre inceltilir. O zaman diş temasa girerken yükü birden değil, yavaşça alır. Dişlerin en çok kaydığı yerde yük azaldığı için temas daha az ısınır.;The tip of the tooth is made a few micrometres thinner. The tooth then takes the load slowly and not at once as it comes into contact. The load is lower where the teeth slide most, so the contact stays cooler.
+thermal_src_tip_relief;Uygulamanın varsayımı: yüksek hızlı uçak dişlilerinde diş ucu düzeltilir.;Assumption of the app: fast aircraft gears have tip relief.
+thermal_in_Tref_C;Kayıpların yağ sıcaklığı;Oil temperature of the losses
+thermal_help_Tref_C;Noktalar tablosundaki ısılar bu yağ sıcaklığı için yazılmıştır. Uygulama onları gerçek yağ sıcaklığına kendisi taşır.;The heats in the table of places are written for this oil temperature. The app converts them to the actual oil temperature itself.
+thermal_src_Tref_C;Tasarımdan alınca giren ve çıkan yağın ortalaması gelir.;Taken from the design it is the mean of the oil that comes in and goes out.
+thermal_in_nodes;Noktalar;Places
+thermal_help_nodes;Dişli kutusu, her birinin tek sıcaklığı olan noktalara bölünür. Her satır bir noktadır. Isı sütunları o noktada azami sürekli güçte doğan ısıyı gösterir. “Rulman yükü, diğer” sütunu, torka bağlı olmayan yükün ısısıdır. Pervanenin ağırlığı ve planetlerin merkezkaç kuvveti böyle yüklerdir. Son beş sütun noktanın kesitteki yeridir ve yalnız çizimde kullanılır. Kaymalı yatak, planet rulmanının başka bir türüdür. Mili bilya yerine ince bir yağ filmi taşır.;The gearbox is divided into places with one temperature each. Every row is a place. The heat columns show the heat made there at the maximum continuous power. “Bearing load, other” is the heat of the load that does not follow the torque. The weight of the propeller and the centrifugal force of the planets are such loads. The last five columns are its place in the section and are used only in the drawing. A plain bearing is another kind of planet bearing. A thin oil film carries the shaft instead of balls or rollers.
+thermal_src_nodes;Tasarımdan alınca parça planı ve verim hesabı doldurur. Alandaki tablo bir örnektir.;Taken from the design the part plan and the efficiency calculation fill it. The table in the field is an example.
+thermal_in_links;Isı yolları;Heat paths
+thermal_help_links;Her satır, aralarında ısı geçen iki noktayı bağlar. Satır numaraları “Noktalar” tablosunundur.;Every row joins two places between which heat flows. The row numbers are those of the table “Places”.
+thermal_src_links;Tasarımdan alınca parça planının ölçülerinden hesaplanır. Alandaki tablo bir örnektir.;Taken from the design it is calculated from the sizes of the part plan. The table in the field is an example.
+thermal_in_oilways;Yağ yolları;Oil paths
+thermal_help_oilways;Her satır, bir noktadan çıkıp bir parçayı yalayan ve başka bir noktaya giden yağdır. Yağ bir parçayı yalamıyorsa o sütun 0 olur.;Every row is oil that leaves one place, washes a part and goes to another place. The column is 0 when the oil washes no part.
+thermal_src_oilways;Tasarımdan alınca yağlama hesabının debileri gelir. Alandaki tablo bir örnektir.;Taken from the design it holds the flows of the lubrication calculation. The table in the field is an example.
+thermal_in_pairs;Dişli çiftleri;Gear pairs
+thermal_help_pairs;Diş boşluğu ve yenme bu tablodan hesaplanır. Sıcaklıklar “Noktalar” tablosunun satırlarından alınır.;Backlash and scuffing are calculated from this table. The temperatures come from the rows of the table “Places”.
+thermal_src_pairs;Ölçüler tasarımdan. Diş kalınlığı ve eksen aralığı toleransları önceki T700 çalışmasından, uygulamanın varsayımı.;The sizes come from the design. The tolerances of the tooth thickness and the centre distance come from the earlier T700 study, an assumption of the app.
+thermal_in_bearings;Rulmanlar;Bearings
+thermal_help_bearings;Rulmanda kalan boşluk ve geçmeler bu tablodan hesaplanır. Boşluk sütunlarını boş bırakırsan seçtiğin boşluk sınıfı kullanılır.;The clearance left in the bearings and their fits are calculated from this table. If you leave the clearance columns empty, the clearance class you chose is used.
+thermal_src_bearings;Çaplar tasarımdan. Geçmeler JTEKT, Tablo 9-4 ve 9-5’in önerdiği tolerans sınıflarından.;The diameters come from the design. The fits come from the tolerance classes JTEKT recommends in Tables 9-4 and 9-5.
+thermal_in_shafts;Miller;Shafts
+thermal_help_shafts;Milin ısınınca ne kadar uzadığı bu tablodan hesaplanır. Mesafe, milin sabit rulmanıyla en uzaktaki serbest rulmanı arasındadır.;How much a shaft grows when it warms up is calculated from this table. The span lies between its fixed bearing and the free bearing farthest away.
+thermal_src_shafts;Tasarımdan alınca parça planının rulman yerleri gelir. Alandaki tablo bir örnektir.;Taken from the design it holds the bearing places of the part plan. The table in the field is an example.
+thermal_src_range;Aralık yalnız yazım yanlışlarını yakalar.;The range only catches typing errors.
+thermal_set_label;%s: bütün dişli kutusu;%s: the whole gearbox
+thermal_fault_empty_msg;“%s” tablosunda okunabilir satır yok. Sıcaklıkların etkisi bu tablo olmadan hesaplanamaz.;The table “%s” has no row that can be read. Without it the effect of the temperatures cannot be calculated.
+thermal_fault_empty_action;“%s” tablosunu doldur ya da değerleri tasarımdan al.;Fill in the table “%s” or take the values from the design.
+thermal_fault_row_msg;“%s” tablosunun %s. satırında bir hata ya da boşluk var. Satır okunamadığı için hesap yapılamadı.;The table “%s” has a mistake or a gap in row %s. The row cannot be read, so nothing was calculated.
+thermal_fault_row_action;“%s” tablosunun %s. satırında boş hücreleri doldur. Ölçü ve ısıları eksi yazma. Satır numaraları “Noktalar” tablosunda bulunmalı.;Fill the empty cells of the table “%s” in row %s. Enter sizes and heats that are not negative. Use row numbers of the table “Places”.
+thermal_fault_node_missing_msg;“%s” tablosunda “%s” satırı yok. Isının nereye gittiği bu satır olmadan bulunamaz.;The table “%s” has no row “%s”. Without it the app cannot tell where the heat goes.
+thermal_fault_node_missing_action;“%s” tablosuna “%s” satırını ekle ya da değerleri tasarımdan al.;Add to the table “%s” the row “%s”, or take the values from the design.
+thermal_floating_msg;Şu noktalara hiçbir ısı yolu gitmiyor: %s. Sıcaklıkları bu yüzden bulunamaz.;No heat path leads to these places: %s. Their temperatures cannot be found.
+thermal_floating_action;“%s” tablosuna, bu noktaları komşularına bağlayan satırlar ekle.;Add rows to the table “%s” that join these places to their neighbours.
+thermal_flow_msg;Şu noktalardan, giren yağdan çok yağ çıkıyor: %s. Bu yağın nereden geldiği belli değil.;More oil leaves these places than reaches them: %s. It is not clear where this oil comes from.
+thermal_flow_action;“%s” tablosunda bu noktalara giren debiyi artır. Giren ve çıkan yağ eşit olmalı.;Raise the flow into these places in the table “%s”. The oil that comes in and goes out must be equal.
+thermal_reason_inputs;Hesaplanamadı, çünkü şu girdiler eksik ya da yanlış: %s.;Not calculated, because these inputs are missing or wrong: %s.
+thermal_reason_none_play;Tabloda rulman yok.;The table holds no bearing.
+thermal_reason_none_inner_fit;Tabloda mile geçen rulman yok.;The table holds no bearing on a shaft.
+thermal_reason_none_outer_fit;Tabloda makaralı rulman yok.;The table holds no roller bearing.
+thermal_reason_none_seat;Tabloda gövdeye oturan rulman yok.;The table holds no bearing in the housing.
+thermal_reason_none_backlash;Tabloda dişli çifti yok.;The table holds no gear pair.
+thermal_reason_none_float;Tabloda mil yok.;The table holds no shaft.
+thermal_reason_none_gear_temper;Tabloda dişli ya da mil yok.;The table holds no gear and no shaft.
+thermal_reason_none_bearing_temp;Tabloda rulman yok.;The table holds no bearing.
+thermal_reason_none_housing_age;Tabloda gövde yok.;The table holds no housing.
+thermal_reason_none_oil_limit;Tabloda yağ yok.;The table holds no oil.
+thermal_reason_none_scuffing;Tabloda dişli çifti yok.;The table holds no gear pair.
+thermal_reason_flash;“%s” için dişler arasındaki sıcaklık hesaplanamadı, çünkü dişli çiftinin ölçüleri bir temas yolu vermiyor.;The temperature between the teeth of “%s” could not be calculated, because the sizes of the gear pair give no path of contact.
+thermal_check_play;Rulmanlarda boşluk kalıyor;Clearance left in the bearings
+thermal_check_backlash;Dişler arasında boşluk kalıyor;Backlash left between the teeth
+thermal_check_inner_fit;İç bilezikler milde sıkı kalıyor;Inner rings stay tight on the shafts
+thermal_check_outer_fit;Dış bilezikler yuvada fazla gevşemiyor;Outer rings do not get too loose
+thermal_check_liner;Gömlekler gövdede sıkı kalıyor;Liners stay tight in the housing
+thermal_check_float;Millerin uzayacak yeri var;Room for the shafts to grow
+thermal_check_gear_temper;Dişli ve mil çeliği yumuşamıyor;Steel of gears and shafts does not soften
+thermal_check_bearing_temp;Rulmanların sıcaklığı;Temperature of the bearings
+thermal_check_housing_age;Gövdenin sıcaklığı;Temperature of the housing
+thermal_check_oil_limit;Yağın sıcaklığı;Temperature of the oil
+thermal_check_scuffing;Dişlerde yenme tehlikesi;Risk of scuffing on the teeth
+thermal_check_balance;Isı dengesi;Heat balance
+thermal_not_converged;Kayıplar ile yağ sıcaklığı birbirine uyacak kadar yaklaşmadı.;The losses and the oil temperature did not settle on common values.
+thermal_pass_balance;Doğan ısı ile yağa ve havaya giden ısı birbirini tutuyor.;The heat made agrees with the heat that leaves with the oil and into the air.
+thermal_balance_msg;Giren ısı ile çıkan ısı birbirini tutmuyor. Fark yüzde %s. Sıcaklıklara güvenilemez.;The heat that comes in and the heat that goes out do not agree. They differ by %s percent. The temperatures cannot be trusted.
+thermal_balance_action;Noktalar ve yollar tablolarını kontrol et. Yağ debisi çok küçükse onu artır.;Look for typing errors in the tables of places and paths. If the oil flow is very small, raise it.
+thermal_why_gear_temper;Bu sıcaklığın üstünde çelik yumuşar ve diş yüzeyi çabuk aşınır.;Above this temperature the steel softens and the surface of the teeth wears quickly.
+thermal_why_bearing_temp;Bu sıcaklığın üstünde standart rulmanın bilezikleri ölçüsünü yitirir ve boşluğu bozulur.;Above this temperature the rings of a standard bearing change their size and the clearance goes wrong.
+thermal_why_housing_age;Alüminyum döküm bu sıcaklığın üstünde yaşlanır ve dayanımı düşer.;Cast aluminium ages above this temperature and loses strength.
+thermal_why_oil_limit;Yağ bu sıcaklığın üstünde bozulur ve tortu bırakır.;Above this temperature the oil breaks down and leaves deposits.
+thermal_why_scuffing;Bu sıcaklığın üstünde yağ filmi yırtılabilir ve dişler bir an birbirine kaynayıp kopar.;Above this temperature the oil film may break, and the teeth weld and tear for an instant.
+thermal_finding_gear_temper;“%s” fazla ısınıyor. Sıcaklığı %s °C çıktı, en çok %s °C olabilir. %s Bu sıcaklığın üstünde çelik yumuşar ve diş yüzeyi çabuk aşınır.;“%s” gets too hot. Its temperature is %s °C and may be at most %s °C. %s Above this temperature the steel softens and the surface of the teeth wears quickly.
+thermal_finding_bearing_temp;“%s” fazla ısınıyor. Sıcaklığı %s °C çıktı, en çok %s °C olabilir. %s Bu sıcaklığın üstünde standart rulmanın bilezikleri ölçüsünü yitirir ve boşluğu bozulur.;“%s” gets too hot. Its temperature is %s °C and may be at most %s °C. %s Above this temperature the rings of a standard bearing change their size and the clearance goes wrong.
+thermal_finding_housing_age;“%s” fazla ısınıyor. Sıcaklığı %s °C çıktı, en çok %s °C olabilir. %s Alüminyum döküm bu sıcaklığın üstünde yaşlanır ve dayanımı düşer.;“%s” gets too hot. Its temperature is %s °C and may be at most %s °C. %s Cast aluminium ages above this temperature and loses strength.
+thermal_finding_oil_limit;“%s” fazla ısınıyor. Sıcaklığı %s °C çıktı, en çok %s °C olabilir. %s Yağ bu sıcaklığın üstünde bozulur ve tortu bırakır.;“%s” gets too hot. Its temperature is %s °C and may be at most %s °C. %s Above this temperature the oil breaks down and leaves deposits.
+thermal_finding_scuffing;“%s” yenme tehlikesinde. Dişlerin arası %s °C’ye çıkıyor, en çok %s °C olabilir. %s Bu sıcaklığın üstünde yağ filmi yırtılabilir ve dişler bir an birbirine kaynayıp kopar.;“%s” is at risk of scuffing. The contact between the teeth reaches %s °C and may be at most %s °C. %s Above this temperature the oil film may break, and the teeth weld and tear for an instant.
+thermal_unsure_heat;“%s” için sonuç kesin değil. Orta katsayılarla %s °C, en kötü katsayılarla %s °C çıkıyor. En çok %s °C olabilir. Denemede ölçülecek yer: %s.;The result for “%s” is not certain. It is %s °C with the middle coefficients and %s °C with the worst ones. It may be at most %s °C. The place to measure in a test: %s.
+thermal_unsure_item;Bu tasarımda kesin değil. Orta katsayılarla %s %s çıkıyor ve yetiyor, en kötü katsayılarla yetmiyor. Denemede ölçülecek yer: %s.;This is not certain in this design. With the middle coefficients it is %s %s, which is enough. With the worst ones it is not. The place to measure in a test: %s.
+thermal_pass_gear_temper;Sınıra en yakın yer “%s”. En kötü katsayılarla %s °C’ye çıkıyor. %s;The place closest to its limit is “%s”. It reaches %s °C with the worst coefficients. %s
+thermal_pass_bearing_temp;En sıcak yer “%s”. En kötü katsayılarla %s °C’ye çıkıyor. %s;The hottest place is “%s”. It reaches %s °C with the worst coefficients. %s
+thermal_pass_housing_age;En sıcak yer “%s”. En kötü katsayılarla %s °C’ye çıkıyor. %s;The hottest place is “%s”. It reaches %s °C with the worst coefficients. %s
+thermal_pass_oil_limit;En sıcak yer “%s”. En kötü katsayılarla %s °C’ye çıkıyor. %s;The hottest place is “%s”. It reaches %s °C with the worst coefficients. %s
+thermal_pass_scuffing;En sıcak temas “%s”. Dişlerin arası en kötü katsayılarla %s °C’ye çıkıyor. %s;The hottest contact is “%s”. It reaches %s °C between the teeth with the worst coefficients. %s
+thermal_cooler;“%s” değerini düşür, en çok %s °C olsun. Yağ debisini yarı yarıya artırmak bu yeri yaklaşık %s K soğutur.;Lower “%s” to at most %s °C. One and a half times the oil flow cools this place by about %s K.
+thermal_cooler_air;Yağı soğutmak burada tek başına yetmez, çünkü soğutucu yağı dış havadan (%s °C) daha soğuk yapamaz. Yağ debisini yarı yarıya artırmak bu yeri yaklaşık %s K soğutur. O zaman “%s” değerini büyüt.;Cooler oil alone is not enough here, because a cooler cannot make the oil colder than the outside air (%s °C). One and a half times the oil flow cools this place by about %s K. For that raise “%s”.
+thermal_action_bearing_temp;Isıya dayanıklı çelikten (M50) bir uçak rulmanı da seçebilirsin. O zaman rulmanın sınırını yükselt.;You can also choose an aircraft bearing of heat-resistant steel (M50). Then raise the limit of the bearings.
+thermal_action_scuffing;Diş ucunu hafifçe inceltmek ya da yüzeyi parlatmak da temasın ısınmasını azaltır. O zaman “Diş ucu düzeltmesi” ve “Diş yanağının pürüzlülüğü” girdilerini değiştir.;Tip relief or a polished surface also lowers the temperature of the contact. Then change “Tip relief” and “Roughness of the tooth flanks”.
+thermal_range_item;Katsayıların belirsizliğiyle %s ile %s %s arasında.;Between %s and %s %s with the uncertainty of the coefficients.
+thermal_range_heat;Katsayıların belirsizliğiyle %s ile %s °C arasında.;Between %s and %s °C with the uncertainty of the coefficients.
+thermal_alike;Aynı durumdaki diğerleri: %s.;The same holds for: %s.
+thermal_class_enough;“%s” sınıfının boşluğu bütün rulmanlara yeter.;The clearance of the class “%s” is enough for every bearing.
+thermal_class_none;Hazır sınıfların en büyüğü olan C4 bile bütün rulmanlara yetmez. Giren yağın sıcaklığını düşür ya da mil için daha gevşek bir geçme seç.;Even C4, the largest of the common classes, is not enough for every bearing. Cool the oil at the inlet or choose a lighter fit on the shaft.
+thermal_outer_action;Yuvaya çelik gömlek koy ve “%s” değerini gir. Bilezik yine gevşerse onu bir pim ya da kanalla tut ve “%s” seçimini değiştir.;Put a steel liner into the seat and enter “%s”. If the ring still comes loose, hold it with a pin or a slot and change “%s”.
+thermal_outer_held;“%s” sıcakta yuvasında %s µm gevşiyor. Bileziği pim ya da kanal tuttuğu için yuvasında dönmez.;“%s” gets %s µm loose in its seat when hot. A pin or a slot holds the ring, so it does not turn in its seat.
+thermal_when_takeoff;Bu, kalkış gücünde ve parçalar ısındıktan sonradır.;This is at take-off power once the parts are warm.
+thermal_when_continuous;Bu, azami sürekli güçte ve parçalar ısındıktan sonradır.;This is at the maximum continuous power once the parts are warm.
+thermal_when_cruise;Bu, seyirde ve parçalar ısındıktan sonradır.;This is in cruise once the parts are warm.
+thermal_when_idle;Bu, yer rölantisinde ve parçalar ısındıktan sonradır.;This is at ground idle once the parts are warm.
+thermal_when_soak;Bu, motor çalışmadan önce %s °C’dedir.;This is at %s °C before the engine starts.
+thermal_when_warming;Bu, soğuk kalkıştan önce rölantide ısınırken %s. dakikadadır.;This is in minute %s of the idle that warms the oil before a cold start.
+thermal_when_start_s;Bu, soğuk kalkışta güç verildikten %s saniye sonradır.;This is %s seconds after the power is set in a cold start.
+thermal_when_start;Bu, soğuk kalkışta güç verildikten %s dakika sonradır.;This is %s minutes after the power is set in a cold start.
+thermal_m_node;En sıcak olduğu an: %s. Katsayıların belirsizliğiyle %s ile %s °C arasında. Sınırı %s °C.;Hottest at: %s. Between %s and %s °C with the uncertainty of the coefficients. Its limit is %s °C.
+thermal_m_feed;Girdi. Soğutucu bu sıcaklığı tutar.;Input. The cooler holds this temperature.
+thermal_m_hot;Bilinen sapma: UH-60A helikopterinde bu dişli tam torkta ölçülenden %s K sıcak çıktı. Gerçek sıcaklık bu kadar düşük olabilir.;Known bias: in the UH-60A helicopter this gear came out %s K hotter than measured at full torque. The real temperature may be that much lower.
+thermal_m_bias;Bilinen sapma: UH-60A helikopterinde planet rulmanı bu yöntemle ölçülenden 2–6 K soğuk çıktı. Gerçek sıcaklık bu kadar yüksek olabilir.;Known bias: for the planet bearing of the UH-60A helicopter this method gave 2 to 6 K less than measured. The real temperature may be that much higher.
+thermal_bias_added;Bu değere, planet rulmanının bilinen sapması için 7 K eklendi.;This value holds 7 K for the known bias of the planet bearing.
+thermal_m_item;Orta katsayılarla en kötü değer. %s En kötü katsayılarla %s %s. %s;The worst value with the middle coefficients. %s With the worst coefficients %s %s. %s
+thermal_row_backlash;Kalan diş boşluğu, %s;Backlash left, %s
+thermal_row_play;Kalan rulman boşluğu, %s;Clearance left, %s
+thermal_row_inner_fit;İç bileziğin mildeki sıkılığı, %s;Tightness of the inner ring, %s
+thermal_row_outer_fit;Dış bileziğin yuvadaki boşluğu, %s;Gap of the outer ring in its seat, %s
+thermal_row_seat;Gömleğin gövdedeki sıkılığı, %s;Tightness of the liner, %s
+thermal_row_float;Milin serbest rulmanda kayması, %s;Slide in the free bearing, %s
+thermal_row_flash;Dişler arasındaki ani ısınma, %s;Flash temperature between the teeth, %s
+thermal_row_contact;Dişler arasındaki sıcaklık, %s;Contact temperature between the teeth, %s
+thermal_m_flash;Blok bağıntısı. Temas çizgisinin her milimetresi en çok %s N taşır, kayma hızı en çok %s m/s olur. Kalın yağ filminde sürtünme katsayısı %s. İnce filmde ısınma %s K’ye çıkar (katsayı %s).;Blok’s relation. Each millimetre of the contact line carries at most %s N. The sliding speed is at most %s m/s. A full oil film has a coefficient of friction of %s here. With a thin film the flash rises to %s K (coefficient %s).
+thermal_m_contact;Dişlerin sıcaklığı ile ani ısınmanın toplamı. Bu sıcaklıkta yenme olasılığı yüzde %s. En kötü katsayılar ve ince yağ filmiyle %s °C çıkar, olasılık yüzde %s olur.;The temperature of the teeth plus the flash. The probability of scuffing at this temperature is %s percent. With the worst coefficients and a thin oil film it is %s °C, and the probability %s percent.
+thermal_row_loss;Doğan ısı;Heat made
+thermal_m_loss;Bütün kayıpların toplamı. An: %s.;All losses together. Point: %s.
+thermal_row_cause;Isının kaynağı: %s;Source of the heat: %s
+thermal_m_cause;Verim hesabının bağıntılarıyla. An: %s.;With the relations of the efficiency calculation. Point: %s.
+thermal_row_w;Yağın her derecede taşıdığı ısı;Heat the oil carries per degree
+thermal_m_w;Yağın kütle debisi çarpı özgül ısısı. An: %s.;Mass flow of the oil times its specific heat. Point: %s.
+thermal_m_term_play;Şu rulmanın boşluğunu veren terimlerden biri: %s. Orta katsayılarla.;One of the terms of the clearance of this bearing: %s. With the middle coefficients.
+thermal_m_term_backlash;Şu çiftin diş boşluğunu veren terimlerden biri: %s. Orta katsayılarla.;One of the terms of the backlash of this pair: %s. With the middle coefficients.
+thermal_row_oil;Isının yağla giden bölümü;Share of the heat the oil carries
+thermal_m_oil;Kalanı gövdeden dış havaya geçer. An: %s.;The rest goes from the housing into the outside air. Point: %s.
+thermal_headline_none;Kalan en küçük boşluk;Smallest clearance left
+thermal_headline_play;Kalan en küçük rulman boşluğu;Smallest bearing clearance left
+thermal_headline_backlash;Kalan en küçük diş boşluğu;Smallest backlash left
+thermal_summary_none;Sıcaklıklar hesaplanamadı. Şu girdileri düzelt: %s.;The temperatures could not be calculated. Correct these inputs: %s.
+thermal_summary_pass;Boşluklar, geçmeler ve malzemeler bu sıcaklıklara dayanıyor.;Clearances, fits and materials stand these temperatures.
+thermal_summary_finding;Bu sıcaklıklarda bazı kontroller uygun değil. Nedeni ve çaresi uyarılarda.;Some checks fail at these temperatures. The warnings tell why and what to do.
+thermal_summary_not_evaluated;Bazı kontroller yapılamadı. Nedeni uyarılarda.;Some checks could not be made. The warnings tell why.
+thermal_data_section_note;Kesit çiziminin parçaları. Yükseklik ve z, pervane eksenine ve arka yüze göredir. Yarıçaplar parçanın kendi eksenindendir.;The parts of the section drawing. Height and z are measured from the propeller axis and the rear face. The radii are from the axis of the part.
+thermal_liner_name;Gömlek: %s;Liner: %s
+thermal_summary;En sıcak yer: %s, %s °C (en kötü katsayılarla %s °C). En sıcak an: %s. Karterdeki yağ %s °C’ye ısınıyor.;Hottest place: %s, %s °C (%s °C with the worst coefficients). Hottest moment: %s. The oil in the sump warms to %s °C.
+thermal_summary_play;Boşluğu en çok azalan yer: %s.;The place that loses most of its clearance: %s.
+thermal_summary_backlash;Boşluğu en çok azalan yer: %s.;The place that loses most of its clearance: %s.
+thermal_fig_map_title;Kesitte sıcaklıklar: %s. Dişlerin altında aralık yazar;Temperatures in the section: %s. The range stands below that of the teeth
+thermal_fig_map_x;Pervane ekseni boyunca z [mm];Along the propeller axis z [mm]
+thermal_fig_map_y;Yükseklik y [mm];Height y [mm]
+thermal_fig_map_bar;Sıcaklık [°C];Temperature [°C]
+thermal_fig_range_title;Her parçanın sıcaklığı ve belirsizliği;Temperature of each part and its uncertainty
+thermal_fig_range_x;Sıcaklık [°C];Temperature [°C]
+thermal_fig_range_band;En düşük ve en yüksek;Lowest and highest
+thermal_fig_range_mid;Orta katsayılarla;Middle coefficients
+thermal_fig_range_limit;Sınır;Limit
+thermal_fig_range_oil;Giren yağ;Oil at the inlet
+thermal_fig_heat_title;Isı nereden geliyor, nereye gidiyor?;Where the heat comes from and where it goes
+thermal_fig_heat_y;Isı [kW];Heat [kW]
+thermal_fig_heat_mesh;Diş sürtünmesi;Tooth friction
+thermal_fig_heat_load;Rulmanların yükü;Load of the bearings
+thermal_fig_heat_drag;Rulmanlarda yağ direnci;Oil drag in the bearings
+thermal_fig_heat_wind;Hava sürtünmesi;Windage
+thermal_fig_heat_film;Kaymalı yataklar;Plain bearings
+thermal_fig_heat_oil;Yağla soğutucuya;To the cooler with the oil
+thermal_fig_heat_air;Gövdeden havaya;From the housing to the air
+thermal_fig_heat_in;Doğan ısı;Heat made
+thermal_fig_heat_out;Giden ısı;Heat that leaves
+thermal_fig_start_title;Soğuk kalkışta sıcaklıklar;Temperatures in a cold start
+thermal_fig_time;Motor çalıştıktan sonra geçen süre [min];Time after the engine starts [min]
+thermal_fig_start_y;Sıcaklık [°C];Temperature [°C]
+thermal_fig_start_go;Kalkış gücü;Take-off power
+thermal_fig_play_title;Soğuk kalkışta kalan boşluklar;Clearances left in a cold start
+thermal_fig_play_y;Montajdaki en küçük boşluğun kalan bölümü [%];Share of the smallest mounting clearance left [%]
+thermal_fig_play_warm;Sıcak çalışırken;Warm running
+thermal_fig_play_zero;Boşluk bitti;No clearance left
+thermal_data_row;Satır;Row
+thermal_data_place;Yer;Place
+thermal_data_mid;%s, orta;%s, middle
+thermal_data_lo;%s, en düşük;%s, lowest
+thermal_data_hi;%s, en yüksek;%s, highest
+thermal_data_temperatures;Bütün sıcaklıklar;All temperatures
+thermal_data_temperatures_note;Her nokta için, her işletme noktasında orta katsayılarla bulunan sıcaklık ve belirsizliğin iki ucu verilir. Dişli kutusunun ısıl ağından hesaplandı.;For each place the temperature with the middle coefficients at every operating point and the two ends of its uncertainty. Calculated with the thermal network of the gearbox.
+thermal_data_clearances;Boşluklar ve geçmeler;Clearances and fits
+thermal_data_clearances_note;Tabloda sıcaklıkların etkilediği her boşluk ve geçme var. Değerler, bütün işletme noktalarının ve soğuk kalkışın en kötüsüdür.;Every clearance and fit the temperatures act on, the worst of all operating points and the cold start.
+thermal_data_what;Kontrol;Check
+thermal_data_value_mid;Orta katsayılarla;Middle coefficients
+thermal_data_value_best;En iyi katsayılarla;Best coefficients
+thermal_data_value_worst;En kötü katsayılarla;Worst coefficients
+thermal_data_limit;Sınır;Limit
+thermal_data_unit;Birim;Unit
+thermal_data_when;Ne zaman;When
+thermal_data_start;Soğuk kalkış;Cold start
+thermal_data_start_note;Tablo, bütün noktaların sıcaklığını soğuk geceden kalkışın sonuna kadar gösterir. Katsayılar orta değerdedir.;The temperature of every place from the cold night to the end of the take-off, with the middle coefficients.
+thermal_data_time;Süre;Time
+thermal_howto_1;Bu sayfa iki soruyu yanıtlar: Dişli kutusunun hangi parçası ne kadar ısınıyor? Bu sıcaklık parçalara ne yapıyor?;This page answers two questions: How hot does each part of the gearbox get? What does that temperature do to the parts?
+thermal_howto_2;Önce “Tasarımdan al” düğmesine bas. Uygulama seçilen tasarımın ölçülerini, kayıplarını ve yağ debilerini tablolara yazar.;First press “Take from the design”. The app writes the sizes, the losses and the oil flows of the chosen design into the tables.
+thermal_howto_3;Sonra “Hesapla” düğmesine bas. Uygulama kalkışı, azami sürekli gücü, yer rölantisini ve soğuk bir gecenin ardından kalkışı hesaplar.;Then press “Compute”. The app calculates the take-off, the maximum continuous power, the ground idle and a take-off after a cold night.
+thermal_howto_4;İlk çizim sıcaklıkları kesit üzerinde renkle gösterir. İkinci çizim her parçanın sıcaklığını, belirsizliğini ve sınırını yan yana koyar.;The first drawing shows the temperatures as colours in the section. The second one puts the temperature, the uncertainty and the limit of every part side by side.
+thermal_howto_5;Isınan parça büyür. Mil gövdeden sıcaksa rulmanın içindeki boşluk küçülür. Boşluk biterse rulman sıkışır. Uyarılar böyle bir yeri, nedenini ve ne yapman gerektiğini söyler.;A warm part grows. When the shaft is hotter than the housing, the clearance inside the bearing shrinks. When none is left, the bearing jams. The warnings name such a place, the reason and what to do.
+thermal_howto_6;“Kesin değil” yazan bir uyarı şunu anlatır: Sonuç orta değerlerle uygun, en kötü değerlerle uygun değil. Uyarı, denemede hangi sıcaklığı ölçmen gerektiğini de söyler.;A warning that says “not certain” means this: The result passes with the middle values and fails with the worst ones. The warning also tells which temperature to measure in a test.
+thermal_howto_7;Bir öneriyi denemek için girdiyi değiştir ve yeniden hesapla. En çok işe yarayanlar giren yağın sıcaklığı, yağ debisi, boşluk sınıfı ve çelik gömlektir.;To try a remedy, change the input and compute again. The temperature of the oil at the inlet, the oil flow, the clearance class and the steel liner help most.
+thermal_sources_1;Yöntem: Changenet, Ville ve Velex, Gear Technology, Ocak/Şubat 2016. Dişli kutusu ısı alıp veren noktalara bölünür.;Method: Changenet, Ville and Velex, Gear Technology, January/February 2016. The gearbox is divided into places that exchange heat.
+thermal_sources_2;Isı geçiş katsayıları: NASA TP-2367, TP-2911, TM-107241 ve CR-159460, NIST IR 8263. Kaynağı olmayanlar uygulamanın varsayımıdır.;Heat transfer coefficients: NASA TP-2367, TP-2911, TM-107241 and CR-159460, NIST IR 8263. Those without a source are assumptions of the app.
+thermal_sources_3;Karşılaştırma: UH-60A helikopterinin ana dişli kutusunda ölçülen sıcaklıklar (NASA TP-2911, Şekil 10 ve 12). Tam torkta güneş dişli 16 K, halka dişli 21 K sıcak çıktı. İkisi de uygulamanın 15 K sınırının dışındadır. Yarım torkta fark 5 K ve 8 K’dir. Planet rulmanı 2–6 K soğuk çıktı. Gerçek halka dişli ısısının bir bölümünü gövdeye verir. Karşılaştırmada gövde yoktur.;Comparison: temperatures measured in the main gearbox of the UH-60A helicopter (NASA TP-2911, Figs. 10 and 12). At full torque the sun gear came out 16 K too hot and the ring gear 21 K. Both lie outside the limit of 15 K the app allows. At half torque the difference is 5 K and 8 K. The planet bearing came out 2 to 6 K too cold. The real ring gear gives part of its heat to the housing. The comparison has no housing.
+thermal_sources_4;Rulman boşluğu: JTEKT, Bearing knowledge 10-2. NSK, CAT. No. E728h, 3.3, 3.4 ve 4.2–4.5. Boşluk sınıfları: Schaeffler medias ve JTEKT, Tablo 10-8.;Bearing clearance: JTEKT, Bearing knowledge 10-2. NSK, CAT. No. E728h, 3.3, 3.4 and 4.2 to 4.5. Clearance classes: Schaeffler medias and JTEKT, Table 10-8.
+thermal_sources_5;Yenme: R. Errichello, Gear Technology, Mayıs/Haziran 1991. Yüzde 10 tehlike sınırı: C. H. Wink, Gear Technology, Kasım/Aralık 2012 (AGMA 925-A03).;Scuffing: R. Errichello, Gear Technology, May/June 1991. Limit of a 10 percent risk: C. H. Wink, Gear Technology, November/December 2012 (AGMA 925-A03).
+thermal_sources_6;Malzemelerin sınırları: uygulamanın malzeme kataloğu, üreticilerin veri sayfalarından. Yağların sınırları: Mobil Jet Oil II ve Mobil Avrex S Turbo 256 veri sayfaları.;Limits of the materials: the material catalogue of the app, from the data sheets of the makers. Limits of the oils: the data sheets of Mobil Jet Oil II and Mobil Avrex S Turbo 256.
+thermal_formula_1;\dot Q_{ij} = \frac{T_i - T_j}{R + 1/(h A)};\dot Q_{ij} = \frac{T_i - T_j}{R + 1/(h A)}
+thermal_formula_2;\dot Q_{oil} = s\,\dot m c_p \left(1 - e^{-h A/(s\,\dot m c_p)}\right)(T_{part} - T_{in});\dot Q_{oil} = s\,\dot m c_p \left(1 - e^{-h A/(s\,\dot m c_p)}\right)(T_{part} - T_{in})
+thermal_formula_3;C_i \frac{dT_i}{dt} = \dot Q_i + \sum_j \dot Q_{ji};C_i \frac{dT_i}{dt} = \dot Q_i + \sum_j \dot Q_{ji}
+thermal_formula_4;S = S_0 - S_i - S_a - S_n - \alpha D_i (T_i - T_o) - 2 \alpha D_w (T_w - T_o);S = S_0 - S_i - S_a - S_n - \alpha D_i (T_i - T_o) - 2 \alpha D_w (T_w - T_o)
+thermal_formula_5;\Delta j = 2 \sin\alpha_{wt} \cos\beta_b\,(a\,\alpha_0 \Delta T_0 - r_{w1} \alpha_1 \Delta T_1 - r_{w2} \alpha_2 \Delta T_2);\Delta j = 2 \sin\alpha_{wt} \cos\beta_b\,(a\,\alpha_0 \Delta T_0 - r_{w1} \alpha_1 \Delta T_1 - r_{w2} \alpha_2 \Delta T_2)
+thermal_formula_6;I = I_{20} - I_n + d\,(\alpha_i (T_i - 20) - \alpha_o (T_o - 20));I = I_{20} - I_n + d\,(\alpha_i (T_i - 20) - \alpha_o (T_o - 20))
+thermal_formula_7;T_B = T_M + \frac{0.8\,\mu X w\,|\sqrt{v_1} - \sqrt{v_2}|}{B \sqrt{b_H}};T_B = T_M + \frac{0.8\,\mu X w\,|\sqrt{v_1} - \sqrt{v_2}|}{B \sqrt{b_H}}
+thermal_formula_8;S_n = \frac{\rho\,\omega^2 D_i}{16 E} \left((3 + \nu)\,d^2 + (1 - \nu)\,D_i^2\right);S_n = \frac{\rho\,\omega^2 D_i}{16 E} \left((3 + \nu)\,d^2 + (1 - \nu)\,D_i^2\right)
+thermal_scope_1;Her nokta tek sıcaklıktadır. Bir dişlinin dişleri ile gövdesi, bir rulmanın iki bileziği ile makaraları ayrı noktalardır. Ara miller ana eksenlerin yanındaysa ilk çizim kesiti açarak gösterir.;Each place has one temperature. The teeth and the body of a gear, and the two rings and the rollers of a bearing, are places of their own. Where the intermediate shafts stand beside the main axes, the first drawing unfolds the section.
+thermal_scope_2;Kalkış gücü, parçalar tam ısınana kadar sürer. Gerçek kalkış birkaç dakikadır, bu yüzden parçalar bu kadar ısınmaz.;The take-off power is held until the parts are fully warm. A real take-off lasts a few minutes, so the parts stay cooler.
+thermal_scope_3;Isı geçiş katsayıları 2–10 kat belirsizdir. Uygulama her kontrolü bir kez orta değerlerle, bir kez de o kontrol için en kötü değerlerle yapar. En kötü hesapta bütün katsayılar aynı anda en kötü uçtadır. Gerçekte bu çok zordur. Bu yüzden en kötü sonuç bir sınırdır, beklenen değer değildir.;The heat transfer coefficients are uncertain by a factor of 2 to 10. The app makes every check once with the middle values and once with the values worst for that check. In the worst calculation all of them are at their worst end at once. This is very unlikely in practice. So the worst result is a bound and not the value to expect.
+thermal_scope_4;Isılar “Noktalar” tablosundan gelir. Başka güç, devir ve yağ sıcaklığında uygulama onları verim hesabının bağıntılarıyla değiştirir.;The heats come from the table “Places”. For another power, speed and oil temperature the app changes them with the relations of the efficiency calculation.
+thermal_scope_5;Soğuk kalkışta soğuk yağ memelerden daha az akar. 10,6 °C’de debinin yarısı geçer (T700 örneği). Giren yağ bir süre soğuyabilir, çünkü gövdeden dönen yağ daha soğuktur.;In a cold start less of the thick oil passes the jets. Half of the flow passes at 10.6 °C (T700 example). The oil at the inlet may get colder for a while, because the oil that comes back from the housing is colder.
+thermal_scope_6;Diş boşluğu, dişlilerin ve onları tutan parçanın ayrı ayrı genleşmesinden bulunur. Toleransların hepsi en kötü yöndedir. Güneş ve halka dişli ölçümle karşılaştırmada fazla sıcak çıktı. En kötü hesap bu yüzden halka dişliyi ve planeti tam torkta 8 K daha soğuk alır.;The backlash follows from the separate growth of the gears and of the part that holds them. All tolerances are at their worst. In the comparison with a measurement the sun and ring gears came out too hot. The worst case therefore takes the ring gear and the planet 8 K colder at full torque.
+thermal_scope_7;Yenme iki sürtünme katsayısıyla hesaplanır. Orta sonuç kalın yağ filmini, en kötü sonuç ince yağ filmini varsayar. Hangisinin geçerli olduğu yüzeye ve hıza bağlıdır.;Scuffing is calculated with two coefficients of friction. The middle result takes a full oil film, the worst one a thin film. Which one applies depends on the surface and the speed.
+thermal_scope_8;Rulmanın sürtünme ısısı makaralarda ve bileziklerde doğar. Makaralar ile bilezikler arasında ince bir yağ filminden geçer. Uygulama yükü makaraların yarısına dağıtır. Makaraları dış bileziğe bastıran merkezkaç kuvveti hesaba katılmaz.;The friction heat of a bearing arises in its rollers and rings. It passes between the rollers and the rings through a thin film of oil. The app spreads the load over half of the rollers. The centrifugal force that presses the rollers against the outer ring is left out.
+thermal_scope_9;İç bilezik dönerken genişler. Bu genişleme rulmanın boşluğunu ve bileziğin mildeki sıkılığını azaltır. Planetin dönerken genişlemesi hesaba katılmaz, çünkü o boşluğu artırır.;The inner ring widens as it turns. This takes clearance from the bearing and interference from its fit on the shaft. The widening of a turning planet is left out, because it adds clearance.
+thermal_cov_1_item;Bütün parçaların sıcaklığı, sürekli çalışmada ve soğuk kalkışta;Temperatures of all parts in steady running and in a cold start
+thermal_cov_2_item;Rulman boşluğu, geçmeler, diş boşluğu ve millerin uzaması;Bearing clearance, fits, backlash and the growth of shafts
+thermal_cov_3_item;Her sonucun belirsizlik aralığı;The range of uncertainty of every result
+thermal_cov_4_item;Çelik, alüminyum ve yağın sıcaklık sınırları;Temperature limits of steel, aluminium and oil
+thermal_cov_5_item;Yenme;Scuffing
+thermal_cov_5_reason;Yalnız ani sıcaklık yöntemi. Yağ filminin kalınlığı hesaplanmaz, bu yüzden sonuç iki uç arasında verilir.;Only the flash temperature method. The thickness of the oil film is not calculated, so the result lies between two ends.
+thermal_cov_6_item;Halka dişlinin gövdedeki geçmesi;Fit of the ring gear in the housing
+thermal_cov_6_reason;Soğuk gövde halkayı sıkar ve diş boşluğunu azaltır. Bu geçmenin toleransı daha seçilmedi. Etkisi bu yüzden hesaplanmaz. Halka sıcakta gevşerse pimler dönmesini önler.;A cold housing squeezes the ring and takes some backlash. The app does not know the tolerance of this fit yet, so this is not calculated. If the ring comes loose in the heat, pins keep it from turning.
+thermal_cov_7_item;Durduktan sonra motordan gelen ısı;Heat from the engine after the stop
+thermal_cov_7_reason;Motor flanşından gelen ısı çalışırken hesaplanır. Durmuş ve sıcak bir dişli kutusunun soğuması hesaplanmaz.;The heat from the engine flange is calculated while the gearbox runs. The cooling of a hot gearbox at rest is not calculated.
+thermal_cov_8_item;Planet rulmanının sıcaklığı;Temperature of the planet bearing
+thermal_cov_8_reason;Bu yöntem ölçümle karşılaştırıldığında 2–6 K düşük çıktı. Kontrolde bu yüzden 7 K eklenir.;Compared with a measurement this method came out 2 to 6 K low. The check adds 7 K for this reason.
+thermal_cov_9_item;Gövdenin içindeki sıcaklık dağılımı;Temperature field inside the housing
+thermal_cov_9_reason;Bunu “Gövdenin ısıl şekil değiştirmesi” sayfası sonlu elemanlarla hesaplar.;The page “Thermal deformation of the housing” calculates it with finite elements.
+thermal_cov_11_item;Dişlilerin sıcaklığı;Temperature of the gears
+thermal_cov_11_reason;Tam torkta güneş dişli ölçülenden 16 K, halka dişli 21 K sıcak çıktı. İkisi de uygulamanın 15 K sınırının dışındadır. Bunun hangi sonuca nasıl yansıdığı “Doğrulama” sayfasında yazar.;At full torque the sun gear came out 16 K hotter than measured and the ring gear 21 K. Both lie outside the limit of 15 K the app allows. The page “Validation” says what this does to each result.
+thermal_cov_10_item;Yağsız çalışma;Running without oil
+thermal_cov_10_reason;Yağ kesildikten sonra ne kadar çalışılabileceği hesaplanmaz.;How long the gearbox runs after the oil is lost is not calculated.

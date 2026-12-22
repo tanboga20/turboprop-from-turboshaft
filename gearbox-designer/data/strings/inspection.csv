@@ -1,0 +1,51 @@
+id;tr;en
+inspection_surface_bearing_seat_shaft;rulman muylusu;bearing journal
+inspection_surface_bearing_seat_housing;rulman yuvası;bearing seat of the housing
+inspection_surface_gear_bore;dişli deliği;gear bore
+inspection_surface_gear_teeth;dişler;teeth
+inspection_surface_gear_face;dişli alnı;gear face
+inspection_surface_shoulder;omuz;shoulder
+inspection_surface_pin_seat;pim oturağı;pin seat
+inspection_surface_pin_bore;pim deliği;pin bore
+inspection_surface_raceway;yuvarlanma yolu;raceway
+inspection_surface_spline_seat;kamalı uç;spline end
+inspection_surface_flange_face;flanş yüzü;flange face
+inspection_surface_joint_face;birleşme yüzü;joint face
+inspection_surface_outer_seat;dış oturak;outer seat
+inspection_surface_seat;göbek oturağı;hub seat
+inspection_name;%s: %s;%s: %s
+inspection_name_number;%s %s;%s %s
+inspection_name_plane;%s (z = %s mm);%s (z = %s mm)
+inspection_name_span;%s (z = %s–%s mm);%s (z = %s–%s mm)
+inspection_name_datums;%s, %s referansına göre;%s, to datum %s
+inspection_name_dia;%s, silindir bölge;%s, cylindrical zone
+inspection_name_drawing;Geçmeler, geometrik toleranslar ve yüzey pürüzlülüğü;Fits, geometric tolerances and surface roughness
+inspection_name_nofit;Çap sınırı olmayan oturaklar;Seats without a diameter limit
+inspection_name_norule;Toleransı önerilmeyen yüzeyler;Surfaces without a proposed tolerance
+inspection_reason_drawing;Teknik resim önerileri yok. Bu ölçülerin sınırları resimden gelir, bu yüzden plana giremediler. Parçanın teknik resmini hazırla ve planı yenile.;There are no drawing proposals. The limits of these sizes come from the drawing, so they could not enter the plan. Prepare the drawing of the part and renew the plan.
+inspection_reason_norule;Şu yüzeyler için kural yok: %s. Görevi olan bir yüzeyin toleransı teknik resimde verilir.;There is no rule for these surfaces: %s. A surface with a duty gets its tolerance on the drawing.
+inspection_reason_nofit;Şu oturakların çapı için sınır yok: %s. Geçme sınıfı üstüne oturan rulmanın tipine bağlı olabilir. Rulmanı seç ya da resimde bir geçme sınıfı ver, yoksa bu çaplar ölçülmeden geçer.;There is no limit for the diameter of these seats: %s. The fit class may depend on the type of the bearing that sits there. Select the bearing or give a fit class on the drawing, or these diameters pass unmeasured.
+inspection_reason_range;Sınır hesaplanamadı. ISO 1328-1 yalnız şu aralıkta geçerlidir: sınıf 1–11 (tam sayı), diş sayısı 5–1000, modül 0,5–70 mm, taksimat dairesi çapı 5–15 000 mm, diş genişliği 4–1200 mm, helis açısı en çok 45°. Aralığın dışında kalan değeri düzelt.;The limit could not be calculated. ISO 1328-1 holds only in this range: class 1–11 (a whole number), 5–1,000 teeth, module 0.5–70 mm, reference diameter 5–15,000 mm, face width 4–1,200 mm, helix angle at most 45°. Correct the value outside it.
+inspection_reason_coarse;%s. sınıf seçildi. Tasarımın dinamik yük ve yük dağılımı katsayıları yaklaşık %s. sınıf bir diş içindir. Daha kaba diş daha büyük yük görür, bu yüzden hesaplanan emniyet gerçekte olandan yüksek görünür. Sınıfı %s ya da altına indir.;Class %s was chosen. The dynamic and load distribution factors of the design are those of teeth of about class %s. Coarser teeth see higher loads, so the calculated safety looks better than it is. Lower the class to %s or below.
+inspection_reason_mismatch;Resimde sınıf %s, bu planda sınıf %s yazıyor. İki belge aynı dişi iki farklı sınırla ister. İkisini aynı yap.;The drawing says class %s, this plan class %s. The two papers ask for the same teeth with two different limits. Make them equal.
+inspection_reason_heat;Bu malzeme için sınır değeri yok. Seçtiğin çeliğin şartnamesindeki değeri kullan.;There is no limit for this material. Use the value in the specification of the grade you chose.
+inspection_reason_limit_hv;Derinliğin hangi sertliğe kadar ölçüleceği belli değil, bu yüzden sınır yok. Isıl işlem sayfasında bu parçanın ısıl işlemini hesaplat.;It is not known to which hardness the depth is measured, so there is no limit. Calculate the heat treatment of this part on the heat treatment page.
+inspection_reason_least;Alt sınır tasarımın istediği en düşük değerdir.;The lower limit is the least the design asks for.
+inspection_reason_most;Daha sert bir yüzey gevrektir ve kolay çatlar, bu yüzden üst sınır da vardır.;A harder surface is brittle and cracks easily, so there is an upper limit too.
+inspection_reason_band;Seçilen çelik %s–%s HRC verir.;The chosen steel gives %s–%s HRC.
+inspection_reason_band_hv;Seçilen çelik %s–%s HV (%s–%s HRC) verir.;The chosen steel gives %s–%s HV (%s–%s HRC).
+inspection_reason_stock;Kupon taşlanmaz. Taşlama yanak başına %s mm alır, bitmiş yüzeyde %s–%s mm kalır.;The coupon is not ground. Grinding takes %s mm per flank and leaves %s–%s mm on the finished surface.
+inspection_reason_bearing;Rulman daha seçilmedi. Bu ölçüler kütle modelinden gelir ve gerçek rulmanınkinden farklı olabilir. “Parça modelleri” sayfasında rulmanları katalogdan seç.;No bearing has been selected yet. These sizes come from the mass model and may differ from those of the real bearing. Select the bearings from the catalogue on the page “Part models”.
+inspection_reason_class_normal;Sınırlar Normal hassasiyet sınıfı içindir. Daha hassas bir sınıf sipariş ettiysen üreticinin tablosuna bak.;The limits are those of the tolerance class Normal. If you ordered a finer class, look into the maker’s table.
+inspection_reason_size;ISO tolerans tablosunda bu çap için değer yok. Sınırı üreticinin tablosundan al.;The ISO tolerance table has no value for this diameter. Take the limit from the maker’s table.
+inspection_reason_fit;%s geçme sınıfı %s mm çapta tanımlı değil. Resimde başka bir sınıf seç.;The fit class %s is not defined at a diameter of %s mm. Choose another class on the drawing.
+inspection_note_place;Rotada “%s” yok, bu yüzden kontrol son işlemden sonraya kondu.;The route has no “%s”, so the check was put after the last operation.
+inspection_source;Sınır: %s. Yöntem: %s;Limit: %s. Method: %s
+inspection_source_flank;ISO 1328-1:2013 bağıntıları ve yuvarlaması, appliedmechcalc.com’un verdiği biçimiyle;relations and rounding of ISO 1328-1:2013 as given by appliedmechcalc.com
+inspection_source_fit;geçme sınıfı: %s, sapmalar ISO 286;fit class: %s, deviations of ISO 286
+inspection_source_bearing;rulman üreticilerinin yayımladığı ISO 492 Normal sınıf sapmaları;deviations of the class Normal of ISO 492 as the makers of bearings publish them
+inspection_source_measure;ölçme anlatımı “Geometrik toleranslar” hesabının;measuring text of the calculation “Geometric tolerances”
+inspection_surface_ring_seat;halka dişli yuvası;ring gear seat
+inspection_surface_seal_face;keçe yüzü;seal face
+inspection_surface_other;yüzey;surface
+inspection_runout_bore;Dişli, deliğinden hassas bir malafaya takılır. Malafa puntaların arasında bir tur döndürülür. Komparatör yüzeye dik dayanır. En büyük ile en küçük okumanın farkı sapmadır.;The gear sits with its bore on a precise mandrel. The mandrel is turned once between centres. The dial gauge stands square to the surface. The difference between the largest and the smallest reading is the deviation.

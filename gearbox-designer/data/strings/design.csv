@@ -1,0 +1,132 @@
+id;tr;en
+design_view_play;Oynat;Play
+design_view_pause;Duraklat;Pause
+design_view_speed_tip;Gösterimin hızını değiştirir. 1× hızında giriş mili 2 saniyede bir tur döner.;Changes the speed of the animation. At 1× the input shaft turns once in 2 seconds.
+design_view_motion_note;Gösterim yavaşlatılmıştır. Dişliler gerçek oranlarıyla döner, dişlerin birbirine değmesi hesaplanmaz.;The motion is slowed down. The gears turn at their true ratios, but the contact of the teeth is not calculated.
+design_warn_run_failed_action;Önce mesajda adı geçen girdiyi düzelt, sonra yeniden hesapla. Her düzenin neden uymadığını “%s” sayfasında görebilirsin.;First correct the input named in the message, then calculate again. The “%s” page shows why each arrangement does not fit.
+design_warn_cs23_action;Pervane milini “%s” sayfasında yeniden hesapla. “%s” alanına, uçağın kendi yönetmeliğine göre bulunan momenti gir. Bu momentin iki bölümü vardır: yük katsayısıyla çarpılmış pervane ağırlığı ve jiroskopik moment. Tasarım bu momenti CS 23 değerleriyle aldı, o kural %s kg üstünde geçerli değildir.;Calculate the propeller shaft again on the “%s” page. Enter the moment by the regulation of this aircraft in the field “%s”. This moment has two parts: the weight of the propeller times the load factor, and the gyroscopic moment. The design took this moment with the CS 23 values, and that rule does not hold above %s kg.
+design_warn_experimental_msg;%s düzeni deneysel. Uygulamanın bu düzendeki sonucu gerçek bir dişli kutusuyla doğrulanamadı. Dayanağı: %s;Arrangement %s is experimental. The result of the app in this arrangement could not be validated on a real gearbox. Its basis: %s
+design_warn_experimental_none;Henüz doğrulanmış bir düzen yok. Bu sonucu bir ön tasarım olarak kullan. Gerçek dişli kutularıyla karşılaştırmaları “%s” sayfasında görebilirsin.;No arrangement is validated yet. Use this result as a preliminary design. The “%s” page shows the comparisons with real gearboxes.
+design_warn_experimental_some;Doğrulanmış düzenler: %s. İstersen “Dişli düzeni” alanında bunlardan birini seç. Gerçek dişli kutularıyla karşılaştırmaları “%s” sayfasında görebilirsin.;Validated arrangements: %s. If you like, choose one of them in the field “Gear arrangement”. The “%s” page shows the comparisons with real gearboxes.
+design_warn_study_fixed_differs;Bazı yükler ve ölçüler girilmediyse uygulama onların yerine bir yönetmelik değeri, bir tahmin ya da bir üst sınır kullanır. Hangi değerin kullanıldığını “Motor ve görev” sayfasında, her adımın altında görebilirsin.;For loads and dimensions that were not entered the app uses a value of the regulation, an estimate or an upper bound. You can see the values used on the “Engine and mission” page, at the end of each step.
+design_warn_study_fixed_study;Bazı yükler ve ölçüler hesaplanmaz, T700 örneğinin kendi değerleridir. Bunlar 1P momenti, jiroskopik manevra, rulmanlar arası mesafeler, görev profili ve aksesuarların kütlesidir. Hepsini “Motor ve görev” sayfasında değiştirebilirsin. Gövdenin et kalınlığı ve boy payları ise sabittir.;Some loads and dimensions are not calculated but are the values of the T700 example. They are the 1P moment, the gyroscopic manoeuvre, the bearing spans, the mission profile and the accessory mass. You can change all of them on the “Engine and mission” page. The housing wall and the length allowances are fixed.
+design_warn_study_fixed_action;Bu değerlerin nerede kullanıldığını “%s” sayfasında görebilirsin. Kendi yüklerinle “%s” ve “%s” sayfalarında ayrıca hesap yapabilirsin.;You can see where these values are used on the “%s” page. You can also calculate with your own loads on the “%s” and “%s” pages.
+design_warn_bearing_capacity_msg;%s (delik %s mm): gereken dinamik yük sayısı C_{req} = %s N, statik yük sayısı C_{0,req} = %s N. Bu değerler, “%s” sayfasının tasarımdan aldığı değerlerdir. Katalogda bu tür ve delikte ikisini birden karşılayan bir rulman yok. En yakını %s (C = %s N, C_0 = %s N). Tasarım geçerli kalır, çünkü ana rulmanları yalnız gereken yük sayılarına göre boyutlandırır.;%s (bore %s mm): the required dynamic load rating is C_{req} = %s N, the static one C_{0,req} = %s N. These are the values the “%s” page takes from the design. The catalogue has no bearing of this type and bore that meets both. The nearest is %s (C = %s N, C_0 = %s N). The design stays valid, because it sizes the main bearings by the required load ratings only.
+design_warn_bearing_capacity_action;Üreticilerin kataloglarından dinamik yük sayısı en az %s N, statik yük sayısı en az %s N olan bir rulman seç. Ya da bu rulmanı “%s” sayfasında tasarımdan al ve başka bir tür ya da delik dene.;Choose a bearing from the makers' catalogues. Its dynamic load rating must be at least %s N, its static one at least %s N. Or take this bearing from the design on the “%s” page and try another type or bore.
+design_warn_bearing_bore_msg;%s: delik çapı %s mm. Uygulamanın kataloğunda bu türün delikleri %s–%s mm arasındadır, ama bu ölçü yoktur. Bu yüzden rulman katalogla kontrol edilemedi. Gereken yük sayıları C_{req} = %s N ve C_{0,req} = %s N. Bunlar, “%s” sayfasının tasarımdan aldığı değerlerdir. Tasarım rulmanı yalnız bu sayılara göre boyutlandırır.;%s: its bore is %s mm. In the catalogue of the app the bores of this type range from %s to %s mm, but this size is missing. The bearing could therefore not be checked against the catalogue. The required load ratings are C_{req} = %s N and C_{0,req} = %s N. These are the values the “%s” page takes from the design. The design sizes the bearing by these ratings only.
+design_warn_bearing_bore_action;Üreticilerin kataloglarından deliği %s mm olan bir rulman seç. Dinamik yük sayısı en az %s N, statik yük sayısı en az %s N olmalı. Uygulamanın kataloğu yalnız %s–%s mm arasındaki delikleri kapsar.;Choose a bearing with a bore of %s mm from the makers' catalogues. Its dynamic load rating must be at least %s N, its static one at least %s N. The catalogue of the app covers only bores from %s to %s mm.
+design_warn_bearing_order_msg;%s: standart bir rulman yetmez. Milin devri aşırı devir payıyla %s rpm. Sipariş üzerine yapılan havacılık rulmanı Timken %s hem yüke hem devre yeter. Tasarım geçerli kalır.;%s: a standard bearing is not enough. The shaft turns at %s rpm with its overspeed margin. The aircraft bearing Timken %s, made to order, is enough for the load and the speed. The design stands.
+design_warn_bearing_order_action;Timken’den %s iste. Kafesi %s olmalı, yağ iç bileziğin yanından püskürtülmeli. Ayrıntısı “%s” sayfasında.;Ask Timken for %s. Its cage must be %s, and the oil must be sprayed at the side of the inner ring. The details are on the page “%s”.
+design_warn_bearing_order_open_msg;%s: standart bir rulman yetmez. Milin devri aşırı devir payıyla %s rpm. Sipariş üzerine yapılan havacılık rulmanı Timken %s bu devirde çalışır. Ömrünün yettiğini üreticinin onaylaması gerekir.;%s: a standard bearing is not enough. The shaft turns at %s rpm with its overspeed margin. The aircraft bearing Timken %s, made to order, runs at this speed. The maker has to confirm that its life is long enough.
+design_warn_bearing_ask_msg;%s: standart bir rulman bu devirde yetmez. Milin devri aşırı devir payıyla %s rpm. %s yükü taşır, ama daha düşük devirler için yapılmıştır. Hazır bir karşılık bulunamadı. Tasarım geçerli kalır, ama bu rulman için üreticinin onayı gerekir.;%s: a standard bearing is not enough at this speed. The shaft turns at %s rpm with its overspeed margin. %s carries the load, but it is made for lower speeds. No ready replacement was found. The design stands, but this bearing needs the approval of a maker.
+design_warn_bearing_ask_action;Üreticiye %s ölçüsünün havacılık sürümünü sor. Kafesi %s olmalı, yağ iç bileziğe püskürtülmeli. Üreticiye verilecek değerler “%s” sayfasında.;Ask a maker for the aircraft version of the size %s. Its cage must be %s, and the oil must be sprayed at the inner ring. The values to give the maker are on the page “%s”.
+design_warn_bearing_fast_msg;%s: DN değeri (delik çapı ile devrin çarpımı) %s mm·rpm. En hızlı rulman kafesi %s mm·rpm değerine kadar dayanır. Bu devirde çalışacak bir rulman yok.;%s: the DN value (bore times speed) is %s mm·rpm. The fastest bearing cage lasts up to %s mm·rpm. No bearing runs at this speed.
+design_warn_bearing_fast_action;Milin çapını küçült, bu devirde en çok %s mm olabilir. Ya da devri azalt.;Make the shaft thinner, at most %s mm at this speed. Or reduce the speed.
+design_warn_prop_moment_msg;%s: pervanenin yükleri birbiriyle çelişiyor. Dış rulmandaki yorulma momenti M_{alt} = %s N·m. Onu 1P momenti (M_{1P} = %s N·m) ve pervanenin ağırlığı verir. Limit yükteki moment ise yalnız M_{lim} = %s N·m. Onu yük katsayısıyla çarpılmış ağırlık ve jiroskopik moment verir. Limit yük, uçağın hizmette görmesi beklenen en büyük yüktür, yani yorulma yükünden küçük olamaz. Pervane mili ve rulmanları bu yüklerle boyutlandırıldı.;%s: the loads of the propeller contradict each other. The fatigue moment at the outer bearing is M_{alt} = %s N·m. It comes from the 1P moment (M_{1P} = %s N·m) and the weight of the propeller. But the moment at limit load is only M_{lim} = %s N·m. It comes from the weight times the load factor and the gyroscopic moment. The limit load is the largest load the aircraft is expected to see in service, so it cannot be below the fatigue load. The propeller shaft and its bearings were sized with these loads.
+design_warn_prop_moment_action;Pervanenin kendi 1P momentiyle “%s” ve “%s” sayfalarında yeniden hesapla. Yüklerin çelişmemesi için 1P momenti en çok %s N·m olabilir.;Calculate again on the “%s” and “%s” pages with the propeller's own 1P moment. For loads that do not contradict each other the 1P moment may be at most %s N·m.
+design_warn_plain_pressure_msg;Kaymalı planet yatağında izin verilen ortalama basınç %s MPa girildi. Genel makinelerde bakır-kurşun alaşımının sınırı %s MPa olarak verilir (ISO 7902-3:2026, Tablo 3). Tasarımın yataklarındaki en büyük ortalama basınç %s MPa. Daha yüksek bir sınır, yatak üreticisinin verisini gerektirir.;The mean pressure allowed in the plain planet bearings was entered as %s MPa. In general machinery the limit of a copper-lead alloy is %s MPa (ISO 7902-3:2026, Table 3). The largest mean pressure in the bearings of the design is %s MPa. A higher limit needs the data of the bearing maker.
+design_warn_plain_pressure_action;Bu basıncı yatak üreticisinin verisiyle doğrula. Veri yoksa “%s” değerini azalt, en çok %s MPa olabilir. Sonra yeniden hesapla.;Confirm this pressure with the data of the bearing maker. Without data, reduce “%s” to at most %s MPa. Then calculate again.
+design_warn_plain_temperature_msg;"Yağ, kaymalı planet yataklarından en çok %s °C’de çıkıyor. Bu değer genel makinelerin %s °C sınırının üstündedir (ISO 7902-3:2026, Tablo 4). Tasarım yalnız girilen %s °C sınırıyla geçiyor. Fazla ısınan yağ incelir ve çabuk bozulur, yatak alaşımı da yumuşar.";"The oil leaves the plain planet bearings at up to %s °C. That is above the %s °C limit of general machinery (ISO 7902-3:2026, Table 4). The design passes only with the limit of %s °C that was entered. Oil that runs too hot thins out and ages fast, and the bearing alloy softens."
+design_warn_plain_temperature_action;Yağın ve yatak alaşımının bu sıcaklığa dayandığını üreticilerin verisiyle doğrula. Veri yoksa “%s” değerini %s °C yap ve yeniden hesapla.;Confirm with the makers' data that the oil and the bearing alloy withstand this temperature. Without data, set “%s” to %s °C and calculate again.
+design_warn_plain_film_msg;%s: kaymalı planet yatağının çapı %s mm. En küçük film kalınlığı tablosu yalnız 24 mm üstündeki ve 2500 mm altındaki çapları kapsar (ISO 7902-3:1998, Tablo 1). Bu çap tabloda olmadığı için en yakın satırın değeri kullanıldı: %s µm.;%s: the diameter of the plain planet bearing is %s mm. The table of the smallest film thickness covers only diameters above 24 mm and up to 2500 mm (ISO 7902-3:1998, Table 1). This diameter is not in the table. The value of the nearest row was used: %s µm.
+design_warn_plain_film_action;Bu çap için en küçük film kalınlığını yatak üreticisinden iste. Sonra yatağı “%s” sayfasında o değerle yeniden hesapla.;Ask the bearing maker for the smallest film thickness at this diameter. Then calculate the bearing again with it on the “%s” page.
+design_warn_shaft_deflection_msg;%s: %s Tasarım, mil çaplarını yalnız dayanıma göre seçer. Milin yük altında ne kadar eğildiğine (sehim) bakmaz. Buradaki sınır, “%s” sayfasının sehim sınırıdır. Kaynağı: %s;%s: %s The design chooses the shaft diameters by strength only. It does not look at how far a shaft bends under load (deflection). The limit used here is the deflection limit of the “%s” page. Its source: %s
+design_warn_shaft_deflection_action;Bu mili “%s” sayfasında tasarımdan al ve orada incele. Ayrıntılı tasarımda şunu yap: %s;Take this shaft from the design on the “%s” page and examine it there. In the detail design do this: %s
+design_result_warnings;Uyarılar;Warnings
+design_result_coverage;Tasarım hesabı neleri kapsıyor?;What does the design calculation cover?
+design_val_intro;Bu sayfa, uygulamanın gerçek dişli kutularını ne kadar doğru tahmin ettiğini gösterir. Her örnek iki kez hesaplandı. Serbest hesapta düzeni uygulama seçer, gerçek düzen ilk iki sırada çıkmalıdır. Düzeni sabit hesapta ise gerçek düzen verilir. Orada yayımlanmış her kademe oranına fark en çok %10 olmalıdır. Planet ve güç yolu sayıları birebir tutmalıdır. Bir düzen, en az bir örnekte iki hesabı da geçerse “doğrulanmış” sayılır. Kademe kontrolü yalnız bir kademeyi karşılaştırır, bir düzeni doğrulamaz. Buradaki satırlar kayıtlı verilerdir. Bu sayfa senin sonucunu karşılaştırmaz.;This page shows how well the app predicts real gearboxes. Each example was calculated twice. In the free calculation the app chooses the arrangement, and the real one must come out in the first two places. In the calculation with a fixed arrangement the real one is given. There the difference from every published stage ratio may be at most 10%. The numbers of planets and power paths must be exactly right. An arrangement counts as “validated” when it passes both calculations on at least one example. A stage check compares one stage only and does not validate an arrangement. The rows here are recorded data. This page does not compare your result.
+design_val_missing;Doğrulama verisi bulunamadı, bu yüzden tablo boş kaldı. Uygulamanın “data” klasöründe “validation.csv” dosyası olmalı.;The validation data were not found, so the table is empty. The file “validation.csv” must be in the “data” folder of the app.
+design_val_filter;Örnek;Example
+design_val_all;Hepsi;All
+design_val_labels_title;Düzenlerin durumu;State of the arrangements
+design_val_summary_title;Farkların özeti: her örnek ve büyüklük için;Summary of the differences: for each example and quantity
+design_val_rows_title;Yayımlanmış değerlerle karşılaştırma;Comparison with the published values
+design_val_col_arch;Düzen;Arrangement
+design_val_col_label;Durum;State
+design_val_col_basis;Dayanak;Basis
+design_val_col_example;Örnek;Example
+design_val_col_run;Hesap;Calculation
+design_val_col_stage;Kademe;Stage
+design_val_col_quantity;Büyüklük;Quantity
+design_val_col_published;Yayımlanan;Published
+design_val_col_app;Uygulama;App
+design_val_col_unit;Birim;Unit
+design_val_col_deviation;Fark %;Difference %
+design_val_col_pass;Durum;State
+design_val_col_source;Kaynak;Source
+design_val_col_count;Karşılaştırılan;Compared
+design_val_col_worst;En büyük fark %;Largest difference %
+design_val_col_band;İzin verilen fark;Allowed difference
+design_val_col_passed;Uygun;Passed
+design_val_band_pct;±%%%s;±%s%%
+design_val_band_exact;birebir;exact
+design_val_band_none;puanlanmaz;not scored
+design_val_band_bound;yalnız üst sınır;upper bound only
+design_val_band_design;tasarım yok;no design
+design_valrun_free;Serbest hesap;Free calculation
+design_valrun_forced;Düzeni sabit hesap;Fixed arrangement
+design_valrun_partial;Kademe kontrolü;Stage check
+design_val_pass_none;Puanlanmaz;Not scored
+design_val_heat_title;Sıcaklıkların ölçümle karşılaştırılması;Temperatures compared with a measurement
+design_val_heat_intro;Sıcaklık hesabı, UH-60A helikopterinin ana dişli kutusunda ölçülen sıcaklıklarla karşılaştırıldı (NASA TP-2911). Hesap %25–%100 torkta yapıldı. Tablo her parçanın en büyük farkını gösterir. Uygulama en çok 15 K farka izin verir. Bu sınır karşılaştırmadan önce seçildi, bir belgeden gelmez.;The temperature calculation was compared with temperatures measured in the main gearbox of the UH-60A helicopter (NASA TP-2911). It was run at 25 to 100% torque. The table shows the largest difference of each part. The app allows 15 K at most. This limit was chosen before the comparison and comes from no document.
+design_val_heat_hot;%s sınırın dışında: %%%s torkta ölçülenden %s K sıcak çıkıyor, en çok %s K olabilirdi.;%s is outside the limit: at %s%% torque it comes out %s K hotter than measured, and at most %s K is allowed.
+design_val_heat_cold;%s sınırın dışında: %%%s torkta ölçülenden %s K soğuk çıkıyor, en çok %s K olabilirdi.;%s is outside the limit: at %s%% torque it comes out %s K colder than measured, and at most %s K is allowed.
+design_val_heat_all_inside;Bütün parçalar %s K sınırının içinde.;All parts are inside the limit of %s K.
+design_val_heat_why;Bunun iki olası nedeni var. Gerçek halka dişli ısısının bir bölümünü onu tutan gövdeye verir. Rapor bu yolun ölçülerini yazmadığı için karşılaştırma onu içermez. Savrulan yağın dişleri ne kadar soğuttuğu da ölçülmüş değildir. Uygulama burada kendi varsayımını kullanır.;There are two possible reasons. The real ring gear gives part of its heat to the case that holds it. The report does not print the sizes of this path, so the comparison leaves it out. How strongly the oil thrown around cools the teeth has not been measured either. The app uses its own assumption here.
+design_val_heat_sun;Güneş dişli;Sun gear
+design_val_heat_ring;Halka dişli;Ring gear
+design_val_heat_planet_bearing;Planet rulmanının iç bileziği;Inner ring of the planet bearing
+design_val_heat_pass;Sınırın içinde;Inside the limit
+design_val_heat_finding;Sınırın dışında;Outside the limit
+design_val_heat_col_part;Parça;Part
+design_val_heat_col_torque;Tork [%];Torque [%]
+design_val_heat_col_measured;Ölçülen [°C];Measured [°C]
+design_val_heat_col_mid;Hesaplanan [°C];Calculated [°C]
+design_val_heat_col_range;Hesabın aralığı [°C];Range of the calculation [°C]
+design_val_heat_col_difference;Fark [K];Difference [K]
+design_val_heat_col_limit;İzin verilen [K];Allowed [K]
+design_val_heat_col_state;Durum;State
+design_val_heat_effect_title;Bu fark sonuçları nasıl etkiler?;What does this difference do to the results?
+design_val_heat_effect_intro;Hesap dişlileri gerçekte olduğundan sıcak buluyor. Bu, kararların çoğunu sertleştirir, bazılarını yumuşatır. Kararın yumuşadığı yerde uygulama aralığın kötü ucuna bakar.;The calculation makes the gears hotter than they are. This makes most verdicts stricter and some milder. Where a verdict gets milder, the app looks at the bad end of the range.
+design_val_heat_col_result;Sonuç;Result
+design_val_heat_col_effect;Karara etkisi;Effect on the verdict
+design_val_heat_col_action;Neden ve uygulama ne yapıyor;Why, and what the app does
+design_val_heat_stricter;Sertleşir;Stricter
+design_val_heat_milder;Yumuşar;Milder
+design_val_heat_on_ring_backlash;Planet ile halka dişli arasındaki boşluk;Backlash between planet and ring gear
+design_val_heat_do_ring_backlash;Sıcak halka büyür ve boşluğu geniş gösterir. En kötü hesap bu yüzden halkayı tam torkta %s K daha soğuk alır. Az torkta bu pay da azalır.;A hot ring grows and makes the backlash look larger. The worst case therefore takes the ring %s K colder at full torque, and less at lower torque.
+design_val_heat_on_planet_play;Planet rulmanının boşluğu;Clearance of the planet bearing
+design_val_heat_do_planet_play;Sıcak planet büyür ve rulmana yer açar. Planetin sıcaklığı ölçülmedi, ama hesabı güneş dişlininki gibidir. En kötü hesap bu yüzden planeti de tam torkta %s K daha soğuk alır.;A hot planet grows and gives the bearing room. Its temperature was not measured, but it is calculated like that of the sun gear. The worst case therefore takes the planet %s K colder at full torque too.
+design_val_heat_on_inner_fit;İç bileziklerin mildeki sıkılığı;Interference of the inner rings on their shafts
+design_val_heat_do_inner_fit;Sıcak mil büyür ve bileziği daha sıkı doldurur. Karar en kötü katsayılarla verilir. Farkın ne kadarının mile geçtiği ölçülmedi, bu yüzden ek bir pay yoktur.;A hot shaft grows and fills the ring more tightly. The verdict uses the worst coefficients. How much of the difference reaches the shaft was not measured, so there is no further allowance.
+design_val_heat_on_sun_backlash;Güneş ile planet arasındaki boşluk;Backlash between sun gear and planet
+design_val_heat_do_sun_backlash;Sıcak dişliler büyür ve boşluğu daraltır.;Hot gears grow and take backlash away.
+design_val_heat_on_play;Mil rulmanlarının boşluğu;Clearance of the shaft bearings
+design_val_heat_do_play;Sıcak mil iç bileziği büyütür ve boşluğu daraltır.;A hot shaft widens the inner ring and takes clearance away.
+design_val_heat_on_outer_fit;Dış bileziklerin yuvadaki gevşekliği;Looseness of the outer rings in their seats
+design_val_heat_do_outer_fit;Sıcak gövde büyür ve yuva daha çok gevşer.;A hot housing grows and its seats get looser.
+design_val_heat_on_scuffing;Dişlerde yenme;Scuffing of the teeth
+design_val_heat_do_scuffing;Dişlerin arasındaki sıcaklık yüksek çıkar.;The temperature between the teeth comes out high.
+design_val_heat_on_steel;Dişli çeliğinin sıcaklık sınırı;Temperature limit of the gear steel
+design_val_heat_do_steel;Dişli sınıra gerçekte olduğundan yakın görünür.;The gear looks closer to its limit than it is.
+design_valq_rank;Gerçek düzenin sırası;Rank of the real arrangement
+design_valq_n_ranked;Sıralanan düzen sayısı;Arrangements ranked
+design_valq_verdict;Hesabın sonucu;Result of the calculation
+design_valq_design;Tasarım;Design
+design_valq_ratio;Kademe oranı;Stage ratio
+design_valq_ratio_total;Toplam oran;Overall ratio
+design_valq_planets;Planet sayısı;Planet count
+design_valq_paths;Güç yolu sayısı;Power paths
+design_valq_z_s;Güneş diş sayısı;Sun teeth
+design_valq_z_p;Planet diş sayısı;Planet teeth
+design_valq_z_r;Halka diş sayısı;Ring teeth
+design_valq_module;Modül;Module
+design_valq_face_width;Diş genişliği;Face width
+design_valq_helix_angle;Helis açısı;Helix angle
+design_valq_pressure_angle;Kavrama açısı;Pressure angle
+design_valq_mass_bound;Dişli kutusu kütlesi;Gearbox mass
+design_valex_pt6_ts1;PT6 turboşaft, birinci kademe;PT6 turboshaft, first stage
+design_ring_cut;Halka dişlinin dişleri %s mm kısa yapılır. Tam boyda olsalar uçları planetin diş dibine sürterdi.;The teeth of the ring gear are made %s mm shorter. At full depth their tips would scrape the root of the planet teeth.
+design_ring_rated;Bu dişlerle halkanın çukurlaşma emniyet katsayısı %s, en az %s olmalı.;With these teeth the pitting safety factor of the ring mesh is %s and must be at least %s.
+design_ring_root;Diş dibi emniyet katsayısı %s, en az %s olmalı.;The tooth root safety factor is %s and must be at least %s.
+design_ring_weak;Bu yetmiyor. Motor ve görev sayfasında bu katsayının en küçük değerini artır ve yeniden hesapla. Uygulama o zaman daha geniş ya da daha iri dişler seçer.;This is not enough. Raise the smallest allowed value of this factor on the Engine and mission page and calculate again. The app then chooses wider or larger teeth.

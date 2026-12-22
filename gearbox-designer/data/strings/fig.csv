@@ -1,0 +1,32 @@
+id;tr;en
+fig_view_title;%s (seçilen tasarım);%s (chosen design)
+fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
+fig_pinion;pinyon;pinion
+fig_gear;çark;gear
+fig_sun;güneş dişli;sun gear
+fig_planet;planetler (%s);planets (%s)
+fig_ring;halka dişli (saydam);ring gear (transparent)
+fig_carrier;taşıyıcı ve planet pimleri (saydam);carrier and planet pins (transparent)
+fig_shaft;miller ve pervane flanşı;shafts and propeller flange
+fig_from_turbine;güç türbininden;from the power turbine
+fig_to_propeller;pervaneye;to the propeller
+fig_mass_title;Kütle dökümü: toplam %.2f kg;Mass breakdown: total %.2f kg
+fig_mass_note;Bu bir kaba hesaptır. Dişlilerin ve millerin kütlesi ana ölçülerden bulunur. Gövde, aksesuar tahrikleri ve diğer parçalar kaba tahmindir.;This is a rough calculation. The mass of the gears and shafts follows from the main dimensions. The housing, the accessory drives and the other parts are rough estimates.
+fig_mass_axis;Kütle [kg];Mass [kg]
+fig_from_dimensions;ana ölçülerden;from the main dimensions
+fig_rough_estimate;kaba tahmin;rough estimate
+fig_safety_title;Emniyet katsayıları ve sınırları;Safety factors and their limits
+fig_safety_axis;Emniyet katsayısı [–];Safety factor [–]
+fig_value_pass;değer (uygun);value (passed)
+fig_value_fail;değer (uygun değil);value (failed)
+fig_minimum;en küçük değer (sınır);smallest allowed value (limit)
+fig_selected;Seçilen tasarım.;Chosen design.
+fig_trace_design;Hesap tamamlanmadı. Değerler, hesap adımlarındaki tasarıma aittir.;The calculation was not completed. The values belong to the design in the calculation steps.
+fig_arch_title;Düzenler: seçilen tasarımların hesaplanan kütlesi;Arrangements: calculated mass of their chosen designs
+fig_arch_note;Gölgeli alandaki tasarımlar en hafifi kadar hafif sayılır. Sıra kuralı, hesap adımlarının seçim adımında yazar. Kütle kabaca hesaplanır ve gerçek dişli kutularıyla kalibre edilmemiştir.;The designs in the shaded area count as light as the lightest one. The rule of the order is in the selection step of the calculation steps. The mass is a rough calculation and is not calibrated against real gearboxes.
+fig_arch_dropped;Bu motora uymayan ya da tasarım bulunamayan düzenler:;Arrangements that do not suit this engine or gave no design:
+fig_arch_shown;gösterilen (birinci sırada);shown (first in the order)
+fig_arch_ranked;sıralanan diğer düzenler;other arrangements in the order
+fig_arch_band;eşit sayılan kütle farkı: en çok %.2f kg;mass difference counted as equal: at most %.2f kg
+fig_idler_gear;ara mil çarkları (2);idler gears (2)
+fig_idler_pinion;ara mil pinyonları (2);idler pinions (2)

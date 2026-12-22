@@ -1,0 +1,2 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+calc_shaft_page;calc.shaft;seat50;in.shaft_model,in.do_mm,page_compute,headline;Mil sayfası, örnekteki ara mille: (1) mil modeli, (2) dış çap, (3) hesaplama düğmesi, (4) ana sonuç.;The shaft page with the intermediate shaft of the example: (1) the shaft model, (2) the outer diameter, (3) the button that computes, (4) the main result.

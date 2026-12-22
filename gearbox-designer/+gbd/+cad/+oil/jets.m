@@ -1,0 +1,347 @@
+function [T, F] = jets(P, lube, V, turn)
+%JETS Where the oil jets of a gearbox stand and what they are aimed at.
+%   [T, F] = gbd.cad.oil.jets(P, lube, V, turn)
+%
+%   P: the part plan (gbd.cad.partPlan), lube: the oil each part asks for
+%   (gbd.cad.oil.supply), V: the room of the turning parts (private/bodies), turn: 1 when the
+%   propeller turns anticlockwise seen from the front, -1 for the other way. Lengths in mm in
+%   the frame of the assembly, bores and flows from the calculator.
+%   T is a struct array of the places that need a line of their own:
+%     type     'mesh' one jet beside a mesh of gears that stand still; 'seats' the bearings
+%              that stand side by side in one wall; 'carrier' a planet carrier with its pins
+%              and posts
+%     id       its name, serves the keys (gbd.arch.parts) of what it feeds
+%     jets     struct array: at the tip [x y z], aim its direction, d_mm the bore, D_mm and
+%              L_mm the outer diameter and the length of the jet, need_Lmin and nom_Lmin its flows, serves the key of its
+%              part, side 'in' or 'out' of mesh or '', nozzle true for a part of its own and
+%              false for a bore in the pin. For 'seats' at is [r z] from the axis of the seats,
+%              as the side it comes from is still open
+%     data     type 'seats': the rows of V.seats. Type 'carrier': the sizes of the carrier
+%              the drillings need (see below)
+%   F holds the findings.
+%
+%   Meshes of standing gears: the jets lie on the common tangent at the pitch point, in the
+%   middle of the face width, one before and one behind the mesh, aimed at the pitch point.
+%   At the distance t from it a point is hypot(r, t) from the axis of a gear of the pitch
+%   radius r. The jet of the radius rn stands so far out that this is ra + running_clearance
+%   + rn for the larger of the two results.
+%   Sun meshes: the jets stand in the posts of the carrier and turn with it, on the same
+%   tangent. The jet ends in the face of the post, which has the clearance to the gears; where
+%   the post stands farther back it reaches out of it as far as the clearance allows. In a
+%   narrow post both sides share one drilling in its middle: the jets are then shorter and
+%   stand a little apart along the axis.
+%   Planet bearings: a hole through the wall of the pin on the side away from the axis, wide
+%   from outside, with the bore of the jet at its bottom, so that both are drilled from
+%   outside; at is where the oil leaves the pin. The
+%   gear forces press the planet on the pin along the circle and its own weight presses it
+%   on the inner side, so the outer side carries no load.
+%   Main bearings: a jet in the housing, through a groove and holes in the outer ring. Beside
+%   the bearing there is no room for one: 4.5 mm in M0.
+%   The side on which the teeth come together follows from turn; the parts of the plan turn
+%   in the sense their gears give them.
+
+T = struct('type', {}, 'id', {}, 'serves', {}, 'jets', {}, 'data', {});
+F = struct('code', {}, 'msg_tr', {}, 'msg_en', {});
+sense = senses(P, turn);
+stages = P.parts(strcmp({P.parts.kind}, 'carrier'));
+for item = lube.items
+    if strcmp(item.kind, 'mesh') && ~endsWith(item.part, '_sp')
+        T = [T, meshes(P, item, sense)]; %#ok<AGROW>
+    end
+end
+T = [T, seats(V, lube)];
+for c = stages
+    [t, f] = carrier(P, c, lube, turn);
+    T = [T, t]; %#ok<AGROW>
+    F = [F, f]; %#ok<AGROW>
+end
+end
+
+% ---------------------------------------------------------------- gears that stand still
+
+function T = meshes(P, item, sense)
+% The jets of a stage of gears on standing axes: a target for each of them.
+T = struct('type', {}, 'id', {}, 'serves', {}, 'jets', {}, 'data', {});
+k = str2double(item.part(end));
+isOne = arrayfun(@(p) ~isempty(p.gear) && ~p.gear.internal && p.group == k, P.parts);
+pair = P.parts(isOne);
+g = pair(1);
+h = pair(strcmp({pair.id}, g.gear.mate));
+c = gbd.cad.rule('running_clearance');
+rn = nozzleOuter(max(item.d_side)) / 2;
+Ln = gbd.cad.oil.size('nozzle_L');
+teeth = g.surfaces(strcmp({g.surfaces.type}, 'gear_teeth'));
+z0 = g.instances(1).t(3) + teeth.z0;
+b = g.gear.b;
+n = 0;
+for p = g.instances
+    for q = h.instances
+        [c1, c2] = deal(p.t(1:2), q.t(1:2));
+        if abs(norm(c2 - c1) - (g.gear.d + h.gear.d) / 2) > 1e-3 * g.gear.d
+            continue
+        end
+        n = n + 1;
+        u = (c2 - c1) / norm(c2 - c1);
+        pitch = c1 + g.gear.d / 2 * u;
+        v = sense.(g.id) * [-u(2), u(1)];                  % the way the teeth go there
+        t = max(sqrt(([g.gear.da, h.gear.da] / 2 + c + rn).^2 - ([g.gear.d, h.gear.d] / 2).^2));
+        names = {'in', 'out'};
+        for s = 1:numel(item.d_side)
+            for m = 1:item.n_side(s)
+                z = z0 + b * (m - 0.5) / item.n_side(s);
+                away = v * (2 * s - 3);
+                jet = jetOf([pitch + t * away, z], [-away, 0], item, s, Ln);
+                jet.side = names{s};
+                T(end + 1) = struct('type', 'mesh', 'id', sprintf('%s_%d_%s%d', item.part, n, names{s}, m), ...
+                    'serves', {{item.part}}, 'jets', jet, 'data', struct('pitch', [pitch, z], ...
+                    'gears', {{g.id, h.id}}, 'mesh', n)); %#ok<AGROW>
+            end
+        end
+    end
+end
+end
+
+function sense = senses(P, turn)
+% The sense in which every part turns: 1 anticlockwise seen from the front.
+sense = struct('prop_shaft', turn, 'mid_shaft', turn, 'inter', turn, 'inter2', turn, 'quill', turn);
+gears = P.parts(arrayfun(@(p) ~isempty(p.gear) && ~p.gear.internal, P.parts));
+on = P.layout.seats;
+for pass = 1:4
+    for g = gears
+        host = on(strcmp({on.part}, g.id)).on;
+        if isfield(sense, host)
+            sense.(g.id) = sense.(host);
+        elseif isfield(sense, g.gear.mate)
+            sense.(g.id) = -sense.(g.gear.mate);
+        end
+    end
+end
+end
+
+% ---------------------------------------------------------------- bearings in the housing
+
+function T = seats(V, lube)
+% The bearings that stand side by side on one axis, a target for each such row.
+T = struct('type', {}, 'id', {}, 'serves', {}, 'jets', {}, 'data', {});
+left = 1:numel(V.seats);
+Ln = gbd.cad.oil.size('nozzle_L');
+while ~isempty(left)
+    s = V.seats(left(1));
+    on = arrayfun(@(q) norm(q.xy - s.xy) < 1e-6 && q.wall == s.wall, V.seats(left));
+    row = left(on);
+    left = left(~on);
+    [~, order] = sort([V.seats(row).z0]);
+    row = row(order);
+    jets = [];
+    serves = {};
+    for k = row
+        q = V.seats(k);
+        key = keyOf(V, q);
+        item = lube.items(strcmp({lube.items.part}, key));
+        if isempty(item) || item(1).n_side == 0
+            continue
+        end
+        m = item(1).n_side;
+        for i = 1:m
+            z = q.mid + (i - (m + 1) / 2) * q.B / (m + 1);
+            jet = jetOf([q.D / 2, z], [NaN NaN NaN], item(1), 1, Ln);
+            jets = [jets, jet]; %#ok<AGROW>
+        end
+        serves{end + 1} = key; %#ok<AGROW>
+    end
+    if ~isempty(jets)
+        shaft = regexprep(serves{1}, '_.*$', '');
+        id = sprintf('brg_%s_%s', shaft, V.walls(s.wall).name);
+        T(end + 1) = struct('type', 'seats', 'id', unique_(id, {T.id}), 'serves', {serves}, 'jets', jets, ...
+            'data', struct('seats', row)); %#ok<AGROW>
+    end
+end
+end
+
+function id = unique_(id, taken)
+n = nnz(startsWith(taken, id));
+if n > 0
+    id = sprintf('%s_%d', id, n + 1);
+end
+end
+
+function key = keyOf(V, s)
+% The key (gbd.arch.parts) of the bearing in a seat.
+key = '';
+t = regexp(s.part, '^brg_(\w+?)_(roller|qj)(_in|_out)?$', 'tokens', 'once');
+if isempty(t)
+    return
+end
+shaft = regexprep(t{1}, '^pinion$', 'inp');
+kind = regexprep(t{2}, '^qj$', 'QJ');
+key = [shaft '_' kind];
+if strcmp(shaft, 'prop') && strcmp(kind, 'roller')
+    side = t{3};
+    if isempty(side)
+        alike = V.seats(strcmp({V.seats.part}, s.part));
+        side = '_out';
+        if s.mid <= min([alike.mid]) + 1e-6
+            side = '_in';
+        end
+    end
+    key = [key side];
+end
+end
+
+% ---------------------------------------------------------------- planet carriers
+
+function [T, F] = carrier(P, c, lube, turn)
+% The jets a planet carrier takes along, and the sizes its drillings need.
+F = struct('code', {}, 'msg_tr', {}, 'msg_en', {});
+tag = regexprep(c.id, '^carrier', '');
+get = @(id) P.parts(strcmp({P.parts.id}, [id tag]));
+[sun, planet, pin] = deal(get('sun'), get('planet'), get('planet_pin'));
+stage = sprintf('stage%d', c.group);
+of = @(name) valueOf(c, name);
+at = vertcat(planet.instances.t);
+theta = atan2(at(:, 2), at(:, 1));
+N = numel(theta);
+D = struct('id', c.id, 'tag', tag, 'z', c.instances(1).t(3), 'tc', of('plate_t'), 'N', N, ...
+    'R', of('plate_d') / 2, 'a', norm(at(1, 1:2)), 'theta', theta, 'r_bore', of('d_sun_bore') / 2, ...
+    'r_shaft', of('d_hub') / 2, 'r_hub', NaN, 'hub_L', 0, 'zP', at(1, 3), 'b', planet.gear.b, ...
+    'gap', of('plate_gap'), 'r_pin', valueOf(pin, 'd') / 2, 'r_pinbore', valueOf(pin, 'bore') / 2, 'pin', pin.id, ...
+    'zpin', pin.instances(1).t(3), 'Lpin', valueOf(pin, 'L'), 'post', [NaN NaN], 'feeds', []);
+if any(strcmp({c.params.name}, 'hub_length'))
+    [D.r_hub, D.hub_L] = deal(of('hub_d_out') / 2, of('hub_length'));
+end
+jets = [];
+feeds = struct('F', {}, 'z', {}, 'jets', {});             % a drilling along the axis: [x y], how far
+
+% ---- the planet bearings, out of the pins
+item = lube.items(strcmp({lube.items.part}, stage));
+for k = 1:N
+    first = numel(jets) + 1;
+    for i = 1:item.n_side
+        z = D.zP + D.b * (i - 0.5) / item.n_side;
+        e = [cos(theta(k)), sin(theta(k))];
+        jet = jetOf([(D.a + D.r_pin) * e, z], [e 0], item, 1, 0);
+        jet.nozzle = false;
+        jet.feed = k;
+        jets = [jets, jet]; %#ok<AGROW>
+    end
+    feeds(k) = struct('F', D.a * [cos(theta(k)), sin(theta(k))], 'z', D.zP + D.b / 2, 'jets', first:numel(jets));
+end
+
+% ---- the sun meshes, out of the posts
+item = lube.items(strcmp({lube.items.part}, [stage '_sp']));
+if ~any(strcmp({c.params.name}, 'post_w'))
+    F = gbd.cad.oil.finding('no_post', {c.name_tr, c.name_en});
+else
+    D.post = [of('post_w'), of('post_t')];
+    [X, ok, room] = postJet(sun.gear, planet.gear, D, nozzleOuter(max(item.d_side)) / 2);
+    if ~ok
+        F = gbd.cad.oil.finding('post_room', {c.name_tr, c.name_en}, room, gbd.cad.oil.size('nozzle_L_min'));
+    else
+        for k = 1:N
+            for s = [-1 1]                                 % the post before and behind planet k
+                phi = theta(k) + s * pi / N;
+                ep = [cos(phi), sin(phi)];
+                et = -s * [-sin(phi), cos(phi)];
+                side = 1 + (s * turn > 0);                 % teeth come together before the planet
+                if side > numel(item.d_side)
+                    side = 1;
+                    if s * turn > 0
+                        continue                           % one jet for the mesh
+                    end
+                end
+                m = item.n_side(side);
+                first = numel(jets) + 1;
+                for i = 1:m
+                    z = D.zP + D.b * (i - 0.5) / m + X.apart * s;
+                    jet = jetOf([X.tip(1) * ep + X.tip(2) * et, z], [X.aim(1) * ep + X.aim(2) * et, 0], item, side, X.L);
+                    names = {'in', 'out'};
+                    jet.side = names{side};
+                    jets = [jets, jet]; %#ok<AGROW>
+                end
+                if m == 0
+                    continue
+                end
+                Fxy = X.feed(1) * ep + X.feed(2) * et;
+                known = find(arrayfun(@(q) norm(q.F - Fxy) < 1e-6, feeds), 1);
+                if isempty(known)
+                    feeds(end + 1) = struct('F', Fxy, 'z', NaN, 'jets', []); %#ok<AGROW>
+                    known = numel(feeds);
+                end
+                feeds(known).jets = [feeds(known).jets, first:numel(jets)];
+                for j = first:numel(jets)
+                    jets(j).feed = known;
+                end
+            end
+        end
+    end
+end
+D.feeds = feeds;
+T = struct('type', 'carrier', 'id', ['carrier' tag], 'serves', {{stage, [stage '_sp']}}, 'jets', jets, 'data', D);
+end
+
+function [X, ok, room] = postJet(sun, planet, D, rn)
+% The jet from a post to the mesh of the planet beside it, in the frame of the post: u
+% along its middle from the axis, v across it towards the planet. X has tip, aim, the length
+% L, feed (the drilling along the axis that leads to it) and apart (how far the jet stands
+% from the middle plane, for the two jets of a narrow post). room is the length left for a
+% jet in a narrow post, rn the radius of the jet.
+size_ = @(id) gbd.cad.oil.size(id);
+c = gbd.cad.rule('running_clearance');
+rd = size_('post_drill') / 2;
+land = size_('steel_land');
+delta = pi / D.N;
+[rs, rp] = deal(sun.d / 2, planet.d / 2);
+pitch = rs * [cos(delta), sin(delta)];
+t = [sin(delta), -cos(delta)];                             % along the tangent, into the post
+half = D.post(1) / 2;
+inner = D.a - D.post(2) / 2;
+at = @(x) pitch + x * t;
+face = [(inner - pitch(1)) / t(1), (pitch(2) - half) / -t(2)];
+enter = max(face);                                         % where the tangent meets the post
+slope = [cot(delta), tan(delta)];
+flush = max(face + rn * slope);                            % its whole end inside the post
+free = max(sqrt(([sun.da, planet.da] / 2 + c + rn).^2 - [rs, rp].^2));
+tip = flush;
+L = size_('nozzle_L');
+if free < enter
+    tip = max(free, 0);
+    L = max(L, enter + size_('nozzle_grip') - tip);        % it reaches out of the post
+end
+X = struct('tip', at(tip), 'aim', -t, 'L', L, 'feed', [NaN NaN], 'apart', 0);
+F = at(max(tip + L, enter + land) + rd);
+if F(2) >= rd + land / 2
+    X.feed = F;
+    [ok, room] = deal(true, L);
+    return
+end
+% one drilling in the middle of the post for both sides
+middle = rs * tan(delta);
+room = middle - rd - tip;
+X.L = min(L, room);
+X.feed = [rs / cos(delta), 0];
+X.apart = rn + 1;
+ok = room >= size_('nozzle_L_min') && half - rd >= land;
+end
+
+% ---------------------------------------------------------------- shared
+
+function j = jetOf(at, aim, item, side, L)
+j = struct('at', at, 'aim', aim, 'd_mm', item.d_side(side), 'D_mm', nozzleOuter(item.d_side(side)), 'L_mm', L, ...
+    'need_Lmin', item.need_Lmin * share(item, side) / item.n_side(side), 'nom_Lmin', item.nom_Lmin(side), ...
+    'serves', item.part, 'side', '', 'nozzle', true, 'feed', NaN, 'drill_mm', NaN, 'drill_L_mm', NaN, 'r_mm', NaN);
+end
+
+function s = share(item, side)
+% The share of the flow of a feed that goes to one side.
+s = 1;
+if numel(item.d_side) == 2
+    s = item.into;
+    if side == 2
+        s = 1 - item.into;
+    end
+end
+end
+
+function v = valueOf(p, name)
+v = p.params(strcmp({p.params.name}, name)).value;
+end

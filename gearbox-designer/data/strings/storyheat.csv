@@ -1,0 +1,44 @@
+id;tr;en
+storyheat_purpose_1;Dişlinin yüzeyi sert olmalıdır, yoksa aşınır ve çukurlaşır. İçi ise tok kalmalıdır, yoksa diş darbede kırılır. Isıl işlem yalnız dış tabakayı sertleştirir. Bu hesap, sert tabakanın ne kadar derin olması gerektiğini bulur.;The surface of a gear must be hard, or it wears and pits. The inside must stay tough, or the tooth breaks under a blow. Heat treatment hardens only the outer layer. This calculation finds how deep the hard layer must be.
+storyheat_purpose_2;İki yöntem yaygındır. Sementasyonda çelik, karbonlu bir gazda uzun süre ısıtılır ve sonra hızla soğutulur. Nitrürlemede yüzeye daha düşük sıcaklıkta azot verilir. Nitrürleme daha ince bir tabaka yapar, ama parça daha az çarpılır.;Two methods are common. In carburizing the steel is heated in a gas with carbon for a long time and then cooled quickly. In nitriding nitrogen enters the surface at a lower temperature. Nitriding makes a thinner layer, but the part distorts less.
+storyheat_lead_carburize;Dişin yüzeyi %s ile %s mm arasında bir derinliğe kadar sertleştirilmeli. Bu derinlik taşlamadan sonra ölçülür.;The surface of the tooth should be hardened to a depth between %s and %s mm. This depth is measured after grinding.
+storyheat_lead_nitride;Dişin yüzeyi %s ile %s mm arasında bir derinliğe kadar nitrürlenmeli.;The surface of the tooth should be nitrided to a depth between %s and %s mm.
+storyheat_lead_depth_low;Bu derinlik bu diş için azdır.;This depth is too small for this tooth.
+storyheat_lead_depth_high;Bu derinlik bu diş için fazladır.;This depth is too large for this tooth.
+storyheat_lead_depth_load;Bu derinlik yük için yetmez.;This depth is not enough for the load.
+storyheat_lead_tip_through;Bu derinlikte dişin ince ucu baştan sona sertleşir.;At this depth the thin tip of the tooth hardens right through.
+storyheat_lead_surface_hardness;Yüzey sertliği de yetersizdir.;The surface hardness is not enough either.
+storyheat_lead_core_hardness;Çekirdek sertliği de yetersizdir.;The core hardness is not enough either.
+storyheat_lead_none;Sertleşme derinliği hesaplanamadı. Nedeni kontrollerin altında yazar.;The case depth could not be calculated. The reason is written under the checks.
+storyheat_1_title;Yük çeliği hangi derinlikte zorlar?;At what depth the load stresses the steel
+storyheat_1_text;İki diş çok dar bir şeritte birbirine basar. Bu şeridin yarı genişliği, basınçtan ve yüzeylerin eğriliğinden bulunur (Hertz bağıntısı).;Two teeth press on each other along a very narrow strip. Half the width of this strip follows from the pressure and the curvature of the surfaces (the relation of Hertz).
+storyheat_1_below;Çelik en çok yüzeyde değil, biraz altında zorlanır.;The steel is stressed most a little below the surface, not at the surface.
+storyheat_1_need;Sert tabaka bu noktanın epeyce altına inmelidir. Bunu k katsayısı sağlar. Yoksa çatlak, sert tabakanın altında başlar.;The hard layer must reach well below this point. The factor k makes sure of that. Otherwise a crack starts below the hard layer.
+storyheat_2_title;Diş ne kadarını kaldırır?;How much the tooth can take
+storyheat_2_carburize;Tabaka çok ince olursa ezilir. Çok kalın olursa dişin tok içi küçülür. Uygun aralık modülle büyür. Önce en az, sonra en çok derinlik yazar.;A layer that is too thin is crushed. One that is too thick leaves too little of the tough inside. The suitable range grows with the module. The least depth comes first, then the largest.
+storyheat_2_nitride;Nitrürlenen tabaka incedir. Uygun aralık her modülde 0,1 ile 0,6 mm arasındadır.;A nitrided layer is thin. The suitable range is 0.1 to 0.6 mm for every module.
+storyheat_2_tip;Dişin ucu iki yüzden birden sertleşir. Ortasında tok bir bölüm kalmalıdır. Derinlik bu yüzden uçtaki kalınlıkla da sınırlanır.;The tip of the tooth hardens from both faces. A tough part must remain in the middle. The thickness at the tip therefore limits the depth too.
+storyheat_2_chosen;Bütün bu koşullardan istenecek derinlik çıkar: en az %s mm, en çok %s mm.;From all these conditions follows the depth to ask for: at least %s mm, at most %s mm.
+storyheat_3_title;Fırında ne olur?;What happens in the furnace
+storyheat_3_text;Fırından çıkan diş biraz çarpılmıştır ve taşlanır. Taşlama yüzeyden bir tabaka alır. Bu yüzden fırındaki derinlik bu kadar fazla olmalıdır.;A tooth from the furnace is slightly distorted and is ground. The grinding takes a layer off the surface. The depth in the furnace must therefore be larger by this much.
+storyheat_3_time;Karbon çeliğe yavaş yayılır. %s °C sıcaklıkta bu derinliğe inmesi yaklaşık %s saat sürer.;Carbon spreads into the steel slowly. At %s °C it takes about %s hours to reach this depth.
+storyheat_low_pass;Sert tabaka, bu büyüklükte bir diş için yeterince kalındır.;The hard layer is thick enough for a tooth of this size.
+storyheat_low_finding;Sert tabaka, bu büyüklükte bir diş için incedir. Yük altında ezilir ve pul pul dökülür.;The hard layer is thin for a tooth of this size. Under load it is crushed and flakes off.
+storyheat_low_next;İstenen en az derinliği artır.;Raise the least depth asked for.
+storyheat_high_pass;Sert tabaka dişin tok içini fazla küçültmez.;The hard layer does not take too much of the tough inside.
+storyheat_high_finding;Sert tabaka fazla kalındır. Dişin tok içi küçülür ve diş darbede kırılabilir.;The hard layer is too thick. The tough inside becomes small, and the tooth can break under a blow.
+storyheat_high_next;İstenen en çok derinliği azalt.;Reduce the largest depth asked for.
+storyheat_load_pass;Sert tabaka, yükün çeliği en çok zorladığı yerin yeterince altına iner.;The hard layer reaches far enough below the place where the load stresses the steel most.
+storyheat_load_finding;Yük çeliği sert tabakanın altında zorlar. Çatlak orada başlar ve yüzeyden bir parça kopar.;The load stresses the steel below the hard layer. A crack starts there, and a piece of the surface breaks out.
+storyheat_load_next;Sertleşme derinliğini artır. Bu mümkün değilse temas basıncını azalt, örneğin daha geniş bir dişle.;Raise the case depth. If that is not possible, reduce the contact pressure, for example with a wider tooth.
+storyheat_tip_pass;Diş ucunun içi tok kalır.;The inside of the tooth tip stays tough.
+storyheat_tip_finding;Diş ucu baştan sona sertleşir. Gevrek uç kırılır ve kırık parça dişlilerin arasına girer.;The tooth tip hardens right through. The brittle tip breaks, and the piece gets between the gears.
+storyheat_tip_next;İstenen en çok derinliği azalt ya da diş ucunu kalınlaştır.;Reduce the largest depth asked for or make the tooth tip thicker.
+storyheat_surface_pass;Yüzey, seçilen kalite için yeterince serttir.;The surface is hard enough for the quality chosen.
+storyheat_surface_finding;Yüzey, seçilen kalite için yeterince sert değildir. Diş daha erken çukurlaşır.;The surface is not hard enough for the quality chosen. The tooth pits earlier.
+storyheat_surface_next;Yüzey sertliğini artır ya da daha düşük bir kalite ile hesapla.;Raise the surface hardness or calculate with a lower quality.
+storyheat_core_pass;Çekirdek, sert tabakayı taşıyacak kadar serttir.;The core is hard enough to support the hard layer.
+storyheat_core_finding;Çekirdek yumuşaktır. Sert tabaka, altı boş bir kabuk gibi çöker.;The core is soft. The hard layer caves in like a shell without support.
+storyheat_core_next;Çekirdek sertliği daha yüksek bir çelik seç.;Choose a steel with a harder core.
+storyheat_limit_1;Isıl işlemin parçayı ne kadar çarpıtacağı hesaplanmaz. Bu, denemeyle bulunur.;How much the heat treatment distorts the part is not calculated. It is found by trial.
+storyheat_limit_2;Fırın süresi bir tahmindir. Gerçek süre fırına ve gaza göre değişir.;The time in the furnace is an estimate. The real time depends on the furnace and the gas.

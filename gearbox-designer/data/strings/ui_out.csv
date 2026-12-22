@@ -1,0 +1,16 @@
+id;tr;en
+ui_out_intro;"Çıktılar son hesaptan yazılır: rapor ve görseller arayüzün dilinde, MATLAB betiği Türkçe. Betikte ve raporun tablolarıyla özetinde ondalık ayırıcı noktadır; rapordaki notlar ve kaynaklar ile başarısız bir hesabın mesajı kendi dilinin sayı biçimindedir.";"The outputs are written from the last run: the report and the figures in the language of the interface, the MATLAB script in Turkish. Numbers in the script and in the tables and summary of the report use a decimal point; the notes and references of the report and the message of a failed run keep the number format of their language."
+ui_out_folder;Klasör;Folder
+ui_out_choose;Seç…;Choose…
+ui_out_folder_none;klasör seçilmedi;no folder chosen
+ui_out_dialog;Çıktı klasörünü seçin;Choose the output folder
+ui_out_script;MATLAB betiği (.m);MATLAB script (.m)
+ui_out_script_desc;gearbox_design.m: hesabı aynı girdilerle yeniden üreten açıklamalı betik (Türkçe);gearbox_design.m: an annotated script that reproduces the run with the same inputs (in Turkish)
+ui_out_report;HTML rapor;HTML report
+ui_out_report_desc;report/index.html: hesap izi raporu, formül görselleriyle;report/index.html: the calculation trace report with its formula images
+ui_out_figures;Görseller (PNG);Figures (PNG)
+ui_out_figures_desc;figures/: 3B görünüm, kütle dökümü, emniyet katsayıları ve otomatik koşuda mimarilerin karşılaştırması;figures/: 3-D view, mass breakdown, safety factors and, in an automatic run, the architectures compared
+ui_out_written;Yazıldı: %s;Written: %s
+ui_out_need_run;Çıktılar için önce hesaplayın.;Compute first to write the outputs.
+ui_out_need_fresh;Sonuçlar eski: çıktılar için yeniden hesaplayın.;The results are stale: compute again to write the outputs.
+ui_out_nothing_to_draw;Görseller için veri yok: bu hesap bir tasarıma, kütle dökümüne ya da emniyet katsayılarına ulaşmadı.;Nothing to draw: this run reached no design, mass breakdown or safety factors.

@@ -1,0 +1,157 @@
+id;tr;en
+bolt_sec_bolt;Cıvata;Bolt
+bolt_sec_friction;Sürtünme ve sıkma;Friction and tightening
+bolt_sec_load;Yük;Load
+bolt_in_thread;Diş;Thread
+bolt_src_thread;"ISO metrik kaba diş, M5–M24: hatve ISO 261, baş oturma çapı dw,min ve köşeden köşeye genişlik e min ISO 4017 (A sınıfı), geçiş deliği ISO 273 orta seri. Satırlar herkese açık sayfalardandır; adres ve okuma tarihi uygulamanın veri dosyasında her satırdadır.";"ISO metric coarse thread, M5–M24: pitch by ISO 261, head bearing diameter dw,min and width across corners e min by ISO 4017 (grade A), clearance hole by ISO 273, medium series. The rows come from public pages; the address and the date read are on each row of the app's data file."
+bolt_in_strength_class;Dayanım sınıfı;Property class
+bolt_src_strength_class;"ISO 898-1 dayanım sınıfı: Rp0,2 ve Rm’nin alt değerleri; 8.8’de d ≤ 16 mm ile d > 16 mm ayrıdır. Satırlar herkese açık bir sayfadandır.";"ISO 898-1 property class: the minimum values of Rp0.2 and Rm; class 8.8 differs for d ≤ 16 mm and d > 16 mm. The rows come from a public page."
+bolt_in_nu;Akma sınırının kullanım oranı;Yield utilisation
+bolt_src_nu;"Montajda eşdeğer gerilmenin akma sınırına oranı: 0,9 (VDI 2230-1’in kuralı; Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 535, (15.57): genellikle akma sınırının %90’ı). Aralık 0,1–1: uygulamanın sınırı, en çok akma sınırının tamamı.";"The ratio of the equivalent stress at assembly to the yield point: 0.9 (the rule of VDI 2230-1; Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 535, (15.57): usually 90 % of the yield point). Range 0.1–1: the app's limit, at most the whole yield point."
+bolt_in_friction_class;Sürtünme sınıfı;Friction class
+bolt_src_friction_class;VDI 2230-1’in sürtünme sınıfları A–E, bir üreticinin herkese açık tablosundan: Würth, DINO teknik bölüm, Tab. 3 (s. 1790). Sınıfın alt ucu diş ve baş altı için birlikte alınır (μG = μK): ön yükü ve torku tutucu taraftan verir. Kitap da sürtünme bilinmiyorsa en küçüğüyle hesaplamayı söyler (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 534, (15.52)).;The friction classes A–E of VDI 2230-1, from a public manufacturer table: Würth, DINO technical part, Tab. 3 (p. 1790). The lower end of the class is taken for the thread and the head alike (μG = μK): it gives the preload and the torque on the safe side. The book too computes with the smallest friction coefficient (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 534, (15.52)).
+bolt_in_muG;Diş sürtünme katsayısı;Thread friction coefficient
+bolt_src_muG;Yalnız sürtünme sınıfı “özel” seçilince kullanılır. Aralık 0,02–0,5: uygulamanın sınırı, A–E sınıflarını kapsar.;Used only when the friction class is “custom”. Range 0.02–0.5: the app's limit, it covers the classes A–E.
+bolt_in_muK;Baş altı sürtünme katsayısı;Head friction coefficient
+bolt_src_muK;"Baş ya da somun oturma yüzeyinin sürtünmesi; yalnız sürtünme sınıfı “özel” seçilince kullanılır. Aralık 0,02–0,5: uygulamanın sınırı, A–E sınıflarını kapsar.";"The friction of the head or nut bearing face; used only when the friction class is “custom”. Range 0.02–0.5: the app's limit, it covers the classes A–E."
+bolt_in_DKm_mm;Ortalama oturma çapı;Mean bearing diameter
+bolt_src_DKm_mm;Boşsa (dw,min + Dh)/2: dişin baş oturma çapı ile geçiş deliğinin ortalaması (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 534, (15.53)). Aralık 1–200 mm: uygulamanın sınırı, M5–M24’ün oturma çaplarının üstünde.;Empty: (dw,min + Dh)/2, the mean of the head bearing diameter of the thread and the clearance hole (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 534, (15.53)). Range 1–200 mm: the app's limit, above the bearing diameters of M5–M24.
+bolt_in_alphaA;Sıkma katsayısı;Tightening factor
+bolt_src_alphaA;"αA = FM,max/FM,min, ön yükün saçılması. 1,6: uygulamanın varsayılanı, kitabın tork anahtarıyla sıkma aralığı 1,25–1,8’in içinde (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 532, Tablo 15.19). Aralık 1–4: tanım gereği en az 1; 4 aynı tablonun üst ucu (elle ya da darbeli sıkma).";"αA = FM,max/FM,min, the scatter of the preload. 1.6: the app's default, within the book's range for a torque wrench, 1.25–1.8 (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 532, Table 15.19). Range 1–4: at least 1 by definition; 4 is the upper end of the same table (by hand or impact wrench)."
+bolt_in_Phi;Yük oranı;Load factor
+bolt_src_Phi;"İşletme yükünün cıvataya geçen payı, Φ = n ΦK (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 532, (15.43), (15.48)). 0,2: uygulamanın varsayımı; bağlantı diyagramı hesaplanmaz. Aralık 0,01–1: uygulamanın sınırı, Φ ∈ (0, 1].";"The share of the working load that the bolt takes, Φ = n ΦK (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 532, (15.43), (15.48)). 0.2: the app's assumption; the joint diagram is not computed. Range 0.01–1: the app's limit, Φ in (0, 1]."
+bolt_in_bolt_mode;Yükleme;Loading
+bolt_src_bolt_mode;"Eksenel: cıvata başına eksenel işletme yükü; bağlantı ayrılmamalı. Flanş: moment flanş yüzeyinde sürtünmeyle geçer; kayma denetlenir (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527, (15.20)).";"Axial: an axial working load per bolt; the joint must not open. Flange: the torque passes by friction at the flange faces; slip is checked (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 527, (15.20))."
+bolt_in_FA_N;Eksenel işletme yükü;Axial working load
+bolt_src_FA_N;"Cıvata başına. 10.000 N: örnek değer, uygulamanın varsayımı. Aralık 0–10⁷ N: uygulamanın geniş sınırı; 0 yüksüz bağlantı. Flanşta momentin ve itkinin cıvata başına payı: FA = 4 M/(n Dt) + F/n.";"Per bolt. 10,000 N: a sample value, the app's assumption. Range 0–10⁷ N: the app's wide limit; 0 for a joint without load. In a flange, the share of a moment and a thrust per bolt: FA = 4 M/(n Dt) + F/n."
+bolt_in_Tf_Nm;Flanşın momenti;Flange torque
+bolt_src_Tf_Nm;"Çalışmanın geçici momenti: pervane momenti 5027,42 N·m çarpı 1,375 (20 s süren geçici tork, gereksinim LD-01; tasarımın aşırı yük katsayısı). Aralık 0–10⁷ N·m: uygulamanın geniş sınırı.";"The study's transient torque: the propeller torque, 5027.42 N·m, times 1.375 (the transient torque for 20 s, requirement LD-01; the design's overload factor). Range 0–10⁷ N·m: the app's wide limit."
+bolt_in_nb;Cıvata sayısı;Number of bolts
+bolt_src_nb;12: örnek flanş, uygulamanın varsayımı. Aralık 1–100: uygulamanın sınırı, en az bir cıvata.;12: a sample flange, the app's assumption. Range 1–100: the app's limit, at least one bolt.
+bolt_in_Dt_mm;Cıvata dairesinin çapı;Bolt circle diameter
+bolt_src_Dt_mm;160 mm: örnek flanş, uygulamanın varsayımı. Aralık 1–5000 mm: uygulamanın geniş sınırı.;160 mm: a sample flange, the app's assumption. Range 1–5000 mm: the app's wide limit.
+bolt_in_muT;Flanş yüzeyinin sürtünme katsayısı;Friction coefficient of the flange faces
+bolt_src_muT;"0,1: kuru çelik–çelik ara yüzeyin kitaptaki aralığının alt ucu (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527: 0,1–0,15); kayma kontrolünde küçük sürtünme güvenli taraftır. Aralık 0,02–1: uygulamanın sınırı, yağlı ile kuru yüzey arası.";"0.1: the lower end of the book's range for a dry steel–steel interface (Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 527: 0.1–0.15); for a slip check the smaller friction is the safe side. Range 0.02–1: the app's limit, from oiled to dry faces."
+bolt_in_SH;Kaymaya karşı güvenlik;Adhesion safety factor
+bolt_src_SH;"1,5: değişken yükte (pervane momenti gibi) en az değer; statik yükte 1,3 (Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 527–528, (15.20)). Aralık 1–3: uygulamanın sınırı, en az güvenliksiz denge.";"1.5: the least value under a fluctuating load (a propeller torque, for instance); 1.3 under static load (Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 527–528, (15.20)). Range 1–3: the app's limit, at least the balance without safety."
+choice_thread_M5;M5 × 0,8;M5 × 0.8
+choice_thread_M6;M6 × 1;M6 × 1
+choice_thread_M8;M8 × 1,25;M8 × 1.25
+choice_thread_M10;M10 × 1,5;M10 × 1.5
+choice_thread_M12;M12 × 1,75;M12 × 1.75
+choice_thread_M14;M14 × 2;M14 × 2
+choice_thread_M16;M16 × 2;M16 × 2
+choice_thread_M20;M20 × 2,5;M20 × 2.5
+choice_thread_M24;M24 × 3;M24 × 3
+choice_strength_class_c8_8;8.8;8.8
+choice_strength_class_c10_9;10.9;10.9
+choice_strength_class_c12_9;12.9;12.9
+choice_friction_class_A;A: μ 0,04–0,10, katı yağlayıcı ya da mum;A: μ 0.04–0.10, solid lubricant or wax
+choice_friction_class_B;B: μ 0,08–0,16, katı yağlayıcı, mum, gres ya da yağ;B: μ 0.08–0.16, solid lubricant, wax, grease or oil
+choice_friction_class_C;C: μ 0,14–0,24, çıplak ya da fosfatlı, teslim hali (hafif yağlı);C: μ 0.14–0.24, bright or phosphated, as delivered (lightly oiled)
+choice_friction_class_D;D: μ 0,20–0,35, östenitik çelik, yağlı;D: μ 0.20–0.35, austenitic steel, oiled
+choice_friction_class_E;E: μ ≥ 0,30, galvanik kaplama ya da Al, Mg alaşımı, kuru;E: μ ≥ 0.30, galvanic coating or Al, Mg alloy, dry
+choice_friction_class_custom;Özel: μG ve μK girilir;Custom: enter μG and μK
+choice_bolt_mode_axial;Eksenel yük;Axial load
+choice_bolt_mode_flange;Flanş: moment sürtünmeyle;Flange: torque by friction
+bolt_row_d;Anma çapı;Nominal diameter
+bolt_m_d;Seçilen diş;The thread chosen
+bolt_row_P;Hatve;Pitch
+bolt_m_P;ISO 261 kaba diş;ISO 261 coarse thread
+bolt_row_d2;Bölüm çapı;Pitch diameter
+bolt_m_d2;d2 = d − 0,6495 P (ISO 724: d − (3/4) H, H = (√3/2) P);d2 = d − 0.6495 P (ISO 724: d − (3/4) H, H = (√3/2) P)
+bolt_row_d3;Diş dibi çapı;Minor diameter
+bolt_m_d3;d3 = d − 1,2269 P (ISO 724: d − (17/12) H);d3 = d − 1.2269 P (ISO 724: d − (17/12) H)
+bolt_row_d0;Gerilme çapı;Stress diameter
+bolt_m_d0;d0 = (d2 + d3)/2;d0 = (d2 + d3)/2
+bolt_row_As;Gerilme kesiti;Stress area
+bolt_m_As;As = π d0²/4;As = π d0²/4
+bolt_row_DKm;Ortalama oturma çapı;Mean bearing diameter
+bolt_m_DKm;DKm = (dw,min + Dh)/2 ya da girilen değer;DKm = (dw,min + Dh)/2 or the value given
+bolt_row_mu;Diş sürtünme katsayısı;Thread friction coefficient
+bolt_m_mu;Sınıfın alt ucu ya da özel değer;The lower end of the class or the custom value
+bolt_row_muK;Baş altı sürtünme katsayısı;Head friction coefficient
+bolt_m_muK;Sınıfın alt ucu ya da özel değer;The lower end of the class or the custom value
+bolt_row_Rp02;Akma sınırı;Proof strength
+bolt_m_Rp02;ISO 898-1, Rp0,2’nin alt değeri;ISO 898-1, the minimum Rp0.2
+bolt_row_F_M;Montaj ön yükü;Assembly preload
+bolt_m_F_M;FM = As ν Rp0,2 / √(1 + 3 [(3/2)(d2/d0)(P/(π d2) + 1,155 μG)]²);FM = As ν Rp0.2 / √(1 + 3 [(3/2)(d2/d0)(P/(π d2) + 1.155 μG)]²)
+bolt_row_M_A;Sıkma torku;Tightening torque
+bolt_m_M_A;MA = FM [(d2/2) tan(φ + ρ′) + μK DKm/2], tan φ = P/(π d2), tan ρ′ = μG/cos 30°;MA = FM [(d2/2) tan(φ + ρ′) + μK DKm/2], tan φ = P/(π d2), tan ρ′ = μG/cos 30°
+bolt_row_M_A_apx;Sıkma torku, yaklaşık biçim;Tightening torque, approximate form
+bolt_m_M_A_apx;"MA ≈ FM (0,16 P + 0,58 d2 μG + DKm μK/2): tan(φ + ρ′)’yü doğrusallaştırır; diş mekaniğinin torkundan farkı %%%s";"MA ≈ FM (0.16 P + 0.58 d2 μG + DKm μK/2): it linearises tan(φ + ρ′); it differs from the torque of the thread mechanics by %s %%"
+bolt_row_F_Mmin;En küçük montaj ön yükü;Minimum assembly preload
+bolt_m_F_Mmin;FM,min = FM/αA;FM,min = FM/αA
+bolt_row_F_S;Cıvata kuvveti;Bolt force
+bolt_m_F_S;FS = FM + Φ FA;FS = FM + Φ FA
+bolt_row_F_02;Akma kuvveti;Yield force
+bolt_m_F_02;F0,2 = As Rp0,2;F0.2 = As Rp0.2
+bolt_row_util;Akma kuvvetinin kullanımı;Use of the yield force
+bolt_m_util;FS/F0,2;FS/F0.2
+bolt_row_F_SA;Ek cıvata kuvveti;Additional bolt force
+bolt_m_F_SA;FSA = Φ FA (Φ = n ΦK);FSA = Φ FA (Φ = n ΦK)
+bolt_row_F_SAlim;İzinli ek cıvata kuvveti;Allowed additional bolt force
+bolt_m_F_SAlim;0,1 Rp0,2 As: montajda akma sınırının %%90’ı eşdeğer gerilmeyle kullanıldıktan sonra kalan pay;0.1 Rp0.2 As: the share left once 90 %% of the yield point is used by the equivalent stress at assembly
+bolt_row_F_KR;Kalan sıkma kuvveti;Residual clamp load
+bolt_m_F_KR;FKR = FM,min − (1 − Φ) FA (oturma kaybı yok);FKR = FM,min − (1 − Φ) FA (no embedding loss)
+bolt_row_F_Kreq;Gereken sıkma kuvveti;Required clamp load
+bolt_m_F_Kreq;FK,req = 2000 T SH/(μT n Dt): flanş yüzeyinde sürtünmeyle moment, kaymaya karşı güvenlikle;FK,req = 2000 T SH/(μT n Dt): the torque by friction at the flange faces, with the adhesion safety
+bolt_check_bolt_load;Ek cıvata kuvveti ≤ 0,1 · akma kuvveti;Additional bolt force ≤ 0.1 × yield force
+bolt_check_separation;Kalan sıkma kuvveti > 0 (bağlantı ayrılmaz);Residual clamp load > 0 (the joint stays closed)
+bolt_check_slip;Kalan sıkma kuvveti ≥ gereken (flanş kaymaz);Residual clamp load ≥ required (the flange does not slip)
+bolt_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+bolt_reason_separation;Gereken: FKR > 0 (FKR %s N).;Required: FKR > 0 (FKR %s N).
+bolt_overload_msg;Ek cıvata kuvveti Φ FA = %s N, izinli 0,1 Rp0,2 As = %s N’nin üstünde.;The additional bolt force Φ FA = %s N is above the allowed 0.1 Rp0.2 As = %s N.
+bolt_overload_action;%s: en çok %s N’ye azaltın ya da daha büyük bir diş ya da daha yüksek bir dayanım sınıfı seçin (diş ya da sınıfı artırın): Φ FA en çok %s N olmalı.;%s: decrease it to at most %s N or choose a larger thread or a higher property class (increase the thread or the class): Φ FA must be at most %s N.
+bolt_separation_msg;Kalan sıkma kuvveti FKR = %s N: bağlantı işletme yükü altında ayrılır.;The residual clamp load FKR = %s N: the joint opens under the working load.
+bolt_separation_action;%s: %s N’nin altına azaltın (FM,min/(1 − Φ)) ya da ön yükü artırın (daha büyük diş ya da sınıf, daha küçük αA).;%s: decrease it below %s N (FM,min/(1 − Φ)) or increase the preload (a larger thread or class, a smaller αA).
+bolt_slip_msg;Kalan sıkma kuvveti FKR = %s N, momenti sürtünmeyle geçirmek için gereken FK,req = %s N’nin altında: flanş kayar.;The residual clamp load FKR = %s N is below the FK,req = %s N needed to pass the torque by friction: the flange slips.
+bolt_slip_action;"%s: artırın, en az %s olsun (cıvata dairesine en çok %s cıvata sığar: başlar, köşeden köşeye genişlikleri e min kadar aralıkla, ISO 4017; anahtar payı eklenmemiştir, uygulamanın varsayımı) ya da daha büyük bir diş ya da sınıf seçin.";"%s: increase it to at least %s (at most %s bolts fit on the bolt circle: the heads e min apart, their width across corners, ISO 4017; no wrench clearance is added, the app's assumption), or choose a larger thread or class."
+bolt_slip_action_circle;"Daha büyük bir diş ya da sınıf seçin: bu cıvatayla %s cıvata gerekir, cıvata dairesine en çok %s sığar (başlar e min aralıkla, ISO 4017; anahtar payı eklenmemiştir, uygulamanın varsayımı). Ya da %s: en az %s mm’ye artırın, %s cıvatayla.";"Choose a larger thread or class: with this bolt %s bolts are needed, while at most %s fit on the bolt circle (the heads e min apart, ISO 4017; no wrench clearance is added, the app's assumption). Or %s: increase it to at least %s mm, with %s bolts."
+bolt_slip_action_none;Kalan sıkma kuvveti sıfırın altında: cıvata sayısı yetmez. Ön yükü artırın (daha büyük diş ya da sınıf) ya da şunu azaltın: %s.;The residual clamp load is below zero: no number of bolts helps. Increase the preload (a larger thread or class) or decrease %s.
+bolt_custom_friction_msg;"%s = %s yalnız “özel” sürtünme sınıfında kullanılır; şimdi sınıfın alt ucu %s kullanılıyor.";"%s = %s is used only with the “custom” friction class; the lower end of the class, %s, is used now."
+bolt_custom_friction_action;Bu değeri kullanmak için sürtünme sınıfını “özel” seçin.;Choose the “custom” friction class to use this value.
+bolt_nu_rule_msg;"Ek cıvata kuvveti sınırı 0,1 · akma kuvveti, montajda akma sınırının %%90’ı (ν = 0,9) için konmuştur; burada ν = %s.";"The limit of the additional bolt force, 0.1 × yield force, is stated for 90 %% of the yield point at assembly (ν = 0.9); here ν = %s."
+bolt_nu_rule_action;%s: 0,9 girin ya da ek cıvata kuvvetini bu değerle ayrıca değerlendirin.;%s: enter 0.9, or judge the additional bolt force for this value separately.
+bolt_headline;Sıkma torku;Tightening torque
+bolt_summary;%s, %s: sıkma torku %s N·m, montaj ön yükü %s N.;%s, %s: tightening torque %s N·m, assembly preload %s N.
+bolt_summary_none;Sıkma torku hesaplanamadı: %s;The tightening torque could not be computed: %s
+bolt_fig_title;Kuvvetler;Forces
+bolt_fig_y;Kuvvet [N];Force [N]
+bolt_howto_1;"Dişi, dayanım sınıfını ve sürtünme sınıfını seçin. Sınıfın alt ucu diş ve baş altı için alınır; kendi katsayılarınız için “özel” seçin.";"Choose the thread, the property class and the friction class. The lower end of the class is taken for the thread and the head; choose “custom” for your own coefficients."
+bolt_howto_2;Ana sonuç sıkma torkudur: cıvatayı akma sınırının ν katına (varsayılan %90) dek germek için anahtarın vereceği moment. Altında montaj ön yükü, yaklaşık biçimle tork ve statik kontrol vardır.;The main result is the tightening torque: the moment the wrench gives to stress the bolt to ν times its yield point (90 % by default). Below it are the assembly preload, the torque by the approximate form and the static check.
+bolt_howto_3;"Eksenel yüklemede işletme yükü cıvata başınadır; Φ’si kadarı cıvataya geçer, gerisi sıkılan parçaları gevşetir. Bağlantı ayrılmamalı, cıvata akmamalı.";"With axial loading the working load is per bolt; its share Φ passes into the bolt, the rest relieves the clamped parts. The joint must not open and the bolt must not yield."
+bolt_howto_4;Flanşta moment cıvata dairesinde yüzeylerin sürtünmesiyle geçer: her cıvatanın kalan sıkma kuvveti gerekeni karşılamalı. Uyarı gereken cıvata sayısını söyler.;In a flange the torque passes by the friction of the faces on the bolt circle: the residual clamp load of each bolt must cover the required one. The warning gives the number of bolts needed.
+bolt_howto_5;“Tasarımdan al” iki flanşı limit yükte verir. Gövdenin birleşme flanşında cıvataların boyu, sayısı ve yeri tasarımdan gelir. Pervane flanşında tork, itki ve moment tasarımdan gelir. Onun cıvatalarının boyu, sayısı ve dairesi varsayımdır, kendi değerlerini gir.;“Take from the design” gives two flanges at the limit load. For the joint flange of the housing the size, number and places of the bolts come from the design. For the propeller flange the torque, the thrust and the moment come from the design. The size, number and circle of its bolts are assumptions, so enter your own values.
+bolt_sources_1;"Diş ölçüleri: BS ISO 68-1:2023, 5 (temel profil, H = (√3/2) P) ve BS ISO 724:2023, 5 (d2, d3 bağıntıları); katsayılar ortak kararın dört haneye yuvarlanmışıdır.";"Thread dimensions: BS ISO 68-1:2023, 5 (basic profile, H = (√3/2) P) and BS ISO 724:2023, 5 (the relations of d2 and d3); the coefficients are those of the shared decision, rounded to four places."
+bolt_sources_2;"Montaj ön yükü: VDI 2230-1’in bağıntısı; ilkesi Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 535, (15.56), (15.57): eşdeğer gerilme ≤ ν Rp0,2. VDI 2230-1 burulma payında kitabın elastik biçimindeki 2 yerine 3/2 alır.";"Assembly preload: the relation of VDI 2230-1; its principle Springer Handbook of Mechanical Engineering (2021), 15.2.3, p. 535, (15.56), (15.57): equivalent stress ≤ ν Rp0.2. VDI 2230-1 takes 3/2 for the torsion share in place of the 2 of the book's elastic form."
+bolt_sources_3;Sıkma torku: Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 533–535, (15.19), (15.49)–(15.55): diş momenti, baş altı momenti ve yaklaşık biçim.;Tightening torque: Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 533–535, (15.19), (15.49)–(15.55): the thread torque, the head friction torque and the approximate form.
+bolt_sources_4;"Statik kontrol: Springer Handbook of Mechanical Engineering (2021), 15.2.3, s. 531–532, (15.42)–(15.47) (FM,max = αA FM,min, ek cıvata kuvveti Φ FA, kalan sıkma kuvveti); işletmede ek cıvata kuvveti s. 535, (15.58); flanşta s. 527–528, (15.20), kaymaya karşı güvenlik SH ile. αA: Tablo 15.19, s. 532.";"Static check: Springer Handbook of Mechanical Engineering (2021), 15.2.3, pp. 531–532, (15.42)–(15.47) (FM,max = αA FM,min, the additional bolt force Φ FA, the residual clamp load); the additional bolt force in service p. 535, (15.58); for a flange pp. 527–528, (15.20), with the adhesion safety SH. αA: Table 15.19, p. 532."
+bolt_sources_5;"Tablolar: diş, baş ve delik ölçüleri, ISO 898-1 değerleri ve sürtünme sınıfları herkese açık üretici ve teknik sayfalardandır (Würth, DINO teknik bölüm, Tab. 3 (s. 1790)); adres ve okuma tarihi her satırda.";"Tables: thread, head and hole dimensions, the ISO 898-1 values and the friction classes come from public manufacturer and technical pages (Würth, DINO technical part, Tab. 3 (p. 1790)); the address and the date read are on each row."
+bolt_sources_6;"Bağımsız denetim: Würth, DINO teknik bölüm, Tab. 5 (s. 1791), VDI 2230-1’in ön yük ve tork tablosu: M5–M24’ten yedi satır %1 içinde. Kitapta ön yük ve tork için çözülmüş örnek yoktur; elle bir durum sabitlenmiştir.";"Independent check: Würth, DINO technical part, Tab. 5 (p. 1791), the preload and torque table of VDI 2230-1: seven rows of M5–M24 within 1 %. The book has no solved example of preload and torque; a case by hand is pinned."
+bolt_formula_1;d_2 = d - 0{,}6495\,P,\quad d_3 = d - 1{,}2269\,P,\quad d_0 = \frac{d_2 + d_3}{2},\quad A_s = \frac{\pi}{4}\,d_0^2;d_2 = d - 0.6495\,P,\quad d_3 = d - 1.2269\,P,\quad d_0 = \frac{d_2 + d_3}{2},\quad A_s = \frac{\pi}{4}\,d_0^2
+bolt_formula_2;F_M = \frac{A_s\,\nu\,R_{p0{,}2}}{\sqrt{1 + 3\left[\frac{3}{2}\,\frac{d_2}{d_0}\left(\frac{P}{\pi\,d_2} + 1{,}155\,\mu_G\right)\right]^2}};F_M = \frac{A_s\,\nu\,R_{p0.2}}{\sqrt{1 + 3\left[\frac{3}{2}\,\frac{d_2}{d_0}\left(\frac{P}{\pi\,d_2} + 1.155\,\mu_G\right)\right]^2}}
+bolt_formula_3;M_A = F_M\left[\frac{d_2}{2}\,\tan(\varphi + \rho^\prime) + \mu_K\,\frac{D_{Km}}{2}\right],\quad \tan\varphi = \frac{P}{\pi\,d_2},\quad \tan\rho^\prime = \frac{\mu_G}{\cos 30^\circ};M_A = F_M\left[\frac{d_2}{2}\,\tan(\varphi + \rho^\prime) + \mu_K\,\frac{D_{Km}}{2}\right],\quad \tan\varphi = \frac{P}{\pi\,d_2},\quad \tan\rho^\prime = \frac{\mu_G}{\cos 30^\circ}
+bolt_formula_4;M_A \approx F_M\left(0{,}16\,P + 0{,}58\,d_2\,\mu_G + \frac{D_{Km}}{2}\,\mu_K\right);M_A \approx F_M\left(0.16\,P + 0.58\,d_2\,\mu_G + \frac{D_{Km}}{2}\,\mu_K\right)
+bolt_formula_5;F_{M,min} = \frac{F_M}{\alpha_A},\quad F_S = F_M + \Phi\,F_A,\quad F_{SA} = \Phi\,F_A \le 0{,}1\,R_{p0{,}2}\,A_s,\quad F_{KR} = F_{M,min} - (1 - \Phi)\,F_A;F_{M,min} = \frac{F_M}{\alpha_A},\quad F_S = F_M + \Phi\,F_A,\quad F_{SA} = \Phi\,F_A \le 0.1\,R_{p0.2}\,A_s,\quad F_{KR} = F_{M,min} - (1 - \Phi)\,F_A
+bolt_formula_6;F_{K,req} = \frac{2000\,T\,S_H}{\mu_T\,n\,D_t} \le F_{KR};F_{K,req} = \frac{2000\,T\,S_H}{\mu_T\,n\,D_t} \le F_{KR}
+bolt_scope_1;Tek cıvata, ISO metrik kaba diş M5–M24, çelik cıvata (ISO 898-1 8.8, 10.9, 12.9), oda sıcaklığı.;One bolt, ISO metric coarse thread M5–M24, steel bolt (ISO 898-1 8.8, 10.9, 12.9), room temperature.
+bolt_scope_2;"Φ ve αA girilir: bağlantı diyagramı, oturma kaybı, sıcaklık etkisi hesaplanmaz; kalan sıkma kuvvetinde oturma kaybı yoktur.";"Φ and αA are given: the joint diagram, the embedding loss and the effect of temperature are not computed; the residual clamp load has no embedding loss."
+bolt_scope_3;Statik kontroldür: yorulma, diş sıyrılması ve yüzey basıncı denetlenmez.;A static check: fatigue, thread stripping and surface pressure are not checked.
+bolt_cov_1_item;ISO 724 / ISO 68-1 diş ölçüleri;Thread dimensions by ISO 724 / ISO 68-1
+bolt_cov_2_item;Montaj ön yükü (VDI 2230-1’in bağıntısı, ders kitabıyla) ve diş mekaniğinden sıkma torku (yaklaşık biçim ayrıca);Assembly preload (the relation of VDI 2230-1, with the textbook) and tightening torque from the thread mechanics (the approximate form besides)
+bolt_cov_3_item;Verilen Φ ve αA ile statik kontrol;Static check with a given Φ and αA
+bolt_cov_3_reason;"Φ ve αA girdidir, sıkılan parçaların esnekliğinden hesaplanmaz; kalan sıkma kuvvetinde oturma kaybı yoktur.";"Φ and αA are inputs, not computed from the elasticity of the clamped parts; the residual clamp load has no embedding loss."
+bolt_cov_4_item;Bağlantı diyagramı, oturma kaybı, sıcaklık, yorulma, diş sıyrılması (VDI 2230’un tam yöntemi);Joint diagram, embedding, temperature, fatigue, thread stripping (the full method of VDI 2230)
+bolt_cov_4_reason;"VDI 2230 alınamadı; bu sayfa ders kitabının ön boyutlandırma adımlarını kapsar.";"VDI 2230 could not be obtained; this page covers the preliminary sizing steps of the textbook."
+bolt_row_K_eq;Eşdeğer tork katsayısı;Equivalent torque coefficient
+bolt_m_K_eq;K = MA/(FM d): MA = K FM d kısa bağıntısında aynı torku veren katsayı;K = MA/(FM d): the coefficient that gives the same torque in the short relation MA = K FM d
+bolt_high_preload_msg;Montaj ön yükü akma sınırının %s katına kadar gerer, 0,80’in üstünde: torkla sıkmada ön yükün saçılması cıvatayı akmaya yaklaştırır.;The assembly preload stresses the bolt to %s times its yield point, above 0.80: with torque tightening the scatter of the preload brings the bolt close to yielding.
+bolt_high_preload_action;%s: 0,80’in üstünde sıkmayı denetleyin (kalibreli anahtar, açı ya da uzama ölçümü) ya da değeri azaltın. Bu not hiçbir kontrolü değiştirmez.;%s: above 0.80, control the tightening (a calibrated wrench, angle or elongation), or decrease the value. This note changes no check.
+bolt_scope_4;0,80’lik not sınırı uygulamanın varsayımıdır: torkla sıkmada sürtünme saçıldığından ön yüke pay bırakılır.;The 0.80 limit of the note is an assumption of the app: as friction scatters in torque tightening, a margin is left for the preload.
+bolt_scope_5;Gövde flanşının yükü, önündeki bütün rulmanların ve halka dişlinin kuvvetinden bulunur. Gövdenin motor tarafından tutulduğu varsayılır.;The load of the housing flange is found from the forces of all bearings and of the ring gear ahead of it. The housing is assumed to be held at its engine side.
+bolt_scope_6;Flanşta torku ve yanal kuvveti yalnız sürtünme taşır. Merkezleme pimleri ve flanş dişleri hesaba katılmaz. Onlar torkun bir bölümünü alırsa daha az cıvata yeter. Bu yüzden sonuç gerçekte olandan daha kötüsünü varsayar.;In a flange only friction carries the torque and the lateral force. Dowels and flange teeth are not taken into account. If they take a part of the torque, fewer bolts are enough. The result therefore assumes worse than the real case.
+bolt_sources_7;Eşdeğer tork katsayısı: NASA RP-1228 (Barrett, 1990), T = KFd, s. 17: sıkça alınan değer 0,2’dir (https://ntrs.nasa.gov/citations/19900009424, okuma 2026-12-21).;Equivalent torque coefficient: NASA RP-1228 (Barrett, 1990), T = KFd, p. 17: the value commonly assumed is 0.2 (https://ntrs.nasa.gov/citations/19900009424, read 2026-12-21).
+bolt_formula_7;K = \frac{1000\,M_A}{F_M\,d};K = \frac{1000\,M_A}{F_M\,d}
+bolt_set_joint;Gövdenin birleşme flanşı, limit yük;Joint flange of the housing, limit load
+bolt_set_prop;Pervane flanşı, limit yük (cıvatalar varsayım);Propeller flange, limit load (bolts assumed)

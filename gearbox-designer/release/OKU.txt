@@ -1,0 +1,46 @@
+GearboxDesigner - turboprop pervane dişli kutusunun ön tasarımı
+===============================================================
+
+Bu klasördeki GearboxDesigner.exe, MATLAB'ı açmadan çalışır. Windows 10 ya da 11 (64 bit) ve
+ücretsiz MATLAB Runtime R2023b gerekir.
+
+1. MATLAB Runtime
+   - Kurulum dosyasını (GearboxDesigner-...-Kurulum.exe) kullandıysanız Runtime kurulmuştur;
+     bu adımı atlayın.
+   - ZIP dosyasını açtıysanız iki yol vardır:
+     a) Bilgisayarda MATLAB R2023b kurulu: kurulum klasöründeki runtime\win64 klasörü PATH'te
+        olmalıdır (genellikle C:\Program Files\MATLAB\R2023b\runtime\win64).
+     b) MATLAB yok: MATLAB Runtime R2023b'yi MathWorks'ün sayfasından indirip kurun:
+        https://www.mathworks.com/products/compiler/matlab-runtime.html
+   - Denetlemek için Komut İstemi'nde şunu yazın: where mclmcrrt23_2.dll
+     Bir klasör yolu görünüyorsa Runtime hazırdır. Başka bir sürüm işe yaramaz.
+   - Program "Could not find version 23.2 of the MATLAB Runtime" iletisini verirse Runtime
+     kurulu değildir ya da klasörü PATH'te değildir. Kurulum, PATH zaten çok uzunsa klasörü
+     ekleyemez. Bu durumda programı bu klasördeki GearboxDesigner-Baslat.cmd ile açın.
+
+2. Başlatmak
+   GearboxDesigner.exe'ye çift tıklayın. İlk açılış, sonrakilerden uzun sürer.
+   Dosyalar imzalı değildir; Windows ilk seferinde tanımadığı bir uygulamayı durdurduğunu
+   söyleyen mavi bir pencere gösterebilir. Dosyayı sürüm sayfasından indirdiyseniz ve SHA-256
+   değeri SHA256SUMS.txt'dekiyle aynıysa "Ek bilgi"ye, sonra "Yine de çalıştır" düğmesine
+   basın. Değeri görmek için: certutil -hashfile <dosya> SHA256
+
+3. Kılavuz
+   Kullanım kılavuzu (Kullanim_Kilavuzu.pdf) ve İngilizcesi (User_Manual.pdf) bu klasördedir.
+
+4. Çalıştığını sınamak (isteğe bağlı)
+   Komut İstemi'nde: GearboxDesigner.exe --selftest sonuc.json
+   Program pencere açmadan bir çalışmayı hesaplar ve sonucu dosyaya yazar; dosyanın başında
+   "ok":true yazmalıdır.
+
+5. Kaldırmak
+   Kurulum dosyasıyla kurduysanız: Ayarlar > Uygulamalar > Yüklü uygulamalar > GearboxDesigner.
+   MATLAB Runtime listede ayrı bir satırdır; başka bir uygulama kullanmıyorsa onu da kaldırın.
+   ZIP dosyasını açtıysanız klasörü silin.
+   Ayarlarınız ve tasarım geçmişiniz %LOCALAPPDATA%\GearboxDesigner klasöründe kalır; onları da
+   istemiyorsanız bu klasörü silin. Kurulum, %LOCALAPPDATA%\MathWorks altında yaklaşık 450 MB
+   dosya bırakır; kurulum bitince silinebilir.
+
+Lisans: LICENSE-exe.txt. Kaynak kodu BSD 3-Clause lisansıyla sunulur
+(LICENSE-source.txt).
+MATLAB (R). (c) 1984-2023 The MathWorks, Inc.

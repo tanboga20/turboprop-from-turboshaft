@@ -1,0 +1,20 @@
+id;tr;en
+earlier_file;önceki T700 çalışmasının bir dosyası;a file of the earlier T700 study
+earlier_file_rgb_inputs;önceki T700 çalışmasının girdi dosyası;the earlier T700 study's input file
+earlier_file_rgb_layout;önceki T700 çalışmasının yerleşim betiği;the earlier T700 study's layout script
+earlier_file_rgb_mass;önceki T700 çalışmasının kütle betiği;the earlier T700 study's mass script
+earlier_file_rgb_search;önceki T700 çalışmasının arama betiği;the earlier T700 study's search script
+earlier_file_run_rgb_sizing;önceki T700 çalışmasının ana boyutlandırma betiği;the earlier T700 study's main sizing script
+earlier_file_test_rgb_sizing;önceki T700 çalışmasının test betiği;the earlier T700 study's test script
+earlier_file_size_shaft;önceki T700 çalışmasının mil boyutlandırma betiği;the earlier T700 study's shaft sizing script
+earlier_file_shaft_check;önceki T700 çalışmasının mil kontrol betiği;the earlier T700 study's shaft check script
+earlier_file_critical_speed;önceki T700 çalışmasının kritik hız betiği;the earlier T700 study's critical speed script
+earlier_file_bearing_req;önceki T700 çalışmasının rulman betiği;the earlier T700 study's bearing script
+earlier_file_planet_bearing;önceki T700 çalışmasının planet rulmanı betiği;the earlier T700 study's planet bearing script
+earlier_file_planet_stage;önceki T700 çalışmasının planet kademesi betiği;the earlier T700 study's planetary stage script
+earlier_file_size_stage1;önceki T700 çalışmasının birinci kademe betiği;the earlier T700 study's first-stage script
+earlier_file_size_stage2;önceki T700 çalışmasının ikinci kademe betiği;the earlier T700 study's second-stage script
+earlier_file_tooth_sets;önceki T700 çalışmasının diş takımı betiği;the earlier T700 study's tooth set script
+earlier_file_tooth_set_check;önceki T700 çalışmasının diş takımı kontrol betiği;the earlier T700 study's tooth set check script
+earlier_file_gear_geometry;önceki T700 çalışmasının dişli geometrisi betiği;the earlier T700 study's gear geometry script
+earlier_file_iso6336_lite;önceki T700 çalışmasının ISO 6336 betiği;the earlier T700 study's ISO 6336 script

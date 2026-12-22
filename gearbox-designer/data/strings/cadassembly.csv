@@ -1,0 +1,34 @@
+id;tr;en
+cadassembly_name_assembly;Montaj;Assembly
+cadassembly_name_assembly_exploded;Patlatılmış montaj;Exploded assembly
+cadassembly_instances;Montajdaki parçalar;Parts of the assembly
+cadassembly_place;Parçaların konumu;Positions of the parts
+cadassembly_turn;Parçaların dönüklüğü;Turns of the parts
+cadassembly_constraints;Montaj kısıtları;Assembly constraints
+cadassembly_constraint;Kısıt: %s;Constraint: %s
+cadassembly_summary;kısıtlar planlanan = oluşan: %s;constraints planned = created: %s
+cadassembly_no_place;Raporda planlanan parçaların konumu yok.;The report gives no position of the planned parts.
+cadassembly_other_part;%s: CATIA'daki parça %s, planlanan %s.;%s: the part in CATIA is %s, planned %s.
+cadassembly_place_off;En çok %s kaydı, %s mm. Yerinde olmayan parça sayısı: %s. Montajı CATIA'da aç ve bu parçanın kısıtlarına bak.;%s moved the most, by %s mm. Number of parts out of place: %s. Open the assembly in CATIA and look at the constraints of this part.
+cadassembly_turn_off;En çok %s döndü, eksen bileşenlerinin farkı %s. Dönük parça sayısı: %s. Dişler bu yüzden birbirine girebilir. Montajı CATIA'da aç ve bu parçaya bak.;%s turned the most, the components of its axes differ by %s. Number of turned parts: %s. Teeth may run into each other because of it. Open the assembly in CATIA and look at this part.
+cadassembly_not_held;Planlandığı gibi kurulamayan kısıt sayısı: %s. Aşağıdaki satırlar bunları tek tek gösterir.;Constraints that do not hold as planned: %s. The rows below show them one by one.
+cadassembly_fallback;CATIA bu kısıtı kuramadı. %s bulunduğu yerde sabitlendi, yeri doğru ama artık döndürülemez. Kısıtın bağlandığı yerler: %s. Bağı istiyorsan kısıtı CATIA'da elle kur.;CATIA could not set this constraint. %s was fixed where it is: its place is right, but it cannot be turned any more. What the constraint holds on to: %s. Set the constraint in CATIA by hand if you need it.
+cadassembly_failed;Bu kısıt CATIA'da sağlanmıyor. Bu yüzden %s yerinden oynayabilir. Kısıtın bağlandığı yerler: %s. Montajı CATIA'da aç ve kısıtı düzelt.;This constraint is not met in CATIA. Because of it %s may move out of its place. What the constraint holds on to: %s. Open the assembly in CATIA and correct the constraint.
+cadassembly_absent;Bu kısıt CATIA'da yok. Bu yüzden %s yerinden oynayabilir. Kısıtın bağlanacağı yerler: %s. Montaj betiğini yeniden çalıştır.;This constraint is not in CATIA. Because of it %s may move out of its place. What the constraint would hold on to: %s. Run the script of the assembly again.
+cadassembly_clashes;İç içe geçen parça çifti;Pairs of parts that run into each other
+cadassembly_clashes_found;İç içe geçen çift sayısı: %s. En derini %s ile %s arasında, %s mm. Bu parçalar gerçekte birlikte takılamaz. Montajı CATIA'da aç ve bu çifte bak.;Number of such pairs: %s. The deepest is between %s and %s, %s mm. In reality these parts cannot be fitted together. Open the assembly in CATIA and look at this pair.
+cadassembly_clashes_unknown;CATIA parçaların iç içe geçip geçmediğine bakamadı. Bu kontrol DMU Space Analysis lisansı ister. Montajın yerleşimi bundan etkilenmez.;CATIA could not check whether parts run into each other. This check needs the licence of DMU Space Analysis. The places of the parts are not affected.
+cadassembly_name_assembly_motion;Hareketli montaj;Moving assembly
+cadassembly_joints;Mekanizmanın bağlantıları;Joints of the mechanism
+cadassembly_summary_joints;bağlantılar planlanan = oluşan: %s;joints planned = created: %s
+cadassembly_motion;Dönerken parçaların konumu;Positions of the turning parts
+cadassembly_motion_turn;Dönerken parçaların açısı;Angles of the turning parts
+cadassembly_motion_off;En çok %s ayrıldı, %s mm. Yanlış yerde duran parça sayısı: %s. Mekanizma tasarımın oranlarıyla dönmüyor. Hareketli montajı yeniden oluştur.;%s was the farthest off, by %s mm. Number of parts in a wrong place: %s. The mechanism does not turn at the ratios of the design. Build the moving assembly again.
+cadassembly_motion_turn_off;En çok %s ayrıldı, eksen bileşenlerinin farkı %s. Yanlış açıda duran parça sayısı: %s. Mekanizma tasarımın oranlarıyla dönmüyor. Hareketli montajı yeniden oluştur.;%s was the farthest off, the components of its axes differ by %s. Number of parts at a wrong angle: %s. The mechanism does not turn at the ratios of the design. Build the moving assembly again.
+cadassembly_video_first;Video hareketli montajdan yapılır, o ise henüz CATIA'da oluşmadı. Önce işi CATIA'da çalıştır.;The film is made from the moving assembly, which is not in CATIA yet. Run the job in CATIA first.
+cadassembly_video_failed;Video yapılamadı. %s;The film could not be made. %s
+cadassembly_video_no_catia;CATIA açık değil. CATIA'yı aç ve yeniden dene.;CATIA is not open. Open it and try again.
+cadassembly_video_timeout;Betik süre sınırında durduruldu. CATIA'da açık kalan montajı kaydetmeden kapat ve yeniden dene.;The script was stopped at its time limit. Close the assembly left open in CATIA without saving it and try again.
+cadassembly_video_script_error;CATIA bir adımı yapamadı. Geri okuma klasöründeki video raporu bu adımı yazar.;CATIA could not do one of the steps. The report of the film in the read-back folder names it.
+cadassembly_video_no_cscript;Windows'un betik koşucusu bulunamadı. Uygulama CATIA ile onun üzerinden konuşur.;The script host of Windows was not found. The app talks to CATIA through it.
+cadassembly_motion_howto;Hareketli montajı izlemek için CATIA'da %s dosyasını aç. Start menüsünden Digital Mockup, sonra DMU Kinematics bölümüne geç. Simulation with Laws düğmesine bas ve oynat. Pervane %s saniyede bir tur atar. Diğer parçalar tasarımın diş sayılarıyla döner. Benzetim 10 saniye sürer, daha uzun izlemek için süreyi artır. Dişler geriye dönüyor gibi görünürse Number of steps listesinden daha büyük bir sayı seç.;To watch the moving assembly, open the file %s in CATIA. In the Start menu go to Digital Mockup, then DMU Kinematics. Press Simulation with Laws and play. The propeller makes one turn in %s seconds. The other parts turn by the tooth counts of the design. The simulation lasts 10 seconds, raise its duration to watch longer. If the teeth seem to turn backwards, choose a larger number in the list Number of steps.

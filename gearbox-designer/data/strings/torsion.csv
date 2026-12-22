@@ -1,0 +1,343 @@
+id;tr;en
+torsion_sec_point;Çalışma noktası ve istenen pay;Operating point and distance asked for
+torsion_sec_prop;Pervane ve mili;Propeller and its shaft
+torsion_sec_events;Ani duruş ve tork basamağı;Sudden stop and torque step
+torsion_sec_second;İkinci yöntem ve diş boşluğu;Second method and backlash
+torsion_sec_engine;Motor verisi;Engine data
+torsion_sec_train;Aktarma hattı;Drive train
+torsion_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+torsion_in_n1_rpm;Türbinin devri (%100);Speed of the turbine (100 %)
+torsion_src_n1_rpm;Motor çıkış milinin anma devri. Varsayılan: önceki projenin T700 türbini (turboprop-from-turboshaft).;The rated speed of the engine output shaft. Default: the T700 turbine of the earlier project (turboprop-from-turboshaft).
+torsion_in_T1_Nm;Türbinin sürekli torku;Steady torque of the turbine
+torsion_src_T1_Nm;Motor çıkış milindeki tork: P/ω. Varsayılan: önceki projede 895 kW, 22.000 rpm. Yalnız tork basamağı kullanır.;The torque on the engine output shaft: P/ω. Default: 895 kW at 22,000 rpm in the earlier project. Only the torque step uses it.
+torsion_in_nlo_pct;Sürekli devir aralığının altı;Lower end of the steady speed range
+torsion_src_nlo_pct;Motorun uzun süre çalıştığı en düşük devir. Varsayılan: önceki projenin gereksinimi, %90–101.;The lowest speed the engine runs at for long. Default: the requirement of the earlier project, 90–101 %.
+torsion_in_nhi_pct;Sürekli devir aralığının üstü;Upper end of the steady speed range
+torsion_src_nhi_pct;Motorun uzun süre çalıştığı en yüksek devir. Varsayılan: önceki projenin gereksinimi, %90–101.;The highest speed the engine runs at for long. Default: the requirement of the earlier project, 90–101 %.
+torsion_in_margin_pct;İstenen en küçük rezonans payı;Smallest distance from resonance asked for
+torsion_src_margin_pct;Bir doğal frekansın uyarı bandından uzaklığı, bandın kenarına göre. Varsayılan: önceki projenin burulma gereksinimi, %10.;The distance of a natural frequency from the band of an excitation, relative to the edge of the band. Default: the torsional requirement of the earlier project, 10 %.
+torsion_in_blades;Pervanenin kanat sayısı;Number of propeller blades
+torsion_src_blades;Pervanenin veri sayfasından ya da projenin Motor ve görev sayfasından. Varsayılan: önceki projenin beş kanatlı pervanesi.;From the data sheet of the propeller or the Engine and mission page of the project. Default: the five-bladed propeller of the earlier project.
+torsion_in_dop_mm;Pervane milinin dış çapı;Outer diameter of the propeller shaft
+torsion_src_dop_mm;Akma torku için, en ince kesitte. Varsayılan: önceki projenin pervane mili.;For the torque at yield, at the thinnest section. Default: the propeller shaft of the earlier project.
+torsion_in_dip_mm;Pervane milinin iç çapı;Inner diameter of the propeller shaft
+torsion_src_dip_mm;Dolu milde 0. Varsayılan: önceki projenin pervane mili.;0 for a solid shaft. Default: the propeller shaft of the earlier project.
+torsion_in_Rey_MPa;Pervane mili çeliğinin akma dayanımı;Yield strength of the propeller shaft steel
+torsion_src_Rey_MPa;Varsayılan: tasarımın mil çeliği AISI 4340 (AMS 6414), 1100 MPa.;Default: the shaft steel of the design, AISI 4340 (AMS 6414), 1100 MPa.
+torsion_in_tstop_s;Türbinin duruş süresi;Time in which the turbine stops
+torsion_src_tstop_s;Bir parça sıkışınca türbinin sabit yavaşlamayla durduğu süre. Motor üreticisinden istenir. Varsayılan: önceki projenin motor üreticisine koyduğu koşul, en az 0,22 s.;The time in which the turbine stops at a constant rate when a part jams. Ask the engine maker for it. Default: the condition the earlier project set for the engine maker, at least 0.22 s.
+torsion_in_kstep;Tork basamağının katsayısı;Height of the torque step
+torsion_src_kstep;Basamaktan sonraki tork, sürekli torkun kaç katı. Varsayılan: motorun izin verilen geçici torku (önceki projede %137,5): uygulamanın varsayımı, en büyük olağan basamak budur.;The torque after the step over the steady torque. Default: the transient torque the engine is allowed (137.5 % in the earlier project): assumption of the app, this is the largest ordinary step.
+torsion_in_tramp_s;Torkun yükselme süresi;Rise time of the torque
+torsion_src_tramp_s;0: tork bir anda yükselir, en ağır durum. Varsayılan 0,1 s: uygulamanın varsayımı, gaz üretecinin hızlanması bundan uzun sürer.;0: the torque rises at once, the worst case. Default 0.1 s: assumption of the app, the gas generator takes longer to speed up.
+torsion_in_Kover;Dişli kutusunun geçici tork katsayısı;Transient torque factor of the gearbox
+torsion_src_Kover;Dişli kutusunun kısa süre taşımak üzere boyutlandırıldığı tork, sürekli torkun kaç katı. Varsayılan: önceki projenin %137,5 değeri (20 s).;The torque the gearbox is sized to carry for a short time over the steady torque. Default: the 137.5 % of the earlier project (20 s).
+torsion_in_zeta;Bütün modların sönüm oranı;Damping ratio of every mode
+torsion_src_zeta;Doğal frekansları değil, yalnız iki geçici olayın tepe torklarını etkiler. Varsayılan: önceki projenin varsayımı, 0,02.;It changes only the peak torques of the two events, not the natural frequencies. Default: the assumption of the earlier project, 0.02.
+torsion_in_compare;İkinci yöntem;Second method
+torsion_src_compare;Ani duruşu ve tork basamağını ayrı bir programda, dişlilerin gerçek hareketiyle yeniden hesaplar ve diş boşluğunun etkisini ekler. Bir dakikaya kadar sürebilir. MATLAB’de Simulink, Simscape ve Simscape Driveline gerekir.;Computes the sudden stop and the torque step again in a separate program, with the real motion of the gears, and adds the effect of the backlash. It can take up to a minute. In MATLAB it needs Simulink, Simscape and Simscape Driveline.
+choice_compare_none;Kapalı;Off
+choice_compare_simscape;Simscape Driveline;Simscape Driveline
+torsion_in_backlash_mm;Dişlerin normal boşluğu;Normal backlash of the teeth
+torsion_src_backlash_mm;Etki hattı boyunca, bütün kavramalarda aynı. Yalnız Simscape koşusu kullanır. Kendi değerinizi Dişli çifti sayfası hesaplar. Varsayılan 0,1 mm: uygulamanın varsayımı, tasarım diş boşluğunu belirlemez.;Along the line of action, the same in every mesh. Only the Simscape run uses it. The Gear pair page computes your own value. Default 0.1 mm: assumption of the app, the design does not fix the backlash.
+torsion_in_torsion_engine;Türbin ve giriş hattının verisi;Data of the turbine and its line
+torsion_src_torsion_engine;"Tasarım, türbinin ataletini ve türbinle dişli kutusu arasındaki hattın rijitliğini bilmez. Tasarımdan al, T700’ün değerlerini koyar; motorunuz başkaysa bunlar ödünçtür ve sayfa uyarır.";"A design does not know the inertia of the turbine or the stiffness of the line between the turbine and the gearbox. Take from the design puts in the values of the T700; for another engine they are borrowed, and the page warns."
+choice_torsion_engine_t700;T700, kendi verisi;T700, its own data
+choice_torsion_engine_borrowed;Ödünç T700 verisi;Borrowed T700 data
+choice_torsion_engine_own;Kendi motorum;My own engine
+torsion_in_rotors;Rotorlar;Rotors
+torsion_src_rotors;Dönen kütleler, türbinden pervaneye. Türbin: 0,084 kg·m² (NASA TM-100991, Tablo A.1: 0,062 ft·lbf·s², T700). Dişliler ve taşıyıcı: tasarımın kütle modeli. Pervane: projenin girdisi. Varsayılan: önceki projenin hattı, jeneratör koluyla.;The turning masses, from the turbine to the propeller. Turbine: 0.084 kg·m² (NASA TM-100991, Table A.1: 0.062 ft·lbf·s², T700). Gears and carrier: the mass model of the design. Propeller: the input of the project. Default: the train of the earlier project with its generator branch.
+torsion_in_links;Bağlar;Links
+torsion_src_links;Rotorları birleştiren yaylar. i, j ve taşıyıcı, Rotorlar tablosunun satır numaralarıdır. Mil: G·J/L, N·m/rad. Kavrama: etki hattı boyunca ISO 6336-1 rijitliği, N/m, paralel kavramalar toplanmış. Türbin–kutu hattı: önceki projenin T700 için boyutlandırdığı yüzer mil ve iki diyafram kaplini. Varsayılan: önceki projenin hattı.;The springs that join the rotors. i, j and carrier are row numbers of the table Rotors. Shaft: G·J/L, N·m/rad. Mesh: the stiffness of ISO 6336-1 along the line of action, N/m, parallel meshes added up. Line from the turbine to the gearbox: the floating shaft and two diaphragm couplings the earlier project sized for the T700. Default: the train of the earlier project.
+torsion_col_name;Ad;Name
+torsion_col_J_kgm2;Atalet;Inertia
+torsion_col_kind;Tür;Kind
+torsion_col_i;Rotor i;Rotor i
+torsion_col_j;Rotor j;Rotor j
+torsion_col_carrier;Taşıyıcı;Carrier
+torsion_col_k;Rijitlik;Stiffness
+torsion_col_rb_i_mm;Temel yarıçap i;Base radius i
+torsion_col_rb_j_mm;Temel yarıçap j;Base radius j
+torsion_col_z_i;Diş sayısı i;Teeth i
+torsion_part_turbine;Güç türbini;Power turbine
+torsion_part_coupling_front;Türbin kaplini;Turbine coupling
+torsion_part_coupling;Giriş kaplini;Input coupling
+torsion_part_pinion;Giriş pinyonu;Input pinion
+torsion_part_gear;Çark;Gear
+torsion_part_idler_gears;Ara çarklar (iki yol);Idler gears (both paths)
+torsion_part_idler_pinions;Ara pinyonlar (iki yol);Idler pinions (both paths)
+torsion_part_sun;Güneş;Sun
+torsion_part_planets;Planetler;Planets
+torsion_part_carrier;Taşıyıcı;Carrier
+torsion_part_sun1;Güneş 1;Sun 1
+torsion_part_planets1;Planetler 1;Planets 1
+torsion_part_carrier1;Taşıyıcı 1;Carrier 1
+torsion_part_sun2;Güneş 2;Sun 2
+torsion_part_planets2;Planetler 2;Planets 2
+torsion_part_carrier2;Taşıyıcı 2;Carrier 2
+torsion_part_accessory_gear;Aksesuar dişlisi;Accessory gear
+torsion_part_generator;Jeneratör;Generator
+torsion_part_other;Başka rotor;Other rotor
+torsion_part_agb_drive;Aksesuar kutusu: tahrik mili;Accessory gearbox: drive shaft
+torsion_part_agb_1;Aksesuar kutusu: 1. aksesuarın mili;Accessory gearbox: shaft of accessory 1
+torsion_part_agb_2;Aksesuar kutusu: 2. aksesuarın mili;Accessory gearbox: shaft of accessory 2
+torsion_part_agb_3;Aksesuar kutusu: 3. aksesuarın mili;Accessory gearbox: shaft of accessory 3
+torsion_part_agb_4;Aksesuar kutusu: 4. aksesuarın mili;Accessory gearbox: shaft of accessory 4
+torsion_part_agb_5;Aksesuar kutusu: 5. aksesuarın mili;Accessory gearbox: shaft of accessory 5
+torsion_part_agb_6;Aksesuar kutusu: 6. aksesuarın mili;Accessory gearbox: shaft of accessory 6
+torsion_part_agb_7;Aksesuar kutusu: 7. aksesuarın mili;Accessory gearbox: shaft of accessory 7
+torsion_part_agb_8;Aksesuar kutusu: 8. aksesuarın mili;Accessory gearbox: shaft of accessory 8
+torsion_part_agb_9;Aksesuar kutusu: 9. aksesuarın mili;Accessory gearbox: shaft of accessory 9
+torsion_part_agb_10;Aksesuar kutusu: 10. aksesuarın mili;Accessory gearbox: shaft of accessory 10
+torsion_part_agb_11;Aksesuar kutusu: 11. aksesuarın mili;Accessory gearbox: shaft of accessory 11
+torsion_part_agb_12;Aksesuar kutusu: 12. aksesuarın mili;Accessory gearbox: shaft of accessory 12
+torsion_part_agb_i1;Aksesuar kutusu: 1. avara dişli;Accessory gearbox: idler 1
+torsion_part_agb_i2;Aksesuar kutusu: 2. avara dişli;Accessory gearbox: idler 2
+torsion_part_agb_i3;Aksesuar kutusu: 3. avara dişli;Accessory gearbox: idler 3
+torsion_part_agb_i4;Aksesuar kutusu: 4. avara dişli;Accessory gearbox: idler 4
+torsion_part_agb_i5;Aksesuar kutusu: 5. avara dişli;Accessory gearbox: idler 5
+torsion_part_agb_i6;Aksesuar kutusu: 6. avara dişli;Accessory gearbox: idler 6
+torsion_part_agb_i7;Aksesuar kutusu: 7. avara dişli;Accessory gearbox: idler 7
+torsion_part_agb_i8;Aksesuar kutusu: 8. avara dişli;Accessory gearbox: idler 8
+torsion_part_agb_acc_1;1. aksesuar;Accessory 1
+torsion_part_agb_acc_2;2. aksesuar;Accessory 2
+torsion_part_agb_acc_3;3. aksesuar;Accessory 3
+torsion_part_agb_acc_4;4. aksesuar;Accessory 4
+torsion_part_agb_acc_5;5. aksesuar;Accessory 5
+torsion_part_agb_acc_6;6. aksesuar;Accessory 6
+torsion_part_agb_acc_7;7. aksesuar;Accessory 7
+torsion_part_agb_acc_8;8. aksesuar;Accessory 8
+torsion_part_agb_acc_9;9. aksesuar;Accessory 9
+torsion_part_agb_acc_10;10. aksesuar;Accessory 10
+torsion_part_agb_acc_11;11. aksesuar;Accessory 11
+torsion_part_agb_acc_12;12. aksesuar;Accessory 12
+torsion_part_propeller;Pervane;Propeller
+torsion_link_input_line;Türbin–kutu hattı;Turbine-to-gearbox line
+torsion_link_turbine_stub;Türbin mil ucu ve kaplini;Turbine stub and coupling
+torsion_link_floating_shaft;Yüzer mil;Floating shaft
+torsion_link_coupling_shaft;Giriş kaplini ve mili;Input coupling and shaft
+torsion_link_input_shaft;Giriş mili;Input shaft
+torsion_link_mid_shaft;Ara mil;Intermediate shaft
+torsion_link_idler_shaft;Ara miller (iki yol);Idler shafts (both paths)
+torsion_link_prop_shaft;Pervane mili;Propeller shaft
+torsion_link_quill_shaft;Jeneratör mili;Generator shaft
+torsion_link_mesh1;1. kademe kavraması;Stage 1 mesh
+torsion_link_mesh2;2. kademe kavraması;Stage 2 mesh
+torsion_link_mesh_accessory;Aksesuar kavraması;Accessory mesh
+torsion_link_sun_mesh;Güneş–planet kavraması;Sun–planet mesh
+torsion_link_ring_mesh;Planet–çember kavraması;Planet–ring mesh
+torsion_link_sun_mesh1;1. kademe güneş–planet kavraması;Stage 1 sun–planet mesh
+torsion_link_ring_mesh1;1. kademe planet–çember kavraması;Stage 1 planet–ring mesh
+torsion_link_sun_mesh2;2. kademe güneş–planet kavraması;Stage 2 sun–planet mesh
+torsion_link_ring_mesh2;2. kademe planet–çember kavraması;Stage 2 planet–ring mesh
+torsion_link_agb_main;Redüktör–aksesuar kutusu bağlantısı;Link from the reducer to the accessory gearbox
+torsion_link_agb_mesh_1;Aksesuar kutusu: 1. kavrama;Accessory gearbox: mesh 1
+torsion_link_agb_mesh_2;Aksesuar kutusu: 2. kavrama;Accessory gearbox: mesh 2
+torsion_link_agb_mesh_3;Aksesuar kutusu: 3. kavrama;Accessory gearbox: mesh 3
+torsion_link_agb_mesh_4;Aksesuar kutusu: 4. kavrama;Accessory gearbox: mesh 4
+torsion_link_agb_mesh_5;Aksesuar kutusu: 5. kavrama;Accessory gearbox: mesh 5
+torsion_link_agb_mesh_6;Aksesuar kutusu: 6. kavrama;Accessory gearbox: mesh 6
+torsion_link_agb_mesh_7;Aksesuar kutusu: 7. kavrama;Accessory gearbox: mesh 7
+torsion_link_agb_mesh_8;Aksesuar kutusu: 8. kavrama;Accessory gearbox: mesh 8
+torsion_link_agb_mesh_9;Aksesuar kutusu: 9. kavrama;Accessory gearbox: mesh 9
+torsion_link_agb_mesh_10;Aksesuar kutusu: 10. kavrama;Accessory gearbox: mesh 10
+torsion_link_agb_mesh_11;Aksesuar kutusu: 11. kavrama;Accessory gearbox: mesh 11
+torsion_link_agb_mesh_12;Aksesuar kutusu: 12. kavrama;Accessory gearbox: mesh 12
+torsion_link_agb_mesh_13;Aksesuar kutusu: 13. kavrama;Accessory gearbox: mesh 13
+torsion_link_agb_mesh_14;Aksesuar kutusu: 14. kavrama;Accessory gearbox: mesh 14
+torsion_link_agb_mesh_15;Aksesuar kutusu: 15. kavrama;Accessory gearbox: mesh 15
+torsion_link_agb_mesh_16;Aksesuar kutusu: 16. kavrama;Accessory gearbox: mesh 16
+torsion_link_agb_mesh_17;Aksesuar kutusu: 17. kavrama;Accessory gearbox: mesh 17
+torsion_link_agb_mesh_18;Aksesuar kutusu: 18. kavrama;Accessory gearbox: mesh 18
+torsion_link_agb_mesh_19;Aksesuar kutusu: 19. kavrama;Accessory gearbox: mesh 19
+torsion_link_agb_mesh_20;Aksesuar kutusu: 20. kavrama;Accessory gearbox: mesh 20
+torsion_link_agb_quill_1;1. aksesuarın kamalı mili;Quill of accessory 1
+torsion_link_agb_quill_2;2. aksesuarın kamalı mili;Quill of accessory 2
+torsion_link_agb_quill_3;3. aksesuarın kamalı mili;Quill of accessory 3
+torsion_link_agb_quill_4;4. aksesuarın kamalı mili;Quill of accessory 4
+torsion_link_agb_quill_5;5. aksesuarın kamalı mili;Quill of accessory 5
+torsion_link_agb_quill_6;6. aksesuarın kamalı mili;Quill of accessory 6
+torsion_link_agb_quill_7;7. aksesuarın kamalı mili;Quill of accessory 7
+torsion_link_agb_quill_8;8. aksesuarın kamalı mili;Quill of accessory 8
+torsion_link_agb_quill_9;9. aksesuarın kamalı mili;Quill of accessory 9
+torsion_link_agb_quill_10;10. aksesuarın kamalı mili;Quill of accessory 10
+torsion_link_agb_quill_11;11. aksesuarın kamalı mili;Quill of accessory 11
+torsion_link_agb_quill_12;12. aksesuarın kamalı mili;Quill of accessory 12
+torsion_link_other;Başka bağ;Other link
+torsion_kind_shaft;mil;shaft
+torsion_kind_external;dış kavrama;external mesh
+torsion_kind_sun;güneş–planet;sun–planet
+torsion_kind_ring;planet–çember;planet–ring
+torsion_set_label;Tasarımın aktarma hattı (%s);Drive train of the design (%s)
+torsion_rotors_empty_msg;Rotorlar tablosunda en az iki rotor olmalı: türbin ve pervane.;The table Rotors needs at least two rotors: the turbine and the propeller.
+torsion_rotors_empty_action;Tasarımdan al düğmesine basın ya da her rotorun adını ve ataletini yazın.;Press Take from the design, or enter the name and the inertia of each rotor.
+torsion_propeller_inertia_msg;Pervanenin ataleti girilmemiş (Rotorlar, %s. satır). Bu değer olmadan hattın hiçbir doğal frekansı bulunamaz.;The inertia of the propeller is not given (Rotors, row %s). Without it no natural frequency of the train can be found.
+torsion_propeller_inertia_action;Rotorlar tablosunun %s. satırına pervanenin kutupsal ataletini yazın: veri sayfasından ya da üreticisinden. Sıfır kabul edilmez.;Enter the polar inertia of the propeller in row %s of Rotors: from its data sheet or its maker. Zero is not accepted.
+torsion_rotor_inertia_msg;Rotorlar tablosunun %s. satırında (%s) atalet eksik ya da izinli aralığın dışında.;In row %s of Rotors (%s) the inertia is missing or outside its allowed range.
+torsion_rotor_inertia_action;%s. satıra %s ile %s kg·m² arasında bir atalet yazın ya da satırı tümüyle boşaltın.;Enter an inertia between %2$s and %3$s kg·m² in row %1$s, or clear the whole row.
+torsion_order_msg;Rotorlar tablosunun ilk satırı güç türbini, son dolu satırı pervane olmalı.;The first row of Rotors must be the power turbine and its last filled row the propeller.
+torsion_order_action;Satırların adlarını Ad sütunundan seçin: ilk satır Güç türbini, son satır Pervane.;Choose the names of the rows in the column Name: Power turbine in the first, Propeller in the last.
+torsion_links_empty_msg;Bağlar tablosu boş: rotorları birleştiren mil ve kavrama yok.;The table Links is empty: no shaft or mesh joins the rotors.
+torsion_links_empty_action;Tasarımdan al düğmesine basın ya da her mili ve kavramayı bir satıra yazın.;Press Take from the design, or enter each shaft and each mesh in a row.
+torsion_fault_kind_msg;Bağlar tablosunun %s. satırında (%s) bağın türü seçilmemiş.;In row %s of Links (%s) the kind of the link is not chosen.
+torsion_fault_kind_action;%s. satırda Tür sütunundan birini seçin: mil, dış kavrama, güneş–planet ya da planet–çember.;Choose one in the column Kind of row %s: shaft, external mesh, sun–planet or planet–ring.
+torsion_fault_rotor_msg;Bağlar tablosunun %s. satırı (%s) olmayan ya da aynı rotoru gösteriyor.;Row %s of Links (%s) names a rotor that does not exist, or the same one twice.
+torsion_fault_rotor_action;%s. satırda şu sütunlara farklı rotorların satır numaralarını yazın: %s. Rotorlar tablosunda %s dolu satır var.;In row %s enter the row numbers of different rotors in the columns: %s. The table Rotors has %s filled rows.
+torsion_fault_extra_msg;Bağlar tablosunun %s. satırında (%s) bu türde (%s) kullanılmayan bir rotor numarası var.;Row %s of Links (%s) holds a rotor number that this kind (%s) does not use.
+torsion_fault_extra_action;%s. satırda şu sütunları 0 yapın ya da bağın türünü değiştirin: %s.;In row %s set these columns to 0, or change the kind of the link: %s.
+torsion_fault_stiffness_msg;Bağlar tablosunun %s. satırında (%s) rijitlik eksik ya da izinli aralığın dışında.;In row %s of Links (%s) the stiffness is missing or outside its allowed range.
+torsion_fault_stiffness_action;%s. satıra %s ile %s arasında bir rijitlik yazın: mil için N·m/rad, kavrama için N/m.;Enter a stiffness between %2$s and %3$s in row %1$s: in N·m/rad for a shaft, in N/m for a mesh.
+torsion_fault_radius_msg;Bağlar tablosunun %s. satırında (%s) bir temel yarıçap eksik ya da izinli aralığın dışında.;In row %s of Links (%s) a base radius is missing or outside its allowed range.
+torsion_fault_radius_action;%s. satıra iki dişlinin temel yarıçaplarını %s ile %s mm arasında yazın.;Enter the base radii of both gears in row %s, between %s and %s mm.
+torsion_fault_ring_msg;Bağlar tablosunun %s. satırında (%s) çemberin temel yarıçapı planetinkinden büyük değil.;In row %s of Links (%s) the base radius of the ring is not larger than that of the planet.
+torsion_fault_ring_action;%s. satırda i planet, j çember olmalı: çemberin temel yarıçapını artırın.;In row %s, i is the planet and j the ring: increase the base radius of the ring.
+torsion_open_msg;Aktarma hattı tek parça değil: birbirinden bağımsız %s hareketi var.;The drive train is not one piece: it has %s independent motions.
+torsion_open_action;"Her rotoru en az bir bağla hatta bağlayın; bir planet kademesinin iki bağı olmalı: güneş–planet ve planet–çember.";"Join every rotor to the train by at least one link; a planetary stage needs two: sun–planet and planet–ring."
+torsion_locked_msg;Aktarma hattı dönemiyor: bağların oranları birbiriyle çelişiyor.;The drive train cannot turn: the ratios of its links contradict each other.
+torsion_locked_action;Fazla bağı silin ya da kapalı bir halka oluşturan kavramaların temel yarıçaplarını düzeltin.;Remove the link that is too many, or correct the base radii of the meshes that form a closed loop.
+torsion_prop_shaft_msg;Pervane hatta tek bir mille bağlı değil.;The propeller is not joined to the train by one shaft.
+torsion_prop_shaft_action;Pervaneye (%s. rotor) giden tek bağ bir mil olmalı.;The only link to the propeller (rotor %s) must be a shaft.
+torsion_range_msg;Sürekli devir aralığının altı (%%%s) üstünden (%%%s) büyük.;The lower end of the steady speed range (%s %%) is above its upper end (%s %%).
+torsion_range_action;%s: değeri artırın (en az %%%s).;%s: increase the value (at least %s %%).
+torsion_bore_msg;Pervane milinin iç çapı (%s mm) dış çapından (%s mm) küçük değil.;The inner diameter of the propeller shaft (%s mm) is not smaller than the outer one (%s mm).
+torsion_bore_action;%s: değeri azaltın (%s mm’den küçük).;%s: decrease the value (below %s mm).
+torsion_engine_data_msg;Bu motorun türbin ataleti ve türbin–kutu hattı bilinmiyor: tablolardaki değerler T700’ündür. İlk modlar ve ani duruş bu iki değere bağlıdır.;The turbine inertia of this engine and its line to the gearbox are not known: the values in the tables are those of the T700. The first modes and the sudden stop depend on these two.
+torsion_engine_data_action;%s tablosunun 1. ve 2. satırına kendi türbininizin ve kaplininin ataletini, %s tablosunun 1. satırına hattın rijitliğini yazın, sonra “%s” alanında Kendi motorum’u seçin.;Enter the inertias of your own turbine and its coupling in rows 1 and 2 of %s and the stiffness of the line in row 1 of %s, then choose My own engine in the field “%s”.
+torsion_reason_inputs;Eksik ya da geçersiz girdi: %s.;Missing or invalid input: %s.
+torsion_x_1p;Pervane, turda bir (%sP);Propeller, once a turn (%sP)
+torsion_x_blade;Kanat geçişi (%sP);Blade passing (%sP)
+torsion_x_blade2;Kanat geçişinin iki katı (%sP);Twice the blade passing (%sP)
+torsion_x_turb1;Türbin, turda bir (%s×);Turbine, once a turn (%s×)
+torsion_x_turb2;Türbin, turda iki (%s×);Turbine, twice a turn (%s×)
+torsion_x_turb_short;türbin %s×;turbine %s×
+torsion_row_ratio;Toplam oran, türbinden pervaneye;Overall ratio, turbine to propeller
+torsion_m_ratio;Hat esnemeden dönerken türbin devrinin pervane devrine oranı;Speed of the turbine over that of the propeller when the train turns without twisting
+torsion_row_mode;%s. burulma modu;Torsional mode %s
+torsion_m_mode;En çok burulan bağ: %s (enerji payı %%%s).;Link that twists most: %s (%s %% of the energy).
+torsion_m_mode_inside;Şu uyarının bandı içinde: %s, kenarından %%%s içeride.;Inside the band of this excitation: %s, %s %% from its edge.
+torsion_m_mode_near;En yakın uyarı: %s, pay %%%s.;Nearest excitation: %s, distance %s %%.
+torsion_m_mode_far;En yüksek uyarının üç katının üstünde: yalnız listelenir.;Above three times the highest excitation: listed only.
+torsion_m_excitation;%s–%s Hz (devrin %%%s–%s aralığında);%s–%s Hz (over %s–%s %% of the speed)
+torsion_row_mesh;Diş kavrama frekansı: %s;Tooth meshing frequency: %s
+torsion_m_mesh;Bilgi: diş sayısı × devir, planet kademesinde taşıyıcıya göre. Bu uyarı değerlendirilmez.;For information: teeth × speed, in a planetary stage relative to the carrier. This excitation is not judged.
+torsion_row_stop_peak;Ani duruşta pervane milinin en büyük torku;Largest torque in the propeller shaft in the sudden stop
+torsion_m_stop_peak;"Türbin %s s içinde duruyor; pervane dönmeye devam edip hattı ters yönde burar";"The turbine stops within %s s; the propeller turns on and twists the train backwards"
+torsion_row_stop_qs;Aynı duruş, titreşimsiz;The same stop without vibration
+torsion_m_stop_qs;J ω/t: pervanenin ataleti × yavaşlaması;J ω/t: inertia of the propeller × its deceleration
+torsion_row_stop_daf;Ani duruşta dinamik büyütme;Dynamic amplification in the sudden stop
+torsion_m_daf;En büyük değişim / titreşimsiz değişim;Largest change / change without vibration
+torsion_row_yield;Pervane milinin akma torku;Torque at which the propeller shaft yields
+torsion_m_yield;(Re/√3) Wp, von Mises, yalnız burulma;(Re/√3) Wp, von Mises, torsion only
+torsion_row_step_start;Pervane milinin sürekli torku;Steady torque of the propeller shaft
+torsion_m_step_start;Türbin torku × toplam oran, kayıpsız;Turbine torque × overall ratio, without losses
+torsion_row_step_peak;Tork basamağında pervane milinin en büyük torku;Largest torque in the propeller shaft in the torque step
+torsion_m_step_peak;"Türbin torku %s katına %s s içinde çıkıyor; pervanenin hava torku sabit";"The turbine torque rises to %s times within %s s; the air torque of the propeller stays"
+torsion_row_step_daf;Tork basamağında dinamik büyütme;Dynamic amplification in the torque step
+torsion_row_step_ratio;Tork basamağında en büyük tork / sürekli tork;Largest torque / steady torque in the torque step
+torsion_m_step_ratio;En çok zorlanan bağ: %s;Link loaded most: %s
+torsion_row_stop_mesh;Ani duruşta dişlerin en büyük torku / sürekli tork;Largest tooth torque / steady torque in the sudden stop
+torsion_m_stop_mesh;En çok zorlanan kavrama: %s. Dişlerin dayanımı burada denetlenmez: bu oranı Dişli çifti sayfasının statik katsayısı olarak deneyin.;Mesh loaded most: %s. The strength of the teeth is not checked here: try this ratio as the static factor of the Gear pair page.
+torsion_row_sim_stop;Ani duruş, Simscape, sönümsüz: pervane milinin en büyük torku;Sudden stop, Simscape, undamped: largest torque in the propeller shaft
+torsion_row_sim_step;Tork basamağı, Simscape, sönümsüz: pervane milinin en büyük torku;Torque step, Simscape, undamped: largest torque in the propeller shaft
+torsion_m_sim;"Bu sayfanın yöntemi aynı durumda %s N·m verir; fark %%%s. İlk %s s karşılaştırıldı.";"The method of this page gives %s N·m in the same case; difference %s %%. The first %s s were compared."
+torsion_row_gap_stop;Ani duruş, diş boşluğuyla: pervane milinin en büyük torku;Sudden stop with backlash: largest torque in the propeller shaft
+torsion_row_gap_step;Tork basamağı, diş boşluğuyla: pervane milinin en büyük torku;Torque step with backlash: largest torque in the propeller shaft
+torsion_m_gap;Boşluk %s mm. Boşluksuz aynı koşu %s N·m verir. İkisi de sürekli torkla başlar, sönüm oranı %s.;Backlash %s mm. The same run without backlash gives %s N·m. Both start from the steady torque, damping ratio %s.
+torsion_row_gap_mesh_stop;Ani duruş, diş boşluğuyla: dişlerin en büyük torku / sürekli tork;Sudden stop with backlash: largest tooth torque / steady torque
+torsion_row_gap_mesh_step;Tork basamağı, diş boşluğuyla: dişlerin en büyük torku / sürekli tork;Torque step with backlash: largest tooth torque / steady torque
+torsion_m_gap_mesh;En çok zorlanan kavrama: %s. Boşluksuz %s. Bir kavramanın dişleri sürenin en çok %%%s kadarında ayrık.;Mesh loaded most: %s. Without backlash %s. The teeth of a mesh are apart for at most %s %% of the time.
+torsion_m_gap_mesh_closed;En çok zorlanan kavrama: %s. Boşluksuz %s. Dişler ayrılmıyor.;Mesh loaded most: %s. Without backlash %s. The teeth do not part.
+torsion_check_resonance;Modların uyarılardan en küçük uzaklığı;Smallest distance of the modes from the excitations
+torsion_check_stop_torque;Ani duruşta pervane milinin torku ≤ akma torku;Torque of the propeller shaft in the sudden stop ≤ torque at yield
+torsion_check_step_factor;Tork basamağında en büyük tork oranı ≤ geçici tork katsayısı;Largest torque ratio in the torque step ≤ transient torque factor
+torsion_check_simscape_difference;Simscape Driveline ile bu sayfanın yöntemi arasındaki fark;Difference between Simscape Driveline and the method of this page
+torsion_check_stop_backlash;Ani duruşta, diş boşluğuyla, pervane milinin torku ≤ akma torku;Torque of the propeller shaft in the sudden stop with backlash ≤ torque at yield
+torsion_resonance_msg;%s. mod (%s Hz), şu uyarıya fazla yakın: %s, %s–%s Hz. Uzaklık %%%s, istenen en az %%%s. Bu modda en çok burulan bağ: %s.;Mode %s (%s Hz) is too close to this excitation: %s, %s–%s Hz. Distance %s %%, asked for at least %s %%. The link that twists most in this mode: %s.
+torsion_resonance_in_msg;"%s. mod (%s Hz), şu uyarının bandı içinde: %s, %s–%s Hz (kenarından %%%s içeride; istenen pay en az %%%s). Sürekli çalışmada rezonans beklenir. Bu modda en çok burulan bağ: %s.";"Mode %s (%s Hz) lies inside the band of this excitation: %s, %s–%s Hz (%s %% inside its edge; distance asked for at least %s %%). Resonance is to be expected in steady running. The link that twists most in this mode: %s."
+torsion_resonance_up_action;%s tablosunun %s. satırında (%s) rijitliği artırın: %s yerine en az %s N·m/rad. Bunun için mil %s katı boyda (daha kısa) ya da, iç/dış çap oranı aynı kalarak, %s katı çapta (daha kalın) olmalı. Bu sayfa tasarımı değiştirmez.;In row %2$s of %1$s (%3$s) increase the stiffness: at least %5$s N·m/rad instead of %4$s. The shaft then has to be %6$s times as long (shorter) or, with the same ratio of bore to diameter, %7$s times as thick (thicker). This page does not change the design.
+torsion_resonance_down_action;"%s tablosunun %s. satırında (%s) rijitliği azaltın: %s yerine en çok %s N·m/rad. Bunun için mil %s katı boyda (daha uzun) ya da, iç/dış çap oranı aynı kalarak, %s katı çapta (daha ince) olmalı; ince milin dayanımına Mil sayfasında bakın. Bu sayfa tasarımı değiştirmez.";"In row %2$s of %1$s (%3$s) decrease the stiffness: at most %5$s N·m/rad instead of %4$s. The shaft then has to be %6$s times as long (longer) or, with the same ratio of bore to diameter, %7$s times as thick (thinner); check the strength of a thinner shaft on the Shaft page. This page does not change the design."
+torsion_resonance_none_action;"Tek bir milin rijitliğini 0,2 ile 5 kat arasında değiştirmek yetmiyor. En çok burulan milden başlayıp iki mili birlikte değiştirin; uyarı pervaneden geliyorsa başka bir kanat sayısı ya da pervane devri de modu banttan çıkarır.";"Changing the stiffness of a single shaft between 0.2 and 5 times is not enough. Start with the shaft that twists most and change two shafts together; when the excitation comes from the propeller, another number of blades or propeller speed also moves the band away."
+torsion_stop_msg;"Ani duruşta pervane mili %s N·m taşır (duruş süresi %s s); mil %s N·m’de akar.";"In the sudden stop the propeller shaft carries %s N·m (stopping time %s s); the shaft yields at %s N·m."
+torsion_stop_action;%s: değeri artırın (en az %s s) ve bunu motor üreticisine koşul olarak yazın, ya da pervane milini yaklaşık %s katı çapta yapın.;%s: increase the value (at least %s s) and set it as a condition for the engine maker, or make the propeller shaft about %s times as thick.
+torsion_stop_shaft_action;Daha uzun bir duruş yetmiyor: pervane milini yaklaşık %s katı çapta yapın.;A longer stop is not enough: make the propeller shaft about %s times as thick.
+torsion_step_msg;"Tork basamağında en çok zorlanan bağ (%s) sürekli torkunun %s katını görür; dişli kutusu %s katı için boyutlandırıldı.";"In the torque step the link loaded most (%s) sees %s times its steady torque; the gearbox is sized for %s times."
+torsion_step_ramp_action;%s: değeri artırın (en az %s s): tork daha yavaş yükselsin.;%s: increase the value (at least %s s), so that the torque rises more slowly.
+torsion_step_factor_action;%s: değeri azaltın (en çok %s).;%s: decrease the value (at most %s).
+torsion_difference_msg;"İki yöntem pervane milinin en büyük torkunda %%%s ayrılıyor; beklenen en çok %%%s.";"The two methods differ by %s %% in the largest torque of the propeller shaft; at most %s %% is expected."
+torsion_difference_action;%s tablosundaki değerleri gözden geçirin: çok küçük bir atalet ya da çok büyük bir rijitlik hesabı zorlaştırır. Karşılaştırma gerekmiyorsa “%s” alanında Kapalı’yı seçin.;Go over the values in the table %s: a very small inertia or a very large stiffness makes the computation hard. If you do not need the comparison, choose Off in the field “%s”.
+torsion_backlash_msg;"Ani duruşta, diş boşluğu da hesaba katılınca, pervane mili %s N·m taşır (boşluk %s mm); mil %s N·m’de akar.";"In the sudden stop, with the backlash counted, the propeller shaft carries %s N·m (backlash %s mm); the shaft yields at %s N·m."
+torsion_backlash_action;%s: değeri artırın (%s s’den uzun) ya da pervane milini yaklaşık %s katı çapta yapın.;%s: increase the value (longer than %s s), or make the propeller shaft about %s times as thick.
+torsion_sim_form;"Bu aktarma hattının Simscape programı yok. Uygulama M0–M4 düzenlerini ve başlangıç değerlerindeki hattı (M1 ve aksesuar kolu) koşturabilir; başka bir hat için MATLAB sürümü gerekir.";"There is no Simscape program for this drive train. The app can run the layouts M0 to M4 and the train of the default values (M1 with an accessory branch); any other train needs the MATLAB version."
+torsion_sim_program;Bu kopyada Simscape programları yok: Simulink Coder olmayan bir bilgisayarda derlenmiş.;This copy has no Simscape programs: it was built on a computer without Simulink Coder.
+torsion_sim_failed;Simscape koşusu sonuç vermedi (süre sınırı %s s): %s;The Simscape run gave no result (time limit %s s): %s
+torsion_headline;En küçük rezonans payı;Smallest distance from resonance
+torsion_summary_modes;İlk burulma modu %s Hz (en çok burulan: %s).;First torsional mode %s Hz (twists most: %s).
+torsion_summary_margin;Uyarılara en yakın mod %s. mod: %s Hz, %s, pay %%%s.;Mode nearest to an excitation: mode %s, %s Hz, %s, distance %s %%.
+torsion_summary_inside;%s. mod (%s Hz) bir uyarının bandı içinde: %s, kenarından %%%s içeride.;Mode %s (%s Hz) lies inside the band of an excitation: %s, %s %% from its edge.
+torsion_summary_stop;Ani duruşta pervane mili en çok %s N·m taşır.;In the sudden stop the propeller shaft carries at most %s N·m.
+torsion_summary_none;Aktarma hattı kurulamadı. %s;The drive train could not be set up. %s
+torsion_fig_campbell_title;Campbell diyagramı: modlar ve uyarılar;Campbell diagram: modes and excitations
+torsion_fig_speed;Türbinin devri (%);Speed of the turbine (%)
+torsion_fig_frequency;Frekans (Hz);Frequency (Hz)
+torsion_fig_mode;burulma modu;torsional mode
+torsion_fig_mode_near;uyarıya fazla yakın mod;mode too close to an excitation
+torsion_fig_propeller;pervanenin uyarıları;excitations of the propeller
+torsion_fig_turbine;türbinin uyarıları;excitations of the turbine
+torsion_fig_range;sürekli devir aralığı;steady speed range
+torsion_fig_modes_title;İlk üç modun şekli;Shapes of the first three modes
+torsion_fig_mode_k;%d. mod, %s Hz;mode %d, %s Hz
+torsion_fig_swing;Göreli salınım (türbin miline indirgenmiş);Relative swing (referred to the turbine)
+torsion_fig_time;Zaman (s);Time (s)
+torsion_fig_torque_stop;Pervane milinin ters torku (N·m);Reverse torque of the propeller shaft (N·m)
+torsion_fig_torque_step;Pervane milinin torku (N·m);Torque of the propeller shaft (N·m)
+torsion_fig_torque_stop_title;Ani duruş: pervane milinin torku;Sudden stop: torque of the propeller shaft
+torsion_fig_torque_step_title;Tork basamağı: pervane milinin torku;Torque step: torque of the propeller shaft
+torsion_fig_torque_shaft;pervane mili;propeller shaft
+torsion_fig_torque_calm;titreşimsiz;without vibration
+torsion_fig_torque_limit;geçici tork sınırı;transient torque limit
+torsion_fig_gap_title;Ani duruş: pervane milinin torku, diş boşluğuyla;Sudden stop: torque of the propeller shaft with backlash
+torsion_fig_gap_none;boşluksuz;without backlash
+torsion_fig_gap_with;diş boşluğuyla;with backlash
+torsion_fig_gap_yield;akma torku;torque at yield
+torsion_howto_1;"Aktarma hattı, yaylarla (miller ve dişler) birbirine bağlı dönen kütlelerdir (türbin, dişliler, pervane). Hattın bir yerinden burup bırakırsanız belirli frekanslarda ileri geri salınır. Bunlar doğal frekanslardır; her birinin salınım biçimine mod denir.";"A drive train is a row of turning masses (turbine, gears, propeller) joined by springs (shafts and teeth). Twist it somewhere and let go, and it swings back and forth at certain frequencies. These are its natural frequencies; the way it swings at each is called a mode."
+torsion_howto_2;Pervane ve türbin her turda hattı düzenli olarak iter: pervane turda bir kez ve her kanat geçişinde, türbin turda bir ve iki kez. İtme frekansı bir doğal frekansa yaklaşırsa salınım büyür: buna rezonans denir. Bu yüzden her mod, sürekli devir aralığında bütün itmelerden istenen pay kadar uzak olmalıdır.;The propeller and the turbine push the train regularly in every turn: the propeller once a turn and at every blade passing, the turbine once and twice a turn. When a push comes near a natural frequency the swing grows: this is resonance. So every mode has to keep the distance asked for from all pushes over the steady speed range.
+torsion_howto_3;Campbell diyagramını okumak: yatay kesikli çizgiler modlardır, eğik çizgiler devirle artan itmelerdir, gri şerit sürekli devir aralığıdır. Şeridin içindeki renkli kutular yasak bölgedir: bir mod çizgisi bir kutunun içinden geçiyorsa o mod fazla yakındır ve kırmızı çizilir.;Reading the Campbell diagram: the level dashed lines are the modes, the sloping lines the pushes that rise with the speed, the grey strip the steady speed range. The coloured boxes in the strip are the forbidden zones: a mode whose line passes through a box is too close and is drawn in red.
+torsion_howto_4;"Bir mod fazla yakınsa, o modda en çok burulan mili değiştirin (sonuç tablosunda yazar). Daha kısa ya da daha kalın mil frekansı yükseltir, daha uzun ya da daha ince mil düşürür. Rijitlik boyla ters orantılıdır ve çapın dördüncü kuvvetiyle artar: iki kat rijitlik için boyu yarıya indirin ya da çapı 1,19 katına çıkarın. Uyarı, yeten en küçük değişikliği söyler; denemek için Bağlar tablosunda o rijitliği yazıp yeniden hesaplayın.";"When a mode is too close, change the shaft that twists most in that mode (the results table names it). A shorter or thicker shaft raises the frequency, a longer or thinner one lowers it. The stiffness goes down in proportion to the length and up with the fourth power of the diameter: for twice the stiffness, halve the length or make the diameter 1.19 times as large. The warning gives the smallest change that is enough; to try it, enter that stiffness in the table Links and compute again."
+torsion_howto_5;Tasarımdan al, tasarımın bütün hattını iki tabloya yazar. Türbinin ataletini ve türbin–kutu hattını tasarım bilmez: T700’ün değerleri gelir, motorunuz başkaysa sayfa uyarır.;Take from the design writes the whole train of the design into the two tables. The design does not know the inertia of the turbine or its line to the gearbox: the values of the T700 come in, and the page warns when your engine is another one.
+torsion_howto_6;"Rotorlar tablosunun ilk satırı türbin, son satırı pervanedir. Bağlar tablosunda i, j ve taşıyıcı bu satırların numaralarıdır; kullanılmayan sütun 0 kalır. Boş satırlara kendi rotorunuzu ekleyebilirsiniz.";"The first row of Rotors is the turbine, the last the propeller. In Links, i, j and carrier are the numbers of those rows; a column that is not used stays 0. You can add rotors of your own in the blank rows."
+torsion_howto_7;Ani duruş, türbin sıkışınca olanı gösterir: pervane dönmeyi sürdürür ve hattı ters yönde burar. Tork basamağı, motor torku birden artınca hattın bunu ne kadar büyüttüğünü gösterir.;The sudden stop shows what happens when the turbine jams: the propeller turns on and twists the train backwards. The torque step shows how much the train magnifies a sudden rise of the engine torque.
+torsion_howto_8;Bu sayfa hiçbir ölçüyü değiştirmez: tasarımın boyutlandırması ve seçimi aynı kalır.;This page changes no dimension: the sizing and the selection of the design stay as they are.
+torsion_howto_9;İkinci yöntem alanında Simscape Driveline seçilince iki olay bir kez de Simscape Driveline’da koşar. Önce iki yöntem aynı durumda, sönümsüz karşılaştırılır. Sonra dişlere boşluk verilir: tork ters döndüğünde dişler ayrılır, boşluğu geçer ve öbür yüzleriyle çarpar. Boşluklu ve boşluksuz torkun farkı bu çarpmanın payıdır.;With Simscape Driveline chosen in the field Second method, the two events run once more in Simscape Driveline. First the two methods are compared in the same case, without damping. Then the teeth get their backlash: when the torque reverses, the teeth part, cross the gap and strike on their other side. The difference between the torque with and without backlash is the share of that impact.
+torsion_sources_1;Yöntem: önceki proje turboprop-from-turboshaft, calc/torsion (hat modeli, modlar, ani duruş). Bağımsız denetim: o projenin ayrı bir programla hesaplanmış değerleri (altı doğal frekans, hız oranları, 0,2 s’lik duruşun torku) burada da aynı çıkar.;Method: the earlier project turboprop-from-turboshaft, calc/torsion (model of the train, modes, sudden stop). Independent check: the values of that project computed with a separate program (six natural frequencies, the speed ratios, the torque of a stop within 0.2 s) come out the same here.
+torsion_sources_2;Türbinin ataleti: NASA TM-100991, Tablo A.1 (T700-GE-700, güç türbini ve çıkış mili 0,062 ft·lbf·s² = 0,084 kg·m²).;Inertia of the turbine: NASA TM-100991, Table A.1 (T700-GE-700, power turbine and output shaft 0.062 ft·lbf·s² = 0.084 kg·m²).
+torsion_sources_3;"Türbin–kutu hattı: önceki projenin T700 için boyutlandırdığı hat; 0,55 m yüzer mil (66/63 mm), türbin mil ucu ve iki diyafram kaplini seri bağlı, 38.600 N·m/rad. Giriş kaplininin ataleti 0,0006 kg·m², aynı proje.";"Line from the turbine to the gearbox: the one the earlier project sized for the T700; a floating shaft of 0.55 m (66/63 mm), the stub of the turbine and two diaphragm couplings in series, 38,600 N·m/rad. Inertia of the input coupling 0.0006 kg·m², same project."
+torsion_sources_4;Dişlilerin ataleti: tasarımın kütle modelinin kütlesi ve çapı. Uygulamanın varsayımı: kütle modeli biçim vermez, eksik malzeme ortadan çıkarılmış sayılır. Çarkın gerçek biçimi belliyse ataletini Rotorlar tablosuna yazın: ince gövdeli bir çarkın ataleti jantta toplanır ve modları düşürür.;Inertia of the gears: the mass and diameter of the mass model of the design. Assumption of the app: the mass model gives no shape, so the missing material is taken from the middle. When the real shape of a gear is known, enter its inertia in the table Rotors: a gear with a thin web has its inertia in the rim, which lowers the modes.
+torsion_sources_5;Diş rijitliği: ISO 6336-1:2019, (82)–(94), B yöntemi, önceki projenin yazdığı biçimiyle, dolu gövdeli dişli için (gövde katsayısı 1: uygulamanın varsayımı, ince gövdeli çark daha yumuşaktır).;Tooth stiffness: ISO 6336-1:2019, (82)–(94), Method B, as the earlier project writes it, for a solid gear blank (blank factor 1: assumption of the app, a gear with a thin web is softer).
+torsion_sources_6;"Millerin boyu: tasarımın kritik hız modelindeki boylar; giriş milinde ve ara milde yatak aralığı. Kayma modülü 79,5 GPa (önceki proje).";"Length of the shafts: those of the critical speed model of the design; the bearing span on the input and intermediate shafts. Shear modulus 79.5 GPa (earlier project)."
+torsion_sources_7;Uyarıdaki mil önerisi: rijitliğin 0,2 ile 5 katı arasında aranır (uygulamanın varsayımı: bunun ötesinde yerleşimi değiştirmek daha doğrudur).;The shaft change a warning suggests is sought between 0.2 and 5 times the stiffness (assumption of the app: beyond that another layout is the better way).
+torsion_sources_8;Uyarılar, sürekli devir aralığı ve %10’luk pay: önceki projenin burulma gereksinimi. En yüksek uyarının üç katının üstündeki modların yalnız listelenmesi de o projenin kuralıdır.;Excitations, steady speed range and the distance of 10 %: the torsional requirement of the earlier project. Listing modes above three times the highest excitation only is also a rule of that project.
+torsion_sources_9;"İkinci yöntem: Simscape Driveline (MathWorks, R2023b), dişlilerin Simple Gear, Sun-Planet ve Ring-Planet bloklarıyla. Atalet ve rijitlikler iki yöntemde de aynıdır; bu yüzden karşılaştırma onları değil, hız ve tork oranlarının kuruluşunu ve zaman çözümünü denetler. %1 sınırı uygulamanın varsayımıdır.";"Second method: Simscape Driveline (MathWorks, R2023b) with its blocks Simple Gear, Sun-Planet and Ring-Planet. The inertias and stiffnesses are the same in both methods, so the comparison does not check them; it checks how the speed and torque ratios are set up and the solution in time. The limit of 1 % is an assumption of the app."
+torsion_formula_1;K\,\phi = \omega^2 M\,\phi,\quad f = \frac{\omega}{2\pi},\quad K = \sum k\,a\,a^{T};K\,\phi = \omega^2 M\,\phi,\quad f = \frac{\omega}{2\pi},\quad K = \sum k\,a\,a^{T}
+torsion_formula_2;k_{mil} = \frac{G\,\pi\,(d_o^4 - d_i^4)}{32\,L},\quad k_{kavrama} = N\,c_{\gamma\alpha}\,b;k_{shaft} = \frac{G\,\pi\,(d_o^4 - d_i^4)}{32\,L},\quad k_{mesh} = N\,c_{\gamma\alpha}\,b
+torsion_formula_3;J = \frac{m\,r^2}{2}\,(2 - \varphi),\quad \varphi = \frac{m}{\rho\,\pi\,r^2\,b};J = \frac{m\,r^2}{2}\,(2 - \varphi),\quad \varphi = \frac{m}{\rho\,\pi\,r^2\,b}
+torsion_formula_4;p = \min\left(\frac{f_{lo} - f}{f_{lo}},\ \frac{f - f_{hi}}{f_{hi}}\right);p = \min\left(\frac{f_{lo} - f}{f_{lo}},\ \frac{f - f_{hi}}{f_{hi}}\right)
+torsion_formula_5;M\,\ddot{x} + C\,\dot{x} + K\,x = M\,\rho\,\frac{\omega_1}{t_{stop}},\quad T_{qs} = J_p\,\frac{\omega_p}{t_{stop}};M\,\ddot{x} + C\,\dot{x} + K\,x = M\,\rho\,\frac{\omega_1}{t_{stop}},\quad T_{qs} = J_p\,\frac{\omega_p}{t_{stop}}
+torsion_formula_6;T_{y} = \frac{R_e}{\sqrt{3}}\,\frac{\pi\,(d_o^4 - d_i^4)}{16\,d_o};T_{y} = \frac{R_e}{\sqrt{3}}\,\frac{\pi\,(d_o^4 - d_i^4)}{16\,d_o}
+torsion_scope_1;Kütleler topludur, miller ve dişler doğrusal yaydır. Eğilme, eksenel hareket ve bunların burulmayla etkileşimi hesaplanmaz.;The masses are lumped, the shafts and teeth are linear springs. Bending, axial motion and their coupling with torsion are not computed.
+torsion_scope_2;Bir kademenin planetleri ve iki ara mil birlikte hareket eder sayılır: tek rotor, toplam atalet ve toplam rijitlik. Planetlerin birbirine karşı salındığı modlar pervane miline tork vermez, bu listede de yoktur.;The planets of a stage and the two idler shafts are taken to move alike: one rotor with the summed inertia and the summed stiffness. Modes in which the planets swing against each other give no torque in the propeller shaft and are not in this list.
+torsion_scope_3;"Bu sayfanın kendi yönteminde diş boşluğu yoktur; tork yön değiştirdiğinde (ani duruş) dişlerin ayrılıp yeniden çarpmasını yalnız Simscape koşusu gösterir. Orada boşluk bütün kavramalarda aynıdır, dişler çarpınca doğrusal yay gibi esner, dişlerin arasındaki yağ sayılmaz. Ani duruşta pervanenin hava torku devrin karesiyle azalır (uygulamanın varsayımı). Sönüm bağların üstündedir: en alt modun sönümü girilen orandan küçüktür, tork bu yüzden biraz büyük çıkar.";"The method of this page has no backlash; only the Simscape run shows the teeth part and strike again when the torque reverses (sudden stop). There the backlash is the same in every mesh, the teeth yield like linear springs when they strike, and the oil between them is left out. In the sudden stop the torque of the air on the propeller falls with the square of the speed (assumption of the app). The damping sits on the links: the lowest mode has less than the ratio entered, so the torque comes out a little larger."
+torsion_scope_4;Ani duruş yalnız olayın eklediği torku verir: sürekli tork ve pervanenin havadaki freni sayılmaz. Dişlerin bu torka dayanımı burada denetlenmez.;The sudden stop gives only the torque the event adds: the steady torque and the braking of the propeller by the air are left out. The strength of the teeth under this torque is not checked here.
+torsion_scope_5;Pervane rijittir: kanatların kendi titreşimi hattın modlarını kaydırabilir. Millerin kendi ataleti, kama ve flanş esnekliği ile gövdenin esnemesi katılmaz.;The propeller is rigid: the vibration of the blades themselves can shift the modes of the train. The inertia of the shafts themselves, the flexibility of splines and flanges and that of the housing are left out.
+torsion_scope_6;Serbest türbinli bir motor varsayılır. Tek milli motorda birinci rotora kompresörün ataletini de ekleyin.;An engine with a free turbine is assumed. For a single-shaft engine add the inertia of the compressor to the first rotor.
+torsion_scope_7;Sonuç bir ön tasarım denetimidir: hiçbir ölçü değişmez, uçuşa elverişlilik gösterimi yerine geçmez.;The result is a check of a preliminary design: no dimension changes, and it does not replace a showing for airworthiness.
+torsion_cov_1_item;Doğal burulma frekansları ve mod şekilleri;Natural torsional frequencies and mode shapes
+torsion_cov_2_item;Uyarılardan uzaklık, Campbell diyagramı;Distance from the excitations, Campbell diagram
+torsion_cov_3_item;Türbinin ani duruşu ve tork basamağı;Sudden stop of the turbine and torque step
+torsion_cov_4_item;Türbin ve giriş hattı;Turbine and input line
+torsion_cov_4_reason;"T700’ün değerleri hazırdır; başka motorun değerlerini siz girersiniz.";"The values of the T700 are given; those of another engine are for you to enter."
+torsion_cov_5_item;Diş kavrama frekansları;Tooth meshing frequencies
+torsion_cov_5_reason;Listelenir, ama modlarla karşılaştırılmaz: bu frekanslarda planetlerin ve gövdenin ayrı modları da gerekir.;They are listed but not compared with the modes: at these frequencies the separate modes of the planets and the housing are needed as well.
+torsion_cov_6_item;Diş boşluğu ve dişlerin ayrılması;Backlash and separation of the teeth
+torsion_cov_6_reason;Yalnız Simscape koşusunda, bütün kavramalarda aynı boşlukla.;Only in the Simscape run, with the same backlash in every mesh.
+torsion_cov_7_item;Kanat ve gövde esnekliği, eğilme–burulma etkileşimi;Flexibility of blades and housing, coupling of bending and torsion
+torsion_cov_7_reason;Ön tasarımda kanat ve gövde rijitlikleri bilinmez.;The stiffness of blades and housing is not known in a preliminary design.

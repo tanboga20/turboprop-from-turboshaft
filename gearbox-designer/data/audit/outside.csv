@@ -1,0 +1,17 @@
+check;reason_tr;reason_en
+calc.gearpair:backlash;Toleranslar bu sayfada yoktur. Diş boşluğunu tolerans yığılması kontrol eder.;This page has no tolerances. The tolerance stack-up checks the backlash.
+advanced.torsion:simscape_difference;İkinci yöntem yalnız burulma sayfasında istenirse çalışır.;The second method runs only when it is asked for on the torsion page.
+production.cutplan:fit;Kontrol çubuk stoğu içindir, tasarım için değil.;The check is about the stock of bars, not about the design.
+production.cutplan:minimum;Kontrol çubuk stoğu içindir, tasarım için değil.;The check is about the stock of bars, not about the design.
+calc.gdt:size;Kontrol üretilmiş bir parçanın ölçüsünü ister.;The check asks for the measured size of a part that was made.
+calc.gdt:deviation;Kontrol üretilmiş bir parçanın ölçüsünü ister.;The check asks for the measured size of a part that was made.
+cad.parts:brg_representative;Rulmanlar burada seçilmiştir, mesaj seçim yokken çıkar.;The bearings are chosen here, the message appears without a choice.
+cad.parts:brg_unknown_position;Mesaj yanlış adla verilen bir rulman içindir.;The message is for a bearing given under a wrong name.
+cad.parts:brg_order;Aynı şeyi rulmanların devri kontrol eder.;The speed of the bearings is checked in its own row.
+cad.parts:brg_ask;Aynı şeyi rulmanların devri kontrol eder.;The speed of the bearings is checked in its own row.
+cad.parts:brg_fast;Aynı şeyi rulmanların devri kontrol eder.;The speed of the bearings is checked in its own row.
+cad.parts:prop_flange_unknown;Pervanenin delikleri yayımlanmamış. Cıvatalar varsayılan ölçüyle kontrol edilir.;The holes of the propeller are not published. The bolts are checked with an assumed size.
+cad.parts:housing_differs;Mesaj kütle tahminini parça planıyla karşılaştırır.;The message compares the mass estimate with the part plan.
+cad.parts:pin_stress;Pimlerin gerilmesi taşıyıcıyla birlikte kontrol edilir.;The stress of the pins is checked together with the carrier.
+cad.parts:default_inputs;Mesaj yağ sisteminin hangi girdilerle çizildiğini söyler.;The message tells with which inputs the oil system was drawn.
+cad.parts:other_table;Mesaj yağ sisteminin hangi girdilerle çizildiğini söyler.;The message tells with which inputs the oil system was drawn.

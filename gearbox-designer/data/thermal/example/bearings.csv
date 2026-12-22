@@ -1,0 +1,7 @@
+part;type;ni;nw;no;ns;nh;d_mm;D_mm;Di_mm;De_mm;Dw_mm;bore_mm;boss_mm;n_rpm;Ilo_um;Ihi_um;Olo_um;Ohi_um;Slo_um;Shi_um
+brg_pinion_roller_rear;roller;31;32;33;20;12;60;116;;;;36;126;4560;20;54;-50;-0;;
+brg_pinion_roller_front;roller;35;36;37;22;13;60;116;;;;36;126;4560;20;54;-50;-0;;
+brg_pinion_qj;ball;39;40;41;19;14;60;116;;;;36;126;4560;11;39;-49;-12;;
+brg_prop_roller_in;roller;43;44;45;23;15;90;164;;;;54;174;1500;23;65;-65;-0;;
+brg_prop_roller_out;roller;47;48;49;26;16;90;164;;;;54;174;1500;23;65;-65;-0;;
+brg_prop_qj;ball;51;52;53;25;17;90;164;;;;54;174;1500;13;48;-64;-14;;

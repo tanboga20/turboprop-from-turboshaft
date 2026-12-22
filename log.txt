@@ -1,0 +1,33 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+window 11.4 s
+calc.bearing 0.8 s
+brg_type_wide_tr_0.png row 68
+brg_type_wide_tr_1.png row 617
+brg_type_wide_en_0.png row 68
+brg_type_wide_en_1.png row 652
+brg_type_small_tr_0.png row 68
+brg_type_small_tr_1.png row 1166
+brg_type_small_en_0.png row 68
+brg_type_small_en_1.png row 1219
+brg_type_narrow_tr_0.png row 81
+brg_type_narrow_tr_1.png row 1179
+brg_type_narrow_en_0.png row 99
+brg_type_narrow_en_1.png row 1266
+calc.shaft 0.5 s
+shaft_model_wide_tr_0.png row 68
+shaft_model_wide_tr_1.png row 564
+shaft_model_small_tr_0.png row 68
+shaft_model_small_tr_1.png row 564
+calc.shafthub 0.4 s
+joint_wide_tr_0.png row 81
+joint_wide_tr_1.png row 909
+joint_small_tr_0.png row 81
+joint_small_tr_1.png row 909
+design.engine 0.0 s
+axis_layout_wide_tr_0.png row 46
+axis_layout_wide_tr_1.png row 537
+axis_layout_wide_en_0.png row 46
+axis_layout_wide_en_1.png row 554
+axis_layout_narrow_tr_0.png row 46
+axis_layout_narrow_tr_1.png row 537

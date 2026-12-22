@@ -1,0 +1,37 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running TermKeysTest
+.
+Done TermKeysTest
+__________
+
+
+@@ TermKeysTest: passed 1 failed 0 incomplete 0 (6 s)
+Running TermHelpTest
+.......
+Done TermHelpTest
+__________
+
+
+@@ TermHelpTest: passed 7 failed 0 incomplete 0 (60 s)
+Running TermsTest
+.......
+Done TermsTest
+__________
+
+
+@@ TermsTest: passed 7 failed 0 incomplete 0 (12 s)
+Running CalcPageTest
+.......... ..........
+Done CalcPageTest
+__________
+
+
+@@ CalcPageTest: passed 20 failed 0 incomplete 0 (14 s)
+Running ToolCatalogTest
+.....
+Done ToolCatalogTest
+__________
+
+
+@@ ToolCatalogTest: passed 5 failed 0 incomplete 0 (16 s)
+@@ total: passed 40 failed 0 incomplete 0

@@ -1,0 +1,115 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+@@ study_t700 design 1 24 s 
+@@ study_t700 found 1 14.328 kg, take-off in (shaft), low 7.09, proven 0, 33 s 
+@@   cand in chosen 14.328 This shaft was chosen. The box has a mass of 14.3 kg.
+@@   cand mid heavier 18.075 The box driven from this shaft has a mass of 18.1 kg. It is 3.75 kg heavier than the chosen one.
+@@   size h 383 w 384 l 97 above 308 below -75 reach 369 free 305; flat 1 dm 0.04 light 14.29
+@@   neck generator T 41.8 st 209.0 d 10.5 lo 169.0 hi 208.9 train 209.0 nf 1.51 body 14.7 hub 39.1
+@@   neck overspeed_governor T 1.1 st 5.6 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 6.15 body 7.0 hub 19.5
+@@   neck prop_control T 1.8 st 9.1 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 3.84 body 7.0 hub 19.5
+@@   neck oil_pump T 3.7 st 18.4 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 1.88 body 7.0 hub 19.5
+@@   gear drive plane 1 z 38 m 1.5 b 7
+@@   gear idler_1 plane 1 z 80 m 1.5 b 7
+@@   gear overspeed_governor plane 1 z 100 m 1.5 b 6
+@@   gear overspeed_governor plane 2 z 20 m 2.5 b 6
+@@   gear generator plane 1 z 70 m 1.5 b 6
+@@   gear idler_2 plane 2 z 48 m 2.5 b 6
+@@   gear oil_pump plane 2 z 27 m 2.5 b 6
+@@   gear oil_pump plane 3 z 20 m 1.5 b 6
+@@   gear idler_3 plane 3 z 39 m 1.5 b 6
+@@   gear prop_control plane 3 z 73 m 1.5 b 6
+@@   check seal info It is 25.2 m/s and can be at most 14 m/s.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 5.65 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 9.05 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 18.4 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding bearing_fast: The bearing runs at 13,137 rpm. The catalogue limit of the standard bearing is 11,000 rpm.
+@@   finding agb_no_main_neck: There is no common shear neck that protects the whole box. These accessories must not stop: Overspeed governor, Propeller control unit, Oil pump. They would stop too if a common neck broke. If a gear jams, the reduction gearbox is loaded as well.
+@@   finding agb_governors: “Propeller control unit” and “Overspeed governor” take their power from the same part: the shaft of the overspeed governor itself. If this part breaks, both stop together.
+@@   finding agb_seal: The shaft of “Generator” turns at 25.2 m/s under its seal. A seal with a rubber lip stands 14 m/s at most.
+@@   finding agb_reach: The box or an accessory reaches 369 mm from the propeller axis. The reduction gearbox itself reaches 305 mm. The nacelle therefore has to be wider.
+@@   finding agb_longer: The box stands about the input shaft of the reduction gearbox. The engine therefore moves back by 120 mm, and the input shaft gets longer by as much. The engine has to come off before the box can. The mass of the added length is counted in the mass of the box.
+@@ t56_a1 design 1 34 s 
+@@ t56_a1 found 1 45.540 kg, take-off mid (own), low 17.91, proven 0, 40 s 
+@@   cand in close 45.535 The box driven from this shaft has a mass of 45.5 kg. That counts as equal to the chosen one. The chosen one has fewer gears or does not load a shaft of the reduction gearbox.
+@@   cand mid chosen 45.540 This shaft was chosen. The box has a mass of 45.5 kg.
+@@   size h 611 w 510 l 142 above 155 below -456 reach 459 free 518; flat 0 dm 0.00 light 45.54
+@@   neck starter T 406.7 st 542.3 d 14.4 lo 436.6 hi 538.0 train 542.3 nf 0.40 body 20.2 hub 39.1
+@@   neck alternator T 169.5 st 745.7 d 16.0 lo 599.1 hi 737.7 train 745.7 nf 1.30 body 22.4 hub 50.2
+@@   neck supercharger T 156.5 st 497.1 d 14.0 lo 401.1 hi 494.5 train 497.1 nf 0.95 body 19.6 hub 39.1
+@@   neck hydraulic_pump T 113.0 st 497.1 d 14.0 lo 401.1 hi 494.5 train 497.1 nf 1.31 body 19.6 hub 34.9
+@@   neck tachometer_1 T 2.8 st 14.1 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 2.46 body 7.0 hub 19.5
+@@   neck tachometer_2 T 2.8 st 14.1 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 2.46 body 7.0 hub 19.5
+@@   gear drive plane 1 z 97 m 2.5 b 56
+@@   gear alternator plane 1 z 72 m 2.5 b 10
+@@   gear alternator plane 2 z 32 m 3.0 b 10
+@@   gear starter plane 1 z 30 m 2.5 b 56
+@@   gear supercharger plane 2 z 52 m 3.0 b 10
+@@   gear idler_1 plane 2 z 40 m 3.0 b 8
+@@   gear hydraulic_pump plane 2 z 52 m 3.0 b 6
+@@   gear tachometer_1 plane 2 z 45 m 3.0 b 6
+@@   gear tachometer_2 plane 2 z 45 m 3.0 b 6
+@@   check seal info It is 29.8 m/s and can be at most 14 m/s.
+@@   finding tunnel_unknown: The size of the front face of the engine is not known. The app keeps a circle of 40 mm radius free around the input shaft. If the engine housing is wider, the accessories can hit it.
+@@   finding neck_fatigue: The shear neck can break by fatigue in normal service. Its fatigue safety factor is 0.949 and must be at least 1.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 14.1 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 14.1 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding bearing_fast: The bearing runs at 16,477 rpm. The catalogue limit of the standard bearing is 11,000 rpm.
+@@   finding agb_left_out: These accessories are not in the gear train: Oil pump, Scavenge pump, Nose scavenge pump, Propeller brake, Propeller alternator. Their speed or torque is not known. The real box may therefore be larger.
+@@   finding agb_direction: The accessories ask for a direction of rotation. This layout assumes that the engine shaft turns clockwise seen from behind. The direction of the engine is not recorded in the app.
+@@   finding agb_envelope: The size of these accessories is not known: Starter, Alternator, Cabin supercharger, Hydraulic pump, Tachometer 1, Tachometer 2. The app took the diameter of the pad instead. If the real accessory is larger, it can touch the one beside it.
+@@   finding agb_seal: The shaft of “Starter” turns at 29.8 m/s under its seal. A seal with a rubber lip stands 14 m/s at most.
+@@   finding agb_seal: The shaft of “Alternator” turns at 17.2 m/s under its seal. A seal with a rubber lip stands 14 m/s at most.
+@@ ct7_9 design 1 24 s 
+@@ ct7_9 found 1 11.381 kg, take-off mid (own), low 6.03, proven 0, 14 s 
+@@   cand in heavier 18.893 The box driven from this shaft has a mass of 18.9 kg. It is 7.51 kg heavier than the chosen one.
+@@   cand mid chosen 11.381 This shaft was chosen. The box has a mass of 11.4 kg.
+@@   size h 357 w 329 l 97 above 156 below -201 reach 201 free 385; flat 0 dm 0.00 light 11.38
+@@   neck generator T 41.8 st 209.0 d 10.5 lo 169.0 hi 208.9 train 209.0 nf 1.51 body 14.7 hub 29.5
+@@   neck hydraulic_pump T 13.9 st 69.5 d 7.0 lo 49.9 hi 62.1 train 69.5 nf 1.36 body 9.8 hub 22.9
+@@   neck overspeed_governor T 1.1 st 5.6 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 6.15 body 7.0 hub 19.5
+@@   neck prop_control T 1.8 st 9.0 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 3.84 body 7.0 hub 19.5
+@@   gear drive plane 1 z 60 m 2.0 b 11
+@@   gear drive plane 2 z 20 m 1.5 b 6
+@@   gear drive plane 3 z 32 m 2.5 b 6
+@@   gear generator plane 1 z 29 m 2.0 b 11
+@@   gear prop_control plane 2 z 84 m 1.5 b 6
+@@   gear hydraulic_pump plane 3 z 30 m 2.5 b 6
+@@   gear idler_1 plane 3 z 25 m 2.5 b 6
+@@   gear overspeed_governor plane 3 z 22 m 2.5 b 6
+@@   check studs not_evaluated The studs of at least one pad or the moment of its accessory are not known. They were therefore not all calculated.
+@@   check seal info It is 18.9 m/s and can be at most 14 m/s.
+@@   finding tunnel_unknown: The size of the front face of the engine is not known. The app keeps a circle of 32.5 mm radius free around the input shaft. If the engine housing is wider, the accessories can hit it.
+@@   finding spline_unknown: The spline of the pad is not published. The strength of the splined shaft was therefore not calculated.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 5.65 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 9.04 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding agb_direction: The accessories ask for a direction of rotation. This layout assumes that the engine shaft turns clockwise seen from behind. The direction of the engine is not recorded in the app.
+@@   finding agb_envelope: The size of these accessories is not known: Generator, Hydraulic pump, Overspeed governor, Propeller control unit. The app took the diameter of the pad instead. If the real accessory is larger, it can touch the one beside it.
+@@   finding agb_no_main_neck: There is no common shear neck that protects the whole box. These accessories must not stop: Overspeed governor, Propeller control unit. They would stop too if a common neck broke. If a gear jams, the reduction gearbox is loaded as well.
+@@   finding agb_governors: “Propeller control unit” and “Overspeed governor” take their power from the same part: the drive shaft. If this part breaks, both stop together.
+@@   finding agb_seal: The shaft of “Generator” turns at 18.9 m/s under its seal. A seal with a rubber lip stands 14 m/s at most.
+@@ pt6a_1971 design 1 14 s 
+@@ pt6a_1971 found 1 8.773 kg, take-off prop (shaft), low 3.70, proven 0, 8 s 
+@@   cand prop chosen 8.773 This shaft was chosen. The box has a mass of 8.77 kg.
+@@   cand in skipped NaN This shaft is reached from the rear face, where the engine is. It is tried when you choose the shaft yourself.
+@@   size h 308 w 338 l 62 above 223 below -85 reach 240 free 150; flat 0 dm 0.00 light 8.77
+@@   neck prop_governor T 5.6 st 96.0 d 5.2 lo 20.4 hi 25.5 train 96.0 nf 1.38 body 7.3 hub 22.9
+@@   neck overspeed_governor T 5.6 st 96.0 d 5.2 lo 20.4 hi 25.5 train 96.0 nf 1.38 body 7.3 hub 22.9
+@@   neck tachometer T 0.8 st 11.3 d 5.0 lo 18.1 hi 22.7 train 22.7 nf 8.78 body 7.0 hub 19.5
+@@   gear drive plane 1 z 70 m 1.5 b 6
+@@   gear idler_1 plane 1 z 50 m 1.5 b 6
+@@   gear prop_governor plane 1 z 37 m 1.5 b 6
+@@   gear idler_2 plane 1 z 50 m 1.5 b 6
+@@   gear overspeed_governor plane 1 z 37 m 1.5 b 6
+@@   gear idler_3 plane 1 z 25 m 1.5 b 6
+@@   gear tachometer plane 1 z 37 m 1.5 b 6
+@@   finding bevel: In the real PT6A a bevel gear on the propeller shaft drives the accessories, and the pads face outwards. In the accessory gearbox of the app all shafts are parallel. The layout therefore does not look like that of the real engine.
+@@   finding neck_smallest: The shear neck is not made thinner than 5 mm, because a thinner one cannot be made and inspected. It breaks at 22.7 N·m at the latest. The static torque of the accessory is only 11.3 N·m. The accessory can therefore be damaged before the neck breaks.
+@@   finding agb_direction: The accessories ask for a direction of rotation. This layout assumes that the engine shaft turns clockwise seen from behind. The direction of the engine is not recorded in the app.
+@@   finding agb_envelope: The size of these accessories is not known: Propeller governor, Overspeed governor, Tachometer. The app took the diameter of the pad instead. If the real accessory is larger, it can touch the one beside it.
+@@   finding agb_no_main_neck: There is no common shear neck that protects the whole box. These accessories must not stop: Propeller governor, Overspeed governor. They would stop too if a common neck broke. If a gear jams, the reduction gearbox is loaded as well.
+@@   finding agb_governors: “Propeller governor” and “Overspeed governor” take their power from the same part: the drive shaft. If this part breaks, both stop together.
+@@   finding agb_reach: The box or an accessory reaches 240 mm from the propeller axis. The reduction gearbox itself reaches 150 mm. The nacelle therefore has to be wider.
+@@   finding agb_flange: The box stands between the nose and the propeller flange. The flange moved forward by 34 mm to make room. The propeller shaft was checked with this new place.
+
+@@ statement done

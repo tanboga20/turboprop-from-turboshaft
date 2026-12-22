@@ -1,0 +1,293 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running AgbDataTest
+.......... ..
+Done AgbDataTest
+__________
+
+
+@@ AgbDataTest: passed 12 failed 0 incomplete 0 (9 s)
+Running AgbMeshTest
+.......... .......... ......
+Done AgbMeshTest
+__________
+
+
+@@ AgbMeshTest: passed 26 failed 0 incomplete 0 (3 s)
+Running AgbListTest
+.......... ...
+Done AgbListTest
+__________
+
+
+@@ AgbListTest: passed 13 failed 0 incomplete 0 (19 s)
+Running AgbSearchTest
+.......
+================================================================================
+Verification failed in AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=study_t700).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThan failed.
+    --> The value must be greater than the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Exclusive):
+         3
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbSearchTest.m (AgbSearchTest.testBoundIsNeverAboveThePlacedMass) at 150
+================================================================================
+... ......
+================================================================================
+Verification failed in AgbSearchTest/testFlatterBoxesAreKeptBesideTheLightest.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.993518011151143e+02
+    Maximum Value (Inclusive):
+         4.743518011151143e+02
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbSearchTest.m (AgbSearchTest.testFlatterBoxesAreKeptBesideTheLightest) at 217
+================================================================================
+
+================================================================================
+Verification failed in AgbSearchTest/testFlatterBoxesAreKeptBesideTheLightest.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.993518011151143e+02
+    Maximum Value (Inclusive):
+         4.743518011151143e+02
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbSearchTest.m (AgbSearchTest.testFlatterBoxesAreKeptBesideTheLightest) at 217
+================================================================================
+
+================================================================================
+Verification failed in AgbSearchTest/testFlatterBoxesAreKeptBesideTheLightest.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.993518011151143e+02
+    Maximum Value (Inclusive):
+         4.743518011151143e+02
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbSearchTest.m (AgbSearchTest.testFlatterBoxesAreKeptBesideTheLightest) at 217
+================================================================================
+
+================================================================================
+Verification failed in AgbSearchTest/testFlatterBoxesAreKeptBesideTheLightest.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.993518011151143e+02
+    Maximum Value (Inclusive):
+         4.743518011151143e+02
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbSearchTest.m (AgbSearchTest.testFlatterBoxesAreKeptBesideTheLightest) at 217
+================================================================================
+...
+================================================================================
+Error occurred in AgbSearchTest/testDirectDriveHasNoGear and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:structRefFromNonStruct'
+    --------------
+    Error Details:
+    --------------
+    Dot indexing is not supported for variables of this type.
+    
+    Error in AgbSearchTest/testDirectDriveHasNoGear (line 279)
+                tc.verifyEqual([W.shafts(1).acc, W.shafts(1).n, W.shafts(1).side], [2 6200 1]);
+================================================================================
+. ...
+================================================================================
+Verification failed in AgbSearchTest/testNoRoomNamesTheObstacle.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Path to failure: <Value>{2}
+        --> The character arrays are not equal.
+        
+        Actual char:
+            keep_out
+        Expected char:
+            radius
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'radius'}    {'keep_out'}
+    Expected Value:
+      1x2 cell array
+    
+        {'radius'}    {'radius'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbSearchTest.m (AgbSearchTest.testNoRoomNamesTheObstacle) at 316
+================================================================================
+...
+Done AgbSearchTest
+__________
+
+Failure Summary:
+
+     Name                                                                 Failed  Incomplete  Reason(s)
+    ==================================================================================================================
+     AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=study_t700)    X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------
+     AgbSearchTest/testFlatterBoxesAreKeptBesideTheLightest                 X                 Failed by verification.
+    ------------------------------------------------------------------------------------------------------------------
+     AgbSearchTest/testDirectDriveHasNoGear                                 X         X       Errored.
+    ------------------------------------------------------------------------------------------------------------------
+     AgbSearchTest/testNoRoomNamesTheObstacle                               X                 Failed by verification.
+
+@@ AgbSearchTest: passed 22 failed 4 incomplete 1 (44 s)
+Running AgbRunTest
+.......
+================================================================================
+Verification failed in AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbRunTest.m (AgbRunTest.testVitalAccessoriesHaveNoNeckAboveThem) at 170
+================================================================================
+
+================================================================================
+Verification failed in AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The character arrays are not equal.
+    
+    Actual char:
+      0x0 empty char array
+    Expected char:
+        neck
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbRunTest.m (AgbRunTest.testVitalAccessoriesHaveNoNeckAboveThem) at 171
+================================================================================
+... .
+================================================================================
+Verification failed in AgbRunTest/testOneAccessoryWithoutData.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbRunTest.m (AgbRunTest.testOneAccessoryWithoutData) at 230
+================================================================================
+
+================================================================================
+Error occurred in AgbRunTest/testOneAccessoryWithoutData and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:minrhs'
+    --------------
+    Error Details:
+    --------------
+    Not enough input arguments.
+    
+    Error in AgbRunTest/testOneAccessoryWithoutData (line 233)
+                tc.verifySubstring(w.msg_tr, 'Aşırı devir regülatörü');
+================================================================================
+.
+================================================================================
+Verification failed in AgbRunTest/testNothingToDesign.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifySubstring failed.
+    --> The value does not contain the substring.
+    
+    Actual char:
+        No gear train was found that turns these accessories. Reduce the number of accessories, widen their speed ranges or choose smaller pads. The shafts tried: - Input shaft: The accessories do not fit inside the largest radius allowed.
+        - Intermediate shaft: The accessories run into the room of the engine, the propeller or the reduction gearbox.
+    Expected Substring:
+        Intermediate shaft: The accessories do not fit inside the largest radius
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbRunTest.m (AgbRunTest.testNothingToDesign) at 256
+================================================================================
+.....
+Done AgbRunTest
+__________
+
+Failure Summary:
+
+     Name                                                Failed  Incomplete  Reason(s)
+    =================================================================================================
+     AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem    X                 Failed by verification.
+    -------------------------------------------------------------------------------------------------
+     AgbRunTest/testOneAccessoryWithoutData                X         X       Failed by verification.
+                                                                             Errored.
+    -------------------------------------------------------------------------------------------------
+     AgbRunTest/testNothingToDesign                        X                 Failed by verification.
+
+@@ AgbRunTest: passed 14 failed 3 incomplete 1 (89 s)
+Running AgbCouplingTest
+.......... ..
+Done AgbCouplingTest
+__________
+
+
+@@ AgbCouplingTest: passed 12 failed 0 incomplete 0 (37 s)
+@@ total: passed 99 failed 7 incomplete 2
+@@ failed: AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=study_t700)
+@@ failed: AgbSearchTest/testFlatterBoxesAreKeptBesideTheLightest
+@@ failed: AgbSearchTest/testDirectDriveHasNoGear
+@@ failed: AgbSearchTest/testNoRoomNamesTheObstacle
+@@ failed: AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem
+@@ failed: AgbRunTest/testOneAccessoryWithoutData
+@@ failed: AgbRunTest/testNothingToDesign

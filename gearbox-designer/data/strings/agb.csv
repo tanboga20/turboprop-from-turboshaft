@@ -1,0 +1,91 @@
+id;tr;en
+agb_t_in;Giriş mili;Input shaft
+agb_t_mid;Ara mil;Intermediate shaft
+agb_t_idler_a;Birinci avara mili;First idler shaft
+agb_t_idler_b;İkinci avara mili;Second idler shaft
+agb_t_prop;Pervane mili;Propeller shaft
+agb_msg_no_reducer;Redüktörün geçerli bir tasarımı yok. Aksesuar dişli kutusu gücünü redüktörden alır, bu yüzden hesaplanmadı. Önce redüktörü hesapla.;The reduction gearbox has no valid design. The accessory gearbox takes its power from it and was therefore not calculated. Calculate the reduction gearbox first.
+agb_msg_no_accessory;Listede dişlilerle dönen ve devri ile torku bilinen bir aksesuar yok. Bu yüzden aksesuar dişli kutusu hesaplanmadı. Aksesuarlar sayfasında bir aksesuar ekle ya da eksik değerleri gir.;The list has no geared accessory with a known speed and torque. The accessory gearbox was therefore not calculated. Add an accessory on the Accessories page or enter the missing values.
+agb_msg_power;Aksesuarlar toplam %s kW istiyor. Motor ise %s kW veriyor. Pervaneye güç kalmaz. Aksesuarların torklarını ve devirlerini kontrol et.;The accessories need %s kW in all. The engine gives %s kW. No power would be left for the propeller. Check the torques and the speeds of the accessories.
+agb_msg_no_train;Bu aksesuarları döndüren bir dişli treni bulunamadı. Aksesuar sayısını azalt, hız aralıklarını genişlet ya da daha küçük pedler seç. Denenen miller: %s;No gear train was found that turns these accessories. Reduce the number of accessories, widen their speed ranges or choose smaller pads. The shafts tried: %s
+agb_msg_check;Aksesuar dişli kutusu bulundu, ama bir kontrolü geçemedi. %s: %s;An accessory gearbox was found, but it does not pass one check. %s: %s
+agb_msg_reducer_next;Aksesuar dişli kutusu bulundu, ama redüktör onu döndüremiyor. %s Aynı aramada bu yükü taşıyan en hafif redüktör %s kg, seçilenden %s kg ağır. Onu seçebilir ya da aksesuarların yükünü azaltabilirsin.;An accessory gearbox was found, but the reduction gearbox cannot drive it. %s The same search holds other designs. The lightest one that carries this load is %s kg, %s kg heavier than the chosen one. You can choose it or reduce the load of the accessories.
+agb_msg_reducer_none;Aksesuar dişli kutusu bulundu, ama redüktör onu döndüremiyor. %s Aynı aramanın incelenen diğer tasarımları da bu yükü taşımıyor. Aksesuarların yükünü azalt.;An accessory gearbox was found, but the reduction gearbox cannot drive it. %s The other designs of the same search that were looked at do not carry this load either. Reduce the load of the accessories.
+agb_msg_reducer_power;Aksesuar dişli kutusu bulundu, ama redüktör onu döndüremiyor. %s Başka bir redüktör tasarımı bunu değiştirmez. Aksesuarların yükünü azalt.;An accessory gearbox was found, but the reduction gearbox cannot drive it. %s Another design of the reduction gearbox does not change that. Reduce the load of the accessories.
+agb_cand_chosen;Bu mil seçildi. Kutu %s kg.;This shaft was chosen. The box has a mass of %s kg.
+agb_cand_close;Bu milden dönen kutu %s kg. Kütlesi seçilen kutuyla eşit sayılır. Seçilenin dişlisi daha az ya da redüktörün miline yük bindirmiyor.;The box driven from this shaft has a mass of %s kg. That counts as equal to the chosen one. The chosen one has fewer gears or does not load a shaft of the reduction gearbox.
+agb_cand_heavier;Bu milden dönen kutu %s kg. Seçilenden %s kg ağır.;The box driven from this shaft has a mass of %s kg. It is %s kg heavier than the chosen one.
+agb_cand_reducer;Bu milden dönen kutu %s kg, ama redüktör onu döndüremiyor. %s;The box driven from this shaft has a mass of %s kg, but the reduction gearbox cannot drive it. %s
+agb_cand_skipped_rear;Bu mile arka yüzden ulaşılır, orada ise motor vardır. Mili kendin seçersen denenir.;This shaft is reached from the rear face, where the engine is. It is tried when you choose the shaft yourself.
+agb_cand_skipped_front;Bu mile ön yüzden ulaşılır, orada ise pervane vardır. Mili kendin seçersen denenir.;This shaft is reached from the front face, where the propeller is. It is tried when you choose the shaft yourself.
+agb_why_speed;Diş sayısı listelerindeki hiçbir dişli treni bütün aksesuarlara istenen devri vermiyor.;No gear train of the tooth lists gives every accessory the speed it needs.
+agb_why_strength;Bütün devirleri veren dişliler var, ama hiçbiri yükü taşımıyor.;There are gears that give every speed, but none of them carries the load.
+agb_why_too_fast;Bu mil fazla kalın ya da fazla hızlı dönüyor. Üstüne sığan en küçük dişli 100 m/s çevre hızını aşıyor.;This shaft is too fast or too thick. The smallest gear that fits on it exceeds a pitch line speed of 100 m/s.
+agb_why_gear;Dişliler birbirine çarpmadan yerleşmiyor.;The gears cannot be placed without touching each other.
+agb_why_shaft;Miller yandaki büyük dişlilere çarpıyor.;The shafts run into the large gears beside them.
+agb_why_seat;Komşu rulman yuvaları birbirine giriyor.;Neighbouring bearing seats run into each other.
+agb_why_accessory;Aksesuarlar yan yana sığmıyor.;The accessories do not fit beside each other.
+agb_why_keep_out;Aksesuarlar motorun, pervanenin ya da redüktörün yerine giriyor.;The accessories run into the room of the engine, the propeller or the reduction gearbox.
+agb_why_radius;Aksesuarlar izin verilen en büyük yarıçapa sığmıyor.;The accessories do not fit inside the largest radius allowed.
+agb_why_rotation;Aksesuarların istediği dönüş yönleri birlikte sağlanamıyor.;The directions of rotation the accessories ask for cannot be met together.
+agb_why_size_place;Miller ve rulmanlar gerçek ölçülerini alınca yerleşim bozuluyor.;The layout no longer fits once the shafts and bearings have their real sizes.
+agb_why_size_mesh;Bir dişli çifti yükü taşımıyor.;One gear pair does not carry the load.
+agb_why_size_shaft;Bir mil en büyük çapta bile yükü taşımıyor.;One shaft does not carry the load even at the largest diameter.
+agb_why_size_bearing;Bir mile yeterince dayanıklı rulman bulunamadı.;No bearing that lasts long enough was found for one of the shafts.
+agb_why_size_speed;Bir milin kritik devri çalışma devrine çok yakın kalıyor.;The critical speed of one shaft is too close to its running speed.
+agb_why_size_root;Bir dişlinin diş dibi, üstünde durduğu milden ince kalıyor.;The root of one gear is thinner than the shaft that carries it.
+agb_c_power;Aksesuarlar milden %s N·m tork istiyor. Mil en çok %s N·m taşıyor.;The accessories need a torque of %s N·m from the shaft. The shaft passes %s N·m at most.
+agb_c_S_H;Birinci kademenin çukurlaşma emniyet katsayısı %s oluyor, en az %s olmalı.;The pitting safety factor of the first stage becomes %s and must be at least %s.
+agb_c_S_F;Gücün alındığı mildeki dişlinin diş dibi emniyet katsayısı %s oluyor, en az %s olmalı.;The tooth root safety factor of the gear on the take-off shaft becomes %s and must be at least %s.
+agb_c_S_F_mate;Birinci kademedeki karşı dişlinin diş dibi emniyet katsayısı %s oluyor, en az %s olmalı.;The tooth root safety factor of the mating gear of the first stage becomes %s and must be at least %s.
+agb_c_n_f;Milin yorulma emniyet katsayısı %s oluyor, en az %s olmalı.;The fatigue safety factor of the shaft becomes %s and must be at least %s.
+agb_c_n_yield;Milin akma emniyet katsayısı %s oluyor, en az %s olmalı.;The yield safety factor of the shaft becomes %s and must be at least %s.
+agb_c_n_ult;Milin kopma emniyet katsayısı %s oluyor, en az %s olmalı.;The ultimate safety factor of the shaft becomes %s and must be at least %s.
+agb_c_end;Milin ucundaki akma emniyet katsayısı %s, en az %s olmalı.;The yield safety factor at the end of the shaft is %s and must be at least %s.
+agb_c_bearing;Milin rulmanı artık %s kN dinamik yük sayısı ister. Bu çapta katalogdaki en büyük değer ya da tasarımın kendi ihtiyacı %s kN.;The bearing of the shaft now needs a dynamic load rating of %s kN. The largest one in the catalogue for this diameter, or the need of the design itself, is %s kN.
+agb_reducer_holds;Redüktörün dişlileri, milleri ve rulmanları bu yükü taşıyor.;The gears, shafts and bearings of the reduction gearbox carry this load.
+agb_left_out;Şu aksesuarlar dişli trenine girmedi: %s. Devri ya da torku bilinmiyor. Gerçek kutu bu yüzden daha büyük olabilir.;These accessories are not in the gear train: %s. Their speed or torque is not known. The real box may therefore be larger.
+agb_left_out_do;Aksesuarlar sayfasında eksik değerleri gir ya da bir standart ped seç.;Enter the missing values on the Accessories page, or choose a standard pad.
+agb_direction;Aksesuarlar belli bir yönde dönmek istiyor. Bu yerleşim, arkadan bakınca motor milinin %s döndüğünü varsayar. Motorun dönüş yönü uygulamada yazılı değil.;The accessories ask for a direction of rotation. This layout assumes that the engine shaft turns %s seen from behind. The direction of the engine is not recorded in the app.
+agb_direction_do;Motorunun yönü farklıysa dönüş yönünü seç ve yeniden hesapla.;If your engine turns the other way, choose its direction and calculate again.
+agb_turns_cw;saat yönünde;clockwise
+agb_turns_ccw;saat yönünün tersine;counter-clockwise
+agb_envelope;Şu aksesuarların ölçüsü bilinmiyor: %s. Uygulama onların yerine pedin çapını kullandı. Gerçek aksesuar daha büyükse yanındakine çarpabilir.;The size of these accessories is not known: %s. The app took the diameter of the pad instead. If the real accessory is larger, it can touch the one beside it.
+agb_envelope_do;Çapını ve boyunu biliyorsan aksesuarın satırına gir.;If you know the diameter and the length, enter them in the row of the accessory.
+agb_no_main_neck;Kutunun tamamını koruyan ortak bir kesme boynu yok. Şu aksesuarlar durmamalı: %s. Ortak boyun kopsaydı onlar da dururdu. Bir dişli sıkışırsa redüktör de zorlanır.;There is no common shear neck that protects the whole box. These accessories must not stop: %s. They would stop too if a common neck broke. If a gear jams, the reduction gearbox is loaded as well.
+agb_no_main_neck_do;Bir şey yapman gerekmez. Her aksesuarın kendi boynu var, sıkışan aksesuar yalnız kendini ayırır.;You do not need to do anything. Every accessory has a neck of its own, so an accessory that jams disconnects only itself.
+agb_no_quill;Tahrik dişlisi redüktörün milinin çevresinde duruyor ve onunla birlikte dönüyor. Bu yüzden kutunun tamamını ayıran bir kesme boynu konamıyor.;The drive gear sits about the shaft of the reduction gearbox and turns with it. A shear neck that disconnects the whole box is therefore not possible.
+agb_no_quill_do;Ortak bir boyun istiyorsan ucu boşta olan bir mil seç.;If you want a common neck, choose a shaft with a free end.
+agb_governors;“%s” ve “%s” gücünü aynı parçadan alıyor: %s. Bu parça kırılırsa ikisi birlikte durur.;“%s” and “%s” take their power from the same part: %s. If this part breaks, both stop together.
+agb_governors_do;Bir şey yapman gerekmez. PT6A motorunda da ikisi aynı milden döner.;You do not need to do anything. In the PT6A one shaft drives both as well.
+agb_on_drive;tahrik mili;the drive shaft
+agb_on_idler;bir avara dişli;an idler gear
+agb_on_governor;regülatörün kendi mili;the shaft of the governor itself
+agb_on_overspeed;aşırı devir regülatörünün kendi mili;the shaft of the overspeed governor itself
+agb_on_other;başka bir aksesuarın mili;the shaft of another accessory
+agb_seal;“%s” mili contasının altında %s m/s hızla dönüyor. Kauçuk dudaklı conta en çok %s m/s hıza dayanır.;The shaft of “%s” turns at %s m/s under its seal. A seal with a rubber lip stands %s m/s at most.
+agb_seal_do;Bu pedde karbon yüzlü conta kullan. Uygulama o contayı boyutlandırmaz.;Use a carbon face seal at this pad. The app does not size that seal.
+agb_too_long;“%s” %s mm boyunda. Arkada ise %s mm yer var.;“%s” is %s mm long. There is %s mm of room behind it.
+agb_too_long_do;Daha kısa bir aksesuar seç ya da kutuyu başka bir milden döndür.;Choose a shorter accessory or drive the box from another shaft.
+agb_quill_bore;Redüktör ile kutu arasındaki kamalı milin çapı %s mm. Redüktör milinin deliği ise %s mm. Kamalı mil deliğe girmiyor.;The splined quill between the two gearboxes has a diameter of %s mm. The bore of the shaft of the reduction gearbox is %s mm. The quill does not go into it.
+agb_quill_bore_do;Kamalı mili flanşla bağla ya da kutuyu başka bir milden döndür.;Connect the quill with a flange or drive the box from another shaft.
+agb_flange;Kutu, burun ile pervane flanşı arasında duruyor. Oraya sığması için flanş %s mm öne kaydı. Pervane milinin kontrolü bu yeni yerle yapıldı.;The box stands between the nose and the propeller flange. The flange moved forward by %s mm to make room. The propeller shaft was checked with this new place.
+agb_flange_do;Bir şey yapman gerekmez. Pervanenin uçaktaki yeri önemliyse bu ölçüyü yerleşimde kullan.;You do not need to do anything. If the place of the propeller on the aircraft matters, use this distance in the installation.
+agb_check_speed;Her aksesuar istenen devirde dönüyor;Every accessory turns at the speed it needs
+agb_check_pitting;Dişlilerin yüzeyi çukurlaşmaya dayanıyor;The tooth flanks resist pitting
+agb_check_root;Diş dipleri yükü taşıyor;The tooth roots carry the load
+agb_check_endless;Dişliler 1,5 kat torku sürekli taşıyor;The gears carry 1.5 times the torque without end
+agb_check_jam;Dişliler sıkışan bir aksesuarın torkunu taşıyor;The gears carry the torque of a jammed accessory
+agb_check_pitch_speed;Dişliler izin verilen çevre hızında dönüyor;The gears run at an allowed pitch line speed
+agb_check_neck;Kesme boyunları normal çalışmada kopmuyor;The shear necks do not break in normal service
+agb_check_shaft;Miller yorulmaya dayanıyor;The shafts resist fatigue
+agb_check_critical;Miller kritik devirden uzak dönüyor;The shafts run away from their critical speed
+agb_check_life;Rulmanlar istenen ömre ulaşıyor;The bearings reach the required life
+agb_check_studs;Ped saplamaları 20 g çarpma yüküne dayanıyor;The studs of the pads hold a crash load of 20 g
+agb_check_studs_known;Ölçüsü bilinen pedlerin saplamaları 20 g yüke dayanıyor;The studs of the pads of known size hold a load of 20 g
+agb_check_seal;Miller kauçuk contalar için yeterince yavaş;The shafts are slow enough for rubber seals
+agb_check_reducer;Redüktör bu kutuyu döndürebiliyor;The reduction gearbox can drive this box
+agb_none_studs;En az bir pedin saplamaları ya da aksesuarın momenti bilinmiyor. Bu yüzden hepsi birden hesaplanmadı.;The studs of at least one pad or the moment of its accessory are not known. They were therefore not all calculated.
+agb_least;%s%s çıktı, en az %s%s olmalı.;It is %s%s and must be at least %s%s.
+agb_most;%s%s çıktı, en çok %s%s olabilir.;It is %s%s and can be at most %s%s.
+agb_most_pct;En büyük fark %%%s, en çok %%%s olabilir.;The largest difference is %s %%, at most %s %% is allowed.

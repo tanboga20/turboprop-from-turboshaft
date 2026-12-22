@@ -1,0 +1,116 @@
+function b = bearings(R, n, d, req)
+%BEARINGS The pair of catalogue bearings of an accessory shaft.
+%   b = gbd.agb.bearings(R, n, d, req)
+%
+%   R     loads, a struct with Fr and Fr0 (1x2: radial load of the bearings at x = 0 and
+%         x = L, rated and static [N]) and Fa and Fa0 (axial load, rated and static [N]);
+%         an output of gbd.agb.shaft
+%   n, d  speed [rpm] and diameter [mm] of the shaft, the bore asked for
+%   req   the inputs of the design (gbd.arch.baseInputs): L10_req [h], s0_min, overspeed,
+%         DN_max [mm·rpm]
+%
+%   The bearing with the smaller radial load is a deep groove ball bearing and also takes
+%   the axial load. The other is a cylindrical roller bearing, free to move along the shaft,
+%   when its load is at least 0.02 of its dynamic rating C: below that the rollers slide
+%   instead of rolling (the limit is an assumption of the app, the least load bearing makers
+%   advise for roller bearings). A lighter load, or a bore without a roller bearing that
+%   lasts, gets a second ball bearing. Of the bearings of a type that pass the lightest is
+%   taken, those within their catalogue speed first. A bearing passes with
+%     L10h = (C/P)^p 10^6/(60 n) >= L10_req,  s0 = C0/P0 >= s0_min,  d n overspeed <= DN_max
+%   (gbd.calc.bearing.life; the criteria of the bearings of the reduction gearbox).
+%
+%   b has the fields
+%     ok        true when both bearings were found
+%     pair      'roller_ball', 'ball_ball' or ''
+%     brg       1x2 struct array, the bearings at 0 and L: designation, type, d, D, B
+%               [mm], C, C0 [N], mass [kg], n_lim [rpm], Fr, Fa, P [N], PC (P/C), L10h [h],
+%               s0, locating (takes the axial load); empty when none was found
+%     mass      of the pair [kg], NaN without one
+%     L_ref_h   35000 h, the design life NASA CR-135192 (4.1.1.1) sets for every part of a
+%               turboprop drive but turbine blades and controls: to compare L10h with, no
+%               criterion
+%     findings  gbd.calc.warn list: bearing_bore (the catalogue has no such bore),
+%               bearing_life, bearing_static or bearing_dn (what the best bearing lacks),
+%               bearing_fast (above the catalogue speed of a standard bearing)
+
+T = gbd.calc.bearing.catalog();
+b = struct('ok', false, 'pair', '', 'brg', [], 'mass', NaN, 'L_ref_h', 35000, 'findings', gbd.calc.warn());
+balls = T(T.type == "deep_groove" & T.d == d, :);
+if isempty(balls)
+    bores = unique(T.d(T.type == "deep_groove"));
+    b.findings = gbd.agb.finding('bearing_bore', '', 'warning', {d}, {min([bores(bores > d); max(bores)])});
+    return
+end
+rollers = T(T.type == "cyl_roller" & T.d == d, :);
+[~, heavy] = max(R.Fr);
+light = 3 - heavy;
+Fa = abs(R.Fa);
+Fa0 = abs(R.Fa0);
+
+first = lightest(balls, R.Fr(light), Fa, R.Fr0(light), Fa0, n, req);
+first.locating = true;
+pair = 'roller_ball';
+second = lightest(rollers, R.Fr(heavy), 0, R.Fr0(heavy), 0, n, req);
+if isempty(second) || ~second.pass || second.PC < 0.02
+    pair = 'ball_ball';
+    second = lightest(balls, R.Fr(heavy), 0, R.Fr0(heavy), 0, n, req);
+end
+for c = [first, second]
+    if ~c.pass
+        b.findings(end + 1) = lacking(c, d, n, req);
+        return
+    end
+end
+brg = rmfield([first, second], {'pass', 'fast', 'worst'});
+b.ok = true;
+b.pair = pair;
+b.brg = brg;
+b.brg([light, heavy]) = brg;
+b.mass = first.mass + second.mass;
+if first.fast || second.fast
+    n_lim = min([brg.n_lim]);
+    b.findings(end + 1) = gbd.agb.finding('bearing_fast', '', 'info', {n * req.overspeed, n_lim}, {});
+end
+end
+
+function c = lightest(rows, Fr, Fa, Fr0, Fa0, n, req)
+% The lightest bearing of rows that passes, one within its catalogue speed before one above
+% it; when none passes the one that comes closest. [] for no rows.
+c = [];
+L = struct('spectrum', [1, Fr, Fa], 'n', n, 'Fr0', Fr0, 'Fa0', Fa0, 'kos', req.overspeed, ...
+    'L10req', req.L10_req, 's0min', req.s0_min, 'a1', 1, 'ec', NaN, 'nu', NaN);
+best = [Inf Inf Inf];
+for k = 1:height(rows)
+    t = rows(k, :);
+    q = struct('type', char(t.type), 'C', t.C, 'C0', t.C0, 'Pu', t.Pu, 'f0', t.f0, 'd', t.d, 'D', t.D, ...
+        'n_lim', t.n_lim);
+    r = gbd.calc.bearing.life(q, L);
+    ratio = [req.L10_req / r.L10h, req.s0_min / r.s0, r.DN / req.DN_max];
+    pass = all(ratio <= 1);
+    fast = r.n_need > t.n_lim;
+    key = [~pass, fast, t.mass];
+    if ~pass
+        key = [1, max(ratio), t.mass];
+    end
+    if issortedrows([key; best])
+        best = key;
+        [~, worst] = max(ratio);
+        c = struct('designation', char(t.designation), 'type', q.type, 'd', t.d, 'D', t.D, 'B', t.B, ...
+            'C', t.C, 'C0', t.C0, 'mass', t.mass, 'n_lim', t.n_lim, 'Fr', Fr, 'Fa', Fa, 'P', r.P, ...
+            'PC', r.P / t.C, 'L10h', r.L10h, 's0', r.s0, 'locating', false, 'pass', pass, 'fast', fast, ...
+            'worst', worst);
+    end
+end
+end
+
+function w = lacking(c, d, n, req)
+% The finding of a bearing that comes closest and does not pass.
+switch c.worst
+    case 1
+        w = gbd.agb.finding('bearing_life', '', 'warning', {d, c.designation, c.L10h, req.L10_req}, {});
+    case 2
+        w = gbd.agb.finding('bearing_static', '', 'warning', {d, c.designation, c.s0, req.s0_min}, {});
+    otherwise
+        w = gbd.agb.finding('bearing_dn', '', 'warning', {d * n * req.overspeed, req.DN_max}, {});
+end
+end

@@ -1,0 +1,17 @@
+id;tr;en
+part_m_pinion;Pinyon;Pinion
+part_m_gear;Birinci kademe çarkı;First-stage gear
+part_m_sun;Güneş dişli;Sun gear
+part_m_planets;Planetler (makaralarıyla);Planets with their rollers
+part_m_planets_plain;Planetler;Planets
+part_m_ring;Halka dişli;Ring gear
+part_m_carrier;Taşıyıcı;Carrier
+part_m_shafts;Miller ve pervane flanşı;Shafts and propeller flange
+part_m_bearings;Ana rulmanlar;Main bearings
+part_m_housing;Gövde (döküm alüminyum);Housing (cast aluminium)
+part_m_accessory;Aksesuar tahrikleri;Accessory drives
+part_m_misc;Diğer (sızdırmazlık, yağ memesi, boru, cıvata, sensör);Other (seals, oil jets, tubes, bolts, sensors)
+part_M3_m_pinion_1;Giriş pinyonu;Input pinion
+part_M3_m_gear_2;Ara mil çarkları (2);Idler gears (2)
+part_M3_m_pinion_3;Ara mil pinyonları (2);Idler pinions (2)
+part_M3_m_gear_4;Çıkış çarkı (pervane milinde);Output gear (on the propeller shaft)

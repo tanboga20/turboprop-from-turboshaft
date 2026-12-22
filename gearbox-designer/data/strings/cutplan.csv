@@ -1,0 +1,106 @@
+id;tr;en
+cutplan_sec_bar;Çubuk ve testere;Bar and saw
+cutplan_sec_blanks;Kesilecek taslaklar;Blanks to cut
+cutplan_src_range;İzin verilen aralık uygulamanın varsayımıdır. Yazım hatasını yakalamaya yarar.;The allowed range is an assumption of the app. It catches typing errors.
+cutplan_in_Lbar_mm;Çubuk boyu;Bar length
+cutplan_src_Lbar_mm;Satın alacağın çubuğun tam boyudur. Tedarikçinin verdiği boyu gir. Alandaki 6.000 mm, haddelenmiş yuvarlak çubuk satan bir firmanın standart boyudur. Kaynak: WS Stahl, 18CrNiMo7-6.;This is the full length of the bar you buy. Enter the length your supplier gives. The 6,000 mm in the field is the standard length of a firm that sells rolled round bars. Source: WS Stahl, 18CrNiMo7-6.
+cutplan_in_trim_mm;Kesilemeyen uç;Uncut end
+cutplan_src_trim_mm;Testere son kesimde çubuğu bir ucundan tutar. Bu uçtan taslak çıkmaz. Uzunluğunu testerenin kılavuzunda bulabilirsin. Alandaki 75 mm, otomatik çalışan bir şerit testerenin değeridir. Aynı testerede elle kesim için 20 mm yeter. Kaynak: Clausing KC18AX, ürün kataloğu s. 110.;The saw holds the bar by one end during the last cut. This end gives no blank. You can find its length in the manual of the saw. The 75 mm in the field is the value of a band saw that runs automatically. On the same saw 20 mm is enough for manual cuts. Source: Clausing KC18AX, product catalogue p. 110.
+cutplan_in_kerf_mm;Kesik genişliği;Kerf width
+cutplan_src_kerf_mm;Testere her kesimde bu kadar boyu talaşa çevirir. Kendi testerende bir deneme kesimi yap ve ölç. Alandaki 3 mm uygulamanın varsayımıdır, çünkü yayımlanmış bir değer bulunamadı. Testerenin şeridi 1,3 mm kalındır, ama dişleri iki yana taşar. Kaynak: Clausing KC18AX, ürün kataloğu s. 110 (yalnız şerit kalınlığı).;The saw turns this much length into chips at each cut. Make a trial cut on your own saw and measure it. The 3 mm in the field is an assumption of the app, because no published value was found. The band of the saw is 1.3 mm thick, but its teeth stand out on both sides. Source: Clausing KC18AX, product catalogue p. 110 (band thickness only).
+cutplan_in_blanks;Taslaklar;Blanks
+cutplan_src_blanks;Taslak, parçanın çubuktan kesilmiş ve henüz işlenmemiş halidir. Her satıra bir ölçü yaz. Boş satırlar ve adedi 0 olan satırlar kullanılmaz. Tablodaki değerler yalnız örnektir (uygulamanın varsayımı).;A blank is the part as it is cut from the bar, before machining. Enter one size in each row. Empty rows and rows with the quantity 0 are not used. The values in the table are only examples (assumption of the app).
+cutplan_col_D_mm;Çubuk çapı;Bar diameter
+cutplan_col_L_mm;Taslak boyu;Blank length
+cutplan_col_qty;Adet;Quantity
+cutplan_headline;Satın alınacak çubuk sayısı;Number of bars to buy
+cutplan_one_bar;1 çubuk;1 bar
+cutplan_many_bar;%s çubuk;%s bars
+cutplan_one_blank;1 taslak;1 blank
+cutplan_many_blank;%s taslak;%s blanks
+cutplan_summary_proven;%s için %s yeter. Minimum doğrulandı: daha az çubuk yetmez. Çubukların %%%s kadarı fire olur.;%s can be cut from %s. Minimum proven: fewer bars are not enough. Of the bars, %s %% becomes scrap.
+cutplan_summary_searched;%s için %s yeter. Arama daha az çubuklu bir plan bulamadı. Yine de minimum doğrulanmadı, çünkü alt sınır %s. Çubukların %%%s kadarı fire olur.;%s can be cut from %s. The search found no plan with fewer bars. The minimum is still not proven, because the lower bound is %s. Of the bars, %s %% becomes scrap.
+cutplan_summary_open;%s için %s yeter. Daha az çubuklu bir plan olabilir. Minimum doğrulanmadı, çünkü alt sınır %s. Çubukların %%%s kadarı fire olur.;%s can be cut from %s. A plan with fewer bars may exist. The minimum is not proven, because the lower bound is %s. Of the bars, %s %% becomes scrap.
+cutplan_summary_long;Plan yapılmadı. En uzun taslak %s mm, ama bir çubuktan en çok %s mm çıkar.;No plan was made. The longest blank is %s mm, but a bar gives at most %s mm.
+cutplan_summary_none;Plan yapılmadı. %s;No plan was made. %s
+cutplan_reason_inputs;Düzeltilmesi gereken girdi: %s.;Input to correct: %s.
+cutplan_reason_fit;Plan yapılmadı, çünkü bir taslak çubuğa sığmıyor.;No plan was made, because a blank does not fit on the bar.
+cutplan_reason_proven;Planda %s var. Alt sınır da aynı, daha azı yetmez. Minimum doğrulandı.;The plan has %s. The lower bound is the same, so fewer are not enough. Minimum proven.
+cutplan_reason_gap;Planda %s var, alt sınır %s. Minimum doğrulanmadı.;The plan has %s, the lower bound is %s. The minimum is not proven.
+cutplan_check_fit;En uzun taslak çubuğa sığıyor;The longest blank fits on the bar
+cutplan_check_minimum;Çubuk sayısı alt sınıra eşit;The number of bars equals the lower bound
+cutplan_table_empty_msg;Tabloda kesilecek taslak yok. Bu yüzden plan yapılamaz.;The table holds no blank to cut. No plan can be made.
+cutplan_table_empty_action;En az bir satıra çubuk çapını, taslak boyunu ve adedi yaz.;Enter the bar diameter, the blank length and the quantity in at least one row.
+cutplan_table_cell_msg;%s. satır eksik ya da hatalı. Bütün satırlar doğru olmadan plan yapılamaz.;Row %s is incomplete or wrong. No plan can be made until every row is right.
+cutplan_table_cell_action;%s. satıra sıfırdan büyük bir çap ve boy yaz. Adet bir tam sayı olmalı. Satırı kullanmayacaksan üç hücresini de boşalt.;Enter a diameter and a length above zero in row %s. The quantity must be a whole number. If you do not need the row, clear its three cells.
+cutplan_table_many_msg;Tabloda %s taslak var. Uygulama bir hesapta en çok %s taslak planlar. Daha uzun bir liste ve çizimi okunmaz.;The table holds %s blanks. The app plans at most %s blanks in one calculation. A longer list and its drawing cannot be read.
+cutplan_table_many_action;Adetleri azalt, toplam en çok %s olabilir. Ya da listeyi iki ayrı hesaba böl.;Reduce the quantities to at most %s in all. Or split the list into two calculations.
+cutplan_too_long_msg;%s. satırdaki taslak çubuğa sığmıyor. Boyu %s mm, ama bir çubuktan en çok %s mm çıkar. Bu taslakla plan yapılamaz.;The blank in row %s does not fit on the bar. It is %s mm long, but a bar gives at most %s mm. No plan can be made with this blank.
+cutplan_too_long_action;“Çubuk boyu” değerini artır, en az %s mm olmalı. Ya da taslağı kısalt.;Raise “Bar length” to at least %s mm. Or shorten the blank.
+cutplan_too_long_shorten;Taslağı kısalt, en çok %s mm olabilir. Bu taslağa yetecek kadar uzun bir çubuk girilemez.;Shorten the blank to at most %s mm. No bar long enough for this blank can be entered.
+cutplan_gap_item;Çapı %s mm olan taslaklar için alt sınır %s, planda %s var.;For the diameter %s mm the lower bound is %s, and the plan has %s.
+cutplan_gap_msg;%s Bu yüzden minimum doğrulanmadı.;%s The minimum is therefore not proven.
+cutplan_gap_searched;Planı kullanabilirsin. Arama daha az çubuklu her yerleşimi eledi. Başka bir “Çubuk boyu” ile daha az fire çıkabilir.;You can use the plan. The search ruled out every layout with fewer bars. Another “Bar length” may give less scrap.
+cutplan_gap_open;Planı kullanabilirsin, ama daha az çubuklu bir plan olabilir. Yerleşim sayısı çok fazla olduğu için arama yarıda durdu. Listeyi böl ya da başka bir “Çubuk boyu” dene.;You can use the plan, but a plan with fewer bars may exist. The search stopped early, because there are too many layouts. Split the list or try another “Bar length”.
+cutplan_row_bars;Satın alınacak çubuk sayısı;Number of bars to buy
+cutplan_m_bars;Önce uzun taslaklar yerleştirilir. Sonra daha az çubuklu bir plan aranır.;The long blanks are placed first. Then a plan with fewer bars is searched for.
+cutplan_row_lower;Alt sınır, bundan azı yetmez;Lower bound, fewer are not enough
+cutplan_m_lower;Taslakların boyundan ve sayısından bulunur. Plandan ayrı hesaplanır.;It follows from the lengths and the number of the blanks. It is calculated apart from the plan.
+cutplan_row_pieces;Kesilecek taslak sayısı;Number of blanks to cut
+cutplan_m_pieces;Tablodaki adetlerin toplamı;Sum of the quantities in the table
+cutplan_row_buy;Alınacak çubuk, Ø%s × %s mm;Bars to buy, Ø%s × %s mm
+cutplan_m_buy;%s için. Alt sınır %s.;For %s. The lower bound is %s.
+cutplan_row_scrap;Fire;Scrap
+cutplan_m_scrap;Satın alınan çubukların taslak olmayan kısmı, hacimce;The part of the bought bars that is no blank, by volume
+cutplan_row_scrap_saw;Fire, kesikler;Scrap, cuts
+cutplan_m_scrap_saw;Kesimlerde talaşa dönen boy;The length turned into chips
+cutplan_row_scrap_trim;Fire, kesilemeyen uçlar;Scrap, uncut ends
+cutplan_m_scrap_trim;Her çubukta bir uç;One end on each bar
+cutplan_row_scrap_rest;Fire, artan boylar;Scrap, lengths left over
+cutplan_m_scrap_rest;Başka işte kullanılabilecek çubuk parçaları;Pieces of bar that can serve other work
+cutplan_row_cut;%s, Ø%s mm: artan boy;%s, Ø%s mm: length left over
+cutplan_m_cut;Kesim: %s mm;Cuts: %s mm
+cutplan_bar_one;Çubuk %s;Bar %s
+cutplan_bar_many;Çubuk %s–%s;Bars %s–%s
+cutplan_fig_title;Çubuklar, Ø%s mm;Bars, Ø%s mm
+cutplan_fig_one;Çubuk %d;Bar %d
+cutplan_fig_many;Çubuk %d–%d (%d adet);Bars %d–%d (%d pcs)
+cutplan_fig_axis;Çubuğun başından uzaklık (mm);Distance from the start of the bar (mm)
+cutplan_fig_rest;Artan boy;Left over
+cutplan_fig_trim;Kesilemeyen uç;Uncut end
+cutplan_fig_other;Diğer boylar;Other lengths
+cutplan_howto_1;Çubuk boyunu, kesilemeyen ucu ve kesik genişliğini gir. Son ikisi senin testerene bağlıdır.;Enter the bar length, the uncut end and the kerf width. The last two depend on your saw.
+cutplan_howto_2;Tabloya taslakları yaz. Taslak, parçanın çubuktan kesilmiş ve henüz işlenmemiş halidir. Boyu, işlerken kaldıracağın malzemeyi de içermeli.;Enter the blanks in the table. A blank is the part as it is cut from the bar, before machining. Its length must include the material you will remove.
+cutplan_howto_3;Çap sütununa satın alacağın çubuğun çapını yaz. Uygulama her çap için ayrı plan yapar.;In the diameter column enter the diameter of the bar you will buy. The app makes a separate plan for each diameter.
+cutplan_howto_4;Hesabı başlat. Uygulama taslakları olabildiğince az çubuğa yerleştirir.;Start the calculation. The app places the blanks on as few bars as it can.
+cutplan_howto_5;Çizime bak. Her şerit bir çubuktur. Aynı kesilen çubuklar tek şeritte durur, kaç adet oldukları solda yazar.;Look at the drawing. Each strip is a bar. Bars cut alike share one strip, and their number stands on the left.
+cutplan_howto_6;Sonuç tablosunda her çubuktan kesilecek boyları ve artan boyu bulursun. Listeyi Excel ya da PDF olarak kaydedip atölyeye verebilirsin.;The results table shows the lengths to cut from each bar and the length left over. You can save the list as Excel or PDF and hand it to the workshop.
+cutplan_howto_7;Bir tasarımın varsa “Tasarımdan al” düğmesine bas. Uygulama çubuktan yapılan parçaların taslaklarını bir dişli kutusu için tabloya yazar.;If you have a design, press “Take from the design”. The app writes the blanks of the parts made from bar into the table, for one gearbox.
+cutplan_sources_1;Alt sınır dört hesabın en büyüğüdür. Biri Martello ve Toth’un L2 sınırı, biri kesim desenlerinden gelen sınırdır. Kaynak: M. Delorme, doktora tezi, Bologna Üniversitesi, 2017, 2.3.2 ve 2.6.1. https://amsdottorato.unibo.it/id/eprint/7828/;The lower bound is the largest of four calculations. One is the bound L2 of Martello and Toth, and one comes from the cutting patterns. Source: M. Delorme, doctoral thesis, University of Bologna, 2017, 2.3.2 and 2.6.1. https://amsdottorato.unibo.it/id/eprint/7828/
+cutplan_sources_2;Kesim deseni, bir çubuktan çıkan boyların listesidir. Uygulama iyi desenler üretir ve kalan taslakları kendi aramasıyla yerleştirir. Kaynak: aynı tez, 2.3.1 ve 2.6.1.;A cutting pattern is the list of lengths cut from one bar. The app generates good patterns and places the blanks that remain with a search of its own. Source: the same thesis, 2.3.1 and 2.6.1.
+cutplan_sources_3;Çubuk boyu bir satıcı firmanın standart boyudur. Kaynak: WS Stahl, haddelenmiş çubuklar. https://ws-stahl.eu/products/rolled-and-forged-bar-steel/;The bar length is the standard length of a firm that sells bars. Source: WS Stahl, rolled bars. https://ws-stahl.eu/products/rolled-and-forged-bar-steel/
+cutplan_sources_4;Kesilemeyen uç bir şerit testerenin değeridir. Kaynak: Clausing Industrial, ürün kataloğu, KC18AX, s. 110. https://clausing-industrial.com/wp-content/uploads/2024/05/clausing_full_line_catalog_11-2016_22.pdf;The uncut end is the value of a band saw. Source: Clausing Industrial, product catalogue, KC18AX, p. 110. https://clausing-industrial.com/wp-content/uploads/2024/05/clausing_full_line_catalog_11-2016_22.pdf
+cutplan_sources_5;Kesik genişliği uygulamanın varsayımıdır. Aynı katalog yalnız şeridin kalınlığını verir, kesiğin genişliğini vermez.;The kerf width is an assumption of the app. The same catalogue gives only the thickness of the band, not the width of the cut.
+cutplan_formula_1;\sum_{i=1}^{n} l_i + (n-1)\,k \le L - u;\sum_{i=1}^{n} l_i + (n-1)\,k \le L - u
+cutplan_formula_2;C = L - u + k,\quad w_i = l_i + k,\quad \sum_{i=1}^{n} w_i \le C;C = L - u + k,\quad w_i = l_i + k,\quad \sum_{i=1}^{n} w_i \le C
+cutplan_formula_3;"N_{min} = \max\left(\left\lceil\frac{\sum w_i}{C}\right\rceil,\; L_2,\; L_3,\; \max_{v}\left\lceil\frac{n(w_i \ge v)}{\lfloor C/v \rfloor}\right\rceil\right)";"N_{min} = \max\left(\left\lceil\frac{\sum w_i}{C}\right\rceil,\; L_2,\; L_3,\; \max_{v}\left\lceil\frac{n(w_i \ge v)}{\lfloor C/v \rfloor}\right\rceil\right)"
+cutplan_formula_4;L_2 = \max_{0 \le a \le C/2}\left(|J_1| + |J_2| + \max\left(0,\,\left\lceil\frac{\sum_{J_3} w_i - |J_2|\,C + \sum_{J_2} w_i}{C}\right\rceil\right)\right);L_2 = \max_{0 \le a \le C/2}\left(|J_1| + |J_2| + \max\left(0,\,\left\lceil\frac{\sum_{J_3} w_i - |J_2|\,C + \sum_{J_2} w_i}{C}\right\rceil\right)\right)
+cutplan_formula_5;J_1: w_i > C - a,\quad J_2: C - a \ge w_i > C/2,\quad J_3: C/2 \ge w_i \ge a;J_1: w_i > C - a,\quad J_2: C - a \ge w_i > C/2,\quad J_3: C/2 \ge w_i \ge a
+cutplan_formula_6;L_3 = \left\lceil\frac{\sum y_i}{Y}\right\rceil,\quad Y = \max_{B}\sum_{i \in B} y_i,\quad \sum_{i \in B} w_i \le C;L_3 = \left\lceil\frac{\sum y_i}{Y}\right\rceil,\quad Y = \max_{B}\sum_{i \in B} y_i,\quad \sum_{i \in B} w_i \le C
+cutplan_formula_7;f = 1 - \frac{\sum D^2\,l}{\sum D^2\,L};f = 1 - \frac{\sum D^2\,l}{\sum D^2\,L}
+cutplan_scope_1;“Minimum doğrulandı” yalnız plandaki çubuk sayısı alt sınıra eşitse yazılır. Alt sınırdan az çubuk kesinlikle yetmez. Bu sınır plandan ayrı hesaplanır.;“Minimum proven” is written only if the number of bars in the plan equals the lower bound. Fewer bars than the lower bound are certainly not enough. This bound is calculated apart from the plan.
+cutplan_scope_2;Her taslak kendi çapındaki çubuktan kesilir. Bütün çubuklar aynı boydadır.;Each blank is cut from the bar of its own diameter. All bars have the same length.
+cutplan_scope_3;Kesimlerin çubuğa dik olduğu varsayılır. Çubuklar tek tek kesilir, demet halinde kesim hesaplanmaz.;The cuts are assumed to be square to the bar. The bars are cut one by one, and bundle cuts are not calculated.
+cutplan_scope_4;Fire kesikleri, kesilemeyen uçları ve artan boyları birlikte sayar. Artan boylar başka işte kullanılırsa gerçek fire daha az olur.;The scrap counts the cuts, the uncut ends and the lengths left over together. If the lengths left over serve other work, the real scrap is less.
+cutplan_scope_5;Boylar 0,01 mm adımla hesaplanır. Taslak boyu yukarı, çubuk boyu aşağı yuvarlanır. Böylece hiçbir taslak kısa çıkmaz.;The lengths are calculated in steps of 0.01 mm. A blank is rounded up and the bar is rounded down. No blank therefore comes out short.
+cutplan_scope_6;Bir hesapta en çok 2.000 taslak planlanır. Bu sayı uygulamanın varsayımıdır. Liste ve çizim böylece okunur kalır.;At most 2,000 blanks are planned in one calculation. This number is an assumption of the app. It keeps the list and the drawing readable.
+cutplan_scope_7;Formüllerdeki simgeler: l taslak boyu · L çubuk boyu · u kesilemeyen uç · k kesik genişliği · n taslak sayısı · w taslak boyu ile bir kesik · C bir çubuğun aldığı toplam w · a ve v denenen boylar · B bir çubuktaki taslaklar · y taslağa verilen değer · Y bir çubuğa sığan en büyük toplam y · D çubuk çapı · f fire;Symbols in the formulas: l blank length · L bar length · u uncut end · k kerf width · n number of blanks · w blank length with one cut · C total w a bar takes · a and v lengths tried · B blanks on one bar · y worth given to a blank · Y largest total y on one bar · D bar diameter · f scrap
+cutplan_cov_1_item;Tek boy çubuktan kesim planı, her çap için ayrı;Cutting plan from bars of one length, separate for each diameter
+cutplan_cov_2_item;Kesikler, kesilemeyen uçlar, artan boylar ve fire;Cuts, uncut ends, lengths left over and scrap
+cutplan_cov_3_item;Çubuk sayısının en küçük olduğunun doğrulanması;Proof that the number of bars is the smallest
+cutplan_cov_3_reason;Alt sınır bazı listelerde gereken en küçük sayının altında kalır. Bir çapta 40’tan çok farklı boy varsa bu daha sık olur. O zaman plan en iyisi olsa bile sonuçta “doğrulanmadı” yazar.;For some lists the lower bound stays below the smallest number needed. This is more frequent with more than 40 different lengths of one diameter. The result then says “not proven” even if the plan is the best one.
+cutplan_cov_4_item;Farklı boylarda çubuklar ve depodaki parça çubuklar;Bars of different lengths and pieces of bar in stock
+cutplan_cov_4_reason;Hesap tek bir çubuk boyu kullanır. Farklı boylar aynı planda birleştirilmez. Her boy için ayrı hesap gerekir.;The calculation uses one bar length. Different lengths are not combined in one plan. Each length needs its own calculation.
+cutplan_cov_5_item;Çubuğun malzemesi, kütlesi ve fiyatı;Material, mass and price of the bar
+cutplan_cov_5_reason;Sayfa yalnız boyları yerleştirir. Malzeme, kütle ve fiyat hesaplanmaz.;The page only places lengths. Material, mass and price are not calculated.
+cutplan_set_label;çubuktan kesilen parçalar (%s);the parts cut from bar (%s)

@@ -1,0 +1,309 @@
+id;tr;en
+bearing_sec_mode;Hesap ve rulman türü;Calculation and bearing type
+bearing_sec_bearing;Kontrol edilecek rulman;Bearing to check
+bearing_sec_load;Yük ve devir;Load and speed
+bearing_sec_req;İstenen sınırlar;Required limits
+bearing_sec_oil;Yağ ve temizlik;Oil and cleanliness
+bearing_src_range;Girilebilen aralık uygulamanın varsayımıdır, yalnız makul olmayan değerleri dışarıda bırakır.;The range the field accepts is an assumption of the app and only keeps implausible values out.
+bearing_in_brg_mode;Hesap türü;Kind of calculation
+bearing_src_brg_mode;Varsayılan, katalogdan seçmektir. Ön tasarımda rulman daha seçilmemiştir (uygulamanın varsayımı).;The default is to select from the catalogue. In a preliminary design the bearing is not chosen yet (an assumption of the app).
+bearing_in_brg_type;Rulman türü;Bearing type
+bearing_src_brg_type;Katalogda bu dört tür vardır. Varsayılan sabit bilyalıdır, Koyo/JTEKT örneklerinin rulmanı da bu türdendir (uygulamanın varsayımı).;The catalogue holds these four types. The default is deep groove, the type of the Koyo/JTEKT examples (an assumption of the app).
+bearing_in_d_mm;Delik çapı;Bore
+bearing_src_d_mm;Örnek değer: Koyo/JTEKT “Bearing life” sayfası, Örnek 2, 6308 rulmanı. Sayfanın adresi “Değerler nereden geliyor?” bölümündedir.;A sample value: the Koyo/JTEKT page “Bearing life”, Example 2, bearing 6308. The address of the page is in the section “Where do the values come from?”.
+bearing_in_C_N;Dinamik yük sayısı;Dynamic load rating
+bearing_src_C_N;Örnek değer: Koyo/JTEKT “Bearing life” sayfası, Örnek 2, 6308 rulmanı, Cr = 50,9 kN.;A sample value: the Koyo/JTEKT page “Bearing life”, Example 2, bearing 6308, Cr = 50.9 kN.
+bearing_in_C0_N;Statik yük sayısı;Static load rating
+bearing_src_C0_N;Örnek değer: Koyo/JTEKT “Bearing life” sayfası, Örnek 2, 6308 rulmanı, C0r = 24,0 kN.;A sample value: the Koyo/JTEKT page “Bearing life”, Example 2, bearing 6308, C0r = 24.0 kN.
+bearing_in_Cu_N;Yorulma yük sınırı;Fatigue load limit
+bearing_src_Cu_N;Alan boşken standardın kaba tahmini kullanılır (ISO 281:2007, Ek B, B.3.3). Bilyalıda C0/22, makaralıda C0/8,2 alınır. Ortalama çap (Dpw) 100 mm’den büyükse bu değer (100/Dpw) ile küçültülür. Üs bilyalıda 0,5, makaralıda 0,3’tür.;For an empty field the rough estimate of the standard is used (ISO 281:2007, Annex B, B.3.3). It is C0/22 for ball and C0/8.2 for roller bearings. Above a pitch diameter (Dpw) of 100 mm this value is reduced by (100/Dpw). The power is 0.5 for ball and 0.3 for roller bearings.
+bearing_in_f0;Eksenel yük katsayısı f0;Axial load factor f0
+bearing_src_f0;Örnek değer: Koyo/JTEKT “Bearing life” sayfası, Örnek 2, 6308 rulmanı, f0 = 13,2.;A sample value: the Koyo/JTEKT page “Bearing life”, Example 2, bearing 6308, f0 = 13.2.
+bearing_in_D_mm;Dış çap;Outer diameter
+bearing_src_D_mm;Örnek değer: 6308 rulmanı, 90 mm. Gereken viskozite ortalama çaptan bulunur, Dpw = (d + D)/2 (ISO 281:2007, 9.3.3.3).;A sample value: bearing 6308, 90 mm. The viscosity needed follows from the pitch diameter, Dpw = (d + D)/2 (ISO 281:2007, 9.3.3.3).
+bearing_in_nlim_rpm;Sınır devir;Limiting speed
+bearing_src_nlim_rpm;Değer, rulmanın katalog sayfasında yazar. Alan boş başlar.;The value stands on the catalogue page of the bearing. The field starts empty.
+bearing_in_load_spectrum;Görev profili (yükler);Mission profile (loads)
+bearing_src_load_spectrum;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+bearing_col_share_pct;Süre;Time
+bearing_col_Fr_N;Radyal;Radial
+bearing_col_Fa_N;Eksenel;Axial
+bearing_in_n_rpm;Devir;Speed
+bearing_src_n_rpm;Örnek değer: Koyo/JTEKT “Bearing life” sayfası, Örnek 2, 800 min⁻¹.;A sample value: the Koyo/JTEKT page “Bearing life”, Example 2, 800 min⁻¹.
+bearing_in_Fr0_N;Radyal yük, en zorlu an;Radial load, hardest moment
+bearing_src_Fr0_N;Statik emniyet bu yükle hesaplanır (ISO 76:2006). Örnek değer, görev profilindeki radyal yüktür (uygulamanın varsayımı).;The static safety is calculated with this load (ISO 76:2006). The sample value is the radial load of the mission profile (an assumption of the app).
+bearing_in_Fa0_N;Eksenel yük, en zorlu an;Axial load, hardest moment
+bearing_src_Fa0_N;Statik emniyet bu yükle hesaplanır (ISO 76:2006). Örnek değer, görev profilindeki eksenel yüktür (uygulamanın varsayımı).;The static safety is calculated with this load (ISO 76:2006). The sample value is the axial load of the mission profile (an assumption of the app).
+bearing_in_kos;Aşırı devir katsayısı;Overspeed factor
+bearing_src_kos;1,10: T700 örneğinin gereksinimi. Devir ve DN kontrolleri n·kos ile yapılır.;1.10: the requirement of the T700 example. The speed and DN checks use n·kos.
+bearing_in_L10req_h;Gereken ömür;Required life
+bearing_src_L10req_h;T700 örneğinin gereksinimi: 12.000 saat.;The requirement of the T700 example: 12,000 hours.
+bearing_in_s0min;En küçük statik emniyet;Smallest static safety
+bearing_src_s0min;T700 örneğinin gereksinimi: 2.;The requirement of the T700 example: 2.
+bearing_in_reliability;Güvenilirlik;Reliability
+bearing_src_reliability;Ömür katsayısı a1, Schaeffler’in herkese açık tablosundan alınır (adresi “Değerler nereden geliyor?” bölümünde). Varsayılan %90’dır, bu durumda a1 = 1 olur.;The life factor a1 is taken from Schaeffler’s public table (its address is in the section “Where do the values come from?”). The default is 90%, for which a1 = 1.
+bearing_in_DNmax;En büyük DN değeri;Largest DN value
+bearing_src_DNmax;2.000.000 mm·rpm: tasarım hesabının kullandığı sınır.;2,000,000 mm·rpm: the limit the design calculation uses.
+bearing_in_Dmax_mm;En büyük dış çap;Largest outer diameter
+bearing_src_Dmax_mm;Bu sınırı sen belirlersin. Alan boş başlar.;You decide this limit. The field starts empty.
+bearing_in_Bmax_mm;En büyük genişlik;Largest width
+bearing_src_Bmax_mm;Bu sınırı sen belirlersin. Alan boş başlar.;You decide this limit. The field starts empty.
+bearing_in_nu40_cSt;Yağ viskozitesi, 40 °C;Oil viscosity at 40 °C
+bearing_src_nu40_cSt;Eastman Turbo Oil 2380 ürün föyü: 24,2 mm²/s (ASTM D445). https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71097793&pn=turbo-oil-2380 (okuma 2026-12-08).;Eastman Turbo Oil 2380 data sheet: 24.2 mm²/s (ASTM D445). https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71097793&pn=turbo-oil-2380 (read 2026-12-08).
+bearing_in_nu100_cSt;Yağ viskozitesi, 100 °C;Oil viscosity at 100 °C
+bearing_src_nu100_cSt;Eastman Turbo Oil 2380 ürün föyü: 4,97 mm²/s (ASTM D445). https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71097793&pn=turbo-oil-2380 (okuma 2026-12-08).;Eastman Turbo Oil 2380 data sheet: 4.97 mm²/s (ASTM D445). https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71097793&pn=turbo-oil-2380 (read 2026-12-08).
+bearing_in_Top_C;Rulmandaki yağ sıcaklığı;Oil temperature at the bearing
+bearing_src_Top_C;90 °C, uygulamanın varsayımıdır.;90 °C is an assumption of the app.
+bearing_in_nuop_cSt;Çalışma viskozitesi;Operating viscosity
+bearing_src_nuop_cSt;Alan boşken 40 ve 100 °C’deki viskozitelerden ve yağ sıcaklığından bulunur (Walther bağıntısı, ASTM D341).;For an empty field it follows from the viscosities at 40 and 100 °C and the oil temperature (Walther relation, ASTM D341).
+bearing_in_cleanliness;Yağ temizliği;Oil cleanliness
+bearing_src_cleanliness;Sınıflar ISO 281:2007’den (Tablo 13), değerler Schaeffler’in herkese açık tablosundan gelir. Tablonun adresi “Değerler nereden geliyor?” bölümündedir. Her sınıfın alt değeri kullanılır. Ömür böylece gerçekte olandan kısa çıkabilir (uygulamanın varsayımı).;The classes come from ISO 281:2007 (Table 13), the values from Schaeffler’s public table. The address of the table is in the section “Where do the values come from?”. The lower value of each class is used. The life may therefore come out shorter than it really is (an assumption of the app).
+choice_brg_mode_select;Katalogdan rulman seç;Select a bearing from the catalogue
+choice_brg_mode_check;Girilen rulmanı kontrol et;Check the bearing entered
+choice_brg_type_deep_groove;Sabit bilyalı rulman (62, 63);Deep groove ball bearing (62, 63)
+choice_brg_type_cyl_roller;Silindirik makaralı rulman (NU);Cylindrical roller bearing (NU)
+choice_brg_type_angular_40;Eğik bilyalı rulman, 40° (72 B);Angular contact ball bearing, 40° (72 B)
+choice_brg_type_four_point;Dört noktalı bilyalı rulman (QJ);Four-point contact ball bearing (QJ)
+choice_reliability_r90;%90 (a1 = 1);90 % (a1 = 1)
+choice_reliability_r95;%95 (a1 = 0,64);95 % (a1 = 0.64)
+choice_reliability_r96;%96 (a1 = 0,55);96 % (a1 = 0.55)
+choice_reliability_r97;%97 (a1 = 0,47);97 % (a1 = 0.47)
+choice_reliability_r98;%98 (a1 = 0,37);98 % (a1 = 0.37)
+choice_reliability_r99;%99 (a1 = 0,25);99 % (a1 = 0.25)
+choice_cleanliness_extreme;En yüksek temizlik (eC = 1);Extreme cleanliness (eC = 1)
+choice_cleanliness_high;Yüksek temizlik (eC = 0,6, büyük rulmanda 0,8);High cleanliness (eC = 0.6, large bearing 0.8)
+choice_cleanliness_normal;Normal temizlik (eC = 0,5, büyük rulmanda 0,6);Normal cleanliness (eC = 0.5, large bearing 0.6)
+choice_cleanliness_slight;Hafif kirlilik (eC = 0,3, büyük rulmanda 0,4);Slight contamination (eC = 0.3, large bearing 0.4)
+choice_cleanliness_typical;Olağan kirlilik (eC = 0,1, büyük rulmanda 0,2);Typical contamination (eC = 0.1, large bearing 0.2)
+choice_cleanliness_severe;Ağır kirlilik (eC = 0);Severe contamination (eC = 0)
+choice_cleanliness_very_severe;Çok ağır kirlilik (eC = 0);Very severe contamination (eC = 0)
+bearing_r_P;Eşdeğer dinamik yük, %s. bölüm;Equivalent dynamic load, part %s
+bearing_r_P_eq;Eşdeğer dinamik yük, bütün görev profili;Equivalent dynamic load, whole mission profile
+bearing_r_X;Radyal yük katsayısı;Radial load factor
+bearing_r_Y;Eksenel yük katsayısı;Axial load factor
+bearing_r_e;Eksenel yük oranının sınırı;Limit of the axial load ratio
+bearing_r_L10;Temel ömür, milyon tur;Basic life, million turns
+bearing_r_L10h;Temel ömür (yağ ve kirlilik hesaba katılmadan);Basic life (without the effect of oil and dirt)
+bearing_r_nu;Yağın viskozitesi, çalışma sıcaklığında;Viscosity of the oil at the operating temperature
+bearing_r_nu1;Yeterli yağ filmi için gereken viskozite;Viscosity needed for a sufficient oil film
+bearing_r_kappa;Viskozite oranı;Viscosity ratio
+bearing_r_x;Kirlilik ve yük oranı;Contamination and load ratio
+bearing_r_aISO;Yağ ve kirlilik için ömür katsayısı;Life factor for oil and dirt
+bearing_r_a1;Güvenilirlik için ömür katsayısı;Life factor for reliability
+bearing_r_Lnm_h;Düzeltilmiş ömür (yağ, kirlilik ve güvenilirlik hesaba katılarak);Modified life (with the effect of oil, dirt and reliability)
+bearing_r_P0;Eşdeğer statik yük;Equivalent static load
+bearing_r_s0;Statik emniyet katsayısı;Static safety factor
+bearing_r_C_req;Gereken dinamik yük sayısı;Required dynamic load rating
+bearing_r_C0_req;Gereken statik yük sayısı;Required static load rating
+bearing_r_DN;DN değeri;DN value
+bearing_r_Cu;Yorulma yük sınırı;Fatigue load limit
+bearing_r_cand;%s (%s kg);%s (%s kg)
+bearing_r_cand_aero;%s (kütlesi yayımlanmamış);%s (mass not published)
+bearing_m_P;P = X Fr + Y Fa;P = X Fr + Y Fa
+bearing_m_P_eq;Peq = (Σ t·Pᵖ)^(1/p), bilyalıda p = 3, makaralıda 10/3;Peq = (Σ t·Pᵖ)^(1/p), p = 3 for ball and 10/3 for roller bearings
+bearing_m_X_deep;Fa/Fr > e ise X = 0,56, değilse X = 1;X = 0.56 for Fa/Fr > e, otherwise X = 1
+bearing_m_Y_deep;Fa/Fr > e ise üreticinin tablosundan (f0Fa/C0 ile doğrusal ara değer), değilse Y = 0;from the maker’s table (linear in f0Fa/C0) for Fa/Fr > e, otherwise Y = 0
+bearing_m_e_deep;üreticinin tablosundan, f0Fa/C0 ile doğrusal ara değer;from the maker’s table, linear in f0Fa/C0
+bearing_m_xy_roller;P = Fr, yani X = 1 ve Y = 0;P = Fr, that is X = 1 and Y = 0
+bearing_m_e_roller;bu tür eksenel yük taşımaz, e değeri yoktur;this type takes no axial load and has no e
+bearing_m_xy_type;Fa/Fr ≤ %s ise X = %s ve Y = %s, değilse X = %s ve Y = %s;for Fa/Fr ≤ %s X = %s and Y = %s, otherwise X = %s and Y = %s
+bearing_m_e_type;bu rulman türünün sabit değeri;the fixed value of this bearing type
+bearing_m_L10;L10 = (C/Peq)ᵖ;L10 = (C/Peq)ᵖ
+bearing_m_L10h;L10h = 10⁶ L10/(60 n);L10h = 10⁶ L10/(60 n)
+bearing_m_nu_walther;Walther bağıntısı, ν40 = %s ve ν100 = %s mm²/s, T = %s °C;Walther relation, ν40 = %s and ν100 = %s mm²/s, T = %s °C
+bearing_m_nu_given;girilen değer;the value entered
+bearing_m_nu1;n < 1000 rpm iken ν1 = 45000 n^−0,83 Dpw^−0,5, daha hızlıda ν1 = 4500 n^−0,5 Dpw^−0,5. Burada Dpw = (d + D)/2 = %s mm;ν1 = 45000 n^−0.83 Dpw^−0.5 for n < 1000 rpm, faster ν1 = 4500 n^−0.5 Dpw^−0.5. Here Dpw = (d + D)/2 = %s mm
+bearing_m_kappa;κ = ν/ν1;κ = ν/ν1
+bearing_m_x;eC Cu/P, eC = %s seçilen temizlik sınıfının alt değeridir;eC Cu/P, eC = %s is the lower value of the chosen cleanliness class
+bearing_m_aISO_ball;bilyalı rulmanın sadeleştirilmiş bağıntısı, κ en çok 4 ve aISO en çok 50 alınır;the simplified relation of ball bearings, with κ at most 4 and aISO at most 50
+bearing_m_aISO_roller;makaralı rulmanın sadeleştirilmiş bağıntısı, κ en çok 4 ve aISO en çok 50 alınır;the simplified relation of roller bearings, with κ at most 4 and aISO at most 50
+bearing_m_a1;üreticinin tablosundan, %%%s güvenilirlik için;from the maker’s table, for %s%% reliability
+bearing_m_Lnm;1/Lnm = Σ t/Lnm,j. Her bölümde Lnm,j = a1 aISO,j (C/Pj)ᵖ 10⁶/(60 n);1/Lnm = Σ t/Lnm,j. For each part Lnm,j = a1 aISO,j (C/Pj)ᵖ 10⁶/(60 n)
+bearing_m_Lnm_unknown;Bilinmiyor, çünkü üretici yorulma yük sınırını (Cu) yayımlamıyor. Standardın kaba tahminiyle yaklaşık %s saat çıkar (ISO 281).;Not known, because the maker does not publish the fatigue load limit (Cu). With the rough estimate of the standard it comes to about %s hours (ISO 281).
+bearing_m_P0;P0 = X0 Fr0 + Y0 Fa0, en az Fr0. Bu türde X0 = %s ve Y0 = %s;P0 = X0 Fr0 + Y0 Fa0, at least Fr0. For this type X0 = %s and Y0 = %s
+bearing_m_P0_qj;P0 = Fr0 + 0,58 Fa0, en az Fr0 (35° dört noktalı rulman). Tasarım hesabı P0 = Fa0 alır ve yükü 1/0,58 ≈ 1,72 kat büyük sayar.;P0 = Fr0 + 0.58 Fa0, at least Fr0 (35° four-point bearing). The design calculation takes P0 = Fa0 and counts the load 1/0.58 ≈ 1.72 times as large.
+bearing_m_s0;s0 = C0/P0;s0 = C0/P0
+bearing_m_C_req;Creq = Peq (L10req 60 n/10⁶)^(1/p);Creq = Peq (L10req 60 n/10⁶)^(1/p)
+bearing_m_C0_req;C0,req = s0,min P0;C0,req = s0,min P0
+bearing_m_DN;DN = d n kos;DN = d n kos
+bearing_m_Cu_given;girilen değer;the value entered
+bearing_m_Cu_catalogue;katalogdaki değer (Pu);the value in the catalogue (Pu)
+bearing_m_Cu_estimate_ball;kaba tahmin: C0/22, Dpw > 100 mm iken (100/Dpw)^0,5 ile çarpılır;rough estimate: C0/22, multiplied by (100/Dpw)^0.5 for Dpw > 100 mm
+bearing_m_Cu_estimate_roller;kaba tahmin: C0/8,2, Dpw > 100 mm iken (100/Dpw)^0,3 ile çarpılır;rough estimate: C0/8.2, multiplied by (100/Dpw)^0.3 for Dpw > 100 mm
+bearing_m_Cu_unknown;Bilinmiyor. Üretici bu değeri yayımlamıyor.;Not known. The maker does not publish this value.
+bearing_fits;Uygun.;Suitable.
+bearing_why_bore;Deliği %s mm, aranan delik %s mm.;Its bore is %s mm, the bore asked for is %s mm.
+bearing_why_envelope_D;Dış çapı %s mm, en çok %s mm olabilir.;Its outer diameter is %s mm and may be at most %s mm.
+bearing_why_envelope_B;Genişliği %s mm, en çok %s mm olabilir.;Its width is %s mm and may be at most %s mm.
+bearing_why_life;Ömrü %s saat, en az %s saat olmalı.;Its life is %s hours and must be at least %s hours.
+bearing_why_kappa;Yağ çok ince olduğu için ömrü hesaplanamadı (κ < 0,1).;Its life could not be calculated, because the oil is too thin (κ < 0.1).
+bearing_why_static;Statik emniyet katsayısı %s, en az %s olmalı.;Its static safety factor is %s and must be at least %s.
+bearing_static_unjudged;Statik yük sıfır olduğu için statik emniyeti değerlendirilmedi.;Its static safety was not evaluated, because the static load is zero.
+bearing_why_speed;Bu devirde kafesi dayanmaz: DN değeri %s, en iyi kafesin sınırı %s mm·rpm.;Its cage does not last at this speed: the DN value is %s, the limit of the best cage is %s mm·rpm.
+bearing_why_life10;Temel ömrü %s saat, yağın etkisiyle kabaca %s saat olur. En az %s saat olmalı.;Its basic life is %s hours, with the effect of the oil roughly %s hours. It must be at least %s hours.
+bearing_why_life10_kappa;Temel ömrü %s saat, en az %s saat olmalı. Yağ çok ince olduğu için gerçek ömrü bilinmiyor (κ < 0,1).;Its basic life is %s hours and must be at least %s hours. Its real life is not known, because the oil is too thin (κ < 0.1).
+bearing_why_order;Siparişle yapılır: %s kafes, iç bileziğe püskürtülen yağ.;Made to order: %s cage, oil sprayed at the inner ring.
+bearing_why_ask;Aşırı devirde %s rpm ile döner, sınır devri %s rpm. Bu devir için havacılık sürümü gerekir (%s kafes).;At overspeed it turns at %s rpm, its limiting speed is %s rpm. This speed needs an aircraft version (%s cage).
+bearing_chk_life;Rulmanın ömrü yeterli;Life of the bearing is sufficient
+bearing_chk_static;Statik emniyet yeterli;Static safety is sufficient
+bearing_chk_speed;Aşırı devir, rulmanın sınır devrini aşmıyor;Overspeed is within the limiting speed of the bearing
+bearing_chk_speed_cage;Rulmanın kafesi bu devre dayanıyor;The cage of the bearing endures this speed
+bearing_chk_DN;DN değeri sınırı aşmıyor;DN value is within its limit
+bearing_chk_axial;Makaralı rulmana eksenel yük gelmiyor;No axial load reaches the roller bearing
+bearing_chk_candidates;En az bir uygun rulman var;There is at least one suitable bearing
+bearing_chk_life10;Rulmanın temel ömrü yeterli;Basic life of the bearing is sufficient
+bearing_reason_inputs;Şu girdiler geçerli olmadığı için hesaplanamadı: %s.;It could not be calculated, because these inputs are not valid: %s.
+bearing_reason_kappa;Yağ bu devir için çok ince: viskozite oranı (κ) %s, en az 0,1 olmalı. Standart daha ince bir yağ için ömür vermez (ISO 281:2007, 9.3.3.4).;The oil is too thin for this speed: the viscosity ratio (κ) is %s and must be at least 0.1. The standard gives no life for a thinner oil (ISO 281:2007, 9.3.3.4).
+bearing_reason_kappa_cands;Yağ bu devir için çok ince (κ < 0,1). Bu yüzden hiçbir rulmanın ömrü hesaplanamadı (ISO 281:2007, 9.3.3.4).;The oil is too thin for this speed (κ < 0.1). The life of no bearing could therefore be calculated (ISO 281:2007, 9.3.3.4).
+bearing_reason_nobore;Bu türün kataloğunda deliği %s mm olan rulman yok. Bu yüzden hesaplanamadı.;The catalogue of this type holds no bearing with a bore of %s mm. It could therefore not be calculated.
+bearing_reason_nan;Hesabın bir ara sonucu bulunamadı. Bu yüzden sonuç hesaplanamadı.;An intermediate result of the calculation could not be found. The result could therefore not be calculated.
+bearing_reason_speed_ask;Devir, bu rulmanın katalogdaki sınır devrinin üstünde. DN değeri %s mm·rpm. Havacılık rulmanları %s kafesle %s mm·rpm değerine kadar çalışır (Timken Aerospace Design Guide, s. %s). Bu ölçünün böyle bir sürümünü üreticinin onaylaması gerekir.;The speed is above the limiting speed of this bearing in the catalogue. The DN value is %s mm·rpm. Aircraft bearings with a %s cage run up to %s mm·rpm (Timken Aerospace Design Guide, p. %s). The maker has to confirm such a version of this size.
+bearing_reason_ask;%s bu yükü taşır, ama katalogdaki haliyle bu devirde çalışamaz. Uygulamanın tablolarında onun havacılık sürümü yok. Bu yüzden uygun sayılmadı.;%s carries this load, but as it stands in the catalogue it cannot run at this speed. The tables of the app hold no aircraft version of it. It is therefore not counted as suitable.
+bearing_reason_life_short;Temel ömür %s saat çıktı, en az %s saat olmalı. Ama yağın kalınlığı ve kirliliği ömrü kısaltabilir. Kaba bir tahminle ömür %s saate iner (ISO 281). Kesin değer için üreticinin yorulma yük sınırı (Cu) gerekir.;The basic life is %s hours and must be at least %s hours. But the thickness and the dirt of the oil may shorten it. A rough estimate brings it down to %s hours (ISO 281). The exact value needs the fatigue load limit (Cu) of the maker.
+bearing_reason_life_long;Temel ömür %s saat çıktı, en az %s saat olmalı. Ama iyi bir yağ filmi ömrü uzatır. Kaba bir tahminle ömür %s saate çıkar (ISO 281). Kesin değer için üreticinin yorulma yük sınırı (Cu) gerekir.;The basic life is %s hours and must be at least %s hours. But a good oil film makes the life longer. A rough estimate brings it up to %s hours (ISO 281). The exact value needs the fatigue load limit (Cu) of the maker.
+bearing_spectrum_sum_msg;Görev profilindeki süre paylarının toplamı %%%s, %%100 olmalı. Bu yüzden ömür hesaplanamadı.;The time shares of the mission profile add up to %s%% and must be 100%%. The life could therefore not be calculated.
+bearing_spectrum_sum_up_action;“%s” tablosundaki süre paylarını artır, toplamları %%%s olmalı.;Raise the time shares in the table “%s” until they add up to %s%%.
+bearing_spectrum_sum_down_action;“%s” tablosundaki süre paylarını azalt, toplamları %%%s olmalı.;Reduce the time shares in the table “%s” until they add up to %s%%.
+bearing_oil_pair_msg;Yağ ısındıkça incelir. Bu yüzden 40 °C’deki viskozitesi (%s mm²/s) 100 °C’dekinden (%s mm²/s) büyük olmalı. Bu iki değerle çalışma viskozitesi hesaplanamadı.;Oil becomes thinner as it warms up. Its viscosity at 40 °C (%s mm²/s) must therefore be above that at 100 °C (%s mm²/s). The operating viscosity could not be calculated from these two values.
+bearing_oil_pair_action;“%s” değerini artır, %s mm²/s üstünde olmalı.;Raise “%s” above %s mm²/s.
+bearing_cu_estimated_msg;Yorulma yük sınırı girilmedi. Uygulama onu statik yük sayısından kabaca tahmin etti ve %s N kullandı (ISO 281:2007, B.3.3). Hesaplanan ömür bu yüzden kabadır.;No fatigue load limit was entered. The app made a rough estimate from the static load rating and used %s N (ISO 281:2007, B.3.3). The calculated life is therefore rough.
+bearing_cu_estimated_action;“%s” alanına üreticinin değerini gir, katalogda Pu ya da Cu diye geçer.;Enter the maker’s value in the field “%s”. Catalogues call it Pu or Cu.
+bearing_qj_design_p0_msg;Dört noktalı rulmanın statik emniyeti bu sayfada tasarım hesabındakinin 1/0,58 ≈ 1,72 katı çıkar. Bu sayfa standardın bağıntısını kullanır ve eksenel yükün 0,58 katını sayar (ISO 76, P0 = Fr + 0,58 Fa). Tasarım hesabı eksenel yükün tamamını sayar (P0 = Fa). Tasarımda bu rulman gövdeye radyal boşlukla oturur ve radyal yük almaz (Fr = 0).;The static safety of a four-point bearing is 1/0.58 ≈ 1.72 times as high on this page as in the design calculation. This page uses the relation of the standard. It counts 0.58 times the axial load (ISO 76, P0 = Fr + 0.58 Fa). The design calculation counts the whole axial load (P0 = Fa). In the design this bearing sits in the housing with radial clearance and takes no radial load (Fr = 0).
+bearing_qj_design_p0_action;Bir şey yapman gerekmez. “%s” değeri doğrudur ve tasarım değişmez.;You do not need to do anything. The value “%s” is right, and the design does not change.
+bearing_kappa_low_msg;Yağ bu devir için çok ince, bilyaların ya da makaraların altında yeterli bir film oluşmaz. Viskozite oranı (κ) %s çıktı, en az 0,1 olmalı. Yağın viskozitesi %s mm²/s, yeterli bir film için %s mm²/s gerekir. Standart böyle bir yağ için ömür vermez.;The oil is too thin for this speed. No sufficient film forms under the balls or rollers. The viscosity ratio (κ) is %s and must be at least 0.1. The viscosity of the oil is %s mm²/s, and a sufficient film needs %s mm²/s. The standard gives no life for such an oil.
+bearing_kappa_low_action;“%s” değerini azalt, en çok %s °C olabilir. Ya da daha kalın bir yağ seç, viskozitesi en az %s mm²/s olmalı.;Reduce “%s” to at most %s °C. Or choose a thicker oil with a viscosity of at least %s mm²/s.
+bearing_kappa_low_nu_action;“%s” değerini artır, en az %s mm²/s olmalı. Bunun için daha kalın bir yağ seç.;Raise “%s” to at least %s mm²/s. Choose a thicker oil for this.
+bearing_life_short_msg;Girilen rulman yeterince uzun dayanmıyor. Ömrü %s saat çıktı, en az %s saat olmalı.;The bearing entered does not last long enough. Its life is %s hours and must be at least %s hours.
+bearing_life_short_action;Daha büyük bir rulman seç, dinamik yük sayısı en az %s N olmalı.;Choose a larger bearing with a dynamic load rating of at least %s N.
+bearing_static_low_msg;En zorlu anda bilyalar ya da makaralar bileziklerde kalıcı iz bırakabilir. Statik emniyet katsayısı %s çıktı, en az %s olmalı.;At the hardest moment the balls or rollers can leave lasting dents in the rings. The static safety factor is %s and must be at least %s.
+bearing_static_low_action;Daha büyük bir rulman seç, “%s” değeri en az %s N olmalı. Aynı delikte daha ağır bir seri de olur. Ya da en zorlu andaki yükü azalt.;Choose a larger bearing with “%s” of at least %s N. A heavier series with the same bore will do too. Or reduce the load at the hardest moment.
+bearing_speed_high_msg;Bu devirde hiçbir rulman kafesi dayanmaz. DN değeri %s mm·rpm, en hızlı kafesin sınırı ise %s mm·rpm.;No bearing cage lasts at this speed. The DN value is %s mm·rpm, but the limit of the fastest cage is %s mm·rpm.
+bearing_dn_high_msg;Rulman, bu delik çapı için fazla hızlı dönüyor. DN değeri %s mm·rpm çıktı, en çok %s mm·rpm olabilir.;The bearing turns too fast for its bore. The DN value is %s mm·rpm and may be at most %s mm·rpm.
+bearing_dn_high_action;“%s” değerini azalt, en çok %s rpm olabilir. Ya da deliği daha küçük bir rulman seç, en çok %s mm olabilir.;Reduce “%s” to at most %s rpm. Or choose a bearing with a smaller bore of at most %s mm.
+bearing_roller_axial_msg;Silindirik makaralı rulman (NU) eksenel yük taşımaz, burada ise %s N eksenel yük var. Hesaplanan ömür bu yükü içermez.;A cylindrical roller bearing (NU) carries no axial load, but there is an axial load of %s N here. The calculated life does not include this load.
+bearing_roller_axial_action;“%s” alanındaki eksenel yükü %s N yap ve bu yükü milin dört noktalı rulmanına ver (QJ). Ya da eksenel yük taşıyan başka bir tür seç.;Set the axial load in the field “%s” to %s N and give this load to the four-point bearing of the shaft (QJ). Or choose another type that carries axial load.
+bearing_no_fit_msg;Bu yüke ve devre uygun rulman bulunamadı. Uygun olmaya en yakın rulman %s, ama o da yetmiyor. %s;No bearing was found for this load and speed. The one that comes closest is %s, but it is not enough either. %s
+bearing_no_fit_speed_action;“%s” değerini azalt, en çok %s rpm olabilir. Ya da “%s” değerini küçült, en çok %s mm olabilir.;Reduce “%s” to at most %s rpm. Or reduce “%s” to at most %s mm.
+bearing_no_fit_life_action;Bu kadar uzun bir ömür gerekmiyorsa “%s” değerini azalt, en çok %s saat olabilir.;If such a long life is not needed, reduce “%s” to at most %s hours.
+bearing_no_fit_static_action;Bu kadar emniyet gerekmiyorsa “%s” değerini azalt, en çok %s olabilir.;If so much safety is not needed, reduce “%s” to at most %s.
+bearing_no_fit_bigger;“%s” değerini artır, katalogdaki sonraki ölçü %s mm. Ya da başka bir rulman türü seç.;Raise “%s”, the next size of the catalogue is %s mm. Or choose another bearing type.
+bearing_no_fit_other;Başka bir rulman türü seç.;Choose another bearing type.
+bearing_no_fit_envelope_action;“%s” değerini artır, en az %s mm olmalı. Ya da başka bir rulman türü seç.;Raise “%s” to at least %s mm. Or choose another bearing type.
+bearing_no_fit_envelope_both_action;“%s” değerini en az %s mm, “%s” değerini en az %s mm yap. Ya da başka bir rulman türü seç.;Raise “%s” to at least %s mm and “%s” to at least %s mm. Or choose another bearing type.
+bearing_no_fit_bore_msg;Uygun rulman bulunamadı. Bu türün kataloğunda deliği %s mm olan rulman yok.;No suitable bearing was found. The catalogue of this type holds no bearing with a bore of %s mm.
+bearing_no_fit_bore_action;“%s” değerini katalogda olan bir ölçü yap. Bu türün delikleri %s ile %s mm arasındadır. Delik, milin çapından (%s mm) küçük olamaz. Örneğin %s mm seç.;Set “%s” to a size of the catalogue. The bores of this type lie between %s and %s mm. The bore cannot be smaller than the diameter of the shaft (%s mm). Choose %s mm, for example.
+bearing_no_fit_bore_none_action;Uygulamanın kataloğunda bu türün delikleri %s ile %s mm arasındadır, hepsi %s mm’lik milden küçüktür. Milin çapını küçült ya da rulmanı üreticinin kendi kataloğundan seç.;In the catalogue of the app the bores of this type lie between %s and %s mm. All are smaller than the shaft of %s mm. Reduce the diameter of the shaft, or choose the bearing from the maker’s own catalogue.
+bearing_speed_order_note;Bunun için %s kafes ve iç bileziğe püskürtülen yağ gerekir (Timken Aerospace Design Guide, s. %s ve 51).;This needs a %s cage and oil sprayed at the inner ring (Timken Aerospace Design Guide, pp. %s and 51).
+bearing_speed_order_msg;Mil aşırı devirde %s rpm ile döner, girilen rulmanın sınır devri ise %s rpm. Rulman katalogdaki haliyle bu devirde ısınır ve kafesi dayanmaz.;At overspeed the shaft turns at %s rpm, but the limiting speed of the bearing entered is %s rpm. As it stands in the catalogue the bearing overheats at this speed, and its cage does not last.
+bearing_speed_order_action;Üreticiden bu ölçünün havacılık sürümünü iste: %s kafes ve iç bileziğe püskürtülen yağ. Ya da “%s” değerini azalt, en çok %s rpm olabilir.;Ask the maker for the aircraft version of this size: a %s cage and oil sprayed at the inner ring. Or reduce “%s” to at most %s rpm.
+bearing_speed_no_note;En hızlı kafes (%s) bile bu devre yetmez.;Even the fastest cage (%s) is not enough for this speed.
+bearing_headline_check;Girilen rulmanın ömrü;Life of the bearing entered
+bearing_headline_select;En hafif uygun rulman %s, ömrü;Lightest suitable bearing %s, its life
+bearing_headline_nofit;Uygun rulman sayısı;Number of suitable bearings
+bearing_headline_open;Rulmanın ömrü;Life of the bearing
+bearing_headline_order;Sipariş edilecek havacılık rulmanı %s, temel ömrü;Aircraft bearing %s to order, its basic life
+bearing_headline_ask;Üreticiye sorulacak rulman %s, ömrü;Bearing %s to ask the maker for, its life
+bearing_summary_check;Ömrü %s saat çıktı, en az %s saat olmalı. Bu değer yağ filmini ve kirliliği hesaba katar. Yalnız yüke bakılsaydı ömür %s saat olurdu (temel ömür). Statik emniyet katsayısı %s.;Its life is %s hours and must be at least %s hours. This value includes the oil film and the dirt. From the load alone the life would be %s hours (basic life). The static safety factor is %s.
+bearing_summary_check_good;Girilen rulman bu yüke ve devre yeter. %s;The bearing entered is enough for this load and speed. %s
+bearing_summary_check_bad;Girilen rulman bu işe yetmez. Uygun olmayan: %s. Nedeni uyarılarda yazar. %s;The bearing entered is not enough for this. What fails: %s. The warnings say why. %s
+bearing_summary_check_open;Girilen rulmanın bu işe yetip yetmediği söylenemiyor, çünkü bir kontrol değerlendirilemedi. %s;It is not possible to say whether the bearing entered is enough, because one check could not be evaluated. %s
+bearing_summary_select;%s, bu yüke ve devre uyan en hafif rulmandır (%s kg). Ömrü %s saat çıktı, en az %s saat olmalı. Katalogdaki %s rulman denendi, %s tanesi uyuyor.;%s is the lightest bearing for this load and speed (%s kg). Its life is %s hours and must be at least %s hours. Of the %s bearings of the catalogue that were tried, %s are suitable.
+bearing_summary_select_other;Ama başka bir kontrol uygun değil: %s. Nedeni uyarılarda yazar.;But another check has failed: %s. The warnings say why.
+bearing_summary_nofit;Bu yüke ve devre uygun rulman bulunamadı. Katalogdaki %s rulman denendi. Uygun olmaya en yakını %s, ama o da yetmiyor. %s;No bearing was found for this load and speed. %s bearings of the catalogue were tried. The one that comes closest is %s, but it is not enough either. %s
+bearing_summary_nobore;Uygun rulman bulunamadı. Neden: bu türün kataloğunda deliği %s mm olan rulman yok.;No suitable bearing was found. Reason: the catalogue of this type holds no bearing with a bore of %s mm.
+bearing_summary_none;Rulman değerlendirilemedi. %s;The bearing could not be evaluated. %s
+bearing_summary_order;Standart rulmanların hiçbiri hem bu yüke hem bu devre yetmiyor. %s sipariş edilmeli. Temel ömrü %s saat çıktı, en az %s saat olmalı. Kafesi %s olmalı ve yağ iç bileziğe püskürtülmeli.;None of the standard bearings is enough for both this load and this speed. %s has to be ordered. Its basic life is %s hours and must be at least %s hours. Its cage must be %s, and the oil must be sprayed at the inner ring.
+bearing_summary_order_open;Standart rulmanların hiçbiri hem bu yüke hem bu devre yetmiyor. %s sipariş edilmeli. Temel ömrü %s saat çıktı, en az %s saat olmalı. Yağın etkisiyle ömrü kabaca %s saat olur, bunu üreticinin onaylaması gerekir. Kafesi %s olmalı ve yağ iç bileziğe püskürtülmeli.;None of the standard bearings is enough for both this load and this speed. %s has to be ordered. Its basic life is %s hours and must be at least %s hours. With the effect of the oil its life is roughly %s hours, which the maker has to confirm. Its cage must be %s, and the oil must be sprayed at the inner ring.
+bearing_summary_ask;Standart rulmanların hiçbiri bu devirde çalışamıyor. %s yükü taşır: ömrü %s saat çıktı, en az %s saat olmalı. Bu devir için onun %s kafesli havacılık sürümü gerekir. Bu sürümün olup olmadığı üreticiye sorulmalı.;None of the standard bearings can run at this speed. %s carries the load: its life is %s hours and must be at least %s hours. This speed needs its aircraft version with a %s cage. A maker has to be asked whether this version exists.
+bearing_fig_title;Denenen rulmanlar;Bearings tried
+bearing_fig_xlabel;Kütle [kg];Mass [kg]
+bearing_fig_ylabel;Düzeltilmiş ömür L_{nm} [h];Modified life L_{nm} [h]
+bearing_fig_fits;Uygun;Suitable
+bearing_fig_fails;Uygun değil;Not suitable
+bearing_fig_req;Gereken ömür;Required life
+bearing_fig_order;Siparişle;To order
+bearing_fig_nomass;Kütlesi yayımlanmadığı için çizimde yok: %s;Not drawn, because its mass is not published: %s
+bearing_howto_1;Önce hesap türünü ve rulman türünü seç. Uygulama ya katalogdan rulman bulur ya da girdiğin rulmanı kontrol eder. Bir girdinin ne olduğunu yanındaki “?” düğmesi açıklar.;First choose the kind of calculation and the bearing type. The app either finds a bearing in the catalogue or checks the bearing you enter. The “?” button beside a field explains what it is.
+bearing_howto_2;Yükleri ve devri gir. Süre paylarının toplamı %100 olmalı.;Enter the loads and the speed. The time shares must add up to 100%.
+bearing_howto_3;Tasarımındaki rulmanlara bakmak istersen “Tasarımdan al” düğmesini kullan ve listeden bir rulman seç. Yükü, devri ve sınırları tasarımdan gelir.;To look at the bearings of your design, use the button “Take from the design” and choose a bearing in the list. Its load, speed and limits come from the design.
+bearing_howto_4;Hesapla düğmesine bas. En üstte rulmanın ömrünü görürsün. Üç sonuç olabilir. Birincisinde standart bir rulman uyar. İkincisinde devir standart rulmanlar için yüksektir ve sipariş üzerine yapılan bir havacılık rulmanı gerekir. Üçüncüsünde hiçbir rulman uymaz.;Press Calculate. At the top you see the life of the bearing. There are three possible results. In the first a standard bearing fits. In the second the speed is too high for standard bearings, and an aircraft bearing made to order is needed. In the third no bearing fits.
+bearing_howto_5;Havacılık rulmanı gerekiyorsa uyarı onun kafesini, yağlamasını ve üreticiye ne soracağını yazar. Hiçbir rulman uymuyorsa hangi değeri ne yöne değiştireceğini yazar.;If an aircraft bearing is needed, the warning gives its cage, its lubrication and what to ask the maker. If no bearing fits, it says which value to change and which way.
+bearing_howto_6;Sonuç tablosu denenen bütün rulmanları sıralar. Uymayan her rulmanın yanında nedeni yazar.;The results table lists all bearings that were tried. Next to each one that does not fit stands the reason.
+bearing_howto_7;Tabloda iki ömür görürsün. Temel ömür yalnız yüke bakar. Düzeltilmiş ömür yağ filmini, kirliliği ve güvenilirliği de hesaba katar. Uygulama kararını düzeltilmiş ömre göre verir. Yalnız havacılık rulmanlarında temel ömre bakar, çünkü üretici düzeltme için gereken değeri yayımlamaz.;You see two lives in the table. The basic life looks at the load alone. The modified life also includes the oil film, the dirt and the reliability. The app decides by the modified life. Only for aircraft bearings it looks at the basic life, because the maker does not publish the value the modification needs.
+bearing_sources_1;Ömür: BS ISO 281:2007. Eşdeğer yük (3), (15). Temel ömür (4), (16). Düzeltilmiş ömür (23). Yağ ve kirlilik katsayısı (26) ve 9.3.3.4, (31)–(36). Viskozite oranı 9.3.3.3, (27)–(29). Yorulma yük sınırının tahmini Ek B, B.3.3.;Life: BS ISO 281:2007. Equivalent load (3), (15). Basic life (4), (16). Modified life (23). Factor for oil and dirt (26) and 9.3.3.4, (31)–(36). Viscosity ratio 9.3.3.3, (27)–(29). Estimate of the fatigue load limit Annex B, B.3.3.
+bearing_sources_2;Statik emniyet: BS ISO 76:2006 (2017 değişikliğiyle), (5), (6), Tablo 2, (13)–(15) ve (19).;Static safety: BS ISO 76:2006 (with its 2017 amendment), (5), (6), Table 2, (13)–(15) and (19).
+bearing_sources_3;Yük katsayıları ve sabit bilyalı rulmanın tablosu: SKF, MinebeaMitsumi ve Schaeffler’in herkese açık sayfaları. Adresleri ve okuma tarihleri sonuç tablosunda yazar.;Load factors and the table of the deep groove bearing: the public pages of SKF, MinebeaMitsumi and Schaeffler. Their addresses and read dates stand in the results table.
+bearing_sources_4;Güvenilirlik ve kirlilik katsayıları (a1, eC): Schaeffler, “Load carrying capacity and life”, https://medias-at.schaeffler.com/en/knowledge-center/rolling-bearings/load-carrying-capacity-and-life (okuma 2026-12-08).;Factors for reliability and dirt (a1, eC): Schaeffler, “Load carrying capacity and life”, https://medias-at.schaeffler.com/en/knowledge-center/rolling-bearings/load-carrying-capacity-and-life (read 2026-12-08).
+bearing_sources_5;Katalog: SKF ve Schaeffler’in ürün sayfaları. Her rulmanın adresi ve okuma tarihi sonuç tablosundaki satırında yazar.;Catalogue: the product pages of SKF and Schaeffler. The address and read date of each bearing stand in its row of the results table.
+bearing_sources_6;Görev profilinin eşdeğer yükü ve DN değeri: Lynwander, Gear Drive Systems, s. 170 ve 146. Gereken yük sayıları ve DN değeri tasarım hesabının bağıntılarıyla bulunur.;Equivalent load of the mission profile and the DN value: Lynwander, Gear Drive Systems, pp. 170 and 146. The required load ratings and the DN value follow the relations of the design calculation.
+bearing_sources_7;Yağ: Eastman Turbo Oil 2380 ürün föyü, adresi viskozite alanının açıklamasındadır. Viskozitenin sıcaklıkla değişimi: ASTM D341 (Walther).;Oil: the Eastman Turbo Oil 2380 data sheet, its address is in the explanation of the viscosity field. Change of the viscosity with temperature: ASTM D341 (Walther).
+bearing_sources_8;Uygulamanın sonuçları şu örneklerle karşılaştırıldı: Koyo/JTEKT, “Bearing life”, Örnek 2, 3 ve 6, https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/5-7000.html (okuma 2026-12-08).;The results of the app were compared with these examples: Koyo/JTEKT, “Bearing life”, Examples 2, 3 and 6, https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/5-7000.html (read 2026-12-08).
+bearing_sources_9;Havacılık rulmanları ve kafeslerin DN sınırları: Timken, Aerospace Design Guide, s. 15–24 ve 51–54, https://www.timken.com/resources/aerospace-design-guide-for-precision-metric-ball-and-cylindrical-roller-bearings/ (okuma 2026-12-22).;Aircraft bearings and the DN limits of cages: Timken, Aerospace Design Guide, pp. 15–24 and 51–54, https://www.timken.com/resources/aerospace-design-guide-for-precision-metric-ball-and-cylindrical-roller-bearings/ (read 2026-12-22).
+bearing_formula_1;P = X\,F_r + Y\,F_a,\quad P_{eq} = \left(\sum_j t_j\,P_j^{\,p}\right)^{1/p};P = X\,F_r + Y\,F_a,\quad P_{eq} = \left(\sum_j t_j\,P_j^{\,p}\right)^{1/p}
+bearing_formula_2;L_{10} = \left(\frac{C}{P_{eq}}\right)^{p},\quad L_{10h} = \frac{10^6}{60\,n}\,L_{10};L_{10} = \left(\frac{C}{P_{eq}}\right)^{p},\quad L_{10h} = \frac{10^6}{60\,n}\,L_{10}
+bearing_formula_3;\nu_1 = 45000\,n^{-0{,}83} D_{pw}^{-0{,}5}\ (n < 1000),\quad \nu_1 = 4500\,n^{-0{,}5} D_{pw}^{-0{,}5},\quad \kappa = \frac{\nu}{\nu_1};\nu_1 = 45000\,n^{-0.83} D_{pw}^{-0.5}\ (n < 1000),\quad \nu_1 = 4500\,n^{-0.5} D_{pw}^{-0.5},\quad \kappa = \frac{\nu}{\nu_1}
+bearing_formula_4;a_{ISO} = 0{,}1\left[1 - b(\kappa)\left(\frac{e_C\,C_u}{P}\right)^{q}\right]^{-m},\quad a_{ISO} \le 50;a_{ISO} = 0.1\left[1 - b(\kappa)\left(\frac{e_C\,C_u}{P}\right)^{q}\right]^{-m},\quad a_{ISO} \le 50
+bearing_formula_5;\frac{1}{L_{nm}} = \sum_j \frac{t_j}{L_{nm,j}},\quad L_{nm,j} = a_1\,a_{ISO,j}\left(\frac{C}{P_j}\right)^{p}\frac{10^6}{60\,n};\frac{1}{L_{nm}} = \sum_j \frac{t_j}{L_{nm,j}},\quad L_{nm,j} = a_1\,a_{ISO,j}\left(\frac{C}{P_j}\right)^{p}\frac{10^6}{60\,n}
+bearing_formula_6;P_0 = \max(X_0 F_{r0} + Y_0 F_{a0},\ F_{r0}),\quad s_0 = \frac{C_0}{P_0};P_0 = \max(X_0 F_{r0} + Y_0 F_{a0},\ F_{r0}),\quad s_0 = \frac{C_0}{P_0}
+bearing_formula_7;C_{req} = P_{eq}\left(\frac{60\,n\,L_{10,req}}{10^6}\right)^{1/p},\quad C_{0,req} = s_{0,min}\,P_0,\quad DN = d\,n\,k_{os};C_{req} = P_{eq}\left(\frac{60\,n\,L_{10,req}}{10^6}\right)^{1/p},\quad C_{0,req} = s_{0,min}\,P_0,\quad DN = d\,n\,k_{os}
+bearing_scope_1;Bu sayfa tek sıralı dört rulman türünü hesaplar: sabit bilyalı, silindirik makaralı (NU), 40° eğik bilyalı ve dört noktalı bilyalı (QJ). Yükler görev profilinin bölümlerinde farklı olabilir, devir sabittir.;This page calculates four types of single-row bearings: deep groove, cylindrical roller (NU), 40° angular contact and four-point contact (QJ). The loads can differ between the parts of the mission profile, the speed is constant.
+bearing_scope_2;Ömür, ISO 281’in sadeleştirilmiş aISO bağıntılarıyla hesaplanır (ISO 281:2007). Her bölümün ömrü ayrı bulunur ve Palmgren–Miner kuralıyla toplanır. Viskozite oranı 0,1’in altındaysa ömür hesaplanmaz.;The life is calculated by the simplified aISO relations of ISO 281 (ISO 281:2007). The life of each part is found separately, and the parts are added by the Palmgren–Miner rule. Below a viscosity ratio of 0.1 the life is not calculated.
+bearing_scope_3;Kirlilik, seçilen sınıfın alt değeriyle hesaplanır. Süzgecin ayrıntısı hesaba katılmaz. Standart rulmanın devri katalogdaki sınır devirle karşılaştırılır. Havacılık rulmanında DN değeri kafesin sınırıyla karşılaştırılır. Isıl referans devir düzeltmesi yapılmaz.;Contamination is calculated with the lower value of the chosen class. The detail of the filter is not taken into account. The speed of a standard bearing is compared with the limiting speed of the catalogue. For an aircraft bearing the DN value is compared with the limit of its cage. The thermal reference speed is not corrected.
+bearing_scope_4;Yükün bilyalara ya da makaralara tek tek nasıl dağıldığı hesaplanmaz (ISO/TS 16281). Rulman çiftleri ve ön yük de hesaplanmaz. Planet rulmanı “Planet kademesi” sayfasındadır.;How the load spreads over the single balls or rollers is not calculated (ISO/TS 16281). Bearing pairs and preload are not calculated either. The planet bearing is on the “Planetary stage” page.
+bearing_cov_1_item;Temel ve düzeltilmiş ömür (ISO 281, sadeleştirilmiş aISO);Basic and modified life (ISO 281, simplified aISO)
+bearing_cov_2_item;Yağın kirliliği (eC katsayısı);Dirt in the oil (factor eC)
+bearing_cov_2_reason;Seçilen sınıfın alt değeri kullanılır, bu yüzden ömür gerçekte olandan kısa çıkabilir. Süzgecin ve yağın temizliği ayrıntılı hesaplanmaz.;The lower value of the chosen class is used, so the life may come out shorter than it really is. The filter and the cleanliness of the oil are not calculated in detail.
+bearing_cov_3_item;Statik emniyet (ISO 76);Static safety (ISO 76)
+bearing_cov_4_item;Devir (standart rulmanda sınır devir, havacılık rulmanında kafesin DN sınırı);Speed (limiting speed of a standard bearing, DN limit of the cage of an aircraft bearing)
+bearing_cov_4_reason;Isıl referans devir düzeltmesi yapılmaz. Kafes sınırları Timken’in kılavuz değerleridir. Bir uygulama için kesin onayı üretici verir.;The thermal reference speed is not corrected. The cage limits are guide values of Timken. The final approval for an application comes from the maker.
+bearing_cov_5_item;Yükün bilyalara dağılımı (ISO/TS 16281), rulman çiftleri, ön yük;Spread of the load over the balls (ISO/TS 16281), bearing pairs, preload
+bearing_cov_5_reason;Yalnız tek bir rulman ve ISO 281’in yük katsayıları hesaplanır. Rulman çiftleri ve ön yük hesaplanmaz.;Only a single bearing with the load factors of ISO 281 is calculated. Bearing pairs and preload are not calculated.
+bearing_cov_6_item;Planet rulmanı (dış bileziği planetin deliğidir);Planet bearing (its outer ring is the bore of the planet)
+bearing_cov_6_reason;Bu sayfada hesaplanmaz, “Planet kademesi” sayfasında hesaplanır.;It is not calculated on this page but on the “Planetary stage” page.
+bearing_cov_7_item;Makaralı rulmanda kaymayı önleyen en küçük radyal yük;Smallest radial load that keeps a roller bearing from sliding
+bearing_cov_7_reason;Kontrol edilmez. Üreticinin bağıntısı her rulman için ayrı bir katsayı ister (kr), katalog satırlarında bu değer yoktur. SKF’nin bağıntısı Frm = kr (6 + 4 n/nr)(dm/100)² kN biçimindedir. Hafif yüklü ve hızlı bir makaralı rulman kayabilir, bu sayfa o zaman uyarı vermez.;Not checked. The maker’s relation needs a factor of its own for each bearing (kr), and the catalogue rows do not hold it. The relation of SKF is Frm = kr (6 + 4 n/nr)(dm/100)² kN. A lightly loaded, fast roller bearing may slide, and this page then gives no warning.
+bearing_scope_5;Hafif yüklü ve hızlı bir makaralı rulmanda makaralar dönmek yerine kayabilir. Bunu önleyen en küçük radyal yük kontrol edilmez. Bunun için gereken katsayı (kr) katalog satırlarında yoktur. Böyle bir rulmanda üreticinin bağıntısıyla ayrıca kontrol gerekir.;In a lightly loaded, fast roller bearing the rollers may slide instead of roll. The smallest radial load that prevents this is not checked. The factor it needs (kr) is not in the catalogue rows. Such a bearing needs a separate check by the maker’s relation.
+bearing_scope_6;Havacılık rulmanlarının kütlesi ve yorulma yük sınırı (Cu) yayımlanmamıştır. Bu yüzden onlarda temel ömür kontrol edilir. Kaba bir tahmin ömrü gerekenin altına indirirse sonuç “Değerlendirilemedi” olur.;The mass and the fatigue load limit (Cu) of the aircraft bearings are not published. For them the basic life is therefore checked. If a rough estimate brings the life below the required one, the result is “Not evaluated”.
+bearing_cage_brass;pirinç;brass
+bearing_cage_bronze;silisyum-demir bronzu;silicon-iron bronze
+bearing_cage_steel;gümüş kaplı çelik;silver-plated steel
+bearing_order_msg;Mil aşırı devirde %s rpm ile döner. Bu delikteki standart rulmanların hiçbiri hem bu devre hem bu yüke yetmiyor. Havacılık için sipariş üzerine yapılan Timken %s (%s mm) ikisine de yetiyor.;At overspeed the shaft turns at %s rpm. None of the standard bearings of this bore is enough for both this speed and this load. Timken %s (%s mm), made to order for aircraft, is enough for both.
+bearing_order_action;Timken’den %s iste. Kafesi %s olmalı, yağ iç bileziğin yanından püskürtülmeli. Kütlesini ve yorulma yük sınırını (Cu) da sor, çünkü üretici bu ikisini yayımlamıyor.;Ask Timken for %s. Its cage must be %s, and the oil must be sprayed at the side of the inner ring. Also ask for its mass and its fatigue load limit (Cu), because the maker does not publish them.
+bearing_order_special;DN değeri 2.000.000 mm·rpm üstünde. Bu kadar hızlı bir rulman üreticiyle birlikte geliştirilir.;The DN value is above 2,000,000 mm·rpm. A bearing this fast is developed together with the maker.
+bearing_order_open_msg;Mil aşırı devirde %s rpm ile döner. Bu delikteki standart rulmanların hiçbiri hem bu devre hem bu yüke yetmiyor. Havacılık için sipariş üzerine yapılan Timken %s (%s mm) bu devirde çalışır. Ömrünün yettiğini üreticinin onaylaması gerekir.;At overspeed the shaft turns at %s rpm. None of the standard bearings of this bore is enough for both this speed and this load. Timken %s (%s mm), made to order for aircraft, runs at this speed. The maker has to confirm that its life is long enough.
+bearing_ask_msg;Mil aşırı devirde %s rpm ile döner. Bu delikteki standart rulmanların hiçbiri hem bu devre hem bu yüke yetmiyor. %s (%s mm) yükü taşır, ama katalogdaki haliyle bu devirde çalışamaz. Uygulamanın tablolarında onun havacılık sürümü yok.;At overspeed the shaft turns at %s rpm. None of the standard bearings of this bore is enough for both this speed and this load. %s (%s mm) carries the load, but as it stands in the catalogue it cannot run at this speed. The tables of the app hold no aircraft version of it.
+bearing_ask_action;Bir üreticiye şu değerlerle sor. Delik %s mm, dinamik yük sayısı en az %s N, statik yük sayısı en az %s N olmalı. Devir %s rpm. Kafes %s olmalı ve yağ iç bileziğe püskürtülmeli.;Ask a maker with these values. The bore is %s mm, the dynamic load rating must be at least %s N and the static load rating at least %s N. The speed is %s rpm. The cage must be %s, and the oil must be sprayed at the inner ring.
+bearing_ask_split;En büyük eksenel yükü de yaz: %s N. Bu devir için dört noktalı rulman yayımlayan bir üretici sayfası bulunamadı. İç bileziği iki parçalı bir havacılık rulmanı bu işi yapabilir (Timken HT tipi). Onun ömrünü üreticinin hesaplaması gerekir.;Also give the largest axial load: %s N. No maker’s page was found that publishes a four-point bearing for this speed. An aircraft ball bearing with a two-piece inner ring can do this work (Timken type HT). The maker has to calculate its life.
+bearing_unloaded_msg;Bu rulmana yük gelmiyor. Bu yüzden ömrü hesaplanmadı. Rulman mili yalnız yerinde tutar.;No load reaches this bearing. Its life was therefore not calculated. The bearing only holds the shaft in its place.
+bearing_unloaded_standard_action;Deliğe ve devre uyan en hafif standart rulmanı kullan: %s.;Use the lightest standard bearing that suits the bore and the speed: %s.
+bearing_unloaded_fast_action;Deliğe uyan en hafif rulman %s, ama bu devir onun sınır devrinin üstünde. Üreticiye bu ölçünün havacılık sürümünü sor. Kafesi %s olmalı, yağ iç bileziğe püskürtülmeli.;The lightest bearing that suits the bore is %s, but this speed is above its limiting speed. Ask a maker for the aircraft version of this size. Its cage must be %s, and the oil must be sprayed at the inner ring.
+bearing_help_brg_mode;Uygulama iki iş yapabilir. Katalogdan seçerse bu yüke ve devre uyan en hafif rulmanı bulur. Katalogdaki rulmanların hiçbiri yetmezse sipariş üzerine yapılan havacılık rulmanlarına da bakar. Elinde bir rulman varsa ikinci seçeneği kullan ve değerlerini gir.;The app can do two things. If it selects from the catalogue, it finds the lightest bearing for this load and speed. If no bearing of the catalogue is enough, it also looks at aircraft bearings made to order. If you have a bearing, use the second option and enter its values.
+bearing_help_brg_type;Sabit bilyalı rulman hem radyal hem biraz eksenel yük taşır. Silindirik makaralı rulman (NU) büyük radyal yük taşır, ama eksenel yük taşımaz. Tasarımda eksenel yükü dört noktalı bilyalı rulman (QJ) taşır. Eğik bilyalı rulman, radyal yükle birlikte büyük eksenel yükler içindir.;A deep groove ball bearing carries radial load and some axial load. A cylindrical roller bearing (NU) carries a large radial load but no axial load. In the design the four-point contact ball bearing (QJ) carries the axial load. An angular contact ball bearing is for large axial loads together with a radial load.
+bearing_help_d_mm;Rulmanın deliğinin çapıdır, içinden geçen milin çapına eşittir. Katalogdan seçerken uygulama deliği bu ölçüde olan rulmanları arar.;The diameter of the bore of the bearing, equal to the diameter of the shaft in it. When it selects from the catalogue, the app looks for bearings with this bore.
+bearing_help_C_N;Dinamik yük sayısı, bir milyon tur dayanılan yüktür. Rulmanın katalog sayfasında C diye yazar. Katalogdan seçerken bu alan kullanılmaz, değer katalogdan gelir.;The dynamic load rating is the load the bearing endures for one million turns. It stands on its catalogue page as C. When the app selects from the catalogue, this field is not used, and the value comes from the catalogue.
+bearing_help_C0_N;Statik yük sayısı, rulmanın kalıcı iz kalmadan taşıyabildiği yükün ölçüsüdür. Rulmanın katalog sayfasında C0 diye yazar. Katalogdan seçerken bu alan kullanılmaz, değer katalogdan gelir.;The static load rating measures the load the bearing carries without lasting dents. It stands on its catalogue page as C0. When the app selects from the catalogue, this field is not used, and the value comes from the catalogue.
+bearing_help_Cu_N;Temiz ve yeterince kalın bir yağ filmiyle çalışan rulman, bu yükün altında yorulmaz. Kataloglarda Pu ya da Cu diye geçer. Boş bırakırsan uygulama onu statik yük sayısından kabaca tahmin eder. Katalogdan seçerken bu alan kullanılmaz.;A bearing that runs on a clean and sufficiently thick oil film does not tire below this load. Catalogues call it Pu or Cu. If you leave it empty, the app makes a rough estimate from the static load rating. The field is not used when the app selects from the catalogue.
+bearing_help_f0;Eksenel yükün ömrü ne kadar kısalttığını bulmak için kullanılır. Yalnız sabit bilyalı rulmanda gerekir ve katalog sayfasında f0 diye yazar. Katalogdan seçerken bu alan kullanılmaz.;It is used to find how much an axial load shortens the life. Only a deep groove ball bearing needs it. It stands on the catalogue page as f0. The field is not used when the app selects from the catalogue.
+bearing_help_D_mm;Rulmanın dış çapıdır. Uygulama delik çapı ile dış çapın ortalamasını kullanır ve rulmana ne kadar kalın bir yağ gerektiğini bundan bulur. Katalogdan seçerken bu alan kullanılmaz.;The outer diameter of the bearing. The app takes the mean of bore and outer diameter and finds from it how thick an oil the bearing needs. The field is not used when the app selects from the catalogue.
+bearing_help_nlim_rpm;Üreticinin katalogda verdiği en yüksek devirdir. Boş bırakırsan devir bu sınırla karşılaştırılmaz. Katalogdan seçerken bu alan kullanılmaz, değer katalogdan gelir.;The highest speed the maker gives in the catalogue. If you leave it empty, the speed is not compared with this limit. When the app selects from the catalogue, this field is not used, and the value comes from the catalogue.
+bearing_help_load_spectrum;Görev profili nedir? Uçuşun bölümleri: her bölümün süresi ve torku. Bu sayfada torkun yerinde, rulmana o bölümde gelen yükler durur. Her satır bir bölümdür. Radyal yük mile diktir, eksenel yük mil boyuncadır. Süre paylarının toplamı %100 olmalıdır.;What is the mission profile? The parts of a flight: the time and the torque of each. On this page the loads on the bearing in that part stand in place of the torque. Each row is one part. The radial load is at right angles to the shaft, the axial load along it. The time shares must add up to 100%.
+bearing_help_n_rpm;Milin dakikadaki dönüş sayısıdır. Görev boyunca aynı kaldığı varsayılır.;The turns of the shaft per minute. It is assumed to stay the same during the whole mission.
+bearing_help_Fr0_N;Rulmana kısa bir an için gelen en büyük radyal yüktür, örneğin uçağın limit yükünde. Limit yük nedir? Uçağın hizmette görmesi beklenen en büyük yük. Bu değer ömrü etkilemez, yalnız statik emniyet için kullanılır.;The largest radial load that reaches the bearing for a short moment, for example at the limit load of the aircraft. What is the limit load? The largest load the aircraft is expected to see in service. This value does not affect the life and is used only for the static safety.
+bearing_help_Fa0_N;Rulmana kısa bir an için gelen en büyük eksenel yüktür. Eksenel yük mil boyunca iter, örneğin pervanenin çekişi gibi. Bu değer ömrü etkilemez, yalnız statik emniyet için kullanılır.;The largest axial load that reaches the bearing for a short moment. An axial load pushes along the shaft, as the pull of the propeller does. This value does not affect the life and is used only for the static safety.
+bearing_help_kos;Milin kısa süre çıkabileceği en yüksek devrin anma devrine oranıdır. Uygulama devri bu katsayıyla çarpar ve rulmanın ona dayanıp dayanmadığına bakar.;The highest speed the shaft may reach for a short time over its rated speed. The app multiplies the speed by this factor and checks whether the bearing endures it.
+bearing_help_L10req_h;Rulmanın en az kaç saat dayanması gerektiğini gir. Hesaplanan ömür bundan kısa olursa rulman uygun sayılmaz.;Enter how many hours the bearing must last at least. If the calculated life is shorter, the bearing does not count as suitable.
+bearing_help_s0min;Statik emniyet katsayısı, statik yük sayısının en zorlu andaki yüke oranıdır. Düşük kalırsa bilyalar ya da makaralar bileziklerde kalıcı iz bırakır. Katsayı en az bu değer olmalıdır.;The static safety factor is the static load rating over the load at the hardest moment. If it is too low, the balls or rollers leave lasting dents in the rings. The factor must be at least this value.
+bearing_help_reliability;Hesaplanan ömre rulmanların yüzde kaçının ulaşması gerektiğini seç. %90 yaygın değerdir: aynı 100 rulmandan 90’ı bu süreyi hasarsız tamamlar. Daha yüksek bir güvenilirlik istersen hesaplanan ömür kısalır.;Choose what percentage of the bearings must reach the calculated life. 90% is the usual value: 90 of 100 equal bearings complete this time without damage. If you ask for a higher reliability, the calculated life becomes shorter.
+bearing_help_DNmax;DN değeri nedir? Rulman delik çapı (mm) ile devrin (rpm) çarpımı. Rulmanın ne kadar hızlı çalıştığını gösterir. Bu sınır aşılırsa uygulama seni uyarır.;What is the DN value? Bearing bore (mm) times speed (rpm). It shows how fast the bearing runs. The app warns you when it is above this limit.
+bearing_help_Dmax_mm;Rulmanın dış çapı en çok ne kadar olabilir? Gövdede yer azsa bu sınırı gir. Boş bırakırsan dış çap sınırlanmaz. Yalnız katalogdan seçerken kullanılır.;How large may the outer diameter of the bearing be? Enter this limit when there is little room in the housing. If you leave it empty, the outer diameter is not limited. It is used only when the app selects from the catalogue.
+bearing_help_Bmax_mm;Rulmanın genişliği en çok ne kadar olabilir? Mil üzerinde yer azsa bu sınırı gir. Boş bırakırsan genişlik sınırlanmaz. Yalnız katalogdan seçerken kullanılır.;How wide may the bearing be? Enter this limit when there is little room on the shaft. If you leave it empty, the width is not limited. It is used only when the app selects from the catalogue.
+bearing_help_nu40_cSt;Viskozite, yağın ne kadar koyu olduğunu gösterir. 40 °C’deki değeri yağın ürün föyünde yazar. Varsayılan değer bir uçak motoru yağınındır.;The viscosity shows how thick the oil is. The value at 40 °C stands in the data sheet of the oil. The default value is that of an aircraft engine oil.
+bearing_help_nu100_cSt;Yağ ısındıkça incelir. 100 °C’deki viskozitesi de yağın ürün föyünde yazar. Uygulama, çalışma sıcaklığındaki viskoziteyi bu iki değerden bulur.;The oil becomes thinner as it warms up. Its viscosity at 100 °C stands in the data sheet too. The app finds the viscosity at the operating temperature from these two values.
+bearing_help_Top_C;Yağın rulmanın içindeki sıcaklığıdır. Sıcak yağ incedir ve bilyaların altında daha ince bir film bırakır. Bu yüzden sıcaklık arttıkça ömür kısalır.;The temperature of the oil inside the bearing. Hot oil is thin and leaves a thinner film under the balls. The life therefore becomes shorter as the temperature rises.
+bearing_help_nuop_cSt;Yağın çalışma sıcaklığındaki viskozitesini biliyorsan buraya gir. Boş bırakırsan uygulama onu kendisi hesaplar. Bir değer girersen yukarıdaki sıcaklık kullanılmaz.;If you know the viscosity of the oil at the operating temperature, enter it here. If you leave it empty, the app calculates it. If you enter a value, the temperature above is not used.
+bearing_help_cleanliness;Yağdaki küçük parçacıklar bileziklerde iz bırakır ve ömrü kısaltır. Yağın ne kadar temiz kaldığını seç. Büyük rulmanlar kirden daha az etkilenir, burada büyük, ortalama çapı 100 mm ve üstü demektir.;Small particles in the oil leave dents in the rings and shorten the life. Choose how clean the oil stays. Large bearings suffer less from dirt. Large here means a pitch diameter of 100 mm or more.
+bearing_bad_life;ömür;life
+bearing_bad_static;statik emniyet;static safety
+bearing_bad_speed;devir;speed
+bearing_bad_DN;DN değeri;DN value
+bearing_bad_axial;eksenel yük;axial load

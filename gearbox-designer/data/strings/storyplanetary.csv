@@ -1,0 +1,113 @@
+id;tr;en
+storyplanetary_part;Planet kademesi;The planetary stage
+storyplanetary_purpose_1;Planet kademesinde ortada bir güneş dişli döner. Çevresinde birkaç planet dişli hem kendi ekseninde hem güneşin çevresinde döner. Planetleri dıştan sabit bir halka dişli sarar. Çıkış, planetleri taşıyan parçadan alınır. Bu parçaya taşıyıcı denir.;In a planetary stage a sun gear turns in the middle. Several planet gears turn on their own axes and also travel around the sun. A fixed ring gear surrounds the planets. The output is taken from the part that carries the planets, called the carrier.
+storyplanetary_purpose_2;Bu hesap üç soruyu yanıtlar. Planetler yerine sığar ve takılabilir mi? Dişler yükü taşır mı? Planet rulmanları istenen süre dayanır mı?;This calculation answers three questions. Do the planets fit, and can they be assembled? Do the teeth carry the load? Do the planet bearings last as long as asked?
+storyplanetary_name_pit_sp;güneş–planet temasında çukurlaşma;pitting where sun and planet touch
+storyplanetary_name_pit_pr;planet–halka temasında çukurlaşma;pitting where planet and ring touch
+storyplanetary_name_root_sp;güneş–planet kavramasında diş dibi;the tooth root in the sun–planet mesh
+storyplanetary_name_root_pr;planet–halka kavramasında diş dibi;the tooth root in the planet–ring mesh
+storyplanetary_name_pit_sp_st;kısa süreli torkta güneş–planet çukurlaşması;pitting between sun and planet under the short-time torque
+storyplanetary_name_pit_pr_st;kısa süreli torkta planet–halka çukurlaşması;pitting between planet and ring under the short-time torque
+storyplanetary_name_root_sp_st;kısa süreli torkta güneş–planet diş dibi;the tooth root between sun and planet under the short-time torque
+storyplanetary_name_root_pr_st;kısa süreli torkta planet–halka diş dibi;the tooth root between planet and ring under the short-time torque
+storyplanetary_name_life;planet rulmanının ömrü;the life of the planet bearing
+storyplanetary_name_static;planet rulmanının statik emniyeti;the static safety of the planet bearing
+storyplanetary_name_assembly;planetlerin eşit aralıkla takılması;fitting the planets at equal spacing
+storyplanetary_name_coaxial;güneş, planet ve halkanın aynı eksende buluşması;sun, planet and ring sharing one axis
+storyplanetary_name_gap;komşu planetler arasındaki boşluk;the clearance between neighbouring planets
+storyplanetary_name_post;taşıyıcı direğine kalan yer;the room for the carrier post
+storyplanetary_name_undercut;alttan kesilme;undercut
+storyplanetary_name_clash;dişlerin birbirine takılması (girişim);interference of the teeth
+storyplanetary_name_rim;planetin jant kalınlığı;the rim thickness of the planet
+storyplanetary_name_v;çevre hızı;the pitch line speed
+storyplanetary_1_title;Kademe nasıl döner?;How the stage turns
+storyplanetary_1_text;Halka sabittir. Güneş döner, taşıyıcı ondan daha yavaş döner. İki devrin oranı yalnız diş sayılarına bağlıdır.;The ring is fixed. The sun turns, and the carrier turns more slowly. The ratio of the two speeds depends on the tooth counts alone.
+storyplanetary_1_carrier;Taşıyıcının devri, güneşin devrinin bu orana bölümüdür.;The speed of the carrier is the speed of the sun divided by this ratio.
+storyplanetary_1_planet;Planet rulmanı, planetin taşıyıcıya göre devriyle çalışır.;The planet bearing runs at the speed of the planet relative to the carrier.
+storyplanetary_2_title;Planetler yerine sığar mı?;Do the planets fit
+storyplanetary_2_text;Güneş, planet ve halka aynı eksende buluşmalıdır. Bunun için şu değer sıfır olmalıdır.;Sun, planet and ring must share one axis. For this the following value must be zero.
+storyplanetary_2_assembly;Planetler eşit aralıkla takılacaksa şu değer bir tam sayı olmalıdır. Yoksa son planet dişlerin arasına girmez.;If the planets are to sit at equal spacing, this value must be a whole number. Otherwise the last planet does not slip between the teeth.
+storyplanetary_2_centre;Güneş ile planetin eksenleri arasındaki uzaklık şöyledir.;The distance between the axes of sun and planet is as follows.
+storyplanetary_2_tip;Planetin dış çapı diş uçlarından ölçülür.;The outer diameter of a planet is measured at the tooth tips.
+storyplanetary_2_gap;Komşu iki planetin diş uçları arasında boşluk kalmalıdır. Taşıyıcının iki plakasını birleştiren direk de bu boşluktan geçer.;A gap must remain between the tooth tips of two neighbouring planets. The post that joins the two plates of the carrier also passes through this gap.
+storyplanetary_3_title;Bir planetin payına düşen kuvvet;The force on one planet
+storyplanetary_3_text;Güneşin torku planetlere bölünür. Gerçekte paylar tam eşit olmaz. Bunun etkisi, aşağıdaki gerilmelere yük paylaşımı katsayısı (K_γ) ile girer.;The torque of the sun is split among the planets. In reality the shares are not quite equal. The planet load sharing factor (K_γ) brings this into the stresses below.
+storyplanetary_3_speed;Çevre hızı, dişlerin taşıyıcıya göre hızıdır.;The pitch line speed is the speed of the teeth relative to the carrier.
+storyplanetary_u;büyük dişlinin diş sayısının küçüğününkine oranı;tooth count of the larger gear over that of the smaller
+storyplanetary_sp_title;Güneş ile planetin dişleri;The teeth of sun and planet
+storyplanetary_sp_text;Dişlerin değdiği dar şeritteki basınca temas gerilmesi denir. Eğriliklerin farkı, diş sayılarının oranıyla hesaba girer.;The pressure along the narrow strip where the teeth touch is called the contact stress. The ratio of the tooth counts brings in the difference of the curvatures.
+storyplanetary_sp_sigma;Z katsayıları dişin biçimini ve malzemesini hesaba katar. K katsayıları yükü büyütür, çünkü gerçek yük darbelidir ve dişlere eşit dağılmaz.;The Z factors account for the shape and the material of the teeth. The K factors raise the load, because the real load comes with shocks and is not shared evenly.
+storyplanetary_sp_S_H;Çukurlaşma, diş yüzeyinde zamanla açılan küçük çukurlardır. Çukurlaşma emniyet katsayısı, malzemenin dayandığı gerilmenin temas gerilmesine oranıdır. Zayıf olan dişli belirler.;Pitting means small pits that open in the tooth surface in time. The pitting safety factor is the stress the material can bear over the contact stress. The weaker gear decides it.
+storyplanetary_sp_S_H_st;Kısa süreli tork, anma torkunun K_st katıdır. Kısa sürdüğü için malzeme daha büyük bir gerilmeye dayanır.;The short-time torque is K_st times the rated one. Because it is short, the material bears a larger stress.
+storyplanetary_sp_root;Diş, dibinden tutulan kısa bir kiriş gibi eğilir. Y_FS katsayısı dişin biçimini ve diş dibinde yığılan gerilmeyi birlikte anlatır. Her dişli için önce diş dibi gerilmesi, sonra sürekli torktaki ve kısa süreli torktaki emniyet katsayısı yazar. Planetin dişi iki yöne de eğildiği için daha erken yorulur. Y_M katsayısı bunu hesaba katar.;A tooth bends like a short beam held at its root. The factor Y_FS holds both the shape of the tooth and the stress that piles up at the root. For each gear the root stress comes first, then the safety factor under the rated and under the short-time torque. A planet tooth bends both ways and tires sooner. The factor Y_M accounts for this.
+storyplanetary_pr_title;Planet ile halkanın dişleri;The teeth of planet and ring
+storyplanetary_pr_text;Aynı hesap planet ile halka için yinelenir. Halkanın dişleri içe bakar.;The same calculation is done for planet and ring. The teeth of the ring point inwards.
+storyplanetary_pr_sigma;Halkanın içbükey yüzeyi planeti sarar. Bu yüzden değme şeridi genişler ve temas gerilmesi düşer. Formülde bu, artı yerine eksi işaretiyle görünür.;The hollow surface of the ring wraps around the planet. The contact strip is therefore wider and the contact stress lower. In the formula this shows as a minus sign in place of the plus.
+storyplanetary_pr_S_H;Halka çoğu zaman daha yumuşak bir çelikten yapılır. Bu yüzden kendi sınır değeri vardır.;The ring is often made of a softer steel. It therefore has a limit value of its own.
+storyplanetary_pr_S_H_st;Kısa süreli torktaki emniyet katsayısı aynı yolla bulunur.;The safety factor under the short-time torque is found in the same way.
+storyplanetary_pr_root;Diş dibi gerilmesi ve emniyet katsayıları aynı sırayla yazar.;The root stress and the safety factors follow in the same order.
+storyplanetary_6_title;Planet rulmanı;The planet bearing
+storyplanetary_6_text;Her planet bir makaralı rulman üzerinde döner. Rulman planetin içindedir ve planetin deliği dış bilezik görevini görür. Bu yüzden rulmanın büyüklüğünü planetin çapı sınırlar.;Each planet turns on a roller bearing. The bearing sits inside the planet, and the bore of the planet is its outer ring. The diameter of the planet therefore limits the size of the bearing.
+storyplanetary_6_roller;Makara çapı, girilen orandan bulunur.;The roller diameter follows from the ratio entered.
+storyplanetary_6_rating;Dinamik yük sayısı (C), rulmanın bir milyon tur dayandığı yüktür.;The dynamic load rating (C) is the load under which the bearing lasts one million turns.
+storyplanetary_6_gear;Güneş de halka da planeti aynı yöne iter. Rulmana iki dişin kuvveti birden gelir.;Sun and ring push the planet the same way. The bearing takes the force of two teeth at once.
+storyplanetary_6_spin;Planet güneşin çevresinde döndüğü için dışa savrulur. Bu merkezkaç kuvvet de rulmanı yükler.;The planet travels around the sun and is thrown outwards. This centrifugal force loads the bearing too.
+storyplanetary_6_load;İki kuvvet birbirine diktir.;The two forces are at right angles.
+storyplanetary_6_life;L10 ömrü, aynı rulmanlardan yüzde 90’ının ulaştığı süredir. Önce torkun hep yüzde 100 olduğu varsayılır.;The L10 life is the time that 90 per cent of such bearings reach. First the torque is assumed to be at 100 per cent all the time.
+storyplanetary_6_mission;Gerçek uçuşta tork değişir. Görev profili, uçuşun bölümlerinin süresini ve torkunu verir. Her bölüm rulmanın ömründen bir pay harcar. Paylar toplanınca bütün görev için %s saat ömür çıkar.;In a real flight the torque varies. The mission profile gives the time and the torque of each part of the flight. Each part uses up a share of the bearing life. The shares together give a life of %s hours for the whole mission.
+storyplanetary_6_static;Kısa süreli torkta makaralar bileziğe iz bırakmamalıdır. Statik yük sayısı (C_0), kalıcı izin başladığı yüktür.;Under the short-time torque the rollers must not dent the rings. The static load rating (C_0) is the load at which a lasting mark begins.
+storyplanetary_7_title;Dayanım payı;The strength margin
+storyplanetary_7_text;Her emniyet katsayısı ve rulmanın ömrü, istenen en küçük değere bölünür. Dayanım payı bunların en küçüğüdür ve burada %s çıkar. 1’in altı yetersizdir.;Each safety factor and the bearing life are divided by their smallest allowed value. The strength margin is the smallest of these, here %s. Below 1 is not enough.
+storyplanetary_8_title;Dişler birbirine takılır mı?;Do the teeth catch on each other
+storyplanetary_8_text;Halkanın diş uçları, temel dairenin dışında kalmalıdır. Diş yanağının evolvent eğrisi bu dairede başlar.;The tooth tips of the ring must stay outside its base circle. The involute curve of the tooth flank starts at this circle.
+storyplanetary_8_sweep;Uygulama ayrıca dişlileri küçük adımlarla döndürür. Her adımda dişlerin üst üste binip binmediğine bakar.;The app also turns the gears in small steps. At each step it looks whether teeth overlap.
+storyplanetary_S_H_pass;Bu hesaba göre diş yüzeyinde çukurlaşma beklenmez.;By this calculation no pitting is expected on the tooth surface.
+storyplanetary_S_H_finding;Yüzeydeki basınç fazla. Dişlerde zamanla küçük çukurlar açılır, dişliler titrer ve gürültü yapar.;The pressure on the surface is too high. Small pits open in the teeth in time, and the gears vibrate and make noise.
+storyplanetary_S_H_next;Diş genişliğini, modülü ya da planet sayısını artır.;Raise the face width, the module or the number of planets.
+storyplanetary_S_F_pass;Bu hesaba göre diş dibi sürekli yükte çatlamaz.;By this calculation the tooth root does not crack under the continuous load.
+storyplanetary_S_F_finding;Diş dibindeki gerilme fazla. Diş zamanla dibinden çatlar ve kırılır.;The stress at the tooth root is too high. The tooth cracks at its root in time and breaks off.
+storyplanetary_S_F_next;Modülü artır. Diş genişliğini artırmak da yardımcı olur.;Raise the module. A larger face width also helps.
+storyplanetary_S_H_st_pass;Yüzey, kısa süreli torku da taşır.;The surface also carries the short-time torque.
+storyplanetary_S_H_st_finding;Kısa süreli tork yüzeyi ezer ve kalıcı iz bırakır.;The short-time torque crushes the surface and leaves lasting marks.
+storyplanetary_S_H_st_next;Diş genişliğini ya da modülü artır. Kısa süreli torku sınırlamak da yardımcı olur.;Raise the face width or the module. Limiting the short-time torque also helps.
+storyplanetary_S_F_st_pass;Diş dibi, kısa süreli torku da taşır.;The tooth root also carries the short-time torque.
+storyplanetary_S_F_st_finding;Diş, kısa süreli torkta dibinden kırılabilir.;The tooth can break at its root under the short-time torque.
+storyplanetary_S_F_st_next;Modülü artır. Kısa süreli torku sınırlamak da yardımcı olur.;Raise the module. Limiting the short-time torque also helps.
+storyplanetary_life_pass;Planet rulmanı istenen süreden uzun dayanır.;The planet bearing lasts longer than asked.
+storyplanetary_life_finding;Planet rulmanı istenen süreden önce yorulur. Rulman bozulursa bütün kademe durur.;The planet bearing tires before the time asked for. If it fails, the whole stage stops.
+storyplanetary_life_next;Diş genişliğini artır, rulman da uzar. Daha çok planet, rulman başına düşen yükü azaltır.;Raise the face width, which also makes the bearing longer. More planets lower the load on each bearing.
+storyplanetary_static_pass;Rulman, kısa süreli torkta kalıcı iz almaz.;The bearing takes no lasting mark under the short-time torque.
+storyplanetary_static_finding;Kısa süreli tork, makaraları bileziğe bastırıp iz bırakabilir. İzli rulman titrer ve erken bozulur.;The short-time torque can press the rollers into the rings and leave marks. A marked bearing vibrates and fails early.
+storyplanetary_static_next;Diş genişliğini artır ya da kısa süreli torku azalt.;Raise the face width or reduce the short-time torque.
+storyplanetary_assembly_pass;Planetler eşit aralıkla takılabilir.;The planets can be fitted at equal spacing.
+storyplanetary_assembly_finding;Planetler eşit aralıkla takılamaz. Son planet dişlerin arasına girmez.;The planets cannot be fitted at equal spacing. The last one does not slip between the teeth.
+storyplanetary_assembly_next;Planet sayısını ya da diş sayılarını değiştir. İki diş sayısının toplamı planet sayısına tam bölünmelidir.;Change the number of planets or the tooth counts. The sum of the two tooth counts must divide evenly by the number of planets.
+storyplanetary_coaxial_pass;Güneş, planet ve halka aynı eksende buluşur.;Sun, planet and ring share one axis.
+storyplanetary_coaxial_finding;Bu diş sayılarıyla güneş ile halka aynı eksende olamaz. Bu kademe kurulamaz.;With these tooth counts sun and ring cannot share one axis. This stage cannot be built.
+storyplanetary_coaxial_next;Halkanın diş sayısını, güneşin diş sayısı artı planetinkinin iki katı yap.;Make the tooth count of the ring equal to that of the sun plus twice that of the planet.
+storyplanetary_gap_pass;Komşu planetler birbirine değmez.;Neighbouring planets do not touch.
+storyplanetary_gap_finding;Komşu planetlerin diş uçları birbirine çok yakın ya da iç içedir.;The tooth tips of neighbouring planets are too close or overlap.
+storyplanetary_gap_next;Planet sayısını azalt.;Reduce the number of planets.
+storyplanetary_post_pass;Taşıyıcının direğine yer kalır.;There is room for the post of the carrier.
+storyplanetary_post_finding;Planetlerin arasında taşıyıcı direğine yer kalmaz. Direk incelirse taşıyıcı burulur ve yük dişlere eşit dağılmaz.;There is no room between the planets for the post of the carrier. With a thin post the carrier twists, and the load is not spread evenly on the teeth.
+storyplanetary_post_next;Planet sayısını azalt ya da modülü artır.;Reduce the number of planets or raise the module.
+storyplanetary_undercut_pass;Kesici, dişin dibini oymaz.;The cutter does not hollow out the root of the tooth.
+storyplanetary_undercut_finding;Diş sayısı az. Kesici, dişin dibini oyar ve dişi zayıflatır.;The tooth count is low. The cutter hollows out the root and weakens the tooth.
+storyplanetary_undercut_next;Bu dişlinin diş sayısını artır.;Raise the number of teeth of this gear.
+storyplanetary_ringtip_pass;Halkanın diş uçları temel dairenin dışındadır.;The tooth tips of the ring lie outside its base circle.
+storyplanetary_ringtip_finding;Halkanın diş uçları temel dairenin içine taşar. Dişler orada düzgün kavramaz.;The tooth tips of the ring reach inside its base circle. The teeth do not mesh properly there.
+storyplanetary_ringtip_next;Halkanın diş ucu çapını artır.;Raise the tip diameter of the ring.
+storyplanetary_ringroot_pass;Halkanın diş ucu, planetin diş dibine sürtmez.;The tip of the ring does not rub on the root of the planet.
+storyplanetary_ringroot_finding;Halkanın diş ucu, planetin diş dibi yuvarlatmasına sürter. Dişler aşınır ve ısınır.;The tip of the ring rubs on the root fillet of the planet. The teeth wear and heat up.
+storyplanetary_ringroot_next;Halkanın dişlerini kısalt: diş ucu çapını artır.;Shorten the teeth of the ring: raise its tip diameter.
+storyplanetary_sweep_pass;Dişliler bir tam kavrama boyunca döndürüldü ve hiçbir diş üst üste binmedi.;The gears were turned through a full mesh, and no teeth overlapped.
+storyplanetary_sweep_finding;Dönerken dişler üst üste biner. Gerçekte bu, dişlerin birbirine çarpması demektir.;Teeth overlap as they turn. In reality this means that the teeth strike each other.
+storyplanetary_sweep_next;Diş sayılarını değiştir ya da halkanın diş ucu çapını artır.;Change the tooth counts or raise the tip diameter of the ring.
+storyplanetary_rim_pass;Planetin dişlerinin altındaki jant yeterince kalındır.;The rim under the teeth of the planet is thick enough.
+storyplanetary_rim_finding;Jant çok ince. Çatlak dişte kalmaz, janttan geçer ve planet parçalanabilir.;The rim is too thin. A crack does not stay in the tooth but runs through the rim, and the planet can burst.
+storyplanetary_rim_next;Jant kalınlığını artır.;Raise the rim thickness.
+storyplanetary_v_pass;Çevre hızı izin verilen değerin altındadır.;The pitch line speed is below the allowed value.
+storyplanetary_v_finding;Dişler çok hızlı döner. Titreşim, hava sürtünmesi ve ısı hızla artar.;The teeth run very fast. Vibration, windage and heat grow quickly.
+storyplanetary_v_next;Modülü ya da güneşin devrini azalt.;Reduce the module or the speed of the sun.
+storyplanetary_limit_1;Taşıyıcının ve planet pimlerinin esnemesi bu hesapta yoktur. Esneme, yükün diş genişliği boyunca eşit dağılmasını bozar. Bunu taşıyıcının sonlu eleman hesabı inceler.;The bending of the carrier and of the planet pins is not in this calculation. It upsets the even spread of the load across the teeth. The finite element analysis of the carrier looks at it.
+storyplanetary_limit_2;Yük, titreşim ve dağılım katsayıları (K) girdidir. Bu katsayılar küçük seçilirse sonuç gerçekte olduğundan iyi çıkar.;The factors for load, vibration and spread (K) are inputs. If they are chosen too small, the result looks better than it is.

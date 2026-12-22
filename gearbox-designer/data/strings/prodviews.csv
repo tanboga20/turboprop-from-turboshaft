@@ -1,0 +1,134 @@
+id;tr;en
+prodviews_tab_steps;Adımlar;Steps
+prodviews_tab_blank;Ham parça;Blank
+prodviews_tab_checks;Kontroller;Checks
+prodviews_tab_plan;Muayene planı;Inspection plan
+prodviews_stage_raw;Ham parça;Blank
+prodviews_stage_soft;Çelik yumuşakken;While the metal is soft
+prodviews_stage_heat;Isıl işlem;Heat treatment
+prodviews_stage_hard;Çelik sertleştikten sonra;After hardening
+prodviews_stage_check;Kontrol;Checks
+prodviews_stage_finish;Bitirme;Finishing
+prodviews_about;yaklaşık %s;about %s
+prodviews_at_most;en çok %s;at most %s
+prodviews_at_least;en az %s;at least %s
+prodviews_route_up;Yukarı;Up
+prodviews_route_up_tip;Seçili adımı bir sıra öne alır.;Moves the chosen step one place earlier.
+prodviews_route_down;Aşağı;Down
+prodviews_route_down_tip;Seçili adımı bir sıra sonraya alır.;Moves the chosen step one place later.
+prodviews_route_remove;Adımı çıkar;Remove step
+prodviews_route_remove_tip;Seçili adımı rotadan çıkarır. Uygulama, onsuz yapılamayan bir adım kalırsa seni uyarır.;Takes the chosen step out of the route. The app warns you if a step is left that cannot be done without it.
+prodviews_route_add;Adım ekle;Add step
+prodviews_route_add_tip;Listeden seçtiğin işlemi, seçili adımın arkasına ekler. Seçili adım yoksa en sona ekler.;Adds the operation chosen in the list behind the chosen step. Without a chosen step it goes to the end.
+prodviews_route_add_list;Eklenecek işlem;Operation to add
+prodviews_route_restore;Değişiklikleri geri al;Undo changes
+prodviews_route_restore_tip;Bu parçanın rotasını uygulamanın kurduğu haline döndürür.;Puts the route of this part back to the one the app made.
+prodviews_route_choose;Önce listeden bir adıma tıkla.;Click a step in the list first.
+prodviews_route_added;Adım eklendi.;The step was added.
+prodviews_route_removed;Adım çıkarıldı. Aşağıdaki “Yapılmayan işlemler” bölümünde görünür.;The step was removed. It shows under “Operations left out” below.
+prodviews_route_moved;Adım taşındı. Bu sıra yapılabilir.;The step was moved. This order can be made.
+prodviews_route_moved_wrong;Adım taşındı ama bu sırayla yapılamaz. Nedeni adımın altında kırmızı yazar.;The step was moved, but it cannot be done in this order. The reason stands in red under the step.
+prodviews_route_restored;Rota, uygulamanın kurduğu haline döndü.;The route is back to the one the app made.
+prodviews_route_outside;dışarıda yapılır;done outside
+prodviews_route_no_time;süresi bilinmiyor;time not known
+prodviews_route_yours;senin değişikliğin;your change
+prodviews_route_gate;Adım ne zaman tamam?;When is the step done?
+prodviews_route_spec;Şartname:;Specification:
+prodviews_route_left;Yapılmayan işlemler;Operations left out
+prodviews_route_head;%s adım var, sırası doğru;Steps: %s, the order is right
+prodviews_route_head_bad;%s adım var, %s yerde sıra yanlış;Steps: %s, the order is wrong in places (%s)
+prodviews_route_head_none;Bu parça için rota kurulamadı;No route could be made for this part
+prodviews_route_text;Yapım “%s” ile başlar ve “%s” ile biter.;The work starts with “%s” and ends with “%s”.
+prodviews_route_text_bought;Bu parçayı atölye yapmaz, hazır alınır. Gelen parçanın ölçüleri kontrol edilir.;The workshop does not make this part, it is bought. The sizes of the delivered part are checked.
+prodviews_route_time;Bir parça yaklaşık %s sürer. Bunun fırında geçen bölümü %s.;One piece takes about %s. Of this, %s are in the furnace.
+prodviews_route_helix;Helis düzeltmesi (µm);Helix correction (µm)
+prodviews_route_helix_tip;Taşıyıcı yük altında burulur ve planetleri biraz eğer. Dişler bu eğikliği karşılayacak kadar eğik taşlanır. Bilmiyorsan boş bırak.;The carrier twists under load and tilts the planets a little. The teeth are ground with a slope that makes up for it. Leave it empty if you do not know it.
+prodviews_route_helix_take;Hesaptan al;Take from the calculation
+prodviews_route_helix_take_tip;“Planet taşıyıcı (FEA)” sayfasında yaptığın son hesabın değerini alır.;Takes the value of your last calculation on the page “Planet carrier (FEA)”.
+prodviews_route_helix_note;Boşsa rota bu değeri “verilmedi” diye gösterir.;If it is empty, the route shows this value as not given.
+prodviews_route_helix_bad;Helis düzeltmesi 0 ile 500 µm arasında bir sayı olmalı.;The helix correction must be a number between 0 and 500 µm.
+prodviews_route_helix_none;Alınacak bir değer yok. Önce “Planet taşıyıcı (FEA)” sayfasında hesap yap.;There is no value to take. Calculate on the page “Planet carrier (FEA)” first.
+prodviews_route_helix_taken;Helis düzeltmesi %s µm olarak alındı.;The helix correction was taken as %s µm.
+prodviews_blank_forged;Ham parça dövülür: kızgın çelik, parçanın kaba biçimine preslenir.;The blank is forged: hot steel is pressed into the rough shape of the part.
+prodviews_blank_bar;Ham parça, hazır bir çelik çubuktan kesilir.;The blank is cut from a ready steel bar.
+prodviews_blank_casting;Ham parça dökülür: erimiş alüminyum, parçanın biçimindeki bir kalıba akıtılır.;The blank is cast: molten aluminium is poured into a mould with the shape of the part.
+prodviews_blank_bought;Bu parça hazır alınır. Atölye onu işlemez.;This part is bought. The workshop does not machine it.
+prodviews_blank_mass;Ham parça %s kg, bitmiş parça %s kg. Aradaki %s kg talaş olur, yani ham parçanın %%%s kadarı.;The blank has %s kg, the finished part %s kg. The %s kg between them become chips, which is %s%% of the blank.
+prodviews_blank_source;İşleme için bırakılan fazlalığın kaynağı:;Source of the metal left for machining:
+prodviews_blank_legend_blank;ham parça;blank
+prodviews_blank_legend_part;bitmiş parça;finished part
+prodviews_route_guide_1;1. Soldan bir parça seç. Sağda onun yapım adımları açılır. Adımlar altı evreye ayrılır. İlki ham parça, sonuncusu bitirmedir.;1. Choose a part at the left. The steps that make it open at the right. They are grouped into six phases. The first is the blank, the last the finishing.
+prodviews_route_guide_2;2. Her adımda ne yapıldığını, hangi tezgâhta yapıldığını ve neden gerektiğini oku. “Adım ne zaman tamam?” satırı, sonraki adıma geçmeden önce neyin doğru olması gerektiğini söyler.;2. Read in every step what is done, on which machine and why it is needed. The line “When is the step done?” tells what must be right before the next step.
+prodviews_route_guide_3;3. En alttaki “Yapılmayan işlemler” bölümüne bak. Beklediğin bir işlem orada olabilir, nedeni yanında yazar.;3. Look at “Operations left out” at the bottom. An operation you expected may be there, with the reason beside it.
+prodviews_route_guide_4;4. Rotayı denemek için bir adıma tıkla ve “Yukarı” ya da “Aşağı” düğmesine bas. Örneğin taşlamayı sementasyonun önüne al. Uygulama nedenini kırmızı yazar.;4. To try the route, click a step and press “Up” or “Down”. For example put the grinding before the carburizing. The app writes in red why this does not work.
+prodviews_route_guide_5;5. “Ham parça” sekmesinde parçanın nasıl bir ham parçadan işlendiğini ve ne kadarının talaş olduğunu görürsün.;5. The tab “Blank” shows what the part is machined from and how much of it becomes chips.
+prodviews_route_cov_1_item;İşlemler, sıraları ve nedenleri;The operations, their order and reasons
+prodviews_route_cov_1_reason;Kurallar T700 örneğinin rotalarından ve yayımlanmış kaynaklardan gelir.;The rules come from the routes of the T700 example and from published sources.
+prodviews_route_cov_2_item;Değiştirilen bir sıranın yapılabilir olması;Whether a changed order can be made
+prodviews_route_cov_2_reason;Örnek: dişler sementasyondan önce açılır, sertleştikten sonra taşlanır.;Example: teeth are cut before carburizing and ground after hardening.
+prodviews_route_cov_3_item;Süreler;Times
+prodviews_route_cov_3_reason;Süreler kaba tahmindir. Hazırlık ve yükleme süreleri uygulamanın varsayımıdır. Atölyenin kendi süreleri “Maliyet ve süre” sayfasında girilir.;The times are rough estimates. Set-up and loading times are assumptions of the app. The times of the workshop are entered on the page “Cost and time”.
+prodviews_route_cov_4_item;Dövme ham parçanın biçimi;Shape of a forged blank
+prodviews_route_cov_4_reason;Ham parçanın, bitmiş parçanın çap basamaklarını izlediği varsayılır. Kalıp eğimi ve çapak hesaba katılmaz. Gerçek biçimi dövmeci belirler.;The blank is assumed to follow the steps of the finished part. The draft and the flash of the die are not counted. The forge decides the real shape.
+prodviews_route_cov_5_item;Kesme değerleri ve tezgâh programı;Cutting data and machine program
+prodviews_route_cov_5_reason;Bunları atölye seçer. Uygulama yalnız süre için genel kesme değerleri kullanır.;The workshop chooses them. The app uses general cutting data for the time alone.
+prodviews_dfm_line;Her satır bir kuraldır. “Kanıt” sütunu, parçanın kendi ölçüsünü ve kuralın sınırını yan yana verir.;Every line is a rule. The column “Evidence” gives the size of the part beside the limit of the rule.
+prodviews_dfm_line_all;Her kart bir uyarıdır. Üstünde sorun, altında yapabileceğin şey yazar.;Every card is a warning. It gives the problem first, then what you can do.
+prodviews_dfm_good;Bu parça planlandığı gibi yapılabilir;This part can be made as planned
+prodviews_dfm_bad;%s kontrol uygun değil;Failed checks: %s
+prodviews_dfm_open;Uygun olmayan bir şey yok, %s kontrol değerlendirilemedi;Nothing failed, checks not evaluated: %s
+prodviews_dfm_none;Bu parça için kontrol yapılamadı;No check could be made for this part
+prodviews_dfm_none_text;Parçanın üretim planı çıkarılamadı. Nedeni “Üretim rotası” sayfasında yazar.;The production plan of the part could not be worked out. The page “Manufacturing route” gives the reason.
+prodviews_dfm_bought;Bu parça hazır alınır;This part is bought
+prodviews_dfm_bought_text;İmalat kontrolleri yalnız atölyede yapılan parçalar içindir.;The checks of manufacture are only for parts made in the workshop.
+prodviews_dfm_text;%s kontrol uygun, %s uygun değil, %s değerlendirilemedi.;Checks passed %s, failed %s, not evaluated %s.
+prodviews_dfm_all_good;%s parçanın hiçbirinde uyarı yok;No warning on any of the parts (%s)
+prodviews_dfm_all_bad;%s parçada %s uyarı var;Parts with warnings: %s (warnings in all %s)
+prodviews_dfm_all_text;Burada bütün üretim sayfalarının uyarıları bir arada durur. Bir uyarıya tıklarsan düzeltebileceğin sayfa açılır. Bir parçanın bütün kontrollerini görmek için onu soldan seç.;The warnings of every production page stand together here. Click a warning to open the page where you can correct it. Choose a part at the left to see all of its checks.
+prodviews_dfm_version;Kural dosyasının sürümü %s. İçinde %s kural var. Bir parçada yalnız ona uyan kurallar denenir.;Version of the rule file: %s. It holds %s rules. Only the rules that suit a part are tried on it.
+prodviews_dfm_guide_1;1. “Bütün parçalar” satırında uyarı var mı, bak. Uyarı yoksa parçaların hepsi bilinen sınırların içindedir.;1. Look at “All parts” for warnings. If there are none, all parts are inside the known limits.
+prodviews_dfm_guide_2;2. Bir uyarıya tıkla. Uygulama parçayı ve onu değiştirebileceğin sayfayı açar.;2. Click a warning. The app opens the part and the page where you can change it.
+prodviews_dfm_guide_3;3. Soldan bir parça seç ve tablosunu oku. Yeşil satır uygundur. Kırmızı satırda “Ne yapmalı?” sütununa bak.;3. Choose a part at the left and read its table. A green line has passed. On a red line look at the column “What to do?”.
+prodviews_dfm_guide_4;4. Sarı satır uygun sayılmaz. Uygulama o konuda bir şeyi bilmiyordur, örneğin rulman daha seçilmemiştir.;4. An amber line does not count as passed. The app lacks something there, for example a bearing that is not selected.
+prodviews_dfm_guide_5;“Doğrulanmamış sınır” sözünü görürsen dikkat et. O sınır bir belgeden değil, uygulamanın varsayımından gelir.;Take care where you see the words “unverified limit”. That limit comes from an assumption of the app, not from a document.
+prodviews_dfm_cov_1_item;Dişliler: jant, genişlik, alttan kesilme, diş ucu ve kesicinin çıkış yeri;Gears: rim, width, undercut, tooth tip and run-out of the cutter
+prodviews_dfm_cov_1_reason;Ölçüler parça modelinden okunur. Her sınırın kaynağı satırında yazar.;The sizes are read from the part model. The source of every limit stands in its line.
+prodviews_dfm_cov_2_item;Miller, pimler, taşıyıcı ve gövde: delik derinliği, boyun çapa oranı, et kalınlığı, cıvata yerleri;Shafts, pins, carrier and housing: depth of bores, length to diameter, wall thickness, places of bolts
+prodviews_dfm_cov_2_reason;Ölçüler parça modelinden okunur. Her sınırın kaynağı satırında yazar.;The sizes are read from the part model. The source of every limit stands in its line.
+prodviews_dfm_cov_3_item;Rulmanın dayandığı omuzlar;Shoulders the bearings rest on
+prodviews_dfm_cov_3_reason;Sınır, seçilen rulmanın pahından gelir. Rulman seçilmediyse kontrol değerlendirilmez.;The limit comes from the chamfer of the selected bearing. Without a selected bearing the check is not evaluated.
+prodviews_dfm_cov_4_item;Dövme ve döküm kalıbı;Forging die and casting mould
+prodviews_dfm_cov_4_reason;Kalıp eğimi, besleyici ve çekme payı kontrol edilmez. Bunlar kalıbı yapanın işidir.;Draft, risers and shrinkage are not checked. They are the work of the die or pattern maker.
+prodviews_dfm_cov_5_item;Kama dişleri, keçe kanalları ve vida dişleri;Spline teeth, seal grooves and threads
+prodviews_dfm_cov_5_reason;Parça modelinde bunlar yoktur, bu yüzden kontrol edilmez.;The part model does not have them, so they are not checked.
+prodviews_insp_class;Dişlerin doğruluk sınıfı (ISO 1328-1);Accuracy class of the teeth (ISO 1328-1)
+prodviews_insp_class_tip;Sınıf 1 en hassas, sınıf 11 en kaba dişlidir. Tasarımın hesapları yaklaşık 4. sınıfa göredir. Daha kaba bir sınıf seçersen uygulama seni uyarır.;Class 1 is the finest gear, class 11 the coarsest. The calculations of the design assume about class 4. If you choose a coarser class, the app warns you.
+prodviews_insp_class_drawing;Teknik resim kurallarının sınıfı;Class of the drawing rules
+prodviews_insp_class_k;Sınıf %s;Class %s
+prodviews_insp_group;Gösterilen konu;Subject shown
+prodviews_insp_all;Hepsi;All
+prodviews_insp_col_what;Ölçülen;What is measured
+prodviews_insp_col_allowed;İzin verilen;Allowed
+prodviews_insp_col_how;Yöntem ve adet;Method and number
+prodviews_insp_col_why;Neden;Reason
+prodviews_insp_no_trace;iz olmamalı;no trace
+prodviews_insp_head;%s ölçüm ve kontrol var;Measurements and checks: %s
+prodviews_insp_bad;%s kontrol var, %s tanesi tasarıma uymuyor;Checks: %s (not in line with the design %s)
+prodviews_insp_none;Bu parça için muayene planı yok;There is no inspection plan for this part
+prodviews_insp_none_text;Parçanın üretim planı çıkarılamadı. Nedeni “Üretim rotası” sayfasında yazar.;The production plan of the part could not be worked out. The page “Manufacturing route” gives the reason.
+prodviews_insp_text;Kontroller, rotadaki sırayla yazılıdır.;The checks stand in the order of the route.
+prodviews_insp_open;%s satırın sınırı bilinmiyor. Bu satırlar uygun sayılmaz.;Lines without a known limit: %s. They do not count as passed.
+prodviews_insp_guide_1;1. Soldan bir parça seç. O parçada nelerin ölçüldüğü sağda, rotadaki sırayla yazar.;1. Choose a part at the left. What is measured on it stands at the right, in the order of the route.
+prodviews_insp_guide_2;2. “İzin verilen” değer, ölçülen değerin hangi aralıkta olması gerektiğini söyler. Çatlak kontrolünde sayı yoktur, hiçbir iz görünmemelidir. Çizgi varsa sınır bilinmiyordur.;2. The value “Allowed” tells in which range the measured value must lie. A crack test has no number, no trace may show. A dash means the limit is not known.
+prodviews_insp_guide_3;3. Bir dişlide doğruluk sınıfını değiştir ve toleransların nasıl büyüdüğüne bak. İki sınıf kaba, yaklaşık iki kat tolerans demektir.;3. On a gear, change the accuracy class and watch the tolerances grow. Two classes coarser means about twice the tolerance.
+prodviews_insp_guide_4;4. “Değerlendirilemedi” yazan satırları oku. Uygulama orada bir sınırı bilmiyor. Neyi seçmen ya da girmen gerektiği “Neden” başlığında yazar.;4. Read the lines that say “Not evaluated”. The app does not know a limit there. The entry “Reason” tells what you have to select or enter.
+prodviews_insp_cov_1_item;Dişlerin hatve, profil, helis ve salgı sapmaları;Pitch, profile, helix and run-out deviations of the teeth
+prodviews_insp_cov_1_reason;Toleranslar ISO 1328-1’in bağıntılarıyla hesaplanır.;The tolerances are calculated with the formulas of ISO 1328-1.
+prodviews_insp_cov_2_item;Sertlik, sertleşme derinliği ve çatlak kontrolü;Hardness, case depth and crack tests
+prodviews_insp_cov_2_reason;Sınırlar parçanın ısıl işleminden gelir.;The limits come from the heat treatment of the part.
+prodviews_insp_cov_3_item;Geçmeler, geometrik toleranslar ve yüzey pürüzlülüğü;Fits, geometric tolerances and surface roughness
+prodviews_insp_cov_3_reason;Uygulamanın teknik resim kurallarından gelirler. Bir resimde elle yapılan değişiklik bu plana geçmez.;They come from the drawing rules of the app. A change made by hand on a drawing does not reach this plan.
+prodviews_insp_cov_4_item;Diş kalınlığı;Tooth thickness
+prodviews_insp_cov_4_reason;Tasarım diş kalınlığına tolerans vermez. Sınırı bu yüzden bilinmez.;The design gives no tolerance for the tooth thickness. Its limit is therefore not known.
+prodviews_insp_cov_5_item;Ölçü aletlerinin belirsizliği;Uncertainty of the measuring instruments
+prodviews_insp_cov_5_reason;Hesaba katılmaz. Kalite bölümü, toleransa uygun aleti kendisi seçer.;It is not counted. The quality department chooses the instrument that suits the tolerance.

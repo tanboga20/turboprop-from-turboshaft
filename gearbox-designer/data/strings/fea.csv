@@ -1,0 +1,17 @@
+id;tr;en
+fea_fe06_xlabel;Hız [%];Speed [%]
+fea_fe06_ylabel;Frekans [Hz];Frequency [Hz]
+fea_fe06_legend1;Gövde (çember dişli kütle katmanı, flanş ankastre);Case (ring gear as mass layer, flange clamped)
+fea_fe06_legend2;Planet;Planet
+fea_fe06_legend3;Kavrama frekansı 1×;Mesh frequency 1×
+fea_fe06_legend4;Kavrama frekansı 2×;Mesh frequency 2×
+fea_fe06_legend5;Kavrama frekansı 3×;Mesh frequency 3×
+fea_fe06_legend6;Kavrama bantları (%90–101 hız, iki yana %10 pay);Mesh bands (90–101 % speed, 10 % margin each side)
+fea_fe06_legend7;Sürekli hız aralığı (%90–101);Steady speed range (90–101 %)
+fea_fe10_xlabel;Düğüm çapı sayısı n;Number of nodal diameters n
+fea_fe10_ylabel;Frekans [Hz];Frequency [Hz]
+fea_fe10_legend1;Düzlem dışı mod;Out-of-plane mode
+fea_fe10_legend2;Düzlem içi mod;In-plane mode
+fea_fe10_legend3;1× bandındaki aile;Family in the 1× band
+fea_fe10_legend4;1× kavrama bandı (± n × 103,3 Hz);1× mesh band (± n × 103.3 Hz)
+fea_fe10_legend5;Adım 2.8 3B model (karşılaştırma);Step 2.8 3-D model (comparison)

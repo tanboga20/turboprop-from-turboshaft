@@ -1,0 +1,7 @@
+id;tr;en
+ui_card_title;Seçilen tasarım;Chosen design
+ui_card_none_title;Henüz hesap yok;No calculation yet
+ui_card_none_note;“Motor ve görev” sayfasında üç adımı tamamla ve Hesapla düğmesine bas. Seçilen tasarım burada görünür.;Complete the three steps on the “Engine and mission” page and press Calculate. The chosen design appears here.
+ui_card_fail_title;Bu girdilerle tasarım çıkmadı;These inputs gave no design
+ui_card_note;Bu bir ön tasarımdır ve kütlesi kabaca hesaplanır. Her adımın formülünü ve kaynağını “Hesap adımları” sayfasında bulabilirsin.;This is a preliminary design, and its mass is a rough calculation. You find the formula and the source of every step on the “Calculation steps” page.
+ui_card_groups;Uygulama her grup için ayrı bir tasarım seçer. Planetli düzenlerde grup, planet sayısıdır (N). Yeşil satır, bunların arasından seçilen tasarımdır.;The app chooses a separate design for each group. In arrangements with planets a group is a planet count (N). The green row is the design chosen among them.

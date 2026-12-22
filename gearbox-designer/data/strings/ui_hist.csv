@@ -1,0 +1,20 @@
+id;tr;en
+ui_hist_intro;"Son 50 hesap, en yenisi üstte. Girdileri ve özetleri bu bilgisayarda saklanır; tam sonucu yalnız bu oturumun hesaplarında vardır, daha önceki bir hesap gösterilmek için yeniden hesaplanır.";"The last 50 runs, newest first. Their inputs and summaries are kept on this computer; the full result is held only for the runs of this session, and an earlier run is computed again to be shown."
+ui_hist_col_no;No.;No.
+ui_hist_col_time;Zaman;Time
+ui_hist_col_inputs;Girdiler (güç · devirler · oran);Inputs (power · speeds · ratio)
+ui_hist_col_arch;Mimari;Architecture
+ui_hist_col_teeth;Diş sayıları;Tooth counts
+ui_hist_col_n;N;N
+ui_hist_col_mass;Kütle [kg];Mass [kg]
+ui_hist_col_state;Durum;State
+ui_hist_load;Girdileri yükle;Load inputs
+ui_hist_show;Sonucu göster;Show result
+ui_hist_delete;Sil;Delete
+ui_hist_clear;Geçmişi temizle;Clear history
+ui_hist_ok;Tasarım bulundu;Design found
+ui_hist_failed;Tasarım yok;No design
+ui_hist_forced;zorlanan;forced
+ui_hist_auto;otomatik;automatic
+ui_hist_flat;%s kW (flat rating %%%s);%s kW (flat rated %s %%)
+ui_hist_note_input;Geçmişteki hesabın “%s” girdisi bu sürümde yok ve atlandı.;The input “%s” of the run is not in this version and was left out.

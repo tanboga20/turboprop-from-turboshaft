@@ -1,0 +1,32 @@
+id;tr;en
+mass_heading;Montajlı kütle tahmini;Estimate of the installed mass
+mass_label_rough;Montajlı kütle, kaba tahmin;Installed mass, rough estimate
+mass_label;Montajlı kütle, tahmin;Installed mass, estimate
+mass_value_band;yaklaşık %s kg (%s–%s kg arasında);about %s kg (between %s and %s kg)
+mass_value_single;yaklaşık %s kg (aralık verilemedi);about %s kg (no range given)
+mass_note_core;Montajlı kütle, dişli kutusunun yağ donanımı, bağlantı parçaları ve aksesuar tahrikleriyle birlikte kütlesidir. Buradaki değer kaba bir tahmindir: hesaplanan kütlenin (%s kg) %s katı. Düzenler sıralanırken montajlı kütle değil, hesaplanan kütle kullanılır.;The installed mass is the mass of the gearbox with its oil hardware, fasteners and accessory drives. The value here is a rough estimate: the calculated mass (%s kg) times %s. The arrangements are ranked by the calculated mass, not by the installed mass.
+mass_note_one;Bu katsayı tek bir örnekten gelir. T700 motoru için ayrıntılı tasarlanan dişli kutusu %s kg çıktı. Uygulamanın aynı görev için bulduğu tasarım ise %s kg. İki tasarımın diş sayıları farklıdır ama ikisi de M1 düzenindedir. Katsayının diğer düzenlerde de geçerli olduğu uygulamanın varsayımıdır. Örnekteki dişli kutusunun kütlesinde giriş tahriki, yağ soğutucusu ve yağ deposu yoktur. Bu yüzden montajlı kütle tahmini de bunları içermez.;This factor comes from a single example. The gearbox designed in detail for the T700 engine came out at %s kg. The design the app found for the same duty is %s kg. The two designs have different tooth counts, but both are in arrangement M1. That the factor also holds for the other arrangements is an assumption of the app. The mass of the example gearbox leaves out the input drive, the oil cooler and the oil tank. The estimate of the installed mass therefore does not include them either.
+mass_note_mean;Bu katsayı, karşılaştırılabilen %s dişli kutusundaki oranların geometrik ortalamasıdır.;This factor is the geometric mean of the ratios of %s comparable gearboxes.
+mass_note_measured;Katsayının dayandığı ölçülmüş dişli kutusu sayısı: %s.;Number of measured gearboxes behind the factor: %s.
+mass_note_rough;Sonuç bu yüzden kabadır.;The result is therefore rough.
+mass_note_band;Verilen aralık, bu tahmini ve yayımlanmış %s kütle bağıntısının sonuçlarını kapsar. Bağıntılar anma gücünde ve aynı devirlerde hesaplanır. Başka dişli kutularından çıkarıldıkları için aralığın alt ucu hesaplanan kütlenin altına inebilir. Tasarım anma torkundan büyük bir tork sınırına göre boyutlandırıldıysa bağıntıların verdiğinden ağır olur.;The range given covers this estimate and the results of %s published mass relations. The relations are calculated at the rated power and the same speeds. They come from other gearboxes. The lower end of the range can therefore fall below the calculated mass. A design sized for a torque limit above the rated torque is heavier than these relations say.
+mass_note_noband;Bu güç ve devirler için geçerli bir kütle bağıntısı yayımlanmamıştır. Bu yüzden bir aralık verilmez.;No mass relation has been published for this power and these speeds. No range is therefore given.
+mass_methods;Yayımlanmış kütle bağıntıları;Published mass relations
+mass_anchors;Bilinen dişli kutusu kütleleri;Known gearbox masses
+mass_method_line;%s: %s kg, %s. Kaynak: %s.;%s: %s kg, %s. Source: %s.
+mass_method_nan;%s: hesaplanamadı, %s. Kaynak: %s.;%s: not calculated, %s. Source: %s.
+mass_in_range;aralığa katıldı;included in the range
+mass_anchor_line;%s: %s kg (%s). Güç %s kW, devirler %s/%s rpm, tork %s N·m. İçindekiler: %s. Kullanımı: %s. Kaynak: %s.;%s: %s kg (%s). Power %s kW, speeds %s/%s rpm, torque %s N·m. Contents: %s. Use: %s. Source: %s.
+mass_kind_measured;ölçülmüş;measured
+mass_kind_design;tasarım;design
+mass_kind_derived;türetilmiş;derived
+mass_kind_bound;üst sınır;upper bound
+mass_rel_wate2;WATE-2 bağıntısı (uçak dişli kutuları);WATE-2 relation (aircraft gearboxes)
+mass_rel_nnep;NNEP pervane bağıntısı (turboprop dişli kutuları);NNEP propeller relation (turboprop gearboxes)
+mass_rel_afdd00;AFDD00 bağıntısı (helikopter aktarma organları, rotor mili dahil);AFDD00 relation (helicopter drive systems with the rotor shaft)
+mass_src_wate2;NASA CR-159481, PDF s. 47, denklem 29. Belge bir güç aralığı vermez, 1.000–2.500 hp uygulamanın varsayımıdır. NNEP belgesinin turboprop dişli kutuları için verdiği aralık kullanıldı;NASA CR-159481, PDF p. 47, equation 29. The document gives no power range, 1,000–2,500 hp is an assumption of the app. The range the NNEP document gives for turboprop gearboxes was used
+mass_src_nnep;NASA TM-83458, PDF s. 7 ve 40 (Şekil 1). Belge 1.000–2.500 hp aralığını dişli kutusunun boyutları için verir. Kütle için de geçerli olduğu uygulamanın varsayımıdır;NASA TM-83458, PDF pp. 7 and 40 (Figure 1). The document gives the range 1,000–2,500 hp for the gearbox dimensions. That it also holds for the mass is an assumption of the app
+mass_src_afdd00;NASA TP-2015-218751, s. 236 (52 hava aracı, ortalama hata %8,6);NASA TP-2015-218751, p. 236 (52 aircraft, average error 8.6 %)
+mass_out_power;aralığa katılmadı, çünkü güç 1.000–2.500 hp (746–1.864 kW) aralığında değil;not included in the range, because the power is not within 1,000–2,500 hp (746–1,864 kW)
+mass_out_rotor;aralığa katılmadı, çünkü helikopter ana rotorları için çıkarılmıştır ve pervane çok daha hızlı döner;not included in the range, because it was fitted to helicopter main rotors, and a propeller turns far faster
+mass_out_input;aralığa katılmadı, çünkü güç ya da devir bilinmiyor;not included in the range, because the power or a speed is not known

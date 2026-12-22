@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h2{stroke:none;fill:url(#h2)}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.out{fill:#8fa1b8;stroke:#1d2733;stroke-width:1.1}.gearlight{fill:#eef2f7;stroke:#1d2733;stroke-width:1.1}</style>
+<defs><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<rect class="key" x="6" y="47.8" width="47.5" height="4.4"/>
+<rect class="key" x="38.5" y="41" width="15" height="18"/>
+<path class="cut2" d="M36.5 15H55.5V10H36.5Z"/>
+<path class="h2" d="M36.5 15H55.5V10H36.5Z"/>
+<rect class="gearlight" x="38.5" y="15" width="15" height="26"/>
+<rect class="out" x="36.5" y="26.6" width="22" height="2.8"/>
+<path class="cut2" d="M36.5 85H55.5V90H36.5Z"/>
+<path class="h2" d="M36.5 85H55.5V90H36.5Z"/>
+<rect class="gearlight" x="38.5" y="59" width="15" height="26"/>
+<rect class="out" x="36.5" y="70.6" width="22" height="2.8"/>
+<rect class="out" x="55.5" y="26.6" width="4" height="46.8"/>
+<rect class="out" x="57.5" y="47.2" width="30.5" height="5.6"/>
+<rect class="out" x="88" y="41" width="3.5" height="18"/>
+<path class="axis" d="M0 50L98 50"/>
+<path class="cut2" d="M157.5 50A29.5 29.5 0 1 1 98.5 50A29.5 29.5 0 1 1 157.5 50ZM152.5 50A24.5 24.5 0 1 1 103.5 50A24.5 24.5 0 1 1 152.5 50Z" fill-rule="evenodd"/>
+<circle class="gearlight" cx="128" cy="34.5" r="9"/>
+<circle class="gearlight" cx="114.58" cy="57.75" r="9"/>
+<circle class="gearlight" cx="141.42" cy="57.75" r="9"/>
+<circle class="key" cx="128" cy="50" r="6.5"/>
+<path class="thin" d="M125 50L131 50"/>
+<path class="thin" d="M128 47L128 53"/>
+</svg>

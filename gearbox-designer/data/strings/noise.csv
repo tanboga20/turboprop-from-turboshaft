@@ -1,0 +1,193 @@
+id;tr;en
+noise_sec_point;Çalışma noktası;Operating point
+noise_sec_relief;Diş ucu;Tooth tip
+noise_sec_compare;Karşılaştırma ve sınır;Comparison and limit
+noise_sec_mesh;Kavramalar;Gear meshes
+noise_src_range;Aralık uygulamanın varsayımıdır.;The range is an assumption of the app.
+noise_in_nz_P_kW;Azami sürekli güç;Maximum continuous power
+noise_src_nz_P_kW;Alandaki 895 kW, T700 örneğinin gücüdür.;The 895 kW in the field are the power of the T700 example.
+noise_help_nz_P_kW;Motorun süre sınırı olmadan verebildiği en büyük güçtür. Motorun tip belgesinde yazar. Ses gücü aralığı bu güçte hesaplanır.;The largest power the engine gives without a time limit. The type certificate of the engine states it. The range of the sound power is calculated at this power.
+noise_in_nz_n_rpm;Pervane mili devri;Propeller shaft speed
+noise_src_nz_n_rpm;Alandaki 1.700 rpm, T700 örneğinin devridir.;The 1,700 rpm in the field are the speed of the T700 example.
+noise_help_nz_n_rpm;Dişli kutusunun en yavaş milinin devridir. Genel dişli kutusu yöntemi yalnız bu devri ve gücü ister.;The speed of the slowest shaft of the gearbox. The method for general gearboxes needs only this speed and the power.
+noise_in_nz_share;Seyirdeki tork payı;Torque share in cruise
+noise_src_nz_share;Alandaki %50, T700 örneğinin en uzun uçuş bölümündeki torktur.;The 50 % in the field are the torque in the longest part of the flight of the T700 example.
+noise_help_nz_share;Seyirdeki torkun azami sürekli torka oranıdır. Kabindeki yolcu en çok seyrin sesini duyar. Bu yüzden tasarımlar seyir torkunda karşılaştırılır. Tasarımdan alınan değer, uçuşun en uzun bölümünün torkudur.;The torque in cruise over the maximum continuous torque. The passenger hears the noise of the cruise most of the time. The designs are therefore compared at the cruise torque. The value taken from the design is the torque in the longest part of the flight.
+noise_in_nz_relief;Diş ucu inceltmesi;Tip relief
+noise_src_nz_relief;Varsayılan seçim uygulamanın varsayımıdır. Miktarın kuralı Pedrero ve arkadaşlarınındır (2019, bağıntı 11).;The default choice is an assumption of the app. The rule for the amount is that of Pedrero et al. (2019, equation 11).
+noise_help_nz_relief;Dişler yük altında biraz eğilir. Diş ucundan birkaç mikrometre alınırsa sıradaki diş çarpmadan kavramaya girer. İnceltme tek bir torka tam uyar. Hangi torka uyacağını burada seç.;The teeth bend a little under load. If a few micrometres are taken off the tip, the next tooth enters the mesh without a knock. A relief fits one torque only. Choose here which torque it fits.
+choice_nz_relief_max;Azami sürekli torka uygun;Fits the maximum continuous torque
+choice_nz_relief_cruise;Seyir torkuna uygun;Fits the cruise torque
+choice_nz_relief_none;İnceltme yok;No relief
+choice_nz_relief_own;Miktarı kendin gir;Enter the amount yourself
+noise_in_nz_Ca_um;İnceltme miktarı;Amount of the relief
+noise_src_nz_Ca_um;Alandaki 20 µm, NASA'nın deney dişlilerinde bir diş çiftinin toplam inceltmesidir (TM-106647, Şekil 5).;The 20 µm in the field are the relief of a tooth pair in the test gears of NASA (TM-106647, Fig. 5).
+noise_help_nz_Ca_um;Diş ucundan alınan malzemenin kalınlığıdır. Pinyonun ve çarkın ucu için aynı değer kullanılır. Yalnız “Miktarı kendin gir” seçiliyken geçerlidir.;The thickness of the material taken off at the tooth tip. The same value is used for the tips of the pinion and the gear. It counts only when “Enter the amount yourself” is chosen.
+noise_in_nz_ref_dB;Diğer tasarımın göstergesi;Index of the other design
+noise_src_nz_ref_dB;Değeri sen girersin.;You enter the value.
+noise_help_nz_ref_dB;Karşılaştırmak istediğin tasarımın bu sayfada çıkan göstergesini yaz. Uygulama hangisinden daha az ses beklendiğini söyler. Boş bırakırsan karşılaştırma yapılmaz.;Enter the index this page gave for the design you want to compare with. The app says which of the two is expected to be quieter. If you leave it empty, nothing is compared.
+noise_in_nz_limit_dB;Kendi ses gücü sınırın;Own limit for sound power
+noise_src_nz_limit_dB;Bu sınırı bir standart değil, uçağın üreticisi ya da şirket belirler.;This limit is set by the aircraft maker or the company, not by a standard.
+noise_help_nz_limit_dB;Dişli kutusunun ses gücü için bir sınırın varsa gir. Uygulama aralığın üst ucunu onunla karşılaştırır. Boş bırakırsan ses gücü yalnız gösterilir.;Enter a limit for the sound power of the gearbox if you have one. The app compares the upper end of the range with it. If you leave it empty, the sound power is only shown.
+noise_in_nz_mesh;Kavramalar, azami torkta;Meshes at the largest torque
+noise_src_nz_mesh;Alandaki değerler T700 örneğinin en hafif tasarımındandır.;The values in the table are those of the lightest design of the T700 example.
+noise_help_nz_mesh;Her satır azami sürekli torktaki bir kavramadır. Dişli 1 çiftin küçük dişlisidir. Planet kademesinde devri taşıyıcıya göre gir, adet planet sayısıdır. Son sütuna güneşin ya da halkanın diş sayısını yaz. Planet kademesi değilse son sütun 0 olur. Adedi 0 olan satır hesaplanmaz.;Each row is a mesh at the maximum continuous torque. Gear 1 is the smaller gear of the pair. In a planetary stage enter its speed relative to the carrier, and the count is the number of planets. In the last column write the tooth count of the sun or the ring. Outside a planetary stage the last column is 0. A row with a count of 0 is not calculated.
+noise_col_z1;Dişli 1 dişi;Teeth, gear 1
+noise_col_z2;Dişli 2 dişi;Teeth, gear 2
+noise_col_mn_mm;Normal modül;Normal module
+noise_col_beta_deg;Helis açısı;Helix angle
+noise_col_b_mm;Diş genişliği;Face width
+noise_col_ring;Dişli 2 halka mı;Gear 2 a ring
+noise_col_T1_Nm;Dişli 1 torku;Torque, gear 1
+noise_col_n1_rpm;Dişli 1 devri;Speed, gear 1
+noise_col_count;Adet;Count
+noise_col_z_c;Güneş ya da halka dişi;Teeth, sun or ring
+noise_mesh_pair;Dişli çifti %s;Gear pair %s
+noise_mesh_sun;Güneş–planet %s;Sun–planet %s
+noise_mesh_ring;Planet–halka %s;Planet–ring %s
+noise_set_label;Tasarımın tamamı (%s);The whole design (%s)
+noise_reason_inputs;Şu girdiler geçerli olmadığı için hesaplanamadı: %s.;It could not be calculated, because these inputs are not valid: %s.
+noise_reason_load;Dişliler yük taşımıyor, bu yüzden gürültü hesaplanmadı.;The gears carry no load, so the noise was not calculated.
+noise_reason_eps;Bir kavramada profil kavrama oranı 1'in altında. Bu dişlilerin iletim hatası hesaplanamaz.;In one mesh the transverse contact ratio is below 1. The transmission error of such gears cannot be calculated.
+noise_reason_unheard;Bütün kavrama frekansları 20.000 Hz üstünde, kulak bunları duymaz.;All mesh frequencies are above 20,000 Hz, which the ear does not hear.
+noise_row_msg;“%s” tablosunun %s. satırı bir dişli çiftini anlatmıyor. Gürültü bu yüzden hesaplanmadı.;In the table “%s” row %s does not describe a gear pair. The noise was therefore not calculated.
+noise_row_action;Satır %s: diş sayılarını en az 5 olan tam sayılar olarak gir. Dişli 1 küçük dişli olmalı. Halka sütununa 0 ya da 1 yaz. Modül, genişlik ve devir sıfırdan büyük, helis açısı en çok 45° olmalı. Son sütuna 0 ya da iki diş sayısından birini yaz.;Row %s: enter whole tooth counts of at least 5. Gear 1 must be the smaller gear. Write 0 or 1 in the ring column. The module, the width and the speed must be above zero, the helix angle at most 45°. Write 0 or one of the two tooth counts in the last column.
+noise_empty_msg;“%s” tablosunda adedi sıfırdan büyük bir satır yok. Hesaplanacak kavrama kalmıyor.;The table “%s” has no row with a count above zero. There is no mesh left to calculate.
+noise_empty_action;En az bir satırın adedini 1 ya da daha büyük yap.;Set the count of at least one row to 1 or more.
+noise_check_eps;Profil kavrama oranı her kavramada en az 1;Transverse contact ratio at least 1 in every mesh
+noise_check_contact;Dişlerin seyirde ayrılması beklenmiyor;The teeth are not expected to part in cruise
+noise_check_level;Ses gücü aralığı kendi sınırın altında;The sound power range is below the own limit
+noise_eps_low_msg;Bir dişli çiftinde profil kavrama oranı %s çıktı, en az 1 olmalı. Düz dişlide bu, bazen hiçbir dişin değmediği anlamına gelir.;In one gear pair the transverse contact ratio is %s and must be at least 1. For spur gears this means that at times no tooth touches.
+noise_eps_low_action;Bu çiftin diş sayılarını artır. Ya da helis açısını azalt.;Raise the tooth counts of this pair. Or reduce the helix angle.
+noise_contact_msg;Diş kuvvetinin tahmin edilen salınımı ortalamasının %s katı, en çok 1 katı olmalı. Dişler seyirde ayrılıp yeniden çarpabilir. Bu hem gürültü yapar hem dişleri yorar.;The estimated swing of the tooth force is %s times its mean and may be 1 times at most. In cruise the teeth may part and knock again. This makes noise and tires the teeth.
+noise_contact_action_nz_share;“%s” değerini artır. Ya da diş ucu inceltmesini seyir torkuna uygun seç.;Raise “%s”. Or choose a tip relief that fits the cruise torque.
+noise_contact_action_nz_Ca_um;“%s” değerini azalt. Dişlerin seyirdeki eğilmesinden büyük bir inceltme zararlıdır.;Reduce “%s”. A relief larger than the bending of the teeth in cruise does harm.
+noise_level_msg;Ses gücü %s dB değerine kadar çıkabilir, girilen sınır ise %s dB. Aralık geniş olduğu için bu bir ihtimaldir, kesin sonuç değildir.;The sound power can reach %s dB, and the limit entered is %s dB. The range is wide, so this is a possibility and not a certain result.
+noise_level_action;Daha düşük göstergeli bir tasarım seç. Ya da gövde yapılınca sesini ölç.;Choose a design with a lower index. Or measure the sound once the housing is made.
+noise_no_load_msg;Dişliler yük taşımıyor. Yüksüz dişlinin gürültüsü bu yöntemle hesaplanamaz.;The gears carry no load. The noise of gears without load cannot be calculated by this method.
+noise_no_load_action;“%s” alanına sıfırdan büyük bir tork gir.;Enter a torque above zero in the field “%s”.
+noise_range_msg;%s, helikopter yönteminin sınandığı alanın dışında (%s Hz, %s N·m). Bu yöntemin toplamına bu yüzden katılmadı.;%s lies outside the field in which the helicopter method was tested (%s Hz, %s N·m). It was therefore left out of the sum of this method.
+noise_range_action;Bir şey yapman gerekmez. Gerçek ses gücü bu yöntemin toplamından büyük olabilir. Gösterge bu kavramayı da sayar.;You do not need to do anything. The real sound power may be higher than the sum of this method. The index counts this mesh too.
+noise_m_index;Seyir torkunda bütün kavramaların katkısı toplanır. Sıfır noktası NASA'nın 1 numaralı deney dişlisidir.;The contributions of all meshes are added at the cruise torque. The zero is test gear pair no. 1 of NASA.
+noise_m_index_mc;Aynı hesap, azami sürekli torkta;The same calculation at the maximum continuous torque
+noise_m_ref;gösterge eksi diğer tasarımın göstergesi;index minus the index of the other design
+noise_m_range;geçerli yöntemlerin en küçüğünden en büyüğüne, ortasından en az 10 dB iki yana;from the lowest to the highest valid method, at least 10 dB to each side of the middle
+noise_m_heli_in;Kavrama frekansından ve torktan, yalnız yöntemin alanındaki kavramaların toplamı. Aralığa girer.;From the mesh frequency and the torque, the sum of the meshes within the field of the method only. It counts for the range.
+noise_m_heli_out;Hiçbir kavrama yöntemin sınandığı alanda değil. Aralığa girmez.;No mesh lies in the field in which the method was tested. It does not count for the range.
+noise_m_trend_in;Ölçülmüş helikopter dişli kutularının güce göre eğilimi. Aralığa girer.;The trend of measured helicopter gearboxes against power. It counts for the range.
+noise_m_trend_out;Güç, ölçülmüş dişli kutularının aralığında değil (1.890–5.030 hp). Aralığa girmez.;The power is not in the range of the measured gearboxes (1,890–5,030 hp). It does not count for the range.
+noise_m_ratio_in;Çok iyi bir dişli kutusu gücünün 10⁻⁸ ile 10⁻⁷ arasındaki bölümünü ses olarak yayar. Aralığa girer.;A very good gearbox gives off between 10⁻⁸ and 10⁻⁷ of its power as sound. It counts for the range.
+noise_m_ratio_out;Güç sıfır, bu yöntem değer vermez.;The power is zero, so this method gives no value.
+noise_m_general_in;Sanayi dişli kutuları için devirden ve güçten, ses gücüne çevrilmiş. Aralığa girer.;For industrial gearboxes from speed and power, converted to sound power. It counts for the range.
+noise_m_general_out;Güç ya da devir, kaynağın tablosunda değil (50–2.000 hp, 600–4.800 rpm). Aralığa girmez.;The power or the speed is not in the table of the source (50–2,000 hp, 600–4,800 rpm). It does not count for the range.
+noise_m_what;aynı hesap, yalnız bu değişiklikle, eksi seyirdeki gösterge;the same calculation with this change alone, minus the index in cruise
+noise_m_f;diş sayısı çarpı devir, bölü 60;tooth count times speed, divided by 60
+noise_m_eps;profil ve genişlik yönündeki kavrama oranlarının toplamı;sum of the contact ratios along the profile and across the width
+noise_m_Ca_max;dişlerin azami sürekli torktaki en büyük eğilmesi;largest bending of the teeth at the maximum continuous torque
+noise_m_Ca_cruise;dişlerin seyir torkundaki en büyük eğilmesi;largest bending of the teeth at the cruise torque
+noise_m_Ca_none;inceltme yok;no relief
+noise_m_Ca_own;girilen miktar;amount entered
+noise_m_e;kavrama frekansındaki genlik, seyir torkunda;amplitude at the mesh frequency, at the cruise torque
+noise_m_F;dişlerin rijitliği × diş genişliği × iletim hatası, seyir torkunda, kavrama frekansında;stiffness of the teeth × face width × transmission error, at the cruise torque and the mesh frequency
+noise_m_R;güneşin ya da halkanın diş sayısından ve planet sayısından, yalnız kavrama frekansında;from the tooth count of the sun or the ring and the number of planets, at the mesh frequency only
+noise_m_q;bu kavramanın toplam içindeki payı;share of this mesh in the sum
+noise_row_I_c;Gürültü göstergesi, seyirde;Noise index in cruise
+noise_row_I_mc;Gürültü göstergesi, azami sürekli torkta;Noise index at the maximum continuous torque
+noise_row_dI_ref;Diğer tasarıma göre fark;Difference to the other design
+noise_row_L_lo;Ses gücü aralığı, alt uç;Range of the sound power, lower end
+noise_row_L_hi;Ses gücü aralığı, üst uç;Range of the sound power, upper end
+noise_row_L_heli;Ses gücü, helikopter yöntemi (1978);Sound power, helicopter method (1978)
+noise_row_L_trend;Ses gücü, ölçülmüş helikopter dişli kutuları;Sound power, measured helicopter gearboxes
+noise_row_L_ratio_lo;Ses gücü, gücün 10⁻⁸ katı;Sound power, 10⁻⁸ of the power
+noise_row_L_ratio_hi;Ses gücü, gücün 10⁻⁷ katı;Sound power, 10⁻⁷ of the power
+noise_row_L_general;Ses gücü, genel dişli kutusu yöntemi;Sound power, method for general gearboxes
+noise_row_dI_none;Fark: diş ucu inceltilmezse;Change: without tip relief
+noise_row_dI_fit;Fark: inceltme seyir torkuna uydurulursa;Change: with a relief that fits the cruise torque
+noise_row_dI_slow;Fark: bütün devirler %10 azalırsa;Change: with all speeds 10 % lower
+noise_row_dI_helix;Fark: dişler daha helisel olursa (genişlik yönünde kavrama oranı 1);Change: with more oblique teeth (overlap ratio 1)
+noise_row_f;%s, kavrama frekansı;%s, mesh frequency
+noise_row_eps;%s, toplam kavrama oranı;%s, total contact ratio
+noise_row_Ca;%s, diş ucu inceltmesi;%s, tip relief
+noise_row_e;%s, iletim hatası;%s, transmission error
+noise_row_F;%s, diş kuvvetinin salınımı;%s, swing of the tooth force
+noise_row_R;%s, planet fazının kazancı;%s, gain from the planet phase
+noise_row_q;%s, göstergedeki pay;%s, share of the index
+noise_headline;Seyirdeki gürültü göstergesi;Noise index in cruise
+noise_summary;Seyirdeki gürültü göstergesi %s dB. Dişli kutusunun ses gücü %s ile %s dB arasında tahmin edilir. Tek sayı verilmez, çünkü sesi gövdenin titreşimi belirler ve gövde henüz kesin değildir.;The noise index in cruise is %s dB. The sound power of the gearbox is estimated between %s and %s dB. No single number is given, because the vibration of the housing sets the sound and the housing is not final yet.
+noise_summary_same;Diğer tasarımla fark %s dB, bu ikisi eşit sayılır.;The difference to the other design is %s dB, and the two count as equal.
+noise_summary_quiet;Göstergesi diğer tasarımdan %s dB düşük. Benzer bir gövdede bu tasarımın daha sessiz olması beklenir.;Its index is %s dB lower than that of the other design. In a similar housing this design is expected to be quieter.
+noise_summary_loud;Göstergesi diğer tasarımdan %s dB yüksek. Benzer bir gövdede bu tasarımın daha gürültülü olması beklenir.;Its index is %s dB higher than that of the other design. In a similar housing this design is expected to be louder.
+noise_summary_none;Gürültü hesaplanamadı. %s;The noise could not be calculated. %s
+noise_fig_range;tahmin edilen aralık;estimated range
+noise_fig_way_in;geçerli yöntem;valid method
+noise_fig_way_out;alanı dışında, sayılmaz;outside its field, not counted
+noise_fig_way_heli;Helikopter yöntemi, 1978;Helicopter method, 1978
+noise_fig_way_trend;Ölçülmüş helikopter dişli kutuları;Measured helicopter gearboxes
+noise_fig_way_ratio;Gücün 10⁻⁸–10⁻⁷ katı;10⁻⁸–10⁻⁷ of the power
+noise_fig_way_general;Genel dişli kutuları;General gearboxes
+noise_fig_ways_x;Ses gücü [dB, 1 pW'a göre];Sound power [dB re 1 pW]
+noise_fig_ways_title;Ses gücü: yöntemler ve verdikleri aralık;Sound power: the methods and the range they give
+noise_fig_error_x;Bir diş adımı içindeki konum;Position within one tooth pitch
+noise_fig_error_y;İletim hatası, ortalamasından fark [µm];Transmission error, less its mean [µm]
+noise_fig_error_title;İletim hatası: %s;Transmission error: %s
+noise_fig_cruise;seyir torkunda;at the cruise torque
+noise_fig_max;azami sürekli torkta;at the maximum continuous torque
+noise_fig_torque_x;Azami sürekli torkun payı [%];Share of the maximum continuous torque [%]
+noise_fig_torque_y;Gürültü göstergesi [dB];Noise index [dB]
+noise_fig_torque_title;Torka göre gürültü göstergesi;Noise index against the torque
+noise_fig_nasa_x;Gösterge, 1 numaralı çiftten fark [dB];Index, difference to pair 1 [dB]
+noise_fig_nasa_y;NASA ölçümü, 1 numaralı çiftten fark [dB];NASA measurement, difference to pair 1 [dB]
+noise_fig_nasa_band;±5 dB: eşit sayılan fark;±5 dB: counted as equal
+noise_fig_nasa_line;gösterge ölçüme eşit;index equals measurement
+noise_fig_nasa_point;deney dişlileri;test gears
+noise_fig_nasa_title;Gösterge, NASA'nın ölçtüğü dişlileri doğru sıralıyor mu?;Does the index rank the gears measured by NASA correctly?
+noise_pair_1;1 düz;1 spur
+noise_pair_2;2 düz, yüksek kavramalı;2 spur, high contact ratio
+noise_pair_3;3 helisel 20°;3 helical 20°
+noise_pair_4;4 çift helisel 35°;4 double helical 35°
+noise_pair_5;5 helisel 27°;5 helical 27°
+noise_pair_6;6 helisel 34°, yüksek kavramalı;6 helical 34°, high contact ratio
+noise_howto_1;“Tasarımdan al” düğmesine bas. Uygulama tasarımın gücünü, seyirdeki torkunu ve bütün kavramalarını getirir.;Press “Take from the design”. The app brings the power of the design, its cruise torque and all its meshes.
+noise_howto_2;Göstergeye bak. Gösterge, dişlilerin yarattığı titreşimi tek sayıda toplar. Benzer iki gövdeden göstergesi küçük olanın daha sessiz olması beklenir. Sıfır, NASA'nın 1 numaralı deney dişlisinin değeridir.;Look at the index. It sums up in one number the vibration the gears make. Of two similar housings the one with the lower index is expected to be quieter. Zero is the value of test gear pair no. 1 of NASA.
+noise_howto_3;İki tasarımı karşılaştırmak için birinin göstergesini “Diğer tasarımın göstergesi” alanına yaz. 5 dB ve daha küçük farklar eşit sayılır.;To compare two designs, write the index of one into the field “Index of the other design”. Differences of 5 dB and less count as equal.
+noise_howto_4;Ses gücü aralığına bak. Ses gücü, dişli kutusunun çevresine yaydığı sesin toplamıdır. Tek sayı değil bir aralık yazılır. Çünkü sesi gövdenin titreşimi belirler ve ön tasarımda gövde kesin değildir. Yayımlanmış yöntemler de birbirinden çok farklı değerler verir.;Look at the range of the sound power. The sound power is all the sound the gearbox gives off. A range is given and not one number. The vibration of the housing sets the sound, and in a preliminary design the housing is not final. The published methods also differ a lot from each other.
+noise_howto_5;“Fark” satırlarına bak. Her satır, yalnız bir değişikliğin göstergeyi ne kadar oynatacağını söyler. Eksi değer daha sessiz demektir.;Look at the rows “Change”. Each one says how far a single change would move the index. A negative value means quieter.
+noise_howto_6;Desibeli şöyle oku: 10 dB az olan ses, kulağa yaklaşık yarı yüksek gelir (UFC 3-450-01, Tablo A-3).;Read decibels like this: a sound that is 10 dB lower seems about half as loud to the ear (UFC 3-450-01, Table A-3).
+noise_sources_1;Diş çiftinin rijitliği, yükü ve inceltmenin miktarı: Pedrero, Pleguezuelos, Sánchez, Forschung im Ingenieurwesen 83, 2019, s. 401–408, bağıntılar (1), (2), (11), (12), (13), açık erişim (https://doi.org/10.1007/s10010-019-00379-w). Ortalama rijitlik ISO 6336-1:2019, B yöntemi.;Stiffness, load and relief of a tooth pair: Pedrero, Pleguezuelos, Sánchez, Forschung im Ingenieurwesen 83, 2019, pp. 401–408, equations (1), (2), (11), (12), (13), open access (https://doi.org/10.1007/s10010-019-00379-w). Mean stiffness: ISO 6336-1:2019, Method B.
+noise_sources_2;Göstergenin iletim hatasıyla değişimi ve sınandığı ölçümler: Houser, Oswald, Valco, Drago, Lenski, NASA TM-106647, 1994 (https://ntrs.nasa.gov/citations/19940029448). Aynı dişlinin sökülüp takılınca değişen sesi: NASA TM-106511, s. 6 (https://ntrs.nasa.gov/citations/19940029466).;Change of the index with the transmission error and the measurements it was tested with: Houser, Oswald, Valco, Drago, Lenski, NASA TM-106647, 1994 (https://ntrs.nasa.gov/citations/19940029448). Sound of the same gears after they were taken apart: NASA TM-106511, p. 6 (https://ntrs.nasa.gov/citations/19940029466).
+noise_sources_3;Helikopter yöntemi ve frekansla değişim: Bossler, Bowes, Royal, NASA CP-2052, 1978, s. 657–677, bağıntılar s. 668 (https://ntrs.nasa.gov/citations/19790002688).;Helicopter method and change with the frequency: Bossler, Bowes, Royal, NASA CP-2052, 1978, pp. 657–677, equations p. 668 (https://ntrs.nasa.gov/citations/19790002688).
+noise_sources_4;Planetlerin fazı: Parker, Lin, NASA/CR-2001-210939, s. 83, 88–92 (https://ntrs.nasa.gov/citations/20010067504). Ölçülmüş 11 dB kazanç: Scheidler, Asnani, NASA, 2016, s. 4 (https://ntrs.nasa.gov/citations/20160012296).;Phase of the planets: Parker, Lin, NASA/CR-2001-210939, pp. 83, 88–92 (https://ntrs.nasa.gov/citations/20010067504). Measured gain of 11 dB: Scheidler, Asnani, NASA, 2016, p. 4 (https://ntrs.nasa.gov/citations/20160012296).
+noise_sources_5;Ölçülmüş helikopter dişli kutuları: NASA CR-191057, 1993, s. 98–104, Şekil 47. Değerler ses gücüdür, 1 pW'a göre (https://ntrs.nasa.gov/citations/19930013277). Gücün ses olarak yayılan bölümü: NASA TM-105331, s. 1–2 (https://ntrs.nasa.gov/citations/19920016864).;Measured helicopter gearboxes: NASA CR-191057, 1993, pp. 98–104, Fig. 47. The values are sound power re 1 pW (https://ntrs.nasa.gov/citations/19930013277). Part of the power given off as sound: NASA TM-105331, pp. 1–2 (https://ntrs.nasa.gov/citations/19920016864).
+noise_sources_6;Genel dişli kutuları: UFC 3-450-01, 2022, bağıntı B-17 ve Tablo B-27. Bağıntı 0,9 m uzaktaki ses basıncını verir. Oktavların sesi toplanır ve 8 dB eklenerek ses gücüne çevrilir (Tablo C-2, https://www.wbdg.org/dod/ufc/ufc-3-450-01).;General gearboxes: UFC 3-450-01, 2022, equation B-17 and Table B-27. The equation gives the sound pressure at a distance of 0.9 m. The sound of the octaves is added, and 8 dB more give the sound power (Table C-2, https://www.wbdg.org/dod/ufc/ufc-3-450-01).
+noise_formula_1;K(\xi) = K_{max}\,\cos\left(b_0\left(\xi - \frac{\epsilon_\alpha}{2}\right)\right),\quad b_0 = \left[\frac{1}{2}\left(1{,}11 + \frac{\epsilon_\alpha}{2}\right)^2 - 1{,}17\right]^{-1/2};K(\xi) = K_{max}\,\cos\left(b_0\left(\xi - \frac{\epsilon_\alpha}{2}\right)\right),\quad b_0 = \left[\frac{1}{2}\left(1.11 + \frac{\epsilon_\alpha}{2}\right)^2 - 1.17\right]^{-1/2}
+noise_formula_2;\frac{F_{bt}}{b} = \sum_j K(\xi_j)\left(\delta - C(\xi_j)\right),\quad \delta > C(\xi_j);\frac{F_{bt}}{b} = \sum_j K(\xi_j)\left(\delta - C(\xi_j)\right),\quad \delta > C(\xi_j)
+noise_formula_3;F_h = c_{\gamma\alpha}\,b\,e_h,\quad L_h = 9{,}8\,\log_{10}(N F_h) + 37{,}8\,\log_{10}\frac{f_h^{*}}{1000\,Hz} - R_h,\quad 348 \leq f_h^{*} \leq 3060\,Hz;F_h = c_{\gamma\alpha}\,b\,e_h,\quad L_h = 9.8\,\log_{10}(N F_h) + 37.8\,\log_{10}\frac{f_h^{*}}{1000\,Hz} - R_h,\quad 348 \leq f_h^{*} \leq 3060\,Hz
+noise_formula_4;I = 10\,\log_{10}\sum 10^{L_h/10} - I_0;I = 10\,\log_{10}\sum 10^{L_h/10} - I_0
+noise_formula_5;L_W = 20\,\log_{10}\tau + 37{,}8\,\log_{10}f - 91,\quad L_{W,planet} = 12{,}8\,\log_{10}\tau + 37{,}8\,\log_{10}f - 59;L_W = 20\,\log_{10}\tau + 37.8\,\log_{10}f - 91,\quad L_{W,planet} = 12.8\,\log_{10}\tau + 37.8\,\log_{10}f - 59
+noise_formula_6;L_W = 107{,}7 + 17{,}4\,\log_{10}\frac{P_{hp}}{1890},\quad L_W = 10\,\log_{10}\frac{10^{-8} \ldots 10^{-7}\,P}{10^{-12}\,W};L_W = 107.7 + 17.4\,\log_{10}\frac{P_{hp}}{1890},\quad L_W = 10\,\log_{10}\frac{10^{-8} \ldots 10^{-7}\,P}{10^{-12}\,W}
+noise_formula_7;L_p = 78 + 3\,\log_{10}n + 4\,\log_{10}P_{hp},\quad L_W = L_p + 8{,}9 + 8;L_p = 78 + 3\,\log_{10}n + 4\,\log_{10}P_{hp},\quad L_W = L_p + 8.9 + 8
+noise_scope_1;Gösterge dişlileri karşılaştırır, sesi ölçmez. NASA'nın altı evolvent dişli çiftiyle altı çalışma noktasında karşılaştırıldı. Göstergelerin 5 dB'den çok ayrıldığı 58 karşılaştırmanın 57'sinde daha sessiz olanı doğru gösterdi. Bunların çoğu düz ile helisel dişliyi karşılaştırır. En büyük sapma 8 dB'dir.;The index compares gears and does not measure sound. It was compared with the six involute gear pairs of NASA at six operating points. In 58 comparisons the indices differ by more than 5 dB. In 57 of them the index named the quieter pair. Most of them compare spur with helical gears. The largest deviation is 8 dB.
+noise_scope_2;İki dişli çiftinde sıra ölçümden ayrılır, ikisinde de fark 5 dB'nin altındadır. Yüksek kavramalı düz dişli düşük torkta normal düz dişliden gürültülü çıkar, ölçümde daha sessizdir. Çift helisel dişli de 27° heliselden biraz gürültülü çıkar. Ölçümde bu ikisi eşittir.;The order differs from the measurement for two gear pairs, and both differences are below 5 dB. At low torque the spur gears of high contact ratio come out louder than normal ones. In the measurement they are quieter. The double helical gears come out a little louder than the 27° helical ones. In the measurement the two are equal.
+noise_scope_3;Desibel aralığı bir tahmindir. Aralık, geçerli yöntemlerin en küçük ve en büyük değerinden kurulur. Ortasının iki yanında en az 10 dB bırakılır, bu uygulamanın varsayımıdır. Gövdesi bitmiş ve ölçülmüş bir dişli kutusunda ayrıntılı hesap bile 3–5 dB sapmıştır (NASA CR-191057, s. 100).;The range in decibel is an estimate. It runs from the lowest to the highest value of the valid methods. At least 10 dB are kept to each side of the middle, which is an assumption of the app. Even a detailed calculation missed by 3–5 dB on a gearbox with a finished and measured housing (NASA CR-191057, p. 100).
+noise_scope_4;Dişliler titrer, sesi gövde yayar. Devir biraz değişince aynı dişlinin sesi bir frekansta 25 dB'ye kadar değişmiştir (NASA TM-106647, s. 2). Gövdenin titreşim biçimleri bu sayfada hesaplanmaz.;The gears vibrate, and the housing gives off the sound. When the speed changed a little, the sound of the same gears changed by up to 25 dB at one frequency (NASA TM-106647, p. 2). The vibration modes of the housing are not calculated on this page.
+noise_scope_5;Frekansın etkisi 348–3.060 Hz arasında sınanmış bir bağıntıdan gelir. Daha yüksek frekanslarda etkisi 3.060 Hz değerinde tutulur. 20.000 Hz üstündeki sesler sayılmaz, çünkü kulak onları duymaz. İkisi de uygulamanın varsayımıdır.;The effect of the frequency comes from a relation tested between 348 and 3,060 Hz. At higher frequencies its effect is held at the value for 3,060 Hz. Sounds above 20,000 Hz do not count, because the ear does not hear them. Both are assumptions of the app.
+noise_scope_6;Tasarım araması diş sayısını, modülü, genişliği ve planet sayısını değiştirir. Helis açısını, profil kaydırmayı ve yüksek kavramalı dişi aramaz. Gürültüyü en çok azaltan bu değişiklikler olduğu için tasarımlar arasındaki fark çoğu zaman küçük kalır.;The design search changes the tooth counts, the module, the width and the number of planets. It does not search the helix angle, the profile shift and teeth of high contact ratio. These changes reduce the noise most. The difference between the designs therefore often stays small.
+noise_scope_7;Planetler eşit aralıklı sayılır. Diş hataları, eğiklik ve rulmanların sesi hesaplanmaz. Pervanenin ve motorun sesi de bu sayfada yoktur.;The planets are taken as equally spaced. Tooth errors, misalignment and the sound of the bearings are not calculated. The sound of the propeller and the engine is not on this page either.
+noise_scope_8;NASA'nın ölçümü göstergenin her bölümünü doğrulamaz. Bütün deney dişlileri aynı diş sayısındaydı ve tek kavramaydı. Frekansın, planetlerin ve birkaç kademenin etkisi başka kaynaklardan gelir. Kuvvetin 9,8 katsayısı ise aynı deneylerden alındı ve o deneye özgüdür.;The measurement of NASA does not test every part of the index. All test gears had the same tooth counts and were a single mesh. The effects of the frequency, the planets and several stages come from other sources. The factor 9.8 of the force was taken from the same tests and belongs to that rig.
+noise_scope_9;Bütün kavramaların titreşimi gövdeye aynı yoldan geçer sayılır. Halka gövdeye bağlı olduğu için gerçekte daha çok ses verebilir. Planetlerin 11 dB kazancı tek bir deneyden gelir. Yük planetlere eşit dağılmazsa kazanç küçülür.;The vibration of every mesh is taken to reach the housing in the same way. The ring is fixed to the housing and may give more sound in reality. The gain of 11 dB from the planets comes from a single test. If the load is not shared evenly by the planets, the gain is smaller.
+noise_scope_10;Karşılaştırmada her tasarımın diş ucu inceltmesi azami sürekli torka uydurulur, gösterge ise seyir torkunda hesaplanır. İnceltmesi seyre uydurulan düz dişlilerde sıra değişebilir.;In the comparison the tip relief of every design fits the maximum continuous torque, while the index is calculated at the cruise torque. The order of spur gears can change when their relief fits the cruise.
+noise_cov_1_item;Kavrama frekansları ve planetlerin fazı;Mesh frequencies and phase of the planets
+noise_cov_2_item;İletim hatası, diş ucu inceltmesiyle;Transmission error with tip relief
+noise_cov_2_reason;Dişler tam ölçüsünde sayılır. Üretim hataları ve eğiklik hesaplanmaz.;The teeth are taken as perfectly made. Manufacturing errors and misalignment are not calculated.
+noise_cov_3_item;Tasarımları karşılaştıran gösterge;Index that compares designs
+noise_cov_3_reason;Altı deney dişlisiyle sınandı. 5 dB'den küçük farkları ayırt edemez.;It was tested with six pairs of test gears. It cannot tell differences below 5 dB apart.
+noise_cov_4_item;Ses gücü, desibel;Sound power in decibel
+noise_cov_4_reason;Dört yayımlanmış yöntemden bir aralık olarak verilir. Yöntemler turboprop dişli kutularında sınanmamıştır.;It is given as a range from four published methods. The methods were not tested on turboprop gearboxes.
+noise_cov_5_item;Dişlerin seyirde ayrılması;Teeth parting in cruise
+noise_cov_5_reason;Kuvvetin salınımından tahmin edilir. Dişlerin çarpması ayrıca hesaplanmaz.;It is estimated from the swing of the force. The knocking of the teeth is not calculated.
+noise_cov_6_item;Gövdenin titreşimi ve yaydığı ses;Vibration of the housing and the sound it gives off
+noise_cov_6_reason;Gövdenin son biçimi ve bağlantıları ön tasarımda bilinmez.;The final shape and the mounts of the housing are not known in a preliminary design.
+noise_cov_7_item;Kabindeki ses;Sound in the cabin
+noise_cov_7_reason;Uçağın gövdesine, yalıtımına ve motor bağlantısına bağlıdır.;It depends on the fuselage, its insulation and the engine mounts.
+noise_cov_8_item;Pervanenin, motorun ve rulmanların sesi;Sound of the propeller, the engine and the bearings
+noise_cov_8_reason;Bu sayfa yalnız dişlilerin sesini ele alır.;This page deals with the sound of the gears only.

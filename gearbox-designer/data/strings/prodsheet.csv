@@ -1,0 +1,172 @@
+id;tr;en
+prodsheet_kicker;Üretim föyü;Production sheet
+prodsheet_part_no;Parça no;Part no.
+prodsheet_no_part_no;henüz yok;none yet
+prodsheet_qty;Adet;Quantity
+prodsheet_material;Malzeme;Material
+prodsheet_blank;Ham parça;Blank
+prodsheet_supply;Temin;Supply
+prodsheet_mass;Bitmiş kütle;Finished mass
+prodsheet_size;Dış ölçüler;Overall size
+prodsheet_project;Proje: %s;Project: %s
+prodsheet_design;Tasarım: %s;Design: %s
+prodsheet_order;İş emri:;Work order:
+prodsheet_lot;Parti ya da seri no:;Lot or serial no.:
+prodsheet_page;Sayfa;Page
+prodsheet_watch;Dikkat edilecekler;Points to watch
+prodsheet_watch_none;Yapılan kontroller uyarı vermedi.;The checks gave no warning.
+prodsheet_watch_open;Değerlendirilemeyen konu sayısı: %s. Nedenleri Bölüm %s içinde yazıyor.;Number of subjects not evaluated: %s. Section %s gives the reasons.
+prodsheet_action;Ne yapmalı? %s;What to do? %s
+prodsheet_sec_part;Parça;The part
+prodsheet_part_intro;Resimdeki numaralar tablonun satırlarını gösterir. Bütün ölçüler milimetredir.;The numbers in the drawing refer to the rows of the table. All sizes are in millimetres.
+prodsheet_envelope_intro;Resim yalnız rulmanın dış ölçülerini gösterir. Bütün ölçüler milimetredir.;The drawing shows only the outer sizes of the bearing. All sizes are in millimetres.
+prodsheet_no_drawing;Bu parçanın resmi yok, çünkü ölçüleri elle girildi.;There is no drawing of this part, because its sizes were entered by hand.
+prodsheet_drawing_half;Üst yarı kesit, alt yarı dıştan görünüş;Upper half in section, lower half from outside
+prodsheet_drawing_carrier;Kesit: üstte pim deliği, altta taşıyıcı direği;Section: pin hole above, carrier post below
+prodsheet_drawing_section;Eksenden geçen kesit;Section through the axis
+prodsheet_drawing_right;Sağdan görünüş;Seen from the right
+prodsheet_drawing_left;Soldan görünüş;Seen from the left
+prodsheet_surfaces;Resimdeki yüzeyler;Surfaces in the drawing
+prodsheet_col_no;No;No.
+prodsheet_col_surface;Yüzey;Surface
+prodsheet_col_d;Çap [mm];Diameter [mm]
+prodsheet_col_place;Sol uçtan uzaklık [mm];Distance from the left end [mm]
+prodsheet_col_fit;Geçme sınıfı;Fit class
+prodsheet_col_ra;Pürüzlülük Ra [µm];Roughness Ra [µm]
+prodsheet_places;%s (%s adet);%s (%s places)
+prodsheet_no_proposals;Geçme sınıfı ve pürüzlülük burada yok, çünkü parçanın teknik resim önerileri hazırlanmadı.;Fit class and roughness are not given here, because the drawing proposals of the part have not been made.
+prodsheet_surface_bearing_seat_shaft;Rulman muylusu;Bearing journal
+prodsheet_surface_bearing_seat_housing;Rulman yuvası;Bearing seat of the housing
+prodsheet_surface_gear_bore;Dişli deliği;Gear bore
+prodsheet_surface_gear_teeth;Dişler (diş ucu çapı);Teeth (tip diameter)
+prodsheet_surface_gear_face;Dişli alnı;Gear face
+prodsheet_surface_shoulder;Omuz;Shoulder
+prodsheet_surface_pin_seat;Pim oturağı;Pin seat
+prodsheet_surface_pin_bore;Pim deliği;Pin bore
+prodsheet_surface_raceway;Yuvarlanma yolu;Raceway
+prodsheet_surface_spline_seat;Kamalı uç;Spline end
+prodsheet_surface_seat;Göbek oturağı;Hub seat
+prodsheet_surface_flange_face;Flanş yüzü;Flange face
+prodsheet_surface_joint_face;Birleşme yüzü;Joint face
+prodsheet_surface_outer_seat;Dış oturak;Outer seat
+prodsheet_surface_ring_seat;Halka dişli yuvası;Ring gear seat
+prodsheet_surface_other;Yüzey;Surface
+prodsheet_teeth;Diş verileri;Tooth data
+prodsheet_teeth_type;Dişli türü;Type of gear
+prodsheet_teeth_external;dış dişli;external
+prodsheet_teeth_internal;iç dişli;internal
+prodsheet_teeth_z;Diş sayısı;Number of teeth
+prodsheet_teeth_mn;Normal modül;Normal module
+prodsheet_teeth_alpha;Kavrama açısı;Pressure angle
+prodsheet_teeth_beta;Helis açısı;Helix angle
+prodsheet_teeth_spur;düz diş;spur
+prodsheet_teeth_right;%s sağ helis;%s right hand
+prodsheet_teeth_left;%s sol helis;%s left hand
+prodsheet_teeth_x;Profil kaydırma katsayısı;Profile shift coefficient
+prodsheet_teeth_b;Diş genişliği;Face width
+prodsheet_teeth_d;Taksimat dairesi çapı;Pitch diameter
+prodsheet_teeth_da;Diş ucu çapı;Tip diameter
+prodsheet_teeth_df;Diş dibi çapı;Root diameter
+prodsheet_dim_D;Dış çap;Outer diameter
+prodsheet_dim_d;Delik çapı;Bore diameter
+prodsheet_dim_L;Boy;Length
+prodsheet_dim_wall;Et kalınlığı;Wall thickness
+prodsheet_sec_material;Malzeme, ham parça ve ısıl işlem;Material, blank and heat treatment
+prodsheet_grade;Ad;Name
+prodsheet_condition;Malzemenin hâli;Condition
+prodsheet_wnr;Werkstoff no.;Werkstoff no.
+prodsheet_rm;Çekme dayanımı;Tensile strength
+prodsheet_rp;Akma dayanımı;Yield strength
+prodsheet_note;Malzeme notu;Note on the material
+prodsheet_about;yaklaşık %s;about %s
+prodsheet_shape;Biçim;Shape
+prodsheet_shape_cylinder;dolu silindir;solid cylinder
+prodsheet_shape_tube;içi boş silindir;hollow cylinder
+prodsheet_shape_casting;parçanın biçiminde;in the shape of the part
+prodsheet_blank_size;Ölçüler;Size
+prodsheet_blank_solid;Ø%s, boy %s mm;Ø%s, length %s mm
+prodsheet_blank_hollow;dış Ø%s, iç Ø%s, boy %s mm;outside Ø%s, inside Ø%s, length %s mm
+prodsheet_blank_mass;Kütle;Mass
+prodsheet_blank_chip;Kaldırılan talaş;Chips removed
+prodsheet_heat;Isıl işlem;Heat treatment
+prodsheet_heat_none;Bu parçaya ısıl işlem uygulanmaz.;This part gets no heat treatment.
+prodsheet_heat_process;İşlem;Process
+prodsheet_heat_depth;Sertleşme derinliği, bitmiş parça;Case depth, finished part
+prodsheet_heat_before;Sertleşme derinliği, taşlamadan önce;Case depth, before grinding
+prodsheet_heat_limit;Derinliğin ölçüldüğü sınır sertlik;Hardness at which the depth is measured
+prodsheet_heat_stock;Taşlamada kaldırılan kalınlık, yüzey başına;Thickness removed by grinding, per surface
+prodsheet_heat_case;Yüzey sertliği;Surface hardness
+prodsheet_heat_core;Çekirdek sertliği;Core hardness
+prodsheet_heat_grade;Malzeme kalitesi (ISO 6336-5);Material quality (ISO 6336-5)
+prodsheet_heat_time;Fırında tutma, bütün yük;Holding time, whole load
+prodsheet_hours;%s saat;%s h
+prodsheet_sec_purchase;Satın alma;Purchase
+prodsheet_purchase_intro;Bu parça atölyede yapılmaz, hazır satın alınır.;This part is not made in the shop. It is bought ready.
+prodsheet_designation;Sipariş adı;Designation
+prodsheet_catalog;Katalog;Catalogue
+prodsheet_not_selected;Rulman henüz seçilmedi. Buradaki ölçüler uygulamanın varsayımıdır. Sipariş, uygulamanın rulman sayfasında bir rulman seçildikten sonra verilmelidir.;The bearing has not been selected yet. The sizes here are an assumption of the app. It must be ordered only after a bearing has been selected on the bearing page of the app.
+prodsheet_sec_steps;Üretim adımları;Production steps
+prodsheet_sec_steps_bought;Yapılacak adımlar;Steps
+prodsheet_steps_intro;Adımlar bu sırayla yapılır. Her adımın sonunda kabul ölçütü kontrol edilir. Sonuç uygunsa adım imzalanır ve tarih yazılır.;The steps are carried out in this order. At the end of each step its acceptance criterion is checked. If the result is good, the step is signed and dated.
+prodsheet_col_step;İşlem ve tezgâh;Operation and machine
+prodsheet_col_why;Ne için yapılır;What it is for
+prodsheet_col_gate;Kabul ölçütü;Acceptance criterion
+prodsheet_col_time;Süre [dk];Time [min]
+prodsheet_col_sign;İmza ve tarih;Signature and date
+prodsheet_outside;dış hizmet;outside service
+prodsheet_by_user;kullanıcı ekledi;added by the user
+prodsheet_time_total;Toplam atölye süresi parça başına %s dakikadır (%s saat).;The total shop time is %s minutes per piece (%s hours).
+prodsheet_time_unknown;Toplam atölye süresi bilinmiyor.;The total shop time is not known.
+prodsheet_time_note;Süreler hesaplanmış tahminlerdir, gerçek tezgâhta farklı çıkabilir. Dış hizmetlerin süresi toplama girmez.;The times are calculated estimates and can differ on a real machine. The total does not include the time of outside services.
+prodsheet_batch;Hazırlık süresi %s parçalık partiye bölündü.;The set-up time is shared by a batch of %s pieces.
+prodsheet_skipped;Yapılmayan işlemler;Operations left out
+prodsheet_skipped_intro;Bu işlemler benzer parçalarda yapılır, bu parçada yapılmaz.;Similar parts get these operations. This part does not.
+prodsheet_col_op;İşlem;Operation
+prodsheet_col_why_not;Neden yapılmaz;Why not
+prodsheet_sec_inspection;Muayene;Inspection
+prodsheet_inspection_intro;Ölçülen değer son sütuna yazılır. Değer izin verilen aralıkta değilse parça ayrılır ve sorumluya bildirilir.;The measured value is written in the last column. If it is outside the allowed range, the part is set aside and reported.
+prodsheet_col_what;Ne ölçülür;What is measured
+prodsheet_col_allowed;İzin verilen;Allowed
+prodsheet_col_how;Nasıl ve kaç parçada;How and on how many pieces
+prodsheet_col_after;Hangi adımdan sonra;After which step
+prodsheet_col_measured;Ölçülen değer;Measured value
+prodsheet_at_least;en az %s;at least %s
+prodsheet_at_most;en çok %s;at most %s
+prodsheet_between;%s – %s;%s – %s
+prodsheet_no_number;sayısal sınır yok;no numeric limit
+prodsheet_unverified;doğrulanmamış sınır;unverified limit
+prodsheet_inspection_none;Bu parça için planlanmış muayene yok.;No inspection is planned for this part.
+prodsheet_sec_checks;Kontrol sonuçları;Results of the checks
+prodsheet_checks_intro;Uygulama, parçanın ölçülerini ve üretim planını kurallarıyla karşılaştırdı.;The app compared the sizes and the production plan of the part with its rules.
+prodsheet_unverified_note;“Doğrulanmamış sınır” yazan değer uygulamanın varsayımıdır. Üretimden önce atölyenin kendi sınırıyla karşılaştırılmalıdır.;A value marked “unverified limit” is an assumption of the app. It must be compared with the limit of the shop before production.
+prodsheet_col_check;Kontrol;Check
+prodsheet_col_result;Sonuç;Result
+prodsheet_col_found;Bulunan;Found
+prodsheet_col_limit;Sınır;Limit
+prodsheet_col_explanation;Açıklama;Explanation
+prodsheet_sec_open;Değerlendirilemeyen konular;Not evaluated
+prodsheet_open_intro;Uygulama bu konularda karar veremedi. Bu konular uygun sayılmaz. Üretimden önce sorumlu mühendise sorulmalıdır.;The app could not decide on these subjects. They do not count as passed. The engineer in charge must be asked before production.
+prodsheet_open_none;Bu parçada değerlendirilemeyen konu yok.;Every subject of this part was evaluated.
+prodsheet_col_subject;Konu;Subject
+prodsheet_col_reason;Neden değerlendirilemedi;Why it was not evaluated
+prodsheet_sec_sources;Bilgilerin kaynağı;Where the information comes from
+prodsheet_sources_intro;“Varsayım” yazan satırlar bir kaynağa değil, uygulamanın kendi seçimine dayanır. Bunlar üretimden önce doğrulanmalıdır.;Rows marked “assumption” rest on a choice of the app, not on a source. They must be confirmed before production.
+prodsheet_col_source;Kaynak;Source
+prodsheet_col_basis;Dayanak;Basis
+prodsheet_book_design;Tasarım;Design
+prodsheet_book_project;Proje;Project
+prodsheet_book_empty;Boş hücre, değerin bilinmediğini gösterir.;An empty cell means that the value is not known.
+prodsheet_book_no_total;Toplam tutar yazılmadı. Fiyatı olmayan kalem sayısı: %s. Bu kalemler “%s” sayfasındadır.;The total cost is left empty. Number of items without a price: %s. They are on the sheet “%s”.
+prodsheet_book_label;Fiyatların kaynağı: %s.;Where the prices come from: %s.
+prodsheet_book_assumed;Uygulamanın varsayımına dayanan tutar satırı sayısı: %s. Bu satırlar “%s” sayfasında “varsayım” diye işaretlidir.;Number of cost lines that rest on an assumption of the app: %s. They are marked “assumption” on the sheet “%s”.
+prodsheet_book_scope;Kapsam dışı konu: %s. Neden: %s.;Outside the scope: %s. Reason: %s.
+prodsheet_rules;Uygulamanın kuralları: %s;Rules of the app: %s
+prodsheet_rule;%s (sürüm %s);%s (version %s)
+prodsheet_rule_routes;rota;route
+prodsheet_rule_route_order;işlem sırası;order of the operations
+prodsheet_rule_dfm;imalat uygunluğu;manufacturability
+prodsheet_rule_inspection;muayene;inspection
+prodsheet_shape_stepped;parçanın çap basamaklarını izleyen dolu taslak;solid blank that follows the steps of the part
+prodsheet_blank_stepped;en büyük Ø%s, boy %s mm;largest Ø%s, length %s mm
+prodsheet_surface_seal_face;Keçe yüzü;Seal face
+prodsheet_shape_unknown;biçimi bilinmiyor;shape not known

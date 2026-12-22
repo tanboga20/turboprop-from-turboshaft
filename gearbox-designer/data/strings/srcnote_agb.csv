@@ -1,0 +1,13 @@
+id;tr;en
+srcnote_agb_published;motorun yayımlanmış aksesuar listesi;published accessory list of the engine
+srcnote_agb_study;T700 örneğinin aksesuar listesi;accessory list of the T700 example
+srcnote_agb_standard;standart pedin sınır değeri;limit of the standard pad
+srcnote_agb_user;kullanıcının girdiği değer;value entered by the user
+srcnote_agb_calculated;yağlama hesabı;lubrication calculation
+srcnote_agb_none;bilinmiyor;not known
+srcnote_agb_design;redüktörün tasarımı;design of the reduction gearbox
+srcnote_agb_search;aksesuar dişli kutusunun araması;search of the accessory gearbox
+srcnote_agb_rules;aksesuar dişli kutusu için varsayılan değerler;values assumed for the accessory gearbox
+srcnote_agb_steel;kesme boynunun çeliği, varsayılan değerler;steel of the shear neck, assumed values
+srcnote_agb_pad;pedin standardı;standard of the pad
+srcnote_agb_crash;NASA CR-135192, s. 188;NASA CR-135192, p. 188

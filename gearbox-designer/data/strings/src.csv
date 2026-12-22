@@ -1,0 +1,15 @@
+id;tr;en
+src_app_catalog;uygulamanın mimari kataloğu;the architecture catalogue of the app
+src_app_calc;uygulamanın hesabı;calculation of the app
+src_step;%d. adım;step %d
+src_step_other;başka bir adım;another step
+src_not_given;(verilmedi);(not given)
+src_none;girilmedi;not entered
+src_user;kullanıcı;user
+src_default;varsayılan;default
+src_library;kütüphane:;library:
+src_script;betik;script
+src_computed;hesap;computed
+src_example;örnek:;example:
+src_recommended;öneri;recommended
+src_earlier;önceki sürümün değeri;value of the earlier version

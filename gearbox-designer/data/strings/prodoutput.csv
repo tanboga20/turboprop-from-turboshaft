@@ -1,0 +1,175 @@
+id;tr;en
+prodoutput_tab_grades;Malzemeler;Materials
+prodoutput_tab_heat;Isıl işlem;Heat treatment
+prodoutput_tab_cost;Süre ve maliyet;Time and cost
+prodoutput_tab_prices;Fiyatlar;Prices
+prodoutput_tab_times;Süreler;Times
+prodoutput_tab_missing;Eksik fiyatlar;Missing prices
+prodoutput_tab_missing_n;Eksik fiyatlar (%s);Missing prices (%s)
+prodoutput_tab_preview;Önizleme;Preview
+prodoutput_tab_write;Dosyaya yaz;Write files
+prodoutput_file_shop;atolye-fiyatlari;workshop-prices
+prodoutput_mat_search;Malzeme ara;Find a material
+prodoutput_mat_search_hint;ad ya da numara;name or number
+prodoutput_mat_found;%s malzeme bulundu.;Materials found: %s.
+prodoutput_mat_found_none;“%s” adında bir malzeme katalogda yok.;The catalogue has no material called “%s”.
+prodoutput_mat_found_near;“%s” katalogda yok. Listede ona yakın olan malzeme duruyor, aynı malzeme değildir.;“%s” is not in the catalogue. The list shows a material close to it, not the same one.
+prodoutput_mat_col_grade;Malzeme;Material
+prodoutput_mat_col_use;Seçili parça için;For this part
+prodoutput_mat_col_heat;Isıl işlem;Heat treatment
+prodoutput_mat_col_Rm;Çekme [MPa];Tensile [MPa]
+prodoutput_mat_col_case;Yüzey [HRC];Surface [HRC]
+prodoutput_mat_col_core;Çekirdek [HRC];Core [HRC]
+prodoutput_mat_col_Tmax;Çalışma sınırı [°C];Service limit [°C]
+prodoutput_mat_in_use;şu an seçili;chosen now
+prodoutput_mat_fits;uygun;suits
+prodoutput_mat_fits_not;uygun değil;does not suit
+prodoutput_mat_use;Bu parçada kullan;Use for this part
+prodoutput_mat_use_tip;Tabloda seçtiğin malzemeyi soldaki parçaya verir. Isıl işlem, rota, muayene ve süre yeniden hesaplanır. Tasarımın dayanım hesabı değişmez.;Gives the material chosen in the table to the part at the left. Heat treatment, route, inspection and time are calculated again. The strength calculation of the design does not change.
+prodoutput_mat_default;Baştaki malzemeye dön;Back to the first material
+prodoutput_mat_default_tip;Parçaya uygulamanın baştaki seçimini geri verir.;Gives the part the first choice of the app again.
+prodoutput_mat_used;%s artık şu parçanın malzemesi: %s. Rotası ve muayenesi yeniden çıkarıldı.;%s is now the material of this part: %s. Its route and inspection were worked out again.
+prodoutput_mat_used_bad;%s seçildi ama bu parçaya uygun değil: %s. Nedeni tablonun altında yazar.;%s was chosen but does not suit this part: %s. The reason stands under the table.
+prodoutput_mat_back;%s yeniden şu parçanın malzemesi: %s.;%s is again the material of this part: %s.
+prodoutput_mat_good;%s, bu parçaya uygun;%s suits this part
+prodoutput_mat_bad;%s, bu parçaya uygun değil;%s does not suit this part
+prodoutput_mat_bought;Bu parçanın malzemesini üreticisi seçer;The maker chooses the material of this part
+prodoutput_mat_bought_text;Parça hazır alınır. Bu yüzden katalogdan bir malzeme verilmez.;The part is bought, so it gets no material from the catalogue.
+prodoutput_mat_unknown;Bu parçanın malzemesi bilinmiyor;The material of this part is not known
+prodoutput_mat_from_rule;Bu malzeme uygulamanın baştaki seçimidir, tasarımın sonucu değildir. Aynı tür parçalar her motorda bu malzemeyle başlar.;This material is the first choice of the app, not a result of the design. Parts of this kind start with it for every engine.
+prodoutput_mat_from_user;Bu malzemeyi sen seçtin. Tasarımın dayanım hesabı kendi çeliğiyle yapıldı ve değişmedi.;You chose this material. The strength calculation of the design was made with its own steel and has not changed.
+prodoutput_mat_suits;Bu malzeme şu parçaya uygun: %s.;This material suits this part: %s.
+prodoutput_mat_names;Diğer adları;Other names
+prodoutput_mat_close;Yakın malzemeler;Close materials
+prodoutput_mat_strength;Dayanım;Strength
+prodoutput_mat_heat;Isıl işlem sayfasını aç;Open Heat treatment
+prodoutput_mat_heat_tip;Sertleşme derinliğini ve fırın süresini kendi değerlerinle hesaplayabileceğin sayfayı açar.;Opens the page where you can calculate the case depth and the furnace time with your own values.
+prodoutput_heat_none;Bu parça hazır alınır. Isıl işlemini üreticisi yapar.;This part is bought. Its maker does the heat treatment.
+prodoutput_heat_carburize;Parça sementasyonla sertleştirilir. Yüzeyine karbon verilir, sonra su verilir. Yüzey sert olur, içi tok kalır.;The part is hardened by carburizing. Carbon goes into its surface, then it is quenched. The surface becomes hard and the inside stays tough.
+prodoutput_heat_nitride;Parça nitrürleme ile sertleştirilir. Yüzeyine azot verilir. İşlem düşük sıcaklıkta yapılır, bu yüzden parça az çarpılır.;The part is hardened by nitriding. Nitrogen goes into its surface. The temperature is low, so the part distorts little.
+prodoutput_heat_through;Parça ıslah edilir: su verilir ve menevişlenir. Bütün kesiti aynı sertlikte olur.;The part is quenched and tempered. Its whole section has the same hardness.
+prodoutput_heat_t6;Döküm alüminyum T6 işlemi görür: ısıtılır, su verilir ve yaşlandırılır. Dayanımı böyle artar.;The cast aluminium gets the T6 treatment: it is heated, quenched and aged. This raises its strength.
+prodoutput_heat_depth;Bitmiş parçada sert tabaka %s–%s mm derinliktedir.;On the finished part the hard layer is %s–%s mm deep.
+prodoutput_heat_stock;Taşlama için diş yanağı ya da yüzey başına %s mm fazla bırakılır.;For grinding, %s mm is left on each flank or surface.
+prodoutput_heat_time;Fırında tutma süresi yaklaşık %s saattir.;The holding time in the furnace is about %s hours.
+prodoutput_mat_guide_1;1. Soldan bir parça seç. Tabloda onun malzemesi seçili gelir. “Seçili parça için” sütunu diğer malzemelerin uyup uymadığını söyler.;1. Choose a part at the left. Its material is chosen in the table. The column “For this part” tells whether the other materials suit it.
+prodoutput_mat_guide_2;2. Bildiğin bir adı ya da numarayı arama alanına yaz, örneğin 17CrNiMo6 ya da AMS 6265. Uygulama aynı çeliğin diğer adlarını da tanır.;2. Type a name or number you know into the search field, for example 17CrNiMo6 or AMS 6265. The app knows the other names of the same steel too.
+prodoutput_mat_guide_3;3. Bir satıra tıkla ve alttaki bilgileri oku. Malzemeyi denemek için “Bu parçada kullan” düğmesine bas.;3. Click a row and read the information below. To try the material, press “Use for this part”.
+prodoutput_mat_guide_4;4. Sonra “Üretim rotası” sayfasına bak. Örneğin nitrürlenen bir dişlide sementasyon ve diş taşlama adımları kalkar.;4. Then look at the page “Manufacturing route”. On a nitrided gear, for example, the steps for carburizing and tooth grinding are gone.
+prodoutput_mat_guide_5;Dikkat: malzeme değişikliği yalnız üretim planını etkiler. Dişlerin dayanımı tasarımın kendi çeliğiyle hesaplanmıştır.;Take care: a change of material affects only the production plan. The strength of the teeth was calculated with the steel of the design.
+prodoutput_mat_cov_1_item;Malzemelerin adları, dayanımı ve sertliği;Names, strength and hardness of the materials
+prodoutput_mat_cov_1_reason;Değerler üreticilerin sayfalarından gelir. Üreticinin vermediği değer boş bırakılır.;The values come from the pages of the makers. A value the maker does not give stays empty.
+prodoutput_mat_cov_2_item;Malzemenin parçaya uygunluğu;Whether a material suits a part
+prodoutput_mat_cov_2_reason;Isıl işlem türüne ve tasarımın hesaba kattığı dayanıma bakılır.;The kind of heat treatment and the strength the design counts on are compared.
+prodoutput_mat_cov_3_item;Parçanın kütlesi;Mass of the part
+prodoutput_mat_cov_3_reason;Kütle, tasarımın yoğunluğuyla hesaplanır. Çelikler arasındaki küçük yoğunluk farkı hesaba katılmaz.;The mass is calculated with the density of the design. The small difference in density between steels is not counted.
+prodoutput_mat_cov_4_item;Fiyat, temin süresi ve bulunabilirlik;Price, delivery time and availability
+prodoutput_mat_cov_4_reason;Bunlar satıcıya bağlıdır. Fiyat “Maliyet ve süre” sayfasında girilir.;They depend on the supplier. The price is entered on the page “Cost and time”.
+prodoutput_cost_batch;Birlikte yapılan dişli kutusu sayısı;Gearboxes made together
+prodoutput_cost_batch_tip;Aynı anda kaç dişli kutusunun parçaları yapılacak? Hazırlık süresi ve fırın yükü bu parçalara bölünür.;For how many gearboxes are the parts made at once? The set-up time and the furnace load are shared by these parts.
+prodoutput_cost_batch_note;Tezgâhı hazırlamak ve fırını ısıtmak bir kez yapılır. Birlikte çok parça yapılırsa parça başına süre azalır.;The machine is set up and the furnace heated once. If many parts are made together, the time of each gets shorter.
+prodoutput_cost_batch_bad;Dişli kutusu sayısı 1 ya da daha büyük bir tam sayı olmalı.;The number of gearboxes must be a whole number of 1 or more.
+prodoutput_cost_all_no_time;Toplam süre bilinmiyor, bir parçanın rotası eksik;The total time is not known, the route of a part is missing
+prodoutput_cost_all_missing;Yaklaşık %s sürer. Toplam maliyet yok, %s fiyat eksik;About %s. No total cost, prices missing: %s
+prodoutput_cost_all_full;Yaklaşık %s sürer ve %s %s tutar;About %s and %s %s
+prodoutput_cost_part_no_time;Bu parçanın süresi bilinmiyor;The time of this part is not known
+prodoutput_cost_part_missing;Bir parça yaklaşık %s sürer. Maliyeti yok, %s fiyat eksik;One piece takes about %s. No cost, prices missing: %s
+prodoutput_cost_part_full;Bir parça yaklaşık %s sürer ve %s %s tutar;One piece takes about %s and costs %s %s
+prodoutput_cost_label;Fiyatların kaynağı: %s.;Source of the prices: %s.
+prodoutput_cost_total;Bir dişli kutusu, toplam;One gearbox, total
+prodoutput_cost_col_one;Bir parça [saat];One piece [h]
+prodoutput_cost_col_all;Bütün parçalar [saat];All pieces [h]
+prodoutput_cost_col_missing;Eksik fiyat;Prices missing
+prodoutput_cost_col_paid;Ödeme kalemi;Paid for
+prodoutput_cost_col_per;Neyin süresi;Time of
+prodoutput_cost_per_piece;her parça;each piece
+prodoutput_cost_per_load;her yük;each load
+prodoutput_cost_calculated;hesaplanır;calculated
+prodoutput_cost_mode;Fiyatlar nereden gelsin?;Where do the prices come from?
+prodoutput_cost_mode_general;Genel model: yayımlanmış üniversite ücretleri;General model: published university fees
+prodoutput_cost_mode_shop;Atölyenin kendi tablosu;The table of the workshop
+prodoutput_cost_currency;Para birimi;Currency
+prodoutput_cost_currency_tip;Tablodaki fiyatların para birimi. Genel modelin ücretleri TRY cinsindendir ve uygulama kur çevirmez.;The currency of the prices in the table. The fees of the general model are in TRY, and the app converts no currency.
+prodoutput_cost_open;Tablo aç;Open a table
+prodoutput_cost_open_tip;Atölyenin fiyat tablosunu bir CSV dosyasından okur. Excel’in Türkçe kaydettiği dosyalar da okunur.;Reads the price table of the workshop from a CSV file. Files saved by a Turkish Excel are read too.
+prodoutput_cost_save;Tabloyu kaydet;Save the table
+prodoutput_cost_save_tip;Bu planın gerektirdiği bütün kalemleri bir CSV dosyasına yazar. Atölye boş fiyatları doldurup sana geri verebilir.;Writes every item this plan needs into a CSV file. The workshop can fill in the empty prices and give it back to you.
+prodoutput_cost_copy;Genel ücretleri kopyala;Copy the general fees
+prodoutput_cost_copy_tip;Genel modelin yayımlanmış ücretlerini atölye tablosuna başlangıç olarak kopyalar. Senin girdiğin fiyatlar değişmez.;Copies the published fees of the general model into the table of the workshop as a start. The prices you entered stay.
+prodoutput_cost_prices_note;Sarı hücrelerin fiyatı eksik. Fiyatı ve istersen kaynağını tabloya yaz. Sıfır da geçerli bir fiyattır, boş hücre eksik sayılır.;The amber cells have no price. Write the price into the table, and its source if you like. Zero is a valid price, an empty cell counts as missing.
+prodoutput_cost_furnace_note;Fırının içine sığan parçalar aynı ısıl işlemi birlikte görür ve süresini paylaşır. Atölyenin fırınını biliyorsan ölçülerini gir. Boş alanda uygulamanın varsaydığı fırın geçerlidir.;The parts that fit into the furnace get the same treatment together and share its time. Enter the size of the furnace of the workshop if you know it. In an empty field the furnace the app assumes holds.
+prodoutput_cost_furnace_width_mm;İç eni [mm];Inside width [mm]
+prodoutput_cost_furnace_length_mm;İç boyu [mm];Inside length [mm]
+prodoutput_cost_furnace_height_mm;İç yüksekliği [mm];Inside height [mm]
+prodoutput_cost_furnace_mass_kg;En çok yük [kg];Largest load [kg]
+prodoutput_cost_furnace_bad;Fırının ölçüsü ve yükü sıfırdan büyük bir sayı olmalı.;The size and the load of the furnace must be a number above zero.
+prodoutput_cost_col_main;Ana süre [dk];Machining [min]
+prodoutput_cost_col_aux;Yardımcı süre [dk];Auxiliary [min]
+prodoutput_cost_units_h;saat;hours
+prodoutput_cost_units_kg;kg;kg
+prodoutput_cost_units_piece;adet;pieces
+prodoutput_cost_units_sample;numune;samples
+prodoutput_cost_times_note;Buradaki süreler dakikadır ve uygulamanın varsayımıdır. Ana sürede tezgâh çalışır. Yardımcı sürede parça bağlanır, sökülür ve ölçülür. Atölyenin kendi süresini üstüne yaz, mavi görünür. Hücreyi boşaltırsan uygulamanın süresi geri gelir.;These times are in minutes and are assumptions of the app. The machine works in the machining time. In the auxiliary time the part is loaded, unloaded and measured. Write the time of the workshop over them, it shows in blue. If you empty the cell, the time of the app comes back.
+prodoutput_cost_missing_note;Bu fiyatlar girilmeden toplam hesaplanmaz, çünkü eksik bir toplam gerçek maliyet sanılabilir. Bir satıra tıkla, tablodaki yeri açılır.;There is no total until these prices are entered, as an incomplete total could be taken for the real cost. Click a line to open its place in the table.
+prodoutput_cost_missing_none;Eksik fiyat yok.;No price is missing.
+prodoutput_cost_price_bad;“%s” bir fiyat olarak okunamadı. Yalnız sıfır ya da daha büyük bir sayı yaz.;“%s” could not be read as a price. Write only a number, zero or more.
+prodoutput_cost_time_bad;“%s” bir süre olarak okunamadı. Dakikayı sıfır ya da daha büyük bir sayıyla yaz.;“%s” could not be read as a time. Write the minutes as a number, zero or more.
+prodoutput_cost_source_first;Önce bu kaleme bir fiyat yaz, sonra kaynağını girebilirsin.;Write a price for this item first, then you can enter its source.
+prodoutput_cost_not_shop;Bu dosya bir fiyat tablosu değil: %s. Boş bir tablo almak için “Tabloyu kaydet” düğmesine bas ve onu doldur.;This file is no price table: %s. To get an empty table, press “Save the table” and fill it in.
+prodoutput_cost_opened;Tablo okundu, %s kalem alındı. Artık yalnız bu tablonun fiyatları kullanılır.;The table was read, items taken: %s. From now on only the prices of this table are used.
+prodoutput_cost_opened_some;Tablo okundu, %s kalem alındı. %s satırda sorun var, bunlar tablonun altında yazar.;The table was read (items taken: %s). The rows with a problem (%s) are listed under the table.
+prodoutput_cost_copied;%s ücret kopyalandı. Artık atölye tablosu kullanılıyor.;Fees copied: %s. The table of the workshop is now used.
+prodoutput_cost_guide_1;1. “Bütün parçalar” satırında bir dişli kutusunun toplam süresini gör. Bir parça seçersen süresi adım adım açılır.;1. See the total time of one gearbox under “All parts”. Choose a part to see its time step by step.
+prodoutput_cost_guide_2;2. “Birlikte yapılan dişli kutusu sayısı” alanına 10 yaz ve sürenin nasıl kısaldığına bak. Hazırlık ve fırın süresi paylaşılır.;2. Write 10 into “Gearboxes made together” and see how the time gets shorter. The set-up and furnace times are shared.
+prodoutput_cost_guide_3;3. “Eksik fiyatlar” sekmesindeki satırlara sırayla tıkla ve fiyatları gir. Sonuncusunu girince toplam maliyet görünür.;3. Click the lines of the tab “Missing prices” one after the other and enter the prices. When the last one is in, the total cost shows.
+prodoutput_cost_guide_4;4. Bir atölyeden fiyat alacaksan “Tabloyu kaydet” düğmesine bas ve dosyayı gönder. Dolu tabloyu “Tablo aç” ile geri oku.;4. If you ask a workshop for prices, press “Save the table” and send the file. Read the filled table back with “Open a table”.
+prodoutput_cost_guide_5;Genel modelin ücretleri bir üniversitenin listesinden gelir. Ticari bir atölye çok farklı bir fiyat verebilir.;The fees of the general model come from the list of a university. A commercial workshop may ask a very different price.
+prodoutput_cost_cov_1_item;Her adımın süresi;Time of every step
+prodoutput_cost_cov_1_reason;Talaş hacmi, diş sayısı ve taşlama fazlalığı parçadan gelir. Bağıntılar yayımlanmış kaynaklardandır.;The volume of the chips, the number of teeth and the grinding stock come from the part. The formulas are from published sources.
+prodoutput_cost_cov_2_item;Hazırlık, yükleme ve ölçme süreleri;Set-up, loading and measuring times
+prodoutput_cost_cov_2_reason;Bunlar uygulamanın varsayımıdır. Gerçek süre atölyeye göre birkaç kat farklı olabilir.;These are assumptions of the app. The real time may differ several times over from shop to shop.
+prodoutput_cost_cov_3_item;Tezgâh ücretleri;Fees of the machines
+prodoutput_cost_cov_3_reason;Bir üniversitenin 2026 listesinden alınmıştır. Listede olmayan tezgâhlara CNC ücreti yazılmıştır.;They are taken from the 2026 list of a university. Machines that are not in the list have the CNC fee.
+prodoutput_cost_cov_4_item;Malzeme, dövme, döküm, kaplama ve rulman fiyatı;Price of material, forging, casting, coating and bearings
+prodoutput_cost_cov_4_reason;Kamuya açık bir fiyat bulunamadı. Uygulama fiyat uydurmaz, bu kalemler boş gelir.;No public price was found. The app invents no price, so these items start empty.
+prodoutput_cost_cov_5_item;Fire, hurda parça, vergi ve kâr;Scrap, rejected parts, tax and profit
+prodoutput_cost_cov_5_reason;Hesaba katılmaz.;They are not counted.
+prodoutput_cost_cov_6_item;Delikler, yağ kanalları, kesici değiştirme, taş bileme ve boşta geçen yollar;Holes, oil passages, cutter changes, wheel dressing and idle travel
+prodoutput_cost_cov_6_reason;Ana süreye katılmaz. Yalnız sabit bir yardımcı süre eklenir. Tek parçada gerçek süre birkaç kat uzun olabilir.;They are not in the machining time. Only a fixed auxiliary time is added. For a single part the real time may be several times longer.
+prodoutput_sheet_good;Föy hazır, açık bir konu yok;The sheet is ready, nothing is open
+prodoutput_sheet_bad;Föyde %s uyarı var, önce onları çöz;Solve the warnings on the sheet first: %s
+prodoutput_sheet_open;Föy hazır ama %s konu değerlendirilemedi;The sheet is ready, subjects not evaluated: %s
+prodoutput_sheet_note;Yazmak istediğin parçaları işaretle ve klasörü seç. Uygulama her parça için bir PDF yazar, sonra dosyayı açıp eksiksiz olduğunu kontrol eder.;Tick the parts you want to write and choose the folder. The app writes one PDF per part, then opens the file and checks that it is whole.
+prodoutput_sheet_write;Föyleri yaz (PDF);Write the sheets (PDF)
+prodoutput_sheet_write_tip;İşaretli her parça için bir PDF yazar. Bir föy birkaç saniye sürer.;Writes a PDF for every ticked part. A sheet takes a few seconds.
+prodoutput_sheet_book;Excel yaz;Write Excel
+prodoutput_sheet_stop_tip;Yazılmakta olan föy bitince durur. Yazılmış dosyalar kalır.;Stops after the sheet being written. The files already written stay.
+prodoutput_sheet_all;Hepsini işaretle;Tick all
+prodoutput_sheet_none;İşaretleri kaldır;Untick all
+prodoutput_sheet_col_take;Yaz;Write
+prodoutput_sheet_col_result;Sonuç;Result
+prodoutput_sheet_nothing;İşaretli parça yok. Tabloda en az bir parçayı işaretle.;No part is ticked. Tick at least one part in the table.
+prodoutput_sheet_running;Föy %s / %s yazılıyor: %s;Writing sheet %s of %s: %s
+prodoutput_sheet_stopping;Yazılmakta olan föy bitince durulacak.;The work will stop after the sheet being written.
+prodoutput_sheet_stopped;Durduruldu. %s föy yazıldı, işaretli olan %s parçaydı.;Stopped. Sheets written: %s of %s.
+prodoutput_sheet_some;%s föy yazıldı ve kontrol edildi. %s föyde sorun var, nedeni tabloda yazar.;The sheets were written and checked (good: %s). Some have a problem (%s), the table gives the reason.
+prodoutput_sheet_done;%s föy yazıldı ve geri okundu. Klasör: %s;The sheets were written and read back (%s). Folder: %s
+prodoutput_sheet_read;yazıldı, geri okundu, %s sayfa;written, read back, pages: %s
+prodoutput_sheet_read_whole;yazıldı, dosya eksiksiz;written, the file is whole
+prodoutput_sheet_html;Edge PDF yazamadı, yerine web sayfası yazıldı;Edge could not write the PDF, a web page was written instead
+prodoutput_sheet_failed;yazılamadı, dosya başka bir programda açık olabilir;not written, another program may have the file open
+prodoutput_book_done;Excel dosyası yazıldı. Geri okundu ve planla aynı çıktı. Dosya: %s;The Excel file was written. It was read back and matches the plan. File: %s
+prodoutput_book_differs;Excel dosyası yazıldı ama geri okununca %s fark çıktı. İlki: %s;The Excel file was written, but reading it back gave differences (%s). The first one: %s
+prodoutput_sheet_guide_1;1. Soldan bir parça seç. Föyü “Önizleme” sekmesinde basılacağı gibi görürsün.;1. Choose a part at the left. The tab “Preview” shows its sheet as it will be printed.
+prodoutput_sheet_guide_2;2. Föyün başındaki “Dikkat edilecekler” bölümünü oku. Orada bir uyarı varsa önce ilgili sayfada düzelt.;2. Read the points to watch at the top of the sheet. If there is a warning, correct it on its page first.
+prodoutput_sheet_guide_3;3. “Dosyaya yaz” sekmesinde parçaları işaretle, klasörü seç ve “Föyleri yaz (PDF)” düğmesine bas.;3. On the tab “Write files” tick the parts, choose the folder and press “Write the sheets (PDF)”.
+prodoutput_sheet_guide_4;4. Föydeki boş kutuları atölye doldurur: her adımın imzası ve ölçülen değerler.;4. The workshop fills in the empty boxes of the sheet: the signature of every step and the measured values.
+prodoutput_sheet_guide_5;Föy bir ön tasarım çıktısıdır. Bir parça üretilmeden önce sorumlu bir mühendis onu onaylamalıdır.;The sheet is an output of preliminary design. An engineer in charge must approve it before a part is made.
+prodoutput_sheet_cov_1_item;Malzeme, rota, uygunluk ve muayene tek belgede;Material, route, manufacturability and inspection in one document
+prodoutput_sheet_cov_1_reason;Üretim sayfalarındaki son durum yazılır.;The latest state of the production pages is written.
+prodoutput_sheet_cov_2_item;Yazılan dosyanın kontrolü;Check of the written file
+prodoutput_sheet_cov_2_reason;Her PDF ve Excel dosyası yazıldıktan sonra yeniden okunur.;Every PDF and Excel file is read again after it is written.
+prodoutput_sheet_cov_3_item;Parçanın resmi;Drawing of the part
+prodoutput_sheet_cov_3_reason;Föydeki resim ana ölçüleri ve yüzeyleri gösterir. Ölçülü teknik resmin yerini tutmaz.;The drawing on the sheet shows the main sizes and the surfaces. It does not replace a dimensioned drawing.
+prodoutput_sheet_cov_4_item;Onay;Approval
+prodoutput_sheet_cov_4_reason;Uygulama bir parçayı üretim için onaylamaz.;The app approves no part for production.

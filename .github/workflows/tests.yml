@@ -1,0 +1,143 @@
+name: tests
+on: push
+permissions:
+  contents: write
+jobs:
+  part1:
+    runs-on: windows-latest
+    timeout-minutes: 110
+    steps:
+      - name: still wanted (a deleted branch ends the run here)
+        shell: bash
+        run: git ls-remote --exit-code "https://github.com/${{ github.repository }}" "refs/heads/${{ github.ref_name }}"
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2023b
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app('Terms', false); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 1 over" >> gearbox-designer/zz_out.txt; exit 0
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app(); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 2 over" >> gearbox-designer/zz_out.txt; exit 0
+      - name: result
+        if: always()
+        shell: bash
+        run: |
+          mkdir ../res && cp gearbox-designer/zz_out.txt ../res/log.txt; [ -d gearbox-designer/ci_out ] && cp -r gearbox-designer/ci_out ../res/ || true
+          url=$(git config --get remote.origin.url); hdr=$(git config --get http.https://github.com/.extraheader || true)
+          cd ../res && git init -q . && git add -A && git -c user.name=tests -c user.email=tests@example.com commit -q -m result
+          for k in 1 2 3 4 5; do git -c "http.https://github.com/.extraheader=$hdr" push -q "$url" HEAD:refs/heads/res-${{ github.ref_name }}-1 && break; sleep $((RANDOM % 10 + 3)); done
+  part2:
+    runs-on: windows-latest
+    timeout-minutes: 110
+    steps:
+      - name: still wanted (a deleted branch ends the run here)
+        shell: bash
+        run: git ls-remote --exit-code "https://github.com/${{ github.repository }}" "refs/heads/${{ github.ref_name }}"
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2023b
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app('Strip', 'uihtml'); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 1 over" >> gearbox-designer/zz_out.txt; exit 0
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app('Strip', 'uihtml', 'Terms', false); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 2 over" >> gearbox-designer/zz_out.txt; exit 0
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_html(200, 'html'); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 3 over" >> gearbox-designer/zz_out.txt; exit 0
+      - name: result
+        if: always()
+        shell: bash
+        run: |
+          mkdir ../res && cp gearbox-designer/zz_out.txt ../res/log.txt; [ -d gearbox-designer/ci_out ] && cp -r gearbox-designer/ci_out ../res/ || true
+          url=$(git config --get remote.origin.url); hdr=$(git config --get http.https://github.com/.extraheader || true)
+          cd ../res && git init -q . && git add -A && git -c user.name=tests -c user.email=tests@example.com commit -q -m result
+          for k in 1 2 3 4 5; do git -c "http.https://github.com/.extraheader=$hdr" push -q "$url" HEAD:refs/heads/res-${{ github.ref_name }}-2 && break; sleep $((RANDOM % 10 + 3)); done
+  part3:
+    runs-on: windows-latest
+    timeout-minutes: 110
+    steps:
+      - name: still wanted (a deleted branch ends the run here)
+        shell: bash
+        run: git ls-remote --exit-code "https://github.com/${{ github.repository }}" "refs/heads/${{ github.ref_name }}"
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2023b
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app('Strip', 'page'); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 1 over" >> gearbox-designer/zz_out.txt; exit 0
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_html(200, 'raw'); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 2 over" >> gearbox-designer/zz_out.txt; exit 0
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_html(200, 'table'); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 3 over" >> gearbox-designer/zz_out.txt; exit 0
+      - uses: matlab-actions/run-command@v2
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 14
+        with:
+          command: "cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app('Terms', false, 'Dialog', false, 'Js', false, 'Draw', false); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force"
+      - shell: bash
+        if: always()
+        run: taskkill //F //IM MATLAB.exe //T; taskkill //F //IM MATLABWindow.exe //T; echo "@@ process 4 over" >> gearbox-designer/zz_out.txt; exit 0
+      - name: result
+        if: always()
+        shell: bash
+        run: |
+          mkdir ../res && cp gearbox-designer/zz_out.txt ../res/log.txt; [ -d gearbox-designer/ci_out ] && cp -r gearbox-designer/ci_out ../res/ || true
+          url=$(git config --get remote.origin.url); hdr=$(git config --get http.https://github.com/.extraheader || true)
+          cd ../res && git init -q . && git add -A && git -c user.name=tests -c user.email=tests@example.com commit -q -m result
+          for k in 1 2 3 4 5; do git -c "http.https://github.com/.extraheader=$hdr" push -q "$url" HEAD:refs/heads/res-${{ github.ref_name }}-3 && break; sleep $((RANDOM % 10 + 3)); done

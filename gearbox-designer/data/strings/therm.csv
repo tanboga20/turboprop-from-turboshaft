@@ -1,0 +1,54 @@
+id;tr;en
+therm_no_oil;Isıl ağ kurulamadı: yağlama hesabı bir parçanın yağ debisini veremedi. Sıcaklıklar bu debi olmadan bulunamaz. Yağlama sistemi sayfasındaki girdileri düzelt. Hesabın yanıtı: %s;The thermal network could not be built: the lubrication calculator gave no oil flow for one of the parts. The temperatures cannot be found without it. Correct the inputs on the lubrication page. The calculator says: %s
+therm_node_air;Gövdenin dışındaki hava;Air around the housing
+therm_node_feed;Dişli kutusuna giren yağ;Oil entering the gearbox
+therm_node_mist;Gövdenin içindeki yağ sisi;Oil mist inside the housing
+therm_node_sump;Karterde toplanan yağ;Oil collected in the sump
+therm_node_engine;Motorun bağlantı flanşı;Mounting flange of the engine
+therm_node_thrown;Planet kademesinde savrulan yağ;Oil thrown off in the planetary stage
+therm_node_teeth;%s: dişler;%s: teeth
+therm_node_body;%s: dişlerin altındaki kısım;%s: body under the teeth
+therm_node_inner;%s: iç bilezik;%s: inner ring
+therm_node_roller;%s: makaralar ya da bilyalar;%s: rollers or balls
+therm_node_outer;%s: dış bilezik;%s: outer ring
+therm_node_oil;%s: içinden geçen yağ;%s: the oil inside it
+therm_node_at;%s, üzerindeki parça: %s;%s, part on it: %s
+therm_node_boss;Gövdedeki rulman yuvası: %s;Bearing seat in the housing: %s
+therm_node_flange;pervane flanşı;propeller flange
+therm_node_spline;milin kamalı ucu;splined end of the shaft
+therm_node_planet_film;Planet yatağının yağ filmi;Oil film of the planet bearing
+therm_node_case_rear;Gövde: arka duvar;Housing: rear wall
+therm_node_case_nose;Gövde: arka burnun uç duvarı;Housing: end wall of the rear nose
+therm_node_case_stage;Gövde: iki kademe arasındaki duvar;Housing: wall between the two stages
+therm_node_case_ring;Gövde: halka dişliyi tutan duvar;Housing: wall that holds the ring gear
+therm_node_case_inner;Gövde: pervane milini taşıyan iç duvar;Housing: inner wall that carries the propeller shaft
+therm_node_case_front;Gövde: ön duvar;Housing: front wall
+therm_node_case_shell;Gövde: dış kabuk, arkadan sayılan bölüm;Housing: outer shell, section counted from the rear
+therm_place_rear;arkadaki;at the rear
+therm_place_front;öndeki;at the front
+therm_place_in;içteki;the inner one
+therm_place_out;dıştaki;the outer one
+therm_coef_jet_flank;Memeden püskürtülen yağın diş yanağından ısı alması;Heat taken from a tooth flank by an oil jet
+therm_coef_jet_catch;Memeden püskürtülen yağın dişe tutunan payı;Share of the oil of a jet that stays on the teeth
+therm_coef_mesh_film;Birbirine değen iki diş arasında ısı geçişi;Heat transfer between two teeth that touch
+therm_coef_bearing_oil;Rulmandan içindeki yağa ısı geçişi;Heat transfer from a bearing to the oil inside it
+therm_coef_bearing_catch;Rulmana püskürtülen yağın içeri giren payı;Share of the oil sprayed at a bearing that gets into it
+therm_coef_thrown_oil;Savrulan yağın ıslattığı yüzeylerden ısı geçişi;Heat transfer from surfaces wetted by thrown oil
+therm_coef_turning_air;Dönen millerden havaya ısı geçişi;Heat transfer from turning shafts to the air
+therm_coef_seat;Sıkı geçmiş iki parça arasında ısı geçişi;Heat transfer between two parts fitted tightly
+therm_coef_case_air;Gövdeden dış havaya ısı geçişi;Heat transfer from the housing to the outside air
+therm_coef_film_wall;Kaymalı yatağın filminden metale ısı geçişi;Heat transfer from the film of a plain bearing to the metal
+therm_coef_engine_flange;Motor flanşından gövdeye ısı geçişi;Heat transfer from the engine flange to the housing
+therm_state_takeoff;Kalkış;Take-off
+therm_state_continuous;Azami sürekli güç;Maximum continuous power
+therm_state_cruise;Seyir;Cruise
+therm_state_idle;Yer rölantisi;Ground idle
+therm_state_soak;Soğuk bekleme;Cold soak
+therm_state_start;Soğuk kalkış;Cold start
+therm_note_takeoff;Dişli kutusu tasarım gücünde çalışır. Güç, bütün parçalar ısınana kadar sürer. Gerçek kalkış daha kısadır, parçalar bu kadar ısınmaz.;The gearbox runs at its design power. The power is held until every part is warm. A real take-off is shorter and the parts stay cooler.
+therm_note_continuous;Dişli kutusu azami sürekli güçte çalışır. Bütün parçalar ısınmıştır.;The gearbox runs at the maximum continuous power. Every part is warm.
+therm_note_cruise;Tork, tasarım torkunun %%%s kadarıdır. Motorun görevinde en uzun süren tork budur.;The torque is %s %% of the design torque. It is the torque the mission of the engine holds longest.
+therm_note_idle;Tork tasarımın %%%s, devir %%%s kadarıdır. Küçük hatveli pervane az tork çeker.;The torque is %s %% and the speed %s %% of the design. A propeller at low pitch takes little torque.
+therm_note_soak;Dişli kutusu durur. Bütün parçalar %s °C’dedir.;The gearbox stands still. Every part is at %s °C.
+therm_note_start;Bütün parçalar %s °C’de başlar. Motor önce rölantide döner. Giren yağ bu sırada %s dakikada %s °C’ye ısınır. O anda kalkış gücü verilir.;Every part starts at %s °C. The engine first idles. In that time the oil entering the gearbox warms in %s minutes to %s °C. Then the take-off power is set.
+therm_note_assumed;Bu değerler uygulamanın varsayımıdır.;These values are assumptions of the app.

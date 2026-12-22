@@ -1,0 +1,42 @@
+id;tr;en
+agbtrain_neck_conflict;Kesme boynu iki isteği birlikte karşılayamıyor. Statik torku aşmaması için ince olmalı. Bu kalınlıkta %s N·m'de kopabilir, çalışırken ise %s N·m taşıması gerekir.;The shear neck cannot meet two demands at once. It has to be thin so that it stays below the static torque. This thin, it can break at %s N·m, but it has to carry %s N·m in service.
+agbtrain_neck_conflict_do;Aksesuarın statik torkunu kontrol et, en az %s N·m olmalı. Aksesuar bunu taşımıyorsa daha büyük bir ped seç.;Check the static torque of the accessory, it must be at least %s N·m. If the accessory does not carry that, choose a larger pad.
+agbtrain_neck_fatigue;Kesme boynu normal çalışmada yorulup kopabilir. Yorulma emniyet katsayısı %s, en az 1 olmalı.;The shear neck can break by fatigue in normal service. Its fatigue safety factor is %s and must be at least 1.
+agbtrain_neck_fatigue_do;Boyun daha kalın olmalı. Bunun için aksesuarın statik torku yaklaşık %s N·m ya da daha büyük olmalı.;The neck has to be thicker. For that the static torque of the accessory must be about %s N·m or more.
+agbtrain_neck_smallest;Kesme boynu %s mm'den ince yapılmaz, çünkü daha incesi üretilemez ve kontrol edilemez. Boyun en geç %s N·m'de kopar. Aksesuarın statik torku ise %s N·m. Aksesuar bu yüzden boyundan önce zarar görebilir.;The shear neck is not made thinner than %s mm, because a thinner one cannot be made and inspected. It breaks at %s N·m at the latest. The static torque of the accessory is only %s N·m. The accessory can therefore be damaged before the neck breaks.
+agbtrain_neck_smallest_do;Bir şey yapman gerekmez. Dişliler ve miller boynun kopma torkunu taşıyacak biçimde boyutlanır.;You do not need to do anything. The gears and shafts are sized to carry the breaking torque of the neck.
+agbtrain_spline_sets_neck;Kesme boynu, kamalı milden önce kopmalı. Bu yüzden boyun %s mm yerine %s mm yapıldı.;The shear neck has to break before the splined shaft. The neck was therefore made %s mm instead of %s mm.
+agbtrain_spline_sets_neck_do;Bir şey yapman gerekmez.;You do not need to do anything.
+agbtrain_spline_weaker;Pedin kamalı mili kesme boynundan önce kopar. Kamanın diş dibi çapı %s mm, en ince boyun ise %s mm. Aksesuar sıkışırsa boyun dişlileri korumaz.;The splined shaft of the pad breaks before the shear neck. The root diameter of the spline is %s mm, the thinnest neck is %s mm. If the accessory jams, the neck does not protect the gears.
+agbtrain_spline_weaker_do;Daha büyük kamalı bir ped seç. Kamanın diş dibi çapı en az %s mm olmalı.;Choose a pad with a larger spline. The root diameter of the spline must be at least %s mm.
+agbtrain_spline_pressure;Kamalı milin dişleri bu torku taşımıyor. Dişlerdeki gerilme %s MPa, en çok %s MPa olabilir.;The teeth of the splined shaft do not carry this torque. The stress in the teeth is %s MPa and can be at most %s MPa.
+agbtrain_spline_pressure_do;Daha büyük kamalı bir ped seç.;Choose a pad with a larger spline.
+agbtrain_spline_unknown;Pedin kama ölçüleri yayımlanmamış. Bu yüzden kamalı milin dayanımı hesaplanmadı.;The spline of the pad is not published. The strength of the splined shaft was therefore not calculated.
+agbtrain_spline_unknown_do;Kamanın diş sayısını ve modülünü biliyorsan aksesuarın pedine gir.;If you know the tooth count and the module of the spline, enter them for the pad of the accessory.
+agbtrain_mesh_speed;Dişlilerin çevre hızı %s m/s. En çok %s m/s olabilir. Daha hızlı dönen dişler ısınır ve yağ filmini kaybeder.;The pitch line speed of the gears is %s m/s, at most %s m/s is allowed. Faster teeth run hot and lose their oil film.
+agbtrain_mesh_speed_do;Dişliyi küçült: daha az diş ya da daha küçük bir modül seç.;Make the gear smaller: choose fewer teeth or a smaller module.
+agbtrain_mesh_aw;Dişliler bu eksen aralığında kavrayamaz. Eksen aralığı %s mm, %s mm'den büyük olmalı.;The gears cannot mesh at this centre distance. It is %s mm and must be greater than %s mm.
+agbtrain_mesh_aw_do;Eksen aralığını artır ya da diş sayılarını azalt.;Raise the centre distance or reduce the tooth counts.
+agbtrain_mesh_eps_alpha;Dişler kesintisiz kavramıyor. Kavrama oranı %s, en az %s olmalı.;The teeth do not mesh without a break. The contact ratio is %s and must be at least %s.
+agbtrain_mesh_eps_alpha_do;Diş sayılarını artır ya da eksen aralığını azalt.;Raise the tooth counts or reduce the centre distance.
+agbtrain_mesh_undercut;Dişler alttan kesiliyor ve diş dibi zayıflıyor. Profil kaydırma katsayısı %s, en az %s olmalı.;The teeth are undercut, which weakens the tooth root. The profile shift coefficient is %s and must be at least %s.
+agbtrain_mesh_undercut_do;Küçük dişlinin diş sayısını ya da profil kaydırma katsayısını artır.;Raise the tooth count or the profile shift of the smaller gear.
+agbtrain_mesh_tip;Diş ucu çok ince. Kalınlığı %s mm, en az %s mm olmalı. Daha ince bir uç sertleştirilirken kırılganlaşır.;The tooth tip is too thin. It is %s mm and must be at least %s mm. A thinner tip becomes brittle when it is hardened.
+agbtrain_mesh_tip_do;Diş sayısını artır ya da profil kaydırma katsayısını azalt.;Raise the tooth count or reduce the profile shift.
+agbtrain_mesh_strength;Dişliler en büyük genişlikte (%s mm) bile yükü taşımıyor. En zor durum: %s. Bu durumda %s %s çıkıyor, en az %s olmalı.;The gears do not carry the load even at the largest face width (%s mm). The hardest case is %s. There %s is %s and must be at least %s.
+agbtrain_mesh_strength_do;Daha büyük bir modül ya da daha çok diş seç.;Choose a larger module or more teeth.
+agbtrain_S_H;çukurlaşma emniyet katsayısı;the pitting safety factor
+agbtrain_S_F;diş dibi emniyet katsayısı;the tooth root safety factor
+agbtrain_case_rated;anma torku;the rated torque
+agbtrain_case_endless;sürekli taşınan 1,5 kat tork;1.5 times the torque, carried without end
+agbtrain_case_static;statik tork;the static torque
+agbtrain_bearing_bore;Katalogda deliği %s mm olan bilyalı rulman yok.;The catalogue has no ball bearing with a bore of %s mm.
+agbtrain_bearing_bore_do;Mil çapını değiştir, %s mm uygun bir çaptır.;Change the shaft diameter, %s mm is a suitable one.
+agbtrain_bearing_life;Rulman yeterince uzun dayanmıyor. Mil çapı %s mm. Bu deliğe uyan en iyi rulmanın (%s) ömrü %s saat, en az %s saat olmalı.;The bearing does not last long enough. The shaft diameter is %s mm. The best bearing with this bore (%s) has a life of %s hours, and at least %s hours are needed.
+agbtrain_bearing_life_do;Mil çapını artır. Böylece daha büyük bir rulman takılabilir.;Raise the shaft diameter. A larger bearing then fits.
+agbtrain_bearing_static;Rulman en büyük yükte ezilebilir. Mil çapı %s mm. Bu deliğe uyan en iyi rulmanın (%s) statik emniyet katsayısı %s, en az %s olmalı.;The bearing can be dented under the largest load. The shaft diameter is %s mm. The best bearing with this bore (%s) has a static safety factor of %s. At least %s is needed.
+agbtrain_bearing_static_do;Mil çapını artır. Böylece daha büyük bir rulman takılabilir.;Raise the shaft diameter. A larger bearing then fits.
+agbtrain_bearing_dn;Rulman bu mil için çok hızlı dönüyor. Rulman delik çapı ile devrin çarpımı (DN değeri) %s mm·rpm, en çok %s mm·rpm olabilir.;The bearing runs too fast for this shaft. Bearing bore times speed (the DN value) is %s mm·rpm and can be at most %s mm·rpm.
+agbtrain_bearing_dn_do;Milin çapını ya da devrini küçült.;Reduce the diameter or the speed of the shaft.
+agbtrain_bearing_fast;Rulmanın devri %s rpm. Standart rulmanın katalogdaki sınır devri %s rpm.;The bearing runs at %s rpm. The catalogue limit of the standard bearing is %s rpm.
+agbtrain_bearing_fast_do;Bu rulmanı havacılık sınıfı kafesle ve yağ memesiyle kullan ya da milin devrini küçült.;Use this bearing with an aircraft grade cage and an oil jet, or reduce the speed of the shaft.

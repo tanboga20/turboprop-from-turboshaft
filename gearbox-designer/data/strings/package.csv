@@ -1,0 +1,81 @@
+id;tr;en
+package_name;uretim-paketi;production-package
+package_intro;Bu sayfa tasarımın bütün çıktılarını tek bir klasörde toplar. Çizimler, tablolar, raporlar ve üretim föyleri yan yana durur. Paketi bir hocaya ya da atölyeye bu haliyle verebilirsin. Klasördeki liste neyin yazıldığını gösterir. Eksik olanın nedeni de orada yazar.;This page gathers every output of the design in one folder. Drawings, tables, reports and production sheets lie side by side. You can hand the package to a teacher or a workshop as it is. The list in the folder shows what was written. It also gives the reason for anything missing.
+package_tab_contents;İçerik;Contents
+package_tab_result;Sonuç;Result
+package_create;Paketi oluştur;Create the package
+package_create_tip;Seçtiğin klasörün içinde yeni bir klasör açar ve işaretli çıktıları yazar. Föyler PDF olarak yazıldığı için bu birkaç dakika sürebilir. Var olan bir paketin üzerine yazılmaz.;Makes a new folder in the one you chose and writes the ticked outputs. The sheets are written as PDF, so this may take a few minutes. An earlier package is never written over.
+package_stop_tip;Yazılmakta olan dosya bitince durur. Yarım paket bırakmaz.;Stops after the file being written. It leaves no half package behind.
+package_col_take;Yaz;Write
+package_col_content;Çıktı;Output
+package_col_folder;Klasör;Folder
+package_col_files;Pakette ne olacak?;What will be in the package?
+package_files;%s dosya ya da belge yazılacak.;Files or documents to write: %s.
+package_files_scripts;Parçaları CATIA’da kuran betikler ve kullanma notu yazılacak.;The scripts that build the parts in CATIA and a note on their use will be written.
+package_group_cad;CATIA parçaları ve montajı;CATIA parts and assembly
+package_group_scripts;CATIA betikleri;CATIA scripts
+package_group_drawings;Teknik resimler;Drawings
+package_group_exchange;STEP, IGES ve STL dosyaları;STEP, IGES and STL files
+package_group_teeth;Diş profilleri (DXF);Tooth profiles (DXF)
+package_group_workbook;Tasarımın Excel dosyası;Excel file of the design
+package_group_bom;Parça listesi;Parts list
+package_group_cutplan;Çubuk kesim planı;Bar cutting plan
+package_group_report;Tasarım raporu;Design report
+package_group_calcs;Hesap sayfalarının PDF’leri;PDFs of the calculation pages
+package_group_script;MATLAB betiği;MATLAB script
+package_group_project;Proje dosyası;Project file
+package_group_sheets;Üretim föyleri;Production sheets
+package_group_prodbook;Üretim planının Excel dosyası;Excel file of the production plan
+package_group_prices;Girilen fiyatlar;Prices entered
+package_file_scripts;Betik paketi;Script package
+package_file_teeth;dis-profili;tooth-profile
+package_file_cutplan;cubuk-kesim-plani;bar-cutting-plan
+package_file_report;Tasarım raporu;Design report
+package_file_calcs;Hesaplar;Calculations
+package_folder_CAD;CATIA parçaları ya da onları kuran betikler;CATIA parts, or the scripts that build them
+package_folder_Resimler;teknik resimler;drawings
+package_folder_Aktarim;diğer programların okuduğu dosyalar (STEP, IGES, STL, DXF);files other programs read (STEP, IGES, STL, DXF)
+package_folder_Excel;tasarımın tabloları, parça listesi ve kesim planı;tables of the design, parts list and cutting plan
+package_folder_Raporlar;tasarım raporu, hesaplar, MATLAB betiği ve proje dosyası;design report, calculations, MATLAB script and project file
+package_folder_Uretim;parça başına bir üretim föyü ve üretim planı;a production sheet for every part and the production plan
+package_no_design;Gösterilecek bir tasarım yok.;There is no design to show.
+package_no_catia;Parçalar CATIA’da daha kurulmadı. “Parça modelleri” sayfası onları açık bir CATIA’da kurar.;The parts are not built in CATIA yet. The page “Part models” builds them in an open CATIA.
+package_job_other;Son CATIA işi (%s) başka parçalar için yapılmış, bu yüzden alınmadı. Tasarım ya da bir parça o işten sonra değişti.;The last CATIA job (%s) was made for other parts, so it was left out. The design or a part has changed since that job.
+package_scripts_done;Parçalar CATIA’da kuruldu, betiklere gerek kalmadı.;The parts are built in CATIA, the scripts are not needed any more.
+package_no_drawings;Bu parçalar için CATIA’da çizilmiş bir teknik resim yok.;There is no drawing made in CATIA for these parts.
+package_no_exchange;CATIA’dan alınmış bir aktarım dosyası yok. Bu dosyalar parçalar CATIA’da kurulduktan sonra alınır.;There is no exchange file taken from CATIA. These files are taken after the parts are built in CATIA.
+package_no_bars;Bu tasarımda çubuktan kesilen parça yok.;This design has no part cut from bar.
+package_no_calcs;Hesap sayfalarının hiçbirinde bir sonuç yok. Pakete girmesi istenen hesaplar önce kendi sayfalarında yapılır.;None of the calculation pages has a result. Calculations wanted in the package are done on their own pages first.
+package_no_prices;Hiç fiyat girilmedi. Fiyatlar “Maliyet ve süre” sayfasında girilir.;No price was entered. Prices are entered on the page “Cost and time”.
+package_not_chosen;Paket oluşturulurken seçilmedi.;It was not chosen when the package was created.
+package_item_failed;Yazılırken bir hata oldu. Teknik neden: %s;An error came up while it was written. Technical reason: %s
+package_item_empty;Yazılacak bir dosya çıkmadı.;There was no file to write.
+package_folder_empty;Bu klasöre yazılacak bir çıktı yok.;There is no output for this folder.
+package_no_design_line;Şu an geçerli bir tasarım yok. Önce “Motor ve görev” sayfasında bir tasarım hesapla.;There is no valid design now. Calculate one on the page “Engine and mission” first.
+package_refused_none;Pakete yazılacak bir şey yok. Önce bir tasarım hesapla.;There is nothing to write into a package. Calculate a design first.
+package_running;%s / %s yazılıyor: %s;Writing %s of %s: %s
+package_stopping;Yazılmakta olan dosya bitince durulacak.;The work will stop after the file being written.
+package_stopped;Paket oluşturma durduruldu. Klasöre bir şey yazılmadı.;The package was stopped. Nothing was written into the folder.
+package_done;Paket hazır. %s dosya yazıldı ve kontrol edildi. Klasör: %s;The package is ready (files written and checked: %s). Folder: %s
+package_done_some;Paket hazır. %s dosya yazıldı ve kontrol edildi. %s çıktı pakette yok, nedenleri “Sonuç” sekmesinde yazar. Klasör: %s;The package is ready (files written and checked: %s). Some outputs (%s) are not in it, the tab “Result” gives the reasons. Folder: %s
+package_done_bad;Paket yazıldı ama bir sorun var. %s dosya yazıldı, %s dosya sorunlu. Ayrıntısı bu sekmede.;The package was written, but there is a problem. Files written %s, files with a problem %s. The details are on this tab.
+package_result_none;Daha paket oluşturulmadı. Oluşturunca her dosyanın geri okunup okunamadığını burada görürsün.;No package has been created yet. Afterwards you see here whether every file could be read back.
+package_result;Son paketin klasörü: %s;Folder of the last package: %s
+package_state_bad;Sorunlu;Problem
+package_state_gone;Pakette yok;Not in it
+package_state_read;Geri okundu;Read back
+package_state_size;Yazıldı;Written
+package_closed;İçine bakılmayan dosyalar (%s);Files not looked into (%s)
+package_closed_why;Bunlar betikler, resimler ve metin dosyalarıdır. Uygulama içlerini okumaz. Yerinde olduklarını ve boyutlarının listeyle aynı olduğunu kontrol etti.;These are scripts, pictures and text files. The app does not read what is in them. It checked that they are there and have the size in the list.
+package_note_title;%s dişli kutusu, üretim paketi;%s gearbox, production package
+package_note_what;Bu klasör, bir turboprop dişli kutusunun ön tasarımından çıkan bütün belgeleri içerir. Belgeleri Turboprop Dişli Kutusu Ön Tasarımı uygulaması yazdı.;This folder holds every document that came out of the preliminary design of a turboprop gearbox. The app Turboprop Gearbox Preliminary Design wrote them.
+package_note_design;Tasarım: %s;Design: %s
+package_note_where;Klasörler:;Folders:
+package_note_folder;- %s: %s (dosya sayısı %s);- %s: %s (number of files %s)
+package_note_missing;Pakette olmayanlar ve nedenleri:;What is not in the package, and why:
+package_note_list;icindekiler.csv dosyası her dosyayı boyutuyla listeler. Bir dosya sonradan değişirse boyutu listeye uymaz.;The file icindekiler.csv lists every file with its size. If a file is changed later, its size no longer matches the list.
+package_guide_1;1. Paketten önce diğer sayfalardaki işini bitir. Paket onların son halini alır: seçtiğin malzemeleri, değiştirdiğin rotayı, girdiğin fiyatları ve yaptığın hesapları.;1. Finish your work on the other pages before the package. It takes their latest state: the materials you chose, the route you changed, the prices you entered and the calculations you made.
+package_guide_2;2. Tabloda her çıktının yanında kaç dosya yazılacağı ya da neden yazılamayacağı durur. İstemediğin satırın işaretini kaldır.;2. The table shows beside every output how many files will be written, or why it cannot be written. Untick a line you do not want.
+package_guide_3;3. Klasörü seç ve “Paketi oluştur” düğmesine bas. Uygulama her dosyayı yazar, sonra yeniden okuyup eksiksiz olduğunu kontrol eder.;3. Choose the folder and press “Create the package”. The app writes every file, then reads it again to check that it is whole.
+package_guide_4;4. “Sonuç” sekmesine bak. Sorunlu bir dosya varsa en üstte durur.;4. Look at the tab “Result”. A file with a problem stands at the top.
+package_guide_5;5. CATIA parçalarını da istiyorsan önce onları “Parça modelleri” sayfasında kur. Kurmadıysan pakete betikler girer. Onları CATIA olan başka bir bilgisayarda çalıştırabilirsin.;5. If you want the CATIA parts too, build them on the page “Part models” first. Otherwise the package gets the scripts. You can run them on another computer that has CATIA.

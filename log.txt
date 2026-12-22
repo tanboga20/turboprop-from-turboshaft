@@ -1,0 +1,54 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+window 13.8 s
+calc.bearing 1.5 s
+brg_type_wide_tr_0.png row 68
+brg_type_wide_tr_1.png row 617
+in = cyl_roller, list = cyl_roller, open 0
+brg_type_wide_en_0.png row 68
+brg_type_wide_en_1.png row 652
+in = cyl_roller, list = cyl_roller, open 0
+brg_type_small_tr_0.png row 68
+brg_type_small_tr_1.png row 1166
+in = cyl_roller, list = cyl_roller, open 0
+brg_type_narrow_tr_0.png row 81
+brg_type_narrow_tr_1.png row 1179
+in = cyl_roller, list = cyl_roller, open 0
+brg_type_narrow_en_0.png row 116
+brg_type_narrow_en_1.png row 1266
+in = cyl_roller, list = cyl_roller, open 0
+calc.shaft 0.6 s
+shaft_model_wide_tr_0.png row 68
+shaft_model_wide_tr_1.png row 564
+in = overhung, list = overhung, open 0
+shaft_model_wide_en_0.png row 81
+shaft_model_wide_en_1.png row 616
+in = overhung, list = overhung, open 0
+shaft_model_small_tr_0.png row 68
+shaft_model_small_tr_1.png row 564
+in = overhung, list = overhung, open 0
+shaft_model_narrow_tr_0.png row 81
+shaft_model_narrow_tr_1.png row 553
+in = overhung, list = overhung, open 0
+shaft_model_narrow_en_0.png row 116
+shaft_model_narrow_en_1.png row 605
+in = overhung, list = overhung, open 0
+calc.shafthub 1.1 s
+joint_wide_tr_0.png row 81
+joint_wide_tr_1.png row 909
+in = key, list = key, open 0
+joint_wide_en_0.png row 81
+joint_wide_en_1.png row 944
+in = key, list = key, open 0
+joint_small_tr_0.png row 81
+joint_small_tr_1.png row 909
+in = key, list = key, open 0
+joint_narrow_tr_0.png row 116
+joint_narrow_tr_1.png row 918
+in = key, list = key, open 0
+joint_narrow_en_0.png row 134
+joint_narrow_en_1.png row 953
+in = key, list = key, open 0
+look done
+
+@@ statement done

@@ -1,0 +1,44 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running M1Test
+.......... .......... .......... .
+Done M1Test
+__________
+
+
+@@ M1Test: passed 31 failed 0 incomplete 0 (207 s)
+Running M3Test
+.......... ..........
+Done M3Test
+__________
+
+
+@@ M3Test: passed 20 failed 0 incomplete 0 (83 s)
+Running M1SpurTest
+.........
+Done M1SpurTest
+__________
+
+
+@@ M1SpurTest: passed 9 failed 0 incomplete 0 (41 s)
+Running RunTest
+.......... .......... .....
+Done RunTest
+__________
+
+
+@@ RunTest: passed 25 failed 0 incomplete 0 (101 s)
+Running MultiRunTest
+.......... .......... ..
+Done MultiRunTest
+__________
+
+
+@@ MultiRunTest: passed 22 failed 0 incomplete 0 (103 s)
+Running LegacyRegressionTest
+..
+Done LegacyRegressionTest
+__________
+
+
+@@ LegacyRegressionTest: passed 2 failed 0 incomplete 0 (10 s)
+@@ total: passed 109 failed 0 incomplete 0

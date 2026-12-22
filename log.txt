@@ -1,0 +1,1330 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running CadAgbPlanTest
+......
+================================================================================
+Verification failed in CadAgbPlanTest/testNoPartRunsIntoAnother(engine=study_t700).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    agb_overspeed_governor.1 / agb_overspeed_governor_gear1.1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'agb_overspeed_governor.1 / agb_overspeed_governor_gear1.1'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testNoPartRunsIntoAnother) at 84
+================================================================================
+.
+================================================================================
+Verification failed in CadAgbPlanTest/testNoPartRunsIntoAnother(engine=t56_a1).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    agb_alternator.1 / agb_alternator_gear1.1
+    gear.1 / mid_shaft.1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'agb_alternator.1 / agb_alternator_gear1.1'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testNoPartRunsIntoAnother) at 84
+================================================================================
+.
+================================================================================
+Verification failed in CadAgbPlanTest/testNoPartRunsIntoAnother(engine=ct7_9).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    agb_drive.1 / agb_drive_gear1.1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'agb_drive.1 / agb_drive_gear1.1'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testNoPartRunsIntoAnother) at 84
+================================================================================
+.[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In cadClashes (line 43)
+In CadAgbPlanTest/testNoPartRunsIntoAnother (line 81)]
+
+================================================================================
+Verification failed in CadAgbPlanTest/testNoPartRunsIntoAnother(engine=M2).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    agb_base.1 / agb_drive_ring1.1
+    agb_tachometer.1 / agb_tachometer_gear1.1
+    brg_agb_idler_1_ball.1 / agb_seal_drive.1
+    prop_shaft.1 / agb_base.1
+    prop_shaft.1 / agb_cover.1
+    prop_shaft.1 / agb_drive_ring1.1
+    prop_shaft.1 / brg_agb_idler_1_roller.1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  7].
+    
+    Actual Value:
+      1x7 cell array
+    
+        {'agb_base.1 / agb_drive_ring1.1'}    {'agb_tachometer.1 / agb_tachometer_gear1.1'}    {'brg_agb_idler_1_ball.1 / agb_seal_drive.1'}    {'prop_shaft.1 / agb_base.1'}    {'prop_shaft.1 / agb_cover.1'}    {'prop_shaft.1 / agb_drive_ring1.1'}    {'prop_shaft.1 / brg_agb_idler_1_roller.1'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testNoPartRunsIntoAnother) at 84
+================================================================================
+. .......[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 28)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+[Warning: Polyshape has duplicate vertices, intersections, or other inconsistencies that may produce inaccurate or unexpected results. Input data has been modified to create a
+well-defined polyshape.] 
+[> In polyshape/checkAndSimplify (line 523)
+In polyshape (line 175)
+In cadSection>area2 (line 73)
+In cadSection (line 23)
+In CadAgbPlanTest>bySections (line 277)
+In CadAgbPlanTest/testVolumes (line 120)]
+... ...
+================================================================================
+Error occurred in CadAgbPlanTest/testTheReducerFitsTheBox and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:structRefFromNonStruct'
+    --------------
+    Error Details:
+    --------------
+    Dot indexing is not supported for variables of this type.
+    
+    Error in CadAgbPlanTest/testTheReducerFitsTheBox (line 183)
+                tc.verifyEqual(s0.volume_mm3 - s.volume_mm3, pi / 4 * (q.big.D_ei^2 - d_i^2) * (q.big.L + 3), 'RelTol', 1e-9);
+================================================================================
+.....
+================================================================================
+Verification failed in CadAgbPlanTest/testMountingBoltsHold(engine=M2).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M2
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The character arrays are not equal.
+    
+    Actual char:
+        none
+    Expected char:
+        ok
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testMountingBoltsHold) at 224
+================================================================================
+
+================================================================================
+Verification failed in CadAgbPlanTest/testMountingBoltsHold(engine=M2).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThanOrEqual failed.
+    --> The value must be greater than or equal to the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Inclusive):
+         3
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testMountingBoltsHold) at 225
+================================================================================
+
+================================================================================
+Verification failed in CadAgbPlanTest/testMountingBoltsHold(engine=M2).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThanOrEqual failed.
+    --> The value must be greater than or equal to the minimum value.
+    
+    Actual Value:
+       NaN
+    Minimum Value (Inclusive):
+       1.500000000000000
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testMountingBoltsHold) at 226
+================================================================================
+
+================================================================================
+Verification failed in CadAgbPlanTest/testMountingBoltsHold(engine=M2).
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+       Inf
+    Maximum Value (Inclusive):
+       NaN
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testMountingBoltsHold) at 232
+================================================================================
+.. ...
+Done CadAgbPlanTest
+__________
+
+Failure Summary:
+
+     Name                                                         Failed  Incomplete  Reason(s)
+    ==========================================================================================================
+     CadAgbPlanTest/testNoPartRunsIntoAnother(engine=study_t700)    X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     CadAgbPlanTest/testNoPartRunsIntoAnother(engine=t56_a1)        X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     CadAgbPlanTest/testNoPartRunsIntoAnother(engine=ct7_9)         X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     CadAgbPlanTest/testNoPartRunsIntoAnother(engine=M2)            X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------------
+     CadAgbPlanTest/testTheReducerFitsTheBox                        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------
+     CadAgbPlanTest/testMountingBoltsHold(engine=M2)                X                 Failed by verification.
+
+@@ CadAgbPlanTest: passed 27 failed 6 incomplete 1 (245 s)
+Running CadAgbScriptTest
+
+================================================================================
+Error occurred in CadAgbScriptTest/testScriptsAreAscii(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testScriptsAreAscii (line 25)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testScriptsAreAscii(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testScriptsAreAscii (line 25)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testScriptsAreAscii(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testScriptsAreAscii (line 25)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testScriptsAreAscii(engine=M2) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testScriptsAreAscii (line 25)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer (line 34)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer (line 34)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer (line 34)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=M2) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer (line 34)
+                A = gbd.cad.assemblyPlan(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain (line 53)
+                X = gbd.cad.assemblyPlan(P).motion;
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain (line 53)
+                X = gbd.cad.assemblyPlan(P).motion;
+================================================================================
+. 
+================================================================================
+Error occurred in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain (line 53)
+                X = gbd.cad.assemblyPlan(P).motion;
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=M2) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in CadAgbScriptTest/testSpeedsAreThoseOfTheTrain (line 53)
+                X = gbd.cad.assemblyPlan(P).motion;
+================================================================================
+.....
+================================================================================
+Error occurred in CadAgbScriptTest/testOrderOfAssembly(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in gbd.cad.assemblySequence (line 30)
+    A = gbd.cad.assemblyPlan(P);
+    
+    Error in CadAgbScriptTest/testOrderOfAssembly (line 99)
+                S = gbd.cad.assemblySequence(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testOrderOfAssembly(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in gbd.cad.assemblySequence (line 30)
+    A = gbd.cad.assemblyPlan(P);
+    
+    Error in CadAgbScriptTest/testOrderOfAssembly (line 99)
+                S = gbd.cad.assemblySequence(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testOrderOfAssembly(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in gbd.cad.assemblySequence (line 30)
+    A = gbd.cad.assemblyPlan(P);
+    
+    Error in CadAgbScriptTest/testOrderOfAssembly (line 99)
+                S = gbd.cad.assemblySequence(P);
+================================================================================
+.
+================================================================================
+Error occurred in CadAgbScriptTest/testOrderOfAssembly(engine=M2) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "center".
+    
+    Error in gbd.cad.assemblyPlan/seatOf (line 103)
+                        c = reshape(r{1}.center, 1, []);
+    
+    Error in gbd.cad.assemblyPlan (line 80)
+        [seat, axis] = seatOf(q, k);
+    
+    Error in gbd.cad.assemblySequence (line 30)
+    A = gbd.cad.assemblyPlan(P);
+    
+    Error in CadAgbScriptTest/testOrderOfAssembly (line 99)
+                S = gbd.cad.assemblySequence(P);
+================================================================================
+.
+Done CadAgbScriptTest
+__________
+
+Failure Summary:
+
+     Name                                                                              Failed  Incomplete  Reason(s)
+    =================================================================================================================
+     CadAgbScriptTest/testScriptsAreAscii(engine=study_t700)                             X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testScriptsAreAscii(engine=t56_a1)                                 X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testScriptsAreAscii(engine=ct7_9)                                  X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testScriptsAreAscii(engine=M2)                                     X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=study_t700)    X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=t56_a1)        X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=ct7_9)         X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=M2)            X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=study_t700)                    X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=t56_a1)                        X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=ct7_9)                         X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=M2)                            X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testOrderOfAssembly(engine=study_t700)                             X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testOrderOfAssembly(engine=t56_a1)                                 X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testOrderOfAssembly(engine=ct7_9)                                  X         X       Errored.
+    -----------------------------------------------------------------------------------------------------------------
+     CadAgbScriptTest/testOrderOfAssembly(engine=M2)                                     X         X       Errored.
+
+@@ CadAgbScriptTest: passed 4 failed 16 incomplete 16 (7 s)
+@@ total: passed 31 failed 22 incomplete 17
+@@ failed: CadAgbPlanTest/testNoPartRunsIntoAnother(engine=study_t700)
+@@ failed: CadAgbPlanTest/testNoPartRunsIntoAnother(engine=t56_a1)
+@@ failed: CadAgbPlanTest/testNoPartRunsIntoAnother(engine=ct7_9)
+@@ failed: CadAgbPlanTest/testNoPartRunsIntoAnother(engine=M2)
+@@ failed: CadAgbPlanTest/testTheReducerFitsTheBox
+@@ failed: CadAgbPlanTest/testMountingBoltsHold(engine=M2)
+@@ failed: CadAgbScriptTest/testScriptsAreAscii(engine=study_t700)
+@@ failed: CadAgbScriptTest/testScriptsAreAscii(engine=t56_a1)
+@@ failed: CadAgbScriptTest/testScriptsAreAscii(engine=ct7_9)
+@@ failed: CadAgbScriptTest/testScriptsAreAscii(engine=M2)
+@@ failed: CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=study_t700)
+@@ failed: CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=t56_a1)
+@@ failed: CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=ct7_9)
+@@ failed: CadAgbScriptTest/testEveryPartIsPlacedOnceAndTiedToTheReducer(engine=M2)
+@@ failed: CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=study_t700)
+@@ failed: CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=t56_a1)
+@@ failed: CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=ct7_9)
+@@ failed: CadAgbScriptTest/testSpeedsAreThoseOfTheTrain(engine=M2)
+@@ failed: CadAgbScriptTest/testOrderOfAssembly(engine=study_t700)
+@@ failed: CadAgbScriptTest/testOrderOfAssembly(engine=t56_a1)
+@@ failed: CadAgbScriptTest/testOrderOfAssembly(engine=ct7_9)
+@@ failed: CadAgbScriptTest/testOrderOfAssembly(engine=M2)

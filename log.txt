@@ -1,0 +1,936 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running AgbDataTest
+.......... ..
+Done AgbDataTest
+__________
+
+
+@@ AgbDataTest: passed 12 failed 0 incomplete 0 (7 s)
+Running AgbMeshTest
+.......... .......... ......
+Done AgbMeshTest
+__________
+
+
+@@ AgbMeshTest: passed 26 failed 0 incomplete 0 (3 s)
+Running AgbListTest
+.......... ...
+Done AgbListTest
+__________
+
+
+@@ AgbListTest: passed 13 failed 0 incomplete 0 (19 s)
+Running AgbSearchTest
+
+================================================================================
+Error occurred in AgbSearchTest/testWidthIsThatOfTheMesh and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testWidthIsThatOfTheMesh (line 15)
+                c = agbCase('study_t700');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testTeethFollowTheSpeeds and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testTeethFollowTheSpeeds (line 39)
+                c = agbCase('t56_a1');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testEveryPlanIsCounted and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testEveryPlanIsCounted (line 52)
+                c = agbCase('ct7_9');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testCountingIsFast(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testCountingIsFast (line 129)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testCountingIsFast(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testCountingIsFast (line 129)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testCountingIsFast(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testCountingIsFast (line 129)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testCountingIsFast(engine=pt6a_1971) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testCountingIsFast (line 129)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testBoundIsNeverAboveThePlacedMass (line 140)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testBoundIsNeverAboveThePlacedMass (line 140)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testBoundIsNeverAboveThePlacedMass (line 140)
+                c = agbCase(engine);
+================================================================================
+. 
+================================================================================
+Error occurred in AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=pt6a_1971) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testBoundIsNeverAboveThePlacedMass (line 140)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testAllPublishedLists(engine=study_t700) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testAllPublishedLists (line 155)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testAllPublishedLists(engine=ct7_9) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testAllPublishedLists (line 155)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testAllPublishedLists(engine=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testAllPublishedLists (line 155)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testAllPublishedLists(engine=pt6a_1971) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testAllPublishedLists (line 155)
+                c = agbCase(engine);
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testIdlerClearsTheBigGear and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testIdlerClearsTheBigGear (line 176)
+                c = agbCase('t56_a1');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testRotationNeedsAnIdler and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testRotationNeedsAnIdler (line 197)
+                c = agbCase('t56_a1');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testDirectDriveHasNoGear and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testDirectDriveHasNoGear (line 220)
+                c = agbCase('study_t700');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testSameInputSameLayout and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testSameInputSameLayout (line 233)
+                c = agbCase('pt6a_1971');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testUnprovenResultSaysSo and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testUnprovenResultSaysSo (line 239)
+                c = agbCase('ct7_9');
+================================================================================
+. 
+================================================================================
+Error occurred in AgbSearchTest/testWiderSearchIsNotHeavier and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testWiderSearchIsNotHeavier (line 253)
+                c = agbCase('study_t700');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testNoRoomNamesTheObstacle and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testNoRoomNamesTheObstacle (line 262)
+                c = agbCase('study_t700');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testFasterThanItsShaft and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testFasterThanItsShaft (line 271)
+                c = agbCase('study_t700');
+================================================================================
+.
+================================================================================
+Error occurred in AgbSearchTest/testCancel and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in agbCase (line 24)
+        c.A = gbd.agb.duties(c.acc, c.in);
+    
+    Error in AgbSearchTest/testCancel (line 281)
+                c = agbCase('ct7_9');
+================================================================================
+.
+Done AgbSearchTest
+__________
+
+Failure Summary:
+
+     Name                                                                 Failed  Incomplete  Reason(s)
+    ====================================================================================================
+     AgbSearchTest/testWidthIsThatOfTheMesh                                 X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testTeethFollowTheSpeeds                                 X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testEveryPlanIsCounted                                   X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testCountingIsFast(engine=study_t700)                    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testCountingIsFast(engine=ct7_9)                         X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testCountingIsFast(engine=t56_a1)                        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testCountingIsFast(engine=pt6a_1971)                     X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=study_t700)    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=ct7_9)         X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=t56_a1)        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=pt6a_1971)     X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testAllPublishedLists(engine=study_t700)                 X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testAllPublishedLists(engine=ct7_9)                      X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testAllPublishedLists(engine=t56_a1)                     X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testAllPublishedLists(engine=pt6a_1971)                  X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testIdlerClearsTheBigGear                                X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testRotationNeedsAnIdler                                 X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testDirectDriveHasNoGear                                 X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testSameInputSameLayout                                  X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testUnprovenResultSaysSo                                 X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testWiderSearchIsNotHeavier                              X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testNoRoomNamesTheObstacle                               X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testFasterThanItsShaft                                   X         X       Errored.
+    ----------------------------------------------------------------------------------------------------
+     AgbSearchTest/testCancel                                               X         X       Errored.
+
+@@ AgbSearchTest: passed 0 failed 24 incomplete 24 (8 s)
+Running AgbRunTest
+
+================================================================================
+Error occurred while setting up or tearing down AgbRunTest.
+As a result, all AgbRunTest tests failed and did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in gbd.agb.run (line 69)
+    A = gbd.agb.duties(acc, in);
+    
+    Error in AgbRunTest/study (line 19)
+                tc.B = gbd.agb.run(tc.res, listOf(tc.res), tc.SHORT);
+================================================================================
+
+Done AgbRunTest
+__________
+
+Failure Summary:
+
+     Name                                                Failed  Incomplete  Reason(s)
+    ===================================================================================
+     AgbRunTest/testStudyAccessoryGearbox                  X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testReducerResultIsUntouched               X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testCombinedMassOfTheStudy                 X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testPowerBalance                           X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testLoadsOfAShaftBalance                   X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem    X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testBothGovernorsOnOneGearIsSaid           X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testPadStudLoad                            X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testStarterRunsTheTrainBackwards           X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testOneAccessoryWithoutData                X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testNothingToDesign                        X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testEveryEngineAndArchitecture             X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testGuideOfEveryEntry                      X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testEntriesInBothLanguages                 X         X       Errored.
+    -----------------------------------------------------------------------------------
+     AgbRunTest/testTextsAreFilled                         X         X       Errored.
+
+@@ AgbRunTest: passed 0 failed 15 incomplete 15 (3 s)
+Running AgbCouplingTest
+
+================================================================================
+Error occurred while setting up or tearing down AgbCouplingTest.
+As a result, all AgbCouplingTest tests failed and did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:agb:data'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.agb.data>readRows
+    splines.csv, row 2, column read_date: the row has 18 cells instead of 16 (a text that holds a semicolon is written in double quotes).
+    
+    Error in gbd.agb.data (line 54)
+    T = readRows(file, label, [S.columns, {'source_tr', 'source_en', 'source_url', 'read_date'}]);
+    
+    Error in gbd.agb.padFace (line 58)
+    S = gbd.agb.data('splines');
+    
+    Error in gbd.agb.duties (line 62)
+        face = gbd.agb.padFace(struct('pad', pad, 'T', T, 'n', (a.n_lo + a.n_hi) / 2));
+    
+    Error in gbd.agb.run (line 69)
+    A = gbd.agb.duties(acc, in);
+    
+    Error in AgbCouplingTest/study (line 19)
+                tc.B = gbd.agb.run(tc.res, listOf(tc.res), tc.SHORT);
+================================================================================
+
+Done AgbCouplingTest
+__________
+
+Failure Summary:
+
+     Name                                             Failed  Incomplete  Reason(s)
+    ================================================================================
+     AgbCouplingTest/testReducerIsNotChanged            X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testTakeoffRootWithTheGenerator    X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testUpstreamTorqueIsNotRaised      X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testDriveGearOnTheInputShaft       X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testTakeoffThatFailsIsAFinding     X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testNextDesignCarriesTheLoad       X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testFlangeMovesForward             X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testBranchFromTheDesign            X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testInertiaOfTheDriveShaft         X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testAccessoryWithoutInertia        X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testPowerToThePropeller            X         X       Errored.
+    --------------------------------------------------------------------------------
+     AgbCouplingTest/testWithoutTheAccessoryGearbox     X         X       Errored.
+
+@@ AgbCouplingTest: passed 0 failed 12 incomplete 12 (1 s)
+@@ total: passed 51 failed 51 incomplete 51
+@@ failed: AgbSearchTest/testWidthIsThatOfTheMesh
+@@ failed: AgbSearchTest/testTeethFollowTheSpeeds
+@@ failed: AgbSearchTest/testEveryPlanIsCounted
+@@ failed: AgbSearchTest/testCountingIsFast(engine=study_t700)
+@@ failed: AgbSearchTest/testCountingIsFast(engine=ct7_9)
+@@ failed: AgbSearchTest/testCountingIsFast(engine=t56_a1)
+@@ failed: AgbSearchTest/testCountingIsFast(engine=pt6a_1971)
+@@ failed: AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=study_t700)
+@@ failed: AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=ct7_9)
+@@ failed: AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=t56_a1)
+@@ failed: AgbSearchTest/testBoundIsNeverAboveThePlacedMass(engine=pt6a_1971)
+@@ failed: AgbSearchTest/testAllPublishedLists(engine=study_t700)
+@@ failed: AgbSearchTest/testAllPublishedLists(engine=ct7_9)
+@@ failed: AgbSearchTest/testAllPublishedLists(engine=t56_a1)
+@@ failed: AgbSearchTest/testAllPublishedLists(engine=pt6a_1971)
+@@ failed: AgbSearchTest/testIdlerClearsTheBigGear
+@@ failed: AgbSearchTest/testRotationNeedsAnIdler
+@@ failed: AgbSearchTest/testDirectDriveHasNoGear
+@@ failed: AgbSearchTest/testSameInputSameLayout
+@@ failed: AgbSearchTest/testUnprovenResultSaysSo
+@@ failed: AgbSearchTest/testWiderSearchIsNotHeavier
+@@ failed: AgbSearchTest/testNoRoomNamesTheObstacle
+@@ failed: AgbSearchTest/testFasterThanItsShaft
+@@ failed: AgbSearchTest/testCancel
+@@ failed: AgbRunTest/testStudyAccessoryGearbox
+@@ failed: AgbRunTest/testReducerResultIsUntouched
+@@ failed: AgbRunTest/testCombinedMassOfTheStudy
+@@ failed: AgbRunTest/testPowerBalance
+@@ failed: AgbRunTest/testLoadsOfAShaftBalance
+@@ failed: AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem
+@@ failed: AgbRunTest/testBothGovernorsOnOneGearIsSaid
+@@ failed: AgbRunTest/testPadStudLoad
+@@ failed: AgbRunTest/testStarterRunsTheTrainBackwards
+@@ failed: AgbRunTest/testOneAccessoryWithoutData
+@@ failed: AgbRunTest/testNothingToDesign
+@@ failed: AgbRunTest/testEveryEngineAndArchitecture
+@@ failed: AgbRunTest/testGuideOfEveryEntry
+@@ failed: AgbRunTest/testEntriesInBothLanguages
+@@ failed: AgbRunTest/testTextsAreFilled
+@@ failed: AgbCouplingTest/testReducerIsNotChanged
+@@ failed: AgbCouplingTest/testTakeoffRootWithTheGenerator
+@@ failed: AgbCouplingTest/testUpstreamTorqueIsNotRaised
+@@ failed: AgbCouplingTest/testDriveGearOnTheInputShaft
+@@ failed: AgbCouplingTest/testTakeoffThatFailsIsAFinding
+@@ failed: AgbCouplingTest/testNextDesignCarriesTheLoad
+@@ failed: AgbCouplingTest/testFlangeMovesForward
+@@ failed: AgbCouplingTest/testBranchFromTheDesign
+@@ failed: AgbCouplingTest/testInertiaOfTheDriveShaft
+@@ failed: AgbCouplingTest/testAccessoryWithoutInertia
+@@ failed: AgbCouplingTest/testPowerToThePropeller
+@@ failed: AgbCouplingTest/testWithoutTheAccessoryGearbox

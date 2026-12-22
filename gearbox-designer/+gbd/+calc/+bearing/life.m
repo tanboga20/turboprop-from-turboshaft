@@ -1,0 +1,110 @@
+function r = life(b, L)
+%LIFE The rating life, modified life and static safety of one rolling bearing.
+%   r = gbd.calc.bearing.life(b, L) evaluates the bearing b under the loads and
+%   requirements L.
+%     b   type ('deep_groove', 'cyl_roller', 'angular_40' or 'four_point', a type of
+%         gbd.calc.bearing.factors().types), C, C0 and Pu (the fatigue load limit C_u)
+%         [N], f0 [-] (deep groove only), d and D [mm], n_lim [rpm] (not used here)
+%     L   spectrum (rows [t F_r F_a] of the duty: time share, the shares adding up to
+%         1, and loads [N]), n [rpm], Fr0 and Fa0 [N] (the static loads), kos (the
+%         overspeed factor), L10req [h], s0min, a1 (life modification factor for
+%         reliability), ec (contamination factor e_C), nu [mm²/s] (the oil's viscosity at
+%         its operating temperature)
+%   r has the fields, in this order:
+%     P        dynamic equivalent load of each step, P = X F_r + Y F_a [N] (column)
+%     X, Y, e  the load factors and the limit e of Fa/Fr of each step (columns): X1, Y1
+%              for Fa/Fr <= e, X2, Y2 above it, from the type's row of factors().types;
+%              for a deep groove bearing e and Y by linear interpolation in f0 Fa/C0 of
+%              factors().xy (its first or last row beyond its ends) and X2 = 0.56
+%     P_eq     (Σ t P^p)^(1/p) [N], p the type's life exponent
+%     L10      (C/P_eq)^p [10^6 revolutions] (ISO 281:2007, (4), (16))
+%     L10h     L10 10^6/(60 n) [h]
+%     nu1      the reference viscosity at n and D_pw = (d + D)/2 [mm²/s]
+%              (gbd.calc.bearing.ratedViscosity)
+%     kappa    nu/nu1 (ISO 281:2007, (27))
+%     x        e_C C_u/P of each step (column)
+%     aISO     a_ISO of each step (gbd.calc.bearing.aiso; column)
+%     a1       L.a1
+%     Lnm_h    the modified rating life [h], the Palmgren–Miner sum of the steps:
+%              1/L_nm = Σ t_j/L_nm,j with L_nm,j = a1 a_ISO,j (C/P_j)^p 10^6/(60 n)
+%              (ISO 281:2007, (23) for each step); a step without load does no damage
+%     P0       the static equivalent load at the static loads, the greater of
+%              X0 F_r0 + Y0 F_a0 and F_r0 (ISO 76:2006, (5), (6), (13), (14)) [N]
+%     s0       C0/P0 (ISO 76:2006, (19))
+%     C_req    P_eq (L10req 60 n/10^6)^(1/p): the dynamic rating that gives L10req [N]
+%     C0_req   s0min P0: the static rating that gives s0min [N]
+%     DN       d n kos [mm·rpm]
+%     n_need   n kos [rpm]
+%   C_req, C0_req and DN are the design's relations (legacy bearing_req): the design's
+%   duty of one of its bearings gives its stored P_eq, C_req and DN again; its C0_req for
+%   a roller, and 0.58 times its C0_req for a four-point bearing, which the design sizes
+%   with P0 = F_a. An input that is NaN gives NaN where it enters.
+%   Error gbd:calc:bearing:type for a type the factor table does not hold (a programming
+%   error).
+
+F = gbd.calc.bearing.factors();
+ty = F.types(F.types.type == string(b.type), :);
+if height(ty) ~= 1
+    error('gbd:calc:bearing:type', 'life: no load factors for the bearing type ''%s''.', char(string(b.type)));
+end
+p = ty.p;
+t = L.spectrum(:, 1);
+Fr = L.spectrum(:, 2);
+Fa = L.spectrum(:, 3);
+k = numel(t);
+
+% the load factors of each step
+if ty.type == "deep_groove"
+    xy = F.xy;
+    q = b.f0 .* Fa ./ b.C0;
+    q(q < xy.f0FaC0(1)) = xy.f0FaC0(1);
+    q(q > xy.f0FaC0(end)) = xy.f0FaC0(end);
+    e = interp1(xy.f0FaC0, xy.e, q);
+    Yhigh = interp1(xy.f0FaC0, xy.Y, q);
+else
+    e = repmat(ty.e, k, 1);
+    Yhigh = repmat(ty.Y2, k, 1);
+end
+high = Fa ./ Fr > e;
+X = repmat(ty.X1, k, 1);
+Y = repmat(ty.Y1, k, 1);
+X(high) = ty.X2;
+Y(high) = Yhigh(high);
+if ty.type == "deep_groove"
+    % no factors without the table's e (C0 or f0 not known)
+    X(isnan(e)) = NaN;
+    Y(isnan(e)) = NaN;
+end
+P = X .* Fr + Y .* Fa;
+
+% rating life
+P_eq = sum(t .* P.^p)^(1 / p);
+L10 = (b.C / P_eq)^p;
+L10h = L10 * 1e6 / (60 * L.n);
+
+% modified rating life, step by step
+nu1 = gbd.calc.bearing.ratedViscosity(L.n, (b.d + b.D) / 2);
+kappa = L.nu / nu1;
+x = L.ec * b.Pu ./ P;
+aISO = gbd.calc.bearing.aiso(char(ty.kind), kappa, x);
+Lnm_j = L.a1 .* aISO .* (b.C ./ P).^p * 1e6 / (60 * L.n);
+damage = t ./ Lnm_j;
+damage(P == 0 | t == 0) = 0;
+Lnm_h = 1 / sum(damage);
+
+% static safety and the design's requirements
+P0 = ty.X0 * L.Fr0 + ty.Y0 * L.Fa0;
+if P0 < L.Fr0
+    % not max(): a static load that is NaN stays NaN
+    P0 = L.Fr0;
+end
+s0 = b.C0 / P0;
+C_req = P_eq * (L.L10req * 60 * L.n / 1e6)^(1 / p);
+C0_req = L.s0min * P0;
+DN = b.d * L.n * L.kos;
+n_need = L.n * L.kos;
+
+r = struct('P', P, 'X', X, 'Y', Y, 'e', e, 'P_eq', P_eq, 'L10', L10, 'L10h', L10h, ...
+    'nu1', nu1, 'kappa', kappa, 'x', x, 'aISO', aISO, 'a1', L.a1, 'Lnm_h', Lnm_h, 'P0', P0, ...
+    's0', s0, 'C_req', C_req, 'C0_req', C0_req, 'DN', DN, 'n_need', n_need);
+end

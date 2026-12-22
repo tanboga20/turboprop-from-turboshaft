@@ -1,0 +1,29 @@
+id;tr;en
+storycutplan_purpose_1;Parçalar uzun çelik çubuklardan kesilir. Kesilen kaba parçaya taslak denir. Bu hesap, bütün taslaklar için kaç çubuk alınacağını ve her çubuğun nasıl kesileceğini bulur.;The parts are cut from long steel bars. A rough piece cut from a bar is called a blank. This calculation finds how many bars to buy for all the blanks and how to cut each bar.
+storycutplan_lead_proven;%s taslak için %s çubuk alınmalı. Daha az çubuk yetmez.;For %s blanks, buy this many bars: %s. Fewer are not enough.
+storycutplan_lead_open;%s taslak için %s çubuk yeter. Belki %s çubuk da yeter, ama böyle bir plan bulunamadı.;For %s blanks this many bars are enough: %s. Perhaps %s would do, but no such plan was found.
+storycutplan_lead_long;Plan yapılamadı, çünkü en uzun taslak çubuğa sığmıyor.;No plan could be made, because the longest blank does not fit on the bar.
+storycutplan_lead_none;Plan yapılamadı. Nedeni kontrollerin altında yazar.;No plan could be made. The reason is written under the checks.
+storycutplan_1_title;Taslaklar çubuğa sığar mı?;Do the blanks fit on the bar
+storycutplan_1_text;Testere, çubuğun son bölümünü tutar ve orası kesilemez. Bu uç çıkarılınca çubuktan %s mm kullanılabilir. En uzun taslak %s mm boyundadır.;The saw holds the last part of the bar, which cannot be cut. Without this end, %s mm of the bar can be used. The longest blank is %s mm long.
+storycutplan_2_title;Taslaklar çubuklara dağıtılır;The blanks are shared out among the bars
+storycutplan_2_text;Önce uzun taslaklar yerleştirilir, kalan boşluklara kısa olanlar konur. Her kesimde testerenin genişliği kadar malzeme talaş olur. Sonra uygulama daha az çubuklu bir plan arar. %s taslak için bulunan en iyi plan %s çubuk kullanır.;The long blanks are placed first, and the short ones fill the gaps. Each cut turns material as wide as the saw into chips. Then the app searches for a plan with fewer bars. For %s blanks the best plan found uses this many bars: %s.
+storycutplan_2_least;Kaç çubuktan azının yetmeyeceği ayrı bir yolla hesaplanır. Bu alt sınır %s çubuktur. Plan bu sayıya eşitse daha iyisi yoktur.;How many bars are too few is calculated in a separate way. This lower bound is %s. If the plan equals it, there is no better one.
+storycutplan_3_title;Fire;The scrap
+storycutplan_3_text;Satın alınan malzemenin hepsi taslağa dönüşmez. Bir bölümü testere kesiklerinde, bir bölümü kesilemeyen uçlarda, bir bölümü de artan boylarda kalır.;Not all the bought material becomes a blank. Some is lost in the saw cuts, some in the ends that cannot be cut and some in the lengths left over.
+storycutplan_fit_pass;Her taslak bir çubuktan kesilebilir.;Every blank can be cut from a bar.
+storycutplan_fit_finding;En uzun taslak çubuktan uzundur. Bu taslak hiçbir çubuktan kesilemez.;The longest blank is longer than the bar. It cannot be cut from any bar.
+storycutplan_fit_next;Daha uzun bir çubuk seç ya da taslağı kısalt.;Choose a longer bar or shorten the blank.
+storycutplan_minimum_pass;Plan, mümkün olan en az sayıda çubuk kullanır.;The plan uses the smallest possible number of bars.
+storycutplan_minimum_finding;Plan, alt sınırdan fazla çubuk kullanır.;The plan uses more bars than the lower bound.
+storycutplan_minimum_next;Başka bir çubuk boyu dene.;Try another bar length.
+storycutplan_limit_1;Artan boylar fire sayılır. Başka bir işte kullanılırsa gerçek fire daha azdır.;The lengths left over count as scrap. If they serve another job, the real scrap is smaller.
+storycutplan_limit_2;Çubukların yalnız sayısı bulunur. Fiyat, teslim süresi ve malzeme belgesi bu planda yoktur.;Only the number of bars is found. Price, delivery time and material certificates are not in this plan.
+storycutplan_data_cuts;Her çubuğun kesim planı;The cutting plan of every bar
+storycutplan_data_cuts_note;Her satır bir taslaktır. “İlk çubuk” ile “Son çubuk” aynı biçimde kesilen çubukları gösterir. Başlangıç, çubuğun ucundan ölçülür.;Each row is a blank. “First bar” and “Last bar” give the bars that are cut alike. The start is measured from the end of the bar.
+storycutplan_col_from;İlk çubuk;First bar
+storycutplan_col_to;Son çubuk;Last bar
+storycutplan_col_diameter;Çubuk çapı;Bar diameter
+storycutplan_col_piece;Çubuktaki sırası;Place on the bar
+storycutplan_col_start;Başlangıç;Start
+storycutplan_col_length;Taslak boyu;Length of the blank

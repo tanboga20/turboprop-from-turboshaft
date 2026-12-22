@@ -1,0 +1,14 @@
+id;tr;en
+cause_offset;“%s” şimdi %s mm. Azalt, en çok %s mm olabilir. Dişliler arasındaki boşluk, açı ve fazlama kurallarını sağlayan en büyük eksen kaçıklığı budur.;“%s” is now %s mm. Reduce it to at most %s mm. This is the largest axis offset that meets the clearance, angle and phasing rules of the gears.
+cause_only;%s %s diş sayısı bileşimi diğer bütün kontrolleri geçiyor ve yalnız %s kalıyor. En iyisinde bu değer %s, sınır %s.;%s, %s combinations of tooth counts pass every other check and fail only on %s. At best it is %s, the limit is %s.
+cause_only_one;%s %s diş sayısı bileşimi diğer bütün kontrolleri geçiyor ve yalnız %s kalıyor. Onda bu değer %s, sınır %s.;%s, %s combination of tooth counts passes every other check and fails only on %s. There it is %s, the limit is %s.
+cause_only_in_stage;Kademede;In the stage
+cause_only_in_stage1;Birinci kademede;In the first stage
+cause_only_in_stage2;İkinci kademede;In the second stage
+cause_only_q_temperature;yağın çıkış sıcaklığında;the outlet temperature of the oil
+cause_only_q_pressure;yatağın ortalama basıncında;the mean pressure of the bearing
+cause_only_q_film;yağ filminde;the oil film
+cause_only_raise;“%s” değeri artırılırsa bir tasarım çıkabilir. Bunun için yağın ve yatağın üreticisinin verisi gerekir.;A higher value of “%s” may lead to a design. It needs the data of the oil and bearing makers.
+cause_only_cool;“%s” değeri azaltılırsa film kalınlaşır ve bir tasarım çıkabilir.;A lower value of “%s” thickens the film and may lead to a design.
+cause_only_not;“%s” değerini artırmak tek başına yetmez.;A higher value of “%s” alone is not enough.
+cause_only_none;Hiçbir bileşim yalnız bir sınıra takılmıyor. Bu yüzden tek bir sınırı değiştirmek yetmez. Makaralı planet yatağı ya da başka bir düzen denenebilir.;No combination fails on one limit alone. So changing a single limit is not enough. Roller planet bearings or another arrangement can be tried.

@@ -1,0 +1,52 @@
+id;tr;en
+storylube_purpose_1;Dişliler ve rulmanlar çalışırken ısı üretir. Yağ bu ısıyı alır ve soğutucuya taşır. Bu hesap ne kadar yağ gerektiğini bulur.;Gears and bearings make heat while they run. The oil takes up this heat and carries it to the cooler. This calculation finds how much oil is required.
+storylube_purpose_2;Hesap ayrıca yağı taşıyan parçaları boyutlandırır: yağ memeleri, pompalar, borular, soğutucu ve tank. Yağ memesi, yağı dişlinin üstüne püskürten küçük deliktir.;The calculation also sizes the parts that carry the oil: oil jets, pumps, pipes, cooler and tank. An oil jet is a small hole that sprays oil onto a gear.
+storylube_lead;Dişli kutusuna dakikada %s litre yağ gerekir. Soğutucu bu yağdan %s kW ısı atmalıdır.;The gearbox needs %s litres of oil per minute. The cooler must take %s kW of heat out of this oil.
+storylube_lead_pipe;Bir boru bu debi için dar: yağ içinde fazla hızlı akar.;A pipe is too narrow for this flow: the oil runs too fast in it.
+storylube_lead_cooler;Seçilen hava ve sıcaklıklarla bu ısıyı makul büyüklükte bir soğutucu atamaz.;With the chosen air and temperatures no cooler of a reasonable size can reject this heat.
+storylube_lead_none;Yağ ihtiyacı hesaplanamadı. Nedeni kontrollerin altında yazar.;The oil flow could not be calculated. The reason is written under the checks.
+storylube_balance_source;kütlenin ve enerjinin korunumu;conservation of mass and energy
+storylube_cp;yağın özgül ısısı;specific heat of the oil
+storylube_heat;bu kalemin ısısı;heat of this item
+storylube_1_title;En çok ısınan yerin yağ ihtiyacı;The oil that the hottest place requires
+storylube_1_text;Isı tablosunun her satırı bir kalemdir, örneğin bir kavrama ya da bir rulman. Yağlanan kalemler arasında en çok ısıyı %s. satır verir. Yağ buradan geçerken girilen sıcaklık artışı kadar ısınır. Isı arttıkça gereken yağ da artar. Diğer kalemler için de aynı formül kullanılır.;Each row of the heat table is an item, for example a mesh or a bearing. Among the items that get oil, row %s gives the most heat. The oil warms up here by the temperature rise that was entered. The more heat there is, the more oil is required. The other items use the same formula.
+storylube_Qk;bu kalemin yağ ihtiyacı;oil that this item requires
+storylube_1_jet;Yağ memeden basınçla püskürür. Hızı basınca ve yağın yoğunluğuna bağlıdır. Memenin çapı bu hızdan ve gereken debiden bulunur.;Pressure drives the oil out of the jet. Its speed depends on the pressure and on the density of the oil. The diameter of the jet follows from this speed and the required flow.
+storylube_2_title;Bütün sistemin debisi;The flow of the whole system
+storylube_2_text;Debi, bir dakikada geçen yağ miktarıdır. Bütün kalemlerin debisi toplanır. En küçük meme çapına ulaşmayan bir meme bu çapa büyütülür. Bu yüzden geçen debi, gereken debiden büyük olabilir.;The flow is the amount of oil that passes in one minute. The flows of all items are added up. A jet below the smallest jet diameter is enlarged to that diameter. The flow that passes can therefore be larger than the required flow.
+storylube_2_need;Dişli kutusunun dışında yağ kullanan yerler ve kaçaklar da eklenir. Sonuç, sistemin gereken debisidir.;Users of oil outside the gearbox and leaks are added. The result is the required flow of the system.
+storylube_2_pump;Pompa, gereken debiden daha büyük seçilir. Kapasite katsayısı bu fazlalığı gösterir.;The pump is chosen larger than the required flow. The capacity factor gives this excess.
+storylube_3_title;Borulardaki hız;The speed in the pipes
+storylube_3_text;Yağ boruda çok hızlı akarsa basınç kaybı artar. Emiş hattında ayrıca hava kabarcıkları oluşabilir. Aşağıda sırayla emiş, basınç ve dönüş hattının hızı hesaplanır.;Oil that flows too fast in a pipe raises the pressure loss. In the suction line, air bubbles can form as well. The speeds of the suction, pressure and return lines are calculated below in this order.
+storylube_4_title;Pompalar;The pumps
+storylube_4_text;Besleme pompası üç yerdeki basınç kaybını karşılar: memeler, basınç hattı, filtre ile soğutucu.;The supply pump covers the pressure loss in three places: the jets, the pressure line, and the filter with the cooler.
+storylube_4_size;Pompanın büyüklüğü, bir turda bastığı hacimle ölçülür.;The size of the pump is measured by the volume it delivers in one turn.
+storylube_4_power;Pompanın gücü, basınç ile debinin çarpımından gelir. Verimler pompanın içindeki kayıpları ekler.;The power of the pump comes from the pressure times the flow. The efficiencies add the losses inside the pump.
+storylube_4_scavenge;Geri dönüş pompası, yağı dişli kutusunun dibinden tanka taşır. Yağla birlikte hava da çeker, bu yüzden besleme pompasından büyüktür.;The scavenge pump carries the oil from the bottom of the gearbox to the tank. It also draws air, so it is larger than the supply pump.
+storylube_5_title;Isı dengesi ve soğutucu;The heat balance and the cooler
+storylube_5_house;Gövde, ısının bir bölümünü doğrudan havaya verir.;The housing gives a part of the heat directly to the air.
+storylube_5_text;Pompaların gücü de yağı ısıtır. Bu güç, kalemlerin ısısına eklenir. Gövdenin havaya verdiği ısı çıkarılır. Kalan ısıyı soğutucu atmalıdır.;The power of the pumps heats the oil too. It is added to the heat of the items. The heat that the housing gives to the air is taken away. The cooler must reject the rest.
+storylube_5_mass;Yağın kütlesel debisi, bir saniyede geçen kütledir.;The mass flow of the oil is the mass that passes in one second.
+storylube_moil;yağın kütlesel debisi;mass flow of the oil
+storylube_5_hot;Yağ soğutucuya şu sıcaklıkta girer.;The oil enters the cooler at this temperature.
+storylube_5_small;Isı geçişini yağ ile havadan zayıf olanı sınırlar. Zayıf olan, bir kelvin ısınmak için daha az ısı alandır. Havanın özgül ısısı 1007 J/(kg·K) değerindedir.;The weaker of the oil and the air limits the heat transfer. The weaker one takes up less heat to warm by one kelvin. The specific heat of air is 1007 J/(kg·K).
+storylube_Cmin;zayıf akışkanın bir kelvin için aldığı ısı;heat that the weaker fluid takes up for one kelvin
+storylube_5_eps;Etkinlik, atılan ısının atılabilecek en büyük ısıya oranıdır. Etkinlik 1’e yaklaştıkça gereken soğutucu çok büyür.;The effectiveness is the rejected heat over the largest heat that could be rejected. As it comes close to 1, the required cooler becomes very large.
+storylube_5_UA;Isı iletkenliği, soğutucunun büyüklüğünü anlatan sayıdır. Soğutucu üreticisinin kataloğunda bu değer aranır. Geçiş birimi sayısı etkinlikten bulunur.;The conductance is the number that describes the size of the cooler. This is the value to look for in the catalogue of a maker. The number of transfer units follows from the effectiveness.
+storylube_6_title;Yağ tankı;The oil tank
+storylube_6_text;Yağ tankta bir süre bekler ve içindeki hava bu sırada ayrılır. Uçuş boyunca bir miktar yağ da tüketilir.;The oil rests in the tank for a while, and its air leaves it during this time. Some oil is also consumed during the flight.
+storylube_6_tank;Bu iki hacme borulardaki, dişli kutusundaki ve yedekteki yağ eklenir. Yağ ısınınca genleşir. Bu yüzden tankın bir bölümü boş bırakılır.;The oil in the pipes, in the gearbox and in reserve is added to these two volumes. Oil expands as it warms. A part of the tank is therefore left empty.
+storylube_v_suction_pass;Emiş hattındaki hız izin verilen değerin altındadır.;The speed in the suction line is below the allowed value.
+storylube_v_suction_finding;Yağ emiş hattında çok hızlı akar. Basınç düşer ve hava kabarcıkları oluşabilir. Kabarcıklar pompaya zarar verir.;The oil flows too fast in the suction line. The pressure drops and air bubbles can form. Bubbles damage the pump.
+storylube_v_suction_next;Emiş hattının iç çapını artır.;Raise the bore of the suction line.
+storylube_v_pressure_pass;Basınç hattındaki hız izin verilen değerin altındadır.;The speed in the pressure line is below the allowed value.
+storylube_v_pressure_finding;Yağ basınç hattında çok hızlı akar. Basınç kaybı artar ve pompa daha çok güç çeker.;The oil flows too fast in the pressure line. The pressure loss grows and the pump takes more power.
+storylube_v_pressure_next;Basınç hattının iç çapını artır.;Raise the bore of the pressure line.
+storylube_v_return_pass;Dönüş hattındaki hız izin verilen değerin altındadır.;The speed in the return line is below the allowed value.
+storylube_v_return_finding;Yağ dönüş hattında çok hızlı akar. Basınç kaybı artar ve yağ tanka zor döner.;The oil flows too fast in the return line. The pressure loss grows and the oil returns to the tank with difficulty.
+storylube_v_return_next;Dönüş hattının iç çapını artır.;Raise the bore of the return line.
+storylube_cooler_pass;Bu ısıyı makul büyüklükte bir soğutucu atabilir.;A cooler of a reasonable size can reject this heat.
+storylube_cooler_finding;Bu ısı için çok büyük bir soğutucu gerekir. Soğutucu yetmezse yağ, dişliler ve rulmanlar fazla ısınır.;This heat requires a very large cooler. If the cooler is not enough, the oil, the gears and the bearings run too hot.
+storylube_cooler_next;Soğutucudan geçen havayı artır. Ya da dişli kutusuna giren yağın sıcaklığını yükselt.;Raise the air through the cooler. Or raise the temperature of the oil that enters the gearbox.
+storylube_limit_1;Isı değerleri bu hesabın girdisidir. Isı tablosu yanlışsa bütün sonuçlar yanlış olur. Bu yüzden önce ısı tablosu kontrol edilmelidir.;The heat values are inputs of this calculation. If the heat table is wrong, every result is wrong. The heat table must therefore be checked first.
+storylube_limit_2;Hesap, yağın ısındığı sürekli çalışma içindir. Soğuk çalıştırmada yağ çok daha koyudur ve daha zor akar. Bu durum ayrıca kontrol edilmelidir.;The calculation is for continuous running with warm oil. At a cold start the oil is much thicker and flows less easily. This case must be checked separately.

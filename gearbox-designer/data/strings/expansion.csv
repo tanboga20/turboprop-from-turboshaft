@@ -1,0 +1,77 @@
+id;tr;en
+expansion_about_backlash;Diş boşluğu, bir dişin karşı dişlinin iki dişi arasında oynayabildiği mesafedir.;Backlash is the distance a tooth can move between two teeth of the other gear.
+expansion_about_play;Rulman boşluğu, iç bileziğin dış bilezik içinde bir yandan diğer yana oynayabildiği mesafedir.;Bearing clearance is the distance the inner ring can move from side to side inside the outer ring.
+expansion_about_fit;Sıkılık, içteki parçanın çapı ile dıştaki parçanın deliği arasındaki farktır. İki parçayı birbirine o tutar.;Interference is the difference between the diameter of the inner part and the hole of the outer part. It holds the two parts together.
+expansion_about_gap;Yuva boşluğu, rulmanın dış bileziği ile yuvası arasındaki çap farkıdır.;The seat clearance is the difference between the diameters of the outer ring and its seat.
+expansion_about_float;Mil ve gövde ısınınca farklı miktarda uzar. Serbest rulman bu farkı eksen boyunca kayarak karşılar.;The shaft and the housing grow by different lengths when they warm up. The free bearing takes up the difference by sliding along the axis.
+expansion_relation_external;Δj = 2 sin αwt cos βb (a α0 ΔT0 − rw1 α1 ΔT1 − rw2 α2 ΔT2). Burada 0, eksenleri taşıyan parçadır (gövde ya da taşıyıcı).;Δj = 2 sin αwt cos βb (a α0 ΔT0 − rw1 α1 ΔT1 − rw2 α2 ΔT2). Here 0 is the part that holds the axes (the housing or the carrier).
+expansion_relation_internal;Δj = 2 sin αwt cos βb (rw2 α2 ΔT2 + u − a α0 ΔT0 − rw1 α1 ΔT1). Burada 0 taşıyıcı, 2 halkadır. u, yuvasının halkanın yarıçapında yaptığı değişikliktir.;Δj = 2 sin αwt cos βb (rw2 α2 ΔT2 + u − a α0 ΔT0 − rw1 α1 ΔT1). Here 0 is the carrier and 2 the ring. u is what its seat does to the radius of the ring.
+expansion_relation_play;S = S0 − Si − Sa − α Di (Ti − To) − 2 α Dw (Tw − To). Si ve Sa, iç ve dış geçmenin rulmandan aldığı boşluktur.;S = S0 − Si − Sa − α Di (Ti − To) − 2 α Dw (Tw − To). Si and Sa are the clearance that the inner and the outer fit take from the bearing.
+expansion_relation_fit;I = I20 + d (αi (Ti − 20) − αo (To − 20)). Basınç, kalın cidarlı silindir bağıntısından gelir.;I = I20 + d (αi (Ti − 20) − αo (To − 20)). The pressure follows from the thick-walled cylinder.
+expansion_relation_liner;Dış bilezik, gömlek ve gövde iç içe üç kalın cidarlı silindirdir. Her biri kendi sıcaklığıyla genleşir. Gevşeyen bir geçme basınç taşımaz.;The outer ring, the liner and the housing are three thick-walled cylinders, one inside the other. Each expands with its own temperature. A fit that has come loose carries no pressure.
+expansion_relation_float;s = L (αs (Ts − 20) − αh (Th − 20)). Burada s mil, h gövdedir.;s = L (αs (Ts − 20) − αh (Th − 20)). Here s is the shaft and h the housing.
+expansion_source_backlash;Önceki T700 çalışması, tl_backlash.m. Toleranslar en kötü durumda toplanır.;Earlier T700 study, tl_backlash.m. The tolerances add up in the worst case.
+expansion_source_play;JTEKT, Bearing knowledge, 10-2. NSK, Technical Report CAT. No. E728h, 4.2–4.5.;JTEKT, Bearing knowledge, 10-2. NSK, Technical Report CAT. No. E728h, 4.2–4.5.
+expansion_source_fit;NSK, Technical Report CAT. No. E728h, 3.3 ve 3.4.;NSK, Technical Report CAT. No. E728h, 3.3 and 3.4.
+expansion_source_float;Doğrusal genleşme: NSK, Technical Report CAT. No. E728h, 12.6.;Linear expansion: NSK, Technical Report CAT. No. E728h, 12.6.
+expansion_term_at20;20 °C’deki değer;Value at 20 °C
+expansion_term_frame;Eksenleri taşıyan parçanın genleşmesi;Expansion of the part that holds the axes
+expansion_term_gear1;Birinci dişlinin genleşmesi;Expansion of the first gear
+expansion_term_gear2;İkinci dişlinin genleşmesi;Expansion of the second gear
+expansion_term_ring_seat;Halkanın yuvasında sıkışması;Squeeze of the ring in its seat
+expansion_term_S0;Montajdan önceki boşluk;Clearance before mounting
+expansion_term_inner_fit;İç bileziğin mile sıkı geçmesi;Tight fit of the inner ring on the shaft
+expansion_term_ring_temp;İç ve dış bilezik arasındaki sıcaklık farkı;Temperature difference between the inner and the outer ring
+expansion_term_roller_temp;Bilya ya da makaralar ile dış bilezik arasındaki sıcaklık farkı;Temperature difference between the balls or rollers and the outer ring
+expansion_term_outer_fit;Dış bileziğin yuvasında sıkışması;Squeeze of the outer ring in its seat
+expansion_term_heat;Sıcaklığın etkisi;Effect of the temperature
+expansion_term_shaft;Milin uzaması;Growth of the shaft
+expansion_term_housing;Gövdenin uzaması;Growth of the housing
+expansion_backlash_unknown;“%s” dişli çiftinin diş boşluğu hesaplanmadı, çünkü diş kalınlığı toleransları bilinmiyor. Sıcaklık bu boşluğu %s mm değiştirir.;The backlash of “%s” was not calculated, because the tolerances of the tooth thickness are not known. The temperature changes this backlash by %s mm.
+expansion_backlash_unknown_action;İki dişlinin diş kalınlığı sapmasını ve toleransını gir.;Enter the tooth thickness deviation and tolerance of both gears.
+expansion_backlash_pass;“%s” dişli çiftinde diş boşluğu kapanmıyor. Boşluk en az %s mm, en çok %s mm.;The backlash of “%s” does not close. It is at least %s mm and at most %s mm.
+expansion_backlash_finding;“%s” dişli çifti sıkışıyor. En küçük diş boşluğu %s mm çıktı, %s mm değerinden büyük olmalı. Boşluksuz dişler birbirini iki yandan sıkar ve aşırı ısınır.;The gear pair “%s” jams. The smallest backlash is %s mm and must be larger than %s mm. Teeth without backlash press on each other from both sides and overheat.
+expansion_backlash_finding_action;Dişleri incelt. İki dişlinin diş kalınlığı sapmalarının toplamı en az %s mm daha eksi olmalı.;Make the teeth thinner. The sum of the tooth thickness deviations of the two gears must be at least %s mm more negative.
+expansion_backlash_heat;Sıcaklık bu boşluğu %s mm azaltıyor.;The temperature reduces this backlash by %s mm.
+expansion_play_unknown;“%s” için kalan boşluk hesaplanmadı, çünkü montajdan önceki boşluğu bilinmiyor. Geçmeler ve sıcaklık bu boşluğu en çok %s µm azaltır.;The clearance left in “%s” was not calculated, because its clearance before mounting is not known. The fits and the temperature reduce it by at most %s µm.
+expansion_play_unknown_action;Rulmanın boşluk sınıfını katalogdan seç. Sınıfın en küçük boşluğu %s µm değerinden büyük olmalı.;Choose the clearance class of the bearing from the catalogue. The smallest clearance of the class must be larger than %s µm.
+expansion_play_pass;“%s” boşluğunu koruyor. Boşluk en az %s µm, en çok %s µm.;“%s” keeps its clearance. It is at least %s µm and at most %s µm.
+expansion_play_finding;“%s” sıkışıyor. En küçük boşluğu %s µm çıktı, %s µm değerinden büyük olmalı. Boşluksuz rulmanda bilya ya da makaralar ezilir ve rulman hızla ısınır.;“%s” jams. Its smallest clearance is %s µm and must be larger than %s µm. Without clearance the balls or rollers are crushed and the bearing heats up quickly.
+expansion_play_finding_action;Boşluk sınıfı daha büyük bir rulman seç. Montajdan önceki en küçük boşluğu %s µm değerinden büyük olmalı.;Choose a bearing of a larger clearance class. Its smallest clearance before mounting must be larger than %s µm.
+expansion_play_cause;Boşluğu en çok azaltan etken “%s”: %s µm.;Most of the clearance is taken by “%s”: %s µm.
+expansion_inner_fit_unknown;“%s” için iç bilezik kontrol edilmedi, çünkü mildeki sıkılığı bilinmiyor.;The inner ring of “%s” was not checked, because its interference on the shaft is not known.
+expansion_inner_fit_unknown_action;Milin tolerans sınıfını gir.;Enter the tolerance class of the shaft.
+expansion_inner_fit_pass;“%s” için iç bilezik milde sıkı kalıyor. En küçük sıkılık %s µm.;The inner ring of “%s” stays tight on the shaft. The smallest interference is %s µm.
+expansion_inner_fit_finding;“%s” için iç bilezik milde gevşiyor. En küçük sıkılık %s µm çıktı, %s µm değerinden büyük olmalı. Gevşek bilezik milin üzerinde kayar ve mili aşındırır.;The inner ring of “%s” comes loose on the shaft. The smallest interference is %s µm and must be larger than %s µm. A loose ring creeps on the shaft and wears it.
+expansion_inner_fit_finding_action;Mil için daha sıkı bir tolerans sınıfı seç. En küçük mil çapı en az %s µm büyümeli.;Choose a tighter tolerance class for the shaft. The smallest shaft diameter must grow by at least %s µm.
+expansion_outer_fit_unknown;“%s” için dış bilezik kontrol edilmedi, çünkü yuvasının toleransı bilinmiyor.;The outer ring of “%s” was not checked, because the tolerance of its seat is not known.
+expansion_outer_fit_unknown_action;Yuvanın tolerans sınıfını gir.;Enter the tolerance class of the seat.
+expansion_outer_fit_tight;“%s” için dış bilezik yuvasında sıkı kalıyor. En küçük sıkılık %s µm.;The outer ring of “%s” stays tight in its seat. The smallest interference is %s µm.
+expansion_outer_fit_no_limit;“%s” için dış bilezik ile yuvası arasında en çok %s µm boşluk oluşuyor. Bunun fazla olup olmadığı söylenemez, çünkü izin verilen boşluk bilinmiyor.;The outer ring of “%s” gets a clearance of at most %s µm in its seat. Whether that is too much cannot be said, because the allowed clearance is not known.
+expansion_outer_fit_no_limit_action;Bu yuvada izin verilen en büyük boşluğu gir.;Enter the largest clearance allowed in this seat.
+expansion_outer_fit_pass;“%s” için dış bilezik yuvasında yeterince sıkı duruyor. En büyük boşluk %s µm, en çok %s µm olabilir.;The outer ring of “%s” is tight enough in its seat. The largest clearance is %s µm and may be at most %s µm.
+expansion_outer_fit_finding;“%s” için dış bilezik yuvasında fazla gevşiyor. En büyük boşluk %s µm çıktı, en çok %s µm olabilir. Gevşek bilezik yuvasında döner ve yuvayı aşındırır.;The outer ring of “%s” gets too loose in its seat. The largest clearance is %s µm and may be at most %s µm. A loose ring turns in its seat and wears it.
+expansion_outer_fit_finding_action;Yuva için daha sıkı bir tolerans sınıfı seç. En büyük yuva çapı en az %s µm küçülmeli.;Choose a tighter tolerance class for the seat. The largest seat diameter must shrink by at least %s µm.
+expansion_outer_fit_liner_action;Yuvaya çelik gömlek koy. Gövde bilezikten çok genleşiyor, gömlek bu farkın bir bölümünü tutar. Yetmezse yuva için daha sıkı bir tolerans sınıfı da seç.;Put a steel liner into the seat. The housing expands more than the ring, and the liner holds back part of the difference. If that is not enough, choose a tighter tolerance class for the seat too.
+expansion_seat_unknown;“%s” için geçme kontrol edilmedi, çünkü sıkılığı bilinmiyor.;The fit of “%s” was not checked, because its interference is not known.
+expansion_seat_unknown_action;İki parçanın tolerans sınıfını gir.;Enter the tolerance classes of the two parts.
+expansion_seat_loose;“%s” yuvasında gevşiyor. En küçük sıkılık %s µm çıktı, sıfırdan büyük olmalı. Gevşek parça yuvasında döner ve yuvayı aşındırır.;“%s” comes loose in its seat. The smallest interference is %s µm and must be larger than zero. A loose part turns in its seat and wears it.
+expansion_seat_loose_action;Sıkılığı artır. 20 °C’deki en küçük sıkılık %s µm değerinden büyük olmalı.;Raise the interference. The smallest interference at 20 °C must be larger than %s µm.
+expansion_seat_broken;“%s” yuvasını fazla geriyor. Yuvadaki en büyük gerilme %s MPa çıktı, en çok %s MPa olabilir. Yuva kalıcı olarak genişler ya da çatlar.;“%s” stresses its seat too much. The largest stress in the seat is %s MPa and may be at most %s MPa. The seat stays widened or cracks.
+expansion_seat_broken_action;Sıkılığı azalt. 20 °C’deki en büyük sıkılık en çok %s µm olabilir.;Reduce the interference. The largest interference at 20 °C may be at most %s µm.
+expansion_seat_no_fit_action;Yuvanın et kalınlığını artır ya da toleransları daralt. Geçmenin gevşememesi için 20 °C’de en az %s µm sıkılık gerekir. Gerilme sınırı ise en çok %s µm sıkılığa izin verir.;Make the wall of the seat thicker or the tolerances narrower. The fit needs at least %s µm of interference at 20 °C to stay tight. The stress limit allows at most %s µm.
+expansion_seat_no_limit;“%s” yuvasında sıkı kalıyor. En küçük sıkılık %s µm. Yuvadaki gerilme %s MPa, ama sınırı bilinmediği için kontrol edilmedi.;“%s” stays tight in its seat. The smallest interference is %s µm. The stress in the seat is %s MPa, but it was not checked because its limit is not known.
+expansion_seat_no_limit_action;Yuva malzemesinin izin verilen gerilmesini gir.;Enter the allowable stress of the material of the seat.
+expansion_seat_pass;“%s” yuvasında sıkı kalıyor. En küçük sıkılık %s µm. Yuvadaki en büyük gerilme %s MPa, en çok %s MPa olabilir.;“%s” stays tight in its seat. The smallest interference is %s µm. The largest stress in the seat is %s MPa and may be at most %s MPa.
+expansion_float_unknown;“%s” için serbest rulman kontrol edilmedi, çünkü izin verdiği eksenel hareket bilinmiyor. Mil bu rulmanda en çok %s mm kayar.;The free bearing of “%s” was not checked, because the axial movement it allows is not known. The shaft slides by at most %s mm in it.
+expansion_float_unknown_action;Rulmanın izin verdiği eksenel hareketi katalogdan gir. Her iki yana en az %s mm olmalı.;Enter the axial movement the bearing allows from the catalogue. It must be at least %s mm to each side.
+expansion_float_pass;“%s” ısınınca uzayacak yer buluyor. Serbest rulmanda en çok %s mm kayar, her iki yana %s mm yer var.;“%s” has room to grow when it warms up. It slides by at most %s mm in the free bearing, which leaves %s mm to each side.
+expansion_float_finding;“%s” için serbest rulmanda yer yetmiyor. Mil %s mm kayar, her iki yana yalnız %s mm yer var. Yer bitince mil iki rulmanı eksen boyunca zorlar ve rulmanlar aşırı ısınır.;“%s” does not have enough room in its free bearing. The shaft slides by %s mm, but there are only %s mm to each side. When the room is used up, the shaft pushes both bearings along the axis and they overheat.
+expansion_float_finding_action;Serbest rulmanda her iki yana en az %s mm yer bırak.;Leave at least %s mm of room to each side in the free bearing.
+expansion_fit_heat;Sıcaklık bu sıkılığı %s µm azaltıyor.;The temperature reduces this interference by %s µm.
+expansion_not_heat;Bunun nedeni sıcaklık değil, 20 °C’deki ölçülerdir.;The cause is not the temperature but the sizes at 20 °C.
+expansion_no_value;“%s” için hesap yapılamadı, çünkü bir girdi eksik ya da ölçüler birbirine uymuyor.;“%s” could not be calculated, because an input is missing or the sizes do not fit together.
+expansion_no_value_action;Diş sayılarını, ölçüleri ve sıcaklıkları kontrol et.;Check the tooth counts, the sizes and the temperatures.
+expansion_play_no_fit;“%s” için kalan boşluk hesaplanmadı, çünkü mildeki ya da yuvadaki geçmesi bilinmiyor.;The clearance left in “%s” was not calculated, because its fit on the shaft or in the seat is not known.
+expansion_play_no_fit_action;Milin ve yuvanın tolerans sınıfını gir.;Enter the tolerance classes of the shaft and the seat.
+expansion_outer_fit_lined_action;Gömleği kalınlaştır. Ya da yuva için daha sıkı bir tolerans sınıfı seç. O zaman en büyük yuva çapı en az %s µm küçülmeli.;Make the liner thicker. Or choose a tighter tolerance class for the seat. The largest seat diameter must then shrink by at least %s µm.

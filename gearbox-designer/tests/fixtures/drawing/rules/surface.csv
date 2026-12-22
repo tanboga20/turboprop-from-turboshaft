@@ -1,0 +1,3 @@
+id;version;part_kind;surface_type;d_over;d_upto;grade;condition;Ra_um;process_tr;process_en;source_tr;source_en;source_url;read_date
+seat;1.0;;bearing_seat_shaft;;80;IT5;;0.4;taşlama;grinding;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+race;1.0;;raceway;;;;rolling;0.2;taşlama;grinding;uygulamanın varsayımı: sınama satırı;app assumption: test row;;

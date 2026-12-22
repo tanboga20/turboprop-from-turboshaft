@@ -1,0 +1,16 @@
+example;input;value
+key;joint;key
+key;T_Nm;1760
+key;dk_mm;50
+key;lk_mm;60
+press;joint;press
+press;T_Nm;1760
+press;DF_mm;50
+press;DIi_mm;30
+press;LF_mm;50
+press;fit_shaft;u6
+spline;T_Nm;1760
+spline;m_mm;2
+spline;z;24
+spline;Ls_mm;30
+spline;dis_mm;30

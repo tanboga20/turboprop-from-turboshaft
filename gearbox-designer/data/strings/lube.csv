@@ -1,0 +1,244 @@
+id;tr;en
+lube_sec_oil;Yağ ve ısı;Oil and heat
+lube_sec_jet;Memeler;Jets
+lube_sec_pump;Debi ve pompalar;Flow and pumps
+lube_sec_line;Hatlar;Lines
+lube_sec_cool;Gövde ve soğutucu;Housing and cooler
+lube_sec_tank;Tank;Tank
+lube_src_range;Kutunun sınırları: uygulamanın varsayımı, yalnız yazım hatasını yakalar.;Limits of the field: the app's assumption, only to catch a typing error.
+lube_in_oil;Yağ;Oil
+lube_src_oil;Yağ kitaplığı: üreticilerin veri sayfaları. Varsayılan MIL-PRF-23699: uygulamanın varsayımı.;The oil library: the makers' data sheets. The default MIL-PRF-23699 is the app's assumption.
+lube_in_Tin_C;Dişli kutusuna giren yağın sıcaklığı;Temperature of the oil entering the gearbox
+lube_src_Tin_C;Soğutucudan çıkan yağ da bu sıcaklıktadır. 100 °C ve makul aralık 70–130 °C: uygulamanın varsayımı. NASA TM-83716’daki T56 deneylerinde giriş 82 °C’dir. Kaymalı planet yataklı bir tasarım kendi yağ giriş sıcaklığını getirir.;The oil leaves the cooler at this temperature too. 100 °C and the sensible range 70–130 °C are the app's assumption. In the T56 tests of NASA TM-83716 the inlet is at 82 °C. A design with plain planet bearings brings its own oil inlet temperature.
+lube_in_dT_K;Yağın dişli kutusunda ısınması;Temperature rise of the oil in the gearbox
+lube_src_dT_K;NASA TM-87096’nın hesap örneği 50 °F (28 K) alır, burada 30 K. Makul aralık 15–40 K: uygulamanın varsayımı. Küçük değer çok yağ, büyük değer sıcak dişli demektir.;The worked example of NASA TM-87096 takes 50 °F (28 K), here 30 K. The sensible range 15–40 K is the app's assumption. A small value means much oil, a large one hot gears.
+lube_in_heat;Isı kalemleri;Heat items
+lube_src_heat;Tür: 1 iki yanından yağlanan kavrama, 2 tek memeli kavrama, 3 rulman ya da yatak, 4 frezeli mil, 5 memesiz ısı. Isı, eş kalemlerin toplamıdır (Verim ve ısı aracından). En az debi bir kalem içindir, 0 ise genel değer kullanılır. Kaymalı yatakta yatağın kendi yağ debisini girin. Örnek değerler: uygulamanın varsayımı.;Kind: 1 a mesh with jets on both sides, 2 a mesh with one jet, 3 a rolling or plain bearing, 4 a spline, 5 heat without a jet. The heat is that of all alike items together (from the Efficiency and heat tool). The smallest flow is for one item, with 0 the general value holds. For a plain bearing enter its own oil flow. Sample values: the app's assumption.
+lube_in_dpjet_kPa;Memedeki basınç düşümü;Pressure drop of a jet
+lube_src_dpjet_kPa;NASA TM-87096: hızlı dişli kutularının birçoğu 30–50 psi (207–345 kPa) ile çalışır, daha yüksek basınç dişi daha iyi soğutur. T56’da besleme 180 psi’dır (1241 kPa, NASA TM-83716). 400 kPa önceki projenin değeridir. Makul aralık 200–1200 kPa: bu iki rapordan.;NASA TM-87096: many high speed gearboxes run at 30–50 psi (207–345 kPa), a higher pressure cools the teeth better. The supply of the T56 is at 180 psi (1241 kPa, NASA TM-83716). 400 kPa is the value of the earlier project. Sensible range 200–1200 kPa, from these two reports.
+lube_in_Cd_jet;Memenin debi katsayısı;Discharge coefficient of a jet
+lube_src_Cd_jet;NASA TM-87096, 1480 psi’da 1,02 mm’lik memeden 1,3 gal/min, 0,5 mm’likten 0,33 gal/min geçtiğini yazar. 950 kg/m³ yağla bu 0,69–0,70 eder (uygulamanın geri hesabı). Makul aralık 0,6–0,8: uygulamanın varsayımı.;NASA TM-87096 gives 1.3 gal/min through a 1.02 mm orifice and 0.33 gal/min through one of 0.5 mm at 1480 psi. With an oil of 950 kg/m³ that is 0.69–0.70 (worked back by the app). Sensible range 0.6–0.8: the app's assumption.
+lube_in_dmin_mm;En küçük meme çapı;Smallest jet diameter
+lube_src_dmin_mm;Tıkanmaya karşı. NASA TM-87096: birçok tasarım en az 1,02 mm ister, 0,5 mm için 5–10 µm’lik filtre gerekir. 0,6 mm önceki projenin değeridir (3 µm filtre). Makul aralık 0,5–1 mm.;Against plugging. NASA TM-87096: many designs ask for at least 1.02 mm, 0.5 mm needs a filter of 5–10 µm. 0.6 mm is the value of the earlier project (3 µm filter). Sensible range 0.5–1 mm.
+lube_in_dmax_mm;En büyük meme çapı;Largest jet diameter
+lube_src_dmax_mm;Bundan büyük meme gereken besleme birden çok memeye bölünür, yağ diş genişliğine yayılır. 2 mm ve makul aralık 1,5–3 mm: uygulamanın varsayımı (önceki projenin değeri).;A feed that needs a larger one is split into several jets, which spreads the oil over the face width. 2 mm and the sensible range 1.5–3 mm are the app's assumption (the value of the earlier project).
+lube_in_into_pct;Kavramaya giriş tarafının yağ payı;Share of the oil on the into-mesh side
+lube_src_into_pct;NASA TM-87096: soğutma yağının çoğu çıkış tarafına, küçük bir payı yağlama için giriş tarafına verilir, çünkü dişler arasında sıkışan yağ kayıp ve yük doğurur. Rapor sayı vermez. %30 ve makul aralık %10–40: uygulamanın varsayımı (önceki projenin değeri).;NASA TM-87096: the bulk of the cooling oil goes to the out-of-mesh side and a small share to the into-mesh side for lubrication, since oil trapped between the teeth costs power and loads them. The report gives no number. 30 % and the sensible range 10–40 % are the app's assumption (the value of the earlier project).
+lube_in_Qbrg_Lmin;Bir rulmanın en az debisi;Smallest flow of a bearing
+lube_src_Qbrg_Lmin;0,2 L/min ve makul aralık 0,1–1 L/min: uygulamanın varsayımı (önceki projenin değeri).;0.2 L/min and the sensible range 0.1–1 L/min are the app's assumption (the value of the earlier project).
+lube_in_Qspl_Lmin;Bir frezeli milin debisi;Flow of a spline
+lube_src_Qspl_Lmin;Frezeli milin ısısından bağımsızdır. 0,15 L/min ve makul aralık 0,1–0,3 L/min: uygulamanın varsayımı (önceki projenin değeri).;Whatever the heat of the spline. 0.15 L/min and the sensible range 0.1–0.3 L/min are the app's assumption (the value of the earlier project).
+lube_in_Qext_Lmin;Dişli kutusu dışındaki kullanıcıların debisi;Flow of users outside the gearbox
+lube_src_Qext_Lmin;Örneğin pervane kumandası. Üreticisinin değerini girin. Varsayılan 0: uygulamanın varsayımı. Önceki proje pervane kumandası için 5 L/min almıştı.;The propeller control, for example. Enter its maker's value. The default 0 is the app's assumption. The earlier project took 5 L/min for a propeller control.
+lube_in_leak_pct;Kaçak ve keçe payı;Share of leaks and seals
+lube_src_leak_pct;%10 ve makul aralık %5–15: uygulamanın varsayımı (önceki projenin değeri).;10 % and the sensible range 5–15 % are the app's assumption (the value of the earlier project).
+lube_in_margin;Pompa kapasitesi / gereken debi;Pump capacity / flow needed
+lube_src_margin;Aşınma, soğuk yağ ve irtifa için pay. Fazla yağ basınç valfinden döner. 1,3 ve makul aralık 1,2–1,5: uygulamanın varsayımı (önceki projenin değeri).;A margin for wear, cold oil and altitude. The surplus returns through the relief valve. 1.3 and the sensible range 1.2–1.5 are the app's assumption (the value of the earlier project).
+lube_in_npump_rpm;Pompa devri;Pump speed
+lube_src_npump_rpm;Pompayı süren milin devri. Örnek değer ve makul aralık 3000–8000 rpm: uygulamanın varsayımı.;The speed of the shaft that drives the pump. The sample value and the sensible range 3000–8000 rpm are the app's assumption.
+lube_in_dpcomp_kPa;Filtre ve soğutucunun basınç kaybı;Pressure loss of the filter and cooler
+lube_src_dpcomp_kPa;Üreticilerinin değerini girin. 150 kPa ve makul aralık 100–300 kPa: uygulamanın varsayımı. Önceki projede 400 kPa’lık memelerin besleme pompası 550 kPa’dır.;Enter their makers' values. 150 kPa and the sensible range 100–300 kPa are the app's assumption. In the earlier project the supply pump of jets at 400 kPa works at 550 kPa.
+lube_in_eta_v;Besleme pompasının hacimsel verimi;Volumetric efficiency of the supply pump
+lube_src_eta_v;Pompanın büyüklüğünü de belirler. 0,85 ve makul aralık 0,8–0,95: uygulamanın varsayımı (önceki projenin değeri).;It also sets the size of the pump. 0.85 and the sensible range 0.8–0.95 are the app's assumption (the value of the earlier project).
+lube_in_eta_hm;Besleme pompasının hidromekanik verimi;Hydromechanical efficiency of the supply pump
+lube_src_eta_hm;NASA TM-83716, T56’nın düşük basınçlı besleme pompasında toplam verimi %25 alır: 0,85 × 0,3. Yüksek basınçlı bir hidrolik dişli pompada toplam 0,85’e çıkar (Machinery Lubrication). Makul aralık 0,3–0,9: bu iki kaynaktan.;NASA TM-83716 sets the overall efficiency of the low pressure supply pump of the T56 at 25 %: 0.85 × 0.3. A hydraulic gear pump at high pressure reaches 0.85 overall (Machinery Lubrication). Sensible range 0.3–0.9, from these two sources.
+lube_in_kscav;Emme (geri dönüş) pompası / besleme pompası;Scavenge pump / supply pump capacity
+lube_src_kscav;Dönen yağ köpüklüdür, bu yüzden dönüş pompası daha çok hacim çeker. 2,5 ve makul aralık 1,5–3: uygulamanın varsayımı (önceki projenin değeri).;The returning oil is full of air, so the scavenge pump moves more volume. 2.5 and the sensible range 1.5–3 are the app's assumption (the value of the earlier project).
+lube_in_dpscav_kPa;Geri dönüş pompasının basıncı;Pressure of the scavenge pump
+lube_src_dpscav_kPa;NASA TM-83716: T56 deneylerinde 30–35 psi (207–241 kPa). Makul aralık 100–300 kPa: uygulamanın varsayımı.;NASA TM-83716: 30–35 psi (207–241 kPa) in the tests of the T56. Sensible range 100–300 kPa: the app's assumption.
+lube_in_eta_scav;Geri dönüş pompasının toplam verimi;Overall efficiency of the scavenge pump
+lube_src_eta_scav;NASA TM-83716: köpüklü yağ yüzünden %20. Makul aralık 0,15–0,4: uygulamanın varsayımı.;NASA TM-83716: 20 %, because of the aerated oil. Sensible range 0.15–0.4: the app's assumption.
+lube_in_ds_mm;Emiş hattının iç çapı;Bore of the suction line
+lube_src_ds_mm;Çapı, hız 1–1,5 m/s aralığında kalacak biçimde seçin (Atos, çizelge P002-1/E). Sürekli çalışmada aralığın altına yakın durun. Örnek çap: uygulamanın varsayımı.;Choose the bore so that the speed stays within 1–1.5 m/s (Atos, table P002-1/E). Stay near the lower end in continuous service. The sample bore is the app's assumption.
+lube_in_dp_mm;Basınç hattının iç çapı;Bore of the pressure line
+lube_src_dp_mm;Çapı, hız 4–8 m/s aralığında kalacak biçimde seçin (Atos, çizelge P002-1/E). Sürekli çalışmada aralığın altına yakın durun. Örnek çap: uygulamanın varsayımı.;Choose the bore so that the speed stays within 4–8 m/s (Atos, table P002-1/E). Stay near the lower end in continuous service. The sample bore is the app's assumption.
+lube_in_dr_mm;Dönüş hattının iç çapı;Bore of the return line
+lube_src_dr_mm;Çapı, hız 1,5–4 m/s aralığında kalacak biçimde seçin (Atos, çizelge P002-1/E). Sürekli çalışmada aralığın altına yakın durun. Örnek çap: uygulamanın varsayımı.;Choose the bore so that the speed stays within 1.5–4 m/s (Atos, table P002-1/E). Stay near the lower end in continuous service. The sample bore is the app's assumption.
+lube_in_Ls_m;Emiş hattının boyu;Length of the suction line
+lube_src_Ls_m;Dirsek ve rakorları eşdeğer düz boy olarak ekleyin. Örnek değer ve makul aralık 0,5–5 m: uygulamanın varsayımı.;Add bends and fittings as an equivalent straight length. The sample value and the sensible range 0.5–5 m are the app's assumption.
+lube_in_Lp_m;Basınç hattının boyu;Length of the pressure line
+lube_src_Lp_m;Dirsek ve rakorları eşdeğer düz boy olarak ekleyin. Örnek değer ve makul aralık 0,5–5 m: uygulamanın varsayımı.;Add bends and fittings as an equivalent straight length. The sample value and the sensible range 0.5–5 m are the app's assumption.
+lube_in_Lr_m;Dönüş hattının boyu;Length of the return line
+lube_src_Lr_m;Dirsek ve rakorları eşdeğer düz boy olarak ekleyin. Örnek değer ve makul aralık 0,5–5 m: uygulamanın varsayımı.;Add bends and fittings as an equivalent straight length. The sample value and the sensible range 0.5–5 m are the app's assumption.
+lube_in_rough_mm;Boruların pürüzlülüğü;Roughness of the pipes
+lube_src_rough_mm;Çekme boru 0,0015 mm, ticari çelik boru 0,046 mm: Wassgren (2021), Tablo 11.1. Makul aralık bu iki değerin arasıdır.;Drawn tubing 0.0015 mm, commercial steel pipe 0.046 mm: Wassgren (2021), Table 11.1. The sensible range lies between the two.
+lube_in_Ahouse_m2;Gövdenin ısı atan yüzeyi;Surface of the housing that sheds heat
+lube_src_Ahouse_m2;Hava ile temas eden dış yüzeyi girin. 0 ise gövde ısı atmaz (güvenli taraf). Bu güçte bir kutu için 0,3–1 m² makuldür: uygulamanın varsayımı.;Enter the outer surface in contact with the air. With 0 the housing sheds no heat (on the safe side). For a gearbox of this power 0.3–1 m² is sensible: the app's assumption.
+lube_in_khouse;Gövdenin ısı geçiş katsayısı;Heat transfer coefficient of the housing
+lube_src_khouse;Durgun havada bir yatak gövdesi için 12 W/(m²·K), Autodesk Inventor yardımı (Plain Bearing Thermal Balance). Dişli kutusuna uygulanması ve makul aralık 10–20 uygulamanın varsayımıdır.;12 W/(m²·K) for a bearing housing in still air, Autodesk Inventor Help (Plain Bearing Thermal Balance). Its use for a gearbox and the sensible range 10–20 are the app's assumption.
+lube_in_Tair_C;Havanın sıcaklığı;Air temperature
+lube_src_Tair_C;En sıcak yer günü. 53 °C önceki projenin değeridir. Makul aralık 35–55 °C: uygulamanın varsayımı.;The hottest day on the ground. 53 °C is the value of the earlier project. Sensible range 35–55 °C: the app's assumption.
+lube_in_mair_kgs;Soğutucudan geçen hava;Air through the cooler
+lube_src_mair_kgs;0,7 kg/s ve makul aralık 0,3–1,5 kg/s: uygulamanın varsayımı (önceki proje 18 kW için 0,72 kg/s almıştı).;0.7 kg/s and the sensible range 0.3–1.5 kg/s are the app's assumption (the earlier project took 0.72 kg/s for 18 kW).
+lube_in_tdwell_s;Yağın tankta kalma süresi;Time the oil stays in the tank
+lube_src_tdwell_s;Havanın yağdan ayrılması için. US 11725589 B2 patenti alışılmış motorlarda 7–10 s, iyi bir hava ayırıcıyla en çok 5 s verir. Makul aralık 3–10 s: bu patentten.;For the air to leave the oil. Patent US 11725589 B2 gives 7–10 s for usual engines and at most 5 s with a good de-aerator. Sensible range 3–10 s, from this patent.
+lube_in_Vheld_L;Kutu, filtre ve soğutucudaki yağ;Oil in the gearbox, filter and cooler
+lube_src_Vheld_L;Çalışırken tankın dışında kalan yağ, hatlar ayrıca hesaplanır. 2 L ve makul aralık 1–5 L: uygulamanın varsayımı.;The oil outside the tank while running, the lines are computed apart. 2 L and the sensible range 1–5 L are the app's assumption.
+lube_in_qcons_Lh;Yağ tüketimi;Oil consumption
+lube_src_qcons_Lh;0,02 L/h ve makul aralık 0,01–0,2 L/h: uygulamanın varsayımı (önceki projenin değeri).;0.02 L/h and the sensible range 0.01–0.2 L/h are the app's assumption (the value of the earlier project).
+lube_in_tflight_h;En uzun uçuş;Longest flight
+lube_src_tflight_h;Uçağınızın en uzun uçuşunu girin. Örnek değer ve makul aralık 1–12 h: uygulamanın varsayımı.;Enter the longest flight of your aircraft. The sample value and the sensible range 1–12 h are the app's assumption.
+lube_in_Vres_L;Yedek ve çekilemeyen yağ;Reserve and unusable oil
+lube_src_Vres_L;Önceki proje: pervaneyi bayrak konumuna almak için 0,5 L, çekilemeyen 0,3 L. Makul aralık 0,5–3 L: uygulamanın varsayımı.;The earlier project: 0.5 L to feather the propeller and 0.3 L unusable. Sensible range 0.5–3 L: the app's assumption.
+lube_in_exp_pct;Tankın genleşme boşluğu;Expansion space of the tank
+lube_src_exp_pct;14 CFR 25.1013(b)(1): türbin motorunun yağ tankında, tank hacminin en az %10’u. Makul aralık %10–20: alt ucu bu kuraldan, üst ucu uygulamanın varsayımı.;14 CFR 25.1013(b)(1): at least 10 % of the tank capacity for the oil tank of a turbine engine. Sensible range 10–20 %: the lower end from this rule, the upper one the app's assumption.
+lube_col_kind;Tür (1–5);Kind (1–5)
+lube_col_heat_W;Toplam ısı;Heat, all together
+lube_col_count;Adet;Count
+lube_col_Qmin_Lmin;Birinin en az debisi;Smallest flow of one
+lube_kind_mesh;kavrama;mesh
+lube_kind_mesh1;tek memeli kavrama;mesh with one jet
+lube_kind_bearing;rulman ya da yatak;bearing
+lube_kind_spline;frezeli mil;spline
+lube_kind_none;memesiz ısı;heat without a jet
+lube_item;%s. kalem: %s (%s adet);Item %s: %s (count %s)
+lube_line_suction;Emiş hattı;Suction line
+lube_line_pressure;Basınç hattı;Pressure line
+lube_line_return;Dönüş hattı;Return line
+lube_reason_inputs;Eksik ya da aralık dışı girdi: %s;Missing or out-of-range input: %s
+lube_reason_noheat;Tabloda ısı yok, boyutlandırılacak bir şey kalmıyor;The table holds no heat, there is nothing to size
+lube_reason_nofeed;Tabloda memeli bir kalem yok, yağ debisi bulunamıyor;The table holds no item with a jet, no oil flow can be found
+lube_reason_cooler;Hiçbir soğutucu bu ısıyı bu hava ve bu yağ sıcaklığıyla atamaz;No cooler can reject this heat with this air and this oil temperature
+lube_row_msg;%s: %s. satır bir ısı kalemi tanımlamıyor.;%s: row %s does not describe a heat item.
+lube_row_action;%s. satırda türü 1–5 arasında bir tam sayı, adedi tam sayı girin. Memesiz ısının (tür 5) en az debisi 0 olmalıdır.;In row %s enter a whole number from 1 to 5 as the kind and a whole count. The smallest flow of heat without a jet (kind 5) must be 0.
+lube_jet_range_msg;En küçük meme (%s mm) en büyüğünden (%s mm) büyük.;The smallest jet (%s mm) is larger than the largest one (%s mm).
+lube_jet_range_action;%s değerini en çok %s mm’ye azaltın.;Decrease %s to at most %s mm.
+lube_no_heat_msg;Bütün kalemlerin ısısı ya da adedi sıfır.;The heat or the count of every item is zero.
+lube_no_heat_action;En az bir satırda ısıyı ve adedi sıfırdan büyük girin.;Enter a heat and a count above zero in at least one row.
+lube_no_feed_msg;Bütün ısı memesiz kalemlerde (tür 5).;All the heat is in items without a jet (kind 5).
+lube_no_feed_action;Türü 1–4 olan ve adedi sıfırdan büyük en az bir satır ekleyin.;Add at least one row of kind 1 to 4 with a count above zero.
+lube_spline_heat_msg;%s. satırdaki frezeli milin %s W ısısı debisinin hesabında kullanılmaz: debi girilen değerdir, ısı yalnız soğutucunun hesabına girer.;The heat of the spline in row %s, %s W, is not used for its flow: the flow is the value entered, the heat enters the balance of the cooler only.
+lube_spline_heat_action;Yağın bu ısıyla en çok %s K ısınması için bir frezeli milin debisi en az %s L/min olmalıdır. Daha azsa satırdaki en az debiyi artırın.;For the oil to warm by at most %s K with this heat, the flow of one spline must be at least %s L/min. If it is less, increase the smallest flow in the row.
+lube_speed_msg;%s: hız %s m/s, önerilen aralık %s–%s m/s.;%s: the speed is %s m/s, the recommended range %s–%s m/s.
+lube_speed_action;%s değerini en az %s mm’ye artırın.;Increase %s to at least %s mm.
+lube_transition_msg;%s: Reynolds sayısı %s, laminer ile türbülanslı akış arasında (2300–4000). Sürtünme katsayısı burada belirsizdir, iki değerin büyüğü alındı.;%s: the Reynolds number is %s, between laminar and turbulent flow (2300–4000). The friction factor is uncertain there, the larger of the two values is used.
+lube_transition_action;Basınç kaybı önemliyse %s değerini artırın (akış laminere döner) ya da kaybı ölçüyle doğrulayın.;If the pressure loss matters, increase %s (the flow turns laminar) or confirm the loss by a measurement.
+lube_cooler_msg;Soğutucunun etkinliği %s olmalı, sınır %s. Bu sınırın üstünde gereken yüzey hızla büyür.;The cooler needs an effectiveness of %s, the limit is %s. Above this limit the surface it needs grows fast.
+lube_cooler_none_msg;Hiçbir soğutucu %s kW ısıyı bu hava debisiyle atıp yağı %s °C’ye indiremez (hava %s °C).;No cooler can reject %s kW with this air flow and bring the oil down to %s °C (air at %s °C).
+lube_cooler_action_m;%s değerini en az %s kg/s’ye artırın.;Increase %s to at least %s kg/s.
+lube_cooler_action_T;%s değerini en az %s °C’ye artırın ya da %s değerini azaltın.;Increase %s to at least %s °C or decrease %s.
+lube_cooler_action_plain;"Kaymalı planet yatakları daha düşük bir yağ sıcaklığıyla boyutlandırıldı ve daha sıcak yağ filmi inceltir: sıcaklığı artırırsanız “%s” girdisine de bu değeri girip tasarımı yeniden hesaplayın.";"The plain planet bearings were sized with a lower oil temperature, and hotter oil thins their film: if you increase the temperature, enter this value for the input “%s” too and compute the design again."
+lube_check_v_suction;Emiş hattında hız ≤ 1,5 m/s;Speed in the suction line ≤ 1.5 m/s
+lube_check_v_pressure;Basınç hattında hız ≤ 8 m/s;Speed in the pressure line ≤ 8 m/s
+lube_check_v_return;Dönüş hattında hız ≤ 4 m/s;Speed in the return line ≤ 4 m/s
+lube_check_cooler;Soğutucunun etkinliği ≤ 0,8;Effectiveness of the cooler ≤ 0.8
+lube_row_Q_heat;Kalemlerin ısısı;Heat of the items
+lube_m_Q_heat;tablonun toplamı;sum of the table
+lube_row_Q_jets;Memelerden geçen debi;Flow through the jets
+lube_m_Q_jets;kalemlerin toplamı;sum of the items
+lube_row_Q_need;Gereken debi;Flow needed
+lube_m_Q_need;(memeler + dış kullanıcılar) × (1 + kaçak);(jets + outside users) × (1 + leaks)
+lube_row_v_jet;Memede yağın hızı;Speed of the oil in a jet
+lube_m_v_jet;debi katsayısı × √(2 Δp / ρ);discharge coefficient × √(2 Δp / ρ)
+lube_row_Q_pump;Besleme pompasının debisi;Flow of the supply pump
+lube_m_Q_pump;gereken debi × kapasite payı;flow needed × capacity margin
+lube_row_dp_pump;Besleme pompasının basıncı;Pressure of the supply pump
+lube_m_dp_pump;meme + basınç hattı + filtre ve soğutucu;jet + pressure line + filter and cooler
+lube_row_V_d;Pompanın bir turda bastığı hacim;Displacement of the pump per turn
+lube_m_V_d;debi / (devir × hacimsel verim);flow / (speed × volumetric efficiency)
+lube_row_P_sup;Besleme pompasının gücü;Power of the supply pump
+lube_m_P_sup;basınç × debi / verimler;pressure × flow / efficiencies
+lube_row_P_scav;Geri dönüş pompasının gücü;Power of the scavenge pump
+lube_m_P_scav;basınç × debi / verim;pressure × flow / efficiency
+lube_row_P_pumps;Pompaların mil gücü;Shaft power of the pumps
+lube_m_P_pumps;iki pompanın toplamı, Verim ve ısı aracında kutudaki değere W olarak eklenir;sum of the two pumps, to be added in W to the value in the field of the Efficiency and heat tool
+lube_row_Q_house;Gövdenin havaya attığı ısı;Heat the housing sheds to the air
+lube_m_Q_house;k A (yağın ortalama sıcaklığı − hava);k A (mean oil temperature − air)
+lube_row_Q_cool;Soğutucunun atacağı ısı;Heat the cooler must reject
+lube_m_Q_cool;kalemler + pompalar − gövde;items + pumps − housing
+lube_row_T_hot;Soğutucuya giren yağ;Oil entering the cooler
+lube_m_T_hot;yağın ısı dengesi;heat balance of the oil
+lube_row_T_air_out;Soğutucudan çıkan hava;Air leaving the cooler
+lube_m_T_air_out;havanın ısı dengesi;heat balance of the air
+lube_row_eps;Soğutucunun etkinliği;Effectiveness of the cooler
+lube_m_eps;atılan ısı / en çok atılabilecek ısı;heat rejected / largest heat possible
+lube_row_NTU;Soğutucunun geçiş birimi sayısı;Transfer units of the cooler
+lube_m_NTU;çapraz akış, iki akışkan karışmaz;cross flow, both streams unmixed
+lube_row_UA;Soğutucunun ısı iletkenliği;Conductance of the cooler
+lube_m_UA;geçiş birimi sayısı × küçük ısı kapasitesi debisi;transfer units × smaller heat capacity rate
+lube_row_V_dwell;Kalma süresinin yağı;Oil for the dwell time
+lube_m_V_dwell;pompa debisi × süre;pump flow × time
+lube_row_V_lines;Hatlardaki yağ;Oil in the lines
+lube_m_V_lines;üç borunun iç hacmi;inner volume of the three pipes
+lube_row_V_cons;Uçuşta tüketilen yağ;Oil consumed in the flight
+lube_m_V_cons;tüketim × süre;consumption × time
+lube_row_V_tank;Tankın hacmi;Volume of the tank
+lube_m_V_tank;yağların toplamı / (1 − genleşme payı);sum of the oil volumes / (1 − expansion share)
+lube_row_nu;Yağın kinematik viskozitesi (ortalama sıcaklıkta);Kinematic viscosity of the oil (at its mean temperature)
+lube_m_nu;ASTM D341 (Walther);ASTM D341 (Walther) fit
+lube_row_rho;Yağın yoğunluğu (ortalama sıcaklıkta);Density of the oil (at its mean temperature)
+lube_m_rho;sıcaklıkla doğrusal;linear in the temperature
+lube_of;%s: %s;%s: %s
+lube_what_v;hız;speed
+lube_m_v;debi / kesit;flow / section
+lube_what_Re;Reynolds sayısı;Reynolds number
+lube_m_Re;hız × çap / viskozite;speed × bore / viscosity
+lube_what_dp;basınç kaybı;pressure loss
+lube_m_dp;Darcy ve Colebrook;Darcy and Colebrook
+lube_what_item_Q;debi;flow
+lube_m_item_Q;memelerin geçirdiği, gereken %s L/min;passed by the jets, needed %s L/min
+lube_what_item_z;meme sayısı;number of jets
+lube_m_item_z;hepsi birlikte;all together
+lube_what_item_d;meme çapı;jet diameter
+lube_m_item_d;meme denklemi;orifice equation
+lube_what_item_in;giriş tarafındaki meme çapı;jet diameter, into-mesh side
+lube_m_item_in;meme denklemi;orifice equation
+lube_what_item_out;çıkış tarafındaki meme çapı;jet diameter, out-of-mesh side
+lube_m_item_out;meme denklemi;orifice equation
+lube_headline;Gereken yağ debisi;Oil flow needed
+lube_summary;Gereken debi %s L/min. Pompa %s L/min ve %s kPa, iki pompanın gücü %s kW. Soğutucu %s kW atar (%s W/K). Tank %s L.;Flow needed %s L/min. Pump %s L/min at %s kPa, both pumps take %s kW. The cooler rejects %s kW (%s W/K). Tank %s L.
+lube_summary_nocooler;Gereken debi %s L/min. Pompa %s L/min ve %s kPa, iki pompanın gücü %s kW. Atılacak %s kW için uygun soğutucu yok. Tank %s L.;Flow needed %s L/min. Pump %s L/min at %s kPa, both pumps take %s kW. No cooler can reject the %s kW. Tank %s L.
+lube_summary_none;Yağlama sistemi değerlendirilemedi: %s.;The lubrication system is not evaluated: %s.
+lube_set_label;Tasarımın ısı kalemleri (%s), azami sürekli güçte;Heat items of the design (%s), at maximum continuous power
+lube_fig_flow;Debi [L/min];Flow [L/min]
+lube_fig_passed;Memelerden geçen;Through the jets
+lube_fig_needed;Gereken;Needed
+lube_fig_title_flow;Yağın kalemlere dağılımı;Where the oil goes
+lube_fig_speed;Hız [m/s];Speed [m/s]
+lube_fig_actual;Hesaplanan;Computed
+lube_fig_range;Önerilen aralık;Recommended range
+lube_fig_title_speed;Hatlarda yağın hızı;Speed of the oil in the lines
+lube_howto_1;Isı kalemlerini girin ya da Tasarımdan al ile getirin. Tasarımdan yalnız bu tablo gelir, diğer girdiler sizin seçiminizdir.;Enter the heat items or bring them with Take from the design. Only this table comes from the design, the other inputs are your choice.
+lube_howto_2;Yağın giriş sıcaklığını ve ısınmasını seçin. Araç her kalem için debiyi, meme sayısını ve çapını bulur. En küçük çapa yükseltilen meme gerekenden çok yağ geçirir.;Choose the inlet temperature and the rise of the oil. The tool finds the flow, the number and the diameter of the jets of each item. A jet raised to the smallest diameter passes more oil than needed.
+lube_howto_3;Hat çaplarını, hızlar ikinci çizimdeki aralıklara girecek biçimde ayarlayın. Aralığın altındaki hız zararsızdır, boru gereğinden ağırdır.;Adjust the bores so that the speeds enter the ranges of the second drawing. A speed below its range does no harm, the pipe is heavier than it need be.
+lube_howto_4;Soğutucu için hava sıcaklığını ve debisini girin. Bulunan W/K değeri, üretici kataloğundan soğutucu seçmeye yarar.;Enter the temperature and the flow of the air for the cooler. The W/K value found serves to choose a cooler from a maker's catalogue.
+lube_howto_5;Pompaların mil gücünü, Verim ve ısı aracında “Aksesuar ve pompaların yağa verdiği güç” kutusunda duran değere W olarak ekleyin, verim onunla düzelir. Kutudaki değeri silmeyin: kaymalı planet yataklı bir tasarımda yatakların film kaybı da oradadır. Burada ısı kalemi olarak yeniden eklemeyin, soğutucunun ısısında zaten vardır.;Add the shaft power of the pumps in W to the value that already stands in the field “Accessory and pump power that ends in the oil” of the Efficiency and heat tool, which corrects the efficiency. Do not overwrite that value: in a design with plain planet bearings it holds the film loss of the bearings. Do not add it here again as a heat item, the heat of the cooler already holds it.
+lube_sources_1;Isıdan debi, düşük basınç, en küçük meme, filtre ve yağın çoğunun çıkış tarafına verilmesi: D. P. Townsend, Lubrication and Cooling for High Speed Gears, NASA TM-87096, 1985: https://ntrs.nasa.gov/citations/19850026094 (okuma 2026-12-21).;Flow from the heat, low pressure, smallest jet, filter and the bulk of the oil on the out-of-mesh side: D. P. Townsend, Lubrication and Cooling for High Speed Gears, NASA TM-87096, 1985: https://ntrs.nasa.gov/citations/19850026094 (read 2026-12-21).
+lube_sources_2;Pompa verimleri ve T56’nın yağ basınçları: Anderson, Loewenthal, Black, NASA TM-83716, 1984: https://ntrs.nasa.gov/citations/19840017538. Hidrolik dişli pompanın toplam verimi: https://www.machinerylubrication.com/Articles/Print/28430 (okuma 2026-12-21).;Pump efficiencies and the oil pressures of the T56: Anderson, Loewenthal, Black, NASA TM-83716, 1984: https://ntrs.nasa.gov/citations/19840017538. Overall efficiency of a hydraulic gear pump: https://www.machinerylubrication.com/Articles/Print/28430 (read 2026-12-21).
+lube_sources_3;Hat hızları: Atos, çizelge P002-1/E, bölüm 1.1, hidrolik sistemler için: https://atos.com/tables/french/P002.pdf. Machine Design aynı emiş sınırını verir (5 ft/s), basınç ve dönüşte biraz yukarı çıkar (30 ve 15 ft/s). Yağlama hattına uygulanması uygulamanın varsayımıdır (okuma 2026-12-21).;Line speeds: Atos, table P002-1/E, section 1.1, for hydraulic systems: https://atos.com/tables/french/P002.pdf. Machine Design gives the same suction limit (5 ft/s) and slightly higher ones for pressure and return (30 and 15 ft/s). Their use for a lubrication line is an assumption of the app (read 2026-12-21).
+lube_sources_4;Boru sürtünmesi: C. Wassgren, Notes on Thermodynamics, Fluid Mechanics, and Gas Dynamics, Purdue Üniversitesi, 2021, s. 1031–1038: laminer 64/Re, 2300 ve 4000 sınırları, Colebrook denklemi (11.38), pürüzlülükler (Tablo 11.1): https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/PipeFlows_Losses_Reading.pdf (okuma 2026-12-21).;Pipe friction: C. Wassgren, Notes on Thermodynamics, Fluid Mechanics, and Gas Dynamics, Purdue University, 2021, pp. 1031–1038: laminar 64/Re, the limits 2300 and 4000, the Colebrook equation (11.38), the roughness values (Table 11.1): https://engineering.purdue.edu/~wassgren/teaching/ME30800/NotesAndReading/PipeFlows_Losses_Reading.pdf (read 2026-12-21).
+lube_sources_5;Soğutucu: M. Wetter, Simulation Model Air-to-Air Plate Heat Exchanger, LBNL-42354, 1999, denklem (15): https://simulationresearch.lbl.gov/dirpubs/42354.pdf. Gövde: Autodesk Inventor yardımı, Plain Bearing Thermal Balance, 12 + 8 v/1,2 W/(m²·K), v havanın hızı: https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-E595F0B8-E066-4A46-9665-98A82799F1F4.htm (okuma 2026-12-21).;Cooler: M. Wetter, Simulation Model Air-to-Air Plate Heat Exchanger, LBNL-42354, 1999, equation (15): https://simulationresearch.lbl.gov/dirpubs/42354.pdf. Housing: Autodesk Inventor Help, Plain Bearing Thermal Balance, 12 + 8 v/1.2 W/(m²·K), v the speed of the air: https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-E595F0B8-E066-4A46-9665-98A82799F1F4.htm (read 2026-12-21).
+lube_sources_6;Tank: 14 CFR 25.1013(b)(1), genleşme boşluğu: https://www.law.cornell.edu/cfr/text/14/25.1013. Kalma süresi: patent US 11725589 B2: https://patents.google.com/patent/US11725589 (okuma 2026-12-21).;Tank: 14 CFR 25.1013(b)(1), expansion space: https://www.law.cornell.edu/cfr/text/14/25.1013. Dwell time: patent US 11725589 B2: https://patents.google.com/patent/US11725589 (read 2026-12-21).
+lube_sources_7;Meme, debi ve tank kuralları önceki projenindir. Bağımsız denetim: onun Python değerleri (memeler, soğutucu, pompa gücü, tank).;The rules for the jets, the flows and the tank are those of the earlier project. Independent check: its Python values (jets, cooler, pump power, tank).
+lube_formula_1;Q_k = \frac{P_k}{\rho\,c_p\,\Delta T} \geq n_k\,Q_{min};Q_k = \frac{P_k}{\rho\,c_p\,\Delta T} \geq n_k\,Q_{min}
+lube_formula_2;Q = C_d\,\frac{\pi d^2}{4}\sqrt{\frac{2\,\Delta p_{jet}}{\rho}};Q = C_d\,\frac{\pi d^2}{4}\sqrt{\frac{2\,\Delta p_{jet}}{\rho}}
+lube_formula_3;Q_p = k_p\left(\sum Q_k + Q_{ext}\right)(1 + s_{leak}),\quad V_d = \frac{Q_p}{n_p\,\eta_v};Q_p = k_p\left(\sum Q_k + Q_{ext}\right)(1 + s_{leak}),\quad V_d = \frac{Q_p}{n_p\,\eta_v}
+lube_formula_4;\Delta p = f\,\frac{L}{d}\,\frac{\rho v^2}{2},\quad f = \frac{64}{Re}\ (Re < 2300),\quad \frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\epsilon/d}{3{,}7} + \frac{2{,}51}{Re\sqrt{f}}\right)\ (Re > 4000);\Delta p = f\,\frac{L}{d}\,\frac{\rho v^2}{2},\quad f = \frac{64}{Re}\ (Re < 2300),\quad \frac{1}{\sqrt{f}} = -2\log_{10}\left(\frac{\epsilon/d}{3.7} + \frac{2.51}{Re\sqrt{f}}\right)\ (Re > 4000)
+lube_formula_5;P_{sup} = \frac{\Delta p\,Q_p}{\eta_v\,\eta_{hm}},\quad P_{scav} = \frac{\Delta p_{sc}\,k_s\,Q_p}{\eta_s};P_{sup} = \frac{\Delta p\,Q_p}{\eta_v\,\eta_{hm}},\quad P_{scav} = \frac{\Delta p_{sc}\,k_s\,Q_p}{\eta_s}
+lube_formula_6;Q_c = \sum P_k + P_{sup} + P_{scav} - k\,A\left(T_{in} + \frac{\Delta T}{2} - T_{air}\right);Q_c = \sum P_k + P_{sup} + P_{scav} - k\,A\left(T_{in} + \frac{\Delta T}{2} - T_{air}\right)
+lube_formula_7;\epsilon_c = \frac{Q_c}{C_{min}\,(T_{hot} - T_{air})} = 1 - \exp\left[\frac{NTU^{0{,}22}}{C_r}\left(e^{-C_r\,NTU^{0{,}78}} - 1\right)\right],\quad UA = NTU\,C_{min};\epsilon_c = \frac{Q_c}{C_{min}\,(T_{hot} - T_{air})} = 1 - \exp\left[\frac{NTU^{0.22}}{C_r}\left(e^{-C_r\,NTU^{0.78}} - 1\right)\right],\quad UA = NTU\,C_{min}
+lube_formula_8;V_{tank} = \frac{Q_p\,t_{dw} + q_c\,t_f + V_{line} + V_h + V_{res}}{1 - s_{exp}};V_{tank} = \frac{Q_p\,t_{dw} + q_c\,t_f + V_{line} + V_h + V_{res}}{1 - s_{exp}}
+lube_scope_1;Sürekli çalışma hesaplanır. Soğuk çalıştırma, yağın kalınlaştığı −40 °C’de hat kaybı ve pompa emişi değerlendirilmez.;Steady running is computed. A cold start, with the thick oil at −40 °C, its line losses and the pump inlet are not evaluated.
+lube_scope_2;Meme basıncı bir girdidir. Yağın diş dibine ulaşması için gereken basınç hızla büyür: NASA TM-87096’ya göre 150 m/s’de yaklaşık 10 MPa. Dişe giriş derinliği hesaplanmaz.;The jet pressure is an input. The pressure that takes the oil down to the tooth root grows with the speed: about 10 MPa at 150 m/s after NASA TM-87096. The depth of impingement is not computed.
+lube_scope_3;Halka kavramaları, güneş kavramalarından ve planet yataklarından savrulan yağla yağlanır, tasarımdan alınca ayrı memeleri yoktur (önceki projenin düzeni). Dişlilerin rüzgâr kaybı kademesinin kavramasına eklenir.;The ring meshes run on the oil thrown out of the sun meshes and the planet bearings, so they get no jets of their own when taken from the design (the layout of the earlier project). The windage of the gears is added to the mesh of their stage.
+lube_scope_4;Dönüş hattında yalnız yağın hızı hesaplanır. Köpüklü yağ daha çok yer tutar, bu yüzden çapı bol tutun.;The return line is computed with the oil alone. Aerated oil takes more room, so choose a generous bore.
+lube_scope_5;Gövdenin yağın ortalama sıcaklığında olduğu kabul edilir. Gerçekte biraz daha soğuktur, attığı ısı daha azdır.;The housing is taken at the mean temperature of the oil. In fact it is somewhat cooler and sheds less heat.
+lube_scope_6;Pompaların bütün mil gücü yağa ısı olarak geçer sayılır (güvenli taraf).;All the shaft power of the pumps is taken to end as heat in the oil (on the safe side).
+lube_scope_7;Frezeli milin (tür 4) debisi girdidir, ısısından bulunmaz. Isısı yalnız soğutucunun hesabına girer.;The flow of a spline (kind 4) is an input, it is not found from its heat. Its heat enters the balance of the cooler only.
+lube_cov_1_item;Isıdan debi ve meme çapı;Flow and jet diameter from the heat
+lube_cov_2_item;Meme yerleşimi;Placing of the jets
+lube_cov_2_reason;Giriş ve çıkış payı bir varsayımdır, yağın dişe giriş derinliği hesaplanmaz.;The split between the two sides is an assumption, the depth of impingement is not computed.
+lube_cov_3_item;Hat hızı ve basınç kaybı;Line speed and pressure loss
+lube_cov_3_reason;Düz boru hesaplanır, dirsek ve rakor eşdeğer boyla girilir. Hız aralıkları hidrolik sistemler içindir.;Straight pipes, with bends and fittings entered as an equivalent length. The speed ranges are for hydraulic systems.
+lube_cov_4_item;Pompa gücü;Pump power
+lube_cov_4_reason;Verimler girdidir, bir pompanın eğrisinden alınmaz.;The efficiencies are inputs, not taken from the curve of a pump.
+lube_cov_5_item;Soğutucu;Cooler
+lube_cov_5_reason;Gereken ısı iletkenliği bulunur. Kanat, boyut, kütle ve hava tarafının basınç kaybı hesaplanmaz.;The conductance needed is found. The fins, the size, the mass and the pressure loss of the air are not computed.
+lube_cov_6_item;Soğuk çalıştırma ve pompa emişinde kavitasyon;Cold start and cavitation at the pump inlet
+lube_cov_6_reason;Yağın kutuda verilen Walther doğrusu 40 °C’nin çok altında güvenilir değildir, irtifadaki tank basıncı bilinmez.;The Walther line of the oil is not reliable far below 40 °C, the tank pressure at altitude is not known.
+lube_cov_7_item;Yağsız kalma (acil durum) çalışması;Running after a loss of oil
+lube_cov_7_reason;Deney gerektirir, hesapla gösterilemez.;It needs a test, a calculation cannot show it.
+lube_cov_8_item;Filtre, valf ve hava ayırıcı seçimi;Choice of filter, valves and de-aerator
+lube_cov_8_reason;Yalnız basınç kaybı ve kalma süresi girdi olarak alınır.;Only their pressure loss and the dwell time enter, as inputs.
+choice_lube_oil_mil23699;MIL-PRF-23699 (Eastman Turbo Oil 2380);MIL-PRF-23699 (Eastman Turbo Oil 2380)
+choice_lube_oil_mil7808;MIL-PRF-7808 (AeroShell Turbine Oil 308);MIL-PRF-7808 (AeroShell Turbine Oil 308)

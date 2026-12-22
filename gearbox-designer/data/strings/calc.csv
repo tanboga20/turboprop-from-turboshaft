@@ -1,0 +1,33 @@
+id;tr;en
+calc_input_missing;“%s” boş ya da bir sayı değil. Bu değer olmadan hesap tamamlanamaz.;“%s” is empty or not a number. The calculation cannot be completed without it.
+calc_input_missing_action;“%s” için bir değer gir, %s ile %s arasında olmalı.;Enter a value for “%s”, between %s and %s.
+calc_input_missing_any;“%s” için bir sayı gir.;Enter a number for “%s”.
+calc_input_missing_min;“%s” için bir değer gir, en az %s olmalı.;Enter a value for “%s” of at least %s.
+calc_input_missing_max;“%s” için bir değer gir, en çok %s olabilir.;Enter a value for “%s” of at most %s.
+calc_input_low;“%s” izin verilenden küçük, en az %s olmalı. Uygulama bu değerle hesap yapmaz.;“%s” is below the smallest allowed value, %s. The app does not calculate with it.
+calc_input_low_action;“%s” değerini artır, en az %s olmalı.;Raise “%s” to at least %s.
+calc_input_high;“%s” izin verilenden büyük, en çok %s olabilir. Uygulama bu değerle hesap yapmaz.;“%s” is above the largest allowed value, %s. The app does not calculate with it.
+calc_input_high_action;“%s” değerini azalt, en çok %s olabilir.;Reduce “%s” to at most %s.
+calc_input_integer;“%s” bir tam sayı olmalı. Girilen değer %s.;“%s” must be a whole number. The value entered is %s.
+calc_input_integer_action;“%s” için bir tam sayı gir, örneğin %s ya da %s.;Enter a whole number for “%s”, for example %s or %s.
+calc_input_integer_action1;“%s” için bir tam sayı gir, örneğin %s.;Enter a whole number for “%s”, for example %s.
+calc_input_choice;“%s” için seçilen değer listede yok.;The value chosen for “%s” is not in its list.
+calc_input_choice_action;“%s” için listeden bir değer seç.;Choose a value for “%s” from its list.
+calc_input_table;“%s” tablosu boş ya da bir hücresinde yanlış bir değer var. Hücreler boş, eksi ya da yazı olamaz.;The table “%s” is empty, or one of its cells holds a wrong value. A cell cannot be empty, negative or text.
+calc_input_table_action;“%s” tablosunun her hücresine sıfır ya da daha büyük bir sayı gir.;Enter zero or a larger number in every cell of the table “%s”.
+calc_input_cell_high;“%s” tablosunun %s. satırında “%s” izin verilenden büyük, en çok %s olabilir.;In the table “%s”, row %s, “%s” is above the largest allowed value, %s.
+calc_input_cell_high_action;%s. satırdaki “%s” değerini azalt, en çok %s olabilir.;In row %s reduce “%s” to at most %s.
+calc_reason_min;%s çıktı, en az %s olmalı.;It is %s and must be at least %s.
+calc_reason_max;%s çıktı, en çok %s olabilir.;It is %s and must be at most %s.
+calc_part_mesh;%s. kademe: %s (%s);Stage %s: %s (%s)
+calc_part_pair;pinyon–çark;pinion–gear
+calc_part_pair_sp;güneş–planet;sun–planet
+calc_part_pair_pr;planet–halka;planet–ring
+calc_part_planetary;%s. kademe: güneş–planet–halka (%s), %s planet;Stage %s: sun–planet–ring (%s), %s planets
+calc_part_shaft_in;giriş mili;input shaft
+calc_part_shaft_mid;ara mil;intermediate shaft
+calc_part_shaft_prop;pervane mili;propeller shaft
+calc_part_bearing_roller;%s makaralı rulmanı;%s roller bearing
+calc_part_bearing_QJ;%s dört noktalı bilyalı rulmanı (QJ);%s four-point contact ball bearing (QJ)
+calc_part_bearing_outer;%s dış makaralı rulmanı;%s outer roller bearing
+calc_part_bearing_inner;%s iç makaralı rulmanı;%s inner roller bearing

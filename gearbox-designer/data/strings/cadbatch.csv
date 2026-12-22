@@ -1,0 +1,31 @@
+id;tr;en
+cadbatch_title;CATIA işinin raporu;Report of the CATIA job
+cadbatch_sheet_summary;Özet;Summary
+cadbatch_sheet_scripts;Betikler;Scripts
+cadbatch_col_no;Sıra;No.
+cadbatch_col_part_no;Parça no;Part number
+cadbatch_col_part;Parça;Part
+cadbatch_col_file;Betik;Script
+cadbatch_col_state;Durum;State
+cadbatch_col_seconds;Süre (s);Time (s)
+cadbatch_col_step;Son adım;Last step
+cadbatch_col_planned;Planlanan;Planned
+cadbatch_col_created;Oluşan;Created
+cadbatch_col_volume;Hacim farkı (%);Volume difference (%)
+cadbatch_col_mass;CATIA hacminden kütle (kg);Mass from the CATIA volume (kg)
+cadbatch_col_reason;Açıklama;Explanation
+cadbatch_state_done;Başarılı;Done
+cadbatch_state_partial;Kısmen;Partial
+cadbatch_state_skipped;Atlandı;Skipped
+cadbatch_state_error;Hata;Error
+cadbatch_state_total;Toplam;Total
+cadbatch_not_run;Betik çalıştırılmadı.;The script was not run.
+cadbatch_not_run_after;Betik çalıştırılmadı, iş %s betiğinden sonra durdu.;The script was not run, as the job stopped after the script %s.
+cadbatch_exists;CATIA dosyası zaten vardı, olduğu gibi bırakıldı.;The CATIA file was already there and was left as it is.
+cadbatch_not_compared;Betik bitti ama CATIA'daki sonuç planla karşılaştırılmadı.;The script ran to its end, but its result in CATIA was not compared with the plan.
+cadbatch_no_catia;CATIA yanıt vermedi.;CATIA did not answer.
+cadbatch_no_cscript;Windows'un 32 bit betik koşucusu çalışmadı.;The 32-bit script host of Windows did not run.
+cadbatch_timeout;Betik %s s sonra süre sınırında durduruldu.;The script was stopped at the time limit after %s s.
+cadbatch_script_error;Betik hatayla bitti (çıkış kodu %s).;The script ended with an error (exit code %s).
+cadbatch_step;"Son adım: %s.";"Last step: %s."
+cadbatch_message;"Betik koşucusunun iletisi: %s";"Message of the script host: %s"

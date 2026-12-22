@@ -1,0 +1,60 @@
+id;tr;en
+sensitivity_intro;Seçtiğiniz her girdi tek başına değişir, öbür girdiler olduğu gibi kalır ve tasarım aynı mimaride yeniden aranır. Tasarımınız ve girdileriniz değişmez.;Each input you choose changes on its own, the other inputs stay as they are, and the design is searched again in the same architecture. Your design and your inputs do not change.
+sensitivity_read;"Çubuk, en hafif tasarımın toplam kütlesindeki değişimi gösterir. Modüller ve diş sayıları kesikli değerlerdir: küçük bir değişiklik tasarımı başka bir diş takımına geçirip kütleyi sıçratabilir. Çubuğu sıfır olan girdi, denenen değerde tasarımı belirlemez; bu, denenen aralığın dışında da önemsiz olduğu anlamına gelmez. Tahmini kurulu kütle hesaplanan kütleyle orantılıdır, yüzdesi aynıdır.";"A bar shows the change of the total mass of the lightest design. Modules and tooth counts are discrete: a small change can move the design to another tooth set and make the mass jump. An input with a zero bar does not govern the design at the value tried; that does not mean it is unimportant outside the range tried. The estimated installed mass is proportional to the computed mass, so its percentage is the same."
+sensitivity_choose;Değişecek girdiler (en çok %d);Inputs to change (at most %d)
+sensitivity_delta;Değişiklik (±%);Change (±%)
+sensitivity_delta_tip;Sayısal girdiler bu yüzde kadar azaltılır ve artırılır (1 ile 50 arası). Seçim girdilerinde öbür seçenek denenir.;Number inputs are lowered and raised by this percentage (1 to 50). For a choice, the other option is tried.
+sensitivity_run;Duyarlılığı hesapla;Compute the sensitivity
+sensitivity_var_P_TO_kW;Motor gücü (kalkış ve azami sürekli);Engine power (take-off and max. continuous)
+sensitivity_var_n_prop_rpm;Pervane devri;Propeller speed
+sensitivity_var_K_transient;Anlık aşırı yük katsayısı;Transient overload factor
+sensitivity_var_SH_min;Çukurlaşma emniyet katsayısı (alt sınır);Pitting safety factor (minimum)
+sensitivity_var_SF_min;Diş dibi emniyet katsayısı (alt sınır);Tooth root safety factor (minimum)
+sensitivity_var_L10_req_h;İstenen rulman ömrü;Required bearing life
+sensitivity_var_prop_mass_kg;Pervane kütlesi;Propeller mass
+sensitivity_var_thrust_N;Pervane itkisi;Propeller thrust
+sensitivity_var_M_tip_max;Pervane uç Mach sınırı;Propeller tip Mach limit
+sensitivity_var_gear_steel;Dişli çeliği;Gear steel
+sensitivity_var_planet_bearing;Planet yatağı;Planet bearing
+sensitivity_state_none;Önce Motor ve görev aracında tasarımı hesaplayın.;Compute a design in the Engine and mission tool first.
+sensitivity_state_stale;Girdiler değişti: önce Motor ve görev aracında tasarımı yeniden hesaplayın.;The inputs changed: compute the design again in the Engine and mission tool first.
+sensitivity_state_pick;En az bir girdi seçin.;Choose at least one input.
+sensitivity_state_time;%d koşu, yaklaşık %s sürer.;%d runs, about %s.
+sensitivity_state_no_time;%d koşu. Süresi bilinmiyor: bu oturumda bu mimariyle henüz tasarım hesaplanmadı.;%d runs. Their time is not known: no design of this architecture was computed in this session yet.
+sensitivity_state_outdated;Tasarım değişti: aşağıdaki duyarlılık sonucu önceki tasarımındır ve eskidir. Yeniden hesaplayın.;The design changed: the sensitivity result below belongs to the earlier design and is outdated. Compute it again.
+sensitivity_state_cancelled;Tarama durduruldu: yalnız biten koşuların sonucu gösterilir.;The sweep was stopped: only the runs that finished are shown.
+sensitivity_seconds;%d s;%d s
+sensitivity_minutes;%d dakika;%d min
+sensitivity_progress_title;Duyarlılık;Sensitivity
+sensitivity_progress;Koşu %d/%d: %s, %s. Kalan süre yaklaşık %s. İptal ederseniz süren koşu bitince durur, biten satırlar kalır.;Run %d/%d: %s, %s. About %s left. If you cancel, it stops when the present run ends and keeps the finished rows.
+sensitivity_progress_no_time;Koşu %d/%d: %s, %s. İptal ederseniz süren koşu bitince durur, biten satırlar kalır.;Run %d/%d: %s, %s. If you cancel, it stops when the present run ends and keeps the finished rows.
+sensitivity_cancel;İptal;Cancel
+sensitivity_status_done;Duyarlılık hesaplandı (%d koşu).;Sensitivity computed (%d runs).
+sensitivity_heading;Duyarlılık (girdiler tek tek ±%%%s);Sensitivity (inputs one at a time, ±%s %%)
+sensitivity_fig_title;Kütle değişimi: temel tasarım %s, %s kg;Change of the mass: base design %s, %s kg
+sensitivity_fig_xlabel;Toplam kütledeki değişim (%);Change of the total mass (%)
+sensitivity_fig_minus;değer azaltıldı;value lowered
+sensitivity_fig_plus;değer artırıldı;value raised
+sensitivity_fig_other;öbür seçenek;other option
+sensitivity_word_same;tasarım aynı;same design
+sensitivity_word_no_design;tasarım yok;no design
+sensitivity_word_conflict;çelişki, koşulmadı;conflict, not run
+sensitivity_word_cancelled;koşulmadı;not run
+sensitivity_col_input;Girdi;Input
+sensitivity_col_value;Denenen değer;Value tried
+sensitivity_col_mass;Kütle (kg);Mass (kg)
+sensitivity_col_dmass;Kütle değişimi (%);Mass change (%)
+sensitivity_col_eta;Verim (%);Efficiency (%)
+sensitivity_col_ratios;Kademe oranları;Stage ratios
+sensitivity_col_n;N;N
+sensitivity_col_deviation;Yayımlanmış orandan sapma (%);Deviation from the published ratio (%)
+sensitivity_col_outcome;Sonuç;Outcome
+sensitivity_base;Temel tasarım;Base design
+sensitivity_out_same;Tasarım aynı: aynı dişler, aynı kütle.;The same design: same teeth, same mass.
+sensitivity_out_size;Dişler aynı, boyutlar değişti.;Same teeth, other sizes.
+sensitivity_out_teeth;Yeni dişler: %s;New teeth: %s
+sensitivity_out_no_design;Tasarım yok: %s;No design: %s
+sensitivity_out_conflict;Çelişki, koşulmadı: %s;Conflict, not run: %s
+sensitivity_reason_cancelled;Tarama bu koşudan önce durduruldu.;The sweep was stopped before this run.
+sensitivity_example;Sapma sütunu, her koşunun kademe oranlarını %s dişli kutusunun yayımlanmış oranlarıyla karşılaştırır. Bu bir doğrulama değildir: doğrulama kaydı Doğrulama aracındadır.;The deviation column compares the stage ratios of each run with the published ones of the %s gearbox. It is not a validation: the validation record is in the Validation tool.
+sensitivity_sheet;Duyarlılık;Sensitivity

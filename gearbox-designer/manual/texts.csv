@@ -1,0 +1,56 @@
+id;tr;en
+title;Kullanım Kılavuzu;User Manual
+version;Sürüm;Version
+contents;İçindekiler;Contents
+chapter;bölüm;chapter
+part;Kısım;Part
+part_1;Başlarken;Getting started
+part_2;İş akışları;Workflows
+part_3;Sayfalar;Pages
+part_4;Yöntem;Method
+part_5;Ekler;Appendices
+head_1;Ne işe yarar;What it does
+head_2;Ne zaman kullanılır;When to use it
+head_3;Girdiler;Inputs
+head_4;Adım adım;Step by step
+head_5;Sonucu okumak;Reading the result
+head_6;Örnek;Example
+head_7;Sınırlar ve sık sorunlar;Limits and common problems
+note;Not;Note
+caution;Dikkat;Caution
+no_image;Bu görüntü henüz alınmadı.;This image has not been taken yet.
+col_range;Aralık;Range
+col_default;Varsayılan değer;Default value
+col_meaning;Anlamı;Meaning
+col_tools;Geçtiği sayfalar;Pages that use it
+col_data;Veri;Data
+col_read;Okunduğu gün;Read on
+choices;Seçenekler;Choices
+whole;tam sayı;whole number
+derived;uygulamanın hesapladığı değerler;values the app computes
+pages_of;%s: %d adres;%s: %d addresses
+data_bearing_a1;Rulman güvenilirlik katsayısı a₁;Reliability factor a₁ of bearings
+data_bearing_ec;Rulman kirlilik katsayısı sınıfları;Classes of the contamination factor of bearings
+data_bearing_seats;Rulman oturma yüzeyi toleransları;Tolerances of bearing seats
+data_bearing_tolerances;Rulman çapı toleransları;Tolerances of bearing diameters
+data_bearing_types;Rulman türlerinin yük katsayıları;Load factors of the bearing types
+data_bearing_xy;Bilyalı rulmanların X ve Y katsayıları;Factors X and Y of ball bearings
+data_bearings;Rulman kataloğu;Bearing catalogue
+data_bearings_aero;Sipariş üzerine yapılan havacılık rulmanları;Aircraft bearings made to order
+data_bearing_cages;Rulman kafeslerinin DN sınırları;DN limits of bearing cages
+data_bolt_classes;Cıvata dayanım sınıfları;Property classes of bolts
+data_bolt_friction;Cıvata sürtünme sınıfları;Friction classes of bolts
+data_frame_rules;Geometrik toleransların referans kuralları;Datum rules of the geometric tolerances
+data_engines;Motor kütüphanesi;Engine library
+data_examples;Örnek kütüphanesi;Example library
+data_flat_rating_examples;Flat rating örnekleri;Flat rating examples
+data_flat_rating_lapse;Gücün sıcaklıkla düşüşü;Decrease of the power with temperature
+data_gearbox_masses;Yayımlanmış dişli kutusu kütleleri;Published gearbox masses
+data_gearboxes;Doğrulamada kullanılan gerçek dişli kutuları;Real gearboxes used in the validation
+data_iso286_exceptions;ISO 286 tolerans tablolarının özel değerleri;Special values of the ISO 286 tolerance tables
+data_keys;Kama ölçüleri;Key dimensions
+data_oils;Yağlar;Oils
+data_propellers;Pervane kütüphanesi;Propeller library
+data_threads;Cıvata dişleri;Bolt threads
+data_validation;Doğrulamanın sonuçları;Validation results
+file_name;Kullanim_Kilavuzu;User_Manual

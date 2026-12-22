@@ -1,0 +1,153 @@
+id;tr;en
+efficiency_sec_power;Güç;Power
+efficiency_sec_oil;Yağ ve diş yanakları;Oil and tooth flanks
+efficiency_sec_mesh;Kavramalar;Gear meshes
+efficiency_sec_bearing;Rulmanlar ve dönen dişliler;Bearings and turning gears
+efficiency_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+efficiency_in_P_kW;Giriş gücü (%100 yükte);Input power (at 100 % load)
+efficiency_src_P_kW;Azami sürekli güç. Örnek değer: uygulamanın varsayımı.;The maximum continuous power. A sample value: the app's assumption.
+efficiency_in_fT_pct;Yük payı;Load share
+efficiency_src_fT_pct;Gücün işletmedeki payı. Torkları ölçekler, devirler değişmez (sabit devirli pervane): uygulamanın varsayımı.;The share of the power in service. It scales the torques, the speeds stay (constant speed propeller): the app's assumption.
+efficiency_in_Pextra_W;Aksesuar ve pompaların yağa verdiği güç;Accessory and pump power that ends in the oil
+efficiency_src_Pextra_W;Modelde yoktur, siz girersiniz. Tasarımdan gelen bir değer varsa (kaymalı planet yataklarının film kaybı) üstüne ekleyin. Varsayılan 0: uygulamanın varsayımı. NASA TM-83716, T56 dişli kutusunda yağ pompalarını en büyük kayıp kalemlerinden sayar.;Not in the model, you enter it. Add it to a value that came from the design (the film loss of plain planet bearings). The default 0 is the app's assumption. NASA TM-83716 counts the oil pumps of the T56 gearbox among its largest losses.
+efficiency_in_eff_oil;Yağ;Oil
+efficiency_src_eff_oil;Yağ kitaplığı: üreticilerin veri sayfaları. Varsayılan MIL-PRF-23699: uygulamanın varsayımı.;The oil library: the makers' data sheets. The default MIL-PRF-23699 is the app's assumption.
+efficiency_in_Toil_C;Ortalama yağ sıcaklığı;Mean oil temperature
+efficiency_src_Toil_C;Girişte 100 °C ve 30 K ısınma için ortalama 115 °C: uygulamanın varsayımı. Kaymalı planet yataklı bir tasarımdan, o yatakların giriş sıcaklığının 15 °C üstü gelir.;115 °C is the mean for 100 °C at the inlet and a rise of 30 K: the app's assumption. A design with plain planet bearings gives 15 °C above the inlet temperature of those bearings.
+efficiency_in_Ra_um;Yanakların ortalama pürüzlülüğü;Mean roughness of the flanks
+efficiency_src_Ra_um;Taşlanmış diş için 0,3 µm: uygulamanın varsayımı. Fernandes ve ark. (2015) deney dişlilerinden ikisi de 0,3 µm’dir.;0.3 µm for ground teeth: the app's assumption. Two of the test gears of Fernandes et al. (2015) have 0.3 µm.
+efficiency_in_XL;Yağ çarpanı;Lubricant factor
+efficiency_src_XL;"Madeni yağda 1; MIL-PRF-23699 için ölçülmüş değer bulunmadığından 1 alınır: uygulamanın varsayımı.";"1 for a mineral oil; no measured value was found for MIL-PRF-23699, so 1 is taken: the app's assumption."
+efficiency_in_eff_mesh;Kavramalar (dişli 1: pinyon ya da planet);Meshes (gear 1: the pinion or the planet)
+efficiency_src_eff_mesh;"Örnek değerler: uygulamanın varsayımı. Planet kademesinde devir taşıyıcıya göredir (NASA TM-83716); adet, eş kavramaların sayısıdır.";"Sample values: the app's assumption. In a planetary stage the speed is relative to the carrier (NASA TM-83716); the count is the number of alike meshes."
+efficiency_in_eff_brg;Rulmanlar;Bearings
+efficiency_src_eff_brg;Örnek değerler: uygulamanın varsayımı. Çarpanlar dolaşımlı yağ için, Schaeffler medias: NU 2 serisinde 2 ve 0,0003, QJ 2 serisinde 2 ve 0,001 (P0/C0)^0,33, burada 0,0005. Bilyalı QJ’de yük 1,5 kat eksenel yüktür.;Sample values: the app's assumption. The factors are for recirculating oil, Schaeffler medias: 2 and 0.0003 for series NU 2, 2 and 0.001 (P0/C0)^0.33, here 0.0005, for series QJ 2. The load of a QJ ball bearing is 1.5 times its axial load.
+efficiency_in_eff_disc;Havada dönen dişliler;Gears turning in the mist
+efficiency_src_eff_disc;"Örnek değerler: uygulamanın varsayımı. Mutlak devirler girilir; taşıyıcı bir disk sayılır, duran halka girilmez.";"Sample values: the app's assumption. Enter the absolute speeds; the carrier counts as a disc, the ring at rest is left out."
+efficiency_col_z1;Dişli 1 dişi;Teeth, gear 1
+efficiency_col_z2;Dişli 2 dişi;Teeth, gear 2
+efficiency_col_mn_mm;Normal modül;Normal module
+efficiency_col_beta_deg;Helis açısı;Helix angle
+efficiency_col_b_mm;Genişlik;Width
+efficiency_col_ring;Dişli 2 halka mı;Gear 2 a ring
+efficiency_col_T1_Nm;Dişli 1 torku;Torque, gear 1
+efficiency_col_n1_rpm;Dişli 1 devri;Speed, gear 1
+efficiency_col_count;Adet;Count
+efficiency_col_dm_mm;Ortalama çap;Mean diameter
+efficiency_col_n_rpm;Devir;Speed
+efficiency_col_Ft_N;Torkla değişen yük;Load that follows the torque
+efficiency_col_F0_N;Sabit yük;Constant load
+efficiency_col_f0;Yüksüz çarpan f0;No-load factor f0
+efficiency_col_f1;Yük çarpanı f1;Load factor f1
+efficiency_col_d_mm;Çap;Diameter
+efficiency_part_pinion;%s. kademe pinyonu, rüzgâr;Stage %s pinion, windage
+efficiency_part_gear;%s. kademe çarkı, rüzgâr;Stage %s gear, windage
+efficiency_part_sun;%s. kademe güneşi, rüzgâr;Stage %s sun, windage
+efficiency_part_planet;%s. kademe planetleri, rüzgâr;Stage %s planets, windage
+efficiency_part_carrier;%s. kademe taşıyıcısı, rüzgâr;Stage %s carrier, windage
+efficiency_part_planet_bearing;%s. kademe planet rulmanları;Stage %s planet bearings
+efficiency_part_planet_plain;%s. kademe kaymalı planet yatakları;Stage %s plain planet bearings
+efficiency_part_extra;Aksesuar ve pompalar;Accessories and pumps
+efficiency_part_design;Tasarımın kayıpları;Losses of the design
+efficiency_item_mesh;Kavrama %s (%s);Mesh %s (%s)
+efficiency_item_bearing;Rulman %s (%s mm, %s rpm);Bearing %s (%s mm, %s rpm)
+efficiency_item_disc;Dişli %s (%s mm, %s rpm), rüzgâr;Gear %s (%s mm, %s rpm), windage
+efficiency_reason_eps;Kavrama oranı 1–2 dışında ya da baş dairesi temel dairenin içinde: kayıp çarpanı burada geçerli değil;The contact ratio is outside 1–2 or a tip circle lies inside the base circle: the gear loss factor does not hold there
+efficiency_reason_values;Yağın, devrin, yükün ya da ölçünün değeri hesaplamaya uygun değil;The value of the oil, the speed, the load or a size cannot be used
+efficiency_reason_film;Bu yükte yatağın yağ filmi hesaplanamıyor;The oil film of the bearing cannot be computed at this load
+efficiency_reason_design;Yükleri kayıtlı bir tasarım yok;There is no design with its loads
+efficiency_reason_power;Giriş gücü sıfır ya da kayıplardan küçük;The input power is zero or below the losses
+efficiency_reason_item;%s: %s;%s: %s
+efficiency_reason_inputs;Eksik ya da aralık dışı girdi: %s;Missing or out-of-range input: %s
+efficiency_reason_nomesh;Tabloda adedi sıfırdan büyük kavrama yok;The table holds no mesh with a count above zero
+efficiency_candidate_missing;Verim değerlendirilemedi. %s: %s.;Efficiency not evaluated. %s: %s.
+efficiency_row_msg;%s: %s. satır bir dişli ya da rulman tanımlamıyor.;%s: row %s does not describe a gear or a bearing.
+efficiency_row_action_eff_mesh;%s. satırda diş sayılarını en az 5 olan tam sayılar, halka sütununu 0 ya da 1 (halka daha çok dişli), helis açısını en çok 45°, modül ve genişliği sıfırdan büyük, adedi tam sayı girin.;In row %s enter tooth counts as whole numbers of at least 5, 0 or 1 for the ring (the ring with more teeth), a helix angle of at most 45°, a module and a width above zero and a whole count.
+efficiency_row_action_eff_brg;%s. satırda ortalama çapı sıfırdan büyük, adedi tam sayı girin.;In row %s enter a mean diameter above zero and a whole count.
+efficiency_row_action_eff_disc;%s. satırda çapı ve genişliği sıfırdan büyük, adedi tam sayı girin.;In row %s enter a diameter and a width above zero and a whole count.
+efficiency_check_eps_min;En küçük kavrama oranı ≥ 1;Smallest contact ratio ≥ 1
+efficiency_check_eps_max;En büyük kavrama oranı ≤ 2;Largest contact ratio ≤ 2
+efficiency_check_losses;Kayıplar ≤ giriş gücü;Losses ≤ input power
+efficiency_eps_low_msg;En küçük profil kavrama oranı %s: 1’in altında kayıp çarpanı geçerli değildir.;The smallest transverse contact ratio is %s: below 1 the gear loss factor does not hold.
+efficiency_eps_low_action;Diş sayılarını artırın ya da helis açısını azaltın, oran 1 ile 2 arasında kalsın.;Increase the tooth counts or decrease the helix angle, so that the ratio lies between 1 and 2.
+efficiency_eps_high_msg;En büyük profil kavrama oranı %s: 2’nin üstünde kayıp çarpanı geçerli değildir.;The largest transverse contact ratio is %s: above 2 the gear loss factor does not hold.
+efficiency_eps_high_action;Halkanın diş sayısını artırın ya da dişli 1’inkini azaltın, oran 1 ile 2 arasında kalsın.;Increase the tooth count of the ring or decrease that of gear 1, so that the ratio lies between 1 and 2.
+efficiency_loss_high_msg;Kayıplar %s kW, giriş gücü %s kW: dişli kutusu verdiğinden çoğunu harcıyor.;The losses are %s kW, the input power %s kW: the gearbox uses more than it is given.
+efficiency_loss_high_action;%s ya da %s değerini artırın.;Increase %s or %s.
+efficiency_no_power_msg;Giriş gücü sıfır: verim tanımsızdır, yalnız yüksüz kayıplar hesaplanır.;The input power is zero: the efficiency is undefined, only the no-load losses are computed.
+efficiency_no_power_action;%s: sıfırdan büyük bir değer girin.;%s: enter a value above zero.
+efficiency_power_msg;"%s, tablodaki torkla %s kW taşıyor; giriş gücü ise %s kW.";%s carries %s kW with the torque of the table, the input power is %s kW.
+efficiency_power_action;%s değerini en az %s kW yapın ya da tablodaki torkları azaltın.;Increase %s to at least %s kW, or decrease the torques of the table.
+efficiency_power_low_msg;"%s, tablodaki tork ve devirle yalnız %s kW taşıyor; giriş gücü ise %s kW. Kaybı da o kadar küçük hesaplanır.";%s carries only %s kW with the torque and the speed of the table, the input power is %s kW. Its loss comes out as small.
+efficiency_power_low_action;Ana güç bu kavramadan geçiyorsa tabloda torkunu, devrini ya da adedini artırın. Aksesuar kavramasında ya da gücün küçük bir kolunda değiştirmeniz gerekmez.;If the main power goes through this mesh, increase its torque, speed or count in the table. For an accessory mesh or a small branch of the power no change is needed.
+efficiency_tested_msg;Hatve dairesinde en büyük hız %s m/s. Kaynağın deneyleri yaklaşık %s m/s’ye kadardır, bu hızda sürtünme katsayısı bir uzatmadır.;The highest pitch line speed is %s m/s. The tests of the source reach about %s m/s, at this speed the coefficient of friction is an extrapolation.
+efficiency_tested_action;Sonucu ön tasarım değeri olarak kullanın. Ölçülmüş bir sürtünme değeriniz varsa yağ çarpanını ona göre artırın ya da azaltın (0,3–2).;Use the result as a preliminary value. With a measured friction, increase or decrease the lubricant factor to match it (0.3–2).
+efficiency_m_sum;kalemlerin toplamı;sum of the items
+efficiency_m_P_in;giriş gücü × yük payı;input power × load share
+efficiency_m_Q_oil;kayıpların tümü yağa geçer;all the losses go into the oil
+efficiency_m_eta;1 − kayıplar / giriş gücü;1 − losses / input power
+efficiency_m_eta_oil;ν ρ;ν ρ
+efficiency_m_eps;profil kavrama oranı;transverse contact ratio
+efficiency_m_H_V;dişli kayıp çarpanı;gear loss factor
+efficiency_m_mu;ortalama sürtünme katsayısı;mean coefficient of friction
+efficiency_m_mesh;kavrama kaybı, %s adet;mesh loss, count %s
+efficiency_m_bearing;rulman kaybı, %s adet;bearing loss, count %s
+efficiency_m_windage;rüzgâr kaybı, %s adet;windage loss, count %s
+efficiency_m_extra;girdi, %s adet;input, count %s
+efficiency_row_P_in;Giriş gücü;Input power
+efficiency_row_P_mesh;Kavrama kayıpları;Mesh losses
+efficiency_row_P_brg;Rulman kayıpları;Bearing losses
+efficiency_row_P_wind;Rüzgâr kayıpları;Windage losses
+efficiency_row_P_loss;Toplam kayıp;Total loss
+efficiency_row_Q_oil;Yağa geçen ısı;Heat into the oil
+efficiency_row_eta;Verim;Efficiency
+efficiency_row_nu;Yağın kinematik viskozitesi;Kinematic viscosity of the oil
+efficiency_row_eta_oil;Yağın dinamik viskozitesi;Dynamic viscosity of the oil
+efficiency_headline;Verim;Efficiency
+efficiency_summary;Verim %%%s: kayıp %s kW (kavrama %s, rulman %s, rüzgâr %s, aksesuar %s kW), yağa geçen ısı %s kW.;Efficiency %s %%: losses %s kW (meshes %s, bearings %s, windage %s, accessories %s kW), heat into the oil %s kW.
+efficiency_summary_none;Verim değerlendirilemedi: %s.;Efficiency not evaluated: %s.
+efficiency_set_label;Tasarımın tamamı (%s), azami sürekli güçte;The whole design (%s), at maximum continuous power
+efficiency_set_label_plain;Tasarımın tamamı (%s), azami sürekli güçte. Kaymalı planet yataklarının kaybı aksesuar ve pompa gücü satırındadır;The whole design (%s), at maximum continuous power. The loss of the plain planet bearings is in the accessory and pump power
+efficiency_fig_mesh;Kavrama;Mesh
+efficiency_fig_bearing;Rulman;Bearing
+efficiency_fig_windage;Rüzgâr;Windage
+efficiency_fig_extra;Aksesuar;Accessories
+efficiency_fig_loss;Kayıp [W];Loss [W]
+efficiency_fig_title_loss;Kayıpların dağılımı;Where the power is lost
+efficiency_fig_share;Giriş gücünün payı [%];Share of the input power [%]
+efficiency_fig_eta;Verim [%];Efficiency [%]
+efficiency_fig_title_eta;Güç payına göre verim;Efficiency against the share of the power
+efficiency_howto_1;Giriş gücünü ve yük payını girin. Yük payı torkları ölçekler, devirler aynı kalır.;Enter the input power and the load share. The share scales the torques, the speeds stay the same.
+efficiency_howto_2;Kavrama tablosunda dişli 1 pinyon ya da planettir. Planet kademesinde devri taşıyıcıya göre, adedi planet sayısı olarak girin.;In the table of meshes gear 1 is the pinion or the planet. In a planetary stage enter its speed relative to the carrier and the planet count as the count.
+efficiency_howto_3;Rulmanlarda torkla değişen yük ile sabit yükü (ağırlık, merkezkaç) ayrı girin. İkisi birbirine dik toplanır.;For the bearings enter the load that follows the torque and the constant one (weight, centrifugal) apart. The two are added at right angles.
+efficiency_howto_4;Rüzgâr kaybı için dişlilerin mutlak devrini girin. Kullanılmayan satırın adedini 0 yapın.;For the windage enter the absolute speeds of the gears. Set the count of a row you do not use to 0.
+efficiency_howto_5;Tasarımdan al, seçilen tasarımın bütün kavramalarını, rulmanlarını ve dönen dişlilerini azami sürekli gücünde getirir.;Take from the design brings every mesh, bearing and turning gear of the selected design at its maximum continuous power.
+efficiency_sources_1;Kavrama: Ohlendorf’un kayıp çarpanı ve Schlenk’in sürtünme katsayısı, Fernandes ve ark.’nın verdiği biçimiyle, Mechanical Sciences 6, 81–88, 2015, denklem (1), (2) ve (13): https://doi.org/10.5194/ms-6-81-2015. İç çift için işaretli biçim uygulamanın türetmesidir.;Meshes: the loss factor of Ohlendorf and the coefficient of friction of Schlenk in the form Fernandes et al. give them, Mechanical Sciences 6, 81–88, 2015, equations (1), (2) and (13): https://doi.org/10.5194/ms-6-81-2015. The signed form for an internal pair is a derivation of the app.
+efficiency_sources_2;Rüzgâr: NASA TM-83716 (Anderson, Loewenthal, Black, 1984), denklem (8). Viskozite terimi 34,25 kısım hava ile 1 kısım yağın karışımıdır (NASA TM-81426), bu yüzden yağın viskozitesini alır.;Windage: NASA TM-83716 (Anderson, Loewenthal, Black, 1984), equation (8). Its viscosity term is the mixture of 34.25 parts of air and 1 of oil (NASA TM-81426), so it takes the viscosity of the oil.
+efficiency_sources_3;Rulman: Palmgren yöntemi. Bağıntılar NSK teknik sayfasından (https://www.nsk.com/engineering/knowledge-base/brgcalc-frictional-oment-reference-speed-thermal-permissible-speed), çarpanlar ve QJ’nin yükü Schaeffler medias “Friction and increases in temperature” sayfasından, νn = 2000 ayrımı NASA TM-81426 denklem (9)’dan (okuma 2026-12-21). Düşük hız dalının 160·10⁻⁷ sabiti önceki projenindir.;Bearings: the method of Palmgren. The relations are from a technical page of NSK (https://www.nsk.com/engineering/knowledge-base/brgcalc-frictional-oment-reference-speed-thermal-permissible-speed), the factors and the load of a QJ from the page “Friction and increases in temperature” of Schaeffler medias, the split at νn = 2000 from NASA TM-81426, equation (9) (read 2026-12-21). The constant 160·10⁻⁷ of the slow branch is that of the earlier project.
+efficiency_sources_4;Ana rulmanların ortalama çapı, uygulamanın rulman kataloğunda deliği karşılayan en hafif satırdan alınır. Planet rulmanı katalog rulmanı değildir: tasarımın kendi makara hatve çapı kullanılır.;The mean diameter of the main bearings is that of the lightest row of the app’s bearing catalogue whose bore fits. The planet bearing is no catalogue bearing: the roller pitch diameter of the design itself is used.
+efficiency_sources_5;Bağımsız denetim: önceki projenin Python değerleri (dış ve iç kavrama, rüzgâr, rulman) %0,1 içinde.;Independent check: the Python values of the earlier project (external and internal mesh, windage, bearing) within 0.1 %.
+efficiency_formula_1;\eta = 1 - \frac{P_{loss}}{P_{in}},\quad P_{loss} = \sum P_{mesh} + \sum P_{brg} + \sum P_{wind} + P_{ext};\eta = 1 - \frac{P_{loss}}{P_{in}},\quad P_{loss} = \sum P_{mesh} + \sum P_{brg} + \sum P_{wind} + P_{ext}
+efficiency_formula_2;P_{mesh} = T_1\,\omega_1\,\mu_{mz}\,H_V,\quad H_V = \frac{\pi\,(u \pm 1)}{z_1\,u\,\cos\beta_b}\left(1 - \epsilon_\alpha + \epsilon_1^2 + \epsilon_2^2\right);P_{mesh} = T_1\,\omega_1\,\mu_{mz}\,H_V,\quad H_V = \frac{\pi\,(u \pm 1)}{z_1\,u\,\cos\beta_b}\left(1 - \epsilon_\alpha + \epsilon_1^2 + \epsilon_2^2\right)
+efficiency_formula_3;\mu_{mz} = 0{,}048\left(\frac{F_{bt}/b}{v_{\Sigma}\,\rho_{red}}\right)^{0{,}2}\eta_{oil}^{-0{,}05}\,Ra^{0{,}25}\,X_L;\mu_{mz} = 0.048\left(\frac{F_{bt}/b}{v_{\Sigma}\,\rho_{red}}\right)^{0.2}\eta_{oil}^{-0.05}\,Ra^{0.25}\,X_L
+efficiency_formula_4;P_{brg} = (M_0 + M_1)\,\omega,\quad M_0 = 10^{-7} f_0\,(\nu n)^{2/3}\,d_m^3,\quad M_1 = f_1\,P_1\,d_m;P_{brg} = (M_0 + M_1)\,\omega,\quad M_0 = 10^{-7} f_0\,(\nu n)^{2/3}\,d_m^3,\quad M_1 = f_1\,P_1\,d_m
+efficiency_formula_5;P_1 = \sqrt{(f_T\,F_t)^2 + F_0^2};P_1 = \sqrt{(f_T\,F_t)^2 + F_0^2}
+efficiency_formula_6;"P_{wind} = 2{,}82\cdot 10^{-7}\left(1 + 2{,}3\,\frac{b}{R}\right) n^{2{,}8}\,R^{4{,}6}\,(0{,}028\,\eta_{oil} + 0{,}019)^{0{,}2}\;[kW]";"P_{wind} = 2.82\cdot 10^{-7}\left(1 + 2.3\,\frac{b}{R}\right) n^{2.8}\,R^{4.6}\,(0.028\,\eta_{oil} + 0.019)^{0.2}\;[kW]"
+efficiency_scope_1;Kayıplar anma torklarından hesaplanır, sonraki kademenin kaybı öncekinin torkunu büyütmez. Fark ikinci mertebedendir.;The losses come from the nominal torques, the loss of a later stage does not raise the torque of an earlier one. The difference is of second order.
+efficiency_scope_2;Kavramada yalnız yüke bağlı kayma kaybı vardır. Yuvarlanma, yağ sıkıştırma ve çalkantı kaybı yoktur: jetle yağlanan, yağa dalmayan dişliler.;A mesh has its load-dependent sliding loss only. Rolling, squeezing and churning are left out: jet-lubricated gears that do not dip into oil.
+efficiency_scope_3;Planet kavramaları ve rulmanları taşıyıcıya göre döner, halka durur. Rüzgâr kaybında güneş, planet ve taşıyıcının mutlak devri alınır: kaynak sabit eksenli dişliler içindir, gezegen kademesine uygulanması uygulamanın varsayımıdır.;The planet meshes and bearings turn relative to the carrier, the ring stands still. The windage takes the absolute speeds of the sun, the planets and the carrier: the source is for gears on fixed axes, its use for a planetary stage is an assumption of the app.
+efficiency_scope_4;Bütün kayıpların yağa geçtiği, gövdenin ısı atmadığı kabul edilir (güvenli taraf).;All the losses are taken to go into the oil, the housing sheds no heat (on the safe side).
+efficiency_scope_5;Kaymalı planet yataklı bir tasarımda yatakların film kaybı tam yükte hesaplanır ve aksesuar ve pompa gücü olarak gelir. Pompaların gücünü bu değere ekleyin, yerine yazmayın. Rulman tablosuna girmez, yük payıyla da değişmez.;In a design with plain planet bearings the film loss of the bearings is computed at full load and comes in as accessory and pump power. Add the power of the pumps to that value, do not replace it. It takes no row in the table of bearings and does not follow the load share.
+efficiency_cov_1_item;Kavramanın yüke bağlı kaybı, dış ve iç çift;Load-dependent mesh loss, external and internal pairs
+efficiency_cov_1_reason;Kayıp çarpanı düz dişliye yakındır ve 1–2 kavrama oranında geçerlidir. Deneyler yaklaşık 7 m/s’ye kadardır, uçak dişlileri daha hızlıdır.;The loss factor suits spur gears best and holds for contact ratios of 1–2. The tests reach about 7 m/s, aircraft gears run faster.
+efficiency_cov_2_item;Rulman kaybı, Palmgren;Bearing loss, Palmgren
+efficiency_cov_2_reason;Çarpanlar seri başına tek değerdir ve dolaşımlı yağ içindir. Çok hızlı, jetle yağlanan rulmanda kayıp daha büyük olabilir.;One factor per series, for recirculating oil. A very fast, jet-lubricated bearing may lose more.
+efficiency_cov_3_item;Yağın sıcaklığa bağlı viskozitesi ve yoğunluğu;Viscosity and density of the oil against temperature
+efficiency_cov_4_item;Aksesuar ve pompa gücü;Accessory and pump power
+efficiency_cov_4_reason;Modelde yoktur, değerini siz girersiniz. Varsayılan 0’dır.;Not in the model, you enter its value. The default is 0.
+efficiency_cov_5_item;Keçe, çalkantı ve yağ sıkıştırma kayıpları;Seal, churning and oil squeezing losses
+efficiency_cov_5_reason;Açık kaynaklı ve bu hızlarda geçerli bir bağıntı yok.;No open relation that holds at these speeds.
+efficiency_cov_6_item;Gövdeden atılan ısı ve sıcaklık dengesi;Heat shed by the housing and the heat balance
+efficiency_cov_6_reason;Yağ sıcaklığı bir girdidir, kayıptan geri hesaplanmaz.;The oil temperature is an input, it is not computed back from the losses.
+choice_eff_oil_mil23699;MIL-PRF-23699 (Eastman Turbo Oil 2380);MIL-PRF-23699 (Eastman Turbo Oil 2380)
+choice_eff_oil_mil7808;MIL-PRF-7808 (AeroShell Turbine Oil 308);MIL-PRF-7808 (AeroShell Turbine Oil 308)

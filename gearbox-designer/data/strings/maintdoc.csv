@@ -1,0 +1,404 @@
+id;tr;en
+maintdoc_why_unknown;Süre hesaplanamadı, çünkü rulmanların ömrü bilinmiyor.;The period could not be calculated because the lives of the bearings are not known.
+maintdoc_why_one;Kutuda ömrü hesaplanan %s rulman var. En kısa ömürlüsü şu: %s. Onun ömrü (L10) %s saat. Yani böyle on rulmandan dokuzu bu süreye ulaşır.;The box has %s bearings with a calculated life. The one with the shortest life is this: %s. Its life (L10) is %s hours. So nine out of ten such bearings reach this time.
+maintdoc_why_chain;Kutu ise ancak %s rulmanın hepsi dayanırsa dayanır. Bir zincir gibi düşün: tek bir halkası koparsa zincir kopar.;The box, though, lasts only if all %s bearings last. Think of a chain: it breaks when a single link breaks.
+maintdoc_why_multiply;%s saate bakalım. En kısa ömürlü rulman bu süreye tek başına %%%s olasılıkla ulaşır. Hepsinin birden ulaşması için tek tek olasılıklar çarpılır. %s rulmanda çarpım %%%s eder.;Take %s hours. The bearing with the shortest life reaches this time on its own with a chance of %s %%. For all of them to reach it, the single chances are multiplied. For %s bearings the product is %s %%.
+maintdoc_why_alone;Aynı güvenilirlikte (%%%s) o rulman tek başına %s saat çalışabilirdi. Kutu %s saatte açılır. Aradaki fark bir hata değildir, rulman sayısından gelir.;At the same reliability (%s %%) that bearing on its own could run for %s hours. The box is opened at %s hours. The difference is no mistake. It comes from the number of bearings.
+maintdoc_why_top;Süreyi en çok kısaltan parça: %s (%s adet). Erken yorulmaların yaklaşık %%%s kadarı onlardan beklenir. Kutunun süresini uzatmak istersen önce onların ömrünü uzat.;The part that shortens the period most: %s (%s of them). About %s %% of the early failures are expected from them. To make the period longer, give them a longer life first.
+maintdoc_why_need;Bir karşılaştırma: 501-D13 motorunun dişli kutusu en erken %s saatte bir açılıyordu. Bu kutuyu %%%s güvenilirlikle o kadar çalıştırmak için her rulmanın ömrü yaklaşık %s saat olmalı. O motorun ortalaması olan %s saat için bu sayı %s saate çıkar.;A comparison: the gearbox of the 501-D13 engine was opened every %s hours at the earliest. To run this box that long at %s %% reliability, every bearing would need a life of about %s hours. For the average of that engine, %s hours, the number rises to %s hours.
+maintdoc_why_careful;Hesaplanan süre çoğunlukla gerçekten kısadır. NASA bir turboprop dişli kutusunun rulmanları için 774 saat hesapladı. Oysa kullanımdaki yeni kutuların onda biri ancak 5.627 saatte arızalandı. Kaynak: NASA/TM-2007-215019.;The calculated time is usually shorter than the real one. For the bearings of a turboprop gearbox NASA calculated 774 hours. In service it took 5,627 hours until one in ten of the new boxes had failed. Source: NASA/TM-2007-215019.
+maintdoc_joint_title;Gövde cıvatalarını sök;Undo the bolts of the housing
+maintdoc_joint_apart;%s cıvatayı (%s) karşılıklı sırayla gevşet, sonra çıkar. Böylece gövde çarpılmaz.;Loosen the %s bolts (%s) crosswise, then take them out. This keeps the housing from warping.
+maintdoc_joint_together;%s cıvatayı (%s) tak. Karşılıklı sırayla önce yarı torka, sonra %s N·m’ye sık.;Fit the %s bolts (%s). Tighten them crosswise, first to half the torque, then to %s N·m.
+maintdoc_joint_together_open;%s cıvatayı (%s) tak ve karşılıklı sırayla sık. Tork hesaplanmadı.;Fit the %s bolts (%s) and tighten them crosswise. The torque was not calculated.
+maintdoc_lift_title;Ayır: %s;Take off: %s
+maintdoc_lift_apart;Parçayı vinçle, içindekilerle birlikte düz çek. Merkezleme pimleri yönü korur. Parça takılırsa zorlama, çünkü yan yatan bir rulman yuvasını çizer.;Pull the part off straight with the hoist, with all it holds. The dowels keep it in line. If it jams, do not force it, because a tilted bearing scratches its seat.
+maintdoc_lift_together;Birleşme yüzlerini temizle ve yeni conta malzemesi sür. Sonra parçayı pimlerin üstünden düz indir.;Clean the joint faces and apply new sealant. Then lower the part straight over the dowels.
+maintdoc_out_title;Çıkar: %s;Take out: %s
+maintdoc_out_apart;Parça, üstündeki rulmanlarla ve dişlilerle birlikte çıkar. Çıktığı yer: %s.;The part comes out together with the bearings and gears on it. It comes out of: %s.
+maintdoc_out_together;Parçayı yerine oturt: %s. Elle döndür, takılmadan dönmeli.;Put the part back into its place: %s. Turn it by hand. It must turn without catching.
+maintdoc_ring_title;Çıkar: %s;Take out: %s
+maintdoc_ring_apart;Halkayı düz çek. Oturduğu yer: %s. Takılırsa gövdeyi biraz ısıt. Alüminyum çelikten daha çok genleşir ve halkayı bırakır. 120 °C’yi geçme, yoksa içerideki rulmanlar bozulur.;Pull the ring out straight. It sits in: %s. If it jams, warm the housing a little. Aluminium grows more than steel and lets the ring go. Do not go above 120 °C, or the bearings inside are damaged.
+maintdoc_ring_together;Halkayı düz oturt. Oturduğu yer: %s. Dişlerin ezilmediğini gör.;Set the ring in straight. It sits in: %s. See that no tooth is dented.
+maintdoc_strip_title;Tezgâhta sök: %s;Strip on the bench: %s
+maintdoc_strip_apart;Parçaları şu sırayla çıkar: %s.;Take the parts off in this order: %s.
+maintdoc_strip_together;Parçaları şu sırayla tak: %s.;Fit the parts in this order: %s.
+maintdoc_strip_bearing;Rulmanları çektirmeyle, iç bilezikten tutarak çek. Dış bilezikten çekersen makaralar yüzeyi ezer.;Pull the bearings with the puller by their inner ring. If you pull by the outer ring, the rollers dent the raceway.
+maintdoc_strip_gear;Dişliler ve taşıyıcı kama dişlerinin üstünde kayar. Çıkarmadan önce yerlerini işaretle, aynı dişlere geri takılsınlar.;The gears and the carrier slide on their splines. Mark their position first, so that they go back onto the same teeth.
+maintdoc_strip_gear_together;Dişlileri ve taşıyıcıyı işaretli yerlerine it.;Slide the gears and the carrier to their marked position.
+maintdoc_strip_heat;Rulmanları %s °C’ye ısıt ve zorlamadan mile it. 120 °C’yi geçme, yoksa rulman bozulur.;Heat the bearings to %s °C and slide them onto the shaft without force. Do not go above 120 °C, or the bearing is damaged.
+maintdoc_strip_heat_press;Rulmanları 120 °C’ye ısıt ve hemen presle. Daha fazla ısıtma, yoksa bozulurlar.;Heat the bearings to 120 °C and press them on at once. Do not heat them further, or they are damaged.
+maintdoc_strip_heat_open;Rulmanları en çok 120 °C’ye ısıt ve mile it.;Heat the bearings to at most 120 °C and slide them onto the shaft.
+maintdoc_pins_apart;Pimleri taşıyıcıdan presle çıkar. Her pimle birlikte bir planet ve makaraları boşa çıkar. Hangi planetin hangi delikten çıktığını yaz.;Press the pins out of the carrier. With each pin a planet and its rollers come free. Write down which planet came out of which bore.
+maintdoc_pins_together;Her planeti makaralarıyla kendi yerine koy ve pimi presle. Planetler elle dönmeli. Güneş ya da bir planet değişiyorsa hepsi yeni olmalı.;Put each planet with its rollers back into its place and press the pin in. The planets must turn by hand. If the sun or one planet is replaced, all must be new.
+maintdoc_fact_arrangement;Dişli düzeni;Gear arrangement
+maintdoc_fact_power;Tasarım gücü;Design power
+maintdoc_fact_n_in;Giriş devri;Input speed
+maintdoc_fact_n_out;Pervane devri;Propeller speed
+maintdoc_fact_ratio;Çevrim oranı;Ratio
+maintdoc_fact_ratio_note;Motorun mili bu kadar döndüğünde pervane bir tur döner.;The engine shaft turns this many times for one turn of the propeller.
+maintdoc_fact_T_in;Giriş torku;Input torque
+maintdoc_fact_offset;Eksen kaçıklığı;Axis offset
+maintdoc_fact_offset_note;Pervane milinin ekseni ile motor milinin ekseni arasındaki uzaklık.;The distance between the propeller shaft axis and the engine shaft axis.
+maintdoc_fact_length;Gövdenin boyu;Length of the housing
+maintdoc_fact_mass;Hesaplanan kütle;Calculated mass
+maintdoc_fact_mass_note;Yağ, bağlantılar ve aksesuarlar dahil değildir.;Without oil, fittings and accessories.
+maintdoc_fact_bearings;Rulman sayısı;Number of bearings
+maintdoc_oil_type;Yağ türü;Type of oil
+maintdoc_oil_type_note;Başka tür yağ ekleme. İki tür karışırsa kutuyu yıka.;Do not add oil of another type. If two types mix, flush the gearbox.
+maintdoc_oil_tank;Tankın hacmi;Volume of the tank
+maintdoc_oil_tank_note;Yağın genleşmesi ve uçuşta eksilen yağ için pay dahildir.;With room for the expansion of the oil and for what is used up in flight.
+maintdoc_oil_flow;Kutuya gereken debi;Flow the gearbox needs
+maintdoc_oil_flow_note;Bundan az yağ gelirse kutu ısınır.;With less oil the gearbox runs hot.
+maintdoc_oil_jet;Memelerdeki basınç;Pressure at the jets
+maintdoc_oil_jet_note;Bu basınç düşerse memeler dişlere ve rulmanlara yeterli yağ püskürtemez.;If this pressure falls, the jets cannot spray enough oil on the teeth and bearings.
+maintdoc_oil_pump;Pompanın çıkış basıncı;Pressure at the pump outlet
+maintdoc_oil_pump_note;Filtre, soğutucu ve boruların kaybı kadar daha yüksektir. Filtre tıkandıkça yükselir.;It is higher by the loss in the filter, the cooler and the pipes. It rises as the filter clogs.
+maintdoc_oil_feed;Kutuya giren yağın sıcaklığı;Temperature of the oil at the inlet
+maintdoc_oil_feed_note;Soğutucudan sonra ölçülür.;Measured after the cooler.
+maintdoc_oil_back;Kutudan dönen yağın sıcaklığı;Temperature of the oil that comes back
+maintdoc_oil_back_note;Bundan sıcaksa bir diş ya da rulman fazla ısınıyordur.;If it is hotter, a tooth or bearing is running too hot.
+maintdoc_point_tank;Yağ tankı;Oil tank
+maintdoc_point_filter;Yağ filtresi;Oil filter
+maintdoc_point_chip;Talaş dedektörü;Chip detector
+maintdoc_point_sample;Numune musluğu;Sampling tap
+maintdoc_point_drain;Boşaltma tapası;Drain plug
+maintdoc_point_breather;Havalandırma;Breather
+maintdoc_point_regulator;Basınç valfi;Pressure valve
+maintdoc_point_thermostat;Termostat;Thermostat
+maintdoc_point_pump;Yağ pompası;Oil pump
+maintdoc_point_jet;Yağ memeleri;Oil jets
+maintdoc_where_tank;Kutunun yanında, ayrı bir parça.;Beside the gearbox, a part of its own.
+maintdoc_where_filter;Gövdenin üstündeki yağ dağıtma bloğunda.;On the oil manifold on top of the housing.
+maintdoc_where_chip;Gövdenin dibinde, yağın toplandığı yerde.;At the bottom of the housing, where the oil collects.
+maintdoc_where_sample;Yağ dağıtma bloğunda.;On the oil manifold.
+maintdoc_where_drain;Gövdenin en alt noktasında.;At the lowest point of the housing.
+maintdoc_where_breather;Gövdenin en üst noktasında.;At the highest point of the housing.
+maintdoc_where_regulator;Yağ dağıtma bloğunda.;On the oil manifold.
+maintdoc_where_thermostat;Yağ dağıtma bloğunda.;On the oil manifold.
+maintdoc_where_pump;Aksesuar dişli kutusunda. Bu kutunun parçası değildir.;On the accessory gearbox. It is not part of this gearbox.
+maintdoc_where_jet;Gövdenin içinde, dişlerin ve rulmanların yanında.;Inside the housing, beside the teeth and bearings.
+maintdoc_where_none;Bu tasarımda yeri bulunamadı. “Yağlama sistemi parçaları” sayfası nedenini söyler.;No place was found for it in this design. The page “Parts of the oil system” says why.
+maintdoc_unknown_period;Büyük bakımın süresi yok. %s;The overhaul has no period. %s
+maintdoc_unknown_period_where;Bakım sayfasında güvenilirliği seç ya da süreyi yaz.;Choose the reliability on the maintenance page, or write the period in.
+maintdoc_unknown_intervals;%s işin aralığı bilinmiyor: %s.;The interval of %s jobs is not known: %s.
+maintdoc_unknown_intervals_where;Motorun üreticisi ya da uçağı işleten verir. İşin yanındaki örnekler başka motorlarındır.;The maker of the engine or the operator of the aircraft gives it. The examples beside a job belong to other engines.
+maintdoc_unknown_bearings;%s rulman daha seçilmedi: %s. Süre hesabında onlar için istenen en kısa ömür kullanıldı.;%s bearings are not chosen yet: %s. The period uses the shortest life asked for in their place.
+maintdoc_unknown_bearings_where;“Rulman ömrü ve seçici” sayfası. Katalogda uygun rulman yoksa rulman üreticisi.;The page “Bearing life and selector”. If no catalogue bearing fits, the maker of bearings.
+maintdoc_unknown_stop;Ani duruşta millere gelen tork bilinmiyor.;The torque that a sudden stop puts on the shafts is not known.
+maintdoc_unknown_stop_where;“Burulma dinamiği” sayfasında hesapla.;Calculate it on the page “Torsional dynamics”.
+maintdoc_unknown_dry;Kutunun yağsız ne kadar çalışabileceği bilinmiyor.;It is not known how long the gearbox can run without oil.
+maintdoc_unknown_dry_where;Yalnız deneyle bulunur.;Only a test can show it.
+maintdoc_unknown_torques;Şu parçaların sıkma torku bilinmiyor: %s.;The tightening torque of these parts is not known: %s.
+maintdoc_unknown_torques_where;Parçanın, pervanenin ya da motorun üreticisi verir.;The maker of the part, the propeller or the engine gives it.
+maintdoc_unknown_limits;Şu aşınma sınırları hesaplanmadı: %s.;These wear limits were not calculated: %s.
+maintdoc_unknown_limits_where;Üretici ya da uçağı işleten verir. Biliyorsan bakım sayfasına yaz.;The maker or the operator gives them. If you know them, write them on the maintenance page.
+maintdoc_unknown_points;Yağ sisteminin şu parçalarına bu tasarımda yer bulunamadı: %s.;These parts of the oil system found no place in this design: %s.
+maintdoc_unknown_points_where;“Yağlama sistemi parçaları” sayfası nedenini ve ne değişeceğini söyler.;The page “Parts of the oil system” says why and what to change.
+maintdoc_unknown_temps;Parçaların sıcaklığı hesaplanamadı. Rulman yerlerinin sınırı bu yüzden yeni parçanın ölçüsüdür.;The temperatures of the parts could not be calculated. The limits of the bearing seats are therefore the sizes of new parts.
+maintdoc_unknown_temps_where;“Sıcaklık ve genleşme” hesabı bu tasarımda sonuç verince sınırlar kendiliğinden güncellenir.;Once the temperature calculation gives a result for this design, the limits update themselves.
+maintdoc_unknown_lube;Yağın türü, sıcaklığı ve basıncı varsayılan değerlerle hesaplandı.;The type, temperature and pressure of the oil were calculated with default values.
+maintdoc_unknown_lube_where;“Yağlama sistemi” sayfasında kendi değerlerini gir ve hesapla.;Enter your own values on the page “Lubrication system” and calculate.
+maintdoc_unknown_duty;Bu motorun uçuş sırasında verdiği torklar bilinmiyor. Ömürler en büyük sürekli torkla hesaplandı, bu yüzden gerçekte olandan kısadır.;The torques of this engine in flight are not known. The lives were calculated with the largest continuous torque, so they are shorter than in reality.
+maintdoc_unknown_duty_where;Uçağın görev profili. “Motor ve görev” sayfasına girilir.;The mission profile of the aircraft. It goes into the page “Engine and mission”.
+maintdoc_unknown_tolerances;Yeni dişlerin kalınlık toleransları uygulamanın varsayımıdır.;The thickness tolerances of new teeth are an assumption of the app.
+maintdoc_unknown_tolerances_where;Dişlileri yapan verir. “Tolerans yığılması” sayfasında değiştirilir.;The maker of the gears gives them. They are changed on the page “Tolerance stack-up”.
+maintdoc_unknown_gears;Dişlilerin kaç saat sonra değişeceği hesaplanmadı. Onlar uzun ömür için boyutlandırıldı.;The hours after which the gears are replaced were not calculated. They are sized for a long life.
+maintdoc_unknown_gears_where;Bir çatlak ya da çukur görülünce değiştir. Üst sınırı üretici verir.;Replace them when a crack or pit is found. The maker gives the upper limit.
+maintdoc_section_title;Dişli kutusunun kesiti;Section of the gearbox
+maintdoc_fig_section_note;Motor soldan, pervane sağdan bağlanır. Planetler kesit düzlemine döndürülerek çizildi.;The engine is on the left, the propeller on the right. The planets are turned into the plane of the section.
+maintdoc_fig_section_side;Yan mil gerçekte gövdenin içindedir. Döndürüldüğü için çizimde dışarıda görünebilir.;The side shaft really lies inside the housing. As it is turned into the plane, the drawing may show it outside.
+maintdoc_fig_chance;Tek rulman ve bütün kutu;One bearing and the whole gearbox
+maintdoc_fig_chance_note;İki eğri de zamanla iner. Kutunun eğrisi çok daha hızlı iner, çünkü bütün rulmanların dayanması gerekir. Kesikli çizgi seçilen güvenilirliktir. Eğrilerin onu kestiği yer, açma süresidir.;Both curves fall with time. That of the gearbox falls much faster, because all bearings must last. The dashed line is the reliability chosen. Where a curve crosses it lies the time to open.
+maintdoc_fig_period;Güvenilirlik arttıkça süre kısalır;The higher the reliability, the shorter the period
+maintdoc_fig_period_note;Koyu çubuk seçilen güvenilirliktir. Her çubuğun üstünde büyük bakımın saati yazar.;The dark bar is the reliability chosen. The hours of the overhaul stand above each bar.
+maintdoc_fig_share;Süreyi hangi rulmanlar kısaltıyor?;Which bearings shorten the period?
+maintdoc_fig_share_note;Uzun çubuk, o rulmanların erken yorulmada daha çok payı olduğunu gösterir. Parantezdeki sayı adettir.;A long bar means that these bearings have a larger part in the early failures. The number in brackets is how many there are.
+maintdoc_fig_lines;Titreşim çizgileri;Lines of the vibration
+maintdoc_fig_lines_note;Anma devrindeki frekanslar. Ölçümde bunlardan biri büyürse tablodaki açıklamasına bak.;The frequencies at the rated speed. If one of them grows in a measurement, look at its explanation in the table.
+maintdoc_fig_hours;%s saat;%s hours
+maintdoc_fig_chosen;Seçilen güvenilirlik: %%%s;Reliability chosen: %s %%
+maintdoc_fig_one;En kısa ömürlü rulman, tek başına;The bearing with the shortest life, on its own
+maintdoc_fig_box;Bütün kutu, %s rulman;The whole gearbox, %s bearings
+maintdoc_fig_pct;%%%s;%s %%
+maintdoc_fig_hours_axis;Çalışma süresi (saat);Running time (hours)
+maintdoc_fig_chance_axis;Yorulmadan ulaşma olasılığı (%);Chance to reach it without fatigue (%)
+maintdoc_fig_pct_axis;Güvenilirlik (%);Reliability (%)
+maintdoc_fig_period_axis;Büyük bakımın süresi (saat);Period of the overhaul (hours)
+maintdoc_fig_share_axis;Beklenen erken yorulmalardaki payı (%);Part in the early failures expected (%)
+maintdoc_fig_hz_axis;Frekans (Hz);Frequency (Hz)
+maintdoc_title;Bakım el kitabı;Maintenance handbook
+maintdoc_kicker;Turboprop dişli kutusu: %s;Turboprop gearbox: %s
+maintdoc_foot;"Ön tasarım çıktısıdır; onaylı bakım belgesi değildir.";"Preliminary design output; not an approved maintenance document."
+maintdoc_lead;Bu dişli kutusu %s çalışma saatinde bir atölyede açılır.;This gearbox is opened in the workshop every %s running hours.
+maintdoc_lead_open;Bu dişli kutusunun kaç saatte bir açılacağı belli değil.;It is not known after how many hours this gearbox is opened.
+maintdoc_lead_not_approved;Bu kitap bir ön tasarımdan üretildi. Kutunun bakımının nasıl yapılacağını ve nedenlerini anlatır. Onaylı bir bakım belgesinin yerine geçmez. Uçuşa verilen bir kutuda üreticinin onaylı kitabı geçerlidir.;This handbook was made from a preliminary design. It tells how the gearbox is serviced and why. It does not replace an approved maintenance document. For a gearbox in flight service the approved manual of its maker applies.
+maintdoc_lead_read;Nereden okumalı? Bölümler aşağıda. Kutuyu ilk kez görüyorsan 2. bölümden başla.;Where to read? The chapters are below. If you see this gearbox for the first time, start with chapter 2.
+maintdoc_ch_unknowns;Önce bunu oku: bilinmeyenler;Read this first: what is not known
+maintdoc_ch_description;Kutunun tanıtımı;The gearbox
+maintdoc_ch_servicing;Yağ ve servis noktaları;Oil and servicing points
+maintdoc_ch_schedule;Hangi iş ne zaman yapılır?;Which job is due when?
+maintdoc_ch_period;Kutu neden %s saatte bir açılıyor?;Why is the box opened every %s hours?
+maintdoc_ch_period_open;Kutunun açılma süresi;The time to open the box
+maintdoc_ch_line;Uçak üzerinde yapılan işler;Jobs on the aircraft
+maintdoc_ch_trouble;Arıza arama ve olaylar;Troubleshooting and events
+maintdoc_ch_monitoring;Titreşimi izleme;Watching the vibration
+maintdoc_ch_order;Sökme ve takma;Taking apart and putting together
+maintdoc_ch_tools;Aletler;Tools
+maintdoc_ch_shop;Atölyede yapılan işler;Jobs in the workshop
+maintdoc_ch_limits;Ölçüler ve sınırlar;Sizes and limits
+maintdoc_ch_torques;Sıkma torkları;Tightening torques
+maintdoc_ch_trial;Bakımdan sonra deneme;Trial after the overhaul
+maintdoc_ch_storage;Depolama;Storage
+maintdoc_ch_sources;Kaynaklar;Sources
+maintdoc_about_unknowns;Tasarımın söyleyemediği şeyler ve nereden öğrenileceği;What the design cannot say, and where to find out
+maintdoc_about_description;Kesit, parça listesi ve ana değerler;Section, list of parts and main values
+maintdoc_about_servicing;Yağın türü ve miktarı, göstergelerin olağan değerleri;Type and amount of the oil, normal readings of the gauges
+maintdoc_about_schedule;Bütün işler tek tabloda;All jobs in one table
+maintdoc_about_period;Sürenin nasıl bulunduğu ve nasıl uzatılacağı;How the period is found and how to make it longer
+maintdoc_about_line;Her iş için ne yapılır, neden, ne zaman, hangi aletle yapılır;For each job what is done, why, when and with which tools
+maintdoc_about_trouble;Belirtiler, olası nedenler, aşırı tork ve ani duruştan sonra yapılacaklar;Signs, likely causes, and what to do after an overtorque or a sudden stop
+maintdoc_about_monitoring;Hangi frekans hangi parçayı gösterir;Which frequency points to which part
+maintdoc_about_order;Adım adım sıra;The order, step by step
+maintdoc_about_tools;Gereken aletler ve ölçüleri;The tools needed and their sizes
+maintdoc_about_shop;Kutu açıkken yapılacak işler;The jobs while the box is open
+maintdoc_about_limits;Yeni ölçü ile değiştirme sınırı yan yana;New size and replacement limit side by side
+maintdoc_about_torques;Hangi cıvata ne kadar sıkılır;How tight each bolt must be
+maintdoc_about_trial;Kutu kapandıktan sonra ne kontrol edilir;What is checked once the box is closed
+maintdoc_about_storage;Çalışmayan kutuyu pastan koruma;Protecting a gearbox at rest from rust
+maintdoc_about_sources;Sayıların ve adımların geldiği belgeler;The documents behind the numbers and steps
+maintdoc_unknowns_intro;Bu kitap yalnız hesaplanan ya da yayımlanmış bilgiyi verir. Aşağıdaki %s nokta açık kaldı. Bakıma başlamadan önce bunları tamamla.;This handbook gives only what was calculated or published. The %s points below are still open. Complete them before the maintenance starts.
+maintdoc_description_intro;Dişli kutusu, hızlı dönen motorun devrini pervanenin istediği yavaş devre indirir. Devir azalırken tork aynı oranda büyür. Bu yüzden pervane tarafındaki parçalar daha kalındır.;The gearbox brings the high speed of the engine down to the low speed the propeller needs. As the speed falls, the torque grows by the same ratio. That is why the parts on the propeller side are thicker.
+maintdoc_parts_title;Kesitteki parçalar;The parts in the section
+maintdoc_servicing_intro;Yağ üç iş yapar: sürtünmeyi azaltır, ısıyı taşır ve kopan metal parçalarını filtreye götürür. Tablodaki değerler, her şey yolundayken göstergelerde beklenen değerlerdir.;The oil does three things: it reduces friction, carries the heat away and takes loose metal to the filter. The table shows the values to expect on the gauges when all is well.
+maintdoc_points_title;Servis noktaları;Servicing points
+maintdoc_job_elsewhere;aksesuar kutusunun kitabı;handbook of the accessory gearbox
+maintdoc_schedule_intro;Bir iş ya belli bir saatte ya da bir olay olunca yapılır. Uygulama yalnız nedenini bildiği aralığı yazar. Bilmediği yerde “bilinmiyor” yazar.;A job is due after a number of hours or when something happens. The app writes an interval only when it knows the reason. Where it does not, it says “not known”.
+maintdoc_schedule_basis;“Hesaplandı”, süre rulmanların ömründen bulundu demektir. “Yayımlanmış”, süre bütün dişli kutuları için geçerli bir belgeden alındı demektir. “Olay”, saat yerine bir olayın beklendiğini gösterir. “Elle yazıldı” ise bir kişinin girdiği değerdir.;“Calculated” means that the time follows from the lives of the bearings. “Published” means that it comes from a document that holds for every gearbox. “Event” means that the job waits for something to happen, not for a number of hours. “Written in” is a value a person has entered.
+maintdoc_level_line;Uçak üzerinde;On the aircraft
+maintdoc_level_shop;Atölyede, kutu açıkken;In the workshop, with the box open
+maintdoc_basis_computed;hesaplandı;calculated
+maintdoc_basis_published;yayımlanmış;published
+maintdoc_basis_input;elle yazıldı;written in
+maintdoc_basis_condition;olay;event
+maintdoc_basis_none;bilinmiyor;not known
+maintdoc_when_hours;%s saatte bir;Every %s hours
+maintdoc_when_range;%s ve %s saat sonra;After %s and %s hours
+maintdoc_when_none;Bilinmiyor;Not known
+maintdoc_lives_title;Rulmanların ömrü;Lives of the bearings
+maintdoc_choice_title;Güvenilirlik nasıl seçilir?;How is the reliability chosen?
+maintdoc_percent_title;Yüzdeler ve kullanıldıkları yerler;The percentages and where they are used
+maintdoc_duty_title;Hangi uçuş için?;For which flight?
+maintdoc_line_intro;Bu işler için kutu uçaktan sökülmez. İşlerin numarası bütün kitapta aynıdır.;For these jobs the box stays on the aircraft. The jobs keep their numbers throughout the handbook.
+maintdoc_shop_intro;Kutu büyük bakımda atölyeye gelir ve açılır. Aşağıdaki işler o sırada yapılır. Sökme sırası “Sökme ve takma” bölümündedir. Ölçülerin sınırları “Ölçüler ve sınırlar” bölümündedir. Süre yazmayan işin süresi, parça sayısına ve bulunanlara bağlıdır.;At the overhaul the box comes to the workshop and is opened. The jobs below are done then. The order of taking it apart is in the chapter “Taking apart and putting together”. The limits of the sizes are in the chapter “Sizes and limits”. Where no time is given, it depends on the number of parts and on what is found.
+maintdoc_item_what;Ne yapılır? %s;What to do? %s
+maintdoc_item_why;Neden? %s;Why? %s
+maintdoc_item_when;Ne zaman? %s;When? %s
+maintdoc_item_when_chapter;Ne zaman? %s. Sürenin nedeni ayrı bir bölümde anlatılıyor.;When? %s. A chapter of its own gives the reason for this time.
+maintdoc_item_when_overhaul;Ne zaman? Büyük bakımda, %s saatte bir.;When? At the overhaul, every %s hours.
+maintdoc_item_when_none;Ne zaman? Aralığı bilinmiyor. Üretici ya da uçağı işleten verir.;When? The interval is not known. The maker or the operator of the aircraft gives it.
+maintdoc_item_parts;Hangi parçalar? %s.;Which parts? %s.
+maintdoc_item_found;Bir şey bulursan? %s;If you find something? %s
+maintdoc_item_tools;Hangi aletler? %s.;Which tools? %s.
+maintdoc_item_time;Ne kadar sürer? Yaklaşık %s dakika, %s kişi. Bu bir tahmindir.;How long does it take? About %s minutes, people needed: %s. This is an estimate.
+maintdoc_item_time_open;Kaç kişi gerekir? %s.;How many people? %s.
+maintdoc_examples;Başka motorlardan örnekler. Bu kutunun aralığı değildir:;Examples from other engines. They are not the interval of this box:
+maintdoc_example;Bir örnek: %s;An example: %s
+maintdoc_trouble_intro;Kutu çoğu zaman önce küçük bir belirti verir. İlk tablo belirtiden nedene götürür. Sonra bir olaydan sonra yapılacaklar gelir.;A gearbox mostly gives a small sign first. The first table leads from the sign to the cause. Then comes what to do after an event.
+maintdoc_symptoms_title;Belirtiden nedene;From the sign to the cause
+maintdoc_events_title;Bir olaydan sonra;After an event
+maintdoc_events_intro;Bir olaydan sonra süre beklenmez. İlgili adımlar hemen yapılır.;After an event no interval is waited for. The steps are due at once.
+maintdoc_range;%%%s–%s (%s–%s %s);%s to %s %% (%s to %s %s)
+maintdoc_range_over;%%%s üstü (%s %s üstü);above %s %% (above %s %s)
+maintdoc_monitoring_intro;Dönen her parça kendi frekansında titreşir. Ölçer, titreşimi bu frekanslara ayırır ve her birini bir çizgi olarak gösterir. Kutu yeniyken bir ölçüm alıp sakla. Sonra bir çizgi büyürse hangi parçanın bozulduğu frekansından anlaşılır.;Every turning part vibrates at a frequency of its own. The meter splits the vibration into these frequencies and shows each as a line. Take a measurement while the box is new and keep it. If a line grows later, its frequency tells which part is failing.
+maintdoc_monitoring_open;Frekansı bilinmeyen rulmanlar;Bearings whose frequencies are not known
+maintdoc_order_intro;Sıra, hangi parçanın hangisinin üstünde oturduğundan çıkar. Her parçayı çıkarırken yerini işaretle ve temiz bir beze koy.;The order follows from what each part sits on. Mark the place of every part as it comes off and lay it on a clean cloth.
+maintdoc_order_apart;Sökme;Taking apart
+maintdoc_order_together;Takma;Putting together
+maintdoc_order_back;Takma, sökmenin tersidir. Her parçayı temiz yağla ıslatarak tak.;Putting together goes the other way round. Wet every part with clean oil before you fit it.
+maintdoc_order_before;Kutuyu sökmeden önce yağı boşalt, yağ borularını ve algılayıcıları ayır, pervaneyi sök. Açık kalan her deliği kapat.;Before the box comes off, drain the oil, disconnect the oil pipes and sensors and remove the propeller. Close every opening.
+maintdoc_joint_back;Gövde cıvatalarını sık;Tighten the bolts of the housing
+maintdoc_tools_intro;Numaralar, aletin kullanıldığı işleri gösterir. Altındaki satır, bu kutu için aletin hangi ölçüde olması gerektiğini söyler.;The numbers show the jobs a tool is used for. The line below says what size it must have for this gearbox.
+maintdoc_limits_intro;Tablo her ölçünün yeni değerini ve sınırını yan yana verir. Ölçtüğün değer sınırı geçtiyse parça değişir. Yeni değer, yeni bir parçanın çizimde izin verilen ölçüsüdür.;The table gives the new value and the limit of each size side by side. If the value you measure is beyond the limit, the part is replaced. The new value is the size the drawing allows for a new part.
+maintdoc_limits_strength;Dişlerin sınırı yalnız dayanımdan gelir. Aşınan diş, sınıra gelmeden gürültüyü ve titreşimi artırabilir. O zaman dişliyi daha erken değiştir. Üretici çoğunlukla daha dar bir sınır koyar.;The limit of the teeth comes from their strength alone. A worn tooth can raise noise and vibration before it reaches the limit. Replace the gear earlier then. The maker usually sets a tighter limit.
+maintdoc_limit_min;en az %s %s;at least %s %s
+maintdoc_limit_max;en çok %s %s;at most %s %s
+maintdoc_limit_act;Sınır aşıldıysa? %s;Beyond the limit? %s
+maintdoc_times;(%s adet);(%s of them)
+maintdoc_new_range;%s–%s %s;%s to %s %s
+maintdoc_new_one;%s %s;%s %s
+maintdoc_new_most;en çok %s %s;at most %s %s
+maintdoc_new_none;aşınma yok;no wear
+maintdoc_kind_tooth;Diş kalınlığı;Tooth thickness
+maintdoc_kind_backlash;Diş boşluğu;Backlash
+maintdoc_kind_seat_shaft;Milde rulman yeri;Bearing seat on a shaft
+maintdoc_kind_seat_housing;Gövdede rulman yuvası;Bearing seat in the housing
+maintdoc_kind_pin_bore;Pim deliği;Pin bore
+maintdoc_kind_plain;Kaymalı yatağın boşluğu;Clearance of a plain bearing
+maintdoc_kind_runout;Salgı;Runout
+maintdoc_kind_jet;Yağ memesinin debisi;Flow of an oil jet
+maintdoc_kind_spline;Kama dişinin aşınması;Wear of spline teeth
+maintdoc_limit_how;Nasıl ölçülür? %s;How is it measured? %s
+maintdoc_limit_why;Sınır neden burada? %s;Why does the limit lie here? %s
+maintdoc_first_parts_overtorque;Hangi parça hangi torkta sınırına gelir?;Which part reaches its limit at which torque?
+maintdoc_first_parts_overspeed;Hangi mil hangi devirde sınırına gelir?;Which shaft reaches its limit at which speed?
+maintdoc_col_ratio;Anma değerinin yüzdesi;Per cent of the rated value
+maintdoc_col_absolute;Giriş milinde;At the input shaft
+maintdoc_torques_intro;Az sıkılan cıvata gevşer. Fazla sıkılan cıvata uzar ve kopar. Bu yüzden her cıvata tork anahtarıyla sıkılır.;A bolt that is too loose comes undone. A bolt that is too tight stretches and breaks. So every bolt is tightened with a torque wrench.
+maintdoc_bolt_size;%s adet %s, sınıf %s;%s of %s, class %s
+maintdoc_torque_open;hesaplanmadı;not calculated
+maintdoc_trial_intro;Kapanan kutu uçağa verilmeden önce denenir. Sıra şöyledir:;A closed gearbox is tried before it goes back to the aircraft. In this order:
+maintdoc_trial_turn;Giriş milini elle döndür. Takılma ya da sürtme olmamalı.;Turn the input shaft by hand. It must not catch or rub.
+maintdoc_trial_backlash;Diş boşluğunu ölç ve yeni değerle karşılaştır. %s.;Measure the backlash and compare it with the new value. %s.
+maintdoc_trial_run;Kutuyu motora tak ve %s numaralı işi yap: yer çalıştırması, kaçak kontrolü ve temiz talaş dedektörü.;Fit the box to the engine and do job %s: ground run, leak check and a clean chip detector.
+maintdoc_trial_vibration;%s numaralı işi yap ve ilk titreşim ölçümünü sakla.;Do job %s and keep the first vibration measurement.
+maintdoc_storage_intro;Çalışmayan kutuda yağ parçalardan süzülür ve nem çeliği paslandırır. Aşağıdaki adımlar FAA’nın bütün uçak motorları için yazdığı el kitabından alındı.;In a gearbox at rest the oil runs off the parts and moisture makes the steel rust. The steps below come from the handbook the FAA wrote for all aircraft engines.
+maintdoc_storage_before;Depoya koymadan önce;Before storage
+maintdoc_storage_during;Depodayken;During storage
+maintdoc_storage_after;Depodan çıkarken;Out of storage
+maintdoc_sources_intro;Aşağıdaki belgeler okundu. Her sayı ve adım bunlardan birine, bu tasarımın kendi hesabına ya da etiketlenmiş bir varsayıma dayanır.;The documents below were read. Every number and step rests on one of them, on the calculation of this design or on a labelled assumption.
+maintdoc_sources_assumed;Kaynağı burada olmayan adımlar uygulamanın varsayımıdır. Parçanın çalışma biçimine ve olağan atölye uygulamasına göre seçildiler. Bakım planının Excel dosyası her adımın dayanağını tek tek verir.;Steps without a source here are assumptions of the app. They were chosen by the way the part works and by common workshop practice. The Excel file of the maintenance plan gives the basis of every step.
+maintdoc_col_what;Bilinmeyen;Not known
+maintdoc_col_where;Nereden öğrenilir?;Where to find out?
+maintdoc_col_no;No;No.
+maintdoc_col_part;Parça;Part
+maintdoc_col_count;Adet;Count
+maintdoc_col_jobs;İş no;Job no.
+maintdoc_col_quantity;Değer;Quantity
+maintdoc_col_value;Bu kutuda;This gearbox
+maintdoc_col_unit;Birim;Unit
+maintdoc_col_place;Yeri;Place
+maintdoc_col_job;İş;Job
+maintdoc_col_when;Ne zaman?;When?
+maintdoc_col_basis;Dayanak;Basis
+maintdoc_col_L10;L10 (saat);L10 (hours)
+maintdoc_col_chance;Bakıma ulaşma (%%);Reaches the overhaul (%%)
+maintdoc_col_share;Pay (%%);Part (%%)
+maintdoc_col_pct;Yüzde;Per cent
+maintdoc_col_meaning;Nerede kullanılır?;Where is it used?
+maintdoc_col_sign;Belirti;Sign
+maintdoc_col_causes;Olası nedenler;Likely causes
+maintdoc_col_steps;Ne yapmalı?;What to do?
+maintdoc_col_range_overtorque;Tork;Torque
+maintdoc_col_range_overspeed;Devir;Speed
+maintdoc_col_do;Ne yapılır?;What to do?
+maintdoc_col_line;Çizgi;Line
+maintdoc_col_hz;Frekans (Hz);Frequency (Hz)
+maintdoc_col_side;Yan çizgilerin aralığı (Hz);Spacing of the side lines (Hz)
+maintdoc_col_step;Adım;Step
+maintdoc_col_tool;Alet;Tool
+maintdoc_col_use;Ne için?;What for?
+maintdoc_col_new;Yeni;New
+maintdoc_col_limit;Sınır;Limit
+maintdoc_col_bolt;Cıvata;Bolt
+maintdoc_col_torque;Tork;Torque
+maintdoc_col_how;Nasıl sıkılır?;How to tighten?
+maintdoc_col_title;İş;Task
+maintdoc_file;Bakım el kitabı;Maintenance handbook
+maintdoc_book_title;Bakım planının verileri;Data of the maintenance plan
+maintdoc_read_chapters;Şu bölümler dosyada yok: %s.;These chapters are not in the file: %s.
+maintdoc_read_cells;Excel dosyasında plandan farklı %s hücre var.;%s cells of the Excel file differ from the plan.
+maintdoc_sense_min;bu değerin altına inemez;must not fall below it
+maintdoc_sense_max;bu değerin üstüne çıkamaz;must not rise above it
+maintdoc_sheet_unknowns;Bilinmeyenler;Not known
+maintdoc_sheet_unknowns_note;Bakım planının söyleyemediği noktalar ve bunların nereden öğrenileceği.;The points the maintenance plan cannot tell, and where to find out.
+maintdoc_sheet_jobs;İşler;Jobs
+maintdoc_sheet_jobs_note;Bütün bakım işleri. Saat sütunu boşsa iş bir olaya bağlıdır ya da aralığı bilinmiyordur. Dakikalar tahmindir.;All maintenance jobs. Where the hours are empty, the job waits for an event or its interval is not known. The minutes are estimates.
+maintdoc_sheet_examples;Başka motorlardan örnekler;Examples from other engines
+maintdoc_sheet_examples_note;Yayımlanmış uygulamalar. Bu kutunun aralığı değildir.;Published practice. It is not the interval of this gearbox.
+maintdoc_sheet_lives;Rulman ömürleri;Bearing lives
+maintdoc_sheet_lives_note;Her rulmanın ömrü (L10), dağılımının eğimi ve erken yorulmalardaki payı. Boş ömür: kaymalı yatağın yorulma ömrü yoktur.;The life (L10) of each bearing, the slope of its scatter and its part in the early failures. An empty life: a plain bearing has no fatigue life.
+maintdoc_sheet_period;Güvenilirlik ve süre;Reliability and period
+maintdoc_sheet_period_note;Seçilebilen her yüzde için büyük bakımın süresi. Katsayı, süreyi %90 için olana oranlar (makaralı rulman).;The period of the overhaul for each percentage that can be chosen. The factor compares it with that at 90 % (roller bearings).
+maintdoc_sheet_limits;Ölçüler ve sınırlar;Sizes and limits
+maintdoc_sheet_limits_note;Yeni parçanın en küçük ve en büyük ölçüsü ile değiştirme sınırı. Boş sınır hesaplanmamıştır.;The smallest and largest size of a new part, and the replacement limit. An empty limit was not calculated.
+maintdoc_sheet_torques;Sıkma torkları;Tightening torques
+maintdoc_sheet_torques_note;Boş tork hesaplanmamıştır. Neden sütunu kimin verdiğini söyler.;An empty torque was not calculated. The column with the reason says who gives it.
+maintdoc_sheet_vibration;Titreşim çizgileri;Lines of the vibration
+maintdoc_sheet_vibration_note;Anma devrindeki frekanslar ve yan çizgilerin aralığı.;The frequencies at the rated speed and the spacing of the side lines.
+maintdoc_sheet_events;Olaydan sonra;After an event
+maintdoc_sheet_events_note;Aşırı tork ve aşırı devir aralıklara ayrılır. Diğer olaylarda adımlar her seferinde aynıdır. Boş aralık: olayın ölçü sınırı yoktur.;Overtorque and overspeed are split into ranges. For the other events the steps are always the same. An empty range: the event has no limit to measure.
+maintdoc_sheet_first;Sınırına ilk gelen parçalar;First parts at their limit
+maintdoc_sheet_first_note;Her parçanın sınırına geldiği tork ya da devir, anma değerinin yüzdesi olarak.;The torque or speed at which each part reaches its limit, in per cent of the rated value.
+maintdoc_sheet_symptoms;Arıza arama;Troubleshooting
+maintdoc_sheet_symptoms_note;Belirtiden nedene ve yapılacak işe.;From the sign to the cause and what to do.
+maintdoc_sheet_oil;Yağ;Oil
+maintdoc_sheet_oil_note;Göstergelerin olağan değerleri. Sayı olmayan değer “Açıklama” sütunundadır.;The normal readings of the gauges. A value that is no number stands in the column “In words”.
+maintdoc_sheet_points;Servis noktaları;Servicing points
+maintdoc_sheet_points_note;Yağ sisteminin bakım gören parçaları. Adet 0 ise bu tasarımda yeri bulunamadı.;The parts of the oil system that are serviced. A count of 0 means that this design has no place for it.
+maintdoc_sheet_order;Sökme ve takma;Taking apart
+maintdoc_sheet_order_note;Sökme sırası. Takma, tersinden gider.;The order of taking apart. Putting together goes the other way round.
+maintdoc_sheet_tools;Aletler;Tools
+maintdoc_sheet_tools_note;Her aletin ölçüsü ve kullanıldığı işlerin numaraları.;The size of each tool and the numbers of the jobs it is used for.
+maintdoc_sheet_storage;Depolama;Storage
+maintdoc_sheet_storage_note;Çalışmayan kutuyu pastan koruma adımları.;The steps that protect a gearbox at rest from rust.
+maintdoc_sheet_duty;Görev;Duty
+maintdoc_sheet_duty_note;Rulman ömürlerinin hesaplandığı uçuş: her bölümün süre payı ve tasarım torkuna göre torku.;The flight the bearing lives were calculated for: the time share of each part and its torque over the design torque.
+maintdoc_data_text;Bilinmeyen;Not known
+maintdoc_data_where;Nereden öğrenilir?;Where to find out?
+maintdoc_data_no;İş no;Job no.
+maintdoc_data_job;İş;Job
+maintdoc_data_level;Nerede?;Where?
+maintdoc_data_when;Ne zaman?;When?
+maintdoc_data_hours;Saat;Hours
+maintdoc_data_hours_hi;Saat, üst uç;Hours, upper end
+maintdoc_data_basis;Dayanak;Basis
+maintdoc_data_what;Ne yapılır?;What to do?
+maintdoc_data_why;Neden?;Why?
+maintdoc_data_reason;Neden bu değer?;Why this value?
+maintdoc_data_found;Bir şey bulursan;If you find something
+maintdoc_data_parts;Parçalar;Parts
+maintdoc_data_tools;Aletler;Tools
+maintdoc_data_minutes;Süre (tahmin);Time (estimate)
+maintdoc_data_people;Kişi;People
+maintdoc_data_source;Kaynak;Source
+maintdoc_data_url;Adres;Address
+maintdoc_data_value;Değer;Value
+maintdoc_data_value_hi;Değer, üst uç;Value, upper end
+maintdoc_data_unit;Birim;Unit
+maintdoc_data_part;Parça;Part
+maintdoc_data_count;Adet;Count
+maintdoc_data_L10;Ömür (L10);Life (L10)
+maintdoc_data_slope;Dağılımın eğimi;Slope of the scatter
+maintdoc_data_share;Erken yorulmadaki pay;Part in the early failures
+maintdoc_data_bearing;Rulman;Bearing
+maintdoc_data_note;Not;Note
+maintdoc_data_pct;Güvenilirlik;Reliability
+maintdoc_data_factor;Katsayı;Factor
+maintdoc_data_kind;Ölçü;Size
+maintdoc_data_new_lo;Yeni, en küçük;New, smallest
+maintdoc_data_new_hi;Yeni, en büyük;New, largest
+maintdoc_data_limit;Sınır;Limit
+maintdoc_data_sense;Yönü;Direction
+maintdoc_data_how;Nasıl?;How?
+maintdoc_data_act;Sınır aşıldıysa;Beyond the limit
+maintdoc_data_size;Boyut;Size
+maintdoc_data_class;Sınıf;Class
+maintdoc_data_torque;Tork;Torque
+maintdoc_data_line;Çizgi;Line
+maintdoc_data_hz;Frekans;Frequency
+maintdoc_data_side1;Yan çizgi, birinci aralık;Side line, first spacing
+maintdoc_data_side2;Yan çizgi, ikinci aralık;Side line, second spacing
+maintdoc_data_mean;Büyürse ne demek?;What growth means
+maintdoc_data_event;Olay;Event
+maintdoc_data_from_pct;Alt sınır, anma değerinin yüzdesi;Lower end, of the rated value
+maintdoc_data_to_pct;Üst sınır, anma değerinin yüzdesi;Upper end, of the rated value
+maintdoc_data_from;Alt sınır;Lower end
+maintdoc_data_to;Üst sınır;Upper end
+maintdoc_data_ratio;Anma değerinin yüzdesi;Of the rated value
+maintdoc_data_cause;Ne olur?;What happens?
+maintdoc_data_sign;Belirti;Sign
+maintdoc_data_causes;Olası nedenler;Likely causes
+maintdoc_data_steps;Ne yapmalı?;What to do?
+maintdoc_data_quantity;Değer adı;Quantity
+maintdoc_data_words;Açıklama;In words
+maintdoc_data_place;Yeri;Place
+maintdoc_data_step;Adım;Step
+maintdoc_data_apart;Sökme;Taking apart
+maintdoc_data_together;Takma;Putting together
+maintdoc_data_tool;Alet;Tool
+maintdoc_data_use;Ne için?;What for?
+maintdoc_data_jobs;İş no;Job no.
+maintdoc_data_title;İş;Task
+maintdoc_data_share_time;Süre payı;Time share
+maintdoc_data_torque_pct;Tork;Torque

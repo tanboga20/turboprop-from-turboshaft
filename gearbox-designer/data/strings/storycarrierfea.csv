@@ -1,0 +1,49 @@
+id;tr;en
+storycarrierfea_purpose_1;Planet dişliler taşıyıcının pimlerinde döner. Tork taşıyıcıyı biraz burar ve pimler eğilir. Pim eğilirse planetin dişi de eğik durur ve yük dişin bir kenarında toplanır.;The planet gears turn on the pins of the carrier. The torque twists the carrier a little, and the pins tilt. If a pin tilts, the teeth of its planet stand at an angle too, and the load gathers at one edge of the tooth.
+storycarrierfea_purpose_2;Bu rapor pimlerin ne kadar eğildiğini sonlu eleman analiziyle bulur (FEA). Taşıyıcı binlerce küçük parçaya bölünür ve her parçanın ne kadar yer değiştirdiği hesaplanır.;This report finds how much the pins tilt with finite element analysis (FEA). The carrier is divided into thousands of small pieces, and the movement of each is calculated.
+storycarrierfea_lead_good;Taşıyıcı yeterince rijit. Pimler %s µm eğilir ve dişlerde buna ayrılan payın yüzde %s kadarını kullanır.;The carrier is stiff enough. The pins tilt by %s µm and use %s per cent of the allowance the teeth have for it.
+storycarrierfea_lead_bad;Taşıyıcı yeterince rijit değil. Pimler %s µm eğilir ve dişlerde buna ayrılan payın %s katını ister.;The carrier is not stiff enough. The pins tilt by %s µm and ask for %s times the allowance the teeth have for it.
+storycarrierfea_lead_tilt;Pimler %s µm eğilir. Bunun dişlere etkisi hesaplanamadı.;The pins tilt by %s µm. Its effect on the teeth could not be calculated.
+storycarrierfea_lead_beams;Yalnız el hesabı var: pimler yaklaşık %s µm eğilir. Sonlu eleman analizi yapılamadı.;Only the hand calculation is there: the pins tilt by about %s µm. The finite element analysis could not be done.
+storycarrierfea_lead_none;Pimlerin eğikliği hesaplanamadı. Nedeni kontrollerin altında yazar.;The tilt of the pins could not be calculated. The reason is written under the checks.
+storycarrierfea_lead_post;Taşıyıcı direğine de yer yok.;There is no room for the carrier post either.
+storycarrierfea_1_title;Bir pime gelen kuvvet;The force on one pin
+storycarrierfea_1_text;Planetlerin merkezleri bu yarıçaptaki bir dairededir.;The centres of the planets lie on a circle of this radius.
+storycarrierfea_1_force;Tork pimlere bölünür. Pimlerin payı tam eşit olmaz. K_γ katsayısı en çok yüklenen pimi hesaba katar.;The torque is split among the pins. The shares are not quite equal. The factor K_γ accounts for the pin with the largest load.
+storycarrierfea_2_title;Önce elle bir tahmin;First an estimate by hand
+storycarrierfea_2_text;Pimler ve direkler, hiç esnemeyen iki plaka arasındaki kısa kirişler gibi düşünülür. Bu model %s µm eğiklik verir. Plakalar gerçekte esnediği için bu değer küçük kalır.;Pins and posts are treated as short beams between two plates that do not give. This model gives a tilt of %s µm. In reality the plates give, so this value is too small.
+storycarrierfea_3_title;Sonlu eleman analizi;The finite element analysis
+storycarrierfea_3_text;Taşıyıcının bütün biçimi modellendi: iki plaka, pimler ve direkler. Model %s noktadan oluşur. Pimler diş genişliği boyunca %s µm eğilir.;The whole shape of the carrier was modelled: two plates, pins and posts. The model has %s points. The pins tilt by %s µm over the face width.
+storycarrierfea_3_posts;Direkler çıkarılırsa eğiklik %s µm olur. Aradaki fark, direklerin ne kadar işe yaradığını gösterir. Taşıyıcı direği, planetlerin arasından geçen ve taşıyıcının iki plakasını birleştiren parçadır.;Without the posts the tilt would be %s µm. The difference shows how much the posts help. A carrier post is the part between the planets that joins the two plates of the carrier.
+storycarrierfea_3_ratio;Analizin elle yapılan tahmine oranı aşağıdadır. 1’in üstünde kalan bölüm, plakaların esnemesinden gelir.;The analysis over the estimate by hand is given below. What lies above 1 comes from the bending of the plates.
+storycarrierfea_3_mesh;Sonucun parçaların büyüklüğüne bağlı olmaması gerekir. Daha büyük parçalarla yapılan ikinci analiz yüzde %s farklı çıktı.;The result must not depend on the size of the pieces. A second analysis with larger pieces differs by %s per cent.
+storycarrierfea_4_title;Eğikliğin dişlere etkisi;What the tilt does to the teeth
+storycarrierfea_4_text;Dişler eğik bir yüzeyde değer. Eğikliğin yalnız bu yüzeye dik bölümü önemlidir.;The teeth touch on a slanted surface. Only the part of the tilt square to this surface matters.
+storycarrierfea_4_load;Dişler daha büyük bir yükle boyutlandırılır. Eğiklik de aynı oranda büyür. Dişler bu kadar eğik taşlanırsa yük altında düz dururlar.;The teeth are sized with a larger load. The tilt grows in the same proportion. If the teeth are ground with this slant, they stand straight under load.
+storycarrierfea_4_factor;Kalan eğiklik, yükü dişin bir kenarında toplar. Genişlik boyunca yük dağılımı katsayısı (K_Hβ,t) bunun etkisidir. Taşıyıcı hiç eğilmeseydi bu katsayı 1 olurdu.;The tilt that remains gathers the load at one edge of the tooth. The load distribution factor (K_Hβ,t) is the effect of this. If the carrier did not tilt at all, the factor would be 1.
+storycarrierfea_4_share;Dişler boyutlandırılırken böyle bir eğikliğe pay ayrılmıştır (K_Hβ). Taşıyıcı bu payın şu kadarını kullanır.;When the teeth were sized, an allowance was made for such a tilt (K_Hβ). The carrier uses this much of it.
+storycarrierfea_post_pass;Planetlerin arasında taşıyıcı direğine yer vardır.;There is room for the carrier post between the planets.
+storycarrierfea_post_finding;Planetlerin arasında bu direğe yer yoktur. Direksiz bir taşıyıcı çok daha fazla burulur.;There is no room for this post between the planets. A carrier without posts twists much more.
+storycarrierfea_post_next;Direğin ölçüsünü küçült ya da planet sayısını azalt.;Reduce the size of the post or the number of planets.
+storycarrierfea_mesh_pass;Daha küçük parçalar sonucu değiştirmiyor. Analizin sonucu güvenilirdir.;Smaller pieces do not change the result. The result of the analysis is reliable.
+storycarrierfea_mesh_finding;Sonuç, parçaların büyüklüğüne göre hâlâ değişiyor. Bu yüzden kesin sayılmaz.;The result still changes with the size of the pieces. It is therefore not final.
+storycarrierfea_mesh_next;En büyük eleman boyunu küçült ve yeniden hesapla.;Reduce the largest element size and calculate again.
+storycarrierfea_share_pass;Pimlerin eğikliği, dişlerde buna ayrılan paydan küçüktür.;The tilt of the pins is smaller than the allowance the teeth have for it.
+storycarrierfea_share_finding;Pimlerin eğikliği, dişlerde buna ayrılan paydan büyüktür. Yük dişin bir kenarında toplanır. Dişler o kenardan erken yorulur.;The tilt of the pins is larger than the allowance the teeth have for it. The load gathers at one edge of the tooth. The teeth tire early at that edge.
+storycarrierfea_share_next;Dişleri eğikliği karşılayacak kadar eğik taşla (helis düzeltmesi). Kalın plakalar ya da daha geniş direkler de yardımcı olur.;Grind the teeth with a slant that makes up for the tilt (a helix correction). Thicker plates or wider posts also help.
+storycarrierfea_limit_1;Pimler ile plakalar tek parça sayılır. Pim gerçekte deliğinde biraz oynar ve biraz daha fazla eğilir.;Pins and plates are taken as one piece. In reality the pin moves a little in its hole and tilts somewhat more.
+storycarrierfea_limit_2;Taşıyıcının dayanımı bu raporda kontrol edilmez. Rapor yalnız ne kadar esnediğine bakar.;The strength of the carrier is not checked in this report. It only looks at how much the carrier gives.
+storycarrierfea_data_axis;Pim ekseninin yer değiştirmesi;Displacement of the pin axis
+storycarrierfea_data_axis_note;Tablo, pim ekseninin yük altında teğet yönde ne kadar kaydığını verir. İki sütun, küçük ve büyük parçalarla yapılan iki analizdir.;The table gives how far the pin axis moves tangentially under load. The two columns are the two analyses with smaller and with larger pieces.
+storycarrierfea_data_surface;Modelin yüzeyindeki düğümler;Nodes on the surface of the model
+storycarrierfea_data_surface_note;Tablo, modellenen taşıyıcı diliminin yüzeyindeki her düğümün yerini ve yük altındaki kaymasını verir.;The table gives the place of every node on the surface of the modelled part of the carrier and its movement under load.
+storycarrierfea_col_z;Diş genişliği boyunca yer z;Place along the face width z
+storycarrierfea_col_fine;Kayma, küçük parçalarla;Movement, smaller pieces
+storycarrierfea_col_coarse;Kayma, büyük parçalarla;Movement, larger pieces
+storycarrierfea_col_x;x;x
+storycarrierfea_col_y;y;y
+storycarrierfea_col_zaxis;z;z
+storycarrierfea_col_ux;x yönünde kayma;Movement in x
+storycarrierfea_col_uy;y yönünde kayma;Movement in y
+storycarrierfea_col_uz;z yönünde kayma;Movement in z
+storycarrierfea_col_ut;Teğet yönde kayma;Tangential movement

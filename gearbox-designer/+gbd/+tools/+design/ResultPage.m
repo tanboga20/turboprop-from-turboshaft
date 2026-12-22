@@ -1,0 +1,329 @@
+classdef ResultPage < gbd.tools.Page
+%RESULTPAGE The page of the tool Design result (Tasarım sonucu), design.result.
+%   P = gbd.tools.design.ResultPage(parent, ctx) is the page of design.result in parent,
+%   the panel the shell gives it, with ctx the shell (GearboxDesigner). The shell builds
+%   it at its first opening or at the first design result it shows, whichever comes
+%   first, then shows every result with render.
+%
+%   At the top the card of the result shown (gbd.ui.cardHtml), its badge current, stale
+%   (the inputs changed after its run) or failed: for a run with a design, the lines of
+%   gbd.report.summaryText before its first heading (the selected design), the estimated
+%   installed mass on a line of its own (gbd.report.massText) and a note on the
+%   teeth of the ring gears (gbd.report.ringText), the
+%   preliminary design and on what the estimate rests on; for a run without one, its message as the run wrote it, its
+%   line breaks kept; before any run, what to do. The card shows the notice of
+%   gbd.lib.studyNotice(res.params, res.arch, lang): the study's fixed load and layout
+%   assumptions, not scaled, when the case leaves the T700 study (the CS 23 sentence of
+%   an MTOW_kg above 8,618 kg stands once, among the warnings). Its height follows an estimate of its
+%   content, its rows, notice and note at the width of the card, and it scrolls when its
+%   content is taller. Under it, after a line on what a group is, the table of the selected
+%   design of each group of the result (such as the planet counts): its tooth counts, modules, ratio and mass, the
+%   row of the design selected within the limits highlighted; a group without a design
+%   gives the reason in its state (gbd.report.emptyGroupText). A design is described by
+%   its architecture in the catalog of the run (res.catalog, gbd.arch.byCode). Under the
+%   table the warnings of the result (gbd.report.designWarnings) in a
+%   gbd.tools.WarningTable, a card each, naming its field by its label and typeset symbol;
+%   a click on a card shows that field on the Engine and mission page (goToInput), a card
+%   without a field does nothing. Last the coverage of the design tools
+%   (gbd.report.designCoverage) in a gbd.tools.CoverageTable. The page scrolls.
+%
+%   Besides the methods of gbd.tools.Page:
+%     render(P, res, stale)   the card and the table of res ([] for none), the card's
+%                             badge stale when stale
+%     relabel(P)              both in the language of the interface
+%     designChanged(P)        the card's badge follows the staleness of the result
+%                             (designStale)
+%     t = summaryTable(P)     the data of the table, one row per group of the result
+%                             (columns group, teeth, modules, i, mass, state; text in
+%                             the format of the language)
+%     c = warningRows(P)      the texts of the warnings shown (gbd.tools.WarningTable)
+%     c = coverageRows(P)     the cells of the coverage shown (gbd.tools.CoverageTable)
+
+    properties (SetAccess = private)
+        ResultCard              % uihtml: the card of the selected design
+        SummaryTable            % the selected design of each group (planet count)
+        WarningTable            % gbd.tools.WarningTable: the warnings of the result
+        CoverageTable           % gbd.tools.CoverageTable: the coverage of the design tools
+    end
+
+    properties (Access = private)
+        Res = []                % the result shown, [] for none
+        Stale = false           % its inputs changed after its run
+    end
+
+    properties (Constant, Access = private)
+        BG = [0.957 0.965 0.976]    % the background of the window (#f4f6f9)
+    end
+
+    methods
+        function P = ResultPage(parent, ctx)
+            P@gbd.tools.Page(parent, ctx, 'design.result');
+            g = uigridlayout(parent, [8 1], 'RowHeight', {104, 'fit', 'fit', 170, 'fit', 'fit', 'fit', 'fit'}, ...
+                'Padding', [14 12 14 14], 'RowSpacing', 8, 'BackgroundColor', P.BG, ...
+                'Scrollable', 'on');                % showCard sets row 1, the warnings and
+                                                    % the coverage their own rows
+            P.ResultCard = uihtml(g);
+            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', P.INK);
+            bindText(P, title, 'Text', 'ui_table_title');
+            about = uilabel(g, 'FontSize', 12.5, 'WordWrap', 'on', 'FontColor', P.MUTED);
+            bindText(P, about, 'Text', 'ui_card_groups');
+            P.SummaryTable = uitable(g, 'RowName', {}, 'FontSize', 13, 'Data', summaryRows([], 'tr'), ...
+                'ColumnWidth', {100, 'auto', 'auto', 80, 90, 'auto'});
+            bind(P, P.SummaryTable, 'ColumnName', @(lang) cellfun(@(id) gbd.ui.str(id, lang), ...
+                {'ui_col_group', 'ui_col_teeth', 'ui_col_modules', 'ui_col_i', 'ui_col_mass', ...
+                'ui_col_state'}, 'UniformOutput', false));
+            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', P.INK);
+            bindText(P, title, 'Text', 'design_result_warnings');
+            P.WarningTable = gbd.tools.WarningTable(g, @(field) warningClicked(P, field));
+            title = uilabel(g, 'FontSize', 14, 'FontWeight', 'bold', 'FontColor', P.INK);
+            bindText(P, title, 'Text', 'design_result_coverage');
+            P.CoverageTable = gbd.tools.CoverageTable(g);
+            render(P, [], false);
+        end
+
+        function render(P, res, stale)
+            P.Res = res;
+            P.Stale = stale;
+            showCard(P);
+            showTable(P);
+            showNotes(P);
+        end
+
+        function relabel(P)
+            relabel@gbd.tools.Page(P);
+            showTable(P);
+            showCard(P);
+            showNotes(P);
+        end
+
+        function designChanged(P)
+            % The result went stale (or came, or went): the badge of the card follows.
+            P.Stale = designStale(P.Ctx);
+            showCard(P);
+        end
+
+        function t = summaryTable(P)
+            t = P.SummaryTable.Data;
+        end
+
+        function c = warningRows(P)
+            c = rows(P.WarningTable);
+        end
+
+        function c = coverageRows(P)
+            c = rows(P.CoverageTable);
+        end
+    end
+
+    methods (Access = private)
+        function showCard(P)
+            % The card of the result shown, its height following its content
+            % (cardHeight).
+            res = P.Res;
+            lang = language(P.Ctx);
+            % the notice of gbd.lib.studyNotice: the study's fixed assumptions when the
+            % case leaves the T700 study; the CS 23 sentence of an MTOW_kg above
+            % 8,618 kg is the warning table's (cs23_mtow), so the page shows it once
+            notice = '';
+            if ~isempty(res) && ~isempty(res.trace)
+                notice = gbd.lib.studyNotice(res.params, res.arch, lang, false);
+            end
+            rows = cell(0, 2);
+            kind = 'muted';
+            if isempty(res)
+                [title, badge, note] = deal(gbd.ui.str('ui_card_none_title', lang), {}, ...
+                    gbd.ui.str('ui_card_none_note', lang));
+            else
+                badge = {gbd.ui.str('ui_badge_current', lang), 'ok'};
+                if P.Stale
+                    badge = {gbd.ui.str('ui_badge_stale', lang), 'warn'};
+                elseif ~res.ok
+                    badge = {gbd.ui.str('ui_badge_failed', lang), 'fail'};
+                end
+                if res.ok
+                    % the lines of the selected design: those before the first heading
+                    [~, rows] = gbd.report.summaryText(res, lang);
+                    heading = find(cellfun(@isempty, rows(:, 2)), 1);
+                    if ~isempty(heading)
+                        rows = rows(1:heading - 1, :);
+                    end
+                    [title, note] = deal(gbd.ui.str('ui_card_title', lang), gbd.ui.str('ui_card_note', lang));
+                    ring = gbd.report.ringText(res, lang);
+                    if ~isempty(ring)
+                        note = [ring newline note];
+                    end
+                    mass = gbd.report.massText(res, lang);
+                    if ~isempty(mass)
+                        rows(end + 1, :) = mass.row;
+                        note = [note newline newline strrep(mass.note, newline, [newline newline])];
+                    end
+                else
+                    [title, note, kind] = deal(gbd.ui.str('ui_card_fail_title', lang), ...
+                        res.(messageField(lang)), 'fail');
+                end
+            end
+            grid = P.ResultCard.Parent;
+            height = cardHeight(P.ResultCard.Position(3), rows, notice, note, strcmp(kind, 'fail'));
+            if ~isequal(grid.RowHeight{1}, height)
+                grid.RowHeight{1} = height;
+            end
+            setIf(P.ResultCard, 'HTMLSource', gbd.ui.cardHtml('Title', title, 'Badge', badge, ...
+                'Rows', rows, 'Notice', notice, 'Note', note, 'NoteKind', kind));
+        end
+
+        function showNotes(P)
+            % The warnings of the result shown and the coverage of the design tools, in
+            % the language of the interface.
+            lang = language(P.Ctx);
+            update(P.WarningTable, gbd.report.designWarnings(P.Res), lang, @(id) fieldLabel(id, lang), ...
+                ~isempty(P.Res));
+            update(P.CoverageTable, gbd.report.designCoverage(), lang);
+        end
+
+        function warningClicked(P, field)
+            % A warning's card clicked: its field shown on the Engine and mission page;
+            % nothing for a warning without a field.
+            if ~isempty(field)
+                goToInput(P.Ctx, field);
+            end
+        end
+
+        function showTable(P)
+            % The table of the result shown in the language of the interface, the row of
+            % the selected design highlighted.
+            lang = language(P.Ctx);
+            t = P.SummaryTable;
+            t.Data = summaryRows(P.Res, lang);
+            removeStyle(t);
+            k = find(t.Data.state == string(gbd.ui.str('ui_row_selected', lang)));
+            if ~isempty(k)
+                addStyle(t, uistyle('BackgroundColor', [0.890 0.965 0.918], 'FontColor', P.GREEN, ...
+                    'FontWeight', 'bold'), 'row', k);
+            end
+        end
+    end
+
+    methods
+        function B = document(P)
+            % The report of the design result.
+            B = [];
+            if isempty(exportWhy(P))
+                B = gbd.report.pages.result(designResult(P.Ctx));
+            end
+        end
+
+        function D = datasets(P)
+            % Its numbers.
+            D = [];
+            if isempty(exportWhy(P))
+                [~, D] = gbd.report.pages.result(designResult(P.Ctx));
+            end
+        end
+
+        function id = exportWhy(P)
+            % Why there is nothing to write now; '' when there is.
+            id = designWhy(P, true);
+        end
+    end
+end
+
+% ================================================================ local functions
+
+function t = summaryRows(res, lang)
+% The summary table: one row per group of the result (R.groups, such as the planet
+% counts), the design selected within the limits (R.best_N) described by its
+% architecture (gbd.arch.catalog) in the format of lang, the selected one (R.best)
+% marked; a group without one gives the reason in its state (gbd.report.emptyGroupText).
+% Empty without a successful run.
+names = {'group', 'teeth', 'modules', 'i', 'mass', 'state'};
+t = table('Size', [0 numel(names)], 'VariableTypes', repmat({'string'}, 1, numel(names)), ...
+    'VariableNames', names);
+if isempty(res) || ~res.ok
+    return
+end
+R = res.R;
+a = gbd.arch.byCode(res.catalog, res.arch);
+for j = 1:numel(R.groups)
+    L = R.best_N{j};
+    if isempty(L)
+        row = {R.groups(j).label, "", "", "", "", gbd.report.emptyGroupText(R, j, lang)};
+    else
+        d = a.describe(L, lang);
+        state = "";
+        if isequaln(L, R.best)
+            state = gbd.ui.str('ui_row_selected', lang);
+        end
+        row = {R.groups(j).label, d.teeth, d.modules, gbd.ui.fmt(d.ratio, lang, 'Decimals', 3), ...
+            gbd.ui.fmt(L.mass.total, lang, 'Decimals', 2), state};
+    end
+    t(end + 1, :) = cellfun(@(x) string(gbd.ui.prose(x, 'plain')), row, 'UniformOutput', false); %#ok<AGROW>
+end
+end
+
+function h = cardHeight(width, rows, notice, note, fail)
+% The height [pixels] of a card of gbd.ui.cardHtml in a component of the given width,
+% estimated from its content: the paddings of the page (2 + 8) and the card (2 x 14)
+% and the heading (22); each row (13 px text, 17.3 px a line, 7 px of padding above and
+% below it and a 1 px border) with the lines its name and value take at about 7 pixels
+% a character over the text width of the card, the component's less the paddings of
+% the page and the card (2 x (3 + 18)); the notice (12 px text at a line height of 1.45,
+% 17.4 px a line, in a box with 8 px of padding above and below and 10 px at each side,
+% 10 px of margin above it) and the note (the same text, 10 px of margin above it; in
+% the same box when fail, the message of a failed run), each line of them (the note
+% keeps its line breaks) at about 6.3 pixels a character; and a few pixels of slack.
+% A text longer than its estimate scrolls in the card (gbd.ui.cardHtml).
+inner = max(width - 2 * (3 + 18), 200);
+h = 2 + 8 + 2 * 14 + 22;
+for k = 1:size(rows, 1)
+    h = h + 15 + 17.3 * textLines([rows{k, 1} '  ' rows{k, 2}], 7, inner);
+end
+if ~isempty(notice)
+    h = h + 10 + 16 + 17.4 * textLines(notice, 6.3, inner - 20);
+end
+if ~isempty(note)
+    h = h + 10 + 16 * fail + 17.4 * textLines(note, 6.3, inner - 20 * fail);
+end
+h = ceil(h + 6);
+end
+
+function n = textLines(s, perChar, width)
+% The lines the text s takes at perChar pixels a character over width pixels: each of
+% its own lines (it keeps its line breaks) at least one.
+n = sum(max(1, ceil(perChar * strlength(splitlines(string(s))) / width)));
+end
+
+function s = fieldLabel(id, lang)
+% The label of design input id in lang (gbd.params.definitions) with its symbol in
+% parentheses where it has one, as plain text (gbd.ui.symbolText); the id itself for an
+% id that is no input.
+persistent defs
+if isempty(defs)
+    defs = gbd.params.definitions();
+end
+d = defs(strcmp({defs.id}, id));
+if isempty(d)
+    s = id;
+    return
+end
+s = d.(['label_' lang]);
+sym = gbd.ui.symbolText(id);
+if ~isempty(sym)
+    s = [s ' (' sym ')'];
+end
+end
+
+function f = messageField(lang)
+% The field of a run result that holds its message in lang.
+if strcmp(lang, 'tr')
+    f = 'message';
+else
+    f = 'message_en';
+end
+end
+
+function setIf(h, prop, value)
+% Sets a property only when it changes (fewer redraws).
+if ~isequal(h.(prop), value)
+    h.(prop) = value;
+end
+end

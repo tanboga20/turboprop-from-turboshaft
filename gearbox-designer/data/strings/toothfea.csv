@@ -1,0 +1,182 @@
+id;tr;en
+toothfea_sec_geometry;Dişli çifti ve takım;Gear pair and tool
+toothfea_sec_load;İncelenen dişli ve yük;Gear examined and load
+toothfea_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+toothfea_in_gear;İncelenen dişli;Gear examined
+toothfea_src_gear;"Diş dibi incelenen dişli; öteki dişli yalnız kavrama oranını ve yükün yerini belirler. Varsayılan pinyon: uygulamanın varsayımı.";"The gear whose tooth root is examined; the other gear only sets the contact ratio and the place of the load. The default, the pinion, is the app's assumption."
+choice_gear_1;1: pinyon;1: pinion
+choice_gear_2;2: çark;2: gear
+toothfea_in_T1_Nm;Pinyonun torku;Torque of the pinion
+toothfea_src_T1_Nm;"Katsayısız anma torku; gerilmeleri MPa’ya çevirir, iki yöntemin farkını değiştirmez. Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).";"The nominal torque without factors; it turns the stresses into MPa and does not change the difference of the two methods. A sample value (the app's assumption: the page opens filled in)."
+toothfea_in_sR_mm;Jant kalınlığı;Rim thickness
+toothfea_src_sR_mm;Diş dibi dairesiyle dişlinin deliği arasındaki malzeme. Boşsa dişli dolu sayılır. Yalnız ince jant uyarısında kullanılır (ISO 6336-3:2019, (68)).;The material between the root circle and the bore of the gear. When empty, the gear counts as solid. Used for the thin rim warning only (ISO 6336-3:2019, (68)).
+toothfea_in_z1;Pinyonun diş sayısı;Number of teeth of the pinion
+toothfea_src_z1;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).;A sample value (the app's assumption: the page opens filled in).
+toothfea_in_z2;Çarkın diş sayısı;Number of teeth of the gear
+toothfea_src_z2;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).;A sample value (the app's assumption: the page opens filled in).
+toothfea_in_mn_mm;Normal modül;Normal module
+toothfea_src_mn_mm;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).;A sample value (the app's assumption: the page opens filled in).
+toothfea_in_alphan_deg;Normal kavrama açısı;Normal pressure angle
+toothfea_src_alphan_deg;ISO 53:1998, Tablo 2 (standart temel kremayer): kavrama açısı 20°.;ISO 53:1998, Table 2 (standard basic rack): pressure angle 20°.
+toothfea_in_beta_deg;Helis açısı;Helix angle
+toothfea_src_beta_deg;Örnek değer: tasarımın 1. kademesi 15°. Düz dişlide 0.;A sample value: the first stage of the design, 15°. Zero for a spur gear.
+toothfea_in_b_mm;Diş genişliği;Face width
+toothfea_src_b_mm;Örnek değer (uygulamanın varsayımı: sayfa dolu açılsın).;A sample value (the app's assumption: the page opens filled in).
+toothfea_in_x1;Pinyonun profil kaydırma katsayısı;Profile shift coefficient of the pinion
+toothfea_src_x1;ISO 21771-1:2024’ün işaretiyle: pozitif kaydırma dişi kalınlaştırır. Varsayılan 0: tasarımın kaydırmasız dişlileri.;With the sign of ISO 21771-1:2024: a positive shift thickens the tooth. The default 0: the unshifted gears of the design.
+toothfea_in_x2;Çarkın profil kaydırma katsayısı;Profile shift coefficient of the gear
+toothfea_src_x2;ISO 21771-1:2024’ün işaretiyle. Varsayılan 0: tasarımın kaydırmasız dişlileri.;With the sign of ISO 21771-1:2024. The default 0: the unshifted gears of the design.
+toothfea_in_aw_mm;Çalışma merkez mesafesi;Working centre distance
+toothfea_src_aw_mm;Boşsa kaydırmalardan hesaplanır (ISO 21771-1:2024, (65), (66)).;When empty, it follows from the shifts (ISO 21771-1:2024, (65), (66)).
+toothfea_in_da1_mm;Pinyonun uç çapı;Tip diameter of the pinion
+toothfea_src_da1_mm;Boşsa kısaltmasız uç çapı d + 2 mₙ (haP* + x) (ISO 21771-1:2024, (36)).;When empty, the tip diameter without tip shortening, d + 2 mₙ (haP* + x) (ISO 21771-1:2024, (36)).
+toothfea_in_da2_mm;Çarkın uç çapı;Tip diameter of the gear
+toothfea_src_da2_mm;Boşsa kısaltmasız uç çapı d + 2 mₙ (haP* + x) (ISO 21771-1:2024, (36)).;When empty, the tip diameter without tip shortening, d + 2 mₙ (haP* + x) (ISO 21771-1:2024, (36)).
+toothfea_in_haP;Temel kremayerin diş başı yüksekliği;Addendum of the basic rack
+toothfea_src_haP;ISO 53:1998, Tablo 2 (standart temel kremayer): 1 modül.;ISO 53:1998, Table 2 (standard basic rack): 1 module.
+toothfea_in_hfP;Temel kremayerin diş dibi yüksekliği;Dedendum of the basic rack
+toothfea_src_hfP;ISO 53:1998, Tablo 2 (standart temel kremayer): 1,25 modül.;ISO 53:1998, Table 2 (standard basic rack): 1.25 modules.
+toothfea_in_rhofP;Temel kremayerin diş dibi yuvarlatma yarıçapı;Root fillet radius of the basic rack
+toothfea_src_rhofP;ISO 53:1998, Tablo 2 (standart temel kremayer): 0,38 modül. Dişin dibindeki kavisi kesen takım ucunun yuvarlatması: çentiği en çok bu değer belirler.;ISO 53:1998, Table 2 (standard basic rack): 0.38 modules. The rounding of the tool tip that cuts the root fillet: this value sets the notch most.
+toothfea_r_sF0_iso;Diş dibi gerilmesi, ISO 6336-3;Tooth root stress, ISO 6336-3
+toothfea_m_sF0_iso;"Ft/(b mₙ) · YF YS/fε; K katsayıları, fε, Yβ, YB ve YDT dışarıda (iki yöntemde de aynı çarpanlar)";"Ft/(b mₙ) · YF YS/fε; the K factors, fε, Yβ, YB and YDT stay outside (the same multipliers in both methods)"
+toothfea_r_sF0_fea;Diş dibi gerilmesi, FEA;Tooth root stress, FEA
+toothfea_m_sF0_fea;"Yüklü yanın diş dibi kavisindeki en büyük asal gerilme, en ince ağda; aynı katsayılar dışarıda";"The largest principal stress on the fillet of the loaded side, on the finest mesh; the same factors stay outside"
+toothfea_r_difference;FEA’nın ISO’dan farkı;Difference of the FEA from ISO
+toothfea_m_difference;100 (FEA/ISO − 1): eksi ise ISO güvenli yanda;100 (FEA/ISO − 1): below zero ISO is on the safe side
+toothfea_r_Y_iso;Diş biçimi ve çentik çarpanı, ISO 6336-3;Tooth form and notch multiplier, ISO 6336-3
+toothfea_m_Y_iso;YF YS/fε: gerilme bölü Ft/(b mₙ);YF YS/fε: the stress over Ft/(b mₙ)
+toothfea_r_Y_F;Diş form katsayısı;Tooth form factor
+toothfea_m_Y_F;(6 hFe/mₙ cos αFen)/((sFn/mₙ)² cos αn): 30° kesitindeki eğilme;(6 hFe/mₙ cos αFen)/((sFn/mₙ)² cos αn): the bending of the 30° section
+toothfea_r_Y_S;Gerilme düzeltme katsayısı;Stress correction factor
+toothfea_m_Y_S;(1,2 + 0,13 L) qs^(1/(1,21 + 2,3/L)), L = sFn/hFe: kavisin çentik etkisi;(1.2 + 0.13 L) qs^(1/(1.21 + 2.3/L)), L = sFn/hFe: the notch effect of the fillet
+toothfea_r_Y_fea;Diş biçimi ve çentik çarpanı, FEA;Tooth form and notch multiplier, FEA
+toothfea_m_Y_fea;en büyük σ1 bölü Ft/(b mₙ);the largest σ1 over Ft/(b mₙ)
+toothfea_r_angle;En büyük gerilmenin teğet açısı;Tangent angle of the largest stress
+toothfea_m_angle;"Kavisin o noktadaki teğeti ile dişin ekseni arasında; ISO kritik kesiti 30°’de alır";"Between the fillet’s tangent at that point and the tooth’s centre line; ISO takes its critical section at 30°"
+toothfea_r_z_n;Sanal diş sayısı;Virtual number of teeth
+toothfea_m_z_n;z/(cos²βb cos β);z/(cos²βb cos β)
+toothfea_r_eps_alpha;Kavrama oranı;Transverse contact ratio
+toothfea_m_eps_alpha;"Uç çapları ve çalışma merkez mesafesinden; yükün diş üstündeki yerini belirler";"From the tip diameters and the working centre distance; it sets the place of the load on the tooth"
+toothfea_r_s_Fn;Diş dibi kritik kesit kalınlığı;Tooth root normal chord
+toothfea_m_s_Fn;30° teğetlerinin değme noktaları arasında;between the contact points of the 30° tangents
+toothfea_r_rho_F;Kritik kesitteki diş dibi yuvarlatma yarıçapı;Root fillet radius at the critical section
+toothfea_m_rho_F;Takım ucunun bıraktığı trokoidin yarıçapı;The radius of the trochoid the tool tip leaves
+toothfea_r_q_s;Çentik parametresi;Notch parameter
+toothfea_m_q_s;sFn/(2 ρF): büyüdükçe çentik keskinleşir;sFn/(2 ρF): the larger, the sharper the notch
+toothfea_r_h_Fe;Eğilme momenti kolu;Bending moment arm
+toothfea_m_h_Fe;Yük tek çift kavramanın dış noktasında;Load at the outer point of single pair contact
+toothfea_r_f_eps;Yük dağılımı etki katsayısı;Load distribution influence factor
+toothfea_m_f_eps;Bilgi için: karşılaştırmanın dışında;For information: outside the comparison
+toothfea_r_F_t;Teğetsel kuvvet;Tangential force
+toothfea_m_F_t;2000 T1/d1;2000 T1/d1
+toothfea_r_convergence;Son iki ağın farkı;Difference of the last two meshes
+toothfea_m_convergence;Kavis yarıçapı kadar bir boya 12 ve 24 eleman düşen ağların gerilmeleri arasında;Between the stresses of the meshes with 12 and 24 elements on a length of the fillet radius
+toothfea_r_nodes;En ince ağın düğüm sayısı;Nodes of the finest mesh
+toothfea_m_nodes;Kuadratik üçgen elemanlar;Quadratic triangles
+toothfea_chk_root_difference;İki yöntemin farkı;Difference of the two methods
+toothfea_chk_mesh_convergence;Ağın yakınsaması;Convergence of the mesh
+toothfea_headline;FEA’nın ISO 6336-3’ten farkı;Difference of the FEA from ISO 6336-3
+toothfea_summary_lower;%s: ISO 6336-3 %s MPa, FEA %s MPa. İki yöntem %%%s farkla, FEA daha düşük.;%s: ISO 6336-3 %s MPa, FEA %s MPa. The two methods differ by %s %%, the FEA is lower.
+toothfea_summary_higher;%s: ISO 6336-3 %s MPa, FEA %s MPa. İki yöntem %%%s farkla, FEA daha yüksek.;%s: ISO 6336-3 %s MPa, FEA %s MPa. The two methods differ by %s %%, the FEA is higher.
+toothfea_summary_iso;%s: ISO 6336-3 %s MPa. FEA değeri yok: %s;%s: ISO 6336-3 %s MPa. No FEA value: %s
+toothfea_summary_none;Karşılaştırma yapılamadı: %s;The comparison could not be made: %s
+toothfea_gear1;Pinyon;The pinion
+toothfea_gear2;Çark;The gear
+toothfea_set;%s, %s (z = %s);%s, %s (z = %s)
+toothfea_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+toothfea_reason_pair;Bu iki dişli birlikte çalışmaz: uyarıya bakın.;These two gears do not run together: see the warning.
+toothfea_reason_model;Bu dişin modeli kurulamadı: uyarıya bakın.;The model of this tooth could not be built: see the warning.
+toothfea_aw_msg;Bu çalışma merkez mesafesinde çalışma kavrama açısı yok: dişliler birbirine giriyor.;There is no working pressure angle at this working centre distance: the gears run into each other.
+toothfea_aw_action;%s: artırın, %s mm’den büyük olmalı.;%s: increase it to more than %s mm.
+toothfea_xsum_msg;Kaydırma toplamı çok küçük: bu çiftin çalışma kavrama açısı yok.;The shift sum is too small: this pair has no working pressure angle.
+toothfea_xsum_action;%s: kaydırmayı artırın, x1 + x2 en az %s olmalı.;%s: increase the shift, x1 + x2 must be at least %s.
+toothfea_eps_msg;Kavrama oranı %s, 1’in altında: kavrama sürekli değil, yükün yeri tanımsız ve ISO 6336 uygulanmaz.;The transverse contact ratio is %s, below 1: the mesh is not continuous, the place of the load is not defined and ISO 6336 does not apply.
+toothfea_eps_action;%s: artırın, ya da %s olarak en az %s mm girin.;%s: increase it, or enter %s of at least %s mm.
+toothfea_eps_msg_given;Kavrama oranı %s, 1’in altında: kavrama sürekli değil, yükün yeri tanımsız ve ISO 6336 uygulanmaz.;The transverse contact ratio is %s, below 1: the mesh is not continuous, the place of the load is not defined and ISO 6336 does not apply.
+toothfea_eps_action_given;%s: artırın, en az %s mm.;%s: increase it to at least %s mm.
+toothfea_eps_msg_apart;Kavrama oranı %s, 1’in altında: dişliler birbirinden uzak, kavrama sürekli değil ve ISO 6336 uygulanmaz.;The transverse contact ratio is %s, below 1: the gears are too far apart, the mesh is not continuous and ISO 6336 does not apply.
+toothfea_eps_action_apart;"%s: azaltın; bu kaydırmalarla dişlerin boşluksuz oturduğu mesafe %s mm.";"%s: decrease it; with these shifts the teeth fit without backlash at %s mm."
+toothfea_tool_msg;Takımın ucu bu ölçülerle çizilemez: iki yanın yuvarlatması diş boşluğunun ortasında çakışıyor.;The tip of the tool cannot be drawn with these dimensions: the roundings of its two sides overlap in the middle of the tooth space.
+toothfea_tool_action;%s: azaltın, en çok %s.;%s: decrease it to at most %s.
+toothfea_tip_msg;%s: dişin ucu sivri ya da 0,05 modülden ince, model kurulmaz.;%s: the tip of the tooth is pointed or thinner than 0.05 modules, the model is not built.
+toothfea_tip_action;%s: kaydırmayı azaltın, ya da en çok %s mm’lik bir uç çapı girin.;%s: decrease the shift, or enter a tip diameter of at most %s mm.
+toothfea_tip_msg_given;%s: dişin ucu sivri ya da 0,05 modülden ince, model kurulmaz.;%s: the tip of the tooth is pointed or thinner than 0.05 modules, the model is not built.
+toothfea_tip_action_given;%s: azaltın, en çok %s mm.;%s: decrease it to at most %s mm.
+toothfea_no_flank_msg;%s: yük, diş dibi kavisinin üstünde ya da hemen yanında etkirdi (alttan kesilme ya da çok alçak yük noktası). Model kurulmaz, çünkü yükün altındaki ezilme diş dibi gerilmesine karışırdı.;%s: the load would act on the root fillet or right beside it (undercut, or a load point that lies too low). The model is not built: the crushing under the load would mix with the root stress.
+toothfea_no_flank_action;"%s: artırın, alttan kesilmesiz en küçük değer %s; ya da diş sayısını artırın.";"%s: increase it, the least value without undercut is %s; or increase the number of teeth."
+toothfea_no_flank_msg_tip;%s: yük, diş dibi kavisinin üstünde ya da hemen yanında etkirdi (alttan kesilme ya da çok alçak yük noktası). Model kurulmaz, çünkü yükün altındaki ezilme diş dibi gerilmesine karışırdı.;%s: the load would act on the root fillet or right beside it (undercut, or a load point that lies too low). The model is not built: the crushing under the load would mix with the root stress.
+toothfea_no_flank_action_tip;%s: artırın, %s mm’den büyük olmalı.;%s: increase it to more than %s mm.
+toothfea_no_flank_msg_long;%s: yük, diş dibi kavisinin üstünde ya da hemen yanında etkirdi (alttan kesilme ya da çok alçak yük noktası). Model kurulmaz, çünkü yükün altındaki ezilme diş dibi gerilmesine karışırdı.;%s: the load would act on the root fillet or right beside it (undercut, or a load point that lies too low). The model is not built: the crushing under the load would mix with the root stress.
+toothfea_no_flank_action_long;%s: azaltın (kavrama kısalır ve yük noktası yükselir).;%s: decrease it (the path of contact gets shorter and the load point rises).
+toothfea_mesh_msg;%s: sonlu eleman modelinin %s adımı başarısız oldu (%s).;%s: the step %s of the finite element model failed (%s).
+toothfea_mesh_action;"%s: artırın; daha yumuşak bir kavis daha kolay ağlanır.";"%s: increase it; a smoother fillet is easier to mesh."
+toothfea_mesh_msg_tip;%s: sonlu eleman modelinin %s adımı başarısız oldu (%s).;%s: the step %s of the finite element model failed (%s).
+toothfea_mesh_action_tip;"%s: azaltın; daha kalın bir uç daha kolay ağlanır.";"%s: decrease it; a thicker tip is easier to mesh."
+toothfea_step_geometry;geometri;“geometry”
+toothfea_step_mesh;ağ;“mesh”
+toothfea_undercut_msg;"%s alttan kesiliyor: kaydırma %s, alttan kesilmesiz en küçük kaydırma %s. Model kesilmiş dişi çizer; gerçek kavrama oranı ise hesaplanandan küçüktür ve yük iki yöntemin aldığından yukarıda etkir.";%s is undercut: shift %s, least shift without undercut %s. The model draws the tooth as cut, but the real contact ratio is smaller than the calculated one and the load acts higher than both methods take it.
+toothfea_undercut_action;%s: kaydırmayı artırın, en az %s, ya da diş sayısını artırın.;%s: increase the shift to at least %s, or increase the number of teeth.
+toothfea_notch_msg;"ISO’nun YS bağıntısı 1 ≤ qs < 8 için geçerli; bu dişte qs = %s, çentik çok keskin. ISO değeri yok.";"The YS relation of ISO holds for 1 ≤ qs < 8; this tooth has qs = %s, too sharp a notch. There is no ISO value."
+toothfea_notch_action;%s: artırın (daha yumuşak bir kavis).;%s: increase it (a smoother fillet).
+toothfea_notch_msg_blunt;ISO’nun kritik kesiti ya da YS bağıntısı bu dişte geçerli değil (qs < 1 ya da 30° teğeti yok). ISO değeri yok.;The critical section or the YS relation of ISO does not hold for this tooth (qs < 1 or no 30° tangent). There is no ISO value.
+toothfea_notch_action_blunt;"%s: artırın; alttan kesilmesiz en küçük değer %s.";"%s: increase it; the least value without undercut is %s."
+toothfea_difference_msg;ISO’nun gerilmesi yüksek: FEA %%%s daha düşük, yani ISO güvenli yanda. Uygulamanın kendi taramasında bu fark pozitif kaydırmayla ve büyük kavrama açısıyla büyüdü.;The stress of ISO is higher: the FEA is %s %% lower, so ISO is on the safe side. In the app’s own scan this difference grew with a positive shift and with a larger pressure angle.
+toothfea_difference_action;Dayanımı ISO değeriyle değerlendirmeyi sürdürün, tasarımı değiştirmeniz gerekmez. İki yöntemi yaklaştırmak isterseniz %s: azaltın (en az %s).;"Keep rating the strength with the ISO value; the design need not change. To bring the two methods closer, %s: decrease it (at least %s)."
+toothfea_difference_msg_keep;ISO’nun gerilmesi yüksek: FEA %%%s daha düşük, yani ISO güvenli yanda.;The stress of ISO is higher: the FEA is %s %% lower, so ISO is on the safe side.
+toothfea_difference_action_keep;Dayanımı ISO değeriyle değerlendirmeyi sürdürün, %s değerini değiştirmeniz gerekmez.;"Keep rating the strength with the ISO value; %s need not change."
+toothfea_difference_msg_fea;FEA’nın gerilmesi %%%s daha yüksek: ISO bu dişte güvenli yanda değil. Uygulamanın kendi taramasında bu, negatif kaydırmalı küçük dişlerde ve yükün diş dibine yakın etkidiği uzun dişlerde görüldü.;The stress of the FEA is %s %% higher: ISO is not on the safe side for this tooth. In the app’s own scan this happened with small gears of negative shift and with long teeth, where the load acts close to the root.
+toothfea_difference_action_fea;Dişli çifti sayfasındaki SF’yi %s ile çarpın (ISO/FEA). Sonuç SF,min’in altındaysa %s: artırın, ya da %s: artırın.;Multiply the SF of the gear pair page by %s (ISO/FEA). If the result is below SF,min, %s: increase it, or %s: increase it.
+toothfea_convergence_msg;Ağ yakınsamadı: son iki ağ %%%s farklı, sınır %%%s. FEA değerine güvenmeyin.;The mesh has not converged: the last two meshes differ by %s %%, the limit is %s %%. Do not rely on the FEA value.
+toothfea_convergence_action;"%s: artırın, en çok %s; daha yumuşak bir kavis aynı ağla daha iyi çözülür.";"%s: increase it, at most %s; the same mesh resolves a smoother fillet better."
+toothfea_thin_rim_msg;"İnce jant: jant kalınlığı diş yüksekliğinin %s katı, 1,2’nin altında. Sayfadaki iki gerilme de dolu dişlinindir; ISO 6336-3 bu jantta gerilmeyi YB = %s ile çarpar.";"Thin rim: the rim is %s tooth depths thick, below 1.2. Both stresses of the page are those of a solid gear; ISO 6336-3 multiplies the stress by YB = %s at this rim."
+toothfea_thin_rim_action;"%s: artırın, en az %s mm; ya da iki gerilmeyi de YB ile çarpın.";"%s: increase it to at least %s mm; or multiply both stresses by YB."
+toothfea_thin_rim_msg_least;"Çok ince jant: jant kalınlığı diş yüksekliğinin %s katı. ISO 6336-3, 0,5 ve altından kaçınılmasını ister ve YB vermez; kırık janttan geçebilir. Sayfadaki iki gerilme de dolu dişlinindir.";"Very thin rim: the rim is %s tooth depths thick. ISO 6336-3 asks to avoid 0.5 and below and gives no YB; a crack may run through the rim. Both stresses of the page are those of a solid gear."
+toothfea_thin_rim_action_least;%s: artırın, en az %s mm.;%s: increase it to at least %s mm.
+toothfea_fig_map;Gerilme haritası;Stress map
+toothfea_fig_color;En büyük asal gerilme σ₁ [MPa];First principal stress σ₁ [MPa]
+toothfea_fig_section;ISO’nun kesiti (30°);Section of ISO (30°)
+toothfea_fig_max;En büyük gerilme (FEA);Largest stress (FEA)
+toothfea_fig_load;Yük;Load
+toothfea_fig_convergence;Yakınsama;Convergence
+toothfea_fig_fea;FEA;FEA
+toothfea_fig_iso;ISO 6336-3;ISO 6336-3
+toothfea_fig_levels;Kavis yarıçapı başına eleman (düğüm sayısı);Elements per fillet radius (number of nodes)
+toothfea_fig_tick;%s (%s);%s (%s)
+toothfea_fig_stress;Diş dibi gerilmesi [MPa];Tooth root stress [MPa]
+toothfea_howto_1;"Bu sayfa aynı dişin dibindeki gerilmeyi iki yolla bulur: ISO 6336-3 B yönteminin katsayılarıyla ve sonlu elemanlarla (FEA). Tasarımı değiştirmez; Dişli çifti sayfasındaki dayanımın dayandığı gerilmeyi ikinci bir gözle inceler.";"This page finds the stress at the root of the same tooth in two ways: by the factors of Method B of ISO 6336-3 and by finite elements (FEA). It does not change the design; it takes a second look at the stress behind the strength on the gear pair page."
+toothfea_howto_2;"Çifti, takımı ve incelenen dişliyi girin, Hesapla’ya basın. Tasarımdan al, tasarımın dış dişlilerini tek tek sunar. FEA birkaç saniye sürer ve Partial Differential Equation Toolbox ister; o yoksa yalnız ISO değeri çıkar.";"Enter the pair, the tool and the gear examined and press Compute. Take from the design offers the external gears of the design one by one. The FEA takes a few seconds and needs the Partial Differential Equation Toolbox; without it only the ISO value comes out."
+toothfea_howto_3;Model, dişlinin üç dişli bir dilimidir. Ortadaki dişe yandan kuvvet uygulanır: diş bir konsol kiriş gibi eğilir, yükün geldiği yanın dibi çekilir, öteki yan basılır. Dilimin kesilen kenarları sabittir.;The model is a slice of the gear with three teeth. A force acts on the side of the middle tooth: the tooth bends like a cantilever, the root on the loaded side is pulled and the other side is pressed. The cut edges of the slice are fixed.
+toothfea_howto_4;"Gerilme haritasında renk çekme gerilmesidir: koyu bölgede çekme yoktur, en açık renk en büyük gerilmedir. Yorulma çatlağı kırmızı halkanın olduğu yerde başlar. Kesikli çizgi ISO’nun baktığı kesittir; halkanın çizginin biraz altında kalması olağandır.";"On the stress map the colour is the tensile stress: there is no tension in the dark region and the lightest colour is the largest stress. A fatigue crack starts at the red ring. The dashed line is the section ISO looks at; it is normal for the ring to lie a little below the line."
+toothfea_howto_5;Fark eksiyse FEA daha düşüktür ve ISO güvenli yandadır. Artıysa FEA daha yüksektir. %10’a kadar bir fark, iki yöntemin bu dişte aynı şeyi söylediği anlamına gelir: ISO gerilmesiyle çalışmayı sürdürün.;"Below zero the FEA is lower and ISO is on the safe side; above zero the FEA is higher. A difference of up to 10 % means that the two methods say the same about this tooth: keep working with the ISO stress."
+toothfea_howto_6;Fark %10’u aşarsa uyarı hangi yöntemin yüksek kaldığını, nedenini ve ne yapılacağını yazar. FEA yüksekse dayanımı onunla değerlendirin.;When the difference exceeds 10 %, the warning says which method is higher, why, and what to do. When the FEA is higher, rate the strength with it.
+toothfea_howto_7;Yakınsama çizimi FEA’nın kendi hatasını gösterir: ağ inceldikçe değer yerinde duruyorsa sonuç ağdan değil dişten gelir. Son iki ağ %2’den çok ayrılırsa FEA değerine güvenmeyin.;The convergence drawing shows the FEA’s own error: when the value stays in place as the mesh gets finer, the result comes from the tooth and not from the mesh. When the last two meshes differ by more than 2 %, do not rely on the FEA value.
+toothfea_sources_1;"ISO 6336-3:2019, B yöntemi (6.2, 7.2): YF, YS ve fε; Dişli çifti sayfasının kullandığı hesap.";"ISO 6336-3:2019, Method B (6.2, 7.2): YF, YS and fε; the calculation the gear pair page uses."
+toothfea_sources_2;"Geometri: ISO 21771-1:2024; temel kremayer ISO 53:1998, Tablo 2.";"Geometry: ISO 21771-1:2024; basic rack ISO 53:1998, Table 2."
+toothfea_sources_3;FEA: MATLAB Partial Differential Equation Toolbox (düzlem şekil değiştirme, kuadratik üçgenler).;FEA: MATLAB Partial Differential Equation Toolbox (plane strain, quadratic triangles).
+toothfea_sources_4;Modelin kuruluşu (üç diş, düzlem şekil değiştirme, sabit yan kesitler, yük tek çift kavramanın dış noktasında, gerilmenin kavisteki en büyük değeri): Gregov, Marunić, Glažar, “Spur gear tooth root stresses according to different calculation methods”, Engineering Review 30-1 (2010) 49–61, Bölüm 4. Onların dolu dişlilerinde de ISO’nun gerilmesi FEA’nınkinden yüksektir. YB bağıntısı aynı makalenin (7) formülüdür. https://hrcak.srce.hr/file/85202 (okuma 2026-12-22).;Set-up of the model (three teeth, plane strain, fixed side cuts, the load at the outer point of single pair contact, the largest stress on the fillet): Gregov, Marunić, Glažar, “Spur gear tooth root stresses according to different calculation methods”, Engineering Review 30-1 (2010) 49–61, Section 4. In their solid gears too the stress of ISO is above that of the FEA. The YB relation is formula (7) of the same paper. https://hrcak.srce.hr/file/85202 (read 2026-12-22).
+toothfea_sources_5;"Farkın sınırı %10: uygulamanın varsayımı. Standart takımla (20°, 1,25, 0,38), 17–100 dişte ve −0,3 ile 0,3 arasındaki kaydırmalarda bu modelin farkı −%8 ile +%6 arasında kaldı; 0,5 kaydırmada −%9 ile −%11 oldu.";"The limit of the difference, 10 %: the app’s assumption. With the standard tool (20°, 1.25, 0.38), 17–100 teeth and shifts from −0.3 to 0.3 the difference of this model stayed between −8 % and +6 %; at a shift of 0.5 it was −9 % to −11 %."
+toothfea_sources_6;Yakınsamanın sınırı %2: uygulamanın varsayımı, farkın sınırının beşte biri.;The limit of the convergence, 2 %: the app’s assumption, a fifth of the limit of the difference.
+toothfea_formula_1;\sigma_{F0} = \frac{F_t}{b\,m_n}\,Y_{FS},\quad F_t = \frac{2000\,T_1}{d_1};\sigma_{F0} = \frac{F_t}{b\,m_n}\,Y_{FS},\quad F_t = \frac{2000\,T_1}{d_1}
+toothfea_formula_2;Y_{FS,ISO} = \frac{Y_F}{f_\varepsilon}\,Y_S,\quad \frac{Y_F}{f_\varepsilon} = \frac{6\,(h_{Fe}/m_n)\cos\alpha_{Fen}}{(s_{Fn}/m_n)^2\cos\alpha_n};Y_{FS,ISO} = \frac{Y_F}{f_\varepsilon}\,Y_S,\quad \frac{Y_F}{f_\varepsilon} = \frac{6\,(h_{Fe}/m_n)\cos\alpha_{Fen}}{(s_{Fn}/m_n)^2\cos\alpha_n}
+toothfea_formula_3;Y_S = (1{,}2 + 0{,}13\,L)\,q_s^{1/(1{,}21 + 2{,}3/L)},\quad L = \frac{s_{Fn}}{h_{Fe}},\quad q_s = \frac{s_{Fn}}{2\rho_F};Y_S = (1.2 + 0.13\,L)\,q_s^{1/(1.21 + 2.3/L)},\quad L = \frac{s_{Fn}}{h_{Fe}},\quad q_s = \frac{s_{Fn}}{2\rho_F}
+toothfea_formula_4;Y_{FS,FEA} = \frac{\max\sigma_1}{F_t/(b\,m_n)},\quad \sigma_1 = \frac{\sigma_x + \sigma_y}{2} + \sqrt{(\frac{\sigma_x - \sigma_y}{2})^2 + \tau_{xy}^2};Y_{FS,FEA} = \frac{\max\sigma_1}{F_t/(b\,m_n)},\quad \sigma_1 = \frac{\sigma_x + \sigma_y}{2} + \sqrt{(\frac{\sigma_x - \sigma_y}{2})^2 + \tau_{xy}^2}
+toothfea_formula_5;\frac{F_{bn}}{b} = \frac{F_t}{b\,\cos\alpha_n},\quad z_n = \frac{z}{\cos^2\beta_b\,\cos\beta};\frac{F_{bn}}{b} = \frac{F_t}{b\,\cos\alpha_n},\quad z_n = \frac{z}{\cos^2\beta_b\,\cos\beta}
+toothfea_formula_6;\Delta = 100\,(\frac{Y_{FS,FEA}}{Y_{FS,ISO}} - 1);\Delta = 100\,(\frac{Y_{FS,FEA}}{Y_{FS,ISO}} - 1)
+toothfea_formula_7;Y_B = 1{,}6\,\ln(2{,}242\,\frac{h_t}{s_R}),\quad 0{,}5 < \frac{s_R}{h_t} < 1{,}2;Y_B = 1.6\,\ln(2.242\,\frac{h_t}{s_R}),\quad 0.5 < \frac{s_R}{h_t} < 1.2
+toothfea_scope_1;"İki yöntem de aynı sanal düz dişi, aynı yükü ve aynı yük noktasını alır. Karşılaştırma bu yüzden ISO’nun kiriş formülünü ve çentik katsayısını denetler; yükü, malzemeyi ya da K katsayılarını denetlemez.";"Both methods take the same virtual spur tooth, the same load and the same load point. The comparison therefore examines the beam formula and the notch factor of ISO; it does not examine the load, the material or the K factors."
+toothfea_scope_2;K katsayıları, fε, Yβ, YB ve YDT iki yanda da aynı çarpanlardır ve gerilmelerin dışında kalır: buradaki σF0 bunlarla çarpılınca Dişli çifti sayfasının B yöntemiyle bulduğu σF çıkar.;The K factors, fε, Yβ, YB and YDT are the same multipliers on both sides and stay outside the stresses: multiplied by them, the σF0 here gives the σF the gear pair page finds by Method B.
+toothfea_scope_3;"Kavis, uçta yuvarlatılmış bir azdırma ya da kremayer takımının bıraktığı trokoiddir; protüberans, taşlama çentiği ve ölçülmüş profil yok.";"The fillet is the trochoid left by a hob or a rack type tool with a rounded tip; protuberance, a grinding notch and a measured profile are not included."
+toothfea_scope_4;"Dişli doludur: jant modelde 4 modüldür ve iç yayı sabittir. İnce jantta gerilme daha yüksektir; jant kalınlığı girilirse sayfa uyarır.";"The gear is solid: the rim of the model is 4 modules thick and its inner arc is fixed. A thin rim has a higher stress; the page warns when the rim thickness is given."
+toothfea_scope_5;Çiftin kurulabilir ve girişimsiz olduğu burada denetlenmez: önce Dişli çifti sayfasına bakın.;Whether the pair can be assembled and runs without interference is not checked here: see the gear pair page first.
+toothfea_cov_1_item;Düz dış dişli, profil kaydırmalı, alttan kesilmiş dişler dahil;External spur gears with profile shift, undercut teeth included
+toothfea_cov_2_item;Helisel dış dişli;External helical gears
+toothfea_cov_2_reason;"Normal kesitteki sanal düz diş modellenir; eğik temas çizgisinin etkisi iki yöntemde de ISO’nun Yβ’sına kalır.";"The virtual spur tooth of the normal section is modelled; the effect of the slanted contact line is left to the Yβ of ISO in both methods."
+toothfea_cov_3_item;İnce jant;Thin rim
+toothfea_cov_3_reason;"Model dolu dişlinindir; ince jant için YB ile uyarı verilir, jantın esnemesi hesaplanmaz.";"The model is that of a solid gear; a thin rim gets a warning with YB, the bending of the rim is not computed."
+toothfea_cov_4_item;Halka (iç dişli);Ring (internal gear)
+toothfea_cov_4_reason;"İç dişin kavisini pinyon biçimli bir kesici bırakır; o trokoid yok. Tasarımın planet–halka kavramaları bu yüzden listede çıkmaz.";"The fillet of an internal tooth is left by a pinion type cutter; that trochoid is not included. The planet–ring meshes of the design are therefore not in the list."
+toothfea_cov_5_item;Diş genişliğince yük dağılımı ve temas (üç boyutlu model);Load distribution along the face width and contact (a three-dimensional model)
+toothfea_cov_5_reason;Model iki boyutludur: yük genişlik boyunca eşittir. Dağılım KHβ ve KFβ ile Dişli çifti sayfasındadır.;The model is two-dimensional: the load is even along the width. The distribution is in KHβ and KFβ on the gear pair page.
+toothfea_cov_6_item;Yorulma: ters yönde eğilme, artık gerilme, yüzey durumu;Fatigue: reversed bending, residual stress, surface condition
+toothfea_cov_6_reason;"Sayfa yalnız gerilmeyi verir; dayanım Dişli çifti sayfasındadır (planetin ters eğilmesi YM ile).";"The page gives the stress only; the strength is on the gear pair page (the reversed bending of a planet by YM)."

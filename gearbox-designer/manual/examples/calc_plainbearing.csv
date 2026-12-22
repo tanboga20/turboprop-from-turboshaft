@@ -1,0 +1,12 @@
+example;input;value
+trial;D_mm;80
+trial;B_mm;40
+trial;F_N;19230
+trial;nJ_rpm;0
+trial;nB_rpm;3333
+wider;D_mm;90
+wider;B_mm;50
+wider;psi_pm;1
+wider;F_N;19230
+wider;nJ_rpm;0
+wider;nB_rpm;3333

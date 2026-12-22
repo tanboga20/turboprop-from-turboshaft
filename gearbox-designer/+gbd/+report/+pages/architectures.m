@@ -1,0 +1,49 @@
+function [B, D] = architectures(res)
+%ARCHITECTURES The report and the data of the comparison of the arrangements.
+%   [B, D] = gbd.report.pages.architectures(res) for a gbd.run result res whose screening
+%   ran: a row per arrangement (gbd.ui.architectureRows) with its mass, its efficiency or
+%   why it is out, as a document and as data sets.
+
+T = {gbd.ui.architectureRows(res, 'tr'), gbd.ui.architectureRows(res, 'en')};
+n = height(T{1});
+good = nnz(~isnan([res.candidates.mass]));
+if good == 0
+    B = start('design.arch', say('arch_lead_none'), 'finding', {say('arch_purpose_1'), say('arch_purpose_2')});
+elseif strcmp(res.mode, 'forced')
+    B = start('design.arch', say('arch_lead_forced', res.arch), 'pass', {say('arch_purpose_1'), say('arch_purpose_2')});
+else
+    best = res.candidates(strcmp({res.candidates.code}, res.arch));
+    B = start('design.arch', say('arch_lead', good, res.arch, gbd.calc.shared.short(best.mass)), 'pass', ...
+        {say('arch_purpose_1'), say('arch_purpose_2')});
+end
+keys = {'code', 'name', 'axis', 'rotation', 'status', 'rank', 'mass', 'dm', 'eta', 'label', 'reason'};
+C = cell(n, numel(keys));
+for i = 1:n
+    for j = 1:numel(keys)
+        t = {char(T{1}.(keys{j})(i)), char(T{2}.(keys{j})(i))};
+        C{i, j} = t;
+        if any(strcmp(keys{j}, {'rank', 'mass', 'dm', 'eta'}))
+            C{i, j} = gbd.ui.parseNum(t{2}, 'en');
+        end
+    end
+end
+heads = cellfun(@(k) regexprep(both(['ui_arch_col_' k]), '\s*[\[(][^\])]*[\])]$', ''), keys, 'UniformOutput', false);
+[~, D] = listed('arch_rows', say('arch_title'), say('arch_note'), heads, C, 'Units', ...
+    {'', '', '', '', '', '', 'kg', 'kg', '%', '', ''});
+b = listed('x', {'', ''}, {'', ''}, heads([1 2 5 6 7 8 9]), C(:, [1 2 5 6 7 8 9]), 'Units', ...
+    {'', '', '', '', 'kg', 'kg', '%'}, 'Widths', [8 30 20 8 12 12 10]);
+B = gbd.report.doc.add(B, 'inputs', paragraph('arch_inputs'));
+B = gbd.report.doc.add(B, 'method', {paragraph('arch_method_1'), paragraph('arch_method_2')});
+B = gbd.report.doc.add(B, 'results', {paragraph('arch_results'), b});
+why = find(cellfun(@(t) ~isempty(t{1}), C(:, 11)));
+if ~isempty(why)
+    b = listed('x', say('arch_why_title'), {'', ''}, heads([1 11]), C(why, [1 11]), 'Widths', [10 90]);
+    B = gbd.report.doc.add(B, 'results', b);
+end
+if any(strcmp(gbd.report.figures(res), 'architectures.png'))
+    B = gbd.report.doc.add(B, 'figures', drawing(res, 'architectures.png', say('fig_arch')));
+end
+B = gbd.report.doc.add(B, 'limits', paragraph('arch_limits'));
+E = res.trace(ismember({res.trace.id}, {'arch.screen', 'arch.select'}));
+B = gbd.report.doc.add(B, 'sources', referenceList(E));
+end

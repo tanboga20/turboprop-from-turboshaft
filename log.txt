@@ -1,0 +1,883 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running NotationTest
+....
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/cadjob.csv cadjob_howto_run (tr): 2. Bu klasördeki run_all.bat dosyasını çift tıkla. Dosya betikleri geçici bir klasöre kopyalar, sırayla çalıştırır ve sonuçları bu klasöre geri getirir.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'run_all.bat'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 240
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/cadjob.csv cadjob_howto_run (en): 2. Double-click run_all.bat in this folder. It copies the scripts to a temporary folder, runs them one after the other and brings the results back to this folder.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'run_all.bat'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 240
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_limit (tr): ; K_tr: motorun geçici tork sınırı / tasarım torku
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 240
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_limit (en): ; K_tr: transient torque limit of the engine / design torque
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 240
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_rule (tr): ; K_tr: 14 CFR 23.361(c)(1), 2017’den önceki metin (risingup.com): turboprop motorda ortalama torkun 1,25 katı; motorun geçici tork sınırı değildir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 240
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_rule (en): ; K_tr: 14 CFR 23.361(c)(1), text before 2017 (risingup.com): 1.25 times the mean torque for a turboprop; it is no transient limit of the engine
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 240
+================================================================================
+.....
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: A-05 görevinin adımlarında pervane itkisi (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin dış rulmanından pervanenin ağırlık merkezine uzaklık (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin iki rulmanı arası (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: birinci kademe millerinin rulman aralığının diş genişliğinden fazlası (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the propeller thrust in the steps of the mission A-05 (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: from the outer bearing of the propeller shaft to the propeller's centre of gravity (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: between the two bearings of the propeller shaft (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the bearing span of the first-stage shafts beyond the face width (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 472
+================================================================================
+
+================================================================================
+Assertion failed in NotationTest/testDesignTexts and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    smallest loads: Bazı girdiler çelişiyor, bu yüzden hesap başlamadı:
+    - Adımlardaki itki = [18.000 3.000 2.000] N. Bir adımın itkisi pervanenin en büyük itkisini aşıyor. En büyük itki 100 N. Buradaki her sayı 0 – 100 N aralığında olmalı. İlgili girdiler: Pervane itkisi, Kalkış gücü, Flat rating: gücü kısma oranı, Motor çıkış devri (anma), Sertifikalı tork sınırı, Pervane çapı.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertEqual failed.
+    --> The logical values are not equal.
+    
+    Actual Value:
+      logical
+    
+       0
+    Expected Value:
+      logical
+    
+       1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 400
+================================================================================
+. 
+================================================================================
+Assertion failed in NotationTest/testDesignWarningSymbols and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    prop moment
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertNotEmpty failed.
+    --> The value must not be empty.
+    --> The value has a size of [0  0].
+    
+    Actual Value:
+      0x0 empty struct array with fields:
+    
+        code
+        field
+        severity
+        msg_tr
+        msg_en
+        action_tr
+        action_en
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignWarningSymbols) at 499
+================================================================================
+.
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: A-05 görevinin adımlarında pervane itkisi (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: A-05 görevinin adımlarında pervane itkisi (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: aksesuar tahriklerinin kütlesi (rgb_inputs.m, maccessory))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: birinci kademe millerinin rulman aralığının diş genişliğinden fazlası (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: birinci kademe millerinin rulman aralığının diş genişliğinden fazlası (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin dış rulmanından pervanenin ağırlık merkezine uzaklık (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin dış rulmanından pervanenin ağırlık merkezine uzaklık (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin iki rulmanı arası (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin iki rulmanı arası (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane üreticisinin değeri (LD-07) gelene kadar alınan sabit 1P momenti (rgb_inputs.m, M1P))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: between the two bearings of the propeller shaft (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: between the two bearings of the propeller shaft (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: from the outer bearing of the propeller shaft to the propeller's centre of gravity (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: from the outer bearing of the propeller shaft to the propeller's centre of gravity (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the bearing span of the first-stage shafts beyond the face width (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the bearing span of the first-stage shafts beyond the face width (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the mass of the accessory drives (rgb_inputs.m, maccessory))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the propeller thrust in the steps of the mission A-05 (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the propeller thrust in the steps of the mission A-05 (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the steady 1P moment taken until the propeller maker's value (LD-07) arrives (rgb_inputs.m, M1P))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 913
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 584
+================================================================================
+..
+Done NotationTest
+__________
+
+Failure Summary:
+
+     Name                                     Failed  Incomplete  Reason(s)
+    ======================================================================================
+     NotationTest/testCalculatorDictionaries    X                 Failed by verification.
+    --------------------------------------------------------------------------------------
+     NotationTest/testDesignTexts               X         X       Failed by verification.
+                                                                  Failed by assertion.
+    --------------------------------------------------------------------------------------
+     NotationTest/testDesignWarningSymbols      X         X       Failed by assertion.
+    --------------------------------------------------------------------------------------
+     NotationTest/testDesignPagesAsShown        X                 Failed by verification.
+
+@@ NotationTest: passed 9 failed 4 incomplete 2 (791 s)
+@@ total: passed 9 failed 4 incomplete 2
+@@ failed: NotationTest/testCalculatorDictionaries
+@@ failed: NotationTest/testDesignTexts
+@@ failed: NotationTest/testDesignWarningSymbols
+@@ failed: NotationTest/testDesignPagesAsShown

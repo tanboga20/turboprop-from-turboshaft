@@ -1,0 +1,2024 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running ToolCatalogTest
+
+================================================================================
+Verification failed in ToolCatalogTest/testEntriesFollowTheContract.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifySize failed.
+    --> The value had an incorrect size.
+        
+        Actual Size:
+             1    58
+        Expected Size:
+             1    53
+    
+    Actual Value:
+      1x58 struct array with fields:
+    
+        id
+        group
+        title_tr
+        title_en
+        summary_tr
+        summary_en
+        keywords_tr
+        keywords_en
+        calc
+        build
+        compute
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ToolCatalogTest.m (ToolCatalogTest.testEntriesFollowTheContract) at 28
+================================================================================
+.
+================================================================================
+Verification failed in ToolCatalogTest/testMenuOrderOfEveryTool.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1    58
+        Expected size:
+             1    53
+    
+    Actual Value:
+      1x58 cell array
+    
+      Columns 1 through 14
+    
+        {'design.engine'}    {'design.accessories'}    {'design.arch'}    {'design.result'}    {'design.agb'}    {'design.audit'}    {'design.goals'}    {'design.view'}    {'design.trace'}    {'design.validation'}    {'design.sensitivity'}    {'design.history'}    {'design.fea'}    {'calc.gearpair'}
+    
+      Columns 15 through 29
+    
+        {'calc.planetary'}    {'calc.bearing'}    {'calc.plainbearing'}    {'calc.shaft'}    {'calc.shafthub'}    {'calc.bolt'}    {'calc.efficiency'}    {'calc.lube'}    {'calc.thermal'}    {'calc.film'}    {'calc.special'}    {'calc.noise'}    {'calc.fits'}    {'calc.gdt'}    {'calc.stack'}
+    
+      Columns 30 through 43
+    
+        {'advanced.toothfea'}    {'advanced.carrierfea'}    {'advanced.housingfea'}    {'advanced.housingtherm'}    {'advanced.torsion'}    {'cad.parts'}    {'cad.partedit'}    {'cad.assembly'}    {'cad.stages'}    {'cad.export'}    {'cad.drawings'}    {'cad.sketch'}    {'cad.bom'}    {'cad.numbering'}
+    
+      Columns 44 through 55
+    
+        {'cad.link'}    {'production.route'}    {'production.heat'}    {'production.dfm'}    {'production.inspection'}    {'production.materials'}    {'production.cost'}    {'production.cutplan'}    {'production.sheet'}    {'production.maintenance'}    {'reports.report'}    {'reports.excel'}
+    
+      Columns 56 through 58
+    
+        {'reports.script'}    {'reports.project'}    {'reports.package'}
+    Expected Value:
+      1x53 cell array
+    
+      Columns 1 through 14
+    
+        {'design.engine'}    {'design.accessories'}    {'design.arch'}    {'design.result'}    {'design.agb'}    {'design.view'}    {'design.trace'}    {'design.validation'}    {'design.sensitivity'}    {'design.history'}    {'design.fea'}    {'calc.gearpair'}    {'calc.planetary'}    {'calc.bearing'}
+    
+      Columns 15 through 27
+    
+        {'calc.plainbearing'}    {'calc.shaft'}    {'calc.shafthub'}    {'calc.bolt'}    {'calc.efficiency'}    {'calc.lube'}    {'calc.thermal'}    {'calc.fits'}    {'calc.gdt'}    {'calc.stack'}    {'advanced.toothfea'}    {'advanced.carrierfea'}    {'advanced.housingfea'}
+    
+      Columns 28 through 41
+    
+        {'advanced.housingtherm'}    {'advanced.torsion'}    {'cad.parts'}    {'cad.partedit'}    {'cad.assembly'}    {'cad.stages'}    {'cad.export'}    {'cad.drawings'}    {'cad.sketch'}    {'cad.bom'}    {'cad.numbering'}    {'cad.link'}    {'production.route'}    {'production.heat'}
+    
+      Columns 42 through 53
+    
+        {'production.dfm'}    {'production.inspection'}    {'production.materials'}    {'production.cost'}    {'production.cutplan'}    {'production.sheet'}    {'production.maintenance'}    {'reports.report'}    {'reports.excel'}    {'reports.script'}    {'reports.project'}    {'reports.package'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ToolCatalogTest.m (ToolCatalogTest.testMenuOrderOfEveryTool) at 75
+================================================================================
+
+================================================================================
+Verification failed in ToolCatalogTest/testMenuOrderOfEveryTool.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1    58
+        Expected size:
+             1    53
+    
+    Actual Value:
+      1x58 cell array
+    
+      Columns 1 through 14
+    
+        {'Motor ve görev'}    {'Aksesuarlar'}    {'Düzen karşılaştırma'}    {'Tasarım sonucu'}    {'Aksesuar dişli kutusu'}    {'Tam denetim'}    {'Hedefler'}    {'3B görünüm ve hareket'}    {'Hesap adımları'}    {'Doğrulama'}    {'Duyarlılık'}    {'Geçmiş'}    {'FEA (T700)'}    {'Dişli çifti'}
+    
+      Columns 15 through 26
+    
+        {'Planet kademesi'}    {'Rulman ömrü ve seçici'}    {'Kaymalı yatak'}    {'Mil'}    {'Mil–göbek bağlantıları'}    {'Cıvatalı bağlantı ve sıkma torku'}    {'Verim ve ısı'}    {'Yağlama sistemi'}    {'Sıcaklık ve genleşme'}    {'Yağ filmi ve yenme'}    {'Özel durumlar'}    {'Gürültü'}
+    
+      Columns 27 through 37
+    
+        {'ISO geçmeleri'}    {'Geometrik toleranslar'}    {'Tolerans yığılması'}    {'Diş dibi gerilmesi (FEA)'}    {'Planet taşıyıcı (FEA)'}    {'Gövde (FEA)'}    {'Gövdenin ısıl şekil değiştirmesi'}    {'Burulma dinamiği'}    {'Parça modelleri'}    {'Parça düzenleyici'}    {'Montaj'}
+    
+      Columns 38 through 49
+    
+        {'Montaj aşamaları'}    {'Aktarım'}    {'Teknik resimler'}    {'Çizim çalışma alanı'}    {'Parça listesi (BOM)'}    {'Parça numaralandırma'}    {'Bağlantı ve doğrulama'}    {'Üretim rotası'}    {'Isıl işlem'}    {'İmalat uygunluğu'}    {'Muayene planı'}    {'Malzeme kataloğu'}
+    
+      Columns 50 through 58
+    
+        {'Maliyet ve süre'}    {'Çubuk kesim planı'}    {'Üretim föyü'}    {'Bakım planı'}    {'Rapor'}    {'Excel çalışma kitabı'}    {'MATLAB betiği'}    {'Proje'}    {'Üretim paketi oluştur'}
+    Expected Value:
+      1x53 cell array
+    
+      Columns 1 through 13
+    
+        {'Motor ve görev'}    {'Aksesuarlar'}    {'Düzen karşılaştırma'}    {'Tasarım sonucu'}    {'Aksesuar dişli kutusu'}    {'3B görünüm ve hareket'}    {'Hesap adımları'}    {'Doğrulama'}    {'Duyarlılık'}    {'Geçmiş'}    {'FEA (T700)'}    {'Dişli çifti'}    {'Planet kademesi'}
+    
+      Columns 14 through 24
+    
+        {'Rulman ömrü ve seçici'}    {'Kaymalı yatak'}    {'Mil'}    {'Mil–göbek bağlantıları'}    {'Cıvatalı bağlantı ve sıkma torku'}    {'Verim ve ısı'}    {'Yağlama sistemi'}    {'Sıcaklık ve genleşme'}    {'ISO geçmeleri'}    {'Geometrik toleranslar'}    {'Tolerans yığılması'}
+    
+      Columns 25 through 36
+    
+        {'Diş dibi gerilmesi (FEA)'}    {'Planet taşıyıcı (FEA)'}    {'Gövde (FEA)'}    {'Gövdenin ısıl şekil değiştirmesi'}    {'Burulma dinamiği'}    {'Parça modelleri'}    {'Parça düzenleyici'}    {'Montaj'}    {'Montaj aşamaları'}    {'Aktarım'}    {'Teknik resimler'}    {'Çizim çalışma alanı'}
+    
+      Columns 37 through 49
+    
+        {'Parça listesi (BOM)'}    {'Parça numaralandırma'}    {'Bağlantı ve doğrulama'}    {'Üretim rotası'}    {'Isıl işlem'}    {'İmalat uygunluğu'}    {'Muayene planı'}    {'Malzeme kataloğu'}    {'Maliyet ve süre'}    {'Çubuk kesim planı'}    {'Üretim föyü'}    {'Bakım planı'}    {'Rapor'}
+    
+      Columns 50 through 53
+    
+        {'Excel çalışma kitabı'}    {'MATLAB betiği'}    {'Proje'}    {'Üretim paketi oluştur'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ToolCatalogTest.m (ToolCatalogTest.testMenuOrderOfEveryTool) at 89
+================================================================================
+
+================================================================================
+Verification failed in ToolCatalogTest/testMenuOrderOfEveryTool.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1    58
+        Expected size:
+             1    53
+    
+    Actual Value:
+      1x58 cell array
+    
+      Columns 1 through 14
+    
+        {'Engine and mission'}    {'Accessories'}    {'Arrangement comparison'}    {'Design result'}    {'Accessory gearbox'}    {'Full check'}    {'Goals'}    {'3D view and motion'}    {'Calculation steps'}    {'Validation'}    {'Sensitivity'}    {'History'}    {'FEA (T700)'}    {'Gear pair'}
+    
+      Columns 15 through 25
+    
+        {'Planetary stage'}    {'Bearing life and selector'}    {'Plain bearing'}    {'Shaft'}    {'Shaft–hub connections'}    {'Bolted joint and tightening torque'}    {'Efficiency and heat'}    {'Lubrication system'}    {'Temperature and expansion'}    {'Oil film and scuffing'}    {'Special cases'}
+    
+      Columns 26 through 37
+    
+        {'Noise'}    {'ISO fits'}    {'Geometric tolerances'}    {'Tolerance stack-up'}    {'Tooth root stress (FEA)'}    {'Planet carrier (FEA)'}    {'Housing (FEA)'}    {'Thermal deformation of the housing'}    {'Torsional dynamics'}    {'Part models'}    {'Part editor'}    {'Assembly'}
+    
+      Columns 38 through 50
+    
+        {'Assembly stages'}    {'Export'}    {'Drawings'}    {'Drawing workspace'}    {'Parts list (BOM)'}    {'Part numbering'}    {'Connection and check'}    {'Manufacturing route'}    {'Heat treatment'}    {'Manufacturability'}    {'Inspection plan'}    {'Material catalogue'}    {'Cost and time'}
+    
+      Columns 51 through 58
+    
+        {'Bar cutting plan'}    {'Production sheet'}    {'Maintenance plan'}    {'Report'}    {'Excel workbook'}    {'MATLAB script'}    {'Project'}    {'Create production package'}
+    Expected Value:
+      1x53 cell array
+    
+      Columns 1 through 13
+    
+        {'Engine and mission'}    {'Accessories'}    {'Arrangement comparison'}    {'Design result'}    {'Accessory gearbox'}    {'3D view and motion'}    {'Calculation steps'}    {'Validation'}    {'Sensitivity'}    {'History'}    {'FEA (T700)'}    {'Gear pair'}    {'Planetary stage'}
+    
+      Columns 14 through 24
+    
+        {'Bearing life and selector'}    {'Plain bearing'}    {'Shaft'}    {'Shaft–hub connections'}    {'Bolted joint and tightening torque'}    {'Efficiency and heat'}    {'Lubrication system'}    {'Temperature and expansion'}    {'ISO fits'}    {'Geometric tolerances'}    {'Tolerance stack-up'}
+    
+      Columns 25 through 36
+    
+        {'Tooth root stress (FEA)'}    {'Planet carrier (FEA)'}    {'Housing (FEA)'}    {'Thermal deformation of the housing'}    {'Torsional dynamics'}    {'Part models'}    {'Part editor'}    {'Assembly'}    {'Assembly stages'}    {'Export'}    {'Drawings'}    {'Drawing workspace'}
+    
+      Columns 37 through 48
+    
+        {'Parts list (BOM)'}    {'Part numbering'}    {'Connection and check'}    {'Manufacturing route'}    {'Heat treatment'}    {'Manufacturability'}    {'Inspection plan'}    {'Material catalogue'}    {'Cost and time'}    {'Bar cutting plan'}    {'Production sheet'}    {'Maintenance plan'}
+    
+      Columns 49 through 53
+    
+        {'Report'}    {'Excel workbook'}    {'MATLAB script'}    {'Project'}    {'Create production package'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ToolCatalogTest.m (ToolCatalogTest.testMenuOrderOfEveryTool) at 90
+================================================================================
+
+================================================================================
+Verification failed in ToolCatalogTest/testMenuOrderOfEveryTool.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1    35
+        Expected size:
+             1    33
+    
+    Actual Value:
+      1x35 cell array
+    
+      Columns 1 through 8
+    
+        {'gbd.tools.design.EnginePage'}    {'gbd.tools.design.AccessoriesPage'}    {'gbd.tools.design.ArchPage'}    {'gbd.tools.design.ResultPage'}    {'gbd.tools.design.AgbPage'}    {'gbd.tools.design.AuditPage'}    {'gbd.tools.design.GoalsPage'}    {'gbd.tools.design.ViewPage'}
+    
+      Columns 9 through 16
+    
+        {'gbd.tools.design.TracePage'}    {'gbd.tools.design.ValidationPage'}    {'gbd.tools.design.SensitivityPage'}    {'gbd.tools.design.HistoryPage'}    {'gbd.tools.design.FeaPage'}    {'gbd.tools.cad.PartsPage'}    {'gbd.tools.cad.EditPage'}    {'gbd.tools.cad.AssemblyPage'}
+    
+      Columns 17 through 25
+    
+        {'gbd.tools.cad.StagesPage'}    {'gbd.tools.cad.ExportPage'}    {'gbd.tools.cad.DrawingsPage'}    {'gbd.tools.cad.SketchPage'}    {'gbd.tools.cad.BomPage'}    {'gbd.tools.cad.NumberingPage'}    {'gbd.tools.cad.LinkPage'}    {'gbd.tools.production.RoutePage'}    {'gbd.tools.production.DfmPage'}
+    
+      Columns 26 through 32
+    
+        {'gbd.tools.production.InspectionPage'}    {'gbd.tools.production.MaterialsPage'}    {'gbd.tools.production.CostPage'}    {'gbd.tools.production.SheetPage'}    {'gbd.tools.production.MaintenancePage'}    {'gbd.tools.reports.ReportPage'}    {'gbd.tools.reports.ExcelPage'}
+    
+      Columns 33 through 35
+    
+        {'gbd.tools.reports.ScriptPage'}    {'gbd.tools.reports.ProjectPage'}    {'gbd.tools.reports.PackagePage'}
+    Expected Value:
+      1x33 cell array
+    
+      Columns 1 through 8
+    
+        {'gbd.tools.design.EnginePage'}    {'gbd.tools.design.AccessoriesPage'}    {'gbd.tools.design.ArchPage'}    {'gbd.tools.design.ResultPage'}    {'gbd.tools.design.AgbPage'}    {'gbd.tools.design.ViewPage'}    {'gbd.tools.design.TracePage'}    {'gbd.tools.design.ValidationPage'}
+    
+      Columns 9 through 16
+    
+        {'gbd.tools.design.SensitivityPage'}    {'gbd.tools.design.HistoryPage'}    {'gbd.tools.design.FeaPage'}    {'gbd.tools.cad.PartsPage'}    {'gbd.tools.cad.EditPage'}    {'gbd.tools.cad.AssemblyPage'}    {'gbd.tools.cad.StagesPage'}    {'gbd.tools.cad.ExportPage'}
+    
+      Columns 17 through 24
+    
+        {'gbd.tools.cad.DrawingsPage'}    {'gbd.tools.cad.SketchPage'}    {'gbd.tools.cad.BomPage'}    {'gbd.tools.cad.NumberingPage'}    {'gbd.tools.cad.LinkPage'}    {'gbd.tools.production.RoutePage'}    {'gbd.tools.production.DfmPage'}    {'gbd.tools.production.InspectionPage'}
+    
+      Columns 25 through 31
+    
+        {'gbd.tools.production.MaterialsPage'}    {'gbd.tools.production.CostPage'}    {'gbd.tools.production.SheetPage'}    {'gbd.tools.production.MaintenancePage'}    {'gbd.tools.reports.ReportPage'}    {'gbd.tools.reports.ExcelPage'}    {'gbd.tools.reports.ScriptPage'}
+    
+      Columns 32 through 33
+    
+        {'gbd.tools.reports.ProjectPage'}    {'gbd.tools.reports.PackagePage'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ToolCatalogTest.m (ToolCatalogTest.testMenuOrderOfEveryTool) at 105
+================================================================================
+....
+Done ToolCatalogTest
+__________
+
+Failure Summary:
+
+     Name                                          Failed  Incomplete  Reason(s)
+    ===========================================================================================
+     ToolCatalogTest/testEntriesFollowTheContract    X                 Failed by verification.
+    -------------------------------------------------------------------------------------------
+     ToolCatalogTest/testMenuOrderOfEveryTool        X                 Failed by verification.
+
+@@ ToolCatalogTest: passed 3 failed 2 incomplete 0 (19 s)
+Running CalcSuiteTest
+.
+================================================================================
+Verification failed in CalcSuiteTest/testEverySpecValidates.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    calc.film: Input 'K', field 'symbol': the symbol must be filled TeX, not the id (empty for a choice).
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CalcSuiteTest.m (CalcSuiteTest.testEverySpecValidates) at 90
+================================================================================
+..
+================================================================================
+Error occurred in CalcSuiteTest/testEveryCalculatorPageOpensComputesAndTakesFromDesign and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:ui:DropDown:valueNotInItemsData'
+    --------------
+    Error Details:
+    --------------
+    Error using matlab.ui.control.internal.model.ExactlyOneSelectionStrategy/validateValuePresentInItemsData
+    'Value' must be an element defined in the 'ItemsData' property.
+    
+    Error in matlab.ui.control.internal.model.SelectedDataValueStrategy/validateValue (line 34)
+                value = obj.Component.SelectionStrategy.validateValuePresentInItemsData(newValue);
+    
+    Error in matlab.ui.control.internal.model.AbstractStateComponent/set.Value (line 141)
+    			value = obj.ValueStrategy.validateValue(newValue);
+    
+    Error in gbd.tools.CalcPage/showField (line 643)
+                        set(h, 'Items', labels, 'ItemsData', values, 'Value', v);
+    
+    Error in gbd.tools.CalcPage/showInputs (line 623)
+                    showField(P, d, lang);
+    
+    Error in gbd.tools.CalcPage/takeFromDesign (line 287)
+                showInputs(P, lang);
+    
+    Error in CalcSuiteTest/testEveryCalculatorPageOpensComputesAndTakesFromDesign (line 168)
+                            takeFromDesign(P, 1);
+================================================================================
+..
+================================================================================
+Assertion failed in CalcSuiteTest/testDataFilesCarrySources and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    assembly_methods.csv
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CalcSuiteTest.m (CalcSuiteTest.testDataFilesCarrySources) at 206
+================================================================================
+.toothfea: its findings need Partial Differential Equation Toolbox
+carrierfea: its findings need Partial Differential Equation Toolbox
+...
+================================================================================
+Assertion failed in CalcSuiteTest/testEveryCommandOfASymbolIsTypeset and it did not run to completion.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertEqual failed.
+    --> The logical values are not equal.
+    
+    Actual Value:
+      1x2 logical array
+    
+       1   1
+    Expected Value:
+      1x2 logical array
+    
+       1   0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CalcSuiteTest.m (CalcSuiteTest.testEveryCommandOfASymbolIsTypeset) at 392
+================================================================================
+. ..
+Done CalcSuiteTest
+__________
+
+Failure Summary:
+
+     Name                                                                  Failed  Incomplete  Reason(s)
+    ===================================================================================================================
+     CalcSuiteTest/testEverySpecValidates                                    X                 Failed by verification.
+    -------------------------------------------------------------------------------------------------------------------
+     CalcSuiteTest/testEveryCalculatorPageOpensComputesAndTakesFromDesign    X         X       Errored.
+    -------------------------------------------------------------------------------------------------------------------
+     CalcSuiteTest/testDataFilesCarrySources                                 X         X       Failed by assertion.
+    -------------------------------------------------------------------------------------------------------------------
+     CalcSuiteTest/testEveryCommandOfASymbolIsTypeset                        X         X       Failed by assertion.
+
+@@ CalcSuiteTest: passed 8 failed 4 incomplete 3 (253 s)
+Running WordingTest
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/assembly_methods.csv: 4 findings
+    D7 en hub how: "press fit" is now "interference fit" | of this joint (spline, key or press fit).
+    D1 en planets how: 25 words (at most 24) | Each planet is held in the carrier with its rollers, and its pin is pushed through the holes of the carrier an
+    D3 tr press tools: no verb at the end ("eldiven") | Fırın ya da indüksiyonlu ısıtıcı, yüzey termometresi, ısıya dayanıklı eldiven
+    D7 tr join tools: "takımı" is now "diş sayıları" | Tork anahtarı, lokma takımı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  4].
+    
+    Actual Value:
+      1x4 cell array
+    
+      Columns 1 through 2
+    
+        {'D7 en hub how: "press fit" is now "interference fit" | of this joint (spline, key or press fit).'}    {'D1 en planets how: 25 words (at most 24) | Each planet is held in the carrier with its rollers, and its pin is pushed through the holes of the carrier an'}
+    
+      Columns 3 through 4
+    
+        {'D3 tr press tools: no verb at the end ("eldiven") | Fırın ya da indüksiyonlu ısıtıcı, yüzey termometresi, ısıya dayanıklı eldiven'}    {'D7 tr join tools: "takımı" is now "diş sayıları" | Tork anahtarı, lokma takımı'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/cad/fasteners.csv: 2 findings
+    D2 tr M6 source: two colons in a sentence | ISO 4017 (cıvata: s, k), ISO 4032 (somun: s, m), ISO 7089 (pul)
+    D2 en M6 source: two colons in a sentence | ISO 4017 (bolt: s, k), ISO 4032 (nut: s, m), ISO 7089 (washer)
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'D2 tr M6 source: two colons in a sentence | ISO 4017 (cıvata: s, k), ISO 4032 (somun: s, m), ISO 7089 (pul)'}    {'D2 en M6 source: two colons in a sentence | ISO 4017 (bolt: s, k), ISO 4032 (nut: s, m), ISO 7089 (washer)'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/cad/propeller_flanges.csv: 4 findings
+    D2 tr study_pc12 source: two colons in a sentence | Hartzell ürün sayfası (5 pal, 105 inç, 168,5 lb: referans pervanenin değerleri) ve EASA TCDS IM.P.125, Not 1:
+    D3 tr study_pc12 source: no verb at the end ("flanşı") | Hartzell ürün sayfası (5 pal, 105 inç, 168,5 lb: referans pervanenin değerleri) ve EASA TCDS IM.P.125, Not 1:
+    D2 en study_pc12 source: two colons in a sentence | Hartzell product page (5 blades, 105 in, 168.5 lb: the values of the reference propeller) and EASA TCDS IM.P.1
+    D3 tr hc_e5b5_e12902 source: no verb at the end ("aynı") | EASA TCDS IM.P.125, Not 1: B flanşı, merkezleme pimlerinin yeri dışında A ile aynı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  4].
+    
+    Actual Value:
+      1x4 cell array
+    
+      Column 1
+    
+        {'D2 tr study_pc12 source: two colons in a sentence | Hartzell ürün sayfası (5 pal, 105 inç, 168,5 lb: referans pervanenin değerleri) ve EASA TCDS IM.P.125, Not 1:'}
+    
+      Column 2
+    
+        {'D3 tr study_pc12 source: no verb at the end ("flanşı") | Hartzell ürün sayfası (5 pal, 105 inç, 168,5 lb: referans pervanenin değerleri) ve EASA TCDS IM.P.125, Not 1:'}
+    
+      Column 3
+    
+        {'D2 en study_pc12 source: two colons in a sentence | Hartzell product page (5 blades, 105 in, 168.5 lb: the values of the reference propeller) and EASA TCDS IM.P.1'}
+    
+      Column 4
+    
+        {'D3 tr hc_e5b5_e12902 source: no verb at the end ("aynı") | EASA TCDS IM.P.125, Not 1: B flanşı, merkezleme pimlerinin yeri dışında A ile aynı'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/maintenance/storage.csv: 18 findings
+    D3 tr humidity text: no verb at the end ("ara") | Pembeyse jeli değiştir ve kutunun içinde pas ara.
+    D3 tr run_30 source: no verb at the end ("saat") | FAA-H-8083-32B (2023), s. 8-18: 30 güne kadar depolama, 165–200 °F yağla en az bir saat
+    D9 tr run_30 source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-18: 30 güne kadar depolam
+    D9 en run_30 source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-18: storage up to 30 days
+    D3 tr preserve source: no verb at the end ("çalıştırma") | FAA-H-8083-32B (2023), s. 8-19: geçici ve süresiz depolamadan önce koruyucu yağla çalıştırma
+    D7 tr preserve source: "çalıştırma" is now "hesap" | polamadan önce koruyucu yağla çalıştırma
+    D9 tr preserve source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-19: geçici ve süresiz dep
+    D9 en preserve source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-19: running with preserva
+    D3 tr seal source: no verb at the end ("jel") | FAA-H-8083-32B (2023), s. 8-18 ile 8-20 arası: deliklerin kapatılması ve silika jel
+    D9 tr seal source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-18 ile 8-20 arası: delikl
+    D9 en seal source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-18 to 8-20: closing the o
+    D9 en shaft source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-20: coating and wrapping
+    D9 en sign source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-19: the sign with the dat
+    D2 tr humidity source: a semicolon | 83-32B (2023), s. 8-19: nem göstergesinin renkleri; %30 nemin altında paslanma olağan değildir
+    D9 tr humidity source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-19: nem göstergesinin ren
+    D2 en humidity source: a semicolon | 3), p. 8-19: the colours of the humidity indicator; below 30 % humidity rust is not normal
+    D9 en humidity source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-19: the colours of the hu
+    D9 en return source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-20: preparing an engine t
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  18].
+    
+    Actual Value:
+      1x18 cell array
+    
+      Columns 1 through 2
+    
+        {'D3 tr humidity text: no verb at the end ("ara") | Pembeyse jeli değiştir ve kutunun içinde pas ara.'}    {'D3 tr run_30 source: no verb at the end ("saat") | FAA-H-8083-32B (2023), s. 8-18: 30 güne kadar depolama, 165–200 °F yağla en az bir saat'}
+    
+      Column 3
+    
+        {'D9 tr run_30 source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-18: 30 güne kadar depolam'}
+    
+      Column 4
+    
+        {'D9 en run_30 source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-18: storage up to 30 days'}
+    
+      Columns 5 through 6
+    
+        {'D3 tr preserve source: no verb at the end ("çalıştırma") | FAA-H-8083-32B (2023), s. 8-19: geçici ve süresiz depolamadan önce koruyucu yağla çalıştırma'}    {'D7 tr preserve source: "çalıştırma" is now "hesap" | polamadan önce koruyucu yağla çalıştırma'}
+    
+      Column 7
+    
+        {'D9 tr preserve source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-19: geçici ve süresiz dep'}
+    
+      Columns 8 through 9
+    
+        {'D9 en preserve source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-19: running with preserva'}    {'D3 tr seal source: no verb at the end ("jel") | FAA-H-8083-32B (2023), s. 8-18 ile 8-20 arası: deliklerin kapatılması ve silika jel'}
+    
+      Column 10
+    
+        {'D9 tr seal source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-18 ile 8-20 arası: delikl'}
+    
+      Column 11
+    
+        {'D9 en seal source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-18 to 8-20: closing the o'}
+    
+      Column 12
+    
+        {'D9 en shaft source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-20: coating and wrapping'}
+    
+      Columns 13 through 14
+    
+        {'D9 en sign source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-19: the sign with the dat'}    {'D2 tr humidity source: a semicolon | 83-32B (2023), s. 8-19: nem göstergesinin renkleri; %30 nemin altında paslanma olağan değildir'}
+    
+      Columns 15 through 16
+    
+        {'D9 tr humidity source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 8-19: nem göstergesinin ren'}    {'D2 en humidity source: a semicolon | 3), p. 8-19: the colours of the humidity indicator; below 30 % humidity rust is not normal'}
+    
+      Column 17
+    
+        {'D9 en humidity source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-19: the colours of the hu'}
+    
+      Column 18
+    
+        {'D9 en return source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 8-20: preparing an engine t'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/maintenance/symptoms.csv: 19 findings
+    D3 tr oil_loss steps: no verb at the end ("ara") | Kutunun dışını sil, motoru kısa süre çalıştır ve yağ izini ara.
+    D7 tr chip_light steps: "çalıştırma" is now "hesap" | Pul ya da kıymık varsa motoru çalıştırma, “Yağda metal parçası” ol
+    D3 tr new_noise steps: no verb at the end ("çalıştırma") | Her turda gelen bir vuruş duyuyorsan motoru çalıştırma.
+    D7 tr new_noise steps: "çalıştırma" is now "hesap" | n bir vuruş duyuyorsan motoru çalıştırma.
+    D9 tr pressure_low source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-37   ve 10-62  : düşük y
+    D9 en pressure_low source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-37   and 10-62  : causes
+    D9 tr temperature_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-37   ve 10-61  : yüksek
+    D9 en temperature_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-37   and 10-61  : causes
+    D2 tr oil_loss source: two colons in a sentence | FAA-H-8083-32B (2023), s. 10-61 (turbojetler): yağ kaybı: dişli kutusu keçesi, köpüren yağ ve geri çeken pompa
+    D3 tr oil_loss source: no verb at the end ("pompa") | FAA-H-8083-32B (2023), s. 10-61 (turbojetler): yağ kaybı: dişli kutusu keçesi, köpüren yağ ve geri çeken pompa
+    D9 tr oil_loss source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-61  : yağ kaybı: dişli k
+    D2 en oil_loss source: two colons in a sentence | FAA-H-8083-32B (2023), p. 10-61 (turbojets): oil loss: gearbox seal, foaming oil and scavenge pump
+    D9 en oil_loss source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-61  : oil loss: gearbox
+    D2 tr vibration_high source: two colons in a sentence | FAA-H-8083-32B (2023), s. 10-62 (turboproplar): yüksek titreşim göstergesi: önce ölçeri ayarlamak, sonra sökme
+    D3 tr vibration_high source: no verb at the end ("sökmek") | FAA-H-8083-32B (2023), s. 10-62 (turboproplar): yüksek titreşim göstergesi: önce ölçeri ayarlamak, sonra sökme
+    D9 tr vibration_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-62  : yüksek titreşim gö
+    D2 en vibration_high source: two colons in a sentence | FAA-H-8083-32B (2023), p. 10-62 (turboprops): high vibration reading: calibrate the meter first, then remove t
+    D9 en vibration_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-62  : high vibration rea
+    D3 tr oil_dark source: no verb at the end ("alınması") | FAA AD 2008-24-04: koyu ya da mor yağdan numune alınması
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  19].
+    
+    Actual Value:
+      1x19 cell array
+    
+      Columns 1 through 2
+    
+        {'D3 tr oil_loss steps: no verb at the end ("ara") | Kutunun dışını sil, motoru kısa süre çalıştır ve yağ izini ara.'}    {'D7 tr chip_light steps: "çalıştırma" is now "hesap" | Pul ya da kıymık varsa motoru çalıştırma, “Yağda metal parçası” ol'}
+    
+      Columns 3 through 4
+    
+        {'D3 tr new_noise steps: no verb at the end ("çalıştırma") | Her turda gelen bir vuruş duyuyorsan motoru çalıştırma.'}    {'D7 tr new_noise steps: "çalıştırma" is now "hesap" | n bir vuruş duyuyorsan motoru çalıştırma.'}
+    
+      Column 5
+    
+        {'D9 tr pressure_low source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-37   ve 10-62  : düşük y'}
+    
+      Column 6
+    
+        {'D9 en pressure_low source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-37   and 10-62  : causes'}
+    
+      Column 7
+    
+        {'D9 tr temperature_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-37   ve 10-61  : yüksek'}
+    
+      Column 8
+    
+        {'D9 en temperature_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-37   and 10-61  : causes'}
+    
+      Column 9
+    
+        {'D2 tr oil_loss source: two colons in a sentence | FAA-H-8083-32B (2023), s. 10-61 (turbojetler): yağ kaybı: dişli kutusu keçesi, köpüren yağ ve geri çeken pompa'}
+    
+      Column 10
+    
+        {'D3 tr oil_loss source: no verb at the end ("pompa") | FAA-H-8083-32B (2023), s. 10-61 (turbojetler): yağ kaybı: dişli kutusu keçesi, köpüren yağ ve geri çeken pompa'}
+    
+      Column 11
+    
+        {'D9 tr oil_loss source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-61  : yağ kaybı: dişli k'}
+    
+      Column 12
+    
+        {'D2 en oil_loss source: two colons in a sentence | FAA-H-8083-32B (2023), p. 10-61 (turbojets): oil loss: gearbox seal, foaming oil and scavenge pump'}
+    
+      Column 13
+    
+        {'D9 en oil_loss source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-61  : oil loss: gearbox'}
+    
+      Column 14
+    
+        {'D2 tr vibration_high source: two colons in a sentence | FAA-H-8083-32B (2023), s. 10-62 (turboproplar): yüksek titreşim göstergesi: önce ölçeri ayarlamak, sonra sökme'}
+    
+      Column 15
+    
+        {'D3 tr vibration_high source: no verb at the end ("sökmek") | FAA-H-8083-32B (2023), s. 10-62 (turboproplar): yüksek titreşim göstergesi: önce ölçeri ayarlamak, sonra sökme'}
+    
+      Column 16
+    
+        {'D9 tr vibration_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , s. 10-62  : yüksek titreşim gö'}
+    
+      Column 17
+    
+        {'D2 en vibration_high source: two colons in a sentence | FAA-H-8083-32B (2023), p. 10-62 (turboprops): high vibration reading: calibrate the meter first, then remove t'}
+    
+      Columns 18 through 19
+    
+        {'D9 en vibration_high source: a place in a document outside the parentheses or the source line at the end | FAA-H-8083-32B  , p. 10-62  : high vibration rea'}    {'D3 tr oil_dark source: no verb at the end ("alınması") | FAA AD 2008-24-04: koyu ya da mor yağdan numune alınması'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/cadexport.csv: 2 findings
+    D7 tr cadexport_schema_203: "araçlar" is now "sayfa" | . CATIA'dan elle aktarıyorsan Araçlar > Seçenekler > Genel > Uy
+    D7 en cadexport_schema_203: "tools" is now "page" | d from CATIA, choose AP214 in Tools > Options > General > Com
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'D7 tr cadexport_schema_203: "araçlar" is now "sayfa" | . CATIA'dan elle aktarıyorsan Araçlar > Seçenekler > Genel > Uy'}    {'D7 en cadexport_schema_203: "tools" is now "page" | d from CATIA, choose AP214 in Tools > Options > General > Com'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/cadrun.csv: 3 findings
+    D3 tr cadrun_film_running: no verb at the end ("dokunma") | Bir iki dakika sürer, bu sırada CATIA'ya dokunma.
+    D3 tr cadrun_export_guide_3: no verb at the end ("yapma") | Bu sırada CATIA'da başka bir şey yapma.
+    D7 tr cadrun_link_guide_2: "pencerenin alt" is now "aralık" | ki yazı ne yapacağını söyler. Pencerenin altındaki “CATIA” düğmesi de
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  3].
+    
+    Actual Value:
+      1x3 cell array
+    
+      Columns 1 through 2
+    
+        {'D3 tr cadrun_film_running: no verb at the end ("dokunma") | Bir iki dakika sürer, bu sırada CATIA'ya dokunma.'}    {'D3 tr cadrun_export_guide_3: no verb at the end ("yapma") | Bu sırada CATIA'da başka bir şey yapma.'}
+    
+      Column 3
+    
+        {'D7 tr cadrun_link_guide_2: "pencerenin alt" is now "aralık" | ki yazı ne yapacağını söyler. Pencerenin altındaki “CATIA” düğmesi de'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/cadstage.csv: 2 findings
+    D3 tr cadstage_intro: no verb at the end ("izle") | Dişli kutusunun hangi sırayla toplandığını adım adım izle.
+    D3 tr cadstage_guide_4: no verb at the end ("çek") | Daha gerçekçi resimler istersen önce CATIA'da adımların resimlerini çek.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'D3 tr cadstage_intro: no verb at the end ("izle") | Dişli kutusunun hangi sırayla toplandığını adım adım izle.'}    {'D3 tr cadstage_guide_4: no verb at the end ("çek") | Daha gerçekçi resimler istersen önce CATIA'da adımların resimlerini çek.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/film.csv: 1 findings
+    D7 tr film_help_x1: "takım" is now "diş sayıları" | Diş kesilirken kesici takım dişliden biraz uzaklaştır
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'D7 tr film_help_x1: "takım" is now "diş sayıları" | Diş kesilirken kesici takım dişliden biraz uzaklaştır'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/maintdoc.csv: 31 findings
+    D1 tr maintdoc_why_need: 13.0 words a sentence (at most 12) |
+    D1 en maintdoc_why_need: 16.7 words a sentence (at most 15) |
+    D3 tr maintdoc_joint_together: no verb at the end ("sık") | Karşılıklı sırayla önce yarı torka, sonra %s N·m’ye sık.
+    D3 tr maintdoc_joint_together_open: no verb at the end ("sık") | %s cıvatayı (%s) tak ve karşılıklı sırayla sık.
+    D3 tr maintdoc_strip_heat: no verb at the end ("it") | Rulmanları %s °C’ye ısıt ve zorlamadan mile it.
+    D3 tr maintdoc_strip_heat_press: no verb at the end ("presle") | Rulmanları 120 °C’ye ısıt ve hemen presle.
+    D3 tr maintdoc_strip_heat_open: no verb at the end ("it") | Rulmanları en çok 120 °C’ye ısıt ve mile it.
+    D3 tr maintdoc_pins_together: no verb at the end ("presle") | Her planeti makaralarıyla kendi yerine koy ve pimi presle.
+    D2 tr maintdoc_foot: a semicolon | Ön tasarım çıktısıdır; onaylı bakım belgesi değildir.
+    D2 en maintdoc_foot: a semicolon | Preliminary design output; not an approved maintenance document.
+    D9 en maintdoc_lead_read: a place in a document outside the parentheses or the source line at the end | or the first time, start with chapter 2.
+    D7 en maintdoc_ch_tools: "tools" is now "page" | Tools
+    D7 en maintdoc_about_line: "tools" is now "page" | one, why, when and with which tools
+    D7 en maintdoc_about_tools: "tools" is now "page" | The tools needed and their sizes
+    D7 en maintdoc_item_tools: "tools" is now "page" | Which tools? %s.
+    D3 tr maintdoc_order_before: no verb at the end ("sök") | Kutuyu sökmeden önce yağı boşalt, yağ borularını ve algılayıcıları ayır, pervaneyi sök.
+    D7 en maintdoc_tools_intro: "tool" is now "page" | The numbers show the jobs a tool is used for. The line bel
+    D3 tr maintdoc_trial_vibration: no verb at the end ("sakla") | %s numaralı işi yap ve ilk titreşim ölçümünü sakla.
+    D7 en maintdoc_col_tool: "tool" is now "page" | Tool
+    D3 tr maintdoc_sheet_unknowns_note: no verb at the end ("öğrenileceği") | Bakım planının söyleyemediği noktalar ve bunların nereden öğrenileceği.
+    D3 tr maintdoc_sheet_lives_note: no verb at the end ("payı") | Her rulmanın ömrü (L10), dağılımının eğimi ve erken yorulmalardaki payı.
+    D3 tr maintdoc_sheet_period_note: no verb at the end ("süresi") | Seçilebilen her yüzde için büyük bakımın süresi.
+    D3 tr maintdoc_sheet_limits_note: no verb at the end ("sınırı") | Yeni parçanın en küçük ve en büyük ölçüsü ile değiştirme sınırı.
+    D3 tr maintdoc_sheet_vibration_note: no verb at the end ("aralığı") | Anma devrindeki frekanslar ve yan çizgilerin aralığı.
+    D3 tr maintdoc_sheet_first_note: no verb at the end ("olarak") | Her parçanın sınırına geldiği tork ya da devir, anma değerinin yüzdesi olarak.
+    D7 en maintdoc_sheet_tools: "tools" is now "page" | Tools
+    D3 tr maintdoc_sheet_tools_note: no verb at the end ("numaraları") | Her aletin ölçüsü ve kullanıldığı işlerin numaraları.
+    D7 en maintdoc_sheet_tools_note: "tool" is now "page" | The size of each tool and the numbers of the jo
+    D3 tr maintdoc_sheet_duty_note: no verb at the end ("torku") | Rulman ömürlerinin hesaplandığı uçuş: her bölümün süre payı ve tasarım torkuna göre torku.
+    D7 en maintdoc_data_tools: "tools" is now "page" | Tools
+    D7 en maintdoc_data_tool: "tool" is now "page" | Tool
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  31].
+    
+    Actual Value:
+      1x31 cell array
+    
+      Columns 1 through 3
+    
+        {'D1 tr maintdoc_why_need: 13.0 words a sentence (at most 12) |'}    {'D1 en maintdoc_why_need: 16.7 words a sentence (at most 15) |'}    {'D3 tr maintdoc_joint_together: no verb at the end ("sık") | Karşılıklı sırayla önce yarı torka, sonra %s N·m’ye sık.'}
+    
+      Columns 4 through 5
+    
+        {'D3 tr maintdoc_joint_together_open: no verb at the end ("sık") | %s cıvatayı (%s) tak ve karşılıklı sırayla sık.'}    {'D3 tr maintdoc_strip_heat: no verb at the end ("it") | Rulmanları %s °C’ye ısıt ve zorlamadan mile it.'}
+    
+      Columns 6 through 7
+    
+        {'D3 tr maintdoc_strip_heat_press: no verb at the end ("presle") | Rulmanları 120 °C’ye ısıt ve hemen presle.'}    {'D3 tr maintdoc_strip_heat_open: no verb at the end ("it") | Rulmanları en çok 120 °C’ye ısıt ve mile it.'}
+    
+      Columns 8 through 9
+    
+        {'D3 tr maintdoc_pins_together: no verb at the end ("presle") | Her planeti makaralarıyla kendi yerine koy ve pimi presle.'}    {'D2 tr maintdoc_foot: a semicolon | Ön tasarım çıktısıdır; onaylı bakım belgesi değildir.'}
+    
+      Columns 10 through 11
+    
+        {'D2 en maintdoc_foot: a semicolon | Preliminary design output; not an approved maintenance document.'}    {'D9 en maintdoc_lead_read: a place in a document outside the parentheses or the source line at the end | or the first time, start with chapter 2.'}
+    
+      Columns 12 through 14
+    
+        {'D7 en maintdoc_ch_tools: "tools" is now "page" | Tools'}    {'D7 en maintdoc_about_line: "tools" is now "page" | one, why, when and with which tools'}    {'D7 en maintdoc_about_tools: "tools" is now "page" | The tools needed and their sizes'}
+    
+      Columns 15 through 16
+    
+        {'D7 en maintdoc_item_tools: "tools" is now "page" | Which tools? %s.'}    {'D3 tr maintdoc_order_before: no verb at the end ("sök") | Kutuyu sökmeden önce yağı boşalt, yağ borularını ve algılayıcıları ayır, pervaneyi sök.'}
+    
+      Columns 17 through 19
+    
+        {'D7 en maintdoc_tools_intro: "tool" is now "page" | The numbers show the jobs a tool is used for. The line bel'}    {'D3 tr maintdoc_trial_vibration: no verb at the end ("sakla") | %s numaralı işi yap ve ilk titreşim ölçümünü sakla.'}    {'D7 en maintdoc_col_tool: "tool" is now "page" | Tool'}
+    
+      Columns 20 through 21
+    
+        {'D3 tr maintdoc_sheet_unknowns_note: no verb at the end ("öğrenileceği") | Bakım planının söyleyemediği noktalar ve bunların nereden öğrenileceği.'}    {'D3 tr maintdoc_sheet_lives_note: no verb at the end ("payı") | Her rulmanın ömrü (L10), dağılımının eğimi ve erken yorulmalardaki payı.'}
+    
+      Columns 22 through 23
+    
+        {'D3 tr maintdoc_sheet_period_note: no verb at the end ("süresi") | Seçilebilen her yüzde için büyük bakımın süresi.'}    {'D3 tr maintdoc_sheet_limits_note: no verb at the end ("sınırı") | Yeni parçanın en küçük ve en büyük ölçüsü ile değiştirme sınırı.'}
+    
+      Columns 24 through 25
+    
+        {'D3 tr maintdoc_sheet_vibration_note: no verb at the end ("aralığı") | Anma devrindeki frekanslar ve yan çizgilerin aralığı.'}    {'D3 tr maintdoc_sheet_first_note: no verb at the end ("olarak") | Her parçanın sınırına geldiği tork ya da devir, anma değerinin yüzdesi olarak.'}
+    
+      Columns 26 through 27
+    
+        {'D7 en maintdoc_sheet_tools: "tools" is now "page" | Tools'}    {'D3 tr maintdoc_sheet_tools_note: no verb at the end ("numaraları") | Her aletin ölçüsü ve kullanıldığı işlerin numaraları.'}
+    
+      Columns 28 through 29
+    
+        {'D7 en maintdoc_sheet_tools_note: "tool" is now "page" | The size of each tool and the numbers of the jo'}    {'D3 tr maintdoc_sheet_duty_note: no verb at the end ("torku") | Rulman ömürlerinin hesaplandığı uçuş: her bölümün süre payı ve tasarım torkuna göre torku.'}
+    
+      Columns 30 through 31
+    
+        {'D7 en maintdoc_data_tools: "tools" is now "page" | Tools'}    {'D7 en maintdoc_data_tool: "tool" is now "page" | Tool'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/maintlimits.csv: 2 findings
+    D3 tr maintlimits_act_shaft: no verb at the end ("taşlat") | Mili değiştir ya da yüzeyini kaplatıp yeniden taşlat.
+    D3 tr maintlimits_how_cross: no verb at the end ("çek") | Son turda hepsini yeniden kontrol et ve boya çizgisi çek.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'D3 tr maintlimits_act_shaft: no verb at the end ("taşlat") | Mili değiştir ya da yüzeyini kaplatıp yeniden taşlat.'}    {'D3 tr maintlimits_how_cross: no verb at the end ("çek") | Son turda hepsini yeniden kontrol et ve boya çizgisi çek.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/maintpage.csv: 2 findings
+    D7 en maintpage_intro: "tools" is now "page" | hat is done, when, with which tools and why. Choose the relia
+    D7 en maintpage_guide_3: "tools" is now "page" | at to do, why, and with which tools.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'D7 en maintpage_intro: "tools" is now "page" | hat is done, when, with which tools and why. Choose the relia'}    {'D7 en maintpage_guide_3: "tools" is now "page" | at to do, why, and with which tools.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/thermal.csv: 1 findings
+    D1 en thermal_scope_7: 15.3 words a sentence (at most 15) |
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'D1 en thermal_scope_7: 15.3 words a sentence (at most 15) |'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+
+================================================================================
+Verification failed in WordingTest/testRewrittenFilesFollowTheGuide.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    data/strings/tools.csv: 2 findings
+    D7 tr tool_design_audit_title: "denetim" is now "kontrol" | Tam denetim
+    D7 en tool_production_maintenance_summary: "tools" is now "page" |  due when, why and with which tools. Writes the maintenance h
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'D7 tr tool_design_audit_title: "denetim" is now "kontrol" | Tam denetim'}    {'D7 en tool_production_maintenance_summary: "tools" is now "page" |  due when, why and with which tools. Writes the maintenance h'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\WordingTest.m (WordingTest.testRewrittenFilesFollowTheGuide) at 18
+================================================================================
+......
+Done WordingTest
+__________
+
+Failure Summary:
+
+     Name                                          Failed  Incomplete  Reason(s)
+    ===========================================================================================
+     WordingTest/testRewrittenFilesFollowTheGuide    X                 Failed by verification.
+
+@@ WordingTest: passed 5 failed 1 incomplete 0 (43 s)
+Running NotationTest
+....
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/cadjob.csv cadjob_howto_run (tr): 2. Bu klasördeki run_all.bat dosyasını çift tıkla. Dosya betikleri geçici bir klasöre kopyalar, sırayla çalıştırır ve sonuçları bu klasöre geri getirir.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'run_all.bat'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/cadjob.csv cadjob_howto_run (en): 2. Double-click run_all.bat in this folder. It copies the scripts to a temporary folder, runs them one after the other and brings the results back to this folder.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'run_all.bat'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/film.csv film_src_K (tr): Tasarımda planetler arası yük paylaşımı katsayısı K_γ. Dayanım hesabının diğer yük katsayıları girmez, çünkü yenme sınırları aktarılan yükle bulunmuştur.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_γ.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/film.csv film_src_K (en): In a design the planet load sharing factor K_γ. The other load factors of the strength calculation stay out, because the scuffing limits were found with the transmitted load.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_γ.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_limit (tr): ; K_tr: motorun geçici tork sınırı / tasarım torku
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_limit (en): ; K_tr: transient torque limit of the engine / design torque
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_rule (tr): ; K_tr: 14 CFR 23.361(c)(1), 2017’den önceki metin (risingup.com): turboprop motorda ortalama torkun 1,25 katı; motorun geçici tork sınırı değildir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorDictionaries.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    strings/input.csv input_K_reference_rule (en): ; K_tr: 14 CFR 23.361(c)(1), text before 2017 (risingup.com): 1.25 times the mean torque for a turboprop; it is no transient limit of the engine
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_tr:'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorDictionaries) at 235
+================================================================================
+...
+================================================================================
+Verification failed in NotationTest/testCalculatorPagesShowNoUnderscoreOrInf.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    calc.film, defaults (tr): Kaynak: Tasarımda planetler arası yük paylaşımı katsayısı K_γ. Dayanım hesabının diğer yük katsayıları girmez, çünkü yenme sınırları aktarılan yükle bulunmuştur. Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_γ.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorPagesShowNoUnderscoreOrInf) at 314
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testCalculatorPagesShowNoUnderscoreOrInf.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    calc.film, defaults (en): Source: In a design the planet load sharing factor K_γ. The other load factors of the strength calculation stay out, because the scuffing limits were found with the transmitted load. Range: assumption of the app, a wide limit that keeps the input plausible.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'K_γ.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testCalculatorPagesShowNoUnderscoreOrInf) at 314
+================================================================================
+..
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: A-05 görevinin adımlarında pervane itkisi (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin dış rulmanından pervanenin ağırlık merkezine uzaklık (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin iki rulmanı arası (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Girdiler (tr): kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: birinci kademe millerinin rulman aralığının diş genişliğinden fazlası (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the propeller thrust in the steps of the mission A-05 (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: from the outer bearing of the propeller shaft to the propeller's centre of gravity (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: between the two bearings of the propeller shaft (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignTexts.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    study_t700 workbook Inputs (en): library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the bearing span of the first-stage shafts beyond the face width (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 467
+================================================================================
+
+================================================================================
+Assertion failed in NotationTest/testDesignTexts and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    smallest loads: Bazı girdiler çelişiyor, bu yüzden hesap başlamadı:
+    - Adımlardaki itki = [18.000 3.000 2.000] N. Bir adımın itkisi pervanenin en büyük itkisini aşıyor. En büyük itki 100 N. Buradaki her sayı 0 – 100 N aralığında olmalı. İlgili girdiler: Pervane itkisi, Kalkış gücü, Flat rating: gücü kısma oranı, Motor çıkış devri (anma), Sertifikalı tork sınırı, Pervane çapı.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertEqual failed.
+    --> The logical values are not equal.
+    
+    Actual Value:
+      logical
+    
+       0
+    Expected Value:
+      logical
+    
+       1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignTexts) at 395
+================================================================================
+. 
+================================================================================
+Assertion failed in NotationTest/testDesignWarningSymbols and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    prop moment
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertNotEmpty failed.
+    --> The value must not be empty.
+    --> The value has a size of [0  0].
+    
+    Actual Value:
+      0x0 empty struct array with fields:
+    
+        code
+        field
+        severity
+        msg_tr
+        msg_en
+        action_tr
+        action_en
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignWarningSymbols) at 494
+================================================================================
+.
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: A-05 görevinin adımlarında pervane itkisi (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: A-05 görevinin adımlarında pervane itkisi (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: aksesuar tahriklerinin kütlesi (rgb_inputs.m, maccessory))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: birinci kademe millerinin rulman aralığının diş genişliğinden fazlası (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: birinci kademe millerinin rulman aralığının diş genişliğinden fazlası (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin dış rulmanından pervanenin ağırlık merkezine uzaklık (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin dış rulmanından pervanenin ağırlık merkezine uzaklık (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin iki rulmanı arası (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane milinin iki rulmanı arası (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (tr): Kaynak: kütüphane: T700 örneği (turboşaft, 1.200 shp) (turboprop-from-turboshaft adım 1.3 boyutlandırmasının varsayımı: pervane üreticisinin değeri (LD-07) gelene kadar alınan sabit 1P momenti (rgb_inputs.m, M1P))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: between the two bearings of the propeller shaft (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_span))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: between the two bearings of the propeller shaft (rgb_inputs.m, prop_span))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: from the outer bearing of the propeller shaft to the propeller's centre of gravity (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'prop_overhang))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: from the outer bearing of the propeller shaft to the propeller's centre of gravity (rgb_inputs.m, prop_overhang))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the bearing span of the first-stage shafts beyond the face width (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'span1_extra))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the bearing span of the first-stage shafts beyond the face width (rgb_inputs.m, span1_extra))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the mass of the accessory drives (rgb_inputs.m, maccessory))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the propeller thrust in the steps of the mission A-05 (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'thrust_spectrum))'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the propeller thrust in the steps of the mission A-05 (rgb_inputs.m, thrust_spectrum))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+
+================================================================================
+Verification failed in NotationTest/testDesignPagesAsShown.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Engine study_t700 (en): Source: library: T700 example (turboshaft, 1,200 shp) (turboprop-from-turboshaft step 1.3 sizing, an assumption: the steady 1P moment taken until the propeller maker's value (LD-07) arrives (rgb_inputs.m, M1P))
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      1x1 cell array
+    
+        {'rgb_inputs.m'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (verifyShown) at 908
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\NotationTest.m (NotationTest.testDesignPagesAsShown) at 579
+================================================================================
+..
+Done NotationTest
+__________
+
+Failure Summary:
+
+     Name                                                   Failed  Incomplete  Reason(s)
+    ====================================================================================================
+     NotationTest/testCalculatorDictionaries                  X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------
+     NotationTest/testCalculatorPagesShowNoUnderscoreOrInf    X                 Failed by verification.
+    ----------------------------------------------------------------------------------------------------
+     NotationTest/testDesignTexts                             X         X       Failed by verification.
+                                                                                Failed by assertion.
+    ----------------------------------------------------------------------------------------------------
+     NotationTest/testDesignWarningSymbols                    X         X       Failed by assertion.
+    ----------------------------------------------------------------------------------------------------
+     NotationTest/testDesignPagesAsShown                      X                 Failed by verification.
+
+@@ NotationTest: passed 8 failed 5 incomplete 2 (502 s)
+@@ total: passed 24 failed 12 incomplete 5
+@@ failed: ToolCatalogTest/testEntriesFollowTheContract
+@@ failed: ToolCatalogTest/testMenuOrderOfEveryTool
+@@ failed: CalcSuiteTest/testEverySpecValidates
+@@ failed: CalcSuiteTest/testEveryCalculatorPageOpensComputesAndTakesFromDesign
+@@ failed: CalcSuiteTest/testDataFilesCarrySources
+@@ failed: CalcSuiteTest/testEveryCommandOfASymbolIsTypeset
+@@ failed: WordingTest/testRewrittenFilesFollowTheGuide
+@@ failed: NotationTest/testCalculatorDictionaries
+@@ failed: NotationTest/testCalculatorPagesShowNoUnderscoreOrInf
+@@ failed: NotationTest/testDesignTexts
+@@ failed: NotationTest/testDesignWarningSymbols
+@@ failed: NotationTest/testDesignPagesAsShown

@@ -1,0 +1,216 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running ManualTest
+.
+================================================================================
+Verification failed in ManualTest/testEveryToolHasItsChapter.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  5].
+    
+    Actual Value:
+      1x5 cell array
+    
+      Columns 1 through 4
+    
+        {'chapters.csv lists no chapter of the tool design.accessories'}    {'chapters.csv lists no chapter of the tool design.agb'}    {'chapters.csv lists no chapter of the tool advanced.housingfea'}    {'chapters.csv lists no chapter of the tool cad.partedit'}
+    
+      Column 5
+    
+        {'chapters.csv lists no chapter of the tool production.maintenance'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ManualTest.m (ManualTest.testEveryToolHasItsChapter) at 50
+================================================================================
+
+================================================================================
+Verification failed in ManualTest/testEveryToolHasItsChapter.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  5].
+    
+    Actual Value:
+      1x5 cell array
+    
+      Columns 1 through 4
+    
+        {'chapters.csv lists no chapter of the tool design.accessories'}    {'chapters.csv lists no chapter of the tool design.agb'}    {'chapters.csv lists no chapter of the tool advanced.housingfea'}    {'chapters.csv lists no chapter of the tool cad.partedit'}
+    
+      Column 5
+    
+        {'chapters.csv lists no chapter of the tool production.maintenance'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ManualTest.m (ManualTest.testEveryToolHasItsChapter) at 63
+================================================================================
+..
+================================================================================
+Verification failed in ManualTest/testEveryControlIsNamed.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    help.glossary tr
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'help.glossary: field '' ()'}    {'help.glossary: list '' ()'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ManualTest.m (ManualTest.testEveryControlIsNamed) at 141
+================================================================================
+
+================================================================================
+Verification failed in ManualTest/testEveryControlIsNamed.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    help.glossary en
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'help.glossary: field '' ()'}    {'help.glossary: list '' ()'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ManualTest.m (ManualTest.testEveryControlIsNamed) at 141
+================================================================================
+....
+================================================================================
+Verification failed in ManualTest/testUnknownPlaceholderFails.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'tr/app_sources.md:41: manual/texts.csv does not say what data/.../assembly_methods.csv holds (data_assembly_methods)'}    {'en/app_sources.md:41: manual/texts.csv does not say what data/.../assembly_methods.csv holds (data_assembly_methods)'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ManualTest.m (ManualTest.testUnknownPlaceholderFails) at 237
+================================================================================
+.
+================================================================================
+Verification failed in ManualTest/testNoTypedResultNumbers.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'tr/help_glossary.md:32: typed under Örnek: %90'}    {'en/help_glossary.md:32: typed under Example: 90%'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\ManualTest.m (ManualTest.testNoTypedResultNumbers) at 251
+================================================================================
+.. ....
+================================================================================
+Error occurred in ManualTest/testIndexesAndMessages and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbman:placeholder'
+    --------------
+    Error Details:
+    --------------
+    Error using gbman.render
+    tr/app_test.md:3: manual/texts.csv does not say what data/.../assembly_methods.csv holds (data_assembly_methods)
+    
+    Error in ManualTest/testIndexesAndMessages (line 355)
+                        text = readable(gbman.render('app_test', lang{1}, 'Root', tc.Root, 'Draw', false));
+================================================================================
+..
+Done ManualTest
+__________
+
+Failure Summary:
+
+     Name                                    Failed  Incomplete  Reason(s)
+    =====================================================================================
+     ManualTest/testEveryToolHasItsChapter     X                 Failed by verification.
+    -------------------------------------------------------------------------------------
+     ManualTest/testEveryControlIsNamed        X                 Failed by verification.
+    -------------------------------------------------------------------------------------
+     ManualTest/testUnknownPlaceholderFails    X                 Failed by verification.
+    -------------------------------------------------------------------------------------
+     ManualTest/testNoTypedResultNumbers       X                 Failed by verification.
+    -------------------------------------------------------------------------------------
+     ManualTest/testIndexesAndMessages         X         X       Errored.
+
+@@ ManualTest: passed 11 failed 5 incomplete 1 (267 s)
+Running TermsCoverageTest
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+[Warning: Column headers from the file were modified to make them valid MATLAB identifiers before creating variable names for the table. The original column headers are saved in
+the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as table variable names.] 
+.
+Done TermsCoverageTest
+__________
+
+
+@@ TermsCoverageTest: passed 1 failed 0 incomplete 0 (33 s)
+Running ReportTest
+.......... .......... .......... .......... .
+Done ReportTest
+__________
+
+
+@@ ReportTest: passed 41 failed 0 incomplete 0 (342 s)
+Running TermsTest
+.......
+Done TermsTest
+__________
+
+
+@@ TermsTest: passed 7 failed 0 incomplete 0 (7 s)
+@@ total: passed 60 failed 5 incomplete 1
+@@ failed: ManualTest/testEveryToolHasItsChapter
+@@ failed: ManualTest/testEveryControlIsNamed
+@@ failed: ManualTest/testUnknownPlaceholderFails
+@@ failed: ManualTest/testNoTypedResultNumbers
+@@ failed: ManualTest/testIndexesAndMessages

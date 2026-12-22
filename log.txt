@@ -1,0 +1,147 @@
+20:26:28 === app {"Visible":"on","Order":"menu","Real":false,"Dialog":true,"Only":"","Not":"","Limit":120,"Js":true,"Draw":true,"Terms":true,"Strip":"page"}
+20:26:45 debugging port 0
+20:26:52 {1 Turboprop D: "hooked Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36"} 
+20:27:30   slow (37 s) in designCase: @(varargin)zz_watch():7 < timercb:90 < zz_app:11 < command_e6fa8ec0_9ca5_4b6f_b6f5_c9d36a1e786e:1
+20:27:30   [figure 1 vis on: 491 objects, 1 axes, 0 canvases] 
+20:28:01 first compute 20.7 s
+20:28:04    browser MB [277 111 61 46 43 34] MATLAB 2095 free 9819
+20:28:04    [figure 1 vis on: 662 objects, 3 axes, 0 canvases] 
+20:28:04    {1 Turboprop D: "canvas 2 made {\"2d\":2} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 3142 iframes 20 heapMB 88/4295 err 0 "} 
+20:28:05  1 design.engine          open 0.0 drawnow 0.1 [figure 1 vis on: 662 objects, 3 axes, 0 canvases] {1 Turboprop D: "canvas 2 made {\"2d\":2} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 3157 iframes 20 heapMB 83/4295 err 0 "} 
+20:28:08  2 design.accessories     open 1.8 drawnow 0.3 [figure 1 vis on: 284 objects, 2 axes, 0 canvases] {1 Turboprop D: "canvas 1 made {\"2d\":2} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 1081 iframes 7 heapMB 70/4295 err 0 "} 
+20:28:09  3 design.arch            open 0.6 drawnow 0.0 [figure 1 vis on: 269 objects, 2 axes, 0 canvases] {1 Turboprop D: "canvas 1 made {\"2d\":2} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 976 iframes 6 heapMB 58/4295 err 0 "} 
+20:28:10  4 design.result          open 0.6 drawnow 0.1 [figure 1 vis on: 264 objects, 2 axes, 0 canvases] {1 Turboprop D: "canvas 1 made {\"2d\":2} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 824 iframes 6 heapMB 65/4295 err 0 "} 
+20:28:12  5 design.agb             open 1.6 drawnow 0.6 [figure 1 vis on: 335 objects, 4 axes, 0 canvases] {1 Turboprop D: "canvas 2 made {\"2d\":3} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 867 iframes 3 heapMB 67/4295 err 0 "} 
+20:28:13  6 design.view            open 0.6 drawnow 0.0 [figure 1 vis on: 253 objects, 2 axes, 0 canvases] {1 Turboprop D: "canvas 1 made {\"2d\":3} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 663 iframes 3 heapMB 70/4295 err 0 "} 
+20:28:14  7 design.trace           open 0.6 drawnow 0.0 [figure 1 vis on: 118 objects, 0 axes, 0 canvases] {1 Turboprop D: "canvas 0 made {\"2d\":3} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 593 iframes 3 heapMB 54/4295 err 0 "} 
+20:28:15  8 design.validation      open 0.4 drawnow 0.3 [figure 1 vis on: 115 objects, 0 axes, 0 canvases] {1 Turboprop D: "canvas 0 made {\"2d\":3} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 783 iframes 3 heapMB 62/4295 err 0 "} 
+20:28:17  9 design.sensitivity     open 1.1 drawnow 0.4 [figure 1 vis on: 154 objects, 1 axes, 0 canvases] {1 Turboprop D: "canvas 1 made {\"2d\":4} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 681 iframes 2 heapMB 63/4295 err 0 "} 
+20:28:17 @@ failed: Invalid or deleted object. |  | Error in gbd.tools.design.ResultPage/showChange (line 126) |             P.ChangeLabel.Text = text; |  | Error in GearboxDesigner/refreshHistory (line 3485) |                 showChange(R); |  | Error in GearboxDesigner/fillPage (line 2147) |                     refreshHistory(app, false); |  | Error in GearboxDesigner/toolPage (line 1094) |             fillPage(app, e.id); |  | Error in GearboxDesigner/openTool (line 1487) |                 P = toolPage(app, e.id); |  | Error in zz_app (line 21) |     zz_mark(['open ' id{k}]); t = tic; openTool(app, id{k}); a = toc(t); |  | Error in command_e6fa8ec0_9ca5_4b6f_b6f5_c9d36a1e786e (line 1) | cd(getenv('MW_ORIG_WORKING_FOLDER')); addpath('D:\a\_actions\matlab-actions\run-command\v2\dist\plugins'); cd('gearbox-designer'); gbd_setup; addpath('tests'); try, zz_app('Strip', 'page'); catch e, zz_log('@@ failed: %s', strrep(getReport(e, 'extended', 'hyperlinks', 'off'), newline, ' | ')); end; quit force
+20:28:49   slow (32 s) in open design.history: @(varargin)zz_watch():7 < timercb:90 < uiconfirm:97 < GearboxDesigner.askChoice:2568 < GearboxDesigner.resolveUnsaved:2543 < GearboxDesigner.requestClose:1327 < GearboxDesigner.onCloseRequest:2868
+20:28:49   [figure 1 vis on: 114 objects, 0 axes, 0 canvases] 
+20:30:19 @@ HANG 122 s in open design.history: @(varargin)zz_watch():7 < timercb:90 < uiconfirm:97 < GearboxDesigner.askChoice:2568 < GearboxDesigner.resolveUnsaved:2543 < GearboxDesigner.requestClose:1327 < GearboxDesigner.onCloseRequest:2868
+20:30:20   [figure 1 vis on: 114 objects, 0 axes, 0 canvases] 
+20:30:20   browser MB [167 59 35 24 21 16] MATLAB 1476 free 11102
+20:30:20   js: {1 Turboprop D: "canvas 0 made {\"2d\":7} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 717 iframes 2 heapMB 55/4295 err 0 "} 
+20:31:25 === raw 200
+20:31:29 debugging port 0
+20:31:30 {1            : "hooked Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36"} 
+20:31:31 10 built 0.7 all 0.8 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 132 iframes 10 heapMB 44/4295 err 0 "} 
+20:31:31 20 built 0.3 all 0.3 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 165 iframes 20 heapMB 46/4295 err 0 "} 
+20:31:31 30 built 0.1 all 0.2 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 198 iframes 30 heapMB 38/4295 err 0 "} 
+20:31:31 40 built 0.1 all 0.2 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 231 iframes 40 heapMB 43/4295 err 0 "} 
+20:31:32 50 built 0.1 all 0.2 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 264 iframes 50 heapMB 44/4295 err 0 "} 
+20:31:32 60 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 297 iframes 60 heapMB 50/4295 err 0 "} 
+20:31:32 70 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 330 iframes 70 heapMB 51/4295 err 0 "} 
+20:31:32 80 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 363 iframes 80 heapMB 57/4295 err 0 "} 
+20:31:33 90 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 396 iframes 90 heapMB 59/4295 err 0 "} 
+20:31:33 100 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 429 iframes 100 heapMB 60/4295 err 0 "} 
+20:31:33 110 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 462 iframes 110 heapMB 66/4295 err 0 "} 
+20:31:33 120 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 495 iframes 120 heapMB 67/4295 err 0 "} 
+20:31:34 130 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 528 iframes 130 heapMB 73/4295 err 0 "} 
+20:31:34 140 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 561 iframes 140 heapMB 74/4295 err 0 "} 
+20:31:34 150 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 594 iframes 150 heapMB 68/4295 err 0 "} 
+20:31:35 160 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 627 iframes 160 heapMB 70/4295 err 0 "} 
+20:31:35 170 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 660 iframes 170 heapMB 75/4295 err 0 "} 
+20:31:35 180 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 693 iframes 180 heapMB 77/4295 err 0 "} 
+20:31:35 190 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 726 iframes 190 heapMB 82/4295 err 0 "} 
+20:31:36 200 built 0.1 all 0.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 759 iframes 200 heapMB 83/4295 err 0 "} 
+20:31:37    browser MB [345 131 62 46 41 34] MATLAB 958 free 11595
+20:31:49 @@ GOOD
+20:31:57 === table 200
+20:32:01 debugging port 0
+20:32:02 {1            : "hooked Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/104.0.5112.102 Safari/537.36"} 
+20:32:05 10 built 1.7 all 2.0 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 2352 iframes 0 heapMB 41/4295 err 0 "} 
+20:32:06 20 built 0.9 all 1.0 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 3175 iframes 0 heapMB 68/4295 err 0 "} 
+20:32:08 30 built 1.7 all 1.7 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 5628 iframes 0 heapMB 73/4295 err 0 "} 
+20:32:10 40 built 2.2 all 2.2 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 8681 iframes 0 heapMB 113/4295 err 0 "} 
+20:32:13 50 built 3.0 all 3.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 11734 iframes 0 heapMB 107/4295 err 0 "} 
+20:32:17 60 built 3.0 all 3.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 14787 iframes 0 heapMB 161/4295 err 0 "} 
+20:32:20 70 built 3.5 all 3.5 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 17840 iframes 0 heapMB 219/4295 err 0 "} 
+20:32:25 80 built 4.0 all 4.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 20893 iframes 0 heapMB 156/4295 err 0 "} 
+20:32:30 90 built 4.7 all 4.8 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 23946 iframes 0 heapMB 215/4295 err 0 "} 
+20:32:36 100 built 5.5 all 5.6 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 26999 iframes 0 heapMB 278/4295 err 0 "} 
+20:32:44 110 built 6.6 all 7.1 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 30652 iframes 0 heapMB 164/4295 err 0 "} 
+20:32:53 120 built 6.9 all 7.2 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 33705 iframes 0 heapMB 244/4295 err 0 "} 
+20:32:57 130 built 3.5 all 3.5 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 35818 iframes 0 heapMB 263/4295 err 0 "} 
+20:33:09 140 built 10.7 all 10.8 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 39811 iframes 0 heapMB 366/4295 err 0 "} 
+20:33:21 150 built 10.5 all 10.9 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 42864 iframes 0 heapMB 435/4295 err 0 "} 
+20:33:28 160 built 6.6 all 6.7 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 44917 iframes 0 heapMB 471/4295 err 0 "} 
+20:33:43 170 built 14.6 all 14.7 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 48370 iframes 0 heapMB 241/4295 err 0 "} 
+20:33:52 180 built 7.8 all 7.9 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 51023 iframes 0 heapMB 280/4295 err 0 "} 
+20:34:09 190 built 16.4 all 16.5 s {1            : "canvas 0 made {} webgl 0 live 0 lost 0 inDoc 0 lostEvents 0 restored 0 nodes 54468 iframes 0 heapMB 373/4295 err 0 "} 
+20:34:39   slow (31 s) in panel 20: @(varargin)zz_watch():7 < timercb:90 < zz_html:18 < command_873cb6a9_bbf5_4313_8708_a6e9ff84c925:1
+20:34:39   [figure 1 vis on: 242 objects, 0 axes, 0 canvases] 
+20:36:10 @@ HANG 121 s in panel 20: @(varargin)zz_watch():7 < timercb:90 < zz_html:18 < command_873cb6a9_bbf5_4313_8708_a6e9ff84c925:1
+20:36:10   [figure 1 vis on: 242 objects, 0 axes, 0 canvases] 
+20:36:11   browser MB [844 47 34 22 19 16] MATLAB 566 free 11147
+20:37:15 === app {"Visible":"on","Order":"menu","Real":false,"Dialog":false,"Only":"","Not":"","Limit":120,"Js":false,"Draw":false,"Terms":false,"Strip":""}
+20:37:30 debugging port 0
+20:37:46   slow (31 s) in start: @(varargin)zz_watch():7 < timercb:90 < esc:6 < typeset:82 < symbolHtml:35 < sym:42 < tipName:1178
+20:37:47   [figure 1 vis on: 491 objects, 1 axes, 0 canvases] 
+20:38:15 first compute 22.4 s
+20:38:16    browser MB [282 106 62 46 41 34] MATLAB 2359 free 10058
+20:38:16    [figure 1 vis on: 662 objects, 3 axes, 0 canvases] 
+20:38:16  1 design.engine          open 0.0
+20:38:17  2 design.accessories     open 1.6
+20:38:18  3 design.arch            open 0.4
+20:38:18  4 design.result          open 0.3
+20:38:19  5 design.agb             open 1.1
+20:38:20  6 design.view            open 0.3
+20:38:20  7 design.trace           open 0.4
+20:38:20  8 design.validation      open 0.4
+20:38:21  9 design.sensitivity     open 0.8
+20:38:21 10 design.history         open 0.2
+20:38:21 11 design.compare         open 0.2
+20:38:22 12 design.fea             open 0.2
+20:38:23 13 calc.gearpair          open 1.2
+20:38:24 14 calc.planetary         open 0.9
+20:38:24 15 calc.bearing           open 0.7
+20:38:25 16 calc.plainbearing      open 0.7
+20:38:26 17 calc.shaft             open 0.6
+20:38:27 18 calc.shafthub          open 0.8
+20:38:27 19 calc.bolt              open 0.5
+20:38:27 20 calc.efficiency        open 0.5
+20:38:28 21 calc.lube              open 0.7
+20:38:30 22 calc.thermal           open 1.7
+20:38:30 23 calc.noise             open 0.5
+20:38:31 24 calc.fits              open 0.5
+20:38:31 25 calc.gdt               open 0.5
+20:38:32 26 calc.stack             open 0.6
+20:38:32 27 advanced.toothfea      open 0.5
+20:38:33 28 advanced.carrierfea    open 0.5
+20:38:34 29 advanced.housingfea    open 0.9
+20:38:35 30 advanced.housingtherm  open 0.9
+20:38:35 31 advanced.torsion       open 0.6
+20:38:50 32 cad.parts              open 14.7
+20:38:52 33 cad.partedit           open 2.4
+20:38:54 34 cad.assembly           open 1.5
+20:39:01 35 cad.stages             open 7.5
+20:39:03 36 cad.export             open 1.4
+20:39:03 37 cad.sketch             open 0.4
+20:39:05 38 cad.bom                open 1.7
+20:39:06 39 cad.numbering          open 0.7
+20:39:06 40 cad.link               open 0.7
+20:39:14 41 production.route       open 7.9
+20:39:15 42 production.heat        open 0.6
+20:39:16 43 production.dfm         open 1.5
+20:39:18 44 production.inspection  open 1.6
+20:39:22 45 production.materials   open 4.5
+20:39:24 46 production.cost        open 2.0
+20:39:25 47 production.cutplan     open 0.4
+20:39:27 48 production.sheet       open 2.0
+20:39:40 49 production.maintenance open 12.7
+20:39:41 50 reports.report         open 1.2
+20:39:41 51 reports.excel          open 0.7
+20:39:43 52 reports.script         open 1.1
+20:39:43 53 reports.project        open 0.1
+20:39:56 54 reports.package        open 13.8
+20:39:57 55 help.glossary          open 0.3
+20:39:57    browser MB [614 127 56 46 42 34] MATLAB 3108 free 8833
+20:39:58    [figure 1 vis on: 5318 objects, 9 axes, 0 canvases] 
+20:40:10    that was the browser while MATLAB did nothing
+20:40:42   slow (32 s) in compute 2: @(varargin)zz_watch():7 < timercb:90 < GearboxDesigner.compute:742 < @()compute(app):34 < zz_app/step:39 < zz_app:34 < command_9d84b7f4_3dad_4ea7_9479_13d7f4fb358c:1
+20:40:43   [figure 1 vis on: 5318 objects, 9 axes, 0 canvases] 
+20:42:13 @@ HANG 123 s in compute 2: @(varargin)zz_watch():7 < timercb:90 < GearboxDesigner.compute:742 < @()compute(app):34 < zz_app/step:39 < zz_app:34 < command_9d84b7f4_3dad_4ea7_9479_13d7f4fb358c:1
+20:42:15   [figure 1 vis on: 5318 objects, 9 axes, 0 canvases] 
+20:42:15   browser MB [482 52 23 16 16 16] MATLAB 2048 free 10179

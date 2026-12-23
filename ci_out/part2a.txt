@@ -1,0 +1,95 @@
+
+## study_t700  76.882 -> 76.882 kg, torsion [74.71 74.71 100]
+  inp 40/24 -> 40/24 
+  mid 45/27 -> 45/27 
+  prop 75/45 -> 75/45 
+  check vibration finding 144.5 of 100, unsure vibration
+  It is not certain that the vibration does not fatigue shafts and teeth. The link loaded most: Stage 1 mesh. By the best estimate the vibration takes 74.7 % of its fatigue strength, in the worst case 144 %. If the turbine stops suddenly, the propeller shaft sees at most 23,603 N·m. Up to 45,789 N·m the shaft does not stay twisted. In the sudden torque rise the link loaded most carries 1.21 times its steady torque and may carry at most 1.375 times.
+  distance 3.7335 | It comes from the natural frequency nearest to the end of an excitation range. A negative value means that the frequency lies inside the range.
+  vib2 79.675 | Strongest excitation: Turbine, once per turn (1×), at 105 % of the speed. In the worst case it is 156 N·m. This link stands a vibration of 437 N·m.
+  vib3 210.65 | Strongest excitation: Turbine, once per turn (1×), at 105 % of the speed. In the worst case it is 407 N·m. This link stands a vibration of 281 N·m.
+  vib4 39.375 | Strongest excitation: Turbine, once per turn (1×), at 105 % of the speed. In the worst case it is 67.8 N·m. This link stands a vibration of 592 N·m.
+  vib5 33.905 | Strongest excitation: Turbine, once per turn (1×), at 105 % of the speed. In the worst case it is 57.1 N·m. This link stands a vibration of 281 N·m.
+  vib6 92.577 | Strongest excitation: Propeller, once per turn (1P), at 111 % of the speed. In the worst case it is 103 N·m. This link stands a vibration of 974 N·m.
+  vib7 183.34 | Strongest excitation: Propeller, once per turn (1P), at 105 % of the speed. In the worst case it is 280 N·m. This link stands a vibration of 2,572 N·m.
+  share 74.708 | The vibration torque of each link over the torque it stands. The largest is given.
+  share_most 144.46 | The torque ripple of the propeller is taken as at least 15 %, the damping ratio as at most 0.01.
+FAILED Unrecognized field name "running".
+
+## ct7_9  118.804 -> 118.980 kg, torsion [NaN NaN 100]
+  inp 45/27 -> 45/27 
+  mid 50/30 -> 55/41 bearing
+  prop 85/51 -> 85/51 
+  check vibration not_evaluated NaN of 100, unsure 
+  The drive train could not be set up with these inputs, so there are no natural frequencies. It could not be calculated, because these inputs are not valid: Rotors, Links.
+FAILED Unrecognized field name "running".
+
+## pt6a_1971  38.346 -> 38.346 kg, torsion [NaN NaN 100]
+  quill 20/12 -> 20/12 
+  inter 30/18 -> 30/18 
+  prop 50/30 -> 50/30 
+  check vibration not_evaluated NaN of 100, unsure 
+  The drive train could not be set up with these inputs, so there are no natural frequencies. It could not be calculated, because these inputs are not valid: Lowest continuous speed, Rotors, Links.
+FAILED Unrecognized field name "running".
+
+## case M0 85.542 -> 85.542 kg, torsion [NaN NaN 100]
+  inp 60/36 -> 60/36 
+  prop 90/54 -> 90/54 
+  check vibration not_evaluated NaN of 100, unsure 
+  The drive train could not be set up with these inputs, so there are no natural frequencies. It could not be calculated, because these inputs are not valid: Lowest continuous speed, Rotors, Links.
+FAILED Unrecognized field name "running".
+
+## case M2 265.436 -> 265.480 kg, torsion [NaN NaN 100]
+  quill 35/21 -> 35/19 core
+  inter 50/30 -> 60/45 core
+  prop 100/60 -> 100/60 
+  check vibration not_evaluated NaN of 100, unsure 
+  The drive train could not be set up with these inputs, so there are no natural frequencies. It could not be calculated, because these inputs are not valid: Lowest continuous speed, Rotors, Links.
+FAILED Unrecognized field name "running".
+
+## case M3 157.459 -> 161.904 kg, torsion [45.69 45.51 100]
+  inp 35/21 -> 35/21 
+  idler 55/33 -> 70/52 deflection tilt
+  prop 100/60 -> 100/60 
+  check vibration finding 137.7 of 100, unsure vibration
+  It is not certain that the vibration does not fatigue shafts and teeth. The link loaded most: Stage 1 mesh. By the best estimate the vibration takes 45.5 % of its fatigue strength, in the worst case 138 %. If the turbine stops suddenly, the propeller shaft sees at most 19,594 N·m. Up to 108,538 N·m the shaft does not stay twisted. In the sudden torque rise the link loaded most carries 1.09 times its steady torque and may carry at most 1.1763 times.
+  distance 0.32737 | It comes from the natural frequency nearest to the end of an excitation range. A negative value means that the frequency lies inside the range.
+  vib2 71.191 | Strongest excitation: Twice the blade passing (10P), at 101 % of the speed. In the worst case it is 238 N·m. This link stands a vibration of 231 N·m.
+  vib3 257.93 | Strongest excitation: Twice the blade passing (10P), at 101 % of the speed. In the worst case it is 780 N·m. This link stands a vibration of 566 N·m.
+  vib4 126.97 | Strongest excitation: Blade passing (5P), at 81 % of the speed. In the worst case it is 251 N·m. This link stands a vibration of 4,179 N·m.
+  vib5 601.6 | Strongest excitation: Blade passing (5P), at 81 % of the speed. In the worst case it is 1,067 N·m. This link stands a vibration of 2,763 N·m.
+  vib6 495.28 | Strongest excitation: Blade passing (5P), at 81 % of the speed. In the worst case it is 1,179 N·m. This link stands a vibration of 4,515 N·m.
+  share 45.513 | The vibration torque of each link over the torque it stands. The largest is given.
+  share_most 137.7 | The torque ripple of the propeller is taken as at least 15 %, the damping ratio as at most 0.01.
+FAILED Unrecognized field name "running".
+
+## case M4 75.453 -> 75.453 kg, torsion [NaN NaN 100]
+  quill 30/18 -> 30/18 
+  prop 75/45 -> 75/45 
+  check vibration not_evaluated NaN of 100, unsure 
+  The drive train could not be set up with these inputs, so there are no natural frequencies. It could not be calculated, because these inputs are not valid: Lowest continuous speed, Rotors, Links.
+FAILED Unrecognized field name "running".
+
+## study_t700 M3 91.043 -> 93.125 kg, torsion [75.7 76.87 100]
+  inp 30/18 -> 30/18 
+  idler 45/27 -> 55/40 deflection tilt
+  prop 80/48 -> 80/48 
+  check vibration finding 150.1 of 100, unsure vibration
+  It is not certain that the vibration does not fatigue shafts and teeth. The link loaded most: Stage 1 mesh. By the best estimate the vibration takes 76.9 % of its fatigue strength, in the worst case 150 %. If the turbine stops suddenly, the propeller shaft sees at most 23,706 N·m. Up to 55,571 N·m the shaft does not stay twisted. In the sudden torque rise the link loaded most carries 1.21 times its steady torque and may carry at most 1.375 times.
+  distance 0.40149 | It comes from the natural frequency nearest to the end of an excitation range. A negative value means that the frequency lies inside the range.
+  vib2 76.952 | Strongest excitation: Turbine, once per turn (1×), at 89.6 % of the speed. In the worst case it is 152 N·m. This link stands a vibration of 168 N·m.
+  vib3 200.09 | Strongest excitation: Turbine, once per turn (1×), at 89.7 % of the speed. In the worst case it is 391 N·m. This link stands a vibration of 260 N·m.
+  vib4 73.804 | Strongest excitation: Turbine, once per turn (1×), at 89.7 % of the speed. In the worst case it is 141 N·m. This link stands a vibration of 1,717 N·m.
+  vib5 306.96 | Strongest excitation: Turbine, once per turn (1×), at 89.7 % of the speed. In the worst case it is 584 N·m. This link stands a vibration of 1,263 N·m.
+  vib6 239.85 | Strongest excitation: Turbine, once per turn (1×), at 89.6 % of the speed. In the worst case it is 445 N·m. This link stands a vibration of 2,354 N·m.
+  share 76.874 | The vibration torque of each link over the torque it stands. The largest is given.
+  share_most 150.08 | The torque ripple of the propeller is taken as at least 15 %, the damping ratio as at most 0.01.
+FAILED Unrecognized field name "running".
+
+## t56_a1  261.994 -> 281.731 kg, torsion [NaN NaN 100]
+  inp 60/36 -> 60/36 
+  mid 70/42 -> 70/42 
+  prop 130/78 -> 160/120 bearing
+  check vibration not_evaluated NaN of 100, unsure 
+  The drive train could not be set up with these inputs, so there are no natural frequencies. It could not be calculated, because these inputs are not valid: Rotors, Links.
+FAILED Unrecognized field name "running".

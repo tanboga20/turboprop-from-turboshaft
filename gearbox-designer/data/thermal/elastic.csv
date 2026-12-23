@@ -1,0 +1,5 @@
+id;E_MPa;nu;limit_MPa;source_tr;source_en;source_url;read_date
+carb_steel;205000;0.29;;Önceki proje, tl_inputs.m, çelik.;Earlier project, tl_inputs.m, steel.;https://github.com/tanboga20/turboprop-from-turboshaft/blob/main/calc/tolerances/tl_inputs.m;2026-12-22
+nitr_steel;205000;0.29;;Önceki proje, tl_inputs.m, çelik.;Earlier project, tl_inputs.m, steel.;https://github.com/tanboga20/turboprop-from-turboshaft/blob/main/calc/tolerances/tl_inputs.m;2026-12-22
+bearing_steel;208000;0.3;;NSK, Technical Report CAT. No. E728h, konu 3.4, Tablo 1. Poisson sayısının tersi 3,33 olarak verilir.;NSK, Technical Report CAT. No. E728h, 3.4, Table 1. It gives the inverse of the Poisson ratio, 3.33.;https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e728.pdf;2026-12-22
+a357;72000;0.33;192;Önceki proje, tl_inputs.m. Sınır, 240 MPa akma dayanımının 1,25 döküm katsayısına bölümüdür.;Earlier project, tl_inputs.m. The limit is the yield strength of 240 MPa over the casting factor of 1.25.;https://github.com/tanboga20/turboprop-from-turboshaft/blob/main/calc/tolerances/tl_inputs.m;2026-12-22

@@ -1,0 +1,25 @@
+id;tr;en
+route_order;işlem sırası;order of the operations
+route_order_pair;sıra: önce %s, sonra %s;order: first %s, then %s
+route_order_ok;Rota, kendisi için geçerli %s sıra kuralının hepsine uyuyor.;The route follows all %s rules of order that apply to it.
+route_order_broken;“%s” (no %s), “%s” işleminden (no %s) önce duruyor. %s “%s” işlemini daha sonraya al.;“%s” (no. %s) stands before “%s” (no. %s). %s Move “%s” to a later place.
+route_order_after;“%s” (no %s) işleminden sonra “%s” gelmiyor. %s Ondan sonraya “%s” ekle.;“%s” (no. %s) is not followed by “%s”. %s Add “%s” after it.
+route_order_before;“%s” (no %s) işleminden önce “%s” yok. %s Ondan önceye “%s” ekle.;“%s” (no. %s) has no “%s” before it. %s Add “%s” before it.
+route_blank;ham parça;blank
+route_blank_none;Rotada ham parçayı veren bir işlem yok (dövme, çubuktan kesme, döküm ya da satın alma). Tezgâha bağlanacak bir parça olmaz. Bu işlemlerden birini rotanın başına ekle.;No operation of the route makes the blank (forging, cutting from bar, casting or purchase). There would be no part to clamp. Add one of them at the start of the route.
+route_blank_late;“%s” (no %s) ham parçayı verir, ama önünde başka işlem var. Ham parça ilk işlem olmalı. “%s” işlemini başa al.;“%s” (no. %s) makes the blank, but another operation stands before it. The blank must come first. Move “%s” to the start.
+route_none;üretim rotası;manufacturing route
+route_none_why;Bu parça için rota kuralı yok: %s, ısıl işlem %s, ham parça %s. Parçaya uyan bir malzeme seç ya da işlemleri kendin ekle.;There is no route rule for this part: %s, heat treatment %s, blank %s. Choose a grade that suits the part or add the operations yourself.
+route_edit;senin değişikliğin;your change
+route_edit_lost;“%s” rotada yok, bu yüzden çıkarılamadı. Tasarım ya da malzeme değişmiş olabilir. Bu değişikliği listeden sil.;“%s” is not in the route, so it could not be taken out. The design or the grade may have changed. Delete this change from the list.
+route_edit_unknown;“%s” adında bir işlem yok. Listeden bir işlem seç.;There is no operation “%s”. Choose one from the list.
+route_added;Bu işlemi sen ekledin.;You added this operation.
+route_removed;Bu işlemi sen çıkardın.;You took this operation out.
+route_helix;dişlerin helis düzeltmesi;helix correction of the teeth
+route_helix_known;Dişler, genişlikleri boyunca %s µm eğik taşlanır (helis düzeltmesi).;The teeth are ground with a slope of %s µm over the face width (helix correction).
+route_helix_planet;Helis düzeltmesinin değeri verilmedi.;The value of the helix correction is not given.
+route_helix_other;Tasarım, yükün dişe eşit yayıldığını varsayar. Bunun için gereken helis düzeltmesi resimde verilmeli.;The design assumes that the load spreads evenly over the teeth. The helix correction this needs must be given on the drawing.
+route_helix_why;Taşıyıcı yük altında burulur ve planet pimlerini eğer. Dişler bu eğikliğe göre taşlanmazsa yük dişin bir ucunda toplanır. Düzeltmenin değeri verilmedi. “Planet taşıyıcı (FEA)” sayfası bu değeri hesaplar.;The carrier twists under load and tilts the planet pins. If the teeth are not ground to suit this tilt, the load gathers at one end of the teeth. The value of the correction is not given. The page “Planet carrier (FEA)” calculates it.
+route_at_least;en az %s;at least %s
+route_at_most;en çok %s;at most %s
+route_short_teeth;Delik (diş ucu çapı) Ø%s mm olur. Dişler böylece tam boydan %s mm kısadır. Tam boyda halkanın diş uçları planetin diş dibine sürterdi.;The bore, which is the tip circle of the teeth, becomes Ø%s mm. The teeth are thus %s mm shorter than usual. At full length the tips of the ring would scrape the tooth roots of the planet.

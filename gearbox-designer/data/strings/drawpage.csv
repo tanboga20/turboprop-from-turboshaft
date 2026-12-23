@@ -1,0 +1,105 @@
+id;tr;en
+drawpage_intro;Uygulama, imal edilecek her parçanın teknik resmini hazırlar. Bir resim sayfasına pafta denir. Paftada parçanın görünüşleri, ölçüleri, toleransları ve yüzey pürüzlülükleri vardır. Önce paftaları burada gözden geçir, sonra onları CATIA'da çizdir.;The app prepares a drawing of every part to be made. One drawing page is called a sheet. It holds the views, dimensions, tolerances and surface roughness of the part. Look through the sheets here first, then let CATIA draw them.
+drawpage_tab_sheets;Paftalar;Sheets
+drawpage_tab_tolerances;Toleranslar;Tolerances
+drawpage_tab_catia;CATIA'da çiz;Draw in CATIA
+drawpage_language;Paftaların dili;Language of the sheets
+drawpage_turkish;Türkçe;Turkish
+drawpage_english;İngilizce;English
+drawpage_revision;Revizyon;Revision
+drawpage_revision_tip;Antette yazan revizyon harfi. Paftayı birine verdikten sonra değiştirirsen sonraki harfi yaz. A harfinden sonra B gelir.;The revision letter in the title block. If you change a sheet after giving it to somebody, move the letter on by one. B comes after A.
+drawpage_revision_bad;“%s” revizyon olarak yazılamaz. En çok üç harf ya da rakam gir, örneğin B.;“%s” cannot be a revision. Enter up to three letters or digits, for example B.
+drawpage_pdf;Önizlemeyi PDF yap;Preview as PDF
+drawpage_pdf_tip;Seçili paftayı gerçek boyutunda PDF yapar. CATIA gerekmez. Üst kenarında önizleme olduğu yazar.;Saves the chosen sheet as a PDF at its true size. CATIA is not needed. Its upper margin says that it is a preview.
+drawpage_pdf_name;onizleme;preview
+drawpage_edit_sheet;Paftayı düzenle;Edit the sheet
+drawpage_edit_sheet_tip;Seçili paftayı Çizim çalışma alanı sayfasında açar. Orada toleransları değiştirebilir, paftaya yeni şeyler çizebilirsin.;Opens the chosen sheet on the page Drawing workspace. There you can change tolerances and draw new things on the sheet.
+drawpage_edit_leave;Çizim çalışma alanında bir çizim açık. Devam edersen onun yerine bu pafta açılır. O çizimi istiyorsan önce dosyaya kaydet.;A drawing is open in the drawing workspace. If you go on, this sheet opens in its place. If you want that drawing, save it to a file first.
+drawpage_edit_leave_yes;Paftayı aç;Open the sheet
+drawpage_pdf_done;Önizleme kaydedildi: %s;The preview was saved: %s
+drawpage_no_assembly;Montaj paftası listede yok, çünkü “Parça modelleri” sayfasında bazı parçalar seçili değil. Bütün parçalar seçilince montaj paftası geri gelir.;The sheet of the assembly is not in the list because some parts are not ticked on the page “Part models”. It comes back when all parts are ticked.
+drawpage_col_part_no;Pafta;Sheet
+drawpage_col_name;Parça;Part
+drawpage_col_paper;Kâğıt;Paper
+drawpage_col_scale;Ölçek;Scale
+drawpage_col_catia;CATIA;CATIA
+drawpage_col_kind;Tür;Kind
+drawpage_col_surface;Yüzey;Surface
+drawpage_col_value;Değer;Value
+drawpage_col_datums;Referans;Datums
+drawpage_col_source;Kural ve kaynak;Rule and source
+drawpage_col_origin;Belirleyen;Set by
+drawpage_col_remove;Çıkar;Leave out
+drawpage_col_reason;Neden;Reason
+drawpage_state_none;—;—
+drawpage_state_not_drawn;Çizilmedi;Not drawn
+drawpage_state_changed;Eski;Outdated
+drawpage_kind_fit;Geçme;Fit
+drawpage_kind_gear_class;Dişli kalite sınıfı;Gear tolerance class
+drawpage_kind_spline_class;Kama tolerans sınıfı;Spline tolerance class
+drawpage_kind_Ra;Yüzey pürüzlülüğü Ra [µm];Surface roughness Ra [µm]
+drawpage_origin_rule;Kural;Rule
+drawpage_origin_user;Sen;You
+drawpage_part;%s, %s: Uygulama bu toleransları kurallara göre önerdi. Geometrik toleransların değeri mm'dir.;%s, %s: The app proposed these tolerances from its rules. The values of the geometrical tolerances are in mm.
+drawpage_part_assembly;%s, %s: Montaj paftasında tolerans yoktur. Toleranslar parçaların kendi paftalarındadır.;%s, %s: The sheet of the assembly has no tolerances. They are on the sheets of the parts.
+drawpage_edit_how;Bir değeri ya da referansı değiştirmek için hücresine yaz. Referansları aralarında çizgiyle yaz: A | B. Bir toleransı paftadan çıkarmak için son sütundaki kutuyu işaretle. Kuralını ve nedenini görmek için satıra tıkla.;To change a value or its datums, type in the cell. Write a bar between datums: A | B. To leave a tolerance off the sheet, tick the box in the last column. Click a row to see its rule and the reason.
+drawpage_not_number;“%s” bir sayı değil. Eski değer kaldı.;“%s” is not a number. The old value stays.
+drawpage_no_class;Bir tolerans sınıfı yaz, örneğin k6. Eski sınıf kaldı.;Enter a tolerance class, for example k6. The old class stays.
+drawpage_no_datums;Yalnız geometrik toleransların referansı olur. Bu satırda referans yoktur.;Only geometrical tolerances have datums. This row has none.
+drawpage_reset_row;Bu satırı kurala döndür;Set this row back to the rule
+drawpage_reset_row_tip;Seçili satırdaki değişikliğini siler. Kuralın önerdiği değer geri gelir.;Deletes your change in the chosen row. The value proposed by the rule comes back.
+drawpage_reset_all;Bütün değişiklikleri sil;Delete all changes
+drawpage_reset_all_tip;Bütün paftalardaki tolerans değişikliklerini siler.;Deletes the tolerance changes on all sheets.
+drawpage_reset_ask;Toleranslarda yaptığın %s değişiklik bütün paftalardan silinecek. Kuralların önerdiği değerler geri gelecek.;The %s changes you made to the tolerances will be deleted from all sheets. The values proposed by the rules will come back.
+drawpage_reset_done;%s değişiklik silindi. Kuralların önerdiği değerler geri geldi.;%s changes were deleted. The values proposed by the rules are back.
+drawpage_norule;Bu yüzeyler için kural yok. Uygulama onlara tolerans uydurmaz. Gerekirse toleranslarını sen belirle ve CATIA'daki resme ekle.;There is no rule for these surfaces. The app does not make up a tolerance for them. If they need one, choose it yourself and add it to the drawing in CATIA.
+drawpage_scope_one;Yalnız seçili pafta;The chosen sheet only
+drawpage_scope_all;Bütün paftalar;All sheets
+drawpage_write;Resim betiklerini yaz;Write the drawing scripts
+drawpage_write_tip;Betik, CATIA'ya paftayı adım adım çizdiren küçük bir programdır. Bu düğme betikleri bu parçaların iş klasörüne ekler. Klasör yoksa önce onu hazırlar. CATIA'nın açık olması gerekmez.;A script is a small program that makes CATIA draw the sheet step by step. This button adds the scripts to the job folder of these parts. If there is no folder yet, it makes one first. CATIA does not have to be open.
+drawpage_planning;Paftalar hazırlanıyor.;Preparing the sheets.
+drawpage_written;%s paftanın betiği yazıldı. İş klasörü: %s;The scripts of %s sheets were written. Job folder: %s
+drawpage_kept;%s pafta değişmemiş. Betikleri zaten iş klasöründe: %s;%s sheets have not changed. Their scripts are in the job folder already: %s
+drawpage_left;Şu paftalar bu işte çizilemez, çünkü iş parçalarını kurmuyor: %s. “Parça modelleri” sayfasında betikleri yeniden yaz.;These sheets cannot be drawn in this job, as it does not build their parts: %s. Write the scripts again on the page “Part models”.
+drawpage_run_tip;Seçtiğin paftaları açık olan CATIA'da çizer. Gereken parçalar kurulu değilse önce onları kurar. Bir pafta yaklaşık bir dakika sürer.;Draws the sheets you chose in the open CATIA. Parts that are needed and not built yet are built first. One sheet takes about a minute.
+drawpage_running;%s / %s çiziliyor: %s. İş bitene kadar CATIA'ya dokunma.;Drawing %s / %s: %s. Do not touch CATIA until the job is done.
+drawpage_run_done;%s pafta CATIA'da çizildi. İçerikleri burada gördüğün paftalarla aynı. Klasör: %s;CATIA drew %s sheets. Their contents match the sheets you see here. Folder: %s
+drawpage_run_mixed;İş bitti. Paftasıyla aynı çıkan: %s. Farklı ya da eksik çıkan: %s. Çizilemeyen: %s. Nedenini görmek için listeden paftayı seç ve aşağıdaki tabloya bak.;The job is done. Same as their sheets: %s. Different or incomplete: %s. Not drawn: %s. To see why, choose the sheet in the list and look at the table below.
+drawpage_compare;Karşılaştır;Compare
+drawpage_compare_tip;Betikleri uygulamanın dışında çalıştırdıysan bunu kullan. Uygulama, CATIA'nın çizdiğini paftayla yeniden karşılaştırır.;Use this if you ran the scripts outside the app. The app compares again what CATIA has drawn with the sheets.
+drawpage_compare_none;İş klasöründe CATIA'nın çizdiği bir pafta yok.;The job folder has no sheet drawn by CATIA.
+drawpage_compared;%s çizilmiş pafta okundu. %s tanesi burada gördüğün paftayla aynı.;%s drawn sheets were read. %s of them match the sheet you see here.
+drawpage_check_none;%s henüz CATIA'da çizilmedi. Çizilince uygulama ölçü, yazı ve görünüşleri tek tek karşılaştırır.;%s is not drawn in CATIA yet. Once it is, the app compares its dimensions, texts and views one by one.
+drawpage_check_same;%s: %s. “Değer” sütunu CATIA'daki resmi, “Sınır” sütunu paftayı gösterir.;%s: %s. The column “Value” shows the drawing in CATIA, the column “Limit” the sheet.
+drawpage_check_old;%s: %s. Bu, CATIA'nın çizdiği eski paftanın sonucudur. Pafta o günden beri değişti. Yenisi için “CATIA'da çalıştır” düğmesine bas. Eski resim, Resimler klasörünün içinde saklanır.;%s: %s. This is the result of the old sheet that CATIA has drawn. The sheet has changed since. Press “Run in CATIA” for the new one. The old drawing is kept inside the folder Resimler.
+drawpage_mode_prims;Tolerans çerçeveleri çizgi ve yazı olarak çizilir. Çünkü CATIA %s kendi tolerans çerçevelerini betiğe açmıyor (deneme: %s).;The tolerance frames are drawn as lines and texts, because CATIA %s does not open its own tolerance frames to a script (tried on %s).
+drawpage_mode_native;Tolerans çerçeveleri CATIA'nın kendi nesneleridir (CATIA %s, deneme: %s).;The tolerance frames are objects of CATIA itself (CATIA %s, tried on %s).
+drawpage_finding_action;Paftadaki yazı ve çizgileri kontrol et. Bu karta tıklarsan pafta açılır.;Check the texts and lines of the sheet. A click on this card opens it.
+drawpage_coverage_intro;Bu tablo, paftalarda nelerin olduğunu ve nelerin eksik kaldığını gösterir.;This table shows what is on the sheets and what they leave out.
+drawpage_cover_dims_item;Görünüşler, kesitler ve ölçüler;Views, sections and dimensions
+drawpage_cover_dims_reason;CATIA görünüşleri parçanın 3B modelinden çıkarır. Her ölçü gerçek bir CATIA ölçüsüdür.;CATIA makes the views from the 3D model of the part. Every dimension is a real dimension of CATIA.
+drawpage_cover_frames_item;Geometrik toleranslar ve referanslar;Geometrical tolerances and datums
+drawpage_cover_frames_reason;Paftada görünürler ama çizgi ve yazıdan oluşurlar. CATIA'da üstlerine çift tıklayınca tolerans penceresi açılmaz.;They are on the sheet but consist of lines and texts. A double click on them in CATIA does not open the tolerance window.
+drawpage_cover_assembly_item;Montaj paftası;Sheet of the assembly
+drawpage_cover_assembly_reason;Kesit, dış görünüş, parça numaraları ve parça listesi vardır.;It has a section, an outside view, part numbers and the parts list.
+drawpage_cover_edit_item;Paftayı elle düzeltme;Changing a sheet by hand
+drawpage_cover_edit_reason;Tolerans değişiklikleri ve paftaya eklenen çizimler projede saklanır. Ölçülerin yerini uygulama belirler. CATIA'da yapılan düzeltmeler uygulamaya geri gelmez.;Changed tolerances and what is drawn on a sheet are kept in the project. The app decides the places of the dimensions. Changes made in CATIA do not come back to the app.
+drawpage_cover_links_item;Model değişince resmin değişmesi;Drawings that follow the model
+drawpage_cover_links_reason;Görünüşler 3B modele bağlıdır. Ölçüler ve yazılar bağlı değildir. Tasarım değişince paftaları yeniden çizdir.;The views are linked to the 3D model. The dimensions and texts are not. Draw the sheets again when the design changes.
+drawpage_cover_teeth_item;Dişlerin görünüşü;The look of the teeth
+drawpage_cover_teeth_reason;Bu sayfadaki resimde dişler sade çizilir. Diş ölçüleri tablodadır.;In the picture on this page the teeth are drawn simply. Their data are in the table.
+drawpage_cover_deviations_item;Sapma değerleri;Limit deviations
+drawpage_cover_deviations_reason;Geçmeler sınıf olarak yazılır, örneğin Ø40 k6. Mikrometre cinsinden sapmaları paftada yoktur. Onları “ISO geçmeleri” sayfası verir.;Fits are written as a class, for example Ø40 k6. The deviations in micrometres are not on the sheet. The page “ISO fits” gives them.
+drawpage_cover_standards_item;Pafta kuralları;Rules of the sheets
+drawpage_cover_standards_reason;Çizgi, yazı, antet ve kâğıt için bazı ISO standartları elde yoktu. Bu değerler varsayımdır: ISO 128, 5455, 5457 ve 7200.;Some ISO standards for lines, texts, title blocks and paper were not at hand. These values are assumptions: ISO 128, 5455, 5457 and 7200.
+drawpage_cover_oil_item;Yağ sisteminin parçaları;Parts of the oil system
+drawpage_cover_oil_reason;Tank, filtre, soğutucu ve boruların paftası yoktur. Ölçülerini CATIA'daki modelden al.;There are no sheets of the tank, filter, cooler and tubes. Take their sizes from the model in CATIA.
+drawpage_cover_notes3d_item;3B model üstünde ölçü ve tolerans;Dimensions and tolerances on the 3D model
+drawpage_cover_notes3d_reason;CATIA'nın bu sürümü, onları betikle modele yazdırmaz.;This version of CATIA does not let a script write them on the model.
+drawpage_guide_1;1. “Paftalar” sekmesinde soldan bir pafta seç. Sağda resmi görürsün. Fare tekerleğiyle yaklaşabilirsin.;1. Choose a sheet on the left of the tab “Sheets”. Its picture is on the right. You can zoom in with the mouse wheel.
+drawpage_guide_2;2. “Toleranslar” sekmesinde önerileri oku. Bir satıra tıklarsan kuralını ve nedenini görürsün. Beğenmediğin değeri değiştir ya da çıkar. Değişikliklerin projeyle saklanır.;2. Read the proposals on the tab “Tolerances”. A click on a row shows its rule and the reason. Change a value you do not agree with, or leave it out. Your changes are kept in the project.
+drawpage_guide_3;3. “Uyarılar” sekmesini oku. Bir uyarıya tıklarsan toleransın satırına gidersin.;3. Read the tab “Warnings”. A click on a warning leads to the row of the tolerance.
+drawpage_guide_4;4. CATIA V5'i aç. “CATIA'da çiz” sekmesinde “CATIA'yı kontrol et” düğmesine bas.;4. Open CATIA V5. On the tab “Draw in CATIA” press “Check CATIA”.
+drawpage_guide_5;5. Önce tek bir pafta çizdir ve sonucuna bak. Sonra “Bütün paftalar”ı seç ve “CATIA'da çalıştır” düğmesine bas. Bu sırada CATIA'da başka bir şey yapma.;5. Let CATIA draw one sheet first and look at the result. Then choose “All sheets” and press “Run in CATIA”. Do nothing else in CATIA meanwhile.
+drawpage_guide_6;6. Resimler, iş klasörünün Resimler klasöründedir. PDF ve DXF dosyaları Aktarım klasöründedir. Tabloda her paftanın içeriği uygulamadakiyle karşılaştırılır.;6. The drawings are in the folder Resimler of the job. The PDF and DXF files are in the folder Aktarım. The table compares the contents of each sheet with the app.
+drawpage_guide_7;Bu paftalar ön tasarım içindir. İmalata vermeden önce bir tasarım mühendisi onları kontrol etmelidir.;These sheets are for preliminary design. A design engineer has to check them before they go to production.

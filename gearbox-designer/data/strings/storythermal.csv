@@ -1,0 +1,63 @@
+id;tr;en
+storythermal_lead_play;Boşluğu en çok azalan rulman: %s. Kutu ısınınca bu rulmanda %s %s boşluk kalıyor.;The bearing that loses most of its clearance: %s. In the warm gearbox %s %s of it is left.
+storythermal_lead_play_gone;Boşluğu tükenen rulman: %s. Kutu ısınınca rulman %s %s sıkışıyor.;The bearing that runs out of clearance: %s. In the warm gearbox it is squeezed by %s %s.
+storythermal_lead_backlash;Boşluğu en çok azalan diş çifti: %s. Kutu ısınınca dişlerin arasında %s %s boşluk kalıyor.;The gear pair that loses most of its backlash: %s. In the warm gearbox %s %s of it is left.
+storythermal_lead_backlash_gone;Boşluğu tükenen diş çifti: %s. Kutu ısınınca dişler %s %s iç içe giriyor.;The gear pair that runs out of backlash: %s. In the warm gearbox its teeth overlap by %s %s.
+storythermal_lead_none;Kalan boşluk hesaplanamadı. Nedeni kontrollerin altında yazar.;The clearance left could not be calculated. The reason is written under the checks.
+storythermal_purpose_1;Dişli kutusunda kaybolan güç ısıya dönüşür. Bu hesap, her parçanın ne kadar ısındığını bulur.;The power lost in a gearbox turns into heat. This calculation finds how hot each part gets.
+storythermal_purpose_2;Isınan parça büyür. Mil gövdeden çok ısınırsa rulmanın ve dişlerin arasındaki boşluk azalır. Hesap, boşlukların, geçmelerin ve malzemelerin bu sıcaklıklara dayanıp dayanmadığını gösterir.;A warm part grows. When the shaft gets hotter than the housing, the clearances in the bearings and between the teeth shrink. The calculation shows whether clearances, fits and materials stand these temperatures.
+storythermal_1_title;Isı nerede doğuyor?;Where does the heat come from?
+storythermal_1_text;Kayan dişler, yüklü rulmanlar, rulmanın içinde çalkalanan yağ ve dönen dişlilerin sürüklediği hava ısı üretir. Değerler verim hesabından gelir ve kalkış gücü içindir.;Sliding teeth, loaded bearings, the oil stirred in the bearings and the air dragged by the gears make heat. The values come from the efficiency calculation and hold for the take-off power.
+storythermal_2_title;Yağ ne kadar ısınıyor?;How much does the oil warm up?
+storythermal_2_text;Isının büyük bölümünü yağ taşır. Yağın ne kadar ısındığı, taşıdığı ısının debisine bölünmesiyle bulunur. Kalan küçük bölüm gövdeden havaya geçer.;The oil carries most of the heat. How much it warms up is the heat it carries over its flow. The small rest goes from the housing into the air.
+storythermal_2_label;Karterdeki yağın sıcaklığı;Temperature of the oil in the sump
+storythermal_3_title;Parçaların sıcaklığı nasıl bulunuyor?;How are the temperatures of the parts found?
+storythermal_3_text;Dişli kutusu noktalara bölünür: dişler, bilezikler, makaralar, miller, duvarlar ve yağ. Her noktaya giren ısı çıkan ısıya eşit olmalı. Uygulama bu eşitlikleri bütün noktalar için birlikte çözer. Isı geçiş katsayıları belirsizdir. Hesap bu yüzden bir kez orta değerlerle, bir kez de en kötü değerlerle yapılır.;The gearbox is divided into places: teeth, rings, rollers, shafts, walls and oil. The heat into each place must equal the heat out of it. The app solves these equations for all places together. The heat transfer coefficients are uncertain, so it solves them once with the middle values and once with the worst ones.
+storythermal_4_title_play;Rulmanda ne kadar boşluk kalıyor?;How much clearance is left in the bearing?
+storythermal_4_text_play;En çok boşluk yitiren rulman şudur: “%s”. Montajdan önceki boşluktan dört değer çıkar. Mil iç bileziği gerer. İki bilezik farklı ısınır. Makaralar büyür. Gövde dış bileziği sıkar.;The bearing “%s” loses most of its clearance. Four parts are taken from the clearance before mounting. The shaft stretches the inner ring. The two rings differ in temperature. The rollers grow. The housing squeezes the outer ring.
+storythermal_4_title_backlash;Dişler arasında ne kadar boşluk kalıyor?;How much backlash is left between the teeth?
+storythermal_4_text_backlash;En çok boşluk yitiren dişli çifti şudur: “%s”. Eksenleri taşıyan parça ısınınca boşluk büyür, dişliler ısınınca küçülür.;The gear pair “%s” loses most of its backlash. The backlash grows when the part that holds the axes warms up, and shrinks when the gears do.
+storythermal_5_title;Dişlerin arası ne kadar ısınıyor?;How hot does the contact between the teeth get?
+storythermal_5_text;Dişler birbirine değdiği anda sürtünme yüzeyi bir an için çok ısıtır. Bu ani ısınma dişin kendi sıcaklığına eklenir. Toplam çok yükselirse yağ filmi yırtılır ve dişlerde yenme olur.;At the instant two teeth touch, friction heats their surface very briefly. This flash is added to the temperature of the tooth itself. When the sum gets too high, the oil film breaks and the teeth scuff. The scoring index measures this risk.
+storythermal_5_tooth;Dişin kendi sıcaklığı;Temperature of the tooth itself
+storythermal_5_source;C. H. Wink, Gear Technology 11-12/2012, bağıntı (4);C. H. Wink, Gear Technology 11-12/2012, eq. (4)
+storythermal_balance_source;Isı dengesi;Heat balance
+storythermal_limit_1;Sonuç, ısı geçiş katsayıları kadar belirsizdir. “Kesin değil” yazan yerde sıcaklık denemede ölçülmeli.;The result is as uncertain as the heat transfer coefficients. Where it says “not certain”, the temperature must be measured in a test.
+storythermal_limit_2;Planet rulmanının sıcaklığı bu yöntemle 2–6 K düşük çıkar. UH-60A helikopterinin ölçümleriyle karşılaştırma bunu gösterdi.;This method gives the planet bearing 2 to 6 K too cold. A comparison with measurements on the UH-60A helicopter showed this.
+storythermal_limit_3;Yağ kesilirse ne olacağı ve durmuş sıcak dişli kutusunun soğuması hesaplanmaz.;What happens without oil, and how a hot gearbox cools at rest, is not calculated.
+storythermal_play_pass;Makaralar ve bilyalar en kötü anda bile serbestçe döner.;The rollers and balls turn freely even at the worst moment.
+storythermal_play_finding;Boşluk biten rulmanda makaralar ezilir. Rulman hızla ısınır ve kilitlenir.;Without clearance the rollers are crushed. The bearing heats up quickly and locks.
+storythermal_play_next;Daha büyük bir boşluk sınıfı seçmek en kolay çaredir.;A larger clearance class is the easiest remedy.
+storythermal_backlash_pass;Dişler sıcakta ve soğukta birbirini sıkmaz.;The teeth do not press on each other, hot or cold.
+storythermal_backlash_finding;Boşluksuz dişler iki yandan birden yüklenir ve aşırı ısınır.;Teeth without backlash are loaded from both sides and overheat.
+storythermal_backlash_next;Dişler biraz inceltilmeli.;The teeth must be made a little thinner.
+storythermal_inner_fit_pass;İç bilezikler sıcakta da milde sıkı kalır.;The inner rings stay tight on the shafts when hot.
+storythermal_inner_fit_finding;Gevşek bilezik milin üzerinde kayar ve mili aşındırır.;A loose ring creeps on the shaft and wears it.
+storythermal_inner_fit_next;Mil için daha sıkı bir tolerans sınıfı gerekir.;The shaft needs a tighter tolerance class.
+storythermal_outer_fit_pass;Dış bilezikler yuvalarında yeterince sıkı durur ya da bir durdurucu onları tutar.;The outer rings are tight enough in their seats, or a stop holds them.
+storythermal_outer_fit_finding;Alüminyum gövde bilezikten çok büyür. Gevşeyen bilezik yuvasında döner ve yuvayı aşındırır.;The aluminium housing grows more than the ring. A loose ring turns in its seat and wears it.
+storythermal_outer_fit_next;Yuvaya çelik gömlek konmalı ve bilezik dönmeye karşı tutulmalı.;A steel liner must go into the seat, and the ring must be kept from turning.
+storythermal_liner_pass;Çelik gömlekler ısınan gövdede sıkı kalır.;The steel liners stay tight in the warm housing.
+storythermal_liner_finding;Gevşeyen gömlek rulmanla birlikte oynar.;A loose liner moves with the bearing.
+storythermal_liner_next;Gömleğin sıkılığı değiştirilmeli.;The tightness of the liner must be changed.
+storythermal_float_pass;Isınan miller serbest rulmanda kayacak yer bulur.;The warm shafts have room to slide in their free bearings.
+storythermal_float_finding;Yer biterse mil iki rulmanı eksen boyunca zorlar.;Without room the shaft pushes both bearings along the axis.
+storythermal_float_next;Serbest rulmanda daha çok yer bırakılmalı.;The free bearing needs more room.
+storythermal_gear_temper_pass;Dişli ve mil çeliği sertliğini korur.;The steel of gears and shafts keeps its hardness.
+storythermal_gear_temper_finding;Çelik yumuşar ve diş yüzeyi dayanımını yitirir.;The steel softens and the tooth surface loses its strength.
+storythermal_gear_temper_next;Giren yağın sıcaklığı düşürülmeli.;The oil at the inlet must be cooler.
+storythermal_bearing_temp_pass;Standart rulmanlar bu sıcaklıkta kullanılabilir.;Standard bearings can be used at this temperature.
+storythermal_bearing_temp_finding;Bilezikler ölçüsünü yitirir ve rulmanın boşluğu bozulur.;The rings change their size and the clearance of the bearing goes wrong.
+storythermal_bearing_temp_next;Yağ soğutulmalı ya da ısıya dayanıklı rulman seçilmeli.;The oil must be cooler, or heat-resistant bearings are needed.
+storythermal_housing_age_pass;Alüminyum gövde dayanımını korur.;The aluminium housing keeps its strength.
+storythermal_housing_age_finding;Alüminyum döküm yaşlanır ve zamanla zayıflar.;Cast aluminium ages and gets weaker with time.
+storythermal_housing_age_next;Giren yağın sıcaklığı düşürülmeli.;The oil at the inlet must be cooler.
+storythermal_oil_limit_pass;Yağ bozulmadan görevini yapar.;The oil does its work without breaking down.
+storythermal_oil_limit_finding;Yağ bozulur ve kanallarda tortu bırakır.;The oil breaks down and leaves deposits in the passages.
+storythermal_oil_limit_next;Giren yağın sıcaklığı düşürülmeli ya da debi artırılmalı.;The oil at the inlet must be cooler or its flow larger.
+storythermal_scuffing_pass;En kötü hesapta bile on dişliden en çok biri yenmeye uğrar.;Even in the worst case at most one gear in ten scuffs.
+storythermal_scuffing_finding;Yağ filmi yırtılabilir. Dişler bir an kaynayıp kopar ve yüzeyleri bozulur.;The oil film may break. The teeth weld and tear for an instant, which ruins their surfaces.
+storythermal_scuffing_next;Yağ soğutulmalı ve diş yüzeyi parlatılmalı. Yetmezse daha küçük modüllü, daha geniş dişliler gerekir.;The oil must be cooler and the flanks smoother. If that is not enough, the gears need a smaller module and a wider face.
+storythermal_balance_pass;Hesaba giren ısı ile çıkan ısı birbirine eşittir.;The heat that enters the calculation equals the heat that leaves it.
+storythermal_balance_finding;Isılar birbirini tutmaz, sıcaklıklara güvenilemez.;The heats do not agree, and the temperatures cannot be trusted.
+storythermal_balance_next;Tablolardaki değerler kontrol edilmeli.;The values in the tables must be checked.

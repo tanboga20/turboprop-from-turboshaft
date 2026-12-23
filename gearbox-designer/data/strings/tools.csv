@@ -1,0 +1,172 @@
+id;tr;en
+group_design;Tasarım;Design
+group_calc;Hesaplar;Calculations
+group_cad;CAD ve montaj;CAD and assembly
+group_production;Üretim ve bakım;Production and maintenance
+group_reports;Raporlar ve proje;Reports and project
+tool_design_engine_title;Motor ve görev;Engine and mission
+tool_design_engine_summary;Motoru, pervaneyi, görevi ve sınırları gir. Girdiler çelişirse uygulama neyi ne kadar değiştirmen gerektiğini gösterir.;Enter the engine, the propeller, the mission and the limits. If inputs conflict, the app shows what to change and by how much.
+tool_design_engine_keywords;motor, pervane, güç, devir, tork, görev, girdi, kütüphane, çelişki;engine, propeller, power, speed, torque, mission, input, library, conflict
+tool_design_accessories_title;Aksesuarlar;Accessories
+tool_design_accessories_summary;Motorun ihtiyaç duyduğu pompaları, jeneratörü ve regülatörleri listeler. Dişli kutusunun hangilerini çevireceğini burada seçersin.;Lists the pumps, the generator and the governors the engine needs. Here you choose which of them the gearbox drives.
+tool_design_accessories_keywords;aksesuar, jeneratör, yağ pompası, hidrolik pompa, regülatör, marş motoru, takometre, ped;accessory, generator, oil pump, hydraulic pump, governor, starter, tachometer, pad
+tool_design_arch_title;Düzen karşılaştırma;Arrangement comparison
+tool_design_arch_summary;Bu motora uyan düzenleri hafiften ağıra sıralar. Uymayanların nedenini de yazar.;Lists the arrangements that suit this engine from light to heavy. It also says why the others do not suit it.
+tool_design_arch_keywords;düzen, dişli düzeni, mimari, aday, sıralama, eleme, planet, kaçık, eş eksenli, kademe;arrangement, architecture, candidate, ranking, screening, planetary, offset, coaxial, stage
+tool_design_result_title;Tasarım sonucu;Design result
+tool_design_result_summary;Seçilen tasarımı özetler. Diş sayıları, kütlesi, uyarıları ve neyin hesaplanmadığı burada.;Sums up the chosen design. Its tooth counts, its mass, its warnings and what was not calculated are here.
+tool_design_result_keywords;sonuç, özet, kütle, oran, diş sayısı, modül, uyarı, kapsam;result, summary, mass, ratio, tooth count, module, warning, coverage
+tool_design_agb_title;Aksesuar dişli kutusu;Accessory gearbox
+tool_design_agb_summary;Aksesuarları çeviren ikinci dişli kutusunu gösterir. Bu kutu gücünü ana dişli kutusundan alır.;Shows the second gearbox, which drives the accessories. It takes its power from the main gearbox.
+tool_design_agb_keywords;AGB, aksesuar, dişli kutusu, ped, kesme boynu, yağ pompası, jeneratör, regülatör;AGB, accessory, gearbox, pad, shear neck, oil pump, generator, governor
+tool_design_audit_title;Tam denetim;Full check
+tool_design_audit_summary;Tasarımı havacılıkta aranan bütün koşullarla karşılaştırır. Hangisi uygun, hangisi uygun değil, hangisi değerlendirilemedi, hepsi burada.;Compares the design with every condition asked for in aviation. Shows which it passes, which it fails and which could not be evaluated.
+tool_design_audit_keywords;denetim, kontrol, tam kontrol, ölçüt, sınır, yönetmelik, uygunluk, CS-E, 14 CFR, sertifikasyon, FEA;audit, check, full check, criterion, limit, regulation, compliance, CS-E, 14 CFR, certification, FEA
+tool_design_goals_title;Hedefler;Goals
+tool_design_goals_summary;En hafif yerine en verimli, en uzun ömürlü, en küçük, en ucuz ya da en sessiz tasarımı arar. Sana birkaç farklı tasarım sunar.;Looks for the most efficient, longest-lived, smallest, cheapest or quietest design in place of the lightest. Offers you several different designs.
+tool_design_goals_keywords;hedef, amaç, verim, ömür, maliyet, boyut, dayanım payı, gürültü, karşılaştırma, seçim;goal, target, efficiency, life, cost, size, strength margin, noise, comparison, choice
+tool_design_view_title;3B görünüm ve hareket;3D view and motion
+tool_design_view_summary;Seçilen tasarımı üç boyutlu gösterir. Dişliler gerçek oranlarıyla döner.;Shows the chosen design in three dimensions. The gears turn at their true ratios.
+tool_design_view_keywords;3B, görünüm, model, hareket, animasyon, döndür, kavrama;3D, view, model, motion, animation, rotate, mesh
+tool_design_trace_title;Hesap adımları;Calculation steps
+tool_design_trace_summary;Hesabı baştan sona adım adım gösterir. Her adımda formül, girdiler, sonuçlar, kontroller ve kaynak vardır.;Shows the whole calculation step by step. Each step has its formula, inputs, results, checks and source.
+tool_design_trace_keywords;adım, hesap adımı, iz, hesap izi, formül, kaynak, kontrol, yöntem;step, calculation step, trace, calculation trace, formula, source, reference, check, method
+tool_design_validation_title;Doğrulama;Validation
+tool_design_validation_summary;Uygulamanın sonuçlarını gerçek dişli kutularıyla karşılaştırır. Farkı yüzde olarak gösterir.;Compares the results of the app with real gearboxes. The difference is given in percent.
+tool_design_validation_keywords;doğrulama, karşılaştırma, fark, sapma, gerçek dişli kutusu, referans;validation, comparison, difference, deviation, real gearbox, reference
+tool_design_sensitivity_title;Duyarlılık;Sensitivity
+tool_design_sensitivity_summary;Girdileri tek tek değiştirir. Tasarımın kütlesinin ve diğer sonuçlarının ne kadar değiştiğini gösterir.;Changes the inputs one at a time. It shows how much the mass and the other results of the design change.
+tool_design_sensitivity_keywords;duyarlılık, değişim, girdi, tornado, kütle, tarama, etki;sensitivity, variation, input, tornado, mass, sweep, influence
+tool_design_history_title;Geçmiş;History
+tool_design_history_summary;Önceki hesapların burada. Girdilerini yükleyebilir ya da sonuçlarını yeniden görebilirsin.;Your earlier calculations are here. You can load their inputs or see their results again.
+tool_design_history_keywords;geçmiş, hesap, koşu, kayıt, önceki, yükle;history, calculation, run, record, previous, load
+tool_design_compare_title;Neden değişti?;Why did it change?
+tool_design_compare_summary;İki hesabı yan yana koyar ve sonucun neden değiştiğini adım adım anlatır.;Puts two calculations side by side and explains step by step why the result changed.
+tool_design_compare_keywords;karşılaştır, neden, fark, değişti, kütle farkı, iki hesap, pay;compare, why, difference, changed, mass difference, two calculations, share
+tool_design_fea_title;FEA sonuçları;FEA results
+tool_design_fea_summary;Seçtiğin motorun dişli kutusunda parçaların yük altında nasıl davrandığını gösterir.;Shows how the parts of the gearbox behave under load, for the engine you choose.
+tool_design_fea_keywords;FEA, sonlu eleman, gerilme, analiz, ağ, titreşim, gövde, taşıyıcı;FEA, finite element, stress, analysis, mesh, vibration, housing, carrier
+tool_calc_gearpair_title;Dişli çifti;Gear pair
+tool_calc_gearpair_summary;İki dişlinin ölçülerini ve dayanımını hesaplar (ISO 6336). Bu iki dişlinin yükü taşıyıp taşımadığını gösterir.;Calculates the size and the strength of two gears (ISO 6336). It shows whether they carry the load.
+tool_calc_gearpair_keywords;dişli, çark, pinyon, kavrama, modül, helisel, düz dişli, profil kaydırma, ISO 6336, ISO 21771;gear, pinion, mesh, module, helical, spur gear, profile shift, ISO 6336, ISO 21771
+tool_calc_planetary_title;Planet kademesi;Planetary stage
+tool_calc_planetary_summary;Bir planet kademesinin oranını, dayanımını ve planetler arasındaki yük paylaşımını hesaplar. Kademenin toplanıp toplanamayacağını ve planetlerin birbirine değip değmediğini de kontrol eder.;Calculates the ratio, the strength and the load sharing of a planetary stage. It also checks whether the stage can be assembled and whether the planets touch each other.
+tool_calc_planetary_keywords;planet, güneş, halka, taşıyıcı, episiklik, dişli kademesi, Willis, yük paylaşımı;planetary, planet, sun, ring, carrier, epicyclic, gear stage, Willis, load sharing
+tool_calc_bearing_title;Rulman ömrü ve seçici;Bearing life and selector
+tool_calc_bearing_summary;Bir rulmanın ömrünü ve statik emniyet katsayısını hesaplar (ISO 281). Uygun rulmanı üretici kataloglarından seçer.;Calculates the life and the static safety factor of a rolling bearing (ISO 281). It selects a suitable bearing from the catalogues of the makers.
+tool_calc_bearing_keywords;rulman, yatak, ömür, L10, L10m, statik emniyet, s0, katalog, seçici, ISO 281;bearing, rolling bearing, life, L10, L10m, static safety, s0, catalogue, selector, ISO 281
+tool_calc_plainbearing_title;Kaymalı yatak;Plain bearing
+tool_calc_plainbearing_summary;Yağ filmiyle çalışan yatağı hesaplar (ISO 7902). En ince film, sıcaklık, sürtünme kaybı ve yağ debisi burada.;Calculates a bearing that runs on an oil film (ISO 7902). The thinnest film, the temperature, the friction loss and the oil flow are here.
+tool_calc_plainbearing_keywords;kaymalı yatak, hidrodinamik, yağ filmi, film kalınlığı, Sommerfeld, burç, ISO 7902;plain bearing, journal bearing, hydrodynamic, oil film, film thickness, Sommerfeld, bush, ISO 7902
+tool_calc_shaft_title;Mil;Shaft
+tool_calc_shaft_summary;Bir milin dayanımını, sehimini ve kritik devrini hesaplar. Dayanım hem en büyük yük hem yorulma için kontrol edilir.;Calculates the strength, the deflection and the critical speed of a shaft. The strength is checked both for the largest load and for fatigue.
+tool_calc_shaft_keywords;mil, şaft, yorulma, eğilme, burulma, sehim, çökme, kritik devir, kritik hız, DIN 743;shaft, fatigue, bending, torsion, deflection, critical speed, DIN 743
+tool_calc_shafthub_title;Mil–göbek bağlantıları;Shaft–hub connections
+tool_calc_shafthub_summary;Bir göbeğin mile bağlanmasını hesaplar: kamalı mil, kama ya da sıkı geçme. Yüzey basıncını, taşınabilen torku ve gerilmeleri gösterir.;Calculates how a hub is joined to a shaft: spline, key or interference fit. It shows the surface pressure, the torque it can carry and the stresses.
+tool_calc_shafthub_keywords;kamalı mil, kama, pres geçme, sıkı geçme, göbek, yüzey basıncı, DIN 5480, DIN 7190;spline, key, press fit, interference fit, hub, surface pressure, DIN 5480, DIN 7190
+tool_calc_bolt_title;Cıvatalı bağlantı ve sıkma torku;Bolted joint and tightening torque
+tool_calc_bolt_summary;Bir cıvatanın sıkma torkunu ve ön yükünü hesaplar. Yük gelince bağlantının dayanıp dayanmadığını kontrol eder.;Calculates the tightening torque and the preload of a bolt. It checks whether the joint holds under the load.
+tool_calc_bolt_keywords;cıvata, somun, ön yük, sıkma torku, flanş, bağlantı, VDI 2230;bolt, screw, nut, preload, tightening torque, flange, joint, VDI 2230
+tool_calc_efficiency_title;Verim ve ısı;Efficiency and heat
+tool_calc_efficiency_summary;Dişlilerin, rulmanların ve havanın yol açtığı kayıpları hesaplar. Toplam verimi ve yağa geçen ısıyı gösterir.;Calculates the losses from the gears, the bearings and the air. It shows the overall efficiency and the heat that goes into the oil.
+tool_calc_efficiency_keywords;verim, kayıp, ısı, sürtünme, kavrama kaybı, rulman kaybı, hava sürtünmesi, rüzgâr kaybı, ISO/TR 14179;efficiency, loss, heat, friction, mesh loss, bearing loss, windage, ISO/TR 14179
+tool_calc_lube_title;Yağlama sistemi;Lubrication system
+tool_calc_lube_summary;Dişli kutusunun ne kadar yağ istediğini hesaplar. Memeleri, boruları, pompayı, soğutucuyu ve tankı buna göre boyutlandırır.;Calculates how much oil the gearbox needs. It sizes the jets, the pipes, the pump, the cooler and the tank for it.
+tool_calc_lube_keywords;yağlama, yağ, debi, meme, boru, pompa, soğutucu, tank, MIL-PRF-23699;lubrication, oil, flow, jet, pipe, pump, cooler, tank, MIL-PRF-23699
+tool_calc_thermal_title;Sıcaklık ve genleşme;Temperature and expansion
+tool_calc_thermal_summary;Her parçanın sıcaklığı. Isınınca boşluklara, geçmelere ve malzemeye ne olur?;The temperature of every part. What does the heat do to clearances, fits and materials?
+tool_calc_thermal_keywords;sıcaklık, ısı, genleşme, rulman boşluğu, diş boşluğu, geçme, gömlek, soğuk kalkış, yenme, scuffing, C3, C4;temperature, heat, thermal, expansion, bearing clearance, backlash, fit, liner, cold start, scuffing, C3, C4
+tool_calc_film_title;Yağ filmi ve yenme;Oil film and scuffing
+tool_calc_film_summary;Yağ, dişleri birbirinden ayıracak kadar kalın mı? Dişlerin yüzeyi ısınıp kaynayabilir mi?;Is the oil thick enough to keep the teeth apart? Can the tooth surfaces heat up and weld?
+tool_calc_film_keywords;yağ filmi, film kalınlığı, lambda, pürüzlülük, yenme, scuffing, flaş sıcaklığı, Lynwander, AGMA 217, mikro çukurlaşma, diş yanağı kırılması, sertleşme derinliği, ISO 6336;oil film, film thickness, lambda, roughness, scuffing, flash temperature, Lynwander, AGMA 217, micropitting, tooth flank fracture, case depth, ISO 6336
+tool_calc_special_title;Özel durumlar;Special cases
+tool_calc_special_summary;Arıza ve aşırı yükte ne olur? Pervane kumandası arızası, aşırı tork, aşırı devir ve yağsız çalışma burada.;What happens in a fault or an overload? Propeller control fault, overtorque, overspeed and running without oil are here.
+tool_calc_special_keywords;özel durum, arıza, aşırı tork, aşırı devir, yağsız çalışma, pervane kumandası, planet rulmanı arızası, yönetmelik;special case, fault, overtorque, overspeed, loss of oil, dry run, propeller control, planet bearing failure, regulation
+tool_calc_noise_title;Gürültü;Noise
+tool_calc_noise_summary;Hangi tasarım daha sessiz? Dişlerin ürettiği ses hangi aralıkta kalır?;Which design is quieter? In which range does the sound of the gears lie?
+tool_calc_noise_keywords;gürültü, ses, desibel, dB, kavrama frekansı, iletim hatası, titreşim;noise, sound, decibel, dB, mesh frequency, transmission error, vibration
+tool_calc_fits_title;ISO geçmeleri;ISO fits
+tool_calc_fits_summary;Bir delik ile bir milin toleranslarını bulur (ISO 286). Aralarında en az ve en çok ne kadar boşluk ya da sıkılık kalacağını gösterir. Rulman yuvaları da bu sayfada.;Finds the tolerances of a hole and a shaft (ISO 286). It shows the smallest and the largest clearance or interference between them. Bearing seats are on this page too.
+tool_calc_fits_keywords;geçme, tolerans, delik, mil, boşluk, sıkılık, rulman yuvası, H7, ISO 286;fit, tolerance, hole, shaft, clearance, interference, bearing seat, H7, ISO 286
+tool_calc_gdt_title;Geometrik toleranslar;Geometric tolerances
+tool_calc_gdt_summary;Bir tolerans çerçevesinin kurallara uyup uymadığını kontrol eder. Ölçtüğün konumun toleransta kalıp kalmadığını ve malzeme koşulunun eklediği toleransı da hesaplar.;Checks whether a tolerance frame follows the rules. It also calculates whether a measured position is within its tolerance and how much the material condition adds to it.
+tool_calc_gdt_keywords;geometrik tolerans, GD&T, tolerans çerçevesi, konum, düzlemsellik, salgı, datum, bonus tolerans, ISO 1101;geometric tolerance, GD&T, tolerance frame, position, flatness, runout, datum, bonus tolerance, ISO 1101
+tool_calc_stack_title;Tolerans yığılması;Tolerance stack-up
+tool_calc_stack_summary;Bir ölçü zincirindeki toleransların toplamını üç yolla hesaplar. Bunlar en kötü durum, karekök toplam (RSS) ve Monte Carlo yöntemleridir.;Adds up the tolerances of a chain of dimensions in three ways. These are the worst case, the root sum square (RSS) and the Monte Carlo method.
+tool_calc_stack_keywords;tolerans yığılması, tolerans zinciri, en kötü durum, RSS, Monte Carlo, diş boşluğu, eksenel boşluk, ayar pulu;tolerance stack-up, tolerance chain, worst case, RSS, Monte Carlo, backlash, axial clearance, shim
+tool_cad_sketch_title;Çizim çalışma alanı;Drawing workspace
+tool_cad_sketch_summary;Boş bir sayfada istediğini çiz ve ölçülendir. Onu PDF, resim, DXF ya da CATIA dosyası olarak al. Bir tasarım gerekmez.;Draw what you like on an empty sheet and add dimensions. Take it out as a PDF, a picture, a DXF or a CATIA file. No design is needed.
+tool_cad_sketch_keywords;çizim, teknik resim, eskiz, serbest çizim, çizgi, daire, ölçü, katman, tarama, antet, yazdır, PDF, CAD, CATIA, AutoCAD, DXF, sketcher;drawing, technical drawing, sketch, free drawing, line, circle, dimension, layer, hatch, title block, print, PDF, CAD, CATIA, AutoCAD, DXF, sketcher
+tool_cad_parts_title;Parça modelleri;Part models
+tool_cad_parts_summary;Tasarımının her parçasını CATIA V5'te kurar ve kurulan parçayı tasarımla karşılaştırır.;Builds every part of your design in CATIA V5 and compares what was built with the design.
+tool_cad_parts_keywords;CATIA, CAD, parça, model, betik, çizim, CATPart, geri okuma;CATIA, CAD, part, model, script, drawing, CATPart, read-back
+tool_cad_partedit_title;Parça düzenleyici;Part editor
+tool_cad_partedit_summary;Bir mili, planet pimini ya da dişliyi kendin değiştir. Her değişikliği hemen çizimde görürsün.;Change a shaft, a planet pin or a gear yourself. You see every change in the drawing at once.
+tool_cad_partedit_keywords;parça, mil, kademe, kama kanalı, segman, pah, radyüs, göbek, perde, hafifletme;part, shaft, step, keyway, retaining ring, chamfer, fillet, hub, web, lightening
+tool_cad_assembly_title;Montaj;Assembly
+tool_cad_assembly_summary;Parçaları CATIA'da yerlerine koyar ve patlatılmış görünüşü kurar.;Puts the parts in their places in CATIA and builds the exploded view.
+tool_cad_assembly_keywords;CATIA, montaj, patlatılmış, kısıt, CATProduct, yerleşim;CATIA, assembly, exploded, constraint, CATProduct, placement
+tool_cad_stages_title;Montaj aşamaları;Assembly stages
+tool_cad_stages_summary;Dişli kutusunun hangi sırayla toplandığını adım adım gösterir.;Shows step by step in which order the gearbox is put together.
+tool_cad_stages_keywords;montaj, sıra, adım, aşama, animasyon, montaj föyü;assembly, order, step, stage, animation, instructions
+tool_cad_export_title;Aktarım;Export
+tool_cad_export_summary;Parçaları ve montajı STEP, IGES, STL ve DXF dosyası olarak yazar.;Writes the parts and the assembly as STEP, IGES, STL and DXF files.
+tool_cad_export_keywords;STEP, IGES, STL, DXF, dışa aktar, diş profili;STEP, IGES, STL, DXF, export, tooth profile
+tool_cad_drawings_title;Teknik resimler;Drawings
+tool_cad_drawings_summary;Parçaların ölçülü ve toleranslı teknik resimlerini hazırlar.;Prepares the drawings of the parts with dimensions and tolerances.
+tool_cad_drawings_keywords;teknik resim, pafta, ölçü, tolerans, antet, kesit;drawing, sheet, dimension, tolerance, title block, section
+tool_cad_bom_title;Parça listesi (BOM);Parts list (BOM)
+tool_cad_bom_summary;Bütün parçaları adedi, malzemesi, kütlesi ve imalat türüyle listeler. Listeyi CSV ya da Excel olarak kaydedebilirsin.;Lists all the parts with their quantity, material, mass and way of making. You can save the list as CSV or Excel.
+tool_cad_bom_keywords;BOM, parça listesi, malzeme listesi, Excel, CSV, ürün ağacı, kütle, adet;BOM, bill of materials, parts list, Excel, CSV, product tree, mass, quantity
+tool_cad_numbering_title;Parça numaralandırma;Part numbering
+tool_cad_numbering_summary;Parça numaralarının ve CATIA dosya adlarının nasıl görüneceğini belirler.;Sets what the part numbers and the names of the CATIA files look like.
+tool_cad_numbering_keywords;parça no, numara, şablon, proje adı, dosya adı;part number, numbering, template, project name, file name
+tool_cad_link_title;Bağlantı ve doğrulama;Connection and check
+tool_cad_link_summary;CATIA'nın yanıt verip vermediğini ve son işin sonucunu gösterir.;Shows whether CATIA answers and the result of the last job.
+tool_cad_link_keywords;CATIA, bağlantı, kontrol, geri okuma, betik, rapor;CATIA, connection, check, read-back, script, report
+tool_production_route_title;Üretim rotası;Manufacturing route
+tool_production_route_summary;Her parçanın hangi adımlarla üretildiğini sırasıyla gösterir. Her adımda işlem, tezgâh, nedeni ve hangi ölçünün tutması gerektiği yazar.;Shows in order the steps in which each part is made. Each step names the operation, the machine, the reason and what must be met to accept it.
+tool_production_route_keywords;üretim, rota, işlem, tezgâh, dövme, tornalama, azdırma, taşlama, sıra;production, route, operation, machine, forging, turning, hobbing, grinding, sequence
+tool_production_heat_title;Isıl işlem;Heat treatment
+tool_production_heat_summary;Dişin yüzeyinin ne derinliğe kadar sertleştirileceğini hesaplar (sementasyon ya da nitrürleme). Sertliği, taşlama payını ve süreyi de gösterir.;Calculates how deep the surface of the tooth is hardened (carburizing or nitriding). It also shows the hardness, the grinding stock and the time.
+tool_production_heat_keywords;ısıl işlem, sementasyon, nitrürleme, sertleşme derinliği, sertlik, menevişleme, HV, HRC;heat treatment, carburizing, nitriding, case depth, hardness, tempering, HV, HRC
+tool_production_dfm_title;İmalat uygunluğu;Manufacturability
+tool_production_dfm_summary;Parçaların bu ölçülerle üretilip üretilemeyeceğini kontrol eder. Ölçüyü, sınırını, kaynağını ve ne yapılabileceğini gösterir.;Checks whether the parts can be made with these sizes. It shows the size, its limit, its source and what can be done.
+tool_production_dfm_keywords;imalat, uygunluk, jant, omuz, radyüs, et kalınlığı, takım, DFM;manufacture, manufacturability, rim, shoulder, fillet, wall thickness, tool, DFM
+tool_production_inspection_title;Muayene planı;Inspection plan
+tool_production_inspection_summary;Neyin hangi işlemden sonra ve nasıl ölçüleceğini gösterir. Dişler, sertlik, çatlak, ölçüler ve geometrik toleranslar sınırlarıyla listelenir.;Shows what is measured after which operation and how. Teeth, hardness, cracks, sizes and geometric tolerances are listed with their limits.
+tool_production_inspection_keywords;muayene, ölçme, tolerans, ISO 1328, sertlik, manyetik parçacık, ultrasonik, kalite;inspection, measurement, tolerance, ISO 1328, hardness, magnetic particle, ultrasonic, quality
+tool_production_materials_title;Malzeme kataloğu;Material catalogue
+tool_production_materials_summary;Dişli, mil, rulman ve gövde malzemelerini listeler. Eş adları, şartnameleri, dayanımları ve sertlikleri kaynaklarıyla yazar.;Lists the materials of gears, shafts, bearings and housings. Their equivalent names, specifications, strength and hardness are given with their sources.
+tool_production_materials_keywords;malzeme, çelik, alüminyum, 9310, 18CrNiMo7-6, 4340, A357, AMS, şartname;material, steel, aluminium, 9310, 18CrNiMo7-6, 4340, A357, AMS, specification
+tool_production_cost_title;Maliyet ve süre;Cost and time
+tool_production_cost_summary;Her işlemin ne kadar sürdüğünü ve kaça mal olduğunu hesaplar. Fiyatı bilinmeyen kalemleri eksik olarak listeler.;Calculates how long every operation takes and what it costs. Items without a known price are listed as missing.
+tool_production_cost_keywords;maliyet, süre, fiyat, ücret, tezgâh saati, atölye, parti;cost, time, price, rate, machine hour, workshop, batch
+tool_production_cutplan_title;Çubuk kesim planı;Bar cutting plan
+tool_production_cutplan_summary;Mil ve pim taslaklarını en az sayıda çubuğa yerleştirir. Testerenin kestiği genişliği ve çubuğun kesilemeyen ucunu hesaba katar, fireyi gösterir.;Lays the blanks of shafts and pins out on the fewest bars. It counts the width of the saw cut and the end that cannot be cut, and shows the scrap.
+tool_production_cutplan_keywords;çubuk, kesim, testere, fire, taslak, stok, yerleştirme;bar, cutting, saw, scrap, blank, stock, nesting
+tool_production_sheet_title;Üretim föyü;Production sheet
+tool_production_sheet_summary;Her parçanın üretim bilgisini tek belgede toplar. Ham parça, ısıl işlem, rota, imalat uygunluğu ve muayene bu belgede yer alır. Belgeyi PDF ya da Excel olarak kaydedebilirsin.;Puts everything needed to make a part into one document. It holds the blank, the heat treatment, the route, the manufacturability and the inspection. You can save it as PDF or Excel.
+tool_production_sheet_keywords;föy, iş emri, üretim belgesi, PDF, Excel, atölye;sheet, work order, production document, PDF, Excel, workshop
+tool_production_maintenance_title;Bakım planı;Maintenance plan
+tool_production_maintenance_summary;Hangi bakım işinin ne zaman, neden ve hangi aletle yapılacağını gösterir. Bakım el kitabını PDF ve Excel olarak yazar.;Shows which maintenance job is due when, why and with which tools. Writes the maintenance handbook as PDF and Excel.
+tool_production_maintenance_keywords;bakım, el kitabı, büyük bakım, revizyon, TBO, güvenilirlik, aşınma sınırı, sıkma torku, arıza arama, titreşim, yağ değişimi;maintenance, handbook, overhaul, TBO, reliability, wear limit, tightening torque, troubleshooting, vibration, oil change
+tool_reports_report_title;Rapor;Report
+tool_reports_report_summary;Bütün hesap adımlarını şekilleriyle bir rapora yazar. Rapor HTML ve PDF olarak kaydedilir.;Writes all the calculation steps with their figures into a report. The report is saved as HTML and PDF.
+tool_reports_report_keywords;rapor, hesap izi, HTML, PDF, şekil, çıktı, yazdır;report, calculation trace, HTML, PDF, figure, output, print
+tool_reports_excel_title;Excel çalışma kitabı;Excel workbook
+tool_reports_excel_summary;Bütün sonuçları tek bir Excel dosyasına yazar (.xlsx). Bilgisayarında Excel kurulu olması gerekmez.;Writes all the results into one Excel file (.xlsx). You do not need Excel on your computer.
+tool_reports_excel_keywords;Excel, xlsx, tablo, çalışma kitabı, dışa aktar;Excel, xlsx, spreadsheet, workbook, export
+tool_reports_script_title;MATLAB betiği;MATLAB script
+tool_reports_script_summary;Bu tasarımı MATLAB’de yeniden hesaplayan bir betik yazar.;Writes a script that calculates this design again in MATLAB.
+tool_reports_script_keywords;MATLAB, betik, script, kod, yeniden hesapla;MATLAB, script, code, compute again
+tool_reports_project_title;Proje;Project
+tool_reports_project_summary;Çalışmanı tek bir dosyaya kaydeder ve yeniden açar. Dosya, tasarımın girdilerini ve bütün sayfalardaki değerleri saklar.;Saves your work in one file and opens it again. The file holds the inputs of the design and the values of every page.
+tool_reports_project_keywords;proje, kaydet, aç, dosya, rgbproj;project, save, open, file, rgbproj
+tool_reports_package_title;Üretim paketi oluştur;Create production package
+tool_reports_package_summary;Tasarımın bütün çıktılarını tek klasöre yazar. Klasörde CAD, resimler, aktarım dosyaları, Excel, raporlar ve üretim föyleri bulunur.;Writes every output of the design into one folder. It holds the CAD files, the drawings, the exchange files, Excel, the reports and the production sheets.
+tool_reports_package_keywords;paket, klasör, çıktı, CAD, resim, STEP, DXF, teslim;package, folder, output, CAD, drawing, STEP, DXF, delivery
+group_help;Yardım;Help
+tool_help_glossary_title;Sözlük;Glossary
+tool_help_glossary_summary;Uygulamadaki kısaltmaları, sembolleri, standartları ve teknik terimleri açıklar. Her birini hesaplayan sayfayı da açar.;Explains the abbreviations, symbols, standards and technical terms of the app. It also opens the page that calculates each of them.
+tool_help_glossary_keywords;sözlük, terim, kısaltma, sembol, standart, açıklama, yardım, ne demek, L10, DN, FEA;glossary, term, abbreviation, symbol, standard, explanation, help, meaning, L10, DN, FEA

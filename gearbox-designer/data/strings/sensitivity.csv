@@ -1,0 +1,61 @@
+id;tr;en
+sensitivity_intro;Bu sayfa, tasarımın hangi girdiye ne kadar duyarlı olduğunu gösterir. Uygulama seçtiğin girdileri tek tek değiştirir, diğerleri olduğu gibi kalır. Her değişiklikten sonra aynı düzende en hafif tasarımı yeniden arar. Kendi tasarımın ve girdilerin değişmez.;This page shows how much the design depends on each input. The app changes the inputs you choose one at a time and leaves the others as they are. After each change it searches for the lightest design in the same arrangement again. Your own design and your inputs do not change.
+sensitivity_read;Çubuk, en hafif tasarımın toplam kütlesindeki değişimi gösterir. Modüller ve diş sayıları ara değer almaz. Bu yüzden küçük bir değişiklik diş sayılarını değiştirebilir ve kütle birden sıçrayabilir. Çubuğu sıfır olan girdi, denenen değerde tasarımı belirlemez. Denenen aralığın dışında yine de önemli olabilir. Montajlı kütle, hesaplanan kütlenin sabit bir katı olarak tahmin ediliyorsa onun değişim yüzdesi de aynıdır.;A bar shows the change of the total mass of the lightest design. Modules and tooth counts have no values in between. A small change can therefore change the tooth counts and make the mass jump. An input with a zero bar does not decide the design at the value tried. It may still matter outside the range tried. Where the installed mass is estimated as a fixed multiple of the calculated mass, it changes by the same percentage.
+sensitivity_choose;Değiştirilecek girdiler (en çok %d);Inputs to change (at most %d)
+sensitivity_delta;Değişiklik (±%);Change (±%)
+sensitivity_delta_tip;Uygulama bir sayıyı bu yüzde kadar azaltır, sonra aynı yüzde kadar artırır. 1 ile 50 arasında bir değer gir. Varsayılan değer %10 uygulamanın varsayımıdır. Seçmeli bir girdide yüzde kullanılmaz, diğer seçenek denenir.;The app lowers a number by this percentage, then raises it by the same percentage. Enter a value between 1 and 50. The default value, 10%, is an assumption of the app. For a choice the percentage is not used, and the other option is tried.
+sensitivity_help_P_TO_kW;Motorun kalkış gücü ile azami sürekli gücüdür. İkisi aynı motorun güçleri olduğu için birlikte ve aynı yüzde kadar değişir.;The take-off power and the maximum continuous power of the engine. Both belong to the same engine, so they change together by the same percentage.
+sensitivity_run;Duyarlılığı hesapla;Calculate the sensitivity
+sensitivity_var_P_TO_kW;Motor gücü;Engine power
+sensitivity_var_n_prop_rpm;Pervane devri;Propeller speed
+sensitivity_var_K_transient;Kısa süreli tork katsayısı;Short-time torque factor
+sensitivity_var_SH_min;En küçük çukurlaşma emniyeti;Smallest pitting safety factor
+sensitivity_var_SF_min;En küçük diş dibi emniyeti;Smallest root safety factor
+sensitivity_var_L10_req_h;İstenen rulman ömrü;Required bearing life
+sensitivity_var_prop_mass_kg;Pervane kütlesi;Propeller mass
+sensitivity_var_thrust_N;Pervane itkisi;Propeller thrust
+sensitivity_var_M_tip_max;Seyirde uç Mach sınırı;Cruise tip Mach limit
+sensitivity_var_gear_steel;Dişli çeliği;Gear steel
+sensitivity_var_planet_bearing;Planet yatağı;Planet bearing
+sensitivity_state_none;Bunun için bir tasarım gerekir. Önce “Motor ve görev” sayfasında bir tasarım hesapla.;This needs a design. First calculate one on the “Engine and mission” page.
+sensitivity_state_stale;Girdiler değişti, tasarım eski girdilere ait. Önce “Motor ve görev” sayfasında yeniden hesapla.;The inputs have changed, and the design belongs to the old ones. First calculate again on the “Engine and mission” page.
+sensitivity_state_pick;En az bir girdi seç.;Choose at least one input.
+sensitivity_state_time;Yapılacak hesap sayısı: %d. Yaklaşık %s sürer.;Calculations to make: %d. They take about %s.
+sensitivity_state_no_time;Yapılacak hesap sayısı: %d. Süresi bilinmiyor, çünkü bu oturumda bu düzenle henüz bir tasarım hesaplanmadı.;Calculations to make: %d. Their time is not known, because no design in this arrangement has been calculated in this session yet.
+sensitivity_state_outdated;Tasarım değişti. Aşağıdaki sonuç önceki tasarıma ait. Güncellemek için duyarlılığı yeniden hesapla.;The design has changed. The result below belongs to the earlier design. Calculate the sensitivity again to update it.
+sensitivity_state_cancelled;Hesap yarıda durduruldu. Yalnız biten hesapların sonucu gösterilir.;The calculation was stopped early. Only the results of the finished calculations are shown.
+sensitivity_seconds;%d saniye;%d s
+sensitivity_minutes;%d dakika;%d min
+sensitivity_progress_title;Duyarlılık;Sensitivity
+sensitivity_progress;Hesap %d/%d: %s, %s. Kalan süre yaklaşık %s. İptal düğmesine basarsan uygulama süren hesabı bitirip durur. Biten satırlar kalır.;Calculation %d/%d: %s, %s. About %s left. If you press Cancel, the app finishes the present calculation and then stops. The finished rows stay.
+sensitivity_progress_no_time;Hesap %d/%d: %s, %s. İptal düğmesine basarsan uygulama süren hesabı bitirip durur. Biten satırlar kalır.;Calculation %d/%d: %s, %s. If you press Cancel, the app finishes the present calculation and then stops. The finished rows stay.
+sensitivity_cancel;İptal;Cancel
+sensitivity_status_done;Duyarlılık hesaplandı. Yapılan hesap sayısı: %d.;The sensitivity is calculated. Calculations made: %d.
+sensitivity_heading;Duyarlılık: girdiler tek tek ±%%%s değiştirildi;Sensitivity: each input changed on its own by ±%s%%
+sensitivity_fig_title;Kütle değişimi (değiştirilmemiş tasarım: %s, %s kg);Change of the mass (unchanged design: %s, %s kg)
+sensitivity_fig_xlabel;Toplam kütledeki değişim (%);Change of the total mass (%)
+sensitivity_fig_minus;değer azaltıldı;value lowered
+sensitivity_fig_plus;değer artırıldı;value raised
+sensitivity_fig_other;diğer seçenek;other option
+sensitivity_word_same;tasarım aynı;same design
+sensitivity_word_no_design;tasarım yok;no design
+sensitivity_word_conflict;girdiler çelişiyor, hesaplanmadı;inputs conflict, not calculated
+sensitivity_word_cancelled;hesaplanmadı;not calculated
+sensitivity_col_input;Girdi;Input
+sensitivity_col_value;Denenen değer;Value tried
+sensitivity_col_mass;Kütle (kg);Mass (kg)
+sensitivity_col_dmass;Kütle değişimi (%);Mass change (%)
+sensitivity_col_eta;Verim (%);Efficiency (%)
+sensitivity_col_ratios;Kademe oranları;Stage ratios
+sensitivity_col_n;Planet sayısı;Planets
+sensitivity_col_deviation;Yayımlanmış orandan fark (%);Difference from the published ratio (%)
+sensitivity_col_outcome;Sonuç;Outcome
+sensitivity_base;Değiştirilmemiş tasarım;Unchanged design
+sensitivity_out_same;Tasarım değişmedi. Diş sayıları ve kütle aynı kaldı.;The design did not change. The tooth counts and the mass stayed the same.
+sensitivity_out_size;Diş sayıları aynı kaldı, ölçüler değişti.;The tooth counts stayed the same, the dimensions changed.
+sensitivity_out_teeth;Yeni diş sayıları: %s;New tooth counts: %s
+sensitivity_out_no_design;Uygun tasarım bulunamadı. Neden: %s;No suitable design was found. Reason: %s
+sensitivity_out_conflict;Girdiler çelişiyor, bu yüzden hesap yapılmadı. %s;The inputs conflict, so nothing was calculated. %s
+sensitivity_reason_cancelled;Sıra bu hesaba gelmeden durduruldu.;It was stopped before this calculation began.
+sensitivity_example;“Yayımlanmış orandan fark” sütunu, her hesabın kademe oranlarını %s dişli kutusunun yayımlanmış oranlarıyla karşılaştırır. Bu bir doğrulama değildir. Doğrulama kaydı “Doğrulama” sayfasındadır.;The column “Difference from the published ratio” compares the stage ratios of each calculation with the published ones of the %s gearbox. It is not a validation. The validation record is on the “Validation” page.
+sensitivity_sheet;Duyarlılık;Sensitivity

@@ -1,0 +1,36 @@
+id;tr;en
+storystack_purpose_1;Parçalar üst üste ya da yan yana dizilince toleransları da birikir. Her parça sınırları içinde olsa bile sonunda boşluk kalmayabilir. Bu hesap, birikmenin sonucu ne kadar değiştirdiğini bulur.;When parts are placed side by side, their tolerances add up. Even if every part is within its limits, no gap may be left in the end. This calculation finds how much this changes the result.
+storystack_purpose_2;Sonuç üç yolla bulunur. İlki en kötü durumu verir. İkincisi istatistik bağıntı kullanır. Üçüncüsü bilgisayarda binlerce kutu kurar gibi rastgele ölçüler dener.;The result is found in three ways. The first gives the worst case. The second uses a statistical relation. The third tries random sizes, as if thousands of gearboxes were assembled in the computer.
+storystack_lead_backlash;Diş boşluğu en az %s mm, en çok %s mm çıkar.;The backlash comes out between %s mm and %s mm.
+storystack_lead_axial;Eksenel boşluk en az %s mm, en çok %s mm çıkar.;The axial clearance comes out between %s mm and %s mm.
+storystack_lead_custom;Zincirin sonucu en az %s mm, en çok %s mm çıkar.;The result of the chain comes out between %s mm and %s mm.
+storystack_lead_shim;Montaj için %s farklı kalınlıkta ayar pulu hazır bulunmalıdır. Gereken kalınlık %s ile %s mm arasındadır.;Shims of %s different thicknesses must be at hand for assembly. The thickness needed lies between %s and %s mm.
+storystack_lead_good;Bu, istenen aralıktadır.;This lies in the range asked for.
+storystack_lead_bad;Bu, istenen aralığın dışına taşar.;This goes beyond the range asked for.
+storystack_lead_none;Sonuç hesaplanamadı. Nedeni kontrollerin altında yazar.;The result could not be calculated. The reason is written under the checks.
+storystack_1_title;Sonucu hangi ölçüler belirler?;Which sizes decide the result
+storystack_1_backlash;Dişler arasında kalan boşluğu beş ölçü belirler: iki dişlinin diş kalınlığı, eksen aralığı ve iki dişlinin salgısı. Salgı, dişlinin kendi ekseninden biraz kaçık dönmesidir.;Five sizes decide the gap between the teeth. They are the tooth thickness of each gear, the centre distance and the radial error of each gear. The radial error means that a gear turns slightly off its own axis.
+storystack_1_teeth;İnce dişler ve büyük eksen aralığı boşluğu artırır. Eksen aralığındaki bir değişim, boşluğa k_j katsayısıyla yansır. Gövde ile dişliler farklı sıcaklıktaysa eksen aralığı da değişir.;Thin teeth and a large centre distance raise the backlash. The factor k_j passes a change of the centre distance on to the backlash. The centre distance also changes if housing and gears are at different temperatures.
+storystack_1_axial;Eksenel boşluk, gövdedeki yuvanın boyundan mil omzunun ve iki rulmanın boyu çıkarılınca kalan aralıktır. Son terim sıcaklığın etkisidir.;The axial clearance is what remains of the length in the housing after the shaft shoulder and the two bearings are taken away. The last term is the effect of temperature.
+storystack_warm;sıcaklığın getirdiği değişim;change with temperature
+storystack_1_shim;Ayar pulu, montajda kalan aralığı dolduran ince bir halkadır. Aralıktan, istenen boşluk da çıkarılır.;A shim is a thin ring that fills the gap left at assembly. The clearance asked for is taken away from the gap.
+storystack_1_custom;Zinciri kullanıcı tabloda tanımlar. Her satır bir ölçüdür. Katsayının işareti, ölçünün sonucu büyüttüğünü ya da küçülttüğünü gösterir.;The user defines the chain in the table. Each row is a size. The sign of its coefficient shows whether the size raises or lowers the result.
+storystack_1_mean;Bütün ölçüler toleranslarının tam ortasındaysa sonuç %s mm olur.;With every size exactly in the middle of its tolerance, the result is %s mm.
+storystack_half_sum;yarı toleransların toplamı;sum of the half tolerances
+storystack_half_root;yarı toleransların karekök toplamı;root sum square of the half tolerances
+storystack_2_title;En kötü durum;The worst case
+storystack_2_text;Bütün ölçüler aynı anda en kötü sınırında olabilir. Bu çok seyrektir ama mümkündür. O zaman yarı toleransların hepsi üst üste biner.;All sizes can be at their worst limit at once. This is very rare but possible. All the half tolerances then add up.
+storystack_3_title;İstatistikle beklenen aralık;The range expected by statistics
+storystack_3_text;Gerçekte biri büyük çıkınca diğeri çoğu zaman küçük çıkar. Bu yüzden yarı toleranslar doğrudan toplanmaz. Kareleri toplanır ve karekökü alınır (RSS). Bin parçadan yaklaşık üçü bu aralığın dışında kalır.;In reality, when one size is large, another is often small. The half tolerances are therefore not simply added. Their squares are added and the root is taken (RSS). About three parts in a thousand fall outside this range.
+storystack_4_title;Rastgele deneme;The random trial
+storystack_4_text;Uygulama %s montaj dener ve her birinde ölçüleri toleransları içinde rastgele seçer (Monte Carlo yöntemi). İstenen aralığın dışına milyonda %s montaj düşer.;The app tries %s assemblies and picks the sizes of each at random within their tolerances (the Monte Carlo method). Per million assemblies, %s fall outside the range asked for.
+storystack_5_title;Kaç farklı pul gerekir?;How many shims are needed
+storystack_5_text;En ince pul %s mm, en kalın pul %s mm olmalıdır. Pullar girilen adımla sıralanırsa %s kalınlık bütün montajlara yeter.;The thinnest shim must be %s mm, the thickest %s mm. With shims in the step entered, %s thicknesses are enough for every assembly.
+storystack_lower_pass;En küçük sonuç bile istenen alt sınırın üstündedir.;Even the smallest result is above the lower limit asked for.
+storystack_lower_finding;En küçük sonuç istenen alt sınırın altındadır. Boşluk kalmazsa parçalar sıkışır ve ısınır.;The smallest result is below the lower limit asked for. Without a gap the parts jam and heat up.
+storystack_lower_next;Zincirdeki bir ölçünün anma değerini değiştir. En büyük payı olan toleransı küçültmek de yardımcı olur.;Change the nominal value of one size of the chain. A smaller tolerance for the size with the largest share also helps.
+storystack_upper_pass;En büyük sonuç bile istenen üst sınırın altındadır.;Even the largest result is below the upper limit asked for.
+storystack_upper_finding;En büyük sonuç istenen üst sınırın üstündedir. Fazla boşlukta parçalar vurur ve ses çıkarır.;The largest result is above the upper limit asked for. With too much gap the parts knock and make noise.
+storystack_upper_next;Zincirdeki bir ölçünün anma değerini değiştir. En büyük payı olan toleransı küçültmek de yardımcı olur.;Change the nominal value of one size of the chain. A smaller tolerance for the size with the largest share also helps.
+storystack_limit_1;Ölçülerin toleranslarının ortasında yoğunlaştığı varsayılır. Aşınmış bir tezgâh ölçüleri hep aynı yana kaydırabilir. Böyle bir üretimde istatistik sonuç fazla iyimser kalır.;The sizes are assumed to gather around the middle of their tolerance. A worn machine can push them all to one side. For such parts the statistical result is too good.
+storystack_limit_2;Parçaların esnemediği varsayılır. Yük altında gövde ve miller biraz esner ve boşluğu değiştirir.;The parts are taken as rigid. Under load housing and shafts give a little and change the gap.

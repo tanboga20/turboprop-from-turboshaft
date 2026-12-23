@@ -1,0 +1,17 @@
+id;tr;en
+agbsite_no_design;Redüktörün geçerli bir tasarımı yok. Aksesuarların hangi milden döneceği bu yüzden bulunamadı.;The reduction gearbox has no valid design. The shaft that could drive the accessories was therefore not found.
+agbsite_no_design_do;Önce redüktörü hesapla.;Calculate the reduction gearbox first.
+agbsite_tunnel_unknown;Motorun ön yüzünün ölçüleri bilinmiyor. Uygulama giriş milinin çevresinde %s mm yarıçaplı bir daireyi boş bırakır. Motorun gövdesi daha genişse aksesuarlar ona çarpabilir.;The size of the front face of the engine is not known. The app keeps a circle of %s mm radius free around the input shaft. If the engine housing is wider, the accessories can hit it.
+agbsite_tunnel_unknown_do;Motorun ön yüzünde boş kalması gereken yarıçapı biliyorsan gir.;Enter the radius that must stay free in front of the engine, if you know it.
+agbsite_floating;Giriş milinin dişli kutusunda rulmanı yoktur. Üstüne takılan bir dişli bu yüzden kendi rulmanlarını ister.;The input shaft has no bearing in the gearbox. A gear on it therefore needs bearings of its own.
+agbsite_floating_do;Bir şey yapman gerekmez. Uygulama bu rulmanları aksesuar dişli kutusuna koyar.;You do not need to do anything. The app puts these bearings into the accessory gearbox.
+agbsite_front_room;Ön yüz ile pervane flanşı arasında %s mm boşluk var. Aksesuar dişli kutusu buraya sığmazsa pervane flanşı öne kayar.;There is a gap of %s mm between the front face and the propeller flange. If the accessory gearbox does not fit into it, the propeller flange moves forward.
+agbsite_front_room_do;Bir şey yapman gerekmez. Mil hesabında pervanenin ağırlık merkezi son rulmandan %s mm uzaktadır.;You do not need to do anything. The shaft calculation puts the centre of gravity of the propeller %s mm beyond the last bearing.
+agbsite_bevel;Gerçek PT6A'da aksesuarları pervane milindeki konik dişli döndürür ve pedler dışa bakar. Uygulamanın aksesuar dişli kutusunda bütün miller birbirine paraleldir. Bu yüzden yerleşim gerçek motordakine benzemez.;In the real PT6A a bevel gear on the propeller shaft drives the accessories, and the pads face outwards. In the accessory gearbox of the app all shafts are parallel. The layout therefore does not look like that of the real engine.
+agbsite_bevel_do;Bir şey yapman gerekmez.;You do not need to do anything.
+agbsite_keep_engine;Motor mili ve motorun ön yüzü;Engine shaft and front face of the engine
+agbsite_keep_propeller;Pervane flanşı ve göbeği;Propeller flange and hub
+agbsite_place_study_t700;Bu motorun örneğinde aksesuarları ara mil döndürür.;In the example of this engine the intermediate shaft drives the accessories.
+agbsite_place_t56_a1;Gerçek T56'da aksesuarları giriş mili döndürür.;In the real T56 the input shaft drives the accessories.
+agbsite_place_pt6a_1971;Gerçek PT6A'da aksesuarları pervane mili döndürür.;In the real PT6A the propeller shaft drives the accessories.
+agbsite_place_ct7_9;CT7-9'da aksesuarları hangi milin döndürdüğü yayımlanmamış.;Which shaft drives the accessories of the CT7-9 is not published.

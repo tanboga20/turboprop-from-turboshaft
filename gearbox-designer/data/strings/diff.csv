@@ -1,0 +1,224 @@
+id;tr;en
+diff_sum_up;Toplam kütle %s kg arttı (%s): %s kg yerine %s kg oldu.;The total mass rose by %s kg (%s), from %s kg to %s kg.
+diff_sum_down;Toplam kütle %s kg azaldı (%s): %s kg yerine %s kg oldu.;The total mass fell by %s kg (%s), from %s kg to %s kg.
+diff_sum_near;Dişli kutusu değişti ama kütlesi neredeyse aynı kaldı: %s kg yerine %s kg oldu.;The gearbox changed, but its mass stayed nearly the same, %s kg before and %s kg now.
+diff_sum_architecture;Dişli kutusunun düzeni değişti: %s yerine %s, kütle %s kg yerine %s kg oldu.;The arrangement changed from %s to %s, and the mass from %s kg to %s kg.
+diff_sum_margins;Dişli kutusu aynı kaldı (%s kg), yalnız kontrollerin sınırlarına uzaklığı değişti.;The gearbox stayed the same (%s kg), and only the distance of its checks from their limits changed.
+diff_sum_margins_eta;Dişli kutusu aynı kaldı (%s kg), yalnız verimi değişti.;The gearbox stayed the same (%s kg), and only its efficiency changed.
+diff_sum_margins_other;Dişli kutusu ve kontrolleri aynı kaldı (%s kg), yalnız bazı ara değerler değişti.;The gearbox and its checks stayed the same (%s kg), and only some values on the way changed.
+diff_sum_same;Girdiler değişti ama sonuç aynı kaldı: toplam kütle yine %s kg.;The inputs changed, but the result stayed the same, and the total mass is still %s kg.
+diff_sum_no_input;Hiçbir girdi değişmedi ve sonuç aynı kaldı: toplam kütle yine %s kg.;No input changed and the result stayed the same, so the total mass is still %s kg.
+diff_sum_lost;Yeni girdilerle tasarım bulunamadı, eski girdilerle %s kg kütleli bir tasarım vardı.;No design was found with the new inputs, while the old inputs gave one of %s kg.
+diff_sum_found;Yeni girdilerle %s kg kütleli bir tasarım bulundu, eski girdilerle bulunamamıştı.;The new inputs give a design of %s kg, while the old inputs gave none.
+diff_sum_none;İki hesapta da tasarım bulunamadı.;Neither calculation found a design.
+diff_flow_no_input;Hiçbir girdi değişmedi;No input changed
+diff_flow_engine;Motor ve ona bağlı %s girdi değişti;The engine and %s inputs with it changed
+diff_flow_inputs;%s girdi değişti;%s inputs changed
+diff_flow_input;%s %s;%s %s
+diff_flow_input_other;%s değişti;%s changed
+diff_flow_torque;Motor milindeki tork %s;Torque on the engine shaft %s
+diff_flow_ratio;Dişli oranı %s → %s;Gear ratio %s → %s
+diff_flow_load_same;Tork ve dişli oranı aynı;Same torque and gear ratio
+diff_flow_old_passes;Eski tasarım yeni koşullara da uyuyor;The old design suits the new conditions too
+diff_flow_old_fails;Eski tasarım yeni koşullara uymuyor;The old design does not suit the new conditions
+diff_flow_arch_out;%s düzeni yeni girdilere uymuyor;Arrangement %s does not suit the new inputs
+diff_flow_none;Tasarım bulunamadı;No design found
+diff_flow_found;Yeni bir tasarım bulundu;A new design was found
+diff_flow_design_same;Aynı dişli kutusu;The same gearbox
+diff_flow_architecture;Düzen %s yerine %s;From arrangement %s to %s
+diff_flow_teeth;Yeni diş sayıları seçildi;New tooth counts were chosen
+diff_flow_module;Aynı diş sayıları, başka modül;Same tooth counts, another module
+diff_flow_sizes;Aynı dişliler, başka ölçüler;Same gears, other sizes
+diff_flow_mass;Kütle %s kg;Mass %s kg
+diff_flow_mass_same;Kütle aynı;Same mass
+diff_flow_mass_near;Kütle neredeyse aynı;Nearly the same mass
+diff_flow_mass_change;Kütle %s kg;Mass %s kg
+diff_step_inputs;Hangi girdi değişti?;Which input changed?
+diff_step_load;Dişli kutusunun yükü nasıl değişti?;How did the load of the gearbox change?
+diff_step_none;Neden tasarım yok?;Why is there no design?
+diff_step_none_before;Eski hesapta neden tasarım yoktu?;Why did the old calculation give no design?
+diff_step_arrangement;Neden başka bir düzen seçildi?;Why was another arrangement chosen?
+diff_step_old;Eski tasarım yeni koşullara uyuyor mu?;Does the old design suit the new conditions?
+diff_step_choice;Uygulama yeni tasarımı neden seçti?;Why did the app choose the new design?
+diff_step_choice_kept;Neden aynı tasarım kaldı?;Why did the same design stay?
+diff_step_choice_before;Yeni tasarım eski koşullarda kullanılabilir miydi?;Could the new design have been used in the old conditions?
+diff_step_sizes;Dişlilerin ve millerin hangi ölçüleri değişti?;Which sizes of the gears and shafts changed?
+diff_step_outcome;Kütle ve verim ne kadar değişti?;How much did the mass and the efficiency change?
+diff_step_limit;Hangi değer sınırına en yakın?;Which value is closest to its limit?
+diff_proof_inputs;İki hesabın girdileri karşılaştırıldı.;The inputs of the two calculations were compared.
+diff_proof_formula;Değişen girdiler formüllere tek tek girildi.;The changed inputs were put into the formulas one at a time.
+diff_proof_trace;Hesap adımlarının hangi değerleri kullandığına bakıldı.;The values each calculation step uses were looked up.
+diff_proof_trial;Bir tasarımın ölçüleri aynen korundu, bütün kontrolleri diğer hesabın koşullarında yeniden hesaplandı.;The sizes of one design were kept, and all its checks were calculated again in the conditions of the other calculation.
+diff_proof_search;İki hesapta bulunan tasarımlar ve uygulamanın seçim kuralı karşılaştırıldı.;The designs found in the two calculations and the selection rule of the app were compared.
+diff_proof_runs;Her girdi tek başına değiştirilip tasarım yeniden hesaplandı.;Each input was changed on its own and the design was calculated again.
+diff_proof_result;İki hesabın sonuçları yan yana konuldu.;The results of the two calculations were put side by side.
+diff_open_digest;Eski tasarım yeni koşullarda denenmedi, çünkü iki hesaptan birinin tam sonucu eldeki kayıtta yok. Bu yüzden nedenin bir bölümü eksik.;The old design was not tried in the new conditions. The record of one of the two calculations does not hold its full result. Part of the reason is therefore missing.
+diff_open_shares;Girdilerin kütledeki payları tam olarak bilinmiyor. Her pay için ayrı bir hesap gerekir.;The shares of the inputs in the mass are not fully known. Each share needs a calculation of its own.
+diff_open_onep_a;Eski hesap pervanenin 1P momentini hesaba katmadı. Pervane milinin yorulması bu yüzden orada kontrol edilmedi.;The old calculation left out the 1P moment of the propeller. The fatigue of the propeller shaft was therefore not checked there.
+diff_open_onep_b;Yeni hesap pervanenin 1P momentini hesaba katmadı. Pervane milinin yorulması bu yüzden orada kontrol edilmedi.;The new calculation left out the 1P moment of the propeller. The fatigue of the propeller shaft was therefore not checked there.
+diff_open_onep_both;İki hesap da pervanenin 1P momentini hesaba katmadı. Pervane milinin yorulması bu yüzden kontrol edilmedi.;Both calculations left out the 1P moment of the propeller. The fatigue of the propeller shaft was therefore not checked.
+diff_not_given;verilmedi;not given
+diff_blank;boş;blank
+diff_same;aynı;same
+diff_changed;değişti;changed
+diff_at_least;en az %s;at least %s
+diff_at_most;en çok %s;at most %s
+diff_limit_was;%s, yeni hesapta %s;%s, in the new calculation %s
+diff_col_input;Girdi;Input
+diff_col_old;Eski;Old
+diff_col_new;Yeni;New
+diff_col_change;Değişim;Change
+diff_col_share;Tek başına kütlede yaptığı fark;Difference in mass it makes alone
+diff_col_remark;Not;Remark
+diff_col_quantity;Büyüklük;Quantity
+diff_col_part;Parça;Part
+diff_col_size;Ölçü;Size
+diff_col_changed;Durum;State
+diff_col_old_kg;Eski [kg];Old [kg]
+diff_col_new_kg;Yeni [kg];New [kg]
+diff_col_delta_kg;Fark [kg];Difference [kg]
+diff_col_check;Kontrol;Check
+diff_col_limit;Sınır;Limit
+diff_col_arrangement;Düzen;Arrangement
+diff_col_why;Neden;Reason
+diff_table_inputs;Değişen girdiler;The inputs that changed
+diff_note_inputs;Tabloda “boş” yazan girdi verilmemiştir. Uygulama o zaman yerine bir tahmin ya da kural kullanır.;An input marked “blank” was not given. The app then uses an estimate or a rule in its place.
+diff_table_shares;Her girdinin kütledeki payı;The share of each input in the mass
+diff_note_shares;Uygulama eski hesapta her satırdaki girdiyi tek başına yeni değerine getirdi ve tasarımı yeniden hesapladı. Payların toplamı toplam farkı vermez, çünkü birlikte değişen girdilerin etkileri basitçe toplanmaz. Diş sayıları ve modüller de yalnız belirli değerler alabilir. Kalan fark ayrı bir satırda durur.;In the old calculation the app set the input of each row alone to its new value. Then it calculated the design again. The shares do not add up to the total, because the effects of inputs that change together do not simply add. Tooth counts and modules can also take certain values only. The rest has a row of its own.
+diff_note_shares_one;Yalnız bu girdi değişti. Farkın tamamı bu yüzden ondan gelir.;Only this input changed. The whole difference therefore comes from it.
+diff_table_loads;Dişli kutusunun yükü;The load of the gearbox
+diff_note_loads;Dişli kutusunu bu değerler boyutlandırır. Kısa süreli yük katsayısı, kısa süre izin verilen torkun tasarım torkuna oranıdır.;These values size the gearbox. The short-time load factor is the torque allowed for a short time over the design torque.
+diff_load_T_design_Nm;Motor milindeki tasarım torku;Design torque on the engine shaft
+diff_load_n_out_rpm;Motor devri;Engine speed
+diff_load_n_prop_rpm;Pervane devri;Propeller speed
+diff_load_ratio;İstenen dişli oranı;Required gear ratio
+diff_load_T_prop;Pervane milindeki tasarım torku;Design torque on the propeller shaft
+diff_load_K_use;Kısa süreli yük katsayısı;Short-time load factor
+diff_table_design;Tasarımın ölçüleri;The sizes of the design
+diff_note_design;Diş sayılarının sırası paralel kademede pinyon/çark, planet kademesinde güneş/planet/halkadır.;The order of the tooth counts is pinion/gear in a parallel stage and sun/planet/ring in a planetary one.
+diff_part_gearbox;dişli kutusu;gearbox
+diff_part_stage;dişli kademesi;gear stage
+diff_part_shaft_in;giriş mili;input shaft
+diff_part_shaft_mid;ara mil;intermediate shaft
+diff_part_shaft_prop;pervane mili;propeller shaft
+diff_size_arrangement;Düzen;Arrangement
+diff_size_ratio;Dişlilerin oranı;Ratio of the gears
+diff_size_offset;Eksen kaçıklığı;Axis offset
+diff_size_z;Diş sayıları;Tooth counts
+diff_size_N;Planet sayısı;Number of planets
+diff_size_m;Modül;Module
+diff_size_b;Diş genişliği;Face width
+diff_size_beta;Helis açısı [°];Helix angle [°]
+diff_size_bearing;Planet yatağı;Planet bearing
+diff_size_roller;makaralı rulman;roller bearing
+diff_size_plain;kaymalı yatak;plain bearing
+diff_size_d_o;Dış çap;Outer diameter
+diff_size_d_i;İç çap;Inner diameter
+diff_table_masses;Parçaların kütlesi;The mass of the parts
+diff_note_masses;En çok değişen parça en üstte. Kütleler ön tasarımın kaba kütle hesabından gelir.;The part that changed most is at the top. The masses come from the rough mass estimate of the preliminary design.
+diff_mass_total;Toplam;Total
+diff_table_checks;Sınırına en yakın kontroller;The checks closest to their limits
+diff_note_checks;Yeni hesapta sınırına en yakın 10 kontrol, en yakını en üstte. Hepsi Excel dosyasındadır.;The 10 checks closest to their limits in the new calculation, the closest at the top. The Excel file holds all of them.
+diff_table_candidates;Denenen düzenler;The arrangements that were tried
+diff_note_candidates;Düzen, dişlilerin ve millerin kutu içindeki yerleşimidir.;An arrangement is how the gears and shafts are arranged in the gearbox.
+diff_cand_chosen;%s (seçildi);%s (chosen)
+diff_cand_screened;girdilere uymuyor;does not suit the inputs
+diff_cand_failed;tasarım bulunamadı;no design found
+diff_cand_not_requested;hesaplanmadı;not calculated
+diff_cand_not_run;hesaplanmadı;not calculated
+diff_cand_reason;Nedeni: %s.;Reason: %s.
+diff_cand_reason_old;Eski hesaptaki nedeni: %s.;Reason in the old calculation: %s.
+diff_cand_reason_new;Yeni hesaptaki nedeni: %s.;Reason in the new calculation: %s.
+diff_share_members;Birlikte değişen girdiler: %s.;Inputs changed together: %s.
+diff_share_none;Boyutlandırma bu girdiden etkilenmiyor.;The sizing does not depend on this input.
+diff_share_no_design;Bu değer tek başına girilince tasarım bulunamadı.;With this value alone no design was found.
+diff_share_conflict;Bu değer eski girdilerle çelişiyor, tek başına denenemez.;This value conflicts with the old inputs and cannot be tried alone.
+diff_share_left_out;Bu pay daha hesaplanmadı.;This share is not calculated yet.
+diff_share_cancelled;Hesap durduruldu.;The calculation was stopped.
+diff_share_together;Girdilerin birlikte etkisi;What the inputs do together
+diff_share_together_why;Paylar toplandıktan sonra kalan fark.;The difference left after adding the shares.
+diff_share_total;Toplam fark;Total difference
+diff_old_run;Eski hesap;Old calculation
+diff_new_run;Yeni hesap;New calculation
+diff_fig_masses;Kütle farkı hangi parçalardan geliyor?;Which parts make the difference in mass?
+diff_fig_masses_note;Sağa giden çubuk ağırlaşan, sola giden çubuk hafifleyen parçadır. En alttaki çubuk toplam farktır.;A bar to the right is a part that became heavier, a bar to the left one that became lighter. The bar at the bottom is the total difference.
+diff_fig_shares;Kütle farkı hangi girdilerden geliyor?;Which inputs make the difference in mass?
+diff_fig_shares_note;Her çubuk, o girdi tek başına değişseydi kütlenin ne kadar değişeceğini gösterir.;Each bar shows how much the mass would change if that input alone had changed.
+diff_fig_xlabel;Kütle farkı [kg];Difference in mass [kg]
+diff_doc_title;İki hesabın karşılaştırılması;Comparison of two calculations
+diff_doc_purpose;Bu belge iki dişli kutusu hesabını karşılaştırır ve sonuçların neden farklı olduğunu anlatır. Karşılaştırmanın ilk hesabı %s, ikinci hesabı %s.;This document compares two gearbox calculations and explains why their results differ. The first calculation of the comparison is %s and the second %s.
+diff_doc_words;Metinde “eski” ilk hesabı, “yeni” ikinci hesabı anlatır. Eski koşullar ilk hesabın girdileri, yeni koşullar ikinci hesabın girdileridir.;In the text “old” stands for the first calculation and “new” for the second. The old conditions are the inputs of the first calculation, the new conditions those of the second.
+diff_doc_no_input;Hiçbir girdi değişmedi.;No input changed.
+diff_doc_proof;Nereden biliniyor? %s;How is this known? %s
+diff_doc_no_results;Karşılaştırılacak bir sonuç yok.;There is no result to compare.
+diff_doc_no_design;İki hesaptan en az biri tasarım vermedi, bu yüzden burada karşılaştırılacak bir değer yok.;At least one of the two calculations gave no design, so there is nothing to compare here.
+diff_doc_no_advice;Bu belge bir öneri içermiyor. Yalnız iki sonucun farkını ve nedenini anlatır.;This document holds no advice. It only tells the difference of the two results and its reason.
+diff_doc_limits;Kütleler ön tasarımın kaba kütle hesabından gelir. Birkaç yüz gramlık bir fark, gerçek dişli kutusunda da fark olacağını göstermez.;The masses come from the rough mass estimate of the preliminary design. A difference of a few hundred grams does not show that the real gearboxes would differ.
+diff_doc_sources;Bu belgedeki her sayı iki hesabın birinden gelir. Bazıları da eski ya da yeni tasarımın yeniden kontrolünden ya da girdi paylarının hesaplarından gelir. Hesapların kaynakları, her tasarımın kendi raporundadır.;Every number in this document comes from one of the two calculations. Some come from checking the old or the new design again, or from calculating the shares. The sources of the calculations are in the report of each design.
+diff_data_yes;evet;yes
+diff_data_no;hayır;no
+diff_data_ranked;tasarım bulundu;design found
+diff_data_runs;İki hesap;The two calculations
+diff_data_note_runs;Karşılaştırılan iki hesap ve ana sonuçları. Verim, azami sürekli güçtedir.;The two calculations compared and their main results. The efficiency is at the maximum continuous power.
+diff_data_inputs;Değişen girdiler;Inputs that changed
+diff_data_note_inputs;Değeri iki hesapta farklı olan her girdi. Seçimler ve sayı dizileri son iki sütundadır. Boş hücre, girdinin verilmediğini gösterir.;Every input whose value differs between the two calculations. Choices and rows of numbers are in the last two columns. An empty cell means that the input was not given.
+diff_data_shares;Girdilerin payları;Shares of the inputs
+diff_data_note_shares;Tablo, eski hesapta yalnız o satırdaki girdi yeni değerine getirilince kütlenin ve verimin ne kadar değiştiğini gösterir. Verim farkı yüzde puandır.;In each row only that input takes its new value in the old calculation. The table shows how much the mass and the efficiency then change. The change of the efficiency is in percentage points.
+diff_data_causes;Nedenler;Reasons
+diff_data_note_causes;Farkın nedenleri, girdilerden sonuca doğru sırayla. Her cevap, solundaki sorunun cevabıdır.;The reasons of the difference in order, from the inputs to the result. Each answer belongs to the question on its left.
+diff_data_design;Tasarımın ölçüleri;Sizes of the design
+diff_data_note_design;İki tasarımın ölçüleri yan yana, okunmak için yuvarlanmış. Tam değerler hesap adımlarının sonuçlarındadır.;The sizes of the two designs side by side, rounded for reading. The full values are among the results of the calculation steps.
+diff_data_masses;Parçaların kütlesi;Mass of the parts
+diff_data_note_masses;Tablo, kütle hesabının her parçasını iki tasarımda gösterir.;The table shows every part of the mass estimate in both designs.
+diff_data_checks;Kontroller;Checks
+diff_data_note_checks;İki hesabın bütün kontrolleri. Sınır payı 1 ise değer tam sınırdadır, 1'in altındaki kontrol uygun değildir. “En az” sınırında değer sınıra, “en çok” sınırında sınır değere bölünür.;Every check of both calculations. At a margin of 1 the value is exactly at its limit, and below 1 the check fails. For an “at least” limit the value is divided by the limit, for an “at most” limit the limit by the value.
+diff_data_arrangements;Düzenler;Arrangements
+diff_data_note_arrangements;Tablo, her düzenin iki hesaptaki durumunu ve kütlesini gösterir.;The table shows the state and the mass of each arrangement in both calculations.
+diff_data_steps;Hesap adımlarının sonuçları;Results of the calculation steps
+diff_data_note_steps;Hesap adımlarında bulunan her değer, iki hesap için yan yana durur. Metinler ve sayı dizileri son iki sütundadır.;Every value found in the calculation steps stands side by side for both calculations. Texts and rows of numbers are in the last two columns.
+diff_data_share_ok;hesaplandı;calculated
+diff_data_share_none;boyutlandırmayı etkilemiyor;does not affect the sizing
+diff_data_share_no_design;tasarım bulunamadı;no design found
+diff_data_share_conflict;eski girdilerle çelişiyor;conflicts with the old inputs
+diff_data_share_left_out;hesaplanmadı;not calculated
+diff_data_share_cancelled;durduruldu;stopped
+diff_data_col_run;Hesap;Calculation
+diff_data_col_name;Hangisi;Which one
+diff_data_col_found;Tasarım bulundu mu;Design found
+diff_data_col_arrangement;Düzen;Arrangement
+diff_data_col_mass;Toplam kütle;Total mass
+diff_data_col_eta;Verim;Efficiency
+diff_data_col_input;Girdi;Input
+diff_data_col_old;Eski;Old
+diff_data_col_new;Yeni;New
+diff_data_col_unit;Birim;Unit
+diff_data_col_change;Değişim;Change
+diff_data_col_old_word;Eski (metin);Old (text)
+diff_data_col_new_word;Yeni (metin);New (text)
+diff_data_col_share;Kütle farkı;Difference in mass
+diff_data_col_share_eta;Verim farkı;Difference in efficiency
+diff_data_col_state;Durum;State
+diff_data_col_order;Sıra;No.
+diff_data_col_question;Soru;Question
+diff_data_col_answer;Cevap;Answer
+diff_data_col_part;Parça;Part
+diff_data_col_size;Ölçü;Size
+diff_data_col_delta;Fark;Difference
+diff_data_col_step;Hesap adımı;Calculation step
+diff_data_col_check;Kontrol;Check
+diff_data_col_symbol;Sembol;Symbol
+diff_data_col_op;İşaret;Sign
+diff_data_col_old_limit;Eski sınır;Old limit
+diff_data_col_new_limit;Yeni sınır;New limit
+diff_data_col_old_margin;Eski sınır payı;Old margin to the limit
+diff_data_col_new_margin;Yeni sınır payı;New margin to the limit
+diff_data_col_old_state;Eski durum;Old state
+diff_data_col_new_state;Yeni durum;New state
+diff_data_col_old_mass;Eski kütle;Old mass
+diff_data_col_new_mass;Yeni kütle;New mass
+diff_data_col_quantity;Büyüklük;Quantity
+diff_tile_mass;Toplam kütle;Total mass
+diff_tile_eta;Verim;Efficiency
+diff_tile_torque;Motor milindeki tork;Torque on the engine shaft
+diff_tile_ratio;İstenen dişli oranı;Required gear ratio
+diff_shares_in_table;Uygulama her girdiyi tek başına değiştirip tasarımı yeniden hesapladı. Sonuçlar “Her girdinin kütledeki payı” tablosundadır.;The app changed each input on its own and calculated the design again. The results are in the table “The share of each input in the mass”.

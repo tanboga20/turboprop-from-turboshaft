@@ -1,0 +1,45 @@
+id;tr;en
+dfm_q_rim_ratio;jant kalınlığı / diş yüksekliği;rim thickness / tooth height
+dfm_q_width_ratio;diş genişliği / taksimat dairesi çapı;face width / pitch diameter
+dfm_q_hob_run;dişten omuza boş yer;free length from teeth to shoulder
+dfm_q_shoulder_gap;dişten omuza en dar yer;narrowest gap from teeth to shoulder
+dfm_q_grind_wheel;omuza çarpmayan en büyük taş;largest wheel that clears the shoulder
+dfm_q_tooth_count;diş sayısı;number of teeth
+dfm_q_tip_thickness;diş ucu kalınlığı / modül;tooth tip thickness / module
+dfm_q_case_share;sertleşme derinliği / modül;case depth / module
+dfm_q_fillet_radius;omuz radyüsü;shoulder fillet radius
+dfm_q_chamfer;uç pahı;end chamfer
+dfm_q_wall_thickness;döküm duvarı;cast wall
+dfm_q_bore_depth;delik boyu / delik çapı;bore length / bore diameter
+dfm_q_slenderness;boy / çap;length / diameter
+dfm_q_bore_reach;pim deliğinin boyu / çapı;length / diameter of the pin holes
+dfm_q_edge_distance;delikten kenara uzaklık / cıvata çapı;hole to edge distance / bolt diameter
+dfm_from_rim;jant %s mm, diş yüksekliği %s mm;rim %s mm, tooth height %s mm
+dfm_from_width;diş genişliği %s mm, taksimat dairesi çapı %s mm;face width %s mm, pitch diameter %s mm
+dfm_from_shoulder;omuz çapı %s mm, diş dibi çapı %s mm, azdırma çakısı Ø %s mm;shoulder diameter %s mm, root diameter %s mm, hob Ø %s mm
+dfm_from_gap;omuz çapı %s mm, diş dibi çapı %s mm;shoulder diameter %s mm, root diameter %s mm
+dfm_from_wheel;dişten omuza %s mm, omuz çapı %s mm;%s mm from teeth to shoulder, shoulder diameter %s mm
+dfm_from_teeth;profil kaydırma %s, helis açısı %s°;profile shift %s, helix angle %s°
+dfm_from_tip;uç kalınlığı %s mm, modül %s mm;tip thickness %s mm, module %s mm
+dfm_from_case;en büyük derinlik %s mm, modül %s mm;largest depth %s mm, module %s mm
+dfm_from_bearing;%s rulmanı;bearing %s
+dfm_from_bore;boy %s mm, delik %s mm;length %s mm, bore %s mm
+dfm_from_length;boy %s mm, çap %s mm;length %s mm, diameter %s mm
+dfm_from_edge;uzaklık %s mm, cıvata %s;distance %s mm, bolt %s
+dfm_evidence;"%s: %s; sınır %s %s (%s).";"%s: %s; limit %s %s (%s)."
+dfm_ratio;oran;ratio
+dfm_at_least;en az;at least
+dfm_at_most;en çok;at most
+dfm_above;şundan büyük:;above
+dfm_below;şundan küçük:;below
+dfm_unverified;uygulamanın varsayımı, doğrulanmamış sınır;assumption of the app, unverified limit
+dfm_open;%s: %s ölçülemedi. %s;%s: %s was not measured. %s
+dfm_open_limit;%s: %s %s, ama sınırı bilinmiyor. %s;%s: %s %s, but its limit is not known. %s
+dfm_why_size;Parçada bu ölçü yok. Elle girilen parçada ölçülerin hepsi bulunmaz.;The part does not have this size. A part entered by hand lacks some of its sizes.
+dfm_why_heat;Isıl işlemin sertleşme derinliği bilinmiyor. Önce ısıl işlemi seç.;The case depth of the heat treatment is not known. Choose the heat treatment first.
+dfm_why_involute;Bu sayılarla diş profili kurulamıyor. Diş sayısını, modülü ve diş ucu çapını kontrol et.;These numbers make no tooth profile. Check number of teeth, module and tip diameter.
+dfm_why_hob;Azdırma çakılarının tablosu 1–11 mm modülü kapsar. Bu dişlinin modülü %s mm, bu yüzden çakının çapı bilinmiyor.;The table of hobs covers modules from 1 to 11 mm. The module of this gear is %s mm, so the diameter of its hob is not known.
+dfm_why_no_bearing;Bu mildeki rulmanlar seçilmemiş, pahları bilinmiyor. Rulmanları “Parça modelleri” sayfasında katalogdan seç.;The bearings of this shaft are not selected, so their chamfers are not known. Select them from the catalogue on the page “Part models”.
+dfm_why_bearing;%s rulmanının pahı tabloda yok. Üreticinin sayfasındaki en büyük omuz yuvarlatmasına bak.;The chamfer of the bearing %s is not in the table. Look up the largest fillet on the page of its maker.
+dfm_why_thread;%s mm deliğe uyan cıvata çizelgede yok.;No bolt of the table fits a hole of %s mm.
+dfm_aircraft_fillet;Timken Aerospace Design Guide, s. %s: rulman köşesinin değmediği en büyük köşe yuvarlatması R;Timken Aerospace Design Guide, p. %s: the largest corner fillet that the corner of the bearing clears, R

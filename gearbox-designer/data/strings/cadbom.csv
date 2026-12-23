@@ -1,0 +1,96 @@
+id;tr;en
+cadbom_sheet_list;Parça listesi;Parts list
+cadbom_sheet_tree;Ürün ağacı;Product tree
+cadbom_list_sira;Sıra;No.
+cadbom_list_part_no;Parça no;Part no.
+cadbom_list_name;Ad;Name
+cadbom_list_qty;Adet;Quantity
+cadbom_list_material;Malzeme;Material
+cadbom_list_make_buy;Temin;Make or buy
+cadbom_list_mass_each_kg;Bir parçanın kütlesi, hesaplanan (kg);Mass of one part, calculated (kg)
+cadbom_list_mass_readback_kg;Bir parçanın kütlesi, CATIA'dan geri okunan (kg);Mass of one part, read back from CATIA (kg)
+cadbom_list_mass_total_kg;Toplam kütle (kg);Total mass (kg)
+cadbom_list_mfg_type;İmalat türü;Manufacturing type
+cadbom_list_mfg_evidence;İmalat türünün nedeni;Reason for the manufacturing type
+cadbom_list_mfg_basis;Dayanak;Basis
+cadbom_list_source;Satın alınan parçanın kaynağı;Source of the bought part
+cadbom_list_file;CAD dosya adı;CAD file name
+cadbom_tree_position;Konum;Position
+cadbom_tree_level;Seviye;Level
+cadbom_tree_part_no;Parça no;Part no.
+cadbom_tree_name;Ad;Name
+cadbom_tree_qty;Adet (üst seviyede alttakilerin toplamı);Quantity (on an upper level the sum of those below)
+cadbom_tree_mass_total_kg;Toplam kütle (kg);Total mass (kg)
+cadbom_tree_note;Not;Note
+cadbom_product;%s dişli kutusu (%s);%s gearbox (%s)
+cadbom_group_single;Dişli kademesi;Gear stage
+cadbom_group_1;Birinci kademe;First stage
+cadbom_group_2;İkinci kademe;Second stage
+cadbom_group_3;Miller;Shafts
+cadbom_group_4;Gövde;Housing
+cadbom_group_9;Satın alınan parçalar;Bought parts
+cadbom_make_make;imalat;make
+cadbom_make_buy;satın alma;buy
+cadbom_type_forged;dövme;forged
+cadbom_type_bar;çubuktan işleme;machined from bar
+cadbom_type_casting;döküm;casting
+cadbom_type_bought;satın alınan;bought
+cadbom_basis_rule;kural;rule
+cadbom_basis_assumption;varsayım;assumption
+cadbom_kind_gear;dişli;gear
+cadbom_kind_ring;halka dişli;ring gear
+cadbom_kind_shaft;mil;shaft
+cadbom_kind_pin;planet pimi;planet pin
+cadbom_kind_carrier;planet taşıyıcı;planet carrier
+cadbom_kind_housing;gövde;housing
+cadbom_kind_bearing;rulman;bearing
+cadbom_kind_equipment;hazır donanım;bought equipment
+cadbom_quantity_da;Diş ucu çapı;Tip diameter
+cadbom_quantity_d_o;Mil çapı;Shaft diameter
+cadbom_quantity_flange_d;Flanş çapı;Flange diameter
+cadbom_why_kind;Parça türü %s;Kind of part %s
+cadbom_why_has;%s Ø%s mm;%s Ø%s mm
+cadbom_why_max;%s Ø%s mm ≤ Ø%s mm;%s Ø%s mm ≤ Ø%s mm
+cadbom_why_above;%s Ø%s mm > Ø%s mm;%s Ø%s mm > Ø%s mm
+cadbom_evidence;%s. Kural: %s.;%s. Rule: %s.
+cadbom_condition_kind;her zaman;always
+cadbom_condition_has_flange_d;flanşı varsa;with a flange
+cadbom_condition_max;%s ≤ Ø%s mm;%s ≤ Ø%s mm
+cadbom_condition_above;%s > Ø%s mm;%s > Ø%s mm
+cadbom_source_catalog;katalog: %s, %s;catalogue: %s, %s
+cadbom_source_representative;"temsili (kütle modeli; Rulman ömrü ve seçici'de seçilmedi)";"representative (mass model; not chosen in Bearing life and selector)"
+cadbom_source_planet;"temsili (ölçüleri tasarımın planet rulmanından; katalogdan seçilmedi)";"representative (sizes from the planet bearing of the design; not chosen from a catalogue)"
+cadbom_source_order;siparişle yapılan havacılık rulmanı: %s, %s kafes, iç bileziğe püskürtülen yağ. %s;aircraft bearing made to order: %s, %s cage, oil sprayed at the inner ring. %s
+cadbom_source_ask;üreticiye sorulacak: %s ölçüsünün havacılık sürümü, %s kafes, iç bileziğe püskürtülen yağ. %s;to ask a maker for: aircraft version of the size %s, %s cage, oil sprayed at the inner ring. %s
+cadbom_totals;Toplamlar;Totals
+cadbom_totals_item;Toplam;Total
+cadbom_totals_value;Değer;Value
+cadbom_totals_unit;Birim;Unit
+cadbom_totals_note;Açıklama;Note
+cadbom_total_pieces;Parça sayısı;Number of parts
+cadbom_total_cad;Hesaplanan kütle (hacim × yoğunluk);Calculated mass (volume × density)
+cadbom_total_readback;CATIA'dan geri okunan kütle;Mass read back from CATIA
+cadbom_total_model;Tasarımın kütle modeli;Mass model of the design
+cadbom_total_difference;Hesaplanan kütle − kütle modeli;Calculated mass − mass model
+cadbom_reason_cad;Toplam boş bırakıldı, kütlesi bilinmeyen %s kalem var: %s.;The total is left blank, items without a known mass (%s): %s.
+cadbom_reason_readback;Toplam boş bırakıldı, geri okunan kütlesi olmayan %s kalem var: %s.;The total is left blank, items without a mass read back (%s): %s.
+cadbom_reason_no_readback;Toplam boş bırakıldı, parçalar CATIA'dan geri okunmadı.;The total is left blank, the parts were not read back from CATIA.
+cadbom_reason_model;Boş bırakıldı, tasarımın kütle modeli bir toplam vermiyor.;Left blank, the mass model of the design gives no total.
+cadbom_reason_difference;Boş bırakıldı, iki kütleden en az biri bilinmiyor.;Left blank, at least one of the two masses is not known.
+cadbom_reason_part;Kütlesi bilinmiyor.;Its mass is not known.
+cadbom_note;Hesaplanan kütle yalnız bu listedeki parçaların tam geometrisinden gelir. Kütle modeli ise kaba katsayılarla yapılmış bir ön tahmindir. Bu listede olmayan aksesuar tahrikleri ile conta ve boru gibi küçük parçaların payını da içerir. İki sayı bu yüzden farklıdır.;The calculated mass comes from the full geometry of the parts in this list only. The mass model is a preliminary estimate with rough factors. It also holds a share for the accessory drives and for small parts such as seals and tubes, which are not in this list. This is why the two numbers differ.
+cadbom_note_bought;Toplamda şu parçalar yok: %s. Aksesuarların kendisi dişli kutusunun kütlesine girmez. Contaların kütlesini ise yapımcısı bilir.;These parts are not in the totals: %s. The accessories themselves do not count as mass of the gearbox. The mass of the seals is known to their maker.
+cadbom_rules;Kullanılan imalat kuralları;Manufacturing rules used
+cadbom_rules_kind;Parça türü;Kind of part
+cadbom_rules_condition;Koşul;Condition
+cadbom_rules_type;İmalat türü;Manufacturing type
+cadbom_rules_basis;Dayanak;Basis
+cadbom_rules_source;Kaynak;Source
+cadbom_rules_url;Web adresi;Web address
+cadbom_rules_date;Okuma tarihi;Date read
+cadbom_hardware_material;Çelik (sınıfı seçilmedi);Steel (class not chosen)
+cadbom_hardware_evidence;Hazır satın alınır. Ölçülerin kaynağı: %s. Malzemenin kaynağı: %s.;It is bought ready made. Source of the sizes: %s. Source of the material: %s.
+cadbom_hardware_source;modelde çizilmez, kütlesi ölçülerinden hesaplanır;not drawn in the model, its mass is calculated from its sizes
+cadbom_wants_shaft;doğruluk sınıfı %s, iç boşluk %s, uçları profilli makaralar;accuracy class %s, internal clearance %s, rollers with profiled ends
+cadbom_wants_ball;doğruluk sınıfı %s, iç boşluk %s;accuracy class %s, internal clearance %s
+cadbom_wants_planet;makara çapı %s mm, makaraların uçları logaritmik profilli (uçtan 1 mm içeride yarıçap %s µm küçük), rulmanın boşluğu %s–%s µm;roller diameter %s mm, logarithmic profile at the roller ends (radius %s µm smaller 1 mm before the end), bearing clearance %s–%s µm

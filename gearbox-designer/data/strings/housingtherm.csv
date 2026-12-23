@@ -1,0 +1,175 @@
+id;tr;en
+housingtherm_sec_housing;Gövde;Housing
+housingtherm_sec_seats;Yuvalar ve ısıları;Seats and their heat
+housingtherm_sec_around;Yağ ve hava;Oil and air
+housingtherm_sec_material;Malzeme;Material
+housingtherm_sec_model;Dişliler ve hesap;Gears and calculation
+housingtherm_col_Q_W;Giren ısı;Heat that enters
+housingtherm_set_label;%s: gövde, azami sürekli güçte;%s: housing at the maximum continuous power
+housingtherm_in_outline;Dış hattın daireleri;Circles of the outline
+housingtherm_help_outline;Gövdenin dış hattı, bu daireleri saran kapalı eğridir. y, pervane ekseninden giriş eksenine doğru ölçülür. Gövde x = 0 düzlemine göre simetrik olmalı.;The outline of the housing is the closed curve round these circles. y runs from the propeller axis to the input axis. The housing must be symmetric about the plane x = 0.
+housingtherm_src_outline;Tasarımdan alınca CAD modelinin gövdesi gelir. Alandaki tablo bir örnektir.;Taken from the design it is the housing of the CAD model. The table in the field is an example.
+housingtherm_in_L_mm;Gövdenin boyu;Length of the housing
+housingtherm_help_L_mm;Bu, geniş bölümün motor tarafındaki arka yüzünden ön yüzüne olan mesafedir.;The distance from the rear face on the engine side to the front face of the wide part.
+housingtherm_src_L_mm;Tasarımdan alınca CAD modelinin değeri gelir. Alandaki değer bir örnektir.;Taken from the design it is the value of the CAD model. The value in the field is an example.
+housingtherm_in_nose_mm;Öndeki burnun boyu;Length of the front nose
+housingtherm_help_nose_mm;Pervane milinin çevresindeki dar bölüm burundur. Boy, geniş bölümün ön yüzünden ölçülür. Burun yoksa boş bırak.;The narrow part round the propeller shaft is the nose. The length is measured from the front face of the wide part. Leave it empty without a nose.
+housingtherm_src_nose_mm;Tasarımdan alınca CAD modelinin burnu gelir. Varsayılan değer yok.;Taken from the design it is the nose of the CAD model. No default value.
+housingtherm_in_back_mm;Arkadaki burnun boyu;Length of the rear nose
+housingtherm_help_back_mm;Bazı gövdelerde arka duvarın arkasında da bir burun vardır. Yoksa boş bırak.;Some housings have a nose behind the rear wall too. Leave it empty without one.
+housingtherm_src_back_mm;Tasarımdan alınca CAD modelinin burnu gelir. Varsayılan değer yok.;Taken from the design it is the nose of the CAD model. No default value.
+housingtherm_in_nose_d_mm;Burnun iç çapı;Inner diameter of the nose
+housingtherm_help_nose_d_mm;İki burnun iç çapı aynıdır. Burun yoksa boş bırak.;Both noses have the same inner diameter. Leave it empty without a nose.
+housingtherm_src_nose_d_mm;Tasarımdan alınca CAD modelinin burnu gelir. Varsayılan değer yok.;Taken from the design it is the nose of the CAD model. No default value.
+housingtherm_in_joint_mm;Birleşme yüzünün yeri;Place of the joint
+housingtherm_help_joint_mm;Gövdenin iki yarısı burada cıvatalanır. Yer, arka yüzden ölçülür.;The two halves of the housing are bolted here. The place is measured from the rear face.
+housingtherm_src_joint_mm;Tasarımdan alınca parça yerleşimi gelir. Alandaki değer bir örnektir.;Taken from the design it follows the layout of the parts. The value in the field is an example.
+housingtherm_in_plate_mm;Ara plakanın kalınlığı;Thickness of the plate
+housingtherm_help_plate_mm;İki kademeli dişli kutularında kademelerin arasında ayrı bir rulman plakası olabilir. Yoksa boş bırak.;A gearbox with two stages can have a separate bearing plate between them. Leave it empty without one.
+housingtherm_src_plate_mm;Tasarımdan alınca CAD modelinin plakası gelir. Varsayılan değer yok.;Taken from the design it is the plate of the CAD model. No default value.
+housingtherm_in_wall_mm;Duvar kalınlığı;Wall thickness
+housingtherm_help_wall_mm;Kabuğun, duvarların ve yuvaların et kalınlığı.;The thickness of the shell, the walls and the seats.
+housingtherm_src_wall_mm;Tasarımdan alınca kütle hesabının değeri gelir. Alandaki değer bir örnektir.;Taken from the design it is the value of the mass calculation. The value in the field is an example.
+housingtherm_in_walls;İç duvarlar;Inner walls
+housingtherm_help_walls;Her iç duvarın orta düzlemi, arka yüzden ölçülür. İki uç duvarı yazman gerekmez.;The middle plane of each inner wall, measured from the rear face. You need not enter the two end walls.
+housingtherm_src_walls;Tasarımdan alınca parça yerleşimi gelir. Alandaki tablo bir örnektir.;Taken from the design it follows the layout of the parts. The table in the field is an example.
+housingtherm_in_seats;Yuvalar;Seats
+housingtherm_help_seats;Her satır gövdedeki bir yuvadır. Son sütun, o yuvadaki rulmandan gövdeye geçen ısıdır. Eksi değer, gövdeden rulmana ısı geçtiğini gösterir.;Every row is a seat in the housing. The last column is the heat that goes from its bearing into the housing. A negative value means that heat goes from the housing into the bearing.
+housingtherm_src_seats;Tasarımdan alınca ısılar “Sıcaklık ve genleşme” sayfasının hesabından gelir. Alandaki tablo bir örnektir.;Taken from the design the heats come from the calculation of the page “Temperature and expansion”. The table in the field is an example.
+housingtherm_in_Tin_C;İçerideki yağın sıcaklığı;Temperature of the oil inside
+housingtherm_help_Tin_C;Gövdenin içinde savrulan yağ bütün iç yüzeyleri ıslatır. Bu, o yağın sıcaklığıdır.;The oil thrown about inside the housing wets every inner surface. This is its temperature.
+housingtherm_src_Tin_C;Tasarımdan alınca yağ sisinin hesaplanan sıcaklığı gelir. Alandaki değer bir örnektir.;Taken from the design it is the calculated temperature of the oil mist. The value in the field is an example.
+housingtherm_in_hin;İçeride ısı geçişi;Heat transfer inside
+housingtherm_help_hin;Savrulan yağ, bir metrekare yüzeyle her derece fark için bu kadar ısı alıp verir.;The heat the thrown oil exchanges with a square metre of surface per degree of difference.
+housingtherm_src_hin;Uygulamanın varsayımı, “Sıcaklık ve genleşme” sayfasının orta değeri. Aralığı 100–500 W/(m²·K).;Assumption of the app, the middle value of the page “Temperature and expansion”. Its range is 100 to 500 W/(m²·K).
+housingtherm_in_Tair_C;Dış havanın sıcaklığı;Outside air temperature
+housingtherm_help_Tair_C;Motor kaportasının içinde, gövdenin çevresindeki hava.;The air round the housing, inside the nacelle.
+housingtherm_src_Tair_C;Tasarımdan alınca Yağlama sistemi sayfasının değeri gelir. Alandaki değer bir örnektir.;Taken from the design it is the value of the Lubrication system page. The value in the field is an example.
+housingtherm_in_hout;Dışarıda ısı geçişi;Heat transfer outside
+housingtherm_help_hout;Dış hava, bir metrekare yüzeyle her derece fark için bu kadar ısı alıp verir.;The heat the outside air exchanges with a square metre of surface per degree of difference.
+housingtherm_src_hout;NASA TP-2367 ile TP-2911’in gövde için verdiği 7 ve 20 W/(m²·K) değerlerinin arası.;Between the 7 and 20 W/(m²·K) NASA TP-2367 and TP-2911 give for a housing.
+housingtherm_in_k_WmK;Isı iletkenliği;Thermal conductivity
+housingtherm_help_k_WmK;Malzemenin ısıyı ne kadar kolay ilettiği. İletkenlik yüksekse gövdenin içinde sıcaklık farkı az olur.;How easily the material conducts heat. With a high conductivity the temperature differs little inside the housing.
+housingtherm_src_k_WmK;NASA TP-2367, Tablo II: dövme alüminyum gövde kapağı. A357 döküm için aynı değer uygulamanın varsayımıdır.;NASA TP-2367, Table II: a forged aluminium housing cover. The same value for cast A357 is an assumption of the app.
+housingtherm_in_alpha_1K;Genleşme katsayısı;Expansion coefficient
+housingtherm_help_alpha_1K;Bir metrelik parça her derecede bu kadar metre uzar.;How many metres a part of one metre grows per degree.
+housingtherm_src_alpha_1K;A357-T6 alüminyumun değeri, uygulamanın malzeme kataloğundan. MIL-HDBK-5J 21,6·10⁻⁶ 1/K verir (s. 3-511).;The value of A357-T6 aluminium from the material catalogue of the app. MIL-HDBK-5J gives 21.6·10⁻⁶ 1/K (p. 3-511).
+housingtherm_in_E_MPa;Elastisite modülü;Modulus of elasticity
+housingtherm_help_E_MPa;Malzemenin şekil değiştirmeye karşı direnci. Gerilmeyi etkiler, serbest genleşmeyi az etkiler.;How much the material resists being deformed. It changes the stress and hardly the free expansion.
+housingtherm_src_E_MPa;A357-T6 alüminyumun değeri, uygulamanın malzeme kataloğundan. MIL-HDBK-5J 71.710 MPa verir (s. 3-511).;The value of A357-T6 aluminium from the material catalogue of the app. MIL-HDBK-5J gives 71,710 MPa (p. 3-511).
+housingtherm_in_nu;Poisson oranı;Poisson’s ratio
+housingtherm_help_nu;Bir yöne çekilen parça diğer yönlerde daralır. Bu oran, daralmanın uzamaya oranıdır.;How much a part that is pulled one way gets narrower in the other directions.
+housingtherm_src_nu;A357-T6 alüminyumun değeri, uygulamanın malzeme kataloğundan. MIL-HDBK-5J da 0,33 verir (s. 3-511).;The value of A357-T6 aluminium from the material catalogue of the app. MIL-HDBK-5J gives 0.33 too (p. 3-511).
+housingtherm_in_sigma_MPa;İzin verilen gerilme;Allowable stress
+housingtherm_help_sigma_MPa;Gövdede sıcaklık farkının yarattığı gerilme bu değeri geçmemeli.;The stress the temperature differences cause in the housing must stay below this value.
+housingtherm_src_sigma_MPa;A357-T6 alüminyumun 240 MPa akma dayanımı, 1,25 döküm katsayısına bölündü. Dayanım malzeme kataloğundandır, katsayı uygulamanın varsayımıdır.;The yield strength of A357-T6 aluminium, 240 MPa, over the casting factor of 1.25. The strength is from the material catalogue, the factor is an assumption of the app.
+housingtherm_in_T0_C;Ölçünün sıcaklığı;Temperature of the drawing
+housingtherm_help_T0_C;Çizimdeki ölçüler bu sıcaklık içindir. Genleşme buradan başlar.;The sizes on the drawing hold at this temperature. The expansion starts from it.
+housingtherm_src_T0_C;ISO 1: teknik resimlerin ölçüleri 20 °C içindir.;ISO 1: the sizes on technical drawings hold at 20 °C.
+housingtherm_in_meshes;Dişli çiftleri;Gear pairs
+housingtherm_help_meshes;Isınan gövde milleri birbirine göre eğer. Bu tablo, eğilmenin hangi dişli çiftini etkilediğini ve boyutlandırmanın ne kadarına izin verdiğini söyler.;A warm housing tilts the shafts against each other. This table tells which gear pair feels the tilt and how much of it the sizing allows.
+housingtherm_src_meshes;Tasarımdan alınca “Gövde” sonlu eleman sayfasının tablosu gelir. Alandaki tablo bir örnektir.;Taken from the design it is the table of the finite element page of the housing. The table in the field is an example.
+housingtherm_in_h_mm;Eleman boyu;Element size
+housingtherm_help_h_mm;Hesap gövdeyi küçük parçalara böler. Küçük eleman daha doğru, ama daha yavaş sonuç verir. Boş bırakırsan uygulama gövdeye göre seçer.;The calculation divides the housing into small pieces. Small elements give a more accurate but slower result. If you leave it empty, the app chooses by the housing.
+housingtherm_src_h_mm;Varsayılan değer yok, uygulama seçer.;No default value, the app chooses.
+housingtherm_in_housingtherm_second;İkinci yöntem;Second method
+housingtherm_help_housingtherm_second;Aynı ağ bir kez de MATLAB’in Partial Differential Equation Toolbox’ıyla çözülür. İki sonuç aynı çıkarsa uygulamanın kendi çözücüsü doğru çalışıyor demektir.;The same mesh is also solved with the Partial Differential Equation Toolbox of MATLAB. When both results agree, the solver of the app itself works.
+housingtherm_src_housingtherm_second;Uygulamanın varsayımı: hesabın kendisi bu araç kutusuna gerek duymaz.;Assumption of the app: the calculation itself does not need this toolbox.
+housingtherm_src_range;Aralık yalnız yazım yanlışlarını yakalar.;The range only catches typing errors.
+choice_housingtherm_second_none;Yok;None
+choice_housingtherm_second_pde;Partial Differential Equation Toolbox;Partial Differential Equation Toolbox
+housingtherm_seat;%s, %s (%s. satır);%s, %s (row %s)
+housingtherm_row_Tmean;Gövdenin ortalama sıcaklığı;Mean temperature of the housing
+housingtherm_m_Tmean;Hacme göre ortalama.;Mean over the volume.
+housingtherm_row_Tmax;Gövdenin en sıcak yeri;Hottest place of the housing
+housingtherm_m_Tmax;Isı iletimi, ikinci derece dörtyüzlü elemanlarla.;Heat conduction with quadratic tetrahedra.
+housingtherm_row_Tmin;Gövdenin en soğuk yeri;Coldest place of the housing
+housingtherm_m_Tmin;Isı iletimi, ikinci derece dörtyüzlü elemanlarla.;Heat conduction with quadratic tetrahedra.
+housingtherm_row_Qair;Dış havaya giden ısı;Heat into the outside air
+housingtherm_m_Qair;Dış yüzeylerin tümünden.;From all outer surfaces.
+housingtherm_row_T;Yuvanın sıcaklığı, %s;Temperature of the seat, %s
+housingtherm_m_T;Deliğin yüzeyinde ortalama.;Mean over the surface of the bore.
+housingtherm_row_grow;Yuva çapının büyümesi, %s;Growth of the bore, %s
+housingtherm_m_grow;Sonlu elemanlarla, çevre boyunca ortalama. Basit bağıntı α D ΔT: %s µm.;With finite elements, mean round the bore. The simple rule α D ΔT gives %s µm.
+housingtherm_row_oval;Yuvanın ovalliği, %s;Ovality of the seat, %s
+housingtherm_m_oval;En büyük çap ile en küçük çapın farkı.;The largest diameter less the smallest.
+housingtherm_row_a;Eksen aralığının büyümesi, %s;Growth of the centre distance, %s
+housingtherm_m_a;Sonlu elemanlarla. Basit bağıntı α a ΔT: %s µm.;With finite elements. The simple rule α a ΔT gives %s µm.
+housingtherm_row_f;Eksenlerin birbirine göre eğilmesi, %s;Tilt of the axes against each other, %s
+housingtherm_m_f;Diş genişliğinin bir ucundan diğer ucuna, diş kuvveti yönünde.;From one end of the face width to the other, along the tooth force.
+housingtherm_row_share;Eğilmenin kullandığı pay, %s;Share the tilt uses, %s
+housingtherm_m_share;Boyutlandırmanın yük dağılımı için ayırdığı KHβ − 1 payının yüzdesi.;A percentage of KHβ − 1, which the sizing allows for the load distribution.
+housingtherm_row_stress;Isıl gerilme;Thermal stress
+housingtherm_m_stress;Von Mises gerilmesi, keskin köşelerden ve yuvalardan uzakta.;Von Mises stress away from sharp corners and seats.
+housingtherm_row_second;İki yöntemin farkı;Difference of the two methods
+housingtherm_m_second;En büyük yer değiştirmenin yüzdesi.;A percentage of the largest displacement.
+housingtherm_check_mesh_convergence;Sonuç eleman boyuna bağlı değil;Result does not depend on the element size
+housingtherm_check_heat_balance;Isı dengesi;Heat balance
+housingtherm_check_tilt;Millerin birbirine göre eğilmesi;Tilt of the shafts against each other
+housingtherm_check_stress;Isıl gerilme;Thermal stress
+housingtherm_check_second_method;İkinci yöntemle aynı sonuç;Same result with the second method
+housingtherm_reason_inputs;Hesaplanamadı, çünkü şu girdiler eksik ya da yanlış: %s.;Not calculated, because these inputs are missing or wrong: %s.
+housingtherm_reason_mesh;Hesaplanamadı, çünkü bu gövde elemanlara bölünemedi.;Not calculated, because this housing could not be divided into elements.
+housingtherm_reason_no_pair;Bu kutuda iki ayrı mili birleştiren bir dişli çifti yok. Eğilme bu yüzden hesaplanmadı.;This gearbox has no gear pair between two separate shafts, so no tilt was calculated.
+housingtherm_mesh_msg;Gövde elemanlara bölünemedi. Çoğu zaman bir yuva dış hattın dışına taşar ya da iki yuva iç içe girer.;The housing could not be divided into elements. Most often a seat reaches out of the outline or two seats overlap.
+housingtherm_mesh_action;“%s” değerini küçült. İşe yaramazsa “%s” ve “%s” tablolarını kontrol et.;Lower “%s”. If that does not help, check the tables “%s” and “%s”.
+housingtherm_heat_msg;%s. satırdaki yuvanın ısısı yazılmamış. Isı bilinmeden sıcaklık hesaplanamaz.;The heat of the seat in row %s is missing. Without it the temperature cannot be calculated.
+housingtherm_heat_action;“%s” tablosunun %s. satırına ısıyı gir. Rulman gövdeye ısı vermiyorsa 0 yaz.;Enter the heat in the table “%s”, row %s. Enter 0 for a bearing that gives no heat to the housing.
+housingtherm_mesh_convergence_msg;İki ağın sonucu yüzde %s farklı, en çok yüzde %s olabilir. Sonuç elemanların boyuna bağlı kalıyor.;The results of the two meshes differ by %s percent and may differ by at most %s percent. The result still depends on the size of the elements.
+housingtherm_mesh_convergence_action;“%s” değerini küçült, en çok %s mm olsun. Hesap daha uzun sürer.;Lower “%s” to at most %s mm. The calculation takes longer.
+housingtherm_heat_balance_msg;Gövdeye giren ısı ile çıkan ısı birbirini tutmuyor. Fark yüzde %s.;The heat that enters and leaves the housing does not agree. It differs by %s percent.
+housingtherm_heat_balance_action;“%s” ve “%s” değerlerini kontrol et. Biri çok küçükse artır.;Check “%s” and “%s”. Raise one that is very small.
+housingtherm_tilt_msg;“%s” dişli çiftinin milleri ısınınca birbirine göre eğiliyor. Diş genişliğinde %s µm kaçıklık oluşuyor. Bu, boyutlandırmanın ayırdığı payın yüzde %s kadarı. Yük dişin bir ucunda toplanır.;The shafts of the gear pair “%s” tilt against each other when warm. Over the face width this makes %s µm of misalignment. That is %s percent of what the sizing allows. The load gathers at one end of the tooth.
+housingtherm_tilt_action;Gövdenin sıcaklığını eşitle. En sıcak ve en soğuk yeri arasındaki fark şimdi %s K, en çok %s K olmalı. Sıcak yuvaya daha çok yağ ver ya da duvarı kalınlaştır.;Even out the temperature of the housing. Its hottest and coldest places differ by %s K now and may differ by at most %s K. Give the hot seat more oil or make the wall thicker.
+housingtherm_stress_msg;Sıcaklık farkı gövdede %s MPa gerilme yaratıyor, en çok %s MPa olabilir. Gövde kalıcı olarak çarpılır ya da çatlar.;The temperature differences cause a stress of %s MPa in the housing, and at most %s MPa is allowed. The housing stays distorted or cracks.
+housingtherm_stress_action;Gövdenin sıcaklığını eşitle. En sıcak ve en soğuk yeri arasındaki fark şimdi %s K, en çok %s K olmalı.;Lower the temperature differences in the housing. Its hottest and coldest places differ by %s K now and may differ by at most %s K.
+housingtherm_second_method_msg;İki yöntemin yer değiştirmeleri yüzde %s farklı. Aynı ağda aynı sonuç çıkmalıydı.;The displacements of the two methods differ by %s percent. On the same mesh they should agree.
+housingtherm_second_method_action;“%s” değerini değiştir ve yeniden hesapla. Fark kalırsa sonuca güvenme.;Change “%s” and compute again. If the difference stays, do not trust the result.
+housingtherm_no_toolbox_action;“%s” seçimini “Yok” yap ya da toolbox’ı kur. Ana sonuç bundan etkilenmez.;Set “%s” to “None” or install the toolbox. The main result does not depend on it.
+housingtherm_headline;Isınmanın eksen payından kullandığı;Share of the axis allowance the heat uses
+housingtherm_summary_none;Gövde hesaplanamadı. %s;The housing could not be calculated. %s
+housingtherm_summary;Gövdenin ortalama sıcaklığı %s °C. En sıcak ve en soğuk yeri arasında %s K fark var. En sıcak yuva: %s, %s °C.;The mean temperature of the housing is %s °C. Its hottest and coldest places differ by %s K. Hottest seat: %s, %s °C.
+housingtherm_summary_pair;“%s” dişli çiftinde eksen aralığı %s µm büyüyor ve miller %s µm eğiliyor.;In the gear pair “%s” the centre distance grows by %s µm and the shafts tilt by %s µm.
+housingtherm_data_field;Gövdenin her noktasının sıcaklığı ve yer değiştirmesi;Temperature and displacement of every point of the housing
+housingtherm_data_field_note;Sonlu eleman ağının köşe noktaları. Hesap gövdenin yarısı içindir (x ≥ 0). z arka yüzden ölçülür. Yer değiştirme büyütülmemiştir.;The corner points of the finite element mesh. The calculation is for one half of the housing (x ≥ 0). z is measured from the rear face. The displacement is not enlarged.
+housingtherm_data_x;x;x
+housingtherm_data_ux;x yönünde yer değiştirme;Displacement along x
+housingtherm_data_y;y;y
+housingtherm_data_uy;y yönünde yer değiştirme;Displacement along y
+housingtherm_data_z;z;z
+housingtherm_data_uz;z yönünde yer değiştirme;Displacement along z
+housingtherm_data_T;Sıcaklık;Temperature
+housingtherm_fig_field_title;Gövdenin sıcaklığı, çarpılma %s kat büyütülmüş;Temperature of the housing, distortion enlarged %s times
+housingtherm_fig_field_bar;Sıcaklık [°C];Temperature [°C]
+housingtherm_fig_seats_title;Yuvaların büyümesi: ayrıntılı ve basit hesap;Growth of the seats: detailed and simple calculation
+housingtherm_fig_seats_x;Yuva çapının büyümesi [µm];Growth of the bore [µm]
+housingtherm_fig_seats_fea;Sonlu elemanlar;Finite elements
+housingtherm_fig_seats_rule;Basit bağıntı α D ΔT;Simple rule α D ΔT
+housingtherm_howto_1;Alüminyum gövde ısınınca büyür. Her yeri aynı sıcaklıkta olsaydı yalnız büyürdü. Rulman yuvaları daha sıcak olduğu için gövde biraz da çarpılır. Bu sayfa çarpılmanın dişlilere ne yaptığını gösterir.;An aluminium housing grows when it warms up. With the same temperature everywhere it would only get larger. The bearing seats are warmer, so the housing also bends a little. This page shows what the bending does to the gears.
+housingtherm_howto_2;Önce “Tasarımdan al” düğmesine bas. Gövdenin ölçüleri, yuvalar ve her yuvaya giren ısı tablolara gelir. Sonra “Hesapla” düğmesine bas.;First press “Take from the design”. The sizes of the housing, its seats and the heat into each seat come into the tables. Then press “Compute”.
+housingtherm_howto_3;Ana sonuç bir yüzdedir. Boyutlandırma, millerin küçük bir eğilmesi için pay ayırır. Sonuç, ısının bu payın ne kadarını kullandığını söyler. Yüzde 100’ün altı yeterlidir.;The main result is a percentage. The sizing allows for a small tilt of the shafts. The result tells how much of this allowance the heat uses. Below 100 percent is enough.
+housingtherm_howto_4;İlk çizimde renk sıcaklığı gösterir. Çarpılma, görülebilsin diye büyütülür. İkinci çizim her yuvanın ne kadar büyüdüğünü basit bağıntıyla yan yana koyar. İkisi yakınsa “Sıcaklık ve genleşme” sayfasının basit hesabı yeterlidir.;In the first drawing the colour is the temperature. The distortion is enlarged so that you can see it. The second drawing puts the growth of every seat beside the simple rule. When the two are close, the simple calculation of the page “Temperature and expansion” is enough.
+housingtherm_sources_1;Isı iletimi ve ısıl genleşme: ikinci derece dörtyüzlü elemanlar, uygulamanın kendi çözücüsü. Kapalı çözümlerle ve Partial Differential Equation Toolbox ile karşılaştırıldı.;Heat conduction and thermal expansion: quadratic tetrahedra, the solver of the app itself. It was compared with closed solutions and with the Partial Differential Equation Toolbox.
+housingtherm_sources_2;Yuvalara giren ısı, yağın ve havanın sıcaklığı: “Sıcaklık ve genleşme” sayfasının ısıl ağı.;Heat into the seats and the temperatures of oil and air: the thermal network of the page “Temperature and expansion”.
+housingtherm_sources_3;Isı geçiş katsayıları: NASA TP-2367 ve TP-2911. Yağın ıslattığı yüzeyin değeri uygulamanın varsayımıdır.;Heat transfer coefficients: NASA TP-2367 and TP-2911. The value of the surfaces wetted by oil is an assumption of the app.
+housingtherm_sources_4;Eğilmenin yük dağılımına etkisi: ISO 6336-1:2019, yöntem C.;Effect of the tilt on the load distribution: ISO 6336-1:2019, method C.
+housingtherm_formula_1;\nabla \cdot (k \nabla T) = 0,\quad -k \frac{\partial T}{\partial n} = h\,(T - T_{fluid});\nabla \cdot (k \nabla T) = 0,\quad -k \frac{\partial T}{\partial n} = h\,(T - T_{fluid})
+housingtherm_formula_2;\varepsilon_{th} = \alpha\,(T - T_0);\varepsilon_{th} = \alpha\,(T - T_0)
+housingtherm_formula_3;\Delta a = \alpha\,a\,\Delta T;\Delta a = \alpha\,a\,\Delta T
+housingtherm_formula_4;f = |\vartheta_1 - \vartheta_2|\,b,\quad K_{H\beta} = 1 + \frac{f\,c_{\gamma\beta}}{2 F_m / b};f = |\vartheta_1 - \vartheta_2|\,b,\quad K_{H\beta} = 1 + \frac{f\,c_{\gamma\beta}}{2 F_m / b}
+housingtherm_scope_1;Güç uzun süre aynı kalır ve sıcaklıklar artık değişmez.;The power stays the same for long and the temperatures no longer change.
+housingtherm_scope_2;Gövde serbestçe genleşir. Bağlı olduğu motor da ısınıp genleştiği için ikisi arasındaki zorlama hesaba katılmaz.;The housing is free to expand. The engine it is bolted to warms up and expands too, so the force between the two is left out.
+housingtherm_scope_3;İki gövde yarısı tek parça gibi hesaplanır. Cıvatalı birleşme yüzü ısıyı tam geçirir.;The two halves of the housing are calculated as one piece. The bolted joint passes the heat fully.
+housingtherm_scope_4;Her mil, iki uçtaki makaralı rulmanının yuvasını izler. Millerin kendi genleşmesi eğilmeyi etkilemez.;Each shaft follows the seats of its two outer roller bearings. The expansion of the shafts themselves does not change the tilt.
+housingtherm_scope_5;Bu hesap sıcaklıkları daha doğru yapmaz. Yağın ve havanın ısı geçişi burada da aynı belirsizliği taşır.;This calculation does not make the temperatures more accurate. The heat transfer to oil and air is as uncertain here as there.
+housingtherm_cov_1_item;Gövdenin sıcaklık dağılımı;Temperature field of the housing
+housingtherm_cov_2_item;Yuvaların büyümesi ve ovalliği, eksen aralığının değişimi;Growth and ovality of the seats, change of the centre distance
+housingtherm_cov_3_item;Millerin birbirine göre eğilmesi ve dişlere etkisi;Tilt of the shafts and its effect on the teeth
+housingtherm_cov_4_item;Planet kademesi;Planetary stage
+housingtherm_cov_4_reason;Halka dişlinin yuvası hesaplanır. Planetler kendilerini güneş ile halka arasında ortaladığı için eğilme payı verilmez.;The seat of the ring gear is calculated. The planets centre themselves between sun and ring, so no share for the tilt is given.
+housingtherm_cov_5_item;Gövdenin geometrisi;Geometry of the housing
+housingtherm_cov_5_reason;Kabuk, burunlar, duvarlar ve yuvalar CAD modelindeki gibidir. Yağ kanalları ve cıvata delikleri burada yoktur.;Shell, noses, walls and seats are those of the CAD model. Its oilways and bolt holes are left out here.
+housingtherm_cov_6_item;Soğuk kalkış sırasında çarpılma;Distortion during a cold start
+housingtherm_cov_6_reason;Yalnız ısınmış gövde hesaplanır.;Only the warm housing is calculated.
+housingtherm_cov_7_item;Motorun gövdeye verdiği ısı;Heat from the engine
+housingtherm_cov_7_reason;Motor flanşının sıcaklığı bilinmediği için arka yüzden ısı girmez.;The temperature of the engine flange is not known, so no heat enters through the rear face.

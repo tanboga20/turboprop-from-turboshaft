@@ -1,0 +1,124 @@
+id;tr;en
+title;Kullanım Kılavuzu;User Manual
+version;Sürüm;Version
+contents;İçindekiler;Contents
+chapter;bölüm;chapter
+part;Kısım;Part
+part_1;Başlarken;Getting started
+part_2;İş akışları;Workflows
+part_3;Sayfalar;Pages
+part_4;Yöntem;Method
+part_5;Ekler;Appendices
+head_1;Ne işe yarar;What it does
+head_2;Ne zaman kullanılır;When to use it
+head_3;Girdiler;Inputs
+head_4;Adım adım;Step by step
+head_5;Sonucu okumak;Reading the result
+head_6;Örnek;Example
+head_7;Sınırlar ve sık sorunlar;Limits and common problems
+note;Not;Note
+caution;Dikkat;Caution
+no_image;Bu görüntü henüz alınmadı.;This image has not been taken yet.
+col_range;Aralık;Range
+col_default;Varsayılan değer;Default value
+col_meaning;Anlamı;Meaning
+col_tools;Geçtiği sayfalar;Pages that use it
+col_data;Veri;Data
+col_read;Okunduğu gün;Read on
+choices;Seçenekler;Choices
+whole;tam sayı;whole number
+derived;uygulamanın hesapladığı değerler;values the app calculates
+pages_of;%s: %d adres;%s: %d addresses
+sources_in;“%s” satırındaki adresler;the addresses in the row “%s”
+data_bearing_a1;Rulman güvenilirlik katsayısı a₁;Reliability factor a₁ of bearings
+data_bearing_ec;Rulman kirlilik katsayısı sınıfları;Classes of the contamination factor of bearings
+data_bearing_seats;Rulman oturma yüzeyi toleransları;Tolerances of bearing seats
+data_bearing_tolerances;Rulman çapı toleransları;Tolerances of bearing diameters
+data_bearing_types;Rulman türlerinin yük katsayıları;Load factors of the bearing types
+data_bearing_xy;Bilyalı rulmanların X ve Y katsayıları;Factors X and Y of ball bearings
+data_bearings;Rulman kataloğu;Bearing catalogue
+data_bearings_aero;Sipariş üzerine yapılan havacılık rulmanları;Aircraft bearings made to order
+data_bearing_axial;Rulman türlerinin taşıyabildiği eksenel yük;Axial load the bearing types can carry
+data_bearing_cages;Rulman kafeslerinin DN sınırları;DN limits of bearing cages
+data_bolt_classes;Cıvata dayanım sınıfları;Property classes of bolts
+data_bolt_friction;Cıvata sürtünme sınıfları;Friction classes of bolts
+data_criteria;Tam denetimin koşulları;Conditions of the full check
+data_frame_rules;Geometrik toleransların referans kuralları;Datum rules of the geometric tolerances
+data_engine_data;Motorların, pervane yüklerinin ve görevlerin verisi;Data of the engines, the propeller loads and the missions
+data_engines;Motor kütüphanesi;Engine library
+data_examples;Örnek kütüphanesi;Example library
+data_flat_rating_examples;Flat rating örnekleri;Flat rating examples
+data_flat_rating_lapse;Gücün sıcaklıkla düşüşü;Decrease of the power with temperature
+data_gear_classes;Dişli çeliklerinin izin verilen gerilmeleri;Allowable stresses of the gear steels
+data_gearbox_masses;Yayımlanmış dişli kutusu kütleleri;Published gearbox masses
+data_gearboxes;Doğrulamada kullanılan gerçek dişli kutuları;Real gearboxes used in the validation
+data_general_choices;Uygulamanın genel seçimleri;General choices of the app
+data_iso286_exceptions;ISO 286 tolerans tablolarının özel değerleri;Special values of the ISO 286 tolerance tables
+data_keys;Kama ölçüleri;Key dimensions
+data_noise_nasa;NASA'nın ölçtüğü dişli gürültüsü;Gear noise measured by NASA
+data_mass_split;T700 örneğinde hesaplanan ve montajlı kütlenin bölümleri;Parts of the calculated and the installed mass in the T700 example
+data_oils;Yağlar;Oils
+data_propellers;Pervane kütüphanesi;Propeller library
+data_sources;Malzeme verisinin kaynakları;Sources of the material data
+data_threads;Cıvata dişleri;Bolt threads
+data_treatments;Isıl ve yüzey işlemleri;Heat and surface treatments
+data_uses;Hangi parça hangi malzemeden yapılır;Which part is made of which material
+data_validation;Doğrulamanın sonuçları;Validation results
+data_accessories;Motorların aksesuarları;Accessories of the engines
+data_faces;Aksesuar bağlantı yüzeylerinin ölçüleri;Dimensions of the mounting faces of accessories
+data_kinds;Aksesuar türleri;Kinds of accessories
+data_pads;Aksesuar bağlantı yüzeyleri;Mounting pads of accessories
+data_seals;Mil keçelerinin ölçüleri;Sizes of shaft seals
+data_splines;Aksesuar yüzeylerinin kama ölçüleri;Spline sizes of the accessory pads
+data_rules;Aksesuar kutusunun tasarım değerleri;Design values of the accessory gearbox
+data_centre_holes;Punta delikleri;Centre holes
+data_edit_rules;Parça düzenleyicinin sınırları;Limits of the part editor
+data_geometry;Parça modellerinin ölçü kuralları;Sizing rules of the part models
+data_grades;Malzeme kaliteleri;Material grades
+data_manufacturing_rules;Parçaların imalat türleri;How parts are made
+data_materials;Malzemelerin yoğunluğu ve ısıl değerleri;Density and thermal values of the materials
+data_oil;Yağ kanallarının ölçü kuralları;Sizing rules of the oilways
+data_ring_grooves;Segman kanalları;Grooves of retaining rings
+data_ring_slots;Rulman bileziklerinin tutma yuvaları;Retaining slots of bearing rings
+data_thread_reliefs;Vida boşaltmaları;Thread reliefs
+data_fasteners;Cıvata, somun ve pul ölçüleri;Sizes of bolts, nuts and washers
+data_fastener_classes;Bağlantı elemanlarının dayanım sınıfları;Property classes of the fasteners
+data_propeller_flanges;Pervane flanşları;Propeller flanges
+data_fits;Teknik resimdeki geçmelerin seçim kuralları;Rules for the fits on the drawings
+data_gdt;Teknik resimdeki geometrik toleransların seçim kuralları;Rules for the geometric tolerances on the drawings
+data_general;Teknik resmin genel toleransları;General tolerances of the drawings
+data_rules_version;Teknik resim kurallarının sürümleri;Versions of the drawing rules
+data_sheet;Teknik resim kâğıdının ölçüleri;Sizes of the drawing sheet
+data_surface;Yüzey pürüzlülüğünün seçim kuralları;Rules for the surface roughness
+data_oils_cold;Yağların soğuktaki viskozitesi;Viscosity of the oils in the cold
+data_clearance;Rulmanların iç boşlukları;Internal clearances of bearings
+data_oil_limits;Yağların sıcaklık sınırları;Temperature limits of the oils
+data_proven_gears;Denenmiş ve uçmuş dişliler, yenme hesabının karşılaştırması;Gears that were tested or have flown, for comparison with the scuffing calculation
+data_coefficients;Isı geçiş katsayıları;Heat transfer coefficients
+data_scuffing_tests;Yağ filmi hesabıyla karşılaştırılan yayımlanmış deneyler;Published tests the oil film calculation is compared with
+data_elastic;Isıl hesabın elastik değerleri;Elastic values of the thermal calculation
+data_published;Yayımlanmış bakım aralıkları;Published maintenance intervals
+data_reliability;Bakım aralığı için güvenilirlik yüzdeleri;Reliability percentages for the maintenance interval
+data_tasks;Bakım işleri;Maintenance tasks
+data_times;İşlerin süreleri;Times of the work steps
+data_tools;Bakım aletleri;Tools for maintenance
+data_storage;Uzun duruş ve depolama;Long standstill and storage
+data_symptoms;Arıza belirtileri;Signs of trouble
+data_torques;Yayımlanmış sıkma torkları;Published tightening torques
+data_assembly_methods;Montaj yöntemleri;Assembly methods
+data_allowances;İşleme payları;Machining allowances
+data_bearing_chamfers;Rulman pahları ve izin verilen yuvarlatmalar;Chamfers of bearings and the fillets they allow
+data_cutting;Kesme hızları ve ilerlemeler;Cutting speeds and feeds
+data_default_grades;Parçaların varsayılan malzemeleri;Default materials of the parts
+data_dfm;İmalata uygunluk kuralları;Rules of manufacturability
+data_facts;İmalat özelliklerinin sınırları;Limits of the manufacturing features
+data_hobs;Azdırma çakıları;Hobs
+data_inspection;Muayene kuralları;Inspection rules
+data_machines;Tezgâhlar;Machine tools
+data_operations;İmalat işlemleri;Manufacturing operations
+data_rates;Tezgâh ve malzeme fiyatları;Prices of machines and materials
+data_route_order;İşlem sırasının kuralları;Rules for the order of the operations
+data_routes;İşlem sıralarının kuralları ve nedenleri;Rules of the process routes and their reasons
+data_time_constants;Süre hesabının sabitleri;Constants of the time estimate
+data_values;Malzemelerin ölçülmüş değerleri;Measured values of the materials
+file_name;Kullanim_Kilavuzu;User_Manual

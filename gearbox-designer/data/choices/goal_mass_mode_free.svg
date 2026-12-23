@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.dash{fill:none;stroke:#1b5ca8;stroke-width:1.2;stroke-dasharray:4 2.5}.grey{fill:#c3cad4;stroke:#5b6675;stroke-width:1}</style>
+<path class="line" d="M8 90L152 90"/>
+<rect class="grey" x="18" y="44" width="30" height="46"/>
+<path class="dash" d="M48 44L152 44"/>
+<rect class="key" x="74" y="33" width="30" height="57"/>
+<rect class="key" x="116" y="12" width="30" height="78"/>
+</svg>

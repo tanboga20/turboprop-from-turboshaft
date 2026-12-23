@@ -1,0 +1,58 @@
+id;tr;en
+val_no_data;yayımlanmış değer yok;no published value
+val_no_stage_ratio;Yayımlanmış bir kademe oranı yok, bu yüzden karşılaştırma yapılamadı.;No stage ratio has been published, so there was nothing to compare.
+val_free_rank;Düzen de pervane ekseni de serbest bırakıldı. Gerçek düzen %s, %d. sırada çıktı. Sıralanan düzen sayısı: %d.;Both the arrangement and the propeller axis were left free. The real arrangement %s came out as number %d. Arrangements ranked: %d.
+val_free_unranked;Düzen de pervane ekseni de serbest bırakıldı. Gerçek düzen %s sıralamaya girmedi. Neden: %s;Both the arrangement and the propeller axis were left free. The real arrangement %s was not ranked. Reason: %s
+val_ranked;Sıralanan düzenler, sırasıyla: %s;Arrangements ranked, in order: %s
+val_none;yok;none
+val_free_pass;Gerçek düzen %s ilk iki sırada çıktı.;The real arrangement %s came out in the first two places.
+val_free_fail;Gerçek düzen %s ilk iki sırada çıkmadı.;The real arrangement %s did not come out in the first two places.
+val_free_error;Serbest hesap bir hata yüzünden tamamlanamadı.;The free calculation could not be completed because of an error.
+val_forced_pass;Karşılaştırılan her değer uygun. Kademe oranları en çok %10 farklıdır. Planet ve güç yolu sayıları birebir aynıdır.;Every value compared passed. The stage ratios differ by at most 10%. The numbers of planets and power paths are exactly right.
+val_forced_fail;Uygun çıkmayan değerler: %s.;Values that did not pass: %s.
+val_forced_pass_given;Karşılaştırılan her değer uygun. Kademe oranları en çok %10 farklıdır.;Every value compared passed. The stage ratios differ by at most 10%.
+val_forced_given;Gerçek dişli kutusunun planet sayısı (%d) hesaba verildi. Uygulamanın kendi seçtiği en hafif tasarım %s planetlidir ve hesaplanan kütlesi %s kg’dır.;The planet count of the real gearbox (%d) was given to the calculation. The lightest design, which the app would choose itself, has %s planets and a calculated mass of %s kg.
+val_forced_given_mass;%d planetle bu kütle %s kg olur.;With %d planets this mass is %s kg.
+val_forced_no_design;Bu düzende uygun tasarım bulunamadı.;No suitable design was found in this arrangement.
+val_row_stage;%s (%d. kademe);%s (stage %d)
+val_error;Hesap bir hatayla durdu: %s;The calculation stopped with an error: %s
+val_no_set;Bu oran aralığında kurallara uyan bir diş sayısı bileşimi yok.;No combination of tooth counts in this ratio range meets the rules.
+val_none_sized;Bu oran aralığındaki %d diş sayısı bileşiminin hiçbiri bütün kontrolleri geçemedi. Sınıra en yakını %s (N = %d): %s = %s %s (sınır %s %s %s);None of the %d combinations of tooth counts in this ratio range passes every check. The one nearest to its limit is %s (N = %d): %s = %s %s (limit %s %s %s)
+val_pass;uygun;passed
+val_fail;uygun değil;failed
+val_open;değerlendirilemedi;not evaluated
+val_basis_example;Örnek: %s. Serbest hesap: %s. %s Düzeni sabit hesap: %s. %s;Example: %s. Free calculation: %s. %s Calculation with a fixed arrangement: %s. %s
+val_basis_none;Bu düzen için gerçek bir örnek yok. İki doğrulama hesabı bu yüzden yapılamadı.;There is no real example of this arrangement. The two validation calculations could therefore not be made.
+val_basis_stage;Yalnız tek bir kademe kontrol edildi: %s. Tek kademenin kontrolü bir düzeni doğrulamaz.;Only a single stage was checked: %s. The check of a single stage does not validate an arrangement.
+val_basis_few;Serbest hesapta yalnız %d düzen sıralandı. Bu yüzden ilk iki sırada çıkması tek başına bir şey göstermez.;Only %d arrangements were ranked in the free calculation. A place among the first two therefore shows nothing by itself.
+val_basis_loosened;Bu örnek iki hesapta da uygun çıktı, ama düzeni doğrulamaz. Çünkü “%s” için varsayılandan gevşek bir değer alındı ve tasarım ancak onunla bulunur.;This example passed both calculations, but it does not validate the arrangement. It takes a looser value than the default for “%s”, and the design is found only with it.
+val_src_t56_planets;T56’nın planet sayısı (5) bir çıkarımdır. Sayı bir patentten alındı ve patent T56’yı anmaz (US 2,936,655).;The planet count of the T56 (5) is an inference. The number was taken from a patent, and the patent does not name the T56 (US 2,936,655).
+val_note_pt6a_bearing;PT6A’nın planetleri kaymalı yataklarda döner (SAE 710433, PDF s. 2–3). Bu örnek de kaymalı planet yatağıyla hesaplanır. Yağın yataktan çıkış sıcaklığının sınırı 120 °C alındı. Bu bir varsayımdır, motorun verisi değildir. Genel makineler için verilen sınır 100 °C’dir (ISO 7902-3:2026, Tablo 4). Uygulama o sınırla bu motora iki planet kademeli bir tasarım bulamaz.;The planets of the PT6A turn on plain bearings (SAE 710433, PDF p. 2–3). This example is calculated with plain planet bearings too. The limit for the temperature of the oil leaving them was set to 120 °C. This is an assumption, not data of the engine. The limit given for general machinery is 100 °C (ISO 7902-3:2026, Table 4). With that limit the app finds no design with two planetary stages for this engine.
+val_note_pt6a_module;PT6A örneğinde modül araması 1,25 mm’den başlar. Birinci kademenin yayımlanan modülü 1,323 mm’dir (SAE 710433, Tablo 2, PDF s. 5). Bu değer, uygulamanın denediği modüller arasında yoktur.;In the PT6A example the module search starts at 1.25 mm. The published module of the first stage is 1.323 mm (SAE 710433, Table 2, PDF p. 5). This value is not among the modules the app tries.
+val_run_free;Serbest hesap;Free calculation
+val_run_forced;Düzeni sabit hesap;Fixed arrangement
+val_run_choice;Uygulamanın kendi seçimi;The app’s own choice
+val_run_partial;Kademe kontrolü;Stage check
+val_q_rank;Gerçek düzenin sırası;Rank of the real arrangement
+val_q_n_ranked;Sıralanan düzen sayısı;Arrangements ranked
+val_q_verdict;Hesabın sonucu;Result of the calculation
+val_q_design;Tasarım;Design
+val_q_ratio;Kademe oranı;Stage ratio
+val_q_ratio_total;Toplam oran;Overall ratio
+val_q_prop_shaft_d;Pervane milinin dış çapı;Outer diameter of the propeller shaft
+val_q_planets;Planet sayısı;Planet count
+val_q_paths;Güç yolu sayısı;Power paths
+val_q_z_s;Güneş diş sayısı;Sun teeth
+val_q_z_p;Planet diş sayısı;Planet teeth
+val_q_z_r;Halka diş sayısı;Ring teeth
+val_q_module;Modül;Module
+val_q_pressure_angle;Kavrama açısı;Pressure angle
+val_q_face_width;Diş genişliği;Face width
+val_q_helix_angle;Helis açısı;Helix angle
+val_q_mass_bound;Dişli kutusunun kütlesi (yayımlanan değer yalnız üst sınır);Gearbox mass (the published value is only an upper bound)
+val_q_mass_family;Dişli kutusunun kütlesi (yayımlanan değer aynı aileden başka bir kutunundur);Gearbox mass (the published value is that of another gearbox of the family)
+val_bound_source;Yalnız üst sınır. %s. %s.;Only an upper bound. %s. %s.
+val_bound_above;Uygulamanın tasarımı bu sınırın üstündedir.;The design of the app is above this bound.
+val_family_source;Yayımlanan kütle, aynı aileden başka bir kutunundur: %s. Neleri kapsadığı: %s. %s.;The published mass is that of another gearbox of the same family: %s. What it includes: %s. %s.
+val_case_pt6_ts1;PT6 turboşaftı, birinci kademe (SAE 710433, ilk üretim);PT6 turboshaft, first stage (SAE 710433, Initial Production)
+val_basis_expected_differs;Gerçek örneğin diş verisi yayımlandığı için bu düzenin doğrulanması bekleniyordu. Hesaplar bunu vermedi. Kayıt, hesapların verdiği sonucu yazar.;The tooth data of the real example are published, so this arrangement was expected to be validated. The calculations did not do so. The record holds what the calculations gave.

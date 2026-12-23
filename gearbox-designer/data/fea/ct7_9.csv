@@ -1,0 +1,22 @@
+engine;arch;analysis;part;label_tr;label_en;key;state;check;value;limit;unit;seconds
+ct7_9;M1;toothfea;1;"1. kademe: pinyon–çark (33/125), Pinyon (z = 33)";"Stage 1: pinion–gear (33/125), The pinion (z = 33)";cfb02108e41d628c;pass;root_difference;0.0047863;10;%;2
+ct7_9;M1;toothfea;2;"1. kademe: pinyon–çark (33/125), Çark (z = 125)";"Stage 1: pinion–gear (33/125), The gear (z = 125)";c11f99227797a614;pass;root_difference;6.05212;10;%;2
+ct7_9;M1;toothfea;3;"2. kademe: güneş–planet (44/48), Pinyon (z = 44)";"Stage 2: sun–planet (44/48), The pinion (z = 44)";ea968c069474dfa3;pass;root_difference;2.0207;10;%;2
+ct7_9;M1;toothfea;4;"2. kademe: güneş–planet (44/48), Çark (z = 48)";"Stage 2: sun–planet (44/48), The gear (z = 48)";34f587fb8a83cddd;pass;root_difference;2.32482;10;%;2
+ct7_9;M1;carrierfea;1;"2. kademe: güneş–planet–halka (44/48/140), 4 planet";"Stage 2: sun–planet–ring (44/48/140), 4 planets";3fb7d23625799def;finding;tilt_share;502.268;100;%;16
+ct7_9;M1;housingfea;1;"M1 gövdesi, %100 yük";"Housing of M1, 100 % load";d72dbe5e70b52fd2;finding;mesh_tilt;1748.89;100;%;83
+ct7_9;M1;housingfea;2;"M1 gövdesi, limit yük";"Housing of M1, limit load";876c1312610088db;finding;mesh_tilt;3437.8;100;%;2
+ct7_9;M1;housingfea;3;"M1 gövdesi, %100 yük, pervane momenti ters yönde";"Housing of M1, 100 % load, propeller moment reversed";d72dbe5e70b52fd2;finding;mesh_tilt;1748.89;100;%;2
+ct7_9;M1;housingfea;4;"M1 gövdesi, limit yük, pervane momenti ters yönde";"Housing of M1, limit load, propeller moment reversed";f06ba99457f51287;finding;mesh_tilt;3661.86;100;%;2
+ct7_9;M1;housingtherm;1;"M1: gövde, azami sürekli güçte";"M1: housing at the maximum continuous power";efab17d70e016799;pass;stress;7.66734;192;MPa;13
+ct7_9;M1;torsion;1;"Tasarımın aktarma hattı (M1)";"Drive train of the design (M1)";594e7653ef7bd28d;not_evaluated;resonance;;;%;0
+ct7_9;M3;toothfea;1;"1. kademe: pinyon–çark (34/111), Pinyon (z = 34)";"Stage 1: pinion–gear (34/111), The pinion (z = 34)";5cfb936ea589a33d;pass;root_difference;0.158649;10;%;2
+ct7_9;M3;toothfea;2;"1. kademe: pinyon–çark (34/111), Çark (z = 111)";"Stage 1: pinion–gear (34/111), The gear (z = 111)";2e9b962dcc07b0c6;pass;root_difference;5.45746;10;%;2
+ct7_9;M3;toothfea;3;"2. kademe: pinyon–çark (39/190), Pinyon (z = 39)";"Stage 2: pinion–gear (39/190), The pinion (z = 39)";745b5dd1bbe06a05;pass;root_difference;0.123393;10;%;2
+ct7_9;M3;toothfea;4;"2. kademe: pinyon–çark (39/190), Çark (z = 190)";"Stage 2: pinion–gear (39/190), The gear (z = 190)";e4517d7415204beb;pass;root_difference;6.98754;10;%;2
+ct7_9;M3;housingfea;1;"M3 gövdesi, %100 yük";"Housing of M3, 100 % load";9d8613e1b8e9e279;finding;resonance;0.255602;10;%;66
+ct7_9;M3;housingfea;2;"M3 gövdesi, limit yük";"Housing of M3, limit load";33e949308b06b2c8;finding;mesh_tilt;10096.6;100;%;2
+ct7_9;M3;housingfea;3;"M3 gövdesi, %100 yük, pervane momenti ters yönde";"Housing of M3, 100 % load, propeller moment reversed";9d8613e1b8e9e279;finding;resonance;0.255602;10;%;2
+ct7_9;M3;housingfea;4;"M3 gövdesi, limit yük, pervane momenti ters yönde";"Housing of M3, limit load, propeller moment reversed";c4c6c4bfb206cc95;finding;mesh_tilt;10618.7;100;%;2
+ct7_9;M3;housingtherm;1;"M3: gövde, azami sürekli güçte";"M3: housing at the maximum continuous power";2b0471f2bb815436;pass;tilt;83.4357;100;%;15
+ct7_9;M3;torsion;1;"Tasarımın aktarma hattı (M3)";"Drive train of the design (M3)";fa96b62e60bc7f03;not_evaluated;resonance;;;%;0

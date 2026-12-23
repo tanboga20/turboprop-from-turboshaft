@@ -1,0 +1,370 @@
+id;tr;en
+shafthub_sec_joint;Bağlantı türü ve tork;Joint type and torque
+shafthub_sec_spline;Kamalı mil;Spline
+shafthub_sec_key;Kama;Parallel key
+shafthub_sec_press;Sıkı geçme;Interference fit
+shafthub_sec_material;Malzeme ve istenen sınırlar;Materials and required limits
+shafthub_in_joint;Bağlantı türü;Joint type
+shafthub_src_joint;Varsayılan seçim kamalı mildir (uygulamanın varsayımı). Kamalı milin dişleri evolvent biçimli, kavrama açısı 30°’dir. Kamanın ölçüleri DIN 6885-1’den gelir.;The default is the spline (an assumption of the app). The teeth of the spline are involutes with a pressure angle of 30°. The size of the key comes from DIN 6885-1.
+shafthub_in_T_Nm;İletilen tork;Transmitted torque
+shafthub_src_T_Nm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+shafthub_in_m_mm;Modül;Module
+shafthub_src_m_mm;Örnek değer (uygulamanın varsayımı). Girilebilen aralık, ISO 4156-1:2021’in modül dizisidir (0,25–10 mm).;A sample value (an assumption of the app). The range the field accepts is the module series of ISO 4156-1:2021 (0.25–10 mm).
+shafthub_in_z;Diş sayısı;Number of teeth
+shafthub_src_z;Örnek değer (uygulamanın varsayımı). Kamalı mil tablolarında 6’dan az diş yoktur.;A sample value (an assumption of the app). The tables of splines hold no fewer than 6 teeth.
+shafthub_in_Ls_mm;Taşıyan boy, kamalı mil;Load-bearing length, spline
+shafthub_src_Ls_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+shafthub_in_spline_root;Diş dibi biçimi;Shape of the tooth root
+shafthub_src_spline_root;ISO 4156-1:2021 iki biçim tanımlar: düz (30P) ve yuvarlak (30R). Varsayılan düz diş dibidir (uygulamanın varsayımı).;ISO 4156-1:2021 defines two shapes: flat (30P) and fillet (30R). The default is the flat root (an assumption of the app).
+shafthub_in_esv_mm;Diş kalınlığı sapması;Tooth thickness deviation
+shafthub_src_esv_mm;0: ISO 4156-1:2021’in h konumu. Aynı standardın örneğinde e konumu için 0,040 mm yazar (Ek A.5, modül 1 mm, 25 diş).;0: position h of ISO 4156-1:2021. An example in the same standard gives 0.040 mm for position e (Annex A.5, module 1 mm, 25 teeth).
+shafthub_in_Kphi;Taşıyan diş oranı;Share of teeth that carry
+shafthub_src_Kphi;0,75: evolvent dişli kamalı mil (Springer Handbook of Mechanical Engineering (2021), 15.4.1, (15.86), s. 555). Ders notu Mil-Göbek de aynı değeri verir (s. 109).;0.75: an involute spline (Springer Handbook of Mechanical Engineering (2021), 15.4.1, (15.86), p. 555). The course note Mil-Gobek gives the same value (p. 109).
+shafthub_in_dis_mm;Milin delik çapı;Bore of the shaft
+shafthub_src_dis_mm;Varsayılan 0, dolu mil demektir (uygulamanın varsayımı).;The default, 0, means a solid shaft (an assumption of the app).
+shafthub_in_Dh_mm;Kamalı göbeğin dış çapı;Diameter of the splined hub
+shafthub_src_Dh_mm;Varsayılan 0, çap bilinmiyor demektir (uygulamanın varsayımı). Göbek o zaman kontrol edilmez.;The default, 0, means that the diameter is not known (an assumption of the app). The hub is then not checked.
+shafthub_in_dk_mm;Mil çapı;Shaft diameter
+shafthub_src_dk_mm;Örnek değer (uygulamanın varsayımı). Kama tablosu 6 mm’den kalın ve en çok 500 mm olan miller içindir (DIN 6885-1).;A sample value (an assumption of the app). The key table is for shafts above 6 mm and up to 500 mm (DIN 6885-1).
+shafthub_in_lk_mm;Kama boyu;Key length
+shafthub_src_lk_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+shafthub_in_key_form;Kama biçimi;Key form
+shafthub_src_key_form;DIN 6885-1’in iki biçimi. Varsayılan A biçimidir (uygulamanın varsayımı).;Two forms of DIN 6885-1. The default is form A (an assumption of the app).
+shafthub_in_Rmk_MPa;Kama çeliğinin çekme dayanımı;Tensile strength of the key
+shafthub_src_Rmk_MPa;500 MPa: kamalar çekme dayanımı 500–600 MPa olan çeliklerden yapılır (ders notu Mil-Göbek, s. 100). Varsayılan bunun en küçüğüdür. Not, akma sınırını vermez. Uygulama onu çekme dayanımının 0,6 katı sayar (sade karbon çeliği, uygulamanın varsayımı). Kamada izin verilen basınç, bu akma sınırının istenen emniyet katsayısına bölümüdür. İzin verilen kesme gerilmesi bunun da √3’e bölümüdür (von Mises).;500 MPa: keys are made of steels with a tensile strength of 500–600 MPa (course note Mil-Gobek, p. 100). The default is the smallest of these. The note gives no yield strength. The app takes it as 0.6 times the tensile strength (plain carbon steel, an assumption of the app). The pressure allowed on the key is this yield strength over the required safety factor. The shear stress allowed is that over √3 (von Mises).
+shafthub_in_DF_mm;Geçme çapı;Joint diameter
+shafthub_src_DF_mm;Örnek değer (uygulamanın varsayımı). Uygulama toleransları 500 mm çapa kadar hesaplar. Daha büyük bir çapta sapmalar elle girilir.;A sample value (an assumption of the app). The app calculates the tolerances up to a diameter of 500 mm. Above that the deviations are entered by hand.
+shafthub_in_DAa_mm;Göbeğin dış çapı;Outer diameter of the hub
+shafthub_src_DAa_mm;Örnek değer, geçme çapının 2 katı. Çelik göbekte bu oran 2,0–2,5 olur (Springer Handbook of Mechanical Engineering (2021), Tablo 15.42).;A sample value, 2 times the joint diameter. For a steel hub the ratio is 2.0–2.5 (Springer Handbook of Mechanical Engineering (2021), Table 15.42).
+shafthub_in_DIi_mm;Milin iç çapı;Inner diameter of the shaft
+shafthub_src_DIi_mm;Varsayılan 0, dolu mil demektir (uygulamanın varsayımı).;The default, 0, means a solid shaft (an assumption of the app).
+shafthub_in_LF_mm;Geçme boyu;Joint length
+shafthub_src_LF_mm;Örnek değer, geçme çapının 0,8 katı. Çelik göbekte bu oran 0,8–1,0 olur (Springer Handbook of Mechanical Engineering (2021), Tablo 15.42).;A sample value, 0.8 times the joint diameter. For a steel hub the ratio is 0.8–1.0 (Springer Handbook of Mechanical Engineering (2021), Table 15.42).
+shafthub_in_fit_hole;Delik tolerans sınıfı;Tolerance class, hole
+shafthub_src_fit_hole;Ø50 H7/s6 orta sıkılıkta bir geçmedir. Sapmalar ISO 286-1:2010’a göre hesaplanır.;Ø50 H7/s6 is a fit of medium interference. The deviations are calculated by ISO 286-1:2010.
+shafthub_in_fit_shaft;Mil tolerans sınıfı;Tolerance class, shaft
+shafthub_src_fit_shaft;Ø50 H7/s6 orta sıkılıkta bir geçmedir. Sapmalar ISO 286-1:2010’a göre hesaplanır.;Ø50 H7/s6 is a fit of medium interference. The deviations are calculated by ISO 286-1:2010.
+shafthub_in_ES_um;Deliğin üst sapması;Upper deviation, hole
+shafthub_src_ES_um;Boş alanda değer, delik tolerans sınıfından hesaplanır (ISO 286-2:2010, Tablo 6: Ø50 H7 için 25 µm).;For an empty field the value is calculated from the tolerance class of the hole (ISO 286-2:2010, Table 6: 25 µm for Ø50 H7).
+shafthub_in_EI_um;Deliğin alt sapması;Lower deviation, hole
+shafthub_src_EI_um;Boş alanda değer, delik tolerans sınıfından hesaplanır (ISO 286-2:2010, Tablo 6: Ø50 H7 için 0 µm).;For an empty field the value is calculated from the tolerance class of the hole (ISO 286-2:2010, Table 6: 0 µm for Ø50 H7).
+shafthub_in_es_um;Milin üst sapması;Upper deviation, shaft
+shafthub_src_es_um;Boş alanda değer, mil tolerans sınıfından hesaplanır (ISO 286-2:2010, Tablo 28: Ø50 s6 için 59 µm).;For an empty field the value is calculated from the tolerance class of the shaft (ISO 286-2:2010, Table 28: 59 µm for Ø50 s6).
+shafthub_in_ei_um;Milin alt sapması;Lower deviation, shaft
+shafthub_src_ei_um;Boş alanda değer, mil tolerans sınıfından hesaplanır (ISO 286-2:2010, Tablo 28: Ø50 s6 için 43 µm).;For an empty field the value is calculated from the tolerance class of the shaft (ISO 286-2:2010, Table 28: 43 µm for Ø50 s6).
+shafthub_in_RzA_um;Göbek deliğinin pürüzlülüğü;Roughness of the hub bore
+shafthub_src_RzA_um;Örnek değer (uygulamanın varsayımı). Aralığın üst sınırı 100 µm, kaba tornalanmış bir yüzeyden de pürüzlüdür.;A sample value (an assumption of the app). The upper end of the range, 100 µm, is rougher than a rough-turned surface.
+shafthub_in_RzI_um;Milin pürüzlülüğü;Roughness of the shaft
+shafthub_src_RzI_um;Örnek değer (uygulamanın varsayımı). Aralığın üst sınırı 100 µm, kaba tornalanmış bir yüzeyden de pürüzlüdür.;A sample value (an assumption of the app). The upper end of the range, 100 µm, is rougher than a rough-turned surface.
+shafthub_in_smooth;Ezilen pürüz oranı;Share of flattened roughness
+shafthub_src_smooth;0,4: iki pürüzlülüğün toplamının 0,4 katı kaybolur (Springer Handbook of Mechanical Engineering (2021), 15.4.2, (15.100), s. 559). Ders notu Mil-Göbek eski yaklaşımla 0,8 verir (s. 53).;0.4: 0.4 times the sum of the two roughnesses is lost (Springer Handbook of Mechanical Engineering (2021), 15.4.2, (15.100), p. 559). The course note Mil-Gobek gives 0.8 by the older approach (p. 53).
+shafthub_in_clear_rel;Takma boşluğu oranı;Joining clearance ratio
+shafthub_src_clear_rel;0,001: takarken geçme çapının binde biri kadar boşluk istenir (Springer Handbook of Mechanical Engineering (2021), 15.4.2, s. 560). Ders notu Mil-Göbek de aynı değeri verir (s. 39).;0.001: for joining, a clearance of a thousandth of the joint diameter is wanted (Springer Handbook of Mechanical Engineering (2021), 15.4.2, p. 560). The course note Mil-Gobek gives the same value (p. 39).
+shafthub_in_EA_MPa;Elastisite modülü, göbek;Elastic modulus, hub
+shafthub_src_EA_MPa;205.000 MPa: çelik. “Mil” sayfası ve tasarım da bu değeri kullanır.;205,000 MPa: steel. The “Shaft” page and the design use this value too.
+shafthub_in_EI_MPa;Elastisite modülü, mil;Elastic modulus, shaft
+shafthub_src_EI_MPa;205.000 MPa: çelik. “Mil” sayfası ve tasarım da bu değeri kullanır.;205,000 MPa: steel. The “Shaft” page and the design use this value too.
+shafthub_in_nuA;Poisson oranı, göbek;Poisson's ratio, hub
+shafthub_src_nuA;0,3: çelik (uygulamanın varsayımı). Bu oran bir malzemede 0 ile 0,5 arasındadır.;0.3: steel (an assumption of the app). In a material this ratio lies between 0 and 0.5.
+shafthub_in_nuI;Poisson oranı, mil;Poisson's ratio, shaft
+shafthub_src_nuI;0,3: çelik (uygulamanın varsayımı). Bu oran bir malzemede 0 ile 0,5 arasındadır.;0.3: steel (an assumption of the app). In a material this ratio lies between 0 and 0.5.
+shafthub_in_mu;Sürtünme katsayısı;Coefficient of friction
+shafthub_src_mu;0,14: çelik üstünde çelik, göbek ısıtılarak takılmış (Springer Handbook of Mechanical Engineering (2021), Tablo 15.39, DIN 7190-1’e göre). Yağı alınmış yüzeylerde 0,20 olur. Göbek soğuk çakılırsa kuru yüzeyde 0,10–0,11 alınır (Tablo 15.38).;0.14: steel on steel, the hub joined by heating (Springer Handbook of Mechanical Engineering (2021), Table 15.39, after DIN 7190-1). With degreased surfaces it is 0.20. If the hub is pressed on cold, a dry surface has 0.10–0.11 (Table 15.38).
+shafthub_in_alphaA;Isıl genleşme katsayısı, göbek;Thermal expansion of the hub
+shafthub_src_alphaA;11·10⁻⁶ 1/K: ısıtılan çelik (Springer Handbook of Mechanical Engineering (2021), Tablo 15.43, DIN 7190-1’e göre).;11·10⁻⁶ 1/K: steel when heated (Springer Handbook of Mechanical Engineering (2021), Table 15.43, after DIN 7190-1).
+shafthub_in_Re_MPa;Akma sınırı;Yield strength
+shafthub_src_Re_MPa;1100 MPa: AISI 4340 çeliği (AMS 6414). Tasarımın mil çeliği de budur.;1100 MPa: AISI 4340 steel (AMS 6414). It is also the shaft steel of the design.
+shafthub_in_Smin;İstenen emniyet katsayısı;Required safety factor
+shafthub_src_Smin;Varsayılan 1,5 uygulamanın varsayımıdır. İzin verilen basınç en çok Re/Smin olur, izin verilen kesme gerilmesi Re/(√3·Smin). Kamada Re yerine kama çeliğinin akma sınırı kullanılır.;The default, 1.5, is an assumption of the app. The allowed pressure is at most Re/Smin, the allowed shear stress Re/(√3·Smin). For a key the yield strength of the key steel takes the place of Re.
+shafthub_in_pall_MPa;İzin verilen yüzey basıncı;Allowed surface pressure
+shafthub_src_pall_MPa;120 MPa: çelik göbek, tek yönlü tork, hafif darbe (Springer Handbook of Mechanical Engineering (2021), 15.4.1, Tablo 15.35, s. 553). Tablo, kama ve kamalı mil deneylerinden gelir. Çelik göbeğin diğer değerleri şunlardır. Yön değiştiren tork, hafif darbe: 80 MPa. Tek yönlü tork, sert darbe: 80 MPa. Yön değiştiren tork, sert darbe: 35 MPa. Dökme demir göbekte aynı dört durum 65, 45, 40 ve 20 MPa olur.;120 MPa: steel hub, one-way torque, light shocks (Springer Handbook of Mechanical Engineering (2021), 15.4.1, Table 15.35, p. 553). The table comes from tests of keys and splines. The other values for a steel hub are these. Alternating torque, light shocks: 80 MPa. One-way torque, strong shocks: 80 MPa. Alternating torque, strong shocks: 35 MPa. For a cast iron hub the same four cases are 65, 45, 40 and 20 MPa.
+shafthub_in_sigt_MPa;Göbekte izin verilen çekme;Allowed tension in the hub
+shafthub_src_sigt_MPa;310 MPa: 33–38 HRC sertlikte çelik göbek, tabloda 45.000 psi (Autodesk Inventor 2026 yardımı, kamalı millerde izin verilen çekme gerilmeleri). Tablodaki diğer çelikler şunlardır. Yüzeyi sertleştirilmiş çelik: 310 MPa. Havacılık çeliği, 42–46 HRC: 345 MPa. Sementasyonlu çelik, 58–63 HRC: 380 MPa.;310 MPa: steel hub of 33–38 HRC, 45,000 psi in the table (Autodesk Inventor 2026 help, allowable tensile stresses for involute splines). The other steels of the table are these. Surface-hardened steel: 310 MPa. Aircraft steel, 42–46 HRC: 345 MPa. Case-hardened steel, 58–63 HRC: 380 MPa.
+shafthub_in_Sslip;Kaymaya karşı emniyet;Safety against slipping
+shafthub_src_Sslip;Varsayılan 1,5 uygulamanın varsayımıdır. Kitabın verdiği 1,5–2 aralığının en küçüğüdür (Springer Handbook of Mechanical Engineering (2021), (15.91), s. 555).;The default, 1.5, is an assumption of the app. It is the smallest value of the range 1.5–2 in the book (Springer Handbook of Mechanical Engineering (2021), (15.91), p. 555).
+choice_joint_spline;Kamalı mil;Spline
+choice_joint_key;Kama;Parallel key
+choice_joint_press;Sıkı geçme;Interference fit
+choice_spline_root_flat;Düz (30P);Flat (30P)
+choice_spline_root_fillet;Yuvarlak (30R);Fillet (30R)
+choice_key_form_A;A: uçları yuvarlak;A: round ends
+choice_key_form_B;B: uçları düz;B: straight ends
+choice_fit_hole_H6;H6;H6
+choice_fit_hole_H7;H7;H7
+choice_fit_hole_H8;H8;H8
+choice_fit_shaft_p6;p6;p6
+choice_fit_shaft_r6;r6;r6
+choice_fit_shaft_s6;s6;s6
+choice_fit_shaft_t6;t6;t6
+choice_fit_shaft_u6;u6;u6
+choice_fit_shaft_x6;x6;x6
+shafthub_howto_1;Bu sayfa, bir göbeğin mile bağlantısının torku taşıyıp taşımadığını hesaplar. Göbek, milin üstüne oturan parçanın ortasıdır, örneğin bir dişlinin. Önce bağlantı türünü seç ve torku gir. Sonra yalnız seçtiğin türün bölümünü doldur.;This page calculates whether the joint between a hub and a shaft carries the torque. The hub is the middle of the part that sits on the shaft, for example of a gear. First choose the joint type and enter the torque. Then fill in only the section of the type you chose.
+shafthub_howto_2;Kamalı milde milin çevresindeki dişler göbekteki yuvalara girer. Modülü, diş sayısını ve taşıyan boyu gir. Uygulama dişlerin ezilip ezilmediğini, kesilip kesilmediğini ve milin burulmaya dayanıp dayanmadığını kontrol eder. Göbeğin dış çapını da girersen, göbeğin çatlayıp çatlamadığını da kontrol eder.;In a spline the teeth around the shaft fit into slots of the hub. Enter the module, the number of teeth and the load-bearing length. The app checks whether the teeth are crushed or sheared off and whether the shaft resists the torsion. If you also enter the outer diameter of the hub, it checks whether the hub cracks.
+shafthub_howto_3;Kama, mil ile göbek arasındaki yuvaya konan küçük bir çelik çubuktur. Mil çapını ve kama boyunu gir. Kamanın ve yuvaların ölçüleri DIN 6885-1 tablosundan gelir. Uygulama yuvaların ezilip ezilmediğini ve kamanın kesilip kesilmediğini kontrol eder.;A key is a small steel bar in a slot between the shaft and the hub. Enter the shaft diameter and the key length. The size of the key and of its slots comes from the table of DIN 6885-1. The app checks whether the slots are crushed and whether the key is sheared.
+shafthub_howto_4;Sıkı geçmede mil, göbeğin deliğinden biraz kalındır. Torku yalnız sürtünme taşır. Çapları, geçme boyunu ve iki tolerans sınıfını gir. Uygulama en gevşek çiftin kayıp kaymadığını ve en sıkı çiftin akıp akmadığını kontrol eder. Göbeğin takmak için kaç dereceye ısıtılacağı da sonuçlarda yazar.;In an interference fit the shaft is slightly thicker than the bore of the hub. Only friction carries the torque. Enter the diameters, the joint length and the two tolerance classes. The app checks whether the loosest pair slips and whether the tightest pair yields. The results also give the temperature to which the hub is heated for joining.
+shafthub_howto_5;Hesapla düğmesine bas. En üstte dayanım payını görürsün. Her emniyet katsayısı, istenen en küçük değere bölünür. Dayanım payı bunların en küçüğüdür. 1'in altı yetersizdir. Basınç ve gerilmede bu pay, izin verilen değerin çıkan değere oranıdır.;Press Calculate. At the top you see the strength margin. Each safety factor is divided by its smallest allowed value. The strength margin is the smallest of these. Below 1 is not enough. For a pressure or a stress the margin is the allowed value over the calculated one.
+shafthub_howto_6;“Tasarımdan al” düğmesi, tasarımda millerin tork verdiği yerleri listeler. Tork, milin limit yükteki torkudur. Limit yük nedir? Uçağın hizmette görmesi beklenen en büyük yük. Tasarım kamalı milin modülünü seçmez. Uygulama en az 25 diş veren, en çok 2 mm olan modülü varsayar. Bir çark mile düz oturur ve bu geçme tork taşımaz. Bu yüzden çark listede iki kez durur: bir kez kamayla, bir kez kamalı mille.;The button “Take from the design” lists the places where the shafts of the design pass on their torque. The torque is that of the shaft at the limit load. What is the limit load? The largest load the aircraft is expected to see in service. The design does not choose the module of a spline. The app assumes the module, at most 2 mm, that gives at least 25 teeth. A gear has a plain seat on its shaft, and this fit carries no torque. The gear therefore stands in the list twice: once with a key and once with a spline.
+shafthub_sources_1;Kama, kamalı mil ve sıkı geçme bağıntıları: Springer Handbook of Mechanical Engineering, 2. baskı (2021), Bölüm 15.4, s. 551–561. Kitap DIN 6885, DIN 5466 ve DIN 7190-1’in yolunu izler.;Relations of the key, the spline and the interference fit: Springer Handbook of Mechanical Engineering, 2nd ed. (2021), Chapter 15.4, p. 551–561. The book follows DIN 6885, DIN 5466 and DIN 7190-1.
+shafthub_sources_2;Kalın cidarlı silindir, Tresca gerilmeleri, kamanın kesilmesi ve takma sıcaklığı: İTÜ ders notu Mil–Göbek Bağlantıları (V. Temiz).;Thick-walled cylinder, Tresca stresses, shear of the key and joining temperature: ITU course note Mil-Gobek (shaft-hub connections, V. Temiz).
+shafthub_sources_3;Kamalı milin ölçüleri: ISO 4156-1:2021. Uygulamanın sonuçları standardın iki örneğiyle karşılaştırıldı (Ek A, A.4 ve A.5).;Dimensions of the spline: ISO 4156-1:2021. The results of the app were compared with two examples of the standard (Annex A, A.4 and A.5).
+shafthub_sources_4;Kamanın ölçüleri: DIN 6885-1, herkese açık bir tablo sayfasından (fasten.it, okuma 2026-12-11).;Dimensions of the key: DIN 6885-1, from a public table page (fasten.it, read 2026-12-11).
+shafthub_sources_5;Tolerans sınıflarının sapmaları: ISO 286-1:2010 ve ISO 286-2:2010.;Deviations of the tolerance classes: ISO 286-1:2010 and ISO 286-2:2010.
+shafthub_sources_6;Göbekteki çekme: Autodesk Inventor 2026 yardımı, evolvent kamalı mil bağıntıları (ANSI B92.1 yolu). Dişlerin yarısının yük taşıması: C. H. Wink ve M. Nakandakar, Influence of Gear Loads on Spline Couplings (2014).;Tension in the hub: Autodesk Inventor 2026 help, involute spline calculation formulas (the way of ANSI B92.1). Half of the teeth carrying: C. H. Wink and M. Nakandakar, Influence of Gear Loads on Spline Couplings (2014).
+shafthub_formula_1;p = \frac{2000\,T}{D\,z\,h_w\,L\,K_\varphi} \le \min\left(p_{all}, \frac{R_e}{S_{min}}\right),\quad D = m\,z,\quad h_w = m;p = \frac{2000\,T}{D\,z\,h_w\,L\,K_\varphi} \le \min\left(p_{all}, \frac{R_e}{S_{min}}\right),\quad D = m\,z,\quad h_w = m
+shafthub_formula_2;\tau_t = \frac{2000\,T}{D\,z\,K_\varphi\,L\,S},\quad S = \frac{\pi\,m}{2},\quad \tau_s = \frac{16000\,T\,D_{ie}}{\pi\,(D_{ie}^4 - d_i^4)} \le \frac{R_e}{\sqrt{3}\,S_{min}};\tau_t = \frac{2000\,T}{D\,z\,K_\varphi\,L\,S},\quad S = \frac{\pi\,m}{2},\quad \tau_s = \frac{16000\,T\,D_{ie}}{\pi\,(D_{ie}^4 - d_i^4)} \le \frac{R_e}{\sqrt{3}\,S_{min}}
+shafthub_formula_3;p_{hub} = \frac{2000\,T}{d\,(h - t_1)\,l_{tr}},\quad p_{shaft} = \frac{2000\,T}{d\,t_1\,l_{tr}},\quad p_{hub},\ p_{shaft} \le \min\left(p_{all}, \frac{R_e}{S_{min}}, \frac{0.6\,R_{m,k}}{S_{min}}\right),\quad \tau_k = \frac{2000\,T}{d\,b\,l_{tr}} \le \frac{0.6\,R_{m,k}}{\sqrt{3}\,S_{min}},\quad l_{tr} = l - b;p_{hub} = \frac{2000\,T}{d\,(h - t_1)\,l_{tr}},\quad p_{shaft} = \frac{2000\,T}{d\,t_1\,l_{tr}},\quad p_{hub},\ p_{shaft} \le \min\left(p_{all}, \frac{R_e}{S_{min}}, \frac{0.6\,R_{m,k}}{S_{min}}\right),\quad \tau_k = \frac{2000\,T}{d\,b\,l_{tr}} \le \frac{0.6\,R_{m,k}}{\sqrt{3}\,S_{min}},\quad l_{tr} = l - b
+shafthub_formula_4;U_w = U - s_{sm}\,(Rz_A + Rz_I),\quad p = \frac{U_w}{D_F\left[\frac{1}{E_A}\left(\frac{1+Q_A^2}{1-Q_A^2}+\nu_A\right)+\frac{1}{E_I}\left(\frac{1+Q_I^2}{1-Q_I^2}-\nu_I\right)\right]};U_w = U - s_{sm}\,(Rz_A + Rz_I),\quad p = \frac{U_w}{D_F\left[\frac{1}{E_A}\left(\frac{1+Q_A^2}{1-Q_A^2}+\nu_A\right)+\frac{1}{E_I}\left(\frac{1+Q_I^2}{1-Q_I^2}-\nu_I\right)\right]}
+shafthub_formula_5;T_{min} = \frac{\mu\,p_{min}\,\pi\,D_F^2\,L_F}{2} \ge S_{slip}\,T,\quad \sigma_A = \frac{2\,p_{max}}{1-Q_A^2} \le R_e,\quad \sigma_I = \frac{2\,p_{max}}{1-Q_I^2};T_{min} = \frac{\mu\,p_{min}\,\pi\,D_F^2\,L_F}{2} \ge S_{slip}\,T,\quad \sigma_A = \frac{2\,p_{max}}{1-Q_A^2} \le R_e,\quad \sigma_I = \frac{2\,p_{max}}{1-Q_I^2}
+shafthub_formula_6;\vartheta_A = 20 + \frac{U_{max} + (s_{clr}/D_F)\,D_F}{\alpha_A\,D_F};\vartheta_A = 20 + \frac{U_{max} + (s_{clr}/D_F)\,D_F}{\alpha_A\,D_F}
+shafthub_formula_7;\sigma_t = p_r\,\frac{D_{hub}^2 + D_{ei}^2}{D_{hub}^2 - D_{ei}^2} + \frac{4000\,T}{1.5\,D^2\,L} \le \sigma_{t,all},\quad p_r = \frac{F_t \tan 30^\circ}{\pi\,D\,L},\quad \tau_h = \frac{16000\,T\,D_{hub}}{\pi\,(D_{hub}^4 - D_{ei}^4)} \le \frac{\sigma_{t,all}}{\sqrt{3}};\sigma_t = p_r\,\frac{D_{hub}^2 + D_{ei}^2}{D_{hub}^2 - D_{ei}^2} + \frac{4000\,T}{1.5\,D^2\,L} \le \sigma_{t,all},\quad p_r = \frac{F_t \tan 30^\circ}{\pi\,D\,L},\quad \tau_h = \frac{16000\,T\,D_{hub}}{\pi\,(D_{hub}^4 - D_{ei}^4)} \le \frac{\sigma_{t,all}}{\sqrt{3}}
+shafthub_scope_1;Kamalı mil hesabı yalnız 30° kavrama açılı evolvent dişler içindir (ISO 4156-1, DIN 5480 ile aynı bağıntılar). Düz yanaklı, üçgen ve poligon profiller hesaplanmaz.;The spline calculation is only for involute teeth with a pressure angle of 30° (ISO 4156-1, the same relations as DIN 5480). Straight-sided, serrated and polygon profiles are not calculated.
+shafthub_scope_2;Kamalı milin ve kamanın dayanımı ders kitabının sade bağıntılarıyla hesaplanır. Yük dağılımı ve yorulma hesaplanmaz. DIN 5466 ve DIN 6892’nin tam yöntemleri yoktur.;The strength of splines and keys is calculated by the simple relations of the textbook. Load distribution and fatigue are not calculated. The full methods of DIN 5466 and DIN 6892 are not included.
+shafthub_scope_3;Sıkı geçmede iki parça da elastik kalan kalın cidarlı silindir sayılır. Hızla dönen bir göbek gevşer, ama bu hesaplanmaz. Bilerek akıtılan (elastik-plastik) geçmeler de hesaplanmaz. Milin yorulması bu sayfada yoktur, onu “Mil” sayfası hesaplar.;In an interference fit both parts count as thick-walled cylinders that stay elastic. A hub that turns fast loosens, but this is not calculated. Fits that yield on purpose (elastic-plastic) are not calculated either. The fatigue of the shaft is not on this page, the “Shaft” page calculates it.
+shafthub_scope_4;Sapmalar 500 mm çapa kadar hesaplanır (ISO 286). Daha büyük bir çapta ya da standardın tanımlamadığı bir sınıfta sapmalar elle girilir.;The deviations are calculated up to a diameter of 500 mm (ISO 286). For a larger diameter or a class the standard does not define, the deviations are entered by hand.
+shafthub_cov_1_item;Kamalı milin ölçüleri (ISO 4156-1, 30°, düz diş dibi);Dimensions of the spline (ISO 4156-1, 30°, flat root)
+shafthub_cov_2_item;Yuvarlak diş dibinde evolvent profilin başladığı çap;Diameter where the involute starts with a fillet root
+shafthub_cov_2_reason;Bu çap, düz diş dibinin bağıntısıyla hesaplanır. Yuvarlatma yarıçapının etkisi hesaplanmaz.;This diameter is calculated by the relation of the flat root. The effect of the fillet radius is not calculated.
+shafthub_cov_3_item;Kamalı milin dayanımı, ders kitabının sade bağıntılarıyla (DIN 5466’nın tam yöntemi değil);Strength of the spline by the simple relations of the textbook (not the full method of DIN 5466)
+shafthub_cov_3_reason;Yük dağılımı, hizasızlık ve yorulma hesaplanmaz. Bütün dişler eşit yük taşımaz, bunu yalnız taşıyan diş oranı hesaba katar. İzin verilen basınç deneylerden gelir (Tablo 15.35).;Load distribution, misalignment and fatigue are not calculated. The teeth do not all carry the same load, and only the share of teeth that carry accounts for this. The allowed pressure comes from tests (Table 15.35).
+shafthub_cov_4_item;Kama: ölçüler (DIN 6885-1), yüzey basıncı ve kesme;Key: dimensions (DIN 6885-1), surface pressure and shear
+shafthub_cov_5_item;Kama için DIN 6892’nin yöntemleri;The methods of DIN 6892 for keys
+shafthub_cov_5_reason;Bu standart elde değildir. Yük dağılımı katsayıları ve çentik etkisi hesaplanmaz.;This standard is not at hand. The load distribution factors and the notch effect are not calculated.
+shafthub_cov_6_item;Sıkı geçme: elastik kalan kalın cidarlı silindir;Interference fit: a thick-walled cylinder that stays elastic
+shafthub_cov_7_item;Hızla dönen göbeğin gevşemesi (merkezkaç etkisi), akan geçme;Loosening of a fast hub by the centrifugal force, fits that yield
+shafthub_cov_7_reason;Hızla dönen bir göbek genişler ve geçmenin basıncı düşer. Akan geçmeler için DIN 7190-1 ayrı bir yol verir. İkisi de hesaplanmaz. Sonuç, duran ve elastik kalan bir geçme içindir.;A hub that turns fast expands, and the pressure of the fit drops. DIN 7190-1 gives a separate way for fits that yield. Neither is calculated. The result is for a fit at rest that stays elastic.
+shafthub_cov_8_item;Deliğin ve milin sapmaları (ISO 286, 500 mm çapa kadar), elle de girilebilir;Deviations of the hole and the shaft (ISO 286, up to 500 mm), can also be entered by hand
+shafthub_headline;Dayanım payı;Strength margin
+shafthub_summary_none;Bağlantının bu torku taşıyıp taşımadığı söylenemiyor. %s;It is not possible to say whether the joint carries this torque. %s
+shafthub_reason_inputs;Şu girdiler eksik ya da geçersiz: %s.;These inputs are missing or not valid: %s.
+shafthub_reason_fit;%s tolerans sınıfının sapmaları Ø%s mm için hesaplanamadı. Bu durumda sapmaların elle girilmesi gerekir.;The deviations of tolerance class %s could not be calculated for Ø%s mm. The deviations have to be entered by hand in this case.
+shafthub_reason_interference;En küçük etkin sıkılık %s mm çıktı, sıfırdan büyük olmalı.;The smallest effective interference is %s mm and must be above zero.
+shafthub_check_spline_pressure;Diş yanaklarındaki basınç sınırı aşmıyor;The pressure on the tooth flanks is within its limit
+shafthub_check_spline_tooth_shear;Dişlerdeki kesme gerilmesi sınırı aşmıyor;The shear stress in the teeth is within its limit
+shafthub_check_spline_shaft_shear;Milin burulma gerilmesi sınırı aşmıyor;The torsional stress of the shaft is within its limit
+shafthub_check_spline_hub_tension;Göbeği açan çekme gerilmesi sınırı aşmıyor;The tension that opens the hub is within its limit
+shafthub_check_spline_hub_shear;Göbeğin burulma gerilmesi sınırı aşmıyor;The torsional stress of the hub is within its limit
+shafthub_check_key_hub;Göbekteki yüzey basıncı sınırı aşmıyor;The surface pressure in the hub is within its limit
+shafthub_check_key_shaft;Mildeki yüzey basıncı sınırı aşmıyor;The surface pressure in the shaft is within its limit
+shafthub_check_key_shear;Kamadaki kesme gerilmesi sınırı aşmıyor;The shear stress in the key is within its limit
+shafthub_check_press_interference;En gevşek çiftte de sıkılık kalıyor;Even the loosest pair keeps some interference
+shafthub_check_press_slip;Sürtünme bu torku kaymadan taşıyor;Friction carries this torque without slipping
+shafthub_check_press_hub_stress;Göbekteki gerilme akma sınırını aşmıyor;The stress in the hub is within the yield strength
+shafthub_check_press_shaft_stress;Mildeki gerilme akma sınırını aşmıyor;The stress in the shaft is within the yield strength
+shafthub_row_D;Taksimat dairesi çapı;Pitch circle diameter
+shafthub_m_D;D = m z;D = m z
+shafthub_row_D_b;Temel daire çapı;Base circle diameter
+shafthub_m_D_b;Db = m z cos 30°;Db = m z cos 30°
+shafthub_row_D_ee;Diş ucu çapı, mil;Tip diameter, shaft
+shafthub_m_D_ee;Dee = m (z + 1);Dee = m (z + 1)
+shafthub_row_D_ii;Diş ucu çapı, göbek;Tip diameter, hub
+shafthub_m_D_ii;Dii = m (z − 1);Dii = m (z − 1)
+shafthub_row_D_ie;Diş dibi çapı, mil;Root diameter, shaft
+shafthub_m_D_ie;Die = m (z − c) − esv/tan 30°, c düz diş dibinde 1,5, yuvarlak diş dibinde 1,8;Die = m (z − c) − esv/tan 30°, c 1.5 for a flat root, 1.8 for a fillet root
+shafthub_row_D_Fe;Evolvent profilin başladığı çap, mil;Diameter where the involute starts, shaft
+shafthub_m_D_Fe;DFe = 2 √((Db/2)² + (D/2 sin 30° − (0,6 m − esv/(2 tan 30°))/sin 30°)²);DFe = 2 √((Db/2)² + (D/2 sin 30° − (0.6 m − esv/(2 tan 30°))/sin 30°)²)
+shafthub_row_D_ei;Diş dibi çapı, göbek;Root diameter, hub
+shafthub_m_D_ei;Dei = m (z + c), c düz diş dibinde 1,5, yuvarlak diş dibinde 1,8;Dei = m (z + c), c 1.5 for a flat root, 1.8 for a fillet root
+shafthub_row_S;Taksimat dairesinde diş kalınlığı;Tooth thickness on the pitch circle
+shafthub_m_S;S = π m/2;S = π m/2
+shafthub_row_h_w;Dişlerin birbirine değdiği yükseklik;Height over which the teeth touch
+shafthub_m_h_w;hw = (Dee − Dii)/2 = m;hw = (Dee − Dii)/2 = m
+shafthub_row_F_t;Taksimat dairesindeki çevre kuvveti;Circumferential force on the pitch circle
+shafthub_m_F_t;Ft = 2000 T/D;Ft = 2000 T/D
+shafthub_row_p;Diş yanaklarındaki basınç;Pressure on the tooth flanks
+shafthub_m_p;p = Ft/(z hw L Kφ);p = Ft/(z hw L Kφ)
+shafthub_row_tau_tooth;Dişlerdeki kesme gerilmesi;Shear stress in the teeth
+shafthub_m_tau_tooth;τt = Ft/(z Kφ L S). Bu, uygulamanın kendi bağıntısıdır, standart böyle bir bağıntı vermez (yalnız S = π m/2 oradan gelir: ISO 4156-1:2021, A.4);τt = Ft/(z Kφ L S). This is the app's own relation, the standard gives none (only S = π m/2 is from it: ISO 4156-1:2021, A.4)
+shafthub_row_tau_shaft;Milin burulma gerilmesi;Torsional stress of the shaft
+shafthub_m_tau_shaft;τs = 16000 T Die/(π (Die⁴ − di⁴));τs = 16000 T Die/(π (Die⁴ − di⁴))
+shafthub_row_p_r;Dişlerin göbeği dışa iten basıncı;Pressure of the teeth that pushes the hub outwards
+shafthub_m_p_r;pr = Ft tan 30°/(π D L);pr = Ft tan 30°/(π D L)
+shafthub_row_sigma_h;Göbeğin çevresi boyunca çekme;Tension round the hub
+shafthub_m_sigma_h;σh = pr (Dhub² + Dei²)/(Dhub² − Dei²), kalın cidarlı silindir;σh = pr (Dhub² + Dei²)/(Dhub² − Dei²), thick-walled cylinder
+shafthub_row_sigma_b;Göbek dişlerinin dibindeki eğilme;Bending at the root of the hub teeth
+shafthub_m_sigma_b;σb = 4000 T/(1,5 D² L), dişlerin yarısı yük taşır;σb = 4000 T/(1.5 D² L), half of the teeth carry
+shafthub_row_sigma_t;Göbeği açan çekme gerilmesi;Tension that opens the hub
+shafthub_m_sigma_t;σt = σh + σb;σt = σh + σb
+shafthub_row_tau_h;Göbeğin burulma gerilmesi;Torsional stress of the hub
+shafthub_m_tau_h;τh = 16000 T Dhub/(π (Dhub⁴ − Dei⁴));τh = 16000 T Dhub/(π (Dhub⁴ − Dei⁴))
+shafthub_row_b;Kama genişliği;Key width
+shafthub_m_b;DIN 6885-1 tablosundan, mil çapına göre;From the table of DIN 6885-1, by the shaft diameter
+shafthub_row_h;Kama yüksekliği;Key height
+shafthub_m_h;DIN 6885-1 tablosundan, mil çapına göre;From the table of DIN 6885-1, by the shaft diameter
+shafthub_row_t1;Mildeki yuvanın derinliği;Depth of the slot in the shaft
+shafthub_m_t1;DIN 6885-1 tablosundan, mil çapına göre;From the table of DIN 6885-1, by the shaft diameter
+shafthub_row_t2;Göbekteki yuvanın derinliği;Depth of the slot in the hub
+shafthub_m_t2;DIN 6885-1 tablosundan, mil çapına göre;From the table of DIN 6885-1, by the shaft diameter
+shafthub_row_l_tr;Kamanın taşıyan boyu;Load-bearing length of the key
+shafthub_m_l_tr;A biçiminde ltr = l − b, B biçiminde ltr = l;ltr = l − b for form A, ltr = l for form B
+shafthub_row_p_hub;Göbekteki yüzey basıncı;Surface pressure in the hub
+shafthub_m_p_hub;phub = 2000 T/(d (h − t1) ltr);phub = 2000 T/(d (h − t1) ltr)
+shafthub_row_p_shaft;Mildeki yüzey basıncı;Surface pressure in the shaft
+shafthub_m_p_shaft;pshaft = 2000 T/(d t1 ltr);pshaft = 2000 T/(d t1 ltr)
+shafthub_row_tau_key;Kamadaki kesme gerilmesi;Shear stress in the key
+shafthub_m_tau_key;τk = 2000 T/(d b ltr);τk = 2000 T/(d b ltr)
+shafthub_row_p_all;İzin verilen yüzey basıncı;Allowed surface pressure
+shafthub_m_p_all;pall = girilen basınç ile Re/Smin değerinin küçüğü;pall = the smaller of the pressure entered and Re/Smin
+shafthub_row_tau_all_key;Kamada izin verilen kesme gerilmesi;Shear stress allowed in the key
+shafthub_m_tau_all_key;τk,all = 0,6 Rm,k/(√3 Smin), von Mises. Kama çeliğinin akma sınırı 0,6 Rm,k sayılır. Bu, uygulamanın varsayımıdır, çünkü ders notu yalnız çekme dayanımını verir (500–600 MPa);τk,all = 0.6 Rm,k/(√3 Smin), von Mises. The yield strength of the key steel counts as 0.6 Rm,k. This is an assumption of the app, because the course note gives only the tensile strength (500–600 MPa)
+shafthub_row_ES_hole;Deliğin üst sapması;Upper deviation of the hole
+shafthub_m_ES_hole;Delik tolerans sınıfından hesaplanır (ISO 286);Calculated from the tolerance class of the hole (ISO 286)
+shafthub_row_EI_hole;Deliğin alt sapması;Lower deviation of the hole
+shafthub_m_EI_hole;Delik tolerans sınıfından hesaplanır (ISO 286);Calculated from the tolerance class of the hole (ISO 286)
+shafthub_row_es_shaft;Milin üst sapması;Upper deviation of the shaft
+shafthub_m_es_shaft;Mil tolerans sınıfından hesaplanır (ISO 286);Calculated from the tolerance class of the shaft (ISO 286)
+shafthub_row_ei_shaft;Milin alt sapması;Lower deviation of the shaft
+shafthub_m_ei_shaft;Mil tolerans sınıfından hesaplanır (ISO 286);Calculated from the tolerance class of the shaft (ISO 286)
+shafthub_m_dev_entered;Girilen değer (%s);The value entered (%s)
+shafthub_row_U_max;En büyük sıkılık (en sıkı çift);Largest interference (tightest pair)
+shafthub_m_U_max;Umax = es − EI;Umax = es − EI
+shafthub_row_U_min;En küçük sıkılık (en gevşek çift);Smallest interference (loosest pair)
+shafthub_m_U_min;Umin = ei − ES;Umin = ei − ES
+shafthub_row_dU;Pürüzler ezilince kaybolan sıkılık;Interference lost as the roughness is flattened
+shafthub_m_dU;ΔU = %s (RzA + RzI);ΔU = %s (RzA + RzI)
+shafthub_row_Uw_min;En küçük etkin sıkılık;Smallest effective interference
+shafthub_m_Uw_min;Uw,min = Umin − ΔU;Uw,min = Umin − ΔU
+shafthub_row_Uw_max;En büyük etkin sıkılık;Largest effective interference
+shafthub_m_Uw_max;Uw,max = Umax − ΔU;Uw,max = Umax − ΔU
+shafthub_row_Q_A;Göbeğin çap oranı;Diameter ratio of the hub
+shafthub_m_Q_A;QA = DF/DAa;QA = DF/DAa
+shafthub_row_Q_I;Milin çap oranı;Diameter ratio of the shaft
+shafthub_m_Q_I;QI = DIi/DF;QI = DIi/DF
+shafthub_row_p_min;En küçük geçme basıncı;Smallest joint pressure
+shafthub_m_p_min;p = Uw/(DF [(1/EA)((1 + QA²)/(1 − QA²) + νA) + (1/EI)((1 + QI²)/(1 − QI²) − νI)]), Uw,min ile;p = Uw/(DF [(1/EA)((1 + QA²)/(1 − QA²) + νA) + (1/EI)((1 + QI²)/(1 − QI²) − νI)]), with Uw,min
+shafthub_row_p_max;En büyük geçme basıncı;Largest joint pressure
+shafthub_m_p_max;p = Uw/(DF [(1/EA)((1 + QA²)/(1 − QA²) + νA) + (1/EI)((1 + QI²)/(1 − QI²) − νI)]), Uw,max ile;p = Uw/(DF [(1/EA)((1 + QA²)/(1 − QA²) + νA) + (1/EI)((1 + QI²)/(1 − QI²) − νI)]), with Uw,max
+shafthub_row_T_min;Sürtünmenin taşıdığı en küçük tork;Smallest torque carried by friction
+shafthub_m_T_min;Tmin = μ pmin π DF² LF/2. Eksi değer, hiç tork taşınmadığını gösterir;Tmin = μ pmin π DF² LF/2. A negative value shows that no torque is carried
+shafthub_row_T_max;Sürtünmenin taşıdığı en büyük tork;Largest torque carried by friction
+shafthub_m_T_max;Tmax = μ pmax π DF² LF/2;Tmax = μ pmax π DF² LF/2
+shafthub_row_sigma_hub;Göbek deliğindeki eşdeğer gerilme;Equivalent stress at the bore of the hub
+shafthub_m_sigma_hub;σA = 2 pmax/(1 − QA²), Tresca;σA = 2 pmax/(1 − QA²), Tresca
+shafthub_row_sigma_shaft;Mildeki eşdeğer gerilme;Equivalent stress in the shaft
+shafthub_m_sigma_shaft;İçi boş milde σI = 2 pmax/(1 − QI²), dolu milde σI = pmax, Tresca;σI = 2 pmax/(1 − QI²) in a hollow shaft, σI = pmax in a solid one, Tresca
+shafthub_row_T_joint;Takmak için göbeğin sıcaklığı;Temperature of the hub for joining
+shafthub_m_T_joint;ϑA = 20 °C + (Umax + Se)/(αA DF), Se = (sclr/DF) DF. Mil oda sıcaklığındadır;ϑA = 20 °C + (Umax + Se)/(αA DF), Se = (sclr/DF) DF. The shaft is at room temperature
+shafthub_m_p_all_key;pall = girilen basınç, Re/Smin ve 0,6 Rm,k/Smin değerlerinin en küçüğü;pall = the smallest of the pressure entered, Re/Smin and 0.6 Rm,k/Smin
+shafthub_m_p_all_governs_1;(burada girilen basınç);(here the pressure entered)
+shafthub_m_p_all_governs_2;(burada Re/Smin, akma sınırından);(here Re/Smin, from the yield strength)
+shafthub_m_p_all_governs_3;(burada 0,6 Rm,k/Smin, kama çeliğinin ezilmesi, uygulamanın varsayımı);(here 0.6 Rm,k/Smin, the crushing of the key steel, an assumption of the app)
+shafthub_bore_msg;Milin deliği (%s mm), dişlerin dibindeki çapa (Die = %s mm) ulaşıyor. Milin et kalınlığı kalmadığı için bağlantı hesaplanamadı.;The bore of the shaft (%s mm) reaches the diameter at the root of the teeth (Die = %s mm). No wall is left, so the joint could not be calculated.
+shafthub_bore_action;“%s” değerini azalt, %s mm altında olmalı.;Reduce “%s” below %s mm.
+shafthub_spline_pressure_msg;Dişlerin yanaklarındaki basınç fazla. Yüzeyler ezilebilir ve bağlantı zamanla boşluk yapar. Basınç %s MPa çıktı, en çok %s MPa olabilir.;The pressure on the tooth flanks is too high. The surfaces can be crushed, and the joint becomes loose in time. The pressure is %s MPa and may be at most %s MPa.
+shafthub_spline_pressure_action;“%s” değerini artır, en az %s mm olmalı. Göbek bundan kısaysa modülü ya da diş sayısını artır.;Raise “%s” to at least %s mm. If the hub is shorter than that, raise the module or the number of teeth.
+shafthub_spline_tooth_shear_msg;Dişler bu torkta kesilebilir. Bağlantı o zaman torku iletemez. Dişlerdeki kesme gerilmesi %s MPa çıktı, en çok %s MPa olabilir.;The teeth can be sheared off at this torque. The joint then no longer passes the torque on. The shear stress in the teeth is %s MPa and may be at most %s MPa.
+shafthub_spline_shaft_shear_msg;Mil, dişlerin dibindeki çapta bu torka yeterince güvenli dayanmıyor. Orada kalıcı olarak burulabilir. Burulma gerilmesi %s MPa çıktı, en çok %s MPa olabilir.;At the root of the teeth the shaft does not resist this torque safely enough. It can stay twisted there. The torsional stress is %s MPa and may be at most %s MPa.
+shafthub_spline_shaft_shear_action;“%s” değerini artır, en az %s mm olmalı. Ya da diş sayısını artır, o da mili kalınlaştırır. İçi boş bir milde deliği küçültmek de yardımcı olur.;Raise “%s” to at least %s mm. Or raise the number of teeth, which also makes the shaft thicker. In a hollow shaft a smaller bore helps too.
+shafthub_spline_hub_tension_msg;Dişler göbeği dışa iter ve göbek ince kalır. Göbek, dişlerin dibinden çatlayabilir. Çekme gerilmesi %s MPa çıktı, en çok %s MPa olabilir.;The teeth push the hub outwards, and the hub is too thin for that. It can crack from the root of the teeth. The tensile stress is %s MPa and may be at most %s MPa.
+shafthub_spline_hub_shear_msg;Göbek bu torka yeterince güvenli dayanmıyor, çünkü cidarı ince kalıyor. Burulma gerilmesi %s MPa çıktı, en çok %s MPa olabilir.;The hub does not resist this torque safely enough, because its wall is thin. The torsional stress is %s MPa and may be at most %s MPa.
+shafthub_spline_hub_action;“%s” değerini artır, en az %s mm olmalı.;Raise “%s” to at least %s mm.
+shafthub_hub_bore_msg;Göbeğin dış çapı %s mm, ama göbekteki dişlerin dibi %s mm çapında. Göbekte çelik kalmıyor.;The outer diameter of the hub is %s mm, but the root of its teeth is at %s mm. No steel is left in the hub.
+shafthub_hub_bore_action;“%s” değeri %s mm değerinden büyük olmalı. Çapı bilmiyorsan 0 gir.;“%s” must be more than %s mm. If you do not know the diameter, enter 0.
+shafthub_key_range_msg;Kama hesaplanamadı. Kama ölçülerinin tablosu %s mm üstündeki ve en çok %s mm olan miller içindir (DIN 6885-1). Girilen mil çapı %s mm.;The key could not be calculated. The table of key sizes is for shafts above %s mm and up to %s mm (DIN 6885-1). The shaft diameter entered is %s mm.
+shafthub_key_range_up;“%s” değerini artır, %s mm üstünde olmalı.;Raise “%s” above %s mm.
+shafthub_key_range_down;“%s” değerini azalt, en çok %s mm olabilir.;Reduce “%s” to at most %s mm.
+shafthub_key_length_msg;Kama fazla kısa. Boyu %s mm, genişliği %s mm. A biçiminin yuvarlak uçları yük taşımaz, bu yüzden geriye taşıyan bir boy kalmıyor.;The key is too short. It is %s mm long and %s mm wide. The round ends of form A carry no load, so no load-bearing length is left.
+shafthub_key_length_action;“%s” değerini artır, %s mm üstünde olmalı. Ya da uçları düz olan B biçimini seç.;Raise “%s” above %s mm. Or choose form B, which has straight ends.
+shafthub_key_load_action;“%s” değerini artır, en az %s mm olmalı. Göbek bundan kısaysa ikinci bir kama ya da kamalı mil kullan.;Raise “%s” to at least %s mm. If the hub is shorter than that, use a second key or a spline.
+shafthub_fit_not_computed_msg;%s tolerans sınıfının sapmaları Ø%s mm için hesaplanamadı. Uygulama sapmaları yalnız 500 mm çapa kadar ve standardın tanımladığı sınıflar için hesaplar.;The deviations of tolerance class %s could not be calculated for Ø%s mm. The app calculates deviations only up to a diameter of 500 mm and for the classes the standard defines.
+shafthub_fit_not_computed_action;Deliğin ve milin alt ve üst sapmalarını ISO 286-2 tablolarından al ve elle gir (ES, EI, es, ei).;Take the lower and upper deviations of the hole and the shaft from the tables of ISO 286-2 and enter them by hand (ES, EI, es, ei).
+shafthub_hub_wall_msg;Göbeğin dış çapı (%s mm) geçme çapından (%s mm) büyük değil. Göbeğin et kalınlığı kalmadığı için geçme hesaplanamadı.;The outer diameter of the hub (%s mm) is not larger than the joint diameter (%s mm). No wall is left, so the fit could not be calculated.
+shafthub_hub_wall_action;“%s” değerini artır, %s mm üstünde olmalı.;Raise “%s” above %s mm.
+shafthub_shaft_bore_msg;Milin iç çapı (%s mm) geçme çapından (%s mm) küçük değil. Milin et kalınlığı kalmadığı için geçme hesaplanamadı.;The inner diameter of the shaft (%s mm) is not smaller than the joint diameter (%s mm). No wall is left, so the fit could not be calculated.
+shafthub_shaft_bore_action;“%s” değerini azalt, %s mm altında olmalı.;Reduce “%s” below %s mm.
+shafthub_deviation_order_msg;Üst sapma alt sapmadan küçük olamaz. Burada “%s” %s µm, “%s” ise %s µm.;An upper deviation cannot be smaller than the lower one. Here “%s” is %s µm, but “%s” is %s µm.
+shafthub_deviation_order_action;“%s” değerini artır. En az “%s” kadar olmalı (%s µm).;Raise “%s”. It must be at least as large as “%s” (%s µm).
+shafthub_no_interference_msg;En gevşek çiftte sıkılık kalmıyor, göbek mil üzerinde boşta döner. En küçük etkin sıkılık %s mm çıktı, sıfırdan büyük olmalı.;The loosest pair has no interference left, and the hub turns freely on the shaft. The smallest effective interference is %s mm and must be above zero.
+shafthub_no_interference_action;Mil için daha sıkı bir tolerans sınıfı seç, örneğin u6 ya da x6. Sapmaları elle giriyorsan milin alt sapması (ei) %s µm üstünde olmalı.;Choose a tighter tolerance class for the shaft, for example u6 or x6. If you enter the deviations by hand, the lower deviation of the shaft (ei) must be above %s µm.
+shafthub_slip_msg;En gevşek çift bu torkta kayabilir. Kayan yüzeyler çizilir ve bağlantı gevşer. Sürtünme %s N·m taşıyor. Kaymaya karşı emniyetle birlikte en az %s N·m taşımalı.;The loosest pair can slip at this torque. Surfaces that slip are scratched, and the joint becomes loose. Friction carries %s N·m. With the safety against slipping it must carry at least %s N·m.
+shafthub_slip_action;“%s” değerini artır, en az %s mm olmalı. Göbek bundan kısaysa mil için daha sıkı bir tolerans sınıfı seç.;Raise “%s” to at least %s mm. If the hub is shorter than that, choose a tighter tolerance class for the shaft.
+shafthub_hub_stress_msg;En sıkı çiftte göbek, deliğin çevresinde akmaya başlar ve şekli kalıcı olarak değişir. Eşdeğer gerilme %s MPa çıktı, malzemenin akma sınırı %s MPa.;In the tightest pair the hub yields around its bore and stays deformed. The equivalent stress is %s MPa, the yield strength of the material is %s MPa.
+shafthub_hub_stress_action;“%s” değerini artır, en az %s mm olmalı. Ya da mil için daha gevşek bir tolerans sınıfı seç.;Raise “%s” to at least %s mm. Or choose a looser tolerance class for the shaft.
+shafthub_shaft_stress_msg;En sıkı çiftte mil akmaya başlar ve şekli kalıcı olarak değişir. Eşdeğer gerilme %s MPa çıktı, malzemenin akma sınırı %s MPa.;In the tightest pair the shaft yields and stays deformed. The equivalent stress is %s MPa, the yield strength of the material is %s MPa.
+shafthub_shaft_stress_action;“%s” değerini azalt, en çok %s mm olabilir. Ya da mil için daha gevşek bir tolerans sınıfı seç.;Reduce “%s” to at most %s mm. Or choose a looser tolerance class for the shaft.
+shafthub_shaft_stress_fit_action;“%s” alanında sıkılığı daha az olan bir sınıf seç. Sapmaları elle girdiysen milinkileri azalt.;Choose a class with less interference in the field “%s”. If you entered the deviations by hand, reduce those of the shaft.
+shafthub_fig_value;Çıkan değer;Calculated
+shafthub_fig_limit;İzin verilen değer;Allowed
+shafthub_fig_mpa;Basınç, gerilme [MPa];Pressure, stress [MPa]
+shafthub_fig_title_bars;Basınç ve gerilmeler;Pressure and stresses
+shafthub_fig_title_press;Göbekteki gerilmeler;Stresses in the hub
+shafthub_fig_hoop;Teğetsel gerilme σt;Hoop stress σt
+shafthub_fig_radial;Radyal gerilme σr;Radial stress σr
+shafthub_fig_r;Yarıçap r [mm];Radius r [mm]
+shafthub_set_spline;%s – %s, kamalı mil;%s – %s, spline
+shafthub_set_key;%s – %s, kama;%s – %s, parallel key
+shafthub_set_coupling;dışarıdaki kaplin;coupling outside
+shafthub_src_range;Girilebilen aralık uygulamanın varsayımıdır, yalnız makul olmayan değerleri dışarıda bırakır.;The range the field accepts is an assumption of the app and only keeps implausible values out.
+shafthub_key_hub_msg;Kama, göbekteki yuvanın yanını ezebilir. Yuva o zaman genişler ve bağlantı boşluk yapar. Yüzey basıncı %s MPa çıktı, en çok %s MPa olabilir.;The key can crush the side of its slot in the hub. The slot then widens, and the joint becomes loose. The surface pressure is %s MPa and may be at most %s MPa.
+shafthub_key_shaft_msg;Kama, mildeki yuvanın yanını ezebilir. Yuva o zaman genişler ve bağlantı boşluk yapar. Yüzey basıncı %s MPa çıktı, en çok %s MPa olabilir.;The key can crush the side of its slot in the shaft. The slot then widens, and the joint becomes loose. The surface pressure is %s MPa and may be at most %s MPa.
+shafthub_key_shear_msg;Kama bu torkta kesilebilir. Mil o zaman göbeğin içinde boşa döner. Kamadaki kesme gerilmesi %s MPa çıktı, en çok %s MPa olabilir.;The key can be sheared at this torque. The shaft then turns freely inside the hub. The shear stress in the key is %s MPa and may be at most %s MPa.
+shafthub_hub_stress_fit_action;Göbeği kalınlaştırmak burada yetmez. “%s” alanında sıkılığı daha az olan bir sınıf seç. Sapmaları elle girdiysen milinkileri azalt.;A thicker hub is not enough here. Choose a class with less interference in the field “%s”. If you entered the deviations by hand, reduce those of the shaft.
+shafthub_action_none;“%s” için en çok %s mm girilebilir, bu torkta o da yetmez. Daha kalın bir mil kullan.;“%s” accepts at most %s mm, and at this torque even that is not enough. Use a thicker shaft.
+shafthub_bar_spline_pressure;Diş yanağında basınç;Pressure on the flanks
+shafthub_bar_spline_tooth_shear;Dişlerde kesme;Shear in the teeth
+shafthub_bar_spline_shaft_shear;Milde burulma;Torsion of the shaft
+shafthub_bar_spline_hub_tension;Göbekte çekme;Tension of the hub
+shafthub_bar_spline_hub_shear;Göbekte burulma;Torsion of the hub
+shafthub_bar_key_hub;Göbekte basınç;Pressure in the hub
+shafthub_bar_key_shaft;Milde basınç;Pressure in the shaft
+shafthub_bar_key_shear;Kamada kesme;Shear in the key
+shafthub_part_spline;Kamalı mil;The spline
+shafthub_part_key;Kama;The key
+shafthub_part_press;Sıkı geçme;The interference fit
+shafthub_summary_good;%s bu torku taşır. %s;%s carries this torque. %s
+shafthub_summary_bad;%s bu torku yeterince güvenli taşımaz. %s;%s does not carry this torque safely enough. %s
+shafthub_summary_yield;Sürtünme bu torku taşır, ama en sıkı çiftte malzeme akar. %s;Friction carries this torque, but the material yields in the tightest pair. %s
+shafthub_summary_loose;Sıkı geçme tork iletemez, çünkü en gevşek çiftte sıkılık kalmıyor. En küçük etkin sıkılık %s mm çıktı, sıfırdan büyük olmalı.;The interference fit cannot pass on a torque, because the loosest pair has no interference left. The smallest effective interference is %s mm and must be above zero.
+shafthub_summary_max;Sınıra en yakın değer %s: %s MPa çıktı, en çok %s MPa olabilir.;The value closest to its limit is %s: it is %s MPa and may be at most %s MPa.
+shafthub_summary_above;Sınırı en çok aşan değer %s: %s MPa çıktı, en çok %s MPa olabilir.;The value furthest above its limit is %s: it is %s MPa and may be at most %s MPa.
+shafthub_summary_min;Sınıra en yakın değer %s: %s N·m çıktı, en az %s N·m olmalı.;The value closest to its limit is %s: it is %s N·m and must be at least %s N·m.
+shafthub_summary_below;Sınırın en çok altında kalan değer %s: %s N·m çıktı, en az %s N·m olmalı.;The value furthest below its limit is %s: it is %s N·m and must be at least %s N·m.
+shafthub_near_spline_pressure;diş yanaklarındaki basınç;the pressure on the tooth flanks
+shafthub_near_spline_tooth_shear;dişlerdeki kesme gerilmesi;the shear stress in the teeth
+shafthub_near_spline_shaft_shear;milin burulma gerilmesi;the torsional stress of the shaft
+shafthub_near_spline_hub_tension;göbeği açan çekme gerilmesi;the tension that opens the hub
+shafthub_near_spline_hub_shear;göbeğin burulma gerilmesi;the torsional stress of the hub
+shafthub_near_key_hub;göbekteki yüzey basıncı;the surface pressure in the hub
+shafthub_near_key_shaft;mildeki yüzey basıncı;the surface pressure in the shaft
+shafthub_near_key_shear;kamadaki kesme gerilmesi;the shear stress in the key
+shafthub_near_press_slip;sürtünmenin taşıdığı tork;the torque carried by friction
+shafthub_near_press_hub_stress;göbekteki gerilme;the stress in the hub
+shafthub_near_press_shaft_stress;mildeki gerilme;the stress in the shaft
+shafthub_help_joint;Göbek, milin üstüne oturan parçanın ortasıdır, örneğin bir dişlinin. Onu mile üç yoldan bağlayabilirsin. Kamalı milde milin dişleri göbekteki yuvalara girer. Kamada araya küçük bir çelik çubuk konur. Sıkı geçmede yalnız sürtünme tutar. Hesap yalnız seçtiğin türün girdilerini kullanır.;The hub is the middle of the part that sits on the shaft, for example of a gear. You can join it to the shaft in three ways. In a spline the teeth of the shaft fit into slots of the hub. With a key a small steel bar sits between them. In an interference fit only friction holds. The calculation uses only the inputs of the type you choose.
+shafthub_help_T_Nm;Milin göbeğe ilettiği torktur. Bağlantının göreceği en büyük torku gir. Alandaki 500 N·m yalnız bir örnektir.;The torque the shaft passes on to the hub. Enter the largest torque the joint will see. The 500 N·m in the field is only an example.
+shafthub_help_m_mm;Kamalı mildeki dişlerin büyüklüğünü belirler. Modül ile diş sayısının çarpımı taksimat dairesinin çapıdır, bu da kabaca milin çapıdır. Alandaki 2 mm yalnız bir örnektir.;It sets the size of the teeth of the spline. The module times the number of teeth is the pitch circle diameter, which is roughly the diameter of the shaft. The 2 mm in the field is only an example.
+shafthub_help_z;Milin çevresindeki diş sayısıdır. Tam sayı gir. Alandaki 20 yalnız bir örnektir.;The number of teeth around the shaft. Enter a whole number. The 20 in the field is only an example.
+shafthub_help_Ls_mm;Milin dişlerinin göbekteki yuvalara gerçekten değdiği uzunluktur. Uzun bir boy, basıncı daha geniş bir yüzeye dağıtır. Alandaki 30 mm yalnız bir örnektir.;The length over which the teeth of the shaft really touch the slots of the hub. A long one spreads the pressure over a larger surface. The 30 mm in the field is only an example.
+shafthub_help_spline_root;Mildeki dişlerin dibi düz ya da yuvarlak olabilir. Yuvarlak diş dibi biraz daha derine iner, bu yüzden mil orada daha incedir. Çiziminde ne yazıyorsa onu seç.;The root of the teeth on the shaft can be flat or a fillet. A fillet root goes slightly deeper, so the shaft is thinner there. Choose what your drawing says.
+shafthub_help_esv_mm;Dişler yuvalara kolay girsin diye mildeki dişler anma ölçüsünden biraz ince yapılabilir. Buraya bu farkı artı işaretiyle gir. h konumunda fark yoktur, 0 bırak.;The teeth of the shaft can be made slightly thinner than nominal so that they slide into the slots easily. Enter this difference with a plus sign. In position h there is none, so leave 0.
+shafthub_help_Kphi;Üretim kusurları yüzünden bütün dişler eşit yük taşımaz. Bu sayı, yükü taşıyan dişlerin payıdır. Bütün dişler eşit taşısaydı 1 olurdu.;Because of manufacturing errors not all teeth carry the same load. This number is the share of the teeth that carry it. If all teeth carried equally, it would be 1.
+shafthub_help_dis_mm;İçi boş bir milin iç çapıdır. Dolu milde 0 bırak. Mildeki dişlerin dibindeki çaptan küçük olmalı.;The inner diameter of a hollow shaft. Leave 0 for a solid shaft. It must be smaller than the diameter at the root of the teeth.
+shafthub_help_Dh_mm;Mili saran göbeğin dıştan dışa çapıdır. Dişler torku geçirirken göbeği dışa iter, ince bir göbek çatlayabilir. 0 bırakırsan göbek kontrol edilmez.;The diameter over the outside of the hub round the shaft. While the teeth pass the torque they push the hub outwards, and a thin hub can crack. With 0 the hub is not checked.
+shafthub_help_dk_mm;Kamanın oturduğu yerde milin çapıdır. Kamanın genişliği, yüksekliği ve yuvaların derinliği bundan bulunur. Alandaki 40 mm yalnız bir örnektir.;The diameter of the shaft where the key sits. The width and the height of the key and the depth of its slots follow from it. The 40 mm in the field is only an example.
+shafthub_help_lk_mm;Kamanın toplam boyudur. Göbekten uzun olamaz. A biçiminde yuvarlak uçlar yük taşımaz, taşıyan boy genişlik kadar kısadır. Alandaki 50 mm yalnız bir örnektir.;The total length of the key. It cannot be longer than the hub. In form A the round ends carry no load, and the load-bearing length is shorter by the width. The 50 mm in the field is only an example.
+shafthub_help_key_form;Kamanın iki ucu yuvarlak (A) ya da düz (B) olabilir. Düz uçlu kamanın bütün boyu yük taşır.;The two ends of the key can be round (A) or straight (B). A key with straight ends carries over its whole length.
+shafthub_help_Rmk_MPa;Kama çeliğinin kopmadan taşıdığı en büyük çekme gerilmesidir. Kamanın sertifikasından al. Bilmiyorsan varsayılan değeri bırak, o en zayıf kama çeliği içindir.;The largest tensile stress the key steel carries without breaking. Take it from the certificate of the key. If you do not know it, leave the default, which is for the weakest key steel.
+shafthub_help_DF_mm;Milin göbeğe girdiği yerdeki anma çapıdır. Mil ve delik bu ölçüden toleransları kadar farklıdır. Alandaki 50 mm yalnız bir örnektir.;The nominal diameter where the shaft enters the hub. The shaft and the hole differ from it by their tolerances. The 50 mm in the field is only an example.
+shafthub_help_DAa_mm;Göbeğin dıştan dışa çapıdır. İnce bir göbek kolay esner ve mili daha az sıkar. Bir dişlide diş dibi çapını gir. Alandaki 100 mm yalnız bir örnektir.;The diameter of the hub over the outside. A thin hub gives easily and grips the shaft less. For a gear enter the root diameter. The 100 mm in the field is only an example.
+shafthub_help_DIi_mm;İçi boş bir milin iç çapıdır. Dolu milde 0 bırak. Geçme çapından küçük olmalı.;The inner diameter of a hollow shaft. Leave 0 for a solid shaft. It must be smaller than the joint diameter.
+shafthub_help_LF_mm;Göbeğin mile değdiği uzunluktur. Taşınan tork bu boyla doğru orantılı büyür. Alandaki 40 mm yalnız bir örnektir.;The length over which the hub touches the shaft. The torque carried grows in proportion to it. The 40 mm in the field is only an example.
+shafthub_help_fit_hole;Tolerans sınıfı, deliğin anma ölçüsünden ne kadar sapabileceğini belirler. H, deliğin anma ölçüsünden küçük olamayacağını söyler. Sayı küçüldükçe tolerans daralır. Çoğu geçmede H7 kullanılır.;The tolerance class sets how far the hole may be from its nominal size. H says that the hole cannot be smaller than nominal. The smaller the number, the tighter the tolerance. Most fits use H7.
+shafthub_help_fit_shaft;Tolerans sınıfı, milin anma ölçüsünden ne kadar kalın yapılacağını belirler. Listede aşağı indikçe sıkılık artar: p6 en gevşek, x6 en sıkı sınıftır. Sıkı bir sınıf daha çok tork taşır, ama göbeği daha çok zorlar.;The tolerance class sets how much thicker than nominal the shaft is made. The interference grows down the list: p6 is the loosest and x6 the tightest class. A tight class carries more torque but strains the hub more.
+shafthub_help_ES_um;Deliğin anma ölçüsünden en çok ne kadar büyük olabileceğidir (1 µm = 0,001 mm). Boş bırakırsan tolerans sınıfından hesaplanır. Ölçülmüş bir deliğin varsa ölçtüğün farkı gir.;How much larger than nominal the hole may be at most (1 µm = 0.001 mm). If you leave it empty, it is calculated from the tolerance class. If you have measured the hole, enter the difference you measured.
+shafthub_help_EI_um;Deliğin anma ölçüsünden farkının en küçük değeridir (1 µm = 0,001 mm). Boş bırakırsan tolerans sınıfından hesaplanır. Bir değer girersen sınıfınkinin yerine geçer.;The smallest difference of the hole from its nominal size (1 µm = 0.001 mm). If you leave it empty, it is calculated from the tolerance class. A value you enter replaces that of the class.
+shafthub_help_es_um;Milin anma ölçüsünden en çok ne kadar kalın olabileceğidir (1 µm = 0,001 mm). Boş bırakırsan tolerans sınıfından hesaplanır. Ölçülmüş bir milin varsa ölçtüğün farkı gir.;How much thicker than nominal the shaft may be at most (1 µm = 0.001 mm). If you leave it empty, it is calculated from the tolerance class. If you have measured the shaft, enter the difference you measured.
+shafthub_help_ei_um;Milin anma ölçüsünden farkının en küçük değeridir (1 µm = 0,001 mm). Boş bırakırsan tolerans sınıfından hesaplanır. Bir değer girersen sınıfınkinin yerine geçer.;The smallest difference of the shaft from its nominal size (1 µm = 0.001 mm). If you leave it empty, it is calculated from the tolerance class. A value you enter replaces that of the class.
+shafthub_help_RzA_um;Deliğin yüzeyindeki en yüksek tepe ile en derin çukur arasındaki farktır (Rz). Çizimden al. Takarken tepeler ezilir ve sıkılığın bir bölümü kaybolur. Alandaki 4 µm yalnız bir örnektir.;The difference between the highest peak and the deepest valley of the bore surface (Rz). Take it from the drawing. When the parts are joined, the peaks are flattened and some of the interference is lost. The 4 µm in the field is only an example.
+shafthub_help_RzI_um;Milin yüzeyindeki en yüksek tepe ile en derin çukur arasındaki farktır (Rz). Çizimden al. Alandaki 4 µm yalnız bir örnektir.;The difference between the highest peak and the deepest valley of the shaft surface (Rz). Take it from the drawing. The 4 µm in the field is only an example.
+shafthub_help_smooth;Takma sırasında yüzeylerin pürüzleri ezilir ve sıkılık azalır. Bu sayı, iki pürüzlülüğün toplamının ne kadarının kaybolduğunu gösterir. 0 girersen kayıp hesaba katılmaz.;When the parts are joined, the roughness of the surfaces is flattened and the interference shrinks. This number says how much of the sum of the two roughnesses is lost. With 0 no loss is counted.
+shafthub_help_clear_rel;Göbek ısıtılınca mile rahatça geçmelidir. Bu sayı, o anda istenen boşluğun geçme çapına oranıdır. Yalnız ısıtma sıcaklığını değiştirir.;The heated hub must slide easily over the shaft. This number is the clearance wanted at that moment over the joint diameter. It changes only the heating temperature.
+shafthub_help_EA_MPa;Göbeğin malzemesinin ne kadar zor esnediğini gösterir. Göbek çelikse bu değeri değiştirmen gerekmez.;It shows how hard it is to stretch the material of the hub. If the hub is steel, you do not need to change it.
+shafthub_help_EI_MPa;Milin malzemesinin ne kadar zor esnediğini gösterir. Mil çelikse bu değeri değiştirmen gerekmez.;It shows how hard it is to stretch the material of the shaft. If the shaft is steel, you do not need to change it.
+shafthub_help_nuA;Bir yöne çekilen malzeme diğer yönde incelir. Bu oran incelmenin uzamaya oranıdır. Göbek çelikse değiştirmen gerekmez.;A material pulled in one direction becomes thinner in the other. This is the ratio of the thinning to the stretching. If the hub is steel, you do not need to change it.
+shafthub_help_nuI;Bir yöne çekilen malzeme diğer yönde incelir. Bu oran incelmenin uzamaya oranıdır. Mil çelikse değiştirmen gerekmez.;A material pulled in one direction becomes thinner in the other. This is the ratio of the thinning to the stretching. If the shaft is steel, you do not need to change it.
+shafthub_help_mu;Göbek ile milin yüzeylerinin birbirini ne kadar tuttuğunu gösterir. Sıkı geçmede torku yalnız sürtünme taşır. Taşınan tork bu katsayıyla doğru orantılıdır. Göbek ısıtılmadan çakılıyorsa kaynaktaki daha küçük değeri gir.;It shows how well the surfaces of the hub and the shaft grip each other. In an interference fit only friction carries the torque. The torque carried is proportional to this coefficient. If the hub is pressed on without heating, enter the smaller value of the source.
+shafthub_help_alphaA;Göbeğin bir derece ısınınca ne kadar genişlediğini gösterir. Yalnız ısıtma sıcaklığını değiştirir. Göbek çelikse değiştirmen gerekmez.;It shows how much the hub expands per degree of heating. It changes only the heating temperature. If the hub is steel, you do not need to change it.
+shafthub_help_Re_MPa;Malzemenin kalıcı olarak şekil değiştirmeye başladığı gerilmedir. Mil ile göbeğin malzemesi farklıysa küçük olanı gir. Değeri malzemenin sertifikasından ya da standardından al.;The stress at which the material begins to deform for good. If the shaft and the hub are of different materials, enter the smaller value. Take it from the certificate or the standard of the material.
+shafthub_help_Smin;Kamalı milde ve kamada malzemenin sınırına karşı istenen emniyet katsayısıdır. İzin verilen basınç ve kesme gerilmesi akma sınırının bu sayıya bölünmesiyle bulunur. Sıkı geçmede kullanılmaz.;The safety factor wanted against the limit of the material in a spline or a key. The allowed pressure and shear stress come from the yield strength over this number. An interference fit does not use it.
+shafthub_help_pall_MPa;Yüzeylerin ezilmeden taşıyabildiği basınçtır. Göbeğin malzemesine ve torkun ne kadar darbeli olduğuna göre seç, değerler kaynakta yazar. Sertleştirilmiş bir havacılık kamalı mili daha çok taşır. Kaynağını biliyorsan daha büyük bir değer gir. Hesap bu değer ile akma sınırından bulunan değerin küçüğünü kullanır.;The pressure the surfaces carry without being crushed. Choose it by the material of the hub and the shocks of the torque. The source below lists the values. A hardened aerospace spline carries more. If you know the source of such a value, enter it. The calculation uses the smaller of this value and the one from the yield strength.
+shafthub_help_sigt_MPa;Göbeğin çatlamadan taşıyabildiği çekme gerilmesidir. Göbeğin çeliğine göre seç, değerler kaynakta yazar.;The tensile stress the hub carries without cracking. Choose it by the steel of the hub. The source below lists the values.
+shafthub_help_Sslip;Sıkı geçmenin taşıdığı tork, iletilen torkun en az bu katı olmalıdır. Yoksa göbek kayabilir.;The torque an interference fit carries must be at least this many times the transmitted torque. Otherwise the hub can slip.

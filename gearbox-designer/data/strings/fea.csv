@@ -1,0 +1,17 @@
+id;tr;en
+fea_fe06_xlabel;Devir [%];Speed [%]
+fea_fe06_ylabel;Frekans [Hz];Frequency [Hz]
+fea_fe06_legend1;Gövde (halka dişli yalnız kütle, flanş sabit);Housing (ring gear as mass only, flange fixed)
+fea_fe06_legend2;Planet;Planet
+fea_fe06_legend3;Kavrama frekansı 1×;Mesh frequency 1×
+fea_fe06_legend4;Kavrama frekansı 2×;Mesh frequency 2×
+fea_fe06_legend5;Kavrama frekansı 3×;Mesh frequency 3×
+fea_fe06_legend6;Tehlikeli aralıklar (%90–101 devir, iki yana %10);Critical ranges (90–101 % speed, 10 % each side)
+fea_fe06_legend7;Sürekli devir aralığı (%90–101);Steady speed range (90–101 %)
+fea_fe10_xlabel;Düğüm çapı sayısı n;Number of nodal diameters n
+fea_fe10_ylabel;Frekans [Hz];Frequency [Hz]
+fea_fe10_legend1;Düzlem dışı titreşim;Out-of-plane vibration
+fea_fe10_legend2;Düzlem içi titreşim;In-plane vibration
+fea_fe10_legend3;Aralığın içindeki titreşim;Vibration inside the range
+fea_fe10_legend4;1× aralığı (± n × 103,3 Hz);1× range (± n × 103.3 Hz)
+fea_fe10_legend5;Üç boyutlu model (karşılaştırma);Three-dimensional model (comparison)

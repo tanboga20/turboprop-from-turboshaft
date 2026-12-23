@@ -1,0 +1,7 @@
+*.asv
+out/
+results/
+data/simscape/programs/
+*.slxc
+slprj/
+*.autosave

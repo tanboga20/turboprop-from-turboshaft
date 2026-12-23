@@ -1,0 +1,69 @@
+id;tr;en
+storybearing_purpose_1;Rulman, dönen mili taşır. İçindeki bilya ya da makaralar milyonlarca kez yuvarlanır. Bu yüzden rulmanın yüzeyi zamanla yorulur ve soyulur. Bu hesap, rulmanın bu olmadan kaç saat çalışacağını bulur.;A bearing carries the turning shaft. The balls or rollers inside it roll millions of times. The surface of the bearing therefore tires in time and flakes. This calculation finds how many hours the bearing runs before that happens.
+storybearing_purpose_2;Hesap iki şeye daha bakar. Rulman kısa süren en büyük yükte ezilir mi? Rulman bu devirde dönebilir mi?;The calculation also looks at two other things. Is the bearing dented by the largest load of a short time? Can it turn at this speed?
+storybearing_lead_select;Bu yük için en hafif uygun rulman %s. Ömrü %s saat, gereken %s saat.;The lightest bearing that fits this load is %s. Its life is %s hours, and %s hours are required.
+storybearing_lead_order;Standart rulmanlar bu işe yetmez. Havacılık rulmanı %s sipariş edilmelidir. Ömrü en az %s saat, gereken %s saat.;Standard bearings are not enough for this duty. The aircraft bearing %s has to be ordered. Its life is at least %s hours, and %s hours are required.
+storybearing_lead_confirm;Standart rulmanlar bu işe yetmez. Havacılık rulmanı %s yeterli görünür. Ömrü kabaca %s saat, gereken %s saat. Bu ömrü üreticinin onaylaması gerekir.;Standard bearings are not enough for this duty. The aircraft bearing %s looks sufficient. Its life is roughly %s hours, and %s hours are required. The maker has to confirm this life.
+storybearing_lead_ask;Rulman %s bu yükü taşır. Ömrü %s saat, gereken %s saat. Ama katalogdaki haliyle bu devirde çalışamaz. Bu devir için bir sürümü üreticiye sorulmalıdır.;The bearing %s carries this load. Its life is %s hours, and %s hours are required. But as it stands in the catalogue it cannot run at this speed. A maker has to be asked for a version for this speed.
+storybearing_lead_nofit;Katalogda bu yüke, devre ve ölçülere uyan bir rulman yok.;No bearing of the catalogue fits this load, speed and size.
+storybearing_lead_long;Rulman yeterince uzun dayanır. Ömrü %s saat, gereken %s saat.;The bearing lasts long enough. Its life is %s hours, and %s hours are required.
+storybearing_lead_short;Rulman erken yorulur. Ömrü %s saat, gereken %s saat.;The bearing tires too early. Its life is %s hours, and %s hours are required.
+storybearing_lead_open;Rulmanın ömrü hesaplanamadı. Nedeni kontrollerin altında yazar.;The life of the bearing could not be calculated. The reason is written under the checks.
+storybearing_lead_static;Ama kısa süreli yükte rulmanda kalıcı iz oluşabilir.;But the short-time load can leave lasting marks in the bearing.
+storybearing_lead_speed;Ama bu devir, rulman için fazla yüksektir.;But this speed is too high for the bearing.
+storybearing_lead_DN;Ama bu devir ve delik çapı birlikte sınırı aşar.;But this speed and bore together exceed the limit.
+storybearing_lead_axial;Ama bu rulman türü yükü bu yönde taşıyamaz.;But this kind of bearing cannot carry the load in this direction.
+storybearing_1_title;Rulmana gelen yük;The load on the bearing
+storybearing_1_text;Yük iki yönden gelir. Radyal yük mile diktir, eksenel yük mil boyuncadır. İkisi tek bir eşdeğer yüke çevrilir. X ve Y katsayıları rulmanın türüne bağlıdır. Aşağıda yük tablosunun rulmanı en çok yoran satırı görülür: %s. satır.;The load comes from two directions. The radial load is square to the shaft, the axial load runs along it. The two are turned into one equivalent load. The factors X and Y depend on the kind of bearing. The row of the load table that tires the bearing most is shown below: row %s.
+storybearing_X;radyal yük katsayısı;radial load factor
+storybearing_Y;eksenel yük katsayısı;axial load factor
+storybearing_Fr;bu satırın radyal yükü;radial load of this row
+storybearing_Fa;bu satırın eksenel yükü;axial load of this row
+storybearing_1_one;Tabloda tek satır vardır. Bütün çalışma boyunca yük budur.;The table has one row. This is the load all the time.
+storybearing_1_sum;Yük uçuş boyunca değişir. Her yük, süresiyle tartılarak tek bir yüke çevrilir. Büyük yükler rulmanı çok daha hızlı yorar. Üs bu yüzden vardır.;The load varies during the flight. Each load is weighted with its time and turned into one load. Large loads tire a bearing much faster, which is why there is an exponent.
+storybearing_t;%s. satırın süre payı;time share of row %s
+storybearing_1_many;Yük uçuş boyunca değişir. Her yük, süresiyle tartılarak tek bir yüke çevrilir ve %s N bulunur. Büyük yükler rulmanı çok daha hızlı yorar.;The load varies during the flight. Each load is weighted with its time and turned into one load, which gives %s N. Large loads tire a bearing much faster.
+storybearing_2_title;Temel ömür;The basic life
+storybearing_2_text;Dinamik yük sayısı (C), rulmanın bir milyon tur dayandığı yüktür. Üretici bu sayıyı kataloğunda verir. L10 ömrü, aynı rulmanlardan yüzde 90’ının ulaştığı ömürdür. Aşağıda milyon tur olarak yazar.;The dynamic load rating (C) is the load under which the bearing lasts one million turns. The maker gives it in the catalogue. The L10 life is the life that 90 per cent of such bearings reach. Below it is given in millions of turns.
+storybearing_C;dinamik yük sayısı;dynamic load rating
+storybearing_2_hours;Devir bilindiği için bu ömür saate çevrilir.;The speed is known, so this life is turned into hours.
+storybearing_3_title;Yağ filmi yeterince kalın mı?;Is the oil film thick enough
+storybearing_3_text;Dönen rulmanda ince bir yağ filmi metali metalden ayırır. Film, yağ yeterince koyuysa oluşur. Yağın koyuluğuna viskozite denir. Bu rulman için en az şu viskozite gerekir.;In a turning bearing a thin oil film keeps metal from metal. The film forms if the oil is thick enough. The thickness of an oil is called its viscosity. This bearing requires at least the following viscosity.
+storybearing_Dpw;bilya ya da makaraların dizildiği çap;diameter on which the balls or rollers run
+storybearing_3_kappa;Yağın çalışma sıcaklığındaki viskozitesi bu değere bölünür. Oran 1’in altındaysa film incedir ve ömür kısalır.;The viscosity of the oil at its running temperature is divided by this value. Below 1 the film is thin and the life is shorter.
+storybearing_4_title;Yağ ve kirlilik hesaba katılınca ömür;The life with oil and dirt taken into account
+storybearing_4_text;Kirli yağdaki parçacıklar rulmanın yüzeyini çizer. Ömür katsayısı (a_ISO), yağ filminin ve temizliğin etkisini tek sayıda toplar. Güvenilirlik katsayısı (a_1), yüzde 90’dan yüksek bir güvenilirlik istenirse ömrü kısaltır.;Particles in dirty oil scratch the surface of the bearing. The life factor (a_ISO) holds the effect of the oil film and of cleanliness in one number. The reliability factor (a_1) shortens the life if more than 90 per cent reliability is asked for.
+storybearing_4_many;Bu katsayı yük tablosunun her satırı için ayrı bulunur. Her satır rulmanın ömründen bir pay harcar. Paylar toplanınca %s saat ömür çıkar.;This factor is found for each row of the load table. Each row uses up a share of the bearing life. The shares together give a life of %s hours.
+storybearing_5_title;Kısa süren en büyük yük;The largest load of a short time
+storybearing_5_text;Çok büyük bir yük, bilya ya da makarayı bileziğe bastırıp iz bırakabilir. Kontrol için önce bu yük tek bir yüke çevrilir.;A very large load can press a ball or roller into the ring and leave a mark. For the check this load is first turned into a single one.
+storybearing_X0;statik radyal yük katsayısı;static radial load factor
+storybearing_Y0;statik eksenel yük katsayısı;static axial load factor
+storybearing_5_safety;Statik yük sayısı (C_0), kalıcı izin başladığı yüktür. Statik emniyet katsayısı bu yükün gelen yüke oranıdır.;The static load rating (C_0) is the load at which a lasting mark begins. The static safety factor is this load over the load that comes.
+storybearing_C0;statik yük sayısı;static load rating
+storybearing_6_title;Devir;The speed
+storybearing_6_text;DN değeri, rulman delik çapı ile devrin çarpımıdır. Rulmanın ne kadar hızlı çalıştığını gösterir. Aşırı devir payı da hesaba katılır.;The DN value is the bearing bore times the speed. It shows how fast the bearing runs. The allowance for overspeed is included.
+storybearing_7_title;Bu işe nasıl bir rulman gerekir?;What bearing this duty requires
+storybearing_7_text;Hesap tersine de yapılabilir. İstenen ömür için rulmanın dinamik yük sayısı en az şu kadar olmalıdır. Yağın ve kirliliğin etkisi burada yoktur.;The calculation can also be done backwards. For the life asked for, the dynamic load rating of the bearing must be at least this large. The effect of oil and dirt is not included here.
+storybearing_7_static;Statik yük sayısı da en az şu kadar olmalıdır.;The static load rating must be at least this large.
+storybearing_8_title;Katalogdan seçim;The choice from the catalogue
+storybearing_8_text;Uygulama, katalogda bu delik çapına uyan bütün rulmanlara aynı hesabı yapar. Koşullardan birini sağlamayanlar çıkarılır. Kalanların en hafifi seçilir. Sonuç tablosunun sonunda her rulmanın ömrü ve elenme nedeni yazar.;The app does the same calculation for every bearing of the catalogue with this bore. Those that miss one of the conditions are dropped. The lightest of the rest is chosen. The end of the results table gives the life of each bearing and why it was dropped.
+storybearing_life_pass;Bu hesaba göre rulman istenen süreden uzun dayanır.;By this calculation the bearing lasts longer than asked.
+storybearing_life_finding;Rulman istenen süreden önce yorulur. Yüzeyi soyulur, titreşim başlar ve rulman sonunda kilitlenebilir.;The bearing tires before the time asked for. Its surface flakes, vibration starts, and in the end the bearing can seize.
+storybearing_life_next;Dinamik yük sayısı daha büyük bir rulman seç. Daha koyu ya da daha temiz yağ da ömrü uzatır.;Choose a bearing with a larger dynamic load rating. Thicker or cleaner oil also makes the life longer.
+storybearing_static_pass;Kısa süren en büyük yük rulmanda kalıcı iz bırakmaz.;The largest load of a short time leaves no lasting mark in the bearing.
+storybearing_static_finding;Kısa süren en büyük yük rulmanda kalıcı iz bırakabilir. İzli rulman titrer ve erken bozulur.;The largest load of a short time can leave lasting marks in the bearing. A marked bearing vibrates and fails early.
+storybearing_static_next;Statik yük sayısı daha büyük bir rulman seç ya da kısa süreli yükü azalt.;Choose a bearing with a larger static load rating or reduce the short-time load.
+storybearing_speed_pass;Devir, rulmanın sınırının altındadır.;The speed is below the limit of the bearing.
+storybearing_speed_finding;Devir, üreticinin bu rulman için verdiği sınırın üstündedir. Rulman ısınır ve kafesi zarar görebilir.;The speed is above the limit the maker gives for this bearing. The bearing heats up, and its cage can be damaged.
+storybearing_speed_next;Daha küçük bir rulman ya da daha yüksek devire izin veren bir seri seç.;Choose a smaller bearing or a series that allows a higher speed.
+storybearing_DN_pass;DN değeri, izin verilen değerin altındadır.;The DN value is below the allowed value.
+storybearing_DN_finding;Rulman bu çapta çok hızlı döner. Bilya ve makaralar savrulur, yağ rulmanı soğutamaz.;The bearing turns too fast for its size. The balls or rollers are thrown outwards, and the oil cannot cool the bearing.
+storybearing_DN_next;Devri ya da rulmanın delik çapını azalt.;Reduce the speed or the bore of the bearing.
+storybearing_axial_pass;Rulmanın türü yükü bu yönde taşır.;The kind of bearing carries the load in this direction.
+storybearing_axial_finding;Bu rulman türü yükü bu yönde taşıyamaz. Bilyalar ya da makaralar kayar ve rulman erken bozulur.;This kind of bearing cannot carry the load in this direction. The balls or rollers slide, and the bearing fails early.
+storybearing_axial_next;Radyal ve eksenel yükü ayrı rulmanlara ver ya da başka bir rulman türü seç.;Give the radial and the axial load to separate bearings, or choose another kind of bearing.
+storybearing_candidates_pass;Katalogda bütün koşulları sağlayan rulman var.;The catalogue holds a bearing that meets every condition.
+storybearing_candidates_finding;Katalogda bütün koşulları birlikte sağlayan bir rulman yok.;The catalogue holds no bearing that meets every condition at once.
+storybearing_candidates_next;Delik çapını büyüt ya da başka bir rulman türü seç. Daha koyu ya da daha temiz yağ da yardımcı olabilir.;Raise the bore or choose another kind of bearing. Thicker or cleaner oil may also help.
+storybearing_limit_1;Rulmanın montajı ve ısınması hesapta yoktur. Sıkı geçme ve sıcaklık, rulmanın iç boşluğunu azaltır. Bu ayrıca kontrol edilmelidir.;Mounting and heating of the bearing are not in this calculation. An interference fit and temperature reduce the play inside the bearing. This must be checked separately.
+storybearing_limit_2;Ömür bir istatistiktir. Tek bir rulman bu süreden önce de bozulabilir.;The life is a statistic. A single bearing can fail before this time.

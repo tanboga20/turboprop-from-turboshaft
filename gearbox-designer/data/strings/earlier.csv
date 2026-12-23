@@ -1,0 +1,20 @@
+id;tr;en
+earlier_file;önceki projenin bir dosyası;a file of the earlier project
+earlier_file_rgb_inputs;önceki projenin girdi dosyası;the earlier project's input file
+earlier_file_rgb_layout;önceki projenin yerleşim betiği;the earlier project's layout script
+earlier_file_rgb_mass;önceki projenin kütle betiği;the earlier project's mass script
+earlier_file_rgb_search;önceki projenin arama betiği;the earlier project's search script
+earlier_file_run_rgb_sizing;önceki projenin ana boyutlandırma betiği;the earlier project's main sizing script
+earlier_file_test_rgb_sizing;önceki projenin test betiği;the earlier project's test script
+earlier_file_size_shaft;önceki projenin mil boyutlandırma betiği;the earlier project's shaft sizing script
+earlier_file_shaft_check;önceki projenin mil kontrol betiği;the earlier project's shaft check script
+earlier_file_critical_speed;önceki projenin kritik devir betiği;the earlier project's critical speed script
+earlier_file_bearing_req;önceki projenin rulman betiği;the earlier project's bearing script
+earlier_file_planet_bearing;önceki projenin planet rulmanı betiği;the earlier project's planet bearing script
+earlier_file_planet_stage;önceki projenin planet kademesi betiği;the earlier project's planetary stage script
+earlier_file_size_stage1;önceki projenin birinci kademe betiği;the earlier project's first-stage script
+earlier_file_size_stage2;önceki projenin ikinci kademe betiği;the earlier project's second-stage script
+earlier_file_tooth_sets;önceki projenin diş sayısı betiği;the earlier project's tooth count script
+earlier_file_tooth_set_check;önceki projenin diş sayısı kontrol betiği;the earlier project's tooth count check script
+earlier_file_gear_geometry;önceki projenin dişli geometrisi betiği;the earlier project's gear geometry script
+earlier_file_iso6336_lite;önceki projenin ISO 6336 betiği;the earlier project's ISO 6336 script

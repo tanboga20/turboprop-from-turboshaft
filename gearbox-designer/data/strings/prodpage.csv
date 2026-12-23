@@ -1,0 +1,83 @@
+id;tr;en
+prodpage_intro_route;Bir parça, ham malzemeden bitmiş hale birçok adımda gelir. Bu sayfa her parçanın adımlarını sırasıyla ve nedenleriyle gösterir. Bir adımı taşır, çıkarır ya da eklersen uygulama sıranın hâlâ yapılabilir olup olmadığını kontrol eder.;A part goes from raw material to its finished form in many steps. This page shows the steps of every part in order, with their reasons. If you move, remove or add a step, the app checks whether the order can still be made.
+prodpage_intro_dfm;Uygulama her parçanın ölçülerini, tezgâhların yapabildiği ölçülerle karşılaştırır. “Uygun değil” yazan bir satır, parçanın bu haliyle yapılamadığını ya da zor yapıldığını gösterir. Yanında nedenini ve ne yapman gerektiğini okursun.;The app compares the sizes of every part with what the machines can make. A line that says “Failed” shows that the part cannot be made as it is, or only with difficulty. Beside it you read why and what to do.
+prodpage_intro_inspection;Bu sayfa, bir parçada neyin ölçüleceğini gösterir. Her satırda izin verilen değer, ölçme yöntemi ve nedeni yazar. Uygulama bir sınırı bilmiyorsa satırda “Değerlendirilemedi” yazar ve neyin eksik olduğunu söyler. “Planlandı” yazan satırın sınırı bellidir.;This page shows what is measured on a part. Every line gives the allowed value, the method and the reason. If the app does not know a limit, the line says “Not evaluated” and tells what is missing. A line that says “Planned” has its limit.
+prodpage_intro_materials;Her parçanın bir malzemesi vardır. Baştaki seçim uygulamanın varsayımıdır: bütün motorlar için T700 örneğinin malzemeleri alınır. Burada başka bir malzeme seçebilirsin. Malzeme değişince ısıl işlem, rota ve muayene de değişir.;Every part has a material. The first choice is an assumption of the app: the materials of the T700 example are taken for every engine. You can choose another material here. The heat treatment, the route and the inspection change with it.
+prodpage_intro_cost;Uygulama her adımın süresini hesaplar ve tezgâhın saat ücretiyle çarpar. Süreler kaba tahmindir. Malzemenin, dövmenin, dökümün ve rulmanların fiyatı yayımlanmaz, onları sen girersin. Bir fiyat bile eksikse uygulama toplam göstermez.;The app calculates the time of every step and multiplies it by the hourly fee of the machine. The times are rough estimates. The prices of material, forging, casting and bearings are not published, so you enter them. If even one price is missing, the app shows no total.
+prodpage_intro_sheet;Üretim föyü, bir parçanın atölyeye giden belgesidir. Parçanın resmini, malzemesini, yapım adımlarını ve muayenesini içerir. Burada föye bakar, sonra onu PDF olarak yazarsın.;The production sheet is the document of a part that goes to the workshop. It holds the drawing of the part, its material, the steps that make it and its inspection. Here you look at the sheet and then write it as a PDF.
+prodpage_no_design;Şu an bir tasarım yok. “Motor ve görev” sayfasında bir tasarım hesapla. Ya da soldaki düğmeyle ölçülerini bildiğin bir parça ekle.;There is no design yet. Calculate one on the page “Engine and mission”. Or add a part whose sizes you know with the button at the left.
+prodpage_nothing;Gösterilecek parça yok;There is no part to show
+prodpage_parts;Parçalar;Parts
+prodpage_all;Bütün parçalar;All parts
+prodpage_pieces;%s adet;quantity %s
+prodpage_minutes;%s dakika;%s minutes
+prodpage_hours;%s saat;%s hours
+prodpage_list_none;Listede parça yok.;There is no part in the list.
+prodpage_list_problems;%s uyarı;Warnings: %s
+prodpage_form_open;Elle parça ekle;Add a part by hand
+prodpage_form_open_tip;Tasarımda olmayan bir parçayı birkaç ölçüyle ekler. Uygulama onun da rotasını, muayenesini ve süresini çıkarır.;Adds a part that is not in the design from a few sizes. The app works out its route, inspection and time too.
+prodpage_form_kind;Türü;Kind
+prodpage_form_name;Adı;Name
+prodpage_form_qty;Adet;Quantity
+prodpage_form_optional;boş kalabilir;may stay empty
+prodpage_form_add;Ekle;Add
+prodpage_form_bad;“%s” alanına sıfırdan büyük bir sayı gir. Diş sayısı ve adet tam sayı olmalı.;Enter a number above zero in the field “%s”. The number of teeth and the quantity must be whole numbers.
+prodpage_form_failed;Bu ölçülerle bir parça kurulamıyor. Ölçülerin birbirine uyduğunu kontrol et. Teknik neden: %s;These sizes make no part. Check that they suit each other. Technical reason: %s
+prodpage_form_added;Parça eklendi ve listede seçildi.;The part was added and is chosen in the list.
+prodpage_form_removed;Elle eklenen parça silindi.;The part added by hand was deleted.
+prodpage_form_remove;Bu parçayı sil;Delete this part
+prodpage_form_remove_tip;Elle eklediğin bu parçayı listeden siler. Tasarımın parçaları silinmez.;Deletes this part you added by hand from the list. The parts of the design are not deleted.
+prodpage_reset;Bu sayfayı sıfırla;Reset this page
+prodpage_reset_tip;Bu sayfada yaptığın değişiklikleri siler. Diğer sayfalardakiler kalır.;Deletes the changes you made on this page. Those of the other pages stay.
+prodpage_reset_confirm;Bu sayfada yaptığın bütün değişiklikler silinecek. Devam edilsin mi?;Every change you made on this page will be deleted. Continue?
+prodpage_reset_done;Sayfa baştaki değerlerine döndü.;The page is back at its first values.
+prodpage_copy;Kopyala;Copy
+prodpage_copy_tip;Seçili parçanın bu sayfadaki tablosunu panoya kopyalar. Excel’e yapıştırabilirsin.;Copies the table of this page for the chosen part to the clipboard. You can paste it into Excel.
+prodpage_copied;%s satır panoya kopyalandı.;Rows copied to the clipboard: %s.
+prodpage_copy_failed;Tablo kopyalanamadı. Teknik neden: %s;The table could not be copied. Technical reason: %s
+prodpage_excel;Üretim planı (Excel);Production plan (Excel)
+prodpage_excel_tip;Bütün parçaların üretim planını tek bir Excel dosyasına yazar: rota, uygunluk, muayene, süre, maliyet ve kaynaklar.;Writes the production plan of every part into one Excel file: route, manufacturability, inspection, time, cost and sources.
+prodpage_pdf;Föy (PDF);Sheet (PDF)
+prodpage_pdf_tip;Seçili parçanın üretim föyünü PDF olarak yazar.;Writes the production sheet of the chosen part as a PDF.
+prodpage_pdf_which;Föy tek bir parça içindir. Önce soldan bir parça seç.;A sheet is for a single part. Choose a part at the left first.
+prodpage_file_workbook;uretim-plani;production-plan
+prodpage_file_sheet;uretim-foyu;production-sheet
+prodpage_written;Yazıldı: %s;Written: %s
+prodpage_write_failed;Bu dosya yazılamadı: %s. Dosya başka bir programda açıksa kapat ya da başka bir ad seç.;This file could not be written: %s. Close it if another program has it open, or choose another name.
+prodpage_no_edge;PDF oluşturulamadı, çünkü Microsoft Edge bu sayfayı dönüştüremedi. Aynı föy web sayfası olarak kaydedildi: %s. Onu tarayıcında açıp yazdırabilirsin.;The PDF could not be written, because Microsoft Edge could not print the page. The same sheet was written as a web page instead: %s. You can open and print it in your browser.
+prodpage_refused_none;Yazılacak bir plan yok. Önce bir tasarım hesapla ya da elle bir parça ekle.;There is no plan to write. Calculate a design or add a part by hand first.
+prodpage_refused_stale;Tasarımın girdileri değişti, buradaki plan eski tasarıma ait. Dosya yazılmadı. Önce tasarımı yeniden hesapla.;The inputs of the design have changed, and this plan belongs to the old design. No file was written. Calculate the design again first.
+prodpage_tab_sources;Kaynaklar ve tahminler;Sources and estimates
+prodpage_tab_coverage;Neler hesaplanmaz?;What is not calculated?
+prodpage_sources_line;Bu planın %s dayanağı var. Bunların %s tanesi bir belgeden değil, uygulamanın varsayımından gelir. %s kalemde fiyat eksiktir. Varsayıma dayanan bir sayıyı üretimden önce atölyeyle konuş.;This plan has %s bases. Of these, %s come from an assumption of the app and not from a document. Items without a price: %s. Talk to the workshop about a number that rests on an assumption before production.
+prodpage_do_materials;Bu parça için “Malzeme kataloğu” sayfasında başka bir malzeme seç. Sertleşme derinliğini “Isıl işlem” sayfasında ayrıca hesaplayabilirsin.;Choose another material for this part on the page “Material catalogue”. You can also calculate the case depth on the page “Heat treatment”.
+prodpage_do_route;Adımı “Üretim rotası” sayfasında doğru yerine taşı.;Move the step to its right place on the page “Manufacturing route”.
+prodpage_do_dfm;Ölçüyü “Parça düzenleyici” sayfasında değiştir ya da atölyeye sor.;Change the size on the page “Part editor”, or ask the workshop.
+prodpage_do_inspection;“Muayene planı” sayfasında daha hassas bir doğruluk sınıfı seç. Numara küçüldükçe diş daha hassas olur.;Choose a finer accuracy class on the page “Inspection plan”. The smaller the number, the finer the teeth.
+prodpage_do_part;Parçayı “Parça modelleri” sayfasında gör. Ölçüsünü “Parça düzenleyici” sayfasında değiştirebilirsin.;See the part on the page “Part models”. You can change its size on the page “Part editor”.
+prodpage_do_volume;Parçayı sil, sonra hacmini de girerek yeniden ekle.;Delete the part, then add it again with its volume.
+prodpage_size_qty;Adet;Quantity
+prodpage_size_z;Diş sayısı;Number of teeth
+prodpage_size_mn;Modül;Module
+prodpage_size_b;Diş genişliği;Face width
+prodpage_size_bore;Delik çapı;Bore
+prodpage_size_alpha_n;Kavrama açısı;Pressure angle
+prodpage_size_beta;Helis açısı;Helix angle
+prodpage_size_x;Profil kaydırma katsayısı;Profile shift coefficient
+prodpage_size_da;Diş ucu çapı;Tip diameter
+prodpage_size_D_out;Dış çap;Outer diameter
+prodpage_size_d;Çap;Diameter
+prodpage_size_L;Boy;Length
+prodpage_size_d_o;Dış çap;Outer diameter
+prodpage_size_d_i;İç çap;Bore
+prodpage_size_D;Dış çap;Outer diameter
+prodpage_size_wall;Et kalınlığı;Wall thickness
+prodpage_size_volume_mm3;Hacim;Volume
+prodpage_uncovered_assembly;Dişli kutusunun montajı;Assembly of the gearbox
+prodpage_uncovered_assembly_why;Bu plan yalnız tek tek parçaların yapımını kapsar. Montajın işlemleri, süresi ve ücreti hesaplanmaz.;This plan covers only the making of the single parts. The operations, the time and the cost of the assembly are not calculated.
+prodpage_uncovered_tools;Özel kesiciler ve bağlama aparatları;Special cutters and fixtures
+prodpage_uncovered_tools_why;Azdırma çakısı, dövme kalıbı, döküm modeli ve parçayı tezgâhta tutan aparatlar hesaba katılmaz. Bunlar atölyeye göre değişir.;The hob, the forging die, the casting pattern and the fixtures that hold the part on the machine are not counted. They depend on the workshop.
+prodpage_uncovered_bought;Bu bir standart parçadır (%s, %s adet) ve hazır alınır. Rotası, süresi ve fiyatı bu planda yoktur.;This is a standard part (%s, quantity %s) and is bought. Its route, time and price are not in this plan.
+prodpage_uncovered_kind;Bu tür parçalar için üretim kuralı yok. Rotaları, süreleri ve fiyatları hesaplanmaz.;There are no production rules for parts of this kind. Their route, time and price are not calculated.
+prodpage_uncovered_sizes;Girilen ölçülerle bu parça kurulamadı. Teknik neden: %s;This part could not be made from the sizes entered. Technical reason: %s
+prodpage_failed;Uygulama bu parçanın üretim planını çıkaramadı. Diğer parçalar bundan etkilenmez. Teknik neden: %s;The app could not work out the production plan of this part. The other parts are not affected. Technical reason: %s

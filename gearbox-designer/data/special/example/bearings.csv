@@ -1,0 +1,5 @@
+part;type;ni;nw;no;ns;nh;d_mm;D_mm;Di_mm;De_mm;Dw_mm;bore_mm;boss_mm;Ilo_um;Ihi_um;Olo_um;Ohi_um;Slo_um;Shi_um
+brg_prop_roller_in;roller;35;36;37;19;13;75;140;;;;45;150;20;54;-58;-0;;
+brg_prop_roller_out;roller;39;40;41;21;14;75;140;;;;45;150;20;54;-58;-0;;
+brg_prop_qj;ball;43;44;45;20;15;75;140;;;;45;150;2;30;-57;-14;;
+planet_rollers;planet;32;33;28;32;28;89.052;123;89.052;123;16.974;0;;;;;;;

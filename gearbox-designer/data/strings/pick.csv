@@ -1,0 +1,6 @@
+id;tr;en
+pick_open;Resimlerle seç;Choose by picture
+pick_close;Kapat;Close
+pick_hint;Bir resme bas, o seçilir.;Press a picture to choose it.
+pick_none;Henüz bir seçim yapılmadı.;Nothing is chosen yet.
+pick_unfit_none;Girdiğin yüke uygun değil, çünkü eksenel yük taşımaz.;Not suited to the load you entered, because it carries no axial load.

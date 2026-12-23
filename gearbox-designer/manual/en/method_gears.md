@@ -1,0 +1,109 @@
+# Sizing the gears
+
+The tooth numbers give the ratio, but not the size of a gear. The **module** sets the size. The module is the pitch diameter divided by the tooth number, and its unit is the millimetre. If the tooth number stays the same and the module doubles, the gear and its teeth also double in size.
+
+## How is the smallest module found?
+
+For every choice of tooth numbers the app tries the modules from small to large. It takes the first module that meets all strength conditions, because a larger module means a heavier gearbox. The modules it tries are the standard values of ISO 54. The first value of the list is the input {{param m_min_mm}}.
+
+The face width is found together with the module. In a parallel stage it is a certain multiple of the pinion diameter. In a planetary stage the diameter of the smaller one of sun and planet is used:
+
+{{formula study.stage1 2}}
+
+{{formula study.stage2 3}}
+
+## What is a safety factor?
+
+A safety factor is the stress the material can withstand divided by the calculated stress. If this number is 1, the part is exactly at its limit. If it is below 1, the condition is not met. The app asks for a value above 1, because the real load, material and manufacture are never exactly as in the calculation.
+
+Teeth fail in two different ways. The app checks each of them separately:
+
+| Damage | What happens? | Safety factor | Input |
+| --- | --- | --- | --- |
+| Pitting | Two tooth flanks press against each other. After millions of load cycles small pieces break out of the surface. | $S_{H}$ | {{param SH_min}} |
+| Tooth root breakage | The load bends the tooth at its root. A crack starts at the root and grows until the tooth breaks off. | $S_{F}$ | {{param SF_min}} |
+
+The two factors do not depend on the load in the same way. The contact stress grows with the square root of the load. A gear with $S_{H}$ = 1.2 reaches its limit when the load is 1.2 × 1.2 = 1.44 times as large. The tooth root stress is proportional to the load. A gear with $S_{F}$ = 1.5 reaches its limit when the load is 1.5 times as large.
+
+A safety factor is not a life or a probability. It holds only for the loads and the types of damage in the calculation.
+
+## Pitting
+
+The tangential force on a tooth is the torque divided by the pitch radius:
+
+{{formula study.stage1 1}}
+
+The contact stress follows from this force, the dimensions of the gear and several factors (ISO 6336-2:2019):
+
+{{formula study.stage1 3}}
+
+The first four factors describe the shape and the material of the teeth. The others describe how much larger the real load can be than the calculated one:
+
+| Symbol | What does it describe? |
+| --- | --- |
+| $Z_{H}$ | The curvature of the tooth flank at the point of contact |
+| $Z_{E}$ | The elasticity of the two materials |
+| $Z_{\varepsilon}$ | The number of tooth pairs that carry the load at the same time |
+| $Z_{\beta}$ | The angle of the teeth (helix angle) |
+| $K_{A}$ | The changes of the load that come from the engine and the propeller |
+| $K_{\gamma}$ | The load that is not shared equally among the planets or the power paths |
+| $K_{v}$ | The load added by vibration when the gears turn |
+| $K_{H\beta}$ | The load that is not spread evenly over the face width |
+| $K_{H\alpha}$ | The load that is not shared equally among the teeth in mesh |
+
+The safety factor is the contact stress the material withstands divided by this stress:
+
+{{formula study.stage1 4}}
+
+| Symbol | What does it describe? |
+| --- | --- |
+| $\sigma_{Hlim}$ | The contact fatigue limit of the chosen gear steel |
+| $Z_{NT}$ | How many times the load is repeated during the life |
+| $Z_{LvR}$ | The joint effect of the oil, the pitch line speed and the surface roughness |
+| $Z_{B}$, $Z_{D}$ | The moment when a single tooth pair carries the load (for the pinion and the gear) |
+
+## Tooth root breakage
+
+The app calculates the tooth root for the worst moment. At that moment the load is at the tip of the tooth:
+
+{{formula study.stage1 5}}
+
+{{formula study.stage1 6}}
+
+$Y_{FS}$ puts the shape of the tooth and the effect of the root fillet into one number. It grows as the tooth number falls. $Y_{\varepsilon}$ and $Y_{\beta}$ do the same for the tooth root as the similar factors do for the contact. $\sigma_{Flim}$ is the bending fatigue limit of the steel. This method is of the type of method C in DIN 3990-3. Some of the factors come from ISO 6336-3:2019.
+
+## What is different in a planetary stage?
+
+**The planets do not share the load exactly equally.** The share of the planet with the largest load enters the calculation through $K_{\gamma}$ (AGMA 6123-C16, Table 7).
+
+**The tooth of a planet bends both ways.** A planet tooth meshes with the sun on one side and with the ring on the other side. This is why the tooth bends both ways in every turn. This tires it more. The factor $Y_{M}$ lowers the bending limit of the planet for this reason (ISO 6336-3:2019, Annex B).
+
+**The carrier reaches between the planets.** There must be room for the posts that join the two plates of the carrier. If the module is very small, the clearance between neighbouring planets is small too. The app then skips this module and tries the next larger one:
+
+{{formula study.stage2 8}}
+
+The planet bearing also has to fit inside the planet. The app takes a module only if the planet bearing meets its conditions too: {{ref method_bearings}}.
+
+## Short-time torque
+
+The app does the same calculation once more for the short-time torque. This torque is repeated only a few times, so the material withstands a larger stress. The factors $Z_{NT}$ and $Y_{NT}$ take their static values here. The smallest safety factors asked for do not change.
+
+## Pitch line speed
+
+The pitch line speed of the teeth is compared with a published limit for aircraft gears. The limit is 200 m/s for a helical stage and 100 m/s for a spur stage (NASA RP-1152, Table 1, PDF p. 9, footnote a). A choice above this limit does not enter the ranking. This check does not calculate the lubrication or scuffing.
+
+## Reading the result
+
+These are the results of the chosen design in the T700 example:
+
+| Stage | Module | Pitting safety factor | Smallest value asked for |
+| --- | --: | --: | --: |
+| First stage | {{value study.stage1.m_n}} | {{value study.stage1.S_H}} | {{value study.stage1.S_H,min}} |
+| Planetary stage (sun and planet) | {{value study.stage2.m}} | {{value study.stage2.S_H,sp}} | {{value study.stage1.S_H,min}} |
+
+In both stages the check nearest to its limit is pitting. The tooth root has a larger strength margin.
+
+- If **pitting** is nearest to its limit, choose a stronger gear steel. You do not have to raise the module, because the app itself looks for one that is large enough.
+- If the **tooth root** is nearest to its limit, also choose a stronger steel. Choices with few teeth and a large module are stronger at the tooth root too.
+
+The assumptions of the gear calculation: {{ref app_assumptions}}. The types of damage that are not calculated: {{ref method_limits}}. If you want to calculate a single gear pair in more detail, open the page {{tool calc.gearpair}}.

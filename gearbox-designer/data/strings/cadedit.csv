@@ -1,0 +1,301 @@
+id;tr;en
+cadedit_name;%s %s;%s %s
+cadedit_none;yok;none
+cadedit_type_step;Kademe;Step
+cadedit_type_teeth;Dişler;Teeth
+cadedit_type_gear;Dişler;Teeth
+cadedit_type_bore;Delik;Bore
+cadedit_type_chamfer;Pah;Chamfer
+cadedit_type_fillet;Radyüs;Fillet
+cadedit_type_groove;Segman kanalı;Ring groove
+cadedit_type_relief;Vida boşaltması;Thread relief
+cadedit_type_keyway;Kama kanalı;Keyway
+cadedit_type_cross_hole;Çapraz delik;Cross hole
+cadedit_type_centre_hole;Punta deliği;Centre hole
+cadedit_type_spline;Kamalı mil oturması;Spline seat
+cadedit_type_hub;Göbek;Hub
+cadedit_type_rim;Jant;Rim
+cadedit_type_web;Perde;Web
+cadedit_type_holes;Hafifletme delikleri;Lightening holes
+cadedit_at_start;%s, başı;%s, its start
+cadedit_at_end;%s, sonu;%s, its end
+cadedit_at;%s, %s mm içeride;%s, %s mm in
+cadedit_part_start;Parçanın başı;Start of the part
+cadedit_part_end;Parçanın sonu;End of the part
+cadedit_size_step;Ø%s × %s mm;Ø%s × %s mm
+cadedit_size_teeth;Ø%s × %s mm;Ø%s × %s mm
+cadedit_size_gear;Ø%s × %s mm;Ø%s × %s mm
+cadedit_size_bore;Ø%s mm;Ø%s mm
+cadedit_size_chamfer;%s mm × 45°;%s mm × 45°
+cadedit_size_fillet;R%s mm;R%s mm
+cadedit_size_groove;Ø%s × %s mm;Ø%s × %s mm
+cadedit_size_relief;P %s, Ø%s × %s mm;P %s, Ø%s × %s mm
+cadedit_size_keyway;%s × %s × %s mm;%s × %s × %s mm
+cadedit_size_hub_keyway;%s × %s mm;%s × %s mm
+cadedit_size_cross_hole;Ø%s mm, %s duvar;Ø%s mm, walls: %s
+cadedit_size_centre_hole;Ø%s / Ø%s, derinlik %s mm;Ø%s / Ø%s, %s mm deep
+cadedit_size_spline;m %s, %s diş, %s mm;m %s, %s teeth, %s mm
+cadedit_size_hub;Ø%s × %s mm;Ø%s × %s mm
+cadedit_size_rim;%s mm;%s mm
+cadedit_size_web;%s mm;%s mm
+cadedit_size_holes;%s × Ø%s mm, daire Ø%s mm;%s × Ø%s mm on Ø%s mm
+cadedit_f_on;Üzerinde olduğu kademe;Step it sits on
+cadedit_f_side;Ucu;End
+cadedit_f_form;Biçimi;Form
+cadedit_side_start;Başı;Start
+cadedit_side_end;Sonu;End
+cadedit_form_A;A: yuvarlak uçlu;A: round ends
+cadedit_form_B;B: düz uçlu;B: square ends
+cadedit_f_step_d;Çap;Diameter
+cadedit_f_step_L;Boy;Length
+cadedit_f_teeth_d;Diş ucu çapı;Tip diameter
+cadedit_f_teeth_L;Diş genişliği;Face width
+cadedit_f_gear_d;Diş ucu çapı;Tip diameter
+cadedit_f_gear_L;Diş genişliği;Face width
+cadedit_f_bore_d;Çap;Diameter
+cadedit_f_chamfer_c;Pah boyu;Size
+cadedit_f_fillet_r;Yarıçap;Radius
+cadedit_f_groove_z;Kademe başından uzaklık;Distance from step start
+cadedit_f_groove_d;Kanal dibi çapı;Groove diameter
+cadedit_f_groove_L;Kanal genişliği;Groove width
+cadedit_f_relief_p;Vida hatvesi;Pitch of the thread
+cadedit_f_relief_d;Boşaltma çapı;Relief diameter
+cadedit_f_relief_L;Boşaltma genişliği;Relief width
+cadedit_f_relief_r;Dip yarıçapı;Root radius
+cadedit_f_keyway_z;Kademe başından uzaklık;Distance from step start
+cadedit_f_keyway_L;Kanal boyu;Length
+cadedit_f_keyway_b;Kanal genişliği;Width
+cadedit_f_keyway_t;Kanal derinliği;Depth
+cadedit_f_keyway_a;Eksen etrafındaki açı;Angle about the axis
+cadedit_f_cross_hole_z;Kademe başından uzaklık;Distance from step start
+cadedit_f_cross_hole_d;Çap;Diameter
+cadedit_f_cross_hole_n;Delinen duvar sayısı;Walls drilled through
+cadedit_f_cross_hole_a;Eksen etrafındaki açı;Angle about the axis
+cadedit_f_centre_hole_d;Kılavuz delik çapı;Pilot diameter
+cadedit_f_centre_hole_d2;Koni çapı;Cone diameter
+cadedit_f_centre_hole_t;Derinlik;Depth
+cadedit_f_spline_z;Kademe başından uzaklık;Distance from step start
+cadedit_f_spline_L;Boy;Length
+cadedit_f_spline_m;Modül;Module
+cadedit_f_spline_n;Diş sayısı;Number of teeth
+cadedit_f_hub_d;Çap;Diameter
+cadedit_f_hub_L;Boy;Length
+cadedit_f_rim_t;Diş dibi altındaki kalınlık;Thickness below the teeth
+cadedit_f_web_t;Kalınlık;Thickness
+cadedit_f_holes_n;Delik sayısı;Number of holes
+cadedit_f_holes_d;Delik çapı;Hole diameter
+cadedit_f_holes_d2;Delik dairesinin çapı;Diameter of the hole circle
+cadedit_f_holes_a;İlk deliğin açısı;Angle of the first hole
+cadedit_seat_bearing_seat_shaft;Rulman yatağı;The bearing seat
+cadedit_seat_seat;Dişli oturması;The gear seat
+cadedit_seat_spline_seat;Kamalı göbek oturması;The spline seat
+cadedit_seat_pin_seat;Taşıyıcıdaki pim yuvası;The pin seat in the carrier
+cadedit_seat_raceway;Yuvarlanma yolu;The raceway
+cadedit_departs;Bu parça tasarımdakinden farklı. Kütlesi %s kg, fark %s kg (tasarımda %s kg). Değişen çaplar: %s.;This part differs from the design. Its mass is %s kg, a difference of %s kg (%s kg in the design). Diameters changed: %s.
+cadedit_no_diameters;yok;none
+cadedit_edit_left_out;%s: düzenlediğin listeden parça çıkmıyor. Bu yüzden tasarımın parçası kullanıldı. Parça düzenleyicide kırmızı öğeleri düzelt.;%s: your list makes no part. The part of the design was used instead. Correct the red items in the part editor.
+cadedit_edit_outdated;%s: sen düzenledikten sonra tasarım değişti. Parça düzenleyicide listeye yeniden bak ya da tasarıma dön.;%s: the design has changed since you edited this part. Look at its list again in the part editor, or go back to the design.
+cadedit_w_value_msg;%s boş ya da sıfırdan büyük değil. Bu ölçü olmadan parça çizilemez.;%s is blank or not above zero. The part cannot be drawn without this size.
+cadedit_w_value_action;%s için sıfırdan büyük bir değer gir.;Enter a value above zero for: %s.
+cadedit_w_value_zero_msg;%s boş ya da sıfırın altında. İşlemin yeri belli olmuyor.;%s is blank or below zero. The place of the operation is not known.
+cadedit_w_value_zero_action;%s için sıfır ya da daha büyük bir değer gir.;Enter zero or a larger value for: %s.
+cadedit_w_value_any_msg;%s boş. İşlemin hangi yana baktığı belli olmuyor.;%s is blank. The side the operation faces is not known.
+cadedit_w_value_any_action;%s için 0° ile 360° arasında bir değer gir.;Enter a value between 0° and 360° for: %s.
+cadedit_w_number_cross_hole_msg;%s 1 ya da 2 olmalı. Girilen değer %s.;%s must be 1 or 2. The value entered is %s.
+cadedit_w_number_cross_hole_action;%s: tek duvar için 1, karşılıklı iki duvar için 2 gir.;%s: enter 1 for one wall, 2 for both walls.
+cadedit_w_number_holes_msg;%s en az 2 olan bir tam sayı olmalı. Girilen değer %s.;%s must be a whole number of at least 2. The value entered is %s.
+cadedit_w_number_holes_action;%s: 2 ya da daha büyük bir tam sayı gir.;%s: enter a whole number of 2 or more.
+cadedit_w_number_spline_msg;%s en az 3 olan bir tam sayı olmalı. Girilen değer %s.;%s must be a whole number of at least 3. The value entered is %s.
+cadedit_w_number_spline_action;%s: 3 ya da daha büyük bir tam sayı gir.;%s: enter a whole number of 3 or more.
+cadedit_w_no_step_msg;Parçanın hiç kademesi yok. Ortada çizilecek bir gövde kalmadı.;The part has no step. No body is left to draw.
+cadedit_w_no_step_action;En az bir kademe ekle ya da geri al.;Add at least one step, or undo.
+cadedit_w_no_bore_msg;Dişlinin deliği yok. Dişli mile takılamaz.;The gear has no bore. It cannot go on its shaft.
+cadedit_w_no_bore_action;Bir delik ekle.;Add a bore.
+cadedit_w_no_host_msg;Bu işlemin üzerinde durduğu kademe artık yok. İşlemin yeri belli olmuyor.;The step under this operation is gone. The operation has no place.
+cadedit_w_no_host_action;Üzerinde olduğu kademeyi seç ya da işlemi sil.;Choose the step it sits on, or delete the operation.
+cadedit_w_no_side_msg;İşlemin hangi uçta olduğu seçilmemiş.;The end of this operation is not chosen.
+cadedit_w_no_side_action;Ucunu seç: başı ya da sonu.;Choose its end: the start or the end.
+cadedit_w_twice_msg;Aynı yerde bu türden bir öğe daha var. İkisi birden uygulanamaz.;There is another item of this kind in the same place. The two cannot both be made.
+cadedit_w_twice_action;İkisinden birini sil ya da başka bir uca al.;Delete one of them, or move it to another end.
+cadedit_w_no_edge_msg;Burada pah kırılacak dış kenar yok. Yandaki kademe daha büyük ya da aynı çapta.;There is no outer edge to chamfer here. The step beside it is larger or of the same diameter.
+cadedit_w_no_edge_action;Pahı diğer uca ya da büyük kademeye al.;Move the chamfer to the other end, or to the larger step.
+cadedit_w_no_root_msg;Burada radyüs verilecek iç köşe yok. Radyüs, çapın büyüdüğü yere konur.;There is no inner corner for a fillet here. A fillet goes where the diameter grows.
+cadedit_w_no_root_action;Radyüsü çapın büyüdüğü uca al ya da sil.;Move the fillet to the end where the diameter grows, or delete it.
+cadedit_w_chamfer_high_msg;%s mm’lik pah buraya sığmıyor. Buradaki yüzey %s mm.;A chamfer of %s mm does not fit here. The face is %s mm high.
+cadedit_w_chamfer_high_action;Pahı %s mm’nin altına düşür.;Reduce the chamfer to less than %s mm.
+cadedit_w_fillet_high_msg;%s mm’lik radyüs buraya sığmıyor. İki çap arasındaki basamak %s mm.;A fillet of %s mm does not fit here. The step between the two diameters is %s mm high.
+cadedit_w_fillet_high_action;Radyüsü %s mm’nin altına düşür ya da büyük kademenin çapını artır.;Reduce the fillet to less than %s mm, or increase the diameter of the larger step.
+cadedit_w_fillet_at_teeth_msg;Dişlerin yanına radyüs konamaz. Radyüs diş boşluklarını doldurur.;A fillet cannot stand beside the teeth. It would fill the spaces between them.
+cadedit_w_fillet_at_teeth_action;Radyüsü sil.;Delete the fillet.
+cadedit_w_fillet_in_relief_msg;Bu köşede vida boşaltması var. Bu yüzden radyüs uygulanmıyor, boşaltmanın kendi dip yarıçapı geçerli.;There is a thread relief in this corner. The fillet is not applied, because the relief has a root radius of its own.
+cadedit_w_fillet_in_relief_action;Bir şey yapman gerekmez. İstersen radyüsü sil.;Nothing needs to be done. You can delete the fillet.
+cadedit_w_step_short_msg;Kademe kısa kaldı. Boyu %s mm, uçlarındaki işlemler ise %s mm yer istiyor.;The step is too short. It is %s mm long, and the operations at its ends need %s mm.
+cadedit_w_step_short_action;Kademeyi uzat, en az %s mm olmalı. Ya da uçlarındaki pahı, radyüsü ve boşaltmayı küçült.;Make the step at least %s mm long. Or reduce the chamfer, fillet or relief at its ends.
+cadedit_w_outside_msg;İşlem kademenin dışına taşıyor. Şimdi %s–%s mm arasında duruyor. Kullanılabilir yer %s–%s mm arasında.;The operation reaches beyond its step. It lies from %s to %s mm, and the room is from %s to %s mm.
+cadedit_w_outside_action;İşlem %s mm, yer %s mm. İşlemi %s–%s mm arasında kalacak biçimde kaydır ya da kısalt. Kademeyi uzatman da olur.;The operation is %s mm long and the room %s mm. Move or shorten it so that it stays between %s and %s mm. You can also lengthen the step.
+cadedit_w_overlap_msg;İşlem başka bir işlemle üst üste geliyor: %s, %s–%s mm arasında.;The operation overlaps another one: %s, from %s to %s mm.
+cadedit_w_overlap_action;%s için ayrılan %s–%s mm aralığından uzaklaştır. Kama kanalı ile delik ayrı açılara da konabilir.;To clear %s, move it out of the range from %s to %s mm. A keyway and a hole can also stand at different angles.
+cadedit_w_close_msg;%s çok yakın. Arada %s mm malzeme kalıyor. Bu ince yer işlenirken ya da yük altında kırılabilir.;%s is very close. Only %s mm of material is left between them. This thin place can break during machining or under load.
+cadedit_w_close_action;Aradaki uzaklığı artır, en az %s mm olmalı.;Increase the distance between them to at least %s mm.
+cadedit_w_cut_shallow_msg;Kanal malzemeye girmiyor. Dip çapı %s mm, kademenin çapı %s mm.;The groove cuts nothing. Its bottom is %s mm in diameter and the step %s mm.
+cadedit_w_cut_shallow_action;Dip çapını %s mm’nin altına düşür.;Reduce the diameter at the bottom to less than %s mm.
+cadedit_w_keyway_short_msg;Yuvarlak uçlu kama kanalı %s mm boyunda, ama %s mm genişliğinde. Yuvarlak uçlar bu boya sığmaz.;The keyway with round ends is %s mm long but %s mm wide. The round ends do not fit in this length.
+cadedit_w_keyway_short_action;Kanalı en az %s mm boyunda yap. Ya da düz uçlu biçimi seç.;Make the keyway at least %s mm long. Or choose the form with square ends.
+cadedit_w_keyway_large_msg;%s × %s mm’lik kama kanalı Ø%s mm’lik kademeye sığmıyor.;A keyway of %s × %s mm does not fit on a step of Ø%s mm.
+cadedit_w_keyway_large_action;Kanalın genişliğini ve derinliğini Ø%s mm’lik kademeye göre küçült.;Reduce the width and the depth of the keyway to suit Ø%s mm.
+cadedit_w_bore_through_msg;Ø%s mm’lik delik burada dışarı çıkıyor. En ince yer Ø%s mm.;The bore of Ø%s mm comes out here. The thinnest place is Ø%s mm.
+cadedit_w_bore_through_action;Deliği küçült, en çok Ø%s mm olabilir. Ya da buradaki çapı artır.;Reduce the bore to at most Ø%s mm. Or increase the diameter here.
+cadedit_w_wall_step_msg;Deliğin çevresinde %s mm et kalıyor, en az %s mm gerekir. İnce et yük altında ezilir ya da çatlar.;%s mm of wall is left round the bore, and at least %s mm is needed. A thin wall gives way or cracks under load.
+cadedit_w_wall_step_action;Deliği küçült, en çok Ø%s mm olabilir. Ya da kademenin çapını artır.;Reduce the bore to at most Ø%s mm. Or increase the diameter of the step.
+cadedit_w_wall_teeth_msg;Diş dibi ile delik arasında %s mm et kalıyor, en az %s mm gerekir. İnce et yük altında ezilir ya da çatlar.;%s mm of wall is left between the tooth roots and the bore, and at least %s mm is needed. A thin wall gives way or cracks under load.
+cadedit_w_wall_teeth_action;Deliği küçült, en çok Ø%s mm olabilir. Dişler tasarımdan gelir, burada değişmez.;Reduce the bore to at most Ø%s mm. The teeth come from the design and do not change here.
+cadedit_w_wall_cut_msg;Kanal dibi ile delik arasında %s mm et kalıyor, en az %s mm gerekir. İnce et yük altında ezilir ya da çatlar.;%s mm of wall is left between the bottom of the groove and the bore, and at least %s mm is needed. A thin wall gives way or cracks under load.
+cadedit_w_wall_cut_action;Deliği küçült, en çok Ø%s mm olabilir. Ya da kanalı daha sığ yap.;Reduce the bore to at most Ø%s mm. Or make the groove less deep.
+cadedit_w_wall_keyway_msg;Kama kanalının dibi ile delik arasında %s mm et kalıyor, en az %s mm gerekir. İnce et yük altında ezilir ya da çatlar.;%s mm of wall is left between the bottom of the keyway and the bore, and at least %s mm is needed. A thin wall gives way or cracks under load.
+cadedit_w_wall_keyway_action;Deliği küçült, en çok Ø%s mm olabilir. Ya da kademenin çapını artır.;Reduce the bore to at most Ø%s mm. Or increase the diameter of the step.
+cadedit_w_wall_spline_msg;Kamalı mil dişlerinin dibi ile delik arasında %s mm et kalıyor, en az %s mm gerekir. İnce et yük altında ezilir ya da çatlar.;%s mm of wall is left between the roots of the spline and the bore, and at least %s mm is needed. A thin wall gives way or cracks under load.
+cadedit_w_wall_spline_action;Deliği küçült, en çok Ø%s mm olabilir. Ya da modülü küçült, diş sayısını artır.;Reduce the bore to at most Ø%s mm. Or take a smaller module with more teeth.
+cadedit_w_hole_wide_msg;Ø%s mm’lik delik Ø%s mm’lik kademeyi ikiye ayırıyor.;A hole of Ø%s mm cuts the step of Ø%s mm in two.
+cadedit_w_hole_wide_action;Deliği küçült, en çok Ø%s mm olabilir.;Reduce the hole to at most Ø%s mm.
+cadedit_w_hole_large_msg;Ø%s mm’lik delik Ø%s mm’lik kademe için büyük. Çapın dörtte birini aşan delik mili belirgin zayıflatır.;A hole of Ø%s mm is large for a step of Ø%s mm. A hole of more than a quarter of the diameter weakens the shaft clearly.
+cadedit_w_hole_large_action;Deliği küçült, en çok Ø%s mm olabilir. Ya da kademenin çapını artır.;Reduce the hole to at most Ø%s mm. Or increase the diameter of the step.
+cadedit_w_key_range_msg;Ø%s mm için standart kama yok. Tablo 6 mm’nin üstünden 500 mm’ye kadar gider (DIN 6885-1).;There is no standard key for Ø%s mm. The table runs from above 6 mm to 500 mm (DIN 6885-1).
+cadedit_w_key_range_action;Kama kanalını, çapı bu aralıkta olan bir kademeye al.;Move the keyway to a step with a diameter in this range.
+cadedit_w_key_table_msg;Bu kanala standart kama uymaz. Ø%s mm’de kanal %s mm geniş, %s mm derin olur (DIN 6885-1). Girilen: %s ve %s mm.;A standard key does not fit this keyway. For Ø%s mm it is %s mm wide and %s mm deep (DIN 6885-1). Entered: %s and %s mm.
+cadedit_w_key_table_action;Genişliği %s mm, derinliği %s mm yap.;Set the width to %s mm and the depth to %s mm.
+cadedit_w_key_table_hub_msg;Bu kanala standart kama uymaz. Ø%s mm’lik delikte kanal %s mm geniş, %s mm derin olur (DIN 6885-1). Girilen: %s ve %s mm.;A standard key does not fit this keyway. In a bore of Ø%s mm it is %s mm wide and %s mm deep (DIN 6885-1). Entered: %s and %s mm.
+cadedit_w_key_table_hub_action;Genişliği %s mm, derinliği %s mm yap.;Set the width to %s mm and the depth to %s mm.
+cadedit_w_spline_size_msg;Kamalı mil dişleri kademeye oturmuyor. Dişlerin dış çapı %s mm, kademe Ø%s mm. Dış çap, modülün diş sayısının bir fazlasıyla çarpımıdır (ISO 4156-1).;The spline does not match its step. Its outer diameter is %s mm and the step is Ø%s mm. The outer diameter is the module times one more than the number of teeth (ISO 4156-1).
+cadedit_w_spline_size_action;Diş sayısını %s yap ya da kademeyi Ø%s mm’ye getir.;Set the number of teeth to %s, or the step to Ø%s mm.
+cadedit_w_length_msg;Parçanın boyu değişti: %s mm, tasarımda %s mm. Montajda yanındaki parçalar yerinden oynar.;The length of the part has changed: %s mm, and %s mm in the design. The parts beside it in the assembly move.
+cadedit_w_length_action;Bilerek yapmadıysan toplam boyu yeniden %s mm yap.;Unless you meant it, set the whole length back to %s mm.
+cadedit_w_no_shoulder_msg;Burada vida boşaltması için omuz yok. Boşaltma, çapın büyüdüğü yere konur.;There is no shoulder for a thread relief here. A relief goes where the diameter grows.
+cadedit_w_no_shoulder_action;Boşaltmayı çapın büyüdüğü uca al.;Move the relief to the end where the diameter grows.
+cadedit_w_relief_shape_msg;Bu ölçülerle boşaltma çizilemiyor: çap %s mm, genişlik %s mm, dip yarıçapı %s mm.;No relief can be drawn with these sizes: diameter %s mm, width %s mm, root radius %s mm.
+cadedit_w_relief_shape_action;Genişlik en az %s mm, dip yarıçapı en çok %s mm olmalı.;The width must be at least %s mm and the root radius at most %s mm.
+cadedit_w_pitch_unknown_msg;%s mm’lik vida hatvesi tabloda yok (ISO 4755). Bu yüzden boşaltmanın ölçüleri kontrol edilmedi.;A thread pitch of %s mm is not in the table (ISO 4755). The sizes of the relief were therefore not checked.
+cadedit_w_pitch_unknown_action;%s ile %s mm arasındaki standart hatvelerden birini gir.;Enter one of the standard pitches from %s to %s mm.
+cadedit_w_relief_table_msg;Boşaltma standart ölçüde değil: hatve %s mm, Ø%s mm (ISO 4755). Vida açan takım omuza çarpabilir ya da kesit gereksiz yere zayıflar.;The relief is not of the standard size: pitch %s mm, Ø%s mm (ISO 4755). The threading tool may hit the shoulder, or the section is weaker than it needs to be.
+cadedit_w_relief_table_action;Çapı %s mm yap. Genişlik en çok %s mm, düz kısım en az %s mm, dip yarıçapı %s mm olmalı.;Set the diameter to %s mm. The width must be at most %s mm, the flat part at least %s mm and the root radius %s mm.
+cadedit_w_centre_in_bore_msg;Milin ortasında Ø%s mm’lik delik var. Punta deliğine yer yok.;The shaft has a bore of Ø%s mm in its middle. There is no room for a centre hole.
+cadedit_w_centre_in_bore_action;Punta deliğini sil. Delikli mil tornada kendi deliğinin ağzından tutulur.;Delete the centre hole. In the lathe a hollow shaft is held at the mouth of its own bore.
+cadedit_w_centre_shape_msg;Bu ölçülerle punta deliği açılamaz: kılavuz %s mm, koni %s mm, derinlik %s mm.;No centre hole can be made with these sizes: pilot %s mm, cone %s mm, depth %s mm.
+cadedit_w_centre_shape_action;Koni kılavuzdan büyük, Ø%s mm’den küçük olmalı. Derinlik en az %s mm olmalı.;The cone must be larger than the pilot and smaller than Ø%s mm. The depth must be at least %s mm.
+cadedit_w_centre_unknown_msg;%s mm’lik kılavuz için standart punta matkabı yok (IS 2473, ISO 866).;There is no standard centre drill with a pilot of %s mm (IS 2473, ISO 866).
+cadedit_w_centre_unknown_action;Şu ölçülerden birini gir: %s mm.;Enter one of these sizes: %s mm.
+cadedit_w_centre_table_msg;%s mm’lik punta matkabı bu deliği açmaz. Koninin çapı ya da derinlik tablodakinden farklı (IS 2473, A tipi).;A centre drill of %s mm does not make this hole. The cone diameter or the depth differs from the table (IS 2473, type A).
+cadedit_w_centre_table_action;Koni çapını %s mm, derinliği en az %s mm yap.;Set the cone diameter to %s mm and the depth to at least %s mm.
+cadedit_w_centre_size_msg;Ø%s mm’lik iş için önerilen kılavuz çapı %s mm (IS 2473, Ek A).;The pilot diameter suggested for work of Ø%s mm is %s mm (IS 2473, Appendix A).
+cadedit_w_centre_size_action;İstersen kılavuz çapını %s mm yap. Bu yalnız bir öneri.;You can set the pilot diameter to %s mm. This is only a suggestion.
+cadedit_w_ring_none_msg;Ø%s mm için standart segman yok (DIN 471). Segman kanala oturmaz.;There is no standard retaining ring for Ø%s mm (DIN 471). A ring would not sit in the groove.
+cadedit_w_ring_none_action;Kademeyi en yakın segman çaplarından birine getir: %s mm.;Set the step to one of the nearest ring sizes: %s mm.
+cadedit_w_ring_table_msg;Bu kanala Ø%s mm’lik standart segman oturmaz (DIN 471). Girilen dip çapı %s mm, genişlik %s mm.;The standard ring for Ø%s mm does not sit in this groove (DIN 471). Entered: bottom diameter %s mm, width %s mm.
+cadedit_w_ring_table_action;Dip çapını %s mm, genişliği %s mm yap.;Set the bottom diameter to %s mm and the width to %s mm.
+cadedit_w_ring_edge_msg;Kanal uca çok yakın. Arada %s mm kalıyor, en az %s mm gerekir (DIN 471). Segman yüklenince bu kenar kopabilir.;The groove is too close to the end: %s mm is left, and at least %s mm is needed (DIN 471). The edge can break off when the ring is loaded.
+cadedit_w_ring_edge_action;Kanalı uçtan en az %s mm içeri al.;Move the groove at least %s mm in from the end.
+cadedit_w_teeth_moved_msg;Dişler yerinden oynadı. Şimdi z = %s mm’de başlıyor, tasarımda %s mm’de. Bu yüzden karşı dişliyle tam karşılaşmaz.;The teeth have moved. They start at z = %s mm now, and at %s mm in the design. They no longer stand opposite the other gear.
+cadedit_w_teeth_moved_action;Dişlerden önceki kademelerin toplam boyunu %s mm değiştir. Artı uzatır, eksi kısaltır.;Change the total length of the steps before the teeth by %s mm. Plus makes them longer, minus shorter.
+cadedit_w_seat_off_msg;%s ortada kaldı. Yeri z = %s–%s mm arası, çapı Ø%s mm. Bu aralık artık tek bir kademede değil.;%s has lost its step. Its place is z = %s to %s mm with Ø%s mm. This range no longer lies on one step.
+cadedit_w_seat_off_action;Kademelerin boyunu değiştir. z = %s–%s mm arası tek bir Ø%s mm kademede kalmalı.;Change the lengths of the steps. z = %s to %s mm must lie on one step of Ø%s mm.
+cadedit_w_seat_size_msg;%s (z = %s–%s mm) tasarımda Ø%s mm, şimdi Ø%s mm. Oraya takılan parça uymaz.;%s (z = %s to %s mm) is Ø%s mm in the design and Ø%s mm now. The part that goes there does not fit.
+cadedit_w_seat_size_action;Çapı Ø%s mm’ye geri getir ya da oraya takılan parçayı yeni çapa göre seç.;Set the diameter back to Ø%s mm, or select the part that goes there for the new diameter.
+cadedit_w_cut_in_seat_msg;İşlem bir oturma yüzeyini kesiyor. %s: z = %s–%s mm. Oraya takılan parçanın oturduğu yüzey azalır.;The operation cuts into a seat. %s: z = %s to %s mm. The part that goes there loses some of its support.
+cadedit_w_cut_in_seat_action;İşlemi bu aralığın dışına al.;Move the operation out of this range.
+cadedit_w_hole_in_race_msg;Delik makaraların ya da yağ filminin yoluna açılıyor. %s: z = %s–%s mm. Yağ deliği için bu olağandır.;The hole opens in the path of the rollers or of the oil film. %s: z = %s to %s mm. That is usual for an oil hole.
+cadedit_w_hole_in_race_action;Deliğin açısını, yükün binmediği yana bakacak biçimde seç.;Choose the angle of the hole so that it faces the side without load.
+cadedit_w_fillet_at_bearing_msg;Rulmanın yanındaki radyüs %s mm, en çok %s mm olmalı. Büyük radyüste rulman omza dayanamaz.;The fillet beside the bearing is %s mm, and at most %s mm is allowed. With a larger one the bearing does not reach the shoulder.
+cadedit_w_fillet_at_bearing_action;Radyüsü küçült, en çok %s mm olabilir.;Reduce the fillet to at most %s mm.
+cadedit_w_strength_msg;Parça burada tasarımda kontrol edilenden zayıf. Şimdi dış çap %s mm, iç çap %s mm. Tasarımın dayanımı %s ve %s mm ile kontrol edildi.;The part is weaker here than the one the design checked. It is %s mm outside and %s mm inside now. The design was checked with %s and %s mm.
+cadedit_w_strength_action;Dayanımı yeniden kontrol et. Hesap sayfasında dış çapı %s mm, iç çapı %s mm gir. Çapı artırman da olur.;Check the strength again. Enter the outer diameter %s mm and the inner %s mm on the calculation page. You can also increase the diameter.
+cadedit_w_strength_bore_msg;Delik büyüdü ve parça zayıfladı. İç çap %s mm. Tasarımın dayanımı %s mm ile kontrol edildi.;The bore has grown and the part is weaker. It is %s mm inside. The design was checked with %s mm.
+cadedit_w_strength_bore_action;Dayanımı yeniden kontrol et. Hesap sayfasında dış çapı %s mm, iç çapı %s mm gir. Deliği küçültmen de olur.;Check the strength again. Enter the outer diameter %s mm and the inner %s mm on the calculation page. You can also reduce the bore.
+cadedit_w_strength_hole_msg;Tasarımın dayanımı bu delik olmadan kontrol edildi. Çapraz deliğin kenarında gerilme artar. Yorulma çatlağı oradan başlayabilir.;The design was checked without this hole. The stress rises at the edge of a cross hole. A fatigue crack can start there.
+cadedit_w_strength_hole_action;Dayanımı yeniden kontrol et. Hesap sayfasında dış çapı %s mm, iç çapı %s mm gir. Çentik katsayılarını deliğe göre seç.;Check the strength again. Enter the outer diameter %s mm and the inner %s mm on the calculation page. Choose the notch factors for a hole.
+cadedit_w_bore_in_teeth_msg;Ø%s mm’lik delik diş dibine (Ø%s mm) ulaşıyor. Dişler gövdeden ayrılır.;The bore of Ø%s mm reaches the tooth roots (Ø%s mm). The teeth come off the gear.
+cadedit_w_bore_in_teeth_action;Deliği küçült, en çok Ø%s mm olabilir.;Reduce the bore to at most Ø%s mm.
+cadedit_w_web_alone_msg;Perde iki yanından tutulmuyor. Perde, göbek ile jantı birleştiren ince disktir. Bu yüzden ikisi de gerekir.;The web is not held on both sides. A web is the thin disc that joins the hub and the rim. Both are therefore needed.
+cadedit_w_web_alone_action;Eksik olanı ekle ya da perdeyi sil.;Add the one that is missing, or delete the web.
+cadedit_w_web_wide_msg;Perde %s mm, dişler %s mm geniş. Perde dişlerden geniş olamaz.;The web is %s mm and the teeth %s mm wide. The web cannot be wider than the teeth.
+cadedit_w_web_wide_action;Perdeyi incelt, en çok %s mm olabilir.;Reduce the web to at most %s mm.
+cadedit_w_web_thin_msg;Perde %s mm, dişler %s mm geniş. Bu kadar ince perde yük altında esner, dişler eğri basar.;The web is %s mm and the teeth %s mm wide. A web this thin bends under load, and the teeth do not touch evenly.
+cadedit_w_web_thin_action;Perdeyi kalınlaştır, en az %s mm olmalı.;Increase the web to at least %s mm.
+cadedit_w_rim_thin_msg;Jant ince. Kalınlığı %s mm, diş yüksekliği %s mm, oran %s. İnce jantta bir çatlak dişi değil jantı koparır (NASA/TM-2001-211073).;The rim is thin. It is %s mm and the teeth are %s mm high, a ratio of %s. In a thin rim a crack breaks the rim and not just a tooth (NASA/TM-2001-211073).
+cadedit_w_rim_thin_action;Jantı kalınlaştır, en az %s mm olmalı.;Increase the rim to at least %s mm.
+cadedit_w_rim_unused_msg;Perde olmadan jantın bir etkisi yok. Dişli dolu bir disk.;Without a web the rim has no effect. The gear is a solid disc.
+cadedit_w_rim_unused_action;Hafifletmek istiyorsan bir perde ekle. İstemiyorsan jantı sil.;Add a web to make the gear lighter. Otherwise delete the rim.
+cadedit_w_hub_in_bore_msg;Göbekte et kalmıyor. Göbek Ø%s mm, delik Ø%s mm.;No wall is left in the hub. The hub is Ø%s mm and the bore Ø%s mm.
+cadedit_w_hub_in_bore_action;Göbeği büyüt, en az Ø%s mm olmalı.;Increase the hub to at least Ø%s mm.
+cadedit_w_hub_in_rim_msg;Göbek ile jant arasında yer kalmıyor. Göbek Ø%s mm, jantın içi Ø%s mm.;No room is left between the hub and the rim. The hub is Ø%s mm and the inside of the rim Ø%s mm.
+cadedit_w_hub_in_rim_action;Göbeği Ø%s mm’nin altına düşür ya da jantı incelt.;Reduce the hub to less than Ø%s mm, or make the rim thinner.
+cadedit_w_hub_thin_msg;Göbek ince: Ø%s mm, delik Ø%s mm. İnce göbek milin üzerinde açılabilir.;The hub is thin: Ø%s mm on a bore of Ø%s mm. A thin hub can open on its shaft.
+cadedit_w_hub_thin_action;Göbeği büyüt, en az Ø%s mm olmalı.;Increase the hub to at least Ø%s mm.
+cadedit_w_holes_need_web_msg;Hafifletme delikleri perdeye açılır. Bu dişlide perde yok.;Lightening holes go through a web. This gear has none.
+cadedit_w_holes_need_web_action;Önce bir perde ekle ya da delikleri sil.;Add a web first, or delete the holes.
+cadedit_w_holes_break_msg;Delikler sığmıyor. Ø%s mm’lik %s delik birbirine, göbeğe (Ø%s mm) ya da janta (Ø%s mm) giriyor.;The holes do not fit. Holes of Ø%s mm, %s of them, run into each other, the hub (Ø%s mm) or the rim (Ø%s mm).
+cadedit_w_holes_break_action;Delikleri küçült, en çok Ø%s mm olabilir. Dairelerini Ø%s mm yap. Sayılarını azaltman da yardımcı olur.;Reduce the holes to at most Ø%s mm. Set their circle to Ø%s mm. Taking fewer holes also helps.
+cadedit_w_holes_close_msg;Deliklerin yanında %s mm malzeme kalıyor, en az %s mm gerekir. İnce köprüler yükü taşıyamaz.;%s mm of material is left beside the holes, and at least %s mm is needed. Thin bridges cannot carry the load.
+cadedit_w_holes_close_action;Delikleri küçült, en çok Ø%s mm olabilir. Dairelerini Ø%s mm yap. Sayılarını azaltman da yardımcı olur.;Reduce the holes to at most Ø%s mm. Set their circle to Ø%s mm. Taking fewer holes also helps.
+cadedit_w_keyway_in_hub_msg;%s × %s mm’lik kama kanalı göbekten (Ø%s mm) dışarı çıkıyor.;A keyway of %s × %s mm breaks out of the hub (Ø%s mm).
+cadedit_w_keyway_in_hub_action;Göbeği büyüt, en az Ø%s mm olmalı. Ya da kanalı küçült.;Increase the hub to at least Ø%s mm. Or reduce the keyway.
+cadedit_w_wall_hub_key_msg;Kama kanalının üstünde %s mm et kalıyor, en az %s mm gerekir. Göbek kanalın köşesinden çatlayabilir.;%s mm of wall is left over the keyway, and at least %s mm is needed. The hub can crack from the corner of the keyway.
+cadedit_w_wall_hub_key_action;Göbeği büyüt, en az Ø%s mm olmalı.;Increase the hub to at least Ø%s mm.
+cadedit_w_keyway_in_race_msg;Bu deliğin içinde makaralar ya da yağ filmi çalışır. Kama kanalı bu yolu keser.;Rollers or an oil film run in this bore. A keyway cuts their path.
+cadedit_w_keyway_in_race_action;Kama kanalını sil.;Delete the keyway.
+cadedit_w_bore_size_gear_bore_msg;Dişli kendi miline uymaz. Delik Ø%s mm, tasarımda Ø%s mm.;The gear does not fit its shaft. The bore is Ø%s mm, and Ø%s mm in the design.
+cadedit_w_bore_size_gear_bore_action;Deliği Ø%s mm’ye geri getir ya da milin oradaki kademesini de değiştir.;Set the bore back to Ø%s mm, or change the step of the shaft there as well.
+cadedit_w_bore_size_raceway_msg;Planetin rulmanı ya da kaymalı yatağı bu çap için hesaplanmadı. Delik Ø%s mm, tasarımda Ø%s mm.;The bearing of the planet was not calculated for this diameter. The bore is Ø%s mm, and Ø%s mm in the design.
+cadedit_w_bore_size_raceway_action;Deliği Ø%s mm’ye geri getir.;Set the bore back to Ø%s mm.
+cadedit_w_strength_rim_msg;Dişlerin altında %s mm malzeme kalıyor, tasarımda %s mm. İnce jantta diş dibi daha çok zorlanır. Bu durum kontrol edilmedi.;%s mm of material is left below the teeth, and %s mm in the design. The tooth roots are stressed more on a thin rim. That was not checked.
+cadedit_w_strength_rim_action;Dayanımı yeniden kontrol et. Hesap sayfasında diş dibi gerilmesine bak ya da jantı kalınlaştır.;Check the strength again. Look at the stress in the tooth roots on the calculation page, or make the rim thicker.
+cadedit_intro;Burada tasarımdaki bir mili, planet pimini ya da dişliyi kendin değiştirirsin. Parça, kademelerden ve üzerlerindeki işlemlerden oluşan bir listedir. Her değişikliği hemen çizimde görürsün. Tasarımın kendi parçası değişmez.;Here you change a shaft, a planet pin or a gear of the design yourself. The part is a list of steps and the operations on them. You see every change in the drawing at once. The part of the design itself does not change.
+cadedit_part;Parça;Part
+cadedit_add;Ekle;Add
+cadedit_add_tip;Seçtiğin türde bir öğeyi seçili kademeye ekler. İlk ölçüleri uygulama verir, sonra değiştirebilirsin.;Adds an item of the kind you chose to the selected step. The app gives its first sizes, and you can change them.
+cadedit_remove;Sil;Delete
+cadedit_remove_tip;Seçili öğeyi ve üzerindeki işlemleri siler. Geri al ile geri gelir.;Deletes the selected item and the operations on it. Undo brings them back.
+cadedit_up;Yukarı;Up
+cadedit_up_tip;Seçili kademeyi bir öncekiyle yer değiştirir.;Swaps the selected step with the one before it.
+cadedit_down;Aşağı;Down
+cadedit_down_tip;Seçili kademeyi bir sonrakiyle yer değiştirir.;Swaps the selected step with the one after it.
+cadedit_undo;Geri al;Undo
+cadedit_redo;Yinele;Redo
+cadedit_reset;Tasarıma dön;Back to the design
+cadedit_reset_tip;Bu parçadaki bütün değişiklikleri kaldırır.;Removes every change to this part.
+cadedit_reset_confirm;Bu parçadaki bütün değişikliklerin kaldırılsın mı? Geri al ile geri getirebilirsin.;Remove all your changes to this part? Undo brings them back.
+cadedit_keep_length;Boy değişince toplam boyu koru;Keep the whole length when a length changes
+cadedit_keep_length_tip;Bir kademenin boyunu değiştirince farkı yanındaki kademe alır. Böylece rulmanların ve dişlilerin yeri kaymaz.;When you change the length of a step, the step beside it takes up the difference. The bearings and gears keep their places.
+cadedit_locked;%s (tasarımdan gelir, burada değişmez);%s (from the design, not changed here)
+cadedit_not_a_number;“%s” bir sayı değil. Önceki değer duruyor.;“%s” is not a number. The earlier value stays.
+cadedit_col_item;Öğe;Item
+cadedit_col_place;Yeri;Place
+cadedit_col_size;Ölçüsü;Size
+cadedit_col_mass;Kütle payı (g);Mass share (g)
+cadedit_col_state;Durum;State
+cadedit_col_field;Ölçü;Size
+cadedit_col_design;Tasarımda;In the design
+cadedit_col_edited;Düzenlenmiş;Edited
+cadedit_item_ok;Uygun;OK
+cadedit_item_warning;Uyarı;Warning
+cadedit_item_error;Hata;Error
+cadedit_tab_warnings;Uyarılar;Warnings
+cadedit_tab_differences;Tasarımdan farklar;Differences from the design
+cadedit_tab_guide;Nasıl kullanılır?;How to use
+cadedit_go_design;Motor ve görev sayfasına git;Go to Engine and mission
+cadedit_no_design;Henüz değiştirecek bir parça yok. Önce bir tasarım hesapla.;There is no part to change yet. Calculate a design first.
+cadedit_state_stale;Tasarımın girdilerini değiştirdin. Buradaki parçalar hâlâ son hesaplanan tasarımın. Yeniden hesapla.;You changed the inputs of the design. The parts here are still those of the last design calculated. Calculate it again.
+cadedit_state_outdated;Sen bu parçayı düzenledikten sonra tasarım değişti. Listen duruyor. Uyarılara bak ya da “Tasarıma dön” ile baştan başla.;The design has changed since you edited this part. Your list is kept. Look at the warnings, or start again with “Back to the design”.
+cadedit_state_unread;Projede bu parça için saklanan liste okunamadı. Tasarımın parçasını görüyorsun.;The list kept for this part in the project could not be read. You see the part of the design.
+cadedit_mass_design;Parça tasarımdaki gibi. Kütlesi %s kg.;The part is as designed. Its mass is %s kg.
+cadedit_mass_none;Bu listeden henüz parça çıkmıyor, kütlesi de hesaplanamıyor. Kırmızı öğeleri düzelt. Ne yapacağın uyarılarda yazıyor.;This list makes no part yet, so it has no mass. Correct the red items. The warnings say how.
+cadedit_strength_calc_shaft;Dayanımı Mil sayfasında kontrol et;Check the strength on the Shaft page
+cadedit_strength_calc_planetary;Dayanımı Planet kademesi sayfasında kontrol et;Check the strength on the Planetary stage page
+cadedit_strength_calc_gearpair;Dayanımı Dişli çifti sayfasında kontrol et;Check the strength on the Gear pair page
+cadedit_strength_tip;Hesap sayfasını açar. Gireceğin çaplar uyarıda yazıyor.;Opens the calculation page. The warning says which diameters to enter.
+cadedit_guide_1;Önce parçayı seç. Soldaki liste onu baştan sona anlatır. Kademe, milin tek çaplı bir bölümüdür. Pah, radyüs, kanal ve delik gibi işlemler üzerinde oldukları kademenin altında durur.;Choose the part first. The list on the left describes it from one end to the other. A step is a length of the shaft with one diameter. Operations such as chamfers, fillets, grooves and holes stand under the step they sit on.
+cadedit_guide_2;Bir satıra tıkla. Öğe çizimde maviye döner, ölçüleri listenin altında açılır. Bir ölçüyü değiştirip Enter’a bas. Çizim, kütle ve uyarılar hemen yenilenir.;Click a row. The item turns blue in the drawing, and its sizes open below the list. Change a size and press Enter. The drawing, the mass and the warnings follow at once.
+cadedit_guide_3;Yeni bir işlem için kademeyi seç, türünü seç ve “Ekle”ye bas. Segman kanalı, kama kanalı, vida boşaltması ve punta deliği standart ölçüleriyle gelir. Segman, parçaları milin üzerinde tutan yaylı halkadır. Vida boşaltması, vida açan takımın omuza çarpmadan durduğu kanaldır. Punta deliği, mili tornada tutan küçük konik deliktir. Perde, dişlinin göbeği ile jantını birleştiren ince disktir.;For a new operation select the step, choose the kind and press “Add”. A ring groove, a keyway, a thread relief and a centre hole come with their standard sizes. A retaining ring is a spring ring that holds parts on the shaft. A thread relief is the groove where the threading tool stops before it hits the shoulder. A centre hole is the small conical hole that holds the shaft in the lathe. A web is the thin disc that joins the hub and the rim of a gear.
+cadedit_guide_4;Sarı öğe bir kurala uymaz ama parça yapılabilir. Kırmızı öğe varken parça yapılamaz. Uyarı neyin yanlış olduğunu ve ne yapacağını söyler. Uyarıya tıklarsan öğesine gidersin.;An amber item breaks a rule, but the part can be made. With a red item it cannot. The warning says what is wrong and what to do. Click it to go to its item.
+cadedit_guide_5;Rulmanların ve dişlilerin montajda belli bir yeri var. Bu yüzden bir kademenin boyunu değiştirince farkı yanındaki kademe alır. Bir oturma yeri kayarsa ya da çapı değişirse uyarı görürsün.;The bearings and gears have fixed places in the assembly. When you change the length of a step, the step beside it takes up the difference. You see a warning when a seat moves or changes its diameter.
+cadedit_guide_6;Tasarımın dayanımı belli bir dış ve iç çapla kontrol edildi. Parça bir yerde bundan zayıf kalırsa uygulama yeni bir dayanım kontrolü ister. Hesap sayfasına giden düğme o zaman görünür. Kama kanalı tek başına bunu istemez. Çünkü tasarımın çentik katsayıları kama kanalına uyar: eğilmede 2,0, burulmada 1,6 (NASA RP-1123, Tablo V). Çentik katsayısı, bir köşenin ya da kanalın yorulma dayanımını kaç kat düşürdüğünü söyler.;The strength of the design was checked with one outer and one inner diameter. When the part becomes weaker than that somewhere, the app asks for a new strength check. The button to the calculation page then appears. A keyway alone does not ask for it. The notch factors of the design suit a keyway: 2.0 in bending, 1.6 in torsion (NASA RP-1123, Table V). A notch factor says how many times a corner or a groove lowers the fatigue strength.
+cadedit_guide_7;Kaynak: segman kanalı DIN 471 (fasten.it, Westfield Fasteners), kama DIN 6885-1 (fasten.it), vida boşaltması ISO 4755:1983, punta deliği IS 2473:1975 (ISO 866), jant NASA/TM-2001-211073. En küçük göbek ve perde T700 örneğinden gelir. En ince et ve en büyük çapraz delik uygulamanın varsayımıdır. İşlemler ve delikler arasında kalması gereken malzeme de varsayımdır.;Source: ring groove DIN 471 (fasten.it, Westfield Fasteners), key DIN 6885-1 (fasten.it), thread relief ISO 4755:1983, centre hole IS 2473:1975 (ISO 866), rim NASA/TM-2001-211073. The smallest hub and web come from the T700 example. The thinnest wall and the largest cross hole are assumptions of the app. The material that must stay between operations and between holes is also an assumption.
+cadedit_guide_8;Şunlar çizilmez: kamalı milin dişleri, vida dişleri, kademeli delik ve punta deliğinin dibindeki matkap izi. Vida boşaltmasının eğik yüzündeki küçük radyüs de çizilmez. Kamalı milin yeri ve ölçüsü yine de saklanır.;These are not drawn: spline teeth, threads, a stepped bore and the drill mark at the bottom of a centre hole. The small radius on the sloping side of a thread relief is not drawn either. The place and the size of a spline are still kept.

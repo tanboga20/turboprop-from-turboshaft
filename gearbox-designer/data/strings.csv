@@ -1,0 +1,72 @@
+id;tr;en
+ui_title;Turboprop Dişli Kutusu Ön Tasarımı;Turboprop Gearbox Preliminary Design
+ui_badge_input;Düzen: %s;Arrangement: %s
+ui_badge_auto;otomatik;automatic
+ui_tagline;Her adım formülü, birimi ve kaynağıyla;Every step with its formula, unit and source
+ui_lang_tr;Türkçe;Türkçe
+ui_lang_en;English;English
+ui_step1;Adım 1 · Motor, uçak ve düzen;Step 1 · Engine, aircraft and arrangement
+ui_step2;Adım 2 · Pervane, görev ve yükler;Step 2 · Propeller, mission and loads
+ui_step3;Adım 3 · Sınırlar ve hedef;Step 3 · Limits and goal
+ui_col_value;Değer;Value
+ui_col_unit;Birim;Unit
+ui_col_range;İzin verilen aralık;Allowed range
+ui_derived;Uygulamanın hesapladığı değerler (değiştirilemez);Values the app calculates (read-only)
+ui_propeller;Pervane (kütüphane);Propeller (library)
+ui_custom_propeller;Kendi pervanem;Custom propeller
+ui_choose;— seç —;— choose —
+ui_required;zorunlu;required
+ui_optional;isteğe bağlı;optional
+ui_conflict_lead;%s = %s. %s;%s = %s. %s
+ui_tip_goto;Alana gitmek için tıkla;Click to go to the field
+ui_tip_source;Kaynak;Source
+ui_tip_formula;Formül;Formula
+ui_tip_derived;Uygulama bu değeri girdilerden hesaplar. Onu elle değiştiremezsin.;The app calculates this value from the inputs. You cannot change it by hand.
+ui_tip_range;İzin verilen aralık. Başka bir girdiyi değiştirdiğinde uygulama onu hemen yeniden hesaplar.;The allowed range. When you change another input, the app calculates it again at once.
+ui_tip_propeller;Bir pervane seçtiğinde çapı, kütlesi, atalet momenti ve pal sayısı kendi alanlarına yazılır.;When you choose a propeller, its diameter, mass, moment of inertia and blade count go into their fields.
+ui_tip_unused;Bu sürüm bu değeri boyutlandırmada kullanmaz. Sonraki aşamalar için istenir.;This version does not use this value for the sizing. It is needed for later stages.
+ui_tip_read_one;Bu girdiyi yalnız %s düzeni kullanır.;Only arrangement %s uses this input.
+ui_tip_read_many;Bu girdiyi kullanan düzenler: %s.;Arrangements that use this input: %s.
+ui_bad_number;“%s” bir sayı olarak okunamadı. Ondalık için virgül, binlik için nokta kullan, örneğin 1.703,5.;“%s” could not be read as a number. Use a point for decimals and commas for thousands, for example 1,703.5.
+ui_one_number;Bu alana tek bir sayı gir: %s.;Enter a single number in this field: %s.
+ui_group_read;“%s” yazdın, uygulama bunu %s olarak okudu. Türkçede nokta binlikleri ayırır. Ondalık için virgül kullan%s.;You typed “%s”, and the app read it as %s. In English the comma groups thousands. Use a point for decimals%s.
+ui_compute;Hesapla;Calculate
+ui_reset_study;T700 örneğini yükle;Load the T700 example
+ui_reset_blank;Hepsini temizle;Clear all
+ui_tip_reset_study;T700 örneğinin değerlerini üç adıma yazar. Motor ve pervane kütüphaneden, diğerleri örneğin kendisinden gelir. Kaydetmediğin bir değişiklik varsa önce sorar.;Fills in the three steps with the values of the T700 example. The engine and the propeller come from the library, the others from the example itself. It asks first if you have unsaved changes.
+ui_tip_reset_blank;Bütün alanları açılıştaki haline döndürür. Alanlar boşalır ya da varsayılan değerini alır. Adım 2 ve adım 3 yeniden kilitlenir.;Returns every field to its state at the start. The fields become empty or take their default value. Step 2 and step 3 are locked again.
+ui_confirm_title;Onay;Confirm
+ui_cancel;Vazgeç;Cancel
+ui_confirm_clear_all;Bütün girdiler silinsin mi? Pencere açılıştaki haline döner ve ekrandaki sonuç kalkar. Geçmiş silinmez.;Clear every input? The window returns to its state at the start, and the result on screen goes away. The history is kept.
+ui_confirm_clear_history;Geçmişteki bütün hesaplar silinsin mi? Bunu geri alamazsın.;Delete every calculation in the history? You cannot undo this.
+ui_computing;Hesaplanıyor. Uygulama tasarımları arıyor…;Calculating. The app is searching for designs…
+ui_progress_title;Hesap;Calculation
+ui_progress_msg;%s düzeni için tasarım aranıyor (%d/%d)…;Searching for designs in arrangement %s (%d/%d)…
+ui_progress_start;Uygulama girdileri kontrol ediyor ve bu motora uymayan düzenleri çıkarıyor…;The app is checking the inputs and dropping the arrangements that do not suit this engine…
+ui_status_ready;Girdiler tamam. Şimdi Hesapla düğmesine bas.;The inputs are complete. Now press Calculate.
+ui_status_incomplete;Hesapla düğmesi, üç adım da tamamlanınca açılır. Birbiriyle çelişen girdi de kalmamalı.;The Calculate button opens when all three steps are complete. No inputs may be in conflict either.
+ui_status_ok;Hesap bitti. Seçilen düzen: %s. Tasarımın kütlesi %s kg.;The calculation is finished. Chosen arrangement: %s. The design has a mass of %s kg.
+ui_status_stale;Girdiler değişti, ekrandaki sonuç eski girdilere ait. Güncellemek için Hesapla düğmesine bas.;The inputs have changed, and the result on screen belongs to the old ones. Press Calculate to update it.
+ui_status_error;Beklenmeyen bir hata oldu: %s;An unexpected error occurred: %s
+ui_stale_mark;(eski);(old)
+ui_badge_current;güncel;current
+ui_badge_stale;eski;old
+ui_badge_failed;tasarım yok;no design
+ui_table_title;Her grup için seçilen tasarım;Design chosen for each group
+ui_col_group;Grup;Group
+ui_col_teeth;Diş sayıları;Tooth counts
+ui_col_modules;Modüller;Modules
+ui_col_i;Oran;Ratio
+ui_col_mass;Kütle [kg];Mass [kg]
+ui_col_state;Durum;State
+ui_row_selected;seçilen;chosen
+ui_view_caption;%s  ·  toplam kütle %s kg;%s  ·  total mass %s kg
+ui_view_none;Hesaptan sonra seçilen tasarım burada üç boyutlu görünür.;After a calculation the chosen design appears here in three dimensions.
+ui_view_failed;Hesap tamamlanmadı, çizilecek bir tasarım yok.;The calculation was not completed, so there is no design to draw.
+ui_view_hint;Sol tuşla sürükle: döndür · Tekerlek: yakınlaştır/uzaklaştır · Sağ tuşla sürükle: kaydır · Çift tıklama: sıfırla;Left-drag: rotate · Wheel: zoom · Right-drag: pan · Double-click: reset
+ui_view_reset;Görünümü sıfırla;Reset view
+ui_trace_none;Hesaptan sonra bütün adımlar burada görünür. Her adımda formül, girdiler, sonuçlar, kontroller ve kaynak vardır.;After a calculation every step appears here. Each step has its formula, inputs, results, checks and source.
+ui_example;Örnek;Example
+ui_tip_example;Seçtiğin örneğin değerlerini kaynaklarıyla birlikte üç adıma yazar. Kaydetmediğin bir değişiklik varsa önce sorar.;Fills in the three steps with the values of the chosen example and their sources. It asks first if you have unsaved changes.
+ui_range_empty;uygun değer yok;no value fits
+ui_tip_range_p_req;İzin verilen aralık. Üst sınır, motorun en sıcak günde verebileceği en büyük güçtür. Başka bir girdiyi değiştirdiğinde uygulama onu hemen yeniden hesaplar.;The allowed range. Its upper end is the most power the engine can give on the hottest day. When you change another input, the app calculates it again at once.

@@ -1,0 +1,426 @@
+function S = sources()
+%SOURCES The calculations behind the full check, the cheap ones first.
+%   S = gbd.audit.sources() is a 1xK struct array with the fields
+%     id                 id of the tool (gbd.tools.catalog)
+%     title_tr, title_en   its title
+%     tier               'fast' (seconds) or 'final' (finite elements, temperatures)
+%     there              the app has it
+%     uses               of the full check itself: per check of its own the tool it reads
+%     run                [x, C, n] = f(C): its checks x (gbd.audit.result), the context with
+%                        what later calculations read, and the number of input sets. An error
+%                        it raises is for gbd.audit.run
+%   C has the fields
+%     res        the design (gbd.run)
+%     tier       tier of the check, 'fast' or 'final'
+%     slopes     slopes of the meshes of another design (gbd.audit.run)
+%     runs       the calculations so far, by tool id with '_' for '.': struct array of set,
+%                in, out
+%     bearings   the bearings chosen (gbd.cad.bearingSelections)
+%     more       what else was found: plan, heat, slopes, K
+%     failed     the reasons {tr, en} of the calculations that stopped, by tool id with '_'
+%
+%   A calculator is called as its page calls it: the input sets it takes from the design, over
+%   the values the page opens with. What does not fit a design is left out here:
+%     - the mesh of planets and ring is that of the page on the planetary stage, which has the
+%       ring as it is made, with shortened teeth;
+%     - a plain planet bearing is judged only in a design that has one, the life and the
+%       static safety of rollers only in one that does not;
+%     - the seat of a planet as that of a bearing with rings of its own is a trial of the page;
+%     - a gear on a plain seat can take a key or a spline: the better of the two counts;
+%     - the torsional results with the turbine of the T700 in another engine are shown and
+%       not judged.
+
+persistent kept
+if ~isempty(kept)
+    S = kept;
+    return
+end
+E = {
+    'calc.gearpair',         'fast'
+    'calc.planetary',        'fast'
+    'calc.shaft',            'fast'
+    'calc.efficiency',       'fast'
+    'calc.lube',             'fast'
+    'calc.plainbearing',     'fast'
+    'calc.stack',            'fast'
+    'calc.fits',             'fast'
+    'calc.film',             'fast'
+    'advanced.torsion',      'fast'
+    'calc.shafthub',         'fast'
+    'calc.bearing',          'fast'
+    'calc.special',          'fast'
+    'cad.parts',             'fast'
+    'calc.bolt',             'fast'
+    'production.heat',       'fast'
+    'production.dfm',        'fast'
+    'calc.thermal',          'final'
+    'advanced.carrierfea',   'final'
+    'advanced.toothfea',     'final'
+    'advanced.housingtherm', 'final'
+    'advanced.housingfea',   'final'
+    'design.agb',            'final'
+    'design.audit',          'fast'
+    };
+tools = gbd.tools.catalog('All');
+listed = gbd.tools.catalog();
+S = struct('id', E(:, 1), 'title_tr', '', 'title_en', '', 'tier', E(:, 2), 'there', true, 'uses', [], 'run', []);
+for j = 1:numel(S)
+    e = tools(strcmp({tools.id}, S(j).id));
+    [S(j).title_tr, S(j).title_en] = deal(e.title_tr, e.title_en);
+    switch S(j).id
+        case 'cad.parts'
+            S(j).run = @planChecks;
+        case 'production.dfm'
+            S(j).run = @dfmChecks;
+        case 'design.agb'
+            S(j).run = @accessoryChecks;
+        case 'design.audit'
+            S(j).uses = struct('overhaul', 'calc.bearing', 'efficiency', 'calc.efficiency', 'shaft_slope', ...
+                'calc.shaft', 'housing_ultimate', 'advanced.housingfea', 'teeth_tilted', 'advanced.housingfea', ...
+                'mesh_frequencies', 'advanced.housingfea');
+            uses = S(j).uses;
+            S(j).run = @(C) ownChecks(C, uses);
+        otherwise
+            S(j).there = any(strcmp({listed.id}, S(j).id));
+            S(j).run = @(C) calculator(C, e);
+    end
+end
+S = reshape(S, 1, []);
+kept = S;
+end
+
+% ---------------------------------------------------------------- a calculator
+
+function [x, C, n] = calculator(C, e)
+% Every input set the calculator of the catalog entry e takes from the design.
+x = gbd.audit.result();
+n = 0;
+plain = gbd.arch.stage.isPlain(C.res.params);
+if strcmp(e.id, 'calc.plainbearing') && ~plain
+    return
+end
+D = e.calc();
+if isempty(D.fromDesign)
+    return
+end
+if strcmp(e.id, 'calc.special') && ~strcmp(C.tier, 'final')
+    sets = gbd.calc.special.designSets(C.res, false);       % the run without oil: for the detailed check
+else
+    sets = reshape(D.fromDesign(C.res), 1, []);
+end
+if strcmp(e.id, 'calc.fits')
+    sets = sets(1:min(end, numel(gbd.arch.parts(C.res).bearings)));
+end
+if strcmp(e.id, 'calc.gearpair')
+    m = gbd.arch.parts(C.res).meshes;
+    sets = sets(~endsWith({m.key}, '_pr'));
+end
+n = numel(sets);
+runs = struct('set', {}, 'in', {}, 'out', {});
+base = gbd.calc.defaults(D);
+for k = 1:n
+    in = base;
+    for id = reshape(intersect(fieldnames(sets(k).values), fieldnames(base)), 1, [])
+        in.(id{1}) = sets(k).values.(id{1});
+    end
+    out = e.compute(in);
+    set = struct('k', k, 'label_tr', sets(k).label_tr, 'label_en', sets(k).label_en);
+    runs(k) = struct('set', set, 'in', in, 'out', out);
+    y = [gbd.audit.result(e.id, set, loadOf(e.id, k), out.checks), valueRows(e.id, set, out)];
+    switch e.id
+        case 'calc.bearing'
+            C.bearings = [C.bearings, reshape(gbd.cad.bearingSelections(in, out, C.res), 1, [])];
+        case 'calc.planetary'
+            if plain
+                y = y(~ismember({y.id}, {'L10_mis', 's0'}));
+            end
+        case 'calc.thermal'
+            if ~any(strcmp({y.id}, 'liner'))        % its page lists the liners only where there are some
+                c = gbd.calc.check('liner', gbd.calc.shared.say('thermal_check_liner'), 'not_evaluated', NaN, NaN, 'µm', ...
+                    gbd.calc.shared.say('audit_reason_no_liner'));
+                c = gbd.audit.result(e.id, set, '', c);
+                c.state = 'nothing';
+                y = [y, c]; %#ok<AGROW>
+            end
+        case 'advanced.torsion'
+            if strcmp(char(in.torsion_engine), 'borrowed')
+                y = notJudged(y, gbd.calc.shared.say('audit_reason_borrowed'));
+            end
+    end
+    x = [x, y]; %#ok<AGROW>
+end
+C.runs.(strrep(e.id, '.', '_')) = runs;
+if strcmp(e.id, 'calc.shafthub')
+    x = betterJoint(x, runs);
+elseif strcmp(e.id, 'production.heat')
+    [y, C] = otherHeat(C, n);
+    x = [x, y];
+end
+end
+
+function load = loadOf(id, k)
+% The load of set k: the housing has the design torque and the limit load in turn
+% (gbd.calc.housingfea.designSets).
+load = '';
+if strcmp(id, 'advanced.housingfea')
+    load = 'rated';
+    if mod(k, 2) == 0
+        load = 'limit';
+    end
+end
+end
+
+function x = valueRows(tool, set, out)
+% The results a criterion with a limit of the company rests on when the page has no limit for
+% them, so that no check of theirs is there: the rows of the same name, as values.
+k = gbd.audit.criteria();
+from = [k(strcmp({k.origin}, 'company')).from];
+ids = extractAfter(from(startsWith(from, [tool ':'])), ':');
+ids = setdiff(ids, {out.checks.id});
+c = gbd.calc.check();
+for r = reshape(out.rows(ismember({out.rows.id}, ids)), 1, [])
+    c(end + 1) = gbd.calc.check(r.id, {r.label_tr, r.label_en}, 'pass', r.value, NaN, r.unit, {'', ''}); %#ok<AGROW>
+end
+x = gbd.audit.result(tool, set, '', c);
+if ~isempty(x)
+    [x.state] = deal('value');
+end
+end
+
+function x = notJudged(x, why)
+% The checks that were judged, their values kept, no longer so for the reason why.
+for k = find(ismember({x.state}, {'pass', 'finding'}))
+    x(k).state = 'not_evaluated';
+    [x(k).reason_tr, x(k).reason_en] = deal(why{:});
+end
+end
+
+function x = betterJoint(x, runs)
+% Of a key and a spline tried on the same seat the one that holds, else the one that misses
+% its limits by less.
+for k = 1:numel(runs) - 1
+    if ~(strcmp(runs(k).in.joint, 'key') && strcmp(runs(k + 1).in.joint, 'spline'))
+        continue
+    end
+    use = arrayfun(@(j) most(x([x.set] == j)), [k, k + 1]);
+    worse = k + (use(1) <= use(2));
+    x = x([x.set] ~= worse);
+end
+
+    function u = most(y)
+        % the largest share of its limit a check of this joint uses
+        u = max([[y.value] ./ [y.limit], Inf * any(strcmp({y.state}, 'not_evaluated'))]);
+        if isempty(u) || isnan(u)
+            u = Inf;
+        end
+    end
+end
+
+% ---------------------------------------------------------------- parts and production
+
+function C = withPlan(C)
+% The part plan with the bearings chosen, without the oil system.
+if isfield(C.more, 'plan')
+    return
+elseif isfield(C.failed, 'calc_bearing')            % no plan with stand-ins for the bearings
+    error('gbd:audit:bearings', '%s', C.failed.calc_bearing{2});
+end
+opts = struct();
+if ~isempty(C.bearings)
+    opts.bearings = C.bearings;
+end
+C.more.plan = gbd.cad.partPlan(C.res, opts);
+end
+
+function C = withHeat(C)
+% The heat treatment of every part that is made.
+if isfield(C.more, 'heat')
+    return
+end
+C = withPlan(C);
+C.more.heat = struct();
+for p = reshape(C.more.plan.parts, 1, [])
+    id = gbd.prod.defaultGrade(p);
+    h = [];
+    if ~isempty(id)
+        h = gbd.prod.heat(p, gbd.prod.grade(id), struct('res', C.res));
+    end
+    C.more.heat.(matlab.lang.makeValidName(p.id)) = h;
+end
+end
+
+function [x, C, n] = planChecks(C)
+% The findings of the part plan, one check per kind of finding. The detailed check makes the
+% plan with the oil system too, which takes a second or two, and reads what that adds.
+C = withPlan(C);
+n = 1;
+whole = gbd.calc.shared.say('audit_part_whole');
+F = found(C.more.plan, whole);
+if strcmp(C.tier, 'final')
+    opts = struct('lube', true);
+    if ~isempty(C.bearings)
+        opts.bearings = C.bearings;
+    end
+    opts.agb = hasBox(C.res);               % the accessory gearbox with its joint to the reducer
+    more = found(gbd.cad.partPlan(C.res, opts), whole);
+    F = [F, more(~ismember({more.code}, {F.code}))];
+end
+k = gbd.audit.criteria();
+from = [k(strcmp({k.tier}, 'fast') | strcmp({k.tier}, C.tier)).from];
+codes = extractAfter(from(startsWith(from, 'cad.parts:')), ':');
+x = gbd.audit.result();
+label = gbd.calc.shared.say('audit_check_layout');
+for code = unique([codes, {F.code}], 'stable')
+    f = F(strcmp({F.code}, code{1}));
+    [state, part, why] = deal('pass', whole, {'', ''});
+    if ~isempty(f)
+        [state, part] = deal('finding', f(1).part);
+        t = cat(1, f(1:min(end, 3)).msg);
+        why = {strjoin(t(:, 1), ' '), strjoin(t(:, 2), ' ')};
+    end
+    set = struct('k', 1, 'label_tr', part{1}, 'label_en', part{2});
+    y = gbd.audit.result('cad.parts', set, '', gbd.calc.check(code{1}, label, state, numel(f), 0, '–', why));
+    if isempty(f) && startsWith(code{1}, 'agb_') && ~hasBox(C.res)
+        why = gbd.calc.shared.say('audit_reason_agb');      % nothing was drawn that could hold
+        [y.state, y.reason_tr, y.reason_en] = deal('nothing', why{:});
+    end
+    x = [x, y]; %#ok<AGROW>
+end
+end
+
+function yes = hasBox(res)
+% The accessory gearbox was calculated beside the design and one was found.
+yes = isfield(res, 'agb') && ~isempty(res.agb) && isequal(res.agb.found, true);
+end
+
+function F = found(P, whole)
+% The findings of the plan P: code, msg {tr, en} and part {tr, en}, whole for the whole plan.
+F = struct('code', {}, 'msg', {}, 'part', {});
+for f = reshape(P.findings, 1, [])
+    F(end + 1) = struct('code', f.code, 'msg', {{f.msg_tr, f.msg_en}}, 'part', {whole}); %#ok<AGROW>
+end
+for p = reshape(P.parts, 1, [])
+    for f = reshape(p.findings, 1, [])
+        F(end + 1) = struct('code', f.code, 'msg', {{f.msg_tr, f.msg_en}}, 'part', {{p.name_tr, p.name_en}}); %#ok<AGROW>
+    end
+end
+end
+
+function [x, C, n] = dfmChecks(C)
+% The rules of manufacturability for every part that is made.
+C = withHeat(C);
+x = gbd.audit.result();
+n = 0;
+for p = reshape(C.more.plan.parts, 1, [])
+    c = gbd.prod.dfm(p, C.more.heat.(matlab.lang.makeValidName(p.id)));
+    if isempty(c)
+        continue
+    end
+    n = n + 1;
+    y = gbd.audit.result('production.dfm', struct('k', n, 'label_tr', p.name_tr, 'label_en', p.name_en), '', c);
+    x = [x, y]; %#ok<AGROW>
+end
+end
+
+function [x, C] = otherHeat(C, n)
+% The heat treatment of the parts without teeth: the page takes only gears from a design.
+C = withHeat(C);
+x = gbd.audit.result();
+for p = reshape(C.more.plan.parts, 1, [])
+    h = C.more.heat.(matlab.lang.makeValidName(p.id));
+    if isempty(h) || any(strcmp(p.kind, {'gear', 'ring'}))
+        continue
+    end
+    n = n + 1;
+    x = [x, gbd.audit.result('production.heat', struct('k', n, 'label_tr', p.name_tr, 'label_en', p.name_en), ...
+        '', h.checks)]; %#ok<AGROW>
+end
+end
+
+% ---------------------------------------------------------------- the accessory gearbox
+
+function [x, C, n] = accessoryChecks(C)
+% The checks of the accessory gearbox, when it was calculated beside the design.
+n = 1;
+whole = gbd.calc.shared.say('audit_group_accessory');
+set = struct('k', 1, 'label_tr', whole{1}, 'label_en', whole{2});
+c = gbd.calc.check();
+if ~hasBox(C.res)
+    why = gbd.calc.shared.say('audit_reason_agb');
+    if isfield(C.res, 'agb') && ~isempty(C.res.agb) && ~isempty(C.res.agb.msg_tr)
+        why = {C.res.agb.msg_tr, C.res.agb.msg_en};
+    end
+    k = gbd.audit.criteria();
+    from = [k.from];
+    for id = extractAfter(from(startsWith(from, 'design.agb:')), ':')
+        c(end + 1) = gbd.calc.check(id{1}, whole, 'not_evaluated', NaN, NaN, '–', why); %#ok<AGROW>
+    end
+else
+    states = struct('pass', 'pass', 'fail', 'finding', 'not_evaluated', 'not_evaluated');
+    for a = reshape(C.res.agb.checks, 1, [])
+        if isfield(states, a.state)                 % 'info' is only said
+            c(end + 1) = gbd.calc.check(a.id, {a.name_tr, a.name_en}, states.(a.state), a.value, a.limit, ...
+                a.unit, {a.text_tr, a.text_en}); %#ok<AGROW>
+        end
+    end
+end
+x = gbd.audit.result('design.agb', set, '', c);
+end
+
+% ---------------------------------------------------------------- what the full check works out itself
+
+function [x, C, n] = ownChecks(C, uses)
+% The period to the first overhaul, the efficiency and the slope of the shafts, read from the
+% calculations, and what the finite elements of the housing say beyond their page. One whose
+% calculation stopped is not evaluated for that reason.
+n = 1;
+whole = gbd.calc.shared.say('audit_part_whole');
+one = struct('k', 1, 'label_tr', whole{1}, 'label_en', whole{2});
+x = gbd.audit.result();
+if isfield(C.runs, 'calc_bearing')
+    o = gbd.maint.interval('overhaul', struct('brg', C.bearings, 'life', gbd.maint.life(C.res, C.bearings)));
+    x = [x, valueOf(one, 'overhaul', o.value, 'h', {o.reason_tr, o.reason_en}, 'production.maintenance')];
+end
+if isfield(C.runs, 'calc_efficiency')
+    h = C.runs.calc_efficiency(1).out.headline;
+    x = [x, valueOf(one, 'efficiency', h.value, h.unit, {'', ''}, 'calc.efficiency')];
+end
+if isfield(C.runs, 'calc_shaft')
+    for r = C.runs.calc_shaft
+        t = r.out.rows(ismember({r.out.rows.id}, {'theta_A', 'theta_B'}));
+        if ~isempty(t)
+            x = [x, valueOf(r.set, 'shaft_slope', max(abs([t.value])), 'rad', {'', ''}, 'calc.shaft')]; %#ok<AGROW>
+        end
+    end
+end
+[y, C] = gbd.audit.housingRows(C);
+x = [x, y];
+for id = reshape(fieldnames(uses), 1, [])
+    tool = strrep(uses.(id{1}), '.', '_');
+    if isfield(C.failed, tool)
+        label = gbd.calc.shared.say(['audit_check_' id{1}]);
+        c = gbd.calc.check(id{1}, label, 'not_evaluated', NaN, NaN, '–', C.failed.(tool));
+        for load = {'rated', 'limit'}
+            x = [x, gbd.audit.result('design.audit', one, load{1}, c)]; %#ok<AGROW>
+        end
+    end
+end
+end
+
+function x = valueOf(set, id, value, unit, why, page)
+% A value of the full check itself, without a limit of its own; not evaluated when there is
+% none.
+label = gbd.calc.shared.say(['audit_check_' id]);
+state = 'pass';
+if ~isfinite(value)
+    state = 'not_evaluated';
+    if isempty(why{1})
+        why = gbd.calc.shared.say('audit_reason_no_value');
+    end
+end
+x = gbd.audit.result('design.audit', set, '', gbd.calc.check(id, label, state, value, NaN, unit, why));
+x.page = page;
+if strcmp(state, 'pass')
+    x.state = 'value';
+end
+end

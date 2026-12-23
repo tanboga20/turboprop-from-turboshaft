@@ -1,0 +1,89 @@
+id;tr;en
+cadstage_title_start;%s;%s
+cadstage_title_apart;%s: ayrı bir ön montaj;%s: a group built apart
+cadstage_title_add;%s → %s;%s → %s
+cadstage_title_join;Ön montaj (%s) → %s;Group built apart (%s) → %s
+cadstage_not_calculated;hesaplanmadı;not calculated
+cadstage_mm;%s mm;%s mm
+cadstage_celsius;%s °C;%s °C
+cadstage_newton_metre;%s N·m;%s N·m
+cadstage_pieces;%s adet, %s;quantity %s, %s
+cadstage_fit_is;Ø%s mm, %s;Ø%s mm, %s
+cadstage_bearing_is;%s × %s × %s mm;%s × %s × %s mm
+cadstage_spline_is;modül %s mm, %s diş;module %s mm, %s teeth
+cadstage_bore;Delik çapı;Bore
+cadstage_spline_size;Kamalı mil;Spline
+cadstage_joint;Bağlantının türü;Kind of joint
+cadstage_key_length;Kama boyu;Length of the key
+cadstage_press_heat;Isıtma sıcaklığı;Heating temperature
+cadstage_torque;Sıkma torku;Tightening torque
+cadstage_bearing_size;Rulman (delik × dış çap × genişlik);Bearing (bore × outer diameter × width)
+cadstage_fit_shaft;Mildeki geçme;Fit on the shaft
+cadstage_fit_housing;Gövdedeki geçme;Fit in the housing
+cadstage_check_turn;Dönme;Turning
+cadstage_turn_by_hand;Miller elle takılmadan döner.;The shafts turn by hand without catching.
+cadstage_check_bearing;Rulman;Bearing
+cadstage_bearing_turns;Omuzuna tam oturur ve elle rahat döner.;It sits against its shoulder and turns freely by hand.
+cadstage_check_play;Eksenel boşluk;Axial play
+cadstage_play;Planetin iki yanında %s mm kalır.;%s mm are left on either side of the planet.
+cadstage_check_phase;Planetlerin yeri;Place of the planets
+cadstage_phase_ok;(%s + %s) / %s = %s tam sayıdır. Planetler eşit aralıkla dişlere oturur.;(%s + %s) / %s = %s is a whole number. The planets fit the teeth at equal angles.
+cadstage_phase_bad;(%s + %s) / %s = %s tam sayı değildir. Planetler eşit aralıkla takılamaz.;(%s + %s) / %s = %s is not a whole number. The planets cannot be fitted at equal angles.
+cadstage_check_backlash;Diş boşluğu, %s;Backlash, %s
+cadstage_check_contact;Temas izi, %s;Contact pattern, %s
+cadstage_contact;Boya sürülüp elle döndürülür. İz dişin ortasında kalır, kenara dayanmaz.;The teeth are painted and turned by hand. The pattern stays in the middle of the tooth and does not run to its edge.
+cadstage_intro;Dişli kutusunun hangi sırayla toplandığını adım adım izle. Sıra, hangi parçanın neyin üzerine oturduğundan çıkar. Her adım nasıl birleştirildiğini ve neyin kontrol edildiğini söyler.;Follow step by step in which order the gearbox is put together. The order comes from which part sits on which. Every step tells how the parts are joined and what is checked.
+cadstage_tab_steps;Adımlar;Steps
+cadstage_tab_output;Föy ve CATIA resimleri;Sheet and CATIA pictures
+cadstage_col_no;No;No.
+cadstage_col_step;Adım;Step
+cadstage_col_what;Bilgi;Item
+cadstage_col_value;Değer;Value
+cadstage_previous;Önceki;Previous
+cadstage_next;Sonraki;Next
+cadstage_play_button;Oynat;Play
+cadstage_pause;Duraklat;Pause
+cadstage_speed;Hız;Speed
+cadstage_speed_tip;Bir adımın gösterilme süresi;The time a step is shown
+cadstage_slow;yavaş;slow
+cadstage_normal;normal;normal
+cadstage_fast;hızlı;fast
+cadstage_facts;Birleştirme;Joining
+cadstage_checks;Kontroller;Checks
+cadstage_tools;Gerekenler: %s;Needed: %s
+cadstage_sources;Kaynak: %s;Source: %s
+cadstage_open_tool;Hesap sayfasını aç: %s;Open the calculation page: %s
+cadstage_missing;“Hesaplanmadı” yazan değer bu bağlantı için henüz hesaplanmamış. Düğmeyle hesap sayfasına git, bu bağlantının ölçüleriyle hesapla ve buraya dön.;A value marked “not calculated” has not been calculated for this joint yet. Go to the calculation page with the button, calculate with the sizes of this joint and come back here.
+cadstage_picture_note;Dişler çizilmez, dişliler diş ucu çapında bir silindir olarak görünür.;The teeth are not drawn, the gears show as cylinders of the tip diameter.
+cadstage_incomplete;Sıra için başka parçaların oturduğu bütün parçalar gerekir. “Parça modelleri” sayfasında kutusunu kaldırdığın parçaları yeniden işaretle.;The order needs every part that other parts sit on. On the page “Part models” tick the parts again that you have unticked.
+cadstage_sheet;Montaj föyünü kaydet (PDF);Save the assembly sheet (PDF)
+cadstage_sheet_tip;Her adımın bir sayfası vardır: resim, parçalar, birleştirme, kontroller ve gerekenler.;Every step has a page: picture, parts, joining, checks and what is needed.
+cadstage_sheet_what;Föy, atölyede ya da raporda kullanabileceğin bir PDF dosyasıdır. CATIA resimleri varsa onları kullanır, yoksa uygulamanın kendi resimlerini koyar.;The sheet is a PDF file for the workshop or a report. It uses the pictures of CATIA if there are any, otherwise the app's own.
+cadstage_sheet_file;montaj-foyu;assembly-sheet
+cadstage_sheet_running;Föy hazırlanıyor. Yarım dakika kadar sürebilir.;The sheet is being made. It can take half a minute.
+cadstage_sheet_done;Montaj föyü kaydedildi: %s;The assembly sheet is saved: %s
+cadstage_sheet_no_edge;PDF yazılamadı, çünkü bu bilgisayarda Microsoft Edge yok. Föy HTML olarak kaydedildi, tarayıcıda açıp yazdırabilirsin: %s;The PDF could not be written, as Microsoft Edge is not on this computer. The sheet is saved as HTML, you can open it in a browser and print it: %s
+cadstage_sheet_failed;PDF yazılamadı. Dosya başka bir programda açıksa kapat ve yeniden dene. Föy HTML olarak kaydedildi: %s;The PDF could not be written. If the file is open in another program, close it and try again. The sheet is saved as HTML: %s
+cadstage_capture;Adımların resimlerini CATIA'da çek;Take the pictures of the steps in CATIA
+cadstage_capture_what;CATIA kurulmuş montajı açar ve her adımın resmini çeker. Montaj daha kurulmadıysa önce o kurulur.;CATIA opens the assembly that was built and takes a picture of every step. If the assembly is not built yet, it is built first.
+cadstage_capture_first;Resimler kurulmuş montajdan çekilir, o ise henüz CATIA'da yok. Önce montajı kur.;The pictures are taken of the assembly, which is not in CATIA yet. Build the assembly first.
+cadstage_capture_no_catia;Resimler çekilemedi, çünkü CATIA açık değil. CATIA'yı aç ve yeniden dene.;The pictures could not be taken, as CATIA is not open. Open it and try again.
+cadstage_capture_timeout;Resimler süre dolduğu için yarım kaldı. CATIA'da yanıt bekleyen bir pencere var mı, bak ve kapat. Sonra yeniden dene.;The pictures were not finished in time. Check CATIA for a window that waits for an answer and close it. Then try again.
+cadstage_capture_script_error;CATIA resimlerden birini çekemedi. “Bağlantı ve doğrulama” sayfasında çalışan betiklere bak, orada kaldığı adım yazar. Sonra yeniden dene.;CATIA could not take one of the pictures. Look at the scripts that ran on the page “Connection and check”, which names the step it stopped at. Then try again.
+cadstage_capture_no_cscript;Resimler çekilemedi, çünkü Windows'un betik koşucusu çalışmıyor. Sistem yöneticinden açmasını iste.;The pictures could not be taken, as the script host of Windows does not run. Ask your system administrator to switch it on.
+cadstage_capture_done;%s resim çekildi. Föy artık bunları kullanır. Klasör: %s;Pictures taken: %s. The sheet now uses them. Folder: %s
+cadstage_guide_1;1. “Oynat” düğmesine bas ya da listeden bir adım seç. Yeni takılan parça renkli, daha önce takılanlar soluk görünür.;1. Press “Play” or choose a step in the list. The part that is being fitted shows in colour, those fitted before it are pale.
+cadstage_guide_2;2. Ön gövde kendi parçalarıyla ayrı toplanır ve en sonda takılır. Pervane mili ön gövdede yataklandığı için başka türlü yerine giremez.;2. The front housing is put together apart with its own parts and goes on at the end. The propeller shaft runs in bearings in the front housing and could not get into its place otherwise.
+cadstage_guide_3;3. Sağdaki tabloda adımın sayılarını ve kontrollerini oku. “Hesaplanmadı” yazan bir değer için hesap sayfasını aç ve o bağlantıyı hesapla.;3. Read the numbers and the checks of the step in the table at the right. For a value marked “not calculated” open the calculation page and calculate that joint.
+cadstage_guide_4;4. Föyü PDF olarak kaydet. Daha gerçekçi resimler istersen önce CATIA'da adımların resimlerini çek.;4. Save the sheet as a PDF. If you want more realistic pictures, take the pictures of the steps in CATIA first.
+cadstage_guide_5;Sıra bir ön tasarım önerisidir. Bir anahtarın her cıvataya ulaşıp ulaşamadığına uygulama bakmaz.;The order is a proposal for a preliminary design. The app does not look whether a wrench reaches every bolt.
+cadstage_doc_title;Montaj föyü;Assembly sheet
+cadstage_doc_step;Adım %s / %s;Step %s / %s
+cadstage_doc_parts;Takılan parçalar;Parts fitted
+cadstage_doc_part_no;Parça no;Part no.
+cadstage_doc_name;Ad;Name
+cadstage_doc_qty;Adet;Quantity
+cadstage_doc_order;Montaj sırası;Order of assembly
+cadstage_doc_note;Ön tasarım çıktısıdır. Üretim onayı değildir.;Output of a preliminary design. It is no approval for production.
+cadstage_doc_design;Tasarım: %s;Design: %s
+cadstage_doc_sign;Yapan / tarih;Done by / date

@@ -1,0 +1,57 @@
+id;tr;en
+owndata_short;Motorun, pervanenin ve yerleşimin değerleri şu kaynaklardan geldi: %s.;The values of the engine, the propeller and the layout come from these sources: %s.
+owndata_short_lack;Verisi olmayanlar: %s. Bunların neyi etkilediği uyarılarda yazıyor.;No data for: %s. The warnings say what this affects.
+owndata_full;Motorun, pervanenin ve yerleşimin değerleri şu kaynaklardan geldi.;The values of the engine, the propeller and the layout come from these sources.
+owndata_full_study;Motorun, görevin, pervanenin ve yerleşimin değerleri T700 örneğinin kendi değerleridir. Hepsi girdidir ve değiştirilebilir.;The values of the engine, the mission, the propeller and the layout are the T700 example’s own. All of them are inputs and can be changed.
+owndata_study_moved;Güç, pervane, devirler ya da düzen artık T700 örneğininki değildir. Görev, pervane yükleri ve rulmanlar arası mesafeler ise hâlâ örneğin değerleridir. Bunlar örneğin 895 kW’lık M1 tasarımı için seçilmişti ve kendiliğinden değişmez.;The power, the propeller, the speeds or the arrangement are no longer those of the T700 example. The mission, the propeller loads and the bearing spans still are. They were chosen for its 895 kW M1 design. They do not change by themselves.
+owndata_action;Her değerin kaynağı “%s” sayfasında, girdinin yanında yazar. Daha iyi bir veri bulursan “%s” sayfasında gir ve yeniden hesapla.;The “%s” page gives the source of each value beside it. If you find better data, enter it on the “%s” page and compute again.
+owndata_group_published;yayımlanmış veri;published data
+owndata_group_family;aynı motor ailesinin verisi;data of the same engine family
+owndata_group_study;T700 örneği;the T700 example
+owndata_group_user;elle girilen değer;values entered by hand
+owndata_group_assumed;örneğin varsayımı;assumptions of the example
+owndata_group_estimate;tahmin;estimates
+owndata_group_bound;üst sınır;upper bounds
+owndata_group_rule;yönetmelik;a regulation
+owndata_group_design;tasarımın kendi parçaları;the parts of the design itself
+owndata_group_choice;seçim;a choice
+owndata_name_K_transient;kısa süreli tork katsayısı;short-time torque factor
+owndata_name_n_over_pct;kısa süreli devir sınırı;short-time speed limit
+owndata_name_n_cont_pct;sürekli devir sınırı;continuous speed limit
+owndata_name_mission_t;görevin adımları;steps of the mission
+owndata_name_mission_F_N;görevdeki itkiler;thrusts in the mission
+owndata_name_continuous;sürekli görev;continuous duty
+owndata_name_thrust_N;pervane itkisi;propeller thrust
+owndata_name_prop_Ip_kgm2;pervanenin atalet momenti;moment of inertia of the propeller
+owndata_name_M_1P_Nm;1P momenti;1P moment
+owndata_name_prop_cg_mm;pervanenin ağırlık merkezi;centre of gravity of the propeller
+owndata_name_m_accessory_kg;aksesuar tahriklerinin kütlesi;mass of the accessory drives
+owndata_name_L10_req_h;istenen rulman ömrü;required bearing life
+owndata_name_overhang_mm;pervane milinin konsol boyu;overhang of the propeller shaft
+owndata_name_span_prop_mm;pervane milinin rulmanları arası mesafe;bearing span of the propeller shaft
+owndata_name_span_stage_mm;birinci kademenin rulman payı;bearing allowance of the first stage
+owndata_lack_M_1P_Nm;1P momenti hesaba girmedi. Bu yüzden pervane milinin yorulması değerlendirilmedi.;The 1P moment is left out. So the fatigue of the propeller shaft was not evaluated.
+owndata_lack_M_1P_Nm_max;Bu mil en çok %s N·m’lik bir 1P momentini yorulmadan taşır.;This shaft carries a 1P moment of at most %s N·m without fatigue.
+owndata_lack_prop_cg_mm;Pervanenin ağırlık merkezinin yeri bilinmiyor. Bu yüzden pervane milinin kritik devri değerlendirilmedi.;The place of the propeller’s centre of gravity is not known. So the critical speed of the propeller shaft was not evaluated.
+owndata_lack_prop_cg_mm_max;Ağırlık merkezi flanştan en çok %s mm ötedeyse kritik devir yeterince yüksektir.;If it lies at most %s mm from the flange, the critical speed is high enough.
+owndata_lack_m_accessory_kg;Aksesuar tahriklerinin kütlesi bilinmiyor. Toplam kütle onları içermez.;The mass of the accessory drives is not known. The total mass is without them.
+owndata_lack_n_over_pct;Kısa süreli devir sınırı bilinmiyor. Rulmanlar anma devriyle hesaplandı. Hız sınırları değerlendirilmedi.;The short-time speed limit is not known. The bearings were computed at the rated speed. Their speed limits were not evaluated.
+owndata_lack_n_cont_pct;Sürekli devir sınırı bilinmiyor. Bu yüzden kritik devirler değerlendirilmedi.;The continuous speed limit is not known. So the critical speeds were not evaluated.
+owndata_lack_continuous;Görevin adımları bilinmiyor. Rulmanların bütün ömrü azami sürekli torkta sayıldı. Çoğu görev bundan hafiftir.;The steps of the mission are not known. The whole life of the bearings was taken at the maximum continuous torque. Most missions are lighter.
+owndata_lack_thrust_N;Pervanenin itkisi bilinmiyor. Yerine ideal bir pervanenin itkisi alındı. Gerçek itki bundan küçüktür.;The thrust of the propeller is not known. That of an ideal propeller was taken instead. The real thrust is smaller.
+owndata_lack_prop_Ip_kgm2;Pervanenin atalet momenti bilinmiyor. Yerine bir üst sınır alındı. Pervane mili bu yüzden gerekenden kalın çıkabilir.;The moment of inertia of the propeller is not known. An upper bound was taken instead. So the propeller shaft may come out thicker than needed.
+owndata_shafts_no_1p;Pervanenin 1P momenti hesaba girmedi: M_1P = 0. Bu yüzden pervane milinin yorulması (n_f,prop) değerlendirilmedi. Bu çapta mil en çok M_1P,max = %s N·m taşır: o momentte n_f,prop tam n_f,min olur.;The 1P moment of the propeller is left out: M_1P = 0. So the fatigue of the propeller shaft (n_f,prop) was not evaluated. At this diameter the shaft carries at most M_1P,max = %s N·m: at that moment n_f,prop is exactly n_f,min.
+owndata_bearings_no_1p;Pervanenin 1P momenti hesaba girmedi: M_1P = 0. Pervane mili rulmanlarının yükleri ve C_req değerleri bu yüzden olduğundan küçüktür.;The 1P moment of the propeller is left out: M_1P = 0. So the loads of the propeller shaft bearings and their C_req are smaller than in service.
+owndata_critical_no_cg;Pervanenin ağırlık merkezinin yeri bilinmiyor: a_p yalnız dış rulmandan flanşa kadardır. Bu yüzden n_crit,prop değerlendirilmedi. Ağırlık merkezi flanştan en çok a_cg,max = %s mm ötedeyse n_crit,prop sınırın üstünde kalır.;The place of the propeller’s centre of gravity is not known: a_p only reaches from the outer bearing to the flange. So n_crit,prop was not evaluated. If the centre of gravity lies at most a_cg,max = %s mm from the flange, n_crit,prop stays above its limit.
+owndata_open_n_f;1P momenti hesaba girmedi. Değer o olmadan hesaplandı, sınırla karşılaştırılmadı.;The 1P moment is left out. The value was computed without it and not compared with the limit.
+owndata_open_DN;Kısa süreli devir sınırı bilinmiyor. Değer anma devriyle hesaplandı, sınırla karşılaştırılmadı.;The short-time speed limit is not known. The value was computed at the rated speed and not compared with the limit.
+owndata_open_n_crit;Pervanenin ağırlık merkezi ya da motorun sürekli devir sınırı bilinmiyor. Değer sınırla karşılaştırılmadı.;The propeller’s centre of gravity or the continuous speed limit of the engine is not known. The value was not compared with the limit.
+owndata_field_rule;yönetmelik;regulation
+owndata_field_bound;üst sınır;upper bound
+owndata_field_estimate;tahmin;estimate
+owndata_field_design;tasarımdan;from design
+owndata_field_continuous;sürekli;continuous
+owndata_field_left_out;hesap dışı;left out
+owndata_field_none;veri yok;no data
+owndata_field_computed;hesaplanan;computed
+owndata_step_lack;✓ Tamam. Verisi olmayan: %s;✓ Complete. No data for: %s

@@ -1,0 +1,15 @@
+id;tr;en
+ui_fea_frame;Bu sayfa, T700 motoru için önceki projede ayrıntılı tasarlanan dişli kutusunun sonlu eleman analizini (FEA) gösterir. FEA bir parçayı küçük elemanlara böler ve gerilmesini, esnemesini ya da titreşimini hesaplar. Uygulamanın T700 örneği için bulduğu tasarımın ölçüleri farklıdır. Buradaki değerler onunla karşılaştırılmaz.;This page shows the finite element analysis (FEA) of the gearbox that an earlier project designed in detail for the T700 engine. FEA divides a part into small elements. It then calculates the stress, the deflection or the vibration of the part. The design the app finds for the T700 example has other dimensions. The values here are not compared with it.
+ui_fea_source;Soldaki listeden bir sonuç seç. Kartı sonucun ne anlama geldiğini, neyle karşılaştırıldığını ve ne kadar güvenilir olduğunu söyler. Kendi tasarımın için FEA, menüdeki “İleri analiz” bölümündedir.;Choose a result from the list on the left. Its card says what the result means, what it was compared with and how reliable it is. The FEA of your own design is in the “Advanced analysis” section of the menu.
+ui_fea_repro;Her sonucun dosyası, kartın altındaki kaynak notlarında yazar. Notlardaki adım ve yük numaraları önceki projenindir. Hesaplar MATLAB R2023b ve PDE Toolbox ile yeniden yapılabilir. Bu, toplam yaklaşık 140 dakika sürer.;The source notes at the bottom of each card give the file of its result. The step and load numbers in the notes belong to the earlier project. The calculations can be repeated with MATLAB R2023b and the PDE Toolbox. This takes about 140 minutes in all.
+ui_fea_other;Bu sayfada yalnız T700 örneğinin analizi vardır. Onu görmek için “Motor ve görev” sayfasında motor olarak “%s” seç. Kendi tasarımın için “İleri analiz” bölümündeki sayfaları kullan. Orada diş dibini, planet taşıyıcıyı ve gövdeyi FEA ile hesaplayabilirsin.;This page holds the analysis of the T700 example only. To see it, choose “%s” as the engine on the “Engine and mission” page. For your own design use the pages in the “Advanced analysis” section. There you can calculate the tooth root, the planet carrier and the housing with FEA.
+ui_fea_error;FEA sonuçları gösterilemiyor: %s;The FEA results cannot be shown: %s
+ui_fea_value;Sonuç;Result
+ui_fea_analytic;Karşılaştırma;Comparison
+ui_fea_state;Hangi parça?;Which part?
+ui_fea_caveat;Ne kadar güvenilir?;How reliable is it?
+ui_fea_sources;Kaynak notları (İngilizce);Source notes
+ui_fea_figure;Şekil;Figure
+ui_fea_excluded;Gösterilmeyen sonuçlar;Results not shown
+ui_fea_report;Rapor: EN s. %s · TR s. %s;Report: EN p. %s · TR p. %s
+ui_fea_estimate;Bunlar önceki projenin raporunda bulunan ama burada gösterilmeyen sonuçlardır. Her birinin altında nedeni yazar. “Kontrolün tahmini” diye verilen sayılar, sonuçları bağımsız olarak kontrol edenlerin yaklaşık hesaplarıdır. Onlar FEA sonucu değildir.;These are results in the report of the earlier project that are not shown here. The reason stands below each one. Numbers given as “the estimate of the check” are approximate calculations of those who checked the results independently. They are not FEA results.

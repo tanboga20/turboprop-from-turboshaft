@@ -1,0 +1,68 @@
+/* The options of a choice as pictures under its field (gbd.tools.PictureChoice). The width that
+   counts here is that of the part on the page, not of the window. */
+#pc { margin: 1px 0 6px; font-size: 12.5px; line-height: 1.4; }
+#pc img { display: block; width: 100%; aspect-ratio: 8 / 5; }
+
+/* closed: the chosen option, its picture and its first sentence */
+.now { display: flex; gap: 10px; align-items: center; }
+.face { flex: 0 0 88px; border: 1px solid #cfd6df; border-radius: 6px; background: #fff; overflow: hidden; cursor: pointer; }
+.face:hover, .face:focus-visible { border-color: #1b5ca8; }
+.words { flex: 1; min-width: 0; }
+.what { color: #3c4858; }
+.turn { display: inline-block; color: #1b5ca8; font-weight: 600; cursor: pointer; border-radius: 3px; }
+.turn:hover { text-decoration: underline; }
+.none .face { display: none; }
+.plain .face, .plain .turn, .whole .turn { display: none; }
+.drawn .face { display: block; }
+.none.drawn .face { display: block; }
+.whole .face, .drawn .face { cursor: default; }
+.whole .face:hover, .drawn .face:hover { border-color: #cfd6df; }
+
+/* open: a card for each option */
+.panel { display: none; }
+.open .panel { display: block; border: 1px solid #b9c7d9; border-radius: 9px; background: #eef3f9; padding: 9px; }
+.open .now { display: none; }
+.stay .shut { display: none; }
+.top { display: flex; gap: 8px; align-items: flex-start; margin: 0 1px 8px; }
+.top p { margin: 0; flex: 1; color: #3c4858; }
+.shut { flex: none; color: #1b5ca8; font-weight: 600; cursor: pointer; border-radius: 3px; }
+.shut:hover { text-decoration: underline; }
+.grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
+.card { position: relative; background: #fff; border: 1px solid #cfd6df; border-radius: 8px; padding: 6px 9px 9px; cursor: pointer; }
+.card:hover { border-color: #1b5ca8; }
+.card[aria-checked=true] { border-color: #1b5ca8; box-shadow: 0 0 0 1px #1b5ca8; }
+.tick { display: none; position: absolute; right: -6px; top: -6px; width: 19px; height: 19px; border-radius: 50%;
+  background: #1b5ca8; color: #fff; font-weight: 700; font-size: 12px; line-height: 19px; text-align: center; }
+.card[aria-checked=true] .tick { display: block; }
+.name { font-weight: 600; margin: 4px 0 2px; }
+.why { color: #3c4858; }
+.no { color: #b42318; font-weight: 600; }
+.no:empty { display: none; }
+.card .no { margin-top: 3px; }
+.face:focus, .turn:focus, .shut:focus, .card:focus { outline: none; }
+.face:focus-visible, .turn:focus-visible, .shut:focus-visible, .card:focus-visible { outline: 2px solid #1b5ca8; outline-offset: 1px; }
+
+/* one column: the words around the picture */
+@media (max-width: 345px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 7px 9px 8px; display: flow-root; }
+  #pc .card img { float: left; width: 116px; margin: 2px 9px 2px 0; }
+  .name { margin: 0 0 1px; }
+}
+
+/* a long list: small pictures, the words of the one under the mouse or in focus below them */
+.many .grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+.many .card { display: block; padding: 3px 4px 4px; text-align: center; }
+#pc.many .card img { float: none; width: 100%; margin: 0; }
+.many .card .name { margin: 1px 0 0; font-size: 12px; line-height: 1.25; }
+.many .card .why { display: none; }
+.many .tick { right: -5px; top: -5px; width: 15px; height: 15px; line-height: 15px; font-size: 10px; }
+.said { display: none; }
+.many .said { display: block; margin: 8px 1px 0; min-height: 53px; color: #3c4858; }
+.many .said.no { margin-top: 0; min-height: 0; color: #b42318; }
+.many .said.no:empty, .many .card .no { display: none; }
+.said b { color: #1d2733; }
+
+/* a step that is locked */
+.off { opacity: .5; }
+.off .face, .off .turn, .off .card { cursor: default; }

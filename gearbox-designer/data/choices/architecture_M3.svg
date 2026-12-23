@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.out{fill:#8fa1b8;stroke:#1d2733;stroke-width:1.1}.gearout{fill:#b9c6d6;stroke:#1d2733;stroke-width:1.1}.gearlight{fill:#eef2f7;stroke:#1d2733;stroke-width:1.1}.gearlight2{fill:#d5deea;stroke:#1d2733;stroke-width:1.1}</style>
+<rect class="key" x="4" y="12" width="34" height="4"/>
+<rect class="key" x="20" y="8.5" width="12" height="11"/>
+<rect class="gearlight" x="21" y="19.5" width="10" height="26"/>
+<rect class="gearlight2" x="12" y="30.5" width="54" height="4"/>
+<rect class="gearlight2" x="42" y="26.5" width="16" height="12"/>
+<rect class="gearout" x="43" y="38.5" width="14" height="48"/>
+<rect class="out" x="34" y="59.5" width="50" height="6"/>
+<rect class="out" x="84" y="53.5" width="3.5" height="18"/>
+<path class="axis" d="M0 14L44 14"/>
+<path class="axis" d="M6 32.5L72 32.5"/>
+<path class="axis" d="M26 62.5L94 62.5"/>
+<circle class="gearout" cx="128" cy="67" r="24"/>
+<circle class="gearlight" cx="111.53" cy="41.93" r="13"/>
+<circle class="gearlight2" cx="111.53" cy="41.93" r="6"/>
+<path class="thin" d="M109.53 41.93L113.53 41.93"/>
+<path class="thin" d="M111.53 39.93L111.53 43.93"/>
+<circle class="gearlight" cx="144.47" cy="41.93" r="13"/>
+<circle class="gearlight2" cx="144.47" cy="41.93" r="6"/>
+<path class="thin" d="M142.47 41.93L146.47 41.93"/>
+<path class="thin" d="M144.47 39.93L144.47 43.93"/>
+<circle class="key" cx="128" cy="33.5" r="5.5"/>
+<path class="thin" d="M125 67L131 67"/>
+<path class="thin" d="M128 64L128 70"/>
+<path class="thin" d="M126 33.5L130 33.5"/>
+<path class="thin" d="M128 31.5L128 35.5"/>
+</svg>

@@ -1,0 +1,11 @@
+test;product;reason
+ExeSmokeTest;;The executable out/exe/GearboxDesigner.exe, newer than the sources: built by build_exe on a computer with MATLAB Compiler
+Iso286FullTableTest;;The cells of the licensed ISO 286-1:2010 tables, a local file named by the environment variable GBD_ISO286_TABLES
+ToothFeaTest;Partial Differential Equation Toolbox;The finite element model of the tooth root
+CarrierFeaTest;Partial Differential Equation Toolbox;The finite element model of the planet carrier
+TorsionSimscapeTest;Simscape Driveline;The drive train as a Simscape Driveline model. The tests of the compiled programs also need them built
+HousingFeaTest/testMatricesAgainstTheToolbox;Partial Differential Equation Toolbox;The stiffness and mass matrices of the toolbox as the second method
+HousingThermTest/testAgainstTheToolbox;Partial Differential Equation Toolbox;Heat conduction and stiffness by the toolbox as the second method
+CatiaCadTest;;CATIA V5 open on the computer
+CadMaterialTest/testSameShapeAsTheSamplesOfAnsys;;The material samples of an installed ANSYS 2023 R1
+PackageTest/testExePackages;;The programs built by build_exe on a computer with MATLAB Compiler

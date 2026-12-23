@@ -1,0 +1,25 @@
+id;tr;en
+terms_open_page;%s sayfasını aç;Open the page %s
+terms_more;Sözlükte göster;Show in the glossary
+terms_close;Kapat;Close
+terms_list;Bu sayfadaki terimler;Terms on this page
+terms_listnote;Bir satıra bas, açıklaması altında açılır. Sayfada altı noktalı sözcüklere de basabilirsin.;Click a row to read its explanation. You can also click the words with a dotted line on the page.
+terms_none;Bu sayfada açıklaması olan bir terim yok.;No word on this page has an explanation.
+terms_all;Bütün sözlük;The whole glossary
+terms_formula;Bu bağıntıdaki semboller;The symbols of this formula
+terms_kind_term;terim;term
+terms_kind_word;teknik sözcük;technical word
+terms_kind_abbreviation;kısaltma;abbreviation
+terms_kind_symbol;sembol;symbol
+terms_kind_standard;standart;standard
+terms_button;Terimler;Terms
+terms_button_tip;Bu sayfadaki kısaltmaların, sembollerin ve terimlerin açıklamalarını gösterir (F1).;Shows what the abbreviations, symbols and terms on this page mean (F1).
+terms_search;Örnek: L10, FEA, ISO 281, çukurlaşma;Example: L10, FEA, ISO 281, pitting
+terms_search_label;Ara;Search
+terms_kind_label;Tür;Kind
+terms_count;%d açıklama;%d explanations
+terms_notfound;Bu sözcük sözlükte yok. Daha kısa bir parçasını dene.;The glossary does not hold this word. Try a shorter part of it.
+terms_kinds_all;Hepsi;All kinds
+terms_here;Bu sayfada:;On this page:
+terms_section;Bu rapordaki terimler;Terms in this report
+terms_section_note;Raporda geçen kısaltmalar, semboller, standartlar ve teknik terimler burada açıklanır.;The abbreviations, symbols, standards and technical terms of the report are explained here.

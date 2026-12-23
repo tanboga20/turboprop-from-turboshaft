@@ -1,0 +1,2 @@
+id;version;part_kind;class;explain_tr;explain_en;source_tr;source_en;source_url;read_date
+general_machined;1.2;;ISO 2768-m;Yanında tolerans yazmayan işlenmiş ölçülerde geçerlidir.;It holds for machined sizes without a tolerance beside them.;önceki çalışmanın seçimi: bütün paftalarda ISO 2768-m (cad/scripts/drawing.vbs);choice of the earlier study: ISO 2768-m on every drawing (cad/scripts/drawing.vbs);https://github.com/tanboga20/turboprop-from-turboshaft/blob/main/cad/scripts/drawing.vbs;2026-12-22

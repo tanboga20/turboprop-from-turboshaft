@@ -1,0 +1,1297 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running GoalSearchTest
+
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=mass) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=efficiency) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=size) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=margin) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=overhaul) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=mass) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=efficiency) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=size) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=margin) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=overhaul) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+. 
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=mass) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=efficiency) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=size) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=margin) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=overhaul) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=mass) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=efficiency) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=size) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=margin) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=overhaul) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+. 
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=mass) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=efficiency) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=size) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=margin) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=overhaul) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testSameAsTryingEverything (line 21)
+                F = gbd.goal.search(res, q, struct('keep', keep, 'widths', widths, 'steps', [], 'others', false, 'budget', 600));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testWholeSpaceOfOneArrangement and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testWholeSpaceOfOneArrangement (line 37)
+                F = gbd.goal.search(res, q, struct('widths', widths, 'steps', [], 'others', false));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testLargeModuleIsNotCutOff and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testLargeModuleIsNotCutOff (line 52)
+                F = gbd.goal.search(res, q, struct('steps', [], 'others', false));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testStopsAtTheBudgetAndSaysSo and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testStopsAtTheBudgetAndSaysSo (line 71)
+                F = gbd.goal.search(res, gbd.goal.spec(res.params, 'goal', 'overhaul'), struct('budget', 15));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testStopKeepsWhatWasFound and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testStopKeepsWhatWasFound (line 82)
+                F = gbd.goal.search(res, q, struct('Stop', @() true));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testConditionsAreKept and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testConditionsAreKept (line 95)
+                free = gbd.goal.search(res, gbd.goal.spec(res.params, 'goal', 'efficiency'));
+================================================================================
+. 
+================================================================================
+Error occurred in GoalSearchTest/testLogNamesEveryBetterDesign and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testLogNamesEveryBetterDesign (line 122)
+                F = gbd.goal.search(res, q, struct('steps', [], 'others', false));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testDesignsAreDistinctAndExplained and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testDesignsAreDistinctAndExplained (line 133)
+                F = gbd.goal.search(res, gbd.goal.spec(res.params, 'goal', 'efficiency'));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testReasonsNameTheTwoLargestCauses and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testReasonsNameTheTwoLargestCauses (line 154)
+                F = gbd.goal.search(res, gbd.goal.spec(res.params, 'goal', 'efficiency'));
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testMixOfOneGoalIsThatGoal and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testMixOfOneGoalIsThatGoal (line 167)
+                    a = gbd.goal.search(res, gbd.goal.spec(res.params, 'goal', g{1}), opt);
+================================================================================
+.
+================================================================================
+Error occurred in GoalSearchTest/testChecksEliminateAndCost and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:heterogeneousStrucAssignment'
+    --------------
+    Error Details:
+    --------------
+    Subscripted assignment between dissimilar structures.
+    
+    Error in gbd.prod.bearingsOn (line 13)
+            B(end + 1) = part.bearing; %#ok<AGROW>
+    
+    Error in gbd.prod.plan (line 77)
+            bearings = gbd.prod.bearingsOn(P, p.id);
+    
+    Error in gbd.goal.measures>costOf (line 130)
+    Q = gbd.prod.plan(gbd.cad.partPlan(res), settings, res);
+    
+    Error in gbd.goal.measures (line 77)
+                [m.value, m.items] = costOf(res, opt.prod, none);
+    
+    Error in gbd.goal.search/present (line 669)
+            M = gbd.goal.measures(r, [], mopt);
+    
+    Error in gbd.goal.search (line 149)
+    F.reference = present({'lightest'}, [], true);
+    
+    Error in GoalSearchTest/testChecksEliminateAndCost (line 180)
+                free = gbd.goal.search(res, q, opt);
+================================================================================
+.
+================================================================================
+Assertion failed in GoalSearchTest/testRunForTheGoalOfTheInputs and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    Unexpected error: Subscripted assignment between dissimilar structures.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\GoalSearchTest.m (GoalSearchTest.testRunForTheGoalOfTheInputs) at 201
+================================================================================
+..
+Done GoalSearchTest
+__________
+
+Failure Summary:
+
+     Name                                                                  Failed  Incomplete  Reason(s)
+    ================================================================================================================
+     GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=mass)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=efficiency)    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=size)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=margin)        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=overhaul)      X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=mass)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=efficiency)    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=size)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=margin)        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=overhaul)      X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=mass)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=efficiency)    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=size)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=margin)        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=overhaul)      X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=mass)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=efficiency)    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=size)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=margin)        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=overhaul)      X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=mass)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=efficiency)    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=size)          X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=margin)        X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=overhaul)      X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testWholeSpaceOfOneArrangement                           X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testLargeModuleIsNotCutOff                               X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testStopsAtTheBudgetAndSaysSo                            X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testStopKeepsWhatWasFound                                X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testConditionsAreKept                                    X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testLogNamesEveryBetterDesign                            X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testDesignsAreDistinctAndExplained                       X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testReasonsNameTheTwoLargestCauses                       X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testMixOfOneGoalIsThatGoal                               X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testChecksEliminateAndCost                               X         X       Errored.
+    ----------------------------------------------------------------------------------------------------------------
+     GoalSearchTest/testRunForTheGoalOfTheInputs                             X         X       Failed by assertion.
+
+@@ GoalSearchTest: passed 1 failed 36 incomplete 36 (178 s)
+@@ total: passed 1 failed 36 incomplete 36
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=mass)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=efficiency)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=size)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=margin)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=overhaul)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=mass)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=efficiency)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=size)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=margin)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=overhaul)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=mass)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=efficiency)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=size)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=margin)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=overhaul)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=mass)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=efficiency)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=size)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=margin)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=overhaul)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=mass)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=efficiency)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=size)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=margin)
+@@ failed: GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=overhaul)
+@@ failed: GoalSearchTest/testWholeSpaceOfOneArrangement
+@@ failed: GoalSearchTest/testLargeModuleIsNotCutOff
+@@ failed: GoalSearchTest/testStopsAtTheBudgetAndSaysSo
+@@ failed: GoalSearchTest/testStopKeepsWhatWasFound
+@@ failed: GoalSearchTest/testConditionsAreKept
+@@ failed: GoalSearchTest/testLogNamesEveryBetterDesign
+@@ failed: GoalSearchTest/testDesignsAreDistinctAndExplained
+@@ failed: GoalSearchTest/testReasonsNameTheTwoLargestCauses
+@@ failed: GoalSearchTest/testMixOfOneGoalIsThatGoal
+@@ failed: GoalSearchTest/testChecksEliminateAndCost
+@@ failed: GoalSearchTest/testRunForTheGoalOfTheInputs

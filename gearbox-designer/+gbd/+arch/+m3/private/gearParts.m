@@ -1,0 +1,9 @@
+function p = gearParts(s1, s2, in)
+% The gears of a pair of stages in the rough mass model (legacy rgb_mass, as the pinion
+% and gear of rgb_layout's first stage): the input pinion, the two idler gears, the two
+% idler pinions and the output gear [kg].
+p = struct('pinion', rgb_mass('pinion', in, s1.g.d1, s1.b), ...
+    'idler_gears', 2 * rgb_mass('gear2', in, s1.g.d2, s1.b), ...
+    'idler_pinions', 2 * rgb_mass('pinion', in, s2.g.d1, s2.b), ...
+    'gear', rgb_mass('gear2', in, s2.g.d2, s2.b));
+end

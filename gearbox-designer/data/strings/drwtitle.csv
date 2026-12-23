@@ -1,0 +1,17 @@
+id;tr;en
+drwtitle_name;Ad;Name
+drwtitle_part_no;Parça no.;Part no.
+drwtitle_material;Malzeme;Material
+drwtitle_mass;Kütle;Mass
+drwtitle_scale;Ölçek;Scale
+drwtitle_projection;İzdüşüm;Projection
+drwtitle_date;Tarih;Date
+drwtitle_revision;Revizyon;Revision
+drwtitle_sheet;Pafta;Sheet
+drwtitle_rules;Kural sürümü;Rule version
+drwtitle_drawn;Hazırlayan;Drawn by
+drwtitle_checked;Kontrol eden;Checked by
+drwtitle_approved;Onaylayan;Approved by
+drwtitle_standard_iso;GD&T: ISO 1101, ISO 5459, ISO 2692;GD&T: ISO 1101, ISO 5459, ISO 2692
+drwtitle_standard_asme;GD&T: ASME Y14.5-2018;GD&T: ASME Y14.5-2018
+drwtitle_disclaimer;ön tasarım çıktısıdır, üretim onayı değildir;preliminary design output, not a production release

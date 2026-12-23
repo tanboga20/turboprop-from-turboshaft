@@ -1,0 +1,73 @@
+id;tr;en
+project_err_json;Bu dosya bir proje dosyası değil. İçeriği okunamıyor, çünkü JSON biçiminde değil. Adı .rgbproj.json ile biten bir dosya seç.;This file is not a project file. Its content cannot be read, because it is not in the JSON format. Choose a file whose name ends in .rgbproj.json.
+project_err_schema;Bu dosya bir proje dosyası değil, içinde uygulamanın proje verisi (rgbproj) yok. Adı .rgbproj.json ile biten bir dosya seç.;This file is not a project file: it holds no project data of the app (rgbproj). Choose a file whose name ends in .rgbproj.json.
+project_err_version;Bu proje uygulamanın daha yeni bir sürümüyle kaydedilmiş (dosya biçimi %s). Bu sürüm en çok %s numaralı biçimi okur. Projeyi uygulamanın yeni sürümüyle aç.;This project was saved by a newer version of the app (file format %s). This version reads formats up to %s. Open the project with the newer version of the app.
+project_err_units;Proje dosyasındaki birimler (%s) bu sürümde kullanılamıyor. Bu sürüm yalnız SI birimlerini okur, uzunluklar milimetredir (SI-mm).;The units in the project file (%s) cannot be used by this version. It reads SI units only, with lengths in millimetres (SI-mm).
+project_err_read;Proje dosyası okunamadı: %s;The project file could not be read: %s
+project_note_unknown;Bu sürüm dosyadaki “%s” alanını tanımıyor. Uygulama onu atladı.;This version does not know the field “%s” of the file. The app left it out.
+project_note_tool;Dosyadaki “%s” sayfası bu sürümde yok. Uygulama onun girdilerini atladı.;The page “%s” of the file is not in this version. The app left out its inputs.
+project_note_input;Dosyadaki “%s” girdisi bu sürümde yok. Uygulama onu atladı.;The input “%s” of the file is not in this version. The app left it out.
+project_note_tool_input;“%s” sayfasında dosyadaki “%s” girdisi artık yok. Uygulama onu atladı.;The page “%s” no longer has the input “%s” of the file. The app left it out.
+project_note_value;“%s” girdisinin dosyadaki değeri kullanılamıyor. Uygulama varsayılan değeri aldı.;The value of the input “%s” in the file cannot be used. The app took the default value.
+project_note_tool_value;“%s” sayfasının dosyadaki bir ya da daha çok değeri bu sürümde kullanılamıyor. Uygulama onları atladı.;One or more values of the page “%s” in the file cannot be used by this version. The app left them out.
+project_note_compute;“%s” sayfasının sonucu yeniden hesaplanamadı. Sayfayı aç ve Hesapla düğmesine bas.;The result of the page “%s” could not be calculated again. Open the page and press Calculate.
+project_question_title;Kaydedilmemiş değişiklikler;Unsaved changes
+project_question;Projede kaydedilmemiş değişiklikler var. Devam etmeden önce kaydetmek ister misin?;The project has unsaved changes. Do you want to save them before you go on?
+project_choice_save;Kaydet;Save
+project_choice_discard;Kaydetme;Do not save
+project_choice_cancel;Vazgeç;Cancel
+project_recovery_title;Kurtarma kopyası;Recovery copy
+project_recovery_question;Önceki oturumdan kaydedilmemiş bir çalışma kaldı (kurtarma kopyası). “Kurtar” onu açar, çalışma kaydedilmemiş olarak görünür. “Sil” kopyayı siler. “Sonra” kopyayı bir sonraki açılışa bırakır.;Unsaved work is left from an earlier session (a recovery copy). “Recover” opens it, and it shows as unsaved. “Delete” deletes the copy. “Later” keeps the copy for the next start.
+project_choice_recover;Kurtar;Recover
+project_choice_delete;Sil;Delete
+project_choice_later;Sonra;Later
+project_save_name;proje.rgbproj.json;project.rgbproj.json
+project_status_saved;Proje kaydedildi: %s;Project saved: %s
+project_status_save_failed;Proje kaydedilemedi: %s;The project could not be saved: %s
+project_status_opened;Proje açıldı: %s.;Project opened: %s.
+project_status_open_failed;Proje açılamadı: %s;The project could not be opened: %s
+project_status_new;Yeni proje açıldı. Bütün girdiler varsayılan değerinde.;A new project is open. Every input has its default value.
+project_status_recovered;Kurtarma kopyası açıldı, ama çalışman henüz kaydedilmedi. Kaydetmek için “Proje” sayfasını kullan.;The recovery copy is open, but your work is not saved yet. Use the “Project” page to save it.
+project_status_notes;Notlar: %s;Notes: %s
+project_status_settings_bad;Ayar dosyası okunamadı. Uygulama varsayılan ayarları kullanıyor. Okunamayan dosya %s olarak saklandı.;The settings file could not be read. The app uses the default settings. The unreadable file was kept as %s.
+project_status_recovery_failed;Kurtarma kopyası yazılamadı: %s;The recovery copy could not be written: %s
+project_intro;Çalışmanı bir dosyaya kaydet, sonra kaldığın yerden devam et. Yeni bir proje bütün girdileri varsayılan değerine döndürür.;Save your work in a file and go on later where you left off. A new project returns every input to its default value.
+project_file_label;Proje dosyası;Project file
+project_state_label;Durum;State
+project_unsaved;Kaydedilmemiş proje;Unsaved project
+project_state_changed;Kaydedilmemiş değişiklikler var.;There are unsaved changes.
+project_state_new;Henüz bir değişiklik yok.;Nothing has changed yet.
+project_state_saved;Kaydedildi. O zamandan beri bir şey değişmedi.;Saved. Nothing has changed since.
+project_new;Yeni;New
+project_open;Aç…;Open…
+project_save;Kaydet;Save
+project_save_as;Farklı kaydet…;Save as…
+project_tip_new;Yeni bir proje başlatır. Bütün girdiler varsayılan değerine döner ve sonuçlar silinir. Geçmiş kalır. Kaydetmediğin bir değişiklik varsa önce sorar.;Starts a new project. Every input returns to its default value, and the results are cleared. The history stays. It asks first if you have unsaved changes.
+project_tip_open;Bir proje dosyasını (.rgbproj.json) açar ve sonuçlarını yeniden hesaplar. Kaydetmediğin bir değişiklik varsa önce sorar.;Opens a project file (.rgbproj.json) and calculates its results again. It asks first if you have unsaved changes.
+project_tip_save;Projeyi dosyasına yazar. Henüz bir dosyası yoksa nereye kaydedileceğini sorar.;Writes the project to its file. If it has no file yet, it asks where to save it.
+project_tip_save_as;Projeyi yeni bir dosyaya yazar. Sonraki kayıtlar da bu yeni dosyaya gider.;Writes the project to a new file. Later saves go to this new file too.
+project_guide_saved;Ne kaydedilir? Tasarımın bütün girdileri ve her birinin kaynağı kaydedilir (kullanıcı, varsayılan ya da kütüphane). Diğer sayfaların girdileri ve en son açık olan sayfa da dosyadadır. Dosyanın uzantısı .rgbproj.json olur. İçindeki metni bir metin düzenleyicide okuyabilirsin.;What is saved? Every input of the design is saved with its source (user, default or library). The inputs of the other pages and the page that was open last are in the file too. The file has the extension .rgbproj.json. You can read its text in a text editor.
+project_guide_results;Sonuçlar dosyaya yazılmaz. Projeyi açtığında uygulama tasarımı yeniden hesaplar. Bunun için girdiler tam olmalı ve birbiriyle çelişmemelidir. Hesap sayfalarının sonuçları da kendi girdileriyle yeniden hesaplanır. Böylece dosya küçük kalır ve gördüğün sonuç her zaman uygulamanın bu sürümünden gelir.;The results are not written to the file. When you open the project, the app calculates the design again. For this the inputs must be complete and must not conflict. The results of the calculation pages are calculated again from their own inputs too. The file stays small, and the result you see always comes from this version of the app.
+project_guide_question;Kaydetmediğin bir değişiklik varken bazı işlemler önce sorar. Bunlar Yeni, Aç, pencereyi kapatmak ve bir örnek seçmektir. “Örnek yükle” ile geçmişteki “Girdileri yükle” ve “Sonucu göster” de önce sorar. Kaydet, Kaydetme ya da Vazgeç seçeneklerinden birini seç. Vazgeç hiçbir şeyi değiştirmez. Kaydet dedikten sonra dosya seçmekten vazgeçersen işlem de durur.;Some actions ask first when you have unsaved changes. These are New, Open, closing the window and choosing an example. “Load an example” asks too, and so do “Load the inputs” and “Show the result” in the history. Choose Save, Do not save or Cancel. Cancel changes nothing. If you choose Save and then give up choosing a file, the action stops too.
+project_guide_recovery;Çalışman değiştikçe her pencere dakikada bir kendi kurtarma kopyasını yazar. Uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta bu kopyaları açmayı önerir. O sırada açık olan başka bir pencerenin kopyasını önermez. Kaydettiğinde ya da pencereyi kapattığında yalnız o pencerenin kopyası silinir. “Sonra” dediğin kopya bir sonraki açılışa kalır.;While your work changes, each window writes its own recovery copy once a minute. If the app closes unexpectedly, it offers to open these copies at the next start. It does not offer the copy of another window that is still open. When you save or close a window, only the copy of that window is deleted. A copy you answered “Later” to stays for the next start.
+project_guide_versions;Uygulamanın daha yeni bir sürümüyle kaydedilen proje bu sürümde açılmaz. Mesaj ne yapman gerektiğini söyler. Dosyada bu sürümün tanımadığı alanlar ve sayfalar varsa uygulama onları atlar. Durum çubuğu atlananların adını yazar.;A project saved by a newer version of the app does not open in this one. The message says what to do. If the file has fields and pages this version does not know, the app leaves them out. The status bar names what was left out.
+project_about_button;Hakkında;About
+project_about_button_tip;Uygulamanın sürümünü ve sürüm notlarını gösterir. Hata raporunu da buradan oluşturabilirsin.;Shows the version of the app and its release notes. You can also create an error report here.
+project_about_title;Hakkında;About
+project_about_version;Sürüm %s;Version %s
+project_about_notes;Sürüm notları;Release notes
+project_about_licence;© 2026 Hamit Tanboğa. Kaynak kodu BSD 3-Clause lisansıyla sunulur.;© 2026 Hamit Tanboğa. The source code is offered under the BSD 3-Clause licence.
+project_about_matlab;MATLAB®. © 1984–2023 The MathWorks, Inc.;MATLAB®. © 1984–2023 The MathWorks, Inc.
+project_about_report;Hata raporu oluştur;Create an error report
+project_about_report_tip;Bir ZIP dosyası yazar. İçinde beklenmeyen son hatanın mesajı ve kodda nerede oluştuğu vardır. Ayar dosyasının kopyası ile uygulamanın, MATLAB’in ve işletim sisteminin sürümleri de eklenir. Kullanıcı adın ve kullanıcı klasörünün yolu gizlenir.;Writes a ZIP file. It holds the message of the last unexpected error and where in the code it occurred. A copy of the settings file and the versions of the app, of MATLAB and of the operating system are added. Your user name and the path of your user folder are masked.
+project_about_close;Kapat;Close
+project_about_report_name;hata-raporu.zip;error-report.zip
+project_about_report_written;Hata raporu yazıldı: %s;The error report was written: %s
+project_about_report_failed;Hata raporu “%s” konumuna yazılamadı. Bu klasöre yazma iznin olmayabilir ya da dosya başka bir programda açık olabilir. Başka bir klasör seç ya da dosyayı kapatıp yeniden dene.;The error report could not be written to “%s”. You may not be allowed to write to this folder, or the file may be open in another program. Choose another folder, or close the file and try again.
+project_err_value;“%s” girdisinin değeri bir sayı, metin ya da tablo değil.;The value of the input “%s” is not a number, a text or a table.
+project_err_store;Bir sayfadaki bir değer proje dosyasında saklanamıyor.;A value on one of the pages cannot be held in a project file.
+project_err_write;“%s” konumuna yazılamadı. Bu klasöre yazma iznin olmayabilir ya da dosya başka bir programda açık olabilir. Başka bir klasör seç ya da dosyayı kapatıp yeniden dene.;Nothing could be written to “%s”. You may not be allowed to write to this folder, or the file may be open in another program. Choose another folder, or close the file and try again.
+project_replace_title;Dosya zaten var;The file already exists
+project_replace_question;“%s” dosyası zaten var. Bu projeyi onun yerine yazmak ister misin? Eski dosyanın içeriği kaybolur.;The file “%s” already exists. Do you want to write this project in its place? The content of the old file is lost.
+project_choice_replace;Üzerine yaz;Replace
+project_recovery_time;Kopya %s tarihinde yazıldı.;The copy was written on %s.

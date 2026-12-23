@@ -1,0 +1,102 @@
+id;tr;en
+maintlimits_label_seat;%s: rulmanın oturduğu yer (Ø%s %s);%s: seat of the bearing (Ø%s %s)
+maintlimits_label_housing;Gövde: rulman yuvası (Ø%s %s);Housing: bearing seat (Ø%s %s)
+maintlimits_label_pin;%s: pim deliği (Ø%s %s);%s: pin bore (Ø%s %s)
+maintlimits_label_plain;%s: kaymalı yataklar;%s: plain bearings
+maintlimits_label_planets;%s: planet rulmanları;%s: planet bearings
+maintlimits_label_runout;%s: %s;%s: %s
+maintlimits_label_spline;%s: kama dişleri;%s: spline teeth
+maintlimits_face_flange_face;flanş yüzü;flange face
+maintlimits_face_shoulder;rulmanın dayandığı omuz;shoulder the bearing rests on
+maintlimits_face_gear_teeth;dişler;teeth
+maintlimits_what_tooth;Diş kalınlığı ölçeriyle, dişin orta yüksekliğinde (taksimat dairesinde) ölçülür.;With the tooth thickness gauge, at the middle of the tooth height (pitch circle).
+maintlimits_what_backlash;Bir dişli tutulur, diğeri ileri geri oynatılır. Komparatör dişe dik durur.;One gear is held and the other is rocked back and forth. The dial gauge stands square to the tooth.
+maintlimits_what_shaft;Dış çap mikrometreyle üç yerden ve iki yönden ölçülür.;The outer diameter is measured with a micrometer at three places and in two directions.
+maintlimits_what_housing;İç çap delik komparatörüyle iki yönden ölçülür.;The inner diameter is measured with a bore gauge in two directions.
+maintlimits_what_pin;İç çap delik komparatörüyle iki yönden ölçülür.;The inner diameter is measured with a bore gauge in two directions.
+maintlimits_what_plain;Yatağın iç çapı ile pimin dış çapı ölçülür, farkı alınır.;The bore of the bearing and the diameter of the pin are measured and subtracted.
+maintlimits_what_runout;Mil iki rulman yerinden V yataklarına konur ve bir tur döndürülür. Komparatörün en büyük ve en küçük değerinin farkı salgıdır.;The shaft lies with its two bearing seats in V-blocks and is turned once. The runout is the largest reading of the dial gauge less the smallest.
+maintlimits_what_jet;Memelere %s kPa basınçta temiz yağ verilir. Bir dakikada akan yağ ölçülür.;The jets get clean oil at %s kPa. The oil that flows in one minute is measured.
+maintlimits_what_spline;Aşınma basamağı diş yüzünde, karşı parçanın değdiği yerin sınırında ölçülür.;The wear step is measured on the tooth face, at the edge of the area the mating part touches.
+maintlimits_reason_tooth_case1;Dişin yüzü sert bir tabakadır ve en az %s mm derindir. Bu yük için en az %s mm kalmalıdır. Daha çok aşınırsa yumuşak çelik yükü taşıyamaz ve diş hızla bozulur.;The face of the tooth is a hard layer at least %s mm deep. For this load at least %s mm must remain. With more wear the soft steel cannot carry the load, and the tooth fails quickly.
+maintlimits_reason_tooth_case2;Dişin yüzü sert bir tabakadır ve en az %s mm derindir. Bu yük için en az %s mm kalmalıdır. Planetin dişi iki yüzünden de yük taşır, bu yüzden iki yüzün aşınması toplanır.;The face of the tooth is a hard layer at least %s mm deep. For this load at least %s mm must remain. A planet tooth carries load on both faces, so the wear of the two faces adds up.
+maintlimits_reason_tooth_root;İncelen dişin dibi daha çok zorlanır. Kalınlığın %%%s kadarı aşınınca diş dibi emniyet katsayısı istenen en küçük değere iner: %s.;The root of a thinner tooth is stressed more. When %s %% of the thickness has worn off, the tooth root safety factor falls to the smallest allowed value: %s.
+maintlimits_reason_tooth_none;Bu dişte aşınma payı yoktur. Sert tabaka en az %s mm derindir ve yük %s mm ister. Yeni dişin en ince ölçüsü sınırdır.;This tooth has no room for wear. The hard layer is at least %s mm deep and the load needs %s mm. The thinnest size of a new tooth is the limit.
+maintlimits_reason_backlash;Yeni dişlilerin en büyük boşluğuna, iki dişin izin verilen aşınması eklendi: %s mm. Boşluk bunu aştıysa dişlerden biri sınırını geçmiştir.;The allowed wear of both teeth is added to the largest backlash of new gears: %s mm. A larger backlash means that one of the teeth has passed its limit.
+maintlimits_reason_backlash_none;Bu dişlilerde aşınma payı yoktur. Yeni dişlilerin en büyük boşluğu sınırdır.;These gears have no room for wear. The largest backlash of new gears is the limit.
+maintlimits_reason_shaft;Rulmanın iç bileziği bu çapa sıkı geçer ve mille birlikte dönmelidir. Mil bundan ince olursa bilezik en zorlu durumda (%s) gevşer, milin üstünde kayar ve onu aşındırır.;The inner ring of the bearing sits tight on this diameter and must turn with the shaft. On a thinner shaft it comes loose in the hardest case (%s), slips on the shaft and wears it.
+maintlimits_reason_shaft_none;Rulmanın iç bileziği bu çapa sıkı geçer ve mille birlikte dönmelidir. En zorlu durumda (%s) yeni milin en ince ölçüsünde bile sıkılık kalmaz. Bu yüzden aşınma payı yoktur.;The inner ring of the bearing sits tight on this diameter and must turn with the shaft. In the hardest case (%s) even the thinnest new shaft leaves no tightness. So there is no room for wear.
+maintlimits_reason_housing;Rulmanın dış bileziği yuvada sıkı durur. Yuva bundan geniş olursa bilezik en zorlu durumda (%s) gevşer ve yuvada dönmeye başlar.;The outer ring of the bearing sits tight in the seat. In a wider seat it comes loose in the hardest case (%s) and starts to turn.
+maintlimits_reason_housing_loose;Alüminyum gövde ısınınca çelik bilezikten daha çok genleşir. Yuva yeniyken bile bilezikten en çok %s µm geniş kalır (%s). Daha geniş bir yuvada bilezik yatar ve döner. Bu yüzden aşınma payı yoktur.;When the aluminium housing warms up, it grows more than the steel ring. Even a new seat is then up to %s µm wider than the ring (%s). In a still wider seat the ring tilts and turns. So there is no room for wear.
+maintlimits_reason_housing_free;Bu rulman yalnız milin ekseni yönündeki yükü taşır. Yuvası bu yüzden bilerek bol yapılır. Daha da genişlerse bilezik yuvada gezinir ve onu aşındırır.;This bearing carries only the load along the shaft. Its seat is therefore made loose on purpose. If it gets wider still, the ring moves about in the seat and wears it.
+maintlimits_reason_no_temps;Parçaların sıcaklığı hesaplanamadı. Ne kadar aşınma payı olduğu bu yüzden bilinmiyor. Yeni parçanın ölçüsü sınırdır.;The temperatures of the parts could not be calculated. So the room for wear is not known. The size of a new part is the limit.
+maintlimits_reason_pin;Pim deliğe sıkı geçer (%s). Delik bundan geniş olursa sıkılık biter, pim yerinde döner ve deliği hızla büyütür.;The pin is pressed into the bore (%s). In a wider bore the tightness is gone, and the pin turns and quickly widens the bore.
+maintlimits_reason_drawing;Uygulama bu ölçü için daha geniş bir sınır hesaplamaz. Çizimin yeni parçaya izin verdiği ölçü sınırdır.;The app does not calculate a wider limit for this size. The size the drawing allows for a new part is the limit.
+maintlimits_reason_runout;Eğri dönen mil dişleri ve rulmanları her turda bir kez zorlar. Uygulama daha geniş bir sınır hesaplamaz, bu yüzden çizimin yeni mile izin verdiği değer sınırdır.;A bent shaft loads the teeth and bearings once in every turn. The app does not calculate a wider limit, so the value the drawing allows for a new shaft is the limit.
+maintlimits_reason_plain;Boşluk büyüdükçe pimi taşıyan yağ tabakası incelir. Bu değerden sonra yağ tabakası, basınç ya da sıcaklık kontrollerinden biri artık sağlanmaz.;As the clearance grows, the oil layer that carries the pin gets thinner. Beyond this value one of the checks of the oil layer, the pressure or the temperature fails.
+maintlimits_reason_plain_none;Yağ tabakasının kontrolleri yeni boşlukta bile sınırdadır. Bu yüzden aşınma payı yoktur.;The checks of the oil layer are at their limit even with the clearance of a new bearing. So there is no room for wear.
+maintlimits_reason_jet;Sınır, parçanın ısısını taşımaya yeten en küçük debidir. Daha az yağ gelirse parça fazla ısınır.;The limit is the smallest flow that carries the heat of the part away. With less oil the part runs too hot.
+maintlimits_reason_none;Uygulama kama dişlerinin aşınmasını hesaplamaz. Sınırı üretici ya da uçağı işleten verir. Bilinen bir sınır bakım sayfasına yazılır.;The app does not calculate the wear of spline teeth. The maker or the operator of the aircraft gives the limit. A known limit is written on the maintenance page.
+maintlimits_own;Bu sınır hesaplanmadı, elle yazıldı.;This limit was not calculated. It was written in by hand.
+maintlimits_own_bad;Yazdığın değer bir sınır olamaz. Yeni parçanın ölçüsünden daha aşınmış bir ölçü yaz.;The value you wrote cannot be a limit. Write a size that is more worn than that of a new part.
+maintlimits_act_tooth;Dişliyi, birlikte çalıştığı dişliyle beraber değiştir.;Replace the gear together with its mating gear.
+maintlimits_act_backlash;İki dişlinin diş kalınlığını ölç. Sınırını geçeni, birlikte çalıştığı dişliyle beraber değiştir.;Measure the tooth thickness of both gears. Replace the one beyond its limit together with its mating gear.
+maintlimits_act_shaft;Mili değiştir ya da yüzeyini kaplatıp yeniden taşlat.;Replace the shaft, or have the surface plated and ground again.
+maintlimits_act_housing;Yuvayı çelik bir gömlekle onar ya da gövdeyi değiştir.;Repair the seat with a steel liner or replace the housing.
+maintlimits_act_pin;Taşıyıcıyı değiştir.;Replace the carrier.
+maintlimits_act_plain;Yatağı ve pimi birlikte değiştir.;Replace the bearing and the pin together.
+maintlimits_act_runout;Mili değiştir. Eğilmiş bir mili doğrultma, çünkü doğrultma çatlak başlatabilir.;Replace the shaft. Do not straighten a bent shaft, because that can start a crack.
+maintlimits_act_jet;Memeyi temizle ve yeniden ölç. Debi yine azsa memeyi değiştir.;Clean the jet and measure again. If the flow is still too low, replace the jet.
+maintlimits_act_spline;Bağlantının iki yarısını birlikte değiştir.;Replace both halves of the joint together.
+maintlimits_source_tooth;uygulamanın varsayımı: diş kökü de diş yüzü kadar incelir, bu gerçekte olandan kötüdür. Diş dibi gerilmesi kalınlığın karesiyle ters orantılıdır. Sert tabakanın derinliği ısıl işlem hesabından, yeni ölçüler tolerans yığılması hesabından gelir.;assumption of the app: the root thins as much as the face, which is worse than what happens. The root stress goes with the inverse square of the thickness. The depth of the hard layer comes from the heat treatment. The new sizes come from the tolerance stack-up.
+maintlimits_source_seat;Yeni ölçü: ISO 286-1 sınıfı ve rulmanın P5 toleransı. Isıl genleşme: NSK, Technical Report CAT. No. E728h, konu 3.3;New size: class of ISO 286-1 and tolerance P5 of the bearing. Thermal expansion: NSK, Technical Report CAT. No. E728h, 3.3
+maintlimits_source_plain;Kaymalı yatak sayfasının hesabı (ISO 7902);Calculation of the plain bearing page (ISO 7902)
+maintlimits_source_jet;Yağlama sistemi sayfasının hesabı;Calculation of the lubrication system page
+maintlimits_reason_unknown;Bu motorun dişlilerinin toleransları açık kaynaklarda yok. Bu yüzden uygulama yeni parçanın ölçüsünü ve aşınma sınırını hesaplayamaz. İkisi de dişlinin çiziminde yazar. Bilinen bir sınır bakım sayfasına yazılır.;The tolerances of this engine's gears are not in open sources. So the app cannot calculate the size of the new part or its wear limit. The drawing of the gear gives both. A limit that is known is written on the maintenance page.
+maintlimits_source_unknown;üreticinin çizimi: bu motorun dişlilerinin toleransları açık kaynaklarda bulunamadı;drawing of the maker: the tolerances of this engine's gears were not found in open sources
+maintlimits_source_none;uygulamanın varsayımı: yayımlanmış ve bütün dişli kutuları için geçerli bir sınır bulunamadı;assumption of the app: no published limit that holds for every gearbox was found
+maintlimits_reason_jet_none;Memelerin yeni debisi, parçanın ısısını taşımaya yeten en küçük debiye eşittir. Daha az yağ gelirse parça fazla ısınır.;The flow of new jets is just the smallest flow that carries the heat of the part away. With less oil the part runs too hot.
+maintlimits_torque_user;Bu tork, “Cıvatalı bağlantı ve sıkma torku” sayfasındaki hesaptan alındı. Cıvata %s sınıfındadır ve sürtünme sınıfı %s seçildi.;This torque comes from the calculation on the page “Bolted joint and tightening torque”. The bolt is of class %s, and friction class %s was chosen.
+maintlimits_torque_computed;Bu tork, cıvata hesabının varsayılan değerleriyle bulundu: %s sınıfı cıvata, sürtünme sınıfı %s. Cıvatanın sınıfı ya da yağlanması farklıysa “Cıvatalı bağlantı ve sıkma torku” sayfasında yeniden hesapla.;This torque was found with the default values of the bolt calculation: a bolt of class %s and friction class %s. If the class of the bolt or its lubrication differs, calculate again on the page “Bolted joint and tightening torque”.
+maintlimits_torque_label_mount;Kutuyu motora ve uçağa bağlayan cıvatalar;Bolts that hold the gearbox to the engine and the aircraft
+maintlimits_torque_label_propeller;Pervaneyi mile bağlayan cıvatalar;Bolts that hold the propeller to the shaft
+maintlimits_torque_label_chip;Talaş dedektörü;Chip detector
+maintlimits_torque_label_drain_plug;Yağ boşaltma tapası;Oil drain plug
+maintlimits_torque_none_mount;Hesaplanmadı. Bu bağlantı bu tasarımda çizilmedi. Torku motorun ve uçağın üreticisi verir.;Not calculated. This joint is not part of the design. The makers of the engine and the aircraft give the torque.
+maintlimits_torque_none_propeller;Hesaplanmadı. Cıvataları pervanenin üreticisi seçer ve torku o verir.;Not calculated. The maker of the propeller chooses the bolts and gives the torque.
+maintlimits_torque_none_chip;Hesaplanmadı. Dedektörü bir üretici yapar ve torku o verir.;Not calculated. The maker of the detector gives the torque.
+maintlimits_torque_none_drain_plug;Hesaplanmadı. Torku tapanın üreticisi verir.;Not calculated. The maker of the plug gives the torque.
+maintlimits_how_cross;Karşılıklı cıvataları sırayla sık. İlk turda yarı torka, ikinci turda tam torka çık. Son turda hepsini yeniden kontrol et ve boya çizgisi çek.;Tighten the bolts crosswise. Go to half the torque in the first round and to the full torque in the second. In a last round check them all and draw a paint line.
+maintlimits_how_wire;Sıktıktan sonra emniyet teliyle bağla. Tel, gevşeyen parçanın dönmesini önler.;After tightening, secure it with lockwire. The wire keeps a loose part from turning.
+maintlimits_source_torque;Cıvatalı bağlantı sayfasının hesabı (Springer Handbook of Mechanical Engineering, 2021, 15.2.3);Calculation of the bolted joint page (Springer Handbook of Mechanical Engineering, 2021, 15.2.3)
+maintlimits_label_pass;%s. kademe: planetlerin geçişi;Stage %s: planets passing
+maintlimits_label_planet;%s. kademe: planetin kendi dönüşü;Stage %s: turning of a planet
+maintlimits_label_race_outer;%s. kademe: planetin iç yüzünde çukur;Stage %s: pit in the bore of a planet
+maintlimits_label_race_inner;%s. kademe: planet piminde çukur;Stage %s: pit on a planet pin
+maintlimits_label_race_roller;%s. kademe: planet makarasında çukur;Stage %s: pit on a planet roller
+maintlimits_label_race_cage;%s. kademe: planet makaralarının kafesi;Stage %s: cage of the planet rollers
+maintlimits_mean_shaft;Bu çizgi büyüyorsa mil eğilmiş ya da dengesi bozulmuştur.;If this line grows, the shaft is bent or out of balance.
+maintlimits_mean_prop;Bu çizgi büyüyorsa önce pervanenin dengesine bak. Sonra milin salgısını ölç.;If this line grows, check the balance of the propeller first. Then measure the runout of the shaft.
+maintlimits_mean_mesh;Bu çizgi dişlerin birbirine girmesinden gelir ve sağlam kutuda da vardır. Bütün dişler aşınınca büyür. Tek bir diş çatlarsa yanındaki çizgiler büyür. Yan çizgilerin aralığı, bozuk dişin hangi milde olduğunu söyler.;This line comes from the teeth meeting, and a sound gearbox has it too. It grows when all teeth wear. When a single tooth cracks, the lines beside it grow. Their spacing tells which shaft carries the bad tooth.
+maintlimits_mean_planetary;Bu çizgi planet kademesinin dişlerinden gelir. Yanındaki çizgiler planetlerin algılayıcının önünden geçmesindendir ve sağlam kutuda da görülür. İlk ölçüme göre büyüme önemlidir.;This line comes from the teeth of the planetary stage. The lines beside it come from the planets passing the sensor, and a sound gearbox shows them too. What counts is the growth since the first measurement.
+maintlimits_mean_weak;Halkanın %s dişi %s planete tam bölünmez. Bu yüzden tam bu frekansta güçlü bir çizgi beklenmez. Yanındaki çizgiler daha güçlüdür.;The %s teeth of the ring do not divide evenly by the %s planets. So no strong line is expected at exactly this frequency. The lines beside it are stronger.
+maintlimits_mean_pass;Bu çizgi büyüyorsa planetler yükü eşit paylaşmıyordur. Taşıyıcının pim deliklerini ölç.;If this line grows, the planets do not share the load evenly. Measure the pin bores of the carrier.
+maintlimits_mean_planet;Bu çizgi büyüyorsa planetlerden birinin tek bir dişi bozulmuş olabilir.;If this line grows, a single tooth of one planet may be damaged.
+maintlimits_mean_race_outer;Bu çizgi çıkarsa bir planetin iç yüzünde pul dökülmesi başlamıştır. Planeti ve pimini birlikte değiştir.;If this line appears, flaking has started in the bore of a planet. Replace the planet and its pin together.
+maintlimits_mean_race_inner;Bu çizgi çıkarsa pimin yüzünde pul dökülmesi başlamıştır. Planeti ve pimini birlikte değiştir.;If this line appears, flaking has started on the pin. Replace the planet and its pin together.
+maintlimits_mean_race_roller;Bu çizgi çıkarsa bir makara bozulmuştur. O planetin bütün makaralarını değiştir.;If this line appears, a roller is damaged. Replace all rollers of that planet.
+maintlimits_mean_race_cage;Bu çizgi çıkarsa kafes aşınmış ya da çatlamıştır. Kafes, makaraları birbirinden ayıran parçadır.;If this line appears, the cage is worn or cracked. The cage is the part that keeps the rollers apart.
+maintlimits_mean_bearing;Bu rulmanın bozulan yüzü kendi frekansında bir çizgi yapar.;A damaged surface of this bearing makes a line at a frequency of its own.
+maintlimits_race_not_chosen;Bu rulman daha seçilmedi. Rulman belli olunca frekanslarını üreticisinden iste.;This bearing is not chosen yet. Once it is, ask its maker for the frequencies.
+maintlimits_race_unknown;%s: katalog makaraların sayısını ve çapını vermez. Frekansları rulmanın üreticisinden iste.;%s: the catalogue does not give the number and diameter of the rollers. Ask the maker of the bearing for the frequencies.
+maintlimits_source_speed;Diş sayısı ile devirin çarpımı, anma devrinde;Tooth count times speed, at the rated speed
+maintlimits_source_planetary;M. Mosher, NASA Ames (2003): planet kademelerinin titreşimi;M. Mosher, NASA Ames (2003): vibration of planetary stages
+maintlimits_source_race;S. J. Lacey, Schaeffler UK: An Overview of Bearing Vibration Analysis, s. 5;S. J. Lacey, Schaeffler UK: An Overview of Bearing Vibration Analysis, p. 5
+maintlimits_size_wrench;%s–%s N·m aralığını ölçmeli.;It must cover %s to %s N·m.
+maintlimits_size_wrench_one;%s N·m torku ölçebilmeli.;It must be able to measure %s N·m.
+maintlimits_size_micrometer;Miller için %s–%s mm, delikler ve yuvalar için %s–%s mm. En az 0,001 mm okumalı.;%s to %s mm for shafts, %s to %s mm for bores and seats. It must read 0.001 mm.
+maintlimits_size_dial;En az 0,001 mm okumalı. En küçük salgı sınırı %s mm.;It must read 0.001 mm. The smallest runout limit is %s mm.
+maintlimits_size_gauge;%s–%s mm kalınlığındaki dişleri ölçmeli, en az 0,01 mm okumalı.;It must measure teeth %s to %s mm thick and read 0.01 mm.
+maintlimits_size_hoist;Hesaplanan parçalar %s kg eder. Yağ, bağlantılar ve emniyet için en az %s kg kaldıran bir askı seç.;The calculated parts weigh %s kg. For the oil, the fittings and safety choose a sling that lifts at least %s kg.
+maintlimits_size_heater;En sıkı geçen bilezik (Ø%s mm) %s °C’ye ısıtılınca mile zorlamadan kayar. Rulmanı 120 °C’den fazla ısıtma, yoksa bozulur.;The tightest ring (Ø%s mm) slides onto the shaft without force once it is heated to %s °C. Never heat a bearing above 120 °C, or it is damaged.
+maintlimits_size_heater_hot;En sıkı geçen bilezik (Ø%s mm) 120 °C’ye ısıtılsa da kendiliğinden kaymaz. Rulmanı daha fazla ısıtma, yoksa bozulur. Bileziği ısıttıktan sonra presle.;The tightest ring (Ø%s mm) does not slide on by itself even at 120 °C. Do not heat a bearing further, or it is damaged. Press the ring on after heating.

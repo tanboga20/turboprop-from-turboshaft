@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<path class="key" d="M19.62 12.28L47.75 12.28L47.75 87.72L19.62 87.72Z"/>
+<path class="markthin" d="M19.62 31.14L47.75 31.14"/>
+<path class="markthin" d="M19.62 68.86L47.75 68.86"/>
+<path class="key" d="M47.75 27.5L145.55 27.5L149 30.95L149 69.05L145.55 72.5L47.75 72.5Z"/>
+<path class="markthin" d="M49.75 30.95L149 30.95"/>
+<path class="markthin" d="M49.75 69.05L149 69.05"/>
+<path class="markthin" d="M145.55 27.5L145.55 72.5"/>
+<path class="axis" d="M12.62 50L156 50"/>
+</svg>

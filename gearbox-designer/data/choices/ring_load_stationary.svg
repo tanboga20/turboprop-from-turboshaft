@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.force{fill:none;stroke:#c25b12;stroke-width:2.4}.forcetip{fill:#c25b12;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M118 52A38 38 0 1 1 42 52A38 38 0 1 1 118 52ZM105 52A25 25 0 1 1 55 52A25 25 0 1 1 105 52Z" fill-rule="evenodd"/>
+<path class="h1" d="M118 52A38 38 0 1 1 42 52A38 38 0 1 1 118 52ZM105 52A25 25 0 1 1 55 52A25 25 0 1 1 105 52Z" fill-rule="evenodd"/>
+<path class="mark" style="stroke-width:5" d="M59.52 66.34L60.73 67.93L62.07 69.42L63.52 70.8L65.07 72.05L66.72 73.18L68.46 74.18L70.27 75.03L72.14 75.73L74.06 76.28L76.02 76.68L78 76.92L80 77L82 76.92L83.98 76.68L85.94 76.28L87.86 75.73L89.73 75.03L91.54 74.18L93.28 73.18L94.93 72.05L96.48 70.8L97.93 69.42L99.27 67.93L100.48 66.34"/>
+<path class="force" d="M80 36L80 66.5"/>
+<path class="forcetip" d="M80 72L76.88 65.5L83.12 65.5Z"/>
+<path class="line" d="M42 78L24 78"/>
+<path class="thin" d="M40 78L43 83"/>
+<path class="thin" d="M36 78L39 83"/>
+<path class="thin" d="M32 78L35 83"/>
+<path class="thin" d="M28 78L31 83"/>
+<path class="thin" d="M24 78L27 83"/>
+<path class="line" d="M118 78L136 78"/>
+<path class="thin" d="M120 78L117 83"/>
+<path class="thin" d="M124 78L121 83"/>
+<path class="thin" d="M128 78L125 83"/>
+<path class="thin" d="M132 78L129 83"/>
+<path class="thin" d="M136 78L133 83"/>
+<path class="line" d="M52 78L42 78"/>
+<path class="line" d="M108 78L118 78"/>
+</svg>

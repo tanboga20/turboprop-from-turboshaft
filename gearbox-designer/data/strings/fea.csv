@@ -1,0 +1,77 @@
+id;tr;en
+fea_lead;Burada dişli kutularının sonlu eleman analizleri (FEA) var. Önce motoru, sonra dişli düzenini seç. Aşağıdaki kartlar o dişli kutusunda neyin hesaplandığını ve sonucun ne anlama geldiğini söyler.;This page has the finite element analyses (FEA) of the gearboxes. Choose the engine first, then the gear layout. The cards below say what was calculated for that gearbox and what the result means.
+fea_engine;Motor;Engine
+fea_tip_engine;Kitaplıktaki bir motorun dişli kutusunu ya da kendi açık tasarımını seç.;Choose the gearbox of an engine of the library or your own open design.
+fea_engine_open;Açık olan tasarım;The design that is open
+fea_open_design;Açık olan tasarım;The open design
+fea_gearbox;%s, %s düzeni;%s, layout %s
+fea_layout;Dişli düzeni;Gear layout
+fea_layout_chosen;Aramanın seçtiği düzen;Chosen by the search
+fea_layout_compared;Karşılaştırma için;For comparison
+fea_layout_none;Geçerli tasarım yok;No valid design
+fea_layout_mass;%s kg, oran %s;%s kg, ratio %s
+fea_compared;Bu düzen motorun kendi örneğinde seçilemez. Nedeni şudur: %s Burada yalnız karşılaştırma için gösteriliyor.;This layout cannot be chosen in the example of the engine itself. The reason: %s It is shown here for comparison only.
+fea_none_title;%s düzeni bu motor için geçerli bir tasarım vermiyor;Layout %s gives no valid design for this engine
+fea_no_design;Açık bir tasarım yok. Yukarıdan kitaplıktaki bir motoru seç. Kendi tasarımın için önce “Motor ve görev” sayfasında girdileri doldur ve tasarımı hesapla.;No design is open. Choose an engine of the library above. For your own design, first fill in the inputs on the page “Engine and mission” and calculate it.
+fea_stale;Girdiler değişti. Bu sonuçlar son hesaplanan tasarımındır. Yeni değerler için tasarımı yeniden hesapla.;The inputs have changed. These results belong to the design calculated last. Calculate the design again for the new values.
+fea_sum_pass;%d analiz geçti.;Analyses passed: %d.
+fea_sum_finding;%d analiz geçmedi.;Not passed: %d.
+fea_sum_not_evaluated;%d analizde bir kontrol yapılamadı.;With a check that could not be made: %d.
+fea_sum_no_values;Motorun bazı verileri olmadığı için %d analiz yapılamadı.;Not made, because some values of the engine are missing: %d.
+fea_sum_missing;%d analiz bu dişli kutusu için daha yapılmadı.;Not yet made for this gearbox: %d.
+fea_name_toothfea;Diş dibi;Tooth root
+fea_name_carrierfea;Planet taşıyıcı;Planet carrier
+fea_name_housingfea;Yük altındaki gövde;Housing under load
+fea_name_housingtherm;Isınan gövde;Warm housing
+fea_name_torsion;Hattın burulma titreşimi;Torsional vibration of the train
+fea_what_toothfea;Boyutlandırmada kullanılan ISO 6336 formülünü sınar. Dişin dibindeki gerilmeyi bir de FEA ile hesaplar. Dişin emniyeti “Hesap adımları” sayfasındadır.;Tests the ISO 6336 formula used for the sizing. It calculates the stress at the root of the tooth once more by FEA. The safety of the tooth is on the page “Calculation steps”.
+fea_what_carrierfea;Planetleri taşıyan parçanın yük altında ne kadar eğildiğini hesaplar.;Calculates how much the part that carries the planets bends under load.
+fea_what_housingfea;Gövdenin yük altında ne kadar eğildiğini, gerilmesini ve doğal frekanslarını hesaplar. Limit yük, uçağın hizmette görmesi beklenen en büyük yüktür.;Calculates how much the housing bends under load, its stress and its natural frequencies. The limit load is the largest load the aircraft is expected to see in service.
+fea_what_housingtherm;Sıcaklık farkının gövdeyi ne kadar eğdiğini hesaplar.;Calculates how much the temperature differences bend the housing.
+fea_what_torsion;Motorun türbininden pervaneye kadar bütün hattın burularak titreşmesini hesaplar.;Calculates the twisting vibration of the whole train, from the turbine of the engine to the propeller.
+fea_state_pass;Geçti;Passed
+fea_state_finding;Geçmedi;Not passed
+fea_state_not_evaluated;Eksik kontrol var;A check is missing
+fea_state_no_values;Veri eksik;Values missing
+fea_at_most;en çok %s olabilir;may be at most %s
+fea_at_least;en az %s olmalı;must be at least %s
+fea_use;Sınırın kullanılan bölümü: %%%s;Part of the limit in use: %s%%
+fea_check;Sonucu belirleyen kontrol: %s;The check that decides: %s
+fea_check_root_difference;iki yöntem arasındaki fark;difference between the two methods
+fea_check_tilt_share;pimlerin eğikliği, izin verilenin yüzdesi olarak;tilt of the pins, as a percentage of what is allowed
+fea_check_mesh_tilt;gövdenin dişleri eğmesi, izin verilenin yüzdesi olarak;tilt of the teeth caused by the housing, as a percentage of what is allowed
+fea_check_mesh_convergence;elemanlar küçülünce sonucun değişmesi;change of the result with smaller elements
+fea_check_resonance;doğal frekansın bir uyarmaya en küçük uzaklığı;smallest distance of a natural frequency from an excitation
+fea_per_cent;%%%s;%s %%
+fea_below;sınırın altında;below the limit
+fea_open_one;Bir kontrol yapılamadı: %s;One check could not be made: %s
+fea_open_more;%2$d kontrol yapılamadı. İlkinin nedeni: %1$s;%2$d checks could not be made. The reason for the first: %1$s
+fea_unknown;Bu hesap için şu değerler de gerekir: %s. Uygulamada bu motor için bu değerler yok.;This calculation also needs these values: %s. The app does not have them for this engine.
+fea_unknown_do;Değerleri biliyorsan “%s” düğmesine bas, onları gir ve hesapla.;If you know the values, press “%s”, enter them and calculate.
+fea_cases;%d durum hesaplandı. Sağdaki sayı, sınırın ne kadarının kullanıldığını gösterir.;%d cases were calculated. The number on the right shows how much of the limit is used.
+fea_open;Bütün ayrıntıları aç;Open all details
+fea_calculate;Hesapla (%s);Calculate (%s)
+fea_calculate_again;Yeniden hesapla (%s);Calculate again (%s)
+fea_calculate_all;Eksik analizlerin hepsini hesapla (%s);Calculate all missing analyses (%s)
+fea_time_seconds;yaklaşık %d saniye;about %d seconds
+fea_time_minutes;yaklaşık %d dakika;about %d minutes
+fea_time_unknown;birkaç dakika;a few minutes
+fea_missing;Bu analiz bu dişli kutusu için daha yapılmadı.;This analysis has not been made for this gearbox yet.
+fea_missing_case;Bu durum daha hesaplanmadı.;This case has not been calculated yet.
+fea_absent;Bu dişli kutusunda bu analize konu olan bir parça yok.;This gearbox has no part this analysis is about.
+fea_absent_carrierfea;Bu düzende planet kademesi yok. Bu yüzden planet taşıyıcı da yok.;This layout has no planetary stage, so it has no planet carrier.
+fea_cannot_list;Bu dişli kutusunun değerleri bu analize aktarılamadı: %s;The values of this gearbox could not be passed to this analysis: %s
+fea_no_toolbox;Bu hesap için MATLAB’in %s eklentisi gerekir ve bu bilgisayarda yok. Uygulamayla gelen sonuçları görebilirsin, ama yeni bir sonuç hesaplayamazsın.;This calculation needs the %s of MATLAB, which this computer does not have. You can see the results that come with the app, but you cannot calculate a new one.
+fea_from_library;Bu sonuç önceden hesaplandı ve uygulamayla geldi.;This result was calculated beforehand and came with the app.
+fea_from_own;Bu sonuç bu bilgisayarda hesaplandı.;This result was calculated on this computer.
+fea_progress_title;Sonlu eleman analizi yapılıyor;Finite element analysis in progress
+fea_progress;%d / %d: %s, %s;%d of %d: %s, %s
+fea_progress_note;Durdurursan hesap, üzerinde çalıştığı ağı bitirince durur. Biten sonuçlar kalır.;If you stop it, the calculation ends after the mesh it is working on. The finished results stay.
+fea_stop;Durdur;Stop
+fea_stopped;Hesap durduruldu. Biten %s sonuç saklandı.;The calculation was stopped. Finished results kept: %s.
+fea_done;%s sonuç hesaplandı ve saklandı.;Results calculated and kept: %s.
+fea_failed;%s hesaplanamadı. Nedeni: %s;%s could not be calculated. The reason: %s
+fea_error;Bu işlem yapılamadı. Nedeni: %s;This could not be done. The reason: %s
+fea_export_none;Bu dişli kutusunun daha hiç sonucu yok. Önce bir analizi hesapla.;This gearbox has no result yet. Calculate an analysis first.
+fea_taken;%s için değerler ve kayıtlı sonuç açıldı. Kayıtta tek çizim var. Bütün çizimler için “Hesapla”ya bas.;The values and the stored result for %s are open. The record has one drawing. Press “Calculate” for all of them.
+fea_taken_values;%s için değerler alındı. Sonuç için “Hesapla”ya bas.;The values for %s were taken over. Press “Calculate” for the result.

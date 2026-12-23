@@ -1,0 +1,323 @@
+id;tr;en
+film_sec_pair;Dişli çifti;Gear pair
+film_sec_load;Yük ve devir;Load and speed
+film_sec_oil;Yağ ve sıcaklıklar;Oil and temperatures
+film_sec_flank;Diş yanakları;Tooth flanks
+film_sec_layer;Sert tabaka;Hard layer
+film_sec_limit;Sınırlar;Limits
+film_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: assumption of the app, a wide limit that keeps the input plausible.
+film_in_pair_type;Dişli çiftinin türü;Kind of gear pair
+film_help_pair_type;Planet ile halka bir iç çifttir. Diğer bütün kavramalar dış çifttir.;A planet and its ring are an internal pair. Every other mesh is an external pair.
+film_src_pair_type;Dişlilerin çiziminden.;From the drawing of the gears.
+film_in_z1;Diş sayısı, pinyon;Teeth of the pinion
+film_help_z1;Pinyon, çiftin küçük dişlisidir. Planet kademesinde bu, güneş ya da planet olabilir.;The pinion is the smaller gear of the pair. In a planetary stage it can be the sun or the planet.
+film_src_z1;Dişlilerin çiziminden. Varsayılan: Lynwander’in örneği (Gear Technology 05-06/1985, Tablo 2).;From the drawing of the gears. Default: the example of Lynwander (Gear Technology 05-06/1985, Table 2).
+film_in_z2;Diş sayısı, çark;Teeth of the gear
+film_help_z2;Çark, çiftin büyük dişlisidir. İç çiftte halka dişlidir.;The gear is the larger one of the pair. In an internal pair it is the ring.
+film_src_z2;Dişlilerin çiziminden. Varsayılan: Lynwander’in örneği (Gear Technology 05-06/1985, Tablo 2).;From the drawing of the gears. Default: the example of Lynwander (Gear Technology 05-06/1985, Table 2).
+film_in_mn_mm;Modül;Module
+film_help_mn_mm;Dişin büyüklüğü. Küçük modüllü dişler birbirinin üstünde daha az kayar ve daha az ısınır.;The size of the teeth. Teeth of a small module slide less on each other and stay cooler.
+film_src_mn_mm;Dişlilerin çiziminden. Varsayılan: Lynwander’in örneğinde Pd 10, yani 2,54 mm.;From the drawing of the gears. Default: Pd 10 in the example of Lynwander, which is 2.54 mm.
+film_in_alphan_deg;Basınç açısı;Pressure angle
+film_help_alphan_deg;Dişlerin birbirini ittiği yönün açısı. Uçak dişlilerinde çoğu kez 20° ile 25° arasındadır.;The angle of the direction in which the teeth push each other. In aircraft gears it is mostly between 20° and 25°.
+film_src_alphan_deg;Dişlilerin çiziminden. Varsayılan: Lynwander’in örneği (Gear Technology 05-06/1985, Tablo 2).;From the drawing of the gears. Default: the example of Lynwander (Gear Technology 05-06/1985, Table 2).
+film_in_beta_deg;Helis açısı;Helix angle
+film_help_beta_deg;Düz dişte 0. Helis dişte yük birkaç dişe yayılır.;0 for spur teeth. Helical teeth spread the load over several teeth.
+film_src_beta_deg;Dişlilerin çiziminden. Varsayılan: Lynwander’in örneği (Gear Technology 05-06/1985, Tablo 2).;From the drawing of the gears. Default: the example of Lynwander (Gear Technology 05-06/1985, Table 2).
+film_in_b_mm;Diş genişliği;Face width
+film_help_b_mm;Dişlerin eksen boyunca birbirine değdiği uzunluk. İki dişliden dar olanınki girilir.;The length along the axis over which the teeth touch. Enter that of the narrower gear.
+film_src_b_mm;Dişlilerin çiziminden. Varsayılan: Lynwander’in örneği (Gear Technology 05-06/1985, Tablo 2).;From the drawing of the gears. Default: the example of Lynwander (Gear Technology 05-06/1985, Table 2).
+film_in_x1;Pinyonun profil kaydırması;Pinion profile shift
+film_help_x1;Diş kesilirken kesici dişliden biraz uzaklaştırılır. Kaydırma, kaymayı diş ucu ile diş dibi arasında dengeler. Bilmiyorsan 0 bırak.;The cutter is moved away from the gear when the teeth are cut. The shift balances the sliding between tip and root. If you do not know it, leave 0.
+film_src_x1;Dişlilerin çiziminden. Varsayılan 0: kaydırma yok.;From the drawing of the gears. Default 0: no shift.
+film_in_x2;Çarkın profil kaydırması;Gear profile shift
+film_help_x2;Pinyondakiyle aynı büyüklük, çark için. Halkada artı değer diş ucu çapını büyütür.;The same quantity as for the pinion, here for the gear. On a ring a positive value makes the tip diameter larger.
+film_src_x2;Dişlilerin çiziminden. Varsayılan 0: kaydırma yok.;From the drawing of the gears. Default 0: no shift.
+film_in_da1_mm;Pinyonun diş ucu çapı;Pinion tip diameter
+film_help_da1_mm;Diş ucu ne kadar yüksekse dişler orada o kadar çok kayar. Boş bırakırsan standart diş yüksekliği kullanılır.;The higher the tip, the more the teeth slide there. If you leave it empty, the standard tooth height is used.
+film_src_da1_mm;Dişlilerin çiziminden. Boş: diş başı yüksekliği bir modül (ISO 53).;From the drawing of the gears. Empty: an addendum of one module (ISO 53).
+film_in_da2_mm;Çarkın diş ucu çapı;Gear tip diameter
+film_help_da2_mm;Diş ucu ne kadar yüksekse dişler orada o kadar çok kayar. Boş bırakırsan standart diş yüksekliği kullanılır.;The higher the tip, the more the teeth slide there. If you leave it empty, the standard tooth height is used.
+film_src_da2_mm;Dişlilerin çiziminden. Boş: diş başı yüksekliği bir modül (ISO 53). Tasarımdan alınan halkada dişler kısaltılmıştır.;From the drawing of the gears. Empty: an addendum of one module (ISO 53). The ring of a design has shortened teeth.
+film_in_film_driver;Çeviren dişli;Driving gear
+film_help_film_driver;Diğer dişliyi iten dişli. Uç inceltmesi olan dişte yük, temasın başında ve sonunda buna göre değişir.;The gear that pushes the other one. With tip relief the load at both ends of the contact depends on it.
+film_src_film_driver;Güç akışından. Planet kademesinde güneş planeti, planet halkayı iter.;From the flow of the power. In a planetary stage the sun pushes the planet and the planet pushes the ring.
+film_in_T1_Nm;Tork, pinyon;Torque of the pinion
+film_help_T1_Nm;Bu kavramadan geçen tork. Birkaç planet varsa bir planetin payıdır. En büyük değeri, yani kalkış torkunu gir.;The torque that goes through this mesh. With several planets it is the share of one planet. Enter the largest value, that of the take-off.
+film_src_T1_Nm;Motorun kalkış torkundan. Varsayılan: Lynwander’in örneğinde 281 hp ve 12.223 rpm.;From the take-off torque of the engine. Default: 281 hp at 12,223 rpm in the example of Lynwander.
+film_in_n1_rpm;Devir, pinyon;Speed of the pinion
+film_help_n1_rpm;Planet kademesinde taşıyıcıya göre devirdir, çünkü dişler taşıyıcıyla birlikte de döner.;In a planetary stage it is the speed relative to the carrier, because the teeth also travel with the carrier.
+film_src_n1_rpm;Motorun kalkış devrinden. Varsayılan: Lynwander’in örneği (Gear Technology 05-06/1985, Tablo 2).;From the take-off speed of the engine. Default: the example of Lynwander (Gear Technology 05-06/1985, Table 2).
+film_in_K;Yük katsayısı;Load factor
+film_help_K;Planetler yükü tam eşit paylaşmaz. Katsayı, en çok yük alan planetin payını büyütür. Tek kavramada 1’dir. Çarpık oturan dişlerin fazla yükünü de buraya ekleyebilirsin.;Planets do not share the load quite equally. The factor raises the share of the planet that carries most. For a single mesh it is 1. You can also add the extra load of tilted teeth here.
+film_src_K;Tasarımda planetler arası yük paylaşımı katsayısı. Dayanım hesabının diğer yük katsayıları girmez, çünkü yağların yenme sıcaklığı aktarılan yükle bulunmuştur.;In a design the planet load sharing factor. The other load factors of the strength calculation stay out, because the scuffing temperatures of the oils were found with the transmitted load.
+film_in_K_rest;Diğer yük katsayıları;Other load factors
+film_help_K_rest;Darbeler, titreşim ve eğik oturan dişler yükü büyütür. Dayanım hesabı bunlar için dört katsayı verir (KA, Kv, KHα, KHβ). Çarpımlarını gir. Yalnız sert tabakanın altından kırılma ve mikro çukurlaşma hesapları bunu kullanır.;Shocks, vibration and tilted teeth raise the load. The strength calculation gives four factors for them (KA, Kv, KHα, KHβ). Enter their product. Only the calculations of the fracture below the hard layer and of the micropitting use it.
+film_src_K_rest;Tasarımda dayanım hesabının katsayılarından. Varsayılan 1: yük olduğu gibi alınır.;In a design from the factors of the strength calculation. Default 1: the load is taken as it is.
+film_in_film_oil;Yağın türü;Kind of oil
+film_help_film_oil;Üç yağdan birini seç. İlk ikisi uçak türbinlerinin, üçüncüsü dişli kutularının yağıdır. MIL-PRF-23699 bugün en çok kullanılanıdır. DOD-PRF-85734 helikopter dişli kutuları içindir ve yenmeye daha dayanıklıdır.;Choose one of three oils. The first two are for aircraft turbines, the third is for gearboxes. MIL-PRF-23699 is the most used today. DOD-PRF-85734 is made for helicopter gearboxes and resists scuffing better.
+film_src_film_oil;Her yağın yenme sıcaklığı kendi deneylerinden gelir. Değerler “Yenme sıcaklığı” kutusunun açıklamasındadır.;The scuffing temperature of each oil comes from its own tests. The values are in the note of the field “Scuffing temperature”.
+film_in_Tb_C;Kavrama öncesi sıcaklık;Temperature before the mesh
+film_help_Tb_C;Yağın girişteki ve çıkıştaki sıcaklığının ortalamasını gir. Yağ filminin kalınlığı buna göre bulunur.;Enter the mean of the oil temperature at the inlet and at the outlet. The thickness of the oil film follows from it.
+film_src_Tb_C;Tasarımda yağlama hesabının giriş sıcaklığı ile kalkıştaki kayıplardan hesaplanan çıkış sıcaklığının ortalaması. Varsayılan: Lynwander’in örneğinde 160 °F.;In a design the mean of the inlet temperature of the lubrication calculation and the outlet temperature that follows from the losses at take-off. Default: 160 °F in the example of Lynwander.
+film_in_mp_class;Yağın deney sınıfı;Test class of the oil
+film_help_mp_class;Mikro çukurlaşma deneyi, yağın dayandığı yük basamağını verir. 7’ye kadar düşük, 8 ve 9 orta, 10 ve üstü yüksektir. Yağ üreticisi sonucu bilir. Öğrenemezsen “Düşük” bırak.;The micropitting test gives the load stage the oil withstands. Up to 7 is low, 8 and 9 are medium, 10 and above is high. The maker of the oil knows the result. If you cannot get it, leave “Low”.
+film_src_mp_class;ISO/TS 6336-22:2018, Ek B. Varsayılan “Düşük”, standardın deney sonucu olmayan yağ için verdiği sınıftır. İki uçak yağı için uygulamanın bildiği yayımlanmış bir deney sonucu yok.;ISO/TS 6336-22:2018, Annex B. The default “Low” is the class the standard gives for an oil without a test result. The app knows no published test result of the two aircraft oils.
+film_in_Ra_um;Diş yanağının pürüzlülüğü;Roughness of the tooth flanks
+film_help_Ra_um;Alıştırmadan sonraki ortalama pürüzlülük (Ra). Pürüzlü yüzey daha çok ısınır ve daha kalın bir yağ filmi ister.;The mean roughness (Ra) after running in. A rough surface gets hotter and needs a thicker oil film.
+film_src_Ra_um;Taşlanmış dişte 0,3 ile 0,5 µm, süperfinişte 0,1 ile 0,2 µm (uygulamanın varsayımı). Varsayılan: Lynwander’in örneğinde 20 µin rms.;0.3 to 0.5 µm for ground teeth, 0.1 to 0.2 µm for superfinished ones (assumption of the app). Default: 20 µin rms in the example of Lynwander.
+film_help_tip_relief;Dişin ucu birkaç mikrometre inceltilir. O zaman diş yükü birden değil, yavaşça alır. Dişler en çok uçta kaydığı için bu, yenmeye karşı en etkili önlemdir. “Var”, iki dişlinin de ucunun kalkış torkuna göre ve yeterince uzun inceltildiğini varsayar.;The tip of the tooth is made a few micrometres thinner. The tooth then takes the load slowly and not at once. Teeth slide most at the tip, so this is the best measure against scuffing. “Yes” assumes that the tips of both gears are relieved for the take-off torque and over a long enough part of the tooth.
+film_in_tip_relief;Diş ucu inceltmesi;Tip relief
+film_src_tip_relief;Uygulamanın varsayımı: hızlı uçak dişlilerinde diş ucu inceltilir. İnceltmenin dişlinin çiziminde yazması gerekir.;Assumption of the app: fast aircraft gears have tip relief. It must stand on the drawing of the gear.
+film_in_film_case;Dişlerin sertleştirilmesi;Hardening of the teeth
+film_help_film_case;Sementasyonda çeliğin yüzeyine karbon verilir. Yüzey sertleşir, içi tok kalır. Sert tabakanın altından kırılma yalnız böyle dişler için hesaplanır.;In case-carburizing the surface of the steel takes up carbon. The surface gets hard and the inside stays tough. The fracture below the hard layer is calculated for such teeth only.
+film_src_film_case;Dişlilerin çiziminden. Tasarımda dişlilerin malzemesinden.;From the drawing of the gears. In a design from the material of the gears.
+film_in_CHD_mm;Sertleşme derinliği;Case depth
+film_help_CHD_mm;Sertlik bu derinlikte 550 HV’ye düşer. Taşlamadan sonraki değer girilir. İki dişliden ince olanınki girilir.;At this depth the hardness has fallen to 550 HV. Enter the value after grinding. Enter that of the gear with the thinner layer.
+film_src_CHD_mm;Tasarımda ısıl işlem hesabının en az derinliği. Varsayılan: uygulamanın örnek değeri.;In a design the least depth of the heat treatment calculation. Default: an example value of the app.
+film_in_HV_surface;Yüzey sertliği;Surface hardness
+film_help_HV_surface;Diş yanağının sertliği, Vickers birimiyle. İki dişliden yumuşak olanınki girilir.;The hardness of the tooth flank in the Vickers unit. Enter that of the softer gear.
+film_src_HV_surface;Tasarımda malzeme kataloğunun en az yüzey sertliği, HRC’den HV’ye çevrilir. Varsayılan: uygulamanın örnek değeri.;In a design the least surface hardness of the material catalogue, converted from HRC to HV. Default: an example value of the app.
+film_in_HV_core;Çekirdek sertliği;Core hardness
+film_help_HV_core;Sert tabakanın altındaki çeliğin sertliği. Yumuşak çekirdek daha erken yorulur.;The hardness of the steel below the hard layer. A soft core gets tired earlier.
+film_src_HV_core;Tasarımda malzeme kataloğunun en az çekirdek sertliği, HRC’den HV’ye çevrilir. Varsayılan: uygulamanın örnek değeri.;In a design the least core hardness of the material catalogue, converted from HRC to HV. Default: an example value of the app.
+film_in_Tteeth_C;Dişlerin sıcaklığı;Temperature of the teeth
+film_help_Tteeth_C;İki dişliden sıcak olanın sıcaklığını gir. Diş yağdan daha sıcaktır.;Enter the temperature of the hotter gear of the two. A tooth is hotter than the oil.
+film_src_Tteeth_C;Tasarımda “Sıcaklık ve genleşme” sayfasının kalkıştaki sonucu, orta katsayılarla. Varsayılan 95 °C uygulamanın varsayımıdır.;In a design the result of the page “Temperature and expansion” at the take-off, with the middle coefficients. The default of 95 °C is an assumption of the app.
+film_in_Tteeth_max_C;En kötü hesapta diş sıcaklığı;Worst temperature of the teeth
+film_help_Tteeth_max_C;Dişler en kötü durumda ne kadar ısınabilir? Boş bırakırsan yalnız üstteki değer kullanılır.;How hot can the teeth get in the worst case? If you leave it empty, only the value above is used.
+film_src_Tteeth_max_C;Tasarımda aynı sayfanın en kötü katsayılarla bulduğu sıcaklık.;In a design the temperature the same page finds with the worst coefficients.
+film_in_Tscuff_C;Yenme sıcaklığı;Scuffing temperature
+film_help_Tscuff_C;Dişlerin arası bu sıcaklığa gelirse dişlilerin yarısında yenme görülür. Boş bırakırsan yağın değeri kullanılır.;When it is this hot between the teeth, half of the gears scuff. If you leave it empty, the value of the oil is used.
+film_src_Tscuff_C;Boş alanda MIL-PRF-23699 için 218 °C, MIL-PRF-7808 için 204 °C (Errichello, Gear Technology 05-06/1991, Tablo 2). DOD-PRF-85734 için 247 °C, uygulamanın tahminidir. Şartnamenin istediği yükten hesaplanmıştır.;With an empty field 218 °C for MIL-PRF-23699 and 204 °C for MIL-PRF-7808 (Errichello, Gear Technology 05-06/1991, Table 2). For DOD-PRF-85734 247 °C, an estimate of the app. It is calculated from the load the specification asks for.
+film_in_lambda_min;Gereken film oranı;Film ratio required
+film_help_lambda_min;Yağ filmi, pürüzlülüğün en az kaç katı olmalı? Bunun ortak bir sınırı yoktur, her şirketin kendi kuralı vardır. Boş bırakırsan uygulama oranı gösterir ama yargılamaz.;How many times the roughness must the oil film be? There is no common limit, each company has its own rule. If you leave it empty, the app shows the ratio and gives no verdict.
+film_src_lambda_min;Şirketinin kuralından. Karşılaştırma için: Allison, 13.000 hp’lik AGBT dişli kutusunda 1,6 ve 2,4 hesaplamıştır (NASA CR-179625, Tablo 5.1-II).;From the rule of your company. For comparison: Allison calculated 1.6 and 2.4 for the 13,000 hp AGBT gearbox (NASA CR-179625, Table 5.1-II).
+choice_film_driver_gear1;Pinyon;Pinion
+choice_film_driver_gear2;Çark;Gear
+choice_film_oil_mil23699;MIL-PRF-23699 (Eastman Turbo Oil 2380);MIL-PRF-23699 (Eastman Turbo Oil 2380)
+choice_film_oil_mil7808;MIL-PRF-7808 (AeroShell Turbine Oil 308);MIL-PRF-7808 (AeroShell Turbine Oil 308)
+choice_mp_class_low;Düşük ya da bilinmiyor;Low or not known
+choice_mp_class_medium;Orta;Medium
+choice_mp_class_high;Yüksek;High
+choice_film_case_carburized;Sementasyon;Case-carburizing
+choice_film_case_other;Başka bir yöntem;Another process
+choice_film_oil_dod85734;DOD-PRF-85734 (AeroShell Turbine Oil 555);DOD-PRF-85734 (AeroShell Turbine Oil 555)
+film_howto_1;Tasarım varsa “Tasarımdan doldur” ile bir kavrama seç. Yoksa dişli çiftinin ölçülerini elle gir.;If there is a design, choose a mesh with “Fill from design”. Otherwise enter the sizes of the gear pair by hand.
+film_howto_2;Diş ucu inceltmesini ve pürüzlülüğü kontrol et. Yenmeyi en çok bu ikisi değiştirir.;Check the tip relief and the roughness. These two change the scuffing most.
+film_howto_3;Önce dişlerin arasındaki sıcaklığa bak. En iyi tahmin yağın yenme sıcaklığının, en kötü hesap alt sınırın altında kalmalı.;Look at the temperature between the teeth first. The best estimate must stay below the scuffing temperature of the oil, and the worst case below the lower limit.
+film_howto_4;İkinci çizim, hangi değişikliğin dişlerin arasını kaç derece soğuttuğunu gösterir. Üçüncüsü yöntemi, sonu bilinen dişlilerle karşılaştırır.;The second drawing shows by how many degrees each change cools the contact. The third compares the method with gears whose fate is known.
+film_howto_5;Her kavramaya ayrı bak. Hızlı ilk kademe ile yavaş planet kademesi çok farklı çıkar.;Look at each mesh. The fast first stage and the slow planetary stage come out very differently.
+film_howto_6;Son iki çizim dişin iki ayrı hasarını gösterir. Biri sert tabakanın altından kırılma, diğeri mikro çukurlaşmadır.;The last two drawings show two other damages of the teeth. One is the fracture below the hard layer, the other is micropitting.
+film_sources_1;Ani sıcaklık: R. Errichello, Gear Technology, Mayıs/Haziran 1991. Sürtünme katsayısı: ISO/TS 6336-20:2022, bağıntı (23), ester yağı için 0,8 çarpanıyla.;Flash temperature: R. Errichello, Gear Technology, May/June 1991. Coefficient of friction: ISO/TS 6336-20:2022, relation (23), with the factor 0.8 for ester oils.
+film_sources_2;Sonu bilinen dişliler: Townsend, Baber ve Nagy (NASA, 1983), Townsend ve Shimski (1995), Townsend ve Akin (NASA TM-81419), Allison (NASA CR-179625), Handschuh (NASA TM-2007-214696), NASA TP-2911. Mineral yağla 8–100 m/s: J. Vorgerd ve diğerleri, Forschung im Ingenieurwesen 86 (2022).;Gears whose fate is known: Townsend, Baber and Nagy (NASA, 1983), Townsend and Shimski (1995), Townsend and Akin (NASA TM-81419), Allison (NASA CR-179625), Handschuh (NASA TM-2007-214696), NASA TP-2911. With mineral oil at 8–100 m/s: J. Vorgerd and others, Forschung im Ingenieurwesen 86 (2022).
+film_sources_3;Yenme endeksi, film kalınlığı ve örnek: P. Lynwander, Gear Technology, Mayıs/Haziran 1985.;Scoring index, film thickness and the example: P. Lynwander, Gear Technology, May/June 1985.
+film_sources_4;Yenme sıcaklığının dağılımı: C. H. Wink, Gear Technology, Kasım/Aralık 2012 (AGMA 925-A03). 50 dişli takımının 4’ünde yenme oldu. Dördü de olasılığı yüzde 30’dan büyük bulunanlardandı.;Spread of the scuffing temperature: C. H. Wink, Gear Technology, November/December 2012 (AGMA 925-A03). Of 50 gear sets 4 scuffed. All four were among those with a probability above 30 per cent.
+film_sources_5;Sert tabakanın altından kırılma: ISO/TS 6336-4:2019, yöntem B. Belge, bu hesabı tek başına bir güvenlik kanıtı saymaz.;Fracture below the hard layer: ISO/TS 6336-4:2019, method B. The document does not take this calculation alone as a proof of safety.
+film_sources_6;Mikro çukurlaşma: ISO/TS 6336-22:2018, yöntem B. Sınırlar Ek B’dendir.;Micropitting: ISO/TS 6336-22:2018, method B. The limits are from Annex B.
+film_formula_1;T_B = T_M + T_{fl};T_B = T_M + T_{fl}
+film_formula_2;T_{fl} = 0.80 \mu_m w |\sqrt{v_1} - \sqrt{v_2}|/(B_M \sqrt{b_H});T_{fl} = 0.80 \mu_m w |\sqrt{v_1} - \sqrt{v_2}|/(B_M \sqrt{b_H})
+film_formula_3;\mu_m = 0.048 (w_{Bt}/(v_\Sigma \rho_C))^{0.2} \eta^{-0.05} Ra^{0.25};\mu_m = 0.048 (w_{Bt}/(v_\Sigma \rho_C))^{0.2} \eta^{-0.05} Ra^{0.25}
+film_formula_4;h/\rho = 2.65 (\alpha_p E')^{0.54} U^{0.7}/W^{0.13};h/\rho = 2.65 (\alpha_p E')^{0.54} U^{0.7}/W^{0.13}
+film_formula_5;\lambda = h_{min}/\sigma;\lambda = h_{min}/\sigma
+film_formula_6;T_{S,10} = 0.81 T_S;T_{S,10} = 0.81 T_S
+film_formula_7;A_{FF} = \tau_{eff}/\tau_{per} + 0.04;A_{FF} = \tau_{eff}/\tau_{per} + 0.04
+film_formula_8;h_Y/\rho = 1600 G^{0.6} U^{0.7} W^{-0.13} S^{0.22};h_Y/\rho = 1600 G^{0.6} U^{0.7} W^{-0.13} S^{0.22}
+film_formula_9;\lambda_{GF} = h_Y/Ra;\lambda_{GF} = h_Y/Ra
+film_scope_1;Sayfa tek bir kavramayı, düzgün oturan dişlerle hesaplar. Eğik oturan dişte bir uç daha çok yük alır ve daha çok ısınır.;The page calculates one mesh with teeth that sit straight. If the teeth are tilted, one end carries more and gets hotter.
+film_scope_4;Yağ filmi, yağın ortalama sıcaklığıyla hesaplanır. Yağ temasa girerken ısındığı için çok hızlı dişlilerde film gerçekte daha incedir.;The oil film is calculated with the mean temperature of the oil. The oil warms up on its way into the contact, so in very fast gears the true film is thinner.
+film_scope_2;Yağların yenme sıcaklıkları, sementasyonla sertleştirilmiş taşlanmış dişler içindir. Yağa katılan yenme önleyicilerin kısa temaslardaki ek payı sayılmaz.;The scuffing temperatures of the oils are for case-hardened, ground teeth. The extra reserve that additives against scuffing give in short contacts is not counted.
+film_scope_3;Sonuç bir olasılıktır. Yenme, prototipin ilk çalıştırmasından sonra diş yanaklarına bakılarak kesinleşir.;The result is a probability. Scuffing is settled by looking at the flanks after the first run of the prototype.
+film_scope_5;Kırılma ve mikro çukurlaşma hesapları yalnız dıştan değen dişliler içindir. Planet ile halkanın kavraması bu iki hesapla değerlendirilemez.;The calculations of the fracture and of the micropitting are for external gears only. The mesh of a planet with its ring cannot be judged by them.
+film_scope_6;Mikro çukurlaşma yöntemi, modülü 3 ile 11 mm ve hızı 8 ile 60 m/s olan dişlilerle denenmiştir. Bunun dışında sonuç yol gösterir, ama kesin değildir. Kesin sonucu dişli deneyi verir.;The method for micropitting was tried at 8 to 60 m/s on gears of module 3 to 11 mm. Outside this range the result is a guide, but it is not certain. A gear test settles it.
+film_cov_1_item;Dişlerin arasındaki sıcaklık ve yenme olasılığı;Temperature between the teeth and probability of scuffing
+film_cov_2_item;Sonu bilinen dişlilerle karşılaştırma;Comparison with gears whose fate is known
+film_cov_3_item;Yağ filminin kalınlığı ve pürüzlülüğe oranı;Thickness of the oil film and its ratio to the roughness
+film_cov_4_item;Diş ucu inceltmesinin miktarı;Amount of tip relief
+film_cov_4_reason;Uygulama, dişin yük altındaki esnemesi kadar bir inceltme önerir. İnceltmenin nerede başlayacağı hesaplanmaz.;The app proposes as much relief as the tooth bends under the load. Where the relief starts is not calculated.
+film_cov_5_item;Dişin gerçek sıcaklığı;True temperature of the teeth
+film_cov_5_reason;Dişin sıcaklığını “Sıcaklık ve genleşme” sayfası hesaplar. Tasarım seçilince buraya da gelir. Elle girişte ayrıca yazılır.;The page “Temperature and expansion” calculates the temperature of the teeth. It also comes here when a design is chosen. Otherwise it is entered by hand.
+film_cov_6_item;Mikro çukurlaşma;Micropitting
+film_cov_6_reason;Sınır mineral yağlarla bulunmuştur. Uçak yağının kendi deney sonucu olmadan uygulama en düşük sınıfı kullanır.;The limit was found with mineral oils. Without a test result of the aircraft oil the app uses the lowest class.
+film_cov_7_item;Kaplamalı dişler ve katkılı yağlar;Coated teeth and oils with special additives
+film_cov_7_reason;Yenme sıcaklıkları kaplamasız çelik için bulunmuştur. Kaplamalı dişler için deney gerekir.;The scuffing temperatures were found for bare steel. Coated teeth need tests.
+film_cov_8_item;Sert tabakanın altından kırılma;Fracture below the hard layer
+film_cov_8_reason;Yalnız sementasyonlu, dıştan değen dişliler hesaplanır. Sertliğin derinlikle değişimi ölçülmez, üç sertlik değerinden çizilir.;Only case-carburized external gears are calculated. The change of the hardness with the depth is not measured, it is drawn from three values.
+film_headline;Dişlerin arasındaki sıcaklık;Temperature between the teeth
+film_row_v;Kavramanın çevre hızı;Pitch line speed of the mesh
+film_row_w;Dişin en çok ısındığı yerdeki yük;Load where the teeth get hottest
+film_row_slide;En büyük kayma hızı;Highest sliding speed
+film_row_index;Karşılaştırma: eski yöntemin endeksi;For comparison: index of the older method
+film_row_mu;Sürtünme katsayısı;Coefficient of friction
+film_row_flash;Temastaki ani ısınma;Flash temperature in the contact
+film_row_contact;Dişlerin arasındaki sıcaklık;Temperature between the teeth
+film_row_contact_max;Dişlerin arasındaki sıcaklık, en kötü;Temperature between the teeth, worst
+film_row_scuff;Yağın yenme sıcaklığı, ortalama;Scuffing temperature of the oil, mean
+film_row_scuff_low;Yağın yenme sıcaklığı, alt sınır;Scuffing temperature of the oil, lower limit
+film_row_eta;Yağın dinamik viskozitesi;Dynamic viscosity of the oil
+film_row_alpha;Yağın basınç viskozite katsayısı;Pressure viscosity coefficient of the oil
+film_row_h;En ince yağ filmi;Thinnest oil film
+film_row_sigma;İki yanağın birlikte pürüzlülüğü;Roughness of the two flanks together
+film_row_lambda;Film oranı;Film ratio
+film_row_ff_p;Temas gerilmesi, en çok zorlanan yerde;Contact stress at the most stressed place
+film_row_ff_y;En çok zorlanan derinlik;Most stressed depth
+film_row_ff_tau;O derinlikteki gerilme;Stress at that depth
+film_row_ff_per;Çeliğin orada taşıyabildiği gerilme;Stress the steel can carry there
+film_row_ff_A;Malzemenin zorlanma oranı;Material exposure
+film_row_mp_mu;Sürtünme katsayısı, mikro çukurlaşma hesabı;Coefficient of friction, micropitting calculation
+film_row_mp_T;Dişlerin sıcaklığı, mikro çukurlaşma hesabı;Temperature of the teeth, micropitting calculation
+film_row_mp_h;En ince yağ filmi, mikro çukurlaşma hesabı;Thinnest oil film, micropitting calculation
+film_row_mp_lam;Filmin pürüzlülüğe oranı, mikro çukurlaşma hesabı;Film over roughness, micropitting calculation
+film_row_mp_limit;Bu oranın en küçük izin verilen değeri;Least value allowed for this ratio
+film_row_relief;Önerilen diş ucu inceltmesi;Tip relief proposed
+film_row_if_relief;Dişlerin arası, diş ucu inceltilirse;Between the teeth, with tip relief
+film_row_if_finish;Dişlerin arası, yüzey parlatılırsa;Between the teeth, with smoother flanks
+film_row_if_module;Dişlerin arası, modül küçülürse;Between the teeth, with a smaller module
+film_row_if_width;Dişlerin arası, diş genişlerse;Between the teeth, with wider teeth
+film_row_if_oil;Dişlerin arası, yağ soğursa;Between the teeth, with cooler oil
+film_row_if_together;Dişlerin arası, değişiklikler birlikte yapılırsa;Between the teeth, with the changes together
+film_row_if_ep;Dişlerin arası, dişli kutusu yağıyla;Between the teeth, with a gearbox oil
+film_row_if_all;Dişlerin arası, değişiklikler ve dişli kutusu yağı birlikte;Between the teeth, with the changes and a gearbox oil
+film_m_v;Yuvarlanma dairesinin çevre hızı.;Speed of the working pitch circle.
+film_m_w;Temas çizgisinin en çok ısınan yerinde her milimetrenin taşıdığı yük.;Load on each millimetre of the contact line where it gets hottest.
+film_m_slide;Bu hız dişin uçlarında en büyüktür, ortasında sıfırdır.;This speed is highest at the ends of the tooth and zero in its middle.
+film_m_index;Dişlinin sıcaklığı yerine yağın sıcaklığını, gerçek sürtünme yerine hep 0,06 kullanır. Eski uçak dişlileri sayımında bu endekste yüzde %s yenme görülmüştü. Sonuç buna göre verilmez, çünkü yöntem sağlam çıkan deney dişlilerine de tehlikeli der.;It uses the temperature of the oil and not of the gear, and always a friction of 0.06. In the old survey %s per cent of the aircraft gears scuffed at this index. The verdict does not follow it. The method calls sound test gears dangerous too.
+film_m_mu;Yağ filmiyle çalışan dişler için. Yük artınca büyür, hız artınca küçülür. Hızlı dişlilerde ölçülen değer 0,024 ile 0,030 arasındadır.;For teeth that run with an oil film. It grows with the load and falls with the speed. In fast gears the measured value is between 0.024 and 0.030.
+film_m_flash;Blok bağıntısı. Dişler değdiği anda sürtünme yüzeyi bu kadar ısıtır. En sıcak yer, temas yolunun yüzde %s kadarındadır.;Blok’s relation. Friction heats the surface by this much at the instant the teeth touch. The hottest place is %s per cent along the path of contact.
+film_m_contact;Dişin sıcaklığı (%s °C) ile ani ısınmanın toplamı. Bu sıcaklıkta yenme olasılığı yüzde %s.;The temperature of the tooth (%s °C) plus the flash temperature. The probability of scuffing at this temperature is %s percent.
+film_m_contact_max;Dişler %s °C olursa. O zaman yenme olasılığı yüzde %s olur.;If the teeth are at %s °C. The probability of scuffing is then %s percent.
+film_m_scuff;Bu sıcaklıkta dişlilerin yarısı yenmeye uğrar. En iyi tahminin sınırıdır.;Half of the gears scuff at this temperature. It is the limit for the best estimate.
+film_m_scuff_low;Bu sıcaklıkta on dişliden biri yenmeye uğrar. En kötü hesabın sınırıdır. Yağın deneylerindeki dağılım yüzde 15’tir.;One gear in ten scuffs at this temperature. It is the limit for the worst case. The spread in the tests of the oil is 15 per cent.
+film_m_eta;%s °C’de, yağın 40 ve 100 °C değerlerinden.;At %s °C, from the values of the oil at 40 and 100 °C.
+film_m_alpha;Yağın basınç altında ne kadar koyulaştığını gösterir. Lynwander’in grafiğinden okunur.;It shows how much the oil thickens under pressure. Read from the graph of Lynwander.
+film_m_h;Dowson ve Higginson bağıntısı, temas yolunun en kötü yerinde.;Relation of Dowson and Higginson, at the worst place of the path of contact.
+film_m_sigma;İki yanağın rms pürüzlülüğünün karelerinin toplamının karekökü. Rms, Ra değerinin 1,11 katı alınır.;The root of the sum of the squares of the two rms roughnesses. The rms value is taken as 1.11 times Ra.
+film_m_lam_full;4’ten büyük: film dişleri tamamen ayırır.;Above 4: the film keeps the teeth fully apart.
+film_m_lam_mixed;1 ile 4 arasında: yüzeylerin yalnız en yüksek noktaları birbirine değer.;Between 1 and 4: only the highest points of the surfaces touch.
+film_m_lam_boundary;1’den küçük: yükün bir bölümünü yüzeylerin birbirine değen yüksek noktaları taşır. Sayımdaki uçak dişlilerinin çoğu böyle çalışır.;Below 1: the highest points of the surfaces touch and carry a part of the load. Most aircraft gears of the survey run like this.
+film_m_ff_p;Bütün yük katsayılarıyla. Yer, temas yolunun yüzde %s kadarıdır.;With all load factors. The place is %s per cent along the path of contact.
+film_m_ff_y;Yüzeyden içeriye doğru, malzemenin en çok zorlandığı yer.;From the surface inwards, the place where the steel is stressed most.
+film_m_ff_tau;Yükün kayma gerilmesi. Sertleştirmenin bıraktığı basma gerilmesi bunu azaltır.;The shear stress of the load. The compression left by the hardening makes it smaller.
+film_m_ff_per;Sertlikle birlikte artar: 0,4 × malzeme katsayısı × HV.;It grows with the hardness: 0.4 × material factor × HV.
+film_m_ff_A;Gerilmenin, taşınabilen gerilmeye oranı artı 0,04. Deneylerde dişler 0,8’den sonra kırılmıştır.;The stress over the stress the steel can carry, plus 0.04. In tests teeth broke from 0.8 on.
+film_m_mp_mu;Pürüzlülükten, yükten ve yağdan. Standardın mineral yağ katsayısı 1 alınır, çünkü uçak yağları için değer vermez.;From the roughness, the load and the oil. The factor of the standard for mineral oil, 1, is used, because it has no value for aircraft oils.
+film_m_mp_T;Yağın sıcaklığı artı dişlerin sürtünmeyle ısınması.;The temperature of the oil plus the heating of the teeth by friction.
+film_m_mp_h;Yer, temas yolunun yüzde %s kadarıdır. Yağın temas içinde ısınıp incelmesi hesaba katılır.;The place is %s per cent along the path of contact. The oil warms up and gets thinner in the contact, and this is included.
+film_m_mp_lam;Film kalınlığı bölü ortalama pürüzlülük (Ra). Üstteki film oranı başka bir bağıntıyla ve iki yanağın birlikte pürüzlülüğüyle bulunur, bu yüzden ikisi aynı çıkmaz.;Film thickness over the mean roughness (Ra). The film ratio above comes from another relation and from the roughness of the two flanks together, so the two differ.
+film_m_mp_limit_low;Deney sonucu bilinmeyen bir yağ için.;For an oil without a known test result.
+film_m_mp_limit_medium;Deneyde orta sınıfa giren bir yağ için.;For an oil that reached the medium class in the test.
+film_m_mp_limit_high;Deneyde yüksek sınıfa giren bir yağ için.;For an oil that reached the high class in the test.
+film_m_relief;Diş, aktarılan yükle bu kadar esner. Uygulamanın varsayımı: uç yaklaşık bu kadar inceltilir, o zaman temasa yumuşak girer.;The tooth bends by this much under the transmitted load. Assumption of the app: the tip is made thinner by about this much, so that it enters the contact softly.
+film_m_if_relief;Diş ucunda yük sıfırdan başlar. Başka hiçbir şey değişmez.;The load at the tip starts from zero. Nothing else changes.
+film_m_if_finish;Ra %s µm: süperfiniş. Başka hiçbir şey değişmez.;Ra %s µm: superfinished. Nothing else changes.
+film_m_if_module;Modül %s mm, çaplar ve genişlik aynı. Diş dibi emniyeti azalır, yeniden kontrol edilmelidir.;Module %s mm with the same diameters and width. The safety of the tooth root gets lower and must be checked again.
+film_m_if_width;Diş genişliği %s mm, yani onda bir daha geniş.;Face width %s mm, a tenth more.
+film_m_if_oil;Yağ %s K daha soğuk girer ve dişler de o kadar soğur. Isı aynı kalır, bu yüzden uçağın yağ soğutucusu büyür ve ağırlaşır.;The oil comes in %s K cooler and the teeth get cooler by as much. The heat stays the same, so the oil cooler of the aircraft gets larger and heavier.
+film_m_if_together;Tek değişiklik yetmediği için baştaki değişiklikler birlikte.;The first changes together, because no single one is enough.
+film_check_flank_fracture;Sert tabakanın altından kırılma;Fracture below the hard layer
+film_check_micropitting;Mikro çukurlaşma;Micropitting
+film_check_lambda;Yağ filmi ve pürüzlülük;Oil film and roughness
+film_ff_state;Çelik en çok yüzeyin %s mm altında zorlanıyor. Orada gerilme, çeliğin taşıyabildiğinin yaklaşık yüzde %s kadarı. Deneylerde dişler yüzde 80’den sonra kırıldı.;The steel is stressed most %s mm below the surface. The stress there is about %s per cent of what the steel can carry. In tests teeth broke from 80 per cent on.
+film_ff_outside;Temas yolunun bir bölümünde dişlerin eğrilik yarıçapı 5 ile 150 mm arasının dışında. Standart o bölümü kapsamaz.;On a part of the path of contact the radius of curvature of the teeth is outside 5 to 150 mm. The standard does not cover that part.
+film_mp_state;Yağ filmi en ince yerinde pürüzlülüğün %s katı, en az %s katı olmalı.;The oil film at its thinnest is %s times the roughness and must be at least %s times.
+film_mp_low;Bu sınır, deney sonucu bilinmeyen bir yağ içindir.;This limit is for an oil without a known test result.
+film_mp_medium;Bu sınır, deneyde orta sınıfa giren bir yağ içindir.;This limit is for an oil that reached the medium class in the test.
+film_mp_high;Bu sınır, deneyde yüksek sınıfa giren bir yağ içindir.;This limit is for an oil that reached the high class in the test.
+film_mp_outside;Yöntem, modülü 3 ile 11 mm ve hızı 8 ile 60 m/s olan dişlilerle denenmiştir. Bu kavrama onun dışında, bu yüzden sonuç daha az kesin.;The method was tried at 8 to 60 m/s on gears of module 3 to 11 mm. This mesh is outside that range, so the result is less certain.
+film_m_if_ep;DOD-PRF-85734 sınıfı yağ. Sıcaklık hemen hemen aynı kalır, ama yağ daha çok ısıya dayanır.;An oil of the class DOD-PRF-85734. The temperature stays nearly the same, but the oil bears more heat.
+film_m_if_all;Baştaki değişiklikler ve DOD-PRF-85734 sınıfı yağ.;The first changes and an oil of the class DOD-PRF-85734.
+film_check_contact;Dişlerde yenme tehlikesi;Risk of scuffing on the teeth
+film_contact_pass;Yenme beklenmez. En kötü hesapta dişlerin arası %s °C olur, %s °C’ye kadar uygundur. En iyi tahminde yenme olasılığı yüzde %s.;No scuffing is expected. In the worst case it is %s °C between the teeth, and up to %s °C is allowed. By the best estimate the probability of scuffing is %s percent.
+film_contact_finding;Yenme beklenir. En iyi tahminle dişlerin arası %s °C olur. Bu yağda dişlilerin yarısı %s °C’de yenmeye uğrar. Bu kavramada olasılık yüzde %s. Yağ filmi yırtılınca dişler bir an birbirine kaynar ve yüzeyleri çizilir.;Scuffing is to be expected. By the best estimate it is %s °C between the teeth. With this oil half of the gears scuff at %s °C. In this mesh the probability is %s percent. When the oil film breaks, the teeth weld for an instant and their surfaces are torn.
+film_contact_unsure;Sonuç kesin değil. En iyi tahmin uygun, ama en kötü hesapta dişlerin arası %s °C olur. Orada en çok %s °C olabilir. En iyi tahminde yenme olasılığı yüzde %s. Kesin sonuç için dişlilerin sıcaklığı denemede ölçülmelidir.;The result is not certain. The best estimate passes, but in the worst case it is %s °C between the teeth. There it may be at most %s °C. By the best estimate the probability of scuffing is %s percent. To be sure, the temperature of the gears must be measured in a test.
+film_reason_path;Bu ölçülerle dişler sürekli temas etmiyor, bu yüzden temas hesaplanamadı.;With these sizes the teeth are not always in contact, so the contact could not be calculated.
+film_reason_ring;Halkanın dişleri planetin dişlerini içten sarar. Standart yalnız dıştan değen dişlileri kapsar, bu yüzden bu kavrama değerlendirilemez.;The teeth of the ring wrap around those of the planet from outside. The standard covers external gears only, so this mesh cannot be judged.
+film_reason_contact;Aynı anda ikiden çok diş çifti temas ediyor (profil kavrama oranı 2’nin üstünde). Standart bunu kapsamaz.;More than two pairs of teeth touch at the same time (the transverse contact ratio is above 2). The standard does not cover this.
+film_reason_process;Dişler sementasyonla sertleştirilmemiş. Standart yalnız sementasyonlu dişlileri kapsar.;The teeth are not case-carburized. The standard covers case-carburized gears only.
+film_reason_hardness;“%s”, “%s” ve “%s” birlikte sert bir tabaka oluşturmuyor. Yüzey 550 HV’den sert, çekirdek 550 HV’den yumuşak olmalı.;“%s”, “%s” and “%s” together do not make a hard layer. The surface must be harder than 550 HV and the core softer than 550 HV.
+film_reason_depth;Sertleşme derinliği %s mm. Standart 0,3 ile 4,5 mm arasını kapsar.;The case depth is %s mm. The standard covers 0.3 to 4.5 mm.
+film_reason_radius;En çok zorlanan yerde dişlerin eğrilik yarıçapı %s mm. Standart 5 ile 150 mm arasını kapsar.;At the most stressed place the radius of curvature of the teeth is %s mm. The standard covers 5 to 150 mm.
+film_reason_stress;Temas gerilmesi %s N/mm². Standart 3.000 N/mm²’ye kadar geçerlidir.;The contact stress is %s N/mm². The standard is valid up to 3,000 N/mm².
+film_reason_angle;Basınç açısı ya da helis açısı 25°’nin üstünde. Standart 25°’ye kadar geçerlidir.;The pressure angle or the helix angle is above 25°. The standard is valid up to 25°.
+film_reason_speed;Dişliler dönmüyor ya da yük taşımıyor.;The gears do not turn or carry no load.
+film_reason_cold;Yağ %s °C’de. Standart, sınırı 60 °C’den sıcak yağ için verir.;The oil is at %s °C. The standard gives the limit for oil above 60 °C.
+film_reason_inputs;Şu girdi eksik ya da aralığının dışında: %s.;This input is missing or out of its range: %s.
+film_ring_msg;Halkanın diş sayısı %s, pinyonunki %s. Halka pinyondan büyük olmalı.;The ring has %s teeth and the pinion %s. The ring must be the larger one.
+film_ring_action;“%s” değerini artır, en az %s olmalı.;Increase “%s”, it must be at least %s.
+film_path_msg;Bu ölçülerle dişler sürekli temas etmiyor. Diş ucu çok kısa ya da diş sayısı çok azdır.;With these sizes the teeth are not always in contact. A tip is too short, or there are too few teeth.
+film_path_action;“%s” ve “%s” alanlarını boş bırak ya da çizimdeki değerleri yeniden gir. Diş sayısı çok azsa artır.;Leave “%s” and “%s” empty, or enter the values of the drawing again. If there are very few teeth, increase their number.
+film_act_relief;“%s” girdisini “Var” yap ve inceltmeyi çizime yaz.%s Dişlerin arası o zaman %s °C olur.;Set “%s” to “Yes” and put the relief on the drawing.%s It is then %s °C between the teeth.
+film_act_finish;“%s” değerini azalt, %s µm olabilir. Bunun için dişler taşlamadan sonra parlatılır (süperfiniş). Dişlerin arası o zaman %s °C olur.;Decrease “%s”, it can be %s µm. The teeth are polished after grinding for this (superfinishing). It is then %s °C between the teeth.
+film_act_module;“%s” değerini azalt, çaplar aynı kalırken %s mm yeter. Diş dibi emniyetini yeniden kontrol et. Dişlerin arası o zaman %s °C olur.;Decrease “%s”, %s mm is enough with the same diameters. Check the safety of the tooth root again. It is then %s °C between the teeth.
+film_act_width;“%s” değerini artır, %s mm yeter. Dişlerin arası o zaman %s °C olur.;Increase “%s”, %s mm is enough. It is then %s °C between the teeth.
+film_act_oil;“%s” değerini azalt, %s K daha soğuk yağ yeter. Uçağın yağ soğutucusu bunun için büyür. Dişlerin arası o zaman %s °C olur.;Decrease “%s”, oil that is %s K cooler is enough. The oil cooler of the aircraft gets larger for it. It is then %s °C between the teeth.
+film_act_together;Tek değişiklik yetmez. Şunları birlikte yap: diş ucu inceltmesi, “%s” 0,2 µm, gerekirse bir küçük modül.%s Dişlerin arası o zaman %s °C olur.;No single change is enough. Do these together: tip relief, “%s” 0.2 µm and, if needed, the next smaller module.%s It is then %s °C between the teeth.
+film_act_none;Diş ucu, yüzey, modül ve daha dayanıklı bir yağ birlikte de yetmez. Dişlerin arası en az %s °C kalır. Kademenin oranını küçült ya da dişliyi büyüt.;Tip, surface, module and a better oil together are not enough either. It stays at %s °C or more between the teeth. Decrease the ratio of the stage or make the gears larger.
+film_ff_msg;Dişler sert tabakanın altından kırılabilir. Çelik yüzeyin %s mm altında, taşıyabildiğinin yaklaşık yüzde %s kadarıyla zorlanıyor. En çok yüzde 80 olabilir.;The teeth can break from below the hard layer. The steel %s mm below the surface is stressed to about %s per cent of what it can carry. At most 80 per cent is allowed.
+film_ff_depth;“%s” değerini artır, %s mm yeter. Isıl işlem sayfası, diş ucunun boydan boya sertleşip sertleşmediğini gösterir.;Increase “%s”, %s mm is enough. The heat treatment page shows whether the tip of the tooth gets hard all through.
+film_ff_width;“%s” tek başına yetmez. “%s” değerini artır, %s mm yeter.;“%s” alone is not enough. Increase “%s”, %s mm is enough.
+film_ff_module;“%s” ve “%s” yetmez. “%s” değerini artır, dişliler de onunla büyür.;“%s” and “%s” are not enough. Increase “%s”, the gears get larger with it.
+film_mp_msg;Yağ filmi dişleri mikro çukurlaşmadan koruyacak kadar kalın değil. Film, pürüzlülüğün %s katı, en az %s katı olmalı. Yüzeylerin yüksek noktaları birbirine değer ve yanakta küçük çukurlar oluşur.;The oil film is not thick enough to protect the teeth from micropitting. It is %s times the roughness and must be at least %s times. The high points of the surfaces touch and small pits form on the flank.
+film_mp_rough;“%s” değerini azalt, %s µm yeter.;Decrease “%s”, %s µm is enough.
+film_mp_test;“%s” tek başına yetmez. Yağ üreticisinden mikro çukurlaşma deneyinin sonucunu iste ve “%s” girdisini ona göre seç.;“%s” alone is not enough. Ask the maker of the oil for the result of the micropitting test and set “%s” to it.
+film_mp_cooler;“%s” tek başına yetmez. “%s” değerini de azalt.;“%s” alone is not enough. Decrease “%s” too.
+film_act_ep;Diş ucu, yüzey ve modül bu yağla yetmez. “%s” için DOD-PRF-85734 seç.%s Bu yağ yenmeye daha dayanıklıdır. Motorla aynı yağı kullanan bir dişli kutusunda bu mümkün değildir, o zaman ayrı bir yağ devresi gerekir. Dişlerin arası %s °C olur.;Tip, surface and module are not enough with this oil. Choose DOD-PRF-85734 for “%s”.%s This oil resists scuffing better. A gearbox that shares its oil with the engine cannot use it, it then needs an oil circuit of its own. It is %s °C between the teeth.
+film_act_all;Tek başına ne yağ ne de dişteki değişiklik yeter. “%s” için DOD-PRF-85734 seç. Dişe ucunda inceltme, 0,2 µm yüzey ve bir küçük modül ver.%s Dişlerin arası o zaman %s °C olur.;Neither the oil nor the changes to the teeth are enough alone. Choose DOD-PRF-85734 for “%s”. Give the teeth tip relief, a 0.2 µm surface and the next smaller module.%s It is then %s °C between the teeth.
+film_act_teeth;Dişi değiştirmek ve daha dayanıklı bir yağ yetmez. En kötü hesapta dişin kendisi bile %s °C olur. Dişi soğut: Ona daha çok ya da daha soğuk yağ ver. Dişin sıcaklığını denemede ölç, çünkü hesabın en az bilinen yanı odur. Diş en çok %s °C olursa sonuç kesin geçer.;Changing the teeth and a better oil are not enough. In the worst case the tooth itself reaches %s °C. Cool the tooth: give it more oil or cooler oil. Measure the temperature of the tooth in a test, because it is the least known part of the calculation. If the tooth stays at %s °C or below, the result passes for certain.
+film_lambda_msg;Yağ filmi istenenden ince. Film oranı %s, en az %s olmalı.;The oil film is thinner than required. The film ratio is %s and must be at least %s.
+film_lambda_action;“%s” değerini azalt, en çok %s µm olabilir.;Decrease “%s”, it may be at most %s µm.
+film_lambda_oil;Yalnız yüzeyi parlatmak yetmez. “%s” değerini azalt ya da “%s” sınırını yeniden değerlendir.;Smoother flanks alone are not enough. Decrease “%s” or look at the limit “%s” again.
+film_summary_pass;Dişlerin arası %s °C olur, en kötü hesapta %s °C. Yenme beklenmez.;It is %s °C between the teeth, %s °C in the worst case. No scuffing is expected.
+film_summary_not_evaluated;Yenme hesaplanamadı.;The scuffing could not be calculated.
+film_summary_finding;Dişlerin arası %s °C olur, en kötü hesapta %s °C. Bu yağ için çok sıcak, yenme beklenir.;It is %s °C between the teeth, %s °C in the worst case. This is too hot for the oil, scuffing is to be expected.
+film_summary_unsure;Dişlerin arası %s °C olur, bu uygundur. En kötü hesapta %s °C çıkar ve sınırı aşar. Sonuç kesin değil.;It is %s °C between the teeth, which passes. In the worst case it is %s °C, above the limit. The result is not certain.
+film_summary_none;Yenme hesaplanamadı. %s;The scuffing could not be calculated. %s
+film_share_low;1’den az;less than 1
+film_share_high;99’dan fazla;more than 99
+film_summary_film_full;Yağ filmi en ince yerinde %s µm, film oranı %s. Film dişleri tamamen ayırır.;The oil film is %s µm at its thinnest, the film ratio %s. The film keeps the teeth fully apart.
+film_summary_film_mixed;Yağ filmi en ince yerinde %s µm, film oranı %s. Yalnız yüzeylerin en yüksek noktaları birbirine değer.;The oil film is %s µm at its thinnest, the film ratio %s. Only the highest points of the surfaces touch.
+film_summary_film_boundary;Yağ filmi en ince yerinde %s µm, film oranı %s. Yüzeylerin yüksek noktaları birbirine değer. Uçak dişlilerinin çoğu böyle çalışır.;The oil film is %s µm at its thinnest, the film ratio %s. The high points of the surfaces touch. Most aircraft gears run like this.
+film_summary_open;“%s” kontrolü yapılamadı. %s;The check “%s” could not be made. %s
+film_summary_no_limit;Film için sınır girilmedi (“%s”), bu yüzden film yargılanmadı.;No limit was entered for the film (“%s”), so there is no verdict on it.
+film_fig_rise_title;Dişlerin arası nerede ısınıyor?;Where does the contact get hot?
+film_fig_changes_title;Dişlerin arasını ne soğutur?;What cools the contact?
+film_fig_proven_title;Yöntem, sonu bilinen dişlilerde ne diyor?;What does the method say about gears whose fate is known?
+film_fig_film_title;Yağ filmi ve pürüzlülük;Oil film and roughness
+film_fig_fracture_title;Yüzeyin altında çelik ne kadar zorlanıyor?;How much is the steel stressed below the surface?
+film_fig_micropitting_title;Yağ filmi mikro çukurlaşmayı önler mi?;Does the oil film prevent micropitting?
+film_fig_place;Temas yolu, başından sonuna [%];Path of contact, from start to end [%]
+film_fig_temperature;Sıcaklık [°C];Temperature [°C]
+film_fig_contact_axis;Dişlerin arasındaki sıcaklık [°C];Temperature between the teeth [°C]
+film_fig_film;Kalınlık [µm];Thickness [µm]
+film_fig_pitch;kayma yok;no sliding
+film_fig_contact;Dişlerin arası;Between the teeth
+film_fig_contact_max;En kötü hesap;Worst case
+film_fig_tooth;Dişin sıcaklığı;Temperature of the tooth
+film_fig_low;Dişlilerin onda birinde yenme;One gear in ten scuffs
+film_fig_mean;Dişlilerin yarısında yenme;Half of the gears scuff
+film_fig_now;Bugünkü tasarım;As it is
+film_fig_if_relief;Diş ucu inceltilir%s;Tip relief%s
+film_fig_if_finish;Ra %s µm;Ra %s µm
+film_fig_if_module;Modül %s mm;Module %s mm
+film_fig_if_width;Genişlik %s mm;Width %s mm
+film_fig_if_oil;Yağ %s K soğuk;Oil %s K cooler
+film_fig_if_together;Birlikte%s;Together%s
+film_fig_if_ep;DOD-PRF-85734 yağı%s;DOD-PRF-85734 oil%s
+film_fig_if_all;Birlikte ve bu yağla%s;Together and this oil%s
+film_fig_to_worst;En kötü hesaba kadar;Up to the worst case
+film_fig_scuffed;Yenmeye uğradı;Scuffed
+film_fig_sound;Sağlam kaldı;Ran sound
+film_fig_mesh;Bu kavrama;This mesh
+film_fig_film_line;Yağ filmi;Oil film
+film_fig_sigma;Pürüzlülük;Roughness
+film_fig_apart;Dişleri ayıran film;Film that keeps the teeth apart
+film_fig_depth;Yüzeyden derinlik [mm];Depth below the surface [mm]
+film_fig_stress;Kayma gerilmesi [N/mm²];Shear stress [N/mm²]
+film_fig_strength;İzin verilen;Allowed
+film_fig_load;Yükten ve sertleştirmeden gelen;From the load and the hardening
+film_fig_layer;Sert tabakanın sonu;End of the hard layer
+film_fig_free_1;Burada sertleştirme;Here the hardening
+film_fig_free_2;yükü dengeler;balances the load
+film_fig_percent;%%%s;%s%%
+film_fig_ratio;Yağ filmi / pürüzlülük;Oil film / roughness
+film_fig_least;En az;Least

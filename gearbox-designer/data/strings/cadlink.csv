@@ -1,0 +1,10 @@
+id;tr;en
+cadlink_connected;CATIA %s bağlı.;Connected to CATIA %s.
+cadlink_not_running;CATIA V5 açık değil.;CATIA V5 is not running.
+cadlink_not_running_action;CATIA V5'i kendin aç, uygulama CATIA'yı başlatmaz. Açılınca bağlantıyı yeniden kontrol et.;Start CATIA V5 yourself, the app does not start CATIA. Check the connection again once it is open.
+cadlink_no_answer;CATIA V5 açık ama bağlantı isteğini yanıtlamadı (hata %s).;CATIA V5 is running but did not answer the connection request (error %s).
+cadlink_no_answer_action;CATIA hâlâ açılıyorsa ya da bir komut sürüyorsa bitmesini bekle. Açık iletişim kutularını kapat ve yeniden kontrol et. CATIA'yı yönetici olarak açtıysan normal kullanıcı olarak yeniden aç. Uygulama 32 bit betiklerle bağlanır, 64 bit bir CATIA yanıt vermeyebilir.;If CATIA is still starting or a command is running, wait until it is done. Close any open dialog and check again. If you started CATIA as administrator, start it again as a normal user. The app connects with 32-bit scripts, so a 64-bit CATIA may not answer.
+cadlink_timeout;CATIA V5 açık ama %s s içinde yanıt vermedi.;CATIA V5 is running but gave no answer within %s s.
+cadlink_timeout_action;CATIA meşgul olabilir. Süren komutun bitmesini bekle, açık iletişim kutularını kapat ve yeniden kontrol et.;CATIA may be busy. Wait until the running command is done, close any open dialog and check again.
+cadlink_no_cscript;Windows'un 32 bit betik koşucusu (SysWOW64 klasöründeki cscript.exe) bulunamadı ya da çalışmadı.%s;The 32-bit script host of Windows (cscript.exe in the folder SysWOW64) was not found or did not run.%s
+cadlink_no_cscript_action;CATIA betikleri bu programla çalışır. Windows Script Host bu bilgisayarda kapatılmış olabilir. Sistem yöneticinden açmasını iste.;The CATIA scripts run with this program. Windows Script Host may be switched off on this computer. Ask your system administrator to switch it on.

@@ -1,0 +1,39 @@
+id;tr;en
+prodreport_route_purpose;Bu rapor, bir parçanın ham malzemeden bitmiş hale hangi adımlarla geldiğini gösterir. Her adımın nedeni yanında yazar.;This report shows the steps that turn raw material into the finished part. The reason of every step stands beside it.
+prodreport_route_method;Adımları kurallar seçer. Kurallar parçanın türüne, malzemesine ve yüzeylerine bakar. Sıra da kurallarla kontrol edilir.;Rules choose the steps. They look at the kind, the material and the surfaces of the part. Rules check the order too.
+prodreport_dfm_purpose;Bu rapor, parçaların ölçülerini tezgâhların yapabildiği ölçülerle karşılaştırır.;This report compares the sizes of the parts with what the machines can make.
+prodreport_dfm_method;Her satır bir kuraldır. Parçanın ölçüsü kuralın sınırıyla karşılaştırılır. Bir parçada yalnız ona uyan kurallar denenir.;Every line is a rule. The size of the part is compared with the limit of the rule. Only the rules that suit a part are tried on it.
+prodreport_dfm_nothing;Uygun olmayan ya da değerlendirilemeyen bir kontrol yok.;No check failed, and none was left without an evaluation.
+prodreport_inspection_purpose;Bu rapor, parçada neyin, hangi işlemden sonra ve nasıl ölçüleceğini gösterir.;This report shows what is measured on the part, after which operation and how.
+prodreport_inspection_method;Ölçülecekler parçanın yüzeylerinden, ısıl işleminden ve toleranslarından gelir. Sınırı bilinmeyen bir satır uygun sayılmaz.;What is measured comes from the surfaces, the heat treatment and the tolerances of the part. A line without a known limit does not count as passed.
+prodreport_materials_purpose;Bu rapor, parçanın malzemesini ve ısıl işlemini gösterir.;This report shows the material of the part and its heat treatment.
+prodreport_materials_method;Baştaki malzeme bir varsayımdır ve parçanın türüne göre seçilir. Dişlilerde sert tabakanın derinliği modülden ve yükten hesaplanır.;The first material is an assumption and depends on the kind of the part. For gears the depth of the hard layer is calculated from the module and the load.
+prodreport_cost_purpose;Bu rapor, yapımın ne kadar sürdüğünü ve neye para ödendiğini gösterir.;This report shows how long the work takes and what is paid for.
+prodreport_cost_method;Tutar, miktar ile birim fiyatın çarpımıdır. Bir tezgâhın miktarı çalıştığı saattir. Bir fiyat bile eksikse toplam yazılmaz.;The cost is the amount times the unit price. The amount of a machine is the hours it works. If even one price is missing, no total is written.
+prodreport_sheet_purpose;Bu rapor, bütün parçaların üretim planını tek tabloda özetler. Bir parçanın ayrıntısı kendi üretim föyündedir.;This report sums up the production plan of all parts in one table. The details of a part are in its own production sheet.
+prodreport_sheet_method;Plan her parçanın malzemesini, ısıl işlemini, rotasını, kontrollerini ve süresini aynı tasarımdan çıkarır.;The plan takes the material, heat treatment, route, checks and time of every part from the same design.
+prodreport_input_part;Parça: %s. Numarası %s, adedi %s, malzemesi %s, ham parçası %s.;The part: %s. Its number is %s, the quantity %s, the material %s, the blank %s.
+prodreport_input_all;Bu rapor bütün parçaları kapsar. Parça çeşidi sayısı: %s.;This report covers all parts. Number of kinds of parts: %s.
+prodreport_input_batch;Birlikte yapılan dişli kutusu sayısı: %s.;Number of gearboxes made together: %s.
+prodreport_left_out;Rotaya girmeyen işlemler;Operations left out of the route
+prodreport_no_material;Bu parça satın alınır. Malzemesini ve ısıl işlemini üreticisi seçer.;This part is bought. Its maker chooses the material and the heat treatment.
+prodreport_missing;Fiyatı eksik kalem sayısı: %s. Bu kalemler şunlardır:;Number of items without a price: %s. They are:
+prodreport_no_checks;Bu raporun kontrolleri sonuç tablosundadır.;The checks of this report stand in the table of the results.
+prodreport_no_figures;Bu raporda çizim yok. Parçanın resmi üretim föyündedir.;This report has no drawing. The drawing of the part is in its production sheet.
+prodreport_no_actions;Bu rapordaki kontrollerden bir öneri çıkmadı.;The checks of this report give no advice.
+prodreport_col_property;Özellik;Property
+prodreport_col_value;Değer;Value
+prodreport_note;Tablo, planın bütün parçalarının satırlarını içerir. Kaynak sütunu, satırın neye dayandığını yazar.;The table holds the rows of every part of the plan. The column of the source says what a row rests on.
+prodreport_note_plain;Tablo, planın bütün parçalarının satırlarını içerir.;The table holds the rows of every part of the plan.
+prodreport_package_purpose;Bu rapor, üretim paketinde hangi çıktıların olduğunu listeler. Pakette olmayanların nedeni de yazar.;This report lists the outputs in the production package. It also gives the reason for those that are not in it.
+prodreport_package_method;Paket, uygulamanın bütün çıktılarını tek klasörde toplar. Her dosya yazıldıktan sonra yeniden açılır ya da boyutuyla kontrol edilir.;The package gathers every output of the app in one folder. After writing, every file is opened again or checked by its size.
+prodreport_package_lead;Paket yazılmaya hazır. Yazılabilen çıktı sayısı %s, eksik çıktı sayısı %s.;The package can be written. The number of outputs ready is %s, the number missing %s.
+prodreport_package_lead_written;Paket yazıldı. Yazılan dosya sayısı %s, pakette olmayan çıktı sayısı %s.;The package was written. The number of files is %s, the number of outputs not in it %s.
+prodreport_package_title;Paketin içeriği;Contents of the package
+prodreport_package_note;Tablo, her çıktının klasörünü ve pakette ne olduğunu yazar.;The table gives the folder of every output and what becomes of it.
+prodreport_package_files_title;Son paketin dosyaları;Files of the last package
+prodreport_package_files_note;Tablo, yazılan her dosyayı boyutuyla, yazılmayanları nedeniyle listeler.;The table lists every file written with its size, and those not written with the reason.
+prodreport_package_checks;Yazılan dosyaların kontrolü Excel dosyasındaki listededir.;The files written are listed in the Excel file.
+prodreport_col_file;Dosya;File
+prodreport_col_bytes;Boyut [bayt];Size [bytes]
+prodreport_files;%s dosya ya da belge;Files or documents: %s

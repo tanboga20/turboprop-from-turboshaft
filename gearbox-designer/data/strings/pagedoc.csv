@@ -1,0 +1,177 @@
+id;tr;en
+pagedoc_from_computed;diğer girdilerden hesaplandı;calculated from the other inputs
+pagedoc_source;Kaynak:;Source:
+pagedoc_no_source;Bu bölümün kaynağı yok.;This section has no source.
+pagedoc_from_result;Bu sayfanın kendi girdisi yoktur. Gösterdiği her şey tasarım sonucundan gelir.;This page has no inputs of its own. Everything it shows comes from the design result.
+pagedoc_col_step;Bölüm;Section
+pagedoc_col_input;Girdi;Input
+pagedoc_col_value;Değer;Value
+pagedoc_col_unit;Birim;Unit
+pagedoc_col_from;Nereden geldi?;Where from
+pagedoc_col_calc;Hesap adımı;Calculation step
+pagedoc_col_quantity;Büyüklük;Quantity
+pagedoc_col_condition;Koşul;Condition
+pagedoc_col_limit;Sınır;Limit
+pagedoc_col_state;Durum;State
+pagedoc_col_side;Giren ya da çıkan;In or out
+pagedoc_col_inputs;Giren değerler;Values in
+pagedoc_col_outputs;Bulunan değerler;Values found
+pagedoc_col_text;Yazı;Text
+pagedoc_col_no;No;No.
+pagedoc_col_what;Ne bulur?;What it finds
+pagedoc_col_part;Parça;Part
+pagedoc_col_symbol;Sembol;Symbol
+pagedoc_col_mass;Kütle;Mass
+pagedoc_col_severity;Önem;Severity
+pagedoc_col_message;Ne oldu?;What happened
+pagedoc_col_remedy;Ne yapmalı?;What to do
+pagedoc_col_item;Konu;Subject
+pagedoc_col_why;Neden?;Why
+pagedoc_inputs_title;Girdiler;Inputs
+pagedoc_inputs_note;Tablo, tasarımın her girdisini, değerini ve nereden geldiğini gösterir.;The table shows every input of the design, its value and where it comes from.
+pagedoc_inputs_intro;Tablonun son sütunu, bir değerin nereden geldiğini söyler: kütüphaneden, kullanıcıdan ya da uygulamanın varsayılan değerinden.;The last column of the table says where a value comes from: the library, the user or a default value of the app.
+pagedoc_checks_title;Kontroller;Checks
+pagedoc_checks_note;Tablo, tasarımın her kontrolünü hesap adımına göre sıralar. Bulunan değer, sınır ve durum yan yanadır.;The table lists every check of the design by calculation step. The value found, the limit and the state stand side by side.
+pagedoc_checks_text;Tablo, tasarımın her kontrolünü hesap adımına göre sıralar. “Uygun değil” yazan bir satır düzeltilmeden tasarım kullanılmamalıdır.;The table lists every check of the design by calculation step. The design should not be used before each row that says “Failed” is corrected.
+pagedoc_steps_title;Hesabın adımları;The steps of the calculation
+pagedoc_steps_note;Tablo, tasarım hesabının adımlarını sırasıyla ve her adımın ne bulduğunu gösterir.;The table shows the steps of the design calculation in order and what each of them finds.
+pagedoc_summary_title;Özet;Summary
+pagedoc_summary_note;Tablo, seçilen tasarımın başlıca değerlerini gösterir.;The table shows the main values of the chosen design.
+pagedoc_mass_title;Parçaların kütlesi;The mass of the parts
+pagedoc_mass_note;Tablo, her parçanın hesaplanan kütlesini gösterir.;The table shows the calculated mass of every part.
+pagedoc_mass_text;Kütleler ana ölçülerden kabaca hesaplanır. Gerçek dişli kutularının verisiyle kalibre edilmemiştir. Bu yüzden küçük bir kütle farkı kesin sayılmaz.;The masses are rough calculations from the main dimensions. They are not calibrated against real gearboxes. A small mass difference is therefore not certain.
+pagedoc_warnings_title;Uyarılar;Warnings
+pagedoc_warnings_note;Tablo, tasarımın uyarılarını ve her birinin çaresini gösterir.;The table shows the warnings of the design and the remedy for each.
+pagedoc_no_warning;Tasarımın bir uyarısı yok. Bir şey yapmak gerekmez.;The design has no warning. Nothing needs to be done.
+pagedoc_limits_text;Bu tasarım bir ön tasarımdır. Aşağıdaki konulara hiç bakılmadı ya da yalnız bir bölümüne bakıldı.;This is a preliminary design. The subjects below were not covered, or only a part of them was.
+pagedoc_values_title;Bütün ara değerler;Every value on the way
+pagedoc_values_note;Tablo, her hesap adımına giren ve ondan çıkan değerleri sırayla verir. Tek sayı olmayan bir değer “Yazı” sütunundadır.;The table gives the values that go into each calculation step and come out of it, in order. A value that is not a single number stands in the column “Text”.
+pagedoc_fig_3d;Dişli kutusunun üç boyutlu görünüşü;The gearbox in three dimensions
+pagedoc_fig_mass;Parçaların kütlesi;The mass of the parts
+pagedoc_fig_safety;Emniyet katsayıları ve en küçük değerleri;The safety factors and their smallest allowed values
+pagedoc_fig_arch;Düzenlerin kütlesi;The mass of the arrangements
+pagedoc_result_lead_good;Dişli kutusunun düzeni %s. Kütlesi %s kg. Bütün kontroller uygun.;The arrangement of the gearbox is %s. Its mass is %s kg and every check passed.
+pagedoc_result_lead_finding;Dişli kutusunun düzeni %s. Kütlesi %s kg, ama bir kontrol uygun değil.;The arrangement of the gearbox is %s. Its mass is %s kg, but one of the checks failed.
+pagedoc_result_purpose_1;Türbin çok hızlı döner, pervane ise yavaş dönmelidir. Aradaki dişli kutusu devri düşürür ve torku büyütür. Bu rapor, verilen motor ve pervane için bulunan dişli kutusunu anlatır.;A turbine turns very fast, but a propeller must turn slowly. The gearbox between them lowers the speed and raises the torque. This report describes the gearbox found for the given engine and propeller.
+pagedoc_result_purpose_2;Uygulama binlerce diş sayısı bileşimini dener. Dayanım ve ölçü kontrollerini geçenlerin en hafifini seçer.;The app tries thousands of combinations of tooth counts. Of those that pass the strength and size checks it chooses the lightest.
+pagedoc_result_method;Hesap aşağıdaki adımlarla yapıldı. Her adımın formülleri ve sayıları “%s” sayfasının raporundadır.;The calculation took the steps below. The formulas and numbers of each step are in the report of the page “%s”.
+pagedoc_trace_lead_good;Tasarım %s adımda hesaplandı. Bütün kontroller uygun.;The design was calculated in %s steps. Every check passed.
+pagedoc_trace_lead_finding;Tasarım %s adımda hesaplandı. Uygun olmayan kontrolü bulunan adım sayısı: %s.;The design was calculated in %s steps. Number of steps with a check that failed: %s.
+pagedoc_trace_purpose_1;Bu rapor, tasarımın nasıl bulunduğunu adım adım anlatır. Her adımda ne arandığı, hangi bağıntının kullanıldığı ve hangi sayıların çıktığı yazar.;This report explains step by step how the design was found. Each step says what was looked for, which relation was used and which numbers came out.
+pagedoc_trace_purpose_2;Bir adımın sonucu çoğu zaman sonraki adımın girdisidir. Bu yüzden adımlar sırasıyla okunmalıdır.;The result of a step is often the input of the next. The steps should therefore be read in order.
+pagedoc_trace_results;Bulunan değerler her adımın sonundaki tablodadır. Bu raporun Excel dosyası bütün değerleri tek tabloda toplar.;The values found are in the table at the end of each step. The Excel file of this report collects them all in one table.
+pagedoc_trace_limits;Her adımın varsayımları kendi içinde yazar. Tasarımın hiç bakmadığı konular “Tasarım sonucu” sayfasının raporundadır.;The assumptions of each step stand in the step itself. The subjects the design does not cover are in the report of the page “Design result”.
+pagedoc_arch_lead;Bu motora uyan %s düzen var. En hafif olanı %s, kütlesi %s kg.;%s arrangements suit this engine. The lightest is %s with a mass of %s kg.
+pagedoc_arch_lead_forced;Yalnız kullanıcının seçtiği düzen hesaplandı: %s.;Only the arrangement the user chose was calculated: %s.
+pagedoc_arch_lead_none;Bu girdilerle hiçbir düzende geçerli bir tasarım bulunamadı.;With these inputs no valid design was found in any arrangement.
+pagedoc_arch_purpose_1;Dişli kutusu beş farklı düzende kurulabilir. Düzen, dişlilerin ve millerin kutu içindeki yerleşimidir.;A gearbox can be built in five different arrangements. The arrangement is how the gears and shafts are placed in it.
+pagedoc_arch_purpose_2;Bu rapor, bu motor için hangi düzenlerin uygun olduğunu ve aralarındaki farkı gösterir.;This report shows which arrangements suit this engine and how they differ.
+pagedoc_arch_inputs;Karşılaştırma, tasarımın girdilerini kullanır. Bu girdiler “Motor ve görev” sayfasının raporundadır.;The comparison uses the inputs of the design. They are in the report of the page “Engine and mission”.
+pagedoc_arch_method_1;Uygulama önce bu motora uymayan düzenleri çıkarır. Bunun için pervane milinin yerine, dönüş yönüne ve oran aralığına bakar.;The app first drops the arrangements that do not suit this engine. It looks at the place of the propeller shaft, the direction of rotation and the range of the ratio.
+pagedoc_arch_method_2;Kalanların her biri için en hafif tasarımı bulur ve onları hafiften ağıra sıralar. Birbirine çok yakın iki kütle eşit sayılır, çünkü kütle hesabı kabadır.;For each of the rest it finds the lightest design and lists them from light to heavy. Two masses very close to each other count as equal, because the mass estimate is rough.
+pagedoc_arch_title;Düzenlerin karşılaştırması;The arrangements compared
+pagedoc_arch_note;Her satır bir düzendir. Kütle farkı, bir düzenin en hafifinden kaç kilogram ağır olduğunu gösterir.;Each row is an arrangement. The mass difference shows how many kilograms heavier it is than the lightest one.
+pagedoc_arch_results;Kütle farkı, bir düzenin en hafifinden kaç kilogram ağır olduğunu gösterir. Verim sıralamayı etkilemez.;The mass difference shows how many kilograms heavier an arrangement is than the lightest one. The efficiency does not affect the order.
+pagedoc_arch_why_title;Neden çıkarıldı ya da neden eksik?;Why it was dropped or is incomplete
+pagedoc_arch_limits;Karşılaştırma yalnız kütleye bakar. Maliyet, bakım kolaylığı ve gürültü burada yoktur.;The comparison looks at the mass alone. Cost, ease of maintenance and noise are not included.
+pagedoc_view_lead;Çizim, seçilen dişli kutusunu gerçek ölçüleriyle gösterir: %s, %s kg.;The drawing shows the chosen gearbox to its real dimensions: %s, %s kg.
+pagedoc_view_purpose;Bu rapor, dişli kutusunun neye benzediğini gösterir. Türbinden gelen güç bir uçtan girer ve pervaneye diğer uçtan çıkar.;This report shows what the gearbox looks like. The power of the turbine enters at one end and leaves to the propeller at the other.
+pagedoc_view_teeth;Diş sayıları;Tooth counts
+pagedoc_view_modules;Modüller;Modules
+pagedoc_view_offset;Eksen kaçıklığı;Axis offset
+pagedoc_view_limits;Çizim bir ön tasarımdır. Gövde, contalar ve cıvatalar gösterilmez. Üretim için teknik resimler kullanılmalıdır.;The drawing is a preliminary design. Housing, seals and bolts are not shown. The workshop drawings must be used for production.
+pagedoc_val_lead_good;Uygulama, %s karşılaştırmanın hepsinde gerçek dişli kutusuna izin verilenden fazla uzak kalmadı. Örnek sayısı: %s.;In all %s comparisons the app stayed within the allowed difference from the real gearbox. Number of examples: %s.
+pagedoc_val_lead_finding;Gerçek dişli kutularıyla yapılan %s karşılaştırmanın %s tanesi tuttu, %s tanesi tutmadı.;Of %s comparisons with real gearboxes, %s held and %s did not.
+pagedoc_val_purpose_1;Uygulamanın sonuçlarına ne kadar güvenilebilir? Bu rapor, uygulamanın bulduğu dişli kutularını yayımlanmış gerçek dişli kutularıyla karşılaştırır.;How far can the results of the app be trusted? This report compares the gearboxes the app finds with real ones that have been published.
+pagedoc_val_purpose_2;Dişli kutularının sayıları kayıtlıdır. Rapor yazılırken yalnız sıcaklıklar ve diş hesapları yeniden hesaplanır.;The numbers of the gearboxes are recorded. Only the temperatures and the tooth calculations are calculated again when the report is written.
+pagedoc_val_inputs;Her örnekte motorun ve pervanenin yayımlanmış değerleri girdi olarak kullanıldı.;In each example the published values of the engine and the propeller were used as inputs.
+pagedoc_val_method_1;Her örnek iki kez hesaplandı. İlkinde düzeni uygulama kendisi seçti. İkincisinde gerçek dişli kutusunun düzeni ve planet sayısı verildi. Uygulama kendisi başka bir planet sayısı seçiyorsa o tasarım da yazıldı.;Each example was calculated twice. In the first the app chose the arrangement itself. In the second it was given the arrangement and the planet count of the real gearbox. Where the app would choose another planet count itself, that design is listed too.
+pagedoc_val_method_2;Kademe oranları en çok yüzde 10 ayrılabilir. Güç yolu sayısı ve düzen aynı çıkmalıdır. Uygulamanın kendi planet seçimi düzenin durumunu değiştirmez.;The stage ratios may differ by at most 10 per cent. The number of power paths and the arrangement must be the same. The app’s own choice of the planet count does not change the state of the arrangement.
+pagedoc_val_method_3;Sıcaklıklar ayrı karşılaştırıldı. Ölçülen değerler UH-60A helikopterinin ana dişli kutusundandır.;The temperatures were compared separately. The measured values come from the main gearbox of the UH-60A helicopter.
+pagedoc_val_summary_title;Örneklere göre özet;Summary by example
+pagedoc_val_summary_note;Tablo, her örnekte ve her büyüklükte en büyük farkı ve izin verilen farkı gösterir.;The table shows the largest difference and the allowed one for each example and quantity.
+pagedoc_val_rows_title;Bütün karşılaştırmalar;Every comparison
+pagedoc_val_rows_note;Her satır, yayımlanmış bir değer ile uygulamanın bulduğu değerdir.;Each row is a published value and the value the app found.
+pagedoc_val_labels_title;Hangi düzene ne kadar güvenilebilir?;How far each arrangement can be trusted
+pagedoc_val_limits;Doğrulanmış bir düzende uygulama gerçek bir dişli kutusunu doğru tahmin etmiştir. Deneysel bir düzende böyle bir karşılaştırma yoktur ya da tutmamıştır.;In a validated arrangement the app has predicted a real gearbox correctly. In an experimental one there is no such comparison, or it did not hold.
+pagedoc_sens_lead;Kütleyi en çok “%s” değiştirir: yüzde %s değişiklik kütleyi yüzde %s oynatır.;The input “%s” changes the mass most: a change of %s per cent moves it by %s per cent.
+pagedoc_sens_lead_none;Girdiler yüzde %s değiştirildi. Hiçbirinde karşılaştırılacak yeni bir tasarım çıkmadı.;The inputs were changed by %s per cent. None of them gave a new design to compare.
+pagedoc_sens_purpose;Bir girdi biraz farklı olsaydı tasarım ne kadar değişirdi? Bu rapor hangi girdinin gerçekten önemli olduğunu gösterir. O girdiler daha dikkatli belirlenmelidir.;How much would the design change if an input were slightly different? This report shows which inputs really matter. Those should be set with more care.
+pagedoc_sens_inputs;Başlangıç, ekrandaki tasarımdır. Seçilen her girdi yüzde %s azaltıldı ve artırıldı.;The starting point is the design on screen. Each chosen input was lowered and raised by %s per cent.
+pagedoc_sens_method;Her denemede yalnız bir girdi değişti. Diğerleri olduğu gibi kaldı ve tasarım baştan arandı.;In each trial only one input changed. The others stayed as they were, and the design was searched again from the start.
+pagedoc_sens_title;Denemeler;The trials
+pagedoc_sens_note;İlk satır başlangıçtaki tasarımdır. Sonra kütleyi en çok değiştiren girdi gelir.;The first row is the design at the start. The input that changes the mass most comes next.
+pagedoc_sens_fig;Her girdinin kütleye etkisi;The effect of each input on the mass
+pagedoc_sens_limits;Girdiler tek tek değiştirildi. İki girdi birlikte değişirse etki, ikisinin toplamı olmayabilir.;The inputs were changed one at a time. If two of them change together, the effect may not be the sum of the two.
+pagedoc_hist_lead;Uygulama son hesaplardan %s tanesini saklıyor.;Number of recent calculations the app keeps: %s.
+pagedoc_hist_purpose;Bu rapor, yapılan son hesapları ve başlıca sonuçlarını listeler. Hangi girdiyle hangi dişli kutusunun çıktığı buradan izlenebilir.;This report lists the last calculations and their main results. It shows which inputs gave which gearbox.
+pagedoc_hist_title;Son hesaplar;The last calculations
+pagedoc_hist_note;Her satır bir hesaptır, en yenisi üsttedir.;Each row is a calculation, the newest at the top.
+pagedoc_hist_inputs;Her satırdaki girdiler, o hesabın yapıldığı andaki değerlerdir.;The inputs in each row are the values at the time of that calculation.
+pagedoc_hist_limits;Yalnız özet saklanır. Bir hesabın bütün ayrıntısı için o satır uygulamada yeniden açılmalıdır.;Only a summary is kept. For all the details of a calculation, its row must be opened again in the app.
+pagedoc_fea_lead;%s: %s analiz hesabı var. Geçen: %s. Geçmeyen: %s. Bir kontrolü eksik olan: %s.;%s: the number of analyses is %s. Passed: %s. Not passed: %s. With a check missing: %s.
+pagedoc_fea_purpose_1;Sonlu eleman analizi (FEA), bir parçayı binlerce küçük parçaya böler ve her birinin ne kadar zorlandığını hesaplar.;Finite element analysis (FEA) divides a part into thousands of small pieces and calculates how hard each one is loaded.
+pagedoc_fea_purpose_2;Bu rapor, seçilen dişli kutusunun bütün sonlu eleman analizlerini bir araya getirir. Her satır bir sonucu sınırıyla karşılaştırır.;This report brings all finite element analyses of the chosen gearbox together. Each row compares a result with its limit.
+pagedoc_fea_inputs;Dişli kutusu: %s. Kütlesi %s kg, hız oranı %s. Ölçüler ve yükler bu tasarımdan alındı. Tasarımın vermediği değerlerde uygulamanın varsayılan değerleri kullanıldı.;The gearbox: %s. Its mass is %s kg and its speed ratio %s. The dimensions and loads come from this design. Where the design gives no value, the default values of the app were used.
+pagedoc_fea_compared;Bu düzen motorun kendi örneğinde seçilemez. Nedeni şudur: %s Burada yalnız karşılaştırma için var.;This layout cannot be chosen in the example of the engine itself. The reason: %s It is here for comparison only.
+pagedoc_fea_method;Her analiz bir parçayı ya da bütün hattı ele alır:;Each analysis is about one part or about the whole train:
+pagedoc_fea_results;Tablo her hesap için sınırına en yakın değeri gösterir. Bir değer sınırını aştıysa o değer yazılır.;For each calculation the table shows the value nearest to its limit. If a value is beyond its limit, that value is given.
+pagedoc_fea_title;Her hesapta belirleyici değer;The deciding value of each calculation
+pagedoc_fea_note;Tablo, her analizde sınırına en yakın olan değeri verir.;The table gives the value nearest to its limit in each analysis.
+pagedoc_fea_limits;Bunlar ön tasarım hesaplarıdır. Parçaların son ölçüleri belli olunca ayrıntılı bir analiz ve test gerekir. Her analizin varsayımları o analizin kendi raporundadır.;These are calculations of a preliminary design. When the final dimensions of the parts are known, a detailed analysis and tests are needed. The assumptions of each analysis are in the report of that analysis.
+pagedoc_fea_open_title;Yapılamayan kontroller;Checks that could not be made
+pagedoc_fea_open_note;Tablo, eksik kalan her kontrolü ve nedenini yazar.;The table names each check that is missing and why.
+pagedoc_fea_missing_title;Daha yapılmamış hesaplar;Calculations not made yet
+pagedoc_fea_missing_note;Bu hesaplar uygulamanın “FEA sonuçları” sayfasında yapılabilir.;These calculations can be made on the page “FEA results” of the app.
+pagedoc_fea_checks_title;Bütün kontroller;All checks
+pagedoc_fea_checks_note;Tablo, her hesabın bütün kontrollerini değeri ve sınırıyla verir.;The table gives all checks of each calculation with value and limit.
+pagedoc_fea_source;Sınırların ve malzeme değerlerinin kaynakları her analizin kendi sayfasındadır (İleri analiz).;The sources of the limits and of the material values are on the page of each analysis (Advanced analysis).
+pagedoc_engine_lead_good;Girdiler birbiriyle çelişmiyor. Tasarım hesaplanabilir.;The inputs do not conflict. The design can be calculated.
+pagedoc_engine_lead_conflict;Girdiler çelişiyor. Düzeltilmesi gereken girdi sayısı: %s.;The inputs conflict. Number of inputs to correct: %s.
+pagedoc_engine_purpose_1;Dişli kutusunun tasarımı bu değerlerle başlar: motorun gücü ve devri, pervanenin devri, uçağın görevi ve emniyet sınırları.;The design of the gearbox starts from these values. They are the power and speed of the engine, the speed of the propeller, the mission of the aircraft and the safety limits.
+pagedoc_engine_purpose_2;Bu rapor bütün girdileri ve her birinin nereden geldiğini gösterir. Bir sonuç beklenmedik görünürse önce bu tabloya bakılmalıdır.;This report shows every input and where each comes from. If a result looks unexpected, this table is the first place to look.
+pagedoc_engine_results;Bu sayfa bir sonuç hesaplamaz. Tasarımın sonucu “Tasarım sonucu” sayfasının raporundadır.;This page calculates no result. The result of the design is in the report of the page “Design result”.
+pagedoc_engine_limits;Uygulama değerlerin birbiriyle uyumuna bakar. Bir değerin gerçek motora ait olup olmadığını bilemez.;The app checks whether the values fit together. It cannot know whether a value belongs to the real engine.
+pagedoc_col_part_no;Parça no;Part no.
+pagedoc_col_quantity_n;Adet;Quantity
+pagedoc_col_material;Malzeme;Material
+pagedoc_col_make;Edinme yolu;Made or bought
+pagedoc_col_mass_each;Bir parçanın kütlesi;Mass of one part
+pagedoc_col_mass_total;Toplam kütle;Total mass
+pagedoc_col_mass_back;CATIA’dan okunan kütle;Mass read back from CATIA
+pagedoc_col_way;İmalat türü;Way of making
+pagedoc_col_way_why;Neden bu tür?;Why this way
+pagedoc_parts_lead;Dişli kutusu %s çeşit parçadan oluşur. Parça sayısı %s, toplam kütle %s kg.;The gearbox has %s kinds of parts. The number of parts is %s, the total mass %s kg.
+pagedoc_parts_purpose_1;Bu rapor, dişli kutusunun hangi parçalardan oluştuğunu gösterir. Hangi parçanın satın alınacağı, hangisinin yapılacağı da yazar.;This report shows which parts the gearbox consists of. It also says which of them are bought and which are made.
+pagedoc_parts_purpose_2;Her parçanın bir numarası vardır. Aynı numara teknik resimde ve CATIA dosyasının adında kullanılır.;Every part has a number. The same number is used on the drawing and in the name of the CATIA file.
+pagedoc_parts_method_1;Uygulama her parçanın biçimini tasarımın ölçülerinden kurar. Kütle, parçanın hacmi ile malzemesinin yoğunluğunun çarpımıdır.;The app builds the shape of every part from the dimensions of the design. The mass is the volume of the part times the density of its material.
+pagedoc_parts_method_2;İmalat türü bir kuralla seçilir. Kuralın baktığı değer ve sınır tabloda yazar.;A rule chooses the way of making. The table gives the value the rule looks at and its limit.
+pagedoc_parts_title;Parça listesi;The parts list
+pagedoc_parts_note;Tablo, her parçanın numarasını, adedini, malzemesini, kütlesini ve imalat türünü gösterir.;The table shows the number, quantity, material, mass and way of making of every part.
+pagedoc_parts_way_title;Parçalar nasıl yapılır?;How the parts are made
+pagedoc_parts_built;Parçalar CATIA’da kuruldu ve kütleleri geri okundu. Geri okunamayan parça sayısı: %s. Değerler Excel dosyasındadır.;The parts were built in CATIA and their masses read back. Number of parts that could not be read back: %s. The values are in the Excel file.
+pagedoc_parts_not_built;CATIA bu parçaları şimdiye kadar kurmadı. Bu yüzden kütleler yalnız planlanan değerlerdir ve bir modelle karşılaştırılmadı.;The parts have not been built in CATIA yet. The masses are therefore planned values only and were not compared with a model.
+pagedoc_edit_lead_same;%s, tasarımdaki gibi duruyor. Üzerinde bir değişiklik yok.;The part “%s” is as designed. Nothing has been changed.
+pagedoc_edit_lead_changed;%s, tasarımdan farklı. Değişen ölçü sayısı: %s.;The part “%s” differs from the design. Number of sizes changed: %s.
+pagedoc_edit_lead_broken;%s, bu ölçülerle yapılamaz. Önce hatalar düzeltilmeli.;The part “%s” cannot be made with these sizes. The errors must be corrected first.
+pagedoc_edit_purpose;Bu rapor bir parçanın biçimini ve ölçülerini gösterir. Parça elle değiştirildiyse tasarımdan nerede ayrıldığı da yazar.;This report shows the shape and the sizes of a part. If the part was changed by hand, it also says where it differs from the design.
+pagedoc_edit_items_title;Parçanın öğeleri;The items of the part
+pagedoc_edit_items_note;Tablo, parçanın her kademesini ve üzerindeki her işlemi yeri ve ölçüsüyle verir.;The table gives every step of the part and every operation on it, with its place and size.
+pagedoc_edit_changed_note;Tablo, tasarımdan farklı olan her ölçünün eski ve yeni değerini verir.;The table gives the old and the new value of every size that differs from the design.
+pagedoc_edit_no_warning;Bu parçanın bir uyarısı yok.;This part has no warning.
+pagedoc_edit_limits;Değişen bir parçanın dayanımı burada yeniden hesaplanmaz. Zayıflayan bir kesit kendi hesap sayfasında kontrol edilmelidir.;The strength of a changed part is not calculated again here. A section that became weaker must be checked on its own calculation page.
+pagedoc_sens_lead_same;Seçilen girdiler yüzde %s değişince kütle değişmiyor.;The mass does not change when the chosen inputs change by %s per cent.
+pagedoc_engine_lead_missing;Bazı girdiler eksik. Tasarım bunlar girilince hesaplanabilir.;Some inputs are still missing. The design can be calculated once they are entered.
+pagedoc_inputs_rest;Tabloda yalnız başlıca girdiler vardır. Diğer girdiler raporun sonundaki ektedir.;The table holds only the main inputs. The others are in the appendix at the end of the report.
+pagedoc_inputs_rest_title;Diğer girdiler;The other inputs
+pagedoc_inputs_blank;Şu girdiler boş bırakıldı: %s.;These inputs were left empty: %s.
+pagedoc_mass_total;Toplam;Total
+pagedoc_parts_rules;İmalat türünü seçen kurallar şunlardır.;These rules choose the way of making.
+pagedoc_from_study;önceki proje:;the earlier project:
+pagedoc_inputs_sources;Kütüphaneden gelen değerlerin kaynağı raporun sonundaki ekte yazar.;The appendix at the end of the report names the source of each value from the library.
+pagedoc_inputs_sources_title;Kütüphanedeki değerlerin kaynakları;The sources of the values from the library
+pagedoc_col_source;Kaynak;Source
+pagedoc_col_inputs_of;Hangi girdiler?;Which inputs
+pagedoc_col_note;Not;Note
+pagedoc_col_analysis;Analiz;Analysis
+pagedoc_col_check;Kontrol;Check

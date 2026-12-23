@@ -1,0 +1,24 @@
+id;criteria;order;detail;mass;what_tr;what_en
+crown;teeth_tilted, mesh_tilt, housing_bend_hot;1;crown_um;0;Planet dişlerine bombe;A crown on the planet teeth
+float;teeth_tilted, mesh_tilt, housing_bend_hot;2;mount;1;Tek bir yüzer eleman: önce güneş dişli;A single floating member: first the sun gear
+ribs;teeth_tilted, mesh_tilt, housing_yield, housing_ultimate, housing_modes;3;ribs;1;Gövdeye kaburga;Ribs on the housing
+wall;teeth_tilted, mesh_tilt, housing_yield, housing_ultimate, housing_modes;4;wall_mm;1;Gövde duvarı 1 mm daha kalın;Housing wall 1 mm thicker
+next_gear;teeth_tilted, pitting, flank_fracture, root_endless, flank_static, root_static, prop_fault, prop_fault_ultimate, overtorque;5;stage;1;Sonraki modül;The next module
+narrower_tooth;teeth_tilted, mesh_tilt;6;stage;1;Daha dar diş, daha büyük çap;A narrower tooth, a larger diameter
+superfinish;scuffing, micropitting, oil_film;1;Ra_um;0;Daha pürüzsüz diş yüzeyi, Ra 0,2 µm;A smoother tooth surface, Ra 0.2 µm
+smaller_module;scuffing;2;stage;1;Daha küçük modül, daha çok diş;A smaller module, more teeth
+dowels;bolts;1;dowels;1;Merkezleme ve pim;A spigot and dowels
+more_bolts;bolts;2;bolts;1;Daha çok cıvata;More bolts
+larger_bolts;bolts;3;bolts;1;Daha büyük cıvata;Larger bolts
+spline_diameter;splines;1;d_o;1;Kamalı milde daha büyük çap;A larger spline diameter
+longer_hub;splines;2;hub_mm;1;Daha uzun göbek;A longer hub
+other_bearing;bearing_life, bearing_static, bearing_choice, bearing_heat;1;bearings;1;Katalogdan başka bir rulman;Another bearing of the catalogue
+aircraft_bearing;bearing_life, bearing_speed, bearing_choice, bearing_heat;2;bearings;1;Sipariş üzerine uçak rulmanı;An aircraft bearing to order
+larger_bore;bearing_life, bearing_static;3;d_o;1;Mil çapı 5 mm daha büyük;Shaft diameter 5 mm larger
+smaller_bore;bearing_speed;3;d_o;0;Rulmanın yerinde daha ince mil;A thinner shaft at the bearing
+clearance_class;bearing_clearance;1;bearings;0;Boşluğu daha büyük rulman sınıfı, C3 ya da C4;A bearing class with more clearance, C3 or C4
+steel_liner;outer_rings_hot, liners_hot;1;liners;1;Gövdeye flanşlı çelik gömlek;A flanged steel liner in the housing
+larger_pipe;oil_lines;1;pipes;1;Bir boy büyük boru;A pipe one size larger
+input_stiffness;torsion_modes;1;d_o;1;Giriş milinin rijitliği: başka bir delik çapı;Stiffness of the input shaft: another bore
+thicker_shaft;shaft_yield, shaft_ultimate, shaft_fatigue, shaft_deflection, shaft_slope, critical_speed, sudden_stop, prop_fault;1;d_o;1;Mil çapı 5 mm daha büyük;Shaft diameter 5 mm larger
+softer_input;sudden_stop;2;d_o;0;Daha esnek giriş mili;A more flexible input shaft

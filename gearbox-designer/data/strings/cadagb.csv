@@ -1,0 +1,35 @@
+id;tr;en
+cadagb_base;Aksesuar kutusunun gövdesi;Housing of the accessory gearbox
+cadagb_cover;Aksesuar kutusunun kapağı;Cover of the accessory gearbox
+cadagb_drive;Aksesuar kutusunun tahrik mili;Drive shaft of the accessory gearbox
+cadagb_shaft;Aksesuar kutusu mili: %s;Accessory gearbox shaft: %s
+cadagb_idler;Aksesuar kutusunun avara mili %s;Idler shaft %s of the accessory gearbox
+cadagb_take;Aksesuar kutusundan geçen mil: %s;Shaft through the accessory gearbox: %s
+cadagb_gear;%s, %s dişli çark;%s, gear with %s teeth
+cadagb_spacer;%s, ara halka;%s, spacer
+cadagb_bearing_deep_groove;%s, bilyalı rulman %s;%s, ball bearing %s
+cadagb_bearing_cyl_roller;%s, makaralı rulman %s;%s, roller bearing %s
+cadagb_quill;Kesme boyunlu kamalı mil: %s;Splined quill with shear neck: %s
+cadagb_main_quill;Redüktör ile aksesuar kutusu arasındaki kamalı mil;Splined quill between the two gearboxes
+cadagb_seal;Mil contası: %s;Shaft seal: %s
+cadagb_seal_face;Karbon yüzlü mil contası, yalnız yeri: %s;Carbon face seal, its place only: %s
+cadagb_unit;Aksesuar, kapladığı yer: %s;Accessory, the room it takes: %s
+cadagb_hw_joint_bolt;Aksesuar kutusunun gövde cıvatası;Housing bolt of the accessory gearbox
+cadagb_hw_joint_nut;Aksesuar kutusunun gövde somunu;Housing nut of the accessory gearbox
+cadagb_hw_joint_washer;Aksesuar kutusunun gövde pulu;Housing washer of the accessory gearbox
+cadagb_hw_joint_dowel;Aksesuar kutusunun merkezleme pimi;Housing dowel of the accessory gearbox
+cadagb_hw_mount;Aksesuar kutusunu redüktöre bağlayan cıvata;Bolt that holds the accessory gearbox to the reducer
+cadagb_hw_mount_pin;Aksesuar kutusunu redüktöre göre merkezleyen pim;Dowel pin between the accessory gearbox and the reducer
+cadagb_hw_mount_material;Çelik, sınıf %s (ISO 898-1);Steel, class %s (ISO 898-1)
+cadagb_hw_mount_source;Sayısı, çapı ve dayanım sınıfı kutunun 20 g ivmedeki yükünden bulundu;Number, size and strength class follow from the load of the box at 20 g
+cadagb_hw_snap;Aksesuar kutusunun tahrik dişlisini tutan segman;Snap ring that holds the drive gear of the accessory gearbox
+cadagb_hw_stud;Aksesuar pedinin saplaması;Stud of an accessory pad
+cadagb_f_mount_none;Redüktöre seçtiğin rulmanlar kutunun bağlantı cıvatalarına yer bırakmıyor. Kutunun bağlantısı bu yüzden modelde yok. Redüktör için başka rulmanlar seç.;The bearings you chose for the reducer leave no room for the bolts that hold the accessory gearbox. The model therefore has no joint between the two. Choose other bearings for the reducer.
+cadagb_f_mount_weak;Redüktöre seçtiğin rulmanlar yüzünden kutunun bağlantı cıvataları yer değiştiriyor ve 20 g ivmeye dayanmıyor. Cıvataların akma emniyeti %s, gövdedeki dişin cıvataya göre dayanımı %s. İlki en az %s, ikincisi en az 1 olmalı. Redüktör için başka rulmanlar seç.;The bearings you chose for the reducer move the bolts that hold the accessory gearbox. The bolts then do not hold at 20 g. The yield safety of the bolts is %s, and the thread in the housing carries %s times the strength of the bolt. The first must be at least %s, the second at least 1. Choose other bearings for the reducer.
+cadagb_f_missing;Aksesuar dişli kutusu bu planda yok, çünkü henüz hesaplanmadı. Aksesuar dişli kutusu sayfasını aç ve hesapla. Parçaları sonra buraya eklenir.;The accessory gearbox is not in this plan because it has not been calculated yet. Open the page Accessory gearbox and calculate it. Its parts then join this list.
+cadagb_f_front_order;Aksesuar dişli kutusu redüktörün önünde, pervane milinin çevresinde duruyor. Milin flanşının çapı %s mm, kutunun deliği ise yalnızca %s mm. Bu yüzden kapalı kutu flanşın üstünden geçmez. Kutuyu mile arkadan geçir. Milin rulmanları ve dişlileri ondan sonra takılır. Montaj sırası sayfası kutuyu en sona koyar, bu kutuda o sıra uygulanamaz.;The accessory gearbox stands in front of the reducer, round the propeller shaft. The flange of the shaft is %s mm wide, and the hole of the box is only %s mm. So the closed box does not pass over the flange. Slide the box onto the shaft from the rear. The bearings and gears of the shaft go on after it. The order of assembly in this app puts the box on last. That order does not work for this box.
+cadagb_f_together;Şu iki mil gövdeye sırayla takılamıyor: %s, %s. Her birinin bir dişlisi diğerinin altında kalıyor. İkisini, dişlileri birbirine geçmiş hâlde birlikte indir.;These two shafts cannot be put into the housing one after the other: %s, %s. Each has a gear under one of the other. Lower both together with their gears in mesh.
+cadagb_f_thin_rim;“%s”: diş dibi ile delik arasında %s mm et kalıyor. Dişin hesabı en az %s mm ister. Bu çarkı milinden kesmek ya da mili inceltmek gerekir.;“%s”: %s mm of metal is left between the tooth root and the bore. The rating of the teeth asks for at least %s mm. Cut this gear on its shaft, or make the shaft thinner.
+cadagb_f_spline_short;“%s”: çarkın kaması %s MPa basınçla çalışıyor. İzin verilen en çok %s MPa. Çarkın göbeğini uzatmak gerekir.;“%s”: the spline of the gear works at a pressure of %s MPa. At most %s MPa are allowed. The hub of the gear has to be longer.
+cadagb_f_unit_length;“%s” aksesuarının boyu bilinmiyor. Çapı kadar, %s mm uzun çizildi. Boyunu biliyorsan Aksesuarlar sayfasına gir.;The length of the accessory “%s” is not known. It is drawn as long as its diameter, %s mm. If you know the length, enter it on the Accessories page.
+cadagb_f_pad_stand_in;“%s” aksesuarının pedinin ölçüsü yayımlanmamış. Yerine aynı cıvata dairesine en yakın standart ped çizildi: %s.;The size of the pad of the accessory “%s” is not published. The closest standard pad was drawn in its place: %s.

@@ -1,0 +1,226 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running AgbRunTest
+.
+================================================================================
+Error occurred in AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=t56_a1) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:params:derived'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.params.Registry/set
+    omega_out_rads hesaplanan bir değerdir, doğrudan girilemez: omega_out_rads = gbd.phys.rpm2rads(n_out_rpm). Şunlardan birini değiştir: n_out_rpm.
+    
+    Error in AgbRunTest>boxOf (line 419)
+            reg.set(f{1}, v * k);
+    
+    Error in AgbRunTest/testTheSameInputGivesTheSameBox (line 321)
+                [a, b] = deal(boxOf(turboprop, 1), boxOf(turboprop, 1 - 1e-12));
+================================================================================
+.
+================================================================================
+Error occurred in AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=pt6a_1971) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:params:derived'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.params.Registry/set
+    omega_out_rads hesaplanan bir değerdir, doğrudan girilemez: omega_out_rads = gbd.phys.rpm2rads(n_out_rpm). Şunlardan birini değiştir: n_out_rpm.
+    
+    Error in AgbRunTest>boxOf (line 419)
+            reg.set(f{1}, v * k);
+    
+    Error in AgbRunTest/testTheSameInputGivesTheSameBox (line 321)
+                [a, b] = deal(boxOf(turboprop, 1), boxOf(turboprop, 1 - 1e-12));
+================================================================================
+.
+================================================================================
+Error occurred in AgbRunTest/testTheDistanceOfTheMessagePasses and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:params:derived'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.params.Registry/set
+    omega_out_rads hesaplanan bir değerdir, doğrudan girilemez: omega_out_rads = gbd.phys.rpm2rads(n_out_rpm). Şunlardan birini değiştir: n_out_rpm.
+    
+    Error in AgbRunTest>boxOf (line 419)
+            reg.set(f{1}, v * k);
+    
+    Error in AgbRunTest/testTheDistanceOfTheMessagePasses (line 343)
+                a = boxOf('pt6a_1971', 1);
+================================================================================
+.
+Done AgbRunTest
+__________
+
+Running AgbCouplingTest
+
+================================================================================
+Assertion failed while setting up or tearing down AgbCouplingTest.
+As a result, all AgbCouplingTest tests failed and did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    No gear train was found that turns these accessories. Reduce the number of accessories, widen their speed ranges or choose smaller pads. The shafts tried: - Intermediate shaft: The bearing can be dented under the largest load. The shaft diameter is 35 mm. The best bearing with this bore (6307) has a static safety factor of 1.77. At least 2 is needed.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbCouplingTest.m (AgbCouplingTest.study) at 20
+================================================================================
+
+Done AgbCouplingTest
+__________
+
+Running CadAgbPlanTest
+
+================================================================================
+Verification failed in CadAgbPlanTest/testTheReducerFitsTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    agb_base fits
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testTheReducerFitsTheBox) at 324
+================================================================================
+
+================================================================================
+Verification failed in CadAgbPlanTest/testTheReducerFitsTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    agb_base frames
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testTheReducerFitsTheBox) at 324
+================================================================================
+
+================================================================================
+Verification failed in CadAgbPlanTest/testTheReducerFitsTheBox.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    housing_rear fits
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testTheReducerFitsTheBox) at 324
+================================================================================
+
+================================================================================
+Verification failed in CadAgbPlanTest/testTheReducerFitsTheBox.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyGreaterThanOrEqual failed.
+    --> The value must be greater than or equal to the minimum value.
+    
+    Actual Value:
+         0
+    Minimum Value (Inclusive):
+         2
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testTheReducerFitsTheBox) at 331
+================================================================================
+
+================================================================================
+Error occurred in CadAgbPlanTest/testTheReducerFitsTheBox and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:nonExistentField'
+    --------------
+    Error Details:
+    --------------
+    Unrecognized field name "surfaceId".
+    
+    Error in CadAgbPlanTest/testTheReducerFitsTheBox (line 332)
+                tc.verifyTrue(any(strcmp({D.frames.surfaceId}, 'mount_pins')));
+================================================================================
+.
+Done CadAgbPlanTest
+__________
+
+Failure Summary:
+
+     Name                                                             Failed  Incomplete  Reason(s)
+    ==============================================================================================================
+     AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=t56_a1)       X         X       Errored.
+    --------------------------------------------------------------------------------------------------------------
+     AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=pt6a_1971)    X         X       Errored.
+    --------------------------------------------------------------------------------------------------------------
+     AgbRunTest/testTheDistanceOfTheMessagePasses                       X         X       Errored.
+    --------------------------------------------------------------------------------------------------------------
+     AgbCouplingTest/testFlangeMovesForward                             X         X       Failed by assertion.
+    --------------------------------------------------------------------------------------------------------------
+     AgbCouplingTest/testAGivenDistanceHasTheBoxInIt                    X         X       Failed by assertion.
+    --------------------------------------------------------------------------------------------------------------
+     CadAgbPlanTest/testTheReducerFitsTheBox                            X         X       Failed by verification.
+                                                                                          Errored.
+@@ AgbRunTest/testEveryEngineAndArchitecture 1 75 s
+@@ AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=t56_a1) 0 0 s
+@@   Error occurred in AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=t56_a1) and it did not run to completion. |     --------- |     Error ID: |     --------- |     'gbd:params:derived' |     -------------- |     Error Details: |     -------------- |     Error using gbd.params.Registry/set |     omega_out_rads hesaplanan bir değerdir, doğrudan girilemez: omega_out_rads = gbd.phys.rpm2rads(n_out_rpm). Şunlardan birini değiştir: n_out_rpm. |      |     Error in AgbRunTest>boxOf (line 419) |             reg.set(f{1}, v * k); |      |     Error in AgbRunTest/testTheSameInputGivesTheSameBox (line 321) |                 [a, b] = deal(boxOf(turboprop, 1), boxOf(turboprop, 1 - 1e-12));
+@@ AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=pt6a_1971) 0 0 s
+@@   Error occurred in AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=pt6a_1971) and it did not run to completion. |     --------- |     Error ID: |     --------- |     'gbd:params:derived' |     -------------- |     Error Details: |     -------------- |     Error using gbd.params.Registry/set |     omega_out_rads hesaplanan bir değerdir, doğrudan girilemez: omega_out_rads = gbd.phys.rpm2rads(n_out_rpm). Şunlardan birini değiştir: n_out_rpm. |      |     Error in AgbRunTest>boxOf (line 419) |             reg.set(f{1}, v * k); |      |     Error in AgbRunTest/testTheSameInputGivesTheSameBox (line 321) |                 [a, b] = deal(boxOf(turboprop, 1), boxOf(turboprop, 1 - 1e-12));
+@@ AgbRunTest/testTheDistanceOfTheMessagePasses 0 0 s
+@@   Error occurred in AgbRunTest/testTheDistanceOfTheMessagePasses and it did not run to completion. |     --------- |     Error ID: |     --------- |     'gbd:params:derived' |     -------------- |     Error Details: |     -------------- |     Error using gbd.params.Registry/set |     omega_out_rads hesaplanan bir değerdir, doğrudan girilemez: omega_out_rads = gbd.phys.rpm2rads(n_out_rpm). Şunlardan birini değiştir: n_out_rpm. |      |     Error in AgbRunTest>boxOf (line 419) |             reg.set(f{1}, v * k); |      |     Error in AgbRunTest/testTheDistanceOfTheMessagePasses (line 343) |                 a = boxOf('pt6a_1971', 1);
+@@ AgbCouplingTest/testFlangeMovesForward 0 3 s
+@@   Assertion failed while setting up or tearing down AgbCouplingTest. | As a result, all AgbCouplingTest tests failed and did not run to completion. |     ---------------- |     Test Diagnostic: |     ---------------- |     No gear train was found that turns these accessories. Reduce the number of accessories, widen their speed ranges or choose smaller pads. The shafts tried: - Intermediate shaft: The bearing can be dented under the largest load. The shaft diameter is 35 mm. The best bearing with this bore (6307) has a static safety factor of 1.77. At least 2 is needed. |     --------------------- |     Framework Diagnostic: |     --------------------- |     assertTrue failed. |     --> The value must evaluate to "true". |      |     Actual Value: |       logical |      |        0 |     ------------------ |     Stack Information: |     ------------------ |     In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbCouplingTest.m (AgbCouplingTest.study) at 20
+@@ AgbCouplingTest/testAGivenDistanceHasTheBoxInIt 0 0 s
+@@   Assertion failed while setting up or tearing down AgbCouplingTest. | As a result, all AgbCouplingTest tests failed and did not run to completion. |     ---------------- |     Test Diagnostic: |     ---------------- |     No gear train was found that turns these accessories. Reduce the number of accessories, widen their speed ranges or choose smaller pads. The shafts tried: - Intermediate shaft: The bearing can be dented under the largest load. The shaft diameter is 35 mm. The best bearing with this bore (6307) has a static safety factor of 1.77. At least 2 is needed. |     --------------------- |     Framework Diagnostic: |     --------------------- |     assertTrue failed. |     --> The value must evaluate to "true". |      |     Actual Value: |       logical |      |        0 |     ------------------ |     Stack Information: |     ------------------ |     In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\AgbCouplingTest.m (AgbCouplingTest.study) at 20
+@@ CadAgbPlanTest/testTheReducerFitsTheBox 0 117 s
+@@   Verification failed in CadAgbPlanTest/testTheReducerFitsTheBox. |     ---------------- |     Test Diagnostic: |     ---------------- |     agb_base fits |     --------------------- |     Framework Diagnostic: |     --------------------- |     verifyTrue failed. |     --> The value must evaluate to "true". |      |     Actual Value: |       logical |      |        0 |     ------------------ |     Stack Information: |     ------------------ |     In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\CadAgbPlanTest.m (CadAgbPlanTest.testTheReducerFitsTheBox) at 324
+
+@@ statement done

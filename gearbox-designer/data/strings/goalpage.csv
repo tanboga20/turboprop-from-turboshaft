@@ -1,0 +1,160 @@
+id;tr;en
+goalpage_export_none;Rapor için önce bir hedef seçip Hesapla’ya bas.;For a report, first choose a goal and press Calculate.
+goalpage_times;%s kat;%s times
+goalpage_panel;Nasıl bir tasarım arıyorsun?;What kind of design do you want?
+goalpage_panel_text;Hedefini Hesapla’dan önce seç. Uygulama o hedefin en iyi tasarımını ve birkaç seçeneği bulur.;Choose your goal before you press Calculate. The app finds the best design for it and a few options.
+goalpage_conditions;Koşulların;Your conditions
+goalpage_conditions_text;Hepsi isteğe bağlıdır. Boş bıraktığın koşul aranmaz.;All of them are optional. A condition you leave empty is not asked for.
+goalpage_heavier;En hafif tasarımdan ne kadar ağır olabilir?;How much heavier than the lightest design may it be?
+goalpage_heavier_10;En çok %10;At most 10 %
+goalpage_heavier_25;En çok %25;At most 25 %
+goalpage_heavier_50;En çok %50;At most 50 %
+goalpage_heavier_free;Sınır yok;No limit
+goalpage_heavier_about;Bunun için bir standart bulunamadı. Uygulama bu dört basamağın her birinde en iyi tasarımı gösterir.;No standard was found for this. The app shows the best design at each of these four steps.
+goalpage_heavier_mass;En hafif tasarımı arıyorsun, bu yüzden bir kütle payı gerekmez.;You are looking for the lightest design, so no extra mass is needed.
+goalpage_not_available;Bu hedefin hesabı uygulamanın bu sürümünde yok.;This version of the app does not have the calculation for this goal.
+goalpage_strip;Aranacak tasarım;The design to look for
+goalpage_strip_change;Değiştir;Change
+goalpage_cond_mass;en hafiften en çok %s ağır;at most %s heavier than the lightest
+goalpage_cond_free;kütle sınırı yok;no limit on the mass
+goalpage_cond_eta;verim en az %s;efficiency at least %s
+goalpage_cond_life;ilk bakıma kadar en az %s;at least %s to the first overhaul
+goalpage_cond_D;gövde çapı en çok %s;housing diameter at most %s
+goalpage_cond_L;gövde boyu en çok %s;housing length at most %s
+goalpage_cond_dry;yağsız en az %s dakika çalışma;at least %s minutes of running without oil
+goalpage_cond_none;başka koşul yok;no other condition
+goalpage_unchecked;Yağsız çalışma koşulu bu aramada kontrol edilmedi. Hesabı bu sürümde yok.;The condition on running without oil was not checked in this search. This version does not have its calculation.
+goalpage_intro;Uygulama, seçtiğin hedef için birkaç farklı tasarım bulur. Her kart, o tasarımın en hafif tasarıma göre ne kazandırdığını ve ne kaybettirdiğini söyler. Diğer tasarımların kütlesi, çalışma sıcaklıkları hesaba katılmadan bulunur. Birini seçtiğinde parçaları bu sıcaklıklara göre boyutlanır ve kütlesi artabilir.;The app finds several different designs for the goal you chose. Each card says what that design gains and loses against the lightest one. The masses of the other designs are found without the running temperatures. When you choose one, its parts are sized for these temperatures and it can get heavier.
+goalpage_why_no_design;Önce Motor ve görev sayfasında hedefini seç ve Hesapla’ya bas.;First choose your goal on the page Engine and mission and press Calculate.
+goalpage_why_stale;Girdiler değişti. Aşağıdaki tasarımlar eski girdilere ait. Yeniden Hesapla’ya bas.;The inputs have changed. The designs below belong to the old inputs. Press Calculate again.
+goalpage_why_engine;Uygulamanın bu sürümünde hedef araması yok. Yalnız en hafif tasarım bulunur.;This version of the app does not have the search for a goal. It finds the lightest design only.
+goalpage_why_project;Bu tasarım kayıtlı seçimden yeniden hesaplandı, arama yapılmadı. Diğer seçenekleri görmek için hedefi yeniden ara.;This design was calculated again from the saved choice, without a search. Search for the goal again to see the other options.
+goalpage_why_stopped;Aramayı durdurdun. Bunlar o ana kadar bulunan en iyi tasarımlar.;You stopped the search. These are the best designs found until then.
+goalpage_none;Bu girdilere uygun tasarım bulunamadı;No design was found that suits these inputs
+goalpage_none_why;Neden? %s;Why? %s
+goalpage_none_conditions;Koşulları değiştir;Change the conditions
+goalpage_search;Bu hedefe göre ara;Search for this goal
+goalpage_search_again;Hedefi yeniden ara;Search for the goal again
+goalpage_search_tip;En hafif tasarımı bulur, sonra bütün modülleri ve diş genişliklerini hedefe göre dener. Çoğu motorda 1–3 dakika sürer.;Finds the lightest design, then tries every module and face width for the goal. It takes 1–3 minutes for most engines.
+goalpage_other_goal;Başka bir hedef dene;Try another goal
+goalpage_other_goal_text;Hedefi burada da değiştirebilirsin. Aramayı başlatınca şimdiki tasarımın yerine yenisi gelir, eskisi Geçmiş sayfasında kalır.;You can change the goal here too. When you start the search, the new design takes the place of this one. The old one stays on the page History.
+goalpage_head_designs;Bulunan tasarımlar;The designs found
+goalpage_head_steps;Fazladan kütle ne kazandırıyor?;What does more mass buy?
+goalpage_head_chart;Kütleye göre %s;%s against the mass
+goalpage_head_tried;Denediğin hedefler;Goals you have tried
+goalpage_head_dropped;Neden daha iyisi seçilmedi?;Why was no better one chosen?
+goalpage_head_space;Uygulama nereleri aradı?;Where did the app search?
+goalpage_role_best;Hedefin en iyisi;The best for your goal
+goalpage_role_step;En çok %s ağır olanların en iyisi;The best with at most %s more mass
+goalpage_role_free;Kütle sınırı olmadan en iyisi;The best without a limit on the mass
+goalpage_role_other;Başka bir düzenin en iyisi;The best of another arrangement
+goalpage_role_lightest;En hafif tasarım;The lightest design
+goalpage_role_group;Aynı düzenin başka planet sayısı;The same arrangement with other planets
+goalpage_gain;Ne kazandırır?;What does it gain?
+goalpage_lose;Ne kaybettirir?;What does it lose?
+goalpage_gain_none;En hafif tasarıma göre bir kazancı yok.;It gains nothing against the lightest design.
+goalpage_lose_none;En hafif tasarıma göre bir kaybı yok.;It loses nothing against the lightest design.
+goalpage_reference;Diğer tasarımlar bununla karşılaştırılır.;The other designs are compared with this one.
+goalpage_instead;%s yerine %s;%s instead of %s
+goalpage_same;Aynı kalanlar: %s;Unchanged: %s
+goalpage_why;Neden bu tasarım?;Why this design?
+goalpage_choose;Bu tasarımı seç;Choose this design
+goalpage_choose_tip;Bütün sayfalar, resimler ve raporlar bu tasarıma geçer.;All pages, pictures and reports move to this design.
+goalpage_now;Uygulama şimdi bu tasarımı gösteriyor;The app shows this design now
+goalpage_back;En hafife dön;Back to the lightest
+goalpage_open_goals;Hedefler sayfasını aç;Open the page Goals
+goalpage_open_audit;Tam denetimi aç;Open the full check
+goalpage_shown;Hedef: %s;Goal: %s
+goalpage_open;Şu koşullar her tasarımda açık kalıyor.;These conditions stay open for every design.
+goalpage_open_text;En hafif tasarım da bunları sağlamıyor. Uygulama bu yüzden aramada bunlara bakmadı. Aşağıdaki değerler en hafif tasarımın değerleridir.;The lightest design does not meet them either. So the app did not look at them in its search. The values below are those of the lightest design.
+goalpage_open_changed;Tam denetimin sınırları bu aramadan sonra değişti. Yeni sınırlarla aramak için tasarımı yeniden hesapla.;The limits of the full check changed after this search. Calculate the design again to search with the new limits.
+goalpage_shown_picked;Hedef: %s. Bu tasarımı seçeneklerden sen seçtin.;Goal: %s. You chose this design from the options.
+goalpage_shown_lightest;Hedef: %s. Şimdi karşılaştırma için en hafif tasarımı görüyorsun.;Goal: %s. You now see the lightest design, for comparison.
+goalpage_proven;Uygulama bu diş sayıları, modüller ve genişliklerin bütün bileşimlerini hesapladı ya da daha iyi olamayacakları için eledi. Daha iyisini bulmadı. Buradaki kütle bir tahmindir. Altı motorda ölçüldü: tahmin ile çizilen parçaların kütlesi arasındaki fark çoğunda yüzde 0,3'ten küçük, en çok yüzde 1,6 oldu. Seçimden sonra parçalar kesinleşirken kütle artabilir.;The app calculated all combinations of these tooth counts, modules and widths, or left them out because they cannot be better. It found no better one. The mass here is an estimate. On six engines most estimates were within 0.3 percent of the mass of the drawn parts. The largest difference was 1.6 percent. The mass can still grow while the parts are finalised after the choice.
+goalpage_not_proven;Süre dolduğu için arama bitmedi. Bulunanların en iyisi bu. Denenmeyenler en çok %s değerine ulaşabilir.;The time ran out before the search ended. This is the best one found. Those not tried can reach %s at best.
+goalpage_not_proven_short;Süre dolduğu için arama bitmedi. Bulunanların en iyisi bu.;The time ran out before the search ended. This is the best one found.
+goalpage_col_step;Ne kadar ağır olabilir?;How heavy may it be?
+goalpage_col_mass;Kütle (kg);Mass (kg)
+goalpage_col_change;En hafife göre;Against the lightest
+goalpage_step_lightest;En hafif tasarım;The lightest design
+goalpage_step;En çok %s ağır (%s kg);At most %s heavier (%s kg)
+goalpage_step_free;Sınır yok;No limit
+goalpage_step_none;Bu sınırda bir tasarım bulunamadı;No design was found within this limit
+goalpage_step_same;Bir önceki satırla aynı tasarım;The same design as in the row above
+goalpage_less;%s daha az;%s less
+goalpage_more;%s daha çok;%s more
+goalpage_equal;aynı;the same
+goalpage_steps_gain;%s kg fazla kütle için: %s.;For %s kg more mass: %s.
+goalpage_steps_nothing;Daha ağır bir tasarım bu hedefte bir şey kazandırmıyor.;A heavier design gains nothing for this goal.
+goalpage_chart_text;Her nokta bir tasarımdır. Çizgi, o kütleye kadar bulunan en iyi tasarımları birleştirir.;Each dot is a design. The line joins the best designs found up to that mass.
+goalpage_chart_mass;Kütle (kg);Mass (kg)
+goalpage_col_goal;Hedef;Goal
+goalpage_col_design;Tasarım;Design
+goalpage_col_arch;Düzen;Arrangement
+goalpage_col_teeth;Diş sayıları;Tooth counts
+goalpage_col_bound;Kâğıt üstünde en iyi;Best on paper
+goalpage_col_cause;Neden seçilmedi?;Why was it not chosen?
+goalpage_col_value;Çıkan;Result
+goalpage_col_limit;Sınır;Limit
+goalpage_dropped_text;Hızlı tahmine göre %s tasarım daha iyi görünüyordu. Tam hesapları yapılınca şu nedenlerle geride kaldılar.;By a quick estimate %s designs looked better. After the full calculation they fell behind for these reasons.
+goalpage_dropped_none;Daha iyi görünüp geride kalan bir tasarım yok.;No design looked better and fell behind.
+goalpage_cause_mass;Kütlesi sınırdan büyük;Its mass is above the limit
+goalpage_cause_D_max;Gövde çapı sınırdan büyük;Its housing diameter is above the limit
+goalpage_cause_L_max;Gövde boyu sınırdan büyük;Its housing length is above the limit
+goalpage_cause_eta_min;Verimi sınırın altında;Its efficiency is below the limit
+goalpage_cause_life_min;İlk bakıma kadar süresi sınırın altında;Its time to the first overhaul is below the limit
+goalpage_cause_value;Tam hesapta değeri daha kötü çıktı;Its value came out worse in the full calculation
+goalpage_cause_case_depth;Sertleşen tabakası yeterince derin olamaz;Its hard layer cannot be deep enough
+goalpage_cause_planet_life;Planet rulmanı çalışma sıcaklığında istenen ömre ulaşamaz;Its planet bearing does not reach the life at its running temperature
+goalpage_cause_scuffing;Dişlerinde beklenen durumda bile yenme olur;Its teeth scuff even in the expected case
+goalpage_cause_layout;Parçaları birbirine çarpmadan yerleşmiyor;Its parts do not fit without touching
+goalpage_cause_gears;Dişlilerinin emniyet katsayıları yetmiyor;The safety factors of its gears are not sufficient
+goalpage_cause_gap;Planetleri arasındaki boşluk yetmiyor;The gap between its planets is not sufficient
+goalpage_cause_L10;Planet rulmanının ömrü yetmiyor;The life of its planet bearing is not sufficient
+goalpage_cause_s0;Planet rulmanının statik emniyeti yetmiyor;The static safety factor of its planet bearing is not sufficient
+goalpage_cause_film;Planet yatağının yağ filmi yeterince kalın değil;The oil film of its planet bearing is not thick enough
+goalpage_cause_pressure;Planet yatağının ortalama basıncı sınırın üstünde;The mean pressure in its planet bearing is above the limit
+goalpage_cause_temperature;Planet yatağından çıkan yağ sınırdan sıcak;The oil leaving its planet bearing is hotter than the limit
+goalpage_cause_shaft;Bir mili izin verilen en büyük çapta bile yetmiyor;One of its shafts is not sufficient even at the largest allowed diameter
+goalpage_cause_DN;Bir ana rulmanı DN sınırını aşıyor;One of its main bearings exceeds the DN limit
+goalpage_cause_critical;Bir mili kritik devrine fazla yakın dönüyor;One of its shafts runs too close to its critical speed
+goalpage_cause_fit;Bir dişlisinin diş dibi dairesi milinin içinde kalıyor;The root circle of one of its gears lies inside its shaft
+goalpage_cause_tip;Bir dişlisi bir mile ya da rulmana fazla yaklaşıyor;One of its gears comes too near to a shaft or bearing
+goalpage_cause_hub;Taşıyıcısında, rulmanların istediği kalınlıkta pervane miline yer yok;Its carrier has no room for a propeller shaft as thick as the bearings need
+goalpage_cause_sizing;Bir mili bütün koşulları sağlayacak biçimde boyutlandırılamıyor;One of its shafts cannot be sized to meet every condition
+goalpage_cause_offset;Eksen kaçıklığı istenen en küçük değerin altında;Its axis offset is below the smallest one asked for
+goalpage_cause_dry_min;Yağsız çalışma süresi sınırın altında;Its running time without oil is below the limit
+goalpage_cause_measure;Bu hedefteki değeri hesaplanamadı;Its value for this goal could not be calculated
+goalpage_cause_other;Bir kontrolden geçmedi: %s;It failed a check: %s
+goalpage_space_text;Uygulama bütün uygun diş sayılarını, listedeki modülleri ve diş genişliklerini denedi. Toplam %s bileşimden %s tanesini tek tek hesapladı.;The app tried every suitable set of tooth counts, the modules of its list and the face widths. Of %s combinations it calculated %s one by one.
+goalpage_space_not;Helis açısı, kavrama açısı, profil kaydırma ve daha yüksek dişler aranmaz.;It does not search the helix angle, the pressure angle, profile shift or taller teeth.
+goalpage_space_mass;Uygulama her düzende bütün uygun diş sayılarını hızlı bir tahminle karşılaştırır. Sonra en hafif olabilecekleri çizip tartar. Milleri ve rulmanları koşulları sağlayanlardan bulunan en hafifini gösterir. Diğer koşullara kontroller sonradan bakar.;In each arrangement the app compares every suitable set of tooth counts with a quick estimate. Then it draws and weighs those that could be the lightest. It shows the lightest one found whose shafts and bearings meet their conditions. The checks look at the other conditions afterwards.
+goalpage_tried_text;Aynı girdilerle aradığın hedeflerin en iyilerini yan yana görürsün.;The best designs of the goals you searched with the same inputs, side by side.
+goalpage_slot;Hedef: %s;Goal: %s
+goalpage_slot_tip;Hedefleri ve bulunan tasarımları açar.;Opens the goals and the designs found.
+goalpage_progress;%s tasarım aranıyor. Durdur’a basarsan o ana kadar bulunan en iyisi kalır.;Searching for this goal: %s. If you press Stop, the best design found until then is kept.
+goalpage_progress_open;Önce en hafif tasarım bulunuyor. Diğer tasarımlar onunla karşılaştırılacak.;The lightest design is being found first. The other designs will be compared with it.
+goalpage_progress_steps;Bütün modüller ve diş genişlikleri deneniyor.;Every module and face width is being tried.
+goalpage_progress_others;Başka bir düzenin en iyisi aranıyor.;The best of another arrangement is being searched.
+goalpage_progress_measure;Bulunan tasarımlar karşılaştırılıyor.;The designs found are being compared.
+goalpage_status_stopped;Hesap durduruldu. Önceki sonuç duruyor.;The calculation was stopped. The earlier result is kept.
+goalpage_status_stopped_first;Hesap durduruldu. Daha bir sonuç yok.;The calculation was stopped. There is no result yet.
+goalpage_status_chosen;Seçtiğin tasarım bütün sayfalarda: %s.;The design you chose is now on every page: %s.
+goalpage_status_old_choice;Girdiler değiştiği için kayıtlı seçim artık geçerli değil. Hedef yeniden arandı.;The inputs changed, so the saved choice no longer holds. The goal was searched again.
+goalpage_doc_purpose;Bu rapor, seçilen hedef için bulunan tasarımları yan yana koyar.;This report puts the designs found for the chosen goal side by side.
+goalpage_doc_lead;%s: %s, %s kg.;%s: %s, %s kg.
+goalpage_doc_designs;Bulunan tasarımlar;The designs found
+goalpage_doc_designs_note;Değişim, en hafif tasarıma göredir.;The change is against the lightest design.
+goalpage_doc_measures;Bütün ölçüler;All measures
+goalpage_doc_measures_note;Her tasarımın bütün hedeflerdeki değeri.;The value of each design for every goal.
+goalpage_doc_steps;Kütle basamakları;Mass steps
+goalpage_doc_steps_note;Her satır, o kütleye kadar bulunan en iyi tasarımdır.;Each row is the best design found up to that mass.
+goalpage_doc_inputs;Aranan hedef ve koşullar;The goal and the conditions asked for
+goalpage_doc_col_measure;Ölçü;Measure
+goalpage_doc_col_condition;Koşul;Condition
+goalpage_doc_col_role;Neden listede?;Why is it on the list?
+goalpage_doc_col_state;Kontrol durumu;State of the check
+goalpage_doc_col_modules;Modüller;Modules
+goalpage_doc_limits;Bulunan tasarımlar ön hesaptan gelir. Seçilen tasarım Tam denetim sayfasında ayrıca kontrol edilir.;The designs found come from the preliminary calculation. The chosen design is checked separately on the page Full check.
+goalpage_error;Hesap bir hatayla durdu;The calculation stopped with an error
+goalpage_error_why;Bu, uygun tasarım yok demek değildir. Hesapla’ya bir daha bas. Hesap yine durursa bu yazıyı geliştiriciye ilet: %s;This does not mean that no design suits your inputs. Press Calculate again. If it stops once more, send this text to the developer: %s

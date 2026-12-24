@@ -1,0 +1,13 @@
+id;tr;en
+shell_menu;Menüyü daralt ya da aç (Ctrl+B);Collapse or expand the menu (Ctrl+B)
+shell_search;Ara (Ctrl+K);Search (Ctrl+K)
+shell_search_tip;Sayfaları adında, özetinde ve anahtar sözcüklerinde arar. Bir satıra tıkladığında o sayfa açılır. Aramayı kapatmak için bu düğmeye ya da Ctrl+K tuşlarına yeniden bas.;Searches the pages by name, summary and keywords. Click a line to open its page. Press this button or Ctrl+K again to close the search.
+shell_search_placeholder;Sayfa ara…;Search the pages…
+shell_search_none;Eşleşen sayfa yok;No page matches
+shell_status_ready;Hazır;Ready
+shell_status_computing;Hesaplanıyor: %s;Calculating: %s
+shell_status_last;Son sonuç: %s;Last result: %s
+shell_status_failed;Son hesap tamamlanamadı;The last calculation was not completed
+shell_status_printing;PDF hazırlanıyor… Bu bir dakikaya kadar sürebilir.;Preparing the PDF… This can take up to a minute.
+shell_save_title;Farklı kaydet;Save as
+shell_open_title;Aç;Open

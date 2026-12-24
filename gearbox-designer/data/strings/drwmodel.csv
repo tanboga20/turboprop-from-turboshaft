@@ -1,0 +1,94 @@
+id;tr;en
+drwmodel_layer_kesim;Kesim;Cut
+drwmodel_layer_olcu;Ölçü;Dimension
+drwmodel_layer_yazi;Yazı;Text
+drwmodel_layer_yardimci;Yardımcı;Construction
+drwmodel_layer_tarama;Tarama;Hatch
+drwmodel_layer_ince;İnce çizgi;Thin line
+drwmodel_layer_pafta;Pafta;Sheet
+drwmodel_layer_cerceve;Çerçeve;Frame
+drwmodel_layer_sheet;Pafta: %s;Sheet: %s
+drwmodel_number;Bir nokta, uzunluk ya da açı eksik ya da sayı değil. Eksik değeri gir.;A point, a length or an angle is missing or is not a number. Enter the missing value.
+drwmodel_far;Bu nokta ya da boy çok uzakta kalıyor. Koordinatlar ve boylar en çok %s mm olabilir. Çizimi başlangıç noktasına yaklaştır.;This point or length is too far away. Coordinates and lengths can be %s mm at most. Bring the drawing closer to the origin.
+drwmodel_length;Bu noktalardan uzunluğu sıfır olan bir nesne çıkıyor. İki farklı nokta seç.;These points give an object of zero length. Choose two different points.
+drwmodel_radius;Yarıçap sıfır ya da eksi olamaz. Sıfırdan büyük bir yarıçap gir.;The radius cannot be zero or negative. Enter a radius above zero.
+drwmodel_height;Yazı yüksekliği sıfır ya da eksi olamaz. Örneğin 3,5 gir.;The text height cannot be zero or negative. Enter 3.5, for example.
+drwmodel_factor;Ölçek katsayısı sıfırdan büyük olmalı. 2 iki katına büyütür, 0,5 yarıya küçültür.;The scale factor must be above zero. 2 doubles the size and 0.5 halves it.
+drwmodel_text;Yazı boş ya da çok uzun. Tek satırda 1 ile 255 karakter yaz. ASCII dışındaki her harf 7 karakter sayılır.;The text is empty or too long. Write 1 to 255 characters on one line. Each letter outside ASCII counts as 7.
+drwmodel_letter;Datum harfi bu olamaz. I, O ve Q dışında tek bir büyük harf yaz.;This cannot be a datum letter. Type one capital letter other than I, O and Q.
+drwmodel_roughness;Pürüzlülük (Ra) sıfırdan büyük bir sayı olmalı. Örneğin 1,6 gir.;The roughness (Ra) must be a number above zero. Enter 1.6, for example.
+drwmodel_characteristic;Tolerans çerçevesi eksik. Özelliğini, bölgesini ve malzeme koşulunu listelerden seç.;The tolerance frame is incomplete. Choose its characteristic, its zone and its material condition from the lists.
+drwmodel_rule;%s;%s
+drwmodel_property;“%s” özelliği çizimde saklanamıyor. Buraya bir yazı ya da sayı gir.;The property “%s” cannot be kept in the drawing. Enter a text or a number here.
+drwmodel_collinear;Üç nokta aynı doğru üzerinde, onlardan yay ya da daire geçmez. Birini doğrunun dışına al.;The three points lie on one line, so no arc or circle goes through them. Move one of them off the line.
+drwmodel_arc_back;Teğet yay tam geldiği yöne geri dönemez. Yayın ucu için başka bir yer seç.;A tangent arc cannot run straight back the way it came. Choose another place for its end.
+drwmodel_sides;Çokgenin kenar sayısı %s ile %s arasında bir tam sayı olmalı.;The number of sides of a polygon must be a whole number from %s to %s.
+drwmodel_select;Seçili nesne yok. Önce en az bir nesne seç.;No object is selected. Select at least one object first.
+drwmodel_one;Bu işlem tek nesneyle çalışır. Yalnız birini seç.;This operation works on one object. Select only one.
+drwmodel_two;Köşe için iki nesne gerekir. Her birine bir kez tıkla. Bir çoklu çizginin köşesinde yalnız köşeye tıklaman yeter.;A corner needs two objects. Click each of them once. For a corner of a polyline one click on the corner is enough.
+drwmodel_gone;Seçtiğin nesne artık çizimde yok. Yeniden seç.;The object you selected is no longer in the drawing. Select again.
+drwmodel_locked;“%s” katmanı kilitli, üzerindeki nesneler değişmez. Değiştirmek için sağdaki listeden kilidini aç.;The layer “%s” is locked, so the objects on it do not change. Unlock it in the list on the right.
+drwmodel_hidden;“%s” katmanı gizli, çizdiğini göremezsin. Önce sağdaki listeden katmanı göster.;The layer “%s” is hidden, so you would not see what you draw. Show it in the list on the right first.
+drwmodel_block_first;Blok tek parçadır, bu işlem içine giremez. Önce bloğu patlat.;A block is one piece and this operation cannot reach into it. Explode the block first.
+drwmodel_curve_only;Bu işlem yazılarda ve işaretlerde çalışmaz. Bir çizgi, çoklu çizgi, yay ya da daire seç.;This operation does not work on texts and signs. Choose a line, a polyline, an arc or a circle.
+drwmodel_trim_none;Bu nesneyi kesen başka bir nesne yok, kırpılacak yer belli değil. Önce onu kesen bir nesne çiz.;No other object crosses this one, so there is no place to cut. Draw an object that crosses it first.
+drwmodel_trim_closed;Kapalı bir eğri tek yerden kesilince parçalanmaz. Onu en az iki yerden kesen nesneler çiz.;A closed curve does not fall apart when it is cut in one place. Draw objects that cross it in at least two.
+drwmodel_extend_none;Bu ucun önünde duracağı bir nesne yok. Önce sınır olacak nesneyi çiz.;There is no object in the way of this end. Draw the one it should run up to first.
+drwmodel_extend_closed;Kapalı bir eğrinin ucu yok, uzatılamaz. Ucu açık bir nesne seç.;A closed curve has no end to lengthen. Choose an object with open ends.
+drwmodel_distance;Uzaklık sıfırdan büyük olmalı. Örneğin 10 gir.;The distance must be above zero. Enter 10, for example.
+drwmodel_offset_side;Tıkladığın yer nesnenin tam üzerinde, paralelin yanı belli değil. Nesnenin bir yanına tıkla.;You clicked right on the object, so the side of the parallel is not clear. Click beside the object.
+drwmodel_offset_vanishes;Bu uzaklıkta geriye çizilecek eğri kalmıyor. Uzaklığı azalt ya da diğer yana tıkla.;At this distance no curve is left to draw. Reduce the distance or click on the other side.
+drwmodel_size;Yarıçap ya da pah boyu eksik. Sıfırdan büyük bir değer gir.;The radius or the chamfer length is missing. Enter a value above zero.
+drwmodel_parallel;Bu iki çizgi paralel, aralarında köşe yok. Kesişen iki çizgi seç.;These two lines are parallel, so there is no corner between them. Choose two lines that meet.
+drwmodel_no_corner;Tıkladığın iki parça yan yana değil, aralarında köşe yok. Çoklu çizginin bir köşesine tıkla.;The two pieces you clicked are not next to each other, so they have no corner. Click on a corner of the polyline.
+drwmodel_fillet_none;Bu yarıçapta iki nesneye de teğet bir yay yok. Yarıçapı değiştir ya da köşenin diğer yanına tıkla.;No arc of this radius touches both objects. Change the radius or click on the other side of the corner.
+drwmodel_fillet_large;Yarıçap nesnelerden birine sığmıyor. Yarıçapı azalt.;The radius does not fit on one of the objects. Reduce the radius.
+drwmodel_fillet_closed;Kapalı bir çoklu çizgi başka bir nesneyle köşe yapmaz. Önce çoklu çizgiyi patlat.;A closed polyline makes no corner with another object. Explode the polyline first.
+drwmodel_fillet_inner;Bir çoklu çizginin yalnız uç parçaları uzayabilir. Çoklu çizgiyi patlat ya da bir uç parçaya tıkla.;Only the end pieces of a polyline can grow longer. Click on an end piece or explode the polyline.
+drwmodel_chamfer_lines;Pah yalnız iki düz çizgi arasında yapılır. İki düz çizgi seç.;A chamfer is made only between two straight lines. Choose two straight lines.
+drwmodel_chamfer_large;Pah çizgilerden birine sığmıyor. Pah boyunu azalt.;The chamfer does not fit on one of the lines. Reduce its length.
+drwmodel_chamfer_angle;Bu açıda pah diğer çizgiye ulaşmıyor. Açıyı küçült, en çok %s° olabilir.;At this angle the chamfer does not reach the other line. Reduce the angle to %s° at most.
+drwmodel_axis;Aynalama ekseninin iki noktası aynı, eksen belli değil. İki farklı nokta seç.;The two points of the mirror axis are the same, so there is no axis. Choose two different points.
+drwmodel_split_end;Nokta nesnenin tam ucunda, bölünecek bir şey yok. İki ucun arasına tıkla.;The point is right at the end of the object, so there is nothing to divide. Click between its two ends.
+drwmodel_split_circle;Bir daire tek noktadan ikiye ayrılmaz. İki farklı yerine tıkla.;A circle does not fall in two at one point. Click it in two different places.
+drwmodel_join_none;Seçtiğin nesnelerin uçları birbirine değmiyor. Yakala açıkken uçları aynı noktaya getir.;The ends of the objects you selected do not touch. Bring them to the same point with Snap on.
+drwmodel_explode;Yalnız çoklu çizgi ve blok parçalarına ayrılır. Bunlardan birini seç.;Only polylines and blocks can be taken apart. Choose one of these.
+drwmodel_block_name;Bloğun bir adı olmalı. 1 ile 60 karakter arasında bir ad yaz.;A block needs a name. Type one of 1 to 60 characters.
+drwmodel_block_exists;“%s” adlı bir blok zaten var. Başka bir ad yaz.;There is already a block called “%s”. Type another name.
+drwmodel_block_missing;Bu çizimde “%s” adlı bir blok yok. Önce Blok yap ile onu oluştur.;There is no block called “%s” in this drawing. Create it with Make a block first.
+drwmodel_hatch_open;Tıkladığın yer kapalı bir alanın içinde değil, tarama nerede biteceğini bilemez. Çizgilerin uçlarını birleştir ya da kapalı bir alana tıkla.;You did not click inside a closed area, so the hatch has no place to end. Bring the ends of the lines together or click in a closed area.
+drwmodel_hatch_gap;Tarama çizgilerinin arası çok dar. Kâğıtta en az %s mm olmalı.;The hatch lines are too close together. They must be at least %s mm apart on the paper.
+drwmodel_layer_name;Katmanın bir adı olmalı. En az bir harf ya da rakam yaz.;A layer needs a name. Type at least one letter or digit.
+drwmodel_layer_exists;“%s” adlı bir katman zaten var. Başka bir ad yaz.;There is already a layer called “%s”. Type another name.
+drwmodel_layer_missing;“%s” adlı bir katman yok. Önce sağdaki listeye ekle.;There is no layer called “%s”. Add it to the list on the right first.
+drwmodel_layer_color;Bu renk numarası yok. %s ile %s arasında bir AutoCAD renk numarası yaz.;There is no such colour number. Type an AutoCAD colour number from %s to %s.
+drwmodel_layer_width;Çizgi kalınlığı %s ile %s mm arasında olmalı. Dış çizgiler için 0,5 mm uygundur.;The line width must be from %s to %s mm. 0.5 mm suits the outlines of a part.
+drwmodel_layer_fixed;“%s” uygulamanın sabit katmanıdır, silinmez. İstersen onu gizle.;“%s” is a fixed layer of the app and is not removed. You can hide it instead.
+drwmodel_layer_current;Şu anda “%s” katmanına çiziyorsun, bu yüzden silinmez. Önce başka bir katmana geç.;You are drawing on the layer “%s”, so it is not removed. Change to another layer first.
+drwmodel_layer_used;“%s” katmanında %s nesne var, silinirse onlar da gider. Önce nesneleri başka bir katmana taşı.;The layer “%s” holds %s objects, which would go with it. Move them to another layer first.
+drwmodel_paper_size;Bu kâğıt boyu yok. A4, A3, A2, A1 ya da A0 seç.;There is no such paper size. Choose A4, A3, A2, A1 or A0.
+drwmodel_paper_scale;Bu ölçek kullanılamaz. 1000:1 ile 1:1000 arasında bir ölçek seç.;This scale cannot be used. Choose one from 1000:1 to 1:1000.
+drwmodel_paper_text;Antetteki bu yazı çok uzun. Tek satırda en çok 120 karakter yaz.;This text of the title block is too long. Write 120 characters at most on one line.
+drwmodel_undo_none;Geri alınacak bir işlem yok.;There is nothing to undo.
+drwmodel_redo_none;Yinelenecek bir işlem yok.;There is nothing to redo.
+drwmodel_command_unknown;“%s” diye bir komut yok. Bir komut adı ya da X,Y biçiminde bir nokta yaz.;There is no command “%s”. Type the name of a command or a point as X,Y.
+drwmodel_command_number;“%s” bir sayı değil. Örneğin 12,5 yaz.;“%s” is not a number. Type 12.5, for example.
+drwmodel_command_point;“%s” bir nokta değil. X,Y ya da @dX,dY ya da @boy<açı yaz. Ondalık virgül kullanıyorsan iki sayının arasına noktalı virgül koy.;“%s” is not a point. Type X,Y or @dX,dY or @length<angle. With decimal commas put a semicolon between the two numbers.
+drwmodel_constraint_lines;Bu kısıt yalnız düz çizgiler arasında kurulur. Düz çizgiler seç.;This constraint works only between straight lines. Choose straight lines.
+drwmodel_constraint_rounds;Bu kısıt yalnız daireler ve yaylar arasında kurulur. Daire ya da yay seç.;This constraint works only between circles and arcs. Choose circles or arcs.
+drwmodel_constraint_kind;Seçtiğin iki nesne bu kısıta uymuyor. Teğetlikte biri daire ya da yay olmalı. Eşitlikte ikisi de aynı türden olmalı.;The two objects do not suit this constraint. For tangent one of them must be a circle or an arc. For equal both must be of the same kind.
+drwmodel_constraint_place;Bu kısıt bir uç, köşe ya da merkez ister. Nesnenin böyle bir noktasına tıkla.;This constraint needs an end, a corner or a centre. Click on such a point of the object.
+drwmodel_constraint_count;Bu kısıt için %s farklı yer gerekir. Eksik yerleri seç.;This constraint needs %s different places. Choose the missing ones.
+drwmodel_constraint_exists;Bu kısıt zaten var. Bir şey yapman gerekmez.;This constraint exists already. You need not do anything.
+drwmodel_constraint_none;Seçtiğin nesnelerin kısıtı yok, kaldırılacak bir şey kalmadı.;The objects you selected have no constraints, so there is nothing to remove.
+drwmodel_constraint_auto;Bu nesnelerde yeni bir kısıt bulunamadı. Uçlarını birleştir ya da kısıtı kendin seç.;No new constraint was found on these objects. Bring their ends together or choose the constraint yourself.
+drwmodel_constraint_conflict;Bu değer diğer kısıtlarla birlikte sağlanamıyor. Değeri değiştir ya da bir kısıtı kaldır.;This value cannot be met together with the other constraints. Change the value or remove a constraint.
+drwmodel_constraint_holds;Kısıtlar bu değişikliğe izin vermiyor. Önce nesneyi seç ve onu tutan kısıtı sağdaki listeden kaldır.;The constraints do not allow this change. Select the object and remove the constraint that holds it, in the list on the right.
+drwmodel_constraint_fixed;Bu nesne sabitlenmiş, yerinden oynamaz. Önce Sabitle kısıtını kaldır.;This object is fixed and does not move. Remove its constraint Fix first.
+drwmodel_drive_dimension;Bu işlem yalnız bir ölçüyle çalışır. Bir ölçü seç.;This operation works only on a dimension. Select one.
+drwmodel_drive_value;Ölçünün yeni değeri kullanılamıyor. Boy sıfırdan büyük, açı 360° değerinden küçük olmalı.;The new value of the dimension cannot be used. A length must be above zero and an angle below 360°.
+drwmodel_drive_free;Bu ölçü bir nesneye bağlı değil, onun boyunu değiştiremez. Ölçüyü sil ve nesnenin uçlarını yakalayarak yeniden çiz.;This dimension is not tied to an object, so it cannot change its size. Remove it and draw it again with Snap on the ends of the object.
+drwmodel_load_bad;Kayıtlı çizim okunamadı, bunun yerine boş bir çizim açıldı. Varsa dosyanın eski bir kopyasını dene.;The saved drawing could not be read, so an empty one was opened. Try an older copy of the file if you have one.
+drwmodel_load_partial;Kayıtlı çizimin %s nesnesi okunamadı ve çizime alınmadı. Eksikleri görmek için çizimi gözden geçir.;%s objects of the saved drawing could not be read and were left out. Look through the drawing for what is missing.
+drwmodel_dxf_parts;%s nesne DXF dosyasına çizgi, yay ve yazı olarak yazıldı. Çünkü dosyada ölçü, işaret, tarama ve blok türü yok.;%s objects were written to the DXF file as lines, arcs and texts. The file has no kind for dimensions, signs, hatches and blocks.
+drwmodel_dxf_phantom;İki noktalı çizgi türü DXF dosyasında yok. O katmanlar eksen çizgisi olarak yazıldı.;The DXF file has no phantom line. Those layers were written as centre lines.

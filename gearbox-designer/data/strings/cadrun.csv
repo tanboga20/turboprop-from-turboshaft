@@ -1,0 +1,118 @@
+id;tr;en
+cadrun_slot_ask;CATIA · bağlantıyı kontrol et;CATIA · check the connection
+cadrun_slot_on;CATIA · bağlı (%s);CATIA · connected (%s)
+cadrun_slot_not_running;CATIA · açık değil;CATIA · not running
+cadrun_slot_no_answer;CATIA · yanıt vermiyor;CATIA · no answer
+cadrun_slot_timeout;CATIA · yanıt vermiyor;CATIA · no answer
+cadrun_slot_no_cscript;CATIA · betikler çalışmıyor;CATIA · scripts do not run
+cadrun_slot_tip;Uygulama CATIA'nın açık olup olmadığına bakar ve “Bağlantı ve doğrulama” sayfasını açar. CATIA'yı kendisi başlatmaz.;The app looks whether CATIA is open and shows the page “Connection and check”. It does not start CATIA itself.
+cadrun_exporting;%s / %s aktarılıyor: %s. İş bitene kadar CATIA'ya dokunma.;Exporting %s / %s: %s. Do not touch CATIA until the job is done.
+cadrun_reopening;%s / %s: CATIA yazdığı dosyaları yeniden açıp ölçüyor. İş bitene kadar CATIA'ya dokunma.;%s / %s: CATIA opens the files it wrote again and measures them. Do not touch CATIA until the job is done.
+cadrun_col_file;Dosya;File
+cadrun_col_what;Ne işe yarar?;What it is for
+cadrun_col_catia;CATIA'da;In CATIA
+cadrun_col_instance;Parça örneği;Instance
+cadrun_col_part;Parça;Part
+cadrun_col_x;x (mm);x (mm)
+cadrun_col_y;y (mm);y (mm)
+cadrun_col_z;z (mm);z (mm)
+cadrun_col_moved;Patlatılınca x / y / z (mm);Exploded by x / y / z (mm)
+cadrun_col_hold;Nasıl tutulur?;How it is held
+cadrun_col_onto;Neye bağlı?;Held by
+cadrun_col_export;Dosya;File
+cadrun_col_format;Biçim;Format
+cadrun_col_size;Boyut (kB);Size (kB)
+cadrun_col_state;Sonuç;Result
+cadrun_col_when;Zaman;Time
+cadrun_col_script;Betik;Script
+cadrun_col_result;Nasıl bitti?;How it ended
+cadrun_col_seconds;Süre (s);Duration (s)
+cadrun_col_step;Kaldığı adım;Step it stopped at
+cadrun_assembly_intro;Uygulama parçaları CATIA V5'te yerlerine koyar ve dişli kutusunun bütününü kurar. Her parçanın yeri tasarımdan gelir. Kurulan montajı da tasarımla karşılaştırır.;The app puts the parts in their places in CATIA V5 and builds the whole gearbox. The place of every part comes from the design. It then compares the assembly that was built with the design.
+cadrun_tab_build;CATIA'da kur;Build in CATIA
+cadrun_tab_compare;Karşılaştırma;Comparison
+cadrun_tab_places;Parçaların yeri;Places of the parts
+cadrun_tab_holds;Kısıtlar;Constraints
+cadrun_file_normal;Montaj;Assembly
+cadrun_file_exploded;Patlatılmış görünüş;Exploded view
+cadrun_file_motion;Hareketli montaj;Moving assembly
+cadrun_file_normal_what;Bütün parçalar yerinde. Çalışmaya bununla devam edersin.;Every part in its place. This is the file to go on working with.
+cadrun_file_exploded_what;Parçalar birbirinden uzaklaştırılmış. Hangi parçanın nereye geldiği görülür.;The parts are moved apart. It shows which part goes where.
+cadrun_file_motion_what;Dişliler doğru oranla birlikte döner. Klasördeki not nasıl oynatılacağını anlatır.;The gears turn together at the right ratio. The note in the folder tells how to play it.
+cadrun_gap;Patlatılmış görünüşte iki parça arası (mm);Room between two parts in the exploded view (mm)
+cadrun_gap_tip;Patlatılmış görünüşte komşu iki parça arasında bu kadar boşluk kalır. Montaj ve hareketli montaj değişmez.;This much room is left between two neighbours in the exploded view. It does not change the assembly or the moving assembly.
+cadrun_gap_app;uygulamanın değeri;value of the app
+cadrun_gap_own;senin değerin;your value
+cadrun_gap_reset_tip;Uygulamanın değerine döner.;Goes back to the value of the app.
+cadrun_assembly_run_tip;Eksik parçalar varsa önce onlar kurulur. Sonra montaj, patlatılmış görünüş ve hareketli montaj sırayla kurulur.;Parts that are missing are built first. Then the assembly, the exploded view and the moving assembly are built one after the other.
+cadrun_assembly_parts;Montaj için başka parçaların oturduğu bütün parçalar gerekir. “Parça modelleri” sayfasında kutusunu kaldırdığın parçaları yeniden işaretle.;The assembly needs every part that other parts sit on. On the page “Part models” tick the parts again that you have unticked.
+cadrun_assembly_done;Montaj, patlatılmış görünüş ve hareketli montaj kuruldu. Üçü de tasarımla aynı. Klasör: %s;The assembly, the exploded view and the moving assembly are built. All three match the design. Folder: %s
+cadrun_assembly_mixed;İş bitti ama her şey beklendiği gibi çıkmadı. Farkları ve nedenlerini “Karşılaştırma” sekmesinde görürsün.;The job is done, but not everything came out as expected. The tab “Comparison” shows the differences and their reasons.
+cadrun_film;Film çek;Take a film
+cadrun_film_tip;CATIA dönen dişlilerin resimlerini çeker, uygulama bunları bir MP4 filmine dönüştürür. Bir iki dakika sürer. Önce hareketli montajın kurulmuş olması gerekir.;CATIA takes pictures of the turning gears, and the app makes an MP4 film of them. It takes a minute or two. The moving assembly has to be built first.
+cadrun_film_running;CATIA resimleri çekiyor. Bir iki dakika sürer, bu sırada CATIA'ya dokunma.;CATIA is taking the pictures. It takes a minute or two, do not touch CATIA meanwhile.
+cadrun_film_done;Film hazır. %s saniye sürer ve pervanenin %s° dönüşünü gösterir. Dosya: %s;The film is ready. It lasts %s seconds and shows the propeller turning by %s°. File: %s
+cadrun_places_intro;x, y ve z parçanın montajdaki yeridir. z pervane ekseni boyunca öne doğru gider. Sıfırı gövdenin arka yüzüdür. Son sütun, parçanın patlatılmış görünüşte ne kadar kaydığını gösterir.;x, y and z are the place of the part in the assembly. z runs forward along the propeller axis. Its zero is the rear face of the housing. The last column shows how far the part moves in the exploded view.
+cadrun_holds_intro;Kısıt, CATIA'da bir parçayı başka bir parçaya göre yerinde tutan koşuldur. CATIA bir kısıtı kuramazsa parça olduğu yerde sabitlenir.;A constraint is a condition in CATIA that keeps a part in its place against another part. Where CATIA cannot set one, the part is fixed where it stands.
+cadrun_hold_fix;yerinde sabit;fixed in its place
+cadrun_hold_coincidence;eksenleri aynı doğruda;their axes on one line
+cadrun_hold_ahead;eksen boyunca %s mm önünde;%s mm ahead of it along the axis
+cadrun_hold_behind;eksen boyunca %s mm arkasında;%s mm behind it along the axis
+cadrun_hold_level;eksen boyunca aynı hizada;level with it along the axis
+cadrun_hold_ok;Kuruldu;Set
+cadrun_hold_bad;Kurulamadı;Not set
+cadrun_compare_none;Henüz karşılaştırılacak bir şey yok. Montaj CATIA'da kurulunca buradaki tablo dolar.;There is nothing to compare yet. The table fills once the assembly is built in CATIA.
+cadrun_compare_how;“Değer” CATIA'da ölçülendir, “Sınır” tasarımın istediği ya da izin verdiği en büyük farktır.;“Value” is what CATIA measured, “Limit” is what the design asks for or the largest difference allowed.
+cadrun_assembly_guide_1;1. Önce “Parça modelleri” sayfasında parçalara bak ve uyarıları oku. Montaj aynı parçalardan kurulur.;1. First look at the parts on the page “Part models” and read the warnings. The assembly is built of the same parts.
+cadrun_assembly_guide_2;2. CATIA V5'i aç ve “CATIA'yı kontrol et” düğmesine bas. Bağlantı kurulunca “CATIA'da çalıştır” düğmesi açılır.;2. Open CATIA V5 and press “Check CATIA”. Once it is connected, the button “Run in CATIA” becomes active.
+cadrun_assembly_guide_3;3. “CATIA'da çalıştır” düğmesine bas. Eksik parçalar kurulur, sonra üç montaj dosyası gelir. Bütün iş birkaç dakika sürer.;3. Press “Run in CATIA”. Parts that are missing are built, then the three assembly files follow. The whole job takes a few minutes.
+cadrun_assembly_guide_4;4. “Karşılaştırma” sekmesine bak. Uygulama her parçanın yerini, kısıtları ve parça sayısını kontrol eder. CATIA ayrıca birbirine giren parça arar.;4. Look at the tab “Comparison”. The app checks the place of every part, the constraints and the number of parts. CATIA also looks for parts that run into each other.
+cadrun_assembly_guide_5;5. Dişlilerin dönüşünü görmek için hareketli montajı CATIA'da aç. İş klasöründeki NASIL_CALISTIRILIR.txt dosyası hangi düğmeye basacağını anlatır. İstersen “Film çek” düğmesiyle bir MP4 filmi al.;5. To see the gears turn, open the moving assembly in CATIA. The file NASIL_CALISTIRILIR.txt in the job folder tells which button to press. You can also get an MP4 film with “Take a film”.
+cadrun_export_intro;Parçaları ve montajı başka programların açtığı dosyalara dönüştürür. Uygulama yazılan her dosyayı yeniden okur ve tasarımla karşılaştırır.;Turns the parts and the assembly into files other programs open. The app reads every file it wrote again and compares it with the design.
+cadrun_tab_write;Dosyaları yaz;Write the files
+cadrun_tab_files;Dosyalar;Files
+cadrun_format_stp;STEP;STEP
+cadrun_format_igs;IGES;IGES
+cadrun_format_stl;STL;STL
+cadrun_format_dxf;DXF;DXF
+cadrun_format_stp_what;Başka bir CAD programında ya da ANSYS'te devam edeceksen bunu kullan. Parçalar katı gövde olarak gider. Emin değilsen bunu seç.;Use this one to go on in another CAD program or in ANSYS. The parts go as solid bodies. Choose this one if you are not sure.
+cadrun_format_igs_what;STEP açamayan eski programlar için. Parçanın yalnız yüzeyleri gider, katı gövde gitmez.;For older programs that cannot open STEP. Only the surfaces of a part go, not a solid body.
+cadrun_format_stl_what;3B yazıcı için. Yüzey küçük üçgenlere bölünür, üçgenler yüzeyden en çok 0,02 mm ayrılır.;For a 3D printer. The surface is divided into small triangles, which lie at most 0.02 mm from it.
+cadrun_format_dxf_what;Çizim programları ve kesim tezgâhları için. Her parçanın görünüşleri, dişlilerin diş profili ve bütün dişli kutusunun kesiti gider. CATIA gerekmez.;For drawing programs and cutting machines. The views of every part, the tooth profile of the gears and the section of the whole gearbox go. CATIA is not needed.
+cadrun_reopen;Her parçanın STEP dosyasını da CATIA'da yeniden aç ve ölç;Open the STEP file of every part in CATIA again too and measure it
+cadrun_reopen_what;Montajın STEP dosyası her zaman yeniden açılır ve içindeki bütün parçalar ölçülür. Bu çoğu zaman yeter. CATIA açtığı her STEP dosyası için küçük bir “Transfer completed” penceresi bırakır. Bu pencereleri “OK” ile kapatabilirsin.;The STEP file of the assembly is always opened again, and all the parts in it are measured. That is enough in most cases. CATIA leaves a small window “Transfer completed” for every STEP file it opens. You can close these windows with “OK”.
+cadrun_export_run;Dosyaları yaz ve kontrol et;Write and check the files
+cadrun_export_run_tip;Kurulmamış parça varsa önce parçalar ve montaj CATIA'da kurulur. Sonra dosyalar yazılır ve kontrol edilir.;If a part is not built yet, the parts and the assembly are built in CATIA first. Then the files are written and checked.
+cadrun_export_dxf_tip;DXF dosyalarını uygulama kendisi yazar, CATIA'nın açık olması gerekmez.;The app writes the DXF files itself, CATIA need not be open.
+cadrun_export_none;Hiçbir biçim seçili değil. En az bir kutuyu işaretle.;No format is chosen. Tick at least one box.
+cadrun_export_done;%s dosya yazıldı ve hepsi kontrolden geçti. Klasör: %s;Files written: %s. All of them passed their checks. Folder: %s
+cadrun_export_no_dxf;DXF çizimi olmayan parça: %s. Bükülü boru ve yağ dağıtım bloğu tek bir kesitle anlatılamaz. Biçimleri STEP dosyasındadır.;Parts without a DXF drawing: %s. One section cannot show a bent tube or the oil manifold. Their shape is in the STEP file.
+cadrun_export_mixed;Kontrolden geçen dosya: %s. Geçmeyen ya da eksik olan: %s. Nedenini görmek için “Dosyalar” sekmesinde satırına tıkla.;Files that passed their checks: %s. Failed or missing: %s. Click a row on the tab “Files” to see the reason.
+cadrun_export_failed;CATIA %s dosyada hata verdi. İlki: %s;CATIA gave an error for %s files. The first: %s
+cadrun_files_none;Henüz dosya yazılmadı. “Dosyaları yaz” sekmesinde biçimleri seç ve düğmeye bas.;No file has been written yet. Choose the formats on the tab “Write the files” and press the button.
+cadrun_files_sum;%s dosya var, %s tanesi kontrolden geçti.;There are %s files, %s of them passed their checks.
+cadrun_files_click;Bir dosyanın kontrollerini görmek için satırına tıkla.;Click the row of a file to see its checks.
+cadrun_files_of;%s dosyasının kontrolleri:;The checks of the file %s:
+cadrun_export_guide_1;1. Hangi biçime ihtiyacın olduğunu seç. Başka bir CAD programına ya da ANSYS'e geçeceksen STEP yeter.;1. Choose the format you need. STEP is enough if you go on in another CAD program or in ANSYS.
+cadrun_export_guide_2;2. CATIA V5 açık olmalı. Yalnız DXF istiyorsan gerekmez.;2. CATIA V5 has to be open. For DXF alone it is not needed.
+cadrun_export_guide_3;3. “Dosyaları yaz ve kontrol et” düğmesine bas. Parçalar henüz kurulmadıysa uygulama önce onları kurar. Bu sırada CATIA'da başka bir şey yapma.;3. Press “Write and check the files”. If the parts are not built yet, the app builds them first. Do nothing else in CATIA meanwhile.
+cadrun_export_guide_4;4. “Dosyalar” sekmesine bak. Yeşil dosya eksiksizdir ve tasarımla aynıdır. STEP dosyasında parçaların hacmi, IGES dosyasında yüzeylerin alanı karşılaştırılır. STL dosyasında hacme ve boyutlara bakılır.;4. Look at the tab “Files”. A green file is complete and matches the design. In a STEP file the volumes of the parts are compared, in an IGES file the area of the surfaces. In an STL file the volume and the sizes are looked at.
+cadrun_export_guide_5;STEP dosyaları AP214 türünde yazılır. CATIA'daki ayarın bunun için kısa süre değişir ve iş bitince geri gelir. Dosyaların başlığında adın ve bilgisayarının adı geçmez.;STEP files are written as AP214. Your setting in CATIA changes for a short time for this and goes back when the job is done. The headers of the files do not hold your name or that of your computer.
+cadrun_export_guide_6;İş “bir pencere yanıt bekliyor” diye durursa CATIA'ya geç ve pencereyi kapat. Sonra düğmeye yeniden bas. Hazır olan dosyalar atlanır.;If the job stops because a window waits for an answer, go to CATIA and close the window. Then press the button again. Files that are ready are left out.
+cadrun_link_intro;Uygulamanın CATIA ile bağını burada kontrol edersin. Son işte ne kurulduğunu ve ne çıktığını da tek yerde görürsün.;Here you check the connection of the app to CATIA. You also see in one place what the last job built and how it came out.
+cadrun_tab_link;Bağlantı;Connection
+cadrun_tab_job;Son iş;Last job
+cadrun_tab_runs;Çalışan betikler;Scripts that ran
+cadrun_compare_what;Betikleri başka bir bilgisayarda çalıştırdıysan iş klasörünü geri getir. Sonra aşağıdaki düğmeyle klasördeki job.json dosyasını seç.;If you ran the scripts on another computer, bring the job folder back. Then choose the file job.json in it with the button below.
+cadrun_job_none;Bu oturumda henüz bir CATIA işi yok. “Parça modelleri” ya da “Montaj” sayfasında bir iş başlatınca burası dolar.;There is no CATIA job in this session yet. It fills once you start one on the page “Part models” or “Assembly”.
+cadrun_job_where;İş: %s. Dosyaların: %s. CATIA'nın çalıştığı geçici klasör: %s. Uygulama kapanırken, bütün dosyalar senin klasöründe duruyorsa geçici klasörü siler.;Job: %s. Your files: %s. Temporary folder CATIA works in: %s. The app deletes the temporary folder when it closes, but only if every file is in your folder.
+cadrun_runs_sum;%s betik çalıştı, toplam %s s sürdü. Hata ile biten: %s. En son çalışan en altta.;Scripts that ran: %s, in %s s altogether. Ended with an error: %s. The last one is at the bottom.
+cadrun_run_ok;Bitti;Done
+cadrun_run_script_error;Hata verdi;Error
+cadrun_run_timeout;Süre doldu;Time limit reached
+cadrun_run_no_catia;CATIA bulunamadı;No CATIA
+cadrun_run_no_cscript;Betik çalışmadı;The script did not run
+cadrun_link_guide_1;1. CATIA V5'i kendin aç. Uygulama onu başlatmaz, açık olana bağlanır.;1. Open CATIA V5 yourself. The app does not start it, it connects to the open one.
+cadrun_link_guide_2;2. “CATIA'yı kontrol et” düğmesine bas. Bağlantı yoksa yanındaki yazı ne yapacağını söyler. En alttaki “CATIA” düğmesi de aynı işi yapar.;2. Press “Check CATIA”. If there is no connection, the text beside it tells what to do. The button “CATIA” at the bottom of the window does the same.
+cadrun_link_guide_3;3. CATIA açık ama yanıt vermiyorsa bir pencere açık kalmış olabilir. CATIA'ya geç, açık pencereyi kapat ve yeniden kontrol et.;3. If CATIA is open but gives no answer, a window may have been left open in it. Go to CATIA, close the open window and check again.
+cadrun_link_guide_4;4. “Son iş” sekmesi her parçanın, montajın ve aktarılan dosyaların sonucunu tek tabloda toplar. Bir satır kırmızıysa nedeni aynı satırdadır.;4. The tab “Last job” puts the results of every part, the assembly and the exported files in one table. If a row is red, the reason is in the same row.

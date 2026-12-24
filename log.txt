@@ -1,0 +1,8 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+make_screenshots: tr\1_result.png, tr\2_view_3d.png, tr\3_steps.png, tr\4_fea.png, tr\5_arrangements.png, tr\6_audit.png, tr\7_drawings.png, tr\8_route.png, en\1_result.png, en\2_view_3d.png, en\3_steps.png, en\4_fea.png, en\5_arrangements.png, en\6_audit.png, en\7_drawings.png, en\8_route.png written to docs/screenshots
+
+@@ statement done

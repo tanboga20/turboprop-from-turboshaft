@@ -1,0 +1,23 @@
+test;product;reason
+ExeSmokeTest;;The executable out/exe/GearboxDesigner.exe, newer than the sources: built by build_exe on a computer with MATLAB Compiler
+Iso286FullTableTest;;The cells of the licensed ISO 286-1:2010 tables, a local file named by the environment variable GBD_ISO286_TABLES
+ToothFeaTest;Partial Differential Equation Toolbox;The finite element model of the tooth root
+CarrierFeaTest;Partial Differential Equation Toolbox;The finite element model of the planet carrier
+TorsionSimscapeTest;Simscape Driveline;The drive train as a Simscape Driveline model. The tests of the compiled programs also need them built
+HousingFeaTest/testMatricesAgainstTheToolbox;Partial Differential Equation Toolbox;The stiffness and mass matrices of the toolbox as the second method
+HousingThermTest/testAgainstTheToolbox;Partial Differential Equation Toolbox;Heat conduction and stiffness by the toolbox as the second method
+AcceptanceTest/testBestMassEqualsOldSearch;;The folder legacy/, which the published files leave out
+AgbShaftTest/testOneLoadIsTheOldShaft;;The folder legacy/, which the published files leave out
+BlocksTest;;The folder legacy/, which the published files leave out
+LegacyRegressionTest;;The folder legacy/, which the published files leave out
+M1Test/testSearchEqualsLegacyRun;;The folder legacy/, which the published files leave out
+M1Test/testWithoutMissionTheDesignsAreTheLegacyOnes;;The folder legacy/, which the published files leave out
+SizingFunctionsTest/testCodeEqualsTheOldFolder;;The folder legacy/, which the published files leave out
+SizingFunctionsTest/testOnlyTheEngineIsMissing;;The folder legacy/, which the published files leave out
+CatiaCadTest;;CATIA V5 open on the computer
+CatiaOilTest;;CATIA V5 open on the computer
+CadMaterialTest/testSameShapeAsTheSamplesOfAnsys;;The material samples of an installed ANSYS 2023 R1
+PackageTest/testExePackages;;The programs built by build_exe on a computer with MATLAB Compiler
+InputChangeTest/testEveryInput;;The environment variable GBD_ALL_INPUTS = 1: every input is changed one by one, before a release
+InputChangeTest/testInputsOfRollerBearings;;The environment variable GBD_ALL_INPUTS = 1: every input is changed one by one, before a release
+InputChangeTest/testWhatAChangeTakes;;The environment variable GBD_ALL_INPUTS = 1: every input is changed one by one, before a release

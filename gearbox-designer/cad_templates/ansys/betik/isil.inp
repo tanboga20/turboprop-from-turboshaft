@@ -1,0 +1,70 @@
+! ------------------------------------------------------------------------------------------------------
+! isil.inp - calculates the temperatures of the housing and its thermal expansion, started by 3_ISIL.bat
+! Lengths in mm, heat in W, temperatures in degrees Celsius, stresses in MPa. The model is one half of the
+! housing, because both halves are alike. The mesh, the faces, the heat and the heat transfer come from the
+! folder "veri". No result of the app is read here: ANSYS finds the temperatures by itself.
+! ------------------------------------------------------------------------------------------------------
+/OUTPUT,cozum,txt                     ! what ANSYS writes from here on goes to calisma\cozum.txt
+/NERR,5,99999999                      ! many warnings of one kind do not stop the run
+/PREP7
+/INPUT,'..\veri\isi_ag','cdb'         ! material, nodes, elements; READ names the nodes where the stress is read
+/INPUT,'..\veri\isi_sayilar','inp'    ! the seats, the temperatures and the heat transfer of oil and air
+KEYOPT,1,5,1                          ! the heat transfer acts evenly over a face, not only at its nodes
+*USE,'..\veri\isi_giren.mac'          ! the heat that the bearings bring into their seats
+*USE,'..\veri\isi_hava.mac'           ! the air outside
+FINISH
+
+! ---- the temperatures, three times: the heat transfer of the oil as in the app, then low, then high
+/SOLU
+ANTYPE,STATIC
+EQSLV,SPARSE
+OUTRES,ALL,ALL
+NSUBST,1,1,1
+*DO,K,1,N_FILM
+  H_OIL=H_IN(K)
+  *USE,'..\veri\isi_yag.mac'          ! the oil inside
+  TIME,K
+  SOLVE
+*ENDDO
+FINISH
+
+/POST1
+*CFOPEN,'..\sonuc\isil','csv'
+*VWRITE
+kind,load,item,1,2,3,4,5,6
+*GET,REV,ACTIVE,0,REV
+*GET,N_NODE,NODE,0,COUNT
+*GET,N_ELEM,ELEM,0,COUNT
+*VWRITE,REV,N_NODE,N_ELEM
+model,0,0,%.1F,%.0F,%.0F
+*DO,K,1,N_FILM
+  SET,K,LAST
+  *USE,'..\betik\yaz_isi.mac'
+*ENDDO
+FINISH
+
+! ---- the expansion: the same mesh, now for forces, with the temperatures of the first run as its load
+/PREP7
+SFEDELE,ALL,ALL,ALL
+ET,1,SOLID187
+TREF,T_DRAWN                          ! at this temperature the housing has its size
+*USE,'..\veri\isi_tut.mac'            ! held only so far that it stays in its place and grows freely
+FINISH
+/SOLU
+ANTYPE,STATIC,NEW
+EQSLV,SPARSE
+OUTRES,ALL,ALL
+LDREAD,TEMP,1,LAST,,,isil,rth
+TIME,1
+SOLVE
+FINISH
+
+/POST1
+/GRAPHICS,FULL                        ! average the stress over all elements at a node, inside ones too
+SET,1,LAST
+*USE,'..\betik\yaz_uzama.mac'
+*VWRITE
+end,0,0
+*CFCLOS
+FINISH
+/EXIT,NOSAVE

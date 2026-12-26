@@ -1,0 +1,2 @@
+ANSYS gövdeyi çözdü ama karşılaştırma tablosu yazılamadı. Nedeni yukarıda.
+ANSYS'in sonuçları sonuc klasöründeki csv dosyasında duruyor.

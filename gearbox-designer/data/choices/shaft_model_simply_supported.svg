@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.keycut{fill:#c4dbf5;stroke:#1b5ca8;stroke-width:1.4}.hk{stroke:none;fill:url(#hk)}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.dash{fill:none;stroke:#1b5ca8;stroke-width:1.2;stroke-dasharray:4 2.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.force{fill:none;stroke:#c25b12;stroke-width:2.4}.forcetip{fill:#c25b12;stroke:none}</style>
+<defs><pattern id="hk" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#4d86c9" stroke-width=".9"/></pattern></defs>
+<rect class="body" x="14" y="41" width="132" height="18" rx="1"/>
+<rect class="cut2" x="22.5" y="30" width="11" height="11"/>
+<path class="thin" d="M22.5 41L33.5 30"/>
+<path class="thin" d="M22.5 30L33.5 41"/>
+<rect class="cut2" x="22.5" y="59" width="11" height="11"/>
+<path class="thin" d="M22.5 59L33.5 70"/>
+<path class="thin" d="M22.5 70L33.5 59"/>
+<rect class="cut2" x="126.5" y="30" width="11" height="11"/>
+<path class="thin" d="M126.5 41L137.5 30"/>
+<path class="thin" d="M126.5 30L137.5 41"/>
+<rect class="cut2" x="126.5" y="59" width="11" height="11"/>
+<path class="thin" d="M126.5 59L137.5 70"/>
+<path class="thin" d="M126.5 70L137.5 59"/>
+<path class="keycut" d="M72 17H88V41H72Z"/>
+<path class="hk" d="M72 17H88V41H72Z"/>
+<path class="keycut" d="M72 59H88V83H72Z"/>
+<path class="hk" d="M72 59H88V83H72Z"/>
+<path class="axis" d="M6 50L154 50"/>
+<path class="dash" d="M28 50L30.6 50.94L33.2 51.88L35.8 52.8L38.4 53.71L41 54.59L43.6 55.45L46.2 56.27L48.8 57.05L51.4 57.79L54 58.49L56.6 59.12L59.2 59.71L61.8 60.23L64.4 60.69L67 61.09L69.6 61.41L72.2 61.67L74.8 61.85L77.4 61.96L80 62L82.6 61.96L85.2 61.85L87.8 61.67L90.4 61.41L93 61.09L95.6 60.69L98.2 60.23L100.8 59.71L103.4 59.12L106 58.49L108.6 57.79L111.2 57.05L113.8 56.27L116.4 55.45L119 54.59L121.6 53.71L124.2 52.8L126.8 51.88L129.4 50.94L132 50"/>
+<path class="force" d="M80 1L80 10.5"/>
+<path class="forcetip" d="M80 16L76.88 9.5L83.12 9.5Z"/>
+</svg>

@@ -1,0 +1,69 @@
+id;tr;en
+agblist_f_ratio;Devir oranı;Speed ratio
+agblist_f_n_lo;En düşük devir;Lowest speed
+agblist_f_n_hi;En yüksek devir;Highest speed
+agblist_f_P;Güç;Power
+agblist_f_T;Sürekli tork;Continuous torque
+agblist_f_T_over;Kısa süreli tork;Short-time torque
+agblist_f_T_static;Statik tork;Static torque
+agblist_f_M_over;Sarkma momenti;Overhung moment
+agblist_f_D;Çap;Diameter
+agblist_f_L;Boy;Length
+agblist_f_m;Kütle;Mass
+agblist_f_cg;Ağırlık merkezi;Centre of gravity
+agblist_f_J;Atalet momenti;Moment of inertia
+agblist_why_engine;Bu aksesuar motorun kendi dişli kutusundan döner. O kutu motorla birlikte gelir, uygulama onu tasarlamaz.;The gearbox of the engine itself drives this accessory. That gearbox comes with the engine, and the app does not design it.
+agblist_why_off;Listede seçili değil.;It is not selected in the list.
+agblist_why_kind;Aksesuarın türü bilinmiyor.;The kind of the accessory is not known.
+agblist_why_electric;Bu pompa kendi elektrik motoruyla döner.;This pump has an electric motor of its own.
+agblist_why_data;Devri ya da torku bilinmiyor.;Its speed or its torque is not known.
+agblist_bad_value_msg;“%s” satırındaki “%s” değeri sıfırdan büyük bir sayı değil. Uygulama bu değeri kullanamaz.;In the row “%s” the value “%s” is zero, negative or infinite. The app cannot use it.
+agblist_bad_value_action;Sıfırdan büyük bir değer gir. Bilmiyorsan hücreyi boş bırak.;Enter a value above zero. If you do not know it, leave the cell empty.
+agblist_bad_range_msg;“%s” için en düşük devir (%s rpm) en yüksek devirden (%s rpm) büyük çıkıyor. Uygulama bu yüzden devri bulamıyor.;For “%s” the lowest speed (%s rpm) is above the highest speed (%s rpm). The app therefore has no speed for it.
+agblist_bad_range_action;İki değerin yerini değiştir.;Change the two values round.
+agblist_unknown_pad_msg;“%s” için yazılan “%s” pedi uygulamanın ped listesinde yok. Bu yüzden ölçüsü ve sınırları bilinmiyor.;The pad entered for “%s”, “%s”, is not in the pad list of the app. Its size and its limits are therefore not known.
+agblist_unknown_pad_action;Listeden bir ped seç.;Choose a pad from the list.
+agblist_unknown_kind_msg;“%s” aksesuarının türünü uygulama tanımıyor. Aksesuar bu yüzden dişli trenine girmiyor.;The app does not know the kind of the accessory “%s”. It is therefore left out of the gear train.
+agblist_unknown_kind_action;Satırı sil ve aksesuarı listeden yeniden ekle.;Delete the row and add the accessory from the list again.
+agblist_electric_msg;“%s” dişlilerle dönmez, kendi elektrik motoru vardır. Dişli kutusu durduğunda da çalışması gerekir.;“%s” is not driven by gears, it has an electric motor of its own. It must also work when the gearbox stands still.
+agblist_electric_action;Bir şey yapman gerekmez. Uygulama bu pompayı dişli trenine katmaz.;You do not need to do anything. The app leaves this pump out of the gear train.
+agblist_no_engine_speed_msg;“%s” için yalnız devir oranı biliniyor. Motorun ve pervanenin devri bilinmeden devri bulunamaz.;For “%s” only the speed ratio is known. Its speed cannot be found without the speeds of the engine and the propeller.
+agblist_no_engine_speed_action;Motor ve görev sayfasında motorun çıkış devrini ve pervanenin devrini gir. Sonra Hesapla düğmesine bas.;Enter the output speed of the engine and the speed of the propeller on the Engine and mission page. Then press Calculate.
+agblist_no_data_msg;“%s” için devir ve tork bilinmiyor. Aksesuar bu yüzden dişli trenine girmiyor.;The speed and the torque of “%s” are not known. It is therefore left out of the gear train.
+agblist_no_data_action;Devrini ve torkunu gir. İkisi de aksesuarın kataloğunda yazar. Bilmiyorsan bir standart ped seç, uygulama pedin sınır değerlerini kullanır.;Enter its speed and its torque. The catalogue of the accessory gives both. If you do not know them, choose a standard pad, and the app uses the limits of the pad.
+agblist_no_speed_msg;“%s” için devir bilinmiyor. Aksesuar bu yüzden dişli trenine girmiyor.;The speed of “%s” is not known. It is therefore left out of the gear train.
+agblist_no_speed_action;Devir aralığını gir. Aksesuarın kataloğunda yazar. Bilmiyorsan bir standart ped seç, uygulama pedin devrini kullanır.;Enter its speed range. The catalogue of the accessory gives it. If you do not know it, choose a standard pad, and the app uses the speed of the pad.
+agblist_no_torque_msg;“%s” için tork bilinmiyor. Aksesuar bu yüzden dişli trenine girmiyor.;The torque of “%s” is not known. It is therefore left out of the gear train.
+agblist_no_torque_action;Torkunu ya da gücünü gir. Aksesuarın kataloğunda yazar. Bilmiyorsan bir standart ped seç, uygulama pedin torkunu kullanır.;Enter its torque or its power. The catalogue of the accessory gives it. If you do not know it, choose a standard pad, and the app uses the torque of the pad.
+agblist_pump_power_msg;“%s” için tork verilmedi. Uygulama torku yağlama hesabındaki pompa gücünden buldu: %s kW güç, %s rpm devirde %s N·m eder.;No torque is given for “%s”. The app found it from the pump power of the lubrication calculation: %s kW at %s rpm makes %s N·m.
+agblist_pump_power_action;Bir şey yapman gerekmez. Pompanı biliyorsan kendi torkunu gir.;You do not need to do anything. If you know your pump, enter its own torque.
+agblist_pad_unrated_msg;“%s” için seçilen %s pedinin sınır değerleri herkese açık değil. Pedin bu yükü taşıyıp taşımadığı kontrol edilmedi.;The limits of the pad chosen for “%s”, %s, are not public. Whether the pad carries this load was not checked.
+agblist_pad_unrated_action;Pedin sınırlarını aksesuarın üreticisinden öğren ya da sınırları bilinen bir ped seç.;Ask the maker of the accessory for the limits of the pad, or choose a pad whose limits are known.
+agblist_old_pad_msg;“%s” için seçilen %s pedinin standardı artık yürürlükte değil. Bu pede uyan yeni bir aksesuar bulmak zor olabilir.;The standard of the pad chosen for “%s”, %s, is no longer in force. A new accessory that fits this pad may be hard to find.
+agblist_old_pad_action;Elindeki aksesuar bu pede uyuyorsa bir şey yapman gerekmez. Yeni bir aksesuar seçeceksen MS ile başlayan bir ped seç.;If the accessory you have fits this pad, you do not need to do anything. If you still have to choose one, take a pad that starts with MS.
+agblist_over_torque_msg;“%s” %s N·m tork istiyor. Seçilen %s pedi sürekli en çok %s N·m taşır.;“%s” needs a torque of %s N·m. The chosen pad %s carries at most %s N·m continuously.
+agblist_over_power_msg;“%s” %s kW güç istiyor. Seçilen %s pedi en çok %s kW taşır.;“%s” needs a power of %s kW. The chosen pad %s carries at most %s kW.
+agblist_over_moment_msg;“%s” pedi %s N·m momentle aşağı çekiyor. Seçilen %s pedi en çok %s N·m sarkma momenti taşır.;“%s” pulls on its pad with a moment of %s N·m. The chosen pad %s carries an overhung moment of at most %s N·m.
+agblist_over_mass_msg;“%s” %s kg geliyor. Seçilen %s pedi en çok %s kg taşır.;“%s” has a mass of %s kg. The chosen pad %s carries at most %s kg.
+agblist_larger_pad_action;Daha büyük bir ped seç. Bu yükü taşıyan en küçük standart ped %s.;Choose a larger pad. The smallest standard pad that carries this load is %s.
+agblist_no_pad_fits_action;Listedeki standart pedlerin hiçbiri bu yükü taşımıyor. Pedin ölçüsünü aksesuarın üreticisinden al.;None of the standard pads in the list carries this load. Check with the maker of the accessory which pad it needs.
+agblist_no_pad_msg;Şu aksesuarların pedi bilinmiyor: %s. Ped, aksesuarın cıvatalandığı yüzeydir. Ölçüsü bilinmeden yerleşim kesin olmaz.;The pads of these accessories are not known: %s. A pad is the face an accessory bolts to. Without its size the layout is not certain.
+agblist_no_pad_action;Ped sütununda birer ped seç. Yükü taşıyan en küçük standart pedler şunlar: %s.;Choose a pad for each in the Pad column. The smallest standard pads that carry the loads are: %s.
+agblist_no_pad_some_action;Ped sütununda birer ped seç. Yükü taşıyan en küçük standart pedler şunlar: %s. Diğerlerine uyan standart ped yok, ölçüyü üreticiden al.;Choose a pad for each in the Pad column. The smallest standard pads that carry the loads are: %s. No standard pad fits the others, so get their size from the maker.
+agblist_not_checked;Bilinmeyen sarkma momentleri ve kütleler kontrol edilmedi.;Overhung moments and masses that are not known were not checked.
+agblist_empty_msg;Bu motorun aksesuar listesi yayımlanmamış, liste bu yüzden boş geliyor. Aksesuar yoksa aksesuar dişli kutusu tasarlanmaz.;No accessory list is published for this engine, so the list is empty. Without accessories no accessory gearbox is designed.
+agblist_empty_action;Bir aksesuar türü ve bir standart ped seçerek başla. Kütüphanedeki motorların listeleri sana örnek olur.;Start by choosing a kind of accessory and a standard pad. The lists of the engines in the library are examples.
+agblist_other_engine_msg;Şu aksesuarların değerleri başka bir motordan kalmış: %s. Bu motor için doğru olmayabilirler.;The values of these accessories are left from another engine: %s. They may be wrong for this engine.
+agblist_other_engine_action;Listeyi bu motorun değerleriyle yeniden yükle ya da bu satırları sil.;Enter the values of this engine again, or remove these rows.
+agblist_family_msg;Listedeki değerler %s için yayımlandı. Senin motorun bununla birebir aynı olmayabilir.;The values in the list were published for %s. Your engine may not be exactly the same.
+agblist_family_action;Kendi motorunun belgesi varsa değerleri onunla karşılaştır.;If you have the document of your own engine, compare the values with it.
+agblist_no_governor_msg;Listede pervane regülatörü yok. Regülatör pervanenin devrini sabit tutar, onsuz pervane aşırı hızlanabilir.;The list has no propeller governor. The governor keeps the propeller speed constant, and without it the propeller can run too fast.
+agblist_no_governor_action;Pervanen kendi regülatörünü taşıyorsa bir şey yapman gerekmez. Taşımıyorsa listeye bir pervane regülatörü ekle.;If your propeller has a governor of its own, you do not need to do anything. If not, add a propeller governor to the list.
+agblist_engine_oil_msg;Listede dişli kutusuna yağ gönderen bir pompa yok. Motorun kendi yağ pompası var, kutuyu o besleyebilir.;The list has no pump that sends oil to the gearbox. The engine has an oil pump of its own, which can feed it.
+agblist_engine_oil_action;Dişli kutusu yağını motordan alıyorsa bir şey yapman gerekmez. Almıyorsa listeye bir yağ pompası ekle.;If the gearbox gets its oil from the engine, you do not need to do anything. If not, add an oil pump to the list.
+agblist_no_oil_pump_msg;Listede yağ pompası yok. Dişliler ve rulmanlar yağsız kalırsa kısa sürede bozulur.;The list has no oil pump. Gears and bearings without oil fail within a short time.
+agblist_no_oil_pump_action;Listeye bir yağ pompası ekle. Yağ motordan geliyorsa bir şey yapman gerekmez.;Add an oil pump to the list. If the oil comes from the engine, ignore this warning.
+agblist_starter_msg;“%s” dişli kutusuna bağlanmış. Bu motorda pervane ile gaz üreteci ayrı döner. Marş burada yalnız pervaneyi çevirir, motor çalışmaz.;“%s” is connected to the gearbox. In this engine the propeller and the gas generator turn apart. From here the starter turns only the propeller, and the engine does not start.
+agblist_starter_action;Bu satırın “Kullan” kutusunu boş bırak. Marş motoru, motorun kendi dişli kutusuna bağlanır.;Remove the tick from this row. The starter belongs on the gearbox of the engine itself.
+agblist_starter_check_msg;“%s” dişli kutusuna bağlanmış. Bu, yalnız pervane ile kompresör aynı mille dönüyorsa çalışır.;“%s” is connected to the gearbox. This works only if the propeller and the compressor turn on one shaft.
+agblist_starter_check_action;Motorun tek milli mi, kontrol et. Gaz üreteci ayrı dönüyorsa bu satırın seçimini kaldır.;Check whether your engine has a single shaft. If its gas generator turns apart, clear the selection of this row.

@@ -1,0 +1,189 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running BladePageTest
+.........
+================================================================================
+Verification failed in BladePageTest/testScriptOfTheBlade.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\tests\BladePageTest.m (BladePageTest.testScriptOfTheBlade) at 153
+================================================================================
+
+================================================================================
+Error occurred in BladePageTest/testScriptOfTheBlade and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:structRefFromNonStruct'
+    --------------
+    Error Details:
+    --------------
+    Dot indexing is not supported for variables of this type.
+    
+    Error in gbd.cad.vbs.materialList (line 7)
+    value = [[M.rho]', [M.E]', [M.nu]', [M.alpha]', [M.Rp02]'];
+    
+    Error in gbd.cad.writeMaterials (line 32)
+    gbd.io.writeAtomic(at{1}, gbd.cad.vbs.materialList(M));
+    
+    Error in gbd.cad.writeJob (line 109)
+    gbd.cad.writeMaterials(P, J.user, opts.lang);
+    
+    Error in BladePageTest/testScriptOfTheBlade (line 166)
+                J = gbd.cad.writeJob(P, root, struct('staging', fullfile(root, 'stage'), 'lang', 'en'));
+================================================================================
+. 
+================================================================================
+Error occurred in BladePageTest/testPageWritesTheScript and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:structRefFromNonStruct'
+    --------------
+    Error Details:
+    --------------
+    Dot indexing is not supported for variables of this type.
+    
+    Error in gbd.cad.vbs.materialList (line 7)
+    value = [[M.rho]', [M.E]', [M.nu]', [M.alpha]', [M.Rp02]'];
+    
+    Error in gbd.cad.writeMaterials (line 32)
+    gbd.io.writeAtomic(at{1}, gbd.cad.vbs.materialList(M));
+    
+    Error in gbd.cad.writeJob (line 109)
+    gbd.cad.writeMaterials(P, J.user, opts.lang);
+    
+    Error in gbd.tools.CalcPage/exportCad (line 442)
+                job = gbd.cad.writeJob(P.Out.cad(), root, struct('lang', language(P.Ctx)));
+    
+    Error in BladePageTest/testPageWritesTheScript (line 185)
+                folder = P.exportCad(root);
+================================================================================
+.
+Done BladePageTest
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    ====================================================================================
+     BladePageTest/testScriptOfTheBlade       X         X       Failed by verification.
+                                                                Errored.
+    ------------------------------------------------------------------------------------
+     BladePageTest/testPageWritesTheScript    X         X       Errored.
+@t BladePageTest/testRowsFitTogether;9.7
+@t BladePageTest/testAccuracyStandsInTheTable;5.0
+@t BladePageTest/testPropellersOfTheTests;0.6
+@t BladePageTest/testWarningBesideNacaPoints;2.5
+@t BladePageTest/testWidthIsThatOfRealBlades;1.5
+@t BladePageTest/testMissingFlightsAreAskedFor;0.1
+@t BladePageTest/testInputsFromTheDesign;61.7
+@t BladePageTest/testPartFromItsSections;2.9
+@t BladePageTest/testSolidMetalBladeWeighsAsCalculated;1.8
+@t BladePageTest/testScriptOfTheBlade;3.8
+@t BladePageTest/testPageWritesTheScript;15.4
+@t BladePageTest;3.1
+
+@@ BladePageTest: passed 9 failed 2 incomplete 2 (108 s)
+Running CadScriptTest
+.......... .......... .......... .......... ..........
+.......... .......... ..........
+Done CadScriptTest
+__________
+
+@t CadScriptTest/testTextsStandAsTheyAreRead;0.1
+@t CadScriptTest/testScriptHostReadsTextsAndTable;1.4
+@t CadScriptTest/testTableIsOneRowALine;0.2
+@t CadScriptTest/testNumbersUseDotUnderTurkishLocale;0.5
+@t CadScriptTest/testRibIsDrawnInItsOwnPlane;6.1
+@t CadScriptTest/testPathsAreClosedAndTrue;2.4
+@t CadScriptTest/testToothSpaceHasSplineFlanks;0.1
+@t CadScriptTest/testHelicalSpaceStartsOnItsHelix;0.2
+@t CadScriptTest/testCutterStaysOffTheShaft;0.1
+@t CadScriptTest/testCutsAcrossARadius;0.4
+@t CadScriptTest/testScriptsArePlain(plan=kinds);1.1
+@t CadScriptTest/testScriptsArePlain(plan=edited);0.6
+@t CadScriptTest/testScriptsArePlain(plan=M0);8.2
+@t CadScriptTest/testScriptsArePlain(plan=M1);3.1
+@t CadScriptTest/testScriptsArePlain(plan=M2);9.2
+@t CadScriptTest/testScriptsArePlain(plan=M3);88.2
+@t CadScriptTest/testScriptsArePlain(plan=M4);1.8
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=kinds);0.6
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=edited);0.5
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=M0);1.2
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=M1);2.2
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=M2);1.5
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=M3);1.7
+@t CadScriptTest/testEveryPlannedFeatureCreatedOnceByName(plan=M4);0.8
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=kinds);0.3
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=edited);0.3
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=M0);0.5
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=M1);0.9
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=M2);0.5
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=M3);0.8
+@t CadScriptTest/testEveryPlannedReferenceCreatedOnce(plan=M4);0.5
+@t CadScriptTest/testEveryStepIsChecked(plan=kinds);0.2
+@t CadScriptTest/testEveryStepIsChecked(plan=edited);0.2
+@t CadScriptTest/testEveryStepIsChecked(plan=M0);0.3
+@t CadScriptTest/testEveryStepIsChecked(plan=M1);0.6
+@t CadScriptTest/testEveryStepIsChecked(plan=M2);0.4
+@t CadScriptTest/testEveryStepIsChecked(plan=M3);0.6
+@t CadScriptTest/testEveryStepIsChecked(plan=M4);0.3
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=kinds);0.8
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=edited);0.6
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=M0);1.4
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=M1);2.4
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=M2);1.8
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=M3);2.0
+@t CadScriptTest/testScriptsCarryNoAbsolutePath(plan=M4);1.3
+@t CadScriptTest/testNeverStartsCatia;0.8
+@t CadScriptTest/testUnknownFeatureRefused;0.1
+@t CadScriptTest/testFileAlertsGoBack;0.2
+@t CadScriptTest/testNoCloseWithoutSavedGuard;0.0
+@t CadScriptTest/testUnfinishedPartIsPutAway;0.6
+@t CadScriptTest/testNearlyStraightCornerHasNoArc;0.1
+@t CadScriptTest/testSaveMovesTheFileAndCloses;0.1
+@t CadScriptTest/testErrorOfASaveThatHasWritten;0.1
+@t CadScriptTest/testChangedDocumentStaysOpen;0.3
+@t CadScriptTest/testExistingFileIsKept;0.1
+@t CadScriptTest/testScriptOfABuiltPartLeavesItsReport;0.8
+@t CadScriptTest/testScriptWithoutCatiaSaysSo;0.9
+@t CadScriptTest/testNonAsciiUserFolderUsesAsciiStaging;0.7
+@t CadScriptTest/testNeverOverwrites;2.0
+@t CadScriptTest/testStagingNotAsciiRefused;0.1
+@t CadScriptTest/testCollectMovesResultsIntoTurkishFolders;0.8
+@t CadScriptTest/testStagingRebuiltFromTheUserFolder;1.2
+@t CadScriptTest/testStageClearedOnlyWhenTheUserHasEverything;0.8
+@t CadScriptTest/testManifestRoundTrip(plan=kinds);0.8
+@t CadScriptTest/testManifestRoundTrip(plan=edited);0.5
+@t CadScriptTest/testManifestRoundTrip(plan=M0);1.6
+@t CadScriptTest/testManifestRoundTrip(plan=M1);2.7
+@t CadScriptTest/testManifestRoundTrip(plan=M2);2.1
+@t CadScriptTest/testManifestRoundTrip(plan=M3);2.2
+@t CadScriptTest/testManifestRoundTrip(plan=M4);1.3
+@t CadScriptTest/testHowToTextBothLanguages;0.8
+@t CadScriptTest/testRunAllBatUsesStagingAndCopiesBack;0.7
+@t CadScriptTest/testRunAllBatFromATurkishFolder;5.0
+@t CadScriptTest/testRunJobStopsWithoutCatia;1.1
+@t CadScriptTest/testRunJobRunsInOrder;2.0
+@t CadScriptTest/testRunJobGoesOnAfterAFailedPart;1.8
+@t CadScriptTest/testRunJobGoesOnWithoutAScriptThatIsGone;1.8
+@t CadScriptTest/testAScriptThatCannotBeReadCountsAsGone;1.0
+@t CadScriptTest/testRunJobStopsWithoutTheLibrary;0.9
+@t CadScriptTest/testRunJobStops;4.1
+@t CadScriptTest;1.5
+
+@@ CadScriptTest: passed 80 failed 0 incomplete 0 (191 s)
+@@ total: passed 89 failed 2 incomplete 2
+@@ failed: BladePageTest/testScriptOfTheBlade
+@@ failed: BladePageTest/testPageWritesTheScript

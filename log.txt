@@ -1,0 +1,12 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+           1           1        1024         768
+
+s
+           1           1        1920        1080
+
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer\ci_out\book_tr.xlsx
+     1
+
+     3
+

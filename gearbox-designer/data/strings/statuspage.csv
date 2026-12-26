@@ -1,0 +1,106 @@
+id;tr;en
+statuspage_part_gears;Dişliler;Gears
+statuspage_part_planets;Planet rulmanları;Planet bearings
+statuspage_part_carrier;Planet taşıyıcı;Planet carrier
+statuspage_part_shafts;Miller;Shafts
+statuspage_part_bearings;Ana rulmanlar;Main bearings
+statuspage_part_housing;Gövde;Housing
+statuspage_part_oil;Yağ sistemi;Oil system
+statuspage_part_agb;Aksesuar dişli kutusu;Accessory gearbox
+statuspage_part_whole;Bütün dişli kutusu;Whole gearbox
+statuspage_step_size;Boyut;Size
+statuspage_step_strength;Dayanım;Strength
+statuspage_step_fea;FEA;FEA
+statuspage_step_material;Malzeme ve ısıl işlem;Material and heat treatment
+statuspage_step_drawing;Tolerans ve resim;Tolerances and drawing
+statuspage_step_catia;CATIA;CATIA
+statuspage_state_done;Tamam;Done
+statuspage_state_finding;Uygun değil;Failed
+statuspage_state_uncertain;Değerlendirilemedi;Not evaluated
+statuspage_state_todo;Yapılmadı;Not done yet
+statuspage_state_again;Yeniden doğrula;Verify again
+statuspage_state_none;–;–
+statuspage_lead;Tasarımın her parçası için hangi adımın bittiğini ve sırada ne olduğunu gösterir.;Shows for each part of the design which steps are finished and what comes next.
+statuspage_lead_click;Uygulama bu tabloyu kendi kayıtlarından doldurur. Bir hücreye tıklarsan ilgili sayfa açılır.;The app fills this table from its own records. A click on a cell opens the page concerned.
+statuspage_empty;Önce bir tasarım hesapla. Tablo o tasarımın parçalarını gösterir.;Calculate a design first. The table shows the parts of that design.
+statuspage_open_engine;Motor ve görev sayfasını aç;Open the page Engine and mission
+statuspage_sum_all;Bütün adımlar tamam.;Every step is done.
+statuspage_sum_done;%s adımın %s tanesi tamam.;Of %s steps, done: %s.
+statuspage_sum_again;%s adımı yeniden doğrula.;Steps to verify again: %s.
+statuspage_sum_finding;%s adım uygun değil.;Steps that failed: %s.
+statuspage_sum_uncertain;%s adım değerlendirilemedi.;Steps not evaluated: %s.
+statuspage_sum_todo;%s adım daha yapılmadı.;Steps not done yet: %s.
+statuspage_next;Sırada ne var?;What comes next?
+statuspage_next_none;Yapılacak bir adım kalmadı.;There is no step left to do.
+statuspage_go;%s sayfasını aç;Open the page %s
+statuspage_col_part;Parça;Part
+statuspage_col_step;Adım;Step
+statuspage_col_state;Durum;State
+statuspage_col_why;Neden;Reason
+statuspage_col_do;Ne yapmalı?;What to do
+statuspage_do_calc;Motor ve görev sayfasında Hesapla düğmesine bas.;Press Calculate on the page Engine and mission.
+statuspage_do_fast;Tam denetim sayfasında Hızlı kontrolü başlat düğmesine bas.;Press Start the quick check on the page Full check.
+statuspage_do_final;Tam denetim sayfasında Ayrıntılı kontrolü başlat düğmesine bas.;Press Start the detailed check on the page Full check.
+statuspage_do_conditions;Uygun olmayan koşulları ve çarelerini Tam denetim sayfasında gör.;See the conditions that are not met and their remedies on the page Full check.
+statuspage_do_fea;FEA sonuçları sayfasında Eksik analizlerin hepsini hesapla düğmesine bas.;Press Calculate all missing analyses on the page FEA results.
+statuspage_do_housing;Gövde ve planetler sayfasında Gövdeyi boyutlandır düğmesine bas.;Press Size the housing on the page Housing and planets.
+statuspage_do_materials;Malzemeler sayfasında bu parça için başka bir malzeme seç.;Choose another material for this part on the page Materials.
+statuspage_do_heat;Uygun olmayan ısıl işlemi Isıl işlem sayfasında gör.;See the heat treatment that failed on the page Heat treatment.
+statuspage_do_dfm;Uygun olmayan ölçüyü İmalat uygunluğu sayfasında gör.;See the size that failed on the page Manufacturability.
+statuspage_do_edit;Parça düzenleyici sayfasında bu parçayı güçlendir.;Make this part stronger on the page Part editor.
+statuspage_do_draw;Teknik resimler sayfasında Resim betiklerini yaz düğmesine bas, sonra betikleri CATIA'da çalıştır.;Press Write the drawing scripts on the page Drawings, then run the scripts in CATIA.
+statuspage_do_catia;Parça modelleri sayfasının CATIA'da kur sekmesinde CATIA'da çalıştır düğmesine bas.;Press Run in CATIA on the tab Build in CATIA of the page Part models.
+statuspage_do_box;Aksesuar dişli kutusu sayfasında Aksesuar kutusunu hesapla düğmesine bas.;Press Calculate the accessory gearbox on the page Accessory gearbox.
+statuspage_why_material;Bu adımdan sonra malzeme değişti: %s.;The material changed after this step: %s.
+statuspage_why_inputs;Bu adımdan sonra şu girdiler değişti: %s.;These inputs changed after this step: %s.
+statuspage_why_design;Bu adımdan sonra listeden başka bir tasarım seçildi.;Another design of the list was chosen after this step.
+statuspage_why_edit;Bu adımdan sonra bir parça düzenlendi.;A part was edited after this step.
+statuspage_why_housing;Bu adımdan sonra gövdenin veya planet taşıyıcının ölçüleri değişti.;The sizes of the housing or of the planet carrier changed after this step.
+statuspage_why_box;Bu adımdan sonra aksesuar dişli kutusu değişti.;The accessory gearbox changed after this step.
+statuspage_why_else;Bu adımın sonucu şimdiki tasarımın sonucu değil.;The result of this step is not that of the present design.
+statuspage_why_weaker;Düzenlediğin parça hesaplanan parçadan daha zayıf: %s.;The part you edited is weaker than the calculated one: %s.
+statuspage_more;ve %s girdi daha;and %s more
+statuspage_no_step;Bu parça için böyle bir adım yok.;This part has no such step.
+statuspage_no_planets;Bu düzende planet kademesi yok.;This arrangement has no planetary stage.
+statuspage_size_done;Boyutları tasarım hesabı buldu.;The design calculation found the sizes.
+statuspage_size_housing;Gövdenin duvarları daha yüklere göre boyutlandırılmadı.;The walls of the housing are not sized for the loads yet.
+statuspage_size_bearings;Rulman seçimi, gövde boyutlandırıldıktan sonra değişti.;The bearings were chosen anew after the housing was sized.
+statuspage_size_carrier;Planet taşıyıcının plakaları daha yüklere göre boyutlandırılmadı.;The plates of the planet carrier are not sized for the loads yet.
+statuspage_size_loads;Ölçüleri yükler altında bulundu.;The sizes were found under the loads.
+statuspage_size_no_box;Aksesuar dişli kutusu isteğe bağlıdır, bu tasarım için hesaplanmadı.;The accessory gearbox is optional and was not calculated for this design.
+statuspage_size_box;Aksesuar dişli kutusu bu tasarım için hesaplandı.;The accessory gearbox was calculated for this design.
+statuspage_size_box_none;Koşulları sağlayan bir aksesuar dişli kutusu bulunamadı.;No accessory gearbox that meets the conditions was found.
+statuspage_fea_no_values;Bu analizin yüklerinden biri tasarımda yok.;One of the loads of this analysis is missing in the design.
+statuspage_fea_wait;Bu parçanın analizleri aranıyor.;The analyses of this part are being looked up.
+statuspage_state_wait;…;…
+statuspage_fea_todo;Bu parçanın analizi daha hesaplanmadı.;The analysis of this part is not calculated yet.
+statuspage_fea_part;%s / %s analiz hazır.;%s of %s analyses are ready.
+statuspage_fea_done;Hesaplanan %s analizin hepsi uygun.;Every analysis calculated passed (%s).
+statuspage_fea_open;Analizlerden biri değerlendirilemedi.;One of the analyses could not be evaluated.
+statuspage_material_old;Bu sonuç malzeme kaydı tutmayan eski bir hesaptan geliyor.;This result comes from an old calculation without a record of the materials.
+statuspage_material_bad;Seçilen malzeme bu parça için uygun değil: %s.;The material chosen is not suitable for this part: %s.
+statuspage_material_done;Malzeme bu parça için uygun: %s.;The material is suitable for this part: %s.
+statuspage_drawing_todo;Bu parçanın resmi daha yazılmadı.;The drawing of this part is not written yet.
+statuspage_drawing_written;Resmin betiği hazır, ama CATIA daha çizmedi.;The script of the drawing is ready, but CATIA has not drawn it yet.
+statuspage_drawing_done;Çizilen %s resim plana uyuyor.;Every drawing made agrees with the plan (%s).
+statuspage_drawing_differs;Çizilen %s resim plandan farklı.;Drawings that differ from the plan: %s.
+statuspage_drawing_open;Çizilen %s resim planla karşılaştırılamadı.;Drawings that could not be compared with the plan: %s.
+statuspage_catia_todo;Bu parça CATIA'da daha kurulmadı.;This part is not built in CATIA yet.
+statuspage_catia_written;Betikler hazır, ama CATIA daha kurmadı.;The scripts are ready, but CATIA has not built it yet.
+statuspage_catia_done;Kurulan %s model plana uyuyor.;Every model built agrees with the plan (%s).
+statuspage_catia_differs;Kurulan %s model plandan farklı.;Models that differ from the plan: %s.
+statuspage_catia_open;Kurulan %s model planla karşılaştırılamadı.;Models that could not be compared with the plan: %s.
+statuspage_check_todo;Bu tasarım daha kontrol edilmedi.;This design is not checked yet.
+statuspage_check_later;Hızlı kontrolde %s koşul sağlandı, %s koşul ayrıntılı kontrolü bekliyor.;The quick check is met (%s), the detailed check has some left (%s).
+statuspage_check_all_later;%s koşul ayrıntılı kontrolü bekliyor.;Conditions that wait for the detailed check: %s.
+statuspage_check_bad;%s koşul sağlanmadı: %s.;Conditions that are not met: %s (%s).
+statuspage_check_open;%s koşul değerlendirilemedi, ilki: %s.;Some conditions could not be evaluated (%s), first %s.
+statuspage_check_stopped;Kontrol yarıda kaldı.;The check was stopped half-way.
+statuspage_check_done;Bu parçanın %s koşulunun hepsi sağlandı.;Every condition of this part is met (%s).
+statuspage_check_nothing;Tam denetim bu parça için bir koşul değerlendirmedi.;The full check evaluated no condition of this part.
+statuspage_doc_purpose;Tasarımın parçalarını ve her adımın durumunu gösterir.;Shows the parts of the design and the state of each step.
+statuspage_doc_title;Parçaların durumu;Status of the parts
+statuspage_doc_note;Her satır bir parçayı, her sütun bir adımı gösterir. Tabloyu uygulamanın kayıtları doldurdu.;Each row is a part and each column a step. The records of the app filled the table.
+statuspage_doc_list;Bitmemiş adımlar;Unfinished steps
+statuspage_doc_list_note;Her satır neden bitmediğini ve ne yapman gerektiğini söyler.;Each row says why the step is not finished and what to do.
+statuspage_link;Parçaların durumunu aç;Open the status of the parts

@@ -1,0 +1,2 @@
+Bu bilgisayarda ANSYS Mechanical APDL ya da onunla gelen Python bulunamadı. Gerekli olan 2023 R1 ya da daha yeni bir sürüm.
+Klasörü Ansys olan başka bir bilgisayara taşıyabilirsin. Orada klasörün tamamı gerekir.

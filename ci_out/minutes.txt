@@ -1,0 +1,107 @@
+machine: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, 4 cores, 16,379 MB
+07:44:20 free 10,771 MB commit left 14,856 MB | 1320:197MB:2s:32th 10184:2MB:0s:6th | windows 0: 0 MB  s
+07:45:20 free 8,514 MB commit left 11,634 MB | 1320:1,559MB:57s:93th 3316:1,829MB:57s:88th 10184:2MB:0s:3th | windows 0: 0 MB  s
+07:46:20 free 7,517 MB commit left 10,515 MB | 1320:1,794MB:92s:113th 3316:2,053MB:132s:86th 10184:2MB:0s:3th | windows 6: 753 MB 44 s
+07:47:20 free 7,958 MB commit left 10,117 MB | 1320:1,835MB:116s:109th 3316:2,076MB:198s:76th 10184:2MB:0s:3th | windows 7: 1,034 MB 90 s
+07:48:20 free 7,547 MB commit left 8,268 MB | 1320:1,862MB:127s:107th 3316:4,109MB:272s:75th 10184:2MB:0s:3th | windows 7: 849 MB 144 s
+07:49:20 free 9,227 MB commit left 9,789 MB | 1320:1,951MB:149s:111th 3316:2,108MB:333s:74th 10184:2MB:0s:4th | windows 7: 1,391 MB 194 s
+07:50:20 free 6,766 MB commit left 6,817 MB | 1320:1,992MB:187s:111th 3316:5,642MB:394s:77th 10184:2MB:0s:4th | windows 6: 826 MB 32 s
+07:51:20 free 9,260 MB commit left 9,748 MB | 1320:2,010MB:216s:116th 3316:3,065MB:457s:74th 10184:2MB:0s:3th | windows 6: 476 MB 17 s
+07:52:20 free 8,698 MB commit left 8,335 MB | 1320:2,020MB:229s:115th 3316:3,984MB:521s:75th 10184:2MB:0s:3th | windows 6: 994 MB 72 s
+07:53:20 free 10,614 MB commit left 11,008 MB | 1320:2,298MB:303s:115th 3316:2,182MB:584s:72th 10184:2MB:0s:3th | windows 0: 0 MB  s
+07:54:20 free 8,448 MB commit left 8,912 MB | 1320:2,544MB:421s:117th 3316:4,258MB:645s:72th 10184:2MB:0s:5th | windows 0: 0 MB  s
+07:55:20 free 7,064 MB commit left 7,258 MB | 1320:2,713MB:525s:114th 3316:6,114MB:705s:74th 10184:2MB:0s:5th | windows 0: 0 MB  s
+07:56:21 free 6,063 MB commit left 6,264 MB | 1320:2,802MB:560s:117th 3316:6,960MB:759s:72th 10184:2MB:0s:3th | windows 6: 832 MB 47 s
+07:57:21 free 9,451 MB commit left 10,636 MB | 1320:2,807MB:576s:116th 3316:2,425MB:821s:76th 10184:2MB:0s:3th | windows 6: 952 MB 95 s
+07:58:21 free 9,833 MB commit left 11,409 MB | 1320:2,904MB:622s:114th 3316:2,603MB:889s:72th 10184:2MB:0s:3th | windows 0: 0 MB  s
+07:59:21 free 7,255 MB commit left 8,077 MB | 1320:3,035MB:681s:113th 3316:5,808MB:957s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:00:21 free 7,114 MB commit left 7,569 MB | 1320:3,045MB:709s:117th 3316:5,938MB:1,014s:72th 10184:2MB:0s:3th | windows 6: 360 MB 8 s
+08:01:21 free 9,910 MB commit left 10,382 MB | 1320:3,066MB:727s:116th 3316:2,855MB:1,090s:73th 10184:2MB:0s:3th | windows 6: 710 MB 68 s
+08:02:21 free 8,876 MB commit left 9,682 MB | 1320:3,078MB:761s:117th 3316:3,123MB:1,174s:73th 10184:2MB:0s:3th | windows 6: 1,155 MB 36 s
+08:03:22 free 8,059 MB commit left 8,445 MB | 1320:3,084MB:786s:118th 3316:4,833MB:1,265s:74th 10184:2MB:0s:3th | windows 6: 703 MB 26 s
+08:04:22 free 7,645 MB commit left 7,892 MB | 1320:3,084MB:802s:116th 3316:5,799MB:1,323s:71th 10184:2MB:0s:3th | windows 6: 496 MB 16 s
+08:05:22 free 9,572 MB commit left 10,590 MB | 1320:3,080MB:820s:114th 3316:4,008MB:1,390s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:06:22 free 9,065 MB commit left 10,239 MB | 1320:3,125MB:871s:118th 3316:3,972MB:1,463s:73th 10184:2MB:0s:3th | windows 6: 332 MB 6 s
+08:07:22 free 7,130 MB commit left 7,931 MB | 1320:3,147MB:904s:117th 3316:5,787MB:1,536s:74th 10184:2MB:0s:3th | windows 6: 763 MB 31 s
+08:08:22 free 6,505 MB commit left 7,410 MB | 1320:3,141MB:989s:114th 3316:7,154MB:1,595s:74th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:09:22 free 7,249 MB commit left 7,743 MB | 1320:3,350MB:1,092s:114th 3316:6,614MB:1,654s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:10:22 free 9,355 MB commit left 10,558 MB | 1320:3,437MB:1,189s:112th 3316:4,365MB:1,707s:71th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:11:22 free 6,143 MB commit left 7,671 MB | 1320:3,735MB:1,294s:113th 3316:6,970MB:1,770s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:12:22 free 7,994 MB commit left 9,169 MB | 1320:3,497MB:1,393s:114th 3316:5,714MB:1,837s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:13:22 free 7,418 MB commit left 8,151 MB | 1320:3,543MB:1,492s:114th 3316:6,988MB:1,896s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:14:23 free 5,900 MB commit left 6,157 MB | 1320:3,597MB:1,557s:114th 3316:8,416MB:1,956s:73th 10184:2MB:0s:3th | windows 6: 1,085 MB 33 s
+08:15:23 free 9,044 MB commit left 11,199 MB | 1320:3,835MB:1,611s:111th 3316:4,243MB:2,002s:72th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:16:23 free 8,184 MB commit left 10,425 MB | 1320:3,949MB:1,693s:111th 3316:5,183MB:2,065s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:17:23 free 8,993 MB commit left 10,956 MB | 1320:3,953MB:1,789s:109th 3316:4,368MB:2,126s:71th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:18:23 free 6,881 MB commit left 8,495 MB | 1320:3,963MB:1,881s:115th 3316:6,524MB:2,189s:73th 10184:2MB:0s:3th | windows 6: 288 MB 5 s
+08:19:23 free 8,579 MB commit left 10,504 MB | 1320:4,047MB:1,926s:113th 3316:4,726MB:2,251s:72th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:20:23 free 8,544 MB commit left 10,657 MB | 1320:4,339MB:2,011s:112th 3316:4,289MB:2,311s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:21:23 free 8,815 MB commit left 11,213 MB | 1320:4,077MB:2,100s:114th 3316:3,985MB:2,390s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:22:23 free 8,818 MB commit left 11,133 MB | 1320:4,032MB:2,197s:113th 3316:4,117MB:2,497s:74th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:23:23 free 6,190 MB commit left 7,529 MB | 1320:4,032MB:2,298s:111th 3316:7,722MB:2,572s:74th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:24:24 free 8,038 MB commit left 10,094 MB | 1320:4,048MB:2,353s:115th 3316:4,106MB:2,637s:73th 10184:2MB:0s:3th | windows 6: 1,006 MB 42 s
+08:25:24 free 9,045 MB commit left 10,737 MB | 1320:4,059MB:2,443s:116th 3316:4,107MB:2,705s:72th 10184:2MB:0s:3th | windows 6: 349 MB 23 s
+08:26:24 free 7,636 MB commit left 8,823 MB | 1320:4,098MB:2,495s:115th 3316:5,275MB:2,766s:73th 10184:2MB:0s:3th | windows 6: 1,059 MB 60 s
+08:27:24 free 9,170 MB commit left 10,981 MB | 1320:4,130MB:2,598s:112th 3316:4,157MB:2,826s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:28:24 free 9,053 MB commit left 10,961 MB | 1320:4,142MB:2,705s:112th 3316:4,175MB:2,889s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:29:24 free 8,459 MB commit left 10,424 MB | 1320:4,158MB:2,760s:118th 3316:4,167MB:2,947s:72th 10184:2MB:0s:3th | windows 6: 500 MB 15 s
+08:30:24 free 9,021 MB commit left 10,669 MB | 1320:4,151MB:2,777s:118th 3316:4,160MB:3,008s:73th 10184:2MB:0s:3th | windows 6: 283 MB 4 s
+08:31:24 free 8,869 MB commit left 10,116 MB | 1320:4,143MB:2,791s:117th 3316:4,125MB:3,069s:74th 10184:2MB:0s:3th | windows 4: 855 MB 35 s
+08:32:24 free 9,063 MB commit left 10,298 MB | 1320:4,160MB:2,813s:118th 3316:4,161MB:3,138s:74th 10184:2MB:0s:3th | windows 6: 629 MB 40 s
+08:33:24 free 7,632 MB commit left 9,502 MB | 1320:4,188MB:2,859s:117th 3316:5,135MB:3,212s:75th 10184:2MB:0s:3th | windows 6: 421 MB 16 s
+08:34:24 free 9,025 MB commit left 10,796 MB | 1320:4,196MB:2,920s:114th 3316:4,285MB:3,272s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:35:24 free 8,522 MB commit left 10,668 MB | 1320:4,326MB:2,987s:117th 3316:4,285MB:3,342s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:36:24 free 7,726 MB commit left 9,690 MB | 1320:5,178MB:3,078s:112th 3316:4,410MB:3,404s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:37:24 free 7,882 MB commit left 9,644 MB | 1320:5,260MB:3,178s:114th 3316:4,371MB:3,469s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:38:24 free 4,842 MB commit left 3,552 MB | 1320:5,369MB:3,295s:114th 3316:10,352MB:3,531s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:39:25 free 9,214 MB commit left 9,864 MB | 1320:5,373MB:3,377s:114th 3316:4,358MB:3,589s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:40:25 free 7,457 MB commit left 7,576 MB | 1320:5,765MB:3,440s:112th 3316:6,672MB:3,650s:73th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:41:25 free 8,366 MB commit left 9,712 MB | 1320:5,436MB:3,522s:114th 3316:4,879MB:3,706s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:42:25 free 7,639 MB commit left 8,556 MB | 1320:5,469MB:3,605s:113th 3316:5,950MB:3,763s:74th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:43:25 free 7,950 MB commit left 10,176 MB | 1320:5,541MB:3,695s:114th 3316:4,378MB:3,825s:81th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:44:25 free 7,742 MB commit left 9,979 MB | 1320:5,576MB:3,771s:114th 3316:4,547MB:3,922s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:45:25 free 7,986 MB commit left 9,795 MB | 1320:5,629MB:3,858s:114th 3316:4,682MB:4,023s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:46:25 free 7,257 MB commit left 9,690 MB | 1320:5,674MB:3,935s:116th 3316:4,745MB:4,122s:74th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:47:25 free 7,019 MB commit left 9,285 MB | 1320:6,008MB:3,999s:114th 3316:4,927MB:4,224s:75th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:48:25 free 7,204 MB commit left 9,301 MB | 1320:5,879MB:4,070s:114th 3316:4,937MB:4,322s:74th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:49:26 free 5,614 MB commit left 8,296 MB | 1320:6,465MB:4,141s:113th 3316:5,348MB:4,373s:94th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:50:26 free 5,823 MB commit left 8,345 MB | 1320:6,329MB:4,212s:114th 3316:5,431MB:4,442s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:51:26 free 5,236 MB commit left 8,201 MB | 1320:6,393MB:4,319s:114th 3316:5,531MB:4,520s:97th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:52:26 free 5,493 MB commit left 8,062 MB | 1320:6,430MB:4,415s:113th 3316:5,630MB:4,624s:97th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:53:26 free 6,315 MB commit left 7,986 MB | 1320:6,491MB:4,481s:114th 3316:5,645MB:4,725s:95th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:54:26 free 6,922 MB commit left 8,338 MB | 1320:6,482MB:4,570s:114th 3316:5,655MB:4,813s:96th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:55:26 free 7,247 MB commit left 8,561 MB | 1320:6,478MB:4,633s:115th 3316:5,660MB:4,921s:95th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:56:26 free 7,497 MB commit left 8,774 MB | 1320:6,476MB:4,700s:113th 3316:5,663MB:5,013s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:57:26 free 7,084 MB commit left 8,883 MB | 1320:6,485MB:4,765s:114th 3316:5,689MB:5,083s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:58:26 free 6,879 MB commit left 8,768 MB | 1320:6,583MB:4,858s:113th 3316:5,706MB:5,159s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+08:59:26 free 6,412 MB commit left 8,548 MB | 1320:6,690MB:4,939s:112th 3316:5,821MB:5,244s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:00:27 free 5,795 MB commit left 7,915 MB | 1320:6,660MB:5,003s:114th 3316:6,480MB:5,351s:97th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:01:27 free 6,664 MB commit left 7,955 MB | 1320:6,661MB:5,081s:114th 3316:6,436MB:5,442s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:02:27 free 7,826 MB commit left 8,186 MB | 1320:6,663MB:5,146s:113th 3316:6,448MB:5,502s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:03:27 free 8,804 MB commit left 9,282 MB | 1320:6,690MB:5,212s:114th 3316:6,448MB:5,564s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:04:27 free 8,951 MB commit left 9,443 MB | 1320:6,844MB:5,305s:114th 3316:6,448MB:5,623s:94th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:05:27 free 9,330 MB commit left 10,036 MB | 1320:6,825MB:5,375s:113th 3316:6,448MB:5,683s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:06:27 free 7,989 MB commit left 10,402 MB | 1320:6,761MB:5,451s:114th 3316:6,466MB:5,746s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:07:27 free 6,935 MB commit left 10,426 MB | 1320:6,706MB:5,553s:114th 3316:6,522MB:5,831s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:08:27 free 6,550 MB commit left 10,466 MB | 1320:6,712MB:5,635s:113th 3316:6,474MB:5,933s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:09:27 free 6,790 MB commit left 10,462 MB | 1320:6,712MB:5,707s:113th 3316:6,479MB:6,038s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:10:27 free 7,287 MB commit left 10,454 MB | 1320:6,713MB:5,773s:114th 3316:6,485MB:6,139s:94th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:11:27 free 7,418 MB commit left 10,441 MB | 1320:6,712MB:5,852s:114th 3316:6,496MB:6,241s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:12:28 free 7,497 MB commit left 10,438 MB | 1320:6,714MB:5,931s:110th 3316:6,498MB:6,334s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:13:28 free 7,341 MB commit left 10,422 MB | 1320:6,723MB:6,010s:110th 3316:6,499MB:6,422s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:14:28 free 7,487 MB commit left 10,420 MB | 1320:6,727MB:6,110s:109th 3316:6,500MB:6,508s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:15:28 free 7,349 MB commit left 10,423 MB | 1320:6,728MB:6,206s:109th 3316:6,500MB:6,594s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:16:28 free 7,812 MB commit left 10,421 MB | 1320:6,728MB:6,307s:110th 3316:6,501MB:6,677s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:17:28 free 6,548 MB commit left 9,958 MB | 1320:7,191MB:6,396s:110th 3316:6,502MB:6,767s:94th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:18:28 free 6,846 MB commit left 9,964 MB | 1320:7,187MB:6,490s:108th 3316:6,502MB:6,850s:91th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:19:28 free 6,595 MB commit left 9,883 MB | 1320:7,267MB:6,574s:110th 3316:6,503MB:6,922s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:20:28 free 6,812 MB commit left 9,720 MB | 1320:7,237MB:6,645s:110th 3316:6,694MB:6,997s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:21:28 free 6,548 MB commit left 9,455 MB | 1320:7,224MB:6,720s:109th 3316:6,967MB:7,081s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:22:28 free 5,988 MB commit left 9,439 MB | 1320:7,239MB:6,821s:110th 3316:6,968MB:7,159s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:23:28 free 5,548 MB commit left 10,440 MB | 1320:7,248MB:6,899s:110th 3316:5,971MB:7,212s:95th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:24:28 free 5,408 MB commit left 10,393 MB | 1320:7,236MB:6,979s:108th 3316:6,017MB:7,291s:91th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:25:29 free 5,351 MB commit left 10,294 MB | 1320:7,257MB:7,055s:110th 3316:6,119MB:7,388s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:26:29 free 6,484 MB commit left 10,264 MB | 1320:7,233MB:7,118s:111th 3316:6,151MB:7,485s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:27:29 free 7,800 MB commit left 10,224 MB | 1320:7,232MB:7,189s:109th 3316:6,193MB:7,591s:94th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:28:29 free 7,363 MB commit left 10,257 MB | 1320:7,232MB:7,253s:108th 3316:6,159MB:7,679s:92th 10184:2MB:0s:3th | windows 0: 0 MB  s
+09:29:29 free 7,492 MB commit left 10,259 MB | 1320:7,230MB:7,320s:110th 3316:6,160MB:7,754s:93th 10184:2MB:0s:3th | windows 0: 0 MB  s

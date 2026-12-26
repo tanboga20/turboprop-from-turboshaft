@@ -1,0 +1,1 @@
+ANSYS is solving the stress and the natural frequencies of the blade. It takes about 1 minute. Do not close this window.

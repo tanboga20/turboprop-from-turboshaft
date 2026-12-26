@@ -1,0 +1,3 @@
+ANSYS did not finish the solution, so there is no table. The error lines of ANSYS are below.
+Without lines below, the memory of the computer may have been too small. Close other programs and try again.
+

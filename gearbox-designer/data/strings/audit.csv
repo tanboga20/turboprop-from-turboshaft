@@ -1,0 +1,126 @@
+id;tr;en
+audit_disclaimer;Bu sayfa bir ön tasarım aracıdır, uçuşa elverişlilik belgesi vermez. Belge için yetkili kurumun istediği deneyler ve hesaplar gerekir.;This page helps in a preliminary design, it gives no airworthiness approval. An approval needs the tests and calculations the authority asks for.
+audit_group_static;Statik dayanım;Static strength
+audit_group_fatigue;Yorulma;Fatigue
+audit_group_flank;Diş yüzeyi;Tooth flank
+audit_group_bearing;Rulman;Bearings
+audit_group_oil;Yağ;Oil
+audit_group_heat;Sıcaklık;Temperature
+audit_group_stiffness;Rijitlik;Stiffness
+audit_group_speed;Devir ve titreşim;Speed and vibration
+audit_group_transient;Kısa süreli olaylar;Short events
+audit_group_joint;Bağlantı ve geçme;Joints and fits
+audit_group_life;Ömür ve verim;Life and efficiency
+audit_group_making;Üretim ve montaj;Production and assembly
+audit_group_special;Özel durumlar;Special cases
+audit_group_accessory;Aksesuar dişli kutusu;Accessory gearbox
+audit_origin_rule;Yönetmelik;Regulation
+audit_origin_published;Yayın;Publication
+audit_origin_standard;Standart;Standard
+audit_origin_material;Malzeme;Material
+audit_origin_input;Girilen değer;The value entered
+audit_origin_assumption;Uygulamanın varsayımı;Assumption of the app
+audit_origin_company;Şirketin değeri;Value of the company
+audit_own_source;Bu projede girilen değer;The value entered in this project
+audit_own_limit;Bu projede girilen sınır;The limit entered in this project
+audit_no_design;Kontrol için bir tasarım gerekir. Önce Hesapla’ya bas.;The check needs a design. Press Calculate first.
+audit_part_whole;Bütün dişli kutusu;The whole gearbox
+audit_check_layout;Yerleşim;Layout
+audit_check_overhaul;İlk büyük bakıma kadar geçen süre;Time to the first overhaul
+audit_check_efficiency;Verim, azami sürekli güçte;Efficiency at the maximum continuous power
+audit_check_shaft_slope;Rulmanlardaki en büyük eğim;Largest slope at the bearings
+audit_check_prop_whirl;Pervanenin yalpalamasıyla kritik devir;Critical speed with the tilting of the propeller
+audit_check_prop_whirl_back;Ters yönlü yörünge dönmesinin devir aralığına uzaklığı;Distance of the backward whirl from the speed range
+audit_check_teeth_tilted;Eğiklikten sonra kalan emniyet katsayısı / istenen;Safety factor left after the tilt / required
+audit_check_housing_vibration;Gövdenin titreşime karşı emniyet katsayısı;Safety factor of the housing against vibration
+audit_check_mesh_vibration;Kavrama frekansında gövdenin dayandığı ivme;Acceleration the housing stands at the mesh frequency
+audit_reason_later;Bu kontrol sonlu elemanlar ya da sıcaklık hesabı ister. Ayrıntılı kontrolle birlikte çalışır.;This check needs finite elements or the temperature calculation. It runs with the detailed check.
+audit_reason_absent;Uygulama bunu henüz hesaplamıyor.;The app does not calculate this yet.
+audit_reason_error;“%s” sayfasının hesabı bir hatayla durdu: %s;The calculation of the page “%s” stopped on an error: %s
+audit_reason_stopped;Kontrol durduruldu, sıra buna gelmedi.;The check was stopped before its turn.
+audit_reason_part;Bu tasarımda bunun uygulandığı bir parça yok.;This design has no part it applies to.
+audit_reason_missing_check;“%s” sayfası bu sonucu vermedi.;The page “%s” did not give this result.
+audit_reason_need;Bu sonuca güvenilemez. %s: %s;This result cannot be trusted. %s: %s
+audit_reason_rough;Sayı yaklaşıktır, çünkü hesabın kendi kontrolü uygun değil.;The number is approximate, as a check of the calculation itself failed.
+audit_reason_company;Bir sınır girilmedi. Değer gösterilir, yargılanmaz.;No limit was entered. The value is shown and not judged.
+audit_reason_worst;Bu değer en kötü durum içindir ve sınırı aşıyor. Orta değeri ayrıntılı kontrol hesaplar.;This value is for the worst case and breaks the limit. The detailed check calculates the middle value.
+audit_reason_no_value;Hesap bir sonuç vermedi.;The calculation gave no result.
+audit_reason_no_liner;Bu tasarımda çelik gömlek yok.;This design has no steel liners.
+audit_reason_no_ring;Bu tasarımda halka dişli yok.;This design has no ring gear.
+audit_reason_no_planets;Bu tasarımda planet dişli yok.;This design has no planet gears.
+audit_reason_agb;Aksesuar dişli kutusu bu tasarım için hesaplanmadı. Kendi sayfasında hesaplanır.;The accessory gearbox was not calculated for this design. It is calculated on its own page.
+audit_reason_estimate;Bu bir tahmindir: eğim başka bir tasarımın gövde hesabından alındı.;This is an estimate: the slope was taken from the housing calculation of another design.
+audit_reason_teeth_crowned;%s: planetlerin dişlerine %s µm bombe verilir, yani uçları biraz inceltilir. Yük dağılımı katsayısı o zaman %s olur, tasarım %s varsaydı. Geriye kalan çukurlaşma emniyet katsayısı %s, en az %s olmalı. Diş dibi emniyet katsayısı %s, en az %s olmalı.;%s: the teeth of the planets get a crown of %s µm, so their ends are a little thinner. The load distribution factor then becomes %s, the design assumed %s. The pitting safety factor left is %s and must be at least %s. The tooth root safety factor is %s and must be at least %s.
+audit_reason_teeth_helix;%s: eğiklik %s µm. Taşlarken dişin doğrultusu bu kadar düzeltilir ve yük yeniden eşit dağılır. Çukurlaşma emniyet katsayısı %s, en az %s olmalı. Diş dibi emniyet katsayısı %s, en az %s olmalı.;%s: the tilt is %s µm. Grinding corrects the direction of the teeth by this much, and the load spreads evenly again. The pitting safety factor is %s and must be at least %s. The tooth root safety factor is %s and must be at least %s.
+audit_reason_teeth_tilted;%s: yük dağılımı katsayısı %s oluyor, tasarım %s varsaydı. Geriye kalan çukurlaşma emniyet katsayısı %s, en az %s olmalı. Diş dibi emniyet katsayısı %s, en az %s olmalı.;%s: the load distribution factor becomes %s, the design assumed %s. The pitting safety factor left is %s and must be at least %s. The tooth root safety factor is %s and must be at least %s.
+audit_reason_mesh_vibration;%s: %s Hz. Gövde bu frekansta %s g ivmeye dayanır. Motor testinde ölçülen ivmeyi bununla karşılaştır.;%s: %s Hz. The housing stands %s g at this frequency. Compare the acceleration measured in the engine test with it.
+audit_reason_housing_near;Rezonans dışlanamıyor. Gövdeyi sarsan: %s, %s Hz. Gövdenin %s. doğal frekansı %s Hz.;A resonance cannot be ruled out. Excitation: %s, %s Hz. Natural frequency %s of the housing is %s Hz.
+audit_reason_housing_away;Gövdenin doğal frekansları, onu sarsan frekanslardan en az %%%s uzakta.;The natural frequencies of the housing are at least %s %% away from the excitations.
+audit_reason_housing_steady;Gövdedeki sürekli gerilme %s MPa. Bu tek başına fazla ve titreşime pay bırakmıyor. Önce gövdeyi güçlendir.;The steady stress in the housing is %s MPa. This alone is too much and leaves nothing for a vibration. Strengthen the housing first.
+audit_reason_housing_stands;İzin verilen en büyük titreşimde gövdede en çok %s MPa değişken gerilme olur. Sürekli gerilme %s MPa. Gövde bu ikisine birlikte dayanır. Gerçek titreşim ancak motor testinde ölçülür. Hızı %s mm/s değerini geçmemeli.;With the largest vibration allowed, the alternating stress in the housing is at most %s MPa. The steady stress is %s MPa. The housing stands both together. Only the engine test measures the real vibration. Its velocity must not exceed %s mm/s.
+audit_reason_housing_unsure;Teslim testinde izin verilen en büyük titreşim gövdede en çok %s MPa değişken gerilme yapar. Sürekli gerilme %s MPa. Gövdenin bu ikisine birlikte dayandığı gösterilemiyor.;The largest vibration the acceptance test allows causes an alternating stress of at most %s MPa in the housing. The steady stress is %s MPa. It cannot be shown that the housing stands both together.
+audit_reason_housing_test_mm;Motor testinde %s Hz’deki titreşim gidiş geliş en çok %s mm olabilir. Teslim testinin genel sınırı orada %s mm. Diğer frekanslarda titreşim hızı en çok %s mm/s olabilir.;In the engine test the vibration at %s Hz may be at most %s mm peak to peak. The general limit of the acceptance test is %s mm there. At other frequencies the vibration velocity may be at most %s mm/s.
+audit_reason_housing_test_g;Motor testinde %s Hz’deki titreşim en çok %s g olabilir. Teslim testinin genel sınırı orada %s g. Diğer frekanslarda titreşim hızı en çok %s mm/s olabilir.;In the engine test the vibration at %s Hz may be at most %s g. The general limit of the acceptance test is %s g there. At other frequencies the vibration velocity may be at most %s mm/s.
+audit_reason_housing_open;Motor bundan az titreşiyorsa gövde dayanır. Bu sonuç tasarımın kullanılmasını engellemez.;If the engine vibrates less than this, the housing stands it. This result does not rule out the design.
+audit_reason_housing_weak;Tasarımın kullanılmasını bu satır değil, gövdenin yorulma koşulu engeller.;Not this row but the fatigue condition of the housing rules out the design.
+audit_reason_prop_whirl_back;Ters yönlü yörünge dönmesi (backward whirl) %s rpm devirde oluşur. Pervane %s rpm ile döner, sürekli en çok %s rpm. Rulmanların yatakları her yönde eşit rijitse bir dengesizlik onu doğurmaz.;The backward whirl lies at %s rpm. The propeller turns at %s rpm, and at most at %s rpm continuously. An unbalance does not excite this whirl if the bearing seats are equally stiff in every direction.
+audit_reason_prop_data;Pervanenin kütlesi ya da atalet momenti bilinmiyor.;The mass or the moment of inertia of the propeller is not known.
+audit_reason_housing_unsized;Bu tasarımın gövdesi daha boyutlandırılmadı. Hesap, boyutlandırmadan önceki duvar kalınlıklarıyla yapıldı. “%s” sayfası duvarları yüklere göre boyutlandırır. Sonra bu kontrolü yeniden çalıştır.;The housing of this design is not sized yet. The calculation took the wall thicknesses from before the sizing. The page “%s” sizes the walls for the loads. Then run this check again.
+audit_reason_sun_mesh;Uygulama gövde esneyince güneş ile planet arasındaki eğikliği henüz hesaplamıyor.;The app does not yet calculate the tilt between sun and planets when the housing bends.
+audit_much_inside;sınıra %%%s var;%s %% inside the limit
+audit_much_below;sınırın %%%s altında;%s %% below the limit
+audit_much_above;sınırın %%%s üstünde;%s %% above the limit
+audit_much_inside_unit;sınıra %s%s var;%s%s inside the limit
+audit_much_below_unit;sınırın %s%s altında;%s%s below the limit
+audit_much_above_unit;sınırın %s%s üstünde;%s%s above the limit
+audit_check_gear_modes;Rezonansta yorulmaya karşı emniyet;Safety against fatigue in resonance
+audit_reason_gear_above;En düşük doğal frekans %s Hz. Dişler en çok %s Hz ile iter. Dişli bu yüzden rezonansa girmez.;The lowest natural frequency is %s Hz. The teeth push at up to %s Hz. The gear therefore does not come into resonance.
+audit_reason_gear_away;En yakın rezonans %s Hz. Hız aralığından uzaklığı %%%s.;The nearest resonance is at %s Hz. It is %s %% away from the speed range.
+audit_reason_gear_pass;En zorlayıcı rezonans, hız anma devrinin %%%s kadarıyken oluşur. Dişli orada %s titreşir, frekans %s Hz. En kötü tahminle yorulmaya karşı emniyet %s, en az %s olmalı.;The most demanding resonance comes at %s %% of the rated speed. The gear vibrates there in %s, at %s Hz. In the worst case the safety against fatigue is %s and has to be at least %s.
+audit_reason_gear_finding;Dişli gövdesi, hız anma devrinin %%%s kadarıyken zararlı bir rezonansa girebilir. Orada %s titreşir, frekans %s Hz. En olası tahminle bile yorulmaya karşı emniyet %s, en az %s olmalı.;The gear body can come into a harmful resonance at %s %% of the rated speed. It vibrates there in %s, at %s Hz. Even in the most likely case the safety against fatigue is %s and has to be at least %s.
+audit_reason_gear_unsure;Hız anma devrinin %%%s kadarıyken zararlı bir rezonans dışlanamıyor. Dişli orada %s titreşir, frekans %s Hz. En kötü tahminle yorulmaya karşı emniyet %s, en az %s olmalı. En olası tahminle emniyet %s.;A harmful resonance at %s %% of the rated speed cannot be ruled out. The gear vibrates there in %s, at %s Hz. In the worst case the safety against fatigue is %s and has to be at least %s. In the most likely case it is %s.
+audit_reason_gear_near;Hız aralığının hemen yanında zararlı bir rezonans dışlanamıyor. Yeri, anma devrinin %%%s noktası. Dişli orada %s titreşir, frekans %s Hz. En kötü tahminle yorulmaya karşı emniyet %s, en az %s olmalı. En olası tahminle emniyet %s. Uzaklık %%10’dan küçük. Hesap bu kadar yakında kesin sonuç vermez.;Just beside the speed range a harmful resonance cannot be ruled out. It lies at %s %% of the rated speed. The gear vibrates there in %s, at %s Hz. In the worst case the safety against fatigue is %s and has to be at least %s. In the most likely case it is %s. The distance is less than 10 %%. The calculation cannot decide so close.
+audit_reason_gear_damping;Çalışan dişlinin sönümü bilinmiyor. Ölçülen sönüm oranı en az %%%s ise yakındaki rezonansların hiçbiri zarar vermez.;The damping of the running gear is not known. If the measured damping ratio is at least %s %%, none of the resonances nearby does harm.
+audit_reason_gear_undamped;Sönüm bu rezonansı zararsız yapamaz.;Damping cannot make this resonance harmless.
+audit_reason_gear_advice_rim;Güvenli ölçü: jant %s mm yerine en az %s mm olsun. Bu, toplam %s kg ekler.;A safe size: the rim goes from %s mm to at least %s mm. This adds %s kg in total.
+audit_reason_gear_advice_planet;Güvenli ölçü: jant %s mm yerine en az %s mm olsun. Bu, toplam %s kg ekler. Planetin deliği küçülür. Rulmanının yetip yetmediği denemede belli olur.;A safe size: the rim goes from %s mm to at least %s mm. This adds %s kg in total. The bore of the planet gets smaller. The trial shows whether its bearing still lasts.
+audit_reason_gear_advice_web;Güvenli ölçü: perde %s mm yerine en az %s mm olsun. Bu, toplam %s kg ekler.;A safe size: the web goes from %s mm to at least %s mm. This adds %s kg in total.
+audit_reason_gear_advice_cone;Güvenli ölçü: perde göbekte %s mm yerine en az %s mm olsun. Bu, toplam %s kg ekler.;A safe size: the web goes from %s mm to at least %s mm at the hub. This adds %s kg in total.
+audit_reason_gear_advice_ring;Güvenli yol: jantın altına kesiti %s mm² olan bir sönüm halkası takılsın. Bu, toplam %s kg ekler.;A safe way: a damping ring of %s mm² section under the rim. This adds %s kg in total.
+audit_reason_gear_advice_teeth;Güvenli seçim: %s yerine %s diş olsun. O zaman eş dişli de yeniden hesaplanır.;A safe choice: go from %s to %s teeth. The mating gear is then calculated again too.
+audit_gear_try;Bu değişikliği dene;Try this change
+audit_gear_all_head;Tasarımın bütün dişlileri.;All gears of the design.
+audit_gear_all_note;Emniyet en kötü tahminle hesaplanır ve en az %s olmalı.;The safety is for the worst case and has to be at least %s.
+audit_gear_all_advice;En hafif öneri;Lightest remedy
+audit_gear_form_head;Başka kalınlıklarla dene.;Try other thicknesses.
+audit_gear_form_advised;Alanlarda önerilen kalınlıklar yazıyor, istersen değiştir.;The fields hold the advised thicknesses. Change them if you like.
+audit_gear_form_present;Alanlarda bugünkü kalınlıklar yazıyor.;The fields hold the present thicknesses.
+audit_gear_form_planet_rim_m;Planet jantı;Rim of the planets
+audit_gear_form_ring_rim_m;Halka jantı;Rim of the ring gear
+audit_gear_form_web_ratio;Perde;Web
+audit_gear_form_module;× modül;× module
+audit_gear_form_width;× diş genişliği;× face width
+audit_gear_form_now;Şimdi %s.;Now %s.
+audit_gear_form_hint;Uygulama önce aynı dişlerle dener. Olmazsa yeni bir dişli kutusu arar ve nedenini yazar. Yeni tasarımı da kontrol eder. Sonra iki tasarımı yan yana gösterir. Bu, tam kontrol kadar sürer. Karar verene kadar eski tasarım geçerli kalır. Sönüm halkası, konik perde ve diş sayısı bu alanlarla denenmez.;The app first tries the same teeth. If that fails, it searches for another gearbox and says why. It checks the new design too. Then it shows the two designs side by side. This takes as long as the full check. The old design holds until you decide. A damping ring, a conical web and the number of teeth cannot be tried with these fields.
+audit_reason_gear_more;Diğer seçenekler ayrıntıda yazar.;The other choices are in the details.
+audit_reason_gear_no_cure;Denenen kalınlıkların ve diş sayılarının hiçbiri yetmiyor.;None of the thicknesses and numbers of teeth that were tried is enough.
+audit_gear_waves;%s çaplı dalgayla;a wave with %s nodal diameters
+audit_gear_waves_1;tek çaplı dalgayla;a wave with one nodal diameter
+audit_gear_waves_0;şemsiye gibi açılıp kapanarak;an umbrella shape
+audit_gear_shape;%s düğüm çaplı dalga;Wave with %s nodal diameters
+audit_gear_shape_1;Tek düğüm çaplı dalga;Wave with one nodal diameter
+audit_gear_shape_0;Şemsiye biçimi, çapsız;Umbrella shape, no diameter
+audit_gear_how;Soldaki resimde + ve − bölgeler ters yönde esner. Sağdaki resimde turuncu çizgi mavi çizgiyi keserse dişli rezonansa girer. Yuvarlak işaret en zorlayıcı kesişmeyi gösterir.;In the left picture the areas marked + and − bend in opposite directions. In the right picture the gear is in resonance where the orange line crosses a blue one. The circle marks the most demanding crossing.
+audit_gear_axis_speed;Hız, anma devrinin yüzdesi;Speed, percent of the rated speed
+audit_gear_axis_frequency;Frekans, kHz;Frequency, kHz
+audit_gear_line_mode;Dişlinin doğal frekansı;Natural frequency
+audit_gear_line_teeth;Dişlerin itme frekansı;Push of the teeth
+audit_gear_line_range;Sürekli hız aralığı;Continuous speeds
+audit_gear_picture;Dişlinin titreşim biçimi ve frekansların hızla değişimi;Shape of the vibration and the frequencies against speed
+audit_gear_cure_web;Kalın perde: perde %s mm yerine en az %s mm olsun. Dişliler toplam %s kg ağırlaşır, emniyet %s olur.;Thicker web: the web goes from %s mm to at least %s mm. The gears get %s kg heavier in total, and the safety becomes %s.
+audit_gear_cure_cone;Konik perde: perde göbekte %s mm yerine %s mm olsun, janta doğru incelsin. Dişliler toplam %s kg ağırlaşır, emniyet %s olur.;Conical web: the web goes from %s mm to %s mm at the hub and gets thinner towards the rim. The gears get %s kg heavier, and the safety becomes %s.
+audit_gear_cure_rim;Kalın jant: diş dibinin arkasındaki jant %s mm yerine en az %s mm olsun. Dişliler toplam %s kg ağırlaşır, emniyet %s olur.;Thicker rim: the rim behind the tooth roots goes from %s mm to at least %s mm. The gears get %s kg heavier in total, and the safety becomes %s.
+audit_gear_cure_planet;Kalın jant: diş dibi ile delik arasındaki jant %s mm yerine en az %s mm olsun. Dişliler toplam %s kg ağırlaşır, emniyet %s olur. Planetin deliği küçülür. Rulmanının yetip yetmediği denemede belli olur.;Thicker rim: the rim between the tooth roots and the bore goes from %s mm to at least %s mm. The gears get %s kg heavier in total, and the safety becomes %s. The bore of the planet gets smaller. The trial shows whether its bearing still lasts.
+audit_gear_cure_ring;Sönüm halkası: jantın altına kesiti %s mm² olan yarık bir halka takılırsa dişliler toplam %s kg ağırlaşır, emniyet %s olur.;Damping ring: with a split ring of %s mm² section under the rim the gears get %s kg heavier, and the safety becomes %s.
+audit_gear_cure_teeth;Başka diş sayısı: %s yerine %s diş olsun. Emniyet %s olur. Çevrim oranı değişir, eş dişliyi de yeniden hesapla.;Another number of teeth: go from %s to %s teeth. The safety becomes %s. The ratio changes, so calculate the mating gear again.
+audit_gear_cure_above;99’dan büyük;more than 99

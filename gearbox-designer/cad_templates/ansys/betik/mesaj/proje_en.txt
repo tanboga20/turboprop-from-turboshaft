@@ -1,0 +1,1 @@
+ANSYS Workbench is making the project and solving the housing. This takes 5 to 20 minutes. Leave this window open.

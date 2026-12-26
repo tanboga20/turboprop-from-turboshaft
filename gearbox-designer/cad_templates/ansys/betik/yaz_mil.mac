@@ -1,0 +1,37 @@
+! yaz_mil.mac - writes the shaft under load K, called by mil.inp and pervane.inp in /POST1
+! MODEL: 1 on bearings that hardly give, 2 on its own bearings, 3 on its own bearings in the housing
+ALLSEL
+CASE=100*MODEL+K
+
+! ---- the force of each bearing on the housing, the slope of the shaft there and the stiffness of the bearing
+*DO,I,1,N_BEAR
+  N1=B_NODE(I)
+  N2=PILOT+I
+  FX_=0
+  FY_=0
+  FZ_=0
+  *IF,B_AXIAL(I),EQ,1,THEN
+    FZ_=K_NOW(I,K)*(UZ(N1)-UZ(N2))
+  *ELSE
+    FX_=K_NOW(I,K)*(UX(N1)-UX(N2))
+    FY_=K_NOW(I,K)*(UY(N1)-UY(N2))
+  *ENDIF
+  *VLEN,1
+  *VWRITE,CASE,I,FX_,FY_,FZ_,ROTX(N1),ROTY(N1),K_NOW(I,K)
+bearing,%I,%I,%.9G,%.9G,%.9G,%.9G,%.9G,%.9G
+*ENDDO
+
+! ---- how far the shaft moves and tilts at the propeller and where it is driven
+*DO,J,1,2
+  N1=N_PROP
+  *IF,J,EQ,2,THEN
+    N1=N_DRIVE
+  *ENDIF
+  *VWRITE,CASE,J,UX(N1),UY(N1),UZ(N1),ROTX(N1),ROTY(N1)
+place,%I,%I,%.9G,%.9G,%.9G,%.9G,%.9G
+*ENDDO
+
+! ---- the torque that the drive takes: zero when the teeth and the air are in balance
+*GET,V,NODE,N_DRIVE,RF,MZ
+*VWRITE,CASE,V
+torque,%I,0,%.9G

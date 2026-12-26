@@ -1,0 +1,5 @@
+Fluent did not start. It wrote nothing for three minutes and was ended.
+Do this, one after the other:
+  1. Open Fluent from the Start menu of Windows. If an error box appears, the trouble is in Ansys: solve it first.
+  2. If Fluent opens as it should, close it and double-click 1_FLUENT.bat again.
+  3. If it still does not start, restart the computer and try once more.

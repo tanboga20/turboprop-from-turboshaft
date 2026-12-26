@@ -1,0 +1,55 @@
+id;tr;en
+storyplainbearing_purpose_1;Kaymalı yatakta bilya ya da makara yoktur. Mili bilya yerine ince bir yağ filmi taşır. Mil döndükçe yağı dar aralığa çeker ve orada basınç oluşur. Bu basınç mili kaldırır.;A plain bearing has no balls or rollers. A thin oil film carries the shaft instead. As the shaft turns, it draws the oil into the narrow gap, and pressure builds up there. This pressure lifts the shaft.
+storyplainbearing_purpose_2;Bu hesap iki soruyu yanıtlar. Yağ filmi, mil ile yatağın birbirine değmesini önleyecek kadar kalın mı? Yatak ne kadar ısınır?;This calculation answers two questions. Is the oil film thick enough to keep the shaft and the bearing apart? How hot does the bearing get?
+storyplainbearing_lead;En ince yerinde yağ filmi %s µm, en az %s µm olmalı.;At its thinnest the oil film is %s µm, and it must be at least %s µm.
+storyplainbearing_lead_good;Yatak yükü taşır.;The bearing carries the load.
+storyplainbearing_lead_hmin;Yağ filmi ince, mil yatağa değebilir.;The oil film is thin, and the shaft can touch the bearing.
+storyplainbearing_lead_pbar;Yatak yetersiz: yük, yatak malzemesi için fazladır.;The bearing is not sufficient: the load is too high for its material.
+storyplainbearing_lead_temperature;Yatak yetersiz: fazla ısınır.;The bearing is not sufficient: it gets too hot.
+storyplainbearing_lead_laminar;Yatak bu devirde hesabın geçerli olduğu aralıkta değil.;At this speed the bearing is outside the range in which the calculation holds.
+storyplainbearing_lead_eps_range;Yük, bu yatağın taşıyabileceğinin üstünde.;The load is above what this bearing can carry.
+storyplainbearing_lead_open;Yağ filmi hesaplanamadı. Nedeni kontrollerin altında yazar.;The oil film could not be calculated. The reason is written under the checks.
+storyplainbearing_1_title;Yük ve hız;The load and the speed
+storyplainbearing_1_text;Ortalama basınç, yükün yatağın iz düşüm alanına bölümüdür. Bu alan çap ile genişliğin çarpımıdır.;The mean pressure is the load divided by the projected area of the bearing. This area is the diameter times the width.
+storyplainbearing_1_speed;Kayma hızı, milin yüzeyi ile yatağın yüzeyi arasındaki hız farkıdır.;The sliding speed is the difference in speed between the surface of the shaft and that of the bearing.
+storyplainbearing_1_omega;Yağı aralığa çeken açısal hız aşağıdadır. Yükün kendisi de dönüyorsa bu hız değişir.;The angular speed that draws the oil into the gap is given below. It changes if the load itself turns too.
+storyplainbearing_2_title;Sıcak yatakta yağ ve boşluk;The oil and the clearance in the hot bearing
+storyplainbearing_2_text;Yağ yatakta ısınır ve incelir. Hesap, giren ve çıkan yağın ortalama sıcaklığıyla yapılır.;The oil warms up in the bearing and gets thinner. The calculation uses the mean temperature of the oil that enters and the oil that leaves.
+storyplainbearing_2_text_convection;Yatağa basınçlı yağ verilmez. Bu yüzden yağın sıcaklığı yatağın sıcaklığına eşit alınır.;No oil is fed under pressure. The oil is therefore taken to be as hot as the bearing.
+storyplainbearing_2_clearance;Yatak boşluğu, mil ile yatak arasındaki aralığın çapa oranıdır. Mil ile yatak ısınınca farklı büyür, bu yüzden boşluk da değişir.;The relative clearance is the gap between shaft and bearing over the diameter. Shaft and bearing grow by different amounts when they warm up, so the clearance changes.
+storyplainbearing_3_title;Yağ filminin kalınlığı;The thickness of the oil film
+storyplainbearing_3_text;Sommerfeld sayısı (So), yükün yağın taşıma gücüne göre büyüklüğünü gösterir. Sayı büyüdükçe mil yatağın dibine yaklaşır.;The Sommerfeld number (So) shows how large the load is against the carrying power of the oil. The larger it is, the closer the shaft comes to the wall.
+storyplainbearing_3_eps;Film içindeki basınç dağılımı sayısal olarak çözülür (Reynolds denklemi). Sonuçtan milin yatak içindeki yeri okunur. Eksen kaçıklığı %s çıkar. Değer 0 ise mil ortadadır, 1 ise duvara değer.;The pressure in the film is solved numerically (the Reynolds equation). The solution gives the place of the shaft in the bearing. The eccentricity is %s. At 0 the shaft is in the middle, at 1 it touches the wall.
+storyplainbearing_3_film;Filmin en ince yeri buradan bulunur.;The thinnest place of the film follows from this.
+storyplainbearing_4_title;Sürtünme;The friction
+storyplainbearing_4_text;Yağın kendi içindeki sürtünmesi güç harcar. Sürtünme katsayısı önce yatak boşluğuna bölünmüş olarak bulunur.;The friction inside the oil uses up power. The friction coefficient is first found divided by the relative clearance.
+storyplainbearing_4_loss;Bu güç ısıya dönüşür.;This power turns into heat.
+storyplainbearing_5_title;Yatak ne kadar ısınır?;How hot the bearing gets
+storyplainbearing_5_text;Isıyı yatağın içinden geçen yağ taşır. Yağın bir bölümünü dönen mil çeker, kalanını besleme basıncı iter.;The oil that flows through the bearing carries the heat away. The turning shaft draws a part of it, and the feed pressure pushes the rest.
+storyplainbearing_5_text_convection;Isı, yatağın dış yüzeyinden havaya geçer.;The heat passes from the outside of the bearing to the air.
+storyplainbearing_5_rise;Yağ bu ısıyı alınca şu kadar ısınır.;Taking up this heat warms the oil by this much.
+storyplainbearing_5_rise_convection;Yatak, çevresindeki havadan şu kadar daha sıcaktır.;The bearing is hotter than the air around it by this much.
+storyplainbearing_dT;yağın yataktaki ısınması;temperature rise of the oil in the bearing
+storyplainbearing_dTair;yatak ile hava arasındaki sıcaklık farkı;temperature difference between bearing and air
+storyplainbearing_5_loop;Yağın koyuluğu sıcaklığa, sıcaklık da sürtünmeye bağlıdır. Bu yüzden hesap birkaç kez yinelenir. Bulunan sıcaklık bir öncekinden en çok 0,01 K farklı olunca durur.;The thickness of the oil depends on the temperature, and the temperature on the friction. The calculation is therefore repeated several times. It stops when the temperature found differs from the one before by at most 0.01 K.
+storyplainbearing_rho;yağın yoğunluğu;density of the oil
+storyplainbearing_6_title;Yağın akışı düzgün mü?;Is the flow of the oil smooth
+storyplainbearing_6_text;Reynolds sayısı (Re) yağın düzgün mü, yoksa girdaplı mı aktığını gösterir. Bu hesap yalnız düzgün akışta geçerlidir.;The Reynolds number (Re) shows whether the oil flows smoothly or in eddies. This calculation holds only for a smooth flow.
+storyplainbearing_6_limit;Akış, şu değerin altında düzgün kalır.;The flow stays smooth below this value.
+storyplainbearing_hmin_pass;Bu hesaba göre mil yatağa değmez.;By this calculation the shaft does not touch the bearing.
+storyplainbearing_hmin_finding;Film, yüzeylerin pürüzünü örtecek kadar kalın değildir. Mil yatağa sürter ve yatak aşınır.;The film is not thick enough to cover the roughness of the surfaces. The shaft rubs on the bearing, and the bearing wears.
+storyplainbearing_hmin_next;Yatağın genişliğini artır. Daha koyu ya da daha soğuk yağ da filmi kalınlaştırır.;Raise the width of the bearing. Thicker or cooler oil also makes the film thicker.
+storyplainbearing_pbar_pass;Ortalama basınç, yatak malzemesinin sınırının altındadır.;The mean pressure is below the limit of the bearing material.
+storyplainbearing_pbar_finding;Ortalama basınç, yatak malzemesinin sınırının üstündedir. Malzeme ezilir ya da yorulur.;The mean pressure is above the limit of the bearing material. The material is crushed or tires.
+storyplainbearing_pbar_next;Yatağın genişliğini artır ya da daha dayanıklı bir yatak malzemesi seç.;Raise the width of the bearing or choose a stronger bearing material.
+storyplainbearing_temperature_pass;Yatak izin verilen sıcaklığın altında kalır.;The bearing stays below the allowed temperature.
+storyplainbearing_temperature_finding;Yatak fazla ısınır. Yağ incelir ve bozulur, yatak malzemesi yumuşar.;The bearing gets too hot. The oil becomes thin and breaks down, and the bearing material softens.
+storyplainbearing_temperature_next;Yağ besleme basıncını artır ya da daha soğuk yağ ver.;Raise the feed pressure of the oil or supply cooler oil.
+storyplainbearing_laminar_pass;Yağ düzgün akar. Hesabın yöntemi geçerlidir.;The oil flows smoothly. The method of the calculation holds.
+storyplainbearing_laminar_finding;Yağ girdaplı akar. Bu hesabın bağıntıları böyle bir akışta geçerli değildir ve gerçek sürtünme daha büyüktür.;The oil flows in eddies. The relations of this calculation do not hold for such a flow, and the real friction is larger.
+storyplainbearing_laminar_next;Yatak boşluğunu ya da devri azalt.;Reduce the clearance or the speed.
+storyplainbearing_eps_pass;Yük, yöntemin hesaplayabildiği aralıktadır.;The load lies in the range the method can calculate.
+storyplainbearing_eps_finding;Mil, yatağın duvarına yöntemin hesaplayabildiğinden daha yakındır. Sonuç güvenilir değildir.;The shaft is closer to the wall than the method can calculate. The result is not reliable.
+storyplainbearing_eps_next;Yükü azalt ya da yatağın genişliğini artır.;Reduce the load or raise the width of the bearing.
+storyplainbearing_limit_1;Hesap, sürekli çalışma içindir. Yatak çalışmaya başlarken ve dururken film yoktur. O anda mil yatağa sürter ve bu ayrıca kontrol edilmelidir.;The calculation is for continuous running. When the bearing starts and stops there is no film. The shaft then rubs on the bearing, and this must be checked separately.
+storyplainbearing_limit_2;Milin yatakta düz durduğu varsayılır. Eğik duran bir milde film, yatağın kenarında çok daha incedir.;The shaft is assumed to sit straight in the bearing. If it sits at an angle, the film is much thinner at the edge of the bearing.

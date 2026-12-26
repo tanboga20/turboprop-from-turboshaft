@@ -1,0 +1,3 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+cad_parts_page;cad.parts;ct7_done;cadpages_select_bearings,cadpages_tab_parts;Parça modelleri sayfası: (1) rulmanları seç, (2) parçaların listesi ve seçili parçanın resmi.;The part models page: (1) select the bearings, (2) the list of the parts and the picture of the chosen part.
+cad_parts_build;cad.parts;ct7_done:cadpages_tab_build;cadpages_check,cadpages_run,cadpages_write;CATIA sekmesi: (1) bağlantıyı kontrol et, (2) parçaları kur, (3) yalnız betikleri yaz.;The CATIA tab: (1) check the connection, (2) build the parts, (3) only write the scripts.

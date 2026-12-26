@@ -1,0 +1,113 @@
+! ------------------------------------------------------------------------------------------------------
+! pervane.inp - calculates the housing with the propeller shaft on its bearings and the turning propeller,
+! started by 4_PERVANE.bat after mil.inp. Lengths in mm, forces in N, moments in N mm, masses in t.
+! ANSYS gets the forces of the teeth and of the propeller. The forces of the bearings of this shaft are its
+! own result. The other shafts are not modelled: their bearings press on the housing with the forces of the
+! app. The numbers come from the folder "veri". The app also gives how a roller bearing presses on its seat,
+! more on the loaded half, as in mapdl.inp: forces in balance on each seat, which change no bearing force.
+! ------------------------------------------------------------------------------------------------------
+/OUTPUT,cozum,txt                     ! what ANSYS writes from here on goes to calisma\cozum.txt
+/NERR,5,99999999
+/PREP7
+/INPUT,'..\veri\ag','cdb'             ! the housing: material, nodes, elements
+FINISH
+/INPUT,'..\veri\sayilar','inp'
+PARRES,CHANGE,yay,parm                ! what mil.inp knows of the shaft, with the stiffness of its bearings
+HOUSE=1
+/PREP7
+*USE,'..\betik\mil_kur.mac'
+
+! ---- a seat follows the mean of its nodes, each with its share of the area. This spreads the force of the
+! ---- bearing evenly over the seat and does not make the housing stiffer. The loads in pervane_yuk_K.mac move
+! ---- it to the loaded half.
+*DO,I,1,N_BEAR
+  *DEL,T,,NOPR
+  *DEL,ON_,,NOPR
+  *DEL,SHARE,,NOPR
+  *DIM,T,ARRAY,B_COUNT(I),2
+  *DIM,ON_,ARRAY,B_COUNT(I)
+  *DIM,SHARE,ARRAY,B_COUNT(I)
+  *VREAD,T(1,1),'..\veri\pervane_yuva_%I%','txt',,JIK,2,B_COUNT(I)
+(F10.0,E16.8)
+  *VFUN,ON_(1),COPY,T(1,1)
+  *VFUN,SHARE(1),COPY,T(1,2)
+  RBE3,PILOT+I,UXYZ,ON_(1),SHARE(1)
+*ENDDO
+
+! ---- the engine mount holds the rim of the housing: without a give, or with a spring against a tilt
+*IF,K_MOUNT,EQ,0,THEN
+  D,HELD,ALL,0
+*ELSE
+  N,PILOT+90,X_MOUNT,Y_MOUNT,Z_MOUNT
+  ET,8,MASS21
+  R,8,1E-12,1E-12,1E-12,1E-9,1E-9,1E-9
+  TYPE,8
+  REAL,8
+  E,PILOT+90
+  ET,9,COMBIN14,,4
+  ET,10,COMBIN14,,5
+  R,7,K_MOUNT
+  REAL,7
+  N,PILOT+91,X_MOUNT,Y_MOUNT,Z_MOUNT
+  TYPE,9
+  E,PILOT+91,PILOT+90
+  TYPE,10
+  E,PILOT+91,PILOT+90
+  D,PILOT+91,ALL,0
+  D,PILOT+90,UX,0,,,,UY,UZ,ROTZ
+  CMSEL,S,HELD
+  NSEL,A,NODE,,PILOT+90
+  CERIG,PILOT+90,ALL,UXYZ
+  ALLSEL
+*ENDIF
+*GET,RHO_,DENS,1,TEMP,0
+MP,DENS,1,0                           ! the loads are those of the app, which has no weight of the housing
+FINISH
+
+! ---- the loads
+/SOLU
+ANTYPE,STATIC
+EQSLV,SPARSE
+OUTRES,ALL,NONE
+OUTRES,NSOL,LAST
+OUTRES,STRS,LAST
+OUTRES,RSOL,LAST
+NSUBST,1,1,1
+KUSE,-1
+*DO,K,1,N_SET
+  *USE,'..\betik\mil_yuk.mac'
+  *DO,I,1,N_BEAR
+    R,20+I,K_NOW(I,K)
+  *ENDDO
+  TIME,K
+  SOLVE
+*ENDDO
+FINISH
+
+/POST1
+/GRAPHICS,FULL
+*CFOPEN,'..\sonuc\pervane','csv',,APPEND
+*GET,N_NODE,NODE,0,COUNT
+*GET,N_ELEM,ELEM,0,COUNT
+*VWRITE,REV,N_NODE,N_ELEM
+model,0,0,%.1F,%.0F,%.0F
+MODEL=3
+*DO,K,1,N_SET
+  SET,K,LAST
+  *USE,'..\betik\yaz_mil.mac'
+  *USE,'..\betik\yaz.mac'
+*ENDDO
+FINISH
+
+! ---- the natural frequencies with the housing, its weight included
+/PREP7
+MP,DENS,1,RHO_
+*DO,I,1,N_BEAR
+  R,20+I,K_NOW(I,N_SET)
+*ENDDO
+FINISH
+*USE,'..\betik\mil_doner.mac'
+*VWRITE
+end,0,0
+*CFCLOS
+/EXIT,NOSAVE

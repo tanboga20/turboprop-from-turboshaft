@@ -1,0 +1,4 @@
+Fluent çözümü bitiremedi. En sık nedenler:
+  - Ansys lisansına ulaşılamadı. Okulun ağına ya da VPN'e bağlan ve yeniden dene.
+  - Bellek yetmedi. Açık programları kapat ya da uygulamada daha kaba bir ağ seç.
+Fluent'in yazdıkları calisma klasöründeki fluent.txt dosyasında. Son satırlar nedeni söyler.

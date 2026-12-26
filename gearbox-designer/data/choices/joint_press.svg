@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.marktip{fill:#1b5ca8;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" fill-rule="evenodd" d="M86 50A40 40 0 1 1 6 50A40 40 0 1 1 86 50ZM71 50A25 25 0 1 1 21 50A25 25 0 1 1 71 50Z"/>
+<path class="h1" fill-rule="evenodd" d="M86 50A40 40 0 1 1 6 50A40 40 0 1 1 86 50ZM71 50A25 25 0 1 1 21 50A25 25 0 1 1 71 50Z"/>
+<path class="cut2" d="M71 50A25 25 0 1 1 21 50A25 25 0 1 1 71 50Z"/>
+<path class="h2" d="M71 50A25 25 0 1 1 21 50A25 25 0 1 1 71 50Z"/>
+<circle class="mark" style="stroke-width:2.6" cx="46" cy="50" r="25"/>
+<path class="mark" d="M79.26 36.22L74.18 38.33"/>
+<path class="marktip" d="M70.48 39.86L74.18 35.73L76.02 40.16Z"/>
+<path class="mark" d="M59.78 16.74L57.67 21.82"/>
+<path class="marktip" d="M56.14 25.52L55.84 19.98L60.27 21.82Z"/>
+<path class="mark" d="M32.22 16.74L34.33 21.82"/>
+<path class="marktip" d="M35.86 25.52L31.73 21.82L36.16 19.98Z"/>
+<path class="mark" d="M12.74 36.22L17.82 38.33"/>
+<path class="marktip" d="M21.52 39.86L15.98 40.16L17.82 35.73Z"/>
+<path class="mark" d="M12.74 63.78L17.82 61.67"/>
+<path class="marktip" d="M21.52 60.14L17.82 64.27L15.98 59.84Z"/>
+<path class="mark" d="M32.22 83.26L34.33 78.18"/>
+<path class="marktip" d="M35.86 74.48L36.16 80.02L31.73 78.18Z"/>
+<path class="mark" d="M59.78 83.26L57.67 78.18"/>
+<path class="marktip" d="M56.14 74.48L60.27 78.18L55.84 80.02Z"/>
+<path class="mark" d="M79.26 63.78L74.18 61.67"/>
+<path class="marktip" d="M70.48 60.14L76.02 59.84L74.18 64.27Z"/>
+<path class="cut" d="M104 10H150V25H104Z"/>
+<path class="h1" d="M104 10H150V25H104Z"/>
+<path class="cut" d="M104 75H150V90H104Z"/>
+<path class="h1" d="M104 75H150V90H104Z"/>
+<rect class="body" x="95" y="25" width="63" height="50"/>
+<path class="mark" style="stroke-width:2.6" d="M104 25L150 25"/>
+<path class="mark" d="M112 14L112 19.5"/>
+<path class="marktip" d="M112 23.5L109.6 18.5L114.4 18.5Z"/>
+<path class="mark" d="M127 14L127 19.5"/>
+<path class="marktip" d="M127 23.5L124.6 18.5L129.4 18.5Z"/>
+<path class="mark" d="M142 14L142 19.5"/>
+<path class="marktip" d="M142 23.5L139.6 18.5L144.4 18.5Z"/>
+<path class="mark" style="stroke-width:2.6" d="M104 75L150 75"/>
+<path class="mark" d="M112 86L112 80.5"/>
+<path class="marktip" d="M112 76.5L114.4 81.5L109.6 81.5Z"/>
+<path class="mark" d="M127 86L127 80.5"/>
+<path class="marktip" d="M127 76.5L129.4 81.5L124.6 81.5Z"/>
+<path class="mark" d="M142 86L142 80.5"/>
+<path class="marktip" d="M142 76.5L144.4 81.5L139.6 81.5Z"/>
+<path class="axis" d="M46 5L46 95"/>
+<path class="axis" d="M2 50L90 50"/>
+<path class="axis" d="M94 50L160 50"/>
+</svg>

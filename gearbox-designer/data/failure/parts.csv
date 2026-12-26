@@ -1,0 +1,14 @@
+id;fits;name_tr;name_en;source_tr;source_en;source_url;read_date
+teeth;all;Dişliler;Gears;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+planets;planetary;Planetlerin yatakları;Bearings of the planets;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+bearings;all;Millerin rulmanları;Bearings of the shafts;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+shafts;all;İç miller;Inner shafts;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+joints;all;Kamalı miller ve kaplinler;Splines and couplings;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+carrier;planetary;Planet taşıyıcı ve pimleri;Planet carrier and its pins;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+prop_shaft;all;Pervane mili ve flanşı;Propeller shaft and its flange;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+housing;all;Gövde;Housing;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+bolts;all;Cıvatalar;Bolts;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+seals;all;Mil contaları;Shaft seals;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+oil;all;Yağ sistemi;Oil system;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;
+pitch;all;Pal açısının kumandası;Control of the blade angle;uygulamanın varsayımı: dişli kutusu regülatörü döndürür ve pervaneye yağ iletir;assumption of the app: the gearbox drives the governor and passes oil to the propeller;;
+chip;all;Talaş dedektörü;Chip detector;uygulamanın varsayımı: parçaların sırası gücün yoluna göredir;assumption of the app: the parts stand in the order of the power flow;;

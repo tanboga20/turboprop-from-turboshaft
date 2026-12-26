@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.marktip{fill:#1b5ca8;stroke:none}</style>
+<path class="body" d="M4 21H16L30 25H46L62 20V44L46 39H30L16 43H4Z"/>
+<path class="thin" d="M10 21L10 43"/>
+<path class="thin" d="M16 21L16 43"/>
+<path class="thin" d="M23 23L23 41"/>
+<path class="thin" d="M30 25L30 39"/>
+<path class="thin" d="M46 25L46 39"/>
+<path class="thin" d="M54 22.5L54 41.5"/>
+<rect class="body" x="62" y="29" width="22" height="6"/>
+<rect class="body" x="106" y="54" width="26" height="8"/>
+<rect class="cut" x="80" y="20" width="32" height="60" rx="3"/>
+<path class="key" d="M133 53C130 40.0 132 22 135.4 22C138.5 22 139 40.0 138 53Z"/>
+<path class="key" d="M133 63C130 76.0 132 94 135.4 94C138.5 94 139 76.0 138 63Z"/>
+<path class="key" d="M130 51.5H138C147 53 150 56 151 58C150 60 147 63 138 64.5H130Z"/>
+<path class="axis" d="M0 32L122 32"/>
+<path class="axis" d="M72 58L159 58"/>
+<path class="mark" d="M96 45L96 37"/>
+<path class="marktip" d="M96 32L98.88 38L93.12 38Z"/>
+<path class="mark" d="M96 45L96 53"/>
+<path class="marktip" d="M96 58L93.12 52L98.88 52Z"/>
+</svg>

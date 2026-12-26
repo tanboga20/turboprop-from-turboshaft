@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h2{stroke:none;fill:url(#h2)}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.out{fill:#8fa1b8;stroke:#1d2733;stroke-width:1.1}.gearlight{fill:#eef2f7;stroke:#1d2733;stroke-width:1.1}</style>
+<defs><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<rect class="key" x="4" y="47.8" width="30.5" height="4.4"/>
+<rect class="key" x="25.5" y="43.5" width="9" height="13"/>
+<path class="cut2" d="M23.5 26.5H36.5V21.5H23.5Z"/>
+<path class="h2" d="M23.5 26.5H36.5V21.5H23.5Z"/>
+<rect class="gearlight" x="25.5" y="26.5" width="9" height="17"/>
+<rect class="out" x="23.5" y="33.6" width="16" height="2.8"/>
+<path class="cut2" d="M23.5 73.5H36.5V78.5H23.5Z"/>
+<path class="h2" d="M23.5 73.5H36.5V78.5H23.5Z"/>
+<rect class="gearlight" x="25.5" y="56.5" width="9" height="17"/>
+<rect class="out" x="23.5" y="63.6" width="16" height="2.8"/>
+<rect class="out" x="36.5" y="33.6" width="4" height="32.8"/>
+<rect class="out" x="38.5" y="47.2" width="9.5" height="5.6"/>
+<rect class="gearlight" x="46" y="47.8" width="25.5" height="4.4"/>
+<rect class="gearlight" x="60.5" y="41.5" width="11" height="17"/>
+<path class="cut2" d="M58.5 19.5H73.5V14.5H58.5Z"/>
+<path class="h2" d="M58.5 19.5H73.5V14.5H58.5Z"/>
+<rect class="gearlight" x="60.5" y="19.5" width="11" height="22"/>
+<rect class="out" x="58.5" y="29.1" width="18" height="2.8"/>
+<path class="cut2" d="M58.5 80.5H73.5V85.5H58.5Z"/>
+<path class="h2" d="M58.5 80.5H73.5V85.5H58.5Z"/>
+<rect class="gearlight" x="60.5" y="58.5" width="11" height="22"/>
+<rect class="out" x="58.5" y="68.1" width="18" height="2.8"/>
+<rect class="out" x="73.5" y="29.1" width="4" height="41.8"/>
+<rect class="out" x="75.5" y="47.2" width="19.5" height="5.6"/>
+<rect class="out" x="95" y="42" width="3.5" height="16"/>
+<path class="axis" d="M0 50L104 50"/>
+<path class="cut2" d="M136.4 33A17.4 17.4 0 1 1 101.6 33A17.4 17.4 0 1 1 136.4 33ZM133.8 33A14.8 14.8 0 1 1 104.2 33A14.8 14.8 0 1 1 133.8 33Z" fill-rule="evenodd"/>
+<circle class="gearlight" cx="119" cy="23.6" r="5.4"/>
+<circle class="gearlight" cx="110.86" cy="37.7" r="5.4"/>
+<circle class="gearlight" cx="127.14" cy="37.7" r="5.4"/>
+<circle class="key" cx="119" cy="33" r="4"/>
+<path class="cut2" d="M157.8 63A20.8 20.8 0 1 1 116.2 63A20.8 20.8 0 1 1 157.8 63ZM154.8 63A17.8 17.8 0 1 1 119.2 63A17.8 17.8 0 1 1 154.8 63Z" fill-rule="evenodd"/>
+<circle class="gearlight" cx="137" cy="51.6" r="6.4"/>
+<circle class="gearlight" cx="127.13" cy="68.7" r="6.4"/>
+<circle class="gearlight" cx="146.87" cy="68.7" r="6.4"/>
+<circle class="gearlight" cx="137" cy="63" r="5"/>
+<path class="axis" d="M105 9.7L151 86.3"/>
+</svg>

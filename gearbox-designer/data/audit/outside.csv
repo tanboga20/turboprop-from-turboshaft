@@ -1,0 +1,39 @@
+check;reason_tr;reason_en
+calc.gearpair:backlash;Toleranslar bu sayfada yoktur. Diş boşluğunu tolerans yığılması kontrol eder.;This page has no tolerances. The tolerance stack-up checks the backlash.
+advanced.torsion:resonance;Bu uzaklığa yalnız çelikleri verilmeyen bir hatta bakılır. Bir tasarımda titreşimin gerilmesi kontrol edilir.;This distance is judged only for a drive train whose steels are not given. In a design the stress of the vibration is checked.
+advanced.torsion:simscape_difference;İkinci yöntem yalnız burulma sayfasında istenirse çalışır.;The second method runs only when it is asked for on the torsion page.
+production.cutplan:fit;Kontrol çubuk stoğu içindir, tasarım için değil.;The check is about the stock of bars, not about the design.
+production.cutplan:minimum;Kontrol çubuk stoğu içindir, tasarım için değil.;The check is about the stock of bars, not about the design.
+production.dfm:thin_ring;İnce halka da yapılabilir. Tezgâhta bütün çevresinden tutulur, imalat uygunluğu sayfası bunu söyler.;A thin ring can be made as well. It is held around its whole circumference, as the page on manufacturability says.
+calc.gdt:size;Kontrol üretilmiş bir parçanın ölçüsünü ister.;The check asks for the measured size of a part that was made.
+calc.gdt:deviation;Kontrol üretilmiş bir parçanın ölçüsünü ister.;The check asks for the measured size of a part that was made.
+cad.parts:mount_unproven;Uygulama bu rulmanı kendisi seçmez. Mesaj yalnız kullanıcının kendi seçimi içindir.;The app never chooses this bearing itself. The message is only for a choice of the user.
+cad.parts:brg_representative;Rulmanlar burada seçilmiştir, mesaj seçim yokken çıkar.;The bearings are chosen here, the message appears without a choice.
+cad.parts:brg_unknown_position;Mesaj yanlış adla verilen bir rulman içindir.;The message is for a bearing given under a wrong name.
+cad.parts:brg_order;Aynı şeyi rulmanların devri kontrol eder.;The speed of the bearings is checked in its own row.
+cad.parts:brg_ask;Aynı şeyi rulmanların devri kontrol eder.;The speed of the bearings is checked in its own row.
+cad.parts:brg_fast;Aynı şeyi rulmanların devri kontrol eder.;The speed of the bearings is checked in its own row.
+cad.parts:prop_flange_unknown;Pervanenin delikleri yayımlanmamış. Cıvatalar varsayılan ölçüyle kontrol edilir.;The holes of the propeller are not published. The bolts are checked with an assumed size.
+cad.parts:prop_flange_taken;Uygulama yalnız yükü taşıyan bir flanş seçer. Cıvatalar kendi satırında kontrol edilir.;The app chooses only a flange that carries the load. The bolts are checked in their own row.
+cad.parts:prop_flange_own;Uygulama yalnız yükü taşıyan bir flanş seçer. Cıvatalar kendi satırında kontrol edilir.;The app chooses only a flange that carries the load. The bolts are checked in their own row.
+cad.parts:planet_crown_open;Mesaj bombenin henüz hesaplanmadığını söyler. Dişlerin eğikliği kendi satırında kontrol edilir.;The message says that the crown is not calculated yet. The tilt of the teeth is checked in its own row.
+cad.parts:agb_missing;Mesaj aksesuar kutusunun henüz hesaplanmadığını söyler. Kutunun kendi satırları bunu zaten yazar.;The message says that the accessory gearbox is not calculated yet. Its own rows say so already.
+cad.parts:agb_front_order;Mesaj montaj sırasıyla ilgilidir, dayanımla değil.;The message is about the order of assembly, not about strength.
+cad.parts:no_room_bore;Yağ bu durumda mile yandan verilir. Bulunan yer yetmezse başka bir satır bunu yazar.;The oil is then led to the shaft from its side. If that has no room either, another row says so.
+cad.parts:agb_together;Mesaj montaj sırasıyla ilgilidir, dayanımla değil.;The message is about the order of assembly, not about strength.
+cad.parts:agb_unit_length;Mesaj aksesuarın hangi boyla çizildiğini söyler.;The message tells with which length the accessory was drawn.
+cad.parts:agb_pad_stand_in;Mesaj aksesuarın hangi pedle çizildiğini söyler.;The message tells with which pad the accessory was drawn.
+cad.parts:housing_differs;Mesaj kütle tahminini parça planıyla karşılaştırır.;The message compares the mass estimate with the part plan.
+cad.parts:pin_stress;Pimlerin gerilmesi taşıyıcıyla birlikte kontrol edilir.;The stress of the pins is checked together with the carrier.
+cad.parts:default_inputs;Mesaj yağ sisteminin hangi girdilerle çizildiğini söyler.;The message tells with which inputs the oil system was drawn.
+cad.parts:other_table;Mesaj yağ sisteminin hangi girdilerle çizildiğini söyler.;The message tells with which inputs the oil system was drawn.
+cad.parts:liner_held;Mesaj gömleği gövdede neyin tuttuğunu söyler. Zayıf bir gömlek kendi satırında yazar.;The message says what holds the liner in the housing. A weak one has its own row.
+cad.parts:liner_left_out;Rulmanın sıcak gövdede ne kadar gevşediği kendi satırında kontrol edilir.;How loose the bearing gets in the hot housing is checked in its own row.
+cad.parts:slotted_ring;Mesaj rulmanın nasıl sipariş edileceğini söyler.;The message tells how to order the bearing.
+cad.parts:special_ring;Mesaj rulmanın nasıl sipariş edileceğini söyler.;The message tells how to order the bearing.
+cad.parts:weak_bore;Uygulama bu rulmana yağı yandan verir. Yapacak bir şey kalmaz.;The app gives this bearing its oil from the side. Nothing is left to do.
+cad.parts:jet_smaller;Uygulama memeyi basınca göre küçültür. İstenen yağ yine geçer.;The app makes the jet smaller to suit the pressure. The flow that is asked for still passes.
+calc.noise:eps;Kavrama oranını dişli çifti ve planet kademesi sayfaları kontrol eder.;The pages of the gear pair and the planetary stage check the contact ratio.
+calc.noise:contact;Gürültü bir dayanım ölçütü değildir. Dişlerin seyirde ayrılması gürültü sayfasında yazar.;Noise is no criterion of strength. The noise page says when the teeth part in cruise.
+calc.noise:level;Ses gücü geniş bir aralık olarak tahmin edilir. Bir tasarımı uygunsuz saymaya yetmez.;The sound power is estimated as a wide range. That is not enough to drop a design.
+calc.thermal:scuffing;Aynı hesap, aynı diş sıcaklığıyla yağ filmi sayfasından alınır.;The same calculation, with the same tooth temperature, is taken from the oil film page.

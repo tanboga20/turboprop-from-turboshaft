@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}</style>
+<rect class="key" x="40" y="34" width="28" height="38"/>
+<path class="line" d="M12 72L152 72"/>
+<path class="line" d="M12 66L12 78"/>
+<path class="line" d="M47 66L47 78"/>
+<path class="line" d="M82 66L82 78"/>
+<path class="line" d="M117 66L117 78"/>
+<path class="line" d="M152 66L152 78"/>
+<path class="thin" d="M29.5 69L29.5 75"/>
+<path class="thin" d="M64.5 69L64.5 75"/>
+<path class="thin" d="M99.5 69L99.5 75"/>
+<path class="thin" d="M134.5 69L134.5 75"/>
+</svg>

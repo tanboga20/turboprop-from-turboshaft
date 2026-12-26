@@ -1,0 +1,558 @@
+id;tr;en
+sketchpage_group_file;Dosya;File
+sketchpage_group_draw;Çizim;Draw
+sketchpage_group_edit;Düzenleme;Edit
+sketchpage_group_note;Ölçülendirme;Dimensions
+sketchpage_group_tie;Kısıtlar;Constraints
+sketchpage_group_pick;Seçim;Selection
+sketchpage_group_output;Çıktı;Output
+sketchpage_tool_new;Yeni;New
+sketchpage_tip_new;Boş bir çizim açar.;Opens an empty drawing.
+sketchpage_tool_open;Aç;Open
+sketchpage_tip_open;Bilgisayarda kayıtlı bir çizimi açar.;Opens a drawing saved on this computer.
+sketchpage_tool_save;Kaydet;Save
+sketchpage_tip_save;Çizimi kendi dosyasına yazar. Kısayolu Ctrl+S.;Writes the drawing to its own file. The shortcut is Ctrl+S.
+sketchpage_tool_saveas;Farklı kaydet;Save as
+sketchpage_tip_saveas;Çizimi başka bir adla yazar.;Writes the drawing under another name.
+sketchpage_tool_opendxf;DXF aç;Open DXF
+sketchpage_tip_opendxf;Başka bir CAD programının DXF dosyasını açar. Dosya değişmez, burada bir kopyasını düzenlersin.;Opens a DXF file of another CAD program. The file does not change, you edit a copy of it here.
+sketchpage_tool_sheet;Tasarımdan aç;Open from the design
+sketchpage_tip_sheet;Hesaplanan tasarımın bir parçasının teknik resmini açar. Onu istediğin gibi değiştirebilirsin.;Opens the drawing of a part of the calculated design. You can change it as you like.
+sketchpage_tool_to_sheet;Paftaya işle;Put on the sheet
+sketchpage_tip_to_sheet;Çizdiklerini tasarımın bir teknik resmine ekler. Paftayı düzenliyorsan değiştirdiğin toleranslar da tasarıma geçer.;Adds what you have drawn to a drawing of the design. While you edit a sheet, the tolerances you changed go to the design too.
+sketchpage_tool_line;Çizgi;Line
+sketchpage_tip_line;Noktadan noktaya düz çizgiler çizer.;Draws straight lines from point to point.
+sketchpage_tool_polyline;Çoklu çizgi;Polyline
+sketchpage_tip_polyline;Ard arda çizgileri tek nesne olarak çizer.;Draws a row of lines as one object.
+sketchpage_tool_rectangle;Dikdörtgen;Rectangle
+sketchpage_tip_rectangle;İki karşı köşeden dikdörtgen çizer.;Draws a rectangle from two opposite corners.
+sketchpage_tool_polygon;Çokgen;Polygon
+sketchpage_tip_polygon;Kenarları eşit bir çokgen çizer.;Draws a polygon with equal sides.
+sketchpage_tool_circle;Daire;Circle
+sketchpage_tip_circle;Merkez ve yarıçaptan ya da üç noktadan daire çizer.;Draws a circle from its centre and radius, or through three points.
+sketchpage_tool_arc;Yay;Arc
+sketchpage_tip_arc;Üç noktadan ya da merkezinden yay çizer.;Draws an arc through three points, or from its centre.
+sketchpage_tool_curve;Eğri;Curve
+sketchpage_tip_curve;Tıkladığın noktalardan geçen yumuşak bir eğri çizer.;Draws a smooth curve through the points you click.
+sketchpage_tool_point;Nokta;Point
+sketchpage_tip_point;Yakalanabilen bir nokta koyar.;Puts down a point you can snap to.
+sketchpage_tool_hatch;Tara;Hatch
+sketchpage_tip_hatch;Kapalı bir alanı kesit çizgileriyle doldurur. Alanın sınırı değişince tarama ona uyar.;Fills a closed area with section lines. When its outline changes, the hatch follows.
+sketchpage_tool_trim;Kırp;Trim
+sketchpage_tip_trim;Bir nesneyi başka nesnelerin kestiği yerlerden ayırır. Tıkladığın parça kalır, gerisi silinir.;Cuts an object where others cross it. The part you click stays and the rest goes.
+sketchpage_tool_extend;Uzat;Extend
+sketchpage_tip_extend;Bir ucu, önündeki ilk nesneye kadar uzatır.;Lengthens an end up to the first object in its way.
+sketchpage_tool_offset;Ötele;Offset
+sketchpage_tip_offset;Bir nesnenin yanına, verdiğin uzaklıkta paralelini çizer.;Draws a parallel of an object at the distance you give.
+sketchpage_tool_fillet;Yuvarlat;Fillet
+sketchpage_tip_fillet;İki çizgi arasındaki köşeyi yuvarlatır.;Rounds the corner between two lines.
+sketchpage_tool_chamfer;Pah;Chamfer
+sketchpage_tip_chamfer;İki çizgi arasındaki köşeyi düz keser.;Cuts the corner between two lines off straight.
+sketchpage_tool_split;Böl;Split
+sketchpage_tip_split;Bir nesneyi tıkladığın yerden ikiye ayırır. Hiçbir parça silinmez.;Divides an object where you click. Nothing is removed.
+sketchpage_tool_join;Birleştir;Join
+sketchpage_tip_join;Uç uca değen çizgi ve yayları tek nesne yapar.;Makes one object of lines and arcs that meet end to end.
+sketchpage_tool_explode;Patlat;Explode
+sketchpage_tip_explode;Bir çoklu çizgiyi ya da bloğu parçalarına ayırır.;Takes a polyline or a block apart.
+sketchpage_tool_move;Taşı;Move
+sketchpage_tip_move;Seçili nesneleri taşır. Seçili bir nesneyi fareyle sürükleyebilirsin de.;Moves the selected objects. You can also drag a selected object with the mouse.
+sketchpage_tool_copy;Kopyala;Copy
+sketchpage_tip_copy;Seçili nesneleri çoğaltır. Her tıklama bir kopya koyar.;Copies the selected objects. Each click puts down one copy.
+sketchpage_tool_rotate;Döndür;Rotate
+sketchpage_tip_rotate;Seçili nesneleri bir merkez çevresinde döndürür. Kopya sayısı yazarsan aslı kalır, kopyaları eşit açılarla dizilir.;Turns the selected objects about a centre. With a number of copies the original stays and the copies follow at equal angles.
+sketchpage_tool_mirror;Aynala;Mirror
+sketchpage_tip_mirror;Seçili nesnelerin bir eksene göre simetriğini çizer.;Draws the mirror image of the selected objects about an axis.
+sketchpage_tool_scale;Ölçekle;Scale
+sketchpage_tip_scale;Seçili nesneleri büyütür ya da küçültür.;Makes the selected objects larger or smaller.
+sketchpage_tool_array_rect;Dikdörtgen dizi;Rectangular array
+sketchpage_tip_array_rect;Seçili nesneleri satırlar ve sütunlar halinde çoğaltır.;Copies the selected objects in rows and columns.
+sketchpage_tool_array_polar;Dairesel dizi;Polar array
+sketchpage_tip_array_polar;Seçili nesneleri bir merkezin çevresine eşit aralıkla dizer. Bir flanşın cıvata delikleri böyle çizilir.;Places the selected objects evenly around a centre. The bolt holes of a flange are drawn like this.
+sketchpage_tool_erase;Sil;Erase
+sketchpage_tip_erase;Seçili nesneleri siler. Kısayolu Delete.;Removes the selected objects. The shortcut is Delete.
+sketchpage_tool_undo;Geri al;Undo
+sketchpage_tip_undo;Son değişikliği geri alır, en çok 100 adım. Kısayolu Ctrl+Z.;Takes back the last change, up to 100 steps. The shortcut is Ctrl+Z.
+sketchpage_tool_redo;Yinele;Redo
+sketchpage_tip_redo;Geri alınan değişikliği yeniden yapar. Kısayolu Ctrl+Y.;Makes a change again that was taken back. The shortcut is Ctrl+Y.
+sketchpage_tool_dim;Ölçü;Dimension
+sketchpage_tip_dim;Tıkladığın nesneye uygun ölçüyü seçer. Çizgide boy, dairede çap, yayda yarıçap, iki çizgide açı yazar.;Chooses the dimension that suits what you click. A line gets its length, a circle its diameter, an arc its radius and two lines their angle.
+sketchpage_tool_dim_linear;Doğrusal ölçü;Linear dimension
+sketchpage_tip_dim_linear;İki nokta arasındaki yatay ya da dikey uzaklığı yazar.;Shows the horizontal or vertical distance between two points.
+sketchpage_tool_dim_aligned;Hizalı ölçü;Aligned dimension
+sketchpage_tip_dim_aligned;İki nokta arasındaki en kısa uzaklığı yazar.;Shows the shortest distance between two points.
+sketchpage_tool_dim_radius;Yarıçap ölçüsü;Radius dimension
+sketchpage_tip_dim_radius;Bir dairenin ya da yayın yarıçapını yazar.;Shows the radius of a circle or an arc.
+sketchpage_tool_dim_diameter;Çap ölçüsü;Diameter dimension
+sketchpage_tip_dim_diameter;Bir dairenin ya da yayın çapını yazar.;Shows the diameter of a circle or an arc.
+sketchpage_tool_dim_angle;Açı ölçüsü;Angle dimension
+sketchpage_tip_dim_angle;İki çizgi arasındaki açıyı yazar.;Shows the angle between two lines.
+sketchpage_tool_text;Yazı;Text
+sketchpage_tip_text;Çizime bir satır yazı koyar.;Puts a line of text into the drawing.
+sketchpage_tool_leader;Kılavuz çizgisi;Leader
+sketchpage_tip_leader;Bir yeri gösteren oklu çizgi çizer ve ucuna yazı koyar.;Draws a line with an arrow to a place, with a text at its end.
+sketchpage_tool_gdt;Tolerans çerçevesi;Tolerance frame
+sketchpage_tip_gdt;Biçim ve konum toleransını (GD&T) çerçevesiyle çizer.;Draws a geometric tolerance (GD&T) in its frame.
+sketchpage_tool_datum;Datum;Datum
+sketchpage_tip_datum;Ölçmenin başladığı yüzeyi ya da ekseni bir harfle işaretler. Buna datum denir.;Marks the surface or axis from which is measured with a letter. It is called a datum.
+sketchpage_tool_surface;Yüzey işareti;Surface sign
+sketchpage_tip_surface;Yüzey pürüzlülüğünü (Ra) işaretiyle yazar.;Shows the surface roughness (Ra) with its sign.
+sketchpage_tool_constrain_horizontal;Yatay;Horizontal
+sketchpage_tip_constrain_horizontal;Çizgiyi yatay tutar.;Keeps a line horizontal.
+sketchpage_tool_constrain_vertical;Dikey;Vertical
+sketchpage_tip_constrain_vertical;Çizgiyi dikey tutar.;Keeps a line vertical.
+sketchpage_tool_constrain_parallel;Paralel;Parallel
+sketchpage_tip_constrain_parallel;İki çizgiyi paralel tutar.;Keeps two lines parallel.
+sketchpage_tool_constrain_perpendicular;Dik;Perpendicular
+sketchpage_tip_constrain_perpendicular;İki çizgiyi birbirine dik tutar.;Keeps two lines at a right angle.
+sketchpage_tool_constrain_tangent;Teğet;Tangent
+sketchpage_tip_constrain_tangent;Bir yayı ya da daireyi diğer nesneye teğet tutar.;Keeps an arc or a circle tangent to the other object.
+sketchpage_tool_constrain_equal;Eşit;Equal
+sketchpage_tip_constrain_equal;İki çizginin boyunu ya da iki dairenin yarıçapını eşit tutar.;Keeps two lines equally long, or two circles at one radius.
+sketchpage_tool_constrain_concentric;Eş merkezli;Concentric
+sketchpage_tip_constrain_concentric;İki daireyi ya da yayı aynı merkezde tutar.;Keeps two circles or arcs on one centre.
+sketchpage_tool_constrain_coincident;Aynı nokta;Coincident
+sketchpage_tip_constrain_coincident;İki ucu, köşeyi ya da merkezi aynı noktada tutar.;Keeps two ends, corners or centres in one point.
+sketchpage_tool_constrain_on;Üzerinde;On object
+sketchpage_tip_constrain_on;Bir ucu, bir çizginin ya da dairenin üzerinde tutar.;Keeps an end on a line or a circle.
+sketchpage_tool_constrain_fixed;Sabitle;Fix
+sketchpage_tip_constrain_fixed;Bir nesneyi olduğu yerde sabitler.;Fixes an object where it is.
+sketchpage_tool_constrain;Otomatik kısıt;Automatic constraints
+sketchpage_tip_constrain;Çizimde zaten sağlanan kısıtları bulur ve ekler. Hiçbir şey yerinden oynamaz. Önce nesne seçersen yalnız onlara bakar.;Finds the constraints the drawing already meets and adds them. Nothing moves. If you select objects first, it looks at those only.
+sketchpage_tool_unconstrain;Kısıtları kaldır;Remove constraints
+sketchpage_tip_unconstrain;Seçili nesnelerin bütün kısıtlarını kaldırır.;Takes all constraints of the selected objects away.
+sketchpage_tool_select;Seç;Select
+sketchpage_tip_select;Nesneleri seçer. Boş yerden sürükleyerek birden çoğunu seçebilirsin.;Selects objects. Drag from an empty place to select several.
+sketchpage_tool_everything;Hepsini seç;Select all
+sketchpage_tip_everything;Görünen ve kilitsiz katmanlardaki bütün nesneleri seçer. Kısayolu Ctrl+A.;Selects every object on a visible, unlocked layer. The shortcut is Ctrl+A.
+sketchpage_tool_info;Uzaklık ölç;Measure
+sketchpage_tip_info;İki nokta arasındaki uzaklığı ve açıyı söyler. Çizime bir şey eklemez.;Tells the distance and the angle between two points. It adds nothing to the drawing.
+sketchpage_tool_block;Blok yap;Make a block
+sketchpage_tip_block;Seçili nesneleri, yeniden kullanabileceğin tek bir parçada toplar. Buna blok denir.;Puts the selected objects into one part you can use again. It is called a block.
+sketchpage_tool_insert;Blok yerleştir;Insert a block
+sketchpage_tip_insert;Bir bloğu çizime yeniden koyar.;Puts a block into the drawing again.
+sketchpage_tool_pdf;PDF;PDF
+sketchpage_tip_pdf;Çizimi sağda seçtiğin kâğıda ve ölçeğe göre PDF dosyasına yazar.;Writes the drawing to a PDF file on the paper and at the scale chosen on the right.
+sketchpage_tool_png;Resim;Picture
+sketchpage_tip_png;Kâğıdı bir PNG resmi olarak yazar. Rapora ya da sunuma koymak için uygundur.;Writes the paper as a PNG picture. It suits a report or a presentation.
+sketchpage_tool_print;Yazdır;Print
+sketchpage_tip_print;Çizimi seçtiğin yazıcıda gerçek ölçeğiyle basar.;Prints the drawing at its true scale on the printer you choose.
+sketchpage_tool_dxf;DXF kaydet;Save as DXF
+sketchpage_tip_dxf;Çizimi gerçek boyunda bir DXF dosyasına yazar. Diğer CAD programları bu dosyayı açar.;Writes the drawing at its real size to a DXF file. Other CAD programs open it.
+sketchpage_tool_catpart;CATIA eskizi;CATIA sketch
+sketchpage_tip_catpart;Çizgileri açık olan CATIA’ya, yeni bir parçanın eskizi olarak aktarır. Eskizden katı model yapabilirsin.;Sends the lines to a running CATIA as the sketch of a new part. You can make a solid from it.
+sketchpage_tool_catdrawing;CATIA resmi;CATIA drawing
+sketchpage_tip_catdrawing;Kâğıdı ölçüleri ve antediyle açık olan CATIA’da bir teknik resim olarak kurar.;Builds the paper with its dimensions and title block as a drawing in a running CATIA.
+sketchpage_tool_layer;Katmanlar;Layers
+sketchpage_tool_fit;Sığdır;Fit
+sketchpage_tool_ortho;Dik mod;Ortho
+sketchpage_tool_snap;Yakala;Snap
+sketchpage_tool_close;Kapat;Close
+sketchpage_tool_cancel;İptal;Cancel
+sketchpage_ask_select;Bir nesneye tıkla ya da yukarıdan bir komut seç.;Click an object or choose a command above.
+sketchpage_ask_selected;Seçili nesne: %s. Sürükleyerek taşı ya da bir komut seç.;Objects selected: %s. Drag to move them or choose a command.
+sketchpage_ask_choose;Nesneleri seç, sonra Enter’a bas.;Select the objects, then press Enter.
+sketchpage_ask_chosen;Seçili nesne: %s. Devam etmek için Enter’a bas.;Objects selected: %s. Press Enter to go on.
+sketchpage_ask_line1;İlk noktaya tıkla ya da koordinatını yaz.;Click the first point or type its coordinates.
+sketchpage_ask_line2;Sonraki noktaya tıkla ya da boyunu yaz. Bitirmek için Enter’a bas.;Click the next point or type the length. Press Enter to finish.
+sketchpage_ask_polyline1;İlk noktaya tıkla ya da koordinatını yaz.;Click the first point or type its coordinates.
+sketchpage_ask_polyline2;Sonraki noktaya tıkla ya da boyunu yaz. Yay çizmek için “yay” yaz.;Click the next point or type the length. Type “arc” to draw an arc.
+sketchpage_ask_polyline3;Sonraki noktaya tıkla. Bitirmek için Enter’a bas, kapatmak için ilk noktaya tıkla. Yay için “yay” yaz.;Click the next point. Press Enter to finish, or click the first point to close the shape. Type “arc” for an arc.
+sketchpage_ask_polyline_arc;Yayın bittiği noktaya tıkla. Düz devam etmek için “çizgi” yaz.;Click the end of the arc. Type “line” to go on straight.
+sketchpage_ask_polyline_via;Yayın üzerinden bir noktaya tıkla.;Click a point the arc goes through.
+sketchpage_ask_curve1;Eğrinin ilk noktasına tıkla.;Click the first point of the curve.
+sketchpage_ask_curve2;Eğrinin geçeceği sonraki noktaya tıkla.;Click the next point the curve goes through.
+sketchpage_ask_curve3;Sonraki noktaya tıkla. Bitirmek için Enter’a bas.;Click the next point. Press Enter to finish.
+sketchpage_ask_rectangle1;İlk köşeye tıkla.;Click the first corner.
+sketchpage_ask_rectangle2;"Karşı köşeye tıkla ya da enini ve boyunu yaz, örneğin @40;30";"Click the opposite corner or type its width and height, for example @40;30"
+sketchpage_ask_polygon1;Merkeze tıkla. Kenar sayısı %s, değiştirmek için bir sayı yaz.;Click the centre. It has %s sides, type a number to change that.
+sketchpage_ask_polygon2;Bir köşeye tıkla ya da merkezden köşeye uzaklığı yaz.;Click a corner or type its distance from the centre.
+sketchpage_ask_circle_centre1;Dairenin merkezine tıkla.;Click the centre of the circle.
+sketchpage_ask_circle_centre2;Dairenin geçeceği bir noktaya tıkla ya da yarıçapı yaz.;Click a point of the circle or type the radius.
+sketchpage_ask_circle_three1;Dairenin geçeceği ilk noktaya tıkla.;Click the first point of the circle.
+sketchpage_ask_circle_three2;İkinci noktaya tıkla.;Click the second point.
+sketchpage_ask_circle_three3;Üçüncü noktaya tıkla.;Click the third point.
+sketchpage_ask_arc_three1;Yayın başladığı noktaya tıkla.;Click the start of the arc.
+sketchpage_ask_arc_three2;Yayın üzerinden bir noktaya tıkla.;Click a point the arc goes through.
+sketchpage_ask_arc_three3;Yayın bittiği noktaya tıkla.;Click the end of the arc.
+sketchpage_ask_arc_centre1;Yayın merkezine tıkla.;Click the centre of the arc.
+sketchpage_ask_arc_centre2;Yayın başladığı noktaya tıkla.;Click the start of the arc.
+sketchpage_ask_arc_centre3;Yayın biteceği yöne tıkla. Yay saat yönünün tersine döner.;Click the direction in which the arc ends. It turns anticlockwise.
+sketchpage_ask_point1;Noktanın yerine tıkla ya da koordinatını yaz.;Click the place of the point or type its coordinates.
+sketchpage_ask_hatch1;Kapalı bir alanın içine tıkla. Deseni, açıyı ve aralığı yukarıda değiştirebilirsin.;Click inside a closed area. You can change the pattern, the angle and the gap above.
+sketchpage_ask_trim_stays;Kalacak parçaya tıkla. Silmek istediğine Shift ile tıkla.;Click the part that stays. Click with Shift on a part to remove it.
+sketchpage_ask_trim_goes;Silinecek parçaya tıkla. Kalmasını istediğine Shift ile tıkla.;Click the part to remove. Click with Shift on a part to keep it.
+sketchpage_ask_extend1;Uzayacak uca yakın bir yere tıkla.;Click near the end to lengthen.
+sketchpage_ask_offset1;Nesneye tıkla. Uzaklık %s mm, değiştirmek için bir sayı yaz.;Click the object. The distance is %s mm, type a number to change it.
+sketchpage_ask_offset2;Paralelin çizileceği yana tıkla. Uzaklık %s mm.;Click the side for the parallel. The distance is %s mm.
+sketchpage_ask_fillet1;İlk çizgiye tıkla. Yarıçap %s mm, değiştirmek için bir sayı yaz.;Click the first line. The radius is %s mm, type a number to change it.
+sketchpage_ask_fillet2;İkinci çizgiye tıkla. Yarıçap %s mm.;Click the second line. The radius is %s mm.
+sketchpage_ask_chamfer1;İlk çizgiye tıkla. Pah boyu %s mm, değiştirmek için bir sayı yaz.;Click the first line. The chamfer is %s mm long, type a number to change it.
+sketchpage_ask_chamfer2;İkinci çizgiye tıkla. Pah boyu %s mm.;Click the second line. The chamfer is %s mm long.
+sketchpage_ask_split1;Nesnenin bölüneceği yere tıkla.;Click where the object is to be divided.
+sketchpage_ask_split2;Daireyi bölmek için ikinci bir yere tıkla.;Click a second place to divide the circle.
+sketchpage_ask_move1;Taşımanın başladığı noktaya tıkla.;Click the point to move from.
+sketchpage_ask_move2;"Yeni yerine tıkla ya da ne kadar gideceğini yaz, örneğin @20;0";"Click the new place or type how far to go, for example @20;0"
+sketchpage_ask_copy1;Kopyalamanın başladığı noktaya tıkla.;Click the point to copy from.
+sketchpage_ask_copy2;Kopyanın yerine tıkla. Bitirmek için Enter’a bas.;Click the place of the copy. Press Enter to finish.
+sketchpage_ask_rotate1;Dönme merkezine tıkla.;Click the centre of the turn.
+sketchpage_ask_rotate2;Yönü göster ya da açıyı yaz. Enter’a basarsan %s° döner.;Point in the direction or type the angle. Press Enter to turn by %s°.
+sketchpage_ask_mirror1;Aynalama ekseninin ilk noktasına tıkla.;Click the first point of the mirror axis.
+sketchpage_ask_mirror2;Eksenin ikinci noktasına tıkla.;Click the second point of the axis.
+sketchpage_ask_scale1;Yeri değişmeyecek noktaya tıkla.;Click the point that keeps its place.
+sketchpage_ask_scale2;Katsayıyı yaz. Enter’a basarsan %s kullanılır.;Type the factor. Press Enter to use %s.
+sketchpage_ask_array_rect1;Satırı, sütunu ve aralıkları yukarıya yaz, sonra Enter’a bas. Aralığı fareyle göstermek için bir noktaya tıkla.;Type the rows, the columns and the steps above, then press Enter. To show the step with the mouse, click a point.
+sketchpage_ask_array_rect2;Bu noktanın komşu kopyada geleceği yere tıkla.;Click where this point will be in the next copy.
+sketchpage_ask_array_polar1;Dizinin merkezine tıkla. Toplam %s adet, %s° içine eşit aralıkla dizilir.;Click the centre of the array. %s in all are placed evenly over %s°.
+sketchpage_ask_block1;Bloğun yerleştirme noktasına tıkla.;Click the point by which the block is placed.
+sketchpage_ask_insert1;Bloğun yerine tıkla. Yerleştirilen blok: %s.;Click the place of the block. The block is %s.
+sketchpage_ask_dim1;Bir çizgiye, daireye ya da ölçülecek ilk noktaya tıkla.;Click a line, a circle or the first point to measure.
+sketchpage_ask_dim2;Ölçülecek ikinci noktaya tıkla.;Click the second point to measure.
+sketchpage_ask_dim3;Ölçünün yerine tıkla.;Click the place of the dimension.
+sketchpage_ask_round1;Bir daireye ya da yaya tıkla.;Click a circle or an arc.
+sketchpage_ask_dim_angle1;Açının ilk çizgisine tıkla.;Click the first line of the angle.
+sketchpage_ask_dim_angle2;Açının ikinci çizgisine tıkla.;Click the second line of the angle.
+sketchpage_ask_place;Ölçünün yerine tıkla.;Click the place of the dimension.
+sketchpage_ask_place_or_second;Ölçünün yerine tıkla. İki çizgi arasını ölçmek için ikinci çizgiye tıkla.;Click the place of the dimension. To measure between two lines, click the second line.
+sketchpage_ask_text1;Yazının başlayacağı yere tıkla.;Click where the text starts.
+sketchpage_ask_text2;Yazıyı aşağıdaki satıra yaz, sonra Enter’a bas.;Type the text in the line below, then press Enter.
+sketchpage_ask_leader1;Göstereceğin yere tıkla.;Click the place to point at.
+sketchpage_ask_leader2;Yazının duracağı yere tıkla.;Click the place of the text.
+sketchpage_ask_leader3;Yazıyı aşağıdaki satıra yaz, sonra Enter’a bas. Yazısız bırakabilirsin.;Type the text in the line below, then press Enter. You can leave it empty.
+sketchpage_ask_gdt1;Toleransın ait olduğu yüzeye tıkla.;Click the surface the tolerance belongs to.
+sketchpage_ask_gdt2;Çerçevenin yerine tıkla.;Click the place of the frame.
+sketchpage_ask_datum1;Datum olacak yüzeye tıkla.;Click the surface that becomes the datum.
+sketchpage_ask_datum2;Harfin duracağı yana tıkla.;Click the side for the letter.
+sketchpage_ask_surface1;İşaretin değeceği yüzeye tıkla.;Click the surface the sign belongs to.
+sketchpage_ask_info1;Ölçülecek ilk noktaya tıkla.;Click the first point to measure.
+sketchpage_ask_info2;İkinci noktaya tıkla.;Click the second point.
+sketchpage_ask_tie0;Nesneye tıkla.;Click the object.
+sketchpage_ask_tie1;İlk nesneye tıkla. Bu nesne yerinde kalmaya çalışır.;Click the first object. It tries to stay where it is.
+sketchpage_ask_tie2;İkinci nesneye tıkla.;Click the second object.
+sketchpage_opt_circle;Çizim yolu;Way to draw
+sketchpage_opt_arc;Çizim yolu;Way to draw
+sketchpage_opt_sides;Kenar sayısı;Number of sides
+sketchpage_opt_distance;Uzaklık (mm);Distance (mm)
+sketchpage_opt_radius;Yarıçap (mm);Radius (mm)
+sketchpage_opt_cut;Çizgileri kısalt;Cut the lines
+sketchpage_opt_leg;Pah boyu (mm);Length (mm)
+sketchpage_opt_slope;Pah açısı (°);Angle (°)
+sketchpage_opt_part;Tıkladığın parça;The part you click
+sketchpage_opt_turn;Açı (°);Angle (°)
+sketchpage_opt_copies;Kopya sayısı;Number of copies
+sketchpage_opt_factor;Katsayı;Factor
+sketchpage_opt_keep;Aslı da kalsın;Keep the original
+sketchpage_opt_height;Kâğıtta yazı boyu (mm);Text height on paper (mm)
+sketchpage_opt_tip;Uç;Tip
+sketchpage_opt_letter;Harf;Letter
+sketchpage_opt_rough;Ra (µm);Ra (µm)
+sketchpage_opt_characteristic;Özellik;Characteristic
+sketchpage_opt_zone;Bölge;Zone
+sketchpage_opt_tolerance;Tolerans (mm);Tolerance (mm)
+sketchpage_opt_modifier;Malzeme koşulu;Material condition
+sketchpage_opt_datums;Datumlar;Datums
+sketchpage_opt_name;Blok;Block
+sketchpage_opt_piece;Sonraki parça;Next piece
+sketchpage_opt_pattern;Desen;Pattern
+sketchpage_opt_slant;Açı (°);Angle (°)
+sketchpage_opt_gap;Kâğıtta aralık (mm);Gap on paper (mm)
+sketchpage_opt_tilt;Yazı açısı (°);Text angle (°)
+sketchpage_opt_columns;Sütun;Columns
+sketchpage_opt_rows;Satır;Rows
+sketchpage_opt_stepx;X aralığı (mm);X step (mm)
+sketchpage_opt_stepy;Y aralığı (mm);Y step (mm)
+sketchpage_opt_count;Toplam adet;Number in all
+sketchpage_opt_sweep;Toplam açı (°);Whole angle (°)
+sketchpage_opt_follow;Kopyalar da dönsün;Turn the copies too
+sketchpage_pick_circle_centre;Merkez ve yarıçap;Centre and radius
+sketchpage_pick_circle_three;Üç nokta;Three points
+sketchpage_pick_arc_centre;Merkez ve uçlar;Centre and ends
+sketchpage_pick_arc_three;Üç nokta;Three points
+sketchpage_pick_part_stays;Kalır;Stays
+sketchpage_pick_part_goes;Silinir;Goes
+sketchpage_pick_tip_arrow;Ok;Arrow
+sketchpage_pick_tip_dot;Nokta;Dot
+sketchpage_pick_tip_none;Yok;None
+sketchpage_pick_piece_line;Düz;Straight
+sketchpage_pick_piece_tangent;Teğet yay;Tangent arc
+sketchpage_pick_piece_three;Üç noktadan yay;Arc through three points
+sketchpage_pick_pattern_lines;Çizgi;Lines
+sketchpage_pick_pattern_cross;Çapraz;Crossed
+sketchpage_bad_sides;Bu kenar sayısı kullanılamaz. 3 ile 200 arasında bir tam sayı yaz.;This number of sides cannot be used. Type a whole number from 3 to 200.
+sketchpage_bad_distance;Uzaklık sıfırdan büyük bir sayı olmalı. Örneğin 10 yaz.;The distance must be a number above zero. Type 10, for example.
+sketchpage_bad_radius;Yarıçap sıfırdan büyük bir sayı olmalı. Örneğin 5 yaz.;The radius must be a number above zero. Type 5, for example.
+sketchpage_bad_leg;Pah boyu sıfırdan büyük bir sayı olmalı. Örneğin 2 yaz.;The chamfer length must be a number above zero. Type 2, for example.
+sketchpage_bad_slope;Pah açısı sıfırdan büyük bir sayı olmalı. Örneğin 45 yaz.;The chamfer angle must be a number above zero. Type 45, for example.
+sketchpage_bad_turn;Açı bir sayı olmalı. Saat yönünde döndürmek için eksi bir sayı yaz.;The angle must be a number. Type a negative one to turn clockwise.
+sketchpage_bad_copies;Kopya sayısı 0 ile 360 arasında bir tam sayı olmalı. 0 yazarsan nesnenin kendisi döner.;The number of copies must be a whole number from 0 to 360. With 0 the object itself turns.
+sketchpage_bad_factor;Katsayı sıfırdan büyük bir sayı olmalı. 2 iki katına büyütür, 0,5 yarıya küçültür.;The factor must be a number above zero. 2 doubles the size and 0.5 halves it.
+sketchpage_bad_height;Yazı yüksekliği sıfırdan büyük bir sayı olmalı. Örneğin 3,5 yaz.;The text height must be a number above zero. Type 3.5, for example.
+sketchpage_bad_rough;Pürüzlülük (Ra) sıfırdan büyük bir sayı olmalı. Örneğin 1,6 yaz.;The roughness (Ra) must be a number above zero. Type 1.6, for example.
+sketchpage_bad_tolerance;Tolerans sıfırdan büyük bir sayı olmalı. Örneğin 0,05 yaz.;The tolerance must be a number above zero. Type 0.05, for example.
+sketchpage_bad_slant;Açı bir sayı olmalı. Kesit taraması için 45 yaz.;The angle must be a number. Type 45 for the usual section lines.
+sketchpage_bad_tilt;Yazı açısı bir sayı olmalı. Yatay yazı için 0, dikey yazı için 90 yaz.;The text angle must be a number. Type 0 for a level text and 90 for an upright one.
+sketchpage_bad_gap;Çizgi aralığı kâğıtta en az 0,3 mm olmalı. Örneğin 3 yaz.;The lines must be at least 0.3 mm apart on the paper. Type 3, for example.
+sketchpage_bad_columns;Sütun sayısı 1 ile 200 arasında bir tam sayı olmalı.;The number of columns must be a whole number from 1 to 200.
+sketchpage_bad_rows;Satır sayısı 1 ile 200 arasında bir tam sayı olmalı.;The number of rows must be a whole number from 1 to 200.
+sketchpage_bad_stepx;X aralığı sıfırdan farklı bir sayı olmalı. Sola dizmek için eksi bir sayı yaz.;The X step must be a number other than zero. Type a negative one to go to the left.
+sketchpage_bad_stepy;Y aralığı sıfırdan farklı bir sayı olmalı. Aşağıya dizmek için eksi bir sayı yaz.;The Y step must be a number other than zero. Type a negative one to go down.
+sketchpage_bad_count;Toplam adet 2 ile 360 arasında bir tam sayı olmalı. Seçtiğin nesne de sayılır.;The number in all must be a whole number from 2 to 360. The object you selected counts too.
+sketchpage_bad_sweep;Toplam açı sıfırdan farklı olmalı, en çok 360° olabilir. Saat yönü için eksi bir sayı yaz.;The whole angle must be other than zero and 360° at most. Type a negative one to go clockwise.
+sketchpage_bad_number;Bu alan bir sayı ister. Örneğin 12,5 yaz.;This field takes a number. Type 12.5, for example.
+sketchpage_prop_type;Tür;Type
+sketchpage_prop_layer;Katman;Layer
+sketchpage_prop_count;Nesne sayısı;Objects
+sketchpage_prop_x1;X başlangıç;X start
+sketchpage_prop_y1;Y başlangıç;Y start
+sketchpage_prop_x2;X bitiş;X end
+sketchpage_prop_y2;Y bitiş;Y end
+sketchpage_prop_length;Boy (mm);Length (mm)
+sketchpage_prop_angle;Açı (°);Angle (°)
+sketchpage_prop_cx;X merkez;X centre
+sketchpage_prop_cy;Y merkez;Y centre
+sketchpage_prop_r;Yarıçap (mm);Radius (mm)
+sketchpage_prop_d;Çap (mm);Diameter (mm)
+sketchpage_prop_a0;İlk açı (°);Start angle (°)
+sketchpage_prop_a1;Son açı (°);End angle (°)
+sketchpage_prop_corners;Köşe sayısı;Corners
+sketchpage_prop_closed;Kapalı;Closed
+sketchpage_prop_px;X;X
+sketchpage_prop_py;Y;Y
+sketchpage_prop_text;Yazı;Text
+sketchpage_prop_h;Yazı boyu (mm);Text height (mm)
+sketchpage_prop_measured;Ölçülen;Measured
+sketchpage_prop_driving;Boyu sabit tut;Keep this size
+sketchpage_prop_before;Önündeki yazı;Text before
+sketchpage_prop_dimtext;Yerine yazılan;Shown instead
+sketchpage_prop_after;Ardındaki yazı;Text after
+sketchpage_prop_characteristic;Özellik;Characteristic
+sketchpage_prop_zone;Bölge;Zone
+sketchpage_prop_value;Tolerans (mm);Tolerance (mm)
+sketchpage_prop_modifier;Malzeme koşulu;Material condition
+sketchpage_prop_datums;Datumlar;Datums
+sketchpage_prop_letter;Harf;Letter
+sketchpage_prop_dir;Yön (°);Direction (°)
+sketchpage_prop_Ra;Ra (µm);Ra (µm)
+sketchpage_prop_name;Blok;Block
+sketchpage_prop_scale;Katsayı;Factor
+sketchpage_prop_pattern;Desen;Pattern
+sketchpage_prop_slant;Tarama açısı (°);Hatch angle (°)
+sketchpage_prop_gap;Kâğıtta aralık;Gap on paper
+sketchpage_prop_path;Uzunluk (mm);Length (mm)
+sketchpage_prop_area;Alan (mm²);Area (mm²)
+sketchpage_type_line;Çizgi;Line
+sketchpage_type_polyline;Çoklu çizgi;Polyline
+sketchpage_type_circle;Daire;Circle
+sketchpage_type_arc;Yay;Arc
+sketchpage_type_point;Nokta;Point
+sketchpage_type_text;Yazı;Text
+sketchpage_type_leader;Kılavuz çizgisi;Leader
+sketchpage_type_dim;Ölçü;Dimension
+sketchpage_type_gdt;Tolerans çerçevesi;Tolerance frame
+sketchpage_type_datum;Datum;Datum
+sketchpage_type_surface;Yüzey işareti;Surface sign
+sketchpage_type_block;Blok;Block
+sketchpage_type_hatch;Tarama;Hatch
+sketchpage_nothing_there;Tıkladığın yerde nesne yok. Bir nesnenin üzerine tıkla.;There is no object where you clicked. Click on an object.
+sketchpage_none_selected;Seçili nesne yok. Önce en az bir nesneye tıkla.;No object is selected. Click at least one object first.
+sketchpage_tool_first;Bu nokta için bir komut gerekiyor. Önce Çizgi gibi bir komut seç.;This point needs a command. Choose one first, such as Line.
+sketchpage_point_first;Bu sayı için bir başlangıç noktası gerekiyor. Önce bir noktaya tıkla.;This number needs a point to start from. Click a point first.
+sketchpage_text_first;Yazı boş. Yazıyı aşağıdaki satıra yaz ve Enter’a bas.;The text is empty. Type it in the line below and press Enter.
+sketchpage_factor_typed;Katsayı fareyle verilmez. Bir sayı yaz ve Enter’a bas.;The factor is not given with the mouse. Type a number and press Enter.
+sketchpage_close_none;Kapatmak için en az üç nokta gerekir. Birkaç nokta daha ekle.;At least three points are needed to close a shape. Add more points.
+sketchpage_no_block;Çizimde blok yok. Önce nesneleri seç ve Blok yap düğmesine bas.;The drawing has no block. Select objects first and press Make a block.
+sketchpage_need_line;Bu ölçü düz bir çizgi ister. Bir çizgiye tıkla.;This dimension needs a straight line. Click a line.
+sketchpage_need_round;Bu ölçü bir daire ya da yay ister. Birine tıkla.;This dimension needs a circle or an arc. Click one.
+sketchpage_need_curve;Yazılar ve işaretler ölçülmez. Bir çizgiye, daireye ya da yaya tıkla.;Texts and signs are not measured. Click a line, a circle or an arc.
+sketchpage_parallel;Bu iki çizgi paralel, aralarında açı yok. Kesişen iki çizgi seç.;These two lines are parallel, so there is no angle between them. Choose two lines that meet.
+sketchpage_measured;Uzaklık %s mm. ΔX %s mm, ΔY %s mm, açı %s°.;The distance is %s mm. ΔX is %s mm, ΔY %s mm, the angle %s°.
+sketchpage_erased;Silinen nesne: %s. Geri almak için Ctrl+Z’ye bas.;Objects removed: %s. Press Ctrl+Z to take it back.
+sketchpage_tied;Kısıt eklendi.;The constraint was added.
+sketchpage_tied_auto;Eklenen kısıt: %s. Bir nesne seçersen kısıtlarını sağda görürsün.;Constraints added: %s. Select an object to see its constraints on the right.
+sketchpage_untied;Seçili nesnelerin kısıtları kaldırıldı.;The constraints of the selected objects were removed.
+sketchpage_block_made;%s adlı blok hazır. Blok yerleştir düğmesiyle yeniden kullanabilirsin.;The block %s is ready. Use it again with Insert a block.
+sketchpage_array_large;Bu dizi %s nesne eder, en çok %s olabilir. Satır, sütun ya da adet sayısını azalt.;This array makes %s objects, %s at most are allowed. Reduce the rows, the columns or the number.
+sketchpage_opened;%s açıldı.;%s was opened.
+sketchpage_open_failed;%s açılamadı, çünkü içinde okunabilir bir çizim yok. Bu sayfanın kaydettiği bir dosya seç. DXF dosyaları için DXF aç düğmesini kullan.;%s could not be opened, because it holds no drawing that can be read. Choose a file saved by this page. For DXF files use Open DXF.
+sketchpage_saved;%s kaydedildi.;%s was saved.
+sketchpage_save_failed;%s kaydedilemedi. Dosya başka bir programda açık olabilir ya da klasör yazmaya kapalı olabilir. Farklı kaydet ile başka bir klasör seç.;%s could not be saved. The file may be open in another program or its folder may be closed to writing. Choose another folder with Save as.
+sketchpage_leave;Bu çizimin son hali kendi dosyasına kaydedilmedi. Devam edersen çizim kapanır ve kaydedilmeyen kısmı kaybolur.;The latest state of this drawing is not saved to a file of its own. If you go on, the drawing closes and what is not saved is lost.
+sketchpage_leave_yes;Kaydetmeden devam et;Go on without saving
+sketchpage_untitled;Adsız çizim;Untitled drawing
+sketchpage_file_name;çizim;drawing
+sketchpage_block_title;Başlık;Title
+sketchpage_block_number;Çizim no;Drawing no.
+sketchpage_block_author;Çizen;Drawn by
+sketchpage_block_material;Malzeme;Material
+sketchpage_block_date;Tarih;Date
+sketchpage_block_scale;Ölçek;Scale
+sketchpage_block_paper;Kâğıt;Paper
+sketchpage_block_revision;Revizyon;Revision
+sketchpage_block_unit;Ölçü birimi;Unit
+sketchpage_paper_size;Kâğıt boyu;Paper size
+sketchpage_paper_upright;Yön;Orientation
+sketchpage_paper_lying;Yatay;Landscape
+sketchpage_paper_standing;Dikey;Portrait
+sketchpage_paper_scale;Ölçek;Scale
+sketchpage_paper_frame;Çerçeve ve antet;Frame and title block
+sketchpage_paper_color;Katman renkleriyle;In the layer colours
+sketchpage_empty;Çizim boş, kâğıtta görünecek bir şey yok. Önce bir şey çiz ya da gizli katmanları göster.;The drawing is empty, so the paper would show nothing. Draw something first or show the hidden layers.
+sketchpage_over;Çizim %s kâğıda %s ölçekte sığmıyor. Kâğıtta %s × %s mm yer istiyor, boş yer %s × %s mm.;The drawing does not fit on %s at the scale %s. It needs %s × %s mm of paper and has %s × %s mm.
+sketchpage_over_both;Ölçeği %s yap ya da %s kâğıt seç.;Set the scale to %s or choose %s paper.
+sketchpage_over_scale;Ölçeği %s yap.;Set the scale to %s.
+sketchpage_over_size;%s kâğıt seç.;Choose %s paper.
+sketchpage_over_place;Kâğıt çizimin üstünde sabit duruyor. Sağdaki Ortala düğmesine bas.;The paper stands in a fixed place on the drawing. Press Centre on the right.
+sketchpage_over_none;Çizimi daha küçük parçalara ayır ve ayrı ayrı bas.;Divide the drawing into smaller parts and put them out one by one.
+sketchpage_scale_set;Ölçek %s oldu. Çizimin sığdığı en büyük ölçek bu.;The scale is now %s. It is the largest at which the drawing fits.
+sketchpage_pdf_done;%s yazıldı: %s kâğıt, ölçek %s. Yazdırırken “Gerçek boyut” seç, yoksa ölçek bozulur.;%s was written: %s paper, scale %s. Choose “Actual size” when you print it, or the scale is lost.
+sketchpage_png_done;%s yazıldı: %s kâğıt, ölçek %s, %s dpi.;%s was written: %s paper, scale %s, %s dpi.
+sketchpage_output_failed;%s yazılamadı. Dosya başka bir programda açık olabilir ya da klasör yazmaya kapalı olabilir. Dosyayı kapat ya da başka bir klasör seç.;%s could not be written. The file may be open in another program or its folder may be closed to writing. Close the file or choose another folder.
+sketchpage_font_missing;PDF yazılamadı, çünkü Arial yazı tipi bu bilgisayarda yok. Resim düğmesini kullan ya da Arial’i kur.;The PDF could not be written, because this computer has no Arial font. Use Picture or install Arial.
+sketchpage_print_printed;Çizim “%s” yazıcısına gönderildi: %s kâğıt, ölçek %s.;The drawing was sent to the printer “%s”: %s paper, scale %s.
+sketchpage_print_none;Bu bilgisayarda yazıcı kurulu değil. PDF düğmesiyle bir dosya al ve onu yazıcısı olan bir bilgisayarda bas.;No printer is installed on this computer. Make a file with PDF and print it on a computer that has one.
+sketchpage_print_no_paper;“%s” yazıcısında %s kâğıt yok. Başka bir boya basılsa ölçek bozulurdu, bu yüzden basılmadı. Sağdan küçük bir kâğıt seç ya da PDF al.;The printer “%s” has no %s paper. On another size the scale would be lost, so nothing was printed. Choose a smaller paper on the right or make a PDF.
+sketchpage_print_failed;Çizim basılamadı. Windows’un yanıtı: %s. Yazıcının açık ve bağlı olduğuna bak.;The drawing could not be printed. Windows answered: %s. Check that the printer is on and connected.
+sketchpage_dxf_done;%s yazıldı. Çizim dosyada gerçek boyunda, birimi mm.;%s was written. In the file the drawing has its real size, in mm.
+sketchpage_dxf_opened;%s açıldı. Çizimde %s nesne var.;%s was opened. The drawing has %s objects.
+sketchpage_dxf_left;%s nesne alınamadı, çünkü bu sayfa o türleri çizemez: %s.;%s objects were left out, because this page cannot draw their kinds: %s.
+sketchpage_dxf_unit;Dosyanın birimi %s idi, boylar mm’ye çevrildi.;The unit of the file was %s, and the sizes were changed to mm.
+sketchpage_dxf_smooth;%s eğri kısa düz parçalara çevrildi.;%s curves were changed into short straight pieces.
+sketchpage_dxf_binary;%s açılamadı, çünkü ikili (binary) bir DXF. Onu yazan programda “ASCII DXF” olarak yeniden kaydet.;%s could not be opened, because it is a binary DXF. Save it again as “ASCII DXF” in the program that wrote it.
+sketchpage_dxf_bad;%s açılamadı, çünkü tam bir DXF dosyası değil. Dosyayı yazan programda yeniden kaydet.;%s could not be opened, because it is not a whole DXF file. Save it again in the program that wrote it.
+sketchpage_dxf_empty;%s açılamadı, çünkü içinde bu sayfanın çizebileceği bir nesne yok.;%s could not be opened, because it holds nothing this page can draw.
+sketchpage_unit_inch;inç;the inch
+sketchpage_unit_foot;ayak;the foot
+sketchpage_unit_cm;cm;the cm
+sketchpage_unit_dm;dm;the dm
+sketchpage_unit_m;m;the metre
+sketchpage_unit_mil;mil;the mil
+sketchpage_unit_um;µm;the µm
+sketchpage_sheet_no_design;Açılacak bir tasarım yok. Önce Motor ve görev sayfasında hesap yap.;There is no design to open. Calculate one on the page Engine and mission first.
+sketchpage_sheet_opened;%s resmi açıldı, ölçeği %s. Burada yaptığın değişiklik tasarımı değiştirmez.;The drawing of %s was opened, its scale is %s. What you change here does not change the design.
+sketchpage_sheet_failed;Bu parçanın resmi çizilemedi. Parçayı Parça modelleri sayfasında kontrol et.;The drawing of this part could not be made. Check the part on the page Part models.
+sketchpage_edit_opened;%s paftası düzenlemeye açık. Toleransları değiştirebilir, yeni şeyler çizebilirsin. Bitince Paftaya işle düğmesine bas.;The sheet %s is open to be edited. You can change tolerances and draw new things. When you are done, press Put on the sheet.
+sketchpage_to_sheet_done;Değişiklikler %s paftasına işlendi. %s tolerans değişti. Sonucu Teknik resimler sayfasında görebilirsin.;The changes are on the sheet %s. %s tolerances changed. You can see the result on the page Drawings.
+sketchpage_to_sheet_left;%s değişiklik tasarıma geçmedi. Hazır ölçülerin yerini, değerini ve geometrik toleransların türünü uygulama belirler.;%s changes did not go to the design. The app decides the places and values of its own dimensions and the kinds of its geometric tolerances.
+sketchpage_to_sheet_added;Çizim %s paftasına eklendi. İki kâğıdın sol alt köşesi üst üste gelir. Yerini Teknik resimler sayfasındaki Paftayı düzenle ile değiştirebilirsin.;The drawing was added to the sheet %s. The lower left corners of the two papers lie on each other. You can move it with Edit the sheet on the page Drawings.
+sketchpage_to_sheet_none;Paftada değişen bir şey yok. Bir toleransı değiştir ya da paftaya bir şey çiz, sonra yeniden dene.;Nothing has changed on the sheet. Change a tolerance or draw something on it, then try again.
+sketchpage_to_sheet_gone;Düzenlediğin pafta şimdiki tasarımda yok. Çizimini kaybetmemek için onu dosyaya kaydet.;The sheet you are editing is not in the present design. Save your drawing to a file so that you do not lose it.
+sketchpage_to_sheet_replace;Bu paftada senin eklediğin bir çizim var. Devam edersen onun yerine şimdiki çizim gelir.;This sheet has a drawing that you added. If you go on, the present drawing takes its place.
+sketchpage_to_sheet_replace_yes;Yerine bunu koy;Put this one there
+sketchpage_catia_busy;CATIA çiziyor. Bitince burada yazar.;CATIA is drawing. This line says when it is done.
+sketchpage_catia_off;İstersen DXF kaydet ve o dosyayı CATIA’da aç.;You can also save a DXF file and open it in CATIA.
+sketchpage_catpart_done;CATIA %s parçasını kurdu. Eskizde %s çizgi ve yay var, toplam boyları %s mm ölçüldü. Dosya: %s;CATIA built the part %s. Its sketch has %s lines and arcs, and their whole length was measured as %s mm. File: %s
+sketchpage_catdrawing_done;CATIA %s resmini kurdu: %s kâğıt, ölçek %s, %s çizgi ve yay, %s yazı. Dosya: %s;CATIA built the drawing %s: %s paper, scale %s, %s lines and arcs, %s texts. File: %s
+sketchpage_catia_opened_yes;Şimdi CATIA’da açık.;It is open in CATIA now.
+sketchpage_catia_opened_old;CATIA bu dosyanın eski halini gösteriyor. Onu kaydetmeden kapat, sonra dosyayı yeniden aç.;CATIA still has the earlier state of this file open. Close it without saving, then open the file again.
+sketchpage_catia_opened_no;Onu CATIA’da File > Open ile aç.;Open it in CATIA with File > Open.
+sketchpage_catia_differs;CATIA dosyayı kaydetti ama sonuç çizimle aynı değil: %s. Dosyayı kullanmadan önce CATIA’da kontrol et.;CATIA saved the file, but the result differs from the drawing: %s. Check it in CATIA before you use it.
+sketchpage_catia_failed;CATIA çizimi bitiremedi. “%s” adımında durdu: %s;CATIA could not finish the drawing. It stopped at the step “%s”: %s
+sketchpage_catia_timeout;CATIA %s saniye içinde bitiremedi ve betik durduruldu. CATIA’da açık bir soru penceresi varsa kapat ve yeniden dene.;CATIA did not finish within %s seconds, and the script was stopped. Close any open question window in CATIA and try again.
+sketchpage_catia_nothing;Eskize gidecek çizgi yok. Yazılar, ölçüler ve taramalar eskize girmez. Önce bir çizgi, daire ya da yay çiz.;There is no line for the sketch. Texts, dimensions and hatches do not go into it. Draw a line, a circle or an arc first.
+sketchpage_catia_length;çizimde %s mm, CATIA’da %s mm;%s mm in the drawing, %s mm in CATIA
+sketchpage_catia_count;çizimde %s parça, CATIA’da %s;%s pieces in the drawing, %s in CATIA
+sketchpage_ui_command;"Komut ya da nokta yaz. Örnek: çizgi · 100;50 · @20;0 · @50<30 · 25";"Type a command or a point. Examples: line · 100;50 · @20;0 · @50<30 · 25"
+sketchpage_ui_objects;%s nesne;%s objects
+sketchpage_ui_on_layer;Çizilen katman: %s;Drawing on layer: %s
+sketchpage_ui_unsaved;Son değişiklikler çizimin dosyasına kaydedilmedi.;The latest changes are not saved to the drawing’s file.
+sketchpage_ui_snap_group;Yakalama;Snapping
+sketchpage_ui_snap;Yakala;Snap
+sketchpage_ui_snap_tip;İmleç bir uca, ortaya ya da merkeze yaklaşınca tam o noktayı seçer.;Takes the exact end, middle or centre when the cursor comes near it.
+sketchpage_ui_ortho;Dik mod;Ortho
+sketchpage_ui_ortho_tip;Çizgileri yatay ya da dikey tutar. Yakalanan bir nokta bunun önüne geçer.;Keeps lines horizontal or vertical. A snapped point comes first.
+sketchpage_ui_grid;Izgara;Grid
+sketchpage_ui_grid_tip;Izgarayı gösterir ya da gizler. Gizliyken ızgara noktaları yakalanmaz.;Shows or hides the grid. Hidden grid points are not snapped to.
+sketchpage_ui_paper;Kâğıt;Paper
+sketchpage_ui_paper_tip;Çizimin üstünde kâğıdı, çerçeveyi ve antedin yerini gösterir.;Shows the paper, the frame and the place of the title block on the drawing.
+sketchpage_ui_auto;Otomatik kısıt;Auto constraints
+sketchpage_ui_auto_tip;Çizerken yakalanan uçları birbirine bağlar, yatay ve dikey çizgileri öyle tutar.;Ties the ends you snap to while drawing and keeps horizontal and vertical lines so.
+sketchpage_ui_kinds;Türler …;Kinds …
+sketchpage_ui_kinds_tip;Hangi noktaların yakalanacağını seç.;Choose which points are snapped to.
+sketchpage_ui_snap_endpoint;Uç;End
+sketchpage_ui_snap_midpoint;Orta;Middle
+sketchpage_ui_snap_centre;Merkez;Centre
+sketchpage_ui_snap_intersection;Kesişim;Intersection
+sketchpage_ui_snap_quadrant;Çeyrek nokta;Quadrant
+sketchpage_ui_snap_perpendicular;Dik;Perpendicular
+sketchpage_ui_snap_tangent;Teğet;Tangent
+sketchpage_ui_snap_nearest;En yakın;Nearest
+sketchpage_ui_snap_grid;Izgara;Grid
+sketchpage_ui_zoom_in_tip;Yakınlaştır. Farenin tekerleğiyle de olur.;Zoom in. The mouse wheel does it too.
+sketchpage_ui_zoom_out_tip;Uzaklaştır. Farenin tekerleğiyle de olur.;Zoom out. The mouse wheel does it too.
+sketchpage_ui_pan;Kaydır;Pan
+sketchpage_ui_pan_tip;Sayfayı sol tuşla sürükle. Orta tuş her zaman kaydırır.;Drag the sheet with the left button. The middle button always pans.
+sketchpage_ui_fit;Sığdır;Fit
+sketchpage_ui_fit_tip;Bütün çizimi gösterir.;Shows the whole drawing.
+sketchpage_ui_sheet_tip;Zemini koyu ya da açık yapar.;Makes the background dark or light.
+sketchpage_ui_help;Nasıl kullanılır?;How to use it
+sketchpage_ui_help_tip;Komutları, tuşları ve nokta yazma yollarını anlatır.;Explains the commands, the keys and how to type a point.
+sketchpage_ui_side_tip;Katmanları ve özellikleri gösterir ya da gizler.;Shows or hides the layers and properties.
+sketchpage_ui_layers;Katmanlar;Layers
+sketchpage_ui_layer_use;Bu katmana çiz;Draw on this layer
+sketchpage_ui_layer_color;Renk;Colour
+sketchpage_ui_layer_type;Çizgi türü;Line type
+sketchpage_ui_layer_remove;Katmanı sil;Remove the layer
+sketchpage_ui_layer_add;Ekle;Add
+sketchpage_ui_layer_new;Yeni katman adı;Name of a new layer
+sketchpage_ui_layer_number;AutoCAD renk numarası;AutoCAD colour number
+sketchpage_ui_layer_hide;Katmanı gizle;Hide the layer
+sketchpage_ui_layer_show;Katmanı göster;Show the layer
+sketchpage_ui_layer_lock;Katmanı kilitle;Lock the layer
+sketchpage_ui_layer_unlock;Kilidi aç;Unlock the layer
+sketchpage_ui_layer_width;Çizgi kalınlığı, kâğıtta (mm);Line width on the paper (mm)
+sketchpage_ui_type_continuous;Sürekli;Solid
+sketchpage_ui_type_center;Eksen;Centre
+sketchpage_ui_type_hidden;Kesik;Hidden
+sketchpage_ui_type_phantom;İki noktalı;Phantom
+sketchpage_ui_properties;Özellikler;Properties
+sketchpage_ui_properties_none;Bir nesne seç, ölçüleri burada görünür.;Select an object to see its sizes here.
+sketchpage_ui_ties;Kısıtlar;Constraints
+sketchpage_ui_untie_tip;Bu kısıtı kaldır;Remove this constraint
+sketchpage_ui_paper_head;Kâğıt ve antet;Paper and title block
+sketchpage_ui_paper_fold;Kâğıdın boyunu, ölçeğini ve antedin yazılarını açar ya da kapatır.;Opens or closes the size and the scale of the paper and the texts of the title block.
+sketchpage_ui_paper_fitscale;Sığan ölçek;Scale that fits
+sketchpage_ui_paper_fitscale_tip;Çizimin bu kâğıda sığdığı en büyük ölçeği seçer.;Chooses the largest scale at which the drawing fits on this paper.
+sketchpage_ui_paper_centre;Ortala;Centre
+sketchpage_ui_paper_centre_tip;Kâğıdı çizimin ortasına getirir ve onunla birlikte taşır.;Brings the paper to the middle of the drawing and moves it along.
+sketchpage_ui_paper_ok;Çizim kâğıda sığıyor.;The drawing fits on the paper.
+sketchpage_ui_paper_over;Çizim kâğıda sığmıyor. Ölçeği küçült ya da daha büyük bir kâğıt seç.;The drawing does not fit on the paper. Choose a smaller scale or a larger paper.
+sketchpage_ui_paper_note;Yazılar, ölçüler ve taramalar kâğıtta verdiğin boyda çıkar. Ölçek onları değiştirmez.;Texts, dimensions and hatches come out at the size you give. The scale does not change them.
+sketchpage_ui_paper_today;boşsa bugün;today if empty
+sketchpage_ui_printers;Hangi yazıcıda basmak istiyorsun?;Which printer do you want to use?
+sketchpage_ui_sheets;Hangi parçanın teknik resmini açmak istiyorsun?;Which part’s drawing do you want to open?
+sketchpage_ui_to_sheet;Çizim hangi paftaya eklensin?;Which sheet should the drawing be added to?
+sketchpage_ui_shift;Seçimi taşı;Move the selection
+sketchpage_ui_shift_tip;Seçili nesneleri yazdığın ΔX ve ΔY kadar taşır.;Moves the selected objects by the ΔX and ΔY you type.
+sketchpage_ui_edit_dimension;Ölçünün yeni değerini yaz.;Type the new value of the dimension.
+sketchpage_ui_edit_text;Yazıyı değiştir.;Change the text.
+sketchpage_ui_drive;Boyu değiştir;Change the size
+sketchpage_ui_drive_tip;Ölçülen nesne bu değere göre uzar ya da kısalır. Bağlı nesneler onu izler.;The measured object grows or shrinks to this value. Objects tied to it follow.
+sketchpage_ui_retext;Yalnız yazıyı değiştir;Change the text only
+sketchpage_ui_retext_tip;Ölçüde bu yazı görünür, nesne aynı kalır.;The dimension shows this text and the object stays as it is.
+sketchpage_ui_measured;Ölçüleni göster;Show the measured value
+sketchpage_ui_measured_tip;Yazdığın yazıyı kaldırır, ölçülen değeri gösterir.;Drops the text you typed and shows the measured value.
+sketchpage_ui_apply;Tamam;OK
+sketchpage_ui_apply_tip;Yazıyı kaydeder.;Keeps the text.
+sketchpage_ui_help_step1;Şeritten bir komut seç ya da adını yaz. Örneğin Çizgi için “çizgi” ya da “l” yaz.;Choose a command from the ribbon or type its name. For a line type “line” or “l”.
+sketchpage_ui_help_step2;Şeridin altındaki mavi satırı izle. Komutun senden ne beklediğini yazar.;Follow the blue line under the ribbon. It says what the command expects from you.
+sketchpage_ui_help_step3;Noktaya tıkla. İmlecin yanındaki yeşil işaret hangi noktanın yakalandığını gösterir.;Click a point. The green mark beside the cursor shows which point is snapped to.
+sketchpage_ui_help_step4;Ölçülendirmek için Ölçü düğmesine bas, nesneye tıkla, sonra ölçünün yerine tıkla. Değerine çift tıklarsan nesnenin boyunu değiştirebilirsin.;To add a dimension press Dimension, click the object, then click its place. Double-click its value to change the size of the object.
+sketchpage_ui_help_step5;Çizimi Kaydet ile kendi dosyasına yaz. Projeyi kaydedersen çizim onunla da saklanır.;Write the drawing to its own file with Save. If you save the project, the drawing is kept with it too.
+sketchpage_ui_help_step6;Çıktı almadan önce sağdaki Kâğıt ve antet bölümünden kâğıdı ve ölçeği seç. Kâğıt düğmesi neyin nereye geleceğini gösterir.;Before you put the drawing out, choose the paper and the scale under Paper and title block on the right. The button Paper shows what goes where.
+sketchpage_ui_help_key1;"100;50";"100;50"
+sketchpage_ui_help_what1;"X = 100 mm, Y = 50 mm noktası. Ondalık virgülle de yazabilirsin, örneğin 12,5;30";"The point X = 100 mm, Y = 50 mm. Decimal points work too, for example 12.5;30"
+sketchpage_ui_help_key2;"@20;0";"@20;0"
+sketchpage_ui_help_what2;Son noktadan 20 mm sağa.;20 mm to the right of the last point.
+sketchpage_ui_help_key3;@50<30;@50<30
+sketchpage_ui_help_what3;Son noktadan 50 mm uzağa, 30° yönünde. Açı X ekseninden saat yönünün tersine ölçülür.;50 mm from the last point in the direction 30°. The angle is measured anticlockwise from the X axis.
+sketchpage_ui_help_key4;25;25
+sketchpage_ui_help_what4;İmlecin gösterdiği yönde 25 mm. Yuvarlat, Pah ve Ötele komutlarında yarıçapı, pah boyunu ya da uzaklığı değiştirir.;25 mm in the direction of the cursor. In Fillet, Chamfer and Offset it changes the radius, the length or the distance.
+sketchpage_ui_help_key5;Enter · sağ tuş · boşluk;Enter · right button · space
+sketchpage_ui_help_what5;Bitirir ya da seçimi onaylar. Komut yokken sonuncuyu yeniden başlatır.;Finishes or confirms the selection. Without a command it starts the last one again.
+sketchpage_ui_help_key6;Esc;Esc
+sketchpage_ui_help_what6;Önce verdiğin noktaları, sonra seçimi, en son komutu bırakır.;Drops the points you gave, then the selection, then the command.
+sketchpage_ui_help_key7;F3 · F8 · F7;F3 · F8 · F7
+sketchpage_ui_help_what7;Yakalamayı, dik modu ve ızgarayı açar ya da kapatır.;Turn snapping, ortho and the grid on or off.
+sketchpage_ui_help_key8;Tekerlek · orta tuş;Wheel · middle button
+sketchpage_ui_help_what8;Tekerlek yakınlaştırır, orta tuşla sürüklemek kaydırır. Orta tuşa çift tıklarsan bütün çizim görünür.;The wheel zooms, dragging with the middle button pans. Double-click the middle button to see the whole drawing.
+sketchpage_ui_help_key9;Sürükleyerek seçme;Selecting by dragging
+sketchpage_ui_help_what9;Soldan sağa sürüklersen yalnız tamamı içeride kalanlar seçilir. Sağdan sola sürüklersen değdiklerin de seçilir. Ctrl ya da Shift seçime ekler.;Drag from left to right to select only what lies wholly inside. Drag from right to left to select what you touch as well. Ctrl or Shift adds to the selection.

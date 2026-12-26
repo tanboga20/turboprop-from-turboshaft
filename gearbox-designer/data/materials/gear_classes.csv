@@ -1,0 +1,4 @@
+id;treatment;quality;sHlim_MPa;sFlim_MPa;used;note_tr;note_en;source_tr;source_en
+carb_MQ;carburize;MQ;1500;500;carb_1500;Bugünkü varsayılan sınıftır. İçin en az 30 HRC olması gerekir.;Today’s default class. The core needs at least 30 HRC.;ISO 6336-5:2016, uygulamanın bugünkü değerleri;ISO 6336-5:2016, today’s values of the app
+carb_ML;carburize;ML;1300;312;carb_1300;En düşük kalite isteğidir.;The lowest demand on quality.;ISO 6336-5:2016, uygulamanın bugünkü değerleri;ISO 6336-5:2016, today’s values of the app
+nitr_MQ;nitride;MQ;1250;420;ring;Nitrürlenen halka dişlinin bugünkü sınıfıdır.;Today’s class of the nitrided ring gear.;ISO 6336-5:2016, uygulamanın bugünkü değerleri;ISO 6336-5:2016, today’s values of the app

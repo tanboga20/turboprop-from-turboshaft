@@ -1,0 +1,2 @@
+Bu gövdenin ağı, lisansının izin verdiğinden büyük. ANSYS bu yüzden durdu.
+Ücretsiz öğrenci sürümü en çok 128.000 düğüm çözer. Daha büyük bir ağ için okulun lisansı gerekir.

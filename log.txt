@@ -1,0 +1,632 @@
+@cpu AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD
+@b 1.61 s
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=pt6a_1971);926.3
+@t GoalSearchTest;81.8
+@n GoalSearchTest;65;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (1008 s) MATLAB 1
+@d 22
+@box 22
+Running ValidationTest
+
+================================================================================
+Verification failed in ValidationTest/testRunsMatchTheRecord.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    app
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within relative tolerance.
+    --> Failure table:
+            Index      Actual           Expected              Error              RelativeError        RelativeTolerance
+            _____    ___________    ________________    __________________    ____________________    _________________
+                                                                                                                       
+             34      3              2.75                0.25                  0.0909090909090909            1e-09      
+             35      81             99                  -18                   -0.181818181818182            1e-09      
+             40      287.4049469    286.269259340495    1.1356875595053       0.00396720053743              1e-09      
+             44      3.323529412    3.27027027027027    0.0532591417297299    0.0162858532561984            1e-09      
+             46      4.794871795    4.86842105263158    -0.073549257631579    -0.0151074150810811           1e-09      
+             48      15.93589744    15.9210526315789    0.0148448084210528    0.000932401190082658          1e-09      
+             49      90             85                  5                     0.0588235294117647            1e-09      
+             50      144.6481777    132.906758837047    11.7414188629529      0.088343278894858             1e-09      
+    
+    Actual Value:
+        50x1 double
+    Expected Value:
+        50x1 double
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\ValidationTest.m (ValidationTest.testRunsMatchTheRecord) at 50
+================================================================================
+
+================================================================================
+Verification failed in ValidationTest/testRunsMatchTheRecord.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    deviation_pct
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within relative tolerance.
+    --> Failure table:
+            Index       Actual           Expected               Error             RelativeError       RelativeTolerance
+            _____    ____________    _________________    __________________    __________________    _________________
+                                                                                                                       
+             23      12.74367392     12.2981645788974     0.445509341102566     0.0362256772743976          1e-09      
+             25      0.2527307707    0.159342106715465    0.0933886639845352    0.586089050217581           1e-09      
+    
+    Actual Value:
+        25x1 double
+    Expected Value:
+        25x1 double
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\ValidationTest.m (ValidationTest.testRunsMatchTheRecord) at 50
+================================================================================
+.......... ..........
+Done ValidationTest
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    ====================================================================================
+     ValidationTest/testRunsMatchTheRecord    X                 Failed by verification.
+
+@s ValidationTest;1537.4
+@t ValidationTest/testRunsMatchTheRecord;1563.7
+@t ValidationTest/testEveryPublishedNumberIsInTheRecord;0.6
+@t ValidationTest/testLabelsFollowTheRule;4.0
+@t ValidationTest/testSummaryCountsAndWorst;1.2
+@t ValidationTest/testSummaryOfTheRuns;0.4
+@t ValidationTest/testTheRealPlanetCountIsFound;0.2
+@t ValidationTest/testTheLabelRestsOnTheRealPlanetCount;7.2
+@t ValidationTest/testPt6aRunsWithPlainBearings;0.1
+@t ValidationTest/testLabelFollowsTheRule;0.2
+@t ValidationTest/testALoosenedLimitGivesNoLabel;0.2
+@t ValidationTest/testMassBoundIsShownAsABound;0.3
+@t ValidationTest/testCompareHandCases;0.0
+@t ValidationTest/testCT7CannotPassTheForcedRun;0.2
+@t ValidationTest/testTurboshaftStageGivesNoLabel;0.4
+@t ValidationTest/testFailedRunIsRecordedNotRaised;3.7
+@t ValidationTest/testFreeRunLeavesEveryLayoutRequirementFree;1.4
+@t ValidationTest/testStageLevelCheckKeepsThePitchLineSpeedLimit;0.0
+@t ValidationTest/testDeriveMatchesTheRegistry;0.4
+@t ValidationTest/testTheStudyScalesWithItsPower;158.0
+@t ValidationTest/testIsoPathAgainstAWorkedExample;0.1
+@t ValidationTest;13.7
+@n ValidationTest;20;20
+@@ ValidationTest: passed 19 failed 1 incomplete 0 (1756 s) MATLAB 1
+@@ failed: ValidationTest/testRunsMatchTheRecord
+@d 6
+@box 6
+Running ManualTest
+.........
+Done ManualTest
+__________
+
+
+@s ManualTest;1053.8
+@t ManualTest/testGivenInputsOfAnExample;1055.6
+@t ManualTest/testControlsOfAPage;8.5
+@t ManualTest/testBothLanguagesHaveTheSameSkeleton;4.9
+@t ManualTest/testUnknownPlaceholderFails;1.3
+@t ManualTest/testComparisonWithAnsys;1.6
+@t ManualTest/testNoTypedResultNumbers;1.6
+@t ManualTest/testNoRawIds;2.6
+@t ManualTest/testMarksInALine;1.0
+@t ManualTest/testPartsOfAFormula;34.5
+@t ManualTest;17.1
+@n ManualTest;17;9
+@@ ManualTest: passed 9 failed 0 incomplete 0 (1129 s) MATLAB 1
+@d 24
+@box 24
+Running AppTest
+...
+================================================================================
+Verification failed in AppTest/testLoadExampleGivesEveryExample.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual           Expected             Error               RelativeError        AbsoluteTolerance
+            ________________    ____________    ___________________    _____________________    _________________
+                                                                                                                 
+            80.8559293785863    80.873878149    -0.0179487704137102    -0.000221935324786105          1e-06      
+    
+    Actual Value:
+      80.855929378586296
+    Expected Value:
+      80.873878149000006
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\AppTest.m (AppTest.testLoadExampleGivesEveryExample) at 695
+================================================================================
+.
+Done AppTest
+__________
+
+Failure Summary:
+
+     Name                                      Failed  Incomplete  Reason(s)
+    =======================================================================================
+     AppTest/testLoadExampleGivesEveryExample    X                 Failed by verification.
+
+@s AppTest;0.0
+@t AppTest/testHistoryFileSharedByTwoWindows;131.8
+@t AppTest/testHistoryKeepsItsRunsWhenTheFileCannotBeRead;58.7
+@t AppTest/testClearAllGivesTheFreshWindow;201.0
+@t AppTest/testLoadExampleGivesEveryExample;272.5
+@t AppTest;6.6
+@n AppTest;59;4
+@@ AppTest: passed 3 failed 1 incomplete 0 (671 s) MATLAB 1
+@@ failed: AppTest/testLoadExampleGivesEveryExample
+@d 47
+@box 47
+Running ChoiceTest
+......
+Done ChoiceTest
+__________
+
+
+@s ChoiceTest;0.0
+@t ChoiceTest/testWithoutAChoiceTheFieldsAreEmpty;28.4
+@t ChoiceTest/testEveryDesignCanBeChosen(code=M0);69.8
+@t ChoiceTest/testEveryDesignCanBeChosen(code=M1);235.2
+@t ChoiceTest/testEveryDesignCanBeChosen(code=M2);201.5
+@t ChoiceTest/testEveryDesignCanBeChosen(code=M3);159.7
+@t ChoiceTest/testEveryDesignCanBeChosen(code=M4);45.2
+@t ChoiceTest;13.5
+@n ChoiceTest;29;6
+@@ ChoiceTest: passed 6 failed 0 incomplete 0 (753 s) MATLAB 1
+@d 102
+@box 76
+Running TrialTest
+...
+Done TrialTest
+__________
+
+
+@s TrialTest;0.0
+@t TrialTest/testTheTeethStay;200.5
+@t TrialTest/testOtherTeethWhereTheseDoNotAllowIt;247.4
+@t TrialTest/testAChosenDesignKeepsItsTeeth;312.1
+@t TrialTest;4.1
+@n TrialTest;11;3
+@@ TrialTest: passed 3 failed 0 incomplete 0 (764 s) MATLAB 1
+@d 136
+@box 93
+Running InputChangeTest
+@cpu AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD
+@b 1.54 s
+Running WidthSearchTest
+.
+Done WidthSearchTest
+__________
+
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testEnginesNeverHeavierThanAFixedRatio(engine=t56_a1);482.6
+@t WidthSearchTest;2.9
+@n WidthSearchTest;32;1
+@@ WidthSearchTest: passed 1 failed 0 incomplete 0 (485 s) MATLAB 2
+@d 23
+@box 23
+Running ManualTest
+.
+Done ManualTest
+__________
+
+
+@s ManualTest;851.2
+@t ManualTest/testEveryControlIsNamed;2506.7
+@t ManualTest;3.6
+@n ManualTest;17;1
+@@ ManualTest: passed 1 failed 0 incomplete 0 (2510 s) MATLAB 2
+@d 2
+@box 2
+Running AgbPagesTest
+.......... .......
+Done AgbPagesTest
+__________
+
+
+@s AgbPagesTest;614.7
+@t AgbPagesTest/testPagesOfEveryEngine;652.1
+@t AgbPagesTest/testUsersEngineIsAskedForItsList;6.2
+@t AgbPagesTest/testEditingACell;4.3
+@t AgbPagesTest/testListSurvivesTheProjectFile;8.8
+@t AgbPagesTest/testOldProjectOfTheStudy;2.1
+@t AgbPagesTest/testWarningOpensItsRow;15.7
+@t AgbPagesTest/testReducerShowsBeforeTheAccessoryGearboxIsReady;1.3
+@t AgbPagesTest/testCalculate;29.8
+@t AgbPagesTest/testCancelKeepsTheReducer;14.3
+@t AgbPagesTest/testChangedAccessoryMakesTheResultStale;5.5
+@t AgbPagesTest/testNotFoundSaysWhy;2.4
+@t AgbPagesTest/testDrawingShowsEveryGearAndPad;8.2
+@t AgbPagesTest/testAnEngineHasToBeChosenFirst;84.1
+@t AgbPagesTest/testInTheWindow;316.7
+@t AgbPagesTest/testTheReducerAgainWithTheBox;152.1
+@t AgbPagesTest/testRelabel;7.9
+@t AgbPagesTest/testNoRawIds;9.8
+@t AgbPagesTest;19.5
+@n AgbPagesTest;17;17
+@@ AgbPagesTest: passed 17 failed 0 incomplete 0 (1341 s) MATLAB 2
+@d 29
+@box 29
+Running ReportTest
+.......... .......... ........
+Done ReportTest
+__________
+
+
+@s ReportTest;337.7
+@t ReportTest/testScriptReproduces;503.0
+@t ReportTest/testReportNamesTheProductionPages;7.0
+@t ReportTest/testScriptNumbersUseDot;0.5
+@t ReportTest/testHtmlHasEveryStep;1.2
+@t ReportTest/testFiguresExist;0.0
+@t ReportTest/testFormulasRenderWithoutWarnings;12.4
+@t ReportTest/testFormulasFitTheirWidth;20.9
+@t ReportTest/testWideFormulaWrapped;1.3
+@t ReportTest/testFormulaWrappedAtAGivenWidth;1.5
+@t ReportTest/testLongFormulaSplitIntoLines;1.0
+@t ReportTest/testRefusedFormulaSplitIntoLines;0.9
+@t ReportTest/testUndrawablePartRaises;2.3
+@t ReportTest/testHtmlIsUtf8;0.6
+@t ReportTest/testHtmlShowsNotes;1.4
+@t ReportTest/testInstalledMassSection;0.5
+@t ReportTest/testHtmlEnglish;4.9
+@t ReportTest/testEnglishPagesHoldNoTurkishLetters;13.5
+@t ReportTest/testEnglishNotesInEveryPartOfASource;0.7
+@t ReportTest/testSourcesNameNoFileOfTheSizing;61.5
+@t ReportTest/testEnglishTextsHoldNoTurkishWords;4.3
+@t ReportTest/testHtmlEscapesText;5.9
+@t ReportTest/testNumbersOfTheTablesHaveTheirUnits;0.6
+@t ReportTest/testEveryNumberIsWrittenAsItsLanguageWritesIt;13.9
+@t ReportTest/testFlatRatingTableRoundsBoundsInward;10.5
+@t ReportTest/testHtmlListsTheInputsWithTheirSources;20.2
+@t ReportTest/testExampleSourcesInEnglish;24.5
+@t ReportTest/testHtmlFailedRun;27.1
+@t ReportTest/testFooterSaysHowTheNumbersAreWritten;0.1
+@t ReportTest;26.6
+@n ReportTest;43;28
+@@ ReportTest: passed 28 failed 0 incomplete 0 (769 s) MATLAB 2
+@d 91
+@box 70
+Running DrwScriptTest
+.......... .........
+Done DrwScriptTest
+__________
+
+
+@s DrwScriptTest;201.3
+@t DrwScriptTest/testScriptsAreReadTheSameOnEveryComputer;202.3
+@t DrwScriptTest/testEveryStepIsAProcedureAndChecked;0.1
+@t DrwScriptTest/testSectionViewDefinedWithDoubles;0.1
+@t DrwScriptTest/testNeverCloseModifiedNorStartsCatia;0.4
+@t DrwScriptTest/testDataFileIsUtf8WithoutBom;5.2
+@t DrwScriptTest/testDataFileRoundTripsTheSheet;171.7
+@t DrwScriptTest/testPointsMeasureTheSizes;7.7
+@t DrwScriptTest/testValuePlacesLieOnTheirLines;7.1
+@t DrwScriptTest/testLeadersBendBesideTheirText;6.9
+@t DrwScriptTest/testPartialSectionAndDetailCarryTheirBox;0.3
+@t DrwScriptTest/testBoltsAndPinsAreDrawnOverTheAssembly;7.2
+@t DrwScriptTest/testCatiaWritesTheCutLettersAndDetailCircles;1.2
+@t DrwScriptTest/testReportOfASheetNamesThePart;7.1
+@t DrwScriptTest/testUnknownRecordRefused;0.4
+@t DrwScriptTest/testGdtModeFileReadable;0.1
+@t DrwScriptTest/testDrawingsAddedToTheJob;8.9
+@t DrwScriptTest/testJobWithoutDrawingsStaysAsItWas;8.5
+@t DrwScriptTest/testRunJobComparesTheDrawings;10.5
+@t DrwScriptTest/testDrawingsAreAddedToAJobThatIsThere;16.8
+@t DrwScriptTest;7.0
+@n DrwScriptTest;19;19
+@@ DrwScriptTest: passed 19 failed 0 incomplete 0 (470 s) MATLAB 2
+@d 119
+@box 88
+Running AgbRunTest
+.......... ......
+Done AgbRunTest
+__________
+
+
+@s AgbRunTest;40.8
+@t AgbRunTest/testStudyAccessoryGearbox;40.9
+@t AgbRunTest/testTheAppChoosesTheShaft;51.1
+@t AgbRunTest/testTheNextPlansWhenTheLightestDoNotHold;12.4
+@t AgbRunTest/testSizeOfTheBox;0.4
+@t AgbRunTest/testReducerResultIsUntouched;71.4
+@t AgbRunTest/testCombinedMassOfTheStudy;0.1
+@t AgbRunTest/testPowerBalance;0.0
+@t AgbRunTest/testLoadsOfAShaftBalance;0.0
+@t AgbRunTest/testVitalAccessoriesHaveNoNeckAboveThem;5.9
+@t AgbRunTest/testBoltsToTheReducerAreACondition;46.3
+@t AgbRunTest/testBothGovernorsOnOneGearIsSaid;0.0
+@t AgbRunTest/testPadStudLoad;0.2
+@t AgbRunTest/testStarterRunsTheTrainBackwards;11.9
+@t AgbRunTest/testOneAccessoryWithoutData;17.3
+@t AgbRunTest/testNothingToDesign;2.4
+@t AgbRunTest/testEveryEngineAndArchitecture;439.2
+@t AgbRunTest;11.6
+@n AgbRunTest;23;16
+@@ AgbRunTest: passed 16 failed 0 incomplete 0 (711 s) MATLAB 2
+@d 152
+@box 102
+Running DocTest
+.......... .@cpu AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD
+@b 1.53 s
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=ct7_9);869.9
+@t GoalSearchTest;40.4
+@n GoalSearchTest;65;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (911 s) MATLAB 3
+@d 17
+@box 17
+Running LongSessionTest
+
+================================================================================
+Assertion failed in LongSessionTest/testEveryPageThenTheWorkGoesOn and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    reports.package
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+      80.546822899999995
+    Maximum Value (Exclusive):
+        60
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\LongSessionTest.m (LongSessionTest.testEveryPageThenTheWorkGoesOn/step) at 59
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\LongSessionTest.m (LongSessionTest.testEveryPageThenTheWorkGoesOn) at 31
+================================================================================
+.
+Done LongSessionTest
+__________
+
+Failure Summary:
+
+     Name                                            Failed  Incomplete  Reason(s)
+    ==========================================================================================
+     LongSessionTest/testEveryPageThenTheWorkGoesOn    X         X       Failed by assertion.
+
+@s LongSessionTest;0.0
+@t LongSessionTest/testEveryPageThenTheWorkGoesOn;1055.6
+@t LongSessionTest;38.1
+@n LongSessionTest;2;1
+@@ LongSessionTest: passed 0 failed 1 incomplete 1 (1094 s) MATLAB 3
+@@ failed: LongSessionTest/testEveryPageThenTheWorkGoesOn
+@d 3
+@box 3
+Running AcceptanceTest
+.
+Done AcceptanceTest
+__________
+
+
+@s AcceptanceTest;109.3
+@t AcceptanceTest/testExampleAutoRunThroughTheWindow;487.1
+@t AcceptanceTest;3.9
+@n AcceptanceTest;7;1
+@@ AcceptanceTest: passed 1 failed 0 incomplete 0 (491 s) MATLAB 3
+@d 167
+@box 112
+Running UnopenedPagesTest
+...
+Done UnopenedPagesTest
+__________
+
+
+@s UnopenedPagesTest;136.8
+@t UnopenedPagesTest/testReport;196.9
+@t UnopenedPagesTest/testOtherFiles;46.0
+@t UnopenedPagesTest/testSearch;253.5
+@t UnopenedPagesTest;2.2
+@n UnopenedPagesTest;3;3
+@@ UnopenedPagesTest: passed 3 failed 0 incomplete 0 (499 s) MATLAB 3
+@d 16
+@box 16
+Running SameTeethTest
+
+[Terse] Diagnostic logged (2026-12-26 08:54:19): m601e M1: 47.537 kg, with the same teeth 47.537 kg in 44.0 s, held 0
+
+[Terse] Diagnostic logged (2026-12-26 08:59:36): m601e SH_min 1.08: teeth 47.537 kg (z_1/z_2 = 30/101 · z_s/z_p/z_r = 37/45/127 · N = 4), searched 44.875 kg (z_1/z_2 = 25/77 · z_s/z_p/z_r = 33/47/127 · N = 4)
+
+[Terse] Diagnostic logged (2026-12-26 08:59:36): m601e SH_min 1.32: teeth 52.185 kg (z_1/z_2 = 30/101 · z_s/z_p/z_r = 37/45/127 · N = 4), searched 50.720 kg (z_1/z_2 = 29/103 · z_s/z_p/z_r = 38/42/122 · N = 4)
+
+[Terse] Diagnostic logged (2026-12-26 08:59:37): m601e: 41.6 s with the same teeth, 108.5 s searched, for each change
+.
+Done SameTeethTest
+__________
+
+
+@s SameTeethTest;0.0
+@t SameTeethTest/testBesideTheSearch(engine=m601e);1027.0
+@t SameTeethTest;14.4
+@n SameTeethTest;9;1
+@@ SameTeethTest: passed 1 failed 0 incomplete 0 (1041 s) MATLAB 3
+@d 30
+@box 30
+Running WidthSearchTest
+.
+Done WidthSearchTest
+__________
+
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testNeverHeavierThanAFixedRatio(double=M1,duty=mission);380.5
+@t WidthSearchTest;6.9
+@n WidthSearchTest;32;1
+@@ WidthSearchTest: passed 1 failed 0 incomplete 0 (387 s) MATLAB 3
+@d 62
+@box 58
+Running CadOilLayoutTest
+.......... .......... .......... .......... ..........
+.......... .......... .......... .......... .....
+Done CadOilLayoutTest
+__________
+
+
+@s CadOilLayoutTest;0.1
+@t CadOilLayoutTest/testJetsBeforeAndBehindTheMesh;84.3
+@t CadOilLayoutTest/testDrainsAreTheLowestPoints;106.6
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M0);28.6
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M1);1.7
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M2);132.0
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M3);213.1
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M4);0.1
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M1p);131.8
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M2p);19.4
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M4rp);13.7
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=pt6a_1971);66.2
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M1s);12.3
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=M4s);3.3
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=kept_t56_a1);34.4
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=kept_ct7_9);3.5
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=kept_m601e);22.6
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=kept_twd10b);4.9
+@t CadOilLayoutTest/testInnerWallsLetTheOilThrough(place=kept_study_t700);10.5
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M0);0.4
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M1);0.5
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M2);0.3
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M3);0.2
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M4);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M1p);0.7
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M2p);0.2
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M4rp);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=pt6a_1971);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M1s);0.4
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=M4s);0.0
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=kept_t56_a1);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=kept_ct7_9);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=kept_m601e);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=kept_twd10b);0.1
+@t CadOilLayoutTest/testOilReachesAnOutletAtASlope(place=kept_study_t700);0.1
+@t CadOilLayoutTest/testAMiddlePartHasItsOwnOutlet;0.1
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M0);0.1
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M1);0.6
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M2);0.3
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M3);0.2
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M4);0.1
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M1p);0.6
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M2p);0.2
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M4rp);0.1
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=pt6a_1971);0.2
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M1s);0.4
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=M4s);0.1
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=kept_t56_a1);0.2
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=kept_ct7_9);0.5
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=kept_m601e);0.1
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=kept_twd10b);0.4
+@t CadOilLayoutTest/testDrillsStayInTheWall(place=kept_study_t700);0.4
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M0);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M1);0.5
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M2);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M3);0.2
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M4);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M1p);0.5
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M2p);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M4rp);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=pt6a_1971);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M1s);0.3
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=M4s);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=kept_t56_a1);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=kept_ct7_9);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=kept_m601e);0.0
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=kept_twd10b);0.1
+@t CadOilLayoutTest/testEveryJetHangsOnItsTube(place=kept_study_t700);0.0
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M0);0.3
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M1);0.4
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M2);0.1
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M3);0.3
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M4);0.1
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M1p);0.5
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M2p);0.3
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M4rp);0.1
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=pt6a_1971);0.1
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M1s);0.6
+@t CadOilLayoutTest/testFlowsAreThoseOfTheCalculator(code=M4s);0.1
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M0);2.9
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M1);2.6
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M2);0.7
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M3);48.5
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M4);0.7
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M1p);3.8
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M2p);0.7
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M4rp);1.2
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=pt6a_1971);26.3
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M1s);2.6
+@t CadOilLayoutTest/testTheCircuitTakesTheBranches(code=M4s);0.4
+@t CadOilLayoutTest/testNoRoomIsAFinding;6.0
+@t CadOilLayoutTest/testACarrierWithoutTheSleeveIsTold;5.7
+@t CadOilLayoutTest/testInputsOfTheCalculator;6.6
+@t CadOilLayoutTest/testTextsReadWell;0.3
+@t CadOilLayoutTest/testSizesHaveTheirSource;0.6
+@t CadOilLayoutTest/testFast;17.0
+@t CadOilLayoutTest;17.3
+@n CadOilLayoutTest;138;95
+@@ CadOilLayoutTest: passed 95 failed 0 incomplete 0 (1046 s) MATLAB 3
+@d 94
+@box 73
+Running ProdPagesTest
+.......... .....
+Done ProdPagesTest
+__________
+
+
+@s ProdPagesTest;0.0
+@t ProdPagesTest/testPagesOpenWithADesignAndWithout(page=route);78.8
+@t ProdPagesTest/testPagesOpenWithADesignAndWithout(page=dfm);32.8
+@t ProdPagesTest/testPagesOpenWithADesignAndWithout(page=inspection);37.9
+@t ProdPagesTest/testPagesOpenWithADesignAndWithout(page=materials);135.7
+@t ProdPagesTest/testPagesOpenWithADesignAndWithout(page=cost);36.4
+@t ProdPagesTest/testPagesOpenWithADesignAndWithout(page=sheet);41.6
+@t ProdPagesTest/testTheIntroductionStandsAtTheFirstOpening(page=route);16.4
+@t ProdPagesTest/testTheIntroductionStandsAtTheFirstOpening(page=dfm);18.6
+@t ProdPagesTest/testTheIntroductionStandsAtTheFirstOpening(page=inspection);15.2
+@t ProdPagesTest/testTheIntroductionStandsAtTheFirstOpening(page=materials);18.5
+@t ProdPagesTest/testTheIntroductionStandsAtTheFirstOpening(page=cost);13.9
+@t ProdPagesTest/testTheIntroductionStandsAtTheFirstOpening(page=sheet);14.0
+@t ProdPagesTest/testRelabelAndNotation(page=route);48.1
+@t ProdPagesTest/testRelabelAndNotation(page=dfm);43.4
+@t ProdPagesTest/testRelabelAndNotation(page=inspection);48.3
+@t ProdPagesTest;9.7
+@n ProdPagesTest;53;15
+@@ ProdPagesTest: passed 15 failed 0 incomplete 0 (609 s) MATLAB 3
+@d 145
+@box 99
+Running CadOilPlanTest
+@@ failed: the machine did not come to its end; begun and not finished: InputChangeTest DocTest CadOilPlanTest
+@@ total: passed 240 failed 4 incomplete 1

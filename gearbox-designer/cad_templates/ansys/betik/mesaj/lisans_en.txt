@@ -1,0 +1,3 @@
+ANSYS started but got no licence, so the housing was not solved.
+Open ANSYS itself and check that it can solve an analysis there. The licence of a school often needs its network or a VPN.
+Then start this file again.

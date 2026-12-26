@@ -1,0 +1,4 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+reports_report_folder;reports.report;study_done;ui_out_choose,ui_out_report;Çıktı klasörü.;The output folder.
+reports_report_totals;cad.bom;study_done:cadbom_totals;cadbom_totals;Toplam kütleler.;The total masses.
+reports_report_list;cad.bom;study_done;cadbom_sheet_list;Parça listesi.;The parts list.

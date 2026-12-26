@@ -1,0 +1,84 @@
+id;tr;en
+comparepage_intro;Bu sayfa iki hesabı karşılaştırır ve sonucun neden değiştiğini anlatır. Üstte sonuç bir cümleyle durur. Altında, değişen girdiden sonuca kadar her adım sırayla açıklanır. İki tasarımın bütün ölçüleri en alttadır.;This page compares two calculations and explains why the result changed. The outcome stands at the top in one sentence. Below it, every step from the changed input to the result is explained in order. All sizes of the two designs are at the bottom.
+comparepage_old;Eski hesap;Old calculation
+comparepage_new;Yeni hesap;New calculation
+comparepage_compare;Karşılaştır;Compare
+comparepage_trial_title;Bu bir deneme. Eski tasarım hâlâ geçerli. Hangisi kalsın?;This is a trial. The old design still holds. Which one shall stay?
+comparepage_trial_title_kept;Yeni tasarım geçerli. Girdileri değiştirmediğin sürece eskisine tek tıkla dönebilirsin.;The new design holds. As long as you do not change the inputs, one click brings the old one back.
+comparepage_trial_unchecked;İki tasarımdan birinin tam kontrolü yok. Koşullar bu yüzden karşılaştırılamıyor.;One of the two designs has no full check. The conditions can therefore not be compared.
+comparepage_trial_none_worse;Eski tasarımda sağlanan bütün koşullar yeni tasarımda da sağlanıyor.;Every condition the old design meets is met by the new design too.
+comparepage_trial_none_worse_yet;Şimdiye kadar bakılan koşulların hiçbiri kötüleşmedi.;None of the conditions checked so far got worse.
+comparepage_trial_worse;Yeni tasarımda kötüleşen koşul sayısı: %d;Conditions that got worse in the new design: %d
+comparepage_trial_better;Yeni tasarımda düzelen koşul sayısı: %d;Conditions that got better in the new design: %d
+comparepage_trial_unread;Kontrol yarıda durduruldu. Bakılmayan koşul sayısı: %d;The check was stopped halfway. Conditions not checked: %d
+comparepage_trial_stay;Yeni tasarımda sağlanmayan koşul sayısı: %d. Bunlar eski tasarımda da sağlanmıyordu.;Conditions the new design does not meet: %d. The old design did not meet them either.
+comparepage_trial_stay_beside;Eski tasarımda da sağlanmayan koşul sayısı: %d;Conditions the old design did not meet either: %d
+comparepage_trial_box;Aksesuar kutusu denemeye katılmadı. Yeni tasarımı tutarsan kutuyu yeniden hesapla.;The accessory gearbox is not part of the trial. If you keep the new design, calculate the box again.
+comparepage_trial_same_teeth;Dişler aynı kaldı, yalnız kalınlık değişti. Yeni tasarımı tutup “Hesapla” düğmesine basarsan uygulama bu kalınlıkla bütün tasarımları yeniden arar.;The teeth stayed the same, only the thickness changed. If you keep the new design and press “Calculate”, the app searches all designs again with this thickness.
+comparepage_trial_other_teeth;Aynı dişlerle bu kalınlık olmuyor. Uygulama bu yüzden yeni bir dişli kutusu aradı, dişleri eskisinden farklı olabilir. Aynı dişlerin sorunu: %s;The same teeth do not allow this thickness. The app therefore searched for another gearbox, and its teeth can differ from the old ones. What the same teeth fail at: %s
+comparepage_trial_symbol;%s: %s.;%s: %s.
+comparepage_trial_old;Eski tasarım;Old design
+comparepage_trial_new;Yeni tasarım;New design
+comparepage_trial_difference;Fark;Difference
+comparepage_trial_mass;Redüktörün kütlesi;Mass of the gearbox
+comparepage_trial_met;Sağlanan koşul sayısı;Conditions that are met
+comparepage_trial_failed;Sağlanmayan koşul sayısı;Conditions that are not met
+comparepage_trial_open;Değerlendirilemeyen koşul sayısı;Conditions that could not be evaluated
+comparepage_trial_gears;Dişli gövdelerinin titreşimi;Vibration of the gear bodies
+comparepage_trial_gear;Dişli;Gear
+comparepage_trial_frequency;Doğal frekans;Natural frequency
+comparepage_trial_away;Hız aralığına uzaklık;Distance from the speed range
+comparepage_trial_safety;Emniyet;Safety
+comparepage_trial_result;Sonuç;Result
+comparepage_trial_no_resonance;rezonans yok;no resonance
+comparepage_trial_inside;aralığın içinde;inside the range
+comparepage_trial_gears_note;Satır, her dişlinin en zorlayıcı rezonansını gösterir. Emniyet yorulmaya karşıdır ve en kötü tahminle hesaplanır.;The row shows the most demanding resonance of each gear. The safety is against fatigue, in the worst case.
+comparepage_trial_keep;Yeni tasarımı tut;Keep the new design
+comparepage_trial_back;Eski tasarımda kal;Stay with the old design
+comparepage_trial_return;Eski tasarıma dön;Go back to the old design
+comparepage_swap_tip;Eski ve yeni hesabın yerini değiştirir.;Swaps the old and the new calculation.
+comparepage_export_none;Önce iki hesabı karşılaştır. Rapor o karşılaştırmayı anlatır, Excel ve CSV onun sayılarını içerir.;First compare two calculations. The report explains that comparison, and the Excel and CSV files hold its numbers.
+comparepage_no_run;Geçmişte hesap yok;No calculation in the history
+comparepage_pick;Bir hesap seç;Choose a calculation
+comparepage_no_design;tasarım bulunamadı;no design found
+comparepage_state_few;Karşılaştırmak için en az iki hesap gerekir. Motor ve görev sayfasında bir girdiyi değiştir ve yeniden Hesapla'ya bas.;A comparison needs at least two calculations. Change an input on the Engine and mission page and press Calculate again.
+comparepage_state_same;İki yerde de aynı hesap seçili. Farklı iki hesap seç.;The same calculation is chosen twice. Choose two different ones.
+comparepage_state_pick;İki listeden de birer hesap seç.;Choose a calculation in both lists.
+comparepage_state_ready;Karşılaştır'a bas.;Press Compare.
+comparepage_state_again_1;Seçtiğin hesaplardan biri önceki bir oturumda yapıldı, tam sonucu saklanmadı. Karşılaştır'a basarsan uygulama önce onu yeniden hesaplar.;One of the calculations is from an earlier session, and its full result was not kept. If you press Compare, the app calculates it again first.
+comparepage_state_again_2;Seçtiğin iki hesap da önceki bir oturumda yapıldı, tam sonuçları saklanmadı. Karşılaştır'a basarsan uygulama önce ikisini yeniden hesaplar.;Both calculations are from an earlier session, and their full results were not kept. If you press Compare, the app calculates both again first.
+comparepage_state_partial;Yeniden hesaplama durduruldu. Sayfa yalnız geçmişteki özetleri karşılaştırıyor. Bütün nedenler için yeniden Karşılaştır'a bas.;The repeated calculation was stopped. The page only compares the summaries in the history. Press Compare again for all the reasons.
+comparepage_takes;Yaklaşık %s sürer.;This takes about %s.
+comparepage_left;Yaklaşık %s kaldı.;About %s left.
+comparepage_comparing;İki hesap karşılaştırılıyor…;Comparing the two calculations…
+comparepage_done;Karşılaştırma hazır.;The comparison is ready.
+comparepage_no_record;Hesaplardan birinin geçmişte ayrıntılı kaydı yok, bu yüzden karşılaştırma yapılamadı. Yeniden Karşılaştır'a bas ve hesabın bitmesini bekle.;The history holds no detailed record of one of the calculations, so they could not be compared. Press Compare again and let the calculation finish.
+comparepage_progress_title;Eski sonuç yeniden hesaplanıyor;Calculating an earlier result again
+comparepage_run_old;Eski hesap yeniden yapılıyor: %s.;The old calculation is being repeated: %s.
+comparepage_run_new;Yeni hesap yeniden yapılıyor: %s.;The new calculation is being repeated: %s.
+comparepage_cancel;Durdur;Stop
+comparepage_cancel_note;Durdur'a basarsan uygulama sürmekte olan aramanın bitmesini bekler.;If you press Stop, the app waits for the search under way to finish.
+comparepage_changed;Yeniden yapılan bir hesap geçmişteki kayıttan farklı çıktı: %s kg yerine %s kg. Uygulama o hesaptan sonra değişmiş. Karşılaştırma bugünkü sonucu kullanıyor.;A repeated calculation differs from its record in the history: %s kg then and %s kg now. The app has changed since that calculation. The comparison uses the result of today.
+comparepage_now_found;Yeniden yapılan bir hesap bu kez tasarım buldu (%s kg), geçmişteki kayıtta tasarım yoktu. Uygulama o hesaptan sonra değişmiş. Karşılaştırma bugünkü sonucu kullanıyor.;A repeated calculation found a design this time (%s kg), while its record in the history has none. The app has changed since that calculation. The comparison uses the result of today.
+comparepage_now_lost;Yeniden yapılan bir hesap bu kez tasarım bulamadı, geçmişteki kayıtta %s kg kütleli bir tasarım vardı. Uygulama o hesaptan sonra değişmiş. Karşılaştırma bugünkü sonucu kullanıyor.;A repeated calculation found no design this time, while its record in the history has one of %s kg. The app has changed since that calculation. The comparison uses the result of today.
+comparepage_refused;Geçmişteki hesabın “%s” değeri bu sürümde geçerli değil ve başlangıç değeriyle değiştirildi.;The value of “%s” in the earlier calculation is not valid in this version and was replaced with the starting value.
+comparepage_steps;Sonuç adım adım neden değişti?;Why the result changed, step by step
+comparepage_steps_same;Dişli kutusu neden aynı kaldı?;Why did the gearbox stay the same?
+comparepage_was;eski: %s;old: %s
+comparepage_share;Girdilerin paylarını hesapla;Calculate the shares of the inputs
+comparepage_share_needs;Uygulama girdileri tek tek değiştirip tasarımı yeniden arar, bunun için %d hesap gerekir. İstediğin an durdurabilirsin.;The app changes the inputs one at a time and searches again, which takes %d calculations. You can stop at any time.
+comparepage_share_needs_time;Uygulama girdileri tek tek değiştirip tasarımı yeniden arar. Bunun için %d hesap gerekir ve yaklaşık %s sürer. İstediğin an durdurabilirsin.;The app changes the inputs one at a time and searches again. This takes %d calculations and about %s. You can stop at any time.
+comparepage_share_needs_held;Uygulama girdileri tek tek değiştirir ve seçilen eski tasarımı aynı dişlilerle %d kez yeniden hesaplar. İstediğin an durdurabilirsin.;The app changes the inputs one at a time and calculates the chosen old design again %d times with the same gears. You can stop at any time.
+comparepage_share_title;Girdilerin payları hesaplanıyor;Calculating the shares of the inputs
+comparepage_share_progress;%d/%d: yalnız “%s” değiştirilip tasarım aranıyor.;%d/%d: searching with only “%s” changed.
+comparepage_share_done;Girdilerin payları hesaplandı.;The shares of the inputs are calculated.
+comparepage_hist_button;Karşılaştır;Compare
+comparepage_hist_tip;Seçili iki hesabı karşılaştırır ve sonucun neden değiştiğini anlatır. İki satır seçmek için Ctrl tuşunu basılı tut.;Compares the two selected calculations and explains why the result changed. Hold Ctrl to select two rows.
+comparepage_line_button;Neden?;Why?
+comparepage_line_tip;Bu sonucu bir önceki hesapla karşılaştırır ve farkın nedenini anlatır.;Compares this result with the calculation before it and explains the difference.
+comparepage_line_up;Bir önceki hesaba göre toplam kütle %s kg arttı (%s).;Compared with the calculation before it, the total mass rose by %s kg (%s).
+comparepage_line_down;Bir önceki hesaba göre toplam kütle %s kg azaldı (%s).;Compared with the calculation before it, the total mass fell by %s kg (%s).
+comparepage_line_arch;Bir önceki hesaba göre düzen değişti: %s yerine %s. Toplam kütle %s kg yerine %s kg oldu.;Compared with the calculation before it, the arrangement changed from %s to %s. The total mass went from %s kg to %s kg.
+comparepage_line_same;Toplam kütle bir önceki hesapla aynı: %s kg.;The total mass is the same as in the calculation before it: %s kg.
+comparepage_line_found;Bir önceki hesapta tasarım bulunamamıştı, bu kez bulundu.;The calculation before it found no design, this one did.
+comparepage_line_lost;Bir önceki hesapta %s kg kütleli bir tasarım vardı, bu kez tasarım bulunamadı.;The calculation before it had a design of %s kg, this one found none.

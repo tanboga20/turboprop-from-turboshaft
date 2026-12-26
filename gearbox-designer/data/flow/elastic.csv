@@ -1,0 +1,5 @@
+id;E_along_GPa;E_across_GPa;G_GPa;nu;source
+aluminium;71.0;71.0;;0.33;MIL-HDBK-5J, table 3.2.4.0(b), p. 3-151 (PDF p. 453): 10.3e3 ksi, 2025-T6 die forging
+steel;200;200;;0.32;MIL-HDBK-5J, table 2.3.1.0(f1) (PDF p. 85): 29.0e3 ksi, low-alloy steels with 4330V
+glass;33.1;15.9;11.0;0.3;USAAMRDL TR-73-34B, table IX (PDF p. 240): 4.8, 2.3 and 1.6 million psi. Poisson's ratio is an assumption
+foam;0.031;0.031;;0.3;General Plastics, data sheet FR-3706 (2015): 4488 psi in compression, polyurethane foam of 96 kg/m3. The foam of 176 kg/m3 in the blade is stiffer. Poisson's ratio is an assumption

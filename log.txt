@@ -1,0 +1,6 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+KASA t56_a1 1.25 settled 299.529 kg, 164 s
+KASA t56_a1 1.25 sized 299.529 384.066  kg, held 0, 1337 s
+
+@@ statement done

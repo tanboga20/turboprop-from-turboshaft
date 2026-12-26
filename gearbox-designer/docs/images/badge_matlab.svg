@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="20" role="img" aria-label="MATLAB: R2023b">
+<title>MATLAB: R2023b</title>
+<clipPath id="r"><rect width="115" height="20" rx="4"/></clipPath>
+<g clip-path="url(#r)"><rect width="59" height="20" fill="#4a5563"/><rect x="59" width="56" height="20" fill="#1b5ca8"/></g>
+<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text x="29.5" y="14" textLength="45">MATLAB</text>
+<text x="87" y="14" textLength="42">R2023b</text>
+</g>
+</svg>

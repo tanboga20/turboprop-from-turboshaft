@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+type: software
+title: Turboprop Gearbox Preliminary Design (GearboxDesigner)
+abstract: >-
+  A MATLAB app for the preliminary design of turboprop reduction gearboxes. It sizes gears,
+  shafts, bearings and the housing, shows every step of the calculation with its source, and
+  prepares models, drawings and reports. In English and Turkish.
+authors:
+  - family-names: Tanboğa
+    given-names: Hamit
+    affiliation: Istanbul Technical University
+version: "1.0.0"
+date-released: "2026-12-24"
+license: BSD-3-Clause
+repository-code: https://github.com/tanboga20/turboprop-gearbox-designer
+url: https://github.com/tanboga20/turboprop-gearbox-designer
+keywords:
+  - gearbox design
+  - turboprop
+  - planetary gear
+  - preliminary design
+  - ISO 6336
+  - MATLAB

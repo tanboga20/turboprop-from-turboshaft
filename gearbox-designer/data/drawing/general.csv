@@ -1,0 +1,2 @@
+id;version;part_kind;class;explain_tr;explain_en;source_tr;source_en;source_url;read_date
+general_machined;1.2;;ISO 2768-m;Yanında tolerans yazmayan işlenmiş ölçülerde geçerlidir.;It holds for machined sizes without a tolerance beside them.;uygulamanın varsayımı: yanında tolerans yazmayan işlenmiş ölçüler ISO 2768-m sınıfındadır. Sınıf bir belgeden gelmez, ön tasarım için seçildi.;app assumption: machined sizes without a tolerance beside them have class ISO 2768-m. The class comes from no document, it was chosen for preliminary design.;;

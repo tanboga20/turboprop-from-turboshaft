@@ -1,0 +1,24 @@
+id;tr;en
+shell_menu;Menüyü daralt ya da aç (Ctrl+B);Collapse or expand the menu (Ctrl+B)
+shell_search;Ara (Ctrl+K);Search (Ctrl+K)
+shell_search_tip;Sayfaları adında, özetinde ve anahtar sözcüklerinde arar. Bir satıra tıkladığında o sayfa açılır. Aramayı kapatmak için bu düğmeye ya da Ctrl+K tuşlarına yeniden bas.;Searches the pages by name, summary and keywords. Click a line to open its page. Press this button or Ctrl+K again to close the search.
+shell_search_placeholder;Sayfa ara…;Search the pages…
+shell_search_none;Eşleşen sayfa yok;No page matches
+shell_status_ready;Hazır;Ready
+shell_status_computing;Hesaplanıyor: %s;Calculating: %s
+shell_trial_title;Değişiklik deneniyor;Trying the change
+shell_trial_checking;yeni tasarımın tam kontrolü;the full check of the new design
+shell_trial_stale;Girdiler değişti ya da tasarım yok. Önce tasarımı hesapla, sonra değişikliği dene.;The inputs have changed or there is no design. Calculate the design first, then try the change.
+shell_trial_none;Bu değişiklikle uygun bir tasarım çıkmadı, eski tasarım duruyor. Nedeni: %s;This change gives no design, so the old one stays. The reason: %s
+shell_trial_stopped;Deneme durduruldu, eski tasarım duruyor.;The trial was stopped, and the old design stays.
+shell_trial_ready;Deneme hazır. Hangi tasarımın kalacağını bu sayfada seç.;The trial is ready. Choose on this page which design stays.
+shell_trial_kept;Yeni tasarım artık geçerli. Kontrolü de yapıldı, yeniden yapman gerekmez.;The new design holds now. It is checked already, so there is no need to check it again.
+shell_trial_back;Eski tasarım duruyor. Denenen tasarım geçmişte saklandı.;The old design stays. The one on trial is kept in the history.
+shell_trial_returned;Eski tasarım yine geçerli. Yeni tasarım geçmişte saklandı.;The old design holds again. The new one is kept in the history.
+shell_trial_same;Bu kalınlıklar tasarımda zaten var. Önce bir alanı değiştir.;The design has these thicknesses already. Change a field first.
+shell_trial_range;%s en az %s, en çok %s olabilir. Yazdığın değer %s.;%s can be at least %s and at most %s. The value you entered is %s.
+shell_status_last;Son sonuç: %s;Last result: %s
+shell_status_failed;Son hesap tamamlanamadı;The last calculation was not completed
+shell_status_printing;PDF hazırlanıyor… Bu bir dakikaya kadar sürebilir.;Preparing the PDF… This can take up to a minute.
+shell_save_title;Farklı kaydet;Save as
+shell_open_title;Aç;Open

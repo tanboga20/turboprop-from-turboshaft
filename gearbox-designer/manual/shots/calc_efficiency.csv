@@ -1,0 +1,2 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+calc_efficiency_page;calc.efficiency;gearbox;in.P_kW,page_compute,page_from_design,headline;Verim ve ısı sayfası, örnekteki dişli kutusuyla. (1) Giriş gücü. (2) Hesapla düğmesi. (3) Tasarımdan al düğmesi. (4) Verim.;The efficiency and heat page with the gearbox of the example. (1) Input power. (2) The button Calculate. (3) The button Take from the design. (4) Efficiency.

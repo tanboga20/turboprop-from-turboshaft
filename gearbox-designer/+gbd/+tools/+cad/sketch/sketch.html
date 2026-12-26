@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="sketch.css">
+</head>
+<body>
+<div id="ribbon"></div>
+<div id="strip"><b id="tool"></b><span id="ask"></span><span id="options"></span><span id="file"></span></div>
+<div id="middle">
+  <div id="sheet">
+    <canvas id="base"></canvas>
+    <canvas id="over" tabindex="0"></canvas>
+    <div id="note"></div>
+    <div id="nav"></div>
+    <div id="edit" class="float"></div>
+    <div id="menu" class="float"></div>
+    <div id="help" class="float"></div>
+  </div>
+  <div id="side">
+    <div class="panel" id="layers"></div>
+    <div class="panel" id="fields"></div>
+    <div class="panel" id="paper"></div>
+  </div>
+</div>
+<div id="line">
+  <div id="words" class="float"></div>
+  <span id="mark">&gt;</span><input id="command" type="text" autocomplete="off" spellcheck="false">
+  <span id="by"></span>
+</div>
+<div id="status"><span id="where"></span><span id="counts"></span></div>
+<script src="sketch.js"></script>
+</body>
+</html>

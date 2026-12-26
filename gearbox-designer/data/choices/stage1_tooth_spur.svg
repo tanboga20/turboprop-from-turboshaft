@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<rect class="body" x="20" y="24" width="120" height="8"/>
+<rect class="body" x="20" y="74" width="120" height="8"/>
+<rect class="key" x="44" y="10" width="72" height="36"/>
+<rect class="body" x="44" y="46" width="72" height="54"/>
+<path class="markthin" d="M44 12.6L116 12.6"/>
+<path class="markthin" d="M44 17.8L116 17.8"/>
+<path class="markthin" d="M44 23L116 23"/>
+<path class="markthin" d="M44 28.2L116 28.2"/>
+<path class="markthin" d="M44 33.4L116 33.4"/>
+<path class="markthin" d="M44 38.6L116 38.6"/>
+<path class="markthin" d="M44 43.8L116 43.8"/>
+<path class="thin" d="M44 48.6L116 48.6"/>
+<path class="thin" d="M44 53.8L116 53.8"/>
+<path class="thin" d="M44 59L116 59"/>
+<path class="thin" d="M44 64.2L116 64.2"/>
+<path class="thin" d="M44 69.4L116 69.4"/>
+<path class="thin" d="M44 74.6L116 74.6"/>
+<path class="thin" d="M44 79.8L116 79.8"/>
+<path class="thin" d="M44 85L116 85"/>
+<path class="thin" d="M44 90.2L116 90.2"/>
+<path class="thin" d="M44 95.4L116 95.4"/>
+<path class="axis" d="M10 28L150 28"/>
+<path class="axis" d="M10 78L150 78"/>
+</svg>

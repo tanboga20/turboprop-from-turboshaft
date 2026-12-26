@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.grey{fill:#c3cad4;stroke:#5b6675;stroke-width:1}</style>
+<path class="key" d="M23 79V84A15 5 0 0 0 53 84V79Z"/>
+<ellipse class="key" cx="38" cy="79" rx="15" ry="5"/>
+<path class="key" d="M23 72V77A15 5 0 0 0 53 77V72Z"/>
+<ellipse class="key" cx="38" cy="72" rx="15" ry="5"/>
+<path class="key" d="M23 65V70A15 5 0 0 0 53 70V65Z"/>
+<ellipse class="key" cx="38" cy="65" rx="15" ry="5"/>
+<path class="grey" d="M67 79V84A15 5 0 0 0 97 84V79Z"/>
+<ellipse class="grey" cx="82" cy="79" rx="15" ry="5"/>
+<path class="grey" d="M67 72V77A15 5 0 0 0 97 77V72Z"/>
+<ellipse class="grey" cx="82" cy="72" rx="15" ry="5"/>
+<path class="grey" d="M67 65V70A15 5 0 0 0 97 70V65Z"/>
+<ellipse class="grey" cx="82" cy="65" rx="15" ry="5"/>
+<path class="grey" d="M67 58V63A15 5 0 0 0 97 63V58Z"/>
+<ellipse class="grey" cx="82" cy="58" rx="15" ry="5"/>
+<path class="grey" d="M67 51V56A15 5 0 0 0 97 56V51Z"/>
+<ellipse class="grey" cx="82" cy="51" rx="15" ry="5"/>
+<path class="grey" d="M67 44V49A15 5 0 0 0 97 49V44Z"/>
+<ellipse class="grey" cx="82" cy="44" rx="15" ry="5"/>
+<path class="grey" d="M109 79V84A15 5 0 0 0 139 84V79Z"/>
+<ellipse class="grey" cx="124" cy="79" rx="15" ry="5"/>
+<path class="grey" d="M109 72V77A15 5 0 0 0 139 77V72Z"/>
+<ellipse class="grey" cx="124" cy="72" rx="15" ry="5"/>
+<path class="grey" d="M109 65V70A15 5 0 0 0 139 70V65Z"/>
+<ellipse class="grey" cx="124" cy="65" rx="15" ry="5"/>
+<path class="grey" d="M109 58V63A15 5 0 0 0 139 63V58Z"/>
+<ellipse class="grey" cx="124" cy="58" rx="15" ry="5"/>
+<path class="grey" d="M109 51V56A15 5 0 0 0 139 56V51Z"/>
+<ellipse class="grey" cx="124" cy="51" rx="15" ry="5"/>
+<path class="grey" d="M109 44V49A15 5 0 0 0 139 49V44Z"/>
+<ellipse class="grey" cx="124" cy="44" rx="15" ry="5"/>
+<path class="grey" d="M109 37V42A15 5 0 0 0 139 42V37Z"/>
+<ellipse class="grey" cx="124" cy="37" rx="15" ry="5"/>
+<path class="grey" d="M109 30V35A15 5 0 0 0 139 35V30Z"/>
+<ellipse class="grey" cx="124" cy="30" rx="15" ry="5"/>
+<path class="grey" d="M109 23V28A15 5 0 0 0 139 28V23Z"/>
+<ellipse class="grey" cx="124" cy="23" rx="15" ry="5"/>
+</svg>

@@ -1,0 +1,31 @@
+{
+ "walls": {
+  "shell": 5,
+  "rear": 5,
+  "front": 5,
+  "nose": 6,
+  "tip": 6.5,
+  "hub": 5,
+  "plate": 10
+ },
+ "ribs": {
+  "n": 18,
+  "t": 5,
+  "L": []
+ },
+ "helix": [],
+ "coupling": "spline",
+ "mount": "straddle",
+ "crown_um": 5,
+ "carriers": {
+  "stage": 1,
+  "t0_mm": 13.25,
+  "t_mm": 13.25,
+  "corr_um": 6,
+  "rest_um": -0.12047662893205136,
+  "part0": 0.8686802060067875,
+  "part": 0.8686802060067875,
+  "tilt_um": 4.550442243085931,
+  "ok": true
+ }
+}

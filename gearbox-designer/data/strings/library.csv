@@ -1,0 +1,45 @@
+id;tr;en
+library_head_fits;Motora uygun · %s;Fits the engine · %s
+library_head_ask;Üreticisine sorulmalı;Ask the maker
+library_head_no;Bu motora uymuyor;Does not fit this engine
+library_by_power;Liste: güce göre;List: by power
+library_by_turbine;Liste: mil düzenine göre;List: by shafts
+library_by_real;Liste: yayımlanan veriye göre;List: by published data
+library_by_blades;Liste: pal sayısına göre;List: by blade count
+library_by_material;Liste: pal malzemesine göre;List: by blade material
+library_tip_by;Listenin neye göre sınıflara ayrılacağını seç. Seçtiğin motor ya da pervane değişmez.;Choose how the list is divided into classes. The engine or the propeller you chose stays.
+library_short_power;en çok %s kW, motor %s kW;at most %s kW, engine %s kW
+library_short_continuous;sürekli en çok %s kW, motor %s kW;at most %s kW continuous, engine %s kW
+library_short_speed;en çok %s rpm, tasarım %s rpm;at most %s rpm, design %s rpm
+library_short_rotation;diğer yöne döner;turns the other way
+library_short_torque;torku belgesindekinden %s fazla;torque %s above its rating
+library_short_unknown;güç sınırı yayımlanmamış;power limit not published
+library_long_open;Motorun gücünü girince uygulama bu pervanenin onu taşıyıp taşımadığını burada söyler.;Once you enter the power of the engine, the app says here whether this propeller can take it.
+library_long_fits;Bu pervane motorun gücünü ve tasarımın pervane devrini taşır.;This propeller can take the power of the engine and the propeller speed of the design.
+library_long_fits_power;Bu pervane motorun gücünü taşır. Pervane devrini girince uygulama onu da karşılaştırır.;This propeller can take the power of the engine. Once you enter the propeller speed, the app compares that too.
+library_long_power;Bu pervane motoru taşıyamaz. Belgesi en çok %s kW güce izin verir, motorun kalkış gücü ise %s kW. Gücü daha büyük bir pervane seç.;This propeller cannot take the engine. Its document allows at most %s kW, but the take-off power of the engine is %s kW. Choose a propeller for more power.
+library_long_continuous;Bu pervane motoru sürekli taşıyamaz. Belgesi sürekli en çok %s kW güce izin verir, motorun sürekli gücü ise %s kW. Gücü daha büyük bir pervane seç.;This propeller cannot take the engine all the time. Its document allows at most %s kW continuous power, but the engine gives %s kW. Choose a propeller for more power.
+library_long_speed;Bu pervane bu kadar hızlı dönemez. Belgesi en çok %s rpm devre izin verir, tasarımın pervane devri ise %s rpm. Devri düşür ya da başka bir pervane seç.;This propeller cannot turn this fast. Its document allows at most %s rpm, but the propeller speed of the design is %s rpm. Lower the speed or choose another propeller.
+library_long_rotation;Bu pervane yalnız bir yöne döner. Sen ters yönü istedin. Dönüş yönünü değiştir ya da başka bir pervane seç.;This propeller only turns one way. You asked for the other way. Change the direction or choose another propeller.
+library_long_torque;Güç ve devir pervanenin sınırları içinde. Ama pervane bu tasarımda belgesindekinden yavaş döner, bu yüzden torku daha büyük olur. Belgesindeki güç ve devrin torku %s N·m, tasarımınki %s N·m, yani %s fazla. Bunu taşıyıp taşımadığını üreticisine sor.;The power and the speed are within the limits of the propeller. But the propeller turns slower here than in its document, so its torque is larger. The power and speed of its document give %s N·m, the design gives %s N·m, that is %s more. Ask the maker whether the propeller can take it.
+library_long_unknown;Bu pervanenin güç sınırı yayımlanmamış. Motoru taşıyıp taşımadığını üreticisine sor.;The power limit of this propeller is not published. Ask the maker whether it can take the engine.
+library_note_range;Bu pervane %s–%s m çaplarında yapılıyor. Alanlara en büyüğü yazıldı.;This propeller is made with diameters of %s–%s m. The largest one went into the fields.
+library_note_estimated;Belgesinde olmayan değerleri uygulama tahmin eder: %s.;The app estimates the values its document does not give: %s.
+library_name_prop_Ip_kgm2;atalet momenti;moment of inertia
+library_name_prop_cg_mm;ağırlık merkezinin yeri;place of the centre of gravity
+library_name_prop_chord_mm;pal genişliği;blade chord
+library_own_engine;Motorunun değerlerini aşağıdaki alanlara gir. İstersen listeden yayımlanmış bir motor seçip onunla da başlayabilirsin.;Enter the values of your engine in the fields below. You can also start with a published engine from the list.
+library_own_propeller;Pervanenin değerlerini aşağıdaki alanlara gir. İstersen listeden yayımlanmış bir pervane de seçebilirsin.;Enter the values of your propeller in the fields below. You can also choose a published propeller from the list.
+library_real_stages;Gerçek dişli kutusunun kademeleri yayımlanmış: %s. “Doğrulama” sayfası uygulamanın tasarımını onlarla karşılaştırır.;The stages of the real gearbox are published: %s. The page “Validation” compares the design of the app with them.
+library_real_some;Gerçek dişli kutusunun yalnız birkaç değeri yayımlanmış: %s.;Only a few values of the real gearbox are published: %s.
+library_real_none;Gerçek dişli kutusunun verisi yayımlanmamış. Bu yüzden tasarım gerçeğiyle karşılaştırılamaz.;Nothing is published of the real gearbox. So the design cannot be compared with the real one.
+library_real_conversion;Bu motor bir turboşafttır, pervane için dişli kutusu yoktur. Uygulama kutuyu sıfırdan tasarlar. Kendi turboşaft motorunda da yol aynıdır.;This engine is a turboshaft and has no gearbox for a propeller. The app designs one from nothing. The way is the same for a turboshaft of your own.
+library_real_ratio_only;Gerçek dişli kutusunun yalnız çevrim oranı yayımlanmış: %s. Bu oran girdilerden de çıkar, bu yüzden tasarımın doğruluğunu göstermez.;Only the ratio of the real gearbox is published: %s. The inputs already give this ratio, so it does not show that the design is right.
+library_real_ratio;toplam oran %s;overall ratio %s
+library_real_planets;%s planet;%s planets
+library_real_teeth;diş sayıları;tooth numbers
+library_real_mass;kütle %s kg;mass %s kg
+library_real_mass_bound;kütle %s kg değerinden küçük;mass below %s kg
+library_real_mass_family;aynı aileden bir kutunun (%s) kütlesi %s kg;mass of a gearbox of the same family (%s) %s kg
+library_app_design;Uygulama bu motorun örneğinde en hafif tasarım olarak şunu bulur: %s, oran %s, %s kg.;In the example of this engine the lightest design of the app is: %s, ratio %s, %s kg.
+library_conversion;Pervane milinin torku %s N·m’dir, yani tasarım her 1.000 N·m için %s kg gelir. Aynı ailenin turbopropu %s örneğinde tork %s N·m, bu değer %s kg’dır. İki örneğin torku, görevi ve pervanesi farklıdır, bu yüzden sayılar eşit değildir. Karşılaştırma yalnız uygulamanın kendi içinde tutarlı çalıştığını gösterir. Sonucun doğru olduğunu kanıtlamaz.;The torque of the propeller shaft is %s N·m. So the design has a mass of %s kg for each 1,000 N·m. The %s is the turboprop of the same family. In its example the torque is %s N·m and this value is %s kg. The two examples have different torques, missions and propellers, so the numbers are not equal. The comparison only shows that the app works consistently. It does not prove that the result is right.

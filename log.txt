@@ -1,0 +1,622 @@
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 1.66 s
+Running CadLinerTest
+.......... .......... .......... .......... ..........
+.......... .......... ....
+Done CadLinerTest
+__________
+
+
+@s CadLinerTest;0.0
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M0);32.5
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M1);71.0
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M2);12.9
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M3);110.3
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M4);5.8
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M0);0.1
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M1);0.1
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M2);0.0
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M3);0.0
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M4);0.0
+@t CadLinerTest/testAFreeRingDoesNotPressOnItsLiner;0.1
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M0);0.4
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M1);0.6
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M2);0.3
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M3);0.4
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M4);0.3
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M0);0.2
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M1);0.4
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M2);0.2
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M3);0.2
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M4);0.1
+@t CadLinerTest/testNoClashWithTheLiners(arch=M0);8.4
+@t CadLinerTest/testNoClashWithTheLiners(arch=M1);8.8
+@t CadLinerTest/testNoClashWithTheLiners(arch=M2);9.2
+@t CadLinerTest/testNoClashWithTheLiners(arch=M3);18.8
+@t CadLinerTest/testNoClashWithTheLiners(arch=M4);5.1
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M0);0.1
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M1);0.1
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M2);0.0
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M3);0.0
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M4);0.0
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M0);0.1
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M1);0.3
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M2);0.0
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M3);0.2
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M4);0.0
+@t CadLinerTest/testAHotDesignChoosesForItsOwnSeats;0.1
+@t CadLinerTest/testARingAheadOfTheHousingCounts;0.1
+@t CadLinerTest/testLooserFitWouldNotHold;0.1
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M0);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M1);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M2);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M3);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M4);0.0
+@t CadLinerTest/testSelectedBearingsOfUnlikeSize;14.6
+@t CadLinerTest/testNamesInBothLanguages(arch=M0);0.1
+@t CadLinerTest/testNamesInBothLanguages(arch=M1);0.1
+@t CadLinerTest/testNamesInBothLanguages(arch=M2);0.0
+@t CadLinerTest/testNamesInBothLanguages(arch=M3);0.1
+@t CadLinerTest/testNamesInBothLanguages(arch=M4);0.0
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M0);0.7
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M1);0.8
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M2);0.2
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M3);0.2
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M4);0.2
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M0);0.0
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M1);0.6
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M2);0.0
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M3);0.0
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M4);0.0
+@t CadLinerTest/testTheLinersOfTheBenchmarkEnginesAreHeld;251.8
+@t CadLinerTest/testTheHoldOfThePropellerShaftOfM0ByHand;0.4
+@t CadLinerTest/testRingsOfCloseShaftsHaveStraightEdges;0.2
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M0);0.4
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M1);0.6
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M2);0.3
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M3);0.4
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M4);0.2
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M0);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M1);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M2);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M3);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M4);0.0
+@t CadLinerTest/testAWeakHoldIsSaid;0.1
+@t CadLinerTest;4.1
+@n CadLinerTest;74;74
+@@ CadLinerTest: passed 74 failed 0 incomplete 0 (564 s) MATLAB 1
+@d 26
+@box 26
+Running OwnEngineTest
+.
+Done OwnEngineTest
+__________
+
+
+@s OwnEngineTest;0.0
+@t OwnEngineTest/testEveryStep(id=large);2046.3
+@t OwnEngineTest;1.1
+@n OwnEngineTest;14;1
+@@ OwnEngineTest: passed 1 failed 0 incomplete 0 (2047 s) MATLAB 1
+@d 1
+@box 1
+Running ManualTest
+.
+Done ManualTest
+__________
+
+
+@s ManualTest;639.4
+@t ManualTest/testEveryControlIsNamed;1959.1
+@t ManualTest;1.3
+@n ManualTest;16;1
+@@ ManualTest: passed 1 failed 0 incomplete 0 (1960 s) MATLAB 1
+@d 2
+@box 2
+Running ManualTest
+
+================================================================================
+Verification failed in ManualTest/testNumbersOfTheFreeRuns.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  2].
+    
+    Actual Value:
+      1x2 cell array
+    
+        {'tr/method_validation.md:59: No value is named t56.reached.M2.'}    {'en/method_validation.md:59: No value is named t56.reached.M2.'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\ManualTest.m (ManualTest.testNumbersOfTheFreeRuns) at 335
+================================================================================
+...
+Done ManualTest
+__________
+
+Failure Summary:
+
+     Name                                 Failed  Incomplete  Reason(s)
+    ==================================================================================
+     ManualTest/testNumbersOfTheFreeRuns    X                 Failed by verification.
+
+@s ManualTest;52.2
+@t ManualTest/testNumbersOfTheFreeRuns;487.9
+@t ManualTest/testValuesAreTheApps;1.4
+@t ManualTest/testIndexesAndMessages;18.5
+@t ManualTest;1.1
+@n ManualTest;16;3
+@@ ManualTest: passed 2 failed 1 incomplete 0 (509 s) MATLAB 1
+@@ failed: ManualTest/testNumbersOfTheFreeRuns
+@d 11
+@box 11
+Running OwnEngineTest
+.
+Done OwnEngineTest
+__________
+
+
+@s OwnEngineTest;0.0
+@t OwnEngineTest/testEveryStep(id=odd);1112.3
+@t OwnEngineTest;1.1
+@n OwnEngineTest;14;1
+@@ OwnEngineTest: passed 1 failed 0 incomplete 0 (1113 s) MATLAB 1
+@d 13
+@box 13
+Running OwnTextTest
+.
+Done OwnTextTest
+__________
+
+
+@s OwnTextTest;260.8
+@t OwnTextTest/testOriginSurvivesTheScript;629.8
+@t OwnTextTest;1.0
+@n OwnTextTest;13;1
+@@ OwnTextTest: passed 1 failed 0 incomplete 0 (631 s) MATLAB 1
+@d 19
+@box 19
+Running ManualTest
+.
+Done ManualTest
+__________
+
+
+@s ManualTest;62.1
+@t ManualTest/testContentsPagesMatch;81.8
+@t ManualTest;1.1
+@n ManualTest;16;1
+@@ ManualTest: passed 1 failed 0 incomplete 0 (83 s) MATLAB 1
+@d 27
+@box 27
+Running MaterialChoiceTest
+.......... .......... .........
+Done MaterialChoiceTest
+__________
+
+
+@s MaterialChoiceTest;0.0
+@t MaterialChoiceTest/testEveryGradeOfTheLibraryIsAccountedFor(engine=study_t700);1.2
+@t MaterialChoiceTest/testEveryGradeOfTheLibraryIsAccountedFor(engine=pt6a_1971);1.1
+@t MaterialChoiceTest/testEveryGradeOfTheLibraryIsAccountedFor(engine=t56_a1);0.7
+@t MaterialChoiceTest/testEveryGradeOfTheLibraryIsAccountedFor(engine=ct7_9);0.8
+@t MaterialChoiceTest/testTheLightestSetForTheFourEngines(engine=study_t700);0.6
+@t MaterialChoiceTest/testTheLightestSetForTheFourEngines(engine=pt6a_1971);0.5
+@t MaterialChoiceTest/testTheLightestSetForTheFourEngines(engine=t56_a1);0.3
+@t MaterialChoiceTest/testTheLightestSetForTheFourEngines(engine=ct7_9);0.3
+@t MaterialChoiceTest/testOnlyWhatHasFlown;1.5
+@t MaterialChoiceTest/testTwoPercentCountAsEqual;1.0
+@t MaterialChoiceTest/testTheGradeOfTheRingComesBeforeOtherTeeth;1.7
+@t MaterialChoiceTest/testWhatTheDesignShowsCounts;2.5
+@t MaterialChoiceTest/testThePlatesOfTheCarrierFollowTheAlloy;8.3
+@t MaterialChoiceTest/testTheLimitOfTheTiltOfThePins;0.5
+@t MaterialChoiceTest/testTheReviewOfADesign;3.3
+@t MaterialChoiceTest/testTheCarrierIsCheckedForFatigue;1.0
+@t MaterialChoiceTest/testAFlexiblePinSharesNothing;1.9
+@t MaterialChoiceTest/testATiredCarrierIsRefused;3.1
+@t MaterialChoiceTest/testAFindingOfTheDesignChangesTheMaterial;74.2
+@t MaterialChoiceTest/testAnotherRingSteelFindsWhatAFreshSearchFinds;296.0
+@t MaterialChoiceTest/testAnUnknownValueNeverPasses;0.8
+@t MaterialChoiceTest/testTheMaterialOfTheUserStays;104.6
+@t MaterialChoiceTest/testHotOilRulesOutTheSteelsThatSoften;0.9
+@t MaterialChoiceTest/testTheRingsAreOfTheSteelTheLifeIsCalculatedWith;1.6
+@t MaterialChoiceTest/testTheGoalOrdersTheMaterials;1.2
+@t MaterialChoiceTest/testTheChoiceReachesTheCalculation;1.1
+@t MaterialChoiceTest/testWithoutTheInputsNothingChanges;0.5
+@t MaterialChoiceTest/testTheInputsAndTheirCards;0.3
+@t MaterialChoiceTest/testTheTraceNamesTheInput;0.6
+@t MaterialChoiceTest;1.6
+@n MaterialChoiceTest;29;29
+@@ MaterialChoiceTest: passed 29 failed 0 incomplete 0 (514 s) MATLAB 1
+@d 28
+@box 28
+Running MaintDocumentTest
+.......... .......... .......... .......... ..........
+.......
+Done MaintDocumentTest
+__________
+
+
+@s MaintDocumentTest;0.0
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M0);27.4
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M1);21.5
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M2);13.5
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M3);187.0
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M4);8.8
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=P2);15.3
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M0);0.4
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M1);0.2
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M2);0.1
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M3);0.2
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M4);0.2
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=P2);0.2
+@t MaintDocumentTest/testWhyTheBoxIsOpenedSoEarly;0.3
+@t MaintDocumentTest/testStudyPeriodAndItsWords;22.8
+@t MaintDocumentTest/testOwnValuesOfTheUser;10.0
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M0);5.1
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M1);4.1
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M2);0.8
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M3);63.8
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M4);1.1
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=P2);0.7
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M0);0.0
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M1);0.0
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M2);0.0
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M3);0.0
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M4);0.0
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=P2);0.0
+@t MaintDocumentTest/testUnknownsOfThePlan;14.9
+@t MaintDocumentTest/testDocumentIsWhole(arch=M0);0.4
+@t MaintDocumentTest/testDocumentIsWhole(arch=M1);0.4
+@t MaintDocumentTest/testDocumentIsWhole(arch=M2);0.3
+@t MaintDocumentTest/testDocumentIsWhole(arch=M3);0.3
+@t MaintDocumentTest/testDocumentIsWhole(arch=M4);0.3
+@t MaintDocumentTest/testDocumentIsWhole(arch=P2);0.2
+@t MaintDocumentTest/testUnknownsAreListedFirst;54.5
+@t MaintDocumentTest/testDocumentFollowsTheRegulationsOrder;106.9
+@t MaintDocumentTest/testDisclaimerOnEveryPage;9.6
+@t MaintDocumentTest/testNumbersOfTheHandbookAreThoseOfThePlan;0.1
+@t MaintDocumentTest/testAnotherEnginesPracticeIsMarkedAsAnExample;0.2
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M0);31.7
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M1);2.6
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M2);33.1
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M3);218.4
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M4);26.8
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=P2);32.1
+@t MaintDocumentTest/testNamesInQuotesExist;0.3
+@t MaintDocumentTest/testSourcesNameADocumentOnce;0.3
+@t MaintDocumentTest/testDrawings(arch=M0);2.6
+@t MaintDocumentTest/testDrawings(arch=M1);1.9
+@t MaintDocumentTest/testDrawings(arch=M2);2.0
+@t MaintDocumentTest/testDrawings(arch=M3);2.3
+@t MaintDocumentTest/testDrawings(arch=M4);1.3
+@t MaintDocumentTest/testDrawings(arch=P2);1.8
+@t MaintDocumentTest/testExcelReadsBack;9.9
+@t MaintDocumentTest/testHandbookAsAPageWithoutAPrinter;7.7
+@t MaintDocumentTest/testHandbookAsPdf;13.8
+@t MaintDocumentTest/testWithoutADesign;0.5
+@t MaintDocumentTest;5.3
+@n MaintDocumentTest;57;57
+@@ MaintDocumentTest: passed 57 failed 0 incomplete 0 (966 s) MATLAB 1
+@d 32
+@box 32
+Running GoalMeasureTest
+.......... ......@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 1.75 s
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=pt6a_1971);543.3
+@t GoalSearchTest;3.3
+@n GoalSearchTest;60;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (547 s) MATLAB 2
+@d 21
+@box 21
+Running LongSessionTest
+.
+Done LongSessionTest
+__________
+
+
+@s LongSessionTest;0.0
+@t LongSessionTest/testEveryPageThenTheWorkGoesOn;1304.8
+@t LongSessionTest;1.2
+@n LongSessionTest;2;1
+@@ LongSessionTest: passed 1 failed 0 incomplete 0 (1306 s) MATLAB 2
+@d 3
+@box 3
+Running AcceptanceTest
+.
+Done AcceptanceTest
+__________
+
+
+@s AcceptanceTest;89.8
+@t AcceptanceTest/testWholeToolboxOnce;662.9
+@t AcceptanceTest;1.2
+@n AcceptanceTest;7;1
+@@ AcceptanceTest: passed 1 failed 0 incomplete 0 (664 s) MATLAB 2
+@d 16
+@box 16
+Running AcceptanceTest
+..
+Done AcceptanceTest
+__________
+
+
+@s AcceptanceTest;93.7
+@t AcceptanceTest/testEveryExampleComparesItsArchitectures(Example=pt6a_1971);99.6
+@t AcceptanceTest/testEveryExampleComparesItsArchitectures(Example=t56_a1);98.4
+@t AcceptanceTest;0.7
+@n AcceptanceTest;7;2
+@@ AcceptanceTest: passed 2 failed 0 incomplete 0 (199 s) MATLAB 2
+@d 163
+Running LongSessionTest
+.
+Done LongSessionTest
+__________
+
+
+@s LongSessionTest;0.0
+@t LongSessionTest/testPageOutOfTheWindowKeepsItsWork;107.4
+@t LongSessionTest;0.8
+@n LongSessionTest;2;1
+@@ LongSessionTest: passed 1 failed 0 incomplete 0 (108 s) MATLAB 2
+@d 164
+Running PictureChoiceTest
+.........
+Done PictureChoiceTest
+__________
+
+
+@s PictureChoiceTest;0.0
+@t PictureChoiceTest/testEveryOptionIsExplainedAndDrawn;1.9
+@t PictureChoiceTest/testEveryDrawingIsThereAndInOneStyle;5.6
+@t PictureChoiceTest/testToleranceZonesAreThoseOfIso286;0.9
+@t PictureChoiceTest/testTheWordsGiveTheFitsOfIso286;0.4
+@t PictureChoiceTest/testAPressOnACardChooses;1.6
+@t PictureChoiceTest/testACardSaysWhereTheLoadRulesItOut;1.4
+@t PictureChoiceTest/testTheKindOfTheCardsFollowsTheList;2.6
+@t PictureChoiceTest/testTheDesignChoosesByDrawingsToo;8.0
+@t PictureChoiceTest/testTheCardsAnswerMouseAndKeys;3.1
+@t PictureChoiceTest;0.7
+@n PictureChoiceTest;9;9
+@@ PictureChoiceTest: passed 9 failed 0 incomplete 0 (26 s) MATLAB 2
+@d 165
+@box 96
+Running AcceptanceTest
+.
+Done AcceptanceTest
+__________
+
+
+@s AcceptanceTest;90.9
+@t AcceptanceTest/testExampleAutoRunThroughTheWindow;539.0
+@t AcceptanceTest;1.3
+@n AcceptanceTest;7;1
+@@ AcceptanceTest: passed 1 failed 0 incomplete 0 (540 s) MATLAB 2
+@d 176
+@box 104
+Running TermHelpTest
+........
+Done TermHelpTest
+__________
+
+
+@s TermHelpTest;38.8
+@t TermHelpTest/testWordsAreMarkedByThemselves;69.4
+@t TermHelpTest/testAClickExplainsInsideTheWindow;24.8
+@t TermHelpTest/testAWordInACardDoesNotLeadToTheField;9.7
+@t TermHelpTest/testTheListOfThePage;2.6
+@t TermHelpTest/testASymbolHasItsNameAndValueOfThePage;2.9
+@t TermHelpTest/testTheLinksOpenTheirPages;2.7
+@t TermHelpTest/testTheWordsAreMarkedAgainWhenThePageComesBack;32.8
+@t TermHelpTest/testALookIsQuick;20.4
+@t TermHelpTest;1.2
+@n TermHelpTest;8;8
+@@ TermHelpTest: passed 8 failed 0 incomplete 0 (167 s) MATLAB 2
+@d 350
+@box 197
+Running StoryTest
+.
+Done StoryTest
+__________
+
+
+@s StoryTest;0.0
+@t StoryTest/testNumbersInTheFormulaGiveTheResult;984.6
+@t StoryTest;0.6
+@n StoryTest;6;1
+@@ StoryTest: passed 1 failed 0 incomplete 0 (985 s) MATLAB 2
+@d 7
+@box 7
+Running ValidationTest
+
+================================================================================
+Assertion failed in ValidationTest/testRunsMatchTheRecord and it did not run to completion.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error       RelativeError   
+            ______    ________    _____    ___________________
+                                                              
+              57         58        -1      -0.0172413793103448
+    
+    Actual Value:
+        57
+    Expected Value:
+        58
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ValidationTest.m (ValidationTest.testRunsMatchTheRecord) at 41
+================================================================================
+.......... .......... .
+Done ValidationTest
+__________
+
+Failure Summary:
+
+     Name                                   Failed  Incomplete  Reason(s)
+    =================================================================================
+     ValidationTest/testRunsMatchTheRecord    X         X       Failed by assertion.
+
+@s ValidationTest;936.0
+@t ValidationTest/testRunsMatchTheRecord;938.2
+@t ValidationTest/testEveryPublishedNumberIsInTheRecord;0.3
+@t ValidationTest/testLabelsFollowTheRule;1.1
+@t ValidationTest/testSummaryCountsAndWorst;0.5
+@t ValidationTest/testSummaryOfTheRuns;0.3
+@t ValidationTest/testTheRealPlanetCountIsFound;0.2
+@t ValidationTest/testTheShaftsOfTheRealT56;21.7
+@t ValidationTest/testTheLabelRestsOnTheRealPlanetCount;4.0
+@t ValidationTest/testPt6aRunsWithPlainBearings;0.0
+@t ValidationTest/testLabelFollowsTheRule;0.1
+@t ValidationTest/testALoosenedLimitGivesNoLabel;0.2
+@t ValidationTest/testMassBoundIsShownAsABound;0.2
+@t ValidationTest/testCompareHandCases;0.0
+@t ValidationTest/testCT7CannotPassTheForcedRun;0.1
+@t ValidationTest/testTurboshaftStageGivesNoLabel;0.2
+@t ValidationTest/testFailedRunIsRecordedNotRaised;1.1
+@t ValidationTest/testFreeRunLeavesEveryLayoutRequirementFree;1.0
+@t ValidationTest/testStageLevelCheckKeepsThePitchLineSpeedLimit;0.0
+@t ValidationTest/testDeriveMatchesTheRegistry;0.4
+@t ValidationTest/testTheStudyScalesWithItsPower;114.4
+@t ValidationTest/testIsoPathAgainstAWorkedExample;0.0
+@t ValidationTest;4.0
+@n ValidationTest;21;21
+@@ ValidationTest: passed 20 failed 1 incomplete 1 (1088 s) MATLAB 2
+@@ failed: ValidationTest/testRunsMatchTheRecord
+@d 9
+@box 9
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=t56_a1);606.2
+@t GoalSearchTest;0.8
+@n GoalSearchTest;60;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (607 s) MATLAB 2
+@d 15
+@box 15
+Running WidthSearchTest
+.
+Done WidthSearchTest
+__________
+
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testEnginesNeverHeavierThanAFixedRatio(engine=t56_a1);392.3
+@t WidthSearchTest;1.1
+@n WidthSearchTest;32;1
+@@ WidthSearchTest: passed 1 failed 0 incomplete 0 (393 s) MATLAB 2
+@d 22
+@box 22
+Running OwnTextTest
+..........
+Done OwnTextTest
+__________
+
+
+@s OwnTextTest;223.0
+@t OwnTextTest/testSourcesOfTheTraceAreTheEnginesOwn;224.6
+@t OwnTextTest/testMissingDataIsNeverAPass;1.2
+@t OwnTextTest/testMissingDataIsNamedEverywhere;74.4
+@t OwnTextTest/testPublishedValuesAreListedWithTheirKind;0.1
+@t OwnTextTest/testInstalledMassFactorOnlyForTheStudy;0.3
+@t OwnTextTest/testThePt6aRestsOnItsAssumption;80.5
+@t OwnTextTest/testTheTorqueLimitSizesTheGearbox;94.9
+@t OwnTextTest/testEstimatesAreShownWithTheirRange;0.2
+@t OwnTextTest/testShaftOfTheT56IsSizedByItsDesignMoment;0.2
+@t OwnTextTest/testAllowedOneP;0.2
+@t OwnTextTest;2.1
+@n OwnTextTest;13;10
+@@ OwnTextTest: passed 10 failed 0 incomplete 0 (479 s) MATLAB 2
+@d 25
+@box 25
+Running PackageTest
+.
+Done PackageTest
+__________
+
+
+@s PackageTest;137.9
+@t PackageTest/testInstalledToolboxRuns;531.3
+@t PackageTest;0.9
+@n PackageTest;8;1
+@@ PackageTest: passed 1 failed 0 incomplete 0 (532 s) MATLAB 2
+@d 30
+@box 30
+Running ManualTest
+...
+Done ManualTest
+__________
+
+
+@s ManualTest;730.0
+@t ManualTest/testTheShortManualIsSound;732.2
+@t ManualTest/testEveryToolHasItsChapter;2.0
+@t ManualTest/testEveryInputIsDescribed;16.3
+@t ManualTest;3.1
+@n ManualTest;16;3
+@@ ManualTest: passed 3 failed 0 incomplete 0 (754 s) MATLAB 2
+@d 33
+@box 33
+Running ProdPlanTest
+.......... .......... ..........
+Done ProdPlanTest
+__________
+
+
+@s ProdPlanTest;0.0
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M0);33.1
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M1);33.5
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M2);27.3
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M3);140.9
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M4);15.5
+@t ProdPlanTest/testEveryHousingPartIsPlanned;19.5
+@t ProdPlanTest/testRollerAndPlainPlanetBearing;71.9
+@t ProdPlanTest/testOnePartThatFailsDoesNotHideTheRest;8.2
+@t ProdPlanTest/testPartsOfAKindWithoutRulesAreNamed;5.7
+@t ProdPlanTest/testPartsOfTheOilSystem;27.0
+@t ProdPlanTest/testMadeUpOilParts;2.0
+@t ProdPlanTest/testTheRingOfALinerIsTurnedAndDrilled;6.8
+@t ProdPlanTest/testLinersAndRingsAreCheckedForTheirMaking;6.9
+@t ProdPlanTest/testEveryKindSaysWhatItsSteelMustDo;0.6
+@t ProdPlanTest/testTheClassOfABoltIsANameInBothLanguages;6.7
+@t ProdPlanTest/testPlanWithoutDrawingProposals;6.1
+@t ProdPlanTest/testPlanReadsOnly;7.1
+@t ProdPlanTest/testOnlyChangedPartsAreMadeAgain;14.7
+@t ProdPlanTest/testManualPartWithoutADesign;0.4
+@t ProdPlanTest/testSettingsRoundTripThroughTheProject;126.9
+@t ProdPlanTest/testStepsMoveOnePlace;39.2
+@t ProdPlanTest/testStateIsQuickWhenNothingChanged;33.8
+@t ProdPlanTest/testCutPlanTakesTheBarParts;6.4
+@t ProdPlanTest/testForgingFollowsTheSteps;0.1
+@t ProdPlanTest/testBlankHoldsThePart(arch=M0);0.6
+@t ProdPlanTest/testBlankHoldsThePart(arch=M1);1.1
+@t ProdPlanTest/testBlankHoldsThePart(arch=M2);0.6
+@t ProdPlanTest/testBlankHoldsThePart(arch=M3);0.7
+@t ProdPlanTest/testBlankHoldsThePart(arch=M4);0.5
+@t ProdPlanTest/testShortRingTeethAreTurned;0.5
+@t ProdPlanTest;2.4
+@n ProdPlanTest;30;30
+@@ ProdPlanTest: passed 30 failed 0 incomplete 0 (647 s) MATLAB 2
+@d 37
+@box 37
+Running SpecialCalcTest
+@@ failed: the machine did not come to its end; begun and not finished: GoalMeasureTest SpecialCalcTest
+@@ total: passed 258 failed 3 incomplete 1

@@ -1,0 +1,6 @@
+id;tr;en
+label_selected;seçilen tasarım (iz: select);selected design (trace: select)
+label_lightest_plv;"en hafif geçerli tasarım (çevre hızı sınırının üstünde; iz: stage1, stage2)";"lightest valid design (above the pitch line speed limit; trace: stage1, stage2)"
+label_lightest_offset;"çevre hızı sınırı içindeki en hafif tasarım (en küçük eksen kaçıklığının altında; iz: select)";"lightest design within the pitch line speed limit (below the minimum axis offset; trace: select)"
+label_lightest_plv_stage1;"en hafif geçerli tasarım (çevre hızı sınırının üstünde; iz: stage1)";"lightest valid design (above the pitch line speed limit; trace: stage1)"
+label_chosen;hedefe göre seçilen tasarım;design chosen for a goal

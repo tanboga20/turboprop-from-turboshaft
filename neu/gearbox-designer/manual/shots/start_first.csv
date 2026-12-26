@@ -1,0 +1,5 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+start_first_inputs;design.engine;ct7_done;ui_example,ui_compute;Motor ve görev sayfası, CT7-9 örneğiyle: (1) örnek listesi, (2) hesaplama düğmesi.;The engine page with the CT7-9 example: (1) the list of examples, (2) the button that calculates.
+start_first_result;design.result;ct7_done;ui_table_title,design_result_warnings;CT7-9 için bulunan tasarım: (1) her grubun en iyi tasarımı, (2) elle bakılacak noktalar.;The design found for the CT7-9: (1) the best design of each group, (2) the points to look at yourself.
+start_first_arch;design.arch;ct7_done;;CT7-9 için denenen düzenler, hafiften ağıra.;The arrangements tried for the CT7-9, from light to heavy.
+start_first_view;design.view;ct7_done;;CT7-9 için seçilen tasarımın üç boyutlu görünümü.;The three-dimensional view of the design chosen for the CT7-9.

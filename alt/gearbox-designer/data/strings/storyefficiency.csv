@@ -1,0 +1,49 @@
+id;tr;en
+storyefficiency_purpose_1;Dişli kutusuna giren gücün hepsi pervaneye ulaşmaz. Küçük bir bölümü sürtünmeyle ısıya dönüşür. Bu hesap, gücün ne kadarının kaybolduğunu ve kaybın nereden geldiğini bulur.;Not all the power that enters the gearbox reaches the propeller. Friction turns a small part of it into heat. This calculation finds how much of the power is lost and where the loss comes from.
+storyefficiency_purpose_2;Kayıplar üç yerde oluşur: birbirine sürten dişlerde, rulmanlarda ve havayı savuran dişlilerde. Bütün bu ısıyı yağ alır. Yağlama sisteminin büyüklüğü bu yüzden bu hesaptan çıkar.;The losses arise in three places: in the rubbing teeth, in the bearings, and in the gears that stir the air. The oil takes up all this heat. The size of the lubrication system therefore follows from this calculation.
+storyefficiency_lead;Dişli kutusunun verimi yüzde %s. Gücün %s kW kadarı ısıya dönüşür.;The efficiency of the gearbox is %s per cent. %s kW of the power turns into heat.
+storyefficiency_lead_mesh;En büyük kayıp birbirine sürten dişlerdedir.;The largest loss is in the teeth that rub on each other.
+storyefficiency_lead_brg;En büyük kayıp rulmanlardadır.;The largest loss is in the bearings.
+storyefficiency_lead_wind;En büyük kayıp dişlilerin havayı savurmasıdır.;The largest loss is the air stirred by the gears.
+storyefficiency_lead_fail;Bu girdilerle verim hesaplanamaz: bir değer, yöntemin geçerli olduğu aralıkta değil.;With these inputs no efficiency can be given: a value lies outside the range of the method.
+storyefficiency_lead_open;Verim hesaplanamadı. Nedeni kontrollerin altında yazar.;The efficiency could not be calculated. The reason is written under the checks.
+storyefficiency_1_title;Giren güç;The power that enters
+storyefficiency_1_text;Yük payı, motorun o anda gücünün ne kadarını verdiğini gösterir.;The load share gives how much of its power the engine delivers at the time.
+storyefficiency_2_title;Dişlerdeki sürtünme;The friction of the teeth
+storyefficiency_2_text;Dişler birbiri üzerinde yuvarlanır ve biraz da kayar. Kayma sürtünme yaratır. Aşağıda en çok kaybı olan kavrama görülür: tablonun %s. satırı. Önce sürtünme katsayısı bulunur. Yük arttıkça büyür, hız ve yağın koyuluğu arttıkça küçülür.;The teeth roll on each other and also slide a little. The sliding makes friction. The mesh with the largest loss is shown below: row %s of the table. The friction coefficient comes first. It grows with the load and falls with speed and with thicker oil.
+storyefficiency_2_loss;Kayıp güç, dişten geçen güç ile iki katsayının çarpımıdır. H_V katsayısı, dişlerin ne kadar kaydığını gösterir ve yalnız dişlerin biçimine bağlıdır.;The lost power is the power through the teeth times two factors. The factor H_V shows how much the teeth slide, and it depends only on their shape.
+storyefficiency_v_wbt;diş genişliğinin milimetresine düşen kuvvet;force per millimetre of face width
+storyefficiency_v_vsum;iki yüzeyin yuvarlanma hızlarının toplamı;sum of the rolling speeds of the two surfaces
+storyefficiency_v_rhored;iki yüzeyin ortak eğrilik yarıçapı;common radius of curvature of the two surfaces
+storyefficiency_v_N;aynı parçadan kaç tane olduğu;number of parts alike
+storyefficiency_v_Pm;bu kavramadan geçen güç;power through this mesh
+storyefficiency_3_title;Rulmanlardaki sürtünme;The friction of the bearings
+storyefficiency_3_text;En çok kaybı olan rulman aşağıdadır: tablonun %s. satırı. Sürtünmenin bir bölümü yük olmasa da vardır, çünkü bilya ve makaralar yağı yarar.;The bearing with the largest loss is shown below: row %s of the table. A part of the friction is there even without load, because the balls or rollers plough through the oil.
+storyefficiency_3_load;Kalan bölüm yükle artar.;The rest grows with the load.
+storyefficiency_3_loss;İki moment toplanır ve devirle çarpılır.;The two torques are added and multiplied by the speed.
+storyefficiency_M0;yükten bağımsız sürtünme momenti;friction torque that does not depend on the load
+storyefficiency_M1;yükle artan sürtünme momenti;friction torque that grows with the load
+storyefficiency_v_f0;rulman türünün yüksüz sürtünme katsayısı;no-load friction factor of the kind of bearing
+storyefficiency_v_dm;rulmanın ortalama çapı;mean diameter of the bearing
+storyefficiency_v_nB;rulmanın devri;speed of the bearing
+storyefficiency_v_f1;rulman türünün yüklü sürtünme katsayısı;load friction factor of the kind of bearing
+storyefficiency_v_FB;rulmanın yükü;load of the bearing
+storyefficiency_4_title;Havanın direnci;The resistance of the air
+storyefficiency_4_text;Hızlı dönen dişli, çevresindeki hava ile yağ damlalarını savurur. Buna hava sürtünmesi kaybı denir. En çok kaybı olan dişli aşağıdadır: tablonun %s. satırı. Çap ve devir büyüdükçe bu kayıp çok hızlı artar.;A fast gear throws the air and the oil drops around it. This is called windage loss. The gear with the largest loss is shown below: row %s of the table. This loss grows very quickly with diameter and speed.
+storyefficiency_v_b;dişlinin genişliği;width of the gear
+storyefficiency_v_d;dişlinin çapı;diameter of the gear
+storyefficiency_v_nD;dişlinin devri;speed of the gear
+storyefficiency_5_title;Toplam kayıp ve verim;The total loss and the efficiency
+storyefficiency_5_text;Bütün parçaların kayıpları toplanır. Son terim, girilen ek kayıptır, örneğin pompanın çektiği güç.;The losses of all parts are added up. The last term is the extra loss entered, for example the power the pump takes.
+storyefficiency_5_eta;Verim, giren gücün pervaneye ulaşan bölümüdür.;The efficiency is the part of the power entered that reaches the propeller.
+storyefficiency_eps_min_pass;Bütün dişlilerde bir diş bırakmadan yenisi değer.;In every gear pair a new tooth touches before the last one lets go.
+storyefficiency_eps_min_finding;Bir kavramada bazen hiçbir diş değmez. Kayıp bağıntısı böyle bir dişli için geçerli değildir.;In one mesh there are moments when no tooth touches. The loss relation does not hold for such gears.
+storyefficiency_eps_min_next;Kavrama tablosunda bu dişlinin diş sayılarını ya da genişliğini kontrol et.;Check the tooth counts and the width of this pair in the table of meshes.
+storyefficiency_eps_max_pass;Kayıp bağıntısı bütün kavramalar için geçerlidir.;The loss relation holds for every mesh.
+storyefficiency_eps_max_finding;Bir kavramada aynı anda ikiden çok diş çifti değer. Kayıp bağıntısı böyle bir dişli için geçerli değildir.;In one mesh more than two pairs of teeth touch at once. The loss relation does not hold for such gears.
+storyefficiency_eps_max_next;Kavrama tablosunda bu dişlinin diş sayılarını kontrol et.;Check the tooth counts of this pair in the table of meshes.
+storyefficiency_losses_pass;Kayıplar, giren güçten küçüktür.;The losses are smaller than the power that enters.
+storyefficiency_losses_finding;Kayıplar giren güçten büyük çıkar. Bu mümkün değildir, bir girdi yanlıştır.;The losses come out larger than the power that enters. That is impossible, so an input is wrong.
+storyefficiency_losses_next;Gücü, yük payını ve tablolardaki torkları kontrol et.;Check the power, the load share and the torques of the tables.
+storyefficiency_limit_1;Bağıntılar deneylerden gelir. Deneylerin hızı çoğu turboprop dişlisinden düşüktür. Gerçek kayıp bu yüzden biraz farklı çıkabilir.;The relations come from tests. The tests ran more slowly than most turboprop gears. The real loss may therefore differ somewhat.
+storyefficiency_limit_2;Yağın dişlerin arasında sıkışmasından doğan kayıp hesaplanmaz. Hızlı dişlilerde bu kayıp önemli olabilir.;The loss from oil trapped between the teeth is not calculated. In fast gears it can matter.

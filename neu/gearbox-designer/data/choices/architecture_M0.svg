@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.out{fill:#8fa1b8;stroke:#1d2733;stroke-width:1.1}.gearout{fill:#b9c6d6;stroke:#1d2733;stroke-width:1.1}</style>
+<rect class="key" x="6" y="23.8" width="60" height="4.4"/>
+<rect class="key" x="36" y="17.5" width="18" height="17"/>
+<rect class="gearout" x="37" y="34.5" width="16" height="51"/>
+<rect class="out" x="26" y="57" width="62" height="6"/>
+<rect class="out" x="88" y="51" width="3.5" height="18"/>
+<path class="axis" d="M0 26L74 26"/>
+<path class="axis" d="M16 60L98 60"/>
+<circle class="gearout" cx="130" cy="60" r="25.5"/>
+<circle class="key" cx="130" cy="26" r="8.5"/>
+<path class="thin" d="M126 60L134 60"/>
+<path class="thin" d="M130 56L130 64"/>
+<path class="thin" d="M127 26L133 26"/>
+<path class="thin" d="M130 23L130 29"/>
+</svg>

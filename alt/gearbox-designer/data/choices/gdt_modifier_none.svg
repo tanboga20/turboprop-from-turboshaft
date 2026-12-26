@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.void{fill:#fff;stroke:#1d2733;stroke-width:1.1}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}</style>
+<rect class="body" x="6" y="14" width="72" height="72"/>
+<circle class="void" cx="42" cy="50" r="17"/>
+<circle class="zone" cx="42" cy="50" r="6"/>
+<path class="axis" d="M42 18L42 82"/>
+<path class="axis" d="M10 50L74 50"/>
+<rect class="body" x="82" y="14" width="72" height="72"/>
+<circle class="void" cx="118" cy="50" r="26"/>
+<circle class="zone" cx="118" cy="50" r="6"/>
+<path class="axis" d="M118 18L118 82"/>
+<path class="axis" d="M86 50L150 50"/>
+</svg>

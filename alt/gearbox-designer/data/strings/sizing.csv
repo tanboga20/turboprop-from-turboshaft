@@ -1,0 +1,18 @@
+id;tr;en
+sizing_file;uygulamanın bir hesabı;a calculation of the app
+sizing_file_rgb_inputs;uygulamanın genel seçimleri;the app's general choices
+sizing_file_rgb_layout;uygulamanın yerleşim hesabı;the app's layout calculation
+sizing_file_rgb_mass;uygulamanın kütle hesabı;the app's mass calculation
+sizing_file_rgb_search;uygulamanın tasarım araması;the app's design search
+sizing_file_size_shaft;uygulamanın mil boyutlandırma hesabı;the app's shaft sizing
+sizing_file_shaft_check;uygulamanın mil kontrolü;the app's shaft check
+sizing_file_critical_speed;uygulamanın kritik devir hesabı;the app's critical speed calculation
+sizing_file_bearing_req;uygulamanın rulman hesabı;the app's bearing calculation
+sizing_file_planet_bearing;uygulamanın planet rulmanı hesabı;the app's planet bearing calculation
+sizing_file_planet_stage;uygulamanın planet kademesi hesabı;the app's planetary stage calculation
+sizing_file_size_stage1;uygulamanın birinci kademe hesabı;the app's first-stage calculation
+sizing_file_size_stage2;uygulamanın ikinci kademe hesabı;the app's second-stage calculation
+sizing_file_tooth_sets;uygulamanın diş sayısı araması;the app's tooth count search
+sizing_file_tooth_set_check;uygulamanın diş sayısı kontrolü;the app's tooth count check
+sizing_file_gear_geometry;uygulamanın dişli geometrisi hesabı;the app's gear geometry calculation
+sizing_file_iso6336_lite;uygulamanın ISO 6336 hesabı;the app's ISO 6336 calculation

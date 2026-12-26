@@ -1,0 +1,68 @@
+APPLICATION LICENSE - GearboxDesigner executable
+Copyright (c) 2026, Hamit Tanboğa. All rights reserved except as granted below.
+MATLAB (R). (c) 1984-2023 The MathWorks, Inc.
+
+(Türkçesi aşağıdadır. İki metin ayrışırsa İngilizcesi geçerlidir.)
+
+This license covers GearboxDesigner.exe and its installer (the "Application"). The
+Application was made with MATLAB Compiler and runs on the MATLAB Runtime of The MathWorks,
+Inc. ("MathWorks"). "Program" means MATLAB, MATLAB Compiler, the MATLAB Runtime and every
+other program or program component of MathWorks, also those inside the Application. The
+source code of the author is offered apart from this, under the BSD 3-Clause License.
+
+1. Use. You may install and run the Application, and pass on unchanged copies of it with
+   this file, free of charge. Everything else needs the written consent of the author, and
+   for a Program that of MathWorks.
+2. MATLAB Runtime. The terms of the MATLAB Runtime license are part of this license. They are
+   in the file matlabruntime_license_agreement.pdf in the folder of the MATLAB Runtime
+   (as a rule C:\Program Files\MATLAB\MATLAB Runtime\R2023b). You may use the MATLAB Runtime
+   only to run the Application or another application made with MATLAB Compiler.
+3. No rights in a Program. This license transfers no right to use or deploy a Program. You may
+   not disassemble, decompile or reverse engineer a Program, take one out of the Application,
+   or use the Application to make a product that does what a Program does. The terms of
+   this license are at least as restrictive as those of the MathWorks Software License
+   Agreement; where they are not, the terms of that agreement hold.
+4. Notices. You may not remove, change or hide a copyright, trademark, logo, proprietary rights,
+   disclaimer or warning notice in any part of the Application.
+5. No warranty. The Application is provided "as is", without warranty of any kind. No
+   warranty is given for any Program.
+6. No liability. The author is not liable for damages of any kind that come from the
+   Application or its results. MathWorks and its licensors are excluded from all liability
+   for damages or remedies of any kind.
+7. Preliminary design only. The results are those of a preliminary design tool. They are no
+   approval for manufacture and no basis for certification; a qualified engineer must check
+   them before they are used.
+
+MATLAB and Simulink are registered trademarks of The MathWorks, Inc.
+
+----------------------------------------------------------------------------------------
+
+UYGULAMA LİSANSI - GearboxDesigner yürütülebilir dosyası
+
+Bu lisans GearboxDesigner.exe'yi ve kurulum dosyasını ("Uygulama") kapsar. Uygulama MATLAB
+Compiler ile derlendi ve The MathWorks, Inc. ("MathWorks") şirketinin MATLAB Runtime'ı ile
+çalışır. "Program", MATLAB'ı, MATLAB Compiler'ı, MATLAB Runtime'ı ve MathWorks'ün Uygulama'nın
+içindekiler dahil bütün öteki programlarını ve program parçalarını anlatır. Yazarın kaynak kodu
+bundan ayrı olarak, BSD 3-Clause lisansıyla sunulur.
+
+1. Kullanım. Uygulama'yı ücretsiz kurabilir, çalıştırabilir ve değiştirilmemiş kopyalarını bu
+   dosyayla birlikte başkalarına verebilirsiniz. Bunun dışındaki her kullanım yazarın, bir
+   Program söz konusuysa MathWorks'ün yazılı iznini gerektirir.
+2. MATLAB Runtime. MATLAB Runtime lisansının koşulları bu lisansın parçasıdır. Metin, MATLAB
+   Runtime klasöründeki matlabruntime_license_agreement.pdf dosyasındadır (genellikle
+   C:\Program Files\MATLAB\MATLAB Runtime\R2023b). MATLAB Runtime'ı yalnız Uygulama'yı ya da
+   MATLAB Compiler ile yapılmış başka bir uygulamayı çalıştırmak için kullanabilirsiniz.
+3. Programlar üzerinde hak yok. Bu lisans hiçbir Program için kullanma ya da dağıtma hakkı
+   vermez. Bir Program'ı kaynak koda çeviremez, tersine mühendislikle inceleyemez, Uygulama'nın
+   içinden çıkaramaz ve Uygulama'yı bir Program'ın yaptığı işi yapan bir ürün geliştirmek için
+   kullanamazsınız. Bu lisansın koşulları en az MathWorks Yazılım Lisans Sözleşmesi'ninkiler
+   kadar kısıtlayıcıdır; öyle olmadıkları yerde o sözleşmenin koşulları geçerlidir.
+4. Bildirimler. Uygulama'nın hiçbir parçasındaki telif, marka, logo, mülkiyet, sorumluluk reddi
+   ya da uyarı bildirimini kaldıramaz, değiştiremez ve gizleyemezsiniz.
+5. Garanti yok. Uygulama "olduğu gibi", hiçbir garanti olmadan verilir. Hiçbir Program için
+   garanti verilmez.
+6. Sorumluluk yok. Uygulama'nın ya da sonuçlarının yol açtığı hiçbir zarardan yazar sorumlu
+   değildir. MathWorks ve lisans verenleri her türlü zarar ve tazminat sorumluluğunun
+   dışındadır.
+7. Yalnız ön tasarım. Sonuçlar bir ön tasarım aracınındır; üretim onayı ya da sertifikasyon
+   dayanağı değildir. Kullanılmadan önce yetkin bir mühendisin denetlemesi gerekir.

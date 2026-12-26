@@ -1,0 +1,3 @@
+Bu bilgisayarda ANSYS bulunamadı. Gerekli olan 2023 R1 ya da daha yeni bir sürüm.
+ANSYS'i kur ve bu dosyayı yeniden çalıştır. Klasörü ANSYS olan başka bir bilgisayara da taşıyabilirsin.
+Orada klasörün tamamı gerekir.

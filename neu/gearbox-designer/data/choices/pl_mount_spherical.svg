@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="axis" d="M0 50H160"/>
+<rect class="body" x="55" y="88" width="50" height="8"/>
+<g transform="rotate(5 80 50)">
+<path class="cut" d="M36 10H46V44H36Z"/>
+<path class="h1" d="M36 10H46V44H36Z"/>
+<path class="cut" d="M36 56H46V90H36Z"/>
+<path class="h1" d="M36 56H46V90H36Z"/>
+<path class="cut" d="M114 10H124V44H114Z"/>
+<path class="h1" d="M114 10H124V44H114Z"/>
+<path class="cut" d="M114 56H124V90H114Z"/>
+<path class="h1" d="M114 56H124V90H114Z"/>
+<rect class="body" x="34" y="44" width="92" height="12"/>
+</g>
+<path class="cut" d="M56 18H104V32H56Z"/>
+<path class="h1" d="M56 18H104V32H56Z"/>
+<path class="cut" d="M56 68H104V82H56Z"/>
+<path class="h1" d="M56 68H104V82H56Z"/>
+<path class="key" transform="rotate(-6 69 38.6)" d="M61 34.6Q69 31.1 77 34.6V42.6Q69 46.1 61 42.6Z"/>
+<path class="key" transform="rotate(14 91 39.6)" d="M83 35.6Q91 32.1 99 35.6V43.6Q91 47.1 83 43.6Z"/>
+<path class="key" transform="rotate(14 69 60.4)" d="M61 56.4Q69 52.9 77 56.4V64.4Q69 67.9 61 64.4Z"/>
+<path class="key" transform="rotate(-6 91 61.4)" d="M83 57.4Q91 53.9 99 57.4V65.4Q91 68.9 83 65.4Z"/>
+</svg>

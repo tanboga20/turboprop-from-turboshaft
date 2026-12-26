@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M14 34H146V88H14Z"/>
+<path class="h1" d="M14 34H146V88H14Z"/>
+<path class="mark" style="stroke-width:4" d="M14 34L146 34"/>
+</svg>

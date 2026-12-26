@@ -1,0 +1,33 @@
+function s = weighing(W, L, lang)
+%WEIGHING What the weighing of the lightest designs did to their order, in words of the entry.
+%   s = weighing(W, L, lang): W as weighed gives it, with n above 0, L the selected design.
+
+say = @(tr, en) gbd.ui.byLang(lang, tr, en);
+est = gbd.ui.fmtShort(L.key.mass, lang);
+if W.n == 1
+    s = say('Bu, çizilen parçalarının kütlesidir.', 'This is the mass of its drawn parts.');
+elseif W.changed
+    s = sprintf(say(['Bu, çizilen parçalarının kütlesidir. En hafif görünen %d tasarım tartıldı ve sıraları ' ...
+        'değişti. Tahminde birinci olan tasarım, çizilen parçalarıyla daha ağır çıktı.'], ['This is the mass of its ' ...
+        'drawn parts. The %d designs that looked lightest were weighed, and their order changed. The first one ' ...
+        'by the estimate is heavier by its drawn parts.']), W.n);
+else
+    s = sprintf(say(['Bu, çizilen parçalarının kütlesidir. En hafif görünen %d tasarım tartıldı. Tahminde ' ...
+        'birinci olan tasarım yine en hafif çıktı.'], ['This is the mass of its drawn parts. The %d designs that ' ...
+        'looked lightest were weighed. The first one by the estimate is again the lightest.']), W.n);
+end
+s = [s ' ' sprintf(say('Aramanın tahmini %s kg idi.', 'The estimate of the search was %s kg.'), est)];
+if ~W.holds
+    s = [s ' ' say(['Tartılan tasarımların hiçbiri mil ve rulman koşullarının hepsini sağlamadı. Gösterilen, ' ...
+        'bunların en hafifidir. Sağlanmayan koşulu kontroller gösterir.'], ['None of the weighed designs ' ...
+        'meets all conditions of shafts and bearings. The one ' ...
+        'shown is the lightest of them. The checks show the condition that is not met.'])];
+elseif W.passed > 0
+    s = [s ' ' sprintf(say(['Daha hafif görünen %d tasarım seçilmedi, çünkü milleri boyutlandırılınca bir koşul ' ...
+        'sağlanmadı.'], ['Designs that looked lighter but were not chosen: %d. After their shafts were sized, one ' ...
+        'condition was still not met.']), W.passed)];
+end
+if ~isempty(W.proof)
+    s = [s ' ' proofWords(W, lang)];
+end
+end

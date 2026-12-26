@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.keycut{fill:#c4dbf5;stroke:#1b5ca8;stroke-width:1.4}.hk{stroke:none;fill:url(#hk)}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.dash{fill:none;stroke:#1b5ca8;stroke-width:1.2;stroke-dasharray:4 2.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.force{fill:none;stroke:#c25b12;stroke-width:2.4}.forcetip{fill:#c25b12;stroke:none}</style>
+<defs><pattern id="hk" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#4d86c9" stroke-width=".9"/></pattern></defs>
+<rect class="body" x="14" y="41" width="132" height="18" rx="1"/>
+<rect class="cut2" x="22.5" y="30" width="11" height="11"/>
+<path class="thin" d="M22.5 41L33.5 30"/>
+<path class="thin" d="M22.5 30L33.5 41"/>
+<rect class="cut2" x="22.5" y="59" width="11" height="11"/>
+<path class="thin" d="M22.5 59L33.5 70"/>
+<path class="thin" d="M22.5 70L33.5 59"/>
+<rect class="cut2" x="82.5" y="30" width="11" height="11"/>
+<path class="thin" d="M82.5 41L93.5 30"/>
+<path class="thin" d="M82.5 30L93.5 41"/>
+<rect class="cut2" x="82.5" y="59" width="11" height="11"/>
+<path class="thin" d="M82.5 59L93.5 70"/>
+<path class="thin" d="M82.5 70L93.5 59"/>
+<path class="keycut" d="M126 17H142V41H126Z"/>
+<path class="hk" d="M126 17H142V41H126Z"/>
+<path class="keycut" d="M126 59H142V83H126Z"/>
+<path class="hk" d="M126 59H142V83H126Z"/>
+<path class="axis" d="M6 50L154 50"/>
+<path class="dash" d="M28 50L30.65 49.82L33.3 49.64L35.95 49.47L38.6 49.3L41.25 49.15L43.9 49L46.55 48.86L49.2 48.74L51.85 48.64L54.5 48.56L57.15 48.49L59.8 48.45L62.45 48.44L65.1 48.45L67.75 48.49L70.4 48.56L73.05 48.67L75.7 48.81L78.35 48.99L81 49.21L83.65 49.47L86.3 49.78L88.95 50.13L91.6 50.53L94.25 50.97L96.9 51.46L99.55 51.98L102.2 52.53L104.85 53.12L107.5 53.74L110.15 54.39L112.8 55.06L115.45 55.76L118.1 56.47L120.75 57.2L123.4 57.94L126.05 58.7L128.7 59.46L131.35 60.23L134 61"/>
+<path class="force" d="M134 1L134 10.5"/>
+<path class="forcetip" d="M134 16L130.88 9.5L137.12 9.5Z"/>
+</svg>

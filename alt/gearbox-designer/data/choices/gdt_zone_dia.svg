@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.thintip{fill:#5b6675;stroke:none}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.zonefill{fill:#c4dbf5;stroke:#1b5ca8;stroke-width:1.1}.real{fill:none;stroke:#1d2733;stroke-width:1.7}</style>
+<path class="zone" d="M40 28H120A7.04 22 0 0 1 120 72H40A7.04 22 0 0 1 40 28Z"/>
+<ellipse class="zonefill" cx="40" cy="50" rx="7.04" ry="22"/>
+<path class="axis" d="M14 50L146 50"/>
+<path class="real" d="M34 62L127 38"/>
+<path class="thin" d="M24 50L24 32"/>
+<path class="thintip" d="M24 28L26.4 33L21.6 33Z"/>
+<path class="thin" d="M24 50L24 68"/>
+<path class="thintip" d="M24 72L21.6 67L26.4 67Z"/>
+<path class="thin" d="M18 28L40 28"/>
+<path class="thin" d="M18 72L40 72"/>
+</svg>

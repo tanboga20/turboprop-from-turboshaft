@@ -1,0 +1,2 @@
+The load of the air could not be shared out to the nodes of the blade, so ANSYS was not started. The reason is above.
+If the result of Fluent is the reason, run 1_FLUENT.bat again.

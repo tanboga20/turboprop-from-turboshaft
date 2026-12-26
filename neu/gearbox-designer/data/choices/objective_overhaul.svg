@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.thintip{fill:#5b6675;stroke:none}.white2{fill:none;stroke:#fff;stroke-width:1.4}</style>
+<path class="line" d="M10 62L152 62"/>
+<path class="line" d="M10 50L10 74"/>
+<path class="line" d="M144 50L144 74"/>
+<path class="mark" style="stroke-width:6" d="M10 62L144 62"/>
+<path class="white2" d="M26.75 59L26.75 65"/>
+<path class="white2" d="M43.5 59L43.5 65"/>
+<path class="white2" d="M60.25 59L60.25 65"/>
+<path class="white2" d="M77 59L77 65"/>
+<path class="white2" d="M93.75 59L93.75 65"/>
+<path class="white2" d="M110.5 59L110.5 65"/>
+<path class="white2" d="M127.25 59L127.25 65"/>
+<path class="key" d="M134 40L118 24C121 16 116 8 107 7L113 14L108 20L100 15C99 24 106 31 114 29L129 45C133 48 137 44 134 40Z"/>
+<path class="thin" d="M77 84L17 84"/>
+<path class="thintip" d="M12 84L18 81.12L18 86.88Z"/>
+<path class="thin" d="M77 84L137 84"/>
+<path class="thintip" d="M142 84L136 86.88L136 81.12Z"/>
+</svg>

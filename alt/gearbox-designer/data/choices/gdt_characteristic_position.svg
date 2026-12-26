@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.void{fill:#fff;stroke:#1d2733;stroke-width:1.1}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.thintip{fill:#5b6675;stroke:none}.sign{fill:none;stroke:#1d2733;stroke-width:1.8}.signtip{fill:#1d2733;stroke:none}.frame{fill:#fff;stroke:#1d2733;stroke-width:1}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.real{fill:none;stroke:#1d2733;stroke-width:1.7}.num{font:600 13px "Segoe UI",Arial,sans-serif;fill:#1d2733;stroke:none;text-anchor:middle}</style>
+<rect class="body" x="54" y="8" width="100" height="70"/>
+<circle class="void" cx="107" cy="40" r="21"/>
+<circle class="zone" cx="104" cy="43" r="9"/>
+<path class="axis" d="M104 14L104 84"/>
+<path class="axis" d="M54 43L136 43"/>
+<path class="real" d="M102 40L112 40"/>
+<path class="real" d="M107 35L107 45"/>
+<path class="thin" d="M79 71L58 71"/>
+<path class="thintip" d="M54 71L59 68.6L59 73.4Z"/>
+<path class="thin" d="M79 71L100 71"/>
+<path class="thintip" d="M104 71L99 73.4L99 68.6Z"/>
+<path class="signtip" d="M135.5 78L144.5 78L140 85Z"/>
+<path class="line" d="M140 85L140 89"/>
+<rect class="frame" x="134.5" y="89" width="11" height="11"/>
+<text class="num" x="140" y="97.9" style="font-size:9.5px">A</text>
+<rect class="frame" x="4" y="32" width="36" height="36"/>
+<circle class="sign" cx="22" cy="50" r="7"/>
+<path class="sign" d="M10 50L34 50"/>
+<path class="sign" d="M22 38L22 62"/>
+</svg>

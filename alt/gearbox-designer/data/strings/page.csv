@@ -1,0 +1,86 @@
+id;tr;en
+page_compute;Hesapla;Calculate
+page_from_design;Tasarımdan al;Take from the design
+page_reset;Sıfırla;Reset
+page_copy;Sonucu kopyala;Copy the result
+page_cad;CATIA betiğini yaz;Write the CATIA script
+page_tip_cad;Hesaplanan parçayı CATIA'da çizen betiği seçtiğin klasöre yazar. Klasördeki not, betiğin nasıl çalıştırılacağını anlatır.;Writes the script that draws the calculated part in CATIA into a folder you choose. The note in the folder says how to run it.
+page_cad_written;CATIA betiği yazıldı. Klasör: %s;The CATIA script is written. Folder: %s
+page_pdf;PDF;PDF
+page_tip_compute;Hesabı bu girdilerle yapar. Ana sonuç, uyarılar, tablolar ve kontroller sağda görünür.;Calculates with these inputs. The main result, the warnings, the tables and the checks appear on the right.
+page_tip_from_design;Seçilen tasarımın değerlerini bu sayfanın alanlarına yazar. Tasarımda birden çok uygun parça varsa birini yandaki listeden seç.;Writes the values of the chosen design into the fields of this page. If the design has several suitable parts, choose one in the list beside it.
+page_tip_from_design_none;Henüz değer alınacak bir tasarım yok. Önce “Motor ve görev” sayfasında Hesapla düğmesine bas.;There is no design to take values from yet. First press Calculate on the “Engine and mission” page.
+page_tip_from_design_failed;Son hesapta girdilere uygun tasarım bulunamadı, bu yüzden alınacak değer yok. Önce “Motor ve görev” sayfasındaki girdileri düzelt.;The last calculation found no design for the inputs, so there are no values to take. First correct the inputs on the “Engine and mission” page.
+page_tip_from_design_stale;Tasarımın girdileri hesaptan sonra değişti. Değer almadan önce “Motor ve görev” sayfasında yeniden hesapla.;The inputs of the design changed after the calculation. Calculate again on the “Engine and mission” page before you take values.
+page_tip_from_design_empty;Bu tasarımda bu sayfanın hesaplayabileceği bir parça yok.;This design has no part that this page can calculate.
+page_tip_from_design_list;Değerleri alınacak parça;The part whose values are taken
+page_tip_reset;Bütün girdileri varsayılan değerine döndürür ve sonucu siler.;Returns every input to its default value and clears the result.
+page_reset_confirm;Bütün girdiler varsayılan değerine dönsün mü? Ekrandaki sonuç da silinir.;Return every input to its default value? The result on screen is cleared too.
+page_tip_where;Kaynak: %s;Source: %s
+page_tip_range;İzin verilen aralık: %s;Allowed range: %s
+page_tip_now;Şu andaki değer nereden geldi: %s;Where the present value came from: %s
+page_tip_table;Bir hücreye tıkla ve yeni değeri yaz.;Click a cell and type its new value.
+page_source_design;tasarımdan: %s;from the design: %s
+page_no_result;Henüz sonuç yok. Girdileri kontrol et, sonra Hesapla düğmesine bas.;There is no result yet. Check the inputs, then press Calculate.
+page_bad_number;“%s” bir sayı olarak okunamadı. Ondalık için virgül, binlik için istersen nokta kullan, örneğin %s.;“%s” could not be read as a number. Use a point for decimals and, if you like, commas for thousands, for example %s.
+page_compute_error;Hesap beklenmeyen bir hatayla durdu: %s;The calculation stopped with an unexpected error: %s
+page_from_design_error;Tasarımdan değer alınamadı: %s;The values could not be taken from the design: %s
+page_draw_error;Çizim beklenmeyen bir hatayla durdu: %s;The drawing stopped with an unexpected error: %s
+page_formula_error;Formül çizilemedi: %s;The formula could not be drawn: %s
+page_taken_not_listed;Değerler tasarımdan alındı: %s. Şu alanda tasarımdaki değer listede yok, alan olduğu gibi kaldı: %s. Listeden uygun olanı kendin seç.;The values were taken from the design: %s. In this field the list does not have the value of the design, so the field stays as it was: %s. Choose a suitable one from the list yourself.
+page_kept_not_listed;Projedeki bir değer bu sürümün listesinde yok. Alan varsayılan değerine döndü: %s. Listeden uygun olanı kendin seç.;The list of this version does not have a value of the project. The field is back at its default: %s. Choose a suitable one from the list yourself.
+page_taken;Değerler tasarımdan alındı: %s.;The values were taken from the design: %s.
+page_inputs;Girdiler;Inputs
+page_results;Sonuçlar;Results
+page_warnings;Uyarılar;Warnings
+page_tip_warnings;Bir uyarıya tıkladığında uygulama ilgili alanı gösterir ve vurgular.;When you click a warning, the app shows and highlights its field.
+page_warnings_none;Uyarı yok.;There are no warnings.
+page_warnings_later;Uyarılar hesaptan sonra burada görünür.;The warnings appear here after the calculation.
+page_tip_help;Bu girdinin ne olduğunu açıklar. Açıklamayı kapatmak için yeniden bas.;Explains what this input is. Press it again to close the explanation.
+page_headline_min;%s (en az %s olmalı);%s (must be at least %s)
+page_headline_max;%s (en çok %s olmalı);%s (must be at most %s)
+page_checks;Kontroller;Checks
+page_coverage;Kapsam;Coverage
+page_col_quantity;Büyüklük;Quantity
+page_col_value;Değer;Value
+page_col_unit;Birim;Unit
+page_col_method;Yöntem;Method
+page_col_source;Kaynak;Source
+page_col_severity;Önem;Severity
+page_col_message;Mesaj;Message
+page_col_action;Ne yapmalı?;What to do
+page_col_field;Alan;Field
+page_col_check;Kontrol;Check
+page_col_state;Durum;State
+page_col_limit;Sınır;Limit
+page_col_reason;Açıklama;Explanation
+page_col_item;Konu;Item
+page_col_why;Neden;Reason
+page_state_pass;Uygun;Passed
+page_state_finding;Uygun değil;Failed
+page_state_not_evaluated;Değerlendirilemedi;Not evaluated
+page_severity_info;Bilgi;Info
+page_severity_warning;Uyarı;Warning
+page_severity_error;Hata;Error
+page_coverage_supported;Var;Included
+page_coverage_partial;Kısmen var;Partly included
+page_coverage_unsupported;Yok;Not included
+page_panel_howto;Nasıl kullanılır?;How to use this page
+page_panel_sources;Değerler nereden geliyor?;Where do the values come from?
+page_panel_formulas;Formüller;Formulas
+page_panel_scope;Varsayımlar ve kapsam;Assumptions and scope
+page_export_none;Bu sayfada yazılacak bir sonuç yok.;This page has no result to write.
+page_export_no_design;Yazılacak bir tasarım yok. Önce Motor ve görev sayfasında Hesapla düğmesine bas.;There is no design to write. First press Calculate on the Engine and mission page.
+page_export_stale;Girdiler değişti, ekrandaki sonuç eski girdilere ait. Önce yeniden hesapla, sonra yaz.;The inputs have changed, and the result on screen belongs to the old ones. Calculate again first, then write.
+page_export_pdf;Rapor (PDF);Report (PDF)
+page_export_excel;Excel;Excel
+page_export_csv;CSV;CSV
+page_export_tip_pdf;Bu sayfanın tam raporunu PDF olarak yazar. Raporu okumak için bu uygulama gerekmez.;Writes the full report of this page as a PDF. No app is needed to read it.
+page_export_tip_excel;Bu sayfanın bütün sayılarını bir Excel dosyasına yazar. Çizimlerin arkasındaki sayılar da içindedir.;Writes all the numbers of this page to an Excel file. The numbers behind the drawings are included.
+page_export_tip_csv;Aynı sayıları CSV dosyaları olarak yazar. Her tablo ayrı bir dosyadır. Klasörü sen seçersin.;Writes the same numbers as CSV files. Each table is a file of its own. You choose the folder.
+page_export_open;Aç;Open
+page_export_open_tip;Yazılan dosyayı aç: %s;Open the file that was written: %s
+page_export_folder;Klasör;Folder
+page_export_folder_tip;Yazılan dosyanın klasörünü aç: %s;Open the folder of the file that was written: %s
+page_design_name;%s düzeni, %s kW, pervane %s rpm;arrangement %s, %s kW, propeller %s rpm
+page_export_sketch;Bu sayfadaki çizim, sayfanın kendi Kaydet düğmesiyle yazılır.;The drawing on this page is written with the Save button of the page itself.

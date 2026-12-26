@@ -1,0 +1,2 @@
+Ansys Fluent or the Python that comes with it was not found on this computer. It has to be 2023 R1 or later.
+You can take the folder to another computer with Ansys. The whole folder is needed there.

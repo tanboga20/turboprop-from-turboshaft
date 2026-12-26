@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.tight{fill:#f0b3a6;stroke:#b4432c;stroke-width:1}</style>
+<path class="key" d="M8 28H112V18L152 46L112 74V64H70V64H8Z"/>
+<path class="tight" d="M40 64H52C52 76 56 80 64 80V75L78 85L64 95V90C48 90 40 82 40 64Z"/>
+</svg>

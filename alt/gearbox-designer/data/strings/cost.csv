@@ -1,0 +1,42 @@
+id;tr;en
+cost_scope;Bu maliyette şunlar yoktur: özel kesiciler ve bağlama aparatı, program yazımı, montaj, nakliye, vergi ve kâr.;This cost does not include special cutters and fixtures, programming, assembly, transport, tax and profit.
+cost_scope_general;Genel modelin saat ücretleri bir üniversitenin listesinden gelir. Ticari bir atölyenin fiyatı değildir ve KDV için bir şey söylemez. Teklif için atölyenin kendi tablosu kullanılmalıdır.;The hourly fees of the general model come from the list of a university. They are not the prices of a commercial shop, and the list says nothing about VAT. A quotation needs the table of the shop itself.
+cost_label_general;genel model;general model
+cost_label_general_user;genel model + kullanıcı;general model + user
+cost_label_shop;atölye tablosu;shop table
+cost_label_shop_general;atölye tablosu (%s kalem genel modelden);shop table (%s items from the general model)
+cost_item_material;Malzeme: %s;Material: %s
+cost_item_bearing;Rulman: %s;Bearing: %s
+cost_item_unselected;%s, tipi seçilmedi;%s, no type selected
+cost_item_time;%s süresi;Time of %s
+cost_source_time;%s. Süre: %s;%s. Time: %s
+cost_source_amount;%s. Miktar: %s;%s. Amount: %s
+cost_source_coupon;uygulamanın varsayımı: her fırın yükünde bir kupon denenir, bir yükteki parçalar aynı çevrimi görür;assumption of the app: one coupon per furnace load is tested, the parts of a load see the same cycle
+cost_source_holding;tutma süresi: karbonun yayılma denklemi (Gear Technology 03–04/2016, s. 56–57);holding time: diffusion equation of the carbon (Gear Technology 03–04/2016, pp. 56–57)
+cost_load_furnace;Bir yüke en çok %s parça sığar (çalışma hacmi %s × %s × %s mm, en çok %s kg);At most %s parts fit into one load (working space %s × %s × %s mm, at most %s kg)
+cost_load_bowl;Bir yüke en çok %s parça sığar (%s litrelik titreşimli kazan);At most %s parts fit into one load (vibratory bowl of %s litres)
+cost_load_large;Bir yüke %s parça girer, daha büyük bir tezgâh gerekir;One load takes %s part, and it needs a larger machine
+cost_source_user;kullanıcının girdiği fiyat;price entered by the user
+cost_source_user_text;kullanıcının girdiği fiyat, kaynağı: %s;price entered by the user, its source: %s
+cost_time_user;atölyenin girdiği süre;time entered by the shop
+cost_missing_public;eksik: kamuya açık fiyat bulunamadı;missing: no public price was found
+cost_missing_price;%s. Fiyatı ücret tablosunda “%s” satırına yaz;%s. Write the price in the row “%s” of the price list
+cost_missing_shop;eksik: atölye tablosunda fiyatı yok. Fiyatı “%s” satırına yaz ya da satırı genel modelden kopyala;missing: the shop table has no price. Write it in the row “%s”, or copy the row from the general model
+cost_missing_currency;eksik: genel modelin ücreti TRY, bu tablo %s cinsindendir ve uygulama kur çevirmez. Fiyatı “%s” satırına bu para birimiyle yaz;missing: the fee of the general model is in TRY, this table is in %s, and the app converts no currency. Write the price in this currency in the row “%s”
+cost_missing_time;eksik: “%s” işleminin süresi bilinmiyor. Süreyi ısıl işlem sayfasında hesaplat ya da atölyenin süresini gir. Fiyatın kaynağı: %s;missing: the time of the operation “%s” is not known. Calculate it on the heat treatment page or enter the time of the shop. Source of the price: %s
+cost_shop_item;Kalem kodu;Item code
+cost_shop_name;Ad;Name
+cost_shop_unit;Birim;Unit
+cost_shop_price;Birim fiyat;Unit price
+cost_shop_source;Kaynak;Source
+cost_shop_no_item_msg;%s. satırda kalem kodu yok, bu satır okunmadı.;Row %s has no item code, so it was not read.
+cost_shop_no_item_action;Birinci sütuna ücret tablosundaki kodu yaz ya da satırı sil.;Write the code of the price list in the first column, or delete the row.
+cost_shop_twice_msg;%s. satırdaki %s kalemi yukarıda da var. Yalnız ilk satır okundu.;Row %s: the item %s stands in a row above too. Only its first row was read.
+cost_shop_twice_action;Satırlardan birini sil.;Delete one of the rows.
+cost_shop_unknown_msg;%s. satırdaki %s kodu hiçbir kalemin kodu değil. Bu fiyat hiçbir hesaba girmez.;Row %s: the code %s belongs to no item. This price enters no calculation.
+cost_shop_unknown_action;Kodu ücret tablosundaki biçimiyle yaz.;Write the code as the price list has it.
+cost_shop_unclear_msg;%s. satırda, %s kaleminde “%s” iki türlü okunur: %s ya da %s. Tahmin edilmedi, fiyat eksik sayıldı.;In row %s, item %s, “%s” reads two ways: %s or %s. It was not guessed, the price counts as missing.
+cost_shop_unclear_action;Fiyatı tek türlü okunacak biçimde yaz: %s ya da %s.;Write the price so that it reads one way: %s or %s.
+cost_shop_number_msg;%s. satırda, %s kaleminde “%s” bir fiyat olarak okunamadı. Fiyat eksik sayıldı.;In row %s, item %s, “%s” could not be read as a price. The price counts as missing.
+cost_shop_number_action;Yalnız sayıyı yaz, para birimini yazma: örneğin 1650,50. Fiyat sıfırdan küçük olamaz.;Write the number alone, without the currency: for example 1650.50. A price cannot be below zero.
+cost_load_own;Bir yüke en çok %s parça sığar (atölyenin fırını, %s × %s × %s mm ve en çok %s kg);At most %s parts fit into one load (the furnace of the workshop, %s × %s × %s mm and at most %s kg)

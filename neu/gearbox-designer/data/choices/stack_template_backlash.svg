@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.marktip{fill:#1b5ca8;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M-10 104L-10 79L8.26 79L8.26 74L25.74 26L50.26 26L67.74 74L67.74 79L92.26 79L92.26 74L109.74 26L134.26 26L151.74 74L151.74 79L170 79L170 104Z"/>
+<path class="h1" d="M-10 104L-10 79L8.26 79L8.26 74L25.74 26L50.26 26L67.74 74L67.74 79L92.26 79L92.26 74L109.74 26L134.26 26L151.74 74L151.74 79L170 79L170 104Z"/>
+<path class="cut2" d="M-10 -4L-10 21L59.26 21L59.26 26L76.74 74L92.26 74L109.74 26L109.74 21L170 21L170 -4Z"/>
+<path class="h2" d="M-10 -4L-10 21L59.26 21L59.26 26L76.74 74L92.26 74L109.74 26L109.74 21L170 21L170 -4Z"/>
+<path class="key" d="M50.26 26L67.74 74L76.74 74L59.26 26Z"/>
+<path class="mark" d="M39.82 44L51.22 44"/>
+<path class="marktip" d="M56.22 44L50.22 46.88L50.22 41.12Z"/>
+<path class="mark" d="M82.82 44L71.42 44"/>
+<path class="marktip" d="M66.42 44L72.42 41.12L72.42 46.88Z"/>
+</svg>

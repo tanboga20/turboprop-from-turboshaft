@@ -1,0 +1,1 @@
+[{"class": "AppTest", "only": [], "but": [], "box": 1, "tools": false, "s": 300, "must": true, "screen": false, "pool": false}, {"class": "WidthSearchTest", "only": ["WidthSearchTest/testFixedRatioIsTheOldSearch", "WidthSearchTest/testSourceSaysWhoGaveTheRatio"], "but": [], "box": 2, "tools": false, "s": 300, "must": true, "screen": false, "pool": false}]

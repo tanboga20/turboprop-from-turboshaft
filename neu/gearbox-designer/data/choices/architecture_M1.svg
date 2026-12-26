@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h2{stroke:none;fill:url(#h2)}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.out{fill:#8fa1b8;stroke:#1d2733;stroke-width:1.1}.gearlight{fill:#eef2f7;stroke:#1d2733;stroke-width:1.1}</style>
+<defs><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<rect class="key" x="4" y="15" width="36" height="4"/>
+<rect class="key" x="18" y="9.5" width="12" height="15"/>
+<rect class="gearlight" x="19" y="24.5" width="10" height="61"/>
+<rect class="gearlight" x="14" y="52.8" width="47.5" height="4.4"/>
+<rect class="gearlight" x="50.5" y="48" width="11" height="14"/>
+<path class="cut2" d="M48.5 28H63.5V23H48.5Z"/>
+<path class="h2" d="M48.5 28H63.5V23H48.5Z"/>
+<rect class="gearlight" x="50.5" y="28" width="11" height="20"/>
+<rect class="out" x="48.5" y="36.6" width="18" height="2.8"/>
+<path class="cut2" d="M48.5 82H63.5V87H48.5Z"/>
+<path class="h2" d="M48.5 82H63.5V87H48.5Z"/>
+<rect class="gearlight" x="50.5" y="62" width="11" height="20"/>
+<rect class="out" x="48.5" y="70.6" width="18" height="2.8"/>
+<rect class="out" x="63.5" y="36.6" width="4" height="36.8"/>
+<rect class="out" x="65.5" y="52.2" width="26.5" height="5.6"/>
+<rect class="out" x="92" y="46" width="3.5" height="18"/>
+<path class="axis" d="M0 17L48 17"/>
+<path class="axis" d="M6 55L101 55"/>
+<circle class="gearlight" cx="131" cy="55" r="24"/>
+<path class="cut2" d="M151.5 55A20.5 20.5 0 1 1 110.5 55A20.5 20.5 0 1 1 151.5 55ZM149 55A18 18 0 1 1 113 55A18 18 0 1 1 149 55Z" fill-rule="evenodd"/>
+<circle class="gearlight" cx="131" cy="43.5" r="6.5"/>
+<circle class="gearlight" cx="121.04" cy="60.75" r="6.5"/>
+<circle class="gearlight" cx="140.96" cy="60.75" r="6.5"/>
+<circle class="gearlight" cx="131" cy="55" r="5"/>
+<circle class="key" cx="131" cy="25" r="6"/>
+<path class="thin" d="M128.5 55L133.5 55"/>
+<path class="thin" d="M131 52.5L131 57.5"/>
+</svg>

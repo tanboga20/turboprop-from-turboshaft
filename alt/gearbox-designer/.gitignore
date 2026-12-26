@@ -1,0 +1,11 @@
+*.asv
+out/
+results/
+!data/results/
+data/results/code.txt
+data/simscape/programs/
+*.slxc
+slprj/
+*.autosave
+# licensed standards and books never belong to the repository
+*.pdf

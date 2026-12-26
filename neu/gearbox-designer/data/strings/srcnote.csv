@@ -1,0 +1,81 @@
+id;tr;en
+srcnote_1;ISA, deniz seviyesi (gbd.phys.isa);ISA, sea level (gbd.phys.isa)
+srcnote_2;arama aralığı;search range
+srcnote_3;her biri bir kez;each once
+srcnote_4;statik kontrol;static check
+srcnote_5;ISO 6336-2:2019 Tablo 3;ISO 6336-2:2019 Table 3
+srcnote_6;birinci kademede planet yok;no planets in the first stage
+srcnote_7;ISO 6336-1:2019 Tablo 4;ISO 6336-1:2019 Table 4
+srcnote_8;AGMA 6123-C16 Tablo 7, seviye 3;AGMA 6123-C16 Table 7, level 3
+srcnote_9;güneş ve halka dişli;sun and ring gear
+srcnote_10;iki yönlü eğilme;two-way bending
+srcnote_11;nitrürlenmiş halka dişli;nitrided ring gear
+srcnote_12;giriş mili;input shaft
+srcnote_13;ara mil torku T_design u_1;intermediate shaft torque T_design u_1
+srcnote_14;pervane mili;propeller shaft
+srcnote_15;limit yük;limit load
+srcnote_16;taşlanmış yüzey;ground surface
+srcnote_17;güvenilirlik;reliability
+srcnote_18;statik yük;static load
+srcnote_22;planet ve makaraları;planet and its rollers
+srcnote_23;n_s, ara mil;n_s, intermediate shaft
+srcnote_24;planet ve makaraları;planet and its rollers
+srcnote_25;A357 döküm gövde;A357 cast housing
+srcnote_26;kaburga, flanş, yatak yuvaları;ribs, flanges, bearing seats
+srcnote_27;arama (rgb_search): geçerli tasarımlar;search (rgb_search): valid designs
+srcnote_28;Tablo 1, PDF s. 9;Table 1, PDF p. 9
+srcnote_29;bölüm 9;chapter 9
+srcnote_30;3–5: AGMA 6123-C16 Tablo 7;3–5: AGMA 6123-C16 Table 7
+srcnote_32;NASA RP-1152, Tablo 1, PDF s. 9, dipnot a;NASA RP-1152, Table 1, PDF p. 9, footnote a
+srcnote_33;yüzer güneş mili;floating sun shaft
+srcnote_34;geçerli tasarımlar;valid designs
+srcnote_35;ISO 6336-5:2016, sementasyon çeliği, kalite sınıfı ML;ISO 6336-5:2016, case-carburized steel, quality grade ML
+srcnote_36;oran aralığının üst ucundaki tork;torque at the upper end of the ratio range
+srcnote_37;seçilen çiftin gerçek torku;actual torque of the chosen pair
+srcnote_38;n_c, ara mil;n_c, intermediate shaft
+srcnote_39;ara mil torku T_design i_1;intermediate shaft torque T_design i_1
+srcnote_40;oran aralığının alt ucundaki devir;speed at the lower end of the ratio range
+srcnote_41;değerlendirilen geçerli tasarımlar;evaluated valid designs
+srcnote_42;tek güç yolu;one power path
+srcnote_43;iki güç yolu, eşit paylaşım;two power paths, equal sharing
+srcnote_44;iki güç yolu, eşit paylaşım, yüzer giriş pinyonu: US 4,312,244;two power paths, equal sharing, floating input pinion: US 4,312,244
+srcnote_45;M3: düz kademeler;M3: spur stages
+srcnote_46;ara mil çarkı ile pinyonu arası;between the idler gear and its pinion
+srcnote_47;n_out/u_1, ara mil;n_out/u_1, idler shaft
+srcnote_48;en küçük eksen kaçıklığına ulaşan modülden başlayarak;from the module that reaches the smallest axis offset
+srcnote_49;giriş mili ön rulmanının dış çapı, 1,6·d_o,in + 20;outer diameter of the input shaft's front bearing, 1.6·d_o,in + 20
+srcnote_51;ISO 7902-3:2026, Tablo 2 (yatağın D ve U aralığı);ISO 7902-3:2026, Table 2 (the D and U range of the bearing)
+srcnote_53;US 12,173,661 B2: planet yataklarında 0,001–0,003;US 12,173,661 B2: 0.001–0.003 in planet bearings
+srcnote_54;çelik planet;steel planet
+srcnote_55;çelik pim;steel pin
+srcnote_57;genellikle 0,05–0,2 MPa, ISO 7902-1:2026;usually 0.05–0.2 MPa, ISO 7902-1:2026
+srcnote_58;yükün karşısında tek yağ deliği;one oil hole opposite the load
+srcnote_59;ürün föyü;product data sheet
+srcnote_flat_corner;ISA deniz seviyesi varsayıldı, 15 °C;ISA sea level assumed, 15 °C
+srcnote_own_n_over_pct;veri yok: bu motorun kısa süreli devir sınırı bilinmiyor, hesap anma devrinde yapıldı;no data: the short-time speed limit of this engine is not known, calculated at the rated speed
+srcnote_own_n_cont_pct;veri yok: bu motorun sürekli devir sınırı bilinmiyor, hesap anma devrinde yapıldı;no data: the continuous speed limit of this engine is not known, calculated at the rated speed
+srcnote_own_M_1P_left_out;seçim: 1P momenti hesaba katılmaz, pervane milinin yorulması değerlendirilemez;choice: the 1P moment is left out, the fatigue of the propeller shaft cannot be evaluated
+srcnote_own_M_1P_estimate;"tahmin: tasarımın kendi gücünden, pervanesinden ve uçağından, iki yöntemin büyüğü (NACA TR-820; USAAMRDL TR-73-34B, denklem 26)";"estimate: from the power, the propeller and the aircraft of the design itself, the larger of two methods (NACA TR-820; USAAMRDL TR-73-34B, equation 26)"
+srcnote_own_mission_t;seçim: sürekli görev, bütün ömür tek adımda;choice: continuous duty, the whole life in one step
+srcnote_own_mission_T;seçim: sürekli görev, azami sürekli torkun tasarım torkuna oranı;choice: continuous duty, the maximum continuous torque over the design torque
+srcnote_own_mission_F_N;üst sınır: ideal bir pervanenin her adımdaki gücünde verebileceği itki;upper bound: the thrust an ideal propeller gives at the power of each step
+srcnote_own_thrust_N;üst sınır: ideal bir pervanenin tasarım gücünde yerde verebileceği itki;upper bound: the thrust an ideal propeller gives at the design power on the ground
+srcnote_own_prop_Ip_kgm2;"tahmin: 0,40 · m D²/12; yayımlanmış pervanelerde katsayı 0,32 ile 0,39 arasındadır";"estimate: 0.40 · m D²/12; for published propellers the factor lies between 0.32 and 0.39"
+srcnote_own_K_transient;yönetmelik: 14 CFR 23.361, turboprop motorda ortalama torkun 1,25 katı;regulation: 14 CFR 23.361, 1.25 times the mean torque for a turboprop engine
+srcnote_own_overhang_mm;tasarımın kendi rulmanlarından, flanşından ve pervanenin ağırlık merkezinden;from the bearings and the flange of the design itself and the centre of gravity of the propeller
+srcnote_own_overhang_mm_no_cg;tasarımın kendi rulmanlarından ve flanşından, pervanenin ağırlık merkezi bilinmediği için onsuz;from the bearings and the flange of the design itself, without the centre of gravity of the propeller, which is not known
+srcnote_own_span_prop_mm;tasarımın kendi mil çapından, parça genişliğinden ve rulman yükünden;from the shaft diameter, the part width and the bearing load of the design itself
+srcnote_own_span_stage_mm;tasarımın kendi mil çapından;from the shaft diameter of the design itself
+srcnote_own_shaft_d0_prop;pervane milinde kritik devri sağlayan ilk çap;on the propeller shaft the first diameter that keeps the critical speed clear
+srcnote_60;ISO 6336-2:2019 Tablo 5, 10¹⁰ çevrimdeki alt değer;ISO 6336-2:2019 Table 5, the lower value at 10¹⁰ cycles
+srcnote_61;ISO 6336-3:2019 Tablo 3, 10¹⁰ çevrimdeki alt değer;ISO 6336-3:2019 Table 3, the lower value at 10¹⁰ cycles
+srcnote_62;üç planette ölçülen yük farkını karşılar, NASA TM-105651;covers the load difference measured with three planets, NASA TM-105651
+srcnote_size_strength;dayanımın istediği en küçük ölçü;the smallest size the strength asks for
+srcnote_size_listed;tasarımlar karşılaştırılırken, pervane mili son ölçüsünde;while the designs are compared, with the propeller shaft at its final size
+srcnote_size_deflection;Dudley's Handbook of Practical Gear Design and Manufacture, 4. baskı, bölüm 7, PDF s. 11;Dudley's Handbook of Practical Gear Design and Manufacture, 4th edition, chapter 7, PDF p. 11
+srcnote_size_tilt;ISO 16281:2025, bölüm 4.3, 4 açı dakikası;ISO 16281:2025, section 4.3, 4 minutes of arc
+srcnote_size_core;mil-göbek sayfası, milin izin verilen burulma gerilmesi;shaft-hub page, allowed torsional stress of the shaft
+srcnote_size_torsion;CS-E 650(f): titreşim gerilmesi yorulma sınırının altında kalır;CS-E 650(f): the vibration stress stays below the fatigue limit
+srcnote_size_heat;sıcaklık sayfası, en kötü çalışma noktası;temperature page, worst operating point
+srcnote_own_gyro_nz_cs23;yönetmelik: CS 23.371(a)(2), küçük uçaklar;regulation: CS 23.371(a)(2), small aircraft
+srcnote_own_gyro_nz_cs25;CS 25 uçağı için yayımlanmış değer: NASA CR-180883, PDF s. 34, Tablo 6;published value for a CS 25 aircraft: NASA CR-180883, PDF p. 34, Table 6

@@ -1,0 +1,3 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+method_validation_page;design.validation;empty;design_val_labels_title;Doğrulama sayfası. (1) Düzenlerin durumu.;The validation page. (1) State of the arrangements.
+method_validation_rows;design.validation;empty;design_val_summary_title,design_val_rows_title;Doğrulama sayfasının altı. (1) Farkların özeti. (2) Yayımlanmış değerlerle karşılaştırma.;The lower part of the validation page. (1) Summary of the differences. (2) Comparison with the published values.

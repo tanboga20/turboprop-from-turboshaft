@@ -1,0 +1,12 @@
+id;tr;en
+verdict_pass;%s yeterli.;%s is sufficient.
+verdict_fail;%s yetersiz.;%s is not sufficient.
+verdict_pass_plain;%s yeterli. En zayıf yönü %s.;%s is sufficient. The weakest point is %s.
+verdict_fail_plain;%s yetersiz. Uygun olmayan yönü %s.;%s is not sufficient. The point that fails is %s.
+verdict_pass_safety;%s yeterli. En zayıf yönü %s: gereken emniyetin %s katını taşıyor.;%s is sufficient. The weakest point is %s: it has %s times the required safety.
+verdict_fail_safety;%s yetersiz. En zayıf yönü %s: gereken emniyetin yalnız %s katını taşıyor.;%s is not sufficient. The weakest point is %s: it has only %s times the required safety.
+verdict_pass_value;%s yeterli. Sınıra en yakın değer %s: gereken değerin %s katı.;%s is sufficient. The value closest to its limit is %s: it is %s times the required value.
+verdict_fail_value;%s yetersiz. Uygun olmayan değer %s: gereken değerin yalnız %s katı.;%s is not sufficient. The value that fails is %s: it is only %s times the required value.
+verdict_pass_most;%s yeterli. Sınıra en yakın değer %s: izin verilen değerin yüzde %s kadarı.;%s is sufficient. The value closest to its limit is %s: it is %s per cent of the allowed value.
+verdict_fail_most;%s yetersiz. Uygun olmayan değer %s: izin verilen değerin %s katı.;%s is not sufficient. The value that fails is %s: it is %s times the allowed value.
+verdict_open;%s için karar verilemedi, çünkü şu değer hesaplanamadı: %s.;There is no verdict on %s, because this value could not be calculated: %s.

@@ -1,0 +1,2 @@
+Fluent is solving the flow round the blade. With the medium mesh this takes about 15 minutes. Do not close this window.
+The course of thrust and torque is written to the file gidis.out in the folder sonuc.

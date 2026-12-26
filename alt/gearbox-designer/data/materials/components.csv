@@ -1,0 +1,26 @@
+id;name_tr;name_en;kind;today;decides_tr;decides_en
+gear;Dişliler (pinyon, çark, güneş, planet);Gears (pinion, wheel, sun, planet);gear;P53;Yüzey sertliği ve çukurlaşma dayanımı belirler. Sonra diş dibi dayanımı, sıcakta sertlik ve tokluk gelir.;Surface hardness and pitting strength decide. Then come root strength, hardness when hot and toughness.
+ring;Halka dişli;Ring gear;ring;N13;Isıl işlemde çarpılmaması belirler. Halka ince ve büyüktür, dişleri güneşinkinden az yüklüdür.;Small distortion in heat treatment decides. The ring is thin and large, and its teeth carry less load than those of the sun.
+pin;Planet pimi;Planet pin;pin;M50NiL;Rulman makaraları pimin üstünde dönüyorsa yüzeyi en az 58 HRC olmalıdır. İçi tok kalmalıdır, çünkü pim eğilir.;If the bearing rollers run on the pin, its surface must have at least 58 HRC. The inside must stay tough, because the pin bends.
+shaft;Miller;Shafts;shaft;4340;Yorulma dayanımı, akma dayanımı ve rijitlik belirler.;Fatigue strength, yield strength and stiffness decide.
+carrier;Planet taşıyıcı;Planet carrier;carrier;4340;Rijitlik belirler. Taşıyıcı esnerse dişler ve rulmanlar eğik yüklenir.;Stiffness decides. If the carrier gives way, the teeth and the bearings are loaded at an angle.
+housing;Gövde;Housing;housing;A357;Yoğunluk, sıcakta dayanım, rijitlik ve korozyon belirler. Döküm yapılabilmelidir.;Density, strength when hot, stiffness and corrosion decide. It must be castable.
+cover;Kapaklar ve keçe yuvaları;Covers and seal housings;;A357;Hafiflik ve kolay işleme belirler. Rotor ya da pervane yükü taşıyan kapakta dayanım belirler.;Low mass and easy machining decide. For a cover that carries the load of the rotor or the propeller, strength decides.
+race;Rulman bilezikleri;Bearing rings;bearing;52100;Sıcakta sertlik, yuvarlanma yorulması ve kırılma tokluğu belirler.;Hardness when hot, rolling fatigue and fracture toughness decide.
+roller;Bilyalar ve makaralar;Balls and rollers;bearing;52100;Sertlik ve yuvarlanma yorulması belirler. Çok hızlı rulmanda hafiflik de önemlidir.;Hardness and rolling fatigue decide. In a very fast bearing low mass matters as well.
+cage;Rulman kafesi;Bearing cage;;;Çevre hızı, sıcaklık ve yağ kesilince sürtünme belirler.;Rim speed, temperature and friction without oil decide.
+plain;Kaymalı yatak katı;Layer of the plain bearing;;;Yorulma, gömülebilirlik ve yağ kesilince sarmama belirler. Sert mil yumuşak kata karşı çalışır.;Fatigue, embedding of dirt and no seizure without oil decide. A hard shaft runs against a soft layer.
+spline;Kamalar ve kaplinler;Splines and couplings;;4340;Yanak basıncı ve sürtünme aşınması belirler. Hareketli kamanın yüzeyi sert olmalıdır.;Flank pressure and fretting decide. A spline that moves needs a hard surface.
+liner;Rulman yuvası gömlekleri;Liners of the bearing seats;liner;4340;Gövdeden sert ve ona yakın genleşen bir malzeme gerekir.;It must be harder than the housing and expand almost as much.
+spacer;Ara halkalar, tutucu halkalar ve yağ gömlekleri;Spacers, retaining rings and oil sleeves;spacer, retainer, sleeve;4340;Millerle birlikte genleşmesi ve kolay taşlanması belirler.;They must expand with the shafts and be easy to grind.
+bolt;Cıvatalar;Bolts;;;Çekme dayanımı, sıcaklık ve gövdeyle korozyon çifti belirler.;Tensile strength, temperature and the corrosion couple with the housing decide.
+nut;Somunlar;Nuts;;;Cıvatayla sarmaması ve dayanımının ona uyması gerekir.;It must not seize on the bolt and its strength must match.
+stud;Saplamalar;Studs;;;Yumuşak gövdeye kalıcı takılır. Bu yüzden vida dişi değil, gövdeyle korozyon çifti belirler.;It stays in the soft housing for good. So the corrosion couple with the housing decides, not the thread.
+dowel;Merkezleme pimleri;Dowel pins;;;Kesme dayanımı ve sertlik belirler.;Shear strength and hardness decide.
+lipseal;Dudaklı keçe;Lip seal;;;Yağa dayanım, sıcaklık ve çevre hızı belirler.;Resistance to the oil, temperature and rim speed decide.
+faceseal;Hızlı mil keçesi;Seal of a fast shaft;;;Çevre hızı belirler. Yaklaşık 50 m/s üstünde dudaklı keçe kullanılmaz.;Rim speed decides. Above about 50 m/s lip seals are not used.
+oring;O-ringler;O-rings;;;Türbin yağına dayanım ve sıcaklık belirler.;Resistance to turbine oil and temperature decide.
+tube;Yağ boruları;Oil tubes;tube;321;Kaynak edilebilme, korozyon ve titreşim belirler.;Weldability, corrosion and vibration decide.
+jet;Yağ memeleri ve tapalar;Oil jets and plugs;nozzle, plug;321;Aşınma ve korozyon belirler. Delik çapı ömür boyu aynı kalmalıdır.;Wear and corrosion decide. The diameter of the hole must stay the same for life.
+manifold;Yağ dağıtım bloğu;Oil manifold;block;6061;Hafiflik ve kolay işleme belirler.;Low mass and easy machining decide.
+shim;Şimler;Shims;;;Kalınlığının değişmemesi belirler: ezilmez ve paslanmaz olmalıdır.;A constant thickness decides: it must not be crushed or rust.

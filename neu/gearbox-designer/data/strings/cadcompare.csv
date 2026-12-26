@@ -1,0 +1,44 @@
+id;tr;en
+cadcompare_report;Geri okuma raporu;Read-back report
+cadcompare_error;Betik hatası;Script error
+cadcompare_number;Parça numarası;Part number
+cadcompare_features;Katı unsurlar;Solid features
+cadcompare_count;%s: örnek sayısı;%s: number of instances
+cadcompare_change;%s: hacim değişimi;%s: change of volume
+cadcompare_refs;Adlı referanslar;Named references
+cadcompare_volume;Hacim;Volume
+cadcompare_mass;Kütle;Mass
+cadcompare_bbox;Sınır kutusu;Bounding box
+cadcompare_quantity;%s: adet;%s: quantity
+cadcompare_others;Listede olmayan parçalar;Parts not in the list
+cadcompare_saved;Dosyanın kaydı;Saved file
+cadcompare_closed;Belgenin kapatılması;Closed document
+cadcompare_no_report;Betik çalışmadı ya da geri okuma yazılmadı.;The script did not run or wrote no read-back.
+cadcompare_unreadable;Geri okuma raporu açılamadı. Başka bir programda açık olabilir. O programı kapat ve yeniden karşılaştır.;The read-back report could not be opened. It may be open in another program. Close that program and compare again.
+cadcompare_half;Betik yarıda kaldı, raporun sonu yok. Yarım kalan belge CAD klasörünün içindeki tmp klasöründe.;The script stopped half way, the report has no end. The unfinished document is in the folder tmp inside the folder CAD.
+cadcompare_other_part;Rapor başka bir parçanın: %s.;The report belongs to another part: %s.
+cadcompare_number_format;Raporun sayı biçimi bozuk: “%s”. Ondalık ayırıcı nokta olmalı.;The number format of the report is wrong: “%s”. The decimal sign must be a point.
+cadcompare_no_row;Raporda bu değer yok.;The report does not give this value.
+cadcompare_error_at;%s adımında hata oldu: %s;The step %s failed: %s
+cadcompare_number_differs;CATIA'daki numara %s, planlanan %s.;The number in CATIA is %s, planned %s.
+cadcompare_missing;CATIA'da oluşmadı: %s.;Not created in CATIA: %s.
+cadcompare_extra;Planda yok: %s.;Not in the plan: %s.
+cadcompare_type;%s: türü %s, planlanan %s.;%s: type %s, planned %s.
+cadcompare_body;%s: %s gövdesinde, planlanan %s.;%s: in the body %s, planned %s.
+cadcompare_body_rows;Raporun gövde satırları unsurların sayısıyla uyuşmuyor, hangi unsurun hangi gövdede olduğu bilinmiyor.;The body rows of the report do not add up to its features, so the body of each feature is not known.
+cadcompare_refs_note;Montaj kısıtı eksik ya da türü farklı bir referansa bağlanamaz.;An assembly constraint cannot be attached to a reference that is missing or of another type.
+cadcompare_count_unknown;Unsur CATIA'da planlandığı gibi oluşmadığı için örnekleri sayılmadı.;The feature is not in CATIA as planned, so its instances were not counted.
+cadcompare_count_differs;CATIA'da %s örnek var, planlanan %s.;CATIA has %s instances, planned %s.
+cadcompare_tolerance;Fark %%%s, tolerans %%%s.;Difference %s %%, tolerance %s %%.
+cadcompare_box;En büyük fark %s mm, %s tarafında. Tolerans %s mm.;Largest difference %s mm, on the %s side. Tolerance %s mm.
+cadcompare_no_plan;Planda bu değer yok.;The plan does not give this value.
+cadcompare_no_material;Parçanın malzemesi listede yok, kütle hesaplanamadı.;The material of the part is not in the list, so its mass was not calculated.
+cadcompare_not_saved;Belge kaydedilmedi: %s;The document was not saved: %s
+cadcompare_left_open;Kayıtlı, CATIA'da açık bırakıldı.;Saved, left open in CATIA.
+cadcompare_open_unsaved;Kaydedilmemiş belge CATIA'da açık duruyor. Ona bak, sonra kaydet ya da kapat.;The unsaved document is still open in CATIA. Check it, then save or close it yourself.
+cadcompare_closed_unsaved;Belge kaydedilmeden kapatılmış.;The document was closed without being saved.
+cadcompare_quantity_differs;CATIA'nın ürün ağacında %s adet var, parça listesinde %s.;The product tree of CATIA has %s, the parts list %s.
+cadcompare_others_found;Ürün ağacında var, parça listesinde yok: %s.;In the product tree but not in the parts list: %s.
+cadcompare_tree;ürün ağacındaki parça = parça listesi: %s;parts in the product tree = parts list: %s
+cadcompare_summary;planlanan = oluşan: %s;planned = created: %s
+cadcompare_summary_left;, %s parça değerlendirilemedi;, parts not evaluated: %s

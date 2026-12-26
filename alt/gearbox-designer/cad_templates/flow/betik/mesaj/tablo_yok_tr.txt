@@ -1,0 +1,2 @@
+Fluent çözümü bitirdi ama karşılaştırma tablosu yazılamadı. Nedeni yukarıda.
+Fluent'in sonuçları sonuc klasöründeki pal_yuzey.csv ve gidis.out dosyalarında duruyor.

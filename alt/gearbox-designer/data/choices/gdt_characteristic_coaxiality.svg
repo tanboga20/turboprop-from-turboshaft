@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.sign{fill:none;stroke:#1d2733;stroke-width:1.8}.signtip{fill:#1d2733;stroke:none}.frame{fill:#fff;stroke:#1d2733;stroke-width:1}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.realmid{fill:none;stroke:#1d2733;stroke-width:1.3}.white{fill:#fff;stroke:none}.num{font:600 13px "Segoe UI",Arial,sans-serif;fill:#1d2733;stroke:none;text-anchor:middle}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M52 26H102V36H154V72H102V82H52Z"/>
+<path class="h1" d="M52 26H102V36H154V72H102V82H52Z"/>
+<rect class="white" x="102" y="47.5" width="52" height="13"/>
+<rect class="zone" x="102" y="47.5" width="52" height="13"/>
+<path class="axis" d="M46 54L160 54"/>
+<path class="realmid" d="M102 57L154 51.6"/>
+<path class="signtip" d="M71.5 26L80.5 26L76 19Z"/>
+<path class="line" d="M76 19L76 15"/>
+<rect class="frame" x="70.5" y="4" width="11" height="11"/>
+<text class="num" x="76" y="12.9" style="font-size:9.5px">A</text>
+<rect class="frame" x="4" y="32" width="36" height="36"/>
+<circle class="sign" cx="22" cy="50" r="10"/>
+<circle class="sign" cx="22" cy="50" r="5"/>
+</svg>

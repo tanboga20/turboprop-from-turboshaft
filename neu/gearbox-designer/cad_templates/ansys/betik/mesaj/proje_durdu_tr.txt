@@ -1,0 +1,3 @@
+Proje sonuna kadar kurulamadı ya da çözülemedi, bu yüzden tablo yazılmadı.
+Aşağıdaki satırlar nereye kadar gelindiğini gösterir. Lisans yoksa önce ANSYS'in kendisini açıp dene.
+

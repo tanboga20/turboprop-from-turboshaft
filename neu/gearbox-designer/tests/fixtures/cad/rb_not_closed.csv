@@ -1,0 +1,17 @@
+part;item;name;type;value
+RGB-01-001;start;;;2026-12-22T03:00:00
+RGB-01-001;part_number;RGB-01-001;;1
+RGB-01-001;feature;Blank;Shaft;1
+RGB-01-001;feature;Space;Pocket;1
+RGB-01-001;feature;Teeth;CircPattern;39
+RGB-01-001;body;PartBody;;3
+RGB-01-001;ref;AXIS_Z;line;1
+RGB-01-001;ref;REF_A;plane;1
+RGB-01-001;volume;PartBody;;161150.2
+RGB-01-001;bbox;PartBody;;-46.114071 -46.125 0 46.114071 46.036245 40
+RGB-01-001;spa_mass;PartBody;;0.1611502
+RGB-01-001;material;Pyrowear 53;copy;7850 206000000000 0.3 0.00001182 965000000
+RGB-01-001;catia_mass;PartBody;;1.26502907
+RGB-01-001;saved;CAD\RGB-01-001.CATPart;;1
+RGB-01-001;closed;;;0
+RGB-01-001;end;;;12.4

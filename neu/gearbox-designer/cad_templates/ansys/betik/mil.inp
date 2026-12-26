@@ -1,0 +1,105 @@
+! ------------------------------------------------------------------------------------------------------
+! mil.inp - calculates the propeller shaft alone on its bearings, started by 4_PERVANE.bat
+! Lengths in mm, forces in N, moments in N mm, masses in t, stresses in MPa. The seats of the bearings do
+! not move here. The run gives two things: the force of each bearing, which tells how stiff the bearing is
+! under this load, and the natural frequencies on a stiff housing. The next run, pervane.inp, adds the
+! housing. The numbers of the design come from the folder "veri". No result of the app is read.
+! ------------------------------------------------------------------------------------------------------
+/OUTPUT,cozum_mil,txt                 ! what ANSYS writes from here on goes to calisma\cozum_mil.txt
+/NERR,5,99999999                      ! many warnings of one kind do not stop the run
+/INPUT,'..\veri\pervane_sayilar','inp'
+HOUSE=0                               ! 1: with the housing
+/PREP7
+*USE,'..\betik\mil_kur.mac'           ! the shaft, what sits on it and its bearings
+*DO,I,1,N_BEAR
+  D,PILOT+I,UX,0,,,,UY,UZ             ! the seats do not move
+*ENDDO
+FINISH
+
+! ---- the force of each bearing: with bearings that hardly give, then with their own stiffness
+*DIM,K_NOW,ARRAY,N_BEAR,N_SET
+*DO,K,1,N_SET
+  *DO,I,1,N_BEAR
+    K_NOW(I,K)=K_STIFF
+  *ENDDO
+*ENDDO
+/SOLU
+ANTYPE,STATIC
+EQSLV,SPARSE
+OUTRES,ALL,ALL
+NSUBST,1,1,1
+KUSE,-1                               ! the stiffness changes from load to load
+*DO,K,1,N_SET
+  *USE,'..\betik\mil_yuk.mac'         ! the loads on the shaft
+  TIME,K
+  SOLVE
+*ENDDO
+FINISH
+
+/POST1
+*CFOPEN,'..\sonuc\pervane','csv'
+*VWRITE
+kind,load,item,1,2,3,4,5,6,7
+*GET,REV,ACTIVE,0,REV
+*VWRITE,REV
+release,0,0,%.1F
+MODEL=1
+*DO,K,1,N_SET
+  SET,K,LAST
+  *USE,'..\betik\yaz_mil.mac'
+  *DO,I,1,N_BEAR
+    *IF,B_AXIAL(I),EQ,1,THEN
+      V=K_STIFF*ABS(UZ(B_NODE(I)))
+    *ELSE
+      V=K_STIFF*SQRT(UX(B_NODE(I))**2+UY(B_NODE(I))**2)
+    *ENDIF
+    ! force = K x way^POWER, so force / way = force^(1 - 1/POWER) x K^(1/POWER)
+    K_NOW(I,K)=(V>1)**(1-1/B_POWER(I))*B_K(I)**(1/B_POWER(I))
+  *ENDDO
+*ENDDO
+FINISH
+
+/SOLU
+ANTYPE,STATIC,NEW
+EQSLV,SPARSE
+OUTRES,ALL,ALL
+NSUBST,1,1,1
+KUSE,-1
+*DO,K,1,N_SET
+  *USE,'..\betik\mil_yuk.mac'
+  *DO,I,1,N_BEAR
+    R,20+I,K_NOW(I,K)
+  *ENDDO
+  TIME,K
+  SOLVE
+*ENDDO
+FINISH
+
+/POST1
+MODEL=2
+*DO,K,1,N_SET
+  SET,K,LAST
+  *USE,'..\betik\yaz_mil.mac'
+*ENDDO
+FINISH
+
+! ---- the natural frequencies at several speeds: bearings that hardly give, then their own stiffness at the rated load
+*DO,MODEL,1,2
+  *DO,I,1,N_BEAR
+    *IF,MODEL,EQ,1,THEN
+      V=K_STIFF
+    *ELSE
+      V=K_NOW(I,N_SET)
+    *ENDIF
+    /PREP7
+    R,20+I,V
+    FINISH
+  *ENDDO
+  *USE,'..\betik\mil_doner.mac'
+*ENDDO
+
+*VWRITE
+half,0,0
+*CFCLOS
+PARSAV,ALL,yay,parm                   ! the stiffness of the bearings for pervane.inp
+/EXIT,NOSAVE

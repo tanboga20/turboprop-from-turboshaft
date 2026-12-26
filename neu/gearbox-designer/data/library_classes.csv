@@ -1,0 +1,22 @@
+by;class;from;to;tr;en
+power;small;0;500;500 kW’a kadar;Up to 500 kW
+power;medium;500;1000;500–1.000 kW;500–1,000 kW
+power;large;1000;2000;1.000–2.000 kW;1,000–2,000 kW
+power;very_large;2000;Inf;2.000 kW üstü;Above 2,000 kW
+power;unknown;;;Güç sınırı yayımlanmamış;Power limit not published
+blades;few;0;3;2 ve 3 pal;2 and 3 blades
+blades;four;3;4;4 pal;4 blades
+blades;five;4;5;5 pal;5 blades
+blades;many;5;Inf;6 ve daha çok pal;6 blades and more
+blades;unknown;;;Pal sayısı yayımlanmamış;Number of blades not published
+material;aluminium;;;Alüminyum pal;Aluminium blades
+material;composite;;;Kompozit pal;Composite blades
+material;steel;;;Çelik pal;Steel blades
+material;unknown;;;Pal malzemesi yayımlanmamış;Blade material not published
+turbine;free;;;Serbest türbinli;With a free turbine
+turbine;single;;;Tek milli;With one shaft
+turbine;unknown;;;Mil düzeni yayımlanmamış;Shafts not published
+real;stages;;;Gerçek kutusunun kademeleri yayımlanmış;Stages of the real gearbox published
+real;some;;;Gerçek kutusunun birkaç değeri yayımlanmış;A few values of the real gearbox published
+real;none;;;Gerçek kutusunun verisi yayımlanmamış;Nothing published of the real gearbox
+real;conversion;;;Turboşafttan turbopropa dönüşüm örneği;Example: turboshaft to turboprop

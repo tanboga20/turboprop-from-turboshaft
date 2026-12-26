@@ -1,0 +1,45 @@
+! mil_doner.mac - natural frequencies of the turning shaft at each speed, called by mil.inp and pervane.inp
+! The turning mass resists a tilt (gyroscopic effect). So a frequency splits in two when the shaft turns:
+! in one the bent shaft goes round the way of the propeller, in the other against it.
+/DELETE,,modesym                      ! the modes at standstill of an earlier run or of other bearings
+/SOLU
+ANTYPE,MODAL,NEW
+FDELE,ALL,ALL
+ACEL,0,0,0
+MODOPT,QRDAMP,N_MODE,,,ON
+QRDOPT,ON                             ! the modes at standstill serve every speed
+MXPAND,N_MODE
+CORIOLIS,ON,,,ON                      ! gyroscopic effect, seen by somebody who stands still
+*DO,J,1,N_SPEED
+  CMOMEGA,SHAFT,0,0,TURN*RPM(J)*ACOS(-1)/30
+  SOLVE
+*ENDDO
+FINISH
+
+! ---- each mode: its frequency and how the propeller moves in it. A turning motion has two parts, a quarter apart
+/POST1
+*DEL,W,,NOPR
+*DIM,W,ARRAY,14
+*DO,J,1,N_SPEED
+  *DO,M,1,N_MODE
+    *DO,IM,0,1
+      SET,J,M,,IM
+      *GET,V,ACTIVE,0,SET,FREQ
+      W(1+7*IM)=V
+      W(2+7*IM)=UX(N_PROP)
+      W(3+7*IM)=UY(N_PROP)
+      W(4+7*IM)=UZ(N_PROP)
+      W(5+7*IM)=ROTX(N_PROP)
+      W(6+7*IM)=ROTY(N_PROP)
+      W(7+7*IM)=ROTZ(N_PROP)
+    *ENDDO
+    CASE=100*MODEL+J
+    *VLEN,1
+    *VWRITE,CASE,M,W(1),W(2),W(3),W(4),W(5),W(6),W(7)
+mode,%I,%I,%.9G,%.9G,%.9G,%.9G,%.9G,%.9G,%.9G
+    *VLEN,1
+    *VWRITE,CASE,M,W(8),W(9),W(10),W(11),W(12),W(13),W(14)
+mode_2,%I,%I,%.9G,%.9G,%.9G,%.9G,%.9G,%.9G,%.9G
+  *ENDDO
+*ENDDO
+FINISH

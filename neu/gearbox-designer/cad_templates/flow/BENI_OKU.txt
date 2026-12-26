@@ -1,0 +1,180 @@
+(English below)
+
+PERVANE PALININ AKIŞINI VE DAYANIMINI ANSYS'TE ÇÖZME
+
+Bu klasörde iki ayrı hesap vardır. İkisinin sonucu da uygulamanın sonucuyla yan yana bir tabloda gelir.
+  1_FLUENT.bat         palın itkisi ve torku, Ansys Fluent ile
+  3_PAL_GERILME.bat    palın gerilmesi, yük altında eğilmesi ve doğal frekansları, ANSYS Mechanical APDL ile
+
+Gerekenler
+  Ansys 2023 R1 ya da daha yeni bir sürüm, içinde Fluent ve Mechanical, ikisinin de lisansı. Başka bir şey kurman gerekmez.
+  Bellek: orta ağ için yaklaşık 4 GB, ince ağ için yaklaşık 6 GB boş olmalı.
+  Klasörü Ansys olan bir bilgisayara taşıyabilirsin. Klasörün tamamını taşı.
+
+Nasıl kullanılır
+  1. 1_FLUENT.bat dosyasına çift tıkla. Fluent pencere açmadan çözer.
+     Süre: kaba ağ yaklaşık 5 dakika, orta ağ 15 dakika, ince ağ 40 dakika.
+     Fluent dört çekirdek kullanır. Altı çekirdekle yapılan deneme daha uzun sürdü.
+  2. Bitince sonuc klasöründeki karsilastirma.txt dosyasını aç. Karşılaştırma tablosu odur.
+  3. İtki ve tork son 100 yinelemenin ortalamasıdır. Tablo, çözümün oturup oturmadığını da yazar. Oturmadıysa sayıları kullanma.
+
+  4. Palın dayanımı için 3_PAL_GERILME.bat dosyasına çift tıkla. Yaklaşık 1 dakika sürer ve 2 GB boş bellek ister.
+     Bitince sonuc klasöründeki gerilme.txt dosyasını aç.
+     Fluent bittiyse palı Fluent'in basıncı yükler. Bitmediyse uygulamanın kendi hava yükü kullanılır. Tablo hangisi olduğunu yazar.
+
+Fluent neyi çözer
+  Pal, pervaneyle birlikte dönen bir hava dilimi içinde durur. Dilimde tek bir pal vardır.
+  Yalnız pala yakın hava, milden yaklaşık bir pervane çapı uzağa kadar, pervaneyle birlikte dönen eksenlerde
+  çözülür. Daha uzaktaki hava duran eksenlerde çözülür.
+  Öbür palların aynı akışı gördüğü kabul edilir. Akış zamanla değişmez.
+  Hava sıkıştırılabilir. Türbülans modeli k-omega SST'dir ve akış palın her yerinde türbülanslı sayılır.
+  Gelen havanın türbülansı Fluent'in kendi değeridir: yoğunluğu yüzde 5, viskozite oranı 10. Pala varana kadar söner.
+  Hava dilimi yana 4, öne 5, arkaya 8 pervane yarıçapı uzanır.
+  Hız, yükseklik, devir ve pal açısı uygulamada seçtiğin uçuş noktasınınkidir.
+  Göbek, sürtünmesiz düz bir silindirdir. Yarıçapı, palın başladığı yerin yarıçapıdır.
+  Uygulamanın hesabı da göbeği ve palın dibini yük taşımaz sayar.
+
+Ağ
+  Yalnız altı yüzlü hücreler vardır. Kaba ağda yaklaşık 130.000, orta ağda 320.000, ince ağda 780.000 hücre bulunur.
+  Pala değen ilk hücre, duvar yasası gerekmeyecek kadar incedir (y+ yaklaşık 1).
+  Ağın yeterli olup olmadığını anlamak için aynı uçuş noktasını bir de ince ağla çöz.
+  İtki ve tork az değişirse orta ağ yeterlidir.
+
+ANSYS Mechanical neyi çözer
+  Tek bir palı, içi dolu katı bloklarla (SOLID186). Yüzey, akış ağındaki yüzeyin aynısıdır.
+  Malzeme, "Pervane palı" sayfasında seçtiğindir. Değerleri ve kaynakları veri\pal_ag.inp dosyasının başında yazar.
+  Yük: seçtiğin devirdeki merkezkaç kuvveti ve havanın kuvveti. Gerginliğin palı sertleştirmesi hesaba katılır.
+  Pal, uygulamanın kök saydığı yerde tutulur: pervane yarıçapının onda birinde, yuvarlak kökte. Kök orada dönemez
+  ve dışarı kayamaz.
+  Kökten ilk kesite kadar olan bölümün biçimi bir varsayımdır: yarısı yuvarlak çubuk, yarısı kesite yumuşak bir geçiş.
+  İçi boş çelik palda ve kompozit palda duvar kalınlığı uygulamanın hesabındakidir.
+  Kompozit palda kök, çelik bir kovandır. Kovanla palın birleştiği yerin gerilmesi gerçek değildir ve tabloya girmez.
+  Doğal frekanslar, palın o devirde dönerkenki frekanslarıdır.
+Neyi çözmez
+  Göbek, palı göbekte tutan yatak ve kelepçe yoktur. Bunlar esner ve gerçek frekansları düşürür.
+  Çırpınma (flutter) hesaplanmaz.
+  Yorulma hesaplanmaz. Titreşimin, eğik havanın ve rüzgâr darbesinin gerilmesi tabloda yoktur.
+
+Sonuç neye yarar
+  Uygulamanın pal hesabını başka bir yöntemle kontrol etmeye yarar.
+  Palın, pervane milinin ve dişli kutusunun ön dayanım hesabına yük verir.
+Sonuç neye yaramaz
+  Uçuş için kanıt değildir. Rüzgâr tüneli ya da uçuş ölçümü yerine geçmez.
+  Gövde, kanat, motor kaportası ve eğik hava akışı modelde yoktur.
+  Palın üzerindeki akışın laminer bölümü hesaba katılmaz. Bu, torku biraz büyütür.
+  Tutunma kaybına girmiş bir palda, örneğin duran uçakta, sonuç güvenilir değildir.
+  Pal yük altında eğilmez sayılır. Gürültü hesaplanmaz.
+
+Klasörde ne var
+  geometri\pal.csv         palın yüzeyi, kesit kesit. x pal boyunca, z mil boyunca, metre.
+  veri                     ağ, uçuş noktası ve uygulamanın sonuçları
+  betik\coz.jou            Fluent'in okuduğu komutlar. Metin dosyasıdır, açıp okuyabilirsin.
+  sonuc                    iki hesabın sonuçları
+  calisma                  Ansys'in çalışma dosyaları. İşin bitince silebilirsin.
+  veri\pal_ag.inp          palın katı ağı ve malzemesi, ANSYS Mechanical APDL komutlarıyla
+  betik\gerilme.inp        ANSYS Mechanical APDL'in okuduğu komutlar
+
+Dayanım hesabı için yükler (sonuc klasöründe, SI birimleri)
+  pal_yuku.csv     bir pal boyunca havanın kuvvetleri ve momentleri. Her yarıçapta kesit kuvvetleri de vardır.
+  gobek_yuku.csv   bir palın göbeğe, bütün pervanenin mile verdiği kuvvet ve moment
+  yukler.inp       aynı sayılar, ANSYS Mechanical APDL parametreleri olarak
+  pal_yuzey.csv    palın her yüzey parçasında basınç ve sürtünme. ANSYS Mechanical bunu External Data ile okur.
+  Bu yükler yalnız havanındır. Merkezkaç kuvvetini dayanım hesabında devirle birlikte ver.
+  Düz uçuşta palların eğilme momentleri mil ekseninde birbirini götürür. Eğik akışta götürmez ve o durum burada yoktur.
+
+Sorun olursa
+  Pencere ne olduğunu yazar. Lisans sorununda önce Fluent'in kendisini aç ve bir çözüm dene.
+  Ücretsiz öğrenci sürümünün hücre sınırı vardır. İnce ağ onu aşabilir, o zaman orta ağı seç.
+
+
+----------------------------------------------------------------------------------------------------
+
+SOLVING THE FLOW AND THE STRENGTH OF THE PROPELLER BLADE IN ANSYS
+
+This folder holds two calculations. The result of each comes in a table beside the result of the app.
+  1_FLUENT.bat         thrust and torque of the blade, in Ansys Fluent
+  3_PAL_GERILME.bat    stress of the blade, how far it bends and its natural frequencies, in ANSYS Mechanical APDL
+
+What you need
+  Ansys 2023 R1 or a later version with Fluent and Mechanical, and the licence for both. Nothing else has to be installed.
+  Memory: about 4 GB free for the medium mesh, about 6 GB for the fine one.
+  You can take the folder to a computer that has Ansys. Take the whole folder.
+
+How to use it
+  1. Double-click 1_FLUENT.bat. Fluent solves without a window.
+     Time: coarse mesh about 5 minutes, medium mesh 15 minutes, fine mesh 40 minutes.
+     Fluent uses four cores. A trial with six took longer.
+  2. At the end open the file karsilastirma.txt in the folder sonuc. It is the comparison.
+  3. Thrust and torque are the mean of the last 100 iterations. The table also says whether the solution has settled. If it has not, do not use the numbers.
+
+  4. For the strength of the blade, double-click 3_PAL_GERILME.bat. It takes about 1 minute and 2 GB of free memory.
+     At the end open the file gerilme.txt in the folder sonuc.
+     If Fluent has finished, its pressure loads the blade. If not, the load comes from the app. The table says which one it was.
+
+What Fluent solves
+  The blade stands in a slice of air that turns with the propeller. The slice holds one blade.
+  Only the air near the blade, up to about one propeller diameter from the shaft, is solved in the turning frame.
+  The air further away is solved in the standing frame.
+  The other blades are taken to see the same flow. The flow does not change with time.
+  The air is compressible. The turbulence model is k-omega SST, and the flow is turbulent all over the blade.
+  The turbulence of the arriving air is Fluent's own value: intensity 5 percent, viscosity ratio 10. It dies away
+  before it reaches the blade.
+  The slice of air reaches 4 propeller radii to the side, 5 to the front and 8 to the rear.
+  Speed, altitude, rpm and blade angle are those of the flight point you chose in the app.
+  The hub is a smooth cylinder without friction. Its radius is the one at which the blade begins.
+  The calculation of the app, too, takes the hub and the shank of the blade to carry no load.
+
+The mesh
+  It has hexahedral cells only: about 130,000 in the coarse mesh, 320,000 in the medium and 780,000 in the fine one.
+  The first cell at the blade is so thin that no wall law is needed (y+ about 1).
+  To see whether the mesh is good enough, solve the same flight point with the fine mesh too.
+  If thrust and torque change little, the medium mesh is enough.
+
+What ANSYS Mechanical solves
+  One blade, made of solid blocks (SOLID186). Its surface is the same as in the mesh of the flow.
+  The material is the one you chose on the page "Propeller blade". Its values and their sources stand at the beginning
+  of the file veri\pal_ag.inp.
+  The load: the centrifugal force at the rpm you chose, and the force of the air. The tension makes the blade stiffer, and
+  that is taken into account.
+  The blade is held where the app takes its root: at a tenth of the propeller radius, on the round shank. There it cannot
+  turn and cannot slide outwards.
+  The shape from the root to the first section is an assumption: half of it a round bar, half a smooth change to the section.
+  In a hollow steel blade and in a composite one the wall is as thick as in the calculation of the app.
+  The root of a composite blade is a steel sleeve. The stress where sleeve and blade meet is not real and is left out of the table.
+  The natural frequencies are those of the blade while it turns at that rpm.
+What it does not solve
+  The hub, and the bearing and clamp that hold the blade in it, are not there. They give way and lower the real frequencies.
+  Flutter is not calculated.
+  Fatigue is not calculated. The stress of vibration, oblique air and gusts is not in the table.
+
+What the result is good for
+  It checks the blade calculation of the app by another method.
+  It gives loads for a preliminary strength analysis of the blade, the propeller shaft and the gearbox.
+What it is not good for
+  It is no proof for flight. It does not replace a measurement in a wind tunnel or in flight.
+  Fuselage, wing, engine cowling and oblique air flow are not in the model.
+  The laminar part of the flow over the blade is left out. This makes the torque a little larger.
+  For a stalled blade, as on a standing aircraft, the result is not reliable.
+  The blade is taken not to bend under its load. Noise is not calculated.
+
+What the folder holds
+  geometri\pal.csv         the surface of the blade, section by section. x along the blade, z along the shaft, metres.
+  veri                     the mesh, the flight point and the results of the app
+  betik\coz.jou            the commands Fluent reads. It is a text file, you can open and read it.
+  sonuc                    the results of both calculations
+  calisma                  working files of Ansys. You can delete them when you are done.
+  veri\pal_ag.inp          the solid mesh of the blade and its material, in the commands of ANSYS Mechanical APDL
+  betik\gerilme.inp        the commands ANSYS Mechanical APDL reads
+
+Loads for a strength analysis (in the folder sonuc, SI units)
+  pal_yuku.csv     the forces and moments of the air along one blade, with the section forces at every radius
+  gobek_yuku.csv   the force and moment of one blade on the hub and of the whole propeller on the shaft
+  yukler.inp       the same numbers as parameters of ANSYS Mechanical APDL
+  pal_yuzey.csv    pressure and friction on every face of the blade. ANSYS Mechanical reads it with External Data.
+  These loads are those of the air alone. Give the centrifugal force in the strength analysis, by the rpm.
+  In straight flight the bending moments of the blades cancel at the shaft. In oblique flow they do not, and that
+  case is not here.
+
+If something goes wrong
+  The window says what happened. With a licence problem, open Fluent itself first and try a solution.
+  The free student version has a limit on the number of cells. The fine mesh may exceed it. Take the medium one then.

@@ -1,0 +1,10 @@
+id;tr;en
+ui_fix_down;%s şimdi %s. Azalt, en çok %s olabilir.;%s is now %s. Reduce it to at most %s.
+ui_fix_up;%s şimdi %s. Artır, en az %s olmalı.;%s is now %s. Raise it to at least %s.
+ui_fix_choose;%s şimdi “%s”. Şunlardan birini seç: %s.;%s is now “%s”. Choose one of these: %s.
+ui_fix_whole;%s şimdi %s. Tam sayı gir: %s.;%s is now %s. Enter a whole number: %s.
+ui_fix_whole_row;%s şimdi %s. %s.;%s is now %s. %s.
+ui_fix_replace;%s yerine %s gir;Replace %s by %s
+ui_fix_or;ya da;or
+ui_fix_none;Tek bir girdiyi izin verilen aralığında değiştirmek yetmiyor. Birkaç girdiyi birlikte değiştir.;Changing a single input within its allowed range is not enough. Change several inputs together.
+ui_fix_lead;Bunlardan birini yapman yeter:;Any one of these is enough:

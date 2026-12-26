@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<path class="body" d="M4 39H16L30 43H46L62 38V62L46 57H30L16 61H4Z"/>
+<path class="thin" d="M10 39L10 61"/>
+<path class="thin" d="M16 39L16 61"/>
+<path class="thin" d="M23 41L23 59"/>
+<path class="thin" d="M30 43L30 57"/>
+<path class="thin" d="M46 43L46 57"/>
+<path class="thin" d="M54 40.5L54 59.5"/>
+<rect class="body" x="62" y="47" width="22" height="6"/>
+<rect class="body" x="106" y="46" width="26" height="8"/>
+<rect class="cut" x="80" y="28" width="32" height="44" rx="3"/>
+<path class="key" d="M133 45C130 32.0 132 14 135.4 14C138.5 14 139 32.0 138 45Z"/>
+<path class="key" d="M133 55C130 68.0 132 86 135.4 86C138.5 86 139 68.0 138 55Z"/>
+<path class="key" d="M130 43.5H138C147 45 150 48 151 50C150 52 147 55 138 56.5H130Z"/>
+<path class="axis" d="M0 50L122 50"/>
+<path class="axis" d="M72 50L159 50"/>
+<path class="mark" style="stroke-width:2.4" d="M80 50L112 50"/>
+</svg>

@@ -1,0 +1,2 @@
+Fluent palın etrafındaki akışı çözüyor. Orta ağda yaklaşık 15 dakika sürer. Bu pencereyi kapatma.
+İtki ve torkun gidişi sonuc klasöründeki gidis.out dosyasına yazılır.

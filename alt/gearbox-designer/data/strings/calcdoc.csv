@@ -1,0 +1,67 @@
+id;tr;en
+calcdoc_lead_pass;Bütün kontroller uygun (%s kontrol).;Every check passed. Number of checks: %s.
+calcdoc_lead_finding;Yapılan %s kontrolden %s tanesi uygun değil: %s.;Of %s checks, %s failed: %s.
+calcdoc_lead_open;Yapılan %s kontrolden %s tanesi değerlendirilemedi: %s. Bu yüzden sonuç eksiktir.;Of %s checks, %s could not be evaluated: %s. The result is therefore incomplete.
+calcdoc_lead_none;Bu hesap bir değer bulur. Onu bir sınırla karşılaştırmaz.;This calculation finds a value. It does not compare it with a limit.
+calcdoc_lead_action;Ne yapmalı? %s;What to do: %s
+calcdoc_design;Girdilerin bir bölümü bir tasarımdan alındı. Tasarımın adı: %s.;Some of the inputs were taken from a design. Name of the design: %s.
+calcdoc_inputs;Bu hesapta %s girdi kullanıldı.;This calculation uses %s inputs.
+calcdoc_inputs_user;%s girdi elle girildi.;Entered by hand: %s.
+calcdoc_inputs_design;%s girdi tasarımdan alındı.;Taken from the design: %s.
+calcdoc_inputs_step;%s girdi %s alındı.;%s inputs were taken %s.
+calcdoc_inputs_default;%s girdi varsayılan değerinde bırakıldı. Varsayılan değer gerçek parçaya uymuyorsa sonuç da uymaz.;Left at the default value: %s. If a default value does not suit the real part, neither does the result.
+calcdoc_inputs_appendix;Her girdinin ne olduğu ve nasıl seçildiği raporun sonundaki ekte yazar.;The appendix at the end of the report says what each input is and how its value is chosen.
+calcdoc_unused;Seçilen hesap yolu şu girdileri kullanmaz: %s.;The chosen way of calculating does not use these inputs: %s.
+calcdoc_origin_default;varsayılan;default
+calcdoc_origin_user;elle girildi;entered by hand
+calcdoc_origin_design;tasarımdan;from the design
+calcdoc_origin_step;tasarımdan (%s adımı);from the design (step %s)
+calcdoc_below;aşağıdaki tablo;the table below
+calcdoc_method;Her formül iki kez yazılıdır. İlk satır sembolleri, ikinci satır bu hesabın sayılarını gösterir. Sayılar beş anlamlı basamağa yuvarlanarak yazılır. Hesap ise yuvarlanmamış değerlerle yapılır. Bu yüzden elle yapılan bir hesap son basamakta biraz farklı çıkabilir.;Every formula is written twice. The first line shows the symbols, the second the numbers of this calculation. The numbers are written with five significant digits. The calculation itself uses the values before rounding. A calculation by hand may therefore differ slightly in the last digit.
+calcdoc_method_plain;Hesap aşağıdaki formüllerle yapıldı. Her değerin nasıl bulunduğu sonuç tablosunda yazar.;The calculation uses the formulas below. The table of results says how each value was found.
+calcdoc_steps_left;%s formül burada gösterilmez. Ya bir girdi eksik ya da geçersizdir, ya da değer formülün geçerli olduğu aralıkta değildir.;%s formulas are not shown here. Either an input is missing or invalid, or the value lies outside the range in which the formula holds.
+calcdoc_steps_none;Hesap yapılamadı, çünkü bir girdi eksik ya da geçersizdir. Bu girdinin adı “Ne yapmalı?” bölümünde yazar.;The calculation could not be done, because an input is missing or invalid. The section “What to do” names this input.
+calcdoc_no_rows;Sonuç yok, çünkü bir girdi eksik ya da geçersizdir. Bu girdinin adı “Ne yapmalı?” bölümünde yazar.;There is no result, because an input is missing or invalid. The section “What to do” names this input.
+calcdoc_how;%s. Kaynak: %s;%s. Source: %s
+calcdoc_results;Bir değerin hangi adımda hesaplandığı son sütunda yazar. Adımlar bir önceki bölümdedir. Adımı olmayan bir değerin nasıl bulunduğu, satırın altında küçük yazıyla anlatılır.;The last column gives the step that calculates a value. The steps are in the section before this one. For a value without a step, the small print under its row says how it was found.
+calcdoc_check_open;Eksik ya da geçersiz girdiyi düzelt, sonra yeniden hesapla. O zamana kadar bu kontrol uygun sayılmaz.;Correct the missing or invalid input, then calculate again. Until then this check does not count as passed.
+calcdoc_nothing;Bütün kontroller uygun ve hesap bir uyarı vermedi. Bir şey yapmak gerekmez.;Every check passed and the calculation gave no warning. Nothing needs to be done.
+calcdoc_actions;En önemli uyarı tablonun en üstündedir.;The most important warning stands at the top of the table.
+calcdoc_actions_info;Hesabı geçersiz kılan bir sorun yok. Tablodaki notlar yine de okunmalıdır.;No problem makes the calculation invalid. The notes in the table should be read all the same.
+calcdoc_actions_checks;Hesap bir uyarı vermedi, ama bütün kontroller uygun değil. Yapılması gereken, her kontrolün altında yazar.;The calculation gave no warning, but not every check passed. What to do is written under each check.
+calcdoc_field;(girdi: %s);(input: %s)
+calcdoc_open;Şu kontroller değerlendirilemedi: %s. Bunlar uygun sayılmaz.;These checks could not be evaluated: %s. They do not count as passed.
+calcdoc_limits;Bu hesap aşağıdaki konulara hiç bakmaz ya da yalnız bir bölümüne bakar. Bu konular ayrıca kontrol edilmelidir.;This calculation does not cover the subjects below, or covers only a part of them. They must be checked separately.
+calcdoc_scope;Hesabın varsayımları;The assumptions of the calculation
+calcdoc_covered;Hesabın kapsadığı konular;The subjects the calculation covers
+calcdoc_covered_partial;Kısmen bakıldı;Partly covered
+calcdoc_covered_unsupported;Bakılmadı;Not covered
+calcdoc_cited;Formüllerin altındaki köşeli ayraçlı numaralar şu belgeleri gösterir.;The numbers in square brackets under the formulas stand for these documents.
+calcdoc_sources_values;Yöntemin ve değerlerin kaynakları;The sources of the method and the values
+calcdoc_details;Girdilerin ayrıntısı;The inputs in detail
+calcdoc_details_note;Tablo her girdinin ne olduğunu ve değerinin nasıl seçildiğini anlatır. “Örnek değer” sözü, uygulamanın alan boş kalmasın diye koyduğu sayıdır. Bu sayı gerçek bir parçaya ait değildir. Her girdinin ayrıca izin verilen bir aralığı vardır. Bu aralığı uygulama seçti. Aralık yalnız yanlış yazılan bir sayıyı yakalamaya yarar.;The table says what each input is and how its value is chosen. A “sample value” is a number the app puts in so that the field is not empty. It does not belong to a real part. Each input also has an allowed range. The app chose this range. It only serves to catch a number typed wrongly.
+calcdoc_details_often;Şu notlar birçok girdi için geçerlidir: %s;These notes hold for many of the inputs: %s
+calcdoc_sample;Örnek değer: uygulamanın varsayımı.;A sample value: the app's assumption.
+calcdoc_terms;Raporda geçen terimler;The terms used in the report
+calcdoc_col_section;Bölüm;Section
+calcdoc_col_input;Girdi;Input
+calcdoc_col_symbol;Sembol;Symbol
+calcdoc_col_value;Değer;Value
+calcdoc_col_unit;Birim;Unit
+calcdoc_col_origin;Nereden geldi?;Where from
+calcdoc_col_how;Neye göre seçilir?;How it is chosen
+calcdoc_col_quantity;Büyüklük;Quantity
+calcdoc_col_step;Adım;Step
+calcdoc_col_severity;Önem;Severity
+calcdoc_col_message;Ne oldu?;What happened
+calcdoc_col_action;Ne yapmalı?;What to do
+calcdoc_col_item;Konu;Subject
+calcdoc_col_state;Durum;State
+calcdoc_col_why;Neden?;Why
+calcdoc_source_tool;bu uygulamanın “%s” hesabı;the “%s” calculation of this app
+calcdoc_source_file;bu uygulamanın hesabı;calculation of this app
+calcdoc_source_app;bu uygulamanın hesabı;calculation of this app
+calcdoc_source_data;uygulamanın veri tabloları;the data tables of the app
+calcdoc_origin_empty;boş bırakıldı;left empty
+calcdoc_results_shared;Bazı değerler aynı yolla bulunur. Aşağıdaki liste bu yolları birer kez anlatır.;Some of the values are found in the same way. The list below explains each way once.
+calcdoc_results_own;Kaynağı yazmayan bir değer bu hesabın kendisinden gelir.;A value without a source comes from this calculation itself.

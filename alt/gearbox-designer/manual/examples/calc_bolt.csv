@@ -1,0 +1,13 @@
+example;input;value
+bolts24;thread;M10
+bolts24;bolt_mode;flange
+bolts24;FA_N;0
+bolts24;Tf_Nm;7040
+bolts24;nb;24
+bolts24;Dt_mm;440
+bolts28;thread;M10
+bolts28;bolt_mode;flange
+bolts28;FA_N;0
+bolts28;Tf_Nm;7040
+bolts28;nb;28
+bolts28;Dt_mm;440

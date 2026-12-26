@@ -1,0 +1,19 @@
+id;tr;en
+ui_arch_intro;Dişli kutusu beş farklı düzende kurulabilir. Uygulama önce bu motora uymayan düzenleri çıkarır. Kalanların her biri için en hafif tasarımı bulur ve onları hafiften ağıra sıralar. Yeşil satır, senin için seçilen tasarımdır. “Kütle farkı” sütunu, bir tasarımın en hafifinden kaç kilogram ağır olduğunu gösterir.;A gearbox can be built in five different arrangements. The app first drops those that do not suit this engine. For each of the rest it finds the lightest design and lists them from light to heavy. The green row is the design chosen for you. The “Extra mass” column shows how many kilograms heavier a design is than the lightest one.
+ui_arch_eta_note;Verim, azami sürekli güç için hesaplanır ve sıralamayı etkilemez. Ayrıntısı “Verim ve ısı” sayfasındadır.;The efficiency is calculated for the maximum continuous power and does not affect the order. The details are on the “Efficiency and heat” page.
+ui_arch_pick;Bir satır seç. O düzenin durumu ve nedeni burada tam olarak yazar.;Select a row. The state of that arrangement and the reason for it appear here in full.
+ui_arch_none;Henüz hesap yok. “Motor ve görev” sayfasında Hesapla düğmesine bastığında düzenler burada karşılaştırılır.;There is no calculation yet. When you press Calculate on the “Engine and mission” page, the arrangements are compared here.
+ui_arch_unscreened;Hesap yarıda kaldı, karşılaştırılacak düzen yok. Nedenini “Tasarım sonucu” sayfasında görebilirsin.;The calculation stopped early, so there are no arrangements to compare. The “Design result” page shows why.
+ui_arch_col_code;Kod;Code
+ui_arch_col_name;Düzen;Arrangement
+ui_arch_col_axis;Pervane ekseni;Propeller axis
+ui_arch_col_rotation;Pervane yönü;Propeller turns
+ui_arch_col_status;Durum;State
+ui_arch_col_rank;Sıra;Rank
+ui_arch_col_mass;Kütle [kg];Mass [kg]
+ui_arch_col_dm;Kütle farkı [kg];Extra mass [kg]
+ui_arch_col_eta;Verim [%];Efficiency [%]
+ui_arch_col_label;Doğrulama;Validation
+ui_arch_col_reason;Neden;Reason
+ui_arch_label_note;Doğrulanmış: Gerçek planet sayısı verilince kademe oranları gerçek bir dişli kutusuyla tuttu. Kütle, ömür ve emniyet doğrulanmadı. Deneysel: Böyle bir karşılaştırma yok ya da tutmadı.;Validated: With the real planet count given, the stage ratios matched those of a real gearbox. The mass, the life and the safety are not validated. Experimental: There is no such comparison, or it did not hold.
+ui_arch_order_note;Düzenler hafiften ağıra dizilir. Birinci sıradaki en hafif tasarımdır ve sonuç olarak gösterilir. Buradaki kütleler, her tasarımın çizilen parçalarının kütlesidir. Girdilerde tek bir düzen seçtiysen burada yalnız o görünür.;The arrangements are listed from light to heavy. The first one is the lightest design and is shown as the result. The masses here are those of the drawn parts of each design. If you chose a single arrangement in the inputs, only that one appears here.

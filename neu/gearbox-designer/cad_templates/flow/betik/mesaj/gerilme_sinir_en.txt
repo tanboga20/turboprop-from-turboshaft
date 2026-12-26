@@ -1,0 +1,2 @@
+The mesh of the blade is larger than your licence allows. ANSYS stopped for this reason.
+Try again with the licence of your school.

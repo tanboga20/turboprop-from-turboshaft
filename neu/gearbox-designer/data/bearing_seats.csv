@@ -1,0 +1,38 @@
+side;load;type;level;d_lo;d_hi;class;table_class;source_url;read_date
+bore;rotating;ball;light;0;18;js5;js5;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;light;18;100;js5;js6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;light;100;200;k5;k6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;normal;0;18;js5;js5;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;normal;18;100;k5;k5;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;normal;100;140;m5;m5;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;normal;140;200;m6;m6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;ball;normal;200;280;n6;n6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;light;0;40;js5;js6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;light;40;140;k5;k6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;light;140;200;m5;m6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;normal;0;40;k5;k5;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;normal;40;100;m5;m5;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;normal;100;140;m6;m6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;normal;140;200;n6;n6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;normal;200;400;p6;p6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;heavy;50;140;n6;n6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;heavy;140;200;p6;p6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;rotating;roller;heavy;200;500;r6;r6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+bore;stationary;ball;light;0;500;h5;h6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html;2026-12-21
+bore;stationary;ball;normal;0;500;h5;h6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html;2026-12-21
+bore;stationary;ball;heavy;0;500;h5;h6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html;2026-12-21
+bore;stationary;roller;light;0;500;h5;h6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html;2026-12-21
+bore;stationary;roller;normal;0;500;h5;h6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html;2026-12-21
+bore;stationary;roller;heavy;0;500;h5;h6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html;2026-12-21
+outside;stationary;ball;light;0;500;JS6;JS6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;stationary;roller;light;0;500;K6;K6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;stationary;ball;normal;0;500;JS6;JS6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;stationary;roller;normal;0;500;K6;K6;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;stationary;ball;heavy;0;500;H7;H7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;rotating;ball;light;0;500;M7;M7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;rotating;ball;normal;0;500;N7;N7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;stationary;roller;heavy;0;500;H7;H7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;rotating;roller;light;0;500;M7;M7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;rotating;roller;normal;0;500;N7;N7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;rotating;ball;heavy;0;500;N7;N7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21
+outside;rotating;roller;heavy;0;500;P7;P7;https://www.jtekt.co.jp/products/bearing/en/support/bearing-knowledge/9-4000.html | https://www.nsk.com/content/dam/nsk/common/catalogs/ctrgPdf/bearings/e9010c.pdf;2026-12-21

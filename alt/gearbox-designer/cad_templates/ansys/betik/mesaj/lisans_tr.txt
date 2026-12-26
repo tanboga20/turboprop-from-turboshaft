@@ -1,0 +1,3 @@
+ANSYS açıldı ama lisans alamadı, bu yüzden gövde çözülmedi.
+ANSYS'in kendisini aç ve orada bir analiz çözebildiğini gör. Okulun lisansı çoğu zaman okulun ağını ya da VPN ister.
+Sonra bu dosyayı yeniden çalıştır.

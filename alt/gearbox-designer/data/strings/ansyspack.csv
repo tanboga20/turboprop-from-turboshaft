@@ -1,0 +1,119 @@
+id;tr;en
+ansyspack_layout;%s düzeni;layout %s
+ansyspack_zone;%s, köşeden %s mm uzakta;%s, %s mm from a corner
+ansyspack_col_load;Yük durumu;Load set
+ansyspack_col_torque;Tork katsayısı;Torque factor
+ansyspack_col_weight;Ağırlık katsayısı;Weight factor
+ansyspack_col_moment;Pervanenin momenti [Nm];Moment of the propeller [Nm]
+ansyspack_col_thrust;Pervanenin çekmesi [N];Thrust of the propeller [N]
+ansyspack_col_no;No;No.
+ansyspack_col_seat;Yuva;Seat
+ansyspack_col_x;x [mm];x [mm]
+ansyspack_col_y;y [mm];y [mm]
+ansyspack_col_z;z, yuvanın ortası [mm];z, middle of the seat [mm]
+ansyspack_col_D;Çap [mm];Diameter [mm]
+ansyspack_col_B;Genişlik [mm];Width [mm]
+ansyspack_col_Fx;Fx [N];Fx [N]
+ansyspack_col_Fy;Fy [N];Fy [N]
+ansyspack_col_Fz;Fz [N];Fz [N]
+ansyspack_col_Mz;Mz [Nm];Mz [Nm]
+ansyspack_col_what;Büyüklük;Quantity
+ansyspack_col_value;Değer;Value
+ansyspack_col_unit;Birim;Unit
+ansyspack_heat;%s. Rulmandan gelen ısı: %s;%s. Heat from the bearing: %s
+ansyspack_heat_base;%s, yağın ısı geçişi: %s W/(m²·K);%s, heat transfer of the oil: %s W/(m²·K)
+ansyspack_heat_low;%s, yağın ısı geçişi düşükse: %s W/(m²·K);%s, if the oil transfers less heat: %s W/(m²·K)
+ansyspack_heat_high;%s, yağın ısı geçişi yüksekse: %s W/(m²·K);%s, if the oil transfers more heat: %s W/(m²·K)
+ansyspack_intro;ANSYS, parçaların gerilmesini ayrıca hesaplayan bir programdır. Bu sayfa, gövdeyi ANSYS'te çözen hazır bir klasör yazar. Sonuçlar uygulamanınkiyle yan yana gelir.;ANSYS is a program that calculates the stress in parts on its own. This page writes a ready folder that solves the housing in ANSYS. The results then stand beside those of the app.
+ansyspack_tab_write;Paketi yaz;Write the package
+ansyspack_tab_results;Sonuçlar;Results
+ansyspack_what;Klasörde gövdenin ağı, malzemesi, kenardaki bağlantısı ve dört yük durumu bulunur. Yük durumlarından ikisi limit yüktür. İçindeki 1_MAPDL.bat dosyasına çift tıkla: ANSYS gövdeyi pencere açmadan çözer. 2_WORKBENCH.bat aynı işi ANSYS Workbench projesi olarak kurar. 3_ISIL.bat gövdenin sıcaklığını ve ısının onu nasıl eğdiğini hesaplar. 4_PERVANE.bat gövdeyi pervane mili ve dönen pervaneyle birlikte çözer.;The folder holds the mesh of the housing, its material, its fixed rim and four load sets. Two of them are limit loads. Double-click 1_MAPDL.bat in it and ANSYS solves the housing without a window. 2_WORKBENCH.bat sets up the same as a project of ANSYS Workbench. 3_ISIL.bat calculates the temperature of the housing and how the heat bends it. 4_PERVANE.bat solves the housing together with the propeller shaft and the turning propeller.
+ansyspack_covers;Bu paket gövdeyi ve pervane milini kapsar. Diğer miller, dişliler ve planet taşıyıcıları sonraki bir sürümde eklenecek.;This package covers the housing and the propeller shaft. The other shafts, gears and planet carriers will follow in a later version.
+ansyspack_mount;Motor bağlantısının eğilme rijitliği [kN·m/mrad];Tilting stiffness of the engine mount [kN·m/mrad]
+ansyspack_mount_none;sert;stiff
+ansyspack_mount_note;Yalnız 4_PERVANE.bat kullanır. Motor dişli kutusunu taşır ve biraz esner. Bu değeri bilmiyorsan boş bırak: bağlantı o zaman hiç esnemez.;Only 4_PERVANE.bat uses it. The engine carries the gearbox and gives a little. If you do not know this value, leave it empty: the mount then does not give at all.
+ansyspack_src_note;ANSYS uygulamanın bulduğu yer değiştirmeleri, gerilmeleri ve sıcaklıkları almaz. 1_MAPDL.bat farkı yine de sıfıra yakın bulur, çünkü ağ ve kuvvetler aynıdır. Bu yalnız çözümün doğru olduğunu gösterir. 4_PERVANE.bat pervane milinin rulman kuvvetlerini de kendisi bulur. ANSYS'in ne aldığı aşağıda yazar.;ANSYS does not get the displacements, stresses and temperatures the app found. 1_MAPDL.bat still finds almost no difference, because mesh and forces are the same. This only shows that the solving is right. 4_PERVANE.bat also finds the bearing forces of the propeller shaft by itself. The table below lists what ANSYS gets.
+ansyspack_src_what;Ne;What
+ansyspack_src_mapdl;1_MAPDL.bat;1_MAPDL.bat
+ansyspack_src_workbench;2_WORKBENCH.bat;2_WORKBENCH.bat
+ansyspack_src_isil;3_ISIL.bat;3_ISIL.bat
+ansyspack_src_pervane;4_PERVANE.bat;4_PERVANE.bat
+ansyspack_src_shape;Biçim;Shape
+ansyspack_src_mesh;Ağ;Mesh
+ansyspack_src_support;Bağlantı;Support
+ansyspack_src_material;Malzeme;Material
+ansyspack_src_load;Yük;Load
+ansyspack_src_shows;Neyi sınar;Checks
+ansyspack_src_plain;uygulamanın sade biçimi;plain shape of the app
+ansyspack_src_shaft;gövdenin sade biçimi, milin çizimdeki çapları;plain housing, shaft as drawn
+ansyspack_src_cad;CATIA'daki biçim;shape in CATIA
+ansyspack_src_app;uygulamadan;from the app
+ansyspack_src_own;ANSYS kendisi kurar;made by ANSYS itself
+ansyspack_src_beams;gövde uygulamadan, mil ANSYS'ten;housing from the app, shaft made by ANSYS
+ansyspack_src_rim;motora bağlanan kenar sabit;fixed at the engine rim
+ansyspack_src_free;serbestçe genleşir;free to expand
+ansyspack_src_mount;kenar sabit ya da girdiğin rijitlikte;the engine rim, stiff or with your stiffness
+ansyspack_src_alloy;uygulamanın malzeme tablosu;material table of the app
+ansyspack_src_forces;uygulamanın rulman kuvvetleri;bearing forces of the app
+ansyspack_src_heat;uygulamanın ısı değerleri;heat values of the app
+ansyspack_src_teeth;dişli ve pervane kuvvetleri;forces of gears and propeller
+ansyspack_src_solving;yalnız çözümü;the solving only
+ansyspack_src_solving_plain;çözümü ve yükün dağılımını;the solving and the spread of the load
+ansyspack_src_solving_cad;çözümü, biçimi ve ağı;the solving, the shape and the mesh
+ansyspack_src_give;rulman kuvvetlerini, esnemeyi, kritik devri;bearing forces, give, critical speed
+ansyspack_geometry_mesh;Geometri: uygulamanın kendi ağı. CATIA gerekmez. Gövdenin CATIA'daki tam biçimini çözmek istersen önce Aktarım sayfasında montajı STEP olarak yaz.;Geometry: the mesh of the app itself. CATIA is not needed. To solve the full shape of the housing in CATIA, first write the assembly as STEP on the page Export.
+ansyspack_geometry_step;Geometri: bu tasarımın CATIA'dan aktarılan montajı bulundu. 2_WORKBENCH.bat gövdeyi ondan alır ve ısıyı da onunla çözer. Diğer iki dosya uygulamanın ağıyla çalışır. Dosya: %s;Geometry: the assembly of this design from CATIA was found. 2_WORKBENCH.bat takes the housing from it and solves the heat with it too. The other two files work with the mesh of the app. File: %s
+ansyspack_write;Paketi yaz;Write the package
+ansyspack_open;Klasörü aç;Open the folder
+ansyspack_open_tip;Yazılan son paketin klasörünü açar.;Opens the folder of the last package.
+ansyspack_no_folder;Paket yazılmadı, çünkü bir çıktı klasörü seçilmedi. Klasör seç ve yeniden dene.;The package was not written because no output folder was chosen. Choose a folder and try again.
+ansyspack_solving;Gövde paket için çözülüyor: %%%s. Birkaç dakika sürebilir.;Solving the housing for the package: %s %%. This can take a few minutes.
+ansyspack_written;Paket yazıldı: %s. Klasörü aç ve önce BENI_OKU.txt dosyasını oku.;The package is written: %s. Open the folder and read BENI_OKU.txt first.
+ansyspack_failed;Paket yazılamadı. Nedeni: %s;The package was not written. The reason: %s
+ansyspack_results;Sonuçları oku;Read the results
+ansyspack_none;ANSYS işini bitirince "Sonuçları oku" düğmesine bas ve paketin klasörünü seç.;Once ANSYS is done, press "Read the results" and choose the folder of the package.
+ansyspack_not_package;Bu klasör bir ANSYS paketi değil: %s. İçinde BENI_OKU.txt bulunan klasörü seç.;This folder is not an ANSYS package: %s. Choose the folder that holds BENI_OKU.txt.
+ansyspack_no_results;Bu pakette ANSYS sonucu yok. Önce 1_MAPDL.bat dosyasını çalıştır ve bitmesini bekle.;This package holds no results of ANSYS. Run 1_MAPDL.bat first and wait until it ends.
+ansyspack_read;ANSYS sonuçları okundu: %s;The results of ANSYS were read: %s
+ansyspack_route_mapdl;1_MAPDL.bat;1_MAPDL.bat
+ansyspack_route_workbench;2_WORKBENCH.bat;2_WORKBENCH.bat
+ansyspack_route_isil;3_ISIL.bat;3_ISIL.bat
+ansyspack_route_isil_workbench;2_WORKBENCH.bat, ısı;2_WORKBENCH.bat, heat
+ansyspack_route_pervane;4_PERVANE.bat;4_PERVANE.bat
+ansyspack_from_mesh;uygulamanın ağı;the mesh of the app
+ansyspack_from_cad;CATIA'dan gelen geometri;the geometry from CATIA
+ansyspack_kept_workbench;Kuvvetler, malzeme ve bağlantı uygulamadan gelir.;The forces, the material and the support come from the app.
+ansyspack_kept_isil_workbench;Rulmanların ısısı, ısı geçişi, yağ ile havanın sıcaklığı ve malzeme uygulamadan gelir.;The heat of the bearings, the heat transfer, the temperature of oil and air and the material come from the app.
+ansyspack_solved;%s. ANSYS %s, %s: %s düğüm, %s eleman. Fark, ANSYS sonucunun uygulamanınkinden yüzde kaç büyük olduğudur. Kırmızı değer izin verilen gerilmeyi aşar.;%s. ANSYS %s, %s: %s nodes, %s elements. The difference tells by how many per cent the result of ANSYS is larger than that of the app. A red value is above the allowed stress.
+ansyspack_kind_largest;En büyük yer değiştirme [mm];Largest displacement [mm]
+ansyspack_kind_move;Yuvanın yer değiştirmesi [µm];Displacement of the seat [µm]
+ansyspack_kind_tilt;Yuvanın eğilmesi [mrad];Tilt of the seat [mrad]
+ansyspack_kind_stress;En yüksek gerilme [MPa];Highest stress [MPa]
+ansyspack_kind_force;Kenarın tepki kuvveti [N];Reaction force of the rim [N]
+ansyspack_kind_moment;Kenarın tepki momenti [Nm];Reaction moment of the rim [Nm]
+ansyspack_kind_mean;Gövdenin ortalama sıcaklığı [°C];Mean housing temperature [°C]
+ansyspack_kind_most;Gövdenin en sıcak yeri [°C];Hottest housing place [°C]
+ansyspack_kind_least;Gövdenin en soğuk yeri [°C];Coldest housing place [°C]
+ansyspack_kind_warm;Yuvanın sıcaklığı [°C];Temperature of the seat [°C]
+ansyspack_kind_grow;Yuva çapının büyümesi [µm];Growth of seat diameter [µm]
+ansyspack_kind_hot;En yüksek ısıl gerilme [MPa];Highest thermal stress [MPa]
+ansyspack_kind_bearing;Pervane mili rulmanının kuvveti [N];Force of the shaft bearing [N]
+ansyspack_kind_slope;Milin rulmandaki eğimi [mrad];Shaft slope in bearing [mrad]
+ansyspack_kind_tip;Pervanenin yana kayması [mm];Propeller moves sideways [mm]
+ansyspack_kind_tip_slope;Milin pervanedeki eğimi [mrad];Shaft slope at propeller [mrad]
+ansyspack_kind_critical;Kritik devir [d/dk];Critical speed [rpm]
+ansyspack_head_what;Sonuç;Result
+ansyspack_head_where;Yer;Place
+ansyspack_head_app;Uygulama;App
+ansyspack_head_ansys;ANSYS;ANSYS
+ansyspack_head_diff;Fark %;Diff. %
+ansyspack_head_allowed;İzin verilen [MPa];Allowed [MPa]
+ansyspack_guide_1;1. Önce gövdeyi boyutlandır. Bunu "Gövde ve planetler" sayfası yapar.;1. Size the housing first. The page "Housing and planets" does it.
+ansyspack_guide_2;2. "Paketi yaz" düğmesine bas. Uygulama gövdeyi bir kez daha çözer ve klasörü yazar.;2. Press "Write the package". The app solves the housing once more and writes the folder.
+ansyspack_guide_3;3. Klasörü ANSYS olan bir bilgisayarda aç. ANSYS 2023 R1 ya da daha yeni olmalı.;3. Open the folder on a computer with ANSYS. It has to be ANSYS 2023 R1 or later.
+ansyspack_guide_4;4. 1_MAPDL.bat dosyasına çift tıkla. Bittiğinde sonuc klasöründe bir karşılaştırma tablosu olur.;4. Double-click 1_MAPDL.bat. At the end there is a comparison table in the folder sonuc.
+ansyspack_guide_5;5. Gövdeye ANSYS'te bakmak istersen 2_WORKBENCH.bat dosyasına çift tıkla. Projeyi kurar, çözer ve kaydeder.;5. To look at the housing in ANSYS, double-click 2_WORKBENCH.bat. It sets up the project, solves it and saves it.
+ansyspack_guide_6;6. Gövdenin sıcaklığı için 3_ISIL.bat dosyasına çift tıkla. Yağ ve havanın değerleri uygulamadan gelir, sıcaklıkları ANSYS kendisi bulur.;6. For the temperature of the housing, double-click 3_ISIL.bat. The values of oil and air come from the app, ANSYS finds the temperatures itself.
+ansyspack_guide_7;7. Dönen pervanenin gövdeyi nasıl zorladığını görmek için 4_PERVANE.bat dosyasına çift tıkla. Pervane milini ve rulmanlarını da çözer.;7. To see how the turning propeller loads the housing, double-click 4_PERVANE.bat. It solves the propeller shaft and its bearings too.
+ansyspack_guide_8;8. Sonuçları burada görmek için "Sonuçlar" sekmesinde paketin klasörünü seç.;8. To see the results here, choose the folder of the package on the tab "Results".
+ansyspack_kept_pervane;Gövdenin ağı, malzeme ve bağlantı uygulamadan gelir. Dişlilerin ve pervanenin kuvvetleri de öyle. Diğer millerin rulmanları gövdeye uygulamanın kuvvetleriyle bastırır. Rulmanın yakınındaki gerilme burada küçük çıkar, orada uygulamanın değerini kullan.;The mesh of the housing, the material and the support come from the app. So do the forces of the gears and of the propeller. The bearings of the other shafts press on the housing with the forces of the app. The stress close to a bearing comes out small here, so use the value of the app there.

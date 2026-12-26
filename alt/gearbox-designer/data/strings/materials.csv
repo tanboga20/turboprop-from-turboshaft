@@ -1,0 +1,136 @@
+id;tr;en
+materials_kind_carburize;sementasyon çeliği;carburizing steel
+materials_kind_nitride;nitrürleme çeliği;nitriding steel
+materials_kind_through;ıslah çeliği;quenched and tempered steel
+materials_kind_bearing;rulman çeliği;bearing steel
+materials_name_carb_steel;Dişli ve mil çeliği;Gear and shaft steel
+materials_name_nitr_steel;Nitrürlenmiş çelik;Nitrided steel
+materials_name_bearing_steel;Rulman çeliği;Bearing steel
+materials_name_a357;A357 döküm alüminyum;A357 cast aluminium
+materials_name_stainless;Paslanmaz çelik (AISI 321);Stainless steel (AISI 321)
+materials_name_steel_304;Paslanmaz çelik (AISI 304);Stainless steel (AISI 304)
+materials_name_al6061;Dövme alüminyum (6061-T6);Wrought aluminium (6061-T6)
+materials_family_steel;çelik;steel
+materials_family_stainless;paslanmaz çelik;stainless steel
+materials_family_nickel;nikel alaşımı;nickel alloy
+materials_family_titanium;titanyum alaşımı;titanium alloy
+materials_family_aluminium;alüminyum alaşımı;aluminium alloy
+materials_family_magnesium;magnezyum alaşımı;magnesium alloy
+materials_family_copper;bakır alaşımı;copper alloy
+materials_family_elastomer;kauçuk;rubber
+materials_family_polymer;plastik ya da karbon;plastic or carbon
+materials_family_composite;elyaflı plastik;fibre composite
+materials_family_ceramic;seramik;ceramic
+materials_family_class;çelik sınıfı;class of steel
+materials_strength_core;Dayanım değerleri parçanın içi (çekirdek) içindir. Yüzeyi daha serttir.;The strength values are those of the inside of the part (the core). Its surface is harder.
+materials_strength_even;Dayanım parçanın her yerinde aynıdır.;The strength is the same all through the part.
+materials_is_carburize;%s bir sementasyon çeliğidir: yalnız yüzeyi sertleşir, tabaka kalındır.;%s is a carburizing steel: only its surface gets hard, in a thick layer.
+materials_is_nitride;%s bir nitrürleme çeliğidir: yalnız yüzeyi sertleşir, tabaka incedir.;%s is a nitriding steel: only its surface gets hard, in a thin layer.
+materials_is_through;%s bir ıslah çeliğidir: baştan sona orta sertliktedir, yüzeyinde sert bir tabaka oluşmaz.;%s is a quenched and tempered steel: it has a medium hardness all through and no hard layer on its surface.
+materials_is_bearing;%s bir rulman çeliğidir: baştan sona çok serttir ve darbede kolay çatlar.;%s is a bearing steel: it is very hard all through and cracks easily under shock.
+materials_is_t6;%s hafif bir döküm alaşımıdır: çeliğe göre yumuşaktır.;%s is a light casting alloy: it is soft beside steel.
+materials_is_t5;%s hafif bir döküm alaşımıdır: çeliğe göre yumuşaktır.;%s is a light casting alloy: it is soft beside steel.
+materials_is_t7;%s hafif bir döküm alaşımıdır: çeliğe göre yumuşaktır.;%s is a light casting alloy: it is soft beside steel.
+materials_is_none;%s ısıl işlem görmez, yüzeyi yumuşak kalır.;%s gets no heat treatment, its surface stays soft.
+materials_class_gear;Tasarım bu dişliyi sementasyonlu çelikle hesapladı (σHlim %s MPa, σFlim %s MPa). Bunlar diş yüzeyinin ve diş dibinin dayanımıdır. Bu malzeme onlara ulaşmaz, emniyet katsayıları artık geçerli değildir.;The design computed this gear with a carburized steel (σHlim %s MPa, σFlim %s MPa). These are the strengths of the tooth surface and of the tooth root. This material does not reach them, so the safety factors no longer hold.
+materials_class_ring;Tasarım halkayı başka bir ısıl işlemin dayanımıyla hesapladı (σHlim %s MPa, σFlim %s MPa). Bunlar diş yüzeyinin ve diş dibinin dayanımıdır. Bu malzemeyle emniyet katsayıları geçerli değildir.;The design computed the ring with the strength of another heat treatment (σHlim %s MPa, σFlim %s MPa). These are the strengths of the tooth surface and of the tooth root. The safety factors do not hold with this material.
+materials_class_pin;Planetin makaraları doğrudan pimin üzerinde döner. Pimin yüzeyi en az 58 HRC olmalıdır, yoksa makaralar iz bırakır.;The rollers of the planet run directly on the pin. The surface of the pin must have at least 58 HRC, or the rollers dent it.
+materials_class_shaft;Mil burulur, eğilir ve darbe görür. Bunun için dayanıklı ve tok bir çelik gerekir.;A shaft is twisted, bent and hit by shocks. It needs a steel that is strong and tough.
+materials_class_carrier;Taşıyıcı bütün torku pimlerden pervane miline geçirir. Bunun için dayanıklı ve tok bir çelik gerekir.;The carrier passes the whole torque from the pins to the propeller shaft. It needs a steel that is strong and tough.
+materials_no_route;Uygulamada yüzeyi sertleştirilen bir taşıyıcının üretim rotası yok. Bu malzemeyle işlemler, süre ve maliyet çıkmaz.;The app has no production route for a carrier with a hardened surface. With this material there are no operations, no time and no cost.
+materials_class_sleeve;Yağ aktarma gömleği dönen taşıyıcının içinde durur ve aradaki boşluğu dar tutar. Bunun için dayanıklı ve tok bir çelik gerekir.;The oil transfer sleeve stands inside the turning carrier and keeps the gap between them narrow. It needs a steel that is strong and tough.
+materials_class_liner;Gömlek alüminyum gövdeye sıkı geçer ve rulmanı tutar. Bunun için dayanıklı ve tok bir çelik gerekir.;The liner is a tight fit in the aluminium housing and holds the bearing. It needs a steel that is strong and tough.
+materials_class_spacer;Halka iki rulmanın arasında sıkışır ve onların yerini korur. Bunun için dayanıklı ve tok bir çelik gerekir.;The ring is clamped between two bearings and keeps their distance. It needs a steel that is strong and tough.
+materials_class_retainer;Bu halka gömleğin gövdeden çıkmasını önler ve vidaların arasında eğilir. Bunun için dayanıklı ve tok bir çelik gerekir.;This ring keeps the liner from leaving the housing, and it bends between the screws. It needs a steel that is strong and tough.
+materials_class_housing;Tasarım gövdeyi hafif bir döküm alaşımıyla hesapladı. Çelik yaklaşık üç kat ağırdır, dişli kutusunun kütlesi artık tutmaz.;The design computed the housing in a light casting alloy. Steel is about three times heavier, so the mass of the gearbox no longer holds.
+materials_pick;Şu malzemelerden birini seç: %s.;Choose one of these materials: %s.
+materials_weak;%s en az %s MPa çekme dayanımı verir. Tasarım milleri %s MPa ile hesapladı. Mil bu malzemeyle hesaptakinden zayıftır.;%s gives a tensile strength of at least %s MPa. The design computed the shafts with %s MPa. With this material the shaft is weaker than computed.
+materials_weak_action;Çekme dayanımı en az %s MPa olan bir malzeme seç. Ya da mili “Mil” sayfasında bu malzemenin değeriyle yeniden hesapla.;Choose a material with a tensile strength of at least %s MPa. Or calculate the shaft again on the page “Shaft” with the value of this material.
+materials_unknown;%s için katalogda çekme dayanımı yok, çünkü üreticisi vermiyor. Tasarım milleri %s MPa ile hesapladı. Milin yeterli olup olmadığı söylenemez.;The catalogue has no tensile strength for %s, as its maker does not give one. The design computed the shafts with %s MPa. Whether the shaft is strong enough cannot be told.
+materials_unknown_action;Çekme dayanımı bilinen ve en az %s MPa olan bir malzeme seç.;Choose a material whose tensile strength is known and at least %s MPa.
+materials_reason_user;Bu malzeme girdide seçildi.;This material was chosen in the input.
+materials_reason_broken;Ama şartların hepsini sağlamıyor: %s.;But it does not keep every condition: %s.
+materials_reason_other;Uygulama kendisi %s seçerdi.;The app itself would take %s.
+materials_reason_none;Hiçbir malzeme bütün şartları sağlamıyor. En az eksiği olan budur: %s.;No material keeps every condition. This one breaks the fewest: %s.
+materials_reason_only;Uygulamanın alabileceği malzemeler içinde şartların hepsini sağlayan tek malzeme budur.;Of the materials the app may take it is the only one that keeps every condition.
+materials_reason_lightest;Şartları sağlayanlar içinde parçayı en hafif yapan budur. Aynı işi yapan parça, sıradaki malzemeyle (%s) yüzde %s daha ağır olur.;Of the materials that keep every condition this one makes the part lightest. With the next one (%s) the part that does the same work gets %s percent heavier.
+materials_reason_equal;Şartları sağlayanlar içinde parçayı en hafif yapanlardan biridir ve onların en ucuzudur.;It is one of the materials that keep every condition and make the part lightest, and the cheapest of them.
+materials_reason_proof;Şartları sağlayanlar içinde parçayı en hafif yapan ve en ucuz olanlardan biridir. Aralarında kendini en iyi kanıtlamış olanı budur.;It is one of the cheapest materials that keep every condition and make the part lightest. Of these it is the best proven.
+materials_reason_cheapest;Şartları sağlayanlar içinde ağırlığı ve fiyatı birlikte en ucuza gelen budur.;Of those that keep every condition it is the cheapest, mass and price taken together.
+materials_reason_cool;Hedef uzun bakım aralığı olduğu için sıcaklık sınırına bakıldı. Şartları sağlayanlar içinde sınırına en uzak çalışan budur.;The goal is a long overhaul interval, so the temperature limit decides. Of those that keep every condition this one works farthest from its limit.
+materials_reason_tough;Sıcaklık sınırına eşit uzaklıkta çalışanlar içinde en tok olanıdır. Çatlak onda en zor büyür.;Of those that work equally far from their temperature limit it is the toughest. A crack grows in it with most difficulty.
+materials_reason_none_flown;Bu parçada uçtuğu belgelenen ve şartları sağlayan bir malzeme bulunamadı. Bu yüzden diğerleri arasından seçildi.;No material was found that keeps every condition and is documented to fly in this part. So it was chosen among the others.
+materials_reason_flown_only;Yalnız bu parçada uçtuğu belgelenen malzemelere bakıldı.;Only materials documented to fly in this part were looked at.
+materials_reason_stays;Tasarım bittikten sonra şu eksik görüldü: %s. Başka bir malzemeyle tasarım çıkmadığı için bu kaldı.;The finished design showed this fault: %s. No design came out with another material, so this one stays.
+materials_reason_sure;Şartların hepsi onunla kesin sağlanır. Aynı kütledeki %s ile kesin olmayan şart: %s.;All its conditions hold for certain. With %s, of the same mass, one is not certain: %s.
+materials_reason_surer;Sıcaklığa aynı kütledeki malzemelerin en dayanıklısıdır. %s ile sınırdan daha çok uzaklaşılabilir: %s.;Among the materials of the same mass it stands the heat best. With %s the limit could be passed by more: %s.
+materials_reason_unsure;Dikkat: %s.;Note: %s.
+materials_reason_straight;Dişleri nitrürle sertleşir, bunun için su verilmez ve ince halka düz kalır. Aynı kütledeki %s su verilirken çarpılır.;Its teeth are hardened by nitriding, without a quench, so the thin ring stays true. %s, of the same mass, distorts when it is quenched.
+materials_reason_against;Buna karşı: %s;Against it: %s
+materials_reason_estimate;Gövdenin kütlesi burada tahmindir. Duvar kalınlığı yüklerden hesaplanmadı, alaşımın dayanımına ve katılığına göre ölçeklendi.;The mass of the housing is an estimate here. The wall thickness was not calculated from the loads, it was scaled by the strength and the stiffness of the alloy.
+materials_not_known;Uygulama bu parçayı onunla hesaplayamaz, çünkü şu değeri bilinmiyor: %s.;The app cannot calculate this part with it, because this value is not known: %s.
+materials_not_ok;Şartı sağlamıyor: %s.;It breaks a condition: %s.
+materials_not_user;Girdide başka bir malzeme seçildi.;Another material was chosen in the input.
+materials_not_auto;Uygulama bunu kendiliğinden almaz. %s;The app does not take it by itself. %s
+materials_not_light;Aynı işi yapan parça yüzde %s daha ağır olur.;The part that does the same work gets %s percent heavier.
+materials_not_sure;Aynı kütlededir, ama şu şart daha az kesindir: %s.;It has the same mass, but this condition is less certain: %s.
+materials_saves;Parça onunla yaklaşık yüzde %s hafif olurdu.;The part would be about %s percent lighter with it.
+materials_saves_kg;Onunla yaklaşık %s kg (yüzde %s) hafif olurdu.;With it about %s kg (%s percent) would be saved.
+materials_not_straight;Kütlesi aynı olur, ama ince halka su verilirken çarpılır.;It has the same mass, but the thin ring distorts when it is quenched.
+materials_not_equal;Parça aynı ağırlıkta olur, ama bu malzeme daha pahalıdır.;The part has the same mass, but this material costs more.
+materials_not_proof;Parçanın ağırlığı ve fiyatı aynı olur. Seçilen malzeme kendini daha iyi kanıtlamıştır.;The part has the same mass and price. The chosen material is better proven.
+materials_not_cheap;Ağırlığı ve fiyatı birlikte daha pahalıya gelir.;Mass and price taken together, it costs more.
+materials_not_cool;Sıcaklık sınırına daha yakın çalışır.;It works closer to its temperature limit.
+materials_not_tough;Tokluğu daha azdır ya da bilinmiyor.;It is less tough, or its toughness is not known.
+materials_proof_flown;Bu parçada uçmuştur.;It has flown in this part.
+materials_proof_tested;Bu parçada denenmiştir, uçtuğunu yazan bir kaynak bulunamadı.;It was tested in this part. No source was found that says it flew.
+materials_proof_near;Uçan dişli kutularında kullanılır, ama belge hangi parçada olduğunu yazmaz.;It is used in gearboxes that fly, but the document does not say in which part.
+materials_proof_designed;Yayımlanmış bir tasarımda geçer, bu parçada uçtuğunu yazan bir kaynak bulunamadı.;A published design uses it, but no source was found that says it flew in this part.
+materials_proof_maker;Kanıtı yalnız üreticinin sözüdür.;Its only proof is the word of its maker.
+materials_proof_coupon;Yalnız küçük deney parçalarıyla denenmiştir.;It was tested with small test pieces only.
+materials_proof_assumed;Bu parçada kullanıldığını yazan bir kaynak bulunamadı.;No source was found that names it for this part.
+materials_lost_E;elastisite modülü;modulus of elasticity
+materials_lost_Rm;çekme dayanımı;tensile strength
+materials_lost_Rp02;akma dayanımı;yield strength
+materials_lost_rho;yoğunluk;density
+materials_lost_fatigue;yorulma dayanımı;fatigue strength
+materials_lost_class;dişlerinin dayanım sınıfı (ISO 6336-5);strength class of its teeth (ISO 6336-5)
+materials_check_hot_yes;Sıcaklık %s °C, malzeme %s °C’ye kadar kullanılabilir;The temperature is %s °C, the material can be used up to %s °C
+materials_check_hot_no;Sıcaklık %s °C, oysa malzeme en çok %s °C’de kullanılabilir;The temperature is %s °C, but the material can be used up to %s °C only
+materials_check_unsure;Sıcaklık %s °C alındı, malzeme %s °C’ye kadar kullanılabilir. Hesabın belirsizliğiyle sıcaklık %s °C’ye çıkabilir, bu yüzden sonuç kesin değildir;The temperature is taken as %s °C, and the material can be used up to %s °C. With the uncertainty of the calculation it can reach %s °C, so the result is not certain
+materials_check_temper_yes;Sıcaklık %s °C. En yüksek kullanma sıcaklığını yazan bir kaynak yok, yerine menevişleme sıcaklığı (%s °C) alındı;The temperature is %s °C. No source gives the highest working temperature, so the tempering temperature (%s °C) is taken
+materials_check_temper_no;Sıcaklık %s °C, menevişleme sıcaklığından (%s °C) yüksek;The temperature is %s °C, above the tempering temperature (%s °C)
+materials_check_like_yes;Sıcaklık %s °C. En yüksek kullanma sıcaklığını yazan bir kaynak yok, yerine benzer alaşımların en düşüğü (%s °C) alındı, bu bir varsayımdır;The temperature is %s °C. No source gives the highest working temperature, so the lowest one of similar alloys (%s °C) is taken, which is an assumption
+materials_check_like_no;Sıcaklık %s °C, benzer alaşımların en düşük kullanma sınırından (%s °C) yüksek;The temperature is %s °C, above the lowest limit of similar alloys (%s °C)
+materials_check_like_unknown;En yüksek kullanma sıcaklığı bilinmiyor;The highest working temperature is not known
+materials_check_hard_yes;Yüzeyi en az %s HRC sertliğinde, gereken en az %s HRC;Its surface has at least %s HRC, and it needs at least %s HRC
+materials_check_hard_no;Yüzeyi %s HRC sertliğinde, oysa en az %s HRC gerekir;Its surface has %s HRC, but it needs at least %s HRC
+materials_check_hard_unknown;Yüzey sertliği bilinmiyor;The hardness of its surface is not known
+materials_check_case_yes;Dişlerinin yüzeyi sertleştirilir;The surface of its teeth is hardened
+materials_check_case_no;Dişlerinin yüzeyi sertleştirilmez;The surface of its teeth is not hardened
+materials_check_spline_yes;Kamalarının dayandığını gösteren bir kaynak var;A source shows that splines made of it last
+materials_check_spline_no;Kamalarının dayandığını gösteren bir kaynak yok;No source shows that splines made of it last
+materials_check_values_yes;Hesabın istediği bütün değerler biliniyor;Every value the calculation needs is known
+materials_check_values_no;Hesabın istediği bir değer bilinmiyor;A value the calculation needs is not known
+materials_check_size_yes;Yeterince dayanıklı bir mil çapı var;There is a shaft diameter that is strong enough
+materials_check_size_no;En kalın mil bile yeterince dayanıklı değil;Not even the thickest shaft is strong enough
+materials_check_making;Isıl işlem kontrollerinden “%s” tutmuyor: bulunan %s %s, sınır %s %s;The check “%s” of the heat treatment does not hold: found %s %s, limit %s %s
+materials_check_making_bare;Isıl işlem kontrollerinden “%s” tutmuyor;The check “%s” of the heat treatment does not hold
+materials_check_tilt;Bu alaşımda planet pimleri diş genişliği boyunca %s µm eğiliyor, dişler en çok %s µm kaldırır;In this alloy the planet pins lean %s µm over the face width, and the teeth can take %s µm at most
+materials_check_steel_yes;Rulman ömrünün hesaplandığı çelikle uyuşur;It goes with the steel the bearing life was calculated with
+materials_check_steel_no;Rulman ömrü başka bir çelikle hesaplandı. CEVM seçeneği 52100, VIM-VAR seçeneği M50 içindir;The bearing life was calculated with another steel. The choice CEVM is for 52100, the choice VIM-VAR for M50
+materials_check_seat;%s (Ø%s mm) için bu alaşımda uygun bir geçme yok: sıcakken sıkı kalan geçme soğukta gövdeyi fazla zorlar;%s (Ø%s mm) finds no fit in this alloy: one that stays tight when hot overstresses the housing when cold
+materials_check_fatigue_yes;Planet pimlerinin değişen yükü taşıyıcıda yorulmaya yol açmaz: en düşük emniyet %s, istenen en az %s;The changing load of the planet pins causes no fatigue failure in the carrier: the lowest safety is %s, at least %s is asked for
+materials_check_fatigue_cured;Pim yuvalarına bilye püskürtülür ve kaplama yapılırsa planet pimlerinin değişen yükü taşıyıcıda yorulmaya yol açmaz: en düşük emniyet %s, çıplak yuvada %s, istenen en az %s;With shot peened and coated pin bores the changing load of the planet pins causes no fatigue failure in the carrier: the lowest safety is %s, with bare bores %s, and at least %s is asked for
+materials_check_fatigue_bore;Taşıyıcı pim yuvasında yorulmaya yeterince dayanmaz: emniyet %s, istenen en az %s;The carrier does not resist fatigue well enough at the pin bore: the safety is %s, at least %s is asked for
+materials_check_fatigue_post;Taşıyıcı direklerin dibinde yorulmaya yeterince dayanmaz: emniyet %s, istenen en az %s;The carrier does not resist fatigue well enough at the foot of the posts: the safety is %s, at least %s is asked for
+materials_check_fatigue_fit;Planet pimi yuvasının kenarını ezer: emniyet %s, istenen en az %s;The planet pin crushes the edge of its bore: the safety is %s, at least %s is asked for
+materials_check_fatigue_unknown;Pim yuvasındaki yorulma dayanımı bilinmiyor, bilinmeyen bir değer tuttu sayılmaz;The fatigue strength at the pin bore is not known, and an unknown value does not count as kept
+materials_bars;Çubuklar soldan sağa malzemenin ne kadar ağır, ne kadar dayanıklı ve ne kadar sıcağa dayanıklı olduğunu gösterir.;From left to right the bars show how heavy the material is, how strong it is and how much heat it stands.
+materials_auto;Otomatik: uygulama seçer;Automatic: the app chooses
+materials_auto_card;Uygulama bütün şartları sağlayan malzemelere bakar ve hedefine en uygun olanı alır. Hedef en hafif tasarımsa parçayı en hafif yapan malzeme seçilir.;The app looks at the materials that keep every condition and takes the one that suits your goal best. When the goal is the lightest design, that is the material that makes the part lightest.
+materials_warn;%s: %s malzemesi şartların hepsini sağlamıyor. %s.;%s: %s does not keep every condition. %s.
+materials_warn_action;Girdilerde “%s” alanında başka bir malzeme ya da “Otomatik” seç.;Choose another material or “Automatic” in the input “%s”.
+materials_lost_all;sertlikten başka hiçbir değeri;any value but the hardness
+materials_other;Tasarım bu parçayı %s ile hesapladı. Burada seçilen %s yalnız üretim planını değiştirir.;The design computed this part in %s. The %s chosen here changes the production plan only.
+materials_other_action;Hesabın da değişmesi için bu malzemeyi girdide seç.;To change the calculation too, choose this material in the input.

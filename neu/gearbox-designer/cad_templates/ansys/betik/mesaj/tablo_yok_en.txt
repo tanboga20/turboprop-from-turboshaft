@@ -1,0 +1,2 @@
+ANSYS solved the housing, but the comparison was not written. The reason is above.
+The results of ANSYS are in the csv file in the folder sonuc.

@@ -1,0 +1,48 @@
+name: Report a fault · Hata bildir
+description: Something does not work or a result looks wrong. · Bir şey çalışmıyor ya da bir sonuç yanlış görünüyor.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or in Turkish. · Türkçe ya da İngilizce yaz.
+
+        The app makes a file that helps: open the **About** window and press **Create an error report**.
+        Uygulama işe yarayan bir dosya hazırlar: **Hakkında** penceresini aç ve **Hata raporu oluştur** düğmesine bas.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened? · Ne yaptın, ne oldu?
+      description: Name the page and the buttons in their order. · Sayfayı ve bastığın düğmeleri sırasıyla yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? · Ne bekliyordun?
+      description: For a wrong number, name your source. · Yanlış bir sayı için kaynağını yaz.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Error report or picture · Hata raporu ya da resim
+      description: Drag the ZIP file here. This page is public, so look into the file first. · ZIP dosyasını buraya sürükle. Bu sayfa herkese açıktır, önce dosyanın içine bak.
+  - type: input
+    id: version
+    attributes:
+      label: Version · Sürüm
+      description: It is in the About window. · Hakkında penceresinde yazar.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you use the app? · Uygulamayı nasıl kullanıyorsun?
+      options:
+        - Ready program (.exe) · Hazır program (.exe)
+        - Toolbox in MATLAB (.mltbx) · MATLAB içinde (.mltbx)
+        - Source code · Kaynak kodu
+    validations:
+      required: true

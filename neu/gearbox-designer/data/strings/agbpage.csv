@@ -1,0 +1,95 @@
+id;tr;en
+agbpage_intro;Aksesuar dişli kutusu, redüktöre cıvatalanan ikinci bir kutudur. Gücünü redüktörün bir milinden alır ve Aksesuarlar sayfasındaki listeyi döndürür. Uygulama diş sayılarını, millerin yerini, rulmanları ve gövdeyi bulur. Redüktör, sen onu bu kutuyla yeniden hesaplatmadıkça değişmez.;The accessory gearbox is a second box that is bolted to the reducer. It takes its power from one shaft of the reducer and drives the list on the Accessories page. The app finds the numbers of teeth, the places of the shafts, the bearings and the housing. The reducer changes only if you calculate it again with this box.
+agbpage_takeoff;Güç alınan mil:;Take-off shaft:
+agbpage_takeoff_auto;Uygulama seçsin;Let the app choose
+agbpage_takeoff_tip;Redüktörün hangi milinin bu kutuyu döndüreceğini seç.;Choose which shaft of the reducer drives this box.
+agbpage_rotation;Motor mili:;Engine shaft:
+agbpage_rotation_none;Yönü bilinmiyor;Direction not known
+agbpage_rotation_cw;Saat yönünde;Clockwise
+agbpage_rotation_ccw;Saat yönünün tersine;Counter-clockwise
+agbpage_rotation_tip;Motorun çıkış mili arkadan bakınca hangi yönde dönüyor? Bazı aksesuarlar yalnız bir yönde çalışır.;Which way does the engine output shaft turn seen from behind? Some accessories run in one direction only.
+agbpage_tunnel;Motorun yarıçapı (mm):;Radius of the engine (mm):
+agbpage_tunnel_tip;Motorun ön yüzünde, giriş milinin çevresinde bu yarıçap boş kalır. Bilmiyorsan boş bırak.;The radius about the input shaft that has to stay free in front of the engine. Leave it empty if you do not know it.
+agbpage_radius;En büyük yarıçap (mm):;Largest radius (mm):
+agbpage_radius_tip;Aksesuarlar pervane ekseninden en çok bu kadar uzağa çıkar. Sınır yoksa boş bırak.;The accessories reach at most this far from the propeller axis. Leave it empty for no limit.
+agbpage_longer;Daha uzun ara;Search longer
+agbpage_longer_tip;Daha çok yerleşim denenir. Kutu biraz hafifleyebilir, hesap birkaç kat uzun sürer.;More layouts are tried. The box may become slightly lighter, and the calculation takes several times longer.
+agbpage_run;Aksesuar kutusunu hesapla;Calculate the accessory gearbox
+agbpage_again;Redüktörü bu kutuyla yeniden hesapla;Calculate the reducer again with this box
+agbpage_again_tip;Uygulama kutunun yerini hesaba katıp redüktörü yeniden arar. Sonra kutuyu yeni redüktöre göre hesaplar.;The app searches for the reducer again with the room of the box. It then calculates the box for the new reducer.
+agbpage_walls_tip;Gövdeyi boyutlandıran sayfayı açar.;Opens the page that sizes the housing.
+agbpage_remove;Kutuyu kaldır;Take the box off
+agbpage_remove_tip;Tasarım aksesuar dişli kutusu olmadan kalır. Kutudan gelen uzaklık da silinir.;The design stays without an accessory gearbox. The distance that came from the box goes away too.
+agbpage_state_none;Önce Motor ve görev sayfasında Hesapla düğmesine bas. Bu kutu gücünü redüktörden alır.;First press Calculate on the Engine and mission page. This box takes its power from the reducer.
+agbpage_state_stale;Girdiler değişti. Önce redüktörü yeniden hesapla.;The inputs have changed. Calculate the reducer again first.
+agbpage_state_ready;Hesaplamaya hazır. Hesap yaklaşık bir dakika sürer.;Ready to calculate. It takes about a minute.
+agbpage_state_outdated;Bu sonuç eski bir redüktöre, listeye ya da seçime ait. Yeniden hesapla.;This result belongs to an earlier reducer, list or choice. Calculate again.
+agbpage_state_info;Bilgi;Note
+agbpage_status_running;Redüktör hazır. Aksesuar dişli kutusu aranıyor.;The reducer is ready. The accessory gearbox is being searched.
+agbpage_status_done;Aksesuar dişli kutusu hazır.;The accessory gearbox is ready.
+agbpage_status_not_ok;Aksesuar dişli kutusu yeterli değil. Nedeni sayfada yazıyor.;The accessory gearbox is not sufficient. The page says why.
+agbpage_status_no_design;Redüktör bu uzaklıkla hesaplanamadı. Önceki uzaklık geri kondu.;The reducer could not be calculated with this distance. The distance before is back.
+agbpage_status_removed;Aksesuar dişli kutusu kaldırıldı.;The accessory gearbox was taken off.
+agbpage_status_cancelled;Aksesuar dişli kutusunun hesabı durduruldu. Redüktörün sonucu duruyor.;The calculation of the accessory gearbox was stopped. The result of the reducer is still there.
+agbpage_progress_title;Aksesuar dişli kutusu aranıyor;Searching the accessory gearbox
+agbpage_progress;%s: %d. yerleşim deneniyor;%s: layout %d is being tried
+agbpage_cancel;Durdur;Stop
+agbpage_no_result;Aksesuar dişli kutusu bulunamadı;No accessory gearbox was found
+agbpage_headline;%s kg: %d dişli ve %d mil, %d aksesuar. Redüktörle birlikte %s kg.;%s kg: %d gears and %d shafts, %d accessories. %s kg together with the reducer.
+agbpage_size;Kutunun yüksekliği %s mm, genişliği %s mm, uzunluğu %s mm. Aksesuarlarla birlikte pervane ekseninden en çok %s mm uzağa çıkıyor. Redüktörün kendisi %s mm uzağa çıktığı için motor yuvası büyümez.;The box is %s mm high, %s mm wide and %s mm long. With its accessories it reaches at most %s mm from the propeller axis. The reducer itself reaches %s mm, so the nacelle does not grow.
+agbpage_size_beyond;Kutunun yüksekliği %s mm, genişliği %s mm, uzunluğu %s mm. Aksesuarlarla birlikte pervane ekseninden en çok %s mm uzağa çıkıyor. Redüktörün kendisi %s mm uzağa çıkıyor. Motor yuvasında aradaki fark kadar yer gerekir.;The box is %s mm high, %s mm wide and %s mm long. With its accessories it reaches at most %s mm from the propeller axis. The reducer itself reaches %s mm. The nacelle needs room for the difference.
+agbpage_flat;Arama tahminine göre en hafif kutu %s kg olurdu, ama %s mm uzağa çıkardı. Uygulama daha yassı bir kutu seçti. Bunun bedeli tahminen %s kg.;By the search estimate the lightest box would have a mass of %s kg, but it would reach %s mm. The app chose a flatter box. It costs about %s kg.
+agbpage_drawn_more;Kutunun kütlesi, 3B çizilen parçaların toplamıdır. Arama tahmini %s kg idi. Çizilen parçalar bundan %s kg (%%%s) ağır.;The mass of the box is the sum of its parts as drawn in 3D. The search estimate was %s kg. The drawn parts are %s kg (%s %%) heavier.
+agbpage_drawn_less;Kutunun kütlesi, 3B çizilen parçaların toplamıdır. Arama tahmini %s kg idi. Çizilen parçalar bundan %s kg (%%%s) hafif.;The mass of the box is the sum of its parts as drawn in 3D. The search estimate was %s kg. The drawn parts are %s kg (%s %%) lighter.
+agbpage_not_drawn;Kutunun parçaları çizilemedi. Gösterilen kütle aramanın tahminidir.;The parts of the box could not be drawn. The mass shown is the estimate of the search.
+agbpage_allowance;Redüktörün %s kg olan kütlesinde aksesuarlar için %s kg pay vardı. Bu payın yerine hesaplanan kutu geçti: %s kg. İki kutu birlikte %s kg.;The %s kg of the reducer held an allowance of %s kg for the accessory drives. The calculated box now takes its place: %s kg. Both boxes together have a mass of %s kg.
+agbpage_no_allowance;Redüktörün %s kg olan kütlesinde aksesuarlar için bir pay yoktu. Kutunun %s kg olan kütlesi olduğu gibi eklendi. İki kutu birlikte %s kg.;The %s kg of the reducer held no allowance for the accessory drives. The %s kg of the box are added as they are. Both boxes together have a mass of %s kg.
+agbpage_said_again;Redüktör bu kutuya göre yeniden hesaplandı ve %s kg ağırlaştı. Pervanenin rulmana uzaklığı %s mm iken %s mm oldu. Redüktör artık %s kg, kutu %s kg, ikisi birlikte %s kg.;The reducer was calculated again for this box and became %s kg heavier. The distance from the bearing to the propeller grew from %s mm to %s mm. The reducer is now %s kg, the box %s kg, both together %s kg.
+agbpage_said_again_lighter;Redüktör bu kutuya göre yeniden hesaplandı ve %s kg hafifledi. Pervanenin rulmana uzaklığı %s mm iken %s mm oldu. Redüktör artık %s kg, kutu %s kg, ikisi birlikte %s kg.;The reducer was calculated again for this box and became %s kg lighter. The distance from the bearing to the propeller grew from %s mm to %s mm. The reducer is now %s kg, the box %s kg, both together %s kg.
+agbpage_walls;Gövdenin duvarları yeniden kuraldaki kalınlığa döndü. Gövdeyi bir daha boyutlandır.;The walls of the housing have the thickness of the rule again. Size the housing once more.
+agbpage_drawing;Renkler dişli düzlemlerini, sayılar diş sayılarını gösterir. Oklar millerin dönüş yönüdür. Kesik çizgi aksesuarın kapladığı yerdir: ○ arkaya, ● öne bakar. Gri çizgi redüktörün dış hattı, kırmızı noktalı daire boş kalması gereken yerdir. Sağdaki resimde miller alt alta çizilmiştir, aralarındaki uzaklık gerçek değildir.;The colours show the gear planes, the numbers are the numbers of teeth. The arrows show how the shafts turn. The dashed line is the room an accessory takes: ○ faces the rear, ● the front. The grey line is the outline of the reducer, the red dotted circle has to stay free. In the right picture the shafts are drawn one below the other, so the distances between them are not real.
+agbpage_front;Önden, pervane tarafından;From the front, propeller side
+agbpage_section;Boydan kesit;Lengthwise section
+agbpage_axis_depth;Redüktör tarafından uzaklık (mm);Distance from the reducer side (mm)
+agbpage_head_checks;Kontroller;Checks
+agbpage_head_accessories;Aksesuarlar ve pedler;Accessories and pads
+agbpage_head_gears;Dişliler;Gears
+agbpage_head_shafts;Miller ve rulmanlar;Shafts and bearings
+agbpage_head_tried;Denenen miller;Shafts tried
+agbpage_head_reducer;Redüktöre etkisi;Effect on the reducer
+agbpage_head_warnings;Uyarılar;Warnings
+agbpage_head_steps;Hesap adımları;Calculation steps
+agbpage_col_check;Kontrol;Check
+agbpage_col_state;Durum;State
+agbpage_col_explanation;Açıklama;Explanation
+agbpage_col_accessory;Aksesuar;Accessory
+agbpage_col_n_asked;İstenen rpm;Rpm asked for
+agbpage_col_n;Devir (rpm);Speed (rpm)
+agbpage_col_T;Tork (N·m);Torque (N·m)
+agbpage_col_pad;Ped ve baktığı yön;Pad and where it faces
+agbpage_col_neck;Kesme boynu (mm);Shear neck (mm)
+agbpage_col_studs;Saplamalar;Studs
+agbpage_col_seal;Mil contası;Shaft seal
+agbpage_col_pair;Dişli çifti;Gear pair
+agbpage_col_teeth;Diş sayıları;Teeth
+agbpage_col_module;Modül (mm);Module (mm)
+agbpage_col_width;Genişlik (mm);Width (mm)
+agbpage_col_v;Hız (m/s);Speed (m/s)
+agbpage_col_S_H;Çukurlaşma emniyeti;Pitting safety
+agbpage_col_S_F;Diş dibi emniyeti;Root safety
+agbpage_col_shaft;Mil;Shaft
+agbpage_col_d;Çap (mm);Diameter (mm)
+agbpage_col_n_f;Yorulma emniyeti;Fatigue safety
+agbpage_col_bearings;Rulmanlar;Bearings
+agbpage_col_life;Ömür (saat);Life (hours)
+agbpage_col_takeoff;Redüktörün mili;Shaft of the reducer
+agbpage_col_mass;Arama tahmini;Search estimate
+agbpage_col_result;Sonuç;Result
+agbpage_pad_assumed;%s (uygulamanın seçimi);%s (chosen by the app)
+agbpage_seal_lip;Dudaklı conta (%s m/s);Lip seal (%s m/s)
+agbpage_seal_face;Karbon yüzlü conta (%s m/s);Carbon face seal (%s m/s)
+agbpage_seal_none;Uygun tür yok (%s m/s);No kind fits (%s m/s)
+agbpage_not_calculated;Hesaplanmadı;Not calculated
+agbpage_studs;Emniyet %s;Safety %s
+agbpage_power;Aksesuarlar %s kW güç alıyor. Bu, motor gücünün yüzde %s kadarıdır. Kutu kendi içinde %s W kaybediyor.;The accessories take %s kW. That is %s percent of the engine power. The box itself loses %s W.
+agbpage_power_prop;Motorun %s kW gücünden pervaneye %s kW kalıyor. İki kutunun kayıpları bu sayının içindedir.;Of the %s kW of the engine %s kW are left for the propeller. The losses of both gearboxes are taken off.

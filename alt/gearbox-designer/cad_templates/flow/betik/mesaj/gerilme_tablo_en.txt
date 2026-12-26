@@ -1,0 +1,2 @@
+ANSYS finished the solution, but the table could not be written. The reason is above.
+The results of ANSYS are in pal_dugum.csv and pal_apdl.csv in the folder sonuc.

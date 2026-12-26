@@ -1,0 +1,11 @@
+! mil_yuk.mac - the loads of load K, called by mil.inp and pervane.inp in /SOLU
+FDELE,ALL,ALL
+OVER=S_OVER(K)
+ACEL,0,S_NZ(K)*G_EARTH,0              ! the weight of shaft, gear and propeller, downwards
+*USE,'..\veri\pervane_dis.mac'        ! the teeth of the gear, where the shaft has one
+F,N_PROP,FZ,S_THRUST(K)               ! the propeller: thrust,
+F,N_PROP,MZ,-TURN*S_TORQUE(K)         ! the torque of the air against the turning,
+F,N_PROP,MX,S_MOMENT(K)               ! and its moment, that of the turning mass with it
+*IF,HOUSE,EQ,1,THEN
+  *USE,'..\veri\pervane_yuk_%K%.mac'  ! the bearings of the other shafts press on the housing
+*ENDIF

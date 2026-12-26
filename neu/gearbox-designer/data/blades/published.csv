@@ -1,0 +1,4 @@
+id;blades;D_m;sections;report;form_from;curves_from;read_error;used
+5868-9;3, 4;3.048;Clark Y;NACA TR 640, TR 650, TR 642;TR 640 fig. 2 (PDF p. 6), TR 650 fig. 3 (PDF p. 6);TR 640 and TR 650, curves of CT and CP for 15 to 45 deg, hub and shanks open, and TR 642 fig. 42a (PDF p. 26), 3 blades with a spinner, 15 to 35 deg;TR 640 and TR 650: CT 0.0002, CP 0.0005, J 0.002, twist 0.5 deg (1.1 deg at 0.2 R), TR 642: CT and CP 1.5 %;form and curves
+10-3-062-045;2;3.048;NACA 16;NACA TN 2881;fig. 2 (PDF p. 11);fig. 7 a and b at 1600 rpm (PDF p. 20, 21);CT and CP 2 %, twist 0.4 deg, chord 0.0005 D, thickness ratio 0.002;form and curves
+6623-A;3;3.048;NACA 44 series;NACA TR 650;fig. 3 (PDF p. 6), not entered yet;TR 650, curves of CT and CP for 15 to 45 deg;CT 0.0002, CP 0.0005, J 0.002;curves only: the app has no data for its sections

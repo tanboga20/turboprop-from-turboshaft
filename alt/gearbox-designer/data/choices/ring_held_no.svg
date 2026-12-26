@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.marktip{fill:#1b5ca8;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M8 -2H152V106H8ZM120 56A40 40 0 1 0 40 56A40 40 0 1 0 120 56Z" fill-rule="evenodd"/>
+<path class="h1" d="M8 -2H152V106H8ZM120 56A40 40 0 1 0 40 56A40 40 0 1 0 120 56Z" fill-rule="evenodd"/>
+<path class="cut2" d="M119 56A39 39 0 1 1 41 56A39 39 0 1 1 119 56ZM109.5 56A29.5 29.5 0 1 1 50.5 56A29.5 29.5 0 1 1 109.5 56Z" fill-rule="evenodd"/>
+<path class="h2" d="M119 56A39 39 0 1 1 41 56A39 39 0 1 1 119 56ZM109.5 56A29.5 29.5 0 1 1 50.5 56A29.5 29.5 0 1 1 109.5 56Z" fill-rule="evenodd"/>
+<circle class="body" cx="103.6" cy="56" r="5.6"/>
+<circle class="body" cx="100.44" cy="44.2" r="5.6"/>
+<circle class="body" cx="91.8" cy="35.56" r="5.6"/>
+<circle class="body" cx="80" cy="32.4" r="5.6"/>
+<circle class="body" cx="68.2" cy="35.56" r="5.6"/>
+<circle class="body" cx="59.56" cy="44.2" r="5.6"/>
+<circle class="body" cx="56.4" cy="56" r="5.6"/>
+<circle class="body" cx="59.56" cy="67.8" r="5.6"/>
+<circle class="body" cx="68.2" cy="76.44" r="5.6"/>
+<circle class="body" cx="80" cy="79.6" r="5.6"/>
+<circle class="body" cx="91.8" cy="76.44" r="5.6"/>
+<circle class="body" cx="100.44" cy="67.8" r="5.6"/>
+<circle class="body" cx="80" cy="56" r="17.8"/>
+<path class="mark" d="M50.38 38.9L51.85 36.58L53.5 34.38L55.33 32.32L57.31 30.41L59.44 28.67L61.7 27.11L64.08 25.73L66.57 24.55L69.14 23.57L71.78 22.8L74.47 22.25L77.2 21.91L79.95 21.8L82.7 21.91L85.43 22.23L88.13 22.78L90.77 23.54L93.34 24.51L95.83 25.68L98.22 27.05L100.48 28.61L102.62 30.35L104.61 32.25L106.43 34.3"/>
+<path class="marktip" d="M109.62 38.9L108.03 31L103.02 35.47Z"/>
+</svg>

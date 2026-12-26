@@ -1,0 +1,1 @@
+ANSYS Workbench projeyi kuruyor ve gövdeyi çözüyor. 5 ile 20 dakika sürer. Bu pencereyi kapatma.

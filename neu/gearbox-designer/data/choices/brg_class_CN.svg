@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.keyfill{fill:#5b9be0;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M126 50A46 46 0 1 1 34 50A46 46 0 1 1 126 50ZM118 50A38 38 0 1 1 42 50A38 38 0 1 1 118 50Z" fill-rule="evenodd"/>
+<path class="h1" d="M126 50A46 46 0 1 1 34 50A46 46 0 1 1 126 50ZM118 50A38 38 0 1 1 42 50A38 38 0 1 1 118 50Z" fill-rule="evenodd"/>
+<path class="keyfill" d="M118.0 50A38.0 38.0 0 1 0 42.0 50A38.0 38.0 0 1 0 118.0 50ZM115.95 52.05A35.95 35.95 0 1 0 44.05 52.05A35.95 35.95 0 1 0 115.95 52.05Z" fill-rule="evenodd"/>
+<circle class="body" cx="80" cy="21.69" r="5.6"/>
+<circle class="body" cx="66.83" cy="24.7" r="5.6"/>
+<circle class="body" cx="56.27" cy="33.12" r="5.6"/>
+<circle class="body" cx="50.41" cy="45.29" r="5.6"/>
+<circle class="body" cx="50.41" cy="58.8" r="5.6"/>
+<circle class="body" cx="56.27" cy="70.97" r="5.6"/>
+<circle class="body" cx="66.83" cy="79.39" r="5.6"/>
+<circle class="body" cx="80" cy="82.4" r="5.6"/>
+<circle class="body" cx="93.17" cy="79.39" r="5.6"/>
+<circle class="body" cx="103.73" cy="70.97" r="5.6"/>
+<circle class="body" cx="109.59" cy="58.8" r="5.6"/>
+<circle class="body" cx="109.59" cy="45.29" r="5.6"/>
+<circle class="body" cx="103.73" cy="33.12" r="5.6"/>
+<circle class="body" cx="93.17" cy="24.7" r="5.6"/>
+<path class="cut2" d="M104.75 52.05A24.75 24.75 0 1 1 55.25 52.05A24.75 24.75 0 1 1 104.75 52.05ZM95 52.05A15 15 0 1 1 65 52.05A15 15 0 1 1 95 52.05Z" fill-rule="evenodd"/>
+<path class="h2" d="M104.75 52.05A24.75 24.75 0 1 1 55.25 52.05A24.75 24.75 0 1 1 104.75 52.05ZM95 52.05A15 15 0 1 1 65 52.05A15 15 0 1 1 95 52.05Z" fill-rule="evenodd"/>
+<path class="axis" d="M26 50L134 50"/>
+</svg>

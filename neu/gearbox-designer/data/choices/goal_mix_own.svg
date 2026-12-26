@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.marktip{fill:#1b5ca8;stroke:none}.zoneline{fill:none;stroke:#1b5ca8;stroke-width:1.1}</style>
+<path class="line" d="M10 88L150 88"/>
+<rect class="key" x="18" y="43" width="18" height="45"/>
+<rect class="zoneline" x="18" y="43" width="18" height="45"/>
+<path class="markthin" d="M27 43L27 33.5"/>
+<path class="marktip" d="M27 29L29.64 34.5L24.36 34.5Z"/>
+<path class="markthin" d="M27 43L27 52.5"/>
+<path class="marktip" d="M27 57L24.36 51.5L29.64 51.5Z"/>
+<rect class="key" x="45" y="43" width="18" height="45"/>
+<rect class="zoneline" x="45" y="43" width="18" height="45"/>
+<path class="markthin" d="M54 43L54 33.5"/>
+<path class="marktip" d="M54 29L56.64 34.5L51.36 34.5Z"/>
+<path class="markthin" d="M54 43L54 52.5"/>
+<path class="marktip" d="M54 57L51.36 51.5L56.64 51.5Z"/>
+<rect class="key" x="72" y="43" width="18" height="45"/>
+<rect class="zoneline" x="72" y="43" width="18" height="45"/>
+<path class="markthin" d="M81 43L81 33.5"/>
+<path class="marktip" d="M81 29L83.64 34.5L78.36 34.5Z"/>
+<path class="markthin" d="M81 43L81 52.5"/>
+<path class="marktip" d="M81 57L78.36 51.5L83.64 51.5Z"/>
+<rect class="key" x="99" y="43" width="18" height="45"/>
+<rect class="zoneline" x="99" y="43" width="18" height="45"/>
+<path class="markthin" d="M108 43L108 33.5"/>
+<path class="marktip" d="M108 29L110.64 34.5L105.36 34.5Z"/>
+<path class="markthin" d="M108 43L108 52.5"/>
+<path class="marktip" d="M108 57L105.36 51.5L110.64 51.5Z"/>
+<rect class="key" x="126" y="43" width="18" height="45"/>
+<rect class="zoneline" x="126" y="43" width="18" height="45"/>
+<path class="markthin" d="M135 43L135 33.5"/>
+<path class="marktip" d="M135 29L137.64 34.5L132.36 34.5Z"/>
+<path class="markthin" d="M135 43L135 52.5"/>
+<path class="marktip" d="M135 57L132.36 51.5L137.64 51.5Z"/>
+</svg>

@@ -1,0 +1,31 @@
+# Runs every test of the app on sixteen machines side by side. In a public repository this
+# needs neither a MATLAB licence nor a secret. A private repository gets no free MATLAB, and
+# sixteen Windows machines would use up its free minutes: there the job is left out.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2023b
+      - uses: matlab-actions/run-command@v2
+        with:
+          command: run_tests('Shard', [${{ matrix.share }} 16]);

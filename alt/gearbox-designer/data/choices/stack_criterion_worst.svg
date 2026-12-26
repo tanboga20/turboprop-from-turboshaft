@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.grey{fill:#c3cad4;stroke:#5b6675;stroke-width:1}</style>
+<rect class="grey" x="51.5" y="6" width="57" height="7"/>
+<path class="thin" d="M80 4L80 15"/>
+<rect class="grey" x="61" y="16" width="38" height="7"/>
+<path class="thin" d="M80 14L80 25"/>
+<rect class="grey" x="66.7" y="26" width="26.6" height="7"/>
+<path class="thin" d="M80 24L80 35"/>
+<rect class="key" x="19.2" y="58" width="121.6" height="22"/>
+<path class="line" d="M8 90L152 90"/>
+<path class="markthin" d="M76.2 58L76.2 80"/>
+<path class="markthin" d="M114.2 58L114.2 80"/>
+<path class="thin" d="M19.2 80L19.2 90"/>
+<path class="thin" d="M140.8 80L140.8 90"/>
+</svg>

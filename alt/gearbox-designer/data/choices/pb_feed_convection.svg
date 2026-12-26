@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.keycut{fill:#c4dbf5;stroke:#1b5ca8;stroke-width:1.4}.oil{fill:#f6dc95;stroke:none}.h1{stroke:none;fill:url(#h1)}.hk{stroke:none;fill:url(#hk)}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.heat{fill:none;stroke:#b4432c;stroke-width:1.6}.heattip{fill:#b4432c;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="hk" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#4d86c9" stroke-width=".9"/></pattern></defs>
+<rect class="body" x="4" y="56" width="152" height="54"/>
+<path class="axis" d="M0 96L160 96"/>
+<rect class="oil" x="40" y="51.5" width="80" height="4.5"/>
+<path class="cut" d="M40 26H120V44H40Z"/>
+<path class="h1" d="M40 26H120V44H40Z"/>
+<path class="keycut" d="M40 44H120V51.5H40Z"/>
+<path class="hk" d="M40 44H120V51.5H40Z"/>
+<path class="heat" d="M52 24L53.84 22.65L54.6 21.3L53.84 19.95L52 18.6L50.16 17.25L49.4 15.9L50.16 14.55L52 13.2L53.84 11.85L54.6 10.5L53.84 9.15L52 7.8"/>
+<path class="heattip" d="M52 2L48.6 8.4L55.4 8.4Z"/>
+<path class="heat" d="M80 24L81.84 22.65L82.6 21.3L81.84 19.95L80 18.6L78.16 17.25L77.4 15.9L78.16 14.55L80 13.2L81.84 11.85L82.6 10.5L81.84 9.15L80 7.8"/>
+<path class="heattip" d="M80 2L76.6 8.4L83.4 8.4Z"/>
+<path class="heat" d="M108 24L109.84 22.65L110.6 21.3L109.84 19.95L108 18.6L106.16 17.25L105.4 15.9L106.16 14.55L108 13.2L109.84 11.85L110.6 10.5L109.84 9.15L108 7.8"/>
+<path class="heattip" d="M108 2L104.6 8.4L111.4 8.4Z"/>
+</svg>

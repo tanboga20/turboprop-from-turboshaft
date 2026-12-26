@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.sign{fill:none;stroke:#1d2733;stroke-width:1.8}.frame{fill:#fff;stroke:#1d2733;stroke-width:1}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.real{fill:none;stroke:#1d2733;stroke-width:1.7}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M54 50H154V80H54Z"/>
+<path class="h1" d="M54 50H154V80H54Z"/>
+<path class="zone" d="M54 56.5L154 56.5L154 43.5L54 43.5Z"/>
+<path class="real" d="M54 51.35L55.67 51.97L57.33 52.36L59 52.48L60.67 52.38L62.33 52.1L64 51.73L65.67 51.34L67.33 51.02L69 50.83L70.67 50.81L72.33 50.95L74 51.23L75.67 51.59L77.33 51.95L79 52.23L80.67 52.34L82.33 52.23L84 51.87L85.67 51.26L87.33 50.45L89 49.52L90.67 48.54L92.33 47.63L94 46.88L95.67 46.37L97.33 46.15L99 46.23L100.67 46.58L102.33 47.16L104 47.87L105.67 48.62L107.33 49.33L109 49.9L110.67 50.3L112.33 50.49L114 50.5L115.67 50.36L117.33 50.15L119 49.95L120.67 49.83L122.33 49.86L124 50.08L125.67 50.48L127.33 51.05L129 51.72L130.67 52.42L132.33 53.04L134 53.49L135.67 53.71L137.33 53.65L139 53.29L140.67 52.66L142.33 51.82L144 50.85L145.67 49.85L147.33 48.93L149 48.18L150.67 47.65L152.33 47.38L154 47.36"/>
+<rect class="frame" x="4" y="32" width="36" height="36"/>
+<path class="sign" d="M10 50L34 50"/>
+</svg>

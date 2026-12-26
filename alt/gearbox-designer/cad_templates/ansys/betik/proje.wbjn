@@ -1,0 +1,67 @@
+# encoding: utf-8
+# proje.wbjn - makes the project in ANSYS Workbench, started by 2_WORKBENCH.bat
+# The housing comes from geometri\govde.stp when that file is there, else from the mesh of the app, veri\ag.cdb.
+# Loads, supports and results are then set up inside Mechanical by betik\kur.py.
+import codecs, os, re, traceback
+
+home = os.environ["GEAR_FOLDER"]
+LOG = os.path.join(home, "calisma", "proje.txt")
+if os.path.exists(LOG):
+    os.remove(LOG)
+
+
+def say(text):
+    """A line for the window of 2_WORKBENCH.bat. What ANSYS says about its licence names the server, so that stays out."""
+    kept = [line for line in text.splitlines() if not re.search(r"licen[sc]e|@", line, re.IGNORECASE)]
+    if len(kept) < len(text.splitlines()):
+        kept.append(u"ANSYS reported a problem with its licence.")
+    with codecs.open(LOG, "a", "utf-8") as log:         # closed at once: kur.py writes to it as well
+        log.write(u"\r\n".join(kept) + u"\r\n")
+
+
+try:
+    step = os.path.join(home, "geometri", "govde.stp")
+    project = os.path.join(home, "proje", "govde.wbpj")
+    if not os.path.isdir(os.path.dirname(project)):
+        os.mkdir(os.path.dirname(project))
+
+    if os.path.exists(step):
+        system = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+        system.GetContainer(ComponentName="Geometry").SetFile(FilePath=step)
+    else:
+        outside = GetTemplate(TemplateName="External Model").CreateSystem()
+        mesh = outside.GetContainer(ComponentName="Setup").AddDataFile(FilePath=os.path.join(home, "veri", "ag.cdb"))
+        about = mesh.GetDataProperty()
+        about.SetUnitSystem(System="NMM_STANDARD")
+        about.CheckValidBlockedCdbFile = False      # with the check on, ANSYS refuses this file; without it, it reads it
+        outside.GetComponent(Name="Setup").Update()
+        system = GetTemplate(TemplateName="Static Structural", Solver="ANSYS").CreateSystem()
+        outside.GetComponent(Name="Setup").TransferData(TargetComponent=system.GetComponent(Name="Model"))
+
+    # the casting alloy of the design
+    materials = os.path.join(home, "malzemeler.xml")
+    data = system.GetContainer(ComponentName="Engineering Data")
+    for name in re.findall(r"<BulkDetails>\s*<Name>([^<]+)</Name>", codecs.open(materials, "r", "utf-8-sig").read()):
+        data.ImportMaterial(Name=name, Source=materials)
+        # the heat needs the conductivity as well
+        heat = os.path.join(home, "veri", "isi_step.txt")
+        if os.path.exists(heat):
+            k = codecs.open(heat, "r", "utf-8").read().split()[1]
+            conducts = data.GetMaterial(Name=name).CreateProperty(Name="Thermal Conductivity", Behavior="Isotropic")
+            conducts.SetData(Variables=["Thermal Conductivity"], Values=[["%s [W m^-1 C^-1]" % k]])
+
+    system.GetComponent(Name="Model").Refresh()
+    Save(FilePath=project, Overwrite=True)
+    say(u"the model is read")
+
+    model = system.GetContainer(ComponentName="Model")
+    model.Edit(Interactive=False)
+    script = codecs.open(os.path.join(home, "betik", "kur.py"), "r", "utf-8").read()
+    # the name of the folder as plain ASCII: \u0131 for the letter ı, and / for \
+    letters = [c if ord(c) < 127 else u"\\u%04x" % ord(c) for c in home.replace("\\", "/")]
+    model.SendCommand(Language="Python", Command=u'HOME = u"%s"\n%s' % (u"".join(letters), script))
+    model.Exit()
+    Save(FilePath=project, Overwrite=True)
+    say(u"the project is saved")
+except Exception:
+    say(u"STOPPED: " + traceback.format_exc().decode("utf-8", "replace"))

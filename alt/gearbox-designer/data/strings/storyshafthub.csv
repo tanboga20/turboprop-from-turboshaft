@@ -1,0 +1,104 @@
+id;tr;en
+storyshafthub_purpose_1;Dişli ya da pervane, milin üstüne bir göbekle oturur. Göbek ile mil arasındaki bağlantı torku iletmelidir. Bu hesap, bağlantının bu torku taşıyıp taşımadığını kontrol eder.;A gear or a propeller sits on the shaft with a hub. The joint between hub and shaft must pass the torque on. This calculation checks whether the joint carries this torque.
+storyshafthub_purpose_spline;Burada bağlantı bir kamalı mildir. Milin çevresindeki dişler göbekteki yuvalara girer ve torku yanaklarıyla iletir.;The joint here is a spline. Teeth around the shaft enter slots in the hub and pass the torque on with their flanks.
+storyshafthub_purpose_key;Burada bağlantı bir kamadır. Kama, mil ile göbek arasındaki yuvaya konan küçük bir çelik çubuktur.;The joint here is a parallel key. A key is a small steel bar in a slot between shaft and hub.
+storyshafthub_purpose_press;Burada bağlantı bir sıkı geçmedir. Mil, göbeğin deliğinden biraz kalındır. Göbek ısıtılıp takılır ve soğuyunca mili sıkar. Torku yalnız sürtünme iletir.;The joint here is an interference fit. The shaft is slightly thicker than the bore of the hub. The hub is heated, put on, and grips the shaft when it cools. Friction alone passes the torque on.
+storyshafthub_part_spline;Kamalı mil;The spline
+storyshafthub_part_key;Kama;The key
+storyshafthub_part_press;Sıkı geçme;The interference fit
+storyshafthub_name_pressure;diş yanaklarındaki basınç;the pressure on the flanks
+storyshafthub_name_tooth;dişlerin kesilmesi;the shear of the teeth
+storyshafthub_name_twist;milin burulması;the twisting of the shaft
+storyshafthub_name_burst;göbeği açan çekme;the tension that opens the hub
+storyshafthub_name_hubtwist;göbeğin burulması;the twisting of the hub
+storyshafthub_name_hub;göbekteki yüzey basıncı;the surface pressure in the hub
+storyshafthub_name_shaft;mildeki yüzey basıncı;the surface pressure in the shaft
+storyshafthub_name_shear;kamanın kesilmesi;the shear of the key
+storyshafthub_name_slip;kaymaya karşı tork;the torque against slipping
+storyshafthub_name_hubstress;göbekteki gerilme;the stress in the hub
+storyshafthub_name_shaftstress;mildeki gerilme;the stress in the shaft
+storyshafthub_name_loose;etkin sıkılık;the effective interference
+storyshafthub_sp_1_title;Kamalı milin ölçüleri;The size of the spline
+storyshafthub_sp_1_text;Taksimat dairesi, dişlerin ortasından geçen dairedir.;The pitch circle runs through the middle of the teeth.
+storyshafthub_sp_1_height;Mil ile göbeğin dişleri bu yükseklikte birbirine değer.;The teeth of shaft and hub touch over this height.
+storyshafthub_sp_1_root;Mil, diş dibinde en incedir. Burulma bu çapta kontrol edilir.;The shaft is thinnest at the root of the teeth. Twisting is checked at this diameter.
+storyshafthub_sp_2_title;Kamalı mildeki gerilmeler;The stresses in the spline
+storyshafthub_sp_2_text;Tork, taksimat dairesinde bir çevre kuvvetine dönüşür.;The torque becomes a force around the pitch circle.
+storyshafthub_sp_2_pressure;Bu kuvvet dişlerin yanaklarına dağılır. Üretim kusurları yüzünden bütün dişler eşit yük taşımaz. K_φ katsayısı taşıyan dişlerin payını gösterir.;This force is spread over the flanks. Because of errors in making, not all teeth carry the same load. The factor K_φ gives the share of the teeth that carry.
+storyshafthub_sp_2_tooth;Aynı kuvvet dişleri diplerinden kesmeye çalışır.;The same force tries to shear the teeth off at their root.
+storyshafthub_sp_2_twist;Mil, diş dibi çapında burulur.;The shaft is twisted at the root diameter.
+storyshafthub_sp_3_title;Göbekteki gerilmeler;The stresses in the hub
+storyshafthub_sp_3_root;Göbek, dişlerinin dibinde en incedir.;The hub is thinnest at the root of its teeth.
+storyshafthub_sp_3_push;Dişlerin yanakları 30° eğiktir. Kuvvetin bir parçası bu yüzden göbeği dışa iter. Hesap onu göbeğin içine yayılan bir basınç sayar.;The flanks of the teeth slope at 30°. So part of the force pushes the hub outwards. The calculation takes it as a pressure spread over the inside of the hub.
+storyshafthub_sp_3_hoop;Bu basınç göbeği açmaya çalışır. Göbek ne kadar inceyse çekme o kadar büyük olur.;This pressure tries to open the hub. The thinner the hub, the larger the tension.
+storyshafthub_sp_3_bend;Aynı kuvvet göbeğin dişlerini eğer. Hesap, dişlerin yalnız yarısının yük taşıdığını varsayar.;The same force bends the teeth of the hub. The calculation assumes that only half of the teeth carry.
+storyshafthub_sp_3_sum;İkisi diş dibinde toplanır.;The two add up at the root of the teeth.
+storyshafthub_sp_3_twist;Göbek ayrıca burulur.;The hub is twisted as well.
+storyshafthub_allow_title;İzin verilen gerilmeler;The allowed stresses
+storyshafthub_ptab;girilen izin verilen basınç;allowed pressure entered
+storyshafthub_tauall;izin verilen kesme gerilmesi;allowed shear stress
+storyshafthub_allow_text;İzin verilen basınç, girilen değer ile malzemenin akma sınırının küçüğüdür. Akma sınırı önce emniyet katsayısına bölünür.;The allowed pressure is the smaller of the value entered and the yield strength of the material. The yield strength is first divided by the safety factor.
+storyshafthub_allow_shear;Kesmede çelik daha erken akar: çekmedeki sınırın karekök 3’e bölümünde (von Mises bağıntısı).;In shear steel yields earlier: at the limit in tension divided by the root of 3 (the von Mises relation).
+storyshafthub_allow_text_key;İzin verilen basınç üç değerin en küçüğüdür: girilen değer, mil ile göbeğin akma sınırı ve kamanın kendi akma sınırı. Kamanın akma sınırı, çekme dayanımının 0,6 katı alınır.;The allowed pressure is the smallest of three: the value entered, the yield strength of shaft and hub, and that of the key itself. The yield strength of the key is taken as 0.6 times its tensile strength.
+storyshafthub_allow_shear_key;Kama kesmede daha erken akar: çekmedeki sınırın karekök 3’e bölümünde (von Mises bağıntısı).;In shear the key yields earlier: at the limit in tension divided by the root of 3 (the von Mises relation).
+storyshafthub_key_1_title;Kamanın taşıyan boyu;The length of the key that carries
+storyshafthub_key_1_text_A;Kamanın iki ucu yuvarlaktır ve yük taşımaz. Taşıyan boy, kama boyundan genişliği kadar kısadır.;The two ends of the key are round and carry no load. The carrying length is shorter than the key by its width.
+storyshafthub_key_1_text_B;Kamanın uçları düzdür. Bütün boyu yük taşır.;The ends of the key are square. Its whole length carries load.
+storyshafthub_key_2_title;Kamadaki gerilmeler;The stresses in the key
+storyshafthub_key_2_text;Tork, kamayı yuvanın yan yüzüne bastırır. Göbekte kamanın yalnız mil dışında kalan bölümü yük taşır.;The torque presses the key against the side of its slot. In the hub only the part of the key outside the shaft carries load.
+storyshafthub_key_2_shaft;Milde, kamanın yuvaya gömülü bölümü yük taşır.;In the shaft the part of the key inside the slot carries load.
+storyshafthub_key_2_shear;Mil ile göbek ters yöne iterek kamayı ortasından kesmeye çalışır.;Shaft and hub push in opposite directions and try to shear the key along its middle.
+storyshafthub_press_1_title;Sıkılık;The interference
+storyshafthub_press_1_text;Sıkılık, milin delikten ne kadar kalın olduğudur. İki parçanın da toleransı vardır. Bu yüzden en büyük ve en küçük sıkılık ayrı bulunur.;The interference is how much thicker the shaft is than the bore. Both parts have a tolerance. The largest and the smallest interference are therefore found separately.
+storyshafthub_press_1_smooth;Takma sırasında yüzeylerin pürüzleri ezilir. Sıkılığın bu kadarı kaybolur.;When the parts are joined, the roughness of the surfaces is flattened. This much of the interference is lost.
+storyshafthub_press_2_title;Yüzeydeki basınç;The pressure between the surfaces
+storyshafthub_press_2_text;İnce bir göbek kolay esner ve az sıkar. Bunu çapların oranı gösterir.;A thin hub gives easily and grips little. The ratios of the diameters show this.
+storyshafthub_give;birleşimin esnekliği;give of the joint
+storyshafthub_press_2_give;Göbek genişler, mil büzülür. İkisinin birlikte ne kadar esnediği aşağıdadır: 1 MPa basınç için milimetre olarak.;The hub widens and the shaft shrinks. Below is how much the two give together, in millimetres for a pressure of 1 MPa.
+storyshafthub_press_2_pressure;Kalan sıkılık bu değere bölününce yüzeydeki basınç çıkar. Önce en küçük, sonra en büyük sıkılık için yazar.;The remaining interference divided by this value is the pressure between the surfaces. The smallest interference comes first, then the largest.
+storyshafthub_press_3_title;Sürtünmenin ilettiği tork;The torque that friction passes on
+storyshafthub_press_3_text;Tork en gevşek çift için hesaplanır. Bu, en ince mil ile en geniş deliktir.;The torque is calculated for the loosest pair. That is the thinnest shaft in the widest bore.
+storyshafthub_press_4_title;Göbek ve mil akar mı?;Do hub and shaft yield
+storyshafthub_press_4_text;Gerilme en sıkı çift için hesaplanır. Göbeğin en zorlandığı yer deliğin yüzeyidir.;The stress is calculated for the tightest pair. The hub is stressed most at the surface of its bore.
+storyshafthub_press_4_hollow;Delikli mil de içeri doğru ezilir.;A hollow shaft is also squeezed inwards.
+storyshafthub_press_4_solid;Dolu milde gerilme basınca eşittir.;In a solid shaft the stress is equal to the pressure.
+storyshafthub_press_5_title;Göbek kaç dereceye ısıtılır?;How hot the hub must be made
+storyshafthub_press_5_text;Göbek, mile rahatça geçecek kadar genişlemelidir. Hesap 20 °C sıcaklıktaki bir mil içindir.;The hub must widen enough to slide over the shaft. The calculation is for a shaft at 20 °C.
+storyshafthub_pressure_pass;Bu hesaba göre diş yanakları bu basınçta ezilmez.;By this calculation the flanks are not crushed at this pressure.
+storyshafthub_pressure_finding;Yanaklardaki basınç fazla. Yüzeyler ezilir ve bağlantı zamanla boşluk yapar.;The pressure on the flanks is too high. The surfaces are crushed, and the joint works loose in time.
+storyshafthub_pressure_next;Kamalı milin boyunu ya da modülünü artır.;Raise the length or the module of the spline.
+storyshafthub_tooth_pass;Dişler diplerinden kesilmez.;The teeth do not shear off at their root.
+storyshafthub_tooth_finding;Dişler diplerinden kesilebilir. O zaman bağlantı torku iletemez.;The teeth can shear off at their root. The joint then cannot pass the torque on.
+storyshafthub_tooth_next;Kamalı milin boyunu ya da modülünü artır.;Raise the length or the module of the spline.
+storyshafthub_twist_pass;Mil, diş dibinde bu torku taşır.;The shaft carries this torque at the root of its teeth.
+storyshafthub_twist_finding;Mil, diş dibinde kalıcı olarak burulur.;The shaft is twisted for good at the root of its teeth.
+storyshafthub_twist_next;Modülü ya da diş sayısını artır. İki seçenek de mili kalınlaştırır.;Raise the module or the number of teeth. Either makes the shaft thicker.
+storyshafthub_burst_pass;Göbek, dişlerin itişi altında çatlamaz.;The hub does not crack under the push of the teeth.
+storyshafthub_burst_finding;Göbek, dişlerin dibinden çatlayabilir.;The hub can crack from the root of its teeth.
+storyshafthub_burst_next;Göbeğin dış çapını ya da kamalı milin boyunu artır.;Raise the outer diameter of the hub or the length of the spline.
+storyshafthub_hubtwist_pass;Göbeğin cidarı bu torku taşır.;The wall of the hub carries this torque.
+storyshafthub_hubtwist_finding;Göbeğin cidarı bu tork için incedir.;The wall of the hub is too thin for this torque.
+storyshafthub_hubtwist_next;Göbeğin dış çapını artır.;Raise the outer diameter of the hub.
+storyshafthub_hub_pass;Kama, göbekteki yuvanın yanını ezmez.;The key does not crush the side of the slot in the hub.
+storyshafthub_hub_finding;Kama, göbekteki yuvanın yanını ezer. Yuva genişler ve bağlantı boşluk yapar.;The key crushes the side of the slot in the hub. The slot widens, and the joint works loose.
+storyshafthub_hub_next;Kamanın boyunu artır. İkinci bir kama ya da kamalı mil de düşünülebilir.;Raise the length of the key. A second key or a spline is also possible.
+storyshafthub_shaft_pass;Kama, mildeki yuvanın yanını ezmez.;The key does not crush the side of the slot in the shaft.
+storyshafthub_shaft_finding;Kama, mildeki yuvanın yanını ezer.;The key crushes the side of the slot in the shaft.
+storyshafthub_shaft_next;Kamanın boyunu artır.;Raise the length of the key.
+storyshafthub_shear_pass;Kama ortasından kesilmez.;The key does not shear along its middle.
+storyshafthub_shear_finding;Kama ortasından kesilebilir. O zaman mil göbeğin içinde boşa döner.;The key can shear along its middle. The shaft then turns freely inside the hub.
+storyshafthub_shear_next;Kamanın boyunu artır ya da daha dayanıklı bir kama çeliği seç.;Raise the length of the key or choose a stronger steel for it.
+storyshafthub_loose_pass;En gevşek çiftte bile göbek mili sıkar.;Even in the loosest pair the hub grips the shaft.
+storyshafthub_loose_finding;En gevşek çiftte sıkılık kalmaz. Göbek mil üzerinde boşta döner.;In the loosest pair no interference remains. The hub turns freely on the shaft.
+storyshafthub_loose_next;Mil için daha sıkı bir tolerans sınıfı seç, örneğin u6 ya da x6.;Choose a tighter tolerance class for the shaft, for example u6 or x6.
+storyshafthub_slip_pass;En gevşek çift bile torku kaymadan iletir.;Even the loosest pair passes the torque on without slipping.
+storyshafthub_slip_finding;En gevşek çift bu torkta kayabilir. Kayan yüzeyler ısınır, çizilir ve bağlantı gevşer.;The loosest pair can slip at this torque. Slipping surfaces heat up and score, and the joint works loose.
+storyshafthub_slip_next;Geçme boyunu artır ya da daha sıkı bir tolerans sınıfı seç.;Raise the length of the fit or choose a tighter tolerance class.
+storyshafthub_hubstress_pass;En sıkı çiftte bile göbek kalıcı olarak genişlemez.;Even in the tightest pair the hub does not widen for good.
+storyshafthub_hubstress_finding;En sıkı çiftte göbek deliğin çevresinde akar. Kalıcı olarak genişler ve daha az sıkar.;In the tightest pair the hub yields around its bore. It stays wider and grips less.
+storyshafthub_hubstress_next;Daha gevşek bir tolerans sınıfı seç. Milin içi boşsa göbeğin dış çapını artırmak da yardımcı olur.;Choose a looser tolerance class. If the shaft is hollow, a larger outer diameter of the hub helps too.
+storyshafthub_shaftstress_pass;En sıkı çiftte bile mil akmaz.;Even in the tightest pair the shaft does not yield.
+storyshafthub_shaftstress_finding;En sıkı çiftte mil deliğinin yüzeyinde akar.;In the tightest pair the shaft yields at the surface of its bore.
+storyshafthub_shaftstress_next;Milin deliğini küçült ya da daha gevşek bir tolerans sınıfı seç.;Reduce the bore of the shaft or choose a looser tolerance class.
+storyshafthub_limit_1;Hesap, sabit bir tork içindir. Tork sürekli değişiyorsa mil ve göbek yorulur. Bu ayrıca kontrol edilmelidir.;The calculation is for a steady torque. If the torque varies all the time, shaft and hub tire. This must be checked separately.
+storyshafthub_limit_2;Milin eğilmesi bu hesapta yoktur. Eğilen bir milde bağlantının kenarı daha çok zorlanır.;The bending of the shaft is not in this calculation. In a bent shaft the edge of the joint is stressed more.

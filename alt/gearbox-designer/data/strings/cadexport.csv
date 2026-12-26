@@ -1,0 +1,41 @@
+id;tr;en
+cadexport_whole;Dosyanın yapısı;Structure of the file
+cadexport_schema;STEP türü;STEP protocol
+cadexport_solids;Katı gövdeler;Solid bodies
+cadexport_instances;Yerine konmuş parçalar;Parts in their places
+cadexport_surfaces;Yüzeyler;Surfaces
+cadexport_private;Başlıktaki kişisel bilgi;Personal data in the header
+cadexport_closed;Açık kenarlar;Open edges
+cadexport_volume;Hacim;Volume
+cadexport_bbox;Dış ölçüler;Outer sizes
+cadexport_along;Kesitteki parça boyu;Length of the part in the section
+cadexport_reopened;CATIA'da yeniden açma;Opened again in CATIA
+cadexport_solid_volume;%s: hacim;%s: volume
+cadexport_area;Yüzeylerin toplam alanı;Area of all surfaces
+cadexport_checked;Kontrolün kendisi;The check itself
+cadexport_check_failed;Uygulama bu dosyanın kontrolünü bitiremedi. Hata şu: %s. Dosyayı CATIA'da aç ve kendin bak.;The app could not finish the check of this file. The error is: %s. Open the file in CATIA and look at it yourself.
+cadexport_missing;Bu dosya henüz yazılmadı.;This file has not been written yet.
+cadexport_empty;Dosya boş. Sil ve yeniden aktar.;The file is empty. Delete it and export again.
+cadexport_unknown;Uygulama bu dosya türünü tanımıyor.;The app does not know this type of file.
+cadexport_cut;Dosyanın başı ya da sonu eksik. Dosyayı sil ve yeniden aktar.;The beginning or the end of the file is missing. Delete the file and export again.
+cadexport_schema_is;Dosya istenen türde: %s.;The file follows the protocol asked for: %s.
+cadexport_schema_203;Dosya AP203 türünde yazılmış, AP214 olmalıydı. AP203 renkleri taşımaz. Dosyayı sil ve bu sayfadan yeniden aktar, uygulama türü kendisi ayarlar. CATIA'dan elle aktarıyorsan Araçlar > Seçenekler > Genel > Uyumluluk > STEP sekmesinde AP214'ü seç.;The file was written as AP203 and should be AP214. AP203 carries no colours. Delete the file and export it again from this page, the app sets the protocol itself. If you export by hand from CATIA, choose AP214 in Tools > Options > General > Compatibility > STEP.
+cadexport_schema_other;Dosyanın türü AP214 değil: %s. Dosyayı sil ve yeniden aktar.;The protocol of the file is not AP214: %s. Delete the file and export again.
+cadexport_solids_differ;Dosyada %s katı gövde var, %s olmalıydı. Dosyayı sil ve yeniden aktar.;The file has %s solid bodies and should have %s. Delete the file and export again.
+cadexport_instances_differ;Dosyada yerine konmuş %s parça var, %s olmalıydı. Dosyayı sil ve yeniden aktar.;The file has %s parts in their places and should have %s. Delete the file and export again.
+cadexport_iges_columns;%s. satırın uzunluğu yanlış. IGES dosyasında her satır 80 sütundur. Dosyayı sil ve yeniden aktar.;The length of line %s is wrong. Every line of an IGES file has 80 columns. Delete the file and export again.
+cadexport_iges_counts;Son satırdaki sayılar dosyanın bölümlerine uymuyor. Dosyayı sil ve yeniden aktar.;The numbers in the last line do not match the sections of the file. Delete the file and export again.
+cadexport_iges_no_surface;Dosyada hiç yüzey yok. Dosyayı sil ve yeniden aktar.;The file has no surface. Delete the file and export again.
+cadexport_private_found;Başlıkta bir klasörün, Windows kullanıcısının ya da bilgisayarın adı geçiyor. Dosyayı başkasına vermeden önce sil ve bu sayfadan yeniden aktar.;The header names a folder, the Windows user or the computer. Before you give the file to anybody, delete it and export it again from this page.
+cadexport_triangles;Değer, dosyadaki üçgenlerin sayısıdır.;The value is the number of triangles in the file.
+cadexport_elements;Değer, dosyadaki çizgi, yay ve yazıların sayısıdır.;The value is the number of lines, arcs and texts in the file.
+cadexport_open;Yüzey kapalı değil. Bir 3B yazıcı programı bu dosyayı reddedebilir. Dosyayı sil ve yeniden aktar.;The surface is not closed. A program for 3D printers may refuse this file. Delete the file and export again.
+cadexport_box;En büyük fark %s mm, tolerans %s mm.;Largest difference %s mm, tolerance %s mm.
+cadexport_no_layer;Dosyada bu katmanda çizgi yok: %s. Dosyayı sil ve yeniden aktar.;The file has no line on this layer: %s. Delete the file and export again.
+cadexport_no_solid;Dosyada bu parçanın katı gövdesi yok. Dosyayı sil ve yeniden aktar.;The file has no solid body for this part. Delete the file and export again.
+cadexport_place_off;Parçalardan biri montajdaki yerinde değil. Dosyayı sil ve yeniden aktar.;One of the parts is not in its place in the assembly. Delete the file and export again.
+cadexport_reopen_half;CATIA dosyayı açtı ama ölçüm yarıda kaldı. CATIA'da yanıt bekleyen bir pencere var mı, bak. Sonra yeniden aktar.;CATIA opened the file, but the measurement stopped half way. Check CATIA for a window that waits for an answer. Then export again.
+cadexport_reopen_failed;CATIA bu dosyayı açamadı ya da ölçemedi: %s. Dosyayı sil ve yeniden aktar.;CATIA could not open or measure this file: %s. Delete the file and export again.
+cadexport_not_built;CATIA'da henüz kurulmuş parça yok, aktarılacak bir şey de yok. Önce “Parça modelleri” ve “Montaj” sayfalarında “CATIA'da çalıştır” düğmesine bas.;No part is built in CATIA yet, so there is nothing to export. First press “Run in CATIA” on the pages “Part models” and “Assembly”.
+cadexport_script_failed;%s: %s adımında hata oldu. CATIA şunu bildirdi: %s;%s: the step %s failed. Message of CATIA: %s
+cadexport_dxf_note;Ön tasarım. İmalat için onaylı değildir. Ölçek 1:1, mm.;Preliminary design. Not approved for production. Scale 1:1, mm.

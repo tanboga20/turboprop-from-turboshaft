@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.thin{fill:none;stroke:#5b6675;stroke-width:.7}.dotkey{fill:#1b5ca8;stroke:none}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}</style>
+<path class="thin" d="M80 39L66.69 48.67L71.77 64.33L88.23 64.33L93.31 48.67Z"/>
+<path class="thin" d="M80 25L53.37 44.35L63.54 75.65L96.46 75.65L106.63 44.35Z"/>
+<path class="thin" d="M80 11L40.06 40.02L55.31 86.98L104.69 86.98L119.94 40.02Z"/>
+<path class="thin" d="M80 53L80 11"/>
+<path class="thin" d="M80 53L40.06 40.02"/>
+<path class="thin" d="M80 53L55.31 86.98"/>
+<path class="thin" d="M80 53L104.69 86.98"/>
+<path class="thin" d="M80 53L119.94 40.02"/>
+<path class="zone" d="M80 17.3L56.03 45.21L62.72 76.79L91.11 68.29L111.96 42.62Z"/>
+<circle class="dotkey" cx="80" cy="17.3" r="2.8"/>
+<circle class="dotkey" cx="56.03" cy="45.21" r="2.8"/>
+<circle class="dotkey" cx="62.72" cy="76.79" r="2.8"/>
+<circle class="dotkey" cx="91.11" cy="68.29" r="2.8"/>
+<circle class="dotkey" cx="111.96" cy="42.62" r="2.8"/>
+</svg>

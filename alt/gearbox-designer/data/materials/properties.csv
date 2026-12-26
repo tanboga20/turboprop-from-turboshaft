@@ -1,0 +1,34 @@
+id;name_tr;name_en;symbol;unit;better
+rho;Yoğunluk;Density;ρ;kg/mm³;low
+E;Elastisite modülü;Young’s modulus;E;MPa;high
+nu;Poisson oranı;Poisson’s ratio;ν;-;
+alpha;Isıl genleşme (alt sıcaklıktan üste ortalama);Thermal expansion (mean from the lower to the upper temperature);α;1/K;
+k;Isı iletkenliği;Thermal conductivity;k;W/(m·K);high
+cp;Özgül ısı;Specific heat;c_p;J/(kg·K);
+Rm;Çekme dayanımı;Tensile strength;R_m;MPa;high
+Rp02;Akma dayanımı;Yield strength;R_p0,2;MPa;high
+limit;Geçmede izin verilen gerilme;Allowable stress of a fit;σ_zul;MPa;high
+fatigue;Yorulma dayanımı, pürüzsüz numune, R = −1;Fatigue strength, smooth specimen, R = −1;σ_D;MPa;high
+fatigue_start;Kalkış ve duruş için yorulma genliği;Fatigue amplitude for starts and stops;σ_a;MPa;high
+fretting;Sıkı geçmede sürtünen yüzeyin yorulma genliği;Fatigue amplitude of a surface that rubs in an interference fit;σ_a;MPa;high
+fretting_start;Aynı yüzeyin kalkış ve duruş için yorulma genliği;Fatigue amplitude of the same surface for starts and stops;σ_a;MPa;high
+fretting_cured;Bilye püskürtülmüş ve kaplanmış yüzeyin yorulma genliği;Fatigue amplitude of the surface when shot peened and coated;σ_a;MPa;high
+fatigue_left;Yorulma dayanımının sıcakta kalan payı;Share of the fatigue strength left when hot;–;–;high
+mean_slope;Ortalama gerilme yorulma genliğini ne kadar düşürür;How much a mean stress lowers the fatigue amplitude;M;–;low
+K1c;Kırılma tokluğu;Fracture toughness;K_1c;MPa√m;high
+C;Karbon;Carbon;C;%;
+T_temper;Menevişleme sıcaklığı;Tempering temperature;T_m;°C;high
+Tmax;En yüksek kullanma sıcaklığı;Highest service temperature;T_max;°C;high
+Tmin;En düşük kullanma sıcaklığı;Lowest service temperature;T_min;°C;low
+case_HV;Yüzey sertliği;Surface hardness;HV;HV;high
+case_HRC_lo;Yüzey sertliği, en az;Surface hardness, least;HRC;HRC;high
+case_HRC_hi;Yüzey sertliği, en çok;Surface hardness, most;HRC;HRC;high
+core_HRC_lo;İç sertlik, en az;Core hardness, least;HRC;HRC;high
+core_HRC_hi;İç sertlik, en çok;Core hardness, most;HRC;HRC;high
+case_fatigue;Sertleştirilmiş numunenin yorulma dayanımı;Fatigue strength of a case-hardened specimen;σ_D;MPa;high
+bend_mean;Tek diş deneyinde diş dibi yorulma sınırı, ortalama;Fatigue limit of the tooth root in single tooth tests, mean;σ_F;MPa;high
+bend_low;Tek diş deneyinde diş dibi yorulma sınırı, alt sınır;Fatigue limit of the tooth root in single tooth tests, lower bound;σ_F;MPa;high
+pit_L10;NASA dişli deneyinde yüzde 90 güvenilir ömür;Life with 90 percent reliability in the NASA gear test;L_10;Mcycle;high
+pit_L50;NASA dişli deneyinde ortanca ömür;Median life in the NASA gear test;L_50;Mcycle;high
+own_sH;Bir motor yapımcısının izin verdiği temas gerilmesi;Contact stress an engine maker allows;σ_H;MPa;high
+own_sF;Bir motor yapımcısının izin verdiği diş dibi gerilmesi;Root stress an engine maker allows;σ_F;MPa;high

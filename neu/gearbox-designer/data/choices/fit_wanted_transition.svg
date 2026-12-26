@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.grey{fill:#c3cad4;stroke:#5b6675;stroke-width:1}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M94 50A42 42 0 1 1 10 50A42 42 0 1 1 94 50ZM78 50A26 26 0 1 1 26 50A26 26 0 1 1 78 50Z" fill-rule="evenodd"/>
+<path class="h1" d="M94 50A42 42 0 1 1 10 50A42 42 0 1 1 94 50ZM78 50A26 26 0 1 1 26 50A26 26 0 1 1 78 50Z" fill-rule="evenodd"/>
+<path class="cut2" d="M78 50A26 26 0 1 1 26 50A26 26 0 1 1 78 50Z"/>
+<path class="h2" d="M78 50A26 26 0 1 1 26 50A26 26 0 1 1 78 50Z"/>
+<circle class="mark" cx="52" cy="50" r="26"/>
+<path class="axis" d="M52 3L52 97"/>
+<path class="axis" d="M5 50L99 50"/>
+<rect class="grey" x="108" y="32" width="20" height="24"/>
+<rect class="key" x="133" y="44" width="20" height="22"/>
+</svg>

@@ -1,0 +1,18 @@
+id;tr;en
+srcnote_agb_published;motorun yayımlanmış aksesuar listesi;published accessory list of the engine
+srcnote_agb_study;CT7-9 motorunun sertifikası (EASA TCDS IM.E.010, s. 15), yağ pompasında uygulamanın varsayımı;certificate of the engine CT7-9 (EASA TCDS IM.E.010, p. 15), for the oil pump an assumption of the app
+srcnote_agb_standard;standart pedin sınır değeri;limit of the standard pad
+srcnote_agb_user;kullanıcının girdiği değer;value entered by the user
+srcnote_agb_calculated;yağlama hesabı;lubrication calculation
+srcnote_agb_none;bilinmiyor;not known
+srcnote_agb_tilt;4 açı dakikası, eğiklik hesabının sınırı;4 minutes of arc, limit of the calculation with tilt
+srcnote_agb_design;redüktörün tasarımı;design of the reduction gearbox
+srcnote_agb_search;aksesuar dişli kutusunun araması;search of the accessory gearbox
+srcnote_agb_rules;aksesuar dişli kutusu için varsayılan değerler;values assumed for the accessory gearbox
+srcnote_agb_steel;kesme boynunun çeliği, varsayılan değerler;steel of the shear neck, assumed values
+srcnote_agb_pad;pedin standardı;standard of the pad
+srcnote_agb_layout;kutunun 3B yerleşimi;3D layout of the box
+srcnote_agb_drawn;çizilen parçaların kütlesi;mass of the drawn parts
+srcnote_agb_crash;NASA CR-135192, s. 188;NASA CR-135192, p. 188
+srcnote_agb_bolt;cıvata hesabının varsayılan girdileri;default inputs of the bolt calculation
+srcnote_agb_jam;bir aksesuar sıkıştığında dişlerin yükü;load of the teeth when an accessory jams

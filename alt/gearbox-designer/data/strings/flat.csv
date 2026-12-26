@@ -1,0 +1,74 @@
+id;tr;en
+flat_status_needs_request;Uçağın istediği kalkış gücü girilmedi;The take-off power the aircraft needs is not given
+flat_status_needs_hot_day;En sıcak gün ya da pistin irtifası girilmedi;The hottest day or the airfield altitude is not given
+flat_status_insufficient;Motor en sıcak günde yetmiyor;The engine falls short on the hottest day
+flat_status_recommended;Flat rating önerilir;A flat rating is recommended
+flat_status_not_needed;Flat rating gerekmez;No flat rating is needed
+flat_status_above_input;Gereken kısma oranı, izin verilen en büyük oranı aşıyor;The reduction needed is above the largest one allowed
+flat_corner_assumed;Motorun köşe sıcaklığı girilmedi. Uygulama 15 °C kullanıyor (ISA, deniz seviyesi). Yani motorun gücünün bugün kısılmamış olduğunu varsayıyor.;The corner temperature of the engine is not given. The app uses 15 °C (ISA, sea level). This means it assumes that the power of the engine is not reduced today.
+flat_pct_invalid;Kısma oranı 0 ile 100 arasında olmalı, 100 olamaz. Girilen oran uygulanmadı, motor kendi gücüyle hesaplandı.;The reduction must be between 0 and 100 and cannot be 100. The value entered was not applied, and the engine was calculated at its own power.
+flat_outside_fit;Uygulama gücün sıcaklıkla düşüşünü gerçek motorların verisinden bulur. Bu sonuç o verinin dışında kalıyor. Gerçek motorun verisiyle karşılaştırılması gerekir.;The app takes the drop of the power with temperature from the data of real engines. This result lies outside those data. It must be compared with the data of the real engine.
+flat_beyond_examples;Seçilen kısma oranı, gerçek motorlardaki en büyük oranı (%%%s) aşıyor. Motor bu uçak için gereğinden büyük olabilir.;The chosen reduction is larger than the largest one of the real engines (%s %%). The engine may be larger than this aircraft needs.
+flat_row_status;Durum;State
+flat_row_hot_day;En sıcak gün, ISA üstü;Hottest day, above ISA
+flat_row_hot_power;Motorun en sıcak günde verebildiği güç;Power the engine gives on the hottest day
+flat_row_min;En küçük kısma oranı;Smallest reduction
+flat_row_max;En büyük kısma oranı;Largest reduction
+flat_row_rec;Önerilen kısma oranı;Recommended reduction
+flat_row_chosen;Seçilen kısma oranı;Chosen reduction
+flat_row_rated;Kullanılan kalkış gücü;Take-off power used
+flat_row_corner_new;Bu gücün korunduğu en sıcak gün;Hottest day this power is held on
+flat_row_takeoff_torque;Kalkış torku;Take-off torque
+flat_row_torque_limit;Kısılmış tork sınırı;Reduced torque limit
+flat_row_design_torque;Tasarım torku;Design torque
+flat_row_k;Gücün sıcaklıkla düşüşü (k);Drop of the power with temperature (k)
+flat_not_given;girilmedi;not given
+flat_none_chosen;seçilmedi;none chosen
+flat_none;yok;none
+flat_banner_recommended;Bu motorun kalkış gücünü kısabilirsin (flat rating). Kısma oranı %%%s ile %%%s arasında olabilir, önerilen oran %%%s. Motor o zaman %s kW verir ve bu gücü %s gününe kadar korur.;You can reduce the take-off power of this engine (flat rating). The reduction can be between %s and %s %%, and %s %% is recommended. The engine then gives %s kW and holds this power up to a day of %s.
+flat_banner_chosen;Seçtiğin kısma oranı %%%s. Motor bununla %s kW verir ve bu gücü %s gününe kadar korur.;The reduction you chose is %s %%. The engine then gives %s kW and holds this power up to a day of %s.
+flat_banner_insufficient;Motor bu uçağa yetmiyor. %s gününde en çok %s kW verebilir, uçak ise %s kW istiyor.;The engine is not enough for this aircraft. On a day of %s it gives at most %s kW, but the aircraft needs %s kW.
+flat_banner_change;Şunlardan birini değiştirebilirsin: %s.;You can change one of these: %s.
+flat_banner_needs_hot_day;Uygulama motorun sıcak günde yetip yetmediğini henüz kontrol edemiyor. Önce şunu gir: %s.;The app cannot check yet whether the engine is enough on a hot day. First enter this: %s.
+flat_or;ya da;or
+flat_apply;Önerileni uygula;Apply the recommendation
+flat_apply_tip;Önerilen kısma oranını alanına yazar. Bu, izin verilen en büyük orandır. Tasarım torku böylece en küçük, köşe sıcaklığı en yüksek olur. Ama motorda uçağın istediğinden fazla güç kalmaz. Alana kendi oranını da yazabilirsin.;Writes the recommended reduction into its field. It is the largest one allowed. It gives the lowest design torque and the highest corner temperature. But the engine then has no power beyond what the aircraft needs. You can also type a reduction of your own.
+flat_what;Flat rating nedir?;What is flat rating?
+flat_what_tip;Flat rating’in ne olduğunu anlatır. Bu motorun hesabını ve gerçek motor örneklerini de gösterir.;Explains what flat rating is. It also shows the calculation for this engine and examples of real engines.
+flat_close;Kapat;Close
+flat_panel_intro;Flat rating, motorun kalkış gücünü bilerek kısmaktır. Motor bu düşük gücü sıcak günde de verebilir. Köşe sıcaklığı, motorun kalkış gücünü koruyabildiği en yüksek hava sıcaklığıdır. Köşenin altında yakıt kontrolü gücü kısılmış tork sınırında tutar. Türbin o zaman kendi sıcaklık sınırının altında çalışır. Köşenin üstünde gücü türbinin sıcaklık sınırı belirler. Bu yüzden köşeye kadar sıcak günde ve yüksek pistte kalkış gücü düşmez. Normal günlerde türbin daha serin çalışır ve motorun sıcak bölümü daha uzun ömürlü olur. Dişli kutusu kısılmış güce ve torka göre boyutlandırılır, böylece daha hafif olur. Motorun dört verisi değişir. Kalkış gücü, azami sürekli güç ve çıkış milinin tork sınırı düşer. Köşe sıcaklığı yükselir. Bu uygulamada tork sınırı güçle aynı oranda düşer. Gaz üretecinin ve güç türbininin devri değişmez. Türbinin sıcaklık sınırı da aynı kalır. Kaynak: Gudmundsson, General Aviation Aircraft Design, 2. baskı, bölüm 7.1.;Flat rating is reducing the take-off power on purpose. The engine can also give this lower power on a hot day. The corner temperature is the highest air temperature at which the engine holds its take-off power. Below the corner the fuel control keeps the power at the reduced torque limit. The turbine then works below its own temperature limit. Above the corner the temperature limit of the turbine sets the power. Up to the corner the take-off power therefore does not fall on a hot day or at a high airfield. On normal days the turbine runs cooler, and the hot section of the engine lasts longer. The gearbox is sized for the reduced power and torque, so it becomes lighter. Four data of the engine change. The take-off power, the maximum continuous power and the torque limit of the output shaft go down. The corner temperature goes up. In this app the torque limit falls by the same share as the power. The speeds of the gas generator and of the power turbine do not change. The temperature limit of the turbine stays the same too. Source: Gudmundsson, General Aviation Aircraft Design, 2nd edition, chapter 7.1.
+flat_panel_model;Uygulama, köşe sıcaklığının üstünde gücün düz bir çizgi boyunca düştüğünü varsayar. Bağıntı şudur: P = P(köşe) · [1 − k · (T − T(köşe))]. k katsayısı PT6A-66 ve -67 serisinin on bir modelinden bulundu. Hesapta bu modellerin kalkış gücü ve köşe sıcaklığı kullanıldı. Kalkışta izin verilen türbin sıcaklıkları (ITT) 830–855 °C’dir (EASA TCDS IM.E.008, PDF s. 8, 10, 15). Yüksekteki bir pistte güç, hava basıncıyla aynı oranda düşer (Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF s. 32–34). Çizginin verisi köşede başlar. Köşenin altına uzatılan bölümü veriye dayanmaz.;The app assumes that above the corner temperature the power falls along a straight line. The formula is P = P(corner) · [1 − k · (T − T(corner))]. The factor k comes from eleven models of the PT6A-66 and -67 series. The take-off power and the corner temperature of these models were used for it. The turbine temperatures allowed at take-off (ITT) are 830 to 855 °C (EASA TCDS IM.E.008, PDF p. 8, 10, 15). At a high airfield the power falls by the same share as the air pressure (Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF p. 32–34). The data of the line start at the corner. The part below the corner does not rest on data.
+flat_plot_title;Güç ve hava sıcaklığı (pist %s m, ISA %s °C);Power and air temperature (airfield %s m, ISA %s °C)
+flat_axis_T;Hava sıcaklığı [°C];Air temperature [°C]
+flat_axis_P;Mil gücü [kW];Shaft power [kW]
+flat_legend_th;Türbinin sıcaklık sınırındaki güç;Power at the turbine temperature limit
+flat_legend_own;Motorun bugünkü gücü;Present power of the engine
+flat_legend_rated;Kısılmış güç;Reduced power
+flat_legend_corner;Yeni köşe sıcaklığı;New corner temperature
+flat_legend_req;Uçağın istediği güç, en sıcak gün;Power needed, hottest day
+flat_examples_title;Gerçek motorlar: kalkış gücü, köşe sıcaklığı ve kısma oranı;Real engines: take-off power, corner temperature and reduction
+flat_col_engine;Motor;Engine
+flat_col_power;Kalkış gücü [kW];Take-off power [kW]
+flat_col_corner;Köşe [°C];Corner [°C]
+flat_col_derating;Kısma [%];Reduction [%]
+flat_col_source;Kaynak;Source
+flat_typical;Bu tabloda gücü kısılmış motorların kısma oranı %%%s ile %%%s arasındadır. Köşe sıcaklıkları %s ile %s °C arasında değişir. Oran, aynı çekirdeği kullanan motorların en yüksek kalkış gücüne göre hesaplanır. Oranı 0 olan satırlar, karşılaştırmanın dayandığı motorlardır. Aynı güçteki iki motorun oranı farklıysa çekirdekleri de farklıdır, örneğin PT6A-66 ve PT6A-66A. Her satırın hangi motorla karşılaştırıldığı kaynağında yazar.;In this table the engines with reduced power have reductions between %s and %s %%. Their corner temperatures range from %s to %s °C. The reduction is measured from the highest take-off power of the engines with the same core. The rows with 0 are the engines the others are compared with. If two engines of the same power have different reductions, their cores differ too, for example the PT6A-66 and the PT6A-66A. The source of each row names the engine it is compared with.
+flat_source_pick;Bir satır seç. Kaynağının tamamı burada görünür.;Choose a row. Its full source appears here.
+flat_summary_title;Bu motorun hesabı;The calculation for this engine
+flat_report_title;Flat rating;Flat rating
+flat_report_intro;Bu bölüm, motorun sıcak günde uçağa yetip yetmediğini gösterir. Tabloda motorun en sıcak günde verebildiği güç ve izin verilen kısma aralığı vardır. Seçilen kısma oranı, kullanılan kalkış gücü ve tasarım torku da burada verilir. Dişli kutusu tasarım torkuna göre boyutlandırılır. Kısılmış tork sınırı kalkış torkundan büyükse tasarım torkunu o belirler. Köşe sıcaklığının üstünde gücün düz bir çizgi boyunca düştüğü varsayılır. Bu düşüşün katsayısı k, PT6A-66 ve -67 serisinin on bir modelinden bulundu (EASA TCDS IM.E.008, PDF s. 8, 10, 15). Yüksekteki bir pistte güç, hava basıncıyla aynı oranda düşer (Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF s. 32–34).;This section shows whether the engine is enough for the aircraft on a hot day. The table gives the power the engine has on the hottest day and the allowed range of the reduction. The chosen reduction, the take-off power used and the design torque are given here too. The gearbox is sized for the design torque. If the reduced torque limit is above the take-off torque, it sets the design torque. Above the corner temperature the power is assumed to fall along a straight line. The factor of this drop, k, comes from eleven models of the PT6A-66 and -67 series (EASA TCDS IM.E.008, PDF p. 8, 10, 15). At a high airfield the power falls by the same share as the air pressure (Johnson, NDARC Theoretical Basis and Architecture, NASA, PDF p. 32–34).
+flat_tab_what;Nedir?;What it is
+flat_tab_plot;Güç ve sıcaklık;Power and temperature
+flat_tab_examples;Gerçek motorlar;Real engines
+flat_tab_summary;Hesap;Calculation
+flat_legend_corner_now;Bugünkü köşe sıcaklığı;Present corner temperature
+flat_rec_why;Önerilen oran, izin verilen en büyük orandır. Tasarım torku böylece en küçük, köşe sıcaklığı en yüksek olur. Ama motorda uçağın istediğinden fazla güç kalmaz. Bu yüzden uçağın istediği güç, kurulum kayıplarını ve yaşlanma payını içermelidir. Bir motor durduğunda gereken fazla güç varsa onu da içermelidir (APR, OEI).;The recommended reduction is the largest one allowed. It gives the lowest design torque and the highest corner temperature. But the engine then has no power beyond what the aircraft needs. The power the aircraft needs must therefore include the installation losses and the margin for ageing. If extra power is needed when one engine fails, it must include that too (APR, OEI).
+flat_rec_capped;Önerilen oran, bu alana girilebilen en büyük orandır (%%%s). Motor o zaman uçağın istediğinden %s kW (%%%s) fazla güç verir. Tasarım torku da izin verilen en küçük değerinde olur.;The recommended reduction is the largest one this field accepts (%s %%). The engine then gives %s kW (%s %%) more than the aircraft needs. The design torque is at its lowest allowed value.
+flat_rec_capped_bare;Önerilen oran, bu alana girilebilen en büyük orandır (%%%s).;The recommended reduction is the largest one this field accepts (%s %%).
+flat_apply_tip_capped;Önerilen kısma oranını alanına yazar. %s Alana kendi oranını da yazabilirsin.;Writes the recommended reduction into its field. %s You can also type a reduction of your own.
+flat_banner_extrapolated;%s değeri ölçülmüş veriye dayanmaz. Uygulama onu, çizgiyi köşenin altına uzatarak buldu.;The value %s does not rest on measured data. The app found it by extending the line below the corner.
+flat_fix_engine;%s: daha güçlü bir motor seç.;%s: choose a more powerful engine.
+flat_status_no_engine;Motorun kalkış gücü girilmedi;The take-off power of the engine is not given
+flat_none_insufficient;yok. En küçük oran en büyüğünü aşıyor, yani hiçbir oran bu isteği karşılamıyor. Uçağın istediği gücü azalt, en çok %s kW olabilir. Ya da daha serin bir en sıcak gün gir veya daha güçlü bir motor seç.;none. The smallest reduction is above the largest one, so no reduction meets this request. Reduce the power the aircraft needs to at most %s kW. Or enter a cooler hottest day or choose a more powerful engine.
+flat_banner_above_input;Bu girdilerle uygun bir kısma oranı yok. Gücü en sıcak günde korumak için en az %%%s kısmak gerekir. Bu alana ise en çok %%%s girilebilir.;No reduction fits these inputs. To hold the power on the hottest day it must be reduced by at least %s %%. But this field accepts at most %s %%.
+flat_banner_insufficient_high;Motor bu uçağa yetmiyor. %s gününde ve %s m irtifadaki bir pistte en çok %s kW verebilir. Uçak ise %s kW istiyor.;The engine is not enough for this aircraft. On a day of %s and at an airfield of %s m it gives at most %s kW. But the aircraft needs %s kW.

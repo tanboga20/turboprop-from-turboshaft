@@ -1,0 +1,24 @@
+id;tr;en
+src_app_catalog;uygulamanın düzen listesi;the list of arrangements in the app
+src_app_calc;uygulamanın hesabı;calculation of the app
+src_step;%d. adım;step %d
+src_step_other;başka bir adım;another step
+src_step_this;bu adım;this step
+src_not_given;(verilmedi);(not given)
+src_none;girilmedi;not entered
+src_user;kullanıcı;user
+src_default;varsayılan;default
+src_library;kütüphane:;library:
+src_script;betik;script
+src_computed;hesap;calculated
+src_example;örnek:;example:
+src_recommended;öneri;recommended
+src_earlier;önceki sürümün değeri;value of the earlier version
+src_without;bu değer olmadan devam etme kararı;decision to go on without this value
+src_estimated;uygulamanın tahminini kullanma kararı;decision to use the estimate of the app
+src_l10_usual;"varsayım: bir motor üreticisinin 1978’de olağan saydığı ömür (NASA CR-135192, PDF s. 158)";"assumption: the life an engine maker called usual in 1978 (NASA CR-135192, PDF p. 158)"
+src_agb;aksesuar dişli kutusundan;from the accessory gearbox
+src_agb_push;", mile %d N·m ek moment (sınır yükünde %d N·m)";", %d N·m more moment on the shaft (%d N·m at limit load)"
+src_agb_before;", önceki değer %g mm: %s";", value before %g mm: %s"
+src_word_parameter;girdi:;input:
+src_word_trace;hesaptan:;from the calculation:

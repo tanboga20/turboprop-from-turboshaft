@@ -1,0 +1,18 @@
+id;tr;en
+group_advanced;İleri analiz;Advanced analysis
+tool_advanced_toothfea_title;Diş dibi gerilmesi (FEA);Tooth root stress (FEA)
+tool_advanced_toothfea_summary;Bir dişin dibindeki gerilmeyi iki yolla bulur: ISO 6336-3 formülüyle ve sonlu eleman analiziyle (FEA). İki sonucu yan yana gösterir.;Finds the stress at the root of a tooth in two ways: by the formula of ISO 6336-3 and by finite element analysis (FEA). It shows the two results side by side.
+tool_advanced_toothfea_keywords;diş dibi, sonlu eleman, FEA, gerilme, eğilme, çentik, ağ, ISO 6336-3, PDE Toolbox;tooth root, finite element, FEA, stress, bending, notch, mesh, ISO 6336-3, PDE Toolbox
+tool_advanced_carrierfea_title;Planet taşıyıcı (FEA);Planet carrier (FEA)
+tool_advanced_carrierfea_summary;Planet taşıyıcının tork altında ne kadar esnediğini hesaplar. Esneme planetlerin pimlerini eğer. Sayfa bunun dişlerdeki yükü ne kadar etkilediğini gösterir.;Calculates how much the planet carrier gives under torque. This tilts the pins of the planets. The page shows how much it affects the load on the teeth.
+tool_advanced_carrierfea_keywords;taşıyıcı, planet, pim, direk, eğiklik, esneme, burulma, rijitlik, helis düzeltmesi, sonlu eleman, FEA, yük dağılımı, PDE Toolbox;carrier, planet, pin, post, tilt, wind-up, twist, stiffness, helix correction, finite element, FEA, load distribution, PDE Toolbox
+tool_advanced_housingfea_title;Gövde (FEA);Housing (FEA)
+tool_advanced_housingfea_summary;Gövdenin yük altında ne kadar esnediğini hesaplar. Rulman yuvalarının rijitliğini, dişlilere verdiği eğikliği, gerilmesini ve doğal frekanslarını gösterir.;Calculates how much the housing gives under load. It shows the stiffness of the bearing seats, the tilt it gives the gears, its stress and its natural frequencies.
+tool_advanced_housingfea_keywords;gövde, yuva, rijitlik, eğiklik, gerilme, doğal frekans, mod, titreşim, döküm, sonlu eleman, FEA;housing, seat, stiffness, tilt, stress, natural frequency, mode, vibration, casting, finite element, FEA
+tool_advanced_housingtherm_title;Gövdenin ısıl şekil değiştirmesi;Thermal deformation of the housing
+tool_advanced_housingtherm_summary;Isınan gövdenin rulman yuvalarını ve milleri ne kadar kaydırdığını hesaplar (sonlu eleman analizi).;Calculates how far the warm housing moves the bearing seats and the shafts (finite element analysis).
+tool_advanced_housingtherm_keywords;gövde, sıcaklık, genleşme, çarpılma, eksen aralığı, yuva, ovallik, sonlu elemanlar, FEA;housing, temperature, thermal, expansion, distortion, centre distance, seat, ovality, finite elements, FEA
+tool_advanced_torsion_title;Burulma dinamiği;Torsional dynamics
+tool_advanced_torsion_summary;Türbinden pervaneye giden millerin ve dişlilerin burulma titreşimini hesaplar. Rezonansa ne kadar uzak olduklarını gösterir. Türbin aniden durursa ya da tork birden artarsa ne olacağını da hesaplar.;Calculates the torsional vibration of the shafts and gears from the turbine to the propeller. It shows how far they are from resonance. It also calculates what happens if the turbine stops suddenly or the torque rises at once.
+tool_advanced_torsion_keywords;burulma, titreşim, doğal frekans, mod, rezonans, uyarma, uyarı frekansı, Campbell, atalet, rijitlik, ani duruş, tork basamağı, ani tork artışı, Simscape Driveline;torsion, vibration, natural frequency, mode, resonance, excitation, Campbell, inertia, stiffness, sudden stop, torque step, torque rise, Simscape Driveline
+advanced_toolbox_missing;%s gerekir, ama bu bilgisayarda kurulu değil ya da lisansı yok.;%s is required, but it is not installed on this computer or has no licence.

@@ -1,0 +1,2 @@
+ANSYS çözümü bitirdi ama tablo yazılamadı. Nedeni yukarıda.
+ANSYS'in sonuçları sonuc klasöründeki pal_dugum.csv ve pal_apdl.csv dosyalarında duruyor.

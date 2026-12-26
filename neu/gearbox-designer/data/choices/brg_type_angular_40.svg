@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.force{fill:none;stroke:#c25b12;stroke-width:2.4}.forcetip{fill:#c25b12;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut2" d="M40 3H120V14H40Z"/>
+<path class="h2" d="M40 3H120V14H40Z"/>
+<rect class="body" x="14" y="70" width="132" height="36"/>
+<path class="cut" d="M59 70L57 68L57 47.5L64.34 47.5A16.6 16.6 0 0 0 88.6 56.2L103 56.2L103 68L101 70Z"/>
+<path class="h1" d="M59 70L57 68L57 47.5L64.34 47.5A16.6 16.6 0 0 0 88.6 56.2L103 56.2L103 68L101 70Z"/>
+<path class="cut" d="M59 14L57 16L57 27.8L71.4 27.8A16.6 16.6 0 0 1 95.66 36.5L103 36.5L103 16L101 14Z"/>
+<path class="h1" d="M59 14L57 16L57 27.8L71.4 27.8A16.6 16.6 0 0 1 95.66 36.5L103 36.5L103 16L101 14Z"/>
+<circle class="key" cx="80" cy="42" r="16"/>
+<path class="markthin" d="M96.07 22.85L39.72 90"/>
+<path class="axis" d="M6 90L154 90"/>
+<path class="force" d="M80 99L80 79"/>
+<path class="forcetip" d="M80 73.5L83.12 80L76.88 80Z"/>
+<path class="force" d="M108 81L131.5 81"/>
+<path class="forcetip" d="M137 81L130.5 84.12L130.5 77.88Z"/>
+</svg>

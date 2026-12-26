@@ -1,0 +1,34 @@
+id;tr;en
+drwcheck_preview;ÖNİZLEME · CATIA paftası değildir;PREVIEW · not the CATIA drawing
+drwcheck_views;Görünüşler;Views
+drwcheck_dims;Ölçüler;Dimensions
+drwcheck_dim;%s ölçüsünün değeri;Value of the dimension %s
+drwcheck_fits;Ölçülerin ön ve son yazıları;Texts before and after the sizes
+drwcheck_texts;Paftadaki yazılar;Texts on the sheet
+drwcheck_frames;Tolerans çerçeveleri;Tolerance frames
+drwcheck_line;Çizgi sayısı;Number of lines
+drwcheck_circle;Daire sayısı;Number of circles
+drwcheck_arc;Yay sayısı;Number of arcs
+drwcheck_pdf;Paftanın PDF dosyası;PDF file of the sheet
+drwcheck_dxf;Paftanın DXF dosyası;DXF file of the sheet
+drwcheck_missing;CATIA paftasında yok: %s.;Missing from the CATIA drawing: %s.
+drwcheck_extra;CATIA paftasında var, planda yok: %s.;In the CATIA drawing but not in the plan: %s.
+drwcheck_more;%s ve %s tane daha;%s and %s more
+drwcheck_section_lost;%s kesiti kurulamadı, yerine yan görünüş kondu.;The section %s could not be made, a side view stands in its place.
+drwcheck_scale;%s görünüşünün ölçeği %s, planlanan %s.;The scale of the view %s is %s, planned %s.
+drwcheck_dims_off;Değeri plandan farklı ya da okunamayan ölçüler var: %s.;The value of these dimensions differs from the plan or cannot be read: %s.
+drwcheck_dim_off;Plandan farkı %s mm, sınır %s mm.;It differs from the plan by %s mm, the limit is %s mm.
+drwcheck_fit_missing;%s: geçme yazısı eksik, “%s” olmalı.;%s: the text of the fit is missing, it must read “%s”.
+drwcheck_reads;%s: “%s” yazıyor, “%s” olmalı.;%s: it reads “%s” and must read “%s”.
+drwcheck_fallback;CATIA kendi tolerans çerçevesini kuramadı, yerine çizilmiş çerçeve kondu: %s.;CATIA could not make its own tolerance frame, a drawn one stands in its place: %s.
+drwcheck_count;CATIA paftasında %s tane var, planlanan %s.;The CATIA drawing has %s, planned %s.
+drwcheck_no_file;%s dosyası oluşmadı.;The file %s was not written.
+drwcheck_empty_file;%s dosyası boş ya da boyutu okunamadı.;The file %s is empty or its size cannot be read.
+drwcheck_kept_file;%s zaten vardı ve üzerine yazılmadı. Eski bir çalışmadan kalmış olabilir.;%s was already there and was not written over. It may come from an earlier run.
+drwcheck_place_border;çerçeve çizgisi;sheet border
+drwcheck_place_title;antet;title block
+drwcheck_place_gdt;tolerans çerçevesi;tolerance frame
+drwcheck_place_note;not ya da işaret;note or sign
+drwcheck_place_table;çizelge;table
+drwcheck_place_balloon;balon;balloon
+drwcheck_place_leader;gösterme çizgisi;leader

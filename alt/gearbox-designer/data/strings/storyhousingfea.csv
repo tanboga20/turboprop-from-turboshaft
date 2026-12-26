@@ -1,0 +1,80 @@
+id;tr;en
+storyhousingfea_part;Gövde;The housing
+storyhousingfea_purpose_1;Gövde millerin rulmanlarını yerinde tutar. Yük altında gövde biraz esner ve miller eğik durur. Eğik duran bir milin dişlileri birbirine yalnız bir kenarından değer.;The housing holds the bearings of the shafts in place. Under load it gives a little, and the shafts stand at an angle. The gears of such a shaft touch each other at one edge only.
+storyhousingfea_purpose_2;Bu rapor üç soruyu yanıtlar. Gövde dişleri ne kadar eğer? Gövdenin malzemesi bu yüke dayanır mı? Gövde, pervanenin ya da motorun titreşimiyle birlikte sallanır mı?;This report answers three questions. How much does the housing tilt the teeth? Does its material bear this load? Does the housing shake along with the propeller or the engine?
+storyhousingfea_name_tilt;dişlerin eğikliği;the tilt of the teeth
+storyhousingfea_name_yield;gövdenin akması;the yielding of the housing
+storyhousingfea_name_rupture;gövdenin kırılması;the breaking of the housing
+storyhousingfea_name_fatigue;gövdenin yorulması;the fatigue of the housing
+storyhousingfea_name_resonance;titreşim frekansının uyarıya uzaklığı;the distance of the vibration from an excitation
+storyhousingfea_name_teeth;gövdenin eğdiği dişlerin emniyeti;the safety of the teeth the housing tilts
+storyhousingfea_name_coupling;bombeli kamanın eğikliği;the tilt of the crowned spline
+storyhousingfea_name_mesh;analizin inceliği;the fineness of the analysis
+storyhousingfea_1_title;Gövdenin modeli;The model of the housing
+storyhousingfea_1_text;Gövde sonlu eleman analiziyle incelenir (FEA). Döküm gövde küçük parçalara bölünür ve her parçanın ne kadar yer değiştirdiği hesaplanır. Model %s noktadan oluşur. Gövdenin kütlesi %s kg’dır.;The housing is studied with finite element analysis (FEA). The casting is divided into small pieces, and the movement of each is calculated. The model has %s points. The mass of the housing is %s kg.
+storyhousingfea_1_mesh;Sonucun parçaların büyüklüğüne bağlı olmaması gerekir. Daha büyük parçalarla yapılan ikinci analiz en çok yüzde %s farklı çıktı.;The result must not depend on the size of the pieces. A second analysis with larger pieces differs by at most %s per cent.
+storyhousingfea_2_title;Rulman yuvaları ne kadar kayar?;How far the bearing seats move
+storyhousingfea_2_text;Rulmanların kuvvetleri yuvalara uygulanır. En çok kayan yuva şudur: %s, %s µm. Bütün yuvaların kayması ve eğikliği sonuç tablosundadır.;The forces of the bearings act on their seats. The seat that moves most is this one: %s, %s µm. The table of results has the movement and the tilt of every seat.
+storyhousingfea_3_title;Kayan yuvalar dişleri ne kadar eğer?;How much the moving seats tilt the teeth
+storyhousingfea_3_text;Yuvalar farklı kayınca mil eğilir ve dişler birbirine eğik değer. Yük, dişin bir kenarında toplanır. Genişlik boyunca yük dağılımı katsayısı (K_Hβ,g) bunun etkisidir. Gövde hiç esnemeseydi bu katsayı 1 olurdu.;When the seats move by different amounts, the shaft tilts and the teeth meet at an angle. The load gathers at one edge of the tooth. The load distribution factor (K_Hβ,g) is the effect of this. If the housing did not give at all, the factor would be 1.
+storyhousingfea_3_share;Dişler, yükün bir kenara toplanmasını bir yere kadar kaldırır. Bu yer, emniyet katsayısının tam istenen değere indiği KHβ değeridir. En çok zorlanan diş çifti bunun şu kadarını kullanır.;The teeth can bear a load that gathers at one edge up to a point. That point is the KHβ at which the safety factor is exactly the one asked for. The pair that suffers most uses this much of it.
+storyhousingfea_4_title;Malzeme dayanır mı?;Does the material bear it
+storyhousingfea_4_text;Analiz gövdedeki en büyük gerilmeyi bulur. Döküm duvarı çizimden biraz ince çıkabilir. Hesap, toleransın izin verdiği en ince duvarın gerilmesini kullanır. Dökümün dayanımı parçadan parçaya değişir. Bu yüzden dayanım, döküm katsayısına (C_f) bölünür. Akmaya karşı emniyet katsayısı, kalan dayanımın bu gerilmeye oranıdır.;The analysis finds the largest stress in the housing. A cast wall can come out a little thinner than drawn. The calculation takes the stress of the thinnest wall the tolerance allows. The strength of a casting varies from one to the next, so it is divided by the casting factor (C_f). The safety factor against yielding is the remaining strength over this stress.
+storyhousingfea_4_rupture;Kırılmaya karşı hesap, yükün 1,5 katıyla yapılır (14 CFR 25.303). Dayanım olarak bu kez çekme dayanımı (R_m) alınır.;Against breaking, the calculation takes 1.5 times the load (14 CFR 25.303). The strength is now the tensile strength (R_m).
+storyhousingfea_4_fatigue;Yük her uçuşta bir kez sıfırdan en büyük değerine çıkar. Gerilme genliği bu yüzden en büyük gerilmenin yarısıdır. Yorulmaya karşı emniyet katsayısı, dökümün dayandığı genliğin (σ_A) bu yarıya oranıdır.;The load rises from zero to its peak once a flight. The stress amplitude is therefore half of the largest stress. The safety factor against fatigue is the amplitude the casting bears (σ_A) over this half.
+storyhousingfea_5_title;Gövde titreşir mi?;Does the housing vibrate
+storyhousingfea_5_text;Her cismin kendiliğinden titreştiği belirli frekansları vardır. Bir kuvvet bu frekanslardan birinde yinelenirse titreşim çok büyür (rezonans). Birbirine en yakın çift şudur: gövdenin %s. doğal frekansı ve %s. Aradaki uzaklık yüzde olarak aşağıdadır.;Every body vibrates by itself at certain frequencies. If a force repeats at one of them, the vibration grows very large (resonance). The closest pair is this: natural frequency %s of the housing and the %s. The distance between them is given below in per cent.
+storyhousingfea_margin;iki frekans arasındaki uzaklık;distance between the two frequencies
+storyhousingfea_mesh_pass;Daha küçük parçalar sonucu değiştirmiyor. Analizin sonucu güvenilirdir.;Smaller pieces do not change the result. The result of the analysis is reliable.
+storyhousingfea_mesh_finding;Sonuç, parçaların büyüklüğüne göre hâlâ değişiyor. Bu yüzden kesin sayılmaz.;The result still changes with the size of the pieces. It is therefore not final.
+storyhousingfea_mesh_next;Eleman boyunu küçült ve yeniden hesapla. Hesap daha uzun sürer.;Reduce the element size and calculate again. The calculation then takes longer.
+storyhousingfea_tilt_pass;Gövde dişleri eğer, ama dişler bu yük dağılımını kaldırır.;The housing tilts the teeth, but the teeth can bear this load distribution.
+storyhousingfea_tilt_finding;Gövde dişleri kaldırabileceklerinden fazla eğer. Yük dişin bir kenarında toplanır. Dişler o kenardan erken yorulur.;The housing tilts the teeth by more than they can bear. The load gathers at one edge of the tooth. The teeth tire early at that edge.
+storyhousingfea_tilt_next;Planetli bir tasarımda “Gövde ve planetler” sayfası uygun kaplini, pimi ve bombeyi bulur. İki mil arasındaki dişler, eğikliği karşılayacak kadar eğik taşlanabilir (helis düzeltmesi). Kaburgalar da eğikliği azaltır.;For a design with planets the page “Housing and planets” finds the coupling, the pin and the crown. The teeth between two shafts can be ground with a slant that makes up for the tilt (a helix correction). Ribs make the tilt smaller too.
+storyhousingfea_teeth_pass;Dişler eğikliğe göre düzeltilerek taşlanırsa gereken emniyeti korur.;If the teeth are ground with a correction for the tilt, they keep the safety they need.
+storyhousingfea_teeth_finding;Dişler eğikliğe göre düzeltilse bile gereken emniyetin altında kalır. Diş yüzeyi ya da diş dibi, istenen ömürden önce yorulabilir.;Even with a correction for the tilt, the teeth stay below the safety they need. The flank or the root of a tooth can tire before the life asked for.
+storyhousingfea_teeth_next;Önce gövdeyi sertleştir. Yetmezse dişleri genişlet. Geniş dişte yük daha geniş bir yüzeye yayılır.;Stiffen the housing first. If that is not enough, make the teeth wider. In a wider tooth the load spreads over more surface.
+storyhousingfea_coupling_pass;Bombeli kama, gövdenin yol açtığı eğikliği karşılar.;The crowned spline takes the tilt that comes from the housing.
+storyhousingfea_coupling_finding;Bombeli kama, izin verilenden fazla eğilir. Yük kama dişlerinin ucuna toplanır ve dişler çabuk aşınır.;The crowned spline tilts by more than it may. The load gathers at the ends of the spline teeth, and they wear quickly.
+storyhousingfea_coupling_next;Burundaki kaburgaları uzat ya da burnun duvarını kalınlaştır.;Make the ribs of the nose longer or its wall thicker.
+storyhousingfea_yield_pass;Bu hesaba göre gövde bu yükte kalıcı olarak şekil değiştirmez.;By this calculation the housing does not deform for good under this load.
+storyhousingfea_yield_finding;Gövdenin en zorlanan yeri kalıcı olarak şekil değiştirebilir. Rulman yuvaları kayarsa dişliler artık düzgün kavramaz.;The most stressed place of the housing can deform for good. If the bearing seats shift, the gears no longer mesh properly.
+storyhousingfea_yield_next;Duvar kalınlığını artır ya da en zorlanan yere kaburga ekle.;Raise the wall thickness or add a rib at the most stressed place.
+storyhousingfea_rupture_pass;Bu hesaba göre gövde, yükün 1,5 katında bile kırılmaz.;By this calculation the housing does not break even at 1.5 times the load.
+storyhousingfea_rupture_finding;Yük 1,5 katına çıkarsa gövde en zorlanan yerinden kırılabilir. Kırık bir gövde milleri ve pervaneyi yerinde tutamaz.;If the load grows to 1.5 times, the housing can break at its most stressed place. A broken housing cannot hold the shafts and the propeller in place.
+storyhousingfea_rupture_next;Gövdenin en zorlanan bölgesini kalınlaştır. “Gövde ve planetler” sayfası en hafif gövdeyi kendisi arar.;Make the most stressed zone of the housing thicker. The page “Housing and planets” looks for the lightest housing itself.
+storyhousingfea_fatigue_pass;Bu hesaba göre gövde, her uçuşta yinelenen yükten yorulmaz.;By this calculation the housing does not tire from the load that repeats with every flight.
+storyhousingfea_fatigue_finding;Gövdenin en zorlanan yerinde zamanla çatlak başlayabilir. Yük her uçuşta yinelendikçe çatlak büyür.;A crack can start in time at the most stressed place of the housing. It grows as the load repeats with every flight.
+storyhousingfea_fatigue_next;Gövdenin en zorlanan bölgesini kalınlaştır. “Gövde ve planetler” sayfası en hafif gövdeyi kendisi arar.;Make the most stressed zone of the housing thicker. The page “Housing and planets” looks for the lightest housing itself.
+storyhousingfea_resonance_pass;Gövdenin doğal frekansları, pervanenin ve motorun uyarılarından yeterince uzaktır.;The natural frequencies of the housing are far enough from the excitations of the propeller and the engine.
+storyhousingfea_resonance_finding;Gövdenin bir doğal frekansı, bir uyarıya çok yakındır. Titreşim büyür, gövde yorulur ve cıvatalar gevşer.;A natural frequency of the housing is too close to an excitation. The vibration grows, the housing tires and bolts work loose.
+storyhousingfea_resonance_next;Duvar kalınlığını değiştir ya da gövdenin bağlantısını sertleştir. İkisi de doğal frekansı kaydırır.;Change the wall thickness or stiffen the mounting of the housing. Either shifts the natural frequency.
+storyhousingfea_resonance_open;Titreşimi için henüz karar yok: bir doğal frekansı bir uyarıya yakın.;There is no verdict on its vibration yet: one natural frequency is near an excitation.
+storyhousingfea_limit_1;Gövdenin motora bağlandığı kenarın hiç oynamadığı varsayılır. Gerçekte bu bağlantı da biraz esner. Bu yüzden gerçek yer değiştirme burada yazandan büyük olabilir.;The edge where the housing joins the engine is assumed not to move at all. In reality this joint gives a little too. The real movement may therefore be larger than the one written here.
+storyhousingfea_limit_2;Rezonansta titreşimin büyüklüğü bu raporda yoktur. Gövdenin ısınınca genleşmesi de yoktur.;The size of the vibration at resonance is not in this report. The expansion of the warm housing is not in it either.
+storyhousingfea_data_seats;Rulman yuvaları;The bearing seats
+storyhousingfea_data_seats_note;Tablo, her rulman yuvasının sertliğini ve yük altında ne kadar kaydığını ve eğildiğini verir.;The table gives the stiffness of every bearing seat and how far it moves and tilts under the load.
+storyhousingfea_data_modes;Doğal frekanslar;The natural frequencies
+storyhousingfea_data_modes_note;Tablo, gövdenin doğal frekanslarını verir. Son üç sütun, her titreşimde kütlenin ne kadarının hangi yönde hareket ettiğini gösterir.;The table gives the natural frequencies of the housing. The last three columns show how much of the mass moves in which direction in each vibration.
+storyhousingfea_data_surface;Gövdenin yüzeyindeki düğümler;Nodes on the surface of the housing
+storyhousingfea_data_surface_note;Tablo, gövdenin çözülen yarısının yüzeyindeki düğümleri verir. Her düğümün yük altındaki kayması ve gerilmesi ile ilk titreşimdeki biçimi yazar.;The table gives the nodes on the surface of the half of the housing that was solved. For each node it has the movement and the stress under load and the shape in the first vibration.
+storyhousingfea_col_seat;Yuva;Seat
+storyhousingfea_col_stiffness;Sertlik;Stiffness
+storyhousingfea_col_moved;Kayma;Movement
+storyhousingfea_col_tilt;Eğiklik;Tilt
+storyhousingfea_col_mode;Sıra;Number
+storyhousingfea_col_frequency;Frekans;Frequency
+storyhousingfea_col_massx;x yönünde hareket eden kütle;Mass moving in x
+storyhousingfea_col_massy;y yönünde hareket eden kütle;Mass moving in y
+storyhousingfea_col_massz;z yönünde hareket eden kütle;Mass moving in z
+storyhousingfea_col_node;Düğüm;Node
+storyhousingfea_col_x;x;x
+storyhousingfea_col_y;y;y
+storyhousingfea_col_z;z;z
+storyhousingfea_col_ux;x yönünde kayma;Movement in x
+storyhousingfea_col_uy;y yönünde kayma;Movement in y
+storyhousingfea_col_uz;z yönünde kayma;Movement in z
+storyhousingfea_col_stress;Eşdeğer gerilme;Equivalent stress
+storyhousingfea_col_sx;İlk titreşimin biçimi x;Shape of the first vibration x
+storyhousingfea_col_sy;İlk titreşimin biçimi y;Shape of the first vibration y
+storyhousingfea_col_sz;İlk titreşimin biçimi z;Shape of the first vibration z

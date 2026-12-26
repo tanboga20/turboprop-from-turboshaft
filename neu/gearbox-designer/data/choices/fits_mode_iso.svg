@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<rect class="body" x="6" y="28" width="148" height="44"/>
+<path class="cut" d="M34 6H126V28H34Z"/>
+<path class="h1" d="M34 6H126V28H34Z"/>
+<path class="cut" d="M34 72H126V94H34Z"/>
+<path class="h1" d="M34 72H126V94H34Z"/>
+<path class="mark" style="stroke-width:3" d="M34 28L126 28"/>
+<path class="mark" style="stroke-width:3" d="M34 72L126 72"/>
+<path class="axis" d="M0 50L160 50"/>
+</svg>

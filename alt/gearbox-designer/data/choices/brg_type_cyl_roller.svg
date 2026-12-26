@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.force{fill:none;stroke:#c25b12;stroke-width:2.4}.forcetip{fill:#c25b12;stroke:none}.marktip{fill:#1b5ca8;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut2" d="M40 3H120V14H40Z"/>
+<path class="h2" d="M40 3H120V14H40Z"/>
+<rect class="body" x="14" y="70" width="132" height="36"/>
+<path class="cut" d="M59 14L57 16V38H65V27H95V38H103V16L101 14Z"/>
+<path class="h1" d="M59 14L57 16V38H65V27H95V38H103V16L101 14Z"/>
+<path class="cut" d="M59 70L57 68V57H103V68L101 70Z"/>
+<path class="h1" d="M59 70L57 68V57H103V68L101 70Z"/>
+<rect class="key" x="65.6" y="27" width="28.8" height="30" rx="2"/>
+<path class="markthin" d="M60 42L100 42"/>
+<path class="axis" d="M6 90L154 90"/>
+<path class="force" d="M80 99L80 79"/>
+<path class="forcetip" d="M80 73.5L83.12 80L76.88 80Z"/>
+<path class="markthin" d="M120 63.5L112 63.5"/>
+<path class="marktip" d="M108 63.5L113 61.1L113 65.9Z"/>
+<path class="markthin" d="M120 63.5L128 63.5"/>
+<path class="marktip" d="M132 63.5L127 65.9L127 61.1Z"/>
+</svg>

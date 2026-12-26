@@ -1,0 +1,5 @@
+Fluent başlamadı. Üç dakika boyunca hiçbir şey yazmadığı için durduruldu.
+Sırayla şunları yap:
+  1. Fluent'i Windows'un Başlat menüsünden aç. Bir hata kutusu çıkarsa sorun Ansys'tedir, önce onu çöz.
+  2. Fluent düzgün açılırsa kapat ve 1_FLUENT.bat dosyasına yeniden çift tıkla.
+  3. Yine başlamazsa bilgisayarı yeniden başlat ve bir kez daha dene.

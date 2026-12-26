@@ -1,0 +1,4 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+calc_bolt_page;calc.bolt;calc_default;page_compute,headline,in.FA_N;Hesaplanmış sayfa.;The page computed.
+calc_bolt_checks;calc.bolt;calc_default;page_panel_scope,page_checks;Kontroller.;The checks.
+calc_bolt_m16;calc.bolt;m16;in.thread,headline;Örnek.;The example.

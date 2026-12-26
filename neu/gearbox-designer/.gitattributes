@@ -1,0 +1,7 @@
+data/fea/** -text
+tests/fixtures/** -text
+data/simscape/*.slx -text
+data/terms.csv merge=union
+*.sh text eol=lf
+# a start file of Windows needs both characters at the end of a line
+*.bat text eol=crlf

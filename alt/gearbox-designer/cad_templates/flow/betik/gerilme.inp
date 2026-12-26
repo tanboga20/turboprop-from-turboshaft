@@ -1,0 +1,112 @@
+! ------------------------------------------------------------------------------------------------------
+! gerilme.inp - stress and natural frequencies of one turning propeller blade, started by 3_PAL_GERILME.bat
+! ANSYS Mechanical APDL. Lengths in m, forces in N, stresses in Pa. Axes: x along the blade from the shaft
+! axis outwards, z along the shaft with the air; the blade turns towards +y.
+! ------------------------------------------------------------------------------------------------------
+/OUTPUT,cozum,txt                     ! what ANSYS writes from here on goes to calisma\cozum.txt
+/NERR,5,99999999                      ! many warnings of one kind do not stop the run
+/PREP7
+/INPUT,'..\veri\pal_ag','inp'         ! materials, nodes, blocks; HELD names the nodes on the face of the root
+/INPUT,'hava','inp'                   ! the force of the air on the nodes, and W_PROP, the speed in rad/s
+
+! ---- the root: it cannot move along the blade nor turn, but it may grow thinner or thicker.
+!      A face held in every direction shows a stress at its edge that no real hub makes.
+LOCAL,11,1,R_ROOT,0,0,0,0,90          ! round the axis of the blade: x outwards, y round, z along the blade
+CMSEL,S,HELD
+NROTAT,ALL
+D,ALL,UY,0
+D,ALL,UZ,0
+ALLSEL
+CSYS,0
+FINISH
+
+! ---- the steady state: centrifugal force and air, on the shape the blade takes under them
+/SOLU
+ANTYPE,STATIC
+NLGEOM,ON                             ! the tension makes the blade stiffer and pulls it straight
+OMEGA,0,0,W_PROP
+KBC,0
+AUTOTS,ON
+NSUBST,5,100,2
+RESCONTROL,DEFINE,LAST,LAST           ! the frequencies go on from here
+OUTRES,ALL,LAST
+SOLVE
+*GET,DONE,ACTIVE,0,SOLU,CNVG
+*GET,B_MASS,ELEM,0,MTOT,X
+FINISH
+
+/POST1
+SET,LAST
+/GRAPHICS,FULL                        ! average the stress over all blocks at a node
+*GET,REV,ACTIVE,0,REV
+*GET,N_NODE,NODE,0,COUNT
+*GET,N_ELEM,ELEM,0,COUNT
+*GET,N_MAX,NODE,0,NUM,MAX
+CMSEL,S,HELD                          ! what the root carries, about the middle of its face
+ESLN,S
+SPOINT,0,R_ROOT,0,0
+FSUM
+*GET,R_FX,FSUM,0,ITEM,FX
+*GET,R_FY,FSUM,0,ITEM,FY
+*GET,R_FZ,FSUM,0,ITEM,FZ
+*GET,R_MX,FSUM,0,ITEM,MX
+*GET,R_MY,FSUM,0,ITEM,MY
+*GET,R_MZ,FSUM,0,ITEM,MZ
+ALLSEL
+*DIM,T,ARRAY,N_MAX,7
+*VFILL,T(1,1),RAMP,1,1
+*VGET,T(1,2),NODE,1,U,X
+*VGET,T(1,3),NODE,1,U,Y
+*VGET,T(1,4),NODE,1,U,Z
+ESEL,U,MAT,,2                         ! without the foam: it hardly carries
+NSLE,S
+*VGET,T(1,5),NODE,1,S,X               ! along the blade
+*VGET,T(1,6),NODE,1,S,EQV             ! von Mises
+*VGET,T(1,7),NODE,1,S,1               ! largest principal stress
+ALLSEL
+*CFOPEN,'..\sonuc\pal_dugum','csv'
+*VWRITE
+node,ux_m,uy_m,uz_m,sx_Pa,seqv_Pa,s1_Pa
+*VWRITE,T(1,1),T(1,2),T(1,3),T(1,4),T(1,5),T(1,6),T(1,7)
+(F9.0,6(',',E15.7))
+*CFCLOS
+*CFOPEN,'..\sonuc\pal_apdl','csv'       ! now, because the next step forgets these numbers
+*VWRITE,REV,N_NODE,N_ELEM
+('ansys',3(',',F12.2))
+*VWRITE,DONE,B_MASS
+('done',2(',',E15.7))
+*VWRITE,R_FX,R_FY,R_FZ,R_MX,R_MY,R_MZ
+('root',6(',',E15.7))
+*CFCLOS
+FINISH
+
+! ---- the natural frequencies of the blade as it turns, bent and under tension
+/SOLU
+ANTYPE,STATIC,RESTART,,,PERTURB
+PERTURB,MODAL
+SOLVE,ELFORM
+MODOPT,LANB,6
+MXPAND,6
+SOLVE
+FINISH
+
+/POST1
+FILE,,rstp                            ! the frequencies stand in a file of their own
+*DIM,F,ARRAY,6,9                      ! for each: frequency, movement of the four nodes at the tip
+*DO,I,1,6
+  SET,1,I
+  *GET,F(I,1),MODE,I,FREQ
+  *DO,J,1,4
+    *GET,F(I,2*J),NODE,TIP_%J%,U,Y
+    *GET,F(I,2*J+1),NODE,TIP_%J%,U,Z
+  *ENDDO
+*ENDDO
+FINISH
+
+*CFOPEN,'..\sonuc\pal_apdl','csv',,APPEND
+*VWRITE,F(1,1),F(1,2),F(1,3),F(1,4),F(1,5),F(1,6),F(1,7),F(1,8),F(1,9)
+('mode',9(',',E15.7))
+*VWRITE
+end,1
+*CFCLOS
+/EXIT,NOSAVE

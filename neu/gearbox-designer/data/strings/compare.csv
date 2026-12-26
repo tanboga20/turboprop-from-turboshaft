@@ -1,0 +1,4 @@
+id;tr;en
+compare_measured;Ölçümle karşılaştırma;Compared with a measurement
+compare_own_model;Başka bir programın kendi modeli;Another program's own model
+compare_same_inputs;Aynı girdilerle başka bir çözücü;Another solver with the same inputs

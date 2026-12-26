@@ -1,0 +1,45 @@
+id;tr;en
+export_need_compute;Henüz bir sonuç yok. Önce Hesapla düğmesine bas.;There is no result yet. First press Calculate.
+export_need_fresh;Girdiler değişti, ekrandaki sonuç eski girdilere ait. Önce Hesapla düğmesine yeniden bas.;The inputs have changed, and the result on screen belongs to the old ones. First press Calculate again.
+export_tip_copy;Ana sonucu, özeti ve sonuç satırlarını panoya kopyalar. Onları bir hesap tablosuna ya da bir belgeye yapıştırabilirsin. Sütunların arasında sekme karakteri vardır.;Copies the main result, the summary and the result rows to the clipboard. You can paste them into a spreadsheet or a document. The columns are separated by tabs.
+export_tip_pdf_report;Raporu PDF olarak yazar (report/report.pdf). Bunun için Microsoft Edge kullanılır. HTML rapor da yazılır ve klasörde kalır (report/index.html).;Writes the report as a PDF (report/report.pdf). It uses Microsoft Edge for this. The HTML report is written too and stays in the folder (report/index.html).
+export_copied;Sonuç panoya kopyalandı.;The result was copied to the clipboard.
+export_written;Yazıldı: %s;Written: %s
+export_write_failed;%s yazılamadı. Bu klasöre yazma iznin olmayabilir ya da dosya başka bir programda açık olabilir. Başka bir klasör seç ya da dosyayı kapatıp yeniden dene.;%s could not be written. You may not be allowed to write to this folder, or the file may be open in another program. Choose another folder, or close the file and try again.
+export_error;Dosya yazılırken beklenmeyen bir hata oldu: %s;An unexpected error occurred while the file was written: %s
+export_pdf_no_edge;PDF yazılamadı, çünkü bu bilgisayarda Microsoft Edge bulunamadı. Sayfa HTML olarak yazıldı: %s. Onu bir tarayıcıda aç ve PDF olarak yazdır.;The PDF could not be written, because Microsoft Edge was not found on this computer. The page was written as HTML: %s. Open it in a browser and print it to PDF.
+export_pdf_timeout;PDF yazılamadı. Microsoft Edge sayfayı kendisine tanınan sürede yazdıramadı ve durduruldu. Sayfa HTML olarak yazıldı: %s. Yeniden dene ya da onu bir tarayıcıda açıp yazdır.;The PDF could not be written. Microsoft Edge did not print the page in the time allowed and was stopped. The page was written as HTML: %s. Try again, or open it in a browser and print it.
+export_pdf_failed;PDF yazılamadı. Microsoft Edge başlatılamadı, PDF üretmedi ya da PDF dosyası yerine konamadı. Sayfa HTML olarak yazıldı: %s. Aynı adlı PDF başka bir programda açıksa onu kapat ve yeniden dene.;The PDF could not be written. Microsoft Edge could not be started, made no PDF, or the PDF file could not be put in place. The page was written as HTML: %s. If a PDF of the same name is open in another program, close it and try again.
+export_pdf_old_kept;Klasördeki %s bu sonuca ait değil. O dosya daha önce yazılmıştı.;The %s in the folder does not belong to this result. That file was written earlier.
+export_copy_failed;Sonuç panoya kopyalanamadı (%s). Başka bir program panoyu kullanıyor olabilir. Biraz sonra yeniden dene.;The result could not be copied to the clipboard (%s). Another program may be using the clipboard. Try again in a moment.
+export_ask_failed;Dosyanın nereye kaydedileceği sorulamadı: %s;The app could not ask where to save the file: %s
+export_default_name;Hesap;Calculation
+export_headline;Ana sonuç;Main result
+export_figures;Çizimler;Drawings
+export_col_input;Girdi;Input
+export_col_symbol;Sembol;Symbol
+export_col_order;Sıra;No.
+export_col_title;Başlık;Title
+export_sheet_summary;Özet;Summary
+export_sheet_inputs;Girdiler;Inputs
+export_sheet_arch;Düzenler;Arrangements
+export_sheet_stages;Kademeler;Stages
+export_sheet_shafts;Miller;Shafts
+export_sheet_bearings;Rulmanlar;Bearings
+export_sheet_mass;Kütle;Mass
+export_sheet_trace;Hesap adımları;Calculation steps
+export_wb_no_design;Henüz bir tasarım hesaplanmadı. Bu sayfa bu yüzden boş.;No design has been calculated yet. This sheet is therefore empty.
+export_wb_none_here;Hesap bu adımlara gelmeden durdu. Bu sayfa bu yüzden boş.;The calculation stopped before it reached these steps. This sheet is therefore empty.
+export_wb_intro;Tasarımın özeti, girdileri, düzenleri, kademeleri, milleri, rulmanları, kütlesi ve hesap adımları ayrı Excel sayfalarına yazılır. Üretim planından Rota, Muayene, Süre ve maliyet sayfaları gelir. Parçaların durumu da ayrı bir sayfadır. Sonucu olan her hesap sayfası da kendi Excel sayfasını alır. Orada girdiler, sonuçlar, kontroller, uyarılar ve kapsam durur. Sayılar sayı hücresidir, onları kendi tablolarında doğrudan kullanabilirsin. Dosya çıktı klasörüne yazılır ve aynı adlı eski dosyanın yerine geçer.;The summary, inputs, arrangements, stages, shafts, bearings, mass and calculation steps of the design go to separate Excel sheets. The production plan gives the sheets Route, Inspection, Time and cost. The status of the parts is a sheet of its own too. Each calculation page with a result gets an Excel sheet of its own too. It holds the inputs, results, checks, warnings and scope. The numbers are number cells, so you can use them directly in your own tables. The file is written to the output folder and replaces an older file of the same name.
+export_wb_write;Çalışma kitabını yaz;Write the workbook
+export_wb_tip_write;Kitabı çıktı klasörüne yazar. Henüz bir klasör seçilmediyse önce onu sorar.;Writes the workbook to the output folder. If no folder is chosen yet, it asks for it first.
+export_wb_contents;Kitapta şunlar olacak:;The workbook will hold:
+export_wb_design;Tasarımın Excel sayfaları: %s.;The Excel sheets of the design: %s.
+export_wb_design_none;Henüz bir tasarım yok, tasarımın Excel sayfaları boş kalır. Doldurmak için “Motor ve görev” sayfasında Hesapla düğmesine bas.;There is no design yet, so the Excel sheets of the design stay empty. To fill them, press Calculate on the “Engine and mission” page.
+export_wb_design_stale;Girdiler değişti, tasarım eski girdilere ait. Kitabı yazmadan önce “Motor ve görev” sayfasında yeniden hesapla.;The inputs have changed, and the design belongs to the old ones. Calculate again on the “Engine and mission” page before you write the workbook.
+export_wb_calcs;Sonucu olan hesap sayfaları: %s.;Calculation pages with a result: %s.
+export_wb_calcs_none;Henüz sonucu olan bir hesap sayfası yok. Bir hesap sayfasında Hesapla düğmesine basarsan onun sonucu da kitaba girer.;No calculation page has a result yet. Once you press Calculate on such a page, its result goes into the workbook too.
+export_wb_nothing;Çalışma kitabına yazılacak bir sonuç yok. Önce bir tasarım hesapla ya da bir hesap sayfasında Hesapla düğmesine bas.;There is no result to write to the workbook. First calculate a design, or press Calculate on a calculation page.
+export_wb_production;Üretim: %s.;Production: %s.
+export_wb_status;Parçaların durumu: her parça için biten ve kalan adımlar.;Status of the parts: the finished steps and those left for each part.
+export_wb_production_note;Bütün üretim planı ayrı bir çalışma kitabında durur. Onu Üretim föyü sayfası yazar.;The whole production plan is in a workbook of its own. The Production sheet page writes it.

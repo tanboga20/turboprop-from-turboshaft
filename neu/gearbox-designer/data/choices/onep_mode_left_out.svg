@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.marktip{fill:#1b5ca8;stroke:none}.airline{fill:none;stroke:#8592a3;stroke-width:1.4}.airtip{fill:#8592a3;stroke:none}.forcedot{fill:#c25b12;stroke:none}.forcehole{fill:#fff;stroke:none}</style>
+<path class="airline" d="M98 20L83 20"/>
+<path class="airtip" d="M78 20L84 17.12L84 22.88Z"/>
+<path class="airline" d="M98 40L83 40"/>
+<path class="airtip" d="M78 40L84 37.12L84 42.88Z"/>
+<path class="airline" d="M98 60L83 60"/>
+<path class="airtip" d="M78 60L84 57.12L84 62.88Z"/>
+<path class="airline" d="M98 80L83 80"/>
+<path class="airtip" d="M78 80L84 77.12L84 82.88Z"/>
+<g transform="rotate(0 30 50)">
+<rect class="cut" x="4" y="38" width="26" height="24" rx="3"/>
+<rect class="body" x="30" y="46" width="22" height="8"/>
+<path class="body" d="M52 45C49 29.0 51 8 54.4 8C57.5 8 58 29.0 57 45Z"/>
+<path class="body" d="M52 55C49 71.0 51 92 54.4 92C57.5 92 58 71.0 57 55Z"/>
+<path class="body" d="M49 43.5H57C66 45 69 48 70 50C69 52 66 55 57 56.5H49Z"/>
+<path class="axis" d="M0 50L76 50"/>
+</g>
+<circle class="thin" cx="128" cy="50" r="27"/>
+<path class="body" d="M130.2 43L131.6 36.5L131.4 27.05L129.6 23L126.4 23L124.6 27.05L124.4 36.5L125.8 43Z"/>
+<path class="body" d="M125.8 57L124.4 63.5L124.6 72.95L126.4 77L129.6 77L131.4 72.95L131.6 63.5L130.2 57Z"/>
+<circle class="body" cx="128" cy="50" r="7.5"/>
+<path class="markthin" d="M109.65 23.79L110.83 22.99L112.06 22.25L113.31 21.57L114.59 20.94L115.91 20.37L117.24 19.86L118.6 19.41L119.97 19.02L121.36 18.7L122.77 18.43L124.18 18.23L125.6 18.09L127.03 18.01L128.46 18L129.89 18.06L131.31 18.17L132.73 18.35L134.14 18.59L135.53 18.9L136.91 19.27L138.28 19.69L139.62 20.18L140.94 20.73L142.23 21.34"/>
+<path class="marktip" d="M146.35 23.79L142.33 18.2L139.96 23.45Z"/>
+<circle class="forcedot" cx="150" cy="50" r="5.2"/>
+<circle class="forcehole" cx="150" cy="50" r="1.87"/>
+<circle class="forcedot" cx="106" cy="50" r="5.2"/>
+<circle class="forcehole" cx="106" cy="50" r="1.87"/>
+</svg>

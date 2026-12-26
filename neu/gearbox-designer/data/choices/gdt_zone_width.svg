@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.thin{fill:none;stroke:#5b6675;stroke-width:.7}.thintip{fill:#5b6675;stroke:none}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.zoneline{fill:none;stroke:#1b5ca8;stroke-width:1.1}.realfill{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}</style>
+<path class="zone" d="M22 88L106 88L137.9 61.9L53.9 61.9Z"/>
+<path class="realfill" d="M24 71L104 71L135.9 44.9L55.9 44.9Z"/>
+<path class="zoneline" d="M22 54L106 54L137.9 27.9L53.9 27.9Z"/>
+<path class="thin" d="M14 71L14 58"/>
+<path class="thintip" d="M14 54L16.4 59L11.6 59Z"/>
+<path class="thin" d="M14 71L14 84"/>
+<path class="thintip" d="M14 88L11.6 83L16.4 83Z"/>
+<path class="thin" d="M9 54L22 54"/>
+<path class="thin" d="M9 88L22 88"/>
+</svg>

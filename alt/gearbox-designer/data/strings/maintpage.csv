@@ -1,0 +1,80 @@
+id;tr;en
+maintpage_intro;Bu sayfa, dişli kutusunun bakımını anlatır: ne yapılır, ne zaman, hangi aletle ve neden. Önce güvenilirliği seç. Kutunun kaç saatte bir açılacağı ondan çıkar. Bütün planı el kitabı olarak kaydedebilirsin.;This page tells how the gearbox is maintained: what is done, when, with which tools and why. Choose the reliability first. The hours after which the box is opened follow from it. You can save the whole plan as a handbook.
+maintpage_no_design;Bakım planı bir tasarımdan çıkar. Önce “Motor ve görev” sayfasında bir tasarım hesapla.;The maintenance plan comes from a design. Calculate a design first on the page “Engine and mission”.
+maintpage_working;Bakım planı hazırlanıyor. İlk seferde yarım dakika sürebilir.;The maintenance plan is being prepared. The first time it can take half a minute.
+maintpage_reliability;Güvenilirlik;Reliability
+maintpage_reliability_tip;Yüz kutudan kaçının büyük bakıma hiçbir rulmanı yorulmadan ulaşacağını sen seçersin. Yüzde arttıkça kutu daha sık açılır. Aralık, havacılıkta yayımlanmış örneklerden gelir.;You choose how many of a hundred gearboxes reach the overhaul without a fatigued bearing. The higher the percentage, the more often the box is opened. The range comes from published examples in aviation.
+maintpage_period_computed;Büyük bakım: %s saatte bir;Overhaul: every %s hours
+maintpage_period_input;Büyük bakım: %s saatte bir (sen yazdın);Overhaul: every %s hours (written by you)
+maintpage_period_open;Büyük bakımın süresi belli değil;The period of the overhaul is not known
+maintpage_pdf;El kitabını yaz (PDF);Write the handbook (PDF)
+maintpage_pdf_tip;Bütün planı bir bakım el kitabı olarak kaydeder: işler, süreler, sınırlar, torklar, arıza arama ve kaynaklar.;Saves the whole plan as a maintenance handbook: jobs, periods, limits, torques, troubleshooting and sources.
+maintpage_xlsx;Excel;Excel
+maintpage_xlsx_tip;Planın bütün tablolarını bir Excel dosyasına yazar.;Writes all tables of the plan into an Excel file.
+maintpage_saved;Kaydedildi: %s;Saved: %s
+maintpage_pdf_no_edge;Microsoft Edge bulunamadı, bu yüzden PDF yapılamadı. El kitabı web sayfası olarak kaydedildi: %s;Microsoft Edge was not found, so no PDF could be made. The handbook was saved as a web page: %s
+maintpage_pdf_timeout;PDF hazırlanırken süre doldu. El kitabı web sayfası olarak kaydedildi: %s. Yeniden dene ya da sayfayı bir tarayıcıdan yazdır.;Making the PDF took too long. The handbook was saved as a web page: %s. Try again, or print the page from a browser.
+maintpage_pdf_failed;PDF yazılamadı. Aynı adlı bir dosya açıksa kapat ve yeniden dene. El kitabı web sayfası olarak kaydedildi: %s;The PDF could not be written. If a file of the same name is open, close it and try again. The handbook was saved as a web page: %s
+maintpage_tab_jobs;İşler;Jobs
+maintpage_tab_period;Neden bu süre?;Why this period?
+maintpage_tab_events;Olaydan sonra;After an event
+maintpage_tab_limits;Ölçüler ve sınırlar;Sizes and limits
+maintpage_tab_settings;Tork ve titreşim;Torque and vibration
+maintpage_tab_open;Bilinmeyenler;Not known
+maintpage_filter_place;Nerede?;Where?
+maintpage_filter_wait;Ne zaman?;When?
+maintpage_place_all;Hepsi;All
+maintpage_place_line;Uçak üzerinde;On the aircraft
+maintpage_place_shop;Atölyede;In the workshop
+maintpage_wait_all;Hepsi;All
+maintpage_wait_hours;Belli bir saatte;After a number of hours
+maintpage_wait_condition;Bir olay olunca;When something happens
+maintpage_wait_none;Aralığı bilinmeyenler;Interval not known
+maintpage_own;Kendi aralığın (saat);Your own interval (hours)
+maintpage_own_tip;Üreticinin ya da işletmenin verdiği aralığı buraya yaz. Tabloda “elle yazıldı” olarak görünür ve projeyle kaydedilir.;Write the interval given by the maker or the operator here. The table shows it as “written in”, and it is saved with the project.
+maintpage_own_keep;Kullan;Use
+maintpage_own_clear;Geri al;Undo
+maintpage_own_kept;Değer kaydedildi. Projeyi kaydedince dosyaya yazılır.;The value is kept. It goes into the file when you save the project.
+maintpage_own_bad;Yazdığın bir süre değil. Sıfırdan büyük bir saat sayısı yaz.;What you wrote is not a time. Write a number of hours above zero.
+maintpage_limit;Kendi sınırın (mm);Your own limit (mm)
+maintpage_limit_bad;Yazdığın bir ölçü değil. Sıfırdan büyük bir sayı yaz.;What you wrote is not a size. Write a number above zero.
+maintpage_no_job;Bu süzgece uyan iş yok. Süzgeci “Hepsi” yap.;No job matches this filter. Set the filter to “All”.
+maintpage_no_limit;Bir satır seç. Sınırın nedeni ve ölçme yöntemi burada yazar.;Choose a row. The reason for the limit and the way to measure appear here.
+maintpage_source;Kaynak: %s;Source: %s
+maintpage_always;her seferinde;every time
+maintpage_events_note;Bir olaydan sonra süre beklenmez, bu adımlar hemen yapılır. Tork ve devir sınırları bu tasarımın kendi hesabından gelir.;After an event no interval is waited for. These steps are due at once. The limits of torque and speed come from the calculation of this design.
+maintpage_first_note;Hangi parça önce sınırına gelir? Olaydaki tork ya da devir bu değeri geçtiyse o parça değişir.;Which part reaches its limit first? If the torque or speed of the event was above this value, that part is replaced.
+maintpage_at;%%%s (%s %s);%s %% (%s %s)
+maintpage_col_at;Sınırı;Its limit
+maintpage_col_cause;Ne olur?;What happens?
+maintpage_limits_note;Ölçülen değer sınırı geçtiyse parça değişir. Bir satır seçince nedenini görürsün. Uygulamanın hesaplamadığı bir sınırı kendin yazabilirsin.;If the measured value is beyond the limit, the part is replaced. Choose a row to see why. You can write in a limit the app does not calculate.
+maintpage_torques_note;Cıvata torku “Cıvatalı bağlantı ve sıkma torku” sayfasından gelir. O sayfada hesap yoksa varsayılan değerler kullanılır.;The torque of the bolts comes from the page “Bolted joint and tightening torque”. Without a calculation there, the default values are used.
+maintpage_lines_note;Titreşim ölçümünde büyüyen çizginin frekansını bu tabloda bul. Satır hangi parçaya bakacağını söyler.;Find the frequency of the line that has grown in a vibration measurement. The row says which part to look at.
+maintpage_open_note;Uygulama kaynağı olmayan bir sayı yazmaz. Bu noktalar bu yüzden açık kaldı.;The app writes no number without a source. That is why these points are open.
+maintpage_col_no;No;No.
+maintpage_col_title;İş;Job
+maintpage_col_place;Nerede?;Where?
+maintpage_col_when;Ne zaman?;When?
+maintpage_col_basis;Dayanak;Basis
+maintpage_col_event;Olay;Event
+maintpage_col_range;Aralık;Range
+maintpage_col_what;Ne yapılır?;What to do?
+maintpage_col_why;Neden?;Why?
+maintpage_col_kind;Ölçü;Size
+maintpage_col_part;Parça;Part
+maintpage_col_new;Yeni;New
+maintpage_col_limit;Sınır;Limit
+maintpage_col_bolt;Cıvata;Bolt
+maintpage_col_torque;Tork;Torque
+maintpage_col_reason;Neden bu değer?;Why this value?
+maintpage_col_line;Çizgi;Line
+maintpage_col_hz;Frekans (Hz);Frequency (Hz)
+maintpage_col_mean;Büyürse ne demek?;What growth means
+maintpage_col_open;Bilinmeyen;Not known
+maintpage_col_where;Nereden öğrenilir?;Where to find out?
+maintpage_guide_1;1. Güvenilirliği seç. Yanında kutunun kaç saatte bir açılacağı yazar.;1. Choose the reliability. Beside it stands after how many hours the box is opened.
+maintpage_guide_2;2. “Neden bu süre?” sekmesini aç. Kutunun neden tek bir rulmandan çok daha erken açıldığını orada görürsün.;2. Open the tab “Why this period?”. There you see why the box is opened much earlier than one bearing would need.
+maintpage_guide_3;3. “İşler” sekmesinde bir satır seç. Altında ne yapılacağı, nedeni ve gereken aletler yazar.;3. Choose a row on the tab “Jobs”. Below it you read what to do, why, and with which tools.
+maintpage_guide_4;4. Sarı satırların aralığı bilinmiyor. Üreticinin verdiği aralığı biliyorsan alttaki alana yaz.;4. The interval of the amber rows is not known. If you know the one of the maker, write it into the field below.
+maintpage_guide_5;5. “Bilinmeyenler” sekmesine bak. Her satır, eksik bilginin nereden geleceğini söyler.;5. Look at the tab “Not known”. Each row says where the missing information comes from.
+maintpage_guide_6;6. “El kitabını yaz (PDF)” düğmesine bas. Aynı plan, uygulamayı görmemiş birinin de okuyabileceği bir kitap olur.;6. Press “Write the handbook (PDF)”. The same plan becomes a book that someone who has not seen the app can read.

@@ -1,0 +1,69 @@
+; coz.jou - the flow round one propeller blade in Ansys Fluent, without a window. 1_FLUENT.bat starts it.
+; It works in the folder "calisma". Air a perfect gas, turbulence k-omega SST, steady.
+; Two spaces: "air" turns with the blade; "outer", far from it, stands still.
+; An error ends Fluent; existing files are written over.
+/file/set-batch-options no yes yes no
+/file/read-case ../veri/pal.msh
+/mesh/check
+
+; air: perfect gas, viscosity by Sutherland's formula with the constants of the standard atmosphere
+/define/models/energy yes no no no yes
+/define/models/viscous/kw-sst? yes
+/define/materials/change-create air air yes ideal-gas no no yes sutherland two-coefficient-method 1.458e-06 110.4 no no no
+/define/operating-conditions/operating-pressure {{PRESSURE}}
+
+; one blade stands for all: the two sides of its share are the same flow
+/mesh/modify-zones/make-periodic side-a side-b yes yes
+/mesh/modify-zones/make-periodic side-c side-d yes yes
+
+; the space near the blade turns with it, rad/s round z; the hub is a cylinder without friction
+; the space at the outer edge must stand still: Fluent takes Mach number and direction there in the frame of its cells
+/define/boundary-conditions/set/fluid air () mrf-motion? yes mrf-omega no {{OMEGA}} q
+/define/boundary-conditions/set/wall hub () shear-bc yes shear-bc-spec-shear q
+/define/boundary-conditions/set/wall hub-outer () shear-bc yes shear-bc-spec-shear q
+
+; the air of the flight point comes along z; its turbulence is Fluent's own value: 5 percent, viscosity ratio 10
+; the outlet asks for the total temperature: air that flows back while the slipstream forms has it
+/define/boundary-conditions/set/pressure-far-field far inlet () mach-number no {{MACH}} ni no 0 nj no 0 nk no 1 temperature no {{TEMPERATURE}} q
+/define/boundary-conditions/set/pressure-outlet outlet () t0 no {{TOTAL}} q
+
+; thrust and torque of one blade, written after every iteration
+/solve/report-definitions/add thrust force thread-names blade () force-vector 0 0 -1 q
+/solve/report-definitions/add torque moment thread-names blade () mom-center 0 0 0 mom-axis 0 0 -1 scaled? no q
+; the same as mean values of the last 100 iterations: the solution swings a little about them
+/solve/report-definitions/add thrust_mean force thread-names blade () force-vector 0 0 -1 average-over 100 q
+/solve/report-definitions/add torque_mean moment thread-names blade () mom-center 0 0 0 mom-axis 0 0 -1 scaled? no average-over 100 q
+/solve/report-files/add course report-defs thrust torque thrust_mean torque_mean () file-name "../sonuc/gidis.out" print? no q
+/solve/monitors/residual/criterion-type 3
+
+; first order until the flow stands, then second order until thrust and torque stand still
+; with a fifth of the time step Fluent finds by itself: the whole step makes a heavily loaded blade swing without end
+/solve/set/p-v-coupling 24
+/solve/set/pseudo-time-method/global-time-step-settings 1 0.2
+/solve/set/discretization-scheme/pressure 10
+/solve/set/discretization-scheme/mom 0
+/solve/set/discretization-scheme/k 0
+/solve/set/discretization-scheme/omega 0
+/solve/set/discretization-scheme/density 0
+/solve/set/discretization-scheme/temperature 0
+/solve/initialize/hyb-initialization
+/solve/iterate 150
+/solve/set/discretization-scheme/pressure 12
+/solve/set/discretization-scheme/mom 1
+/solve/set/discretization-scheme/k 1
+/solve/set/discretization-scheme/omega 1
+/solve/set/discretization-scheme/density 1
+/solve/set/discretization-scheme/temperature 1
+; the end: the mean values have both stayed within 0.2 percent for 100 iterations
+/solve/convergence-conditions/conv-reports/add thrust_stands report-defs thrust_mean initial-values-to-ignore 250 previous-values-to-consider 100 stop-criterion 0.002 print? no active? yes q
+q
+q
+/solve/convergence-conditions/conv-reports/add torque_stands report-defs torque_mean initial-values-to-ignore 250 previous-values-to-consider 100 stop-criterion 0.002 print? no active? yes q
+q
+q
+/solve/iterate 2000
+
+; pressure and friction on every face of the blade, for the table and the loads; then the whole solution
+/file/export/ascii "../sonuc/pal_yuzey.csv" blade () yes pressure x-wall-shear y-wall-shear z-wall-shear x-face-area y-face-area z-face-area y-plus q yes
+/file/write-case-data pal.cas.h5
+/exit yes

@@ -1,0 +1,4 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+start_window_overview;design.engine;study;shell_menu,shell_search,project_about_button,terms_button,shell_status_ready;Uygulamanın penceresi: (1) menü düğmesi, (2) arama, (3) sürüm ve hata raporu, (4) sayfadaki terimler, (5) durum çubuğu.;The window of the app: (1) menu button, (2) search, (3) version and error report, (4) terms of the page, (5) status bar.
+start_window_search;design.engine;search;;Arama açık: yazılan sözcüğe uyan sayfalar listelenir.;The search is open: it lists the pages that match the word.
+start_window_calc;calc.bolt;calc_default;page_compute,page_from_design,headline;Bir hesap sayfası, varsayılan değerleriyle: (1) hesapla, (2) değerleri tasarımdan getir, (3) ana sonuç.;A calculation page with its default values: (1) calculate, (2) bring the values from the design, (3) the main result.

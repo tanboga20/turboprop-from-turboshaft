@@ -1,0 +1,67 @@
+id;tr;en
+drwtol_surface_bearing_seat_shaft;rulman muylusu;bearing journal
+drwtol_surface_bearing_seat_housing;rulman yuvası;bearing seat of the housing
+drwtol_surface_ring_gap;rulmanın boşta durduğu delik;bore round the free bearing ring
+drwtol_surface_gear_bore;dişli deliği;gear bore
+drwtol_surface_gear_teeth;dişler;teeth
+drwtol_surface_gear_face;dişli alnı;gear face
+drwtol_surface_shoulder;omuz;shoulder
+drwtol_surface_pin_seat;pim oturağı;pin seat
+drwtol_surface_pin_bore;pim deliği;pin bore
+drwtol_surface_raceway;yuvarlanma yolu;raceway
+drwtol_surface_spline_seat;kamalı uç;spline end
+drwtol_surface_flange_face;flanş yüzü;flange face
+drwtol_surface_joint_face;birleşme yüzü;joint face
+drwtol_surface_seal_face;ikinci birleşme yüzü;second joint face
+drwtol_surface_outer_seat;dış oturak;outer seat
+drwtol_surface_ring_seat;halka dişli yuvası;ring gear seat
+drwtol_surface_bolt_hole;cıvata delikleri;bolt holes
+drwtol_surface_dowel_hole;merkezleme pimi delikleri;dowel holes
+drwtol_surface_seat;göbek oturağı;hub seat
+drwtol_surface_liner_bore;gömlek deliği;liner bore of the housing
+drwtol_surface_liner_outer;gömleğin dışı;outside of the liner
+drwtol_name_plane;%s, z = %s mm;%s, z = %s mm
+drwtol_name_span;%s, z = %s–%s mm;%s, z = %s–%s mm
+drwtol_name_frame;%s – %s;%s – %s
+drwtol_source_user;kullanıcı (kural %s yerine);user (in place of rule %s)
+drwtol_datum_missing_msg;%s: bu tolerans %s datumuna göre ölçülür, ama bu parçada böyle bir datum yok.;%s: this tolerance is measured from the datum %s, but the part has no such datum.
+drwtol_datum_missing_action;Datum hücresine bu parçanın datumlarından birini yaz: %s.;Enter one of the datums of this part in the datum cell: %s.
+drwtol_datum_none_action;Bu parçada datum yok. Bu toleransı paftadan sil ya da paftaya elle bir datum ekle.;This part has no datum. Remove this tolerance from the drawing, or add a datum to the drawing by hand.
+drwtol_datum_own_msg;%s: bu yüzey %s datumunun kendisidir. Bir yüzey kendine göre ölçülemez.;%s: this surface is the datum %s itself. A surface cannot be measured from itself.
+drwtol_datum_forbidden_action;Datum hücresini boşalt. Yüzeyi başka bir yüzeye göre sınırlamak istersen yönelim, konum ya da salgı toleransı seç.;Clear the datum cell. To limit the surface against another one, choose an orientation, location or run-out tolerance.
+drwtol_modifier_unknown_msg;Malzeme koşulu yalnız “yok”, Ⓜ ya da Ⓛ olabilir.;The material condition can only be “none”, Ⓜ or Ⓛ.
+drwtol_modifier_action;Malzeme koşulunu sil. Ⓜ ve Ⓛ yalnız çapı olan bir özellikte, yani bir delikte ya da milde kullanılır. Kullanılabildiği toleranslar: %s.;Take the material condition away. Ⓜ and Ⓛ go only on a feature with a diameter, a hole or a shaft. The tolerances they can be used with: %s.
+drwtol_value_msg;%s: tolerans 0 ile 10 mm arasında bir sayı değil.;%s: the tolerance is not a number between 0 and 10 mm.
+drwtol_value_action;0’dan büyük, en çok 10 mm bir değer yaz.;Enter a value above 0, at most 10 mm.
+drwtol_value_range_msg;%s: Ø%s mm için ISO 286 toleransı hesaplanamaz.;%s: there is no ISO 286 tolerance for Ø%s mm.
+drwtol_value_range_action;Çapı küçült, en çok 3.150 mm olabilir. Ya da değeri kendin yaz: 0’dan büyük, en çok 10 mm.;Reduce the diameter, it can be at most 3,150 mm. Or write the value yourself: above 0, at most 10 mm.
+drwtol_fit_range_msg;%s: Ø%s mm için geçme kuralı yok.;%s: there is no fit rule for Ø%s mm.
+drwtol_fit_range_up;Çapı Ø%s mm değerinin üstüne çıkar ya da geçme sınıfını kendin yaz, örneğin %s.;Increase the diameter above Ø%s mm, or write the class of the fit yourself, %s for example.
+drwtol_fit_range_down;Çapı küçült, en çok Ø%s mm olabilir. Ya da geçme sınıfını kendin yaz, örneğin %s.;Reduce the diameter, it can be at most Ø%s mm. Or write the class of the fit yourself, %s for example.
+drwtol_fit_class_msg;%s: yazdığın geçme sınıfı bu yüzey için bir ISO 286 sınıfı değil.;%s: the class you wrote is not an ISO 286 class for this surface.
+drwtol_fit_size_msg;%s: %s sınıfı Ø%s mm için hesaplanamaz.;%s: the class %s cannot be computed for Ø%s mm.
+drwtol_fit_action_hole;Bu yüzey bir deliktir. Büyük harfli bir sınıf yaz, örneğin H7. Çap en çok 3.150 mm olabilir.;This surface is a hole. Write a class with a capital letter, H7 for example. The diameter can be at most 3,150 mm.
+drwtol_fit_action_shaft;Bu yüzey bir mildir. Küçük harfli bir sınıf yaz, örneğin k6. Çap en çok 3.150 mm olabilir.;This surface is a shaft. Write a class with a small letter, k6 for example. The diameter can be at most 3,150 mm.
+drwtol_ra_msg;%s: yüzey pürüzlülüğü Ra 0 ile 50 µm arasında bir sayı değil.;%s: the roughness Ra is not a number between 0 and 50 µm.
+drwtol_ra_action;Ra için 0’dan büyük, en çok 50 µm bir değer yaz.;Enter a value above 0, at most 50 µm, for Ra.
+drwtol_unknown_msg;Değiştirdiğin bir öneri bu tasarımda artık yok, çünkü yüzeyi ya da kuralı kalktı. Uygulama bu değişikliği kullanmadı.;A proposal you changed is no longer in this design, because its surface or its rule is gone. The app did not use this change.
+drwtol_unknown_action;Bu değişikliği sil.;Remove this change.
+drwtol_fit_bearing_msg;%s: geçme sınıfı rulmanın türüne bağlıdır. Buradaki rulmanın bilyalı mı makaralı mı olduğu bilinmiyor.;%s: the class of the fit depends on the type of the bearing. Whether a ball or a roller bearing sits here is not known.
+drwtol_fit_bearing_action;Geçme sınıfını kendin yaz, örneğin %s.;Enter the class of the fit yourself, %s for example.
+drwtol_rolling_msg;%s: bu kural yalnız makaraların ya da bilyaların üzerinde yuvarlandığı yüzey içindir. Buradaki yatağın yuvarlanmalı mı kaymalı mı olduğu bilinmiyor.;%s: this rule is only for a surface that rollers or balls run on. Whether the bearing here is a rolling or a plain one is not known.
+drwtol_ra_rule_msg;%s: yüzey pürüzlülüğü geçmenin tolerans derecesine ve çapa göre seçilir. Bu yüzey için bir kural bulunamadı.;%s: the roughness is chosen by the tolerance grade of the fit and the diameter. No rule was found for this surface.
+drwtol_ra_rule_action;Geçme sınıfını belirle ya da Ra değerini kendin yaz: 0’dan büyük, en çok 50 µm.;Set the class of the fit, or write the value of Ra yourself: above 0, at most 50 µm.
+drwtol_gear_class_msg;%s: yazdığın değer bir ISO 1328-1:2013 doğruluk sınıfı değil.;%s: the value you wrote is not a flank tolerance class of ISO 1328-1:2013.
+drwtol_gear_class_action;1 ile 11 arasında bir tam sayı yaz. Küçük sınıf toleransları daraltır, büyük sınıf genişletir.;Write a whole number from 1 to 11. A lower class makes the tolerances tighter, a higher one wider.
+drwtol_spline_class_msg;%s: yazdığın değer bir kamalı mil tolerans sınıfı değil.;%s: the value you wrote is not a tolerance class of a spline.
+drwtol_spline_class_action;Önce sınıfın sayısını, sonra harfini yaz, örneğin 5h.;Enter the number of the class and then its letter, 5h for example.
+drwtol_value_size_msg;%s: bu tolerans parçanın bir ölçüsünden hesaplanır. Bu yüz için o ölçü yok.;%s: this tolerance comes from a size of the part. This face has no such size.
+drwtol_basis_shaft_msg;%s: rulman üreticileri geçmeleri dolu çelik mil için verir. Bu milin içi boştur. Sıkı geçmede daha çok daralır ve sıkılığın bir kısmını yitirir.;%s: the bearing makers give the fits for a solid steel shaft. This one is hollow. Under a tight fit it contracts more and loses part of the interference.
+drwtol_basis_shaft_action;Geçmeyi ISO geçmeleri sayfasında çalışma sıcaklığında kontrol et. Sıkılık yetmezse daha sıkı bir sınıf yaz, örneğin k5 yerine m5.;Check the fit at the working temperature on the ISO fits page. Where the interference is not enough, write a tighter class, m5 in place of k5 for example.
+drwtol_basis_housing_msg;%s: rulman üreticileri geçmeleri dökme demir ya da çelik yuva için verir. Bu gövde hafif alaşımdandır ve ısınınca dış bilezikten çok büyür. Paftadaki sınıflar bu yüzden çelik gömleğin deliği içindir. Parça planı gömlekleri henüz çizmez.;%s: the bearing makers give the fits for seats of cast iron or steel. This housing is a light alloy and grows more than the outer ring as it warms. So the classes on the drawing are for the bore of a steel liner. The part plan does not draw the liners yet.
+drwtol_basis_housing_action;Her rulman yuvasına çelik gömlek tak. Gövdenin deliği H7, gömleğin dışı x6 olsun. Rulmanın deliğini gömlek takıldıktan sonra işle. Gömlek kullanmayacaksan daha sıkı bir sınıf yaz, örneğin K6 yerine N6.;Put a steel liner into every bearing seat. Make the bore of the housing H7 and the outside of the liner x6. Finish the bore for the bearing after the liner is pressed in. Without liners, write a tighter class, N6 in place of K6 for example.
+drwtol_halves_msg;%s: bu pafta yuvaların diğer gövde yarısındaki yuvalara göre yerini sınırlamaz. İki yarı birbirine kaçık bağlanırsa miller ve halka dişli eksenden kaçar.;%s: this drawing does not limit the place of the seats to those in the other half of the housing. If the two halves are bolted out of line, the shafts and the ring gear leave their axis.
+drwtol_halves_action;İki yarıyı merkezleme pimleriyle birleştir. Pim delikleri paftadadır. Rulman yuvalarını, yarılar birbirine bağlıyken aynı bağlamada aç.;Join the two halves with dowel pins. Their holes are on the drawing. Finish the bearing seats in one set-up while the halves are bolted together.
+drwtol_norule_reason;Kural dosyasında bu yüzey için satır yok. Yüzey bir iş görüyorsa toleransını kendin ver.;The rule file has no row for this surface. If the surface has a function, give its tolerance yourself.
+drwtol_fit_large_msg;%s: çap 500 mm’den büyük. Uygulama %s sınıfını yazar ama sınır ölçülerini hesaplamaz.;%s: the diameter is above 500 mm. The app writes the class %s but does not calculate its limits of size.
+drwtol_fit_large_action;Sınır ölçülerini ISO 286-2’nin tablosundan al ve paftaya yaz.;Take the limits of size from the table of ISO 286-2 and write them on the drawing.

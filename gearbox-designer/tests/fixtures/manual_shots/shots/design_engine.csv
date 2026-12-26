@@ -1,0 +1,3 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+design_engine_steps;design.engine;study;ui_step1,in.P_TO_kW,ui_compute,ui_load_example;Girdi adımları.;The input steps.
+design_engine_limits;design.engine;study;in.T_brg_C,in.brg_steel_a;Üçüncü adım.;The third step.

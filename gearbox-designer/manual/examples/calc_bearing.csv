@@ -1,0 +1,19 @@
+example;input;value
+roller;brg_type;cyl_roller
+roller;d_mm;50
+roller;load_spectrum;100 5510 0
+roller;n_rpm;6250
+roller;Fr0_N;7570
+roller;Fa0_N;0
+ball;brg_type;four_point
+ball;d_mm;50
+ball;load_spectrum;100 0 2760
+ball;n_rpm;6250
+ball;Fr0_N;0
+ball;Fa0_N;3800
+fast;brg_type;cyl_roller
+fast;d_mm;40
+fast;load_spectrum;100 5510 0
+fast;n_rpm;20000
+fast;Fr0_N;7570
+fast;Fa0_N;0

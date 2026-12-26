@@ -1,0 +1,11 @@
+example;input;value
+drawing;mn_mm;2
+drawing;san_mm;1.51
+drawing;p0_MPa;1200
+drawing;R_mm;7
+drawing;dlo_mm;0.2
+drawing;dhi_mm;0.35
+open;mn_mm;2
+open;san_mm;1.51
+open;p0_MPa;1200
+open;R_mm;7

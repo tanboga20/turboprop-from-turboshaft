@@ -1,0 +1,1277 @@
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.07 s
+Running SettledDesignTest
+.
+Done SettledDesignTest
+__________
+
+
+@s SettledDesignTest;0.0
+@t SettledDesignTest/testDesignOfAGoalComesBack(found=better);596.9
+@t SettledDesignTest;3.2
+@n SettledDesignTest;13;1
+@@ SettledDesignTest: passed 1 failed 0 incomplete 0 (600 s) MATLAB 1
+@d 333
+@box 194
+Running ChoiceTest
+.......... ......
+Done ChoiceTest
+__________
+
+
+@s ChoiceTest;0.0
+@t ChoiceTest/testWiderStage(code=M0);97.8
+@t ChoiceTest/testWiderStage(code=M1);164.6
+@t ChoiceTest/testWiderStage(code=M2);65.8
+@t ChoiceTest/testWiderStage(code=M3);204.2
+@t ChoiceTest/testWiderStage(code=M4);48.9
+@t ChoiceTest/testHigherFaceLoad(code=M0);23.7
+@t ChoiceTest/testHigherFaceLoad(code=M1);38.4
+@t ChoiceTest/testHigherFaceLoad(code=M2);31.3
+@t ChoiceTest/testHigherFaceLoad(code=M3);27.9
+@t ChoiceTest/testHigherFaceLoad(code=M4);23.8
+@t ChoiceTest/testStaleChoice;12.1
+@t ChoiceTest/testChoiceSurvivesTheProjectFile(code=M0);9.2
+@t ChoiceTest/testChoiceSurvivesTheProjectFile(code=M1);16.5
+@t ChoiceTest/testChoiceSurvivesTheProjectFile(code=M2);13.1
+@t ChoiceTest/testChoiceSurvivesTheProjectFile(code=M3);12.9
+@t ChoiceTest/testChoiceSurvivesTheProjectFile(code=M4);8.2
+@t ChoiceTest;2.3
+@n ChoiceTest;29;16
+@@ ChoiceTest: passed 16 failed 0 incomplete 0 (801 s) MATLAB 1
+@d 286
+@box 161
+Running AppTest
+.
+Done AppTest
+__________
+
+
+@s AppTest;0.0
+@t AppTest/testRenderErrorAfterAGoodRunShowsTheLastResult;520.4
+@t AppTest;3.2
+@n AppTest;59;1
+@@ AppTest: passed 1 failed 0 incomplete 0 (524 s) MATLAB 1
+@d 303
+@box 174
+Running ProdOutputPagesTest
+.......... ..
+Done ProdOutputPagesTest
+__________
+
+
+@s ProdOutputPagesTest;0.0
+@t ProdOutputPagesTest/testAliasSearch;52.7
+@t ProdOutputPagesTest/testGradeChangesTheRoute;54.6
+@t ProdOutputPagesTest/testMissingPriceLeadsToItsCell;44.9
+@t ProdOutputPagesTest/testTotalAppearsWhenNothingIsMissing;194.1
+@t ProdOutputPagesTest/testBatchAndTimes;40.5
+@t ProdOutputPagesTest/testFurnaceOfTheShop;38.9
+@t ProdOutputPagesTest/testShopFileFromTheContext;39.7
+@t ProdOutputPagesTest/testShopTableStartsFromTheGeneralModel;39.6
+@t ProdOutputPagesTest/testSheetsOfTheChosenParts;41.1
+@t ProdOutputPagesTest/testCancelKeepsTheFinishedSheets;29.0
+@t ProdOutputPagesTest/testWithoutEdge;28.7
+@t ProdOutputPagesTest/testStaleSheetsAreRefused;22.3
+@t ProdOutputPagesTest;5.4
+@n ProdOutputPagesTest;12;12
+@@ ProdOutputPagesTest: passed 12 failed 0 incomplete 0 (631 s) MATLAB 1
+@d 318
+@box 180
+Running AppTest
+..
+Done AppTest
+__________
+
+
+@s AppTest;0.0
+@t AppTest/testMessagesFollowTheLanguage;305.9
+@t AppTest/testOutputButtonsAndFolderChoice;276.7
+@t AppTest;1.8
+@n AppTest;59;2
+@@ AppTest: passed 2 failed 0 incomplete 0 (584 s) MATLAB 1
+@d 332
+@box 193
+Running SketchOutputTest
+.......... ......
+Done SketchOutputTest
+__________
+
+
+@s SketchOutputTest;0.0
+@t SketchOutputTest/testPdfHasTheTrueSize;7.5
+@t SketchOutputTest/testTextsKeepTheirHeightOnPaper;1.3
+@t SketchOutputTest/testTextOfThePdfCanBeRead;0.5
+@t SketchOutputTest/testDrawingLiesInTheFrame;0.9
+@t SketchOutputTest/testPictureStatesItsSize;3.1
+@t SketchOutputTest/testPrinterGetsTheWholeSheet;4.1
+@t SketchOutputTest/testHiddenLayersStayAway;0.2
+@t SketchOutputTest/testPaperIsKeptWithTheDrawing;0.2
+@t SketchOutputTest/testDxfHasTheRealSize;0.7
+@t SketchOutputTest/testDxfOfAnotherProgram;1.3
+@t SketchOutputTest/testHatchOfASingleLineIsCutByABox;0.1
+@t SketchOutputTest/testWhatIsNoDxf;0.2
+@t SketchOutputTest/testCatiaSketchIsTiedAndMeasured;0.8
+@t SketchOutputTest/testSheetOfTheDesignOpens;46.5
+@t SketchOutputTest/testSheetGivesWayToChanges;16.1
+@t SketchOutputTest/testSheetOpensOnThePage;24.5
+@t SketchOutputTest;1.9
+@n SketchOutputTest;16;16
+@@ SketchOutputTest: passed 16 failed 0 incomplete 0 (110 s) MATLAB 1
+@d 360
+Running SketchPageTest
+.......... .......... .......... .......... 
+================================================================================
+Assertion failed in SketchPageTest/testMouseInTheView and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    the view did not load
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\SketchPageTest.m (SketchPageTest.testMouseInTheView) at 929
+================================================================================
+........
+Done SketchPageTest
+__________
+
+Failure Summary:
+
+     Name                               Failed  Incomplete  Reason(s)
+    =============================================================================
+     SketchPageTest/testMouseInTheView    X         X       Failed by assertion.
+
+@s SketchPageTest;0.0
+@t SketchPageTest/testCatalogListsSketchTool;0.0
+@t SketchPageTest/testOpensEmptyWithoutADesign;0.4
+@t SketchPageTest/testViewIsMadeWhenThePageOpens;1.2
+@t SketchPageTest/testLineByCommandLine;0.5
+@t SketchPageTest/testWaysToTypeAPoint;0.7
+@t SketchPageTest/testToolbarAndCommandSameResult;0.6
+@t SketchPageTest/testShapes;0.8
+@t SketchPageTest/testOrthoForcesAxis;0.5
+@t SketchPageTest/testSnapGivesTheExactPoint;0.5
+@t SketchPageTest/testEscapeGoesStepByStep;0.4
+@t SketchPageTest/testUndoWhileDrawing;0.5
+@t SketchPageTest/testPolylineKeepsItsPointsWhenTheToolChanges;0.4
+@t SketchPageTest/testArcsInsideAPolyline;0.9
+@t SketchPageTest/testHatchFillsAndFollows;2.1
+@t SketchPageTest/testHatchAtTouchingArcs;0.5
+@t SketchPageTest/testArrays;1.1
+@t SketchPageTest/testWhatIsDrawnIsTied;0.7
+@t SketchPageTest/testConstraintsByClicks;0.5
+@t SketchPageTest/testEditToolsByClicks;0.9
+@t SketchPageTest/testChamferOfARectangle;0.3
+@t SketchPageTest/testMoveCopyRotateMirrorScale;0.6
+@t SketchPageTest/testCopiesAroundACentre;0.3
+@t SketchPageTest/testSelectionByBoxAndClicks;0.4
+@t SketchPageTest/testPointsOfAnEntityAreDragged;0.3
+@t SketchPageTest/testBlocks;0.3
+@t SketchPageTest/testDimensionShowsMeasuredValue;0.9
+@t SketchPageTest/testSmartDimension;0.7
+@t SketchPageTest/testRadiusTouchesItsArc;0.3
+@t SketchPageTest/testDimensionFollowsAndTakesAnotherText;0.3
+@t SketchPageTest/testTextsAndSigns;0.6
+@t SketchPageTest/testMeasureAddsNothing;0.1
+@t SketchPageTest/testLayerHideAndLock;0.3
+@t SketchPageTest/testPropertiesPanelEditsEntity;0.2
+@t SketchPageTest/testEveryFieldOfThePropertiesWorks;1.9
+@t SketchPageTest/testSaveAndOpen;1.1
+@t SketchPageTest/testNewAsksBeforeItDropsADrawing;0.2
+@t SketchPageTest/testProjectKeepsTheDrawing;0.5
+@t SketchPageTest/testOnlyTheChangeIsSent;0.3
+@t SketchPageTest/testThousandsOfEntitiesStayFluid;2.8
+@t SketchPageTest/testManyHatchesMoveAtOnce;2.0
+@t SketchPageTest/testMouseInTheView;65.9
+@t SketchPageTest/testPaperPanel;0.7
+@t SketchPageTest/testOutputsOfThePage;2.0
+@t SketchPageTest/testOpenDxf;1.4
+@t SketchPageTest/testUnexpectedErrorGoesToTheShell;0.4
+@t SketchPageTest/testLanguageSwitchRelabels;0.4
+@t SketchPageTest/testEveryStageOfEveryToolHasItsSentence;61.8
+@t SketchPageTest/testNoRawUnderscoreOnPage;1.8
+@t SketchPageTest;3.0
+@n SketchPageTest;48;48
+@@ SketchPageTest: passed 47 failed 1 incomplete 1 (165 s) MATLAB 1
+@@ only alone: SketchPageTest/testMouseInTheView
+@d 361
+Running SliceLifeTest
+.......... ....
+Done SliceLifeTest
+__________
+
+
+@s SliceLifeTest;107.7
+@t SliceLifeTest/testRatingOfISO281IsTheLimit;107.8
+@t SliceLifeTest/testHeatTakesFromTheRating;0.0
+@t SliceLifeTest/testAgreesWithASecondCalculation;0.8
+@t SliceLifeTest/testMostLoadedRoller;0.1
+@t SliceLifeTest/testCaseWorkedOutByHand;0.0
+@t SliceLifeTest/testTiltAndClearanceShortenTheLife;0.0
+@t SliceLifeTest/testEffects;0.1
+@t SliceLifeTest/testRollersOfACatalogueBearing;0.0
+@t SliceLifeTest/testShareOfTheWindUp;0.2
+@t SliceLifeTest/testTheDesignHoldsBothLives;0.1
+@t SliceLifeTest/testOneClearanceEverywhere;3.9
+@t SliceLifeTest/testPlanetsKeepTheirPlay;20.2
+@t SliceLifeTest/testPlanetaryPage;0.8
+@t SliceLifeTest/testBearingPage;1.0
+@t SliceLifeTest;1.7
+@n SliceLifeTest;14;14
+@@ SliceLifeTest: passed 14 failed 0 incomplete 0 (137 s) MATLAB 1
+@d 362
+Running StackCalcTest
+.......... ........
+Done StackCalcTest
+__________
+
+
+@s StackCalcTest;0.0
+@t StackCalcTest/testBasics;6.5
+@t StackCalcTest/testBacklashChain;0.2
+@t StackCalcTest/testMonteCarloAgreesWithRss;0.1
+@t StackCalcTest/testMonteCarloPointsAreNamedInFull;0.3
+@t StackCalcTest/testUniformBand;0.0
+@t StackCalcTest/testShimCount;0.1
+@t StackCalcTest/testDegenerateChains;0.8
+@t StackCalcTest/testAdviceReachesTheRange;0.9
+@t StackCalcTest/testRssCriterionWarnsOfAUniformContributor;0.1
+@t StackCalcTest/testTemperatureMovesTheBacklash;1.0
+@t StackCalcTest/testInternalPairWithCloseToothNumbersIsNoted;2.1
+@t StackCalcTest/testPairsWithoutAGeometry;0.1
+@t StackCalcTest/testTheSummarySaysWhetherTheResultIsEnough;0.5
+@t StackCalcTest/testAResultAtItsLimitIsNotBelowIt;0.1
+@t StackCalcTest/testEveryInputSaysWhatItIs;0.1
+@t StackCalcTest/testStudyStageOne;0.8
+@t StackCalcTest/testAllowancesAreAskedForAnotherEngine;0.4
+@t StackCalcTest/testTheChainOnThePageInTheFileAndTheSheet;3.4
+@t StackCalcTest;0.8
+@n StackCalcTest;18;18
+@@ StackCalcTest: passed 18 failed 0 incomplete 0 (18 s) MATLAB 1
+@d 363
+@box 209
+
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.26 s
+Running GoalsPageTest
+..
+Done GoalsPageTest
+__________
+
+
+@s GoalsPageTest;0.0
+@t GoalsPageTest/testStopWhileADesignIsSettledLeavesNoTrace;367.8
+@t GoalsPageTest/testReport;188.9
+@t GoalsPageTest;4.0
+@n GoalsPageTest;14;2
+@@ GoalsPageTest: passed 2 failed 0 incomplete 0 (561 s) MATLAB 2
+@d 335
+Running HeatCalcTest
+.......... .......... ......
+Done HeatCalcTest
+__________
+
+
+@s HeatCalcTest;0.0
+@t HeatCalcTest/testWindowOfAModule;0.3
+@t HeatCalcTest/testWindowHoldsTheEarlierChoice;0.0
+@t HeatCalcTest/testNeededDepth;0.1
+@t HeatCalcTest/testNasaCycle;0.0
+@t HeatCalcTest/testTimeAndDepthAreInverse;0.0
+@t HeatCalcTest/testOutsideTheTemperatureRange;0.0
+@t HeatCalcTest/testHardnessTable;0.4
+@t HeatCalcTest/testTipThickness;0.1
+@t HeatCalcTest/testBasics;2.9
+@t HeatCalcTest/testDefaultsByHand;0.2
+@t HeatCalcTest/testChoiceBetweenTheProcesses;0.1
+@t HeatCalcTest/testDeepNitridingIsAFinding;0.1
+@t HeatCalcTest/testALoadThatAsksForMoreGetsDeepNitriding;0.2
+@t HeatCalcTest/testTheWarningNamesTheLimitThatWasEntered;0.1
+@t HeatCalcTest/testProposalStaysInsideTheWindow;0.5
+@t HeatCalcTest/testStudyGears;300.0
+@t HeatCalcTest/testEveryPartOfEveryDesign;7.7
+@t HeatCalcTest/testFixtureParts;2.9
+@t HeatCalcTest/testOptionsOfAPart;0.2
+@t HeatCalcTest/testGrindStockByHand;0.0
+@t HeatCalcTest/testStockOfACarburizedGear;0.2
+@t HeatCalcTest/testTheGearsOfThePt6aCanBeGround;8.7
+@t HeatCalcTest/testStockOfTheCalculatorIsThatOfThePlan;0.9
+@t HeatCalcTest/testWallOfAPin;0.1
+@t HeatCalcTest/testUnsuitedGradeSaysSo;0.1
+@t HeatCalcTest/testPinUnderItsRollers;73.3
+@t HeatCalcTest;3.4
+@n HeatCalcTest;26;26
+@@ HeatCalcTest: passed 26 failed 0 incomplete 0 (403 s) MATLAB 2
+@d 336
+Running InputChangeTest
+
+[Terse] Diagnostic logged (2026-12-26 10:28:27): @@   first materials: known 50, made 11, 5.1 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m K_gamma_3 K_gamma_4 K_gamma_5 K_transient K_use L10_req_h MTOW_kg M_1P_Nm M_1P_use_Nm M_gyro_Nm M_shaft_Nm SF_min SH_min T_brg_C T_design_Nm T_oil_out_C T_transient_Nm aircraft_category brg_class brg_steel_a case_tilt_mrad cleanliness face_width_ratio gear_steel gyro_nz gyro_pitch_rads gyro_yaw_rads kind least_bore m_min_mm mat_carrier mat_flown mat_gear mat_held mat_housing mat_pin mat_race mat_ring mat_seen mat_shaft mission_F_N mission_T mission_V_kmh mission_h_m mission_mode mission_t n_cont_pct n_out_rpm n_over_pct n_prop_rpm names__ objective onep_mode overhang_from overhang_mm planet_bearing planet_counts planet_play_um planet_rim_m planet_steel prop_Ip_kgm2 prop_Ip_use prop_blades prop_cg_mm prop_mass_kg ring_rim_m shaft_brg_steel span_prop_mm span_stage_mm thrust_N thrust_use_N web_ratio
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first candidate_M1: known 0, made 5, 127.7 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m K_gamma_3 K_gamma_4 K_gamma_5 K_transient K_use L10_req_h MTOW_kg M_1P_Nm M_1P_use_Nm M_gyro_Nm M_shaft_Nm P_MC_kW SF_min SH_min T_brg_C T_design_Nm T_oil_out_C T_transient_Nm aircraft_category architecture box_push brg_class brg_steel_a case_tilt_mrad cleanliness engine_id face_width_ratio gear_steel goal_proof gyro_nz gyro_pitch_rads gyro_yaw_rads kind least_bore m_min_mm mat_carrier mat_flown mat_gear mat_held mat_housing mat_pin mat_race mat_ring mat_seen mat_shaft mission_F_N mission_T mission_V_kmh mission_h_m mission_mode mission_t n_cont_pct n_out_rpm n_over_pct n_prop_rpm names__ objective offset_min_mm onep_mode only_teeth overhang_from overhang_mm own_sizes planet_bearing planet_counts planet_play_um planet_rim_m planet_steel prop_Ip_kgm2 prop_Ip_use prop_blades prop_cg_mm prop_mass_kg ring_rim_m shaft_brg_steel span_prop_mm span_stage_mm stage1_tooth thrust_N thrust_use_N web_ratio
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first widths_M1: known 0, made 1, 62.7 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m K_gamma_3 K_gamma_4 K_gamma_5 K_transient K_use L10_req_h MTOW_kg M_1P_Nm M_1P_use_Nm M_gyro_Nm M_shaft_Nm P_MC_kW SF_min SH_min T_brg_C T_design_Nm T_oil_out_C T_transient_Nm aircraft_category box_push brg_class brg_steel_a case_tilt_mrad cleanliness engine_id face_width_ratio gear_steel goal_proof gyro_nz gyro_pitch_rads gyro_yaw_rads kind least_bore m_min_mm mat_carrier mat_flown mat_gear mat_held mat_housing mat_pin mat_race mat_ring mat_seen mat_shaft mission_F_N mission_T mission_V_kmh mission_h_m mission_mode mission_t n_cont_pct n_out_rpm n_over_pct n_prop_rpm names__ objective offset_min_mm onep_mode only_teeth overhang_from overhang_mm own_sizes planet_bearing planet_counts planet_play_um planet_rim_m planet_steel prop_Ip_kgm2 prop_Ip_use prop_blades prop_cg_mm prop_mass_kg ring_rim_m shaft_brg_steel span_prop_mm span_stage_mm stage1_tooth thrust_N thrust_use_N web_ratio
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first sets_M1: known 4, made 1, 2.7 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: 
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first liner_hold: known 37, made 152, 1.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: 
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first bearing_sets: known 18, made 34, 0.8 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m K_gamma_3 K_gamma_4 K_gamma_5 K_transient K_use L10_req_h MTOW_kg M_1P_Nm M_1P_use_Nm M_gyro_Nm M_shaft_Nm P_MC_kW SF_min SH_min T_brg_C T_design_Nm T_oil_out_C T_transient_Nm aircraft_category box_push brg_class brg_steel_a case_tilt_mrad cleanliness engine_id face_width_ratio gear_steel goal_proof gyro_nz gyro_pitch_rads gyro_yaw_rads kind least_bore m_min_mm mat_carrier mat_flown mat_gear mat_held mat_housing mat_pin mat_race mat_ring mat_seen mat_shaft mission_F_N mission_T mission_V_kmh mission_h_m mission_mode mission_t n_cont_pct n_out_rpm n_over_pct n_prop_rpm names__ objective offset_min_mm onep_mode only_teeth overhang_from overhang_mm own_sizes planet_bearing planet_counts planet_play_um planet_rim_m planet_steel prop_Ip_kgm2 prop_Ip_use prop_blades prop_cg_mm prop_mass_kg ring_rim_m shaft_brg_steel span_prop_mm span_stage_mm stage1_tooth thrust_N thrust_use_N web_ratio
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first made_ring: known 23, made 25, 0.7 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m K_gamma_3 K_gamma_4 K_gamma_5 K_transient K_use L10_req_h MTOW_kg M_1P_Nm M_1P_use_Nm M_gyro_Nm M_shaft_Nm P_MC_kW SF_min SH_min T_brg_C T_design_Nm T_oil_out_C T_transient_Nm aircraft_category box_push brg_class brg_steel_a case_tilt_mrad cleanliness engine_id face_width_ratio gear_steel goal_proof gyro_nz gyro_pitch_rads gyro_yaw_rads kind least_bore m_min_mm mat_carrier mat_flown mat_gear mat_held mat_housing mat_pin mat_race mat_ring mat_seen mat_shaft mission_F_N mission_T mission_V_kmh mission_h_m mission_mode mission_t n_cont_pct n_out_rpm n_over_pct n_prop_rpm names__ objective offset_min_mm onep_mode only_teeth overhang_from overhang_mm own_sizes planet_bearing planet_counts planet_play_um planet_rim_m planet_steel prop_Ip_kgm2 prop_Ip_use prop_blades prop_cg_mm prop_mass_kg ring_rim_m shaft_brg_steel span_prop_mm span_stage_mm stage1_tooth thrust_N thrust_use_N web_ratio
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first housing_parts: known 9, made 15, 3.1 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: 
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first proof_M1: known 0, made 1, 34.4 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m K_gamma_3 K_gamma_4 K_gamma_5 K_transient K_use L10_req_h MTOW_kg M_1P_Nm M_1P_use_Nm M_gyro_Nm M_shaft_Nm P_MC_kW SF_min SH_min T_brg_C T_design_Nm T_oil_out_C T_transient_Nm aircraft_category box_push brg_class brg_steel_a case_tilt_mrad cleanliness engine_id face_width_ratio gear_steel goal_proof gyro_nz gyro_pitch_rads gyro_yaw_rads kind least_bore m_min_mm mat_carrier mat_flown mat_gear mat_held mat_housing mat_pin mat_race mat_ring mat_seen mat_shaft mission_F_N mission_T mission_V_kmh mission_h_m mission_mode mission_t n_cont_pct n_out_rpm n_over_pct n_prop_rpm names__ objective offset_min_mm onep_mode only_teeth overhang_from overhang_mm own_sizes planet_bearing planet_counts planet_play_um planet_rim_m planet_steel prop_Ip_kgm2 prop_Ip_use prop_blades prop_cg_mm prop_mass_kg ring_rim_m shaft_brg_steel span_prop_mm span_stage_mm stage1_tooth thrust_N thrust_use_N web_ratio
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first design_plan: known 68, made 13, 9.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first oil_flows: known 4, made 38, 7.2 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first lube_sets: known 0, made 38, 4.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first loss_data: known 178, made 23, 0.6 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first with_running: known 1, made 4, 72.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@   first thermal_sets: known 6, made 31, 26.5 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:29): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@   first therm_bodies: known 43, made 11, 1.2 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@   first losses_of: known 124, made 62, 0.6 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@   first thermal_fixed: known 20, made 11, 1.3 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@     read: D_prop_m P_MC_kW T_brg_C brg_class brg_steel_a case_tilt_mrad cleanliness engine_id mission_mode planet_play_um planet_steel prop_blades prop_mass_kg shaft_brg_steel
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@   first therm_start: known 10, made 43, 21.6 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@     read: 
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@   first therm_influence: known 1, made 14, 2.7 s
+
+[Terse] Diagnostic logged (2026-12-26 10:28:30): @@     read: 
+
+[Terse] Diagnostic logged (2026-12-26 10:29:25): @@ study_t700, goal: goal_minutes goal_mass_mode goal_mass_pct goal_eta_min_pct goal_life_min_h goal_D_max_mm goal_L_max_mm goal_dry_min goal_dry_pct goal_size goal_mix goal_w_mass goal_w_efficiency goal_w_overhaul goal_w_size goal_w_cost goal_w_margin goal_w_quiet
+
+[Terse] Diagnostic logged (2026-12-26 10:29:25): @@ study_t700, not read: dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C
+
+[Terse] Diagnostic logged (2026-12-26 10:29:25): @@ study_t700, read: engine_id P_MC_kW n_out_rpm n_over_pct T_lim_Nm T_transient_Nm K_transient flat_pct D_prop_m MTOW_kg offset_min_mm n_prop_rpm prop_mass_kg prop_Ip_kgm2 prop_blades prop_cg_mm thrust_N mission_mode mission_T mission_F_N onep_mode M_1P_Nm M_shaft_Nm aircraft_category gyro_yaw_rads gyro_pitch_rads gyro_nz L10_req_h overhang_mm span_prop_mm span_stage_mm gear_steel mat_gear mat_ring mat_pin mat_shaft mat_carrier mat_housing mat_race mat_flown planet_counts K_gamma_3 K_gamma_4 K_gamma_5 stage1_tooth planet_bearing m_min_mm face_width_ratio planet_rim_m ring_rim_m web_ratio SH_min SF_min T_oil_out_C planet_play_um case_tilt_mrad brg_class T_brg_C cleanliness shaft_brg_steel planet_steel brg_steel_a objective goal_proof
+
+[Terse] Diagnostic logged (2026-12-26 10:29:25): @@ study_t700, refused: P_TO_kW n_cont_pct P_req_kW M_tip_max M_tip_static_max axis_layout prop_rotation architecture mission_t mission_V_kmh mission_h_m
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C materials: known 40, made 11, 3.9 s
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C candidate_M1: known 5, made 0, 0.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C design_plan: known 25, made 4, 2.2 s
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C oil_flows: known 0, made 9, 1.5 s
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C lube_sets: known 0, made 9, 1.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C with_running: known 5, made 0, 0.0 s
+
+[Terse] Diagnostic logged (2026-12-26 10:29:52): @@   dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C thermal_sets: known 0, made 2, 1.9 s
+
+[Terse] Diagnostic logged (2026-12-26 10:34:27): @@ dT_hot_C h_TO_m T_corner_C n_cruise_pct V_cruise_kmh h_cruise_m S_wing_m2 b_wing_m V_climb_kmh prop_config prop_chord_mm p_plain_MPa T_oil_in_C = 1, 1, 17, 98, 441, 5880, 300.7000, 31.4000, 320, tractor, 464, 8, 68.6000: 26.9 s, fresh 245.5 s, ok 1, again nothing, M1 77.186 kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:34:44): @@ P_TO_kW = 877.1000: 0.7 s, fresh 0.4 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:35:01): @@ n_cont_pct = 98.9800: 0.5 s, fresh 0.3 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:35:20): @@ P_req_kW = 3635: 0.7 s, fresh 0.3 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:35:41): @@ M_tip_max = 0.8330: 0.6 s, fresh 0.4 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:35:57): @@ M_tip_static_max = 0.6350: 0.5 s, fresh 0.3 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:36:17): @@ axis_layout = coaxial: 0.6 s, fresh 0.3 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:36:33): @@ prop_rotation = same: 0.5 s, fresh 0.2 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:36:48): @@ architecture = M2: 0.7 s, fresh 0.3 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:37:04): @@ mission_t = 0.0327    0.9147    0.0327: 0.6 s, fresh 0.2 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:37:19): @@ mission_V_kmh = 285.0000  256.5000: 0.5 s, fresh 0.2 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:37:36): @@ mission_h_m = 3300        2970: 0.5 s, fresh 0.3 s, ok 0, again no design,  NaN kg (before 77.186)
+
+[Terse] Diagnostic logged (2026-12-26 10:37:36): @@ study_t700: 12 changes, 33 s, fresh 249 s
+.
+================================================================================
+InputChangeTest/testEveryInput(part=1) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=2) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=3) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=4) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=5) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=6) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=7) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=8) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testEveryInput(part=9) was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+. 
+================================================================================
+InputChangeTest/testInputsOfRollerBearings was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+================================================================================
+InputChangeTest/testWhatAChangeTakes was filtered.
+    Test Diagnostic: every input one by one only with GBD_ALL_INPUTS = 1
+================================================================================
+.
+Done InputChangeTest
+__________
+
+Failure Summary:
+
+     Name                                        Failed  Incomplete  Reason(s)
+    =========================================================================================
+     InputChangeTest/testEveryInput(part=1)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=2)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=3)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=4)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=5)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=6)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=7)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=8)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testEveryInput(part=9)                  X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testInputsOfRollerBearings              X       Filtered by assumption.
+    -----------------------------------------------------------------------------------------
+     InputChangeTest/testWhatAChangeTakes                    X       Filtered by assumption.
+
+@s InputChangeTest;0.0
+@t InputChangeTest/testEveryInputIsReadOrMakesNoDifference(engine=study_t700);847.7
+@t InputChangeTest/testEveryInput(part=1);1.9
+@t InputChangeTest/testEveryInput(part=2);0.3
+@t InputChangeTest/testEveryInput(part=3);0.3
+@t InputChangeTest/testEveryInput(part=4);0.1
+@t InputChangeTest/testEveryInput(part=5);0.3
+@t InputChangeTest/testEveryInput(part=6);0.1
+@t InputChangeTest/testEveryInput(part=7);0.1
+@t InputChangeTest/testEveryInput(part=8);0.1
+@t InputChangeTest/testEveryInput(part=9);0.1
+@t InputChangeTest/testInputsOfRollerBearings;0.1
+@t InputChangeTest/testWhatAChangeTakes;0.1
+@t InputChangeTest;2.7
+@n InputChangeTest;14;12
+@@ InputChangeTest: passed 1 failed 0 incomplete 11 (854 s) MATLAB 2
+@i InputChangeTest/testEveryInput(part=1)
+@i InputChangeTest/testEveryInput(part=2)
+@i InputChangeTest/testEveryInput(part=3)
+@i InputChangeTest/testEveryInput(part=4)
+@i InputChangeTest/testEveryInput(part=5)
+@i InputChangeTest/testEveryInput(part=6)
+@i InputChangeTest/testEveryInput(part=7)
+@i InputChangeTest/testEveryInput(part=8)
+@i InputChangeTest/testEveryInput(part=9)
+@i InputChangeTest/testInputsOfRollerBearings
+@i InputChangeTest/testWhatAChangeTakes
+@d 337
+Running Iso1328Test
+....
+Done Iso1328Test
+__________
+
+
+@s Iso1328Test;0.0
+@t Iso1328Test/testEarlierGearTable;0.2
+@t Iso1328Test/testClassStep;0.2
+@t Iso1328Test/testRounding;0.4
+@t Iso1328Test/testOutOfRange;0.3
+@t Iso1328Test;1.6
+@n Iso1328Test;4;4
+@@ Iso1328Test: passed 4 failed 0 incomplete 0 (3 s) MATLAB 2
+@d 338
+Running Iso286FullTableTest
+
+================================================================================
+Iso286FullTableTest/testEveryCellAgainstThe2010Tables was filtered.
+    Test Diagnostic: The ISO 286-1:2010 cell file is not on this machine; set GBD_ISO286_TABLES to its path to run the comparison.
+================================================================================
+.
+================================================================================
+Iso286FullTableTest/testEveryExceptionIsNeeded was filtered.
+    Test Diagnostic: The ISO 286-1:2010 cell file is not on this machine; set GBD_ISO286_TABLES to its path to run the comparison.
+================================================================================
+.
+Done Iso286FullTableTest
+__________
+
+Failure Summary:
+
+     Name                                                   Failed  Incomplete  Reason(s)
+    ====================================================================================================
+     Iso286FullTableTest/testEveryCellAgainstThe2010Tables              X       Filtered by assumption.
+    ----------------------------------------------------------------------------------------------------
+     Iso286FullTableTest/testEveryExceptionIsNeeded                     X       Filtered by assumption.
+
+@s Iso286FullTableTest;0.0
+@t Iso286FullTableTest/testEveryCellAgainstThe2010Tables;0.3
+@t Iso286FullTableTest/testEveryExceptionIsNeeded;0.1
+@t Iso286FullTableTest;0.7
+@n Iso286FullTableTest;2;2
+@@ Iso286FullTableTest: passed 0 failed 0 incomplete 2 (1 s) MATLAB 2
+@i Iso286FullTableTest/testEveryCellAgainstThe2010Tables
+@i Iso286FullTableTest/testEveryExceptionIsNeeded
+@d 339
+Running Iso286Test
+.........
+Done Iso286Test
+__________
+
+
+@s Iso286Test;0.0
+@t Iso286Test/testIso286Part1WorkedExamples;0.2
+@t Iso286Test/testIso286Part1AnnexBFits;0.0
+@t Iso286Test/testIso286Part2Values;0.0
+@t Iso286Test/testRangeBoundaries;0.0
+@t Iso286Test/testExceptionCells;0.1
+@t Iso286Test/testExceptionsFileCarriesSources;0.1
+@t Iso286Test/testOutOfScopeCombinationsThrowNotComputed;0.2
+@t Iso286Test/testJAboveIT8IsSymmetricalAsJS;0.0
+@t Iso286Test/testBadInputThrowsTheContractIds;0.2
+@t Iso286Test;0.7
+@n Iso286Test;9;9
+@@ Iso286Test: passed 9 failed 0 incomplete 0 (2 s) MATLAB 2
+@d 340
+@box 196
+Running M2Test
+.......... .......... ...
+Done M2Test
+__________
+
+
+@s M2Test;73.8
+@t M2Test/testWindow;73.9
+@t M2Test/testCatalogEntry;0.1
+@t M2Test/testPairsEqualAnIndependentRecount;2.0
+@t M2Test/testPruningIsExact;10.4
+@t M2Test/testPitchLineSpeedLimitOfTheDesigns;6.7
+@t M2Test/testPT6ALikeRun;76.2
+@t M2Test/testLowerSpeedRun;25.8
+@t M2Test/testSecondStageBoundsEachResultByItsRelation;7.7
+@t M2Test/testOwnLoadReadingWhereThePlanetBearingSetsTheModule;36.9
+@t M2Test/testGroupsWithoutAPairAndWhatStopsTheOthers;46.1
+@t M2Test/testGroupsWithoutADesignNameWhatStopsThem;0.5
+@t M2Test/testStepsSayWhatTheyAssumeAndWhatMovesThem;4.1
+@t M2Test/testTextsOfARunThatPairsTheSetsOfTwoStages;61.0
+@t M2Test/testResultHoldsTheGroupsAndTheDesignKey;0.9
+@t M2Test/testDesignIsBuiltFromTheBlocks;14.4
+@t M2Test/testMassAddsUpAndTheEntryGivesIt;0.0
+@t M2Test/testPrunedSearchEqualsTheFullSearchOverTheGroups;0.0
+@t M2Test/testPlanetBearingSetsTheModuleOfAStage;10.5
+@t M2Test/testLifeWithTiltSetsTheModule;8.7
+@t M2Test/testDescriptionAndSummary;0.3
+@t M2Test/testDrawM2UsesDesignDimensions;1.8
+@t M2Test/testFiguresAndReportOfTheRun;89.6
+@t M2Test/testNoPairWithFivePlanetsAtALargeRatio;6.0
+@t M2Test;1.6
+@n M2Test;23;23
+@@ M2Test: passed 23 failed 0 incomplete 0 (485 s) MATLAB 2
+@d 312
+@box 178
+Running AuditPageTest
+........
+Done AuditPageTest
+__________
+
+
+@s AuditPageTest;0.0
+@t AuditPageTest/testWhatTheAnswerSays;0.5
+@t AuditPageTest/testPageBeforeAnyCheck;103.0
+@t AuditPageTest/testWhatFailsComesFirst;7.9
+@t AuditPageTest/testAnOpenConditionSaysWhyInItsRow;2.4
+@t AuditPageTest/testLimitEdited;3.7
+@t AuditPageTest/testReport;43.1
+@t AuditPageTest/testTheWindowChecksAndKeeps;419.6
+@t AuditPageTest/testDetailedCheckSizesTheHousingFirst;71.0
+@t AuditPageTest;1.3
+@n AuditPageTest;8;8
+@@ AuditPageTest: passed 8 failed 0 incomplete 0 (652 s) MATLAB 2
+@d 326
+Running AuditRunTest
+.......... 
+[Terse] Diagnostic logged (2026-12-26 10:58:49): without the temperatures 1.2 s, with them 12.4 s
+..
+Done AuditRunTest
+__________
+
+
+@s AuditRunTest;0.0
+@t AuditRunTest/testEveryCriterionHasARow;41.4
+@t AuditRunTest/testSameNumbersAsThePages;39.9
+@t AuditRunTest/testErrorIsNotAPass;4.2
+@t AuditRunTest/testAPlaceWithoutOilDropsTheDesign;0.1
+@t AuditRunTest/testAMissingClampIsNotCertainAndADryJetFails;0.1
+@t AuditRunTest/testMissingDataIsNotAPass;0.2
+@t AuditRunTest/testMarginSaysHowMuch;0.1
+@t AuditRunTest/testCompanyLimitWithoutAValue;6.7
+@t AuditRunTest/testEstimateNeverJudges;5.2
+@t AuditRunTest/testStopsWhenAskedAndAtTheFirstFailure;6.5
+@t AuditRunTest/testTheQuickComparisonLeavesTheHeatOut;14.2
+@t AuditRunTest/testLoadMargin;4.3
+@t AuditRunTest;1.5
+@n AuditRunTest;18;12
+@@ AuditRunTest: passed 12 failed 0 incomplete 0 (124 s) MATLAB 2
+@d 327
+@box 188
+Running DiffTextTest
+.......... ....
+Done DiffTextTest
+__________
+
+
+@s DiffTextTest;0.0
+@t DiffTextTest/testSummaryIsOneSentence;260.7
+@t DiffTextTest/testDirectionWords;28.0
+@t DiffTextTest/testSameResultSaysWhyNothingChanged;70.9
+@t DiffTextTest/testEveryNumberIsOfTheRuns;8.6
+@t DiffTextTest/testArrangementsSideBySide;9.3
+@t DiffTextTest/testSharesTableAddsUp;100.2
+@t DiffTextTest/testBothLanguages;6.8
+@t DiffTextTest/testFlowTellsWhatHappened;14.6
+@t DiffTextTest/testRecordsAloneClaimNoTrial;4.2
+@t DiffTextTest/testTemperatureLimitOfThePlainBearing;8.5
+@t DiffTextTest/testEachArrangementHasItsLine;4.4
+@t DiffTextTest/testDocumentIsWhole;27.1
+@t DiffTextTest/testDrawingsShowTheTables;54.8
+@t DiffTextTest/testDatasetsHoldTheWholeNumbers;119.0
+@t DiffTextTest;1.9
+@n DiffTextTest;14;14
+@@ DiffTextTest: passed 14 failed 0 incomplete 0 (719 s) MATLAB 2
+@d 354
+@box 205
+
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.29 s
+Running DesignWarningsTest
+.......
+Done DesignWarningsTest
+__________
+
+
+@s DesignWarningsTest;126.8
+@t DesignWarningsTest/testPlainBearingBeyondItsLimits;148.2
+@t DesignWarningsTest/testBoreOutsideTheCatalogue;40.1
+@t DesignWarningsTest/testBearingThatTheOilMakesTooShortLived;12.6
+@t DesignWarningsTest/testOnePMomentIsTheEnginesOwn;5.7
+@t DesignWarningsTest/testSmallPropellerKeepsAConsistentLoadSet;46.3
+@t DesignWarningsTest/testPropellerMomentOnAGearCarryingShaft;9.7
+@t DesignWarningsTest/testShaftDeflectionOfTheT56Example;397.1
+@t DesignWarningsTest;8.7
+@n DesignWarningsTest;10;7
+@@ DesignWarningsTest: passed 7 failed 0 incomplete 0 (668 s) MATLAB 3
+@d 341
+@box 197
+Running DesignDocumentsTest
+....
+Done DesignDocumentsTest
+__________
+
+
+@s DesignDocumentsTest;0.0
+@t DesignDocumentsTest/testEveryDesignPageGivesADocument;214.4
+@t DesignDocumentsTest/testDatasetsOfEveryPage;33.3
+@t DesignDocumentsTest/testTraceGuideIsNotLost;5.9
+@t DesignDocumentsTest/testStaleResultIsRefused;0.4
+@t DesignDocumentsTest;2.1
+@n DesignDocumentsTest;4;4
+@@ DesignDocumentsTest: passed 4 failed 0 incomplete 0 (256 s) MATLAB 3
+@d 287
+Running DesignResultTest
+.
+================================================================================
+Verification failed in DesignResultTest/testInstalledMassOnItsOwnLine.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifySubstring failed.
+    --> The value does not contain the substring.
+    
+    Actual char:
+        <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{height:100%}body{margin:0;padding:2px 3px 8px;box-sizing:border-box;overflow-y:auto;font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;color:#1d2733}.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06);padding:14px 18px}.head{display:flex;align-items:center;justify-content:space-between}h2{font-size:16px;margin:0}.sub{font-size:12px;color:#5b6675;margin:3px 0 6px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0;border-top:1px solid #eef0f3;font-size:13px}.row .k{color:#5b6675;white-space:nowrap}.row .v{color:#1d2733;text-align:right}.row.heading{font-weight:600;color:#3b4654}.badge{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}.ok{background:#e3f6ea;color:#16794a}.warn{background:#fff4dd;color:#9a6700}.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}.notice{font-size:12px;background:#fff4dd;color:#7a5200;padding:8px 10px;border-radius:8px;margin-top:10px;line-height:1.45}.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45;white-space:pre-line}.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}.more summary{cursor:pointer;list-style:none;font-size:12.5px;color:#1b5ca8;margin-top:8px}.more summary::-webkit-details-marker{display:none}.more .note{color:#5b6675}.q{display:inline-block;width:17px;height:17px;line-height:17px;margin-right:7px;border-radius:50%;text-align:center;font-size:11.5px;font-weight:700;background:#e4eefb;color:#1b5ca8}</style><script>function setup(c){var last=0,card=document.querySelector(".card");function tell(){var h=Math.ceil(card.getBoundingClientRect().height)+12;if(document.documentElement.clientWidth>60&&Math.abs(h-last)>1){last=h;c.sendEventToMATLAB("height",h);}}new ResizeObserver(tell).observe(card);tell();}</script></head><body><div class="card"><div class="head"><h2>Seçilen tasarım</h2><span class="badge ok">güncel</span></div><div class="row"><span class="k">Düzen</span><span class="v">M1, kaçık helisel birinci kademe + planet kademesi · doğrulanmış</span></div><div class="row"><span class="k">Diş sayıları</span><span class="v">z<sub>1</sub>/z<sub>2</sub> = 31/90 · z<sub>s</sub>/z<sub>p</sub>/z<sub>r</sub> = 35/43/121 · N = 4</span></div><div class="row"><span class="k">Modüller</span><span class="v">m<sub>n</sub> = 2,00 mm · m = 2,00 mm</span></div><div class="row"><span class="k">Eksen kaçıklığı</span><span class="v">125,27 mm</span></div><div class="row"><span class="k">Hesaplanan kütle</span><span class="v">80,86 kg</span></div><div class="row"><span class="k">Arama tahmini</span><span class="v">80,84 kg (aynı)</span></div><div class="row"><span class="k">En küçük dişli emniyet katsayıları</span><span class="v">çukurlaşma S<sub>H</sub> = 1,22, diş dibi S<sub>F</sub> = 1,93</span></div><div class="row"><span class="k">Bütün ömür tam yükte olsaydı</span><span class="v">çukurlaşma S<sub>H</sub> = 1,11, diş dibi S<sub>F</sub> = 1,77 (karar görev profiliyle verilir)</span></div><div class="row"><span class="k">Sınırına en yakın mil emniyet katsayısı</span><span class="v">Pervane mili, n<sub>f</sub> = 1,522 (en az 1,5 olmalı)</span></div><div class="row"><span class="k">Montajlı kütle, kaba tahmin</span><span class="v">yaklaşık 102 kg (61–111 kg arasında)</span></div><div class="note muted">Halka dişlinin dişleri 0,2 mm kısa yapılır. Tam boyda olsalar uçları planetin diş dibine sürterdi. Bu dişlerle halkanın çukurlaşma emniyet katsayısı 1,93, en az 1,2 olmalı.
+        Arama tahmini, uygulamanın binlerce tasarımı karşılaştırdığı kısa hesaptır. Her adımın formülünü ve kaynağını “Hesap adımları” sayfasında bulabilirsin.
+        
+        Hesaplanan kütle, çizilen parçaların kütlesidir. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler bu kütlede yoktur. Montajlı kütle, hesaplanandan yaklaşık 21 kg fazladır. Farkın bir bölümü, uygulamanın çizmediği parçalardır. Kalanı, ayrıntılı çizilince ağırlaşan parçalardan gelir.</div><details class="more"><summary><span class="q">?</span>Hesaplanan ve montajlı kütle neden farklı?</summary><div class="note">Hesaplanan kütle (80,86 kg), çizilen parçaların kütlesidir. İçinde dişliler, miller, rulmanlar, gövde ve cıvatalar vardır. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler yoktur. Düzenler bu kütleyle sıralanır.
+        
+        Montajlı kütle, bütün parçaları tek tek çizilmiş bir dişli kutusunun kütlesidir. Uygulama onu tahmin eder: hesaplanan kütlenin 1,263 katı.
+        
+        Bu katsayı tek bir dişli kutusundan gelir. 895 kW’lık bir kutu ayrıntılı çizildi ve 109,72 kg çıktı. Uygulamanın aynı motor için tasarımı ise 86,87 kg. İki dişli kutusunun dişlileri de bütün ömür tam torkta hesaplandı. Görev profili hesaba katılınca uygulamanın tasarımı hafifler. Aradaki 22,9 kg şöyle bölünür:
+        • Dişliler, miller, rulmanlar ve gövde: 2,9 kg fazla (85,0 kg yerine 88,0 kg).
+        • Aksesuar tahrikleri: 10,1 kg fazla (0,0 kg yerine 10,1 kg).
+        • Yağ donanımı, bağlantı parçaları ve paylar: 9,8 kg fazla (1,8 kg yerine 11,7 kg).
+        
+        İki tasarımın diş sayıları farklıdır ama ikisi de M1 düzenindedir. Katsayının diğer düzenlerde de geçerli olduğu uygulamanın varsayımıdır. Örnekteki dişli kutusunun kütlesinde giriş tahriki, yağ soğutucusu ve yağ deposu yoktur. Bu yüzden montajlı kütle tahmini de bunları içermez.
+        
+        Bu katsayı henüz tartılmış bir dişli kutusuyla doğrulanmadı. Sonuç bu yüzden kabadır.
+        
+        Verilen aralık, bu tahmini ve yayımlanmış 2 kütle bağıntısının sonuçlarını kapsar. Bağıntılar anma gücünde ve aynı devirlerde hesaplanır. Başka dişli kutularından çıkarıldıkları için aralığın alt ucu hesaplanan kütlenin altına inebilir. Tasarım anma torkundan büyük bir tork sınırına göre boyutlandırıldıysa bağıntıların verdiğinden ağır olur.</div></details></div></body></html>
+    Expected Substring:
+        80,87 kg
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\DesignResultTest.m (DesignResultTest.testInstalledMassOnItsOwnLine) at 99
+================================================================================
+
+================================================================================
+Verification failed in DesignResultTest/testInstalledMassOnItsOwnLine.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifySubstring failed.
+    --> The value does not contain the substring.
+    
+    Actual char:
+        <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{height:100%}body{margin:0;padding:2px 3px 8px;box-sizing:border-box;overflow-y:auto;font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;color:#1d2733}.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06);padding:14px 18px}.head{display:flex;align-items:center;justify-content:space-between}h2{font-size:16px;margin:0}.sub{font-size:12px;color:#5b6675;margin:3px 0 6px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0;border-top:1px solid #eef0f3;font-size:13px}.row .k{color:#5b6675;white-space:nowrap}.row .v{color:#1d2733;text-align:right}.row.heading{font-weight:600;color:#3b4654}.badge{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}.ok{background:#e3f6ea;color:#16794a}.warn{background:#fff4dd;color:#9a6700}.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}.notice{font-size:12px;background:#fff4dd;color:#7a5200;padding:8px 10px;border-radius:8px;margin-top:10px;line-height:1.45}.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45;white-space:pre-line}.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}.more summary{cursor:pointer;list-style:none;font-size:12.5px;color:#1b5ca8;margin-top:8px}.more summary::-webkit-details-marker{display:none}.more .note{color:#5b6675}.q{display:inline-block;width:17px;height:17px;line-height:17px;margin-right:7px;border-radius:50%;text-align:center;font-size:11.5px;font-weight:700;background:#e4eefb;color:#1b5ca8}</style><script>function setup(c){var last=0,card=document.querySelector(".card");function tell(){var h=Math.ceil(card.getBoundingClientRect().height)+12;if(document.documentElement.clientWidth>60&&Math.abs(h-last)>1){last=h;c.sendEventToMATLAB("height",h);}}new ResizeObserver(tell).observe(card);tell();}</script></head><body><div class="card"><div class="head"><h2>Chosen design</h2><span class="badge ok">current</span></div><div class="row"><span class="k">Arrangement</span><span class="v">M1, offset helical first stage + planetary stage · validated</span></div><div class="row"><span class="k">Tooth counts</span><span class="v">z<sub>1</sub>/z<sub>2</sub> = 31/90 · z<sub>s</sub>/z<sub>p</sub>/z<sub>r</sub> = 35/43/121 · N = 4</span></div><div class="row"><span class="k">Modules</span><span class="v">m<sub>n</sub> = 2.00 mm · m = 2.00 mm</span></div><div class="row"><span class="k">Axis offset</span><span class="v">125.27 mm</span></div><div class="row"><span class="k">Calculated mass</span><span class="v">80.86 kg</span></div><div class="row"><span class="k">Search estimate</span><span class="v">80.84 kg (the same)</span></div><div class="row"><span class="k">Smallest gear safety factors</span><span class="v">pitting S<sub>H</sub> = 1.22, tooth root S<sub>F</sub> = 1.93</span></div><div class="row"><span class="k">If the whole life were at full load</span><span class="v">pitting S<sub>H</sub> = 1.11, tooth root S<sub>F</sub> = 1.77 (the verdict uses the mission profile)</span></div><div class="row"><span class="k">Shaft safety factor closest to its limit</span><span class="v">Propeller shaft, n<sub>f</sub> = 1.522 (must be at least 1.5)</span></div><div class="row"><span class="k">Installed mass, rough estimate</span><span class="v">about 102 kg (between 61 and 111 kg)</span></div><div class="note muted">The teeth of the ring gear are made 0.2 mm shorter. At full depth their tips would scrape the root of the planet teeth. With these teeth the pitting safety factor of the ring mesh is 1.93 and must be at least 1.2.
+        The search estimate is the short calculation by which the app compares thousands of designs. You find the formula and the source of every step on the “Calculation steps” page.
+        
+        The calculated mass is the mass of the drawn parts. The accessory drives, the oil system, the seals and the sensors are not in it. The installed mass is about 21 kg above the calculated one. Part of this is parts that the app does not draw. The rest is parts that grow heavier when drawn in detail.</div><details class="more"><summary><span class="q">?</span>Why do the calculated and the installed mass differ?</summary><div class="note">The calculated mass (80.86 kg) is the mass of the drawn parts. It holds the gears, the shafts, the bearings, the housing and the bolts. The accessory drives, the oil system, the seals and the sensors are not in it. The arrangements are ranked by this mass.
+        
+        The installed mass is that of a gearbox with every part drawn one by one. The app estimates it: 1.263 times the calculated mass.
+        
+        This factor comes from a single gearbox. A gearbox of 895 kW was drawn in detail and came out at 109.72 kg. The design of the app for the same engine had 86.87 kg. The gears of both were rated at full torque for the whole life. With the mission profile the design of the app becomes lighter. The 22.9 kg between them divide as follows:
+        • Gears, shafts, bearings and housing: 2.9 kg more (85.0 kg became 88.0 kg).
+        • Accessory drives: 10.1 kg more (0.0 kg became 10.1 kg).
+        • Oil hardware, fasteners and allowances: 9.8 kg more (1.8 kg became 11.7 kg).
+        
+        The two designs have different tooth counts, but both are in arrangement M1. That the factor also holds for the other arrangements is an assumption of the app. The mass of the example gearbox leaves out the input drive, the oil cooler and the oil tank. The estimate of the installed mass therefore does not include them either.
+        
+        This factor has not been checked against a weighed gearbox yet. The result is therefore rough.
+        
+        The range given covers this estimate and the results of 2 published mass relations. The relations are calculated at the rated power and the same speeds. They come from other gearboxes. The lower end of the range can therefore fall below the calculated mass. A design sized for a torque limit above the rated torque is heavier than these relations say.</div></details></div></body></html>
+    Expected Substring:
+        80.87 kg
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\DesignResultTest.m (DesignResultTest.testInstalledMassOnItsOwnLine) at 99
+================================================================================
+.........
+Done DesignResultTest
+__________
+
+Failure Summary:
+
+     Name                                            Failed  Incomplete  Reason(s)
+    =============================================================================================
+     DesignResultTest/testInstalledMassOnItsOwnLine    X                 Failed by verification.
+
+@s DesignResultTest;0.8
+@t DesignResultTest/testStudyWarningsAndCoverage;6.6
+@t DesignResultTest/testInstalledMassOnItsOwnLine;9.9
+@t DesignResultTest/testMtowAboveCs23WarnsOnItsField;5.9
+@t DesignResultTest/testExperimentalArchitectureNamed;1.0
+@t DesignResultTest/testWarningsFollowTheLanguage;8.3
+@t DesignResultTest/testNoResultAndAFailedRun;2.5
+@t DesignResultTest/testHowARunWithoutADesignEnds;78.8
+@t DesignResultTest/testEveryCauseSaysWhatToDo;1.7
+@t DesignResultTest/testTheAccountOfTheMassOpensOnTheCard;4.7
+@t DesignResultTest/testWindowClickShowsTheField;18.3
+@t DesignResultTest;7.8
+@n DesignResultTest;10;10
+@@ DesignResultTest: passed 9 failed 1 incomplete 0 (145 s) MATLAB 3
+@@ failed: DesignResultTest/testInstalledMassOnItsOwnLine
+@d 288
+Running DiffTest
+.......... ...
+Done DiffTest
+__________
+
+
+@s DiffTest;0.0
+@t DiffTest/testDigestHoldsTheRun;4.1
+@t DiffTest/testDigestIsSmall;10.4
+@t DiffTest/testDigestReadsBack;7.0
+@t DiffTest/testSameRunIsIdentical;4.5
+@t DiffTest/testChangedInputsAreListed;8.6
+@t DiffTest/testARunBeforeTheWidthWasAnInput;1.1
+@t DiffTest/testGoverningLimitOfTheStudy;1.7
+@t DiffTest/testMarginsWithoutASize;0.1
+@t DiffTest/testSameTeethOtherMargins;3.6
+@t DiffTest/testAnotherDesign;5.1
+@t DiffTest/testAnotherArchitecture;121.1
+@t DiffTest/testFailedRunIsCompared;0.9
+@t DiffTest/testEveryCheckHasWords;160.2
+@t DiffTest;1.2
+@n DiffTest;13;13
+@@ DiffTest: passed 13 failed 0 incomplete 0 (329 s) MATLAB 3
+@d 289
+@box 162
+Running CadOilPlanTest
+.......... .....
+Done CadOilPlanTest
+__________
+
+
+@s CadOilPlanTest;0.0
+@t CadOilPlanTest/testPlanWithoutLubeIsUnchanged;45.5
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M0);9.1
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M1);1.1
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M2);6.5
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M3);99.4
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M4);4.4
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M1p);85.1
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M2p);4.3
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=M4rp);12.1
+@t CadOilPlanTest/testEveryJetIsConnectedToTheManifold(code=pt6a_1971);71.8
+@t CadOilPlanTest/testBarInThePlaneOfARib;0.2
+@t CadOilPlanTest/testBarBesideARib;0.7
+@t CadOilPlanTest/testVolumesAfterDrilling(code=M0);57.6
+@t CadOilPlanTest/testVolumesAfterDrilling(code=M1);155.1
+@t CadOilPlanTest/testVolumesAfterDrilling(code=M2);114.8
+@t CadOilPlanTest;2.4
+@n CadOilPlanTest;142;15
+@@ CadOilPlanTest: passed 15 failed 0 incomplete 0 (670 s) MATLAB 3
+@d 302
+@box 173
+Running CadOilPlanTest
+.......... .......... .......... .......... ..........
+....
+================================================================================
+CadOilPlanTest/testPinsAreOnePart(code=M3) was filtered.
+    Test Diagnostic: No planets.
+================================================================================
+...... .......... .......... .......... ..........
+.......... .......... ..
+Done CadOilPlanTest
+__________
+
+Failure Summary:
+
+     Name                                        Failed  Incomplete  Reason(s)
+    =========================================================================================
+     CadOilPlanTest/testPinsAreOnePart(code=M3)              X       Filtered by assumption.
+
+@s CadOilPlanTest;0.0
+@t CadOilPlanTest/testVolumesAfterDrilling(code=pt6a_1971);126.4
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M0);3.9
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M1);9.3
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M2);9.5
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M3);12.2
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M4);5.4
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M1p);10.9
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M2p);9.0
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=M4rp);5.0
+@t CadOilPlanTest/testNothingRunsIntoAnything(code=pt6a_1971);9.7
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M0);2.8
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M1);5.8
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M2);4.2
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M3);13.6
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M4);2.4
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M1p);5.0
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M2p);4.7
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=M4rp);3.3
+@t CadOilPlanTest/testRibsKeepTheirDistance(code=pt6a_1971);5.3
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M0);0.5
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M1);1.3
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M2);1.6
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M3);2.9
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M4);0.7
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M1p);1.1
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M2p);1.7
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=M4rp);0.8
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=pt6a_1971);1.9
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=kept_t56_a1);48.0
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=kept_ct7_9);10.9
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=kept_m601e);32.7
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=kept_twd10b);11.5
+@t CadOilPlanTest/testHolesHaveMetalRoundThem(place=kept_study_t700);18.8
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M0);0.3
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M1);0.6
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M2);0.4
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M3);0.4
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M4);0.4
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M1p);0.8
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M2p);0.5
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=M4rp);0.4
+@t CadOilPlanTest/testHolesOpenWhereTheyShould(code=pt6a_1971);1.5
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M0);0.0
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M1);0.6
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M2);0.6
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M3);0.2
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M4);0.4
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M1p);0.7
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M2p);0.5
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=M4rp);0.3
+@t CadOilPlanTest/testPlugsCloseWhatTheToolLeaves(code=pt6a_1971);1.3
+@t CadOilPlanTest/testPinsAreOnePart(code=M0);0.0
+@t CadOilPlanTest/testPinsAreOnePart(code=M1);0.4
+@t CadOilPlanTest/testPinsAreOnePart(code=M2);0.1
+@t CadOilPlanTest/testPinsAreOnePart(code=M3);3.5
+@t CadOilPlanTest/testPinsAreOnePart(code=M4);0.0
+@t CadOilPlanTest/testPinsAreOnePart(code=M1p);0.4
+@t CadOilPlanTest/testPinsAreOnePart(code=M2p);0.0
+@t CadOilPlanTest/testPinsAreOnePart(code=M4rp);0.0
+@t CadOilPlanTest/testPinsAreOnePart(code=pt6a_1971);1.2
+@t CadOilPlanTest/testDrilledPinKeepsItsStrength;0.4
+@t CadOilPlanTest/testEveryPinIsJudged(code=M0);0.0
+@t CadOilPlanTest/testEveryPinIsJudged(code=M1);0.2
+@t CadOilPlanTest/testEveryPinIsJudged(code=M2);0.0
+@t CadOilPlanTest/testEveryPinIsJudged(code=M3);0.1
+@t CadOilPlanTest/testEveryPinIsJudged(code=M4);0.0
+@t CadOilPlanTest/testEveryPinIsJudged(code=M1p);0.4
+@t CadOilPlanTest/testEveryPinIsJudged(code=M2p);0.0
+@t CadOilPlanTest/testEveryPinIsJudged(code=M4rp);0.0
+@t CadOilPlanTest/testEveryPinIsJudged(code=pt6a_1971);0.9
+@t CadOilPlanTest/testMassesAreListedApart(code=M0);0.0
+@t CadOilPlanTest/testMassesAreListedApart(code=M1);0.3
+@t CadOilPlanTest/testMassesAreListedApart(code=M2);0.0
+@t CadOilPlanTest/testMassesAreListedApart(code=M3);0.1
+@t CadOilPlanTest/testMassesAreListedApart(code=M4);0.0
+@t CadOilPlanTest/testMassesAreListedApart(code=M1p);0.4
+@t CadOilPlanTest/testMassesAreListedApart(code=M2p);0.0
+@t CadOilPlanTest/testMassesAreListedApart(code=M4rp);0.0
+@t CadOilPlanTest/testMassesAreListedApart(code=pt6a_1971);0.9
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M0);0.1
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M1);0.3
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M2);0.1
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M3);0.2
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M4);0.1
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M1p);0.5
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M2p);0.1
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=M4rp);0.1
+@t CadOilPlanTest/testEveryPartHasItsPlaceAndNumber(code=pt6a_1971);0.9
+@t CadOilPlanTest/testPassageGoesThroughTheLiner;28.9
+@t CadOilPlanTest/testUnlikeLinersBecomeTwoParts;28.3
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M0);0.2
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M1);0.5
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M2);0.1
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M3);0.2
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M4);0.1
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M1p);0.4
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M2p);0.1
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=M4rp);0.0
+@t CadOilPlanTest/testHollowShaftKeepsItsStrength(code=pt6a_1971);1.0
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M0);0.0
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M1);0.4
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M2);0.1
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M3);0.1
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M4);0.1
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M1p);0.4
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M2p);0.1
+@t CadOilPlanTest/testTheCouplingGetsOil(code=M4rp);0.0
+@t CadOilPlanTest/testTheCouplingGetsOil(code=pt6a_1971);0.7
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M0);0.0
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M1);0.4
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M2);0.1
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M3);0.1
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M4);0.1
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M1p);0.4
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M2p);0.0
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=M4rp);0.0
+@t CadOilPlanTest/testTheNoseRunsBackIntoTheSump(code=pt6a_1971);0.8
+@t CadOilPlanTest/testBareHousingAsksForSpecialRings;23.0
+@t CadOilPlanTest/testThinWallIsAFinding;6.9
+@t CadOilPlanTest/testTextsReadWell;1.6
+@t CadOilPlanTest/testVolumeOfOneHole;0.2
+@t CadOilPlanTest/testFast;14.3
+@t CadOilPlanTest;3.0
+@n CadOilPlanTest;142;122
+@@ CadOilPlanTest: passed 121 failed 0 incomplete 1 (517 s) MATLAB 3
+@i CadOilPlanTest/testPinsAreOnePart(code=M3)
+@d 323
+@box 185
+Running SettledDesignTest
+......
+Done SettledDesignTest
+__________
+
+
+@s SettledDesignTest;0.0
+@t SettledDesignTest/testDesignOfAGoalComesBack(found=nothing_better);444.9
+@t SettledDesignTest/testGoalIsSearchedWithoutItsRecord;0.5
+@t SettledDesignTest/testEveryReasonIsKept;4.6
+@t SettledDesignTest/testItSaysWhichOthersWereSettled;0.1
+@t SettledDesignTest/testOutOfDate;0.1
+@t SettledDesignTest/testNothingToWrite;0.2
+@t SettledDesignTest;1.4
+@n SettledDesignTest;13;6
+@@ SettledDesignTest: passed 6 failed 0 incomplete 0 (452 s) MATLAB 3
+@d 343
+Running ShaftCalcTest
+.......... ..........
+Done ShaftCalcTest
+__________
+
+
+@s ShaftCalcTest;0.0
+@t ShaftCalcTest/testBasics;3.0
+@t ShaftCalcTest/testDrawingInTwoAxes;11.7
+@t ShaftCalcTest/testThreeStates;0.2
+@t ShaftCalcTest/testWarningsPointToTheirFields;1.6
+@t ShaftCalcTest/testTheSummarySaysWhatIsNotEnough;0.6
+@t ShaftCalcTest/testEveryInputSaysWhatItIs;0.1
+@t ShaftCalcTest/testNumbersFollowTheLanguage;0.0
+@t ShaftCalcTest/testSurfaceFactorCitesItsEdition;0.0
+@t ShaftCalcTest/testCoverage;0.3
+@t ShaftCalcTest/testDefaultsAsEstimatedByHand;0.1
+@t ShaftCalcTest/testShigleyMethodHandCase;0.1
+@t ShaftCalcTest/testSizeFactorHeldToItsRange;0.5
+@t ShaftCalcTest/testCriticalSpeedHandCases;0.0
+@t ShaftCalcTest/testDeflectionHandCases;0.1
+@t ShaftCalcTest/testStudyShaftsReproduceTheTrace;0.5
+@t ShaftCalcTest/testSlopeCheckOnlyWhenGiven;0.1
+@t ShaftCalcTest/testDesignMethodIsTheDefault;0.3
+@t ShaftCalcTest/testOverhungModel;0.2
+@t ShaftCalcTest/testDiscMassIsNamedAnEquivalentMass;0.1
+@t ShaftCalcTest/testStudyPropellerShaftHasNoTipFinding;0.3
+@t ShaftCalcTest;0.9
+@n ShaftCalcTest;20;20
+@@ ShaftCalcTest: passed 20 failed 0 incomplete 0 (21 s) MATLAB 3
+@d 344
+Running ShaftHubCalcTest
+.......... ..........
+Done ShaftHubCalcTest
+__________
+
+
+@s ShaftHubCalcTest;0.0
+@t ShaftHubCalcTest/testBasics;1.7
+@t ShaftHubCalcTest/testJointsOfADesign;5.6
+@t ShaftHubCalcTest/testThreeStates;0.1
+@t ShaftHubCalcTest/testWarningsPointToTheirFields;0.8
+@t ShaftHubCalcTest/testNumbersFollowTheLanguage;0.0
+@t ShaftHubCalcTest/testTheSummarySaysWhatIsNotEnough;0.7
+@t ShaftHubCalcTest/testEveryInputSaysWhatItIs;0.0
+@t ShaftHubCalcTest/testCoverage;0.0
+@t ShaftHubCalcTest/testIso4156AnnexExamples;0.1
+@t ShaftHubCalcTest/testToothShearRelationIsTheAppsOwn;0.0
+@t ShaftHubCalcTest/testSplineHandCase;0.1
+@t ShaftHubCalcTest/testTheHubRoundASpline;0.2
+@t ShaftHubCalcTest/testKeyTableAndHandCase;0.2
+@t ShaftHubCalcTest/testPressFitHandCase;0.1
+@t ShaftHubCalcTest/testPressFitTakesIso286Deviations;0.1
+@t ShaftHubCalcTest/testTextbookExamples;0.1
+@t ShaftHubCalcTest/testOnlyTheChosenJointIsChecked;0.1
+@t ShaftHubCalcTest/testKeyAllowablesFollowTheBook;0.3
+@t ShaftHubCalcTest/testTeethMustBeWhole;0.0
+@t ShaftHubCalcTest/testDrawings;1.0
+@t ShaftHubCalcTest;0.8
+@n ShaftHubCalcTest;20;20
+@@ ShaftHubCalcTest: passed 20 failed 0 incomplete 0 (12 s) MATLAB 3
+@d 345
+Running ShaftWhirlTest
+.....
+Done ShaftWhirlTest
+__________
+
+
+@s ShaftWhirlTest;0.0
+@t ShaftWhirlTest/testBeamAlone;0.1
+@t ShaftWhirlTest/testAgainstRoss;0.0
+@t ShaftWhirlTest/testClosedFormOfAMasslessShaft;0.2
+@t ShaftWhirlTest/testEveryArrangement;0.6
+@t ShaftWhirlTest/testRowsOfTheFullCheck;29.5
+@t ShaftWhirlTest;0.5
+@n ShaftWhirlTest;5;5
+@@ ShaftWhirlTest: passed 5 failed 0 incomplete 0 (31 s) MATLAB 3
+@d 346
+@box 199
+Running NotationTest
+.
+Done NotationTest
+__________
+
+
+@s NotationTest;0.0
+@t NotationTest/testDesignTexts(Lang=en,Part=second);432.3
+@t NotationTest;1.9
+@n NotationTest;20;1
+@@ NotationTest: passed 1 failed 0 incomplete 0 (434 s) MATLAB 3
+@d 359
+@box 208
+
+== alone ==
+Running DesignResultTest
+
+================================================================================
+Verification failed in DesignResultTest/testInstalledMassOnItsOwnLine.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifySubstring failed.
+    --> The value does not contain the substring.
+    
+    Actual char:
+        <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{height:100%}body{margin:0;padding:2px 3px 8px;box-sizing:border-box;overflow-y:auto;font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;color:#1d2733}.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06);padding:14px 18px}.head{display:flex;align-items:center;justify-content:space-between}h2{font-size:16px;margin:0}.sub{font-size:12px;color:#5b6675;margin:3px 0 6px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0;border-top:1px solid #eef0f3;font-size:13px}.row .k{color:#5b6675;white-space:nowrap}.row .v{color:#1d2733;text-align:right}.row.heading{font-weight:600;color:#3b4654}.badge{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}.ok{background:#e3f6ea;color:#16794a}.warn{background:#fff4dd;color:#9a6700}.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}.notice{font-size:12px;background:#fff4dd;color:#7a5200;padding:8px 10px;border-radius:8px;margin-top:10px;line-height:1.45}.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45;white-space:pre-line}.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}.more summary{cursor:pointer;list-style:none;font-size:12.5px;color:#1b5ca8;margin-top:8px}.more summary::-webkit-details-marker{display:none}.more .note{color:#5b6675}.q{display:inline-block;width:17px;height:17px;line-height:17px;margin-right:7px;border-radius:50%;text-align:center;font-size:11.5px;font-weight:700;background:#e4eefb;color:#1b5ca8}</style><script>function setup(c){var last=0,card=document.querySelector(".card");function tell(){var h=Math.ceil(card.getBoundingClientRect().height)+12;if(document.documentElement.clientWidth>60&&Math.abs(h-last)>1){last=h;c.sendEventToMATLAB("height",h);}}new ResizeObserver(tell).observe(card);tell();}</script></head><body><div class="card"><div class="head"><h2>Seçilen tasarım</h2><span class="badge ok">güncel</span></div><div class="row"><span class="k">Düzen</span><span class="v">M1, kaçık helisel birinci kademe + planet kademesi · doğrulanmış</span></div><div class="row"><span class="k">Diş sayıları</span><span class="v">z<sub>1</sub>/z<sub>2</sub> = 31/90 · z<sub>s</sub>/z<sub>p</sub>/z<sub>r</sub> = 35/43/121 · N = 4</span></div><div class="row"><span class="k">Modüller</span><span class="v">m<sub>n</sub> = 2,00 mm · m = 2,00 mm</span></div><div class="row"><span class="k">Eksen kaçıklığı</span><span class="v">125,27 mm</span></div><div class="row"><span class="k">Hesaplanan kütle</span><span class="v">80,86 kg</span></div><div class="row"><span class="k">Arama tahmini</span><span class="v">80,84 kg (aynı)</span></div><div class="row"><span class="k">En küçük dişli emniyet katsayıları</span><span class="v">çukurlaşma S<sub>H</sub> = 1,22, diş dibi S<sub>F</sub> = 1,93</span></div><div class="row"><span class="k">Bütün ömür tam yükte olsaydı</span><span class="v">çukurlaşma S<sub>H</sub> = 1,11, diş dibi S<sub>F</sub> = 1,77 (karar görev profiliyle verilir)</span></div><div class="row"><span class="k">Sınırına en yakın mil emniyet katsayısı</span><span class="v">Pervane mili, n<sub>f</sub> = 1,522 (en az 1,5 olmalı)</span></div><div class="row"><span class="k">Montajlı kütle, kaba tahmin</span><span class="v">yaklaşık 102 kg (61–111 kg arasında)</span></div><div class="note muted">Halka dişlinin dişleri 0,2 mm kısa yapılır. Tam boyda olsalar uçları planetin diş dibine sürterdi. Bu dişlerle halkanın çukurlaşma emniyet katsayısı 1,93, en az 1,2 olmalı.
+        Arama tahmini, uygulamanın binlerce tasarımı karşılaştırdığı kısa hesaptır. Her adımın formülünü ve kaynağını “Hesap adımları” sayfasında bulabilirsin.
+        
+        Hesaplanan kütle, çizilen parçaların kütlesidir. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler bu kütlede yoktur. Montajlı kütle, hesaplanandan yaklaşık 21 kg fazladır. Farkın bir bölümü, uygulamanın çizmediği parçalardır. Kalanı, ayrıntılı çizilince ağırlaşan parçalardan gelir.</div><details class="more"><summary><span class="q">?</span>Hesaplanan ve montajlı kütle neden farklı?</summary><div class="note">Hesaplanan kütle (80,86 kg), çizilen parçaların kütlesidir. İçinde dişliler, miller, rulmanlar, gövde ve cıvatalar vardır. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler yoktur. Düzenler bu kütleyle sıralanır.
+        
+        Montajlı kütle, bütün parçaları tek tek çizilmiş bir dişli kutusunun kütlesidir. Uygulama onu tahmin eder: hesaplanan kütlenin 1,263 katı.
+        
+        Bu katsayı tek bir dişli kutusundan gelir. 895 kW’lık bir kutu ayrıntılı çizildi ve 109,72 kg çıktı. Uygulamanın aynı motor için tasarımı ise 86,87 kg. İki dişli kutusunun dişlileri de bütün ömür tam torkta hesaplandı. Görev profili hesaba katılınca uygulamanın tasarımı hafifler. Aradaki 22,9 kg şöyle bölünür:
+        • Dişliler, miller, rulmanlar ve gövde: 2,9 kg fazla (85,0 kg yerine 88,0 kg).
+        • Aksesuar tahrikleri: 10,1 kg fazla (0,0 kg yerine 10,1 kg).
+        • Yağ donanımı, bağlantı parçaları ve paylar: 9,8 kg fazla (1,8 kg yerine 11,7 kg).
+        
+        İki tasarımın diş sayıları farklıdır ama ikisi de M1 düzenindedir. Katsayının diğer düzenlerde de geçerli olduğu uygulamanın varsayımıdır. Örnekteki dişli kutusunun kütlesinde giriş tahriki, yağ soğutucusu ve yağ deposu yoktur. Bu yüzden montajlı kütle tahmini de bunları içermez.
+        
+        Bu katsayı henüz tartılmış bir dişli kutusuyla doğrulanmadı. Sonuç bu yüzden kabadır.
+        
+        Verilen aralık, bu tahmini ve yayımlanmış 2 kütle bağıntısının sonuçlarını kapsar. Bağıntılar anma gücünde ve aynı devirlerde hesaplanır. Başka dişli kutularından çıkarıldıkları için aralığın alt ucu hesaplanan kütlenin altına inebilir. Tasarım anma torkundan büyük bir tork sınırına göre boyutlandırıldıysa bağıntıların verdiğinden ağır olur.</div></details></div></body></html>
+    Expected Substring:
+        80,87 kg
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w0\tests\DesignResultTest.m (DesignResultTest.testInstalledMassOnItsOwnLine) at 99
+================================================================================
+
+================================================================================
+Verification failed in DesignResultTest/testInstalledMassOnItsOwnLine.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifySubstring failed.
+    --> The value does not contain the substring.
+    
+    Actual char:
+        <!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{height:100%}body{margin:0;padding:2px 3px 8px;box-sizing:border-box;overflow-y:auto;font-family:"Segoe UI",Arial,sans-serif;background:#f4f6f9;color:#1d2733}.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(16,24,40,.10),0 4px 14px rgba(16,24,40,.06);padding:14px 18px}.head{display:flex;align-items:center;justify-content:space-between}h2{font-size:16px;margin:0}.sub{font-size:12px;color:#5b6675;margin:3px 0 6px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0;border-top:1px solid #eef0f3;font-size:13px}.row .k{color:#5b6675;white-space:nowrap}.row .v{color:#1d2733;text-align:right}.row.heading{font-weight:600;color:#3b4654}.badge{font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:10px;white-space:nowrap}.ok{background:#e3f6ea;color:#16794a}.warn{background:#fff4dd;color:#9a6700}.fail{background:#fdecea;color:#b42318}.na{background:#eef0f3;color:#5b6675}.notice{font-size:12px;background:#fff4dd;color:#7a5200;padding:8px 10px;border-radius:8px;margin-top:10px;line-height:1.45}.note{font-size:12px;color:#8a94a3;margin-top:10px;line-height:1.45;white-space:pre-line}.note.fail{background:#fdecea;color:#b42318;padding:8px 10px;border-radius:8px}.more summary{cursor:pointer;list-style:none;font-size:12.5px;color:#1b5ca8;margin-top:8px}.more summary::-webkit-details-marker{display:none}.more .note{color:#5b6675}.q{display:inline-block;width:17px;height:17px;line-height:17px;margin-right:7px;border-radius:50%;text-align:center;font-size:11.5px;font-weight:700;background:#e4eefb;color:#1b5ca8}</style><script>function setup(c){var last=0,card=document.querySelector(".card");function tell(){var h=Math.ceil(card.getBoundingClientRect().height)+12;if(document.documentElement.clientWidth>60&&Math.abs(h-last)>1){last=h;c.sendEventToMATLAB("height",h);}}new ResizeObserver(tell).observe(card);tell();}</script></head><body><div class="card"><div class="head"><h2>Chosen design</h2><span class="badge ok">current</span></div><div class="row"><span class="k">Arrangement</span><span class="v">M1, offset helical first stage + planetary stage · validated</span></div><div class="row"><span class="k">Tooth counts</span><span class="v">z<sub>1</sub>/z<sub>2</sub> = 31/90 · z<sub>s</sub>/z<sub>p</sub>/z<sub>r</sub> = 35/43/121 · N = 4</span></div><div class="row"><span class="k">Modules</span><span class="v">m<sub>n</sub> = 2.00 mm · m = 2.00 mm</span></div><div class="row"><span class="k">Axis offset</span><span class="v">125.27 mm</span></div><div class="row"><span class="k">Calculated mass</span><span class="v">80.86 kg</span></div><div class="row"><span class="k">Search estimate</span><span class="v">80.84 kg (the same)</span></div><div class="row"><span class="k">Smallest gear safety factors</span><span class="v">pitting S<sub>H</sub> = 1.22, tooth root S<sub>F</sub> = 1.93</span></div><div class="row"><span class="k">If the whole life were at full load</span><span class="v">pitting S<sub>H</sub> = 1.11, tooth root S<sub>F</sub> = 1.77 (the verdict uses the mission profile)</span></div><div class="row"><span class="k">Shaft safety factor closest to its limit</span><span class="v">Propeller shaft, n<sub>f</sub> = 1.522 (must be at least 1.5)</span></div><div class="row"><span class="k">Installed mass, rough estimate</span><span class="v">about 102 kg (between 61 and 111 kg)</span></div><div class="note muted">The teeth of the ring gear are made 0.2 mm shorter. At full depth their tips would scrape the root of the planet teeth. With these teeth the pitting safety factor of the ring mesh is 1.93 and must be at least 1.2.
+        The search estimate is the short calculation by which the app compares thousands of designs. You find the formula and the source of every step on the “Calculation steps” page.
+        
+        The calculated mass is the mass of the drawn parts. The accessory drives, the oil system, the seals and the sensors are not in it. The installed mass is about 21 kg above the calculated one. Part of this is parts that the app does not draw. The rest is parts that grow heavier when drawn in detail.</div><details class="more"><summary><span class="q">?</span>Why do the calculated and the installed mass differ?</summary><div class="note">The calculated mass (80.86 kg) is the mass of the drawn parts. It holds the gears, the shafts, the bearings, the housing and the bolts. The accessory drives, the oil system, the seals and the sensors are not in it. The arrangements are ranked by this mass.
+        
+        The installed mass is that of a gearbox with every part drawn one by one. The app estimates it: 1.263 times the calculated mass.
+        
+        This factor comes from a single gearbox. A gearbox of 895 kW was drawn in detail and came out at 109.72 kg. The design of the app for the same engine had 86.87 kg. The gears of both were rated at full torque for the whole life. With the mission profile the design of the app becomes lighter. The 22.9 kg between them divide as follows:
+        • Gears, shafts, bearings and housing: 2.9 kg more (85.0 kg became 88.0 kg).
+        • Accessory drives: 10.1 kg more (0.0 kg became 10.1 kg).
+        • Oil hardware, fasteners and allowances: 9.8 kg more (1.8 kg became 11.7 kg).
+        
+        The two designs have different tooth counts, but both are in arrangement M1. That the factor also holds for the other arrangements is an assumption of the app. The mass of the example gearbox leaves out the input drive, the oil cooler and the oil tank. The estimate of the installed mass therefore does not include them either.
+        
+        This factor has not been checked against a weighed gearbox yet. The result is therefore rough.
+        
+        The range given covers this estimate and the results of 2 published mass relations. The relations are calculated at the rated power and the same speeds. They come from other gearboxes. The lower end of the range can therefore fall below the calculated mass. A design sized for a torque limit above the rated torque is heavier than these relations say.</div></details></div></body></html>
+    Expected Substring:
+        80.87 kg
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w0\tests\DesignResultTest.m (DesignResultTest.testInstalledMassOnItsOwnLine) at 99
+================================================================================
+.
+Done DesignResultTest
+__________
+
+Failure Summary:
+
+     Name                                            Failed  Incomplete  Reason(s)
+    =============================================================================================
+     DesignResultTest/testInstalledMassOnItsOwnLine    X                 Failed by verification.
+
+#s DesignResultTest;80.7
+#t DesignResultTest/testInstalledMassOnItsOwnLine;89.3
+#t DesignResultTest;2.6
+#n DesignResultTest;10;1
+#@ DesignResultTest: passed 0 failed 1 incomplete 0 (92 s) MATLAB 0
+#@ failed: DesignResultTest/testInstalledMassOnItsOwnLine
+#d 1
+Running SketchPageTest
+.
+Done SketchPageTest
+__________
+
+
+#s SketchPageTest;0.0
+#t SketchPageTest/testMouseInTheView;26.8
+#t SketchPageTest;0.7
+#n SketchPageTest;48;1
+#@ SketchPageTest: passed 1 failed 0 incomplete 0 (28 s) MATLAB 0
+#p SketchPageTest/testMouseInTheView
+#d 2
+
+@@ left out, tests/needs.csv gives no reason: CadOilPlanTest/testPinsAreOnePart(code=M3)
+@m 3 MATLABs 4122 s
+@@ total: passed 448 failed 1 incomplete 15

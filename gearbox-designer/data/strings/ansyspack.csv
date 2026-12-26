@@ -1,0 +1,61 @@
+id;tr;en
+ansyspack_layout;%s düzeni;layout %s
+ansyspack_zone;%s, köşeden %s mm uzakta;%s, %s mm from a corner
+ansyspack_col_load;Yük durumu;Load set
+ansyspack_col_torque;Tork katsayısı;Torque factor
+ansyspack_col_weight;Ağırlık katsayısı;Weight factor
+ansyspack_col_moment;Pervanenin momenti [Nm];Moment of the propeller [Nm]
+ansyspack_col_thrust;Pervanenin çekmesi [N];Thrust of the propeller [N]
+ansyspack_col_no;No;No.
+ansyspack_col_seat;Yuva;Seat
+ansyspack_col_x;x [mm];x [mm]
+ansyspack_col_y;y [mm];y [mm]
+ansyspack_col_z;z, yuvanın ortası [mm];z, middle of the seat [mm]
+ansyspack_col_D;Çap [mm];Diameter [mm]
+ansyspack_col_B;Genişlik [mm];Width [mm]
+ansyspack_col_Fx;Fx [N];Fx [N]
+ansyspack_col_Fy;Fy [N];Fy [N]
+ansyspack_col_Fz;Fz [N];Fz [N]
+ansyspack_col_Mz;Mz [Nm];Mz [Nm]
+ansyspack_intro;ANSYS, parçaların gerilmesini ayrıca hesaplayan bir programdır. Bu sayfa, gövdeyi ANSYS'te çözen hazır bir klasör yazar. Sonuçlar uygulamanınkiyle yan yana gelir.;ANSYS is a program that calculates the stress in parts on its own. This page writes a ready folder that solves the housing in ANSYS. The results then stand beside those of the app.
+ansyspack_tab_write;Paketi yaz;Write the package
+ansyspack_tab_results;Sonuçlar;Results
+ansyspack_what;Klasörde gövdenin ağı, malzemesi, kenardaki bağlantısı ve dört yük durumu bulunur. Yük durumlarından ikisi limit yüktür. İçindeki 1_MAPDL.bat dosyasına çift tıkla: ANSYS gövdeyi pencere açmadan çözer. 2_WORKBENCH.bat aynı işi ANSYS Workbench projesi olarak kurar.;The folder holds the mesh of the housing, its material, its fixed rim and four load sets. Two of them are limit loads. Double-click 1_MAPDL.bat in it and ANSYS solves the housing without a window. 2_WORKBENCH.bat sets up the same as a project of ANSYS Workbench.
+ansyspack_covers;Bu paket yalnız gövdeyi kapsar. Miller, dişliler ve planet taşıyıcıları sonraki bir sürümde eklenecek.;This package covers the housing alone. Shafts, gears and planet carriers will follow in a later version.
+ansyspack_geometry_mesh;Geometri: uygulamanın kendi ağı. CATIA gerekmez. Gövdenin CATIA'daki tam biçimini çözmek istersen önce Aktarım sayfasında montajı STEP olarak yaz.;Geometry: the mesh of the app itself. CATIA is not needed. To solve the full shape of the housing in CATIA, first write the assembly as STEP on the page Export.
+ansyspack_geometry_step;Geometri: bu tasarımın CATIA'dan aktarılan montajı bulundu. 2_WORKBENCH.bat gövdeyi ondan alır. 1_MAPDL.bat uygulamanın ağıyla çalışır. Dosya: %s;Geometry: the assembly of this design from CATIA was found. 2_WORKBENCH.bat takes the housing from it. 1_MAPDL.bat works with the mesh of the app. File: %s
+ansyspack_write;Paketi yaz;Write the package
+ansyspack_open;Klasörü aç;Open the folder
+ansyspack_open_tip;Yazılan son paketin klasörünü açar.;Opens the folder of the last package.
+ansyspack_no_folder;Paket yazılmadı, çünkü bir çıktı klasörü seçilmedi. Klasör seç ve yeniden dene.;The package was not written because no output folder was chosen. Choose a folder and try again.
+ansyspack_solving;Gövde paket için çözülüyor: %%%s. Bir iki dakika sürebilir.;Solving the housing for the package: %s %%. This can take a minute or two.
+ansyspack_written;Paket yazıldı: %s. Klasörü aç ve önce BENI_OKU.txt dosyasını oku.;The package is written: %s. Open the folder and read BENI_OKU.txt first.
+ansyspack_failed;Paket yazılamadı. Nedeni: %s;The package was not written. The reason: %s
+ansyspack_results;Sonuçları oku;Read the results
+ansyspack_none;ANSYS işini bitirince "Sonuçları oku" düğmesine bas ve paketin klasörünü seç.;Once ANSYS is done, press "Read the results" and choose the folder of the package.
+ansyspack_not_package;Bu klasör bir ANSYS paketi değil: %s. İçinde BENI_OKU.txt bulunan klasörü seç.;This folder is not an ANSYS package: %s. Choose the folder that holds BENI_OKU.txt.
+ansyspack_no_results;Bu pakette ANSYS sonucu yok. Önce 1_MAPDL.bat dosyasını çalıştır ve bitmesini bekle.;This package holds no results of ANSYS. Run 1_MAPDL.bat first and wait until it ends.
+ansyspack_read;ANSYS sonuçları okundu: %s;The results of ANSYS were read: %s
+ansyspack_route_mapdl;1_MAPDL.bat;1_MAPDL.bat
+ansyspack_route_workbench;2_WORKBENCH.bat;2_WORKBENCH.bat
+ansyspack_from_mesh;uygulamanın ağı;the mesh of the app
+ansyspack_from_cad;CATIA'dan gelen geometri;the geometry from CATIA
+ansyspack_solved;%s. ANSYS %s, %s: %s düğüm, %s eleman. Fark, ANSYS sonucunun uygulamanınkinden yüzde kaç büyük olduğudur. Kırmızı değer izin verilen gerilmeyi aşar.;%s. ANSYS %s, %s: %s nodes, %s elements. The difference tells by how many per cent the result of ANSYS is larger than that of the app. A red value is above the allowed stress.
+ansyspack_kind_largest;En büyük yer değiştirme [mm];Largest displacement [mm]
+ansyspack_kind_move;Yuvanın yer değiştirmesi [µm];Displacement of the seat [µm]
+ansyspack_kind_tilt;Yuvanın eğilmesi [mrad];Tilt of the seat [mrad]
+ansyspack_kind_stress;En yüksek gerilme [MPa];Highest stress [MPa]
+ansyspack_kind_force;Kenarın tepki kuvveti [N];Reaction force of the rim [N]
+ansyspack_kind_moment;Kenarın tepki momenti [Nm];Reaction moment of the rim [Nm]
+ansyspack_head_what;Sonuç;Result
+ansyspack_head_where;Yer;Place
+ansyspack_head_app;Uygulama;App
+ansyspack_head_ansys;ANSYS;ANSYS
+ansyspack_head_diff;Fark %;Diff. %
+ansyspack_head_allowed;İzin verilen [MPa];Allowed [MPa]
+ansyspack_guide_1;1. Önce gövdeyi boyutlandır. Bunu "Gövde ve planetler" sayfası yapar.;1. Size the housing first. The page "Housing and planets" does it.
+ansyspack_guide_2;2. "Paketi yaz" düğmesine bas. Uygulama gövdeyi bir kez daha çözer ve klasörü yazar.;2. Press "Write the package". The app solves the housing once more and writes the folder.
+ansyspack_guide_3;3. Klasörü ANSYS olan bir bilgisayarda aç. ANSYS 2023 R1 ya da daha yeni olmalı.;3. Open the folder on a computer with ANSYS. It has to be ANSYS 2023 R1 or later.
+ansyspack_guide_4;4. 1_MAPDL.bat dosyasına çift tıkla. Bittiğinde sonuc klasöründe bir karşılaştırma tablosu olur.;4. Double-click 1_MAPDL.bat. At the end there is a comparison table in the folder sonuc.
+ansyspack_guide_5;5. Gövdeye ANSYS'te bakmak istersen 2_WORKBENCH.bat dosyasına çift tıkla. Projeyi kurar, çözer ve kaydeder.;5. To look at the housing in ANSYS, double-click 2_WORKBENCH.bat. It sets up the project, solves it and saves it.
+ansyspack_guide_6;6. Sonuçları burada görmek için "Sonuçlar" sekmesinde paketin klasörünü seç.;6. To see the results here, choose the folder of the package on the tab "Results".

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="axis" d="M0 50L160 50"/>
+<path class="cut" d="M15 16H29V42H15Z"/>
+<path class="h1" d="M15 16H29V42H15Z"/>
+<path class="cut" d="M15 58H29V84H15Z"/>
+<path class="h1" d="M15 58H29V84H15Z"/>
+<rect class="body" x="6" y="42" width="50" height="16"/>
+<g transform="rotate(7 92 53.07600427936053)">
+<rect class="body" x="86" y="45.08" width="72" height="16"/>
+<path class="axis" d="M86 53.08L160 53.08"/>
+</g>
+<path class="mark" d="M44 42Q50 37.4 56 42"/>
+<path class="mark" d="M44 58Q50 62.6 56 58"/>
+<g transform="rotate(7 92 53.07600427936053)">
+<path class="mark" d="M86 45.08Q92 40.48 98 45.08"/>
+<path class="mark" d="M86 61.08Q92 65.68 98 61.08"/>
+</g>
+<g transform="rotate(4.2 50 50)">
+<rect class="key" x="42" y="33" width="58" height="6"/>
+<rect class="key" x="42" y="61" width="58" height="6"/>
+</g>
+</svg>

@@ -1,0 +1,100 @@
+(English below)
+
+DİŞLİ KUTUSUNUN GÖVDESİNİ ANSYS'TE ÇÖZME
+
+Bu klasör, uygulamada tasarladığın dişli kutusunun gövdesini ANSYS'te çözer.
+Sonuç, uygulamanın sonucuyla yan yana bir tabloda gelir.
+
+Gerekenler
+  ANSYS 2023 R1 ya da daha yeni bir sürüm ve lisansı. Başka bir şey kurman gerekmez.
+  Klasörü ANSYS olan bir bilgisayara taşıyabilirsin. Klasörün tamamını taşı.
+
+Nasıl kullanılır
+  1. 1_MAPDL.bat dosyasına çift tıkla. ANSYS gövdeyi pencere açmadan çözer. Birkaç dakika sürer.
+  2. Bitince sonuc klasöründeki karsilastirma_mapdl.txt dosyasını aç. Karşılaştırma tablosu odur.
+  3. Gövdeye ANSYS'te bakmak istersen 2_WORKBENCH.bat dosyasına çift tıkla.
+     Projeyi kurar, çözer ve kaydeder. Sonra proje klasöründeki govde.wbpj dosyasını aç.
+  Aynı sonuçları uygulamada da görebilirsin: ANSYS paketi sayfası, Sonuçlar sekmesi.
+
+Paket neyi kapsar
+  Gövdeyi kapsar. Miller, dişliler ve planet taşıyıcıları yoktur.
+  Gövde, motora bağlandığı kenarda sabit tutulur. Cıvatalar ve contalar modelde yoktur.
+  Dört yük durumu vardır: %100 yük, limit yük ve ikisinin pervane momenti ters yönde olanı.
+  Yükler rulman yuvalarına ve halka dişlinin yuvasına etki eder. Hepsi yukler.csv dosyasındadır.
+  Gövdenin kendi ağırlığı ve sıcaklık farkları yük olarak verilmez.
+
+İki yol arasındaki fark
+  1_MAPDL.bat uygulamanın kendi ağını ve yüklerini kullanır. Yer değiştirmeler bu yüzden aynı çıkar.
+  Bu yol, uygulamanın çözümünü başka bir programla sınar.
+  2_WORKBENCH.bat, geometri klasöründe govde.stp varsa gövdeyi CATIA'daki biçimiyle alır ve yeni bir ağ kurar.
+  Bu yol, uygulamanın sadeleştirdiği biçimi de sınar. Dosya yoksa uygulamanın ağıyla çalışır.
+  Bu yolda farklar daha büyüktür, çünkü yük her yuvanın bütün çevresine yayılır.
+  Uygulama makaralı rulmanın yükünü yuvanın bastırılan yarısına verir.
+  Bu yüzden ANSYS rulman göbeklerinde daha düşük bir gerilme bulabilir.
+  Fark en çok burnun ucundaki halkada görülür. Orada uygulamanın değerini esas al.
+
+Klasörde ne var
+  yukler.csv       yük durumları, her yuva için bir satır. Excel açar.
+  malzemeler.xml   döküm alaşımı. ANSYS Workbench bunu Engineering Data bölümünde okur.
+  veri             ağ, yükler ve uygulamanın sonuçları
+  betik            ANSYS'in okuduğu komutlar. Metin dosyalarıdır, açıp okuyabilirsin.
+  geometri         CATIA'dan gelen montaj, varsa
+  sonuc            ANSYS'in sonuçları ve karşılaştırma tablosu
+  calisma          ANSYS'in çalışma dosyaları. İşin bitince silebilirsin.
+
+Sorun olursa
+  Pencere ne olduğunu yazar. Lisans sorununda önce ANSYS'in kendisini aç ve bir çözüm dene.
+  Ücretsiz öğrenci sürümü en çok 128.000 düğüm çözer. Gövdenin ağı çoğu zaman 150.000 ile 210.000 düğüm arasındadır.
+  CATIA'daki gövdeyi daha seyrek bir ağla çözebilirsin. betik klasöründeki kur.py dosyasını Not Defteri ile aç.
+  SIZES satırının ilk sayısını 15 yap. M601E'nin gövdesi böyle yaklaşık 83.000 düğüme iner. Sonuç daha kabadır.
+
+
+----------------------------------------------------------------------------------------------------
+
+SOLVING THE HOUSING OF THE GEARBOX IN ANSYS
+
+This folder solves the housing of the gearbox you designed in the app, in ANSYS.
+The result comes in a table beside the result of the app.
+
+What you need
+  ANSYS 2023 R1 or a later version, and its licence. Nothing else has to be installed.
+  You can take the folder to a computer that has ANSYS. Take the whole folder.
+
+How to use it
+  1. Double-click 1_MAPDL.bat. ANSYS solves the housing without a window. This takes a few minutes.
+  2. At the end open the file karsilastirma_mapdl.txt in the folder sonuc. It is the comparison.
+  3. To look at the housing in ANSYS, double-click 2_WORKBENCH.bat.
+     It sets up the project, solves it and saves it. Then open the file govde.wbpj in the folder proje.
+  You can see the same results in the app: page ANSYS package, tab Results.
+
+What the package covers
+  It covers the housing. Shafts, gears and planet carriers are not in it.
+  The housing is held at the rim where it meets the engine. Bolts and seals are not in the model.
+  There are four load sets: 100 % load, limit load, and both with the propeller moment the other way round.
+  The loads act on the bearing seats and on the seat of the ring gear. The file yukler.csv lists all of them.
+  The weight of the housing itself and temperature differences are not given as loads.
+
+The difference between the two ways
+  1_MAPDL.bat uses the mesh and the loads of the app itself, so the displacements come out the same.
+  This way checks the solution of the app with another program.
+  2_WORKBENCH.bat takes the housing as it is in CATIA, if geometri holds govde.stp, and makes a new mesh.
+  This way also checks the simplified shape the app uses. Without the file it works with the mesh of the app.
+  The differences are larger this way, because the load is spread round the whole of each seat.
+  The app puts the load of a roller bearing on the pressed half of its seat.
+  So ANSYS can find a lower stress in the bearing hubs.
+  The difference is largest in the ring at the end of the nose. Go by the value of the app there.
+
+What is in the folder
+  yukler.csv       the load sets, one row for each seat. Excel opens it.
+  malzemeler.xml   the casting alloy. ANSYS Workbench reads it in the section Engineering Data.
+  veri             the mesh, the loads and the results of the app
+  betik            the commands for ANSYS. They are text files, you can open and read them.
+  geometri         the assembly from CATIA, if there is one
+  sonuc            the results of ANSYS and the comparison
+  calisma          the working files of ANSYS. You can delete them when you are done.
+
+If something goes wrong
+  The window tells what happened. If the licence is missing, first open ANSYS itself and try a solution there.
+  The free student version solves at most 128,000 nodes. The mesh of a housing mostly has 150,000 to 210,000 nodes.
+  You can solve the housing from CATIA with a coarser mesh. Open the file kur.py in the folder betik with Notepad.
+  Set the first number in the line SIZES to 15. The housing of the M601E then has about 83,000 nodes. The result is rougher.

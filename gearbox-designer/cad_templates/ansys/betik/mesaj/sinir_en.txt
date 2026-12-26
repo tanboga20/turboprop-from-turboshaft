@@ -1,0 +1,2 @@
+The mesh of this housing is larger than your licence allows. ANSYS stopped for this reason.
+The free student version solves at most 128,000 nodes. A larger mesh needs the licence of your school.

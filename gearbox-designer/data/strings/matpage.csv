@@ -1,0 +1,93 @@
+id;tr;en
+matpage_intro;Burada her parçanın neyden yapıldığını, neden o malzemenin alındığını ve yerine ne konabileceğini görürsün. En ağır parça en üsttedir. Bir satıra tıkla, ayrıntıları ve kaynakları altında açılır.;Here you see what every part is made of, why that material was taken and what could take its place. The heaviest part comes first. Click a row to open its details and sources below it.
+matpage_none;Henüz bir tasarım yok. Malzemeler bir tasarım hesaplanınca burada görünür.;There is no design yet. The materials appear here once a design has been calculated.
+matpage_old;Bu tasarım malzeme seçiminden önce hesaplanmış. Malzemeleri görmek için yeniden hesapla.;This design was calculated before the app chose materials. Calculate it again to see them.
+matpage_stale;Girdiler değişti. Aşağıdaki malzemeler bir önceki hesabındır.;The inputs have changed. The materials below are those of the last calculation.
+matpage_lead_auto;Ana parçaların malzemelerini uygulama seçti.;The app chose the materials of the main parts.
+matpage_lead_some;Ana parçalardan %s tanesinin malzemesini sen seçtin, kalanlarını uygulama seçti.;You chose the material of %s of the main parts, and the app chose the others.
+matpage_lead_user;Ana parçaların malzemelerini sen seçtin.;You chose the materials of the main parts.
+matpage_lead_flown;Uçtuğu belgelenen malzemelere öncelik verildi.;Materials that are documented to fly came first.
+matpage_lead_any;Uçtuğu belgelenmemiş malzemelere de bakıldı.;Materials without a document of a flight were looked at too.
+matpage_lead_bad;Bütün şartları sağlamayan malzeme: %s. Neyin eksik olduğu satırın ayrıntısında yazar.;Materials that do not keep every condition: %s. The details of the row say what is missing.
+matpage_to_inputs;Malzemeleri değiştir;Change the materials
+matpage_col_part;Parça;Part
+matpage_col_kg;Kütle;Mass
+matpage_col_material;Malzeme ve işlem;Material and treatment
+matpage_col_material_only;Malzeme;Material
+matpage_col_treatment;İşlem;Treatment
+matpage_col_why;Neden bu;Why this one
+matpage_col_else;Yerine ne konabilirdi;What could take its place
+matpage_pieces;%s adet;%s pieces
+matpage_piece;1 adet;1 piece
+matpage_no_mass;kütlesi bilinmiyor;mass not known
+matpage_open;öneri, tasarımda çizilmez;proposal, not drawn in the design
+matpage_yours;sen seçtin;your choice
+matpage_lighter;%s: %s kg daha hafif;%s: %s kg lighter
+matpage_heavier;%s: %s kg daha ağır;%s: %s kg heavier
+matpage_same;%s: aynı kütlede;%s: the same mass
+matpage_no_other;Kütüphanede başka bir malzeme yok.;The library has no other material.
+matpage_but;Neden alınmadı: %s;Why it was not taken: %s
+matpage_head_decides;Bu parçada ne önemli;What matters in this part
+matpage_head_material;Malzeme;Material
+matpage_head_why;Neden bu malzeme;Why this material
+matpage_head_treatment;İşlemler;Treatments
+matpage_head_checks;Şartlar;Conditions
+matpage_head_else;Yerine ne konabilirdi;What could take its place
+matpage_head_sources;Kaynaklar;Sources
+matpage_col_diff;Kütle farkı;Mass difference
+matpage_col_not;Neden alınmadı ya da ne işe yarar;Why it was not taken, or what it is good for
+matpage_kept;tutuyor;kept
+matpage_broken;tutmuyor;not kept
+matpage_unsure;tutuyor, ama kesin değil;kept, but not for certain
+matpage_change;Bu malzemeyi değiştir;Change this material
+matpage_standard;Tasarım bu parçayı standarttan alır (%s). Standart alaşımın adını değil, dayanım sınıfını verir.;The design takes this part from a standard (%s). The standard gives its strength class, not the name of the alloy.
+matpage_standard_none;Tasarım bu parçanın yalnız ölçülerini verir. Alaşımı henüz seçilmedi.;The design gives only the size of this part. Its alloy has not been chosen yet.
+matpage_note_small;Küçük parçalarda kütle farkı, aynı biçimde kalan parçanın yoğunluk farkıdır.;For small parts the mass difference is that of the density, for a part that keeps its shape.
+matpage_note_ranks;Malzemelerin fiyat ve paslanma sıraları uygulamanın varsayımıdır. Yayımlanmış fiyatlar değildir.;The ranks of the materials by price and by corrosion are an assumption of the app. They are not published prices.
+matpage_note_open;Kütlesi bilinmeyen parçalar tasarımda çizilmez. Onlar için kütüphanenin önerisi yazar.;Parts without a mass are not drawn in the design. For them you see what the library proposes.
+matpage_doc_lead;%s parçanın malzemesi. En ağırı: %s, %s, %s kg.;The materials of %s parts. The heaviest: %s, %s, %s kg.
+matpage_doc_purpose;Her parçanın malzemesini, neden alındığını ve yerine ne konabileceğini yazar.;Lists the material of every part, why it was taken and what could take its place.
+matpage_doc_table;Parçaların malzemeleri;Materials of the parts
+matpage_doc_table_note;En ağır parça en üsttedir.;The heaviest part comes first.
+matpage_doc_checks;Ana parçaların şartları;Conditions of the main parts
+matpage_doc_checks_note;Her satır, seçilen malzemenin bir şartıdır.;Each row is a condition of the material taken.
+matpage_doc_others;Alınmayan malzemeler;Materials that were not taken
+matpage_doc_others_note;Kütle farkı eksiyse parça onunla hafiflerdi.;A negative mass difference means the part would be lighter with it.
+matpage_col_condition;Şart;Condition
+matpage_col_state;Durum;State
+matpage_col_qty;Adet;Quantity
+matpage_col_stage;Kademe;Stage
+matpage_col_place;Yer;Place
+matpage_col_load;Yük;Load
+matpage_col_mean;Ortalama gerilme;Mean stress
+matpage_col_swing;Değişken gerilme;Alternating stress
+matpage_col_allowed;Dayandığı değişken gerilme;Alternating stress it stands
+matpage_col_safety;Emniyet;Safety
+matpage_col_least;İstenen;Asked for
+matpage_place_bore;pim yuvasının kenarı;edge of the pin bore
+matpage_place_fit;pimin yuvaya bastığı kenar;edge the pin presses on
+matpage_place_post;direğin dibi;foot of a post
+matpage_load_start;motorun kalkıp durması;a start and a stop
+matpage_load_ripple;torkun dalgalanması;ripple of the torque
+matpage_doc_fatigue;Planet taşıyıcının yorulması;Fatigue of the planet carrier
+matpage_doc_fatigue_note;Dayanımı bilinmeyen malzemeler tabloda yoktur. Titanyumun değerleri bilye püskürtülmüş ve kaplanmış pim yuvası içindir.;Materials whose strength is not known are not in the table. The values of titanium are for pin bores that are shot peened and coated.
+matpage_doc_method;Uygulama her ana parça için kütüphanedeki malzemeleri sırayla dener. Şartlardan birini sağlamayan ya da gereken bir değeri bilinmeyen malzeme alınmaz. Kalanlardan hedefine en uygun olanı alır. Hedefin en hafif kutuysa bu, parçayı en hafif yapan malzemedir.;The app tries the materials of the library for each main part. A material that breaks a condition or lacks a value that is needed is out. Of the others the app takes the one that suits your goal best. If the goal is the lightest gearbox, that is the one that makes the part lightest.
+matpage_doc_method_loads;Planet taşıyıcı ayrıca yorulma için kontrol edilir. İki yük sayılır: motorun saatte iki kez kalkıp durması ile torkun ve yük paylaşımının sürekli dalgalanması. Saatte iki kez ve dalgalanmanın biçimi uygulamanın varsayımıdır.;The planet carrier is also checked for fatigue. Two loads count: two starts and stops an hour, and the steady ripple of the torque and of the load sharing. Two an hour and the shape of the ripple are assumptions of the app.
+matpage_doc_method_bore;Pim yuvasındaki gerilme bir formülden gelir: σ = 5 g V/(d t) + k 6 M/(d t²). V pimin plakaya verdiği kuvvet, M verdiği momenttir. Katsayı g, torkun deliklerin çevresinden dolaşarak göbeğe akmasını hesaba katar. Katsayı k, pimin yuvasında eğilmesini hesaba katar. Esnek pimde M, pimin yuvasının ortasına göre alınır. Formül, kütüphanedeki dört motorun taşıyıcılarıyla yapılan sonlu elemanlar hesaplarının hepsini örter. Yöntem pimle yüklenen deliklerde de denendi. NASA TP-1862’nin değerlerinden en çok yüzde 5 ayrılıyor. Sıkı geçmenin gerilmesi ortalamaya eklenir.;The stress at the pin bore comes from a formula that covers finite element runs: σ = 5 g V/(d t) + k 6 M/(d t²). The pin gives the force V and the moment M to the plate. The factor g stands for the torque that flows round the holes to the hub. The factor k stands for the pin that leans in its hole. For a flexible pin M is taken about the middle of its seat. The runs were made with the carriers of the four engines of the library. For holes loaded by a pin the same method is within 5 percent of the values of NASA TP-1862. The stress of the interference fit is added to the mean.
+matpage_doc_method_share;Direkler ve planet pimleri iki plakayı yan yana bağlar. Bir plakadan diğerine geçen yükü sertliklerine göre paylaşırlar. Pim yuvasında ne kadar kolay yatarsa direklere o kadar çok yük düşer. Bu yüzden direk en gevşek geçmeyle hesaplanır. Pim ve yuvası, pim hiç yatmıyormuş gibi hesaplanır. Geçme en sıkı haldeyken pimin yuva kenarına yaptığı basınç da akma dayanımıyla karşılaştırılır. Titanyum taşıyıcı ısınınca pimden az genleşir ve geçme sıkılaşır. Bu da hesaba katılır. Geçmenin sertliği ve sürtünmesi uygulamanın varsayımıdır. Sertlik, T700, CT7-9 ve T56 taşıyıcılarının temaslı sonlu elemanlar hesaplarına göre seçildi. Bu üç taşıyıcıda direğin momenti o hesaptan en çok %22 yüksektir. Seçimde kullanılmayan PT6A taşıyıcısında %34 yüksektir. Esnek pimler tek plakaya bağlıdır, onlarda böyle bir paylaşım yoktur.;The posts and the planet pins join the two plates side by side. Load goes from one plate to the other, and they share it by their stiffness. The more easily a pin leans in its bore, the more load goes to the posts. So a post is calculated with the loosest fit. For the pin and its bore the pin is taken not to lean at all. The pin also presses on the edge of its bore. This pressure, with the tightest fit, is compared with the yield strength. A titanium carrier grows less than its pins when it gets warm, and the fit gets tighter. This is counted too. The stiffness and the friction of the fit are assumptions of the app. The stiffness comes from finite element runs with contact. They were made for the carriers of the T700, the CT7-9 and the T56. For these three the moment of a post is at most 22 % above those runs. For the carrier of the PT6A, which was not used for the choice, it is 34 % above. Flexible pins are held by one plate, and nothing is shared there.
+matpage_doc_method_post;Direğin dibindeki gerilme bir çubuğun eğilmesidir. Çentik katsayısı Pilkey'nin formülünden gelir (amesweb.info). Yarıçap, taşıyıcının CAD modelindeki direğin yarıçapıdır. İnce bir direğin dış kenarı daha çok zorlanır. Bu pay da aynı sonlu elemanlar hesaplarından gelir.;The stress at the foot of a post is that of a bar in bending. Its notch factor comes from the formula of Pilkey (amesweb.info). The fillet has the radius that the CAD model of the carrier draws. The outer edge of a slim post is strained more. That part also comes from the same finite element runs.
+matpage_doc_method_strength;Pim yuvasında sürtünmeli yorulma dayanımı kullanılır, çünkü sıkı geçen pim yuvayı aşındırır. Ortalama gerilme Haigh doğrusuyla hesaba katılır. Kaynaklar aşağıdadır.;At the pin bore the fretting fatigue strength counts, because the pressed pin rubs the bore. The mean stress is taken into account with the line of Haigh. The sources are below.
+matpage_steel_head;Rulman çeliği;Bearing steel
+matpage_steel_shaft;Mil rulmanları;Shaft bearings
+matpage_steel_planet;Planet rulmanları;Planet bearings
+matpage_steel_same;Yorulma ömrü katalogdaki sayılarla hesaplandı.;The fatigue life was calculated with the numbers of the catalogue.
+matpage_steel_both;Bu çelik daha temizdir. Yorulma ömrü makaralı rulmanda %s, bilyalı rulmanda %s katsayısıyla çarpıldı.;This steel is cleaner. The fatigue life was multiplied by %s for roller bearings and by %s for ball bearings.
+matpage_steel_rollers;Bu çelik daha temizdir. Yorulma ömrü %s katsayısıyla çarpıldı.;This steel is cleaner. The fatigue life was multiplied by %s.
+matpage_steel_own;Yorulma ömrü senin girdiğin %s katsayısıyla çarpıldı.;The fatigue life was multiplied by the factor %s that you entered.
+matpage_steel_note;Çeliğin temizliği rulmanın yorulma ömrünü değiştirir, kütlesini değiştirmez. Rulman bileziklerinin malzemesi ise en yüksek sıcaklığı belirler. Bu ikisi birbirine uymalıdır.;How clean the steel is changes the fatigue life of a bearing and not its mass. The material of the bearing rings sets the highest temperature. The two have to go together.
+matpage_steel_to_input;Girdilerde değiştir;Change it in the inputs
+matpage_doc_steel;Rulmanların çeliği ve ömre etkisi;Steel of the bearings and what it does to their life
+matpage_col_bearings;Rulmanlar;Bearings
+matpage_col_steel;Çelik;Steel
+matpage_col_source;Kaynak;Source
+matpage_col_life;Ömre etkisi;Effect on the life

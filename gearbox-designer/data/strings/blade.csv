@@ -1,0 +1,271 @@
+id;tr;en
+blade_src_range;Aralık uygulamanın varsayımıdır.;The range is an assumption of the app.
+blade_sec_blade;Pal;Blade
+blade_sec_takeoff;Kalkış;Take-off
+blade_sec_climb;Tırmanış;Climb
+blade_sec_cruise;Seyir;Cruise
+blade_sec_loiter;Bekleme uçuşu;Loiter
+blade_sec_craft;Uçak;Aircraft
+blade_in_bl_way;Pal nereden gelsin?;Origin of the blade
+blade_src_bl_way;Deney pervanelerinin biçimi NACA TR 640, Şekil 2 ve NACA TN 2881, Şekil 2'den okundu.;The shapes of the test propellers were read from NACA TR 640, Fig. 2, and NACA TN 2881, Fig. 2.
+blade_help_bl_way;İki yol var. Uygulama motoruna ve uçuşuna uygun yeni bir pal hesaplayabilir. Ya da NACA'nın rüzgâr tünelinde ölçtüğü bir pervaneyi senin çapına ölçekler. Üreticiler kendi pallarının biçimini yayımlamaz. Bu yüzden listede satıştaki bir pervane yoktur.;There are two ways. The app can calculate a new blade that suits your engine and your flight. Or it scales a propeller NACA measured in the wind tunnel to your diameter. Makers do not publish the shape of their blades. So the list holds no propeller on sale.
+choice_bl_way_own;Uygulama hesaplasın;The app calculates it
+choice_bl_way_clark;Deney pervanesi NACA 5868-9;Test propeller NACA 5868-9
+choice_bl_way_high;Deney pervanesi NACA 10-(3)(062)-045;Test propeller NACA 10-(3)(062)-045
+blade_in_bl_use;En çok hangi uçuş için?;Mostly for which flight?
+blade_src_bl_use;Seçimi sen yaparsın.;You make this choice.
+blade_help_bl_use;Bir pal her hızda aynı verimle çalışmaz. Uygulama palı burada seçtiğin uçuş için en iyi yapar. Diğer uçuşlarda ne olduğunu da gösterir. Karışık görevde her bölümün süre payı sayılır.;A blade does not work equally well at every speed. The app makes the blade best for the flight you choose here. It also shows what happens in the other flights. In a mixed mission the time share of each part counts.
+choice_bl_use_cruise;Seyir;Cruise
+choice_bl_use_climb;Tırmanış;Climb
+choice_bl_use_loiter;Bekleme uçuşu;Loiter
+choice_bl_use_mixed;Karışık görev, süre paylarıyla;Mixed mission, by time shares
+blade_in_bl_blades;Pal sayısı;Number of blades
+blade_src_bl_blades;Örnek değer, 5 pal.;A sample value, 5 blades.
+blade_help_bl_blades;Pervanedeki pal sayısını gir. Çok pal aynı gücü daha küçük bir çapla alır, ama pervane ağırlaşır. Son çizim bir pal eksiğin ve fazlanın ne değiştirdiğini gösterir.;Enter the number of blades of the propeller. More blades take the same power with a smaller diameter, but the propeller gets heavier. The last drawing shows what one blade less or more changes.
+blade_in_bl_D_m;Pervane çapı;Propeller diameter
+blade_src_bl_D_m;Örnek değer, 2,67 m.;A sample value, 2.67 m.
+blade_help_bl_D_m;Pal uçlarının çizdiği dairenin çapıdır. Büyük çap genellikle daha çok itki verir. Ama pal ucu hızlanır ve pervanenin yerden yüksekliği azalır.;The diameter of the circle the blade tips draw. A larger diameter usually gives more thrust. But the blade tip gets faster and the propeller comes closer to the ground.
+blade_in_bl_n_rpm;Pervane devri;Propeller speed
+blade_src_bl_n_rpm;Örnek değer, 1.700 rpm.;A sample value, 1,700 rpm.
+blade_help_bl_n_rpm;Pervanenin kalkıştaki ve tırmanıştaki devridir. Dişli kutusunun çıkış devridir. Seyirde daha yavaş dönüyorsa bunu “Seyir” bölümünde gir.;The speed of the propeller in take-off and climb. It is the output speed of the gearbox. If it turns slower in cruise, enter that under “Cruise”.
+blade_in_bl_family;Kesit ailesi;Family of the sections
+blade_src_bl_family;Kesit verileri: NACA 16 için NACA TN 1546, Clark Y için NACA TR 628, TR 586 ve TR 502.;Section data: NACA TN 1546 for NACA 16, and NACA TR 628, TR 586 and TR 502 for Clark Y.
+blade_help_bl_family;Kesit, palın enine kesilince görünen biçimidir. NACA 16 yüksek uç hızında az sürüklenir ve hızlı uçaklara uyar. Clark Y düşük hızda daha çok taşır. Yalnız palı uygulama hesaplarken geçerlidir.;The section is the shape you see when the blade is cut across. NACA 16 has little drag at a high tip speed and suits fast aircraft. Clark Y carries more at low speed. This counts only when the app calculates the blade.
+choice_bl_family_naca16;NACA 16, yüksek uç hızı için;NACA 16, for a high tip speed
+choice_bl_family_clarky;Clark Y, düşük hız için;Clark Y, for low speed
+blade_in_bl_material;Pal malzemesi;Blade material
+blade_src_bl_material;Yoğunluk ve dayanım: alüminyum için MIL-HDBK-5J, s. 3-150 ve 3-151. Çelik ve cam elyafı için USAAMRDL TR-73-34B, PDF s. 230, 240, 284.;Density and strength: MIL-HDBK-5J, p. 3-150 and 3-151, for aluminium. USAAMRDL TR-73-34B, PDF p. 230, 240, 284, for steel and glass fibre.
+blade_help_bl_material;Malzeme palın kütlesini ve kökteki merkezkaç kuvvetini belirler. Alüminyum pal doludur. Çelik palın içi boştur. Cam elyaflı palın içi köpüktür ve kökü çelik bir kovandır.;The material sets the mass of the blade and the centrifugal force at its root. The aluminium blade is solid. The steel blade is hollow. The glass fibre blade has a foam core and a steel sleeve as its root.
+choice_bl_material_aluminium;Dolu alüminyum (2025-T6);Solid aluminium (2025-T6)
+choice_bl_material_steel;İçi boş çelik (4330);Hollow steel (4330)
+choice_bl_material_glass;Cam elyaflı kompozit;Glass fibre composite
+blade_in_bl_lift;Kesitin taşıma katsayısı;Section lift coefficient
+blade_src_bl_lift;Boş bırakırsan uygulama seçer. Seçim kuralı uygulamanın varsayımıdır.;If you leave it empty, the app chooses it. The rule for the choice is an assumption of the app.
+blade_help_bl_lift;Kesitin palın tasarlandığı uçuşta ne kadar yüklendiğini söyler. Yüksek değer dar ve hafif bir pal verir. Ama dar pal kalkışta çabuk zorlanır. Boş bırakırsan uygulama, kalkış itkisinin en çok %5'ini kaybettiren en dar palı seçer.;It tells how much the sections are loaded in the flight the blade is made for. A high value gives a narrow and light blade. But a narrow blade soon reaches its limit at take-off. If you leave it empty, the app takes the narrowest blade that loses at most 5% of the take-off thrust.
+blade_in_bl_M_max;Uç Mach sınırı;Tip Mach limit
+blade_src_bl_M_max;Örnek değer, 0,85.;A sample value, 0.85.
+blade_help_bl_M_max;Pal ucunun hızı ile ses hızının oranıdır. Uçuş hızı da sayılır. 1 değerine yaklaşınca sürükleme ve gürültü hızla artar. Tasarımdan alınan değer, tasarımda girdiğin sınırdır.;The speed of the blade tip over the speed of sound. The flight speed counts too. Near 1 the drag and the noise grow fast. The value taken from the design is the limit you entered there.
+blade_in_bl_to_V;Hız, kalkışta;Speed at take-off
+blade_src_bl_to_V;Uygulamanın varsayımı, 100 km/h. Kalkış koşusunun ortasını temsil eder.;An assumption of the app, 100 km/h. It stands for the middle of the take-off run.
+blade_help_bl_to_V;Uçağın pistte hızlandığı sırada bir hız gir. Kalkış itkisi bu hızda hesaplanır. Uçak dururken itki hesaplanmaz, çünkü bu durum için karşılaştırılmış ölçüm yok.;Enter a speed the aircraft has while it runs along the runway. The take-off thrust is calculated at this speed. No thrust is calculated for the standing aircraft, because it was not compared with measurements.
+blade_in_bl_to_h;İrtifa, kalkışta;Altitude at take-off
+blade_src_bl_to_h;Deniz seviyesi, uygulamanın varsayımı.;Sea level, an assumption of the app.
+blade_help_bl_to_h;Pistin irtifasıdır. Yüksekte hava seyrekleşir ve pervane aynı güçten daha az itki alır.;The altitude of the runway. Higher up the air is thinner, and the propeller gets less thrust from the same power.
+blade_in_bl_to_P;Güç, kalkışta;Power at take-off
+blade_src_bl_to_P;Örnek değer, 895 kW.;A sample value, 895 kW.
+blade_help_bl_to_P;Pervane milinin kalkışta aldığı güçtür. Motorun kalkış gücü motorun tip belgesinde yazar.;The power the propeller shaft gets at take-off. The type certificate of the engine states the take-off power of the engine.
+blade_in_bl_up_V;Hız, tırmanışta;Speed in climb
+blade_src_bl_up_V;Uçağın el kitabında yazar. Boş bırakırsan tırmanış hesaplanmaz.;The manual of the aircraft states it. If you leave it empty, the climb is not calculated.
+blade_help_bl_up_V;Uçağın tırmanırken uçtuğu gerçek hava hızıdır. Tırmanışı en önemli uçuş olarak seçersen bu hız gerekir.;The true airspeed of the aircraft while it climbs. You need it when you choose the climb as the main flight.
+blade_in_bl_up_h;İrtifa, tırmanışta;Altitude in climb
+blade_src_bl_up_h;Deniz seviyesi, uygulamanın varsayımı.;Sea level, an assumption of the app.
+blade_help_bl_up_h;Tırmanışın hesaplandığı irtifadır.;The altitude at which the climb is calculated.
+blade_in_bl_up_P;Güç, tırmanışta;Power in climb
+blade_src_bl_up_P;Örnek değer, 895 kW.;A sample value, 895 kW.
+blade_help_bl_up_P;Pervane milinin tırmanışta aldığı güçtür. Tasarımdan alınan değer motorun azami sürekli gücüdür.;The power the propeller shaft gets in climb. The value taken from the design is the maximum continuous power of the engine.
+blade_in_bl_up_t;Süre payı, tırmanış;Time share of the climb
+blade_src_bl_up_t;Örnek değer, %20.;A sample value, 20%.
+blade_help_bl_up_t;Uçuş süresinin kaçta kaçı tırmanışta geçiyor? Yalnız karışık görevde kullanılır. Payların toplamının 100 olması gerekmez, uygulama oranlarına bakar.;Which share of the flight time is climb? It is used only for a mixed mission. The shares need not add up to 100, because only their ratio counts.
+blade_in_bl_cr_V;Hız, seyirde;Speed in cruise
+blade_src_bl_cr_V;Örnek değer, 450 km/h.;A sample value, 450 km/h.
+blade_help_bl_cr_V;Uçağın seyirdeki gerçek hava hızıdır.;The true airspeed of the aircraft in cruise.
+blade_in_bl_cr_h;İrtifa, seyirde;Altitude in cruise
+blade_src_bl_cr_h;Örnek değer, 6.000 m.;A sample value, 6,000 m.
+blade_help_bl_cr_h;Seyir irtifasıdır. Hava yoğunluğu ve ses hızı standart atmosferden bulunur.;The altitude of the cruise. The density of the air and the speed of sound come from the standard atmosphere.
+blade_in_bl_cr_P;Güç, seyirde;Power in cruise
+blade_src_bl_cr_P;Örnek değer, 447,5 kW. Azami sürekli gücün yarısıdır.;A sample value, 447.5 kW. It is half of the maximum continuous power.
+blade_help_bl_cr_P;Pervane milinin seyirde aldığı güçtür. Motor yüksekte daha az güç verir. Tasarımdan alınan değer, görevin en uzun adımının gücüdür.;The power the propeller shaft gets in cruise. An engine gives less power higher up. The value taken from the design is the power of the longest step of the mission.
+blade_in_bl_cr_n;Devir, seyirde;Speed of rotation in cruise
+blade_src_bl_cr_n;Örnek değer, %100.;A sample value, 100%.
+blade_help_bl_cr_n;Seyirdeki pervane devrinin tam devre oranıdır. Yavaş dönen pervanenin ucu daha sessizdir.;The speed of the propeller in cruise over its full speed. The tip of a slower propeller is quieter.
+blade_in_bl_cr_t;Süre payı, seyir;Time share of the cruise
+blade_src_bl_cr_t;Örnek değer, %80.;A sample value, 80%.
+blade_help_bl_cr_t;Uçuş süresinin kaçta kaçı seyirde geçiyor? Yalnız karışık görevde kullanılır.;Which share of the flight time is cruise? It is used only for a mixed mission.
+blade_in_bl_lo_V;Hız, beklemede;Speed in loiter
+blade_src_bl_lo_V;Değeri sen girersin. Boş bırakırsan bekleme uçuşu hesaplanmaz.;You enter the value. If you leave it empty, the loiter is not calculated.
+blade_help_bl_lo_V;Bekleme uçuşu, uçağın bir bölgenin üstünde yavaşça dolaşmasıdır. Gözetleme uçaklarında uçuşun çoğu böyle geçer.;In loiter the aircraft flies slowly over one area. A surveillance aircraft spends most of its flight like this.
+blade_in_bl_lo_h;İrtifa, beklemede;Altitude in loiter
+blade_src_bl_lo_h;Deniz seviyesi, uygulamanın varsayımı.;Sea level, an assumption of the app.
+blade_help_bl_lo_h;Bekleme uçuşunun irtifasıdır.;The altitude of the loiter.
+blade_in_bl_lo_P;Güç, beklemede;Power in loiter
+blade_src_bl_lo_P;Değeri sen girersin.;You enter the value.
+blade_help_bl_lo_P;Pervane milinin bekleme uçuşunda aldığı güçtür. Bekleme hızı girilince gerekir.;The power the propeller shaft gets in loiter. It is needed once the loiter speed is entered.
+blade_in_bl_lo_t;Süre payı, bekleme;Time share of the loiter
+blade_src_bl_lo_t;Uygulamanın varsayımı, %0.;An assumption of the app, 0%.
+blade_help_bl_lo_t;Uçuş süresinin kaçta kaçı beklemede geçiyor? Yalnız karışık görevde kullanılır.;Which share of the flight time is loiter? It is used only for a mixed mission.
+blade_in_bl_m_kg;Uçağın kütlesi;Mass of the aircraft
+blade_src_bl_m_kg;Örnek değer, 5.000 kg.;A sample value, 5,000 kg.
+blade_help_bl_m_kg;Uçağın en ağır durumdaki kütlesidir. Gereken itki bundan ve taşıma/sürükleme oranından bulunur.;The mass of the aircraft at its heaviest. The thrust needed follows from it and from the lift over drag.
+blade_in_bl_LD;Taşıma/sürükleme, seyirde;Lift over drag in cruise
+blade_src_bl_LD;Uçağın kendi verisidir, değeri sen girersin.;It belongs to the aircraft, and you enter the value.
+blade_help_bl_LD;Kanadın taşıması uçağın sürüklemesinin kaç katı? Değer 14 ise uçağın ağırlığının on dörtte biri kadar itki yeter. Boş bırakırsan gereken itki hesaplanmaz.;How many times the drag is the lift of the aircraft? If the value is 14, a thrust of one fourteenth of the weight is enough. If you leave it empty, the thrust needed is not calculated.
+blade_in_bl_span_m;Kanat açıklığı;Wing span
+blade_src_bl_span_m;Uçağın üç görünüş çiziminde yazar.;The three-view drawing of the aircraft states it.
+blade_help_bl_span_m;Bir kanat ucundan diğerine uzaklıktır. Tırmanıştaki ve beklemedeki sürükleme bununla bulunur. Boş bırakırsan gereken itki yalnız seyirde hesaplanır.;The distance from one wing tip to the other. The drag in climb and loiter follows from it. If you leave it empty, the thrust needed is calculated only for the cruise.
+blade_in_bl_engines;Pervane sayısı;Number of propellers
+blade_src_bl_engines;Uygulamanın varsayımı, tek pervane.;An assumption of the app, one propeller.
+blade_help_bl_engines;Uçakta kaç pervane var? Gereken itki aralarında eşit bölünür.;How many propellers has the aircraft? The thrust needed is shared equally between them.
+blade_in_bl_climb_ms;Tırmanma hızı, düşeyde;Rate of climb
+blade_src_bl_climb_ms;Uçaktan istediğin değeri sen girersin.;You enter the value you want of the aircraft.
+blade_help_bl_climb_ms;Uçağın saniyede kaç metre yükselmesini istiyorsun? Boş bırakırsan tırmanışta yalnız düz uçuşun itkisi aranır.;How many metres per second should the aircraft climb? If you leave it empty, only the thrust of level flight is looked for in climb.
+blade_set_label;Tasarımın tamamı (%s);The whole design (%s)
+blade_point_takeoff;kalkışta;at take-off
+blade_point_climb;tırmanışta;in climb
+blade_point_cruise;seyirde;in cruise
+blade_point_loiter;beklemede;in loiter
+blade_check_power;Pal motorun gücünü alabiliyor;The blade can take the power of the engine
+blade_check_width;Pal, yapılan pallardan geniş değil;The blade is not wider than blades are made
+blade_check_tip;Pal ucunun Mach sayısı sınırın altında;The Mach number of the blade tip is below the limit
+blade_check_stress;Paldaki sürekli gerilme sınırın altında;The steady stress in the blade is below the limit
+blade_check_thrust;İtki uçağa yetiyor;The thrust is enough for the aircraft
+blade_reason_inputs;Şu girdiler eksik ya da geçersiz: %s.;These inputs are missing or not valid: %s.
+blade_reason_need;Bu uçağın istediği itki bulunamadı. Kütle, taşıma/sürükleme oranı ve kanat açıklığı birbirine uymuyor.;The thrust this aircraft needs could not be found. The mass, the lift over drag and the wing span do not fit together.
+blade_use_msg;Bu uçuşu en önemli uçuş olarak seçtin, ama “%s” boş.;You chose this flight as the main one, but “%s” is empty.
+blade_loiter_msg;Bekleme uçuşunun hızı var, gücü yok.;The loiter has a speed but no power.
+blade_share_msg;Karışık görevde hesaplanan uçuşların süre paylarının hepsi sıfır.;In the mixed mission the time shares of all calculated flights are zero.
+blade_missing_action;“%s” değerini gir.;Enter “%s”.
+blade_power_msg;Pal %s motorun gücünü alamıyor. Hangi açıya dönerse dönsün en çok %s kW alır, motor ise %s kW verir. Kalan güç pervaneyi istenenden hızlı döndürür.;The blade cannot take the power of the engine %s. At any angle it takes at most %s kW, but the engine gives %s kW. The rest would turn the propeller faster than wanted.
+blade_power_action;“%s” değerini artır. Ya da çapı büyüt.;Raise “%s”. Or choose a larger diameter.
+blade_width_msg;Hesaplanan pal çok geniş. Etkinlik katsayısı %s, kullanılan pallarda en çok %s. Bu çap ve bu pal sayısı bu güce yetmiyor.;The calculated blade is too wide. Its activity factor is %s, and blades in use have at most %s. This diameter and this number of blades are too small for this power.
+blade_width_action;“%s” değerini artır. Ya da çapı büyüt.;Raise “%s”. Or choose a larger diameter.
+blade_tip_msg;Pal ucu %s çok hızlı: Mach sayısı %s, sınır %s. Bu hızda sürükleme ve gürültü çabuk artar.;The blade tip is too fast %s: its Mach number is %s, and the limit is %s. At this speed drag and noise grow fast.
+blade_tip_action;“%s” değerini azalt. Ya da pervane devrini düşür.;Lower “%s”. Or lower the propeller speed.
+blade_stress_msg;Palda sürekli gerilme %s MPa, sınır %s MPa. Titreşimin ve rüzgâr darbesinin gerilmesi buna eklenir. Pal çatlayabilir.;The steady stress in the blade is %s MPa, and the limit is %s MPa. The stress of vibration and gusts comes on top. The blade could crack.
+blade_stress_action;“%s” alanında daha dayanıklı bir malzeme seç. Ya da pervane devrini düşür.;Choose a stronger material in “%s”. Or lower the propeller speed.
+blade_thrust_msg;İtki uçağa %s yetmiyor. Pervane %s N veriyor, uçak ise %s N istiyor.;The thrust is not enough for the aircraft %s. The propeller gives %s N, but the aircraft needs %s N.
+blade_thrust_action;Bu uçuştaki gücü artır. Güç değişmeyecekse “%s” değerini artır.;Raise the power in this flight. If the power cannot change, raise “%s”.
+blade_outside_msg;Pal %s, kesit ölçümlerinin dışında çalışıyor. İtkinin %%%s kadarı böyle kesitlerden geliyor.;The blade works outside the measured section data %s. About %s%% of the thrust comes from such sections.
+blade_outside_less;NACA'nın ölçtüğü pervanede hesap, böyle noktalarda itkiyi en çok %%%s az gösterdi.;For the propeller NACA measured, the calculation gave up to %s%% too little thrust in such cases.
+blade_outside_more;NACA'nın ölçtüğü pervanede hesap, böyle noktalarda itkiyi en çok %%%s fazla gösterdi.;For the propeller NACA measured, the calculation gave up to %s%% too much thrust in such cases.
+blade_outside_unknown;NACA, bu kesitlerle böyle zorlanan bir pervane ölçmedi. Bu yüzden hatanın büyüklüğü bilinmiyor.;NACA measured no propeller with these sections under such a load. So the size of the error is not known.
+blade_outside_action;Sonucu yalnız karşılaştırma için kullan. “%s” değerinin doğru olduğunu da kontrol et.;Use the result for comparison only. Check that “%s” is right, too.
+blade_number_msg_clark;Bu deney pervanesi 3 ve 4 palla ölçüldü. Sen %s pal girdin. Bu sayı için karşılaştırılmış ölçüm yok.;This test propeller was measured with 3 and 4 blades. You entered %s blades. For this number there is no measurement to compare with.
+blade_number_msg_high;Bu deney pervanesi 2 palla ölçüldü. Sen %s pal girdin. Bu sayı için karşılaştırılmış ölçüm yok.;This test propeller was measured with 2 blades. You entered %s blades. For this number there is no measurement to compare with.
+blade_number_action;“%s” için ölçülen sayılardan birini gir. İstersen değiştirme: sonuç yine geçerlidir, yalnız ölçümle karşılaştırılmamıştır.;For “%s”, enter one of the measured numbers. You may also keep it: the result still holds, it was only not compared with a measurement.
+blade_span_msg;Kanat açıklığı boş. Uçağın istediği itki bu yüzden yalnız seyirde hesaplandı.;The wing span is empty. The thrust the aircraft needs was therefore calculated only for the cruise.
+blade_span_action;“%s” değerini gir.;Enter “%s”.
+blade_row_eta;Pervane verimi;Propeller efficiency
+blade_row_T;İtki, %s;Thrust %s
+blade_row_need;Uçağın istediği itki, %s;Thrust the aircraft needs %s
+blade_row_etap;Verim, %s;Efficiency %s
+blade_row_beta;Pal açısı, %s;Blade angle %s
+blade_row_v;Pal ucunun hızı, %s;Speed of the blade tip %s
+blade_row_M;Uç Mach sayısı, %s;Tip Mach number %s
+blade_row_cl;Kesitin taşıma katsayısı;Lift coefficient of the sections
+blade_row_c75;Pal genişliği, yarıçapın %75'inde;Blade width at 75% of the radius
+blade_row_cmax;En büyük pal genişliği;Largest blade width
+blade_row_tc75;Kalınlık/genişlik, yarıçapın %75'inde;Thickness over width at 75% of the radius
+blade_row_twist;Palın burulması, kökten uca;Twist of the blade from root to tip
+blade_row_AF;Palın etkinlik katsayısı;Activity factor of the blade
+blade_row_m1;Bir palın kütlesi;Mass of one blade
+blade_row_m;Pervanenin kütlesi, göbeğiyle;Mass of the propeller with its hub
+blade_row_Ip;Pervanenin atalet momenti;Moment of inertia of the propeller
+blade_row_F;Pal kökündeki merkezkaç kuvveti;Centrifugal force at the blade root
+blade_row_Mb;Pal kökündeki eğilme momenti;Bending moment at the blade root
+blade_row_Q;Pervane milinin torku, kalkışta;Torque of the propeller shaft at take-off
+blade_row_sigma;En büyük sürekli gerilme;Largest steady stress
+blade_row_acc_T;Ölçümden sapma: itki, ortalama;Difference from tests: thrust, mean
+blade_row_acc_lo;Ölçümden sapma: itki, en düşük;Difference from tests: thrust, lowest
+blade_row_acc_hi;Ölçümden sapma: itki, en yüksek;Difference from tests: thrust, highest
+blade_row_acc_eta;Ölçümden sapma: verim, ortalama;Difference from tests: efficiency, mean
+blade_m_mean_cruise;Milin gücünün ne kadarının uçağı ittiğini söyler. Seyirdeki değerdir.;It tells which part of the shaft power pushes the aircraft. This is the value in cruise.
+blade_m_mean_climb;Milin gücünün ne kadarının uçağı ittiğini söyler. Tırmanıştaki değerdir.;It tells which part of the shaft power pushes the aircraft. This is the value in climb.
+blade_m_mean_loiter;Milin gücünün ne kadarının uçağı ittiğini söyler. Bekleme uçuşundaki değerdir.;It tells which part of the shaft power pushes the aircraft. This is the value in loiter.
+blade_m_mean_mixed;Milin gücünün ne kadarının uçağı ittiğini söyler. Süre paylarıyla alınmış ortalamadır.;It tells which part of the shaft power pushes the aircraft. This is the mean by the time shares.
+blade_m_point;Pal, motorun gücünü alacağı açıya döndürülür. İtki bu açıda hesaplanır.;The blade is turned to the angle at which it takes the power of the engine. The thrust is calculated at this angle.
+blade_m_not_found;Hiçbir açı motorun gücünü almaya yetmiyor. Değer, palın en çok güç aldığı açı içindir.;No angle is enough to take the power of the engine. The value is for the angle at which the blade takes the most power.
+blade_m_need;Uçağın ağırlığı, taşıma/sürükleme oranına bölünür. Tırmanırken ağırlığın yükselmeye düşen payı eklenir.;The weight of the aircraft is divided by the lift over drag. In climb the part of the weight that has to be lifted is added.
+blade_m_eta;η = T·V/P;η = T·V/P
+blade_m_beta;Yarıçapın %75'inde, dönme düzleminden ölçülür.;Measured from the plane of rotation at 75% of the radius.
+blade_m_v;Dönme hızı ile uçuş hızının bileşkesi;The rotation and the flight speed taken together
+blade_m_M;Pal ucunun hızı, o irtifadaki ses hızına bölünür.;The speed of the blade tip is divided by the speed of sound at that altitude.
+blade_m_cl_given;Girilen değer;The value entered
+blade_m_cl_narrow;Denenen en yüksek değer. Bu dar pal kalkışta da yetiyor.;The highest value tried. This narrow blade is enough at take-off, too.
+blade_m_cl_takeoff;Daha yüksek bir değer palı daraltır ve kalkış itkisinin %5'inden fazlasını kaybettirir.;A higher value makes the blade narrower and loses more than 5% of the take-off thrust.
+blade_m_cl_widest;Denenen en düşük değer. Pal bu kadar geniş olunca kalkışa yetiyor.;The lowest value tried. The blade has to be this wide for the take-off.
+blade_m_cl_form;Deney pervanesinin kesitlerinden;From the sections of the test propeller
+blade_m_width;Palın düz serilmiş genişliği;The width of the blade laid flat
+blade_m_tc_own;NACA 5868-9 palının kalınlık oranı alındı. Bu uygulamanın varsayımıdır.;The thickness ratio of the blade NACA 5868-9 is taken. This is an assumption of the app.
+blade_m_tc_clark;Deney pervanesinin ölçülmüş biçimi;The measured shape of the test propeller
+blade_m_tc_high;Deney pervanesinin ölçülmüş biçimi;The measured shape of the test propeller
+blade_m_twist;Kökteki ve uçtaki pal açısının farkı;The difference between the blade angles at the root and at the tip
+blade_m_AF;Palın ne kadar güç alabileceğini anlatan bir biçim sayısı. Geniş uçlu palda büyüktür.;A number of the shape that tells how much power a blade can take. It is large for a blade with a wide tip.
+blade_m_mass;Kesitlerin alanı, malzemenin yoğunluğu ve palın boyu ile;From the area of the sections, the density of the material and the length of the blade
+blade_m_propeller;Bütün palların kütlesinin iki katıdır. Kalanı göbek ve pal açısını değiştiren mekanizmadır. Kompozit pal için bu bir varsayımdır.;Twice the mass of all blades. The other half is the hub and the mechanism that turns the blades. For a composite blade this is an assumption.
+blade_m_Ip;Palların pervane eksenine göre atalet momenti. Göbek sayılmaz.;The inertia of the blades about the propeller axis. The hub is not included.
+blade_m_F;Kalkıştaki devirde bir palın göbekten çektiği kuvvet;The force with which one blade pulls at the hub at the speed of take-off
+blade_m_Mb;Kalkıştaki itki ve torkun bir palda verdiği moment. Merkezkaç kuvvetinin palı doğrultması sayılmaz, değer bu yüzden gerçekte olandan büyüktür.;The moment thrust and torque give one blade at take-off. The centrifugal force straightens a real blade. This is not counted, so the value is larger than the real one.
+blade_m_Q;Q = P/ω;Q = P/ω
+blade_m_sigma;Çekme ve eğilme gerilmesinin toplamı. Sınır, malzemenin kopma dayanımının dörtte biridir.;Tension and bending stress together. The limit is a quarter of the ultimate strength of the material.
+blade_m_acc_T;Aynı güçte, bu kesit ailesinden bir pervanenin %s ölçümüyle. Bunlarda pal kesit ölçümlerinin içinde çalışır. Eksi değer: hesap az gösteriyor.;At the same power, with %s measurements of a propeller with these sections. In these the blade works inside the section data. A negative value means the calculation shows too little.
+blade_m_acc_lo;En büyük taşımaya yakın noktalar da sayılır. Ölçülen nokta sayısı: %s.;Points near the greatest lift count too. Number of points measured: %s.
+blade_m_acc_hi;En büyük taşımaya yakın noktalar da sayılır. Ölçülen nokta sayısı: %s.;Points near the greatest lift count too. Number of points measured: %s.
+blade_m_acc_eta;Yüzde puanı olarak, %s ölçümle;In percentage points, with %s measurements
+blade_headline;Pervane verimi;Propeller efficiency
+blade_summary_none;Pal hesaplanamadı. %s;The blade could not be calculated. %s
+blade_summary_power;Bu pal motorun gücünü her uçuşta alamıyor. Uyarılar hangi uçuşta ve ne kadar eksik kaldığını yazar.;This blade cannot take the power of the engine in every flight. The warnings say in which flight and how much is missing.
+blade_summary_own;Uygulama %s pallı ve %s m çapında bir pervane hesapladı. İtkisi kalkışta %s N, seyirde %s N. Seyirde verimi %%%s, göbeğiyle birlikte kütlesi yaklaşık %s kg.;The app calculated a propeller with %s blades and a diameter of %s m. Its thrust is %s N at take-off and %s N in cruise. Its efficiency in cruise is %s%%, and its mass with the hub is about %s kg.
+blade_summary_clark;NACA 5868-9 palı %s pallı ve %s m çapında bir pervaneye ölçeklendi. İtkisi kalkışta %s N, seyirde %s N. Seyirde verimi %%%s, göbeğiyle birlikte kütlesi yaklaşık %s kg.;The blade NACA 5868-9 was scaled. The propeller has %s blades and a diameter of %s m. Its thrust is %s N at take-off and %s N in cruise. Its efficiency in cruise is %s%%, and its mass with the hub is about %s kg.
+blade_summary_high;NACA 10-(3)(062)-045 palı %s pallı ve %s m çapında bir pervaneye ölçeklendi. İtkisi kalkışta %s N, seyirde %s N. Seyirde verimi %%%s, göbeğiyle birlikte kütlesi yaklaşık %s kg.;The blade NACA 10-(3)(062)-045 was scaled. The propeller has %s blades and a diameter of %s m. Its thrust is %s N at take-off and %s N in cruise. Its efficiency in cruise is %s%%, and its mass with the hub is about %s kg.
+blade_fig_blade_title;Pal, seyirdeki açıyla;Blade at its cruise angle
+blade_fig_blade_x;Pervane ekseninden uzaklık, mm;Distance from the propeller axis, mm
+blade_fig_thrust_title;Hıza göre itki;Thrust over the airspeed
+blade_fig_thrust_x;Hız, km/h;Airspeed, km/h
+blade_fig_thrust_y;İtki, kN;Thrust, kN
+blade_fig_thrust_takeoff;Kalkış gücü ve irtifası;Power and altitude of take-off
+blade_fig_thrust_cruise;Seyir gücü ve irtifası;Power and altitude of cruise
+blade_fig_thrust_outside;Kesit ölçümlerinin dışında, kesin değil;Outside the section data, not certain
+blade_fig_thrust_ideal;Bu çapta aşılamaz (kayıpsız pervane);Cannot be exceeded at this diameter (no losses)
+blade_fig_thrust_point;Hesaplanan uçuşlar;Flights calculated
+blade_fig_thrust_need;Uçağın istediği;Needed by the aircraft
+blade_fig_measured_title;NACA ölçümüyle farkı;Compared with NACA
+blade_fig_measured_x;İlerleme oranı J = V/(n·D);Advance ratio J = V/(n·D)
+blade_fig_measured_y;Verim, %;Efficiency, %
+blade_fig_measured_clarky;Ölçülen: NACA 5868-9, 3 pal (çizginin yanında pal açısı);Measured: NACA 5868-9, 3 blades (blade angle beside the line)
+blade_fig_measured_naca16;Ölçülen: NACA 10-(3)(062)-045, 2 pal (çizginin yanında pal açısı);Measured: NACA 10-(3)(062)-045, 2 blades (blade angle beside the line)
+blade_fig_calculated;Aynı güçte hesaplanan;Calculated at the same power
+blade_fig_choices_title;Başka pal sayısı ya da çap;Other blade number or size
+blade_fig_choices_blades;%d pal;%d blades
+blade_fig_choices_D;Çap %s m;Diameter %s m
+blade_fig_choices_y;Şimdiki pala göre fark, %;Difference from the blade now, %
+blade_fig_choices_eta;Verim;Efficiency
+blade_fig_choices_T;Kalkış itkisi;Take-off thrust
+blade_fig_choices_T_outside;Kalkış itkisi (kesit ölçümlerinin dışında, kesin değil);Take-off thrust (outside the section data, not certain)
+blade_howto_1;“Tasarımdan al” düğmesine bas. Uygulama motorun güçlerini, pervanenin çapını ve devrini, uçağın hızını ve kütlesini getirir.;Press “Take from the design”. The app brings the powers of the engine, the diameter and speed of the propeller, and the speed and mass of the aircraft.
+blade_howto_2;Palın nereden geleceğini seç: uygulama hesaplasın ya da bir deney pervanesi ölçeklensin.;Choose where the blade comes from: the app calculates it, or a test propeller is scaled.
+blade_howto_3;Uygulama hesaplayacaksa palın en çok hangi uçuş için olduğunu seç. Tırmanış ya da bekleme uçuşu istiyorsan hızını da gir.;If the app calculates it, choose which flight the blade is mostly for. If you want climb or loiter, enter its speed, too.
+blade_howto_4;Uçağın taşıma/sürükleme oranını biliyorsan gir. Uygulama o zaman itkinin yetip yetmediğini de söyler.;If you know the lift over drag of the aircraft, enter it. The app then also says whether the thrust is enough.
+blade_howto_5;Hesapla'ya bas. Son çizimde pal sayısının ve çapın etkisine bak, gerekirse değerleri değiştir.;Press Calculate. Look at the last drawing to see what the number of blades and the diameter do, and change the values if you need to.
+blade_howto_6;Beğendiğin pervanenin kütlesini, atalet momentini ve pal genişliğini “Motor ve görev” sayfasına sen yazarsın. Bu sayfa dişli kutusunun girdilerini değiştirmez.;You enter the mass, the moment of inertia and the blade width of the propeller you like on the page “Engine and mission”. This page does not change the inputs of the gearbox.
+blade_sources_1;Palın hesabı: M. Drela, QPROP Formulation, MIT, 2006, bağıntılar (17)–(32). En az kayıplı pal: aynı belge, bağıntılar (77)–(80).;The calculation of the blade: M. Drela, QPROP Formulation, MIT, 2006, equations (17)–(32). The blade with the least loss: the same document, equations (77)–(80).
+blade_sources_2;Clark Y kesiti: NACA TR 628, Tablo II. Pal boyutunda daha az taşıması: NACA TR 586, Şekil 44 ve 45. En büyük taşımadan sonrası: NACA TR 502, Tablo II, III ve V.;Clark Y section: NACA TR 628, Table II. Its smaller lift at the size of a blade: NACA TR 586, Figs. 44 and 45. Beyond the greatest lift: NACA TR 502, Tables II, III and V.
+blade_sources_3;NACA 16 kesiti: NACA TN 1546, ölçüm eğrileri. En küçük sürüklemenin pal boyutuna göre değişmesi: NACA TR 586.;NACA 16 section: NACA TN 1546, measured curves. The change of the least drag with the size of the blade: NACA TR 586.
+blade_sources_4;Dönen palda taşımanın artması: Snel bağıntısı, ECN-E--08-052, PDF s. 21.;The higher lift of a turning blade: the relation of Snel, ECN-E--08-052, PDF p. 21.
+blade_sources_5;Karşılaştırılan ölçümler, göbeği kapalı: NACA TR 642, Şekil 42a (3 pal) ve NACA TN 2881, Şekil 7 (2 pal, yüksek uç hızı). Göbeği açık: NACA TR 640 ve TR 650 (3 ve 4 pal).;Measurements compared, hub covered: NACA TR 642, Fig. 42a (3 blades), and NACA TN 2881, Fig. 7 (2 blades, high tip speed). Hub open: NACA TR 640 and TR 650 (3 and 4 blades).
+blade_sources_7;En geniş pal: USAAMRDL TR-73-34A, PDF s. 47. Etkinlik katsayısı 200–230'u geçmez.;Widest blade: USAAMRDL TR-73-34A, PDF p. 47. The activity factor does not exceed 200–230.
+blade_sources_6;Pervanenin kütlesi ve izin verilen gerilme: USAAMRDL TR-73-34B, PDF s. 59 ve 251. Alüminyum: MIL-HDBK-5J, s. 3-150 ve 3-151.;Mass of the propeller and stress allowed: USAAMRDL TR-73-34B, PDF p. 59 and 251. Aluminium: MIL-HDBK-5J, p. 3-150 and 3-151.
+blade_formula_1;J = \frac{V}{n\,D},\quad \eta = \frac{T\,V}{P};J = \frac{V}{n\,D},\quad \eta = \frac{T\,V}{P}
+blade_formula_2;\Gamma = \frac{1}{2}\,W\,c\,c_l;\Gamma = \frac{1}{2}\,W\,c\,c_l
+blade_formula_3;dT = \rho\,B\,\Gamma\,(W_t - \epsilon\,W_a)\,dr,\quad dQ = \rho\,B\,\Gamma\,(W_a + \epsilon\,W_t)\,r\,dr,\quad \epsilon = \frac{c_d}{c_l};dT = \rho\,B\,\Gamma\,(W_t - \epsilon\,W_a)\,dr,\quad dQ = \rho\,B\,\Gamma\,(W_a + \epsilon\,W_t)\,r\,dr,\quad \epsilon = \frac{c_d}{c_l}
+blade_formula_4;F_c = m_b\,r_{cg}\,\omega^2;F_c = m_b\,r_{cg}\,\omega^2
+blade_formula_5;T_n = \frac{m\,g}{N}\left(\frac{D_w}{L} + \frac{w}{V}\right);T_n = \frac{m\,g}{N}\left(\frac{D_w}{L} + \frac{w}{V}\right)
+blade_scope_1;Hesabın ne kadar iyi olduğu ölçümle sınandı. Sonuç tablosunun son satırları kaç ölçümle karşılaştırıldığını, farkı ve yönünü verir. Çizimlerden biri her noktayı gösterir. NACA 16 kesitlerinde hesap itkiyi ortalamada fazla gösterir, Clark Y kesitlerinde az gösterir. Hiçbir katsayı sonucu ölçüme uydurmak için değiştirilmedi.;The calculation was tried against measurements. The last rows of the results tell with how many measurements it was compared, the difference and its direction. One of the drawings shows every point. With NACA 16 sections the calculation gives too much thrust on average, with Clark Y sections too little. No factor was changed to make the results fit.
+blade_scope_2;Hesap, göbeği ve yuvarlak pal köklerini bir burun konisiyle örtülü sayar. Koni yarıçapın %20'sine kadar uzanır. NACA'nın ölçümünde göbeği açık pervanenin en yüksek verimi 1 ile 6 puan daha düşüktü (TR 642, PDF s. 28). Açık göbekte sonuçtan bu kayıp düşülmelidir.;The calculation takes the hub and the round blade roots as covered by a spinner. The spinner reaches to 20% of the radius. In the tests of NACA the best efficiency was 1 to 6 points lower with an open hub (TR 642, PDF p. 28). With an open hub this loss must be taken off the result.
+blade_scope_3;Pervanenin sabit devirli olduğu varsayılır. Mekanizması palları, motorun gücünü alacakları açıya döndürür.;The propeller is assumed to hold its speed. Its mechanism turns the blades to the angle at which they take the power of the engine.
+blade_scope_4;Uçağın gövdesinin ve kanadının pervaneye gelen havayı yavaşlatması sayılmaz. Hava pervaneye düz ve eğilmeden gelir.;The fuselage and the wing slow the air in front of the propeller. This is not counted. The air meets the propeller straight and even.
+blade_scope_5;Uçağın sürüklemesi iki parçadır: hızla artan parça ve taşımadan gelen parça. İkincisi kanat açıklığından ve 0,8 verim katsayısından bulunur (uygulamanın varsayımı).;The drag of the aircraft has two parts: one that grows with the speed and one that comes from the lift. The second follows from the wing span and an efficiency factor of 0.8 (an assumption of the app).
+blade_cov_1_item;Uçuşta itki, verim ve pal açısı;Thrust, efficiency and blade angle in flight
+blade_cov_2_item;En büyük taşımaya yakın çalışan pal;A blade near its greatest lift
+blade_cov_2_reason;Pal çok yüklenince hava yüzeyinden ayrılır. Bu bölgede hesap Clark Y palında itkiyi az gösterir. Farkın en büyüğü sonuç tablosundadır.;When the blade is loaded heavily, the air separates from its surface. In this range the calculation shows too little thrust for the Clark Y blade. The results give the largest difference.
+blade_cov_3_item;Açık göbek ve yuvarlak pal kökleri;Open hub and round blade roots
+blade_cov_3_reason;Hesap bunları örtülü sayar. Kaybı ayrıca hesaplanmaz, NACA'nın ölçtüğü değer “Kapsam ve varsayımlar” bölümünde yazar.;The calculation takes them as covered. Their loss is not calculated. The value NACA measured is given under “Scope and assumptions”.
+blade_cov_4_item;Pervanenin kütlesi;Mass of the propeller
+blade_cov_4_reason;Palın kütlesi biçiminden hesaplanır. Göbeğin ve mekanizmanın kütlesi bir kurala dayanır: palların kütlesi kadar sayılır.;The mass of a blade is calculated from its shape. The mass of the hub and the pitch mechanism rests on a rule: it is taken as large as that of the blades.
+blade_cov_5_item;Palın dayanımı;Strength of the blade
+blade_cov_5_reason;Yalnız sürekli gerilme hesaplanır. Kompozit palın gerilmesi hesaplanır ama değerlendirilmez.;Only the steady stress is calculated. The stress of a composite blade is not judged.
+blade_cov_6_item;Titreşim, 1P yükü ve kuş çarpması;Vibration, 1P load and bird strike
+blade_cov_6_reason;Bir pal çoğu zaman titreşimden çatlar. Bunun için palın deneyde ölçülen gerilmesi gerekir. Uygulama “Motor ve görev” sayfasında 1P momentini hesaplar. 1P momenti şudur: Pervanenin her turunda bir kez tekrarlanan ve pervane milini eğen moment.;A blade mostly cracks from vibration. This needs the stress measured on the blade in a test. The app calculates the 1P moment on the page “Engine and mission”. The 1P moment is this: A moment that repeats once per propeller turn and bends the propeller shaft.
+blade_cov_7_item;Uçak dururken itki;Thrust of the standing aircraft
+blade_cov_7_reason;Uçak dururken pal en ağır yüklenir. Bu durum için karşılaştırılmış ölçüm yok.;The blade is loaded most when the aircraft stands. This case was not compared with measurements.
+blade_cov_8_item;Pervanenin gürültüsü;Noise of the propeller
+blade_cov_8_reason;Bu sürümde hesaplanmaz. Uç Mach sayısı kaba bir ölçüdür: düşük olan daha sessizdir.;It is not calculated in this version. The tip Mach number is a rough guide: a lower one is quieter.

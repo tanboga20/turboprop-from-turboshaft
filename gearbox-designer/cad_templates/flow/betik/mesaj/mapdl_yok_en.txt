@@ -1,0 +1,2 @@
+ANSYS Mechanical APDL, or the Python that comes with it, was not found on this computer. It takes 2023 R1 or a newer version.
+You can move the folder to another computer that has Ansys. The whole folder is needed there.

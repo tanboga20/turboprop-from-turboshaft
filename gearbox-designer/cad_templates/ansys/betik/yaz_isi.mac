@@ -1,0 +1,38 @@
+! yaz_isi.mac - writes the temperatures of run K, called by isil.inp in /POST1
+ALLSEL
+*GET,N_TOP,NODE,0,NUM,MAX
+
+! ---- the mean temperature by volume, the hottest and the coldest place
+ETABLE,VOLUME,VOLU
+ETABLE,WARM,TEMP
+SMULT,BOTH,VOLUME,WARM
+SSUM
+*GET,V,SSUM,0,ITEM,VOLUME
+*GET,T_MEAN,SSUM,0,ITEM,BOTH
+T_MEAN=T_MEAN/V
+NSORT,TEMP,,0,1
+*GET,T_MOST,SORT,0,MAX
+*GET,T_LEAST,SORT,0,MIN
+*VWRITE,K,T_MEAN,T_MOST,T_LEAST
+heat,%I,0,%.9G,%.9G,%.9G
+
+! ---- the seats: the mean over the face of the seat, by the weight of each node
+*DEL,WARM_N,,NOPR
+*DIM,WARM_N,ARRAY,N_TOP
+*VGET,WARM_N(1),NODE,1,TEMP
+*DO,I,1,N_SEAT
+  N=SEAT_N(I)
+  *DEL,G,,NOPR
+  *DEL,A,,NOPR
+  *DEL,P,,NOPR
+  *DIM,G,ARRAY,N,23
+  *DIM,A,ARRAY,N,3
+  *DIM,P,ARRAY,N
+  *VREAD,G(1,1),'..\veri\isi_yuva_%I%','txt',,JIK,23,N
+(F10.0,22E16.8)
+  *VOPER,P(1),WARM_N(1),GATH,G(1,1)
+  *VOPER,P(1),P(1),MULT,G(1,2)
+  *VSCFUN,V,SUM,P(1)
+  *VWRITE,K,I,V
+warm,%I,%I,%.9G
+*ENDDO

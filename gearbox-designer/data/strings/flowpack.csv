@@ -1,0 +1,23 @@
+id;tr;en
+flowpack_intro;Bu sayfa, pervane palını Ansys'te çözen hazır bir klasör yazar. Fluent palın itkisini ve torkunu, ANSYS Mechanical gerilmesini ve doğal frekanslarını hesaplar. Sonuçlar uygulamanınkiyle yan yana gelir.;This page writes a ready folder that solves the propeller blade in Ansys. Fluent calculates its thrust and torque, ANSYS Mechanical its stress and its natural frequencies. The results stand beside those of the app.
+flowpack_what;Klasörde palın ve çevresindeki havanın ağı, Ansys'in komutları ve uygulamanın sonuçları bulunur. CAD programı gerekmez.;The folder holds the meshes of the blade and of the air round it, the commands for Ansys and the results of the app. No CAD program is needed.
+flowpack_blade;Pal: %s pallı pervane, çap %s m, %s dev/dk. Malzeme: %s. Başka bir pal istersen onu "Pervane palı" sayfasında değiştir.;Blade: propeller with %s blades, diameter %s m, %s rpm. Material: %s. For another blade, change it on the page "Propeller blade".
+flowpack_point;Uçuş noktası;Flight point
+flowpack_point_to;Kalkış: %s km/h, %s m, %s kW;Take-off: %s km/h, %s m, %s kW
+flowpack_point_up;Tırmanış: %s km/h, %s m, %s kW;Climb: %s km/h, %s m, %s kW
+flowpack_point_cr;Seyir: %s km/h, %s m, %s kW;Cruise: %s km/h, %s m, %s kW
+flowpack_point_lo;Bekleme: %s km/h, %s m, %s kW;Loiter: %s km/h, %s m, %s kW
+flowpack_mesh;Akış ağı;Mesh of the flow
+flowpack_mesh_coarse;Kaba: yaklaşık 130.000 hücre, ilk deneme için;Coarse: about 130,000 cells, for a first try
+flowpack_mesh_normal;Orta: yaklaşık 320.000 hücre;Medium: about 320,000 cells
+flowpack_mesh_fine;İnce: yaklaşık 780.000 hücre, sonucu kontrol etmek için;Fine: about 780,000 cells, to check the result
+flowpack_write;Paketi yaz;Write the package
+flowpack_open;Klasörü aç;Open the folder
+flowpack_blade_page;Pervane palı sayfası;Page Propeller blade
+flowpack_working;Paket hazırlanıyor: %%%s. Bir iki dakika sürebilir.;Preparing the package: %s %%. This can take a minute or two.
+flowpack_written;Paket yazıldı: %s. Ağda %s hücre var. Klasörü aç ve önce BENI_OKU.txt dosyasını oku.;The package is written: %s. The mesh has %s cells. Open the folder and read BENI_OKU.txt first.
+flowpack_no_angle;Paket yazıldı: %s. Ama bu pal, uçuş noktasındaki gücü hiçbir açıda alamıyor. Fluent en çok güç alan açıyla çözecek.;The package is written: %s. But this blade cannot take the power of the flight point at any angle. Fluent will solve the angle that takes the most.
+flowpack_no_folder;Paket yazılmadı, çünkü bir çıktı klasörü seçilmedi. Klasör seç ve yeniden dene.;The package was not written because no output folder was chosen. Choose a folder and try again.
+flowpack_failed;Paket yazılamadı. Nedeni: %s;The package was not written. The reason: %s
+flowpack_steps;Sonraki adımlar: 1. Klasörü Ansys olan bir bilgisayarda aç (2023 R1 ya da daha yeni). 2. 1_FLUENT.bat dosyasına çift tıkla ve bitmesini bekle. Tablo: sonuc klasöründe karsilastirma.txt. 3. Palın dayanımı için 3_PAL_GERILME.bat dosyasına çift tıkla. Tablo: sonuc klasöründe gerilme.txt.;Next steps: 1. Open the folder on a computer with Ansys (2023 R1 or later). 2. Double-click 1_FLUENT.bat and wait until it ends. The table is karsilastirma.txt in the folder sonuc. 3. For the strength of the blade, double-click 3_PAL_GERILME.bat. The table is gerilme.txt in the folder sonuc.
+flowpack_poor;Paket yazılmadı, çünkü bu palın etrafına yeterince düzgün bir ağ kurulamadı. Bu, pal sayısı çok, pal açısı büyük ve pal kökü kalın olunca görülür. Başka bir uçuş noktası ya da ağ seç.;The package was not written, because no mesh of sufficient quality fits round this blade. This happens with many blades, a large blade angle and a thick blade root. Choose another flight point or mesh.

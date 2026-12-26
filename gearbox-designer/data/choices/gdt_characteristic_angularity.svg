@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.sign{fill:none;stroke:#1d2733;stroke-width:1.8}.signtip{fill:#1d2733;stroke:none}.frame{fill:#fff;stroke:#1d2733;stroke-width:1}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.real{fill:none;stroke:#1d2733;stroke-width:1.7}.num{font:600 13px "Segoe UI",Arial,sans-serif;fill:#1d2733;stroke:none;text-anchor:middle}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M66 62L141.36 9.23V72H54V62Z"/>
+<path class="h1" d="M66 62L141.36 9.23V72H54V62Z"/>
+<path class="zone" d="M69.44 66.91L144.8 14.15L137.92 4.32L62.56 57.09Z"/>
+<path class="real" d="M67.3 59.49L68.7 58.93L70.04 58.29L71.32 57.56L72.56 56.74L73.75 55.86L74.92 54.95L76.09 54.03L77.28 53.13L78.49 52.29L79.74 51.5L81.03 50.77L82.35 50.09L83.69 49.44L85.02 48.79L86.34 48.11L87.62 47.37L88.85 46.55L90.03 45.64L91.15 44.65L92.22 43.57L93.27 42.46L94.31 41.32L95.36 40.22L96.45 39.17L97.59 38.2L98.79 37.34L100.07 36.59L101.4 35.94L102.79 35.37L104.2 34.85L105.63 34.34L107.04 33.81L108.43 33.24L109.77 32.61L111.07 31.9L112.33 31.12L113.55 30.29L114.76 29.44L115.97 28.58L117.2 27.76L118.47 26.99L119.77 26.29L121.12 25.66L122.5 25.08L123.91 24.55L125.32 24.02L126.71 23.46L128.07 22.85L129.38 22.15L130.62 21.34L131.8 20.43L132.91 19.43L133.98 18.34L135.02 17.21L136.05 16.08L137.1 14.96L138.19 13.91L139.32 12.94L140.52 12.06L141.77 11.28"/>
+<path class="signtip" d="M75.5 72L84.5 72L80 79Z"/>
+<path class="line" d="M80 79L80 83"/>
+<rect class="frame" x="74.5" y="83" width="11" height="11"/>
+<text class="num" x="80" y="91.9" style="font-size:9.5px">A</text>
+<path class="thin" d="M100 62L99.99 61.13L99.96 60.27L99.9 59.41L99.82 58.54L99.73 57.68L99.6 56.83L99.46 55.97L99.3 55.12L99.11 54.28L98.9 53.44L98.68 52.6L98.43 51.78L98.16 50.95L97.86 50.14L97.55 49.33L97.22 48.53L96.87 47.74L96.49 46.96L96.1 46.19L95.69 45.43L95.26 44.68L94.81 43.94L94.34 43.21L93.85 42.5"/>
+<path class="thin" d="M66 62L110 62"/>
+<rect class="frame" x="4" y="32" width="36" height="36"/>
+<path class="sign" d="M34 58L10 58L32 42"/>
+</svg>

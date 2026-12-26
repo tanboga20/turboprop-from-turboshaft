@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="20" role="img" aria-label="licence: BSD-3-Clause">
+<title>licence: BSD-3-Clause</title>
+<clipPath id="r"><rect width="143" height="20" rx="4"/></clipPath>
+<g clip-path="url(#r)"><rect width="52" height="20" fill="#4a5563"/><rect x="52" width="91" height="20" fill="#1b5ca8"/></g>
+<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text x="26" y="14" textLength="38">licence</text>
+<text x="97.5" y="14" textLength="77">BSD-3-Clause</text>
+</g>
+</svg>

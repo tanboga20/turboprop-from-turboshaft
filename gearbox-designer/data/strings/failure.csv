@@ -1,0 +1,117 @@
+id;tr;en
+failure_alone_yes;Bu arıza tek başına yeter.;This failure alone is enough.
+failure_also;Bunun için ayrıca: %s;For this also: %s
+failure_answer;Evet. %s parçada tek bir arıza buna yeter.;Yes. In %s parts one failure is enough for this.
+failure_answer_fails;Bunları önleyen %s hesap uygun değil çıktı. Aşağıda kırmızıyla gösterilirler.;%s of the calculations that prevent them came out as failed. They are shown in red below.
+failure_answer_fast;Aşağıdaki sonuçlar hızlı kontrolden gelir. Ayrıntılı kontrol bunlara gövde, sıcaklık ve yağ sonuçlarını ekler.;The results below come from the quick check. The detailed check adds the housing, the temperatures and the oil.
+failure_answer_final;Aşağıdaki sonuçlar ayrıntılı kontrolden gelir.;The results below come from the detailed check.
+failure_answer_none;Tam denetim henüz çalışmadı. Çalışınca her arızanın yanında onu önleyen hesap görünür.;The full check has not run yet. After it each failure shows the calculation that prevents it.
+failure_answer_parts;Bu parçalar: %s.;These parts: %s.
+failure_answer_why;Pervaneyi tek bir mil taşır. Bu yüzden bu, her düzende böyledir ve bu parçalara daha çok özen gösterilir.;One shaft carries the propeller. So this is true in every arrangement, and these parts get more care.
+failure_any;biri yeter;one is enough
+failure_ask_debris;Hızlı bir parça gövdeden çıkar mı?;Can a fast part leave the housing?
+failure_ask_overspeed;Pervane aşırı devre çıkar mı?;Can the propeller overspeed?
+failure_ask_release;Pervane kopar mı?;Can the propeller come off?
+failure_ask_stops;Pervane kilitlenir mi?;Can the propeller lock?
+failure_cell_alone;Tek arıza yeter;One failure is enough
+failure_cell_none;–;–
+failure_cell_second;İkinci arıza gerekir;Needs a second failure
+failure_col_alone;En kötüsü için;For the worst effect
+failure_col_checks;Uygulamanın hesabı;Calculation of the app
+failure_col_class;Sınıfı;Class
+failure_col_how;Nasıl arızalanır?;How does it fail?
+failure_col_learn;Sonrası;Afterwards
+failure_col_limit;Kuralın sınırı;Limit of the rule
+failure_col_meaning;Ne demek?;What does it mean?
+failure_col_mode;Arıza;Failure
+failure_col_notice;Nasıl fark edilir?;How is it noticed?
+failure_col_part;Parça;Part
+failure_col_prevent;Tasarım nasıl önler?;How does the design prevent it?
+failure_col_rate;Ölçülen;Measured
+failure_col_source;Kaynak;Source
+failure_col_then;Sonra ne olur?;What happens then?
+failure_col_usual;Çoğunlukla;Mostly
+failure_col_value;Değer;Value
+failure_col_worst;En kötüsü;At worst
+failure_doc_note;Bu uygulama ön tasarım içindir. Sertifikasyon belgesi değildir.;This app is made for preliminary design. It is no certification document.
+failure_doc_purpose;Bu bölüm, dişli kutusunun parçalarının nasıl arızalanabileceğini ve tasarımın bunu nasıl önlediğini gösterir.;This section shows how the parts of the gearbox can fail and how the design prevents it.
+failure_head_cases;Uçaklarda yaşananlar;What happened in service
+failure_head_cases_text;Bu olaylar yukarıdaki arızaların gerçekte nasıl ilerlediğini gösterir. Motorlar farklıdır, sayıları bu tasarım için kullanılmaz.;These events show how the failures above develop in reality. The engines are different ones, and their numbers are not used for this design.
+failure_head_critical;Kritik parçalar için ne gerekir?;What do critical parts need?
+failure_head_critical_text;Arızası tek başına tehlikeli bir sonuca yol açabilen parçaya kritik parça denir.;A part is called critical if its failure alone can lead to a hazardous effect.
+failure_head_levels;Sonuçların sınıfları;The classes of the effects
+failure_head_levels_text;Motor kuralları her sonucu bir sınıfa koyar. Sınıf motor içindir. Uçak için sonuç daha ağır olabilir.;The engine rules put every effect into a class. The class is for the engine. For the aircraft the result can be worse.
+failure_head_open;Bu sayfada olmayanlar;What this page does not cover
+failure_head_rates;Ne sıklıkta olur?;How often does it happen?
+failure_head_rates_text;Bu sayılar başka dişli kutularında ölçüldü ve yalnız fikir verir. Sökülme, uçuşta arıza demek değildir. Çoğu, bakımda ya da uyarıyla bulunur.;These numbers were measured on other gearboxes and only give an idea. A removal is not a failure in flight. Most are found at maintenance or by a warning.
+failure_head_single;Tek bir arıza neye yol açar?;What can a single failure do?
+failure_head_single_text;Her satır bir parçadır. Satıra basınca o parçanın arızaları aşağıda açılır.;Each row is a part. Press a row to see the failures of this part below.
+failure_head_table;Parça parça arızalar;The failures part by part
+failure_head_table_text;Bir parça seç. Son sütun, uygulamanın bu tasarım için yaptığı hesabı gösterir. Hesabın adına basınca sayfası açılır.;Choose a part. The last column shows what the app has calculated for this design. Press the name of a calculation to open its page.
+failure_head_tree;Pervaneye giden güç neden kesilir?;Why is the power to the propeller lost?
+failure_head_tree_text;En üstteki olay için alttaki kutulardan biri yeter. Sayılar, gücün motordan pervaneye giderken geçtiği sırayı gösterir.;One of the boxes below is enough for the event on top. The numbers show the order in which the power passes from the engine to the propeller.
+failure_item_bearing;Dağılan rulman;Bearing that breaks up
+failure_item_between;Kademeler arası mil;Interstage shaft
+failure_item_carrier;Planet taşıyıcı;Planet carrier
+failure_item_chips;Talaş uyarısı;Chip warning
+failure_item_coupling;Pervane milinin kaplini;Coupling of the propeller shaft
+failure_item_false_chips;Boşuna gelen talaş uyarısı;Chip warning without a cause
+failure_item_feather;Pallerin kendiliğinden bayrak konumuna gelmesi;Blades that feather by themselves
+failure_item_filter;Yağ filtresi;Oil filter
+failure_item_gear;Çark;Gear
+failure_item_input;Giriş mili ve kaplini;Input shaft and its coupling
+failure_item_jet;Yağ memesi;Oil jet
+failure_item_leak;Yağ borusu ya da conta;Oil tube or seal
+failure_item_low_oil;Yağ basıncı uyarısı;Oil pressure warning
+failure_item_mid_shaft;Ara mil;Mid shaft
+failure_item_no_power;Motor güç üretmez;The engine gives no power
+failure_item_paths;İki yolun ara dişlileri;Idler gears of the two paths
+failure_item_piece;Kopan diş parçası;Piece of a broken tooth
+failure_item_pinion;Pinyon;Pinion
+failure_item_planet;Planetlerden biri;One of the planets
+failure_item_planet_jam;Sıkışan planet;Planet that jams
+failure_item_planet_of;%s planetten biri;One of %s planets
+failure_item_prop_shaft;Pervane mili;Propeller shaft
+failure_item_pump;Yağ pompası;Oil pump
+failure_item_ring;Halka dişli;Ring gear
+failure_item_sun;Güneş dişli;Sun gear
+failure_legend_action;Önlem;Precaution
+failure_legend_guard;Korumalı;Guarded
+failure_legend_outside;Kapsam dışı;Not covered
+failure_legend_shared;Yükü paylaşır;Shares the load
+failure_legend_single;Tek başına yeter;Enough alone
+failure_mark_action;pilot motoru durdurur;the pilot stops the engine
+failure_mark_guard;korumalı;guarded
+failure_mark_outside;kapsam dışı;not covered
+failure_mark_shared;yükü paylaşır;shares the load
+failure_mark_single;tek başına yeter;enough alone
+failure_no_check;Uygulama bunun için bir hesap yapmaz.;The app makes no calculation for this.
+failure_no_probability;Uygulama bir arıza olasılığı hesaplamaz. Sayılı emniyet analizi sertifikasyonun işidir ve motor üreticisi yapar.;The app calculates no probability of a failure. A safety analysis with numbers belongs to certification and is made by the engine maker.
+failure_note_bypass;baypas valfi yağı sürdürür;the bypass valve keeps the oil flowing
+failure_note_others_break;diğerleri yükü taşıyamaz;the others cannot carry the load
+failure_note_others_hold;diğerleri yükü taşır, parçası sıkışmazsa;the others carry the load, if no piece jams
+failure_note_paths;tek yolun dayanımı hesaplanmaz;one path alone is not calculated
+failure_note_release;pervane de kopabilir;the propeller may come off too
+failure_note_stage;%s. kademe, tek başına yeter;stage %s, enough alone
+failure_open_agb;Aksesuar dişli kutusunun arızaları burada yoktur.;The failures of the accessory gearbox are not here.
+failure_open_crack;Çatlağın dişte ya da jantta ne kadar hızlı ilerlediği hesaplanmaz. Uygulama yalnız jantın yeterince kalın olup olmadığına bakar.;The app does not calculate how fast a crack grows in a tooth or a rim. It only looks at whether the rim is thick enough.
+failure_open_engine;Motorun ve pervanenin kendi arızaları burada yoktur.;The failures of the engine and of the propeller themselves are not here.
+failure_question;Tek bir arıza uçağı tehlikeye atabilir mi?;Can a single failure endanger the aircraft?
+failure_rate_most;en çok %s;at most %s
+failure_show_all;Hepsi;All
+failure_state_none;Hesaplanmaz;Not calculated
+failure_state_waiting;Kontrol bekliyor;Waits for the check
+failure_top;Pervaneye giden güç kesilir;The power to the propeller is lost
+failure_unit_h;%s saat;%s hours
+failure_unit_removals;1.000 saatte %s kez;%s per 1,000 hours
+failure_unit_share;arızaların içinde %s;%s of the failures
+failure_value_max;%s (en çok %s);%s (at most %s)
+failure_value_min;%s (en az %s);%s (at least %s)
+failure_waiting_text;Önce tam denetimi çalıştır.;Run the full check first.
+failure_way_engine;Motordan güç gelmez;No power from the engine
+failure_way_jam;Dişliler kilitlenir;The gears lock
+failure_way_oil;Yağ kesilir;The oil is lost
+failure_way_path;Gücü taşıyan bir parça kırılır;A part that carries the power breaks
+failure_way_stop;Motor durdurulur;The engine is stopped
+failure_why_no_design;Henüz bir tasarım yok. “Hesapla”ya basınca arızalar bu tasarım için gösterilir.;There is no design yet. After “Calculate” the failures are shown for the design.
+failure_why_stale;Girdiler değişti. Bu sayfa önceki tasarımı gösteriyor. Yenilemek için “Hesapla”ya bas.;The inputs have changed. This page shows the former design. Press “Calculate” to renew it.

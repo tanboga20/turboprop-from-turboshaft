@@ -1,0 +1,215 @@
+id;tr;en
+fits_sec_joint;Mil ve delik;Shaft and hole
+fits_sec_bearing;Rulman ve yük;Bearing and load
+fits_sec_temperature;Sıcaklık ve malzeme;Temperature and material
+fits_in_fits_mode;Geçmenin parçaları;Parts of the fit
+fits_src_fits_mode;Varsayılan seçim bir mil ile bir deliktir (uygulamanın varsayımı).;The default is a hole and a shaft (an assumption of the app).
+fits_in_D_mm;Anma çapı;Nominal diameter
+fits_src_D_mm;Örnek değer (uygulamanın varsayımı). Girilebilen aralık 1–500 mm’dir, çünkü uygulama ISO 286 sapmalarını yalnız 500 mm’ye kadar hesaplar.;A sample value (an assumption of the app). The range the field accepts is 1–500 mm, because the app calculates the ISO 286 deviations only up to 500 mm.
+fits_in_hole_class;Delik tolerans sınıfı;Tolerance class, hole
+fits_src_hole_class;Sınıfların sınırları ISO 286-1:2010 ve ISO 286-2:2010’dan gelir. Varsayılan H7 bir örnektir (uygulamanın varsayımı).;The limits of the classes come from ISO 286-1:2010 and ISO 286-2:2010. The default, H7, is an example (an assumption of the app).
+fits_in_shaft_class;Mil tolerans sınıfı;Tolerance class, shaft
+fits_src_shaft_class;Sınıfların sınırları ISO 286-1:2010 ve ISO 286-2:2010’dan gelir. Varsayılan g6 bir örnektir (uygulamanın varsayımı).;The limits of the classes come from ISO 286-1:2010 and ISO 286-2:2010. The default, g6, is an example (an assumption of the app).
+fits_in_fit_wanted;İstenen geçme;Fit wanted
+fits_src_fit_wanted;Varsayılan seçim boşluklu geçmedir (uygulamanın varsayımı).;The default is a clearance fit (an assumption of the app).
+fits_in_ring_class;Rulman tolerans sınıfı;Tolerance class, bearing
+fits_src_ring_class;Normal, P6 ve P5, ISO 492’nin sınıflarıdır. İlk değer P5’tir, çünkü dişli kutusunun rulmanları bu sınıfta sipariş edilir. Deliğin ve dış çapın sınırları JTEKT Tablo 7-3 ve NTN Tablo 4.3’ten alındı, ikisi aynı değerleri verir. Konik makaralı rulmanların sınırları başkadır.;Normal, P6 and P5 are classes of ISO 492. The first value is P5, because the bearings of the gearbox are ordered in this class. The limits of the bore and the outside diameter were taken from JTEKT Table 7-3 and NTN Table 4.3, which agree. Tapered roller bearings have other limits.
+fits_in_ring_load;Bileziğin gördüğü yük;Load on the ring
+fits_src_ring_load;Kural iki üreticiden gelir (NSK TI/E/0001 ve Schaeffler MH 1). Dönen yük alan bilezik sıkı oturur, duran yük alan bilezik boşluklu oturabilir.;The rule comes from two makers (NSK TI/E/0001 and Schaeffler MH 1). A ring under a rotating load sits tight, a ring under a stationary load may be loose.
+fits_in_brg_kind;Rulman tipi;Type of bearing
+fits_src_brg_kind;Önerilen sınıf bilyalı ve silindirik makaralı rulmanda farklıdır (JTEKT Tablo 9-4).;The class recommended differs between ball and cylindrical roller bearings (JTEKT Table 9-4).
+fits_in_PC;Rulmanın yük oranı;Load ratio of the bearing
+fits_src_PC;JTEKT Tablo 9-4 yükü 0,05’e kadar hafif, 0,10’a kadar olağan, bunun üstünde ağır sayar. NSK sınırları 0,06 ve 0,13 olarak verir. Uygulama daha sıkı geçme veren sınırları kullanır. Boş alanda olağan yük sayılır (uygulamanın varsayımı).;JTEKT Table 9-4 counts a load as light up to 0.05, normal up to 0.10 and heavy above that. NSK gives the limits as 0.06 and 0.13. The app uses the limits that give the tighter fit. An empty field counts as a normal load (an assumption of the app).
+fits_in_T_hole_C;Sıcaklık, dıştaki parça;Temperature, outer part
+fits_src_T_hole_C;20 °C, ölçülerin geçerli olduğu başvuru sıcaklığıdır (ISO 1, okunan yer Wikipedia, “ISO 1” maddesi). Girilebilen aralık uygulamanın varsayımıdır.;20 °C is the reference temperature at which sizes hold (ISO 1, read in Wikipedia, article “ISO 1”). The range the field accepts is an assumption of the app.
+fits_in_T_shaft_C;Sıcaklık, içteki parça;Temperature, inner part
+fits_src_T_shaft_C;20 °C, ölçülerin geçerli olduğu başvuru sıcaklığıdır (ISO 1, okunan yer Wikipedia, “ISO 1” maddesi). Girilebilen aralık uygulamanın varsayımıdır.;20 °C is the reference temperature at which sizes hold (ISO 1, read in Wikipedia, article “ISO 1”). The range the field accepts is an assumption of the app.
+fits_in_alpha_hole;Isıl genleşme, dıştaki parça;Thermal expansion, outer part
+fits_src_alpha_hole;12,5·10⁻⁶ 1/K: rulman çeliği (NSK, E9010c). Dökme alüminyum bir yuva (A357-T6) için 21,5·10⁻⁶ 1/K gir, uygulamanın malzeme kataloğundaki değer budur. Girilebilen aralık uygulamanın varsayımıdır.;12.5·10⁻⁶ 1/K: bearing steel (NSK, E9010c). For a housing of cast aluminium (A357-T6) enter 21.5·10⁻⁶ 1/K, the value in the material catalogue of the app. The range the field accepts is an assumption of the app.
+fits_in_alpha_shaft;Isıl genleşme, içteki parça;Thermal expansion, inner part
+fits_src_alpha_shaft;12,5·10⁻⁶ 1/K: rulman çeliği (NSK, E9010c). Uygulama aynı değeri çelik mil için de varsayar. Girilebilen aralık uygulamanın varsayımıdır.;12.5·10⁻⁶ 1/K: bearing steel (NSK, E9010c). The app assumes the same value for a steel shaft. The range the field accepts is an assumption of the app.
+choice_fits_mode_iso;Mil ve delik;Hole and shaft
+choice_fits_mode_inner;Mil ve iç bilezik;Shaft and inner ring
+choice_fits_mode_outer;Yuva ve dış bilezik;Housing and outer ring
+choice_fit_wanted_clearance;Boşluklu geçme;Clearance fit
+choice_fit_wanted_transition;Ara geçme;Transition fit
+choice_fit_wanted_interference;Sıkı geçme;Interference fit
+choice_ring_class_Normal;Normal;Normal
+choice_ring_class_P6;P6;P6
+choice_ring_class_P5;P5;P5
+choice_ring_load_rotating;Dönen yük;Rotating load
+choice_ring_load_stationary;Duran yük;Stationary load
+choice_brg_kind_ball;Bilyalı;Ball
+choice_brg_kind_roller;Silindirik makaralı;Cylindrical roller
+choice_hole_class_F7;F7;F7
+choice_hole_class_G6;G6;G6
+choice_hole_class_G7;G7;G7
+choice_hole_class_H6;H6;H6
+choice_hole_class_H7;H7;H7
+choice_hole_class_H8;H8;H8
+choice_hole_class_J6;J6;J6
+choice_hole_class_J7;J7;J7
+choice_hole_class_JS6;JS6;JS6
+choice_hole_class_JS7;JS7;JS7
+choice_hole_class_K6;K6;K6
+choice_hole_class_K7;K7;K7
+choice_hole_class_M6;M6;M6
+choice_hole_class_M7;M7;M7
+choice_hole_class_N6;N6;N6
+choice_hole_class_N7;N7;N7
+choice_hole_class_P6;P6;P6
+choice_hole_class_P7;P7;P7
+choice_shaft_class_f7;f7;f7
+choice_shaft_class_g5;g5;g5
+choice_shaft_class_g6;g6;g6
+choice_shaft_class_h5;h5;h5
+choice_shaft_class_h6;h6;h6
+choice_shaft_class_j5;j5;j5
+choice_shaft_class_js5;js5;js5
+choice_shaft_class_js6;js6;js6
+choice_shaft_class_k5;k5;k5
+choice_shaft_class_k6;k6;k6
+choice_shaft_class_m5;m5;m5
+choice_shaft_class_m6;m6;m6
+choice_shaft_class_n5;n5;n5
+choice_shaft_class_n6;n6;n6
+choice_shaft_class_p5;p5;p5
+choice_shaft_class_p6;p6;p6
+choice_shaft_class_r5;r5;r5
+choice_shaft_class_r6;r6;r6
+choice_shaft_class_s6;s6;s6
+choice_shaft_class_t6;t6;t6
+choice_shaft_class_u6;u6;u6
+fits_set_inner;%s: iç bilezik ve mil;%s: inner ring and shaft
+fits_set_planet;%s: planetin deliği ve dış bilezikli rulman (deneme);%s: bore of the planet and a bearing with an outer ring (a trial)
+fits_howto_1;Bu sayfa, bir mil ile bir delik bir araya gelince ne olacağını hesaplar. Aralarında boşluk mu kalır, yoksa mil sıkı mı oturur? Önce geçmenin parçalarını seç ve anma çapını gir.;This page calculates what happens when a shaft and a hole come together. Does a gap remain between them, or does the shaft sit tight? First choose the parts of the fit and enter the nominal diameter.
+fits_howto_2;Mil ve delik için birer tolerans sınıfı seç. H7 ya da g6 gibi bir sınıf, ölçünün hangi iki sınır arasında kalacağını söyler. Harf bu aralığın yerini, sayı genişliğini gösterir. Deliğin harfi büyük, milin harfi küçük yazılır.;Choose a tolerance class for the hole and one for the shaft. A class such as H7 or g6 says between which two limits the size lies. The letter shows where this range is, the number how wide it is. The letter of a hole is a capital, that of a shaft a small one.
+fits_howto_3;Rulmanda yükü mile göre değil, bileziğe göre seç. Dönen bir milde yükün yönü değişmez, ama iç bilezik mille birlikte döner. Bu yüzden yük bileziğin çevresini dolaşır, buna dönen yük denir. Planette dönen yükü dış bilezik alır, çünkü planetle birlikte o döner. Dönen yük alan bir bilezik sıkı oturmalıdır. Yoksa yerinde yavaşça döner ve oturduğu yüzeyi aşındırır.;For a bearing choose the load as the ring sees it, not the shaft. On a turning shaft the load keeps its direction, but the inner ring turns with the shaft. The load therefore runs round the ring, which is called a rotating load. In a planet the outer ring has the rotating load, because it turns with the planet. A ring under a rotating load must sit tight. Otherwise it creeps round on its seat and wears it.
+fits_howto_4;Rulmanın deliği, H sınıfı bir delik gibi değildir. Onun sapması anma çapından aşağıya gider. Örneğin 40 mm’lik P5 sınıfı bir rulmanda 0/−8 µm, H7 bir delikte 0/+25 µm olur. Bu yüzden k5 ve m5 miller rulmanda sıkı oturur. Örneğin Ø40 k5 bir mil rulmanda 2–21 µm sıkıdır. H7 bir delikte ise aynı mil ara geçme verir.;The bore of a bearing is not like a hole of class H. Its deviation runs down from the nominal size. In a bearing of 40 mm and class P5, for example, it is 0/−8 µm, in an H7 hole 0/+25 µm. Shafts of k5 and m5 therefore sit tight in a bearing. A Ø40 k5 shaft, for example, has 2–21 µm of interference there. In an H7 hole the same shaft makes a transition fit.
+fits_howto_5;Parçalar çalışırken ısınıyorsa sıcaklıklarını ve ısıl genleşme katsayılarını gir. Alüminyum bir yuva, çelik bilezikten daha çok genleşir. 20 °C’de ara geçme olan K7 bir yuva bu yüzden ısınınca gevşer.;If the parts get warm in operation, enter their temperatures and their coefficients of thermal expansion. A housing of aluminium expands more than a ring of steel. A K7 housing that makes a transition fit at 20 °C therefore becomes loose when it is hot.
+fits_sources_1;Tolerans sınıfları, sınır sapmaları, boşluk ve sıkılık: ISO 286-1:2010 ve ISO 286-2:2010.;Tolerance classes, limit deviations, clearance and interference: ISO 286-1:2010 and ISO 286-2:2010.
+fits_sources_2;Rulmanların sınırları ISO 492’nin değerleridir, üreticilerin tablolarından alındı. JTEKT/Koyo, Basic Bearing Knowledge, Tablo 7-3. NTN, Bearing Tolerances, Tablo 4.3. Normal sınıf için NSK, E9010c, Ek Tablo 1 ve 2.;The limits of the bearings are the values of ISO 492, taken from the tables of the makers. JTEKT/Koyo, Basic Bearing Knowledge, Table 7-3. NTN, Bearing Tolerances, Table 4.3. For the class Normal NSK, E9010c, Appendix Tables 1 and 2.
+fits_sources_3;Önerilen sınıflar: JTEKT/Koyo, Tablo 9-4 ve NSK, For Proper Handling of Rolling Bearings (E9010c). İkisi ayrılırsa daha sıkı geçme veren alınır. Mil için tablonun yüksek doğruluk notundaki dar sınıflar verilir (js5, k5, m5, h5).;Classes recommended: JTEKT/Koyo, Table 9-4 and NSK, For Proper Handling of Rolling Bearings (E9010c). Where they differ, the one that gives the tighter fit is taken. For shafts the finer classes from the remark of the table on high accuracy are given (js5, k5, m5, h5).
+fits_sources_4;Dönen yük, duran yük ve sıkı oturma kuralı: NSK Europe, TI/E/0001 ve Schaeffler, MH 1 Technical principles, Fits.;Rotating load, stationary load and the rule of the tight seat: NSK Europe, TI/E/0001 and Schaeffler, MH 1 Technical principles, Fits.
+fits_sources_5;İki kontrolün sınırı uygulamanın varsayımıdır. Dönen yükte ortalama çift sıkı olmalıdır. Üreticilerin önerdiği js6 ve M7 de en gevşek çiftte boşluk bırakır, bu yüzden en gevşek çifte bakılmaz. Duran yükte boşluk, 20 °C’de yuvada G7’nin, milde g6’nın bıraktığını aşmamalıdır. Bunlar önerilen en gevşek sınıflardır.;The limits of the two checks are assumptions of the app. Under a rotating load the mean pair must be tight. The classes js6 and M7, which the makers recommend, also leave a clearance in the loosest pair, so the loosest pair is not judged. Under a stationary load the clearance must not pass that of G7 in a housing or g6 on a shaft at 20 °C. These are the loosest classes recommended.
+fits_formula_1;c_{max} = ES - ei,\quad c_{min} = EI - es;c_{max} = ES - ei,\quad c_{min} = EI - es
+fits_formula_2;\Delta c_T = 1000\,D\left[\alpha_h\,(T_h - 20) - \alpha_s\,(T_s - 20)\right];\Delta c_T = 1000\,D\left[\alpha_h\,(T_h - 20) - \alpha_s\,(T_s - 20)\right]
+fits_formula_3;c_{max,T} = c_{max} + \Delta c_T,\quad c_{min,T} = c_{min} + \Delta c_T;c_{max,T} = c_{max} + \Delta c_T,\quad c_{min,T} = c_{min} + \Delta c_T
+fits_formula_4;c_m = \frac{c_{max} + c_{min}}{2} \leq 0;c_m = \frac{c_{max} + c_{min}}{2} \leq 0
+fits_formula_5;\mathrm{yuvada:}\quad c_{max} \leq c_{max,G7},\quad \mathrm{milde:}\quad c_{max} \leq c_{max,g6};\mathrm{housing:}\quad c_{max} \leq c_{max,G7},\quad \mathrm{shaft:}\quad c_{max} \leq c_{max,g6}
+fits_scope_1;Hesap 1–500 mm çapındaki silindirik delik ve miller içindir. Rulmanlarda Normal, P6 ve P5 sınıfı radyal rulmanları kapsar. Konik makaralı rulmanlar yoktur.;The calculation is for cylindrical holes and shafts of 1–500 mm. For bearings it covers radial bearings of the classes Normal, P6 and P5. Tapered roller bearings are not included.
+fits_scope_2;Parçalar rijit sayılır ve her birinin tek bir sıcaklığı vardır. Sıkı geçmenin basıncı, taşıdığı tork ve gerilmeler bu sayfada hesaplanmaz. Onların yeri “Mil–göbek bağlantıları” sayfasıdır.;The parts are taken as rigid, and each has one temperature. The pressure of an interference fit, the torque it carries and the stresses are not calculated on this page. They belong to the page “Shaft–hub connections”.
+fits_scope_3;Üreticilerin tabloları dolu çelik mil ve dökme demir ya da çelik yuva içindir. İçi boş bir mil ya da alüminyum bir yuva daha sıkı bir geçme isteyebilir.;The tables of the makers are for solid steel shafts and housings of cast iron or steel. A hollow shaft or a housing of aluminium may need a tighter fit.
+fits_cov_1_item;Tolerans sınıfları (ISO 286): sınırlar, boşluk ve sıkılık;Tolerance classes (ISO 286): limits, clearance and interference
+fits_cov_2_item;Rulman bileziklerinin sınırları: Normal, P6, P5;Limits of bearing rings: Normal, P6, P5
+fits_cov_3_item;Geçmenin sıcaklıkla değişmesi;Change of the fit with temperature
+fits_cov_3_reason;Her parçanın tek bir sıcaklığı vardır ve parça serbestçe genleşir. Parçanın içindeki sıcaklık farkı ve genleşmenin verdiği gerilme hesaplanmaz.;Each part has one temperature and expands freely. Temperature differences inside a part and the stress from the expansion are not calculated.
+fits_cov_4_item;Rulman için önerilen tolerans sınıfı;Tolerance class recommended for a bearing
+fits_cov_4_reason;Öneri, üreticilerin bilyalı ve silindirik makaralı rulman tablolarından gelir. İçi boş mil, alüminyum ya da ince yuva ve titreşim için ayrı bir öneri yoktur.;The recommendation comes from the makers' tables for ball and cylindrical roller bearings. There is no separate one for a hollow shaft, a housing of aluminium or with a thin wall, or vibration.
+fits_cov_5_item;Yükün ve ezilen yüzey pürüzlerinin sıkılığı azaltması;Interference lost by the load and by the flattening of the surfaces
+fits_cov_5_reason;Bu kayıp hesaplanmaz, çünkü bileziğin genişliği ve pürüzlülüğü girdi değildir. Ağır yükte önerilen sınıf bu yüzden daha sıkıdır.;This loss is not calculated, because the width and the roughness of the ring are no inputs. The class recommended for a heavy load is tighter for this reason.
+fits_cov_6_item;Rulmanın iç boşluğunun geçmeyle azalması;Loss of the internal clearance of the bearing by the fit
+fits_cov_6_reason;Bu azalma hesaplanmaz. Bunun için bileziklerin et kalınlığı ve rulmanın boşluk grubu gerekir, bu sayfa ikisini de almaz.;This loss is not calculated. It needs the wall thickness of the rings and the clearance group of the bearing, and this page takes neither.
+fits_headline;En gevşek çiftin boşluğu (sıkılıksa eksi);Clearance of the loosest pair (negative for an interference)
+fits_summary_none;Geçme hesaplanamadı. %s;The fit could not be calculated. %s
+fits_joint_iso;Ø%s %s/%s;Ø%s %s/%s
+fits_joint_inner;Ø%s mm iç bilezik (%s sınıfı) ile %s mil;A Ø%s mm inner ring (class %s) on a shaft of %s
+fits_joint_outer;Ø%s mm dış bilezik (%s sınıfı) ile %s yuva;A Ø%s mm outer ring (class %s) in a housing of %s
+fits_kind_clearance;boşluklu;a clearance
+fits_kind_transition;ara;a transition
+fits_kind_interference;sıkı;an interference
+fits_level_light;hafif yük;a light load
+fits_level_normal;olağan yük;a normal load
+fits_level_heavy;ağır yük;a heavy load
+fits_reason_inputs;Şu girdiler eksik ya da geçersiz: %s.;These inputs are missing or not valid: %s.
+fits_reason_not_defined;ISO 286, %s sınıfını Ø%s mm için tanımlamaz. Bu yüzden sınırları bulunamadı.;ISO 286 does not define class %s for Ø%s mm. Its limits could therefore not be found.
+fits_not_defined_action;Listeden %s yerine bu çapta tanımlı bir sınıf seç.;Choose from the list, in place of %s, a class that is defined at this diameter.
+fits_reason_kind;Çalışırken %s geçme çıktı, istenen %s geçme.;In operation it is %s fit, and %s fit is wanted.
+fits_check_fit_kind;Geçme istenen türde;The fit is of the kind wanted
+fits_check_ring_tight;Dönen yük alan bilezik sıkı oturuyor (ortalama çiftin boşluğu);The ring under a rotating load sits tight (clearance of the mean pair)
+fits_check_ring_play;Duran yük alan bileziğin boşluğu sınırı aşmıyor;The clearance of the ring under a stationary load is within its limit
+fits_kind_missed_msg;Geçme istenen türde değil. Çalışırken %s geçme çıkıyor, istenen ise %s geçme. Boşluk %s ile %s µm arasında (eksi değer sıkılık demektir).;The fit is not of the kind wanted. In operation it is %s fit, but %s fit is wanted. The clearance lies between %s and %s µm (a negative value means interference).
+fits_ring_slack_msg;Yük bu bileziğin çevresini dolaşıyor, ama bilezik gevşek oturuyor. Yerinde yavaşça döner ve oturduğu yüzeyi aşındırır. Boşluk %s ile %s µm arasında (eksi değer sıkılık demektir).;The load runs round this ring, but the ring sits loose. It creeps round on its seat and wears it. The clearance lies between %s and %s µm (a negative value means interference).
+fits_loosest_pair_msg;Bilezik ortalama bir çiftte sıkı oturuyor. En gevşek çiftte ise %s µm boşluk kalıyor.;The ring sits tight in a mean pair. In the loosest pair, however, a clearance of %s µm remains.
+fits_loosest_own_action;Bir şey yapman gerekmez. Üreticilerin tabloları bu yük için zaten bu sınıfı önerir (%s).;You do not need to do anything. The tables of the makers recommend this class for this load anyway (%s).
+fits_loosest_looser_action;Bunun için daha sıkı bir sınıf seçmen gerekmez. Üreticilerin bu yük için önerdiği %s sınıfı da böyle bir çift bırakır.;You do not need to choose a tighter class for this. Class %s, which the makers recommend for this load, leaves such a pair too.
+fits_ring_play_msg;Bileziğin çalışırken boşluğu fazla. Bilezik vurur ve oturduğu yüzeyi aşındırır. Boşluk %s µm çıktı, en çok %s µm olabilir. Sıcaklık boşluğu %s µm değiştirdi.;The ring has too much clearance in operation. It knocks and wears its seat. The clearance is %s µm and may be at most %s µm. The temperature changed it by %s µm.
+fits_act_ei_up;Sapmaları kendin belirliyorsan milin alt sapması (ei) en az %s µm olmalı.;If you set the deviations yourself, the lower deviation of the shaft (ei) must be at least %s µm.
+fits_act_ei_down;Sapmaları kendin belirliyorsan milin alt sapması (ei) %s µm altında olmalı.;If you set the deviations yourself, the lower deviation of the shaft (ei) must be below %s µm.
+fits_act_es_up;Sapmaları kendin belirliyorsan milin üst sapması (es) %s µm üstünde olmalı.;If you set the deviations yourself, the upper deviation of the shaft (es) must be above %s µm.
+fits_act_es_down;Sapmaları kendin belirliyorsan milin üst sapması (es) en çok %s µm olabilir.;If you set the deviations yourself, the upper deviation of the shaft (es) may be at most %s µm.
+fits_act_ES_down;Sapmaları kendin belirliyorsan deliğin üst sapması (ES) en çok %s µm olabilir.;If you set the deviations yourself, the upper deviation of the hole (ES) may be at most %s µm.
+fits_act_seat_shaft;Mil için üreticilerin bu yüke önerdiği %s sınıfını seç. Mil o zaman daha kalın olur ve bilezik sıkı oturur.;Choose %s for the shaft, the class the makers recommend for this load. The shaft is then thicker and the ring sits tight.
+fits_act_seat_hole;Yuva için üreticilerin bu yüke önerdiği %s sınıfını seç. Yuva o zaman daha dar olur ve bilezik daha sıkı oturur.;Choose %s for the housing, the class the makers recommend for this load. The housing is then narrower and the ring sits tighter.
+fits_act_class;Listede bunu sağlayan en yakın sınıfı seç: %s.;Choose the nearest class of the list that does this: %s.
+fits_act_no_class;Listedeki hiçbir sınıf bunu sağlamaz. Parçaların sıcaklık ya da genleşme farkını azalt.;No class of the list does this. Reduce the difference in temperature or in expansion between the parts.
+fits_kind_changes_msg;Geçmenin türü sıcaklıkla değişiyor: 20 °C’de %s, çalışırken %s geçme. Sıcaklık boşluğu %s µm değiştirdi.;The kind of the fit changes with temperature: %s fit at 20 °C, %s fit in operation. The temperature changed the clearance by %s µm.
+fits_kind_changes_action;Montajı 20 °C’deki geçmeye göre planla. Parçanın işini görüp görmediğine çalışma sıcaklığındaki geçmeye göre karar ver.;Plan the assembly by the fit at 20 °C. Check by the fit in operation whether the part does its job.
+fits_seat_msg;Rulman üreticileri bu bilezik için %s sınıfını önerir (%s, tablodaki sınıf %s).;The makers of bearings recommend class %s for this ring (%s, class in the table %s).
+fits_seat_action;Özel bir nedenin yoksa %s sınıfını seç.;Choose class %s unless you have a reason of your own.
+fits_seat_tight_msg;%s sınıfı, üreticilerin tablosundaki %s sınıfından daha sıkıdır. İç bilezik sıcakta milde gevşeyecekse böyle bir sınıf gerekir.;Class %s is tighter than class %s in the tables of the makers. Such a class is needed where the hot inner ring would get loose on the shaft.
+fits_seat_tight_action;Sıkı bilezik biraz genişler ve rulmanın boşluğunu azaltır. Boşluğun yettiğini “Sıcaklık ve genleşme” sayfasında kontrol et.;A tight ring is stretched a little and takes clearance from the bearing. Check on the page “Temperature and expansion” that the clearance is enough.
+fits_no_heavy_row_msg;Üreticilerin tablolarında Ø%s mm için ağır yükte bu rulman tipinin satırı yok. Uygulama olağan yükün sınıfını verdi: %s (uygulamanın varsayımı).;The tables of the makers have no row for this type of bearing under a heavy load at Ø%s mm. The app gave the class of a normal load: %s (an assumption of the app).
+fits_no_heavy_loose_msg;Üreticilerin tablolarında Ø%s mm için ağır yükte bu rulman tipinin satırı yok. Olağan yükün sınıfı (%s) ise bu sıcaklıklarda fazla gevşek kalır.;The tables of the makers have no row for this type of bearing under a heavy load at Ø%s mm. The class of a normal load (%s) is too loose at these temperatures.
+fits_no_heavy_row_action;Geçmeyi rulman üreticisine sor. Ya da daha büyük bir rulman seç, yük oranı en çok 0,10 olsun.;Ask the maker of the bearing about the fit. Or choose a larger bearing, so that the load ratio is at most 0.10.
+fits_no_seat_msg;Üreticilerin tablolarında Ø%s mm için bu rulman tipinin ve bu yükün satırı yok. Uygulama bu yüzden bir sınıf önermiyor.;The tables of the makers have no row for this type of bearing and this load at Ø%s mm. The app therefore recommends no class.
+fits_no_seat_action;Sınıfı rulman üreticisine sor. Bu sayfadaki kontrol yalnız bileziğin sıkı mı gevşek mi oturduğunu gösterir.;Ask the maker of the bearing for the class. The check on this page only shows whether the ring sits tight or loose.
+fits_ring_band_msg;Rulmanın deliği anma çapından küçük yapılır (0/%s µm). H sınıfı bir delik ise büyük yapılır. Bu yüzden %s mil bu bilezikte daha sıkı oturur, boşluğu %s ile %s µm arasındadır. H7 bir delikte %s ile %s µm olurdu. Eksi değer sıkılık demektir.;The bore of a bearing is made smaller than its nominal diameter (0/%s µm). A hole of class H is made larger. A shaft of %s therefore sits tighter in this ring, with a clearance between %s and %s µm. In an H7 hole it would be between %s and %s µm. A negative value means interference.
+fits_ring_band_action;Mil sınıfını bu sayfanın sonucuna göre seç. H delikli geçmelerin tabloları rulmanda yanlış sonuç verir.;Choose the class of the shaft by the result of this page. Tables of fits with an H hole give a wrong result for a bearing.
+fits_row_ES;Deliğin üst sapması;Upper deviation of the hole
+fits_row_EI;Deliğin alt sapması;Lower deviation of the hole
+fits_row_es;İçteki parçanın üst sapması;Upper deviation of the inner part
+fits_row_ei;İçteki parçanın alt sapması;Lower deviation of the inner part
+fits_row_P20max;En gevşek çiftin boşluğu, 20 °C;Clearance of the loosest pair, 20 °C
+fits_row_P20min;En sıkı çiftin boşluğu, 20 °C;Clearance of the tightest pair, 20 °C
+fits_row_dP;Sıcaklığın boşluğu değiştirmesi;Change of the clearance with temperature
+fits_row_Pmax;En gevşek çiftin boşluğu, çalışırken;Clearance of the loosest pair, in operation
+fits_row_Pmin;En sıkı çiftin boşluğu, çalışırken;Clearance of the tightest pair, in operation
+fits_row_Pmean;Ortalama çiftin boşluğu, çalışırken;Clearance of the mean pair, in operation
+fits_row_PHmax;Aynı mil H7 bir delikte, en gevşek çift;The same shaft in an H7 hole, loosest pair
+fits_row_PHmin;Aynı mil H7 bir delikte, en sıkı çift;The same shaft in an H7 hole, tightest pair
+fits_m_class;Tolerans sınıfının sınırı;Limit of the tolerance class
+fits_m_ring;Rulman sınıfının sınırı (ortalama çapın sapması);Limit of the bearing class (deviation of the mean diameter)
+fits_m_P20max;ES − ei, eksi değer sıkılık demektir;ES − ei, a negative value means interference
+fits_m_P20min;EI − es, eksi değer sıkılık demektir;EI − es, a negative value means interference
+fits_m_dP;1000 D (αh (Th − 20) − αs (Ts − 20)), parçalar serbestçe genleşir;1000 D (αh (Th − 20) − αs (Ts − 20)), the parts expand freely
+fits_m_Pmax;20 °C’deki değer ile sıcaklığın değişiminin toplamı;The value at 20 °C plus the change with temperature
+fits_m_Pmin;20 °C’deki değer ile sıcaklığın değişiminin toplamı;The value at 20 °C plus the change with temperature
+fits_m_Pmean;(en gevşek + en sıkı)/2;(loosest + tightest)/2
+fits_m_PH;Karşılaştırma için: rulmanın deliği yerine H7 bir delik;For comparison: an H7 hole in place of the bearing bore
+fits_name_hole;Delik %s;Hole %s
+fits_name_shaft;Mil %s;Shaft %s
+fits_name_bore;İç bilezik deliği | %s;Inner ring bore | %s
+fits_name_outside;Dış bilezik | %s;Outer ring | %s
+fits_fig_cold;Boşluk / sıkılık | 20 °C;Clearance / interference | 20 °C
+fits_fig_hot;Boşluk / sıkılık | çalışırken;Clearance / interference | in operation
+fits_fig_play;boşluk;clearance
+fits_fig_tight;sıkılık;interference
+fits_fig_y;Sapma ve boşluk, µm;Deviation and clearance, µm
+fits_fig_title;Tolerans aralıkları ve boşluk;Tolerance ranges and clearance
+fits_howto_6;Hesapla düğmesine bas. En üstte en gevşek çiftin boşluğunu görürsün. Bu, en geniş delik ile en ince mildir. Artı değer boşluk, eksi değer sıkılık demektir. Rulmanda sayfa üreticilerin önerdiği sınıfı da yazar.;Press Calculate. At the top you see the clearance of the loosest pair. This is the largest hole with the thinnest shaft. A positive value is a clearance, a negative one an interference. For a bearing the page also names the class the makers recommend.
+fits_summary_clearance;%s çalışırken boşluklu bir geçme oluşturur. İki parçanın arasında en az %s, en çok %s µm boşluk kalır. %s;%s makes a clearance fit in operation. The gap between the parts is at least %s and at most %s µm. %s
+fits_summary_interference;%s çalışırken sıkı bir geçme oluşturur. İçteki parça delikten en az %s, en çok %s µm kalındır. %s;%s makes an interference fit in operation. The inner part is at least %s and at most %s µm thicker than the hole. %s
+fits_summary_transition;%s çalışırken bir ara geçme oluşturur. Çiftlerin bir bölümü boşluklu, bir bölümü sıkı çıkar. Boşluk en çok %s, sıkılık en çok %s µm olur. %s;%s makes a transition fit in operation. Some pairs come out loose, some tight. The clearance is at most %s and the interference at most %s µm. %s
+fits_verdict_fit_kind_pass;İstenen de budur.;This is the fit wanted.
+fits_verdict_fit_kind_finding;Oysa istenen %s geçmedir.;But %s fit is wanted.
+fits_verdict_ring_tight_pass;Dönen yük alan bir bilezik için bu uygundur.;This suits a ring under a rotating load.
+fits_verdict_ring_tight_finding;Dönen yük alan bir bilezik için bu fazla gevşektir.;This is too loose for a ring under a rotating load.
+fits_verdict_ring_play_pass;Duran yük alan bir bilezik için bu uygundur.;This suits a ring under a stationary load.
+fits_verdict_ring_play_finding;Duran yük alan bir bilezik için bu fazla gevşektir.;This is too loose for a ring under a stationary load.
+fits_help_fits_mode;Hangi iki parçanın bir araya geldiğini seç. Bir mil ile bir delik için iki tolerans sınıfı seçersin. Rulmanda bileziğin sınırlarını üretici belirler, sen yalnız milin ya da yuvanın sınıfını seçersin.;Choose which two parts come together. For a shaft and a hole you choose two tolerance classes. In a bearing the maker sets the limits of the ring, and you choose only the class of the shaft or of the housing.
+fits_help_D_mm;Milin ve deliğin ortak ölçüsüdür. Rulmanın iç bileziğinde rulmanın delik çapını, dış bileziğinde dış çapını gir. Alandaki 50 mm yalnız bir örnektir.;The size the shaft and the hole share. For the inner ring of a bearing enter the bore of the bearing, for the outer ring its outside diameter. The 50 mm in the field is only an example.
+fits_help_hole_class;Deliğin hangi iki sınır arasında yapılacağını söyler. H bir deliğin alt sınırı tam anma çapıdır. Harf A’dan Z’ye ilerledikçe delik daralır. Sayı büyüdükçe tolerans genişler. İç bilezikte kullanılmaz, çünkü orada delik rulmanın kendi deliğidir.;It says between which two limits the hole is made. The lower limit of an H hole is exactly the nominal diameter. From A to Z the hole becomes narrower. A larger number means a wider tolerance. It is not used for an inner ring, because there the hole is the bore of the bearing.
+fits_help_shaft_class;Milin hangi iki sınır arasında yapılacağını söyler. h bir milin üst sınırı tam anma çapıdır. Harf a’dan z’ye ilerledikçe mil kalınlaşır. Sayı büyüdükçe tolerans genişler. Dış bilezikte kullanılmaz, çünkü orada içteki parça rulmanın kendisidir.;It says between which two limits the shaft is made. The upper limit of an h shaft is exactly the nominal diameter. From a to z the shaft becomes thicker. A larger number means a wider tolerance. It is not used for an outer ring, because there the inner part is the bearing itself.
+fits_help_fit_wanted;Parçaların çalışırken nasıl oturması gerektiğini seç. Boşluklu geçmede mil her çiftte rahat döner. Sıkı geçmede mil her çiftte delikten kalındır. Ara geçmede çiftlerin bir bölümü boşluklu, bir bölümü sıkı çıkar. Yalnız mil ve delik seçiliyken kullanılır.;Choose how the parts have to sit in operation. In a clearance fit the shaft turns freely in every pair. In an interference fit the shaft is thicker than the hole in every pair. In a transition fit some pairs come out loose and some tight. It is used only for a hole and a shaft.
+fits_help_ring_class;Rulmanın ne kadar hassas yapıldığını gösterir. Normal en geniş, P5 en dar toleranslı sınıftır. Rulmanın kataloğundan al.;It shows how accurately the bearing is made. Normal has the widest tolerance, P5 the tightest. Take it from the catalogue of the bearing.
+fits_help_ring_load;Yük bileziğin çevresini dolaşıyorsa dönen yük, hep aynı noktasına geliyorsa duran yük seç. Dönen bir milde iç bilezik dönen yük alır. Gövdede duran dış bilezik ise duran yük alır. Pimi üstünde dönen bir planette bunun tersi olur.;Choose the rotating load if the load runs round the ring. Choose the stationary load if it always meets the same point of it. On a turning shaft the inner ring has a rotating load. The outer ring at rest in the housing has a stationary one. In a planet that turns on its pin it is the other way round.
+fits_help_brg_kind;Üreticilerin önerdiği tolerans sınıfı rulman tipine göre değişir. Rulmanının tipini seç.;The tolerance class the makers recommend depends on the type of bearing. Choose the type of yours.
+fits_help_PC;Rulmandaki eşdeğer yükün (P) dinamik yük sayısına (C) oranıdır. İkisi de “Rulman ömrü ve seçici” sayfasında çıkar. Oran yalnız önerilen sınıfı değiştirir. Boş bırakırsan yük olağan sayılır.;The equivalent load on the bearing (P) over its dynamic load rating (C). Both appear on the page “Bearing life and selector”. The ratio changes only the class recommended. If you leave it empty, the load counts as normal.
+fits_help_T_hole_C;Deliği taşıyan parçanın çalışırken sıcaklığıdır: göbek, yuva ya da iç bilezik. Bilmiyorsan 20 °C bırak, sonuç o zaman soğuk parçalar içindir.;The temperature in operation of the part with the hole: a hub, a housing or an inner ring. If you do not know it, leave 20 °C, and the result is then for cold parts.
+fits_help_T_shaft_C;Deliğin içindeki parçanın çalışırken sıcaklığıdır: mil ya da dış bilezik. Bilmiyorsan 20 °C bırak, sonuç o zaman soğuk parçalar içindir.;The temperature in operation of the part in the hole: a shaft or an outer ring. If you do not know it, leave 20 °C, and the result is then for cold parts.
+fits_help_alpha_hole;Dıştaki parçanın bir derece ısınınca ne kadar büyüdüğünü gösterir. Yalnız sıcaklık 20 °C değilse kullanılır. Alüminyum çelikten yaklaşık iki kat çok büyür. Parça çelikse değiştirmen gerekmez.;It shows how much the outer part grows per degree of heating. It matters only when the temperature is not 20 °C. Aluminium grows about twice as much as steel. If the part is steel, you do not need to change it.
+fits_help_alpha_shaft;İçteki parçanın bir derece ısınınca ne kadar büyüdüğünü gösterir. Yalnız sıcaklık 20 °C değilse kullanılır. Parça çelikse değiştirmen gerekmez.;It shows how much the inner part grows per degree of heating. It matters only when the temperature is not 20 °C. If the part is steel, you do not need to change it.
+fits_headline_tight;En gevşek durumda bile %s µm sıkılık kalıyor;Even in the loosest pair an interference of %s µm remains
+fits_headline_loose;En gevşek durumda %s µm boşluk kalıyor;In the loosest pair a clearance of %s µm remains
+fits_headline_none;En gevşek durumda ne boşluk ne sıkılık kalıyor;In the loosest pair neither clearance nor interference remains

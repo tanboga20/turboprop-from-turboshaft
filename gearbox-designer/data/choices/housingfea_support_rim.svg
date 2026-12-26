@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.void{fill:#fff;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<circle class="body" cx="80" cy="50" r="45"/>
+<circle class="thin" cx="80" cy="50" r="35"/>
+<circle class="void" cx="80" cy="50" r="15"/>
+<circle class="void" cx="80" cy="25" r="6"/>
+<circle class="mark" style="stroke-width:6" cx="80" cy="50" r="40"/>
+<circle class="void" cx="118.64" cy="39.65" r="1.9"/>
+<circle class="void" cx="108.28" cy="21.72" r="1.9"/>
+<circle class="void" cx="90.35" cy="11.36" r="1.9"/>
+<circle class="void" cx="69.65" cy="11.36" r="1.9"/>
+<circle class="void" cx="51.72" cy="21.72" r="1.9"/>
+<circle class="void" cx="41.36" cy="39.65" r="1.9"/>
+<circle class="void" cx="41.36" cy="60.35" r="1.9"/>
+<circle class="void" cx="51.72" cy="78.28" r="1.9"/>
+<circle class="void" cx="69.65" cy="88.64" r="1.9"/>
+<circle class="void" cx="90.35" cy="88.64" r="1.9"/>
+<circle class="void" cx="108.28" cy="78.28" r="1.9"/>
+<circle class="void" cx="118.64" cy="60.35" r="1.9"/>
+<path class="axis" d="M28 50L132 50"/>
+<path class="axis" d="M80 2L80 98"/>
+</svg>

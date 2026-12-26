@@ -1,0 +1,15 @@
+id;version;role;part_kind;surface_type;bearing;load;d_over;d_upto;condition;class;explain_tr;explain_en;source_tr;source_en;source_url;read_date
+fx_shaft_still;1.0;proposal;;bearing_seat_shaft;;;;;stationary_inner;g6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_shaft_ball;1.0;proposal;;bearing_seat_shaft;ball;;10;200;rotating_inner;k5;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_shaft_roller_heavy;1.0;proposal;;bearing_seat_shaft;roller;heavy;100;200;rotating_inner;n6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_shaft_roller;1.0;proposal;;bearing_seat_shaft;roller;normal;10;50;rotating_inner;m5;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_shaft_roller_large;1.0;proposal;;bearing_seat_shaft;roller;normal;50;200;rotating_inner;m6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_shaft_choice;1.0;option;;bearing_seat_shaft;;;;;rotating_inner;j5;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_housing_ball;1.0;proposal;;bearing_seat_housing;ball;;;400;stationary_outer;J6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_housing_qj;1.0;proposal;;bearing_seat_housing;qj;;;400;stationary_outer;G6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_housing_roller;1.0;proposal;;bearing_seat_housing;roller;;;400;stationary_outer;K6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_gear_bore;1.0;proposal;gear;gear_bore;;;;;centering;H7;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_seat;1.0;proposal;shaft;seat;;;;;centering;k6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_hub;1.0;proposal;carrier;seat;;;;;centering;H7;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_pin_bore;1.0;proposal;carrier;pin_bore;;;10;120;press;H6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_pin_seat;1.0;proposal;pin;pin_seat;;;10;120;press;s6;Deneme gerekçesi;Reason of the test;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22

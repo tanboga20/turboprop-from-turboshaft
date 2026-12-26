@@ -1,0 +1,23 @@
+id;tr;en
+arch_M0_name;M0, tek kaçık helisel kademe;M0, single offset helical stage
+arch_M0_short;kaçık helisel kademe;offset helical stage
+arch_M1_name;M1, kaçık helisel birinci kademe + planet kademesi;M1, offset helical first stage + planetary stage
+arch_M1_short;kaçık birinci kademe + planet;offset first stage + planetary
+arch_M1_name_spur;M1, kaçık düz birinci kademe + planet kademesi;M1, offset spur first stage + planetary stage
+arch_M1_short_spur;kaçık düz birinci kademe + planet;offset spur first stage + planetary
+arch_M2_name;M2, eş eksenli iki planet kademesi;M2, two coaxial planetary stages
+arch_M2_short;iki planet kademesi;two planetary stages
+arch_M4_name;M4, eş eksenli tek planet kademesi;M4, coaxial single planetary stage
+arch_M4_short;tek planet kademesi;single planetary stage
+arch_label_validated;doğrulanmış;validated
+arch_label_experimental;deneysel;experimental
+arch_status_ranked;tasarım bulundu;design found
+arch_status_failed;tasarım bulunamadı;no design found
+arch_status_screened;bu motora uymuyor;not suitable
+arch_status_not_run;hesaplanmadı;not calculated
+arch_axis_offset;kaçık;offset
+arch_axis_coaxial;motorla aynı;same as engine
+arch_rotation_opposite;motorun tersi;opposite way
+arch_rotation_same;motorla aynı;same way
+arch_M3_name;M3, iki yollu kaçık bileşik dişli;M3, offset compound gearbox with two paths
+arch_M3_short;iki yollu bileşik dişli;two-path compound gearbox

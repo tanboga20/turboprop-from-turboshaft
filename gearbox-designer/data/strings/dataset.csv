@@ -1,0 +1,53 @@
+id;tr;en
+dataset_book;Veriler;Data
+dataset_contents;İçindekiler;Contents
+dataset_contents_note;Her satır bir tablodur. Sayfa adına tıklanınca o sayfa açılır. Her sayfanın üstünde tablonun ne olduğu yazar. Onun altında sütun adları, birimler ve sayılar vardır. Boş hücre, değerin bilinmediğini gösterir. Sonsuz işareti (∞) taşıyan bir değerin sınırı yoktur.;Each line is a table. A click on the name of a sheet opens that sheet. The top of each sheet says what the table is. The column names, the units and the numbers stand below it. An empty cell means that the value is not known. A value with the infinity sign (∞) has no bound.
+dataset_col_no;No;No.
+dataset_col_sheet;Sayfa;Sheet
+dataset_col_title;Tablo;Table
+dataset_col_note;İçinde ne var?;What it holds
+dataset_col_rows;Satır sayısı;Rows
+dataset_col_origin;Sayılar nereden geldi?;Where the numbers come from
+dataset_col_tool;Hesap;Calculation
+dataset_col_file;CSV dosyası;CSV file
+dataset_col_curve;Eğri;Curve
+dataset_col_name;Ad;Name
+dataset_col_input;Girdi;Input
+dataset_col_symbol;Sembol;Symbol
+dataset_col_value;Değer;Value
+dataset_col_choice;Seçenek;Choice
+dataset_col_unit;Birim;Unit
+dataset_col_from;Bu değer nereden geldi?;Where this value came from
+dataset_col_quantity;Büyüklük;Quantity
+dataset_col_method;Nasıl bulundu?;How it was found
+dataset_col_source;Kaynak;Source
+dataset_col_check;Kontrol;Check
+dataset_col_state;Durum;State
+dataset_col_limit;Sınır;Limit
+dataset_col_reason;Açıklama;Explanation
+dataset_col_severity;Önem;Severity
+dataset_col_message;Ne oldu?;What happened
+dataset_col_action;Ne yapmalı?;What to do
+dataset_origin_input;girdi;input
+dataset_origin_computed;hesap;calculation
+dataset_origin_drawn;çizimdeki eğriler;the curves of a drawing
+dataset_origin_fea;sonlu eleman analizi;finite element analysis
+dataset_origin_readback;yeniden okunan model;the model read again
+dataset_title_inputs;Girdiler;Inputs
+dataset_title_results;Sonuçlar;Results
+dataset_title_checks;Kontroller;Checks
+dataset_title_warnings;Uyarılar;Warnings
+dataset_note_inputs;Tablo, hesaba verilen değerleri gösterir. Sayılar “Değer” sütunundadır. Listeden seçilenler “Seçenek” sütunundadır.;The table shows the values given to the calculation. Numbers stand in the column “Value”. What was chosen from a list stands in the column “Choice”.
+dataset_note_results;Tablo, hesabın bulduğu değerleri gösterir. “Nasıl bulundu?” sütunu her değerin bağıntısını verir.;The table shows the values the calculation found. The column “How it was found” gives the relation of each value.
+dataset_note_checks;Tablo, bulunan değerleri sınırlarıyla karşılaştırır. Değerlendirilemeyen bir kontrol uygun sayılmaz.;The table compares the values found with their limits. A check that could not be evaluated does not count as passed.
+dataset_note_warnings;Tablo, hesabın verdiği uyarıları ve her birinin çaresini gösterir.;The table shows the warnings of the calculation and the remedy for each.
+dataset_drawing;Çizim;Drawing
+dataset_drawn_note;Tablo, çizimdeki eğrilerin ve noktaların sayılarını verir. Sayılar doğrudan çizimden okunur. Bu yüzden tablo ile çizim aynı değerleri gösterir.;The table gives the numbers of the curves and points of the drawing. They are read from the drawing itself. The table and the drawing therefore show the same values.
+dataset_drawn_filled;Çizimdeki cisimler ve çerçeveler tabloda yoktur. Bunların sayıları varsa ayrı bir tabloda durur.;The bodies and frames of the drawing are not in the table. If they have numbers, these stand in a table of their own.
+dataset_area;dolu alan %d;filled area %d
+dataset_series;eğri %d;curve %d
+dataset_limit;sınır;limit
+dataset_thinned;Bu sayfa kısaltıldı, %s satırdan %s tanesi gösteriliyor. En büyük ve en küçük değerler korundu.;This sheet is shortened: of %s rows, %s are shown. The largest and smallest values were kept.
+dataset_in_csv;Bütün satırlar CSV klasöründedir. Dosyanın adı: %s;All rows are in the CSV folder. Name of the file: %s
+dataset_no_csv;Bütün satırlar yalnız CSV dosyasına yazılır. Bu kez CSV yazılmadı.;All rows are written only to the CSV file. No CSV was written this time.
+dataset_not_written;yazılmadı (çok büyük tablo, yalnız istenince yazılır);not written (a very large table, written only on request)

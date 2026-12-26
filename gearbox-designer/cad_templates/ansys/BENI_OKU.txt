@@ -1,0 +1,203 @@
+(English below)
+
+DİŞLİ KUTUSUNUN GÖVDESİNİ ANSYS'TE ÇÖZME
+
+Bu klasör, uygulamada tasarladığın dişli kutusunun gövdesini ANSYS'te çözer.
+Sonuç, uygulamanın sonucuyla yan yana bir tabloda gelir.
+
+Gerekenler
+  ANSYS 2023 R1 ya da daha yeni bir sürüm ve lisansı. Başka bir şey kurman gerekmez.
+  Klasörü ANSYS olan bir bilgisayara taşıyabilirsin. Klasörün tamamını taşı.
+
+Nasıl kullanılır
+  1. 1_MAPDL.bat dosyasına çift tıkla. ANSYS gövdeyi pencere açmadan çözer. Birkaç dakika sürer.
+  2. Bitince sonuc klasöründeki karsilastirma_mapdl.txt dosyasını aç. Karşılaştırma tablosu odur.
+  3. Gövdeye ANSYS'te bakmak istersen 2_WORKBENCH.bat dosyasına çift tıkla.
+     Projeyi kurar, çözer ve kaydeder. Sonra proje klasöründeki govde.wbpj dosyasını aç.
+  4. 3_ISIL.bat dosyasına çift tıkla. Gövdenin ne kadar ısındığını ve ısının onu nasıl eğdiğini hesaplar.
+     Tablosu sonuc klasöründeki karsilastirma_isil.txt dosyasıdır.
+  5. 4_PERVANE.bat dosyasına çift tıkla. Gövdeyi pervane mili, rulmanları ve dönen pervaneyle birlikte çözer.
+     Tablosu sonuc klasöründeki karsilastirma_pervane.txt dosyasıdır.
+  Aynı sonuçları uygulamada da görebilirsin: ANSYS paketi sayfası, Sonuçlar sekmesi.
+
+Paket neyi kapsar
+  Gövdeyi ve pervane milini kapsar. Diğer miller, dişliler ve planet taşıyıcıları yoktur.
+  Gövde, motora bağlandığı kenarda sabit tutulur. Cıvatalar ve contalar modelde yoktur.
+  Dört yük durumu vardır: %100 yük, limit yük ve ikisinin pervane momenti ters yönde olanı.
+  Yükler rulman yuvalarına ve halka dişlinin yuvasına etki eder. Hepsi yukler.csv dosyasındadır.
+  Gövdenin kendi ağırlığı yük olarak verilmez.
+  Sıcaklık farkları bu dört durumda yoktur. Onları 3_ISIL.bat ayrı bir hesapta çözer.
+
+ANSYS neyi, nereden alır
+             1_MAPDL.bat         2_WORKBENCH.bat          3_ISIL.bat               4_PERVANE.bat
+  Biçim      sade biçim          CATIA (govde.stp varsa)  sade biçim               sade biçim, çizimdeki mil
+  Ağ         uygulamadan         ANSYS (govde.stp varsa)  uygulamadan              gövde uygulamadan, mil ANSYS'ten
+  Bağlantı   motor kenarı sabit  motor kenarı sabit       serbestçe genleşir       motor kenarı sabit ya da esner
+  Malzeme    uygulamadan         uygulamadan              uygulamadan              uygulamadan
+  Yük        rulman kuvvetleri   rulman kuvvetleri        rulman ısısı, yağ, hava  dişli ve pervane kuvvetleri
+  Sınadığı   yalnız çözüm        çözüm, biçim ve ağ       yalnız çözüm             rulman kuvvetleri, esneme, kritik devir
+  Sade biçim, uygulamanın gövde için kullandığı biçimdir. Kuvvetler ve ısı da uygulamadan gelir.
+  Uygulamanın bulduğu yer değiştirmeler, gerilmeler ve sıcaklıklar ANSYS'e verilmez. Onlar yalnız tabloda durur.
+  1_MAPDL.bat farkı sıfıra yakın bulur, çünkü ağ ve kuvvetler aynıdır. Bu yalnız çözümün doğru olduğunu gösterir.
+  Rulman kuvvetlerini uygulamanın mil hesabı bulur. İlk iki dosya onların doğruluğunu sınamaz.
+  4_PERVANE.bat pervane milinin rulman kuvvetlerini kendisi bulur. Diğer millerinki uygulamadan gelir.
+
+İki yol arasındaki fark
+  1_MAPDL.bat uygulamanın kendi ağını ve yüklerini kullanır. Yer değiştirmeler bu yüzden aynı çıkar.
+  Bu yol, uygulamanın çözümünü başka bir programla sınar.
+  2_WORKBENCH.bat, geometri klasöründe govde.stp varsa gövdeyi CATIA'daki biçimiyle alır ve yeni bir ağ kurar.
+  Bu yol, uygulamanın sadeleştirdiği biçimi de sınar. Dosya yoksa uygulamanın ağıyla çalışır.
+  Bu yolda farklar daha büyüktür, çünkü yük her yuvanın bütün çevresine yayılır.
+  Uygulama makaralı rulmanın yükünü yuvanın bastırılan yarısına verir.
+  Bu yüzden ANSYS rulman göbeklerinde daha düşük bir gerilme bulabilir.
+  Fark en çok burnun ucundaki halkada görülür. Orada uygulamanın değerini esas al.
+
+Isı hesabı
+  Hesap, motorun azami sürekli gücü içindir. Rulmanlar gövdeye ısı verir. İçeride yağ, dışarıda hava vardır.
+  ANSYS'e ağ, malzeme, rulmanların ısısı, yağ ile havanın sıcaklığı ve ısı geçişi verilir. Hepsi isi.csv dosyasındadır.
+  Eksi işaretli ısı, o rulmanın gövdeden ısı aldığını gösterir. Rulman yuvasından soğuksa böyle olur.
+  3_ISIL.bat uygulamanın denklemleri doğru çözdüğünü ve ısıyı doğru yere verdiğini sınar.
+  Isı geçişinin, rulmanların ısısının ve sade biçimin doğru olduğunu göstermez. Bunlar uygulamadan gelir.
+  geometri klasöründe govde.stp varsa 2_WORKBENCH.bat ısıyı da çözer. Biçim CATIA'dan, ağ ANSYS'ten gelir.
+  Böylece uygulamanın sade biçimi ve ağı ısı için de sınanır. Tablosu karsilastirma_isil_workbench.txt dosyasıdır.
+  Yağın ısı geçişi bir varsayımdır. 3_ISIL.bat bu yüzden düşük ve yüksek bir değerle de hesaplar.
+  Tablonun sonu, sıcaklıkların bu değere ne kadar bağlı olduğunu gösterir.
+  Klasörde 3_ISIL.bat yoksa uygulama gövdenin sıcaklığını çözememiştir.
+  Nedenini uygulamadaki "Gövdenin ısıl şekil değiştirmesi" sayfası yazar.
+
+Gövde, pervane mili ve dönen pervane
+  4_PERVANE.bat önce mili tek başına, sonra gövdenin içinde çözer. Pervane, kütlesi ve dönme ataleti olan bir noktadır.
+  Hesap 5 ile 15 dakika sürer.
+  Mil çizimdeki çaplarla kurulur. Rulmanlar yaydır ve sertlikleri ISO 16281:2025 standardından hesaplanır.
+  Pervanenin göbeği esnemez. Uygulama ise mili pervanenin ortasına kadar uzatır, bu yüzden daha düşük bir kritik devir bulabilir.
+  ANSYS'e dişlilerin ve pervanenin kuvvetleri verilir. Tablonun başında formülleriyle yazarlar.
+  Rulman kuvvetlerini ANSYS bulur. Makaralı rulmanın yuvasına nasıl bastığını uygulama verir: yüklü yarıya daha çok.
+  Tablo üç şeyi gösterir: rulman kuvvetlerini, milin eğimini ve kritik devri.
+  Kritik devirde mil, kendi titreşimiyle aynı hızda döner. O devirden uzak durulur.
+  Uygulama kritik devri esnek rulmanla ve sert gövdeyle bulur. Gövde de esneyince değer yarısından aza inebilir.
+  Sütunlar esnemenin etkisini adım adım gösterir. Önce her şey rijittir, sonra rulmanlar, en son gövde esner.
+  Mil iki makaralı rulmanda durur. Bu yüzden esneme rulman kuvvetlerini değiştirmez, eğimi ve kritik devri değiştirir.
+  Motor bağlantısı sert kabul edilir. Rijitliğini biliyorsan paketi yazmadan önce uygulamadaki sayfaya gir.
+  Rulman boşluğu, ön yük ve cıvatalar modelde yoktur.
+  Pervanenin havayla birlikte sallanması (whirl flutter) bu hesapta yoktur.
+  Klasörde 4_PERVANE.bat yoksa pervanenin kütlesi ya da dönme ataleti bilinmiyordur.
+
+Klasörde ne var
+  yukler.csv       yük durumları, her yuva için bir satır. Excel açar.
+  isi.csv          ısı hesabının değerleri: sıcaklıklar, ısı geçişi, malzeme ve rulmanların ısısı
+  malzemeler.xml   döküm alaşımı. ANSYS Workbench bunu Engineering Data bölümünde okur.
+  veri             ağ, yükler ve uygulamanın sonuçları
+  betik            ANSYS'in okuduğu komutlar. Metin dosyalarıdır, açıp okuyabilirsin.
+  geometri         CATIA'dan gelen montaj, varsa
+  sonuc            ANSYS'in sonuçları ve karşılaştırma tablosu
+  calisma          ANSYS'in çalışma dosyaları. 5 GB'ı bulabilir. İşin bitince silebilirsin.
+
+Sorun olursa
+  Pencere ne olduğunu yazar. Lisans sorununda önce ANSYS'in kendisini aç ve bir çözüm dene.
+  Ücretsiz öğrenci sürümü en çok 128.000 düğüm çözer. Gövdenin ağı çoğu zaman 150.000 ile 210.000 düğüm arasındadır.
+  CATIA'daki gövdeyi daha seyrek bir ağla çözebilirsin. betik klasöründeki kur.py dosyasını Not Defteri ile aç.
+  SIZES satırının ilk sayısını 15 yap. M601E'nin gövdesi böyle yaklaşık 83.000 düğüme iner. Sonuç daha kabadır.
+
+
+----------------------------------------------------------------------------------------------------
+
+SOLVING THE HOUSING OF THE GEARBOX IN ANSYS
+
+This folder solves the housing of the gearbox you designed in the app, in ANSYS.
+The result comes in a table beside the result of the app.
+
+What you need
+  ANSYS 2023 R1 or a later version, and its licence. Nothing else has to be installed.
+  You can take the folder to a computer that has ANSYS. Take the whole folder.
+
+How to use it
+  1. Double-click 1_MAPDL.bat. ANSYS solves the housing without a window. This takes a few minutes.
+  2. At the end open the file karsilastirma_mapdl.txt in the folder sonuc. It is the comparison.
+  3. To look at the housing in ANSYS, double-click 2_WORKBENCH.bat.
+     It sets up the project, solves it and saves it. Then open the file govde.wbpj in the folder proje.
+  4. Double-click 3_ISIL.bat. It calculates how warm the housing gets and how the heat bends it.
+     Its table is the file karsilastirma_isil.txt in the folder sonuc.
+  5. Double-click 4_PERVANE.bat. It solves the housing together with the propeller shaft, its bearings and the turning propeller.
+     Its table is the file karsilastirma_pervane.txt in the folder sonuc.
+  You can see the same results in the app: page ANSYS package, tab Results.
+
+What the package covers
+  It covers the housing and the propeller shaft. The other shafts, gears and planet carriers are not in it.
+  The housing is held at the rim where it meets the engine. Bolts and seals are not in the model.
+  There are four load sets: 100 % load, limit load, and both with the propeller moment the other way round.
+  The loads act on the bearing seats and on the seat of the ring gear. The file yukler.csv lists all of them.
+  The weight of the housing itself is not given as a load.
+  These four sets hold no temperature differences. 3_ISIL.bat solves them in a calculation of their own.
+
+What ANSYS gets, and from where
+             1_MAPDL.bat         2_WORKBENCH.bat          3_ISIL.bat               4_PERVANE.bat
+  Shape      plain shape         CATIA (if govde.stp)     plain shape              plain shape, drawn shaft
+  Mesh       from the app        ANSYS (if govde.stp)     from the app             housing from the app, shaft by ANSYS
+  Support    engine rim fixed    engine rim fixed         free to expand           engine rim fixed, or with a give
+  Material   from the app        from the app             from the app             from the app
+  Load       bearing forces      bearing forces           bearing heat, oil, air   forces of gears and propeller
+  Checks     the solving only    solving, shape, mesh     the solving only         bearing forces, give, critical speed
+  The plain shape is the shape of the housing that the app uses. Forces and heat come from the app too.
+  ANSYS does not get the displacements, stresses and temperatures the app found. They only stand in the table.
+  1_MAPDL.bat finds almost no difference, because mesh and forces are the same. This only shows that the solving is right.
+  The bearing forces come from the shaft calculation of the app. The first two files do not check them.
+  4_PERVANE.bat finds the bearing forces of the propeller shaft by itself. Those of the other shafts come from the app.
+
+The difference between the two ways
+  1_MAPDL.bat uses the mesh and the loads of the app itself, so the displacements come out the same.
+  This way checks the solution of the app with another program.
+  2_WORKBENCH.bat takes the housing as it is in CATIA, if geometri holds govde.stp, and makes a new mesh.
+  This way also checks the simplified shape the app uses. Without the file it works with the mesh of the app.
+  The differences are larger this way, because the load is spread round the whole of each seat.
+  The app puts the load of a roller bearing on the pressed half of its seat.
+  So ANSYS can find a lower stress in the bearing hubs.
+  The difference is largest in the ring at the end of the nose. Go by the value of the app there.
+
+The heat
+  The calculation is for the maximum continuous power of the engine. The bearings bring heat into the housing.
+  There is oil inside and air outside.
+  ANSYS gets the mesh, the material, the heat of the bearings, and the temperature and heat transfer of oil and air.
+  The file isi.csv lists them all.
+  A heat with a minus sign means that this bearing takes heat out of the housing. This is so when the bearing is cooler than its seat.
+  3_ISIL.bat checks that the app solves the equations correctly and puts the heat in the right place.
+  It does not show that the heat transfer, the heat of the bearings and the plain shape are right. They come from the app.
+  If the folder geometri holds govde.stp, 2_WORKBENCH.bat solves the heat too.
+  The shape then comes from CATIA and the mesh from ANSYS, so the plain shape and mesh of the app are checked for the heat too.
+  Its table is the file karsilastirma_isil_workbench.txt.
+  The heat transfer of the oil is an assumption. So 3_ISIL.bat also calculates with a low and a high value.
+  The end of the table shows how much the temperatures hang on it.
+  If there is no 3_ISIL.bat in the folder, the app could not calculate the temperature of the housing.
+  The page "Thermal deformation of the housing" in the app says why.
+
+Housing, propeller shaft and turning propeller
+  4_PERVANE.bat solves the shaft alone first and then in the housing. The propeller is a point with a mass and moments of inertia.
+  The calculation takes 5 to 15 minutes.
+  The shaft has the diameters of the drawing. The bearings are springs with a stiffness calculated by ISO 16281:2025.
+  The hub of the propeller does not bend. The app lets the shaft go on to the middle of the propeller, so it can find a lower critical speed.
+  ANSYS gets the forces of the gears and of the propeller. The top of the table lists them with their formulas.
+  It finds the forces of the bearings. The app gives how a roller bearing presses on its seat: more on the loaded half.
+  The table shows three things: the forces of the bearings, the slope of the shaft and the critical speed.
+  At the critical speed the shaft turns as fast as it vibrates by itself. A design stays away from it.
+  The app takes the critical speed with real bearings and a stiff housing. Once the housing gives, it can fall below one half.
+  The columns show the effect of the give step by step. First everything is rigid, then the bearings give, at last the housing.
+  The shaft rests on two roller bearings. So the give does not change their forces, it changes the slope and the critical speed.
+  The mount at the engine is taken as stiff. If you know its stiffness, enter it on the page of the app before you write the package.
+  Clearance and preload of the bearings and the bolts are not in the model.
+  A propeller that swings with the air (whirl flutter) is not covered.
+  If there is no 4_PERVANE.bat in the folder, the mass or the moment of inertia of the propeller is not known.
+
+What is in the folder
+  yukler.csv       the load sets, one row for each seat. Excel opens it.
+  isi.csv          the values of the heat calculation: temperatures, heat transfer, material and heat of the bearings
+  malzemeler.xml   the casting alloy. ANSYS Workbench reads it in the section Engineering Data.
+  veri             the mesh, the loads and the results of the app
+  betik            the commands for ANSYS. They are text files, you can open and read them.
+  geometri         the assembly from CATIA, if there is one
+  sonuc            the results of ANSYS and the comparison
+  calisma          the working files of ANSYS. They can reach 5 GB. You can delete them when you are done.
+
+If something goes wrong
+  The window tells what happened. If the licence is missing, first open ANSYS itself and try a solution there.
+  The free student version solves at most 128,000 nodes. The mesh of a housing mostly has 150,000 to 210,000 nodes.
+  You can solve the housing from CATIA with a coarser mesh. Open the file kur.py in the folder betik with Notepad.
+  Set the first number in the line SIZES to 15. The housing of the M601E then has about 83,000 nodes. The result is rougher.

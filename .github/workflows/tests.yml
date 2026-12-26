@@ -1,0 +1,36 @@
+name: tests
+on: push
+permissions:
+  contents: write
+jobs:
+  part:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"n": 1, "item": "ShaftWhirlTest,AuditCriteriaTest,AuditRunTest,AuditPageTest,AnsysPackTest,NotationTest"}, {"n": 2, "item": "ManualTest,ToolCatalogTest"}, {"n": 3, "item": "@ci_shot"}]
+    steps:
+      - name: still wanted (a deleted branch ends the run here)
+        shell: bash
+        run: git ls-remote --exit-code "https://github.com/${{ github.repository }}" "refs/heads/${{ github.ref_name }}"
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2023b
+          products: ""
+      - uses: matlab-actions/run-command@v2
+        env:
+          ITEM: ${{ matrix.item }}
+          GBD_DURING_WORK: '1'
+        with:
+          command: cd('gearbox-designer'); run_items(getenv('ITEM'))
+      - name: result
+        if: always()
+        shell: bash
+        run: |
+          [ -f gearbox-designer/items.log ] || echo "@@ MATLAB did not start or stopped" > gearbox-designer/items.log
+          mkdir ../res && cp gearbox-designer/items.log ../res/log.txt && { [ -d gearbox-designer/ci_out ] && cp -r gearbox-designer/ci_out ../res/ || true; }
+          url=$(git config --get remote.origin.url); hdr=$(git config --get http.https://github.com/.extraheader || true)
+          cd ../res && git init -q . && git add -A && git -c user.name=tests -c user.email=tests@example.com commit -q -m result
+          for k in 1 2 3 4 5; do git -c "http.https://github.com/.extraheader=$hdr" push -q "$url" HEAD:refs/heads/res-${{ github.ref_name }}-${{ matrix.n }} && break; sleep $((RANDOM % 10 + 3)); done

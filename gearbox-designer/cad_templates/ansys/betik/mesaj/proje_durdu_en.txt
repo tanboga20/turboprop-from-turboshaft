@@ -1,0 +1,3 @@
+The project was not finished or not solved, so there is no table.
+The lines below show how far it came. If the licence is missing, first open ANSYS itself and try there.
+

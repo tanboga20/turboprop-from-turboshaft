@@ -1,0 +1,85 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running ViewControlTest
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.......... gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+......gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.... .
+Done ViewControlTest
+__________
+
+@t ViewControlTest/testDefaultInteractivityOff;130.2
+@t ViewControlTest/testLayoutKeepsTheHeaderOutOfTheGridOfTheAxes;3.6
+@t ViewControlTest/testRotationFollowsTheDragFromItsStart;3.4
+@t ViewControlTest/testElevationClamped;1.5
+@t ViewControlTest/testRotationAfterAPanKeepsTheCentre;2.0
+@t ViewControlTest/testRotatingAndPanningKeepTheSize;4.4
+@t ViewControlTest/testLightsMoveWithTheCamera;1.6
+@t ViewControlTest/testDrawingStaysInsideTheView(design=M4);2.0
+@t ViewControlTest/testDrawingStaysInsideTheView(design=study);11.4
+@t ViewControlTest/testDrawingStaysInsideTheView(design=M2);10.2
+@t ViewControlTest/testNothingHappensOutsideTheAxesOrWithoutADrawing;22.1
+@t ViewControlTest/testMessageOfTheEmptyViewStaysCentred;6.2
+@t ViewControlTest/testWheelStepsByTime;15.2
+@t ViewControlTest/testWheelZoomsTowardTheCursor;2.1
+@t ViewControlTest/testRightDragPans;2.0
+@t ViewControlTest/testResetByDoubleClickButtonAndNewDesign;4.9
+@t ViewControlTest/testFitDoesNotDependOnTheTab;27.5
+@t ViewControlTest/testMotionDuringAFrameIsDropped;1.6
+@t ViewControlTest/testFigureCallbacksDriveTheHandlers;1.7
+@t ViewControlTest/testHintAndButtonFollowTheLanguage;6.1
+@t ViewControlTest/testPlayPauseAndSpeed;30.8
+@t ViewControlTest;10.9
+
+@@ ViewControlTest: passed 21 failed 0 incomplete 0 (301 s)
+Running AgbPagesTest
+.......... ..gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+...
+Done AgbPagesTest
+__________
+
+@t AgbPagesTest/testPagesOfEveryEngine;30.7
+@t AgbPagesTest/testUsersEngineIsAskedForItsList;0.6
+@t AgbPagesTest/testEditingACell;1.5
+@t AgbPagesTest/testListSurvivesTheProjectFile;1.7
+@t AgbPagesTest/testOldProjectOfTheStudy;0.4
+@t AgbPagesTest/testWarningOpensItsRow;0.6
+@t AgbPagesTest/testReducerShowsBeforeTheAccessoryGearboxIsReady;0.5
+@t AgbPagesTest/testCalculate;5.2
+@t AgbPagesTest/testCancelKeepsTheReducer;10.3
+@t AgbPagesTest/testChangedAccessoryMakesTheResultStale;6.1
+@t AgbPagesTest/testNotFoundSaysWhy;3.7
+@t AgbPagesTest/testDrawingShowsEveryGearAndPad;0.6
+@t AgbPagesTest/testAnEngineHasToBeChosenFirst;10.0
+@t AgbPagesTest/testInTheWindow;82.8
+@t AgbPagesTest/testTheReducerAgainWithTheBox;64.5
+@t AgbPagesTest/testRelabel;6.9
+@t AgbPagesTest/testNoRawIds;12.3
+@t AgbPagesTest;1.5
+
+@@ AgbPagesTest: passed 17 failed 0 incomplete 0 (240 s)
+Running ComparePageTest
+........gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.
+Done ComparePageTest
+__________
+
+@t ComparePageTest/testLastTwoRunsAreCompared;18.0
+@t ComparePageTest/testNothingToCompare;0.3
+@t ComparePageTest/testRunOfAnEarlierSession;9.9
+@t ComparePageTest/testCancelledRunLeavesTheRecords;5.5
+@t ComparePageTest/testChangedAppIsSaid;10.1
+@t ComparePageTest/testSharesOnThePage;22.1
+@t ComparePageTest/testFilesOfThePage;10.1
+@t ComparePageTest/testRelabelAndNoRawIds;90.5
+@t ComparePageTest/testCompareTwoRowsOfTheHistory;31.8
+@t ComparePageTest/testHistoryFileKeepsTheDigest;74.1
+@t ComparePageTest;0.7
+
+@@ ComparePageTest: passed 10 failed 0 incomplete 0 (273 s)
+@@ total: passed 48 failed 0 incomplete 0

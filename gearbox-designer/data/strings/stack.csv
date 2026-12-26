@@ -1,0 +1,257 @@
+id;tr;en
+stack_sec_range;Zincir ve istenen sonuç;Chain and result wanted
+stack_sec_pair;Dişli çifti (diş boşluğu);Gear pair (backlash)
+stack_sec_axial;Eksenel boşluk ve ayar pulu;Axial clearance and shim
+stack_sec_temperature;Sıcaklık;Temperature
+stack_sec_custom;Kendi zincirin;Your own chain
+stack_src_range;Girilebilen aralık uygulamanın varsayımıdır, yalnız makul olmayan değerleri dışarıda bırakır.;The range the field accepts is an assumption of the app and only keeps implausible values out.
+choice_stack_template_backlash;Diş boşluğu;Backlash
+choice_stack_template_axial;Eksenel boşluk;Axial clearance
+choice_stack_template_shim;Ayar pulu kalınlığı;Shim thickness
+choice_stack_template_custom;Kendi zincirim;My own chain
+choice_stack_criterion_worst;En kötü durum;Worst case
+choice_stack_criterion_rss;İstatistik (RSS);Statistics (RSS)
+stack_in_stack_template;Ölçü zinciri;Dimension chain
+stack_src_stack_template;Varsayılan seçim diş boşluğudur (uygulamanın varsayımı). Hazır zincirler az sayıda girdiden kurulur. Kendi zincirin sayfanın sonundaki tablodan okunur.;The default is the backlash (an assumption of the app). The ready chains are built from a few inputs. Your own chain is read from the table at the end of the page.
+stack_in_stack_criterion;Karar yöntemi;Deciding method
+stack_src_stack_criterion;İki yöntem NISTIR 6223’te anlatılır (1998, 4.1). En kötü durum her parçayı kapsar. Karekök toplam (RSS), birbirinden bağımsız ölçülerin istatistiğidir. Varsayılan en kötü durumdur (uygulamanın varsayımı), çünkü her parçada tutar.;Both methods are described in NISTIR 6223 (1998, 4.1). The worst case covers every part. The root sum square (RSS) is the statistics of sizes that do not depend on each other. The default is the worst case (an assumption of the app), because it holds for every part.
+stack_in_lo_mm;İstenen en küçük sonuç;Smallest result wanted
+stack_src_lo_mm;Boş alanda 0 kullanılır, yani boşluk kapanmamalıdır (uygulamanın varsayımı).;For an empty field 0 is used, which means that the gap must not close (an assumption of the app).
+stack_in_hi_mm;İstenen en büyük sonuç;Largest result wanted
+stack_src_hi_mm;Alan boş başlar. O zaman üst sınır kontrol edilmez.;The field starts empty. No upper limit is checked then.
+stack_in_nMC;Rastgele deneme sayısı;Number of random trials
+stack_src_nMC;100.000 uygulamanın varsayımıdır. Bu kadar denemede en uçtaki %0,135’e yaklaşık 135 deneme düşer. Denemeler hep aynı başlangıç sayısından üretilir, bu yüzden aynı girdi aynı sonucu verir.;100,000 is an assumption of the app. With so many trials about 135 lie in the outermost 0.135 %. The trials always start from the same seed, so the same input gives the same result.
+stack_in_pair_type;Çift türü;Pair type
+stack_src_pair_type;Varsayılan seçim dış çifttir (uygulamanın varsayımı).;The default is an external pair (an assumption of the app).
+stack_in_z1;Diş sayısı, pinyon;Tooth count, pinion
+stack_src_z1;Örnek değer.;A sample value.
+stack_in_z2;Diş sayısı, çark;Tooth count, gear
+stack_src_z2;Örnek değer.;A sample value.
+stack_in_mn_mm;Normal modül;Normal module
+stack_src_mn_mm;Örnek değer.;A sample value.
+stack_in_alphan_deg;Normal kavrama açısı;Normal pressure angle
+stack_src_alphan_deg;Örnek değer.;A sample value.
+stack_in_beta_deg;Helis açısı;Helix angle
+stack_src_beta_deg;Örnek değer.;A sample value.
+stack_in_x1;Profil kaydırma, pinyon;Profile shift, pinion
+stack_src_x1;Varsayılan 0, kaydırma yok demektir (uygulamanın varsayımı).;The default, 0, means no shift (an assumption of the app).
+stack_in_x2;Profil kaydırma, çark;Profile shift, gear
+stack_src_x2;Varsayılan 0, kaydırma yok demektir (uygulamanın varsayımı). Eksen aralığı iki kaydırmadan, boşluksuz kavramaya göre bulunur.;The default, 0, means no shift (an assumption of the app). The centre distance follows from the two shifts at zero backlash.
+stack_in_Esns1_um;Kalınlık sapması, pinyon;Tooth thinning, pinion
+stack_src_Esns1_um;Örnek değer, 2 mm modül için seçildi (uygulamanın varsayımı). Normal düzlemde ölçülür.;A sample value, chosen for a module of 2 mm (an assumption of the app). It is measured in the normal plane.
+stack_in_Tsn1_um;Pinyonun kalınlık toleransı;Pinion thickness tolerance
+stack_src_Tsn1_um;Örnek değer (uygulamanın varsayımı).;A sample value (an assumption of the app).
+stack_in_Esns2_um;Kalınlık sapması, çark;Tooth thinning, gear
+stack_src_Esns2_um;Örnek değer (uygulamanın varsayımı). Normal düzlemde ölçülür.;A sample value (an assumption of the app). It is measured in the normal plane.
+stack_in_Tsn2_um;Çarkın kalınlık toleransı;Gear thickness tolerance
+stack_src_Tsn2_um;Örnek değer (uygulamanın varsayımı).;A sample value (an assumption of the app).
+stack_in_Aa_um;Eksen aralığı toleransı (±);Centre distance tolerance (±)
+stack_src_Aa_um;Örnek değer, gövde delikleri için ±10 µm (uygulamanın varsayımı).;The sample value for the bores of the housing is ±10 µm (an assumption of the app).
+stack_in_Fr1_um;Salgı, pinyon;Runout, pinion
+stack_src_Fr1_um;Örnek değer, 4. doğruluk sınıfı için hesaplanan salgı (uygulamanın varsayımı).;A sample value, the runout calculated for accuracy class 4 (an assumption of the app).
+stack_in_Fr2_um;Salgı, çark;Runout, gear
+stack_src_Fr2_um;Örnek değer, 4. doğruluk sınıfı için hesaplanan salgı (uygulamanın varsayımı).;A sample value, the runout calculated for accuracy class 4 (an assumption of the app).
+stack_in_LH_mm;Gövdedeki yuvanın boyu;Housing length
+stack_src_LH_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_tLH_mm;Yuva boyunun toleransı (±);Housing length tolerance (±)
+stack_src_tLH_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_LS_mm;Ara parçanın boyu;Length of the spacer
+stack_src_LS_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_tLS_mm;Ara parçanın toleransı (±);Spacer tolerance (±)
+stack_src_tLS_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_B_mm;Rulman genişliği;Bearing width
+stack_src_B_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_tB_mm;Rulman genişliği toleransı;Bearing width tolerance
+stack_src_tB_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_gset_mm;Bırakılacak eksenel boşluk;Axial clearance to leave
+stack_src_gset_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_step_mm;Pul kalınlıklarının adımı;Step of the shim thicknesses
+stack_src_step_mm;Örnek değer. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;A sample value, so that the page opens filled in (an assumption of the app).
+stack_in_TH_C;Gövdenin sıcaklığı;Housing temperature
+stack_src_TH_C;Varsayılan 20 °C’dir, ölçüler bu sıcaklıkta geçerlidir ve sıcaklığın etkisi olmaz.;The default is 20 °C, at which sizes hold and the temperature has no effect.
+stack_in_TG_C;Dişli ya da milin sıcaklığı;Gear or shaft temperature
+stack_src_TG_C;Varsayılan 20 °C’dir, ölçüler bu sıcaklıkta geçerlidir ve sıcaklığın etkisi olmaz.;The default is 20 °C, at which sizes hold and the temperature has no effect.
+stack_in_alphaH;Isıl genleşme, gövde;Thermal expansion, housing
+stack_src_alphaH;A357 alüminyumun değeri, uygulamanın malzeme kataloğundan. MIL-HDBK-5J 21,6·10⁻⁶ 1/K verir (s. 3-511).;The value of A357 aluminium from the material catalogue of the app. MIL-HDBK-5J gives 21.6·10⁻⁶ 1/K (p. 3-511).
+stack_in_alphaG;Isıl genleşme, dişli ya da mil;Thermal expansion, gear, shaft
+stack_src_alphaG;Pyrowear 53 çeliği için uygulamanın varsayımı. Üreticinin veri sayfası 24–204 °C için 11,8·10⁻⁶ 1/K verir (Carpenter, 2025).;An assumption of the app for Pyrowear 53 steel. The data sheet of the maker gives 11.8·10⁻⁶ 1/K for 24–204 °C (Carpenter, 2025).
+stack_in_chain;Zincirin ölçüleri;Sizes of the chain
+stack_src_chain;Örnek değerler. Sayfa dolu açılsın diye konmuştur (uygulamanın varsayımı).;Sample values, so that the page opens filled in (an assumption of the app).
+stack_col_nominal;Anma ölçüsü;Nominal size
+stack_col_upper;Üst sapma;Upper deviation
+stack_col_lower;Alt sapma;Lower deviation
+stack_col_coef;Katsayı (+ ya da −);Coefficient (+ or −)
+stack_col_dist;Dağılım (1 normal, 2 düzgün);Distribution (1 normal, 2 uniform)
+stack_set_label;%s, toleranslar varsayım;%s, tolerances assumed
+stack_set_blank;%s (diş kalınlığı sapmaları boş);%s (tooth thickness deviations blank)
+stack_result_backlash;Diş boşluğu;Backlash
+stack_result_axial;Eksenel boşluk;Axial clearance
+stack_result_shim;Gereken pul kalınlığı;Shim thickness needed
+stack_result_custom;Zincirin sonucu;Result of the chain
+stack_by_worst;en kötü durum;worst case
+stack_by_rss;istatistik, RSS;statistics, RSS
+stack_headline_shim;Hazır bulunacak pul kalınlığı sayısı;Number of shim thicknesses to keep ready
+stack_check_lower;En küçük sonuç istenenden küçük değil (%s);The smallest result is not below the one wanted (%s)
+stack_check_upper;En büyük sonuç istenenden büyük değil (%s);The largest result is not above the one wanted (%s)
+stack_reason_inputs;Şu girdiler eksik ya da geçersiz: %s.;These inputs are missing or not valid: %s.
+stack_reason_blank;Şu değerler henüz seçilmedi: %s. Bunları dişlileri ve gövdeyi yapacak firmayla seç. Değerler “Tolerans yığılması” sayfasına girilince o sayfa bunu hesaplar.;These values are not chosen yet: %s. Choose them with the company that will make the gears and the housing. The page “Tolerance stack-up” calculates this once they are entered.
+stack_row_aw;Eksen aralığı;Centre distance
+stack_row_kj;Eksen aralığı 1 mm artınca diş boşluğunun değişimi;Change of the backlash per 1 mm of centre distance
+stack_row_thermal;Sıcaklığın getirdiği değişim;Change with temperature
+stack_row_shim_min;Gereken en ince pul;Thinnest shim needed
+stack_row_shim_max;Gereken en kalın pul;Thickest shim needed
+stack_row_shim_n;Farklı pul kalınlığı sayısı;Number of different shim thicknesses
+stack_row_nominal;Anma ölçüleriyle sonuç;Result with the nominal sizes
+stack_row_mean;Toleransların ortasıyla sonuç;Result with the middle of the tolerances
+stack_row_wc_min;En kötü durumda en küçük sonuç;Smallest result in the worst case
+stack_row_wc_max;En kötü durumda en büyük sonuç;Largest result in the worst case
+stack_row_rss_min;İstatistikle en küçük sonuç (RSS);Smallest result by statistics (RSS)
+stack_row_rss_max;İstatistikle en büyük sonuç (RSS);Largest result by statistics (RSS)
+stack_row_mc_mean;Rastgele denemelerin ortalaması;Mean of the random trials
+stack_row_mc_std;Rastgele denemelerin standart sapması;Standard deviation of the random trials
+stack_row_mc_p00135;Rastgele denemeler, alttan %%0,135’lik nokta;Random trials, lower 0.135 %% point
+stack_row_mc_p99865;Rastgele denemeler, alttan %%99,865’lik nokta;Random trials, upper 99.865 %% point
+stack_row_mc_ppm;İstenen aralığın dışında kalan (milyonda);Outside the range wanted (per million)
+stack_row_share;Sonucun değişim aralığındaki pay: %s;Share of the range of the result: %s
+stack_m_aw;Diş sayılarından, modülden, helis açısından ve profil kaydırmalardan;From the tooth counts, the module, the helix angle and the profile shifts
+stack_m_kj;2 sin(çalışma kavrama açısı) cos(temel helis açısı);2 sin(working pressure angle) cos(base helix angle)
+stack_m_thermal;20 °C’den başlayan doğrusal genleşme;Linear expansion from 20 °C
+stack_m_shim_min;En kötü durumun en küçük sonucu, 20 °C’de;The smallest result of the worst case, at 20 °C
+stack_m_shim_max;En kötü durumun en büyük sonucu, 20 °C’de;The largest result of the worst case, at 20 °C
+stack_m_shim_n;En inceden en kalına girilen adımla, iki uç da sayılır;From the thinnest to the thickest in the step entered, both ends counted
+stack_m_nominal;Her anma ölçüsü katsayısıyla çarpılır ve hepsi toplanır;Each nominal size times its coefficient, all added up
+stack_m_mean;Her ölçü toleransının ortasındadır. Bir tolerans iki yana eşit değilse bu, anma ölçüleriyle bulunan sonuçtan farklıdır;Every size lies in the middle of its tolerance. If a tolerance is not equal on both sides, this differs from the result with the nominal sizes
+stack_m_wc_min;Her ölçü, sonucu en çok küçülten sınırındadır;Every size is at the limit that lowers the result most
+stack_m_wc_max;Her ölçü, sonucu en çok büyüten sınırındadır;Every size is at the limit that raises the result most
+stack_m_rss_min;Ortalamadan yarı toleransların karekök toplamı çıkarılır. Her tolerans ±3σ sayılır (uygulamanın varsayımı);The mean less the root sum square of the half tolerances. Every tolerance counts as ±3σ (an assumption of the app)
+stack_m_rss_max;Ortalamaya yarı toleransların karekök toplamı eklenir. Her tolerans ±3σ sayılır (uygulamanın varsayımı);The mean plus the root sum square of the half tolerances. Every tolerance counts as ±3σ (an assumption of the app)
+stack_m_mc_mean;Ölçüler toleransları içinde rastgele seçilir (Monte Carlo);The sizes are picked at random within their tolerances (Monte Carlo)
+stack_m_mc_std;Ölçüler toleransları içinde rastgele seçilir (Monte Carlo);The sizes are picked at random within their tolerances (Monte Carlo)
+stack_m_mc_p00135;Denemelerin %%0,135’i bundan küçük çıktı;0.135 %% of the trials came out smaller than this
+stack_m_mc_p99865;Denemelerin %%99,865’i bundan küçük çıktı;99.865 %% of the trials came out smaller than this
+stack_m_mc_ppm;Bir milyon denemeye göre, istenen aralığın dışına düşenler;Trials outside the range wanted, per million
+stack_m_share;Bu ölçünün toleransının karesi, bütün toleransların karelerinin toplamına bölünür (her biri katsayısıyla);The square of the tolerance of this size over the sum of the squares of all tolerances (each with its coefficient)
+stack_part_Esn1;pinyonun diş kalınlığı;tooth thickness of the pinion
+stack_part_Esn2;çarkın diş kalınlığı;tooth thickness of the gear
+stack_part_a;eksen aralığı;centre distance
+stack_part_Fr1;pinyonun salgısı;runout of the pinion
+stack_part_Fr2;çarkın salgısı;runout of the gear
+stack_part_thermal;sıcaklık;temperature
+stack_part_LH;gövdedeki yuvanın boyu;housing length
+stack_part_LS;ara parçanın boyu;length of the spacer
+stack_part_B1;birinci rulmanın genişliği;width of the first bearing
+stack_part_B2;ikinci rulmanın genişliği;width of the second bearing
+stack_part_gset;bırakılacak boşluk;clearance to leave
+stack_part_row;%s. satır;row %s
+stack_window_msg;İstenen en büyük sonuç (%s mm) istenen en küçük sonucun (%s mm) altında kalıyor. Bu iki sınırı birden sağlayan bir sonuç olamaz.;The largest result wanted (%s mm) is below the smallest one (%s mm). No result can meet both limits.
+stack_window_action;“%s” değerini artır, en az %s mm olmalı. Ya da “%s” değerini azalt.;Raise “%s” to at least %s mm. Or reduce “%s”.
+stack_internal_teeth_msg;İç çiftte halkanın dişi pinyonunkinden fazla olmalı. Yoksa pinyon halkanın içine sığmaz.;In an internal pair the ring must have more teeth than the pinion. Otherwise the pinion does not fit inside the ring.
+stack_internal_teeth_action;“%s” değerini artır, en az %s olmalı.;Raise “%s” to at least %s.
+stack_tip_clash_msg;İç çiftte pinyonun %s, halkanın %s dişi var. Bu iki sayı birbirine fazla yakındır. Dişlerin uçları kavramadan çıkarken çarpışır ya da halkanın diş ucu temel dairenin içine girer. Bu hesap yalnız diş boşluğuna bakar ve bunu göstermez.;In this internal pair the pinion has %s teeth and the ring %s. These two numbers are too close. The tips of the teeth clash as they leave the mesh, or the tip of the ring lies inside the base circle. This calculation looks only at the backlash and does not show this.
+stack_tip_clash_action;“%s” değerini artır. Ya da çifti “Dişli çifti” sayfasında profil kaydırma ve diş ucu çaplarıyla kontrol et.;Raise “%s”. Or check the pair with its profile shifts and tip diameters on the page “Gear pair”.
+stack_shift_msg;Bu profil kaydırmalarla dişler birbirine kavrayamaz. Bu yüzden eksen aralığı hesaplanamadı.;With these profile shifts the teeth cannot mesh. The centre distance could therefore not be calculated.
+stack_shift_action;“%s” değerini artır, %s üstünde olmalı.;Raise “%s” above %s.
+stack_table_empty_msg;Zincir tablosu boş, toplanacak bir ölçü yok.;The chain table is empty, and there is no size to add up.
+stack_table_empty_action;“%s” tablosuna en az bir ölçü gir. Bir satırın beş hücresi de dolu olmalı.;Enter at least one size in the table “%s”. All five cells of a row must be filled.
+stack_table_cell_msg;Zincir tablosunun %s. satırında boş ya da geçersiz bir hücre var. Sonuç bu yüzden hesaplanamadı.;Row %s of the chain table has a blank or invalid cell. The result could therefore not be calculated.
+stack_table_cell_action;%s. satırın beş hücresine de birer sayı gir ya da satırı bütünüyle sil. Dağılım yalnız 1 ya da 2 olabilir.;Enter a number in all five cells of row %s, or remove the whole row. The distribution can only be 1 or 2.
+stack_table_order_msg;Zincir tablosunun %s. satırında üst sapma (%s mm) alt sapmanın (%s mm) altında kalıyor. Üst sapma alt sapmadan küçük olamaz.;In row %s of the chain table the upper deviation (%s mm) is below the lower one (%s mm). An upper deviation cannot be smaller than the lower one.
+stack_table_order_action;%s. satırda üst sapmayı artır, en az %s mm olmalı. Ya da alt sapmayı azalt, en çok %s mm olabilir.;In row %s raise the upper deviation to at least %s mm. Or reduce the lower one to at most %s mm.
+stack_low_msg;En küçük sonuç istenenden küçük: %s mm çıktı, en az %s mm olmalı (%s). Boşluk kapanırsa parçalar sıkışır ve ısınır.;The smallest result is below the one wanted: it is %s mm and must be at least %s mm (%s). If the gap closes, the parts jam and get hot.
+stack_high_msg;En büyük sonuç istenenden büyük: %s mm çıktı, en çok %s mm olabilir (%s). Boşluk fazlaysa parçalar vurur ve ses çıkarır.;The largest result is above the one wanted: it is %s mm and may be at most %s mm (%s). With too large a gap the parts knock and make noise.
+stack_action_up;“%s” değerini artır, en az %s %s olmalı. %s;Raise “%s” to at least %s %s. %s
+stack_action_down;“%s” değerini azalt, en çok %s %s olabilir. %s;Reduce “%s” to at most %s %s. %s
+stack_action_narrow;Toleranslar bu aralık için fazla geniş. Sonuç %s mm oynuyor, istenen aralık ise yalnız %s mm. Önce sonucu en çok oynatan ölçünün toleransını azalt: %s (payı %%%s).;The tolerances are too wide for this range. The result varies by %s mm, but the range wanted is only %s mm. First reduce the tolerance of the size that moves the result most: %s (its share is %s %%).
+stack_action_custom_up;Sonuç %s mm artmalı. Katsayısı artı olan bir ölçüyü artır ya da eksi olan birini azalt.;The result must grow by %s mm. Raise a size with a plus coefficient or reduce one with a minus coefficient.
+stack_action_custom_down;Sonuç %s mm azalmalı. Katsayısı artı olan bir ölçüyü azalt ya da eksi olan birini artır.;The result must shrink by %s mm. Reduce a size with a plus coefficient or raise one with a minus coefficient.
+stack_action_relax_low;“%s” değerini azalt, en çok %s mm olabilir. Bu zincirde tek bir ölçüyü değiştirmek yetmez.;Reduce “%s” to at most %s mm. In this chain changing a single size is not enough.
+stack_action_relax_high;“%s” değerini artır, en az %s mm olmalı. Bu zincirde tek bir ölçüyü değiştirmek yetmez.;Raise “%s” to at least %s mm. In this chain changing a single size is not enough.
+stack_rss_uniform_msg;İstatistik sonuç (RSS) her ölçünün dağılımını normal sayar, ama bu zincirde dağılımı düzgün olan bir ölçü var. Bu yüzden iki yöntem farklı çıkar. Rastgele denemelerin %%0,135 ve %%99,865 noktaları %s mm ve %s mm.;The statistical result (RSS) takes the distribution of every size as normal, but one size of this chain has a uniform one. The two methods therefore differ. The 0.135 %% and 99.865 %% points of the random trials are %s mm and %s mm.
+stack_rss_uniform_action;“%s” alanında en kötü durumu seç. Ya da rastgele denemelere göre karar ver. Onlarda milyonda %s sonuç istenen aralığın dışında kaldı.;Choose the worst case in the field “%s”. Or decide by the random trials. In them %s results per million fell outside the range wanted.
+stack_summary;%s en kötü durumda en az %s, en çok %s mm olur. İstatistikle %s ile %s mm arasında çıkar (RSS, ±3σ varsayımıyla). %s;%s: in the worst case it is at least %s and at most %s mm. By statistics it lies between %s and %s mm (RSS, assuming ±3σ). %s
+stack_summary_shim;Montaj için %s farklı kalınlıkta ayar pulu hazır bulunmalıdır. Gereken kalınlık %s ile %s mm arasındadır (en kötü durum, %s mm adımla). %s;For the assembly %s different thicknesses of the shim have to be kept ready. The thickness needed lies between %s and %s mm (worst case, in steps of %s mm). %s
+stack_summary_none;Sonuç hesaplanamadı. %s;The result could not be calculated. %s
+stack_fig_mc;Rastgele denemeler;Random trials
+stack_fig_wc;En kötü durum;Worst case
+stack_fig_rss;İstatistik (RSS);Statistics (RSS)
+stack_fig_range;İstenen aralık;Range wanted
+stack_fig_count;Denemelerin payı [%];Share of the trials [%]
+stack_fig_title;Sonucun değişim aralığı;Range of the result
+stack_fig_share;Değişim aralığındaki pay [%];Share of the range [%]
+stack_fig_share_title;Ölçülerin payı;Share of each size
+stack_howto_1;Hiçbir parça tam ölçüsünde yapılamaz, her ölçünün bir toleransı vardır. Parçalar yan yana dizilince bu toleranslar birikir. Bu sayfa, sonunda kalan boşluğun ne kadar değişebileceğini hesaplar. Önce ölçü zincirini, yani hesaplanacak boşluğu seç.;No part can be made to its exact size, every size has a tolerance. When parts stand side by side, these tolerances add up. This page calculates how much the gap left at the end can vary. First choose the dimension chain, the gap to be calculated.
+stack_howto_2;Seçtiğin zincirin ölçülerini ve toleranslarını gir. Diğer bölümlerin girdileri sonucu etkilemez. İstersen sonucun hangi iki sınır arasında kalmasını istediğini de yaz.;Enter the sizes and the tolerances of the chain you chose. The inputs of the other sections do not affect the result. If you like, also enter between which two limits the result has to stay.
+stack_howto_3;Hesapla düğmesine bas. En üstte en küçük sonucu görürsün. En kötü durumda bütün ölçüler aynı anda en kötü sınırındadır. Bu çok seyrektir ama her parçayı kapsar. İstatistik yöntemi ise birbirini dengeleyen ölçüleri de hesaba katar ve daha dar bir aralık verir.;Press Calculate. At the top you see the smallest result. In the worst case all sizes are at their worst limit at once. This is very rare but covers every part. The statistical method also takes into account that sizes balance each other, and it gives a narrower range.
+stack_howto_4;“Ölçülerin payı” çizimine bak. En uzun çubuk, sonucu en çok oynatan ölçüdür. Aralığı daraltman gerekiyorsa önce onun toleransını azalt.;Look at the drawing “Share of each size”. The longest bar is the size that moves the result most. If you need a narrower range, first reduce its tolerance.
+stack_howto_5;Kendi zincirinde her satır bir ölçüdür. Ölçü büyüyünce sonuç da büyüyorsa katsayısı artı, küçülüyorsa eksidir. Dağılım için 1 (normal) ya da 2 (düzgün) yaz. Tabloda on satır vardır, kullanmadığın satırları boş bırak.;In your own chain each row is a size. Its coefficient is plus if the result grows with the size and minus if it shrinks. For the distribution enter 1 (normal) or 2 (uniform). The table has ten rows, so leave blank the ones you do not use.
+stack_sources_1;Üç yöntem NISTIR 6223’te anlatılır (1998, 4.1, Narahari ve diğerleri, NIST): en kötü durum, karekök toplam (RSS) ve Monte Carlo. https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6223.pdf;The three methods are described in NISTIR 6223 (1998, 4.1, Narahari et al., NIST): worst case, root sum square (RSS) and Monte Carlo. https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir6223.pdf
+stack_sources_2;Her tolerans ±3σ sayılır. Bu, uygulamanın varsayımıdır, çünkü ölçülerin üretimde ölçülmüş dağılımı elde yoktur.;Every tolerance counts as ±3σ. This is an assumption of the app, because no distribution of the sizes measured in production is at hand.
+stack_sources_3;Diş boşluğunun diş kalınlığı ve eksen aralığıyla ilişkisi: B. Dengel, KHK-USA, A primer on backlash, its purpose in gear designs, Gear Solutions. https://khkgears.us/media/1224/a-primer-on-backlash-and-its-purpose-in-gear-designs.pdf;Relation of the backlash to the tooth thickness and the centre distance: B. Dengel, KHK-USA, A primer on backlash, its purpose in gear designs, Gear Solutions. https://khkgears.us/media/1224/a-primer-on-backlash-and-its-purpose-in-gear-designs.pdf
+stack_sources_4;Helisel dişe uyarlama, sıcaklığın etkisi, genleşme katsayıları ve örnek toleranslar uygulamanın varsayımıdır.;The form for helical teeth, the effect of temperature, the expansion coefficients and the sample tolerances are assumptions of the app.
+stack_formula_1;R = \sum_i c_i\,x_i,\quad \mu = \sum_i c_i\left(x_i + \frac{es_i + ei_i}{2}\right),\quad t_i = es_i - ei_i;R = \sum_i c_i\,x_i,\quad \mu = \sum_i c_i\left(x_i + \frac{es_i + ei_i}{2}\right),\quad t_i = es_i - ei_i
+stack_formula_2;R_{WC} = \mu \pm \sum_i \frac{|c_i|\,t_i}{2},\quad R_{RSS} = \mu \pm \sqrt{\sum_i \left(\frac{c_i\,t_i}{2}\right)^2};R_{WC} = \mu \pm \sum_i \frac{|c_i|\,t_i}{2},\quad R_{RSS} = \mu \pm \sqrt{\sum_i \left(\frac{c_i\,t_i}{2}\right)^2}
+stack_formula_3;p_i = \frac{(c_i\,t_i)^2}{\sum_k (c_k\,t_k)^2};p_i = \frac{(c_i\,t_i)^2}{\sum_k (c_k\,t_k)^2}
+stack_formula_4;j_{bn} = -(E_{sn1} + E_{sn2})\cos\alpha_n \pm k_j\,\Delta a,\quad k_j = 2\sin\alpha_{wt}\cos\beta_b;j_{bn} = -(E_{sn1} + E_{sn2})\cos\alpha_n \pm k_j\,\Delta a,\quad k_j = 2\sin\alpha_{wt}\cos\beta_b
+stack_formula_5;\Delta a = a_w\left[\alpha_H(\vartheta_H - 20) - \alpha_G(\vartheta_G - 20)\right];\Delta a = a_w\left[\alpha_H(\vartheta_H - 20) - \alpha_G(\vartheta_G - 20)\right]
+stack_formula_6;g = L_H - L_S - 2B,\quad s = g - g_{set},\quad n_s = \left\lceil\frac{s_{max} - s_{min}}{\Delta s}\right\rceil + 1;g = L_H - L_S - 2B,\quad s = g - g_{set},\quad n_s = \left\lceil\frac{s_{max} - s_{min}}{\Delta s}\right\rceil + 1
+stack_scope_1;Zincir doğrusaldır ve ölçüler birbirinden bağımsız sayılır. Aynı kesiciden ya da aynı bağlamadan çıkan ölçüler birlikte kayabilir. İstatistik aralık (RSS) o zaman gerçekte olandan dar çıkar.;The chain is linear, and the sizes count as independent. Sizes made with one cutter or in one clamping may drift together. The statistical range (RSS) is then narrower than the real one.
+stack_scope_2;Salgı, dişlinin kendi ekseninden biraz kaçık dönmesidir. Bir turda eksen aralığını yarısı kadar büyütür ve küçültür. Dişlerin hiçbir konumda sıkışmaması gerekiyorsa en kötü duruma bakmak gerekir.;Runout means that a gear turns slightly off its own axis. In one turn it widens and narrows the centre distance by half its value. If the teeth must not jam in any position, the worst case has to decide.
+stack_scope_3;Diş boşluğu dişe dik ölçülür (normal boşluk). Diş kalınlığı sapmaları da normal düzlemdedir. Bağıntıda artı işareti dış çift, eksi işareti iç çift içindir.;The backlash is measured at right angles to the tooth (normal backlash). The deviations of the tooth thickness are in the normal plane too. In the formula the plus sign is for an external pair, the minus sign for an internal one.
+stack_scope_4;Genleşme 20 °C’den başlayarak doğrusal hesaplanır, her parçanın tek bir sıcaklığı vardır. Planet kademesinde eksen aralığını gövde değil, taşıyıcı belirler. Gövdenin halkayı zorlaması hesaplanmaz.;The expansion is linear from 20 °C, and each part has one temperature. In a planetary stage the carrier sets the centre distance, not the housing. The strain that the housing puts on the ring is not calculated.
+stack_scope_5;Eksenel boşluk ve pul hesabında iki eş rulman vardır. Pul kalınlıkları en kötü duruma göre ve 20 °C için bulunur.;The axial clearance and the shim are calculated for two equal bearings. The shim thicknesses are found for the worst case at 20 °C.
+stack_cov_1_item;Doğrusal zincir: en kötü durum, RSS ve Monte Carlo;Linear chain: worst case, RSS and Monte Carlo
+stack_cov_2_item;Hazır zincirler: diş boşluğu (dış ve iç çift), eksenel boşluk, ayar pulu;Ready chains: backlash (external and internal pair), axial clearance, shim
+stack_cov_3_item;Sıcaklığın diş boşluğuna ve eksenel boşluğa etkisi;Effect of temperature on the backlash and the axial clearance
+stack_cov_3_reason;Her parçanın tek bir sıcaklığı vardır. Parçanın içindeki sıcaklık farkı ve gövdenin diğer parçaları zorlaması hesaplanmaz.;Each part has one temperature. Temperature differences inside a part and the strain that the housing puts on other parts are not calculated.
+stack_cov_4_item;Geometrik toleransların zinciri (konum, diklik, paralellik) ve üç boyutlu birikme;Chain of geometric tolerances (position, perpendicularity, parallelism) and three-dimensional stacks
+stack_cov_4_reason;Zincir tek boyutludur. Geometrik bir toleransın etkisi, kullanıcının kendi zincirinde ayrı bir satır olarak girilebilir.;The chain has one dimension. The effect of a geometric tolerance can be entered as a row of its own in a custom chain.
+stack_cov_5_item;Birbirine bağlı ölçüler ve üretimde ölçülmüş dağılım (Cpk);Sizes that depend on each other and distributions measured in production (Cpk)
+stack_cov_5_reason;Ölçüler bağımsız, toleransları ±3σ sayılır. Üretimde ölçülmüş veri girilemez.;The sizes count as independent and their tolerances as ±3σ. Data measured in production cannot be entered.
+stack_headline_backlash;En küçük diş boşluğu (%s);Smallest backlash (%s)
+stack_headline_axial;En küçük eksenel boşluk (%s);Smallest axial clearance (%s)
+stack_headline_custom;Zincirin en küçük sonucu (%s);Smallest result of the chain (%s)
+stack_why_backlash_up;Dişler o zaman kalınlaşır ve aralarındaki boşluk azalır.;The teeth then become thicker, and the gap between them shrinks.
+stack_why_backlash_down;Dişler o zaman incelir ve aralarındaki boşluk artar.;The teeth then become thinner, and the gap between them grows.
+stack_why_axial_up;Yuva o zaman uzar ve boşluk artar.;The housing then becomes longer, and the clearance grows.
+stack_why_axial_down;Yuva o zaman kısalır ve boşluk azalır.;The housing then becomes shorter, and the clearance shrinks.
+stack_why_shim_up;Yuva o zaman uzar ve daha kalın bir pul gerekir.;The housing then becomes longer, and a thicker shim is needed.
+stack_why_shim_down;Yuva o zaman kısalır ve daha ince bir pul gerekir.;The housing then becomes shorter, and a thinner shim is needed.
+stack_verdict_good;Bu, istenen sınırların içindedir.;This is within the limits wanted.
+stack_verdict_lower;Bu yetmez, en küçük sonuç en az %s mm olmalı.;This is not enough, the smallest result must be at least %s mm.
+stack_verdict_upper;Bu fazladır, en büyük sonuç en çok %s mm olabilir.;This is too much, the largest result may be at most %s mm.
+stack_howto_6;“Tasarımdan al” düğmesi tasarımdaki her kavramanın diş boşluğu zincirini getirir. Tasarımda tolerans yoktur. Diş kalınlığı, eksen aralığı ve salgı toleransları uygulamanın varsayımıdır, kendi değerlerini gir.;The button “Take from the design” brings the backlash chain of every mesh of the design. The design has no tolerances. Those of the tooth thickness, the centre distance and the runout are assumptions of the app, so enter your own.
+stack_help_stack_template;Ölçü zinciri, bir boşluğu belirleyen ölçülerin art arda dizilmesidir. Hangi boşluğu hesaplamak istediğini seç. Üç zincir hazırdır: dişlerin arasındaki boşluk, rulmanlı bir milin boyuna oynaması ve bunu ayarlayan pul. Başka bir boşluk için kendi zincirini tabloya yaz.;A dimension chain is the row of sizes that sets a gap. Choose the gap you want to calculate. Three chains are ready: the gap between teeth, the play of a shaft along its length and the shim that adjusts it. For another gap write your own chain in the table.
+stack_help_stack_criterion;Sonucun yeterli olup olmadığına hangi yöntem karar versin? En kötü durumda bütün ölçüler aynı anda en kötü sınırındadır, sonuç her parçada tutar. İstatistik yöntemi daha dar bir aralık verir, ama bin parçadan yaklaşık üçü onun dışına düşer. Emin değilsen en kötü durumu bırak.;Which method decides whether the result is good enough? In the worst case all sizes are at their worst limit at once, and the result holds for every part. The statistical method gives a narrower range, but about three parts in a thousand fall outside it. If you are not sure, leave the worst case.
+stack_help_lo_mm;Sonuç bundan küçük olmamalıdır. Boş bırakırsan 0 kullanılır. Yağ filmi ya da ısınma için bir boşluk gerekiyorsa onu gir.;The result must not be smaller than this. If you leave it empty, 0 is used. If an oil film or warming up needs some gap, enter it.
+stack_help_hi_mm;Sonuç bundan büyük olmamalıdır. Boş bırakırsan üst sınır kontrol edilmez.;The result must not be larger than this. If you leave it empty, no upper limit is checked.
+stack_help_nMC;Uygulama ölçüleri toleransları içinde rastgele seçip sonucu binlerce kez hesaplar, buna Monte Carlo yöntemi denir. Çok deneme daha düzgün bir sonuç verir ama daha uzun sürer. Tam sayı gir.;The app picks the sizes at random within their tolerances and calculates the result thousands of times. This is called the Monte Carlo method. More trials give a smoother result but take longer. Enter a whole number.
+stack_help_pair_type;Dış çiftte iki dişlinin dişleri de dışa bakar. İç çiftte pinyon, dişleri içe bakan bir halkanın içinde döner. İç çiftte eksen aralığı büyüyünce boşluk azalır.;In an external pair the teeth of both gears point outwards. In an internal pair the pinion turns inside a ring whose teeth point inwards. In an internal pair a larger centre distance reduces the gap.
+stack_help_z1;Pinyon, çiftin küçük dişlisidir. Diş sayısını gir. Alandaki 31 yalnız bir örnektir.;The pinion is the small gear of the pair. Enter its number of teeth. The 31 in the field is only an example.
+stack_help_z2;Çark, çiftin büyük dişlisidir. İç çiftte buraya halkanın diş sayısını gir. Alandaki 110 yalnız bir örnektir.;The gear is the large one of the pair. In an internal pair enter the number of teeth of the ring here. The 110 in the field is only an example.
+stack_help_mn_mm;Modül, dişlerin büyüklüğünü belirler. Helisel dişlide dişe dik ölçülen modülü gir. İki dişlinin modülü aynıdır. Alandaki 2 mm yalnız bir örnektir.;The module sets the size of the teeth. For helical gears enter the module measured at right angles to the tooth. Both gears have the same module. The 2 mm in the field is only an example.
+stack_help_alphan_deg;Dişlerin birbirini hangi açıyla ittiğini belirler. Helisel dişlide dişe dik ölçülür. Standart değer 20° olarak verilir.;It sets the angle at which the teeth push each other. For helical gears it is measured at right angles to the tooth. The standard value is 20°.
+stack_help_beta_deg;Dişin dişli eksenine göre eğikliğidir. Düz dişlide 0° gir. Alandaki 15° yalnız bir örnektir.;The slant of the tooth against the axis of the gear. Enter 0° for a spur gear. The 15° in the field is only an example.
+stack_help_x1;Diş açılırken kesicinin pinyona göre ne kadar kaydırıldığını gösterir (modül cinsinden). Kaydırma yoksa 0 bırak.;It shows how far the cutter was shifted against the pinion when the teeth were cut (in modules). Leave 0 if there is no shift.
+stack_help_x2;Diş açılırken kesicinin çarka göre ne kadar kaydırıldığını gösterir (modül cinsinden). Kaydırma yoksa 0 bırak.;It shows how far the cutter was shifted against the gear when the teeth were cut (in modules). Leave 0 if there is no shift.
+stack_help_Esns1_um;Dişler arasında boşluk kalması için dişler anma ölçüsünden biraz ince yapılır. Buraya pinyonun en kalın dişinin bu ölçüden farkını gir (1 µm = 0,001 mm). Değer sıfır ya da eksidir. Alandaki -70 µm yalnız bir örnektir.;Teeth are made slightly thinner than nominal so that a gap remains between them. Enter how far the thickest tooth of the pinion is from the nominal size (1 µm = 0.001 mm). The value is zero or negative. The -70 µm in the field is only an example.
+stack_help_Tsn1_um;Pinyonun en kalın dişi ile en ince dişi arasında izin verilen farktır. Dişler üst sapmadan aşağı doğru bu kadar daha ince olabilir. Çizimden al.;The difference allowed between the thickest and the thinnest tooth of the pinion. The teeth may be thinner than the upper deviation by this much. Take it from the drawing.
+stack_help_Esns2_um;Çarkın en kalın dişinin anma ölçüsünden farkıdır (1 µm = 0,001 mm). Değer sıfır ya da eksidir. Daha eksi bir değer dişi inceltir ve boşluğu artırır. Alandaki -90 µm yalnız bir örnektir.;How far the thickest tooth of the gear is from the nominal size (1 µm = 0.001 mm). The value is zero or negative. A more negative value makes the tooth thinner and the gap larger. The -90 µm in the field is only an example.
+stack_help_Tsn2_um;Çarkın en kalın dişi ile en ince dişi arasında izin verilen farktır. Dişler üst sapmadan aşağı doğru bu kadar daha ince olabilir. Çizimden al.;The difference allowed between the thickest and the thinnest tooth of the gear. The teeth may be thinner than the upper deviation by this much. Take it from the drawing.
+stack_help_Aa_um;İki dişlinin eksenleri arasındaki uzaklığın iki yana doğru toleransıdır. Gövdedeki deliklerin ne kadar hassas işlendiğini gösterir. Gövdenin çiziminden al.;The tolerance to both sides of the distance between the axes of the two gears. It shows how accurately the bores of the housing are machined. Take it from the drawing of the housing.
+stack_help_Fr1_um;Salgı, pinyonun kendi ekseninden biraz kaçık dönmesidir. Bu, eksen aralığını bir turda salgının yarısı kadar büyütür ve küçültür. Değeri çizimden ya da ölçüm raporundan al.;Runout means that the pinion turns slightly off its own axis. In one turn this widens and narrows the centre distance by half the runout. Take the value from the drawing or the measuring report.
+stack_help_Fr2_um;Salgı, çarkın kendi ekseninden biraz kaçık dönmesidir. Bu, eksen aralığını bir turda salgının yarısı kadar büyütür ve küçültür. Değeri çizimden ya da ölçüm raporundan al.;Runout means that the gear turns slightly off its own axis. In one turn this widens and narrows the centre distance by half the runout. Take the value from the drawing or the measuring report.
+stack_help_LH_mm;Gövdede iki rulmanın dayandığı omuzlar arasındaki uzaklıktır. Rulmanlar ve aralarındaki parça bu yuvaya sığar. Alandaki 120 mm yalnız bir örnektir.;The distance between the shoulders of the housing against which the two bearings rest. The bearings and the part between them fit into this space. The 120 mm in the field is only an example.
+stack_help_tLH_mm;Bu boyun iki yana doğru toleransıdır. Gövdenin çiziminden al.;The tolerance of this length to both sides. Take it from the drawing of the housing.
+stack_help_LS_mm;İki rulmanın arasındaki parçanın boyudur. Bu, milin iki omzu arasındaki uzaklık ya da rulmanları ayıran bir halka olabilir. Alandaki 79,7 mm yalnız bir örnektir.;The length of the part between the two bearings. It can be the distance between two shoulders of the shaft or a ring that keeps the bearings apart. The 79.7 mm in the field is only an example.
+stack_help_tLS_mm;Ara parçanın boyunun iki yana doğru toleransıdır. Parçanın çiziminden al.;The tolerance of the length of the spacer to both sides. Take it from the drawing of the part.
+stack_help_B_mm;Bir rulmanın genişliğidir. Hesap iki eş rulman varsayar. Rulmanın kataloğundan al. Alandaki 20 mm yalnız bir örnektir.;The width of one bearing. The calculation assumes two equal bearings. Take it from the catalogue of the bearing. The 20 mm in the field is only an example.
+stack_help_tB_mm;Rulmanın anma genişliğinden en çok ne kadar dar olabileceğidir. Rulman anma genişliğinden geniş yapılmaz. Rulmanın kataloğundan al.;How much narrower than its nominal width the bearing may be. A bearing is not made wider than nominal. Take it from the catalogue of the bearing.
+stack_help_gset_mm;Pul takıldıktan sonra kalmasını istediğin eksenel boşluktur. Mil ısınınca uzar, bu yüzden biraz boşluk bırakılır. Yalnız ayar pulu seçiliyken kullanılır. Alandaki 0,1 mm yalnız bir örnektir.;The axial clearance you want to remain with the shim in place. The shaft grows when it gets warm, so some clearance is left. It is used only when the shim is chosen. The 0.1 mm in the field is only an example.
+stack_help_step_mm;Hazır bulunduracağın pulların kalınlıkları arasındaki farktır. Küçük bir adım boşluğu daha iyi ayarlar, ama daha çok pul gerekir. Yalnız ayar pulu seçiliyken kullanılır. Alandaki 0,05 mm yalnız bir örnektir.;The difference between the thicknesses of the shims you keep ready. A small step sets the clearance better but takes more shims. It is used only when the shim is chosen. The 0.05 mm in the field is only an example.
+stack_help_TH_C;Gövdenin çalışırken sıcaklığıdır. Isınan gövde büyür ve boşluğu değiştirir. Soğuk montaj için 20 °C bırak. Ayar pulu hesabında kullanılmaz.;The temperature of the housing in operation. A warm housing grows and changes the gap. For the cold assembly leave 20 °C. The shim calculation does not use it.
+stack_help_TG_C;Dişlilerin çalışırken sıcaklığıdır. Eksenel boşlukta bu, milin sıcaklığıdır. Soğuk montaj için 20 °C bırak. Ayar pulu hesabında kullanılmaz.;The temperature of the gears in operation. For the axial clearance it is the temperature of the shaft. For the cold assembly leave 20 °C. The shim calculation does not use it.
+stack_help_alphaH;Gövdenin bir derece ısınınca ne kadar büyüdüğünü gösterir. Yalnız sıcaklık 20 °C değilse sonucu etkiler. Planet kademesinde eksen aralığını taşıyıcı belirler, orada taşıyıcının değerini gir.;It shows how much the housing grows per degree of heating. It affects the result only when the temperature is not 20 °C. In a planetary stage the carrier sets the centre distance, so enter the value of the carrier there.
+stack_help_alphaG;Dişlilerin ya da milin bir derece ısınınca ne kadar büyüdüğünü gösterir. Yalnız sıcaklık 20 °C değilse sonucu etkiler. Parça çelikse değiştirmen gerekmez.;It shows how much the gears or the shaft grow per degree of heating. It affects the result only when the temperature is not 20 °C. If the part is steel, you do not need to change it.
+stack_help_chain;Yalnız kendi zincirini seçtiysen kullanılır. Her satır bir ölçüdür: anma ölçüsü, üst ve alt sapması, katsayısı ve dağılımı. Ölçü büyüyünce sonuç büyüyorsa katsayı artı, küçülüyorsa eksidir. Kullanmadığın satırları boş bırak.;It is used only if you chose your own chain. Each row is a size: its nominal value, its upper and lower deviation, its coefficient and its distribution. The coefficient is plus if the result grows with the size and minus if it shrinks. Leave blank the rows you do not use.
+stack_verdict_gap_worst;Boşluk en kötü durumda bile kapanmaz.;The gap does not close even in the worst case.
+stack_verdict_gap_rss;Boşluk istatistiğe göre kapanmaz.;By the statistics the gap does not close.

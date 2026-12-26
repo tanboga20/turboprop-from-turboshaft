@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.marktip{fill:#1b5ca8;stroke:none}.thintip{fill:#5b6675;stroke:none}.thinarrow{fill:none;stroke:#5b6675;stroke-width:1.5}</style>
+<circle class="cut" cx="34" cy="50" r="11"/>
+<path class="thin" d="M30 50L38 50"/>
+<path class="thin" d="M34 46L34 54"/>
+<path class="thinarrow" d="M15.21 56.84L14.4 53.99L14.03 51.05L14.09 48.08L14.59 45.16L15.52 42.35L16.85 39.7L18.56 37.28L20.61 35.14L22.96 33.33L25.54 31.88L28.31 30.83L31.21 30.2L34.17 30L37.12 30.24L40.01 30.92L42.76 32.02L45.32 33.51L47.63 35.37L49.64 37.54L51.31 39.99L52.6 42.66L53.48 45.49L53.94 48.42L53.95 51.38"/>
+<path class="thintip" d="M52.79 56.84L57.36 49.98L50.64 49.98Z"/>
+<path class="key" d="M117.2 48.57L125.77 45.49L135.5 39.94L138.85 36.06L137.32 33.25L132.24 33.98L122.32 39.17L115.09 44.71Z"/>
+<path class="key" d="M108.57 42.8L105.49 34.23L99.94 24.5L96.06 21.15L93.25 22.68L93.98 27.76L99.17 37.68L104.71 44.91Z"/>
+<path class="key" d="M102.8 51.43L94.23 54.51L84.5 60.06L81.15 63.94L82.68 66.75L87.76 66.02L97.68 60.83L104.91 55.29Z"/>
+<path class="key" d="M111.43 57.2L114.51 65.77L120.06 75.5L123.94 78.85L126.75 77.32L126.02 72.24L120.83 62.32L115.29 55.09Z"/>
+<circle class="key" cx="110" cy="50" r="7.5"/>
+<path class="mark" d="M146.25 66.9L148.49 60.89L149.74 54.6L149.96 48.18L149.15 41.82L147.34 35.66L144.57 29.87L140.91 24.61L136.45 19.99L131.31 16.15L125.62 13.18L119.53 11.15L113.2 10.13L106.78 10.13L100.45 11.16L94.36 13.19L88.67 16.16L83.54 20.01L79.08 24.62L75.42 29.89L72.65 35.68L70.84 41.84L70.04 48.21L70.27 54.62L71.52 60.91"/>
+<path class="marktip" d="M73.75 66.9L67.38 60.26L74.85 58.47Z"/>
+</svg>

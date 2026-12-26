@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.sign{fill:none;stroke:#1d2733;stroke-width:1.8}.signtip{fill:#1d2733;stroke:none}.frame{fill:#fff;stroke:#1d2733;stroke-width:1}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.real{fill:none;stroke:#1d2733;stroke-width:1.7}.num{font:600 13px "Segoe UI",Arial,sans-serif;fill:#1d2733;stroke:none;text-anchor:middle}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M54 72H154V60H112V6H86V60H54Z"/>
+<path class="h1" d="M54 72H154V60H112V6H86V60H54Z"/>
+<path class="zone" d="M118.5 60L118.5 6L105.5 6L105.5 60Z"/>
+<path class="real" d="M116.41 60L116.56 59.1L116.61 58.2L116.54 57.3L116.36 56.4L116.11 55.5L115.82 54.6L115.52 53.7L115.25 52.8L115.03 51.9L114.9 51L114.84 50.1L114.84 49.2L114.87 48.3L114.91 47.4L114.9 46.5L114.82 45.6L114.65 44.7L114.36 43.8L113.96 42.9L113.47 42L112.92 41.1L112.36 40.2L111.82 39.3L111.36 38.4L111 37.5L110.77 36.6L110.68 35.7L110.72 34.8L110.85 33.9L111.04 33L111.25 32.1L111.44 31.2L111.58 30.3L111.63 29.4L111.59 28.5L111.46 27.6L111.28 26.7L111.06 25.8L110.84 24.9L110.66 24L110.54 23.1L110.51 22.2L110.57 21.3L110.7 20.4L110.88 19.5L111.06 18.6L111.21 17.7L111.29 16.8L111.26 15.9L111.11 15L110.82 14.1L110.41 13.2L109.9 12.3L109.34 11.4L108.77 10.5L108.23 9.6L107.76 8.7L107.39 7.8L107.15 6.9L107.01 6"/>
+<path class="signtip" d="M65.5 72L74.5 72L70 79Z"/>
+<path class="line" d="M70 79L70 83"/>
+<rect class="frame" x="64.5" y="83" width="11" height="11"/>
+<text class="num" x="70" y="91.9" style="font-size:9.5px">A</text>
+<rect class="frame" x="4" y="32" width="36" height="36"/>
+<path class="sign" d="M11 59L33 59"/>
+<path class="sign" d="M22 59L22 40"/>
+</svg>

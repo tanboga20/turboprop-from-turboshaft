@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.zonefillsoft{fill:#9cc3ef;fill-opacity:.45;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M14 24H58V84H14Z"/>
+<path class="h1" d="M14 24H58V84H14Z"/>
+<path class="cut" d="M102 24H146V84H102Z"/>
+<path class="h1" d="M102 24H146V84H102Z"/>
+<path class="line" d="M58 24L102 24"/>
+<path class="line" d="M58 84L102 84"/>
+<rect class="zonefillsoft" x="58" y="24" width="44" height="60"/>
+<path class="mark" style="stroke-width:3" d="M58 24L58 84"/>
+<path class="mark" style="stroke-width:3" d="M102 24L102 84"/>
+<path class="axis" d="M80 12L80 96"/>
+</svg>

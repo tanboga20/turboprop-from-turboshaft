@@ -1,0 +1,8 @@
+id;tr;en
+stored_own;Bu sonuç hazırdı. Aynı girdiler bu bilgisayarda daha önce hesaplandı: %s.;This result was ready. The same inputs were calculated on this computer before: %s.
+stored_library;Bu sonuç uygulamayla birlikte gelir. Uygulamanın %s sürümü ile önceden hesaplandı: %s.;This result comes with the app. It was calculated beforehand with version %s of the app: %s.
+stored_sized;Gövde için bulunan ölçüler de geri geldi.;The sizes found for the housing are back too.
+stored_again;Yeniden hesapla;Calculate again
+stored_again_tip;Aynı girdilerle hesabı baştan yapar.;Does the calculation from the start with the same inputs.
+stored_status_ready;Girdiler tamam. Bu girdilerin sonucu hazır, Hesapla düğmesi onu hemen açar.;The inputs are complete. The result of these inputs is ready, and Calculate opens it at once.
+stored_status_shown;Hazır sonuç açıldı. Hesabı daha önce yapıldı: %s;A ready result was opened. It was calculated before: %s

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.cut2{fill:#eceff4;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.h2{stroke:none;fill:url(#h2)}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.thintip{fill:#5b6675;stroke:none}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern><pattern id="h2" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M14 30H54V62H14Z"/>
+<path class="h1" d="M14 30H54V62H14Z"/>
+<path class="cut2" d="M54 30H82V62H54Z"/>
+<path class="h2" d="M54 30H82V62H54Z"/>
+<path class="cut" d="M82 30H122V62H82Z"/>
+<path class="h1" d="M82 30H122V62H82Z"/>
+<rect class="key" x="122" y="30" width="24" height="32"/>
+<path class="line" d="M8 22H14V70H146V22H152V78H8Z"/>
+<path class="thin" d="M14 62L14 16"/>
+<path class="thin" d="M34 20L18 20"/>
+<path class="thintip" d="M14 20L19 17.6L19 22.4Z"/>
+<path class="thin" d="M34 20L50 20"/>
+<path class="thintip" d="M54 20L49 22.4L49 17.6Z"/>
+<path class="thin" d="M54 62L54 16"/>
+<path class="thin" d="M68 20L58 20"/>
+<path class="thintip" d="M54 20L59 17.6L59 22.4Z"/>
+<path class="thin" d="M68 20L78 20"/>
+<path class="thintip" d="M82 20L77 22.4L77 17.6Z"/>
+<path class="thin" d="M82 62L82 16"/>
+<path class="thin" d="M102 20L86 20"/>
+<path class="thintip" d="M82 20L87 17.6L87 22.4Z"/>
+<path class="thin" d="M102 20L118 20"/>
+<path class="thintip" d="M122 20L117 22.4L117 17.6Z"/>
+<path class="thin" d="M122 30L122 12"/>
+<path class="thin" d="M80 90L18 90"/>
+<path class="thintip" d="M14 90L19 87.6L19 92.4Z"/>
+<path class="thin" d="M80 90L142 90"/>
+<path class="thintip" d="M146 90L141 92.4L141 87.6Z"/>
+<path class="thin" d="M14 78L14 94"/>
+<path class="thin" d="M146 78L146 94"/>
+</svg>

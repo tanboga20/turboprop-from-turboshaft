@@ -1,0 +1,139 @@
+id;tr;en
+auditpage_question;Bu tasarım bütün koşulları sağlıyor mu?;Does this design meet every condition?
+auditpage_answer_none;Daha bilinmiyor. Tasarım bu koşullarla kontrol edilmedi.;Not known yet. The design was not checked against these conditions.
+auditpage_answer_no_design;Kontrol edilecek bir tasarım yok.;There is no design to check.
+auditpage_answer_stopped;Daha bilinmiyor. Kontrol bitmeden durduruldu.;Not known yet. The check was stopped before its end.
+auditpage_answer_fail;Hayır. Sağlanmayan koşul sayısı %s.;No. Conditions it does not meet: %s.
+auditpage_answer_pass;Evet. Kontrol edilebilen %s koşulun hepsi sağlanıyor.;Yes. All %s conditions that could be checked are met.
+auditpage_answer_so_far;Şimdilik evet. Hızlı kontroldeki %s koşulun hepsi sağlanıyor.;So far yes. All %s conditions of the quick check are met.
+auditpage_answer_light;Evet, ama %s küçük koşul sağlanmıyor. Tasarım bunlarla da kullanılabilir.;Yes, but %s minor conditions are not met. The design can be used all the same.
+auditpage_open;%s koşul değerlendirilemedi. Bunlar sağlanıyor demek değildir, nedenleri listede yazıyor.;%s conditions could not be evaluated. This does not mean that they are met. The list gives the reasons.
+auditpage_open_later;Bunların %s tanesi ayrıntılı kontrolü bekliyor.;%s of them wait for the detailed check.
+auditpage_open_data;Küçük koşullarla birlikte %s tanesi için gereken bir veri ya da hesap yok.;Together with the minor conditions, a value or a calculation is missing for %s of them.
+auditpage_open_none;%s tanesini uygulama hesaplayamıyor.;The app cannot calculate %s of them.
+auditpage_design;Kontrol edilen tasarım: %s. Kütlesi %s kg.;The design checked: %s. Its mass is %s kg.
+auditpage_state_none;Ön sonuç;First result
+auditpage_state_none_text;Dişler, miller ve rulmanlar boyutlandırıldı. Diğer koşullar daha kontrol edilmedi.;The teeth, shafts and bearings are sized. The other conditions are not checked yet.
+auditpage_state_stopped;Kontrol yarım kaldı;Check not finished
+auditpage_state_stopped_text;Kontrol durduruldu. O ana kadar bulunanlar Tam denetim sayfasında duruyor.;The check was stopped. What it found until then is on the page Full check.
+auditpage_state_fast_pass;Hızlı kontrolden geçti;Passed the quick check
+auditpage_state_fast_pass_text;Birkaç saniyelik hesaplarda sorun çıkmadı. Gövdenin esnemesi ve sıcaklıklar daha kontrol edilmedi.;The calculations that take seconds found no problem. The bending of the housing and the temperatures are not checked yet.
+auditpage_state_fast_fail;Hızlı kontrolden geçmedi;Failed the quick check
+auditpage_state_fail_count;Sağlanmayan koşul sayısı %s.;Conditions not met: %s.
+auditpage_state_first;İlk sırada şu koşul var: “%s”.;The first is this one: “%s”.
+auditpage_state_final_pass;Tam denetimden geçti;Passed the full check
+auditpage_state_final_pass_text;Uygulamanın hesaplayabildiği bütün koşullar sağlanıyor. Bu, uçuşa elverişlilik belgesi değildir.;Every condition the app can calculate is met. This is no airworthiness approval.
+auditpage_state_final_fail;Tam denetimden geçmedi;Failed the full check
+auditpage_state_missing;%s, eksiği var;%s, with gaps
+auditpage_state_missing_text;Tasarımı eleyebilecek %s koşulun verisi ya da hesabı eksik kaldı.;For %s conditions that can rule out the design, a value or a calculation is missing.
+auditpage_run_fast;Hızlı kontrolü başlat;Start the quick check
+auditpage_run_fast_again;Hızlı kontrolü yenile;Repeat the quick check
+auditpage_run_fast_tip;Birkaç saniyede biten bütün hesapları bu tasarımla yapar. Hesapla’dan sonra kendiliğinden çalışır.;Does every calculation that takes seconds for this design. It runs by itself after Calculate.
+auditpage_run_final;Ayrıntılı kontrolü başlat;Start the detailed check
+auditpage_run_final_again;Ayrıntılı kontrolü yenile;Repeat the detailed check
+auditpage_run_final_about;Ayrıntılı kontrol önce gövdenin duvarlarını ve planet taşıyıcıyı bu tasarım için boyutlandırır. Sonra gövdenin, taşıyıcının ve diş diplerinin gerilmesini sonlu elemanlarla hesaplar. Sıcaklıkları, rulman boşluklarını ve sıcakta gevşeyen parçaları da kontrol eder.;The detailed check first sizes the housing walls and the planet carrier. Then finite elements give the stresses in the housing, the carrier and the tooth roots. It also checks temperatures, bearing clearances and parts that loosen when hot.
+auditpage_run_final_time;Bu kontrol, motora ve bilgisayara göre 10–35 dakika sürer. Sürenin çoğu gövdeyi boyutlandırmaya gider. İstediğin an durdurabilirsin.;It takes 10 to 35 minutes, depending on the engine and the computer. Most of the time goes into sizing the housing. You can stop it at any time.
+auditpage_run_final_last;Bu bilgisayarda son kez %s sürdü. İstediğin an durdurabilirsin.;The last time it took %s on this computer. You can stop it at any time.
+auditpage_seconds;%s saniye;%s seconds
+auditpage_minutes;%s dakika;%s minutes
+auditpage_auto;Hesapla’dan sonra ayrıntılı kontrol de kendiliğinden başlasın;Start the detailed check by itself after Calculate
+auditpage_auto_tip;Açarsan Hesapla’ya her bastığında 10–35 dakika beklersin. Kapalıyken yalnız hızlı kontrol çalışır.;If you switch it on, each Calculate takes 10 to 35 minutes longer. When it is off, only the quick check runs.
+auditpage_why_no_design;Önce Motor ve görev sayfasında hedefini seç ve Hesapla’ya bas. Uygulama bulduğu tasarımı burada kontrol eder.;First choose your goal on the page Engine and mission and press Calculate. The app checks the design it finds here.
+auditpage_why_stale;Girdiler değişti. Aşağıdaki kontrol eski tasarıma ait. Yeniden Hesapla’ya bas.;The inputs have changed. The check below belongs to the old design. Press Calculate again.
+auditpage_why_engine;Uygulamanın bu sürümünde kontrol hesabı yok. Koşulların listesi aşağıda, ama hiçbiri değerlendirilmedi.;This version of the app does not have the calculation of the check. The list of the conditions is below, but none was evaluated.
+auditpage_head_fail;Önce bunlara bak;Look at these first
+auditpage_head_fail_text;Aşağıdaki koşullar sağlanmıyor. Tasarımı eleyenler önce gelir. Yalnızca uyarı olanlar en alttadır.;The conditions below are not met. Those that rule the design out come first. Those that are only a warning are at the bottom.
+auditpage_fail_none;Kontrol edilen koşullar içinde sağlanmayan yok.;None of the conditions checked fails.
+auditpage_fail_none_yet;Sağlanmayan koşullar kontrolden sonra burada çıkar.;The conditions that are not met appear here after the check.
+auditpage_fail_value;%s çıktı, en az %s olmalı.;It came out as %s and must be at least %s.
+auditpage_fail_value_max;%s çıktı, en çok %s olabilir.;It came out as %s and may be at most %s.
+auditpage_fail_where;Nerede?;Where?
+auditpage_fail_when;Hangi durumda?;In which case?
+auditpage_fail_why;Neden?;Why?
+auditpage_fail_cure;Ne yapmalı?;What to do?
+auditpage_fail_cure_text;Şunlardan biri giderebilir:;One of these can solve it:
+auditpage_fail_cure_free;kütle eklemez;adds no mass
+auditpage_fail_cure_none;Bilinen bir çaresi yok. Başka bir tasarım seç ya da girdileri değiştir.;There is no known remedy. Choose another design or change the inputs.
+auditpage_fail_light;Bu koşul sağlanmasa da tasarım kullanılabilir.;The design can be used even if this condition is not met.
+auditpage_open_page;Hesabını aç: %s;Open its calculation: %s
+auditpage_head_table;Bütün koşullar;All conditions
+auditpage_head_table_text;Bir satıra basınca nedeni, kaynağı ve hesabın sayfası açılır. Şirketinin sınırını da orada girersin.;Press a row to see the reason, the source and the page of the calculation. The limit of your company is entered there too.
+auditpage_col_condition;Koşul;Condition
+auditpage_col_value;Değer;Value
+auditpage_col_limit;Sınır;Limit
+auditpage_col_margin;Sınıra göre;Against the limit
+auditpage_col_state;Durum;State
+auditpage_col_case;Yük durumu;Load case
+auditpage_col_source;Kaynak;Source
+auditpage_col_origin;Sınır nereden geliyor?;Where does the limit come from?
+auditpage_col_part;Parça;Part
+auditpage_col_reason;Açıklama;Explanation
+auditpage_col_group;Konu;Subject
+auditpage_col_blocking;Sağlanması şart mı?;Must it be met?
+auditpage_yes;Evet;Yes
+auditpage_no;Hayır;No
+auditpage_word_pass;Uygun;Passed
+auditpage_word_cured;Çareyle uygun;Passed with a remedy
+auditpage_word_fail;Uygun değil;Failed
+auditpage_word_not_evaluated;Değerlendirilemedi;Not evaluated
+auditpage_word_info;Yalnız bilgi;For information
+auditpage_least;en az %s;at least %s
+auditpage_most;en çok %s;at most %s
+auditpage_own;Şirketinin sınırı;The limit of your company
+auditpage_own_hint;Boş bırakırsan yukarıdaki sınır geçerli olur.;If you leave it empty, the limit above applies.
+auditpage_own_hint_none;Bu koşulun hazır bir sınırı yok. Sen girmezsen değer gösterilir, yargılanmaz.;This condition has no ready limit. If you enter none, the value is shown and not judged.
+auditpage_own_source;Kaynağı, istersen;Its source, if you like
+auditpage_own_save;Sınırı uygula;Apply the limit
+auditpage_own_reset;Hazır sınıra dön;Back to the ready limit
+auditpage_own_bad;“%s” bir sayı değil. Sınır değişmedi.;“%s” is not a number. The limit did not change.
+auditpage_try_bad;“%s” bir sayı değil. Kalınlığı sayı olarak yaz.;“%s” is not a number. Write the thickness as a number.
+auditpage_own_done;Sınır değişti. Koşullar yeniden değerlendirildi.;The limit changed. The conditions were judged again.
+auditpage_own_count;Bu projede %s sınır senin girdiğin değerdir.;In this project %s limits are values you entered.
+auditpage_head_cures;Çareler ve kütleleri;Remedies and what they weigh
+auditpage_cures_text;Uygulama tasarımı geçirmek için bunları ekledi. Toplam %s kg eklediler.;The app added these so that the design passes. Together they add %s kg.
+auditpage_col_cure;Çare;Remedy
+auditpage_col_kg;Eklediği kütle (kg);Mass it adds (kg)
+auditpage_head_dropped;Daha iyi görünen tasarımlar neden seçilmedi?;Why were designs that looked better not chosen?
+auditpage_dropped_none;Aramada geride kalan bir tasarım kaydı yok. Başka bir hedefle arayınca liste burada çıkar.;There is no record of a design left behind. The list appears here after a search for another goal.
+auditpage_progress_title;Tasarım kontrol ediliyor;Checking the design
+auditpage_progress;%s hesaplanıyor (%s/%s). Durdur’a basarsan bu hesap bitince durur.;%s is being calculated (%s/%s). If you press Stop, it stops after this calculation.
+auditpage_stop;Durdur;Stop
+auditpage_status_running;Tasarım kontrol ediliyor: %s (%s/%s);Checking the design: %s (%s/%s)
+auditpage_status_done;Kontrol bitti: %s.;The check has finished: %s.
+auditpage_status_stopped;Kontrol durduruldu. O ana kadarki sonuçlar duruyor.;The check was stopped. The results until then are kept.
+auditpage_lead_none;Bu tasarım bu koşullarla kontrol edilmedi.;This design was not checked against these conditions.
+auditpage_doc_purpose;Bu rapor, tasarımı havacılıkta aranan koşullarla tek tek karşılaştırır.;This report compares the design with the conditions asked for in aviation, one by one.
+auditpage_doc_method;Her sayı uygulamanın kendi hesap sayfalarından gelir. Bir koşulun birden çok kontrolü varsa sınırına en yakın olanı yazılır.;Every number comes from the calculation pages of the app. Where a condition rests on several checks, the one closest to its limit is given.
+auditpage_doc_method_fast;Bu sonuç hızlı kontrole aittir. Sonlu eleman ve sıcaklık hesapları yapılmadı.;This result is that of the quick check. The finite element and temperature calculations were not done.
+auditpage_doc_method_final;Bu sonuç ayrıntılı kontrole aittir. Sonlu eleman ve sıcaklık hesapları yapıldı.;This result is that of the detailed check. The finite element and temperature calculations were done.
+auditpage_doc_rows;Her koşulun değeri, sınırı ve durumu;The value, limit and state of every condition
+auditpage_doc_rows_note;Değer, sınırına en yakın kontrolden gelir. Pay, sınıra göre yüzdedir ve eksi değer koşulun sağlanmadığını gösterir.;The value comes from the check closest to its limit. The margin is in percent of the limit, and a negative one means that the condition is not met.
+auditpage_doc_margin;Pay (%%);Margin (%%)
+auditpage_doc_fail;Sağlanmayan koşullar ve çareleri;Conditions not met and their remedies
+auditpage_doc_fail_note;Çareler etkisi en ucuz olandan başlayarak sıralanır.;The remedies are listed from the cheapest one on.
+auditpage_doc_open;Değerlendirilemeyen koşullar;Conditions that could not be evaluated
+auditpage_doc_open_note;Bu koşulların sağlandığı söylenemez. Her birinin nedeni yanında yazar.;Nothing can be said about these conditions. The reason stands beside each.
+auditpage_doc_used;Yapılan hesaplar;Calculations done
+auditpage_doc_used_note;Her hesabın sonucu ve süresi.;The outcome and the time of each calculation.
+auditpage_doc_seconds;Süre;Time
+auditpage_used_ran;Yapıldı;Done
+auditpage_used_error;Hatayla durdu;Stopped on an error
+auditpage_used_empty;Bu tasarımda yeri yok;Does not apply to this design
+auditpage_used_absent;Bu sürümde yok;Not in this version
+auditpage_used_stopped;Durduruldu;Stopped
+auditpage_doc_chart;Sınırına en yakın koşullar;Conditions closest to their limits
+auditpage_doc_chart_note;Çubuk, sınıra göre payı gösterir. Sıfırın solunda kalan koşul sağlanmıyor.;The bar shows the margin against the limit. A condition left of zero is not met.
+auditpage_doc_fea;Diş genişliği boyunca yük dağılımı;Load distribution across the face width
+auditpage_doc_limits;Bu kontrol bir ön tasarım içindir. Belge için yetkili kurumun istediği deneyler ve hesaplar gerekir.;This check is for a preliminary design. An approval needs the tests and calculations the authority asks for.
+auditpage_export_none;Rapor için önce tasarımı kontrol et.;For a report, check the design first.
+auditpage_brief_none;uygulama hesaplamıyor;the app does not calculate it
+auditpage_brief_later;ayrıntılı kontrolde bakılır;judged in the detailed check
+auditpage_brief_absent;hesabı henüz yok;no calculation yet
+auditpage_brief_error;hesap hata verdi;the calculation failed
+auditpage_brief_data;bir veri eksik;a value is missing
+auditpage_brief_unsure;sonuç kesin değil;the result is not certain
+auditpage_brief_maker;üreticinin onayı gerekir;the maker has to approve it
+auditpage_brief_stopped;kontrol durduruldu;the check was stopped
+auditpage_brief_estimate;başka bir tasarımın değeri;the value of another design
+auditpage_brief_part;böyle bir parça yok;no such part
+auditpage_brief_company;sınır verilmedi;no limit is given

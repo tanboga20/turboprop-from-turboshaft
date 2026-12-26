@@ -1,0 +1,5 @@
+id;version;role;part_kind;surface_type;bearing;load;d_over;d_upto;condition;class;explain_tr;explain_en;source_tr;source_en;source_url;read_date
+shaft_small;1.1;proposal;;bearing_seat_shaft;ball;normal;18;50;rotating_inner;k5;küçük oturak;small seat;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+shaft_large;1.0;proposal;;bearing_seat_shaft;ball;normal;50;100;rotating_inner;m5;büyük oturak;large seat;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+shaft_roller;1.0;option;;bearing_seat_shaft;roller;;;60;rotating_inner;bearing_seats;tablodan;from the table;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+hub;1.0;proposal;gear;gear_bore;;;;;centering;H7;delik;bore;uygulamanın varsayımı: sınama satırı;app assumption: test row;;

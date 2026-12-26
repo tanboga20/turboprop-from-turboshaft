@@ -1,0 +1,19 @@
+name: Ask a question · Soru sor
+description: How something works or what a result means. · Bir şeyin nasıl çalıştığı ya da bir sonucun ne demek olduğu.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The button **?** beside an input explains it, and the user manual describes every page.
+        Bir girdinin yanındaki **?** düğmesi onu açıklar. Kullanım kılavuzu her sayfayı anlatır.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question · Sorun
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page of the app · Uygulamadaki sayfa

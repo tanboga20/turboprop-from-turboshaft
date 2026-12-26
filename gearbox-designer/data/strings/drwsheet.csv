@@ -1,0 +1,120 @@
+id;tr;en
+drwsheet_spline;Kamalı mil profili, sınıf %s (ISO 4156-1);Spline, class %s (ISO 4156-1)
+drwsheet_spline_teeth;Kamalı mil profili: %d diş, modül %s mm, 30°, sınıf %s (ISO 4156-1);Spline: %d teeth, module %s mm, 30°, class %s (ISO 4156-1)
+drwsheet_turned;%s° döndürülmüş;turned by %s°
+drwsheet_notes;Notlar;Notes
+drwsheet_gear_title;Dişli verisi;Gear data
+drwsheet_gear_z;Diş sayısı z;Number of teeth z
+drwsheet_gear_mn;Normal modül;Normal module
+drwsheet_gear_alpha_n;Normal kavrama açısı;Normal pressure angle
+drwsheet_gear_beta;Helis açısı β;Helix angle β
+drwsheet_gear_lead;Helis adımı;Lead
+drwsheet_gear_x;Profil kaydırma katsayısı x;Profile shift coefficient x
+drwsheet_gear_depth;Diş başı / diş dibi yüksekliği;Addendum / dedendum
+drwsheet_gear_d;Taksimat dairesi çapı d;Reference diameter d
+drwsheet_gear_da;Diş üstü çapı;Tip diameter
+drwsheet_gear_df;Diş dibi çapı;Root diameter
+drwsheet_gear_db;Temel daire çapı;Base diameter
+drwsheet_gear_b;Diş genişliği b;Face width b
+drwsheet_gear_crown;Diş boyunca bombe;Crown along the teeth
+drwsheet_gear_helix_engine;Helis düzeltmesi, motor ucunda;Helix correction, at the engine end
+drwsheet_gear_helix_propeller;Helis düzeltmesi, pervane ucunda;Helix correction, at the propeller end
+drwsheet_gear_helix_engine_both;Helis düzeltmesi, motor ucunda, iki yanakta;Helix correction, engine end, both flanks
+drwsheet_gear_helix_propeller_both;Helis düzeltmesi, pervane ucunda, iki yanakta;Helix correction, propeller end, both flanks
+drwsheet_gear_span;%d diş üzerinden ölçü, boşluksuz;Span over %d teeth, no backlash
+drwsheet_gear_class;Doğruluk sınıfı, ISO 1328-1:2013;Accuracy class, ISO 1328-1:2013
+drwsheet_gear_mate;Eş dişli, parça no.;Mating gear, part no.
+drwsheet_gear_mate_z;Eş dişlinin diş sayısı;Teeth of the mating gear
+drwsheet_gear_centre;Eksenler arası a;Centre distance a
+drwsheet_hand_right;sağ;right
+drwsheet_hand_left;sol;left
+drwsheet_hand_none;düz;spur
+drwsheet_note_unit;Ölçüler mm’dir. Yüzey pürüzlülüğü Ra µm’dir.;Dimensions are in mm. Surface roughness Ra is in µm.
+drwsheet_note_general;Yanında tolerans yazmayan işlenmiş ölçüler için genel tolerans: %s.;General tolerance of machined sizes without a tolerance beside them: %s.
+drwsheet_note_cast;Döküm yüzeyler arasındaki ölçülerin toleransı henüz seçilmedi.;The tolerance of sizes between cast surfaces is not chosen yet.
+drwsheet_note_basic;Çerçeve içindeki ölçü teorik ölçüdür. Toleransını konum çerçevesi verir.;A size in a box is theoretically exact. The position frame gives its tolerance.
+drwsheet_note_carburize;Isıl işlem: sementasyon. Taşlamadan sonra sert katman %s mm derindir (%s HV sınırına kadar). Yüzey sertliği %s, iç sertlik %s HRC’dir.;Heat treatment: carburizing. After grinding the hard layer is %s mm deep (to the limit of %s HV). The hardness is %s at the surface and %s HRC inside.
+drwsheet_note_carburize_no_depth;Isıl işlem: sementasyon. Yüzey sertliği %s, iç sertlik %s HRC’dir. Sert katmanın derinliği henüz seçilmedi.;Heat treatment: carburizing. The hardness is %s at the surface and %s HRC inside. The depth of the hard layer is not chosen yet.
+drwsheet_note_nitride;Isıl işlem: nitrürleme. Sert katman %s mm derindir (%s HV sınırına kadar). Yüzey sertliği %s, iç sertlik %s HRC’dir.;Heat treatment: nitriding. The hard layer is %s mm deep (to the limit of %s HV). The hardness is %s at the surface and %s HRC inside.
+drwsheet_note_nitride_no_depth;Isıl işlem: nitrürleme. Yüzey sertliği %s, iç sertlik %s HRC’dir. Sert katmanın derinliği henüz seçilmedi.;Heat treatment: nitriding. The hardness is %s at the surface and %s HRC inside. The depth of the hard layer is not chosen yet.
+drwsheet_note_through;Isıl işlem: su verme ve menevişleme. Sertlik %s HRC’dir.;Heat treatment: quenching and tempering. The hardness is %s HRC.
+drwsheet_note_t6;Isıl işlem: T6. Döküm çözeltiye alınır, hızla soğutulur ve yapay yaşlandırılır.;Heat treatment: T6. The casting is solution treated, quenched and artificially aged.
+drwsheet_note_t5;Isıl işlem: T5. Döküm, kalıpta soğuduktan sonra yapay yaşlandırılır.;Heat treatment: T5. The casting is artificially aged after it has cooled in the mould.
+drwsheet_note_t7;Isıl işlem: T7. Döküm çözeltiye alınır, hızla soğutulur ve aşırı yaşlandırılır.;Heat treatment: T7. The casting is solution treated, quenched and overaged.
+drwsheet_note_wall;Ölçüsü yazılmayan et kalınlığı %s mm’dir.;Walls without a dimension are %s mm thick.
+drwsheet_note_screws_flat;Halkada %s vida deliği vardır. Her birinin çapı %s mm’dir. Merkezleri %s mm çaplı dairenin üzerindedir. Yan yana iki delik arasında %s° vardır. Düz kenarın önü boştur.;The ring has %s screw holes. Each is %s mm wide. Their centres lie on a circle of %s mm diameter. Neighbouring holes are %s° apart. There are none along the straight edge.
+drwsheet_note_free_ring;Dört noktalı rulman Ø%s deliğinde çepeçevre %s mm boşlukla durur. Dış bileziği hiçbir yönde sıkma.;The four-point bearing stands in the Ø%s bore with a gap of %s mm all round. Do not clamp its outer ring in any direction.
+drwsheet_note_free_pin;Pim, bileziğin tutma yuvasına girer ve dönmesini önler.;The pin goes into the retaining slot of the ring and keeps it from turning.
+drwsheet_note_ring_flat;Halkanın bir yanı düzdür. Düz kenar eksenden %s mm uzaktadır. Halka takılınca bu kenar komşu halkaya bakar.;One side of the ring is straight. The straight edge is %s mm from the axis. Once fitted, it faces the ring beside it.
+drwsheet_note_held_flat;%s mm çaplı dairede %s vida deliği vardır ve her biri %s mm derindir. Her birine M%s için boyu %s mm olan bir tel diş gömleği takılır. Yan yana iki delik arasında %s° vardır. Halkanın düz kenarının önü boştur ve boşluğun ortası bu kenarın ortasıdır. Kesitte gösterilmezler.;The %s mm circle has %s screw holes, each %s mm deep. Each takes a wire thread insert for M%s, %s mm long. Neighbouring holes are %s° apart. There are none along the straight edge of the ring, and the gap is centred on that edge. The section does not show them.
+drwsheet_note_pad_flat;%s mm çaplı pabucun bir yanı düzdür. Düz kenar eksenden %s mm uzaktadır ve pabucun yüzünden başlayıp %s mm iner.;One side of the %s mm pad is straight. The straight edge is %s mm from the axis and goes %s mm deep from the face of the pad.
+drwsheet_note_boss;Yuva göbeğinin dış çapı yuva çapından %s mm büyüktür.;The boss round a seat is %s mm larger in diameter than the seat.
+drwsheet_note_wall_rear;Arka duvar %s mm kalındır.;The rear wall is %s mm thick.
+drwsheet_note_wall_front;Ön duvar %s mm kalındır.;The front wall is %s mm thick.
+drwsheet_note_wall_nose;Burnun duvarları %s mm kalındır.;The walls of the nose are %s mm thick.
+drwsheet_note_boss_t;Rulman göbeğinin dış çapı yuva çapından %s mm büyüktür.;The boss round a bearing is %s mm larger in diameter than its seat.
+drwsheet_note_boss_nose_t;Burnun ucundaki halkanın dış çapı yuva çapından %s mm büyüktür. Halkanın genişliği %s mm.;The ring at the end of the nose is %s mm larger in diameter than its seat. It is %s mm wide.
+drwsheet_note_screws;Halkada %s vida deliği vardır. Her birinin çapı %s mm’dir. Merkezleri %s mm çaplı dairenin üzerindedir ve aralıkları eşittir.;The ring has %s screw holes. Each is %s mm wide, and they are evenly spaced on a circle of %s mm diameter.
+drwsheet_note_bolts_right;%s cıvata deliği eşit aralıklıdır. Merkezleri dış kenardan %s mm içeridedir. En alttaki deliğin merkezi, uç görünüşte A-A çizgisinin %s mm sağında ve çıkış ekseninin %s mm altındadır. Bunlar teorik ölçülerdir.;The %s bolt holes are evenly spaced. Their centres lie %s mm inside the outer edge. In the end view the centre of the lowest hole is %s mm right of line A-A and %s mm below the output axis. These are theoretically exact sizes.
+drwsheet_note_bolts_left;%s cıvata deliği eşit aralıklıdır. Merkezleri dış kenardan %s mm içeridedir. En alttaki deliğin merkezi, uç görünüşte A-A çizgisinin %s mm solunda ve çıkış ekseninin %s mm altındadır. Bunlar teorik ölçülerdir.;The %s bolt holes are evenly spaced. Their centres lie %s mm inside the outer edge. In the end view the centre of the lowest hole is %s mm left of line A-A and %s mm below the output axis. These are theoretically exact sizes.
+drwsheet_note_bolts_axis;%s cıvata deliği eşit aralıklıdır. Merkezleri dış kenardan %s mm içeridedir. Biri düşey eksenin üzerindedir. Bunlar teorik ölçülerdir.;The %s bolt holes are evenly spaced. Their centres lie %s mm inside the outer edge. One of them is on the vertical centre line. These are theoretically exact sizes.
+drwsheet_note_dowels;%s merkezleme pimi deliği, gövde parçaları cıvatayla bağlıyken birlikte delinir ve raybalanır.;The %s dowel holes are drilled and reamed together while the parts of the housing are bolted to each other.
+drwsheet_note_flange_holes;Flanşın cıvata delikleri pervaneye göre belirlenir ve henüz çizilmedi.;The bolt holes of the flange depend on the propeller and are not drawn yet.
+drwsheet_note_chamfer;Uç kenarlardaki pahlar %s × 45°’dir.;The end edges have chamfers of %s × 45°.
+drwsheet_note_chamfer_bore;Deliğin iki ucundaki pahlar %s × 45°’dir.;Both ends of the bore have chamfers of %s × 45°.
+drwsheet_note_fillet;Omuz dipleri yuvarlatılır, yarıçapı %s mm.;The shoulders have fillets with a radius of %s mm.
+drwsheet_note_pins;%s pim deliği eşit aralıklıdır. Delikler iki plakada birlikte işlenir.;The %s pin holes are evenly spaced. They are machined through both plates together.
+drwsheet_note_pins_flex;%s pim deliği eşit aralıklıdır. Ön plakadaki delikler pimleri tutar, arka plakadakiler kovanlara boşluk bırakır. Hepsi tek bağlamada işlenir.;The %s pin holes are evenly spaced. Those in the front plate hold the pins, those in the rear plate leave room for the sleeves. All are machined in one setting.
+drwsheet_note_flexpin_weld;Kovan, başlığın çevresine %s mm derinlikte elektron ışınıyla kaynaklanır. Yuvarlanma yolu ve oturak kaynaktan sonra taşlanır.;The sleeve is welded round the head by an electron beam, %s mm deep. Raceway and seat are ground after welding.
+drwsheet_note_flexpin_seals;Kovanın açık ucunu bir O-ring kapatır. Yağ pime arka plakadan giriyorsa o delikte de iki O-ring durur.;An O-ring closes the open end of the sleeve. Where the oil enters the pin from the rear plate, two more sit in that hole.
+drwsheet_note_disc;Her disk borunun yanında %s mm, dış flanşın yanında %s mm kalındır. Arada kalınlık yarıçapın karesiyle ters orantılı azalır.;Each disc is %s mm thick at the tube and %s mm at the outer flange. Between them the thickness falls with the square of the radius.
+drwsheet_note_rim_bolts;Cıvata delikleri çizilmemiştir. Her flanşta %s delik vardır, dizildikleri dairenin çapı %s mm, cıvata M%s. Karşı parçaya da aynı delikler açılır.;The bolt holes are not drawn. Each flange has %s holes on a circle of %s mm, for bolts M%s. The mating part gets the same holes.
+drwsheet_note_other;Bu yüzeyin toleransı ayrıdır: %s, %s.;This surface has tolerances of its own: %s, %s.
+drwsheet_note_pattern;CZ bütün pim deliklerini birbirine bağlar, toleransı ayrı olanları da kapsar.;CZ ties all pin holes to each other, those with tolerances of their own too.
+drwsheet_note_sister;A-A düzleminin diğer yanındaki Ø%s yuvanın toleransları ayrıdır: %s.;The seat of Ø%s on the other side of the plane A-A has tolerances of its own: %s.
+drwsheet_note_envelope;Yanında sınıf yazan çaplarda zarf koşulu da geçerlidir (ISO 14405-1, E).;Diameters with a class also need the envelope requirement (ISO 14405-1, E).
+drwsheet_note_balance;Parçayı balansla: ISO 21940-11, G 6,3. Sınır muayene planındadır.;Balance the part: ISO 21940-11, G 6.3. The limit is in the inspection plan.
+drwsheet_note_teeth_balance;Diş biçimi gösterim içindir, veriler tablodadır. Parçayı balansla: ISO 21940-11, G 6,3.;Teeth are illustrative, their data are in the table. Balance the part: ISO 21940-11, G 6.3.
+drwsheet_note_posts;%s direğin her biri iki pim deliğinin tam ortasındadır. Dış yüzü eksen merkezli bir yaydır.;Each of the %s posts stands midway between two pin holes. Its outer side is an arc about the axis.
+drwsheet_note_post_fillet;Direklerin planetlere bakan yüzleri iki plakaya da %s mm yarıçapla birleşir.;The faces of the posts towards the planets meet both plates with a radius of %s mm.
+drwsheet_note_pin_coat;Direklerin diplerine ve pim yuvalarına bilye püskürtülür. Sonra pim yuvaları titanyum nitrür ve MoS₂ ile kaplanır. Yuvaların toleransları kaplamadan sonra geçerlidir.;The feet of the posts and the pin bores are shot peened. Then the pin bores are coated with titanium nitride and MoS₂. The tolerances of the bores apply after the coating.
+drwsheet_note_oil;Parçanın yağ delikleri bu paftada yoktur. Yerleri CATIA modelindedir.;The oil holes of the part are not on this sheet. Their places are in the CATIA model.
+drwsheet_note_teeth;Çizimdeki diş biçimi yalnızca gösterim içindir. Dişli verisi tablodadır.;The shape of the drawn teeth is for illustration only. The gear data are in the table.
+drwsheet_note_rollers;Planet rulmanının boşluğu %s–%s µm olur. Bunun için makaraların çapı %s mm seçilir. Makaraların uçları logaritmik profillidir.;The planet bearing has a clearance of %s–%s µm. For this the rollers have a diameter of %s mm. Their ends have a logarithmic profile.
+drwsheet_note_spline;Kamalı mil profili şematik çizilmiştir. Diş sayısı ve modülü henüz seçilmedi.;The splines are drawn schematically. Their number of teeth and module are not chosen yet.
+drwsheet_note_spline_drawn;Kamalı mil profili şematik çizilmiştir.;The splines are drawn schematically.
+drwsheet_note_crown;Dıştaki kamalı milin dişleri boyları yönünde bombelidir. Bombe yarıçapı %s mm’dir. Dişin iki ucu, ortasından %s mm alçaktır.;The outer teeth of the spline are crowned along their length. The radius of the crown is %s mm. The two ends of a tooth are %s mm lower than its middle.
+drwsheet_note_ribs_even;Burnu duvara %s kaburga bağlar. Kaburgalar eşit aralıklı ve %s mm kalındır.;%s ribs tie the nose to the wall. They are evenly spaced and %s mm thick.
+drwsheet_note_ribs_step;Burnu duvara %s kaburga bağlar. Kaburgalar %s° aralıklı ve %s mm kalındır. Başka bir yuvanın olduğu yerde kaburga yoktur.;%s ribs tie the nose to the wall. They stand %s° apart and are %s mm thick. There is none where another seat is.
+drwsheet_note_ribs_top;Biri düşey eksenin üst tarafındadır.;One of them points up along the vertical centre line.
+drwsheet_note_ribs_bottom;Biri düşey eksenin alt tarafındadır.;One of them points down along the vertical centre line.
+drwsheet_note_ribs_reach;Duvarda gövde kabuğunun ortasına kadar uzanırlar.;At the wall they reach out to the middle of the shell.
+drwsheet_note_ribs_short;Başka bir yuvaya rastlayan kaburga ondan önce biter.;A rib that would meet another seat ends before it.
+drwsheet_note_ribs_section;Kesitte yalnız kesit düzlemindeki kaburgalar gösterilir.;The section shows only the ribs in its plane.
+drwsheet_note_grooves_ring;Halkanın dışındaki %s pim oyuğu eşit aralıklıdır. Merkezleri dış çapın üzerindedir. Oyuklardan biri bir dişin arkasındadır.;The %s pin grooves on the outside of the ring are evenly spaced. Their centres lie on the outer diameter. One of them is behind a tooth.
+drwsheet_note_grooves_right;Halka dişlinin yuvasındaki %s pim oyuğu eşit aralıklıdır. Merkezleri yuva çapının üzerindedir. Uç görünüşte en üstteki oyuk düşey eksenin %s° sağındadır. Oyuklar yuvanın dibinden açık ucuna kadar uzanır. Kesitte gösterilmezler.;The %s pin grooves in the seat of the ring gear are evenly spaced. Their centres lie on the diameter of the seat. In the end view the uppermost one is %s° right of the vertical centre line. The grooves run from the bottom of the seat to its open end. The section does not show them.
+drwsheet_note_grooves_left;Halka dişlinin yuvasındaki %s pim oyuğu eşit aralıklıdır. Merkezleri yuva çapının üzerindedir. Uç görünüşte en üstteki oyuk düşey eksenin %s° solundadır. Oyuklar yuvanın dibinden açık ucuna kadar uzanır. Kesitte gösterilmezler.;The %s pin grooves in the seat of the ring gear are evenly spaced. Their centres lie on the diameter of the seat. In the end view the uppermost one is %s° left of the vertical centre line. The grooves run from the bottom of the seat to its open end. The section does not show them.
+drwsheet_note_held_top;%s mm çaplı dairedeki %s vida deliği eşit aralıklıdır ve %s mm derindir. Her birine M%s için boyu %s mm olan bir tel diş gömleği takılır. Dış uçtan bakınca en üstteki delik düşey eksenin üzerindedir. Kesitte gösterilmezler.;The %s mm circle has %s evenly spaced screw holes, each %s mm deep. Each takes a wire thread insert for M%s, %s mm long. Seen from the outer end, the uppermost hole is on the vertical centre line. The section does not show them.
+drwsheet_note_held_right;%s mm çaplı dairedeki %s vida deliği eşit aralıklıdır ve %s mm derindir. Her birine M%s için boyu %s mm olan bir tel diş gömleği takılır. Dış uçtan bakınca en üstteki delik düşey eksenin %s° sağındadır. Kesitte gösterilmezler.;The %s mm circle has %s evenly spaced screw holes, each %s mm deep. Each takes a wire thread insert for M%s, %s mm long. Seen from the outer end, the uppermost hole is %s° right of the vertical centre line. The section does not show them.
+drwsheet_note_held_left;%s mm çaplı dairedeki %s vida deliği eşit aralıklıdır ve %s mm derindir. Her birine M%s için boyu %s mm olan bir tel diş gömleği takılır. Dış uçtan bakınca en üstteki delik düşey eksenin %s° solundadır. Kesitte gösterilmezler.;The %s mm circle has %s evenly spaced screw holes, each %s mm deep. Each takes a wire thread insert for M%s, %s mm long. Seen from the outer end, the uppermost hole is %s° left of the vertical centre line. The section does not show them.
+drwsheet_note_flange_own;Flanşın delik düzenini uygulama boyutlandırdı. %s adet %s cıvata ile %s adet %s mm merkezleme pimi aynı daire üzerindedir. En üstteki delik cıvata içindir. Her pim deliği iki cıvata deliğinin tam ortasındadır. Pervanenin göbeği bu düzene uymalıdır.;The app sized the hole pattern of the flange. %s bolts %s and %s dowels of %s mm stand on the same circle. The uppermost hole is for a bolt. Each dowel hole is midway between two bolt holes. The hub of the propeller has to match this pattern.
+drwsheet_note_flange_pattern;Flanşın delikleri %s pervanesinin cıvata düzenine göredir. Delik çapı cıvata çapıdır. Boşluğu ve merkezleme pimlerinin yerini pervane üreticisinin montaj resmi verir.;The holes of the flange follow the bolt pattern of the propeller %s. The hole diameter is that of the bolt. The clearance and the places of the dowels are on the installation drawing of the propeller maker.
+drwsheet_overflow;%s en büyük paftaya (A0) en küçük ölçekte (%s) bile sığmıyor. Paftada yazılar ve çizgiler üst üste gelebilir. Paftayı CATIA’da elle düzenle ya da daha küçük bir tasarım seç.;%s does not fit on the largest sheet (A0) even at the smallest scale (%s). Texts and lines may overlap on this sheet. Tidy it by hand in CATIA, or choose a smaller design.
+drwsheet_added_outside;%s paftasında eklediğin çizgilerin bir kısmı kâğıdın dışında kalıyor. Bu kısım basılmaz. Paftayı düzenle ve çizgileri kâğıdın içine al.;On the sheet %s a part of the lines you added lies off the paper. That part is not printed. Edit the sheet and move the lines onto the paper.
+drwsheet_missing;Bu parçaların paftası yok: %s. Uygulama yağ sisteminin parçalarını henüz çizmez. Ölçülerini CATIA’daki modelden al.;These parts have no sheet: %s. The app does not draw the parts of the oil system yet. Take their sizes from the model in CATIA.
+drwsheet_assembly_name;Dişli kutusu montajı;Gearbox assembly
+drwsheet_bom_item;Sıra;Item
+drwsheet_bom_part_no;Parça no.;Part no.
+drwsheet_bom_name;Ad;Name
+drwsheet_bom_qty;Adet;Qty
+drwsheet_bom_material;Malzeme;Material
+drwsheet_bom_mass;Kütle [kg];Mass [kg]
+drwsheet_note_unit_only;Ölçüler mm’dir.;Dimensions are in mm.
+drwsheet_note_speeds;Giriş mili %s rpm, pervane mili %s rpm ile döner. Çevrim oranı: %s.;The input shaft turns at %s rpm and the propeller shaft at %s rpm. Speed ratio: %s.
+drwsheet_note_mass;Antetteki kütle listedeki parçaların toplamıdır, aksesuar tahrikleri ile conta ve boru gibi küçük parçaları içermez.;The mass in the title block is that of the listed parts, without accessory drives, seals, tubes and other small parts.
+drwsheet_note_own_sheets;Her parçanın ölçüleri ve toleransları kendi paftasındadır.;The dimensions and tolerances of each part are on its own sheet.
+drwsheet_note_representative;Adında “temsili” yazan rulmanların ölçüsü kütle modelinden gelir. Bu rulmanlar katalogdan seçilmedi.;The bearings marked “representative” have the sizes of the mass model. They are not chosen from a catalogue.
+drwsheet_note_bearing_sign;Rulmanlar içinde artı işareti olan kutularla gösterilir.;Rolling bearings are shown as boxes with a cross.
+drwsheet_note_stage_turned;Planet taşıyıcı ve planetler, bir planet kesit düzlemine gelecek kadar döndürülerek çizildi.;The planet carrier and the planets are drawn turned until one planet lies in the plane of the section.
+drwsheet_note_pins_turned;Cıvatalar, vidalar ve pimler kesit düzlemine döndürülerek çizildi.;The bolts, screws and pins are drawn turned into the plane of the section.
+drwsheet_note_teeth_only;Çizimdeki diş ve kamalı profil biçimi yalnızca gösterim içindir.;The shape of the drawn teeth and splines is for illustration only.

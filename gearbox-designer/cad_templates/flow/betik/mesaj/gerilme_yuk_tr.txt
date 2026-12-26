@@ -1,0 +1,2 @@
+Havanın yükü palın düğümlerine dağıtılamadı, bu yüzden ANSYS başlatılmadı. Nedeni yukarıda.
+Nedeni Fluent'in sonucuysa 1_FLUENT.bat dosyasını yeniden çalıştır.

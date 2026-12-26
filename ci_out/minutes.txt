@@ -1,0 +1,25 @@
+machine: AMD EPYC 7763 64-Core Processor                , 4 cores, 16,379 MB
+10:58:09 free 11,690 MB commit left 15,127 MB | 5920:627MB:9s:64th 7764:2MB:0s:6th | windows 0: 0 MB  s
+10:59:10 free 8,971 MB commit left 11,729 MB | 2428:1,518MB:53s:86th 4424:1,256MB:55s:83th 5920:1,250MB:57s:87th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:00:10 free 7,542 MB commit left 10,291 MB | 2428:2,254MB:110s:86th 4424:1,630MB:134s:83th 5920:1,548MB:136s:84th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:01:10 free 6,647 MB commit left 8,937 MB | 2428:2,711MB:178s:83th 4424:2,434MB:209s:76th 5920:1,666MB:219s:80th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:02:10 free 6,877 MB commit left 8,138 MB | 2428:3,069MB:253s:84th 4424:2,715MB:281s:78th 5920:1,840MB:289s:81th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:03:10 free 6,697 MB commit left 8,036 MB | 2428:3,240MB:309s:82th 4424:2,880MB:356s:76th 5920:1,874MB:361s:82th 7764:2MB:0s:5th | windows 0: 0 MB  s
+11:04:10 free 6,712 MB commit left 7,340 MB | 2428:3,527MB:360s:85th 4424:3,013MB:416s:77th 5920:1,967MB:426s:81th 7764:2MB:0s:5th | windows 0: 0 MB  s
+11:05:10 free 6,672 MB commit left 7,209 MB | 2428:3,444MB:413s:76th 4424:3,146MB:484s:76th 5920:2,104MB:487s:80th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:06:10 free 7,648 MB commit left 7,648 MB | 2428:3,531MB:474s:78th 4424:3,147MB:577s:74th 5920:2,245MB:551s:77th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:07:10 free 7,507 MB commit left 7,503 MB | 2428:3,577MB:531s:75th 4424:3,434MB:654s:72th 5920:2,311MB:635s:76th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:08:10 free 8,045 MB commit left 7,945 MB | 2428:3,620MB:589s:77th 4424:3,317MB:726s:71th 5920:2,355MB:718s:79th 7764:2MB:0s:5th | windows 0: 0 MB  s
+11:09:11 free 8,364 MB commit left 8,377 MB | 2428:3,623MB:630s:79th 4424:3,423MB:805s:74th 5920:2,312MB:793s:79th 7764:2MB:0s:5th | windows 0: 0 MB  s
+11:10:11 free 8,379 MB commit left 8,286 MB | 2428:3,623MB:630s:75th 4424:3,638MB:900s:73th 5920:2,349MB:854s:77th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:11:11 free 8,853 MB commit left 8,746 MB | 2428:3,623MB:630s:78th 4424:3,618MB:980s:72th 5920:2,459MB:916s:77th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:12:11 free 9,262 MB commit left 9,156 MB | 2428:3,623MB:631s:76th 4424:3,621MB:1,049s:72th 5920:2,459MB:918s:77th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:13:11 free 10,095 MB commit left 10,156 MB | 2428:3,623MB:631s:78th 4424:3,621MB:1,111s:72th 5920:2,459MB:918s:78th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:14:11 free 10,190 MB commit left 10,362 MB | 2428:3,623MB:631s:78th 4424:3,460MB:1,203s:72th 5920:2,459MB:918s:78th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:15:11 free 10,531 MB commit left 10,638 MB | 2428:3,623MB:632s:76th 4424:3,467MB:1,287s:72th 5920:2,459MB:919s:77th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:16:11 free 10,924 MB commit left 11,083 MB | 2428:3,623MB:632s:77th 4424:3,475MB:1,372s:72th 5920:2,459MB:919s:78th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:17:11 free 11,490 MB commit left 18,236 MB | 5920:2,336MB:935s:69th 7764:2MB:0s:3th | windows 0: 0 MB  s
+11:18:11 free 10,945 MB commit left 17,849 MB | 5920:2,403MB:1,021s:96th 7764:2MB:0s:3th | windows 6: 314 MB 17 s
+11:19:11 free 10,434 MB commit left 17,362 MB | 5920:2,849MB:1,110s:95th 7764:2MB:0s:3th | windows 6: 345 MB 35 s
+11:20:11 free 10,096 MB commit left 17,083 MB | 5920:3,120MB:1,199s:93th 7764:2MB:0s:3th | windows 6: 353 MB 45 s
+11:21:11 free 9,922 MB commit left 16,900 MB | 5920:3,273MB:1,283s:93th 7764:2MB:0s:3th | windows 6: 379 MB 55 s

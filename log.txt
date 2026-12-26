@@ -1,0 +1,170 @@
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.05 s
+Running AppTest
+
+================================================================================
+AppTest/testVisibleWindowRun was filtered.
+    Test Diagnostic: MATLAB cannot show windows here.
+================================================================================
+.
+================================================================================
+Error occurred in AppTest/testScreenshotAndClose and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:print:HeadlessFigureUnsupported'
+    --------------
+    Error Details:
+    --------------
+    Error using exportapp
+    Running using -nodisplay or other startup options that prevent figures from displaying is not supported.
+    
+    Error in GearboxDesigner>@(part)exportapp(app.UIFigure,part) (line 1129)
+                gbd.io.writeAtomic(file, @(part) exportapp(app.UIFigure, part));
+    
+    Error in gbd.io.writeAtomic (line 36)
+        writer(tmp);
+    
+    Error in GearboxDesigner/exportScreenshot (line 1129)
+                gbd.io.writeAtomic(file, @(part) exportapp(app.UIFigure, part));
+    
+    Error in AppTest/testScreenshotAndClose (line 2065)
+                exportScreenshot(app, file);
+================================================================================
+.
+Done AppTest
+__________
+
+Failure Summary:
+
+     Name                            Failed  Incomplete  Reason(s)
+    =============================================================================
+     AppTest/testVisibleWindowRun                X       Filtered by assumption.
+    -----------------------------------------------------------------------------
+     AppTest/testScreenshotAndClose    X         X       Errored.
+
+@s AppTest;0.0
+@t AppTest/testVisibleWindowRun;1.0
+@t AppTest/testScreenshotAndClose;40.9
+@t AppTest;3.4
+@n AppTest;59;2
+@@ AppTest: passed 0 failed 1 incomplete 2 (45 s) MATLAB 1
+@@ only alone: AppTest/testScreenshotAndClose
+@i AppTest/testVisibleWindowRun
+@d 376
+Running AuditCriteriaTest
+.........
+Done AuditCriteriaTest
+__________
+
+
+@s AuditCriteriaTest;0.0
+@t AuditCriteriaTest/testEveryRowIsWhole;1.4
+@t AuditCriteriaTest/testEveryRowHasALimitOrSaysWhose;0.1
+@t AuditCriteriaTest/testRowsWithoutACalculationSaySo;0.8
+@t AuditCriteriaTest/testEveryCheckOfTheAppIsUsed;186.0
+@t AuditCriteriaTest/testEveryFromExists;0.2
+@t AuditCriteriaTest/testCuresNameTheirCriteria;0.1
+@t AuditCriteriaTest/testOwnLimitsSurviveTheProjectFile;0.1
+@t AuditCriteriaTest/testLimitsThatAreNone;0.3
+@t AuditCriteriaTest/testChoiceSurvivesTheProjectFile;0.2
+@t AuditCriteriaTest;1.3
+@n AuditCriteriaTest;9;9
+@@ AuditCriteriaTest: passed 9 failed 0 incomplete 0 (190 s) MATLAB 1
+@d 377
+@box 219
+Running NotationTest
+.........
+Done NotationTest
+__________
+
+
+@s NotationTest;0.0
+@t NotationTest/testSymbolForms;0.4
+@t NotationTest/testInfinityIsNeverInf;0.2
+@t NotationTest/testResultCauseAndHeadline;0.1
+@t NotationTest/testCheckOfInfinityIsNotEvaluated;0.2
+@t NotationTest/testCalculatorDictionaries;42.6
+@t NotationTest/testCalculatorSymbols;49.1
+@t NotationTest/testBearingSelectionWithoutStaticLoad;0.6
+@t NotationTest/testCalculatorPagesShowNoUnderscoreOrInf;235.4
+@t NotationTest/testDesignDictionaries;38.8
+@t NotationTest;1.2
+@n NotationTest;20;9
+@@ NotationTest: passed 9 failed 0 incomplete 0 (369 s) MATLAB 1
+@d 366
+@box 212
+
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.33 s
+Running SettledDesignTest
+......
+Done SettledDesignTest
+__________
+
+
+@s SettledDesignTest;0.0
+@t SettledDesignTest/testComesBackFromTheProjectFile(code=M0);85.4
+@t SettledDesignTest/testComesBackFromTheProjectFile(code=M1);134.0
+@t SettledDesignTest/testComesBackFromTheProjectFile(code=M2);32.7
+@t SettledDesignTest/testComesBackFromTheProjectFile(code=M3);217.4
+@t SettledDesignTest/testComesBackFromTheProjectFile(code=M4);19.8
+@t SettledDesignTest/testTheListOfTheArrangementsIsSettledToo;587.1
+@t SettledDesignTest;3.2
+@n SettledDesignTest;13;6
+@@ SettledDesignTest: passed 6 failed 0 incomplete 0 (1080 s) MATLAB 2
+@d 375
+@box 218
+
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.32 s
+Running WidthSearchTest
+....
+Done WidthSearchTest
+__________
+
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testSaysHowFarItIs;136.3
+@t WidthSearchTest/testWithoutADesignEveryRatioWasTried;9.0
+@t WidthSearchTest/testStrictlyTheLightestArrangementIsShown;182.6
+@t WidthSearchTest/testGoalsKeepAFixedRatio;31.2
+@t WidthSearchTest;4.2
+@n WidthSearchTest;32;4
+@@ WidthSearchTest: passed 4 failed 0 incomplete 0 (363 s) MATLAB 3
+@d 373
+@box 216
+Running WidthSearchTest
+.
+Done WidthSearchTest
+__________
+
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testNeverHeavierThanAFixedRatio(double=M3,duty=continuous);377.0
+@t WidthSearchTest;1.2
+@n WidthSearchTest;32;1
+@@ WidthSearchTest: passed 1 failed 0 incomplete 0 (378 s) MATLAB 3
+@d 367
+@box 213
+
+== alone ==
+Running AppTest
+..
+Done AppTest
+__________
+
+
+#s AppTest;0.0
+#t AppTest/testVisibleWindowRun;261.1
+#t AppTest/testScreenshotAndClose;29.7
+#t AppTest;1.8
+#n AppTest;59;2
+#@ AppTest: passed 2 failed 0 incomplete 0 (293 s) MATLAB 0
+#p AppTest/testVisibleWindowRun
+#p AppTest/testScreenshotAndClose
+#d 1
+
+@@ passed on the screen only: AppTest/testVisibleWindowRun
+@m 3 MATLABs 1427 s
+@@ total: passed 31 failed 0 incomplete 1

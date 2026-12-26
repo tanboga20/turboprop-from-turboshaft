@@ -1,0 +1,6 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+KASA ct7_9 1.20 settled 137.512 kg, 173 s
+KASA ct7_9 1.20 sized 137.512 162.480  kg, held 0, 2117 s
+
+@@ statement done

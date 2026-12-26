@@ -1,0 +1,63 @@
+id;tr;en
+owndata_short;Motorun, pervanenin ve yerleşimin değerleri şu kaynaklardan geldi: %s.;The values of the engine, the propeller and the layout come from these sources: %s.
+owndata_short_lack;Verisi olmayanlar: %s. Bunların neyi etkilediği uyarılarda yazıyor.;No data for: %s. The warnings say what this affects.
+owndata_full;Motorun, pervanenin ve yerleşimin değerleri şu kaynaklardan geldi.;The values of the engine, the propeller and the layout come from these sources.
+owndata_full_study;Motorun, görevin, pervanenin ve yerleşimin değerleri bu örneğin kendi değerleridir. Hepsi girdidir ve değiştirilebilir.;The values of the engine, the mission, the propeller and the layout are this example’s own. All of them are inputs and can be changed.
+owndata_study_moved;Güç, pervane, devirler ya da düzen artık örneğin ilk değerleri değildir. Görev, pervane yükleri ve rulmanlar arası mesafeler ise hâlâ ilk değerlerdir. Bunlar 895 kW’lık M1 tasarımı için seçilmişti ve kendiliğinden değişmez.;The power, the propeller, the speeds or the arrangement are no longer the first values of the example. The mission, the propeller loads and the bearing spans still are. They were chosen for its 895 kW M1 design. They do not change by themselves.
+owndata_action;Her değerin kaynağı “%s” sayfasında, girdinin yanında yazar. Daha iyi bir veri bulursan “%s” sayfasında gir ve yeniden hesapla.;The “%s” page gives the source of each value beside it. If you find better data, enter it on the “%s” page and calculate again.
+owndata_group_published;yayımlanmış veri;published data
+owndata_group_family;aynı motor ailesinin verisi;data of the same engine family
+owndata_group_study;bu örnek için seçilen değerler;values chosen for this example
+owndata_group_user;elle girilen değer;values entered by hand
+owndata_group_assumed;örneğin varsayımı;assumptions of the example
+owndata_group_estimate;tahmin;estimates
+owndata_group_bound;üst sınır;upper bounds
+owndata_group_rule;yönetmelik;a regulation
+owndata_group_design;tasarımın kendi parçaları;the parts of the design itself
+owndata_group_agb;aksesuar dişli kutusundan gelen;from the accessory gearbox
+owndata_group_choice;seçim;a choice
+owndata_name_K_transient;kısa süreli tork katsayısı;short-time torque factor
+owndata_name_n_over_pct;kısa süreli devir sınırı;short-time speed limit
+owndata_name_n_cont_pct;sürekli devir sınırı;continuous speed limit
+owndata_name_mission_t;görevin adımları;steps of the mission
+owndata_name_mission_F_N;görevdeki itkiler;thrusts in the mission
+owndata_name_continuous;sürekli görev;continuous duty
+owndata_name_thrust_N;pervane itkisi;propeller thrust
+owndata_name_prop_Ip_kgm2;pervanenin atalet momenti;moment of inertia of the propeller
+owndata_name_M_1P_Nm;1P momenti;1P moment
+owndata_name_M_shaft_Nm;pervane milinin tasarım eğilme momenti;design bending moment of the propeller shaft
+owndata_name_prop_cg_mm;pervanenin ağırlık merkezi;centre of gravity of the propeller
+owndata_name_L10_req_h;istenen rulman ömrü;required bearing life
+owndata_name_overhang_mm;pervane milinin konsol boyu;overhang of the propeller shaft
+owndata_name_span_prop_mm;pervane milinin rulmanları arası mesafe;bearing span of the propeller shaft
+owndata_name_span_stage_mm;birinci kademenin rulman payı;bearing allowance of the first stage
+owndata_lack_M_1P_Nm;1P momenti hesaba girmedi. Bu yüzden pervane milinin yorulması değerlendirilmedi.;The 1P moment is left out. So the fatigue of the propeller shaft was not evaluated.
+owndata_lack_M_1P_Nm_max;Bu mil en çok %s N·m’lik bir 1P momentini yorulmadan taşır.;This shaft carries a 1P moment of at most %s N·m without fatigue.
+owndata_estimate_prop_Ip_kgm2;Pervanenin atalet momenti bir tahmindir. Gerçek değer büyük olasılıkla %s ile %s arasındadır, hesap büyük olanı kullandı. Bu değer manevradaki jiroskopik yükü belirler. O yük pervane milini ve rulmanlarını etkiler. Gerçek değeri biliyorsan “Pervanenin atalet momenti” alanına gir.;The moment of inertia of the propeller is an estimate. The real value most likely lies between %s and %s, and the calculation used the larger one. It sets the gyroscopic load in the manoeuvre. This load acts on the propeller shaft and its bearings. If you know the real value, enter it in the field “Propeller moment of inertia”.
+owndata_estimate_M_1P_Nm;1P momenti bir tahmindir. Uygulamanın yöntemleri %s ile %s arasında sonuç verdi, hesap en büyüğünü kullandı. Bu moment pervane milinin yorulmasını ve rulmanlarının ömrünü etkiler. Gerçek değeri biliyorsan “Pervanenin 1P momenti” alanına gir.;The 1P moment is an estimate. The methods of the app gave results between %s and %s, and the calculation used the largest one. This moment affects the fatigue of the propeller shaft and the life of its bearings. If you know the real value, enter it in the field “1P moment of the propeller”.
+owndata_lack_prop_cg_mm;Pervanenin ağırlık merkezinin yeri bilinmiyor. Bu yüzden pervane milinin kritik devri değerlendirilmedi.;The place of the propeller’s centre of gravity is not known. So the critical speed of the propeller shaft was not evaluated.
+owndata_lack_prop_cg_mm_max;Ağırlık merkezi flanştan en çok %s mm ötedeyse kritik devir yeterince yüksektir.;If it lies at most %s mm from the flange, the critical speed is high enough.
+owndata_lack_n_over_pct;Kısa süreli devir sınırı bilinmiyor. Rulmanlar anma devriyle hesaplandı. Hız sınırları değerlendirilmedi.;The short-time speed limit is not known. The bearings were computed at the rated speed. Their speed limits were not evaluated.
+owndata_lack_n_cont_pct;Sürekli devir sınırı bilinmiyor. Bu yüzden kritik devirler değerlendirilmedi.;The continuous speed limit is not known. So the critical speeds were not evaluated.
+owndata_lack_continuous;Görevin adımları bilinmiyor. Rulmanların bütün ömrü azami sürekli torkta, dişlilerinki tasarım torkunda sayıldı. Çoğu görev bundan hafiftir.;The steps of the mission are not known. The whole life was taken at the maximum continuous torque for the bearings and at the design torque for the gears. Most missions are lighter.
+owndata_lack_thrust_N;Pervanenin itkisi bilinmiyor. Yerine ideal bir pervanenin itkisi alındı. Gerçek itki bundan küçüktür.;The thrust of the propeller is not known. That of an ideal propeller was taken instead. The real thrust is smaller.
+owndata_shafts_no_1p;Pervanenin 1P momenti hesaba girmedi: M_1P = 0. Bu yüzden pervane milinin yorulması (n_f,prop) değerlendirilmedi. Bu çapta mil en çok M_1P,max = %s N·m taşır: o momentte n_f,prop tam n_f,min olur.;The 1P moment of the propeller is left out: M_1P = 0. So the fatigue of the propeller shaft (n_f,prop) was not evaluated. At this diameter the shaft carries at most M_1P,max = %s N·m: at that moment n_f,prop is exactly n_f,min.
+owndata_shafts_m_shaft;Pervane milinin tasarım eğilme momenti M_shaft = %s N·m olarak verildi. Bu değer pervanenin ağırlığını da 1P momentini de içerir. Yorulma hesabı, bu ikisinin toplamı ile M_shaft’tan büyük olanı kullanır.;The design bending moment of the propeller shaft is given: M_shaft = %s N·m. It covers both the weight of the propeller and the 1P moment. The fatigue check uses the larger of M_shaft and the sum of these two.
+owndata_shafts_limit_gyro;Bu pervanenin çapı 2,74 m'den büyük değil. Bu boyda 1P momentinin etkisi küçüktür ve AMC 23.371(a) onu saymamaya izin verir (EASA CS-23, Amendment 4). Bu yüzden iki moment toplanmaz, limit yükte büyük olanı kullanılır. Jiroskopik moment %s N·m, 1P momenti %s N·m, yani burada jiroskopik moment kullanıldı.;The diameter of this propeller is not above 2.74 m. At this size the effect of the 1P moment is small and AMC 23.371(a) allows to leave it out (EASA CS-23, Amendment 4). So the two moments are not added. The limit load takes the larger one. The gyroscopic moment is %s N·m and the 1P moment %s N·m. So here the gyroscopic moment is used.
+owndata_shafts_limit_1p;Bu pervanenin çapı 2,74 m'den büyük değil. Bu boyda AMC 23.371(a) iki momentin toplanmasını istemez (EASA CS-23, Amendment 4). Limit yükte büyük olanı kullanılır. Jiroskopik moment %s N·m, 1P momenti %s N·m, yani burada 1P momenti kullanıldı. Böylece limit yük, uçuştaki yükten küçük kalmaz.;The diameter of this propeller is not above 2.74 m. At this size AMC 23.371(a) does not ask to add the two moments (EASA CS-23, Amendment 4). The limit load takes the larger one. The gyroscopic moment is %s N·m and the 1P moment %s N·m, so here the 1P moment is used. This keeps the limit load from falling below the load in flight.
+owndata_shafts_limit_sum;Bu pervanenin çapı %s m'dir, yani 2,74 m'den büyüktür. Bu boyda CS 23.371(a), jiroskopik moment ile 1P momentinin limit yükte birlikte sayılmasını ister (EASA CS-23, Amendment 4, AMC 23.371(a)). Bu yüzden ikisi toplanır: jiroskopik moment %s N·m, 1P momenti %s N·m. Uygulama ikisini aynı yönde alır. Bu en kötü durumdur. Kural motor bağlantısı için yazılmıştır. Uygulama onu pervane miline, rulmanlarına, flanşına ve gövdeye de uygular.;The diameter of this propeller is %s m, above 2.74 m. At this size CS 23.371(a) asks for the gyroscopic moment and the 1P moment together at limit load (EASA CS-23, Amendment 4, AMC 23.371(a)). So the two are added: gyroscopic moment %s N·m, 1P moment %s N·m. The app takes both in the same direction, which is the worst case. The rule is written for the engine mount. The app also applies it to the propeller shaft, its bearings, its flange and the housing.
+owndata_bearings_no_1p;Pervanenin 1P momenti hesaba girmedi: M_1P = 0. Pervane mili rulmanlarının yükleri ve C_req değerleri bu yüzden olduğundan küçüktür.;The 1P moment of the propeller is left out: M_1P = 0. So the loads of the propeller shaft bearings and their C_req are smaller than in service.
+owndata_critical_no_cg;Pervanenin ağırlık merkezinin yeri bilinmiyor: a_p yalnız dış rulmandan flanşa kadardır. Bu yüzden n_crit,prop değerlendirilmedi. Ağırlık merkezi flanştan en çok a_cg,max = %s mm ötedeyse n_crit,prop sınırın üstünde kalır.;The place of the propeller’s centre of gravity is not known: a_p only reaches from the outer bearing to the flange. So n_crit,prop was not evaluated. If the centre of gravity lies at most a_cg,max = %s mm from the flange, n_crit,prop stays above its limit.
+owndata_open_n_f;1P momenti hesaba girmedi. Değer o olmadan hesaplandı, sınırla karşılaştırılmadı.;The 1P moment is left out. The value was computed without it and not compared with the limit.
+owndata_open_DN;Kısa süreli devir sınırı bilinmiyor. Değer anma devriyle hesaplandı, sınırla karşılaştırılmadı.;The short-time speed limit is not known. The value was computed at the rated speed and not compared with the limit.
+owndata_open_n_crit;Pervanenin ağırlık merkezi ya da motorun sürekli devir sınırı bilinmiyor. Değer sınırla karşılaştırılmadı.;The propeller’s centre of gravity or the continuous speed limit of the engine is not known. The value was not compared with the limit.
+owndata_field_rule;yönetmelik;regulation
+owndata_field_bound;üst sınır;upper bound
+owndata_field_estimate;tahmin;estimate
+owndata_field_design;tasarımdan;from design
+owndata_field_continuous;sürekli;continuous
+owndata_field_left_out;hesap dışı;left out
+owndata_field_none;veri yok;no data
+owndata_field_computed;hesaplanan;computed
+owndata_step_lack;✓ Tamam. Verisi olmayan: %s;✓ Complete. No data for: %s
+owndata_shafts_limit_cs25;Bu uçak CS 25 sınıfındadır. CS 25.371, motor bağlantısının manevrada birlikte oluşan bütün yüklerle hesaplanmasını ister (EASA CS-25, Amendment 27). Bu yüzden iki moment toplanır: jiroskopik moment %s N·m, 1P momenti %s N·m. Uygulama ikisini aynı yönde alır. Bu en kötü durumdur. Uygulama kuralı pervane miline, rulmanlarına, flanşına ve gövdeye de uygular.;This aircraft belongs to CS 25. CS 25.371 asks to calculate the engine mount with all loads that arise together in the manoeuvre (EASA CS-25, Amendment 27). So the two moments are added: gyroscopic moment %s N·m, 1P moment %s N·m. The app takes both in the same direction, which is the worst case. The app also applies the rule to the propeller shaft, its bearings, its flange and the housing.

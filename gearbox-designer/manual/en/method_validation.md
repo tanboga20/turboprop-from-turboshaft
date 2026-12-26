@@ -1,0 +1,121 @@
+# Comparison with real gearboxes
+
+A calculation can be free of errors and still describe reality wrongly. This is why the app was compared with real gearboxes whose data are published. This chapter explains how the comparison was made, where it agreed and where it did not. All its rows are on the page {{tool design.validation}}.
+
+## The gearboxes compared
+
+| Example | Real arrangement | Published data |
+| --- | --- | --- |
+| T56-A-1 | M1 | The ratios of the two stages, and that the gears are spur gears (SAE 550075, PDF p. 2). The number of planets is taken from a patent (US 2,936,655, PDF p. 3–4). The patent does not name the T56. |
+| CT7-9B/-9C | M3 | The total ratio (EASA TCDS IM.E.010, PDF p. 15), the number of power paths (ASME 84-GT-257, PDF p. 6) and an upper limit of the mass. The stage ratios are not published. |
+| PT6A (1971) | M2 | The tooth numbers, numbers of planets, modules, pressure angles and face widths of the two stages (SAE 710433, Table 2, PDF p. 5). |
+
+No turboprop gearbox with published data was found for the arrangements M0 and M4. The single stage of M4 was checked separately with the first stage of the PT6 turboshaft. This compares one stage only and does not validate an arrangement.
+
+## Two calculations
+
+Every example is calculated twice:
+
+- **Free calculation.** The arrangement, the propeller axis and the direction of rotation are left free. The result passes if the real arrangement comes out in the first two places.
+- **Fixed arrangement.** The calculation is given the real arrangement and the number of planets of the real gearbox. The stage ratios may differ from the published ones by at most 10 per cent. The number of power paths must be exactly the same.
+
+The app can also choose the number of planets itself. It then takes the lightest design. If this choice differs from the real gearbox, its result stands in a second row. This row does not change the mark of the arrangement.
+
+The conditions “10 per cent” and “the first two places” are the app's own rules and come from no document.
+
+An arrangement that passes both calculations on at least one real example is marked {{ui arch_label_validated}}. An arrangement that does not pass, or that has no example, is marked {{ui arch_label_experimental}}. An example that uses a looser limit than the default validates no arrangement.
+
+{{shot method_validation_page}}
+
+## The results
+
+| Arrangement | Mark | Free calculation | Fixed arrangement |
+| --- | --- | --- | --- |
+| M0 | {{ui arch_label_experimental}} | no example | no example |
+| M1 | {{ui arch_label_validated}} | passed (T56-A-1) | passed (T56-A-1) |
+| M2 | {{ui arch_label_experimental}} | passed (PT6A), but does not validate it | failed (PT6A) |
+| M3 | {{ui arch_label_experimental}} | passed (CT7-9) | failed (CT7-9) |
+| M4 | {{ui arch_label_experimental}} | no example | no example |
+
+{{shot method_validation_rows}}
+
+### The T56-A-1 agreed
+
+| Quantity | Published | The app (M1) |
+| --- | --: | --: |
+| Number of planets | 5 | {{value t56real.select.N}} |
+| Ratio of the first stage | 3.125 | {{value t56real.select.u_1}} |
+| Ratio of the second stage | 4.0 | {{value t56real.select.i_2}} |
+| Outer diameter of the propeller shaft | 125 mm | {{value t56real.layout.shafts.d_o,prop}} |
+| Mass | 254.9 kg | {{value t56real.mass}} |
+
+The published shaft diameter and mass are not those of the T56-A-1 itself. Both come from other gearboxes of the same family. The diameter is that of the T56/501 (NASA TM-87014, PDF p. 19 and 21). The mass is that of the T56-A-14 (NASA CR-168115, PDF p. 105). These two rows only inform. They do not decide the mark of the arrangement.
+
+In the arrangement M1 the app found the number of planets of the real gearbox itself. Giving the number therefore does not change the result.
+
+This result has three weak points:
+
+- Arrangements that gave a design in the free calculation: {{value t56.arch.select.n_ranked}}. The real one came out as number {{value t56.arch.select.rank,M1}}. That alone is weak evidence.
+- The first place depends on a bearing. The search found a lighter design in the arrangement M2, but it does not hold once it is warm. Its planet bearing then lasts {{value t56.reached.M2}}. The life asked for is {{value t56.asked.M2}}. With a longer-lived bearing M2 could come out first.
+- The real number of planets comes from a patent, not from a document of the T56 itself.
+
+### The mass of the CT7-9 stayed below the upper limit
+
+In the free calculation the rank of the real arrangement is {{value ct7.arch.select.rank,M3}}. The calculation with the fixed arrangement cannot pass, because no stage ratio is published to compare with.
+
+The calculated mass of the M3 design is {{value ct7.arch.select.m_total,M3}}. The real gearbox has at most 170.5 kg. This value includes the accessory connections and the front support structure (EASA TCDS IM.E.010, Issue 10, p. 10). It is only an upper limit. A calculated mass below it does not validate the mass.
+
+### The numbers of planets of the PT6A agreed, the stage ratios did not
+
+The real gearbox of the PT6A has two planetary stages on the same axis. The app also puts this arrangement in first place. The numbers of planets are the same (3 and 5). The total ratio is almost the same too.
+
+But the stage ratios differ from the published ones by 11 and 12 per cent. The limit is 10 per cent. The app divides the total ratio between the two stages so that the design becomes as light as possible. For this it chooses wide teeth. The teeth of the real gearbox are narrower: 29.7 mm in the first stage and 22.6 mm in the second (SAE 710433, Table 2, PDF p. 5).
+
+Even if the ratios agreed, this example would not validate the arrangement, because one limit was loosened in it. The limit for the temperature of the oil leaving the plain planet bearing is {{value pt6a.in.T_oil_out_C}}. The default limit is 100 °C (ISO 7902-3:2026, Table 4). With that limit no bearing of the first stage passes all checks.
+
+The new limit is not data of the engine. It is an assumption. It rests on the fact that aircraft bearings run hotter. In a NASA test of a planet bearing the oil entered at about 120 °C. In the bearing it warmed up by at most 30 °C (NTRS 20010033258, PDF p. 6). But a limit that was loosened to get a design cannot validate anything. The allowable pressure stays at {{value pt6a.in.p_plain_MPa}}.
+
+In a design the app uses no profile shift and takes a pressure angle of 20°. In the PT6A this angle is 22.5° in the first stage and 25° in the second (SAE 710433, Table 2, PDF p. 5).
+
+### The first stage of the PT6 turboshaft did not agree
+
+The stage of M4 is checked with a planet bearing with rollers. None of the choices of tooth numbers that fit the ratio gives a suitable design. The reason is that the life of the planet bearing is much shorter than the life asked for.
+
+### In the temperatures the planet bearing agreed, the gears did not
+
+The calculated temperatures were compared with those measured in the main gearbox of the UH-60A helicopter (NASA TP-2911). The app allows a difference of 15 K at most. This limit is a rule of the app.
+
+At full torque the planet bearing came out 6 K too cold, so it agreed. The sun gear came out 16 K and the ring gear 24 K too hot, so these two did not. The details are in the chapter {{tool calc.thermal}}.
+
+### The check for scuffing agreed for all eight gears
+
+Scuffing means that the teeth weld for an instant when the oil film breaks. The app made the same calculation for eight gears whose fate is published. One scuffed in a test. Seven ran sound for hours.
+
+- The gear that scuffed came out above the mean scuffing temperature of its oil.
+- The seven sound gears came out below it.
+
+The index of the older method gives the wrong answer for half of these gears. So the app does not let it decide. The list of the gears and the sources are on the page {{tool design.validation}}.
+
+The weak side of this test is that only one of the gears scuffed. Most of them are also small test gears of the same size.
+
+## What do these results tell you?
+
+- The **stage ratios** agreed with one real gearbox (M1). For the PT6A the stage ratios did not agree, only the numbers of planets did (M2).
+- The **number of planets** agreed in both examples. The app itself found 3 and 5 planets for the PT6A and 5 for the T56-A-1. The arrangement of the CT7-9 (M3) has no planets.
+- The **mass** is validated by no example. No published value was found for the mass of these three gearboxes themselves. In the T56-A-1 example the calculated mass is larger than the published mass of a gearbox of the same family.
+- The **safety factors and lives** are not validated. The comparison has no row for these values.
+- The **temperatures of the gears** are not validated. The app finds them too hot. The verdict on scuffing can therefore be a little too strict.
+- In **planetary stages at high speed** the app is more cautious than real engines.
+
+So the mark {{ui arch_label_validated}} does not mean “the result is right”. It means “with the real number of planets given, the stage ratios of this arrangement agreed with one real example”.
+
+## How is the calculation itself checked?
+
+Validation asks whether the result agrees with reality. Whether the calculation is free of errors is another question. For this, the T700 example is calculated again in every version of the app and compared with its known results. This calculation is given a face width ratio of {{value fixed.in.face_width_ratio}}. The number of choices of tooth numbers must be {{value fixed.teeth.rules.n_gap}}, the number of suitable designs {{value fixed.designs}} and the mass {{value fixed.mass}}. When the app looks for the ratio itself, it finds a lighter design: {{value study.mass}}.
+
+Two tooth calculations are checked separately at the bottom of the page:
+
+- **Micropitting** is compared with two published examples. For the fast gear the result is the same. For the slow test gear the app finds a thicker film than the paper. This difference is not on the safe side.
+- **Fracture below the hard layer** has no published example with complete numbers that we could find. So the app also calculates the stresses in a second way and shows both results side by side.
+
+> Note: The comparisons of the gearboxes are stored results. The temperatures and the tooth calculations are calculated again when the page opens. Your own design is not compared with them.

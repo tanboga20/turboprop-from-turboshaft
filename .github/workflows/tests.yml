@@ -1,0 +1,36 @@
+name: tests
+on: push
+permissions:
+  contents: write
+jobs:
+  part:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"n": 1, "item": "@fid = fopen('warm.m', 'w'); fwrite(fid, matlab.net.base64decode('ZnVuY3Rpb24gd2FybShvdXQsIGlkcywgZ29hbHMpCiUgV2hhdCBhIHVzZXIgZ2V0cyB3aG8gc2VhcmNoZXMgZm9yIGEgZ29hbCwgdGFrZXMgYSBkZXNpZ24gb2YgdGhlIGFuc3dlciBhbmQgcHJlc3NlcyBIZXNhcGxhLgpmaWQgPSBmb3BlbihmdWxsZmlsZShvdXQsIFsnd2FybV8nIHN0cmpvaW4oaWRzLCAnXycpICdfJyBzdHJqb2luKGdvYWxzLCAnXycpICcudHh0J10pLCAnYScpOwpzYXkgPSBAKHZhcmFyZ2luKSBmcHJpbnRmKGZpZCwgJyVzXG4nLCBzdHJqb2luKGNlbGxmdW4oQHRleHQsIHZhcmFyZ2luLCAnVW5pZm9ybU91dHB1dCcsIGZhbHNlKSwgJyA7ICcpKTsKZm9yIGlkID0gaWRzCiAgICBmb3IgZyA9IGdvYWxzCiAgICAgICAgdHJ5CiAgICAgICAgICAgIHJlZyA9IGdiZC5wYXJhbXMuUmVnaXN0cnkoKTsgZ2JkLmxpYi5hcHBseUV4YW1wbGUocmVnLCBpZHsxfSk7IHJlZy5zZXQoJ29iamVjdGl2ZScsIGd7MX0pOwogICAgICAgICAgICB0ID0gdGljOyByZXMgPSBnYmQucnVuKHJlZyk7CiAgICAgICAgICAgIHNheSgnU0VBUkNIJywgaWR7MX0sIGd7MX0sIHRvYyh0KSwgcmVzLm9rKTsKICAgICAgICAgICAgdCA9IHRpYzsgc2hvd24gPSBnYmQuc2l6ZS5zZXR0bGUocmVzKTsgICAgICAgICAgJSB0aGUgYW5zd2VyIGFzIEhlc2FwbGEgc2hvd3MgaXQKICAgICAgICAgICAgdG9sZChzYXksIGlkezF9LCBnezF9LCAnYW5zd2VyJywgcmVzLCBzaG93biwgdG9jKHQpKTsKICAgICAgICAgICAgc2F2ZShmdWxsZmlsZShvdXQsIFsnV18nIGlkezF9ICdfJyBnezF9ICcubWF0J10pLCAncmVzJywgJ3Nob3duJyk7CiAgICAgICAgICAgIGlmIH5pc3N0cnVjdChyZXMuZ29hbCksIGNvbnRpbnVlLCBlbmQKICAgICAgICAgICAgZm9yIGsgPSAxOm51bWVsKHJlcy5nb2FsLm9wZW4pLCBvID0gcmVzLmdvYWwub3BlbihrKTsgc2F5KCcgIE9QRU4nLCBvLmlkLCBvLnBhcnRfZW4sIG8udmFsdWUsIG8ubGltaXQpOyBlbmQKICAgICAgICAgICAgZm9yIGQgPSByZXNoYXBlKHJlcy5nb2FsLmRlc2lnbnMsIDEsIFtdKSAgICAgICAgJSBhbmQgZXZlcnkgZGVzaWduIG9mIGl0cyBsaXN0LCB0YWtlbiBvdmVyCiAgICAgICAgICAgICAgICB0ID0gdGljOyByID0gZ2JkLnJ1bihyZXMucGFyYW1zLCAnQ2hvaWNlJywgZC5jaG9pY2UpOyByMiA9IGdiZC5zaXplLnNldHRsZShyKTsKICAgICAgICAgICAgICAgIHRvbGQoc2F5LCBpZHsxfSwgZ3sxfSwgc3Ryam9pbihkLnJvbGVzLCAnLCcpLCByLCByMiwgdG9jKHQpKTsKICAgICAgICAgICAgZW5kCiAgICAgICAgY2F0Y2ggZQogICAgICAgICAgICBzYXkoJ0ZBSUxFRCcsIGlkezF9LCBnezF9LCBnZXRSZXBvcnQoZSwgJ2V4dGVuZGVkJywgJ2h5cGVybGlua3MnLCAnb2ZmJykpOwogICAgICAgIGVuZAogICAgZW5kCmVuZApmY2xvc2UoZmlkKTsKZW5kCgpmdW5jdGlvbiB0b2xkKHNheSwgaWQsIGcsIHJvbGUsIHdhcywgbm93LCBzKQpbbTAsIG0xXSA9IGRlYWwoZ2JkLmFyY2gubWFzc09mKHdhcy5SLmJlc3QpLCBnYmQuYXJjaC5tYXNzT2Yobm93LlIuYmVzdCkpOwppZiBzdHJjbXAoZywgJ21pbl9tYXNzJyksIFt2MCwgdjFdID0gZGVhbChtMCwgbTEpOyBlbHNlCiAgICBvID0gc3RydWN0KCdzaXplJywgZ2V0ZmllbGQoZ2JkLmdvYWwuc3BlYyh3YXMucGFyYW1zLCAnZ29hbCcsIGcpLCAnc2l6ZScpKTsgdjAgPSBnYmQuZ29hbC5tZWFzdXJlcyh3YXMsIHtnfSwgbykuKGcpLnZhbHVlOyB2MSA9IGdiZC5nb2FsLm1lYXN1cmVzKG5vdywge2d9LCBvKS4oZykudmFsdWU7IGVuZApzYXkoJ0RFU0lHTicsIGlkLCBnLCByb2xlLCBub3cuYXJjaCwgJ21hc3MnLCBtMCwgbTEsIDEwMCAqIChtMSAvIG0wIC0gMSksICdnb2FsJywgdjAsIHYxLCAncycsIHMsICdvaycsIG5vdy5vayk7CkIwID0gbGl2ZXMod2FzKTsgQjEgPSBsaXZlcyhub3cpOwpmb3IgayA9IDE6bnVtZWwoQjEpCiAgICBiID0gQjEoayk7IGEgPSBCMChtaW4oaywgbnVtZWwoQjApKSk7CiAgICBzYXkoJyAgIEJFQVJJTkcnLCBiLmxhYmVsLCAnYmVmb3JlJywgYS5uYW1lLCBhLmQsIGEubGlmZSwgJ2FmdGVyJywgYi5uYW1lLCBiLmQsIGIubGlmZSwgJ2Fza2VkJywgYi5saW1pdCwgYi5zdGF0ZSk7CmVuZApQID0gZ2JkLnNpemUucGxhbmV0TGl2ZXMobm93KTsgZm9yIHAgPSBQLCBzYXkoJyAgIFBMQU5FVCcsIHAubmFtZXsyfSwgcC5saWZlKDEpLCBwLmxpZmUoMikpOyBlbmQKQSA9IGdiZC5hdWRpdC5ydW4obm93LCBzdHJ1Y3QoJ3RpZXInLCAnZmFzdCcpKTsKZm9yIHIgPSBBLnJvd3Moc3RyY21wKHtBLnJvd3Muc3RhdGV9LCAnZmFpbCcpKSwgc2F5KCcgICBGQUlMJywgci5pZCwgci5wYXJ0X2VuLCByLnZhbHVlLCByLmxpbWl0LCAnYmxvY2tpbmcnLCByLmJsb2NraW5nKTsgZW5kCmVuZAoKZnVuY3Rpb24gQiA9IGxpdmVzKHJlcykKQiA9IHN0cnVjdCgnbGFiZWwnLCB7fSwgJ25hbWUnLCB7fSwgJ2QnLCB7fSwgJ2xpZmUnLCB7fSwgJ2xpbWl0Jywge30sICdzdGF0ZScsIHt9KTsKZm9yIHMgPSByZXNoYXBlKGdiZC5jYWxjLmJlYXJpbmcuZGVzaWduU2V0cyhyZXMpLCAxLCBbXSkKICAgIGluID0gZ2JkLmNhbGMuc2hhcmVkLnN0YW5kYXJkKCdiZWFyaW5nJyk7CiAgICBmb3IgZiA9IGZpZWxkbmFtZXMocy52YWx1ZXMpJywgaW4uKGZ7MX0pID0gcy52YWx1ZXMuKGZ7MX0pOyBlbmQKICAgIGMgPSBnYmQuY2FsYy5iZWFyaW5nLmNvbXB1dGUoaW4pOwogICAgbiA9ICcnOyBpZiB+aXNlbXB0eShjLnBpY2spICYmIGlzZmllbGQoYy5waWNrLCAnZGVzaWduYXRpb24nKSwgbiA9IGMucGljay5kZXNpZ25hdGlvbjsgZW5kCiAgICBxID0gYy5jaGVja3Moc3RyY21wKHtjLmNoZWNrcy5pZH0sICdsaWZlJykpOwogICAgaWYgaXNlbXB0eShxKSwgcSA9IHN0cnVjdCgndmFsdWUnLCBOYU4sICdsaW1pdCcsIE5hTiwgJ3N0YXRlJywgJ25vbmUnKTsgZW5kCiAgICBzdCA9ICcnOyBpZiBpc2ZpZWxkKHEsICdzdGF0ZScpLCBzdCA9IHEoMSkuc3RhdGU7IGVsc2VpZiBpc2ZpZWxkKHEsICdzdGF0dXMnKSwgc3QgPSBxKDEpLnN0YXR1czsgZW5kCiAgICBCKGVuZCArIDEpID0gc3RydWN0KCdsYWJlbCcsIHMubGFiZWxfZW4sICduYW1lJywgbiwgJ2QnLCBzLnZhbHVlcy5kX21tLCAnbGlmZScsIHEoMSkudmFsdWUsICdsaW1pdCcsIHEoMSkubGltaXQsICdzdGF0ZScsIHN0KTsgJSNvazxBR1JPVz4KZW5kCmVuZAoKZnVuY3Rpb24gdCA9IHRleHQoeCkKaWYgaXNjaGFyKHgpLCB0ID0gc3RycmVwKHgsIG5ld2xpbmUsICcgfCAnKTsgZWxzZWlmIGlzbG9naWNhbCh4KSwgdCA9IGNoYXIoJzAnICsgeCk7IGVsc2UsIHQgPSBzcHJpbnRmKCclLjZnICcsIHgpOyBlbmQKZW5kCg==')); fclose(fid); rehash; warm(pwd, {'ct7_9'}, {'size','overhaul','cost','efficiency','margin'}); f = dir('warm_*.txt'); fprintf('%s\\n', fileread(f(1).name));"}]
+    steps:
+      - name: still wanted (a deleted branch ends the run here)
+        shell: bash
+        run: git ls-remote --exit-code "https://github.com/${{ github.repository }}" "refs/heads/${{ github.ref_name }}"
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2023b
+          products: ""
+      - uses: matlab-actions/run-command@v2
+        env:
+          ITEM: ${{ matrix.item }}
+          GBD_DURING_WORK: '1'
+        with:
+          command: cd('gearbox-designer'); run_items(getenv('ITEM'))
+      - name: result
+        if: always()
+        shell: bash
+        run: |
+          [ -f gearbox-designer/items.log ] || echo "@@ MATLAB did not start or stopped" > gearbox-designer/items.log
+          mkdir ../res && cp gearbox-designer/items.log ../res/log.txt && { [ -d gearbox-designer/ci_out ] && cp -r gearbox-designer/ci_out ../res/ || true; }
+          url=$(git config --get remote.origin.url); hdr=$(git config --get http.https://github.com/.extraheader || true)
+          cd ../res && git init -q . && git add -A && git -c user.name=tests -c user.email=tests@example.com commit -q -m result
+          for k in 1 2 3 4 5; do git -c "http.https://github.com/.extraheader=$hdr" push -q "$url" HEAD:refs/heads/res-${{ github.ref_name }}-${{ matrix.n }} && break; sleep $((RANDOM % 10 + 3)); done

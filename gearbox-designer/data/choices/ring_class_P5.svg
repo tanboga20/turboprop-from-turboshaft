@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.grey{fill:#c3cad4;stroke:#5b6675;stroke-width:1}</style>
+<path class="line" d="M8 18L152 18"/>
+<rect class="grey" x="18" y="18" width="34" height="72"/>
+<rect class="grey" x="63" y="18" width="34" height="60"/>
+<rect class="key" x="108" y="18" width="34" height="48"/>
+</svg>

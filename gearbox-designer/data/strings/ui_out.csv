@@ -1,0 +1,16 @@
+id;tr;en
+ui_out_intro;Çıktılar son hesaptan yazılır. Rapor ve görseller seçili dilde, MATLAB betiği her zaman Türkçedir. Betikte, raporun tablolarında ve özetinde ondalık işareti noktadır. Rapordaki notlar, kaynaklar ve mesajlar sayıları raporun dilinde yazıldığı gibi gösterir.;The outputs are written from the last calculation. The report and the figures are in the chosen language, the MATLAB script is always in Turkish. The script and the tables and the summary of the report use a decimal point. The notes, the sources and the messages in the report write numbers as the language of the report does.
+ui_out_folder;Klasör;Folder
+ui_out_choose;Seç…;Choose…
+ui_out_folder_none;henüz klasör seçilmedi;no folder chosen yet
+ui_out_dialog;Çıktı klasörünü seç;Choose the output folder
+ui_out_script;MATLAB betiği;MATLAB script
+ui_out_script_desc;Hesabı aynı girdilerle yeniden yapan bir MATLAB dosyası yazar. Dosyadaki açıklamalar Türkçedir.;Writes a MATLAB file that repeats the calculation with the same inputs. The comments in the file are in Turkish.
+ui_out_report;HTML rapor;HTML report
+ui_out_report_desc;Bütün hesap adımlarını formülleriyle bir HTML sayfasına yazar (report/index.html).;Writes all the calculation steps with their formulas to an HTML page (report/index.html).
+ui_out_figures;Görseller (PNG);Figures (PNG)
+ui_out_figures_desc;3B görünümü, kütleleri ve emniyet katsayılarını “figures” klasörüne çizer. Otomatik seçimde düzenleri de karşılaştırır.;Draws the 3D view, the masses and the safety factors into the folder “figures”. An automatic choice also compares the arrangements.
+ui_out_written;Yazıldı: %s;Written: %s
+ui_out_need_run;Çıktı yazmak için önce bir hesap gerekir. “Motor ve görev” sayfasında Hesapla düğmesine bas.;The outputs need a calculation first. Press Calculate on the “Engine and mission” page.
+ui_out_need_fresh;Girdiler değişti, sonuç eski girdilere ait. Çıktı yazmadan önce “Motor ve görev” sayfasında yeniden hesapla.;The inputs have changed, and the result belongs to the old ones. Calculate again on the “Engine and mission” page before you write outputs.
+ui_out_nothing_to_draw;Çizilecek bir şey yok. Hesap bir tasarıma, kütleye ya da emniyet katsayılarına ulaşmadan durdu. Nedenini “Tasarım sonucu” sayfasında görebilirsin.;There is nothing to draw. The calculation stopped before it reached a design, a mass or safety factors. The “Design result” page shows why.

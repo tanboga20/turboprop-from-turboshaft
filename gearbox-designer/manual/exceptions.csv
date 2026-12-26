@@ -1,0 +1,22 @@
+tool;control;reason
+design.engine;ui_tip_load_example;the chapter names the list by its label, ui_example
+design.engine;Button;the closing button of the flat rating panel, without a text until the panel opens
+design.engine;tab;the tabs of the flat rating panel, without a text until the panel opens, the chapter names them by flat_tab_...
+design.engine;table;the table of examples in the flat rating panel, without columns until the panel opens
+design.view;design_view_speed_tip;the list has no label, the chapter calls it the list beside the button design_view_play
+design.view;ui_view_hint;the hint beside the same list, taken for its label in English
+design.trace;tree;the list of the steps has no label, the chapter calls it the list on the left
+design.sensitivity;table;the table has no columns before the first sweep, the chapter names the one to read
+design.compare;⇄;the button has only this sign, the chapter describes it by its place and its work
+design.fea;fea_tip_engine;the chapter names the list by its label, fea_engine
+cad.partedit;cadedit_add_tip;the list beside the button Add has no label, the chapter calls it the list beside that button
+cad.stages;button;has no text until a step lacks a value, the chapter names it by its text then (cadstage_open_tool)
+production.maintenance;field;the box that shows the text of the chosen row, nothing is typed there
+cad.parts;tab;the tab of the warnings has its title once there is a design, the chapter names it by that title
+cad.parts;drawpage_state_none;the list beside the comparison holds the parts once there is a design, the chapter calls it the list on the tab
+cad.assembly;cadstage_normal;the list beside the comparison has no label, the chapter calls it the list on the tab
+cad.drawings;tab;the tab of the warnings has its title once there is a design, the chapter names it by that title
+cad.drawings;list;the list of what to draw has its choices once there is a design, the chapter names them (drawpage_scope_one)
+cad.numbering;<proje>;the button is the symbol itself, the chapter names it in the code font, which the check leaves out
+cad.numbering;<grup>;the button is the symbol itself, the chapter names it in the code font, which the check leaves out
+cad.numbering;<sıra>;the button is the symbol itself, the chapter names it in the code font, which the check leaves out

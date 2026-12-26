@@ -1,0 +1,29 @@
+id;tr;en
+fig_view_title;%s (seçilen tasarım);%s (chosen design)
+fig_view_line;%s   |   toplam kütle %s kg;%s   |   total mass %s kg
+fig_pinion;pinyon;pinion
+fig_gear;çark;gear
+fig_sun;güneş dişli;sun gear
+fig_planet;planetler (%s);planets (%s)
+fig_ring;halka dişli (saydam);ring gear (transparent)
+fig_carrier;taşıyıcı ve planet pimleri (saydam);carrier and planet pins (transparent)
+fig_shaft;miller ve pervane flanşı;shafts and propeller flange
+fig_from_turbine;güç türbininden;from the power turbine
+fig_to_propeller;pervaneye;to the propeller
+fig_mass_title;Kütle dökümü, arama tahmini: toplam %.2f kg;Mass breakdown, search estimate: total %.2f kg
+fig_mass_note;Kütleler, çizilen parçaların ölçülerinden hesaplanır. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler bu toplamda yoktur.;The masses follow from the dimensions of the drawn parts. Accessory drives, the oil system, seals and sensors are not in this total.
+fig_mass_axis;Kütle [kg];Mass [kg]
+fig_safety_title;Emniyet katsayıları ve sınırları;Safety factors and their limits
+fig_safety_axis;Emniyet katsayısı [–];Safety factor [–]
+fig_value_pass;değer (uygun);value (passed)
+fig_value_fail;değer (uygun değil);value (failed)
+fig_minimum;en küçük değer (sınır);smallest allowed value (limit)
+fig_selected;Seçilen tasarım.;Chosen design.
+fig_trace_design;Hesap tamamlanmadı. Değerler, hesap adımlarındaki tasarıma aittir.;The calculation was not completed. The values belong to the design in the calculation steps.
+fig_arch_title;Düzenler: seçilen tasarımların hesaplanan kütlesi;Arrangements: calculated mass of their chosen designs
+fig_arch_note;Düzenler hafiften ağıra dizilir. Kütleler, her tasarımın çizilen parçalarınındır. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler bu kütlelerde yoktur.;The arrangements are listed from light to heavy. The masses are those of the drawn parts of each design. The accessory drives, the oil system, the seals and the sensors are not in them.
+fig_arch_dropped;Bu motora uymayan ya da tasarım bulunamayan düzenler:;Arrangements that do not suit this engine or gave no design:
+fig_arch_shown;gösterilen (birinci sırada);shown (first in the order)
+fig_arch_ranked;sıralanan diğer düzenler;other arrangements in the order
+fig_idler_gear;ara mil çarkları (2);idler gears (2)
+fig_idler_pinion;ara mil pinyonları (2);idler pinions (2)

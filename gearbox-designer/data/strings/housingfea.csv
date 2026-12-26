@@ -1,0 +1,415 @@
+id;tr;en
+housingfea_sec_housing;Gövde;Housing
+housingfea_sec_seats;Yuvalar ve yükler;Seats and loads
+housingfea_sec_masses;Rulmanların taşıdığı kütleler;Masses the bearings carry
+housingfea_sec_meshes;Dişli kavramaları;Gear meshes
+housingfea_sec_joint;Pervane mili ile dişlilerin bağlantısı;Joint of the propeller shaft and the gears
+housingfea_sec_planets;Planetlerin taşıyıcıdaki yatağı;Mount of the planets on the carrier
+housingfea_sec_speeds;Devirler ve istenen pay;Speeds and distance asked for
+housingfea_sec_material;Döküm malzemesi;Material of the casting
+housingfea_sec_model;Bağlantı ve ağ;Support and mesh
+housingfea_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: the app's assumption, a wide limit that keeps the input plausible.
+housingfea_in_outline;Dış hattın çemberleri;Circles of the outline
+housingfea_src_outline;Gövdenin dış hattı, bu çemberleri saran kapalı hattır. y, pervane ekseninden giriş eksenine doğru gider, x ona diktir. Gövde x = 0 düzlemine göre simetrik olmalı. Tasarımdan: CAD planının gövdesi. Varsayılan: örnek gövde, tasarım değil.;The outline of the housing is the closed belt around these circles. y runs from the propeller axis to the input axis, x across it. The housing has to be symmetric about the plane x = 0. From the design: the housing of the CAD plan. Default: an example, no design.
+housingfea_in_L_mm;Gövdenin boyu, burunlar hariç;Housing length without noses
+housingfea_src_L_mm;Arka (motor tarafı) yüzden ölçülür. Dış hattın önde bittiği yere kadar gider. Tasarımdan: CAD planı. Varsayılan: örnek gövde.;Measured from the rear face (engine side) to the place where the outline ends in front. From the design: the CAD plan. Default: the example.
+housingfea_in_nose_mm;Öndeki burnun boyu;Length of the front nose
+housingfea_src_nose_mm;Burun, gövdenin pervane milini saran dar silindiridir. Öndeki burun pervaneye doğru uzanır ve ucunda bir duvar vardır. Burun yoksa bu alan boş kalır. Tasarımdan: CAD planı.;A nose is the narrow cylinder of the housing round the propeller shaft. The front nose reaches towards the propeller and has a wall at its end. The field stays empty without a nose. From the design: the CAD plan.
+housingfea_in_back_mm;Arkadaki burnun boyu;Length of the rear nose
+housingfea_src_back_mm;Arka yüzden motora doğru ölçülür. Pervane milinin iç rulmanı arka duvarın gerisinde duruyorsa bu burun onu tutar. Burun yoksa bu alan boş kalır. Tasarımdan: CAD planı.;Measured from the rear face towards the engine. It holds the inner bearing of the propeller shaft where that stands behind the rear wall. The field stays empty without a nose. From the design: the CAD plan.
+housingfea_in_nose_d_mm;Burunların iç çapı;Inner diameter of the noses
+housingfea_src_nose_d_mm;İki burun da bu iç çapı kullanır. Dış çap, iki duvar kalınlığı kadar büyüktür. Tasarımdan: CAD planı.;Both noses have this inner diameter. Their outer diameter is larger by twice the wall thickness. From the design: the CAD plan.
+housingfea_in_joint_mm;Bölme düzleminin yeri;Place of the parting plane
+housingfea_src_joint_mm;Gövdenin arka yarısı burada biter. Yer, arka yüzden ölçülür. İki yarının arasında plaka varsa bu, plakanın arka yüzüdür. Tasarımdan: CAD planı. Varsayılan: örnek gövde.;The rear half of the housing ends here, measured from the rear face. With a plate between the halves this is the rear face of the plate. From the design: the CAD plan. Default: the example.
+housingfea_in_plate_mm;Ara gövde plakasının kalınlığı;Middle housing plate thickness
+housingfea_src_plate_mm;Bu plaka iki kademenin arasına cıvatalanır ve rulman tutar. Plaka yoksa bu alan boş kalır. Tasarımdan: CAD planı.;This plate is bolted between two stages and holds bearings. The field stays empty without a plate. From the design: the CAD plan.
+housingfea_in_wall_mm;Kabuk kalınlığı;Shell thickness
+housingfea_src_wall_mm;Kabuk, kademeleri saran dış duvardır. Aşağıda boş bırakılan bölgeler bu kalınlığı alır. Tasarımdan: CAD planı. Varsayılan: örnek gövde.;The shell is the outer wall round the stages. Zones left empty below take this thickness. From the design: the CAD plan. Default: the example.
+housingfea_in_wall_rear_mm;Arka duvarın kalınlığı;Thickness of the rear wall
+housingfea_src_wall_rear_mm;Motor tarafındaki duvardır. Boşsa kabuk kadar kalındır. Tasarımdan: CAD planı.;The wall at the engine side. Left empty it is as thick as the shell. From the design: the CAD plan.
+housingfea_in_wall_front_mm;Ön duvarın kalınlığı;Thickness of the front wall
+housingfea_src_wall_front_mm;Burnun üstünde durduğu duvardır. Boşsa kabuk kadar kalındır. Tasarımdan: CAD planı.;The wall the nose stands on. Left empty it is as thick as the shell. From the design: the CAD plan.
+housingfea_in_wall_nose_mm;Burnun et kalınlığı;Wall thickness of the nose
+housingfea_src_wall_nose_mm;Burnun borusu ve ucundaki duvardır. Boşsa kabuk kadar kalındır. Tasarımdan: CAD planı.;The tube of the nose and the wall at its end. Left empty it is as thick as the shell. From the design: the CAD plan.
+housingfea_in_wall_tip_mm;Burun ucu halkasının kalınlığı;Thickness of the nose end ring
+housingfea_src_wall_tip_mm;Pervane milinin dış rulmanını saran halkadır. Genişliği en çok burnun et kalınlığının iki katıdır. Alan boşsa halka yoktur ve burun ucuna kadar aynı kalınlıkta gider. Tasarımdan: CAD planı.;The ring round the outer bearing of the propeller shaft. It is at most twice as wide as the wall of the nose is thick. Left empty there is no ring, and the nose keeps its thickness to the end. From the design: the CAD plan.
+housingfea_in_wall_hub_mm;Diğer rulman göbeklerinin eti;Metal round the other bearings
+housingfea_src_wall_hub_mm;Burnun dışındaki rulman yuvalarını saran halkadır. Boşsa kabuk kadar kalındır. Tasarımdan: CAD planı.;The ring of metal round the bearing seats outside the nose. Left empty it is as thick as the shell. From the design: the CAD plan.
+housingfea_in_joint_thread;Birleşme cıvatası;Bolt of the joint
+housingfea_src_joint_thread;Gövde yarılarını birleştiren cıvataların dişi. Flanşın genişliği buna göre değişir. Tasarımdan: CAD planı.;The thread of the bolts that join the halves of the housing. The width of the flange follows from it. From the design: the CAD plan.
+choice_joint_thread_M6;M6;M6
+choice_joint_thread_M8;M8;M8
+choice_joint_thread_M10;M10;M10
+choice_joint_thread_M12;M12;M12
+housingfea_in_rib_n;Kaburga sayısı, burun;Rib count, nose
+housingfea_src_rib_n;Kaburga, burun ile burnun oturduğu duvarın arasında duran üçgen bir plakadır. Duvarın davul derisi gibi eğilmesini önler. Her burnun çevresine bu sayıda kaburga eşit aralıkla dizilir. Kaburga yoksa bu alan boş kalır. Tasarımdan: CAD planı.;A rib is a triangular plate between the nose and the wall it stands on. It keeps the wall from bending like the skin of a drum. This many ribs stand evenly round each nose. The field stays empty without ribs. From the design: the CAD plan.
+housingfea_in_rib_t_mm;Kalınlık, burun kaburgası;Thickness, nose rib
+housingfea_src_rib_t_mm;Kaburga plakasının kalınlığı. Tasarımdan: CAD planı.;The thickness of the rib plate. From the design: the CAD plan.
+housingfea_in_rib_L_mm;Boy, burun kaburgası;Length, nose rib
+housingfea_src_rib_L_mm;Kaburganın duvardan burun boyunca uzandığı mesafe. Duvarda gövdenin kabuğuna kadar yükselir, diğer ucunda burna iner. Tasarımdan: CAD planı.;How far the rib reaches from the wall along the nose. At the wall it rises to the shell of the housing, at its other end it runs out on the nose. From the design: the CAD plan.
+housingfea_in_walls;Öteki iç duvarlar;Other inner walls
+housingfea_src_walls;Her iç duvarın orta düzlemi, arka yüzden ölçülür. İki uç duvar hep vardır. Burnun oturduğu duvarı, ara plakayı ve halka dişlinin duvarını uygulama kendisi ekler. Başka iç duvar yoksa tablo boş kalır. Tasarımdan: CAD planı.;The middle plane of each inner wall, measured from the rear face. The two end walls are always there. The app itself adds the wall a nose stands on, the middle plate and the wall of a ring gear. The table stays empty when there is no other inner wall. From the design: the CAD plan.
+housingfea_in_seats;Yuvalar ve yükler;Seats and loads
+housingfea_src_seats;Her rulman ve halka dişli yuvası: ekseni, çapı, genişliği, arka yüzden ilk yüzü ve gövdeye verdiği kuvvet. z pervaneye doğru. Makaralı rulman yalnız radyal, dört noktalı bilyalı rulman yalnız eksenel yük taşır. Tasarımdan: yuvaların yerleri ve ölçüleri CAD planından, kuvvetler her milin statik dengesinden. Dengeye dişli kuvvetleri, pervane ağırlığı, 1P momenti ve itki girer. Dış bileziğin eti, rulmanın dış ve iç çapı arasındaki farkın sekizde biri sayılır. Gömleğin eti CAD planındandır.;Each row is the seat of a bearing or a ring gear. It gives the axis, the diameter, the width and the distance of the first face from the rear. The force is what the seat puts on the housing. z points to the propeller. A roller bearing carries radial load only, a four-point ball bearing axial load only. From the design: the places and sizes of the seats from the CAD plan, the forces from the static balance of each shaft. The balance takes the gear forces, the weight of the propeller, the 1P moment and the thrust. The wall of the outer ring is taken as one eighth of the difference between the outside and the bore of the bearing. That of the liner comes from the CAD plan.
+housingfea_in_masses;Taşınan kütleler;Carried masses
+housingfea_src_masses;"Yalnız doğal frekansları etkiler; 0 kg’lık tek satır boş gövdeyi verir. Kütle, milinin iki makaralı yuvasından geçen doğruyla birlikte hareket eder. Enine atalet, pervanenin eğilmeye karşı ataletidir. Tasarımdan: kütle modeli ve pervane.";"They change the natural frequencies only; one row of 0 kg gives the bare housing. A mass moves with the straight line through the two roller seats of its shaft. The diametral inertia is that of the propeller against tilting. From the design: the mass model and the propeller."
+housingfea_in_meshes;Kavramalar;Meshes
+housingfea_src_meshes;"Birbirine göre eğilen iki parça. Kuvvetin yönü, a parçasının dişine gelen kuvvetin x’e göre açısıdır. Planetlerin kavramalarında boş kalır, çünkü planetler taşıyıcının çevresine dağılır. Yük: Ft Kγ/b. Rijitlik cγβ: ISO 6336-1. KHβ: boyutlandırmanın aldığı değer. SH ve SF: dişin bu KHβ ile çukurlaşmaya ve diş dibi eğilmesine karşı emniyet katsayıları. Limit yük kısa sürdüğü için dişi yormaz, orada bu iki sütun boş kalır. Kavrama frekansı da boş kalabilir. Tasarımdan: tasarımın kavramaları.";"Two parts that tilt against each other. The direction of the force is the angle from x of the force on the tooth of part a. For the meshes of planets it stays empty, because the planets stand all round the carrier. Load: Ft Kγ/b. Stiffness cγβ: ISO 6336-1. KHβ: the value the sizing takes. SH and SF: the safety factors of the tooth against pitting and tooth root breakage with this KHβ. The limit load is short and does not tire the tooth, so the two columns stay empty there. The meshing frequency may stay empty as well. From the design: its meshes."
+housingfea_in_SH_min;En düşük SH;Minimum SH
+housingfea_src_SH_min;İstenen en düşük çukurlaşma emniyet katsayısı. Tasarımdan: girdilerdeki değer.;The minimum pitting safety factor asked for. From the design: the value of the inputs.
+housingfea_in_SF_min;En düşük SF;Minimum SF
+housingfea_src_SF_min;İstenen en düşük diş dibi eğilme emniyet katsayısı. Tasarımdan: girdilerdeki değer.;The minimum tooth root bending safety factor asked for. From the design: the value of the inputs.
+housingfea_in_KAv;Yük katsayıları KA Kv;Load factors KA Kv
+housingfea_src_KAv;Dişin emniyeti, tablodaki yükün KA Kv katında hesaplanır. Bombe bu yükte aranır. KA: motorun ve pervanenin düzensiz çalışması. Kv: dişlerin titreşimi. Tasarımdan: boyutlandırmanın aldığı değerler. Limit yükte yalnız Kv alınır, çünkü bu yük düzensizliği zaten içerir.;The safety of the teeth is calculated at KA Kv times the load of the table. The crown is sought at this load. KA: engine and propeller do not run evenly. Kv: the vibration of the teeth. From the design: the values the sizing takes. At the limit load only Kv counts, because this load already includes the uneven running.
+housingfea_in_crown_um;Planetlerin bombesi;Crown of the planets
+housingfea_src_crown_um;Planet dişlerinin ortası, uçlarından bu kadar yüksektir. Boş bırakırsan sayfa en iyi bombeyi kendi arar. Tasarımdan: “Gövde ve planetler” sayfasının bulduğu bombe.;The middle of the planet teeth stands this much higher than their ends. Leave it blank and the page looks for the best crown itself. From the design: the crown found on the page “Housing and planets”.
+housingfea_in_rest_um;Taşıyıcıdan kalan eğiklik;Tilt left by the carrier
+housingfea_src_rest_um;Planet taşıyıcı burulunca pimleri eğilir. Dişlerin helis düzeltmesi bunun çoğunu karşılar, bu kadarı kalır. Sayfa onu her planetin eğikliğine ekler. Tasarımdan: planet taşıyıcı hesabının sonucu, KA Kv ile bölünmüş olarak.;The planet carrier twists and its pins tilt. The helix correction of the teeth balances most of it, and this much stays. The page adds it to the tilt of each planet. From the design: the result of the planet carrier analysis, divided by KA Kv.
+housingfea_in_cpl_type;Bağlantının türü;Kind of joint
+housingfea_src_cpl_type;Pervane, gövdeyi ve pervane milini eğer. Mile rijit bağlı bir taşıyıcı ya da çark bu eğikliği dişlere taşır. Bombeli kamalı bağlantının dişleri uçlarda biraz inceltilmiştir, bu yüzden mil onun içinde eğilebilir. Ama yüklü dişler kayarken sürter ve bu sürtünme eğikliğin bir bölümünü geçirir. İnce diyaframlı kaplinde kayan diş yoktur: torku ince bir çelik disk geçirir, disk eğikliği kendi esnemesiyle alır. Tek pinyonlu helis çark mile rijit bağlanır, çünkü bombeli kamalı bağlantıda eksenel kuvvet onu devirirdi. Tasarımdan: CAD planının bağlantısı.;The propeller tilts the housing and the propeller shaft. A carrier or gear fixed rigidly on the shaft takes this tilt to the teeth. The teeth of a crowned spline are slightly thinner at their ends, so the shaft can tilt in it. But loaded teeth rub as they slide, and this friction passes part of the tilt on. A coupling with thin diaphragms has no sliding teeth. A thin steel disc passes the torque on. It takes the tilt by flexing. A helical gear with one pinion is fixed rigidly, because on a crowned spline its axial force would tip it over. From the design: the joint of the CAD plan.
+choice_cpl_type_none;Rijit bağlı;Fixed rigidly
+choice_cpl_type_coupling;Taşıyıcı bombeli kamalı bir kaplinle bağlı;Carrier joined by a crowned spline coupling
+choice_cpl_type_diaphragm;Taşıyıcı ince diyaframlı bir kaplinle bağlı;Carrier joined by a coupling with thin diaphragms
+choice_cpl_type_gear;Çark bombeli bir kamalı bağlantıda;Gear on a crowned spline
+housingfea_in_cpl_T_Nm;Bağlantıdan geçen tork;Torque through the joint
+housingfea_src_cpl_T_Nm;Kamalı bağlantının sürtünmesi bu torkla büyür. Tasarımdan: pervane milinin torku, yüklerle aynı durumda.;The friction of the spline grows with this torque. From the design: the torque of the propeller shaft, in the same load case as the loads.
+housingfea_in_cpl_n;Planet sayısı;Number of planets
+housingfea_src_cpl_n;Taşıyıcının planet sayısı. Planetler halkanın içinde taşıyıcıyı birlikte düz tutar. Çark bombeli kamalı bağlantıdaysa bu alan kullanılmaz.;The number of planets of the carrier. Together the planets keep the carrier straight in the ring. The field is not used for a gear on a crowned spline.
+housingfea_in_cpl_z1_mm;Taşıyıcıdaki kamalı bağlantı, z;Carrier spline, z
+housingfea_src_cpl_z1_mm;Kaplinin taşıyıcının içindeki dişlerinin ortası. Tasarımdan: CAD planı.;The middle of the teeth of the coupling inside the carrier. From the design: the CAD plan.
+housingfea_in_cpl_z2_mm;Mildeki kamalı bağlantı, z;Shaft spline, z
+housingfea_src_cpl_z2_mm;Kaplinin pervane mili üzerindeki dişlerinin ortası. Tasarımdan: CAD planı.;The middle of the teeth of the coupling on the propeller shaft. From the design: the CAD plan.
+housingfea_in_cpl_mu;Kamalı bağlantının sürtünme katsayısı;Friction of the spline
+housingfea_src_cpl_mu;Varsayılan 0,25, AGMA 6123-B06'nın kamalı bağlantılar için önerdiği değerdir (NREL/TP-5000-60637, s. 14). Dişli kaplinlerde 0,3 ile 0,4 arası ölçülmüştür (Rivin, Power Transmission Engineering, Ekim 2008). Dişler yağ filmi üzerinde kayarsa değer 0,05'e kadar inebilir. Bu alt değer uygulamanın varsayımıdır.;The default 0.25 is the value AGMA 6123-B06 recommends for splines (NREL/TP-5000-60637, p. 14). In gear couplings 0.3 to 0.4 has been measured (Rivin, Power Transmission Engineering, October 2008). Where the teeth slide on an oil film the value can fall to 0.05. This lower value is an assumption of the app.
+housingfea_in_cpl_k;Diyaframın eğilme rijitliği;Diaphragm bending stiffness
+housingfea_src_cpl_k;Diyaframı 1 radyan eğmek için gereken moment. Tasarımdan: diskin çapları ve kalınlığından, dairesel plak formülüyle. Yalnız diyaframlı kaplinde kullanılır.;The moment that tilts the diaphragm by 1 radian. From the design: from the diameters and the thickness of the disc, with the formula of the circular plate. It is used for the coupling with diaphragms only.
+housingfea_in_cpl_angle_mrad;Kamalı bağlantının izin verilen eğikliği;Allowed tilt of the spline
+housingfea_src_cpl_angle_mrad;Bombeli kamalı bağlantı için varsayılan 1 mrad’dır (0,057°): AGMA 6123-B06 böyle bir bağlantı için bunu makul sınır sayar (NREL/TP-5000-60637, s. 7). Diyaframda sınır, dönen eğilme gerilmesinden gelir ve tasarımla birlikte hesaplanır.;For a crowned spline the default is 1 mrad (0.057°): AGMA 6123-B06 takes it as a reasonable limit for one crowned spline (NREL/TP-5000-60637, p. 7). For a diaphragm the limit comes from the turning bending stress and is calculated with the design.
+housingfea_in_pl_mount;Planet nasıl oturur;How a planet sits
+housingfea_src_pl_mount;Taşıyıcı eğildiğinde planetin de eğilip eğilmeyeceğini belirler. Silindirik makaralı iki uçtan tutulan pim planeti taşıyıcıyla birlikte eğer. Küresel makaralı rulmanda planet kendi eksenini güneşe ve halkaya göre düzeltir. Esnek pim ince olduğu için planetin biraz düzelmesine izin verir. Tasarımdan: CAD planının seçimi.;It decides whether a planet tilts when the carrier tilts. A pin held at both ends with cylindrical rollers tilts the planet with the carrier. On a spherical roller bearing the planet lines its own axis up with the sun and the ring. A flexible pin is slender and lets the planet straighten a little. From the design: the choice of the CAD plan.
+choice_pl_mount_rigid;Taşıyıcıyla tek parça gibi;As one piece with the carrier
+choice_pl_mount_straddle;İki uçtan tutulan pim, silindirik makaralar;Pin held at both ends, cylindrical rollers
+choice_pl_mount_spherical;Küresel makaralı rulman;Spherical roller bearing
+choice_pl_mount_flexpin;Esnek pim;Flexible pin
+housingfea_in_pl_k1;Eğilme rijitliği, yük boyunca;Tilt stiffness along the load
+housingfea_src_pl_k1;Planeti pimin yükünün düzleminde 1 radyan eğmek için gereken moment. Tasarımdan: makaraların temas rijitliği (NASA/TM-2012-217115, (20a)) ile pimin eğilmesinden.;The moment that tilts the planet by 1 radian in the plane of the load on its pin. From the design: from the contact stiffness of the rollers (NASA/TM-2012-217115, (20a)) and the bending of the pin.
+housingfea_in_pl_k2;Yüke dik eğilme rijitliği;Stiffness across the load
+housingfea_src_pl_k2;Aynı moment, yüke dik düzlemde. Burada yük taşıyan makaralar daha az direnir. Tasarımdan.;The same moment in the plane across the load. The loaded rollers resist less there. From the design.
+housingfea_in_pl_M_Nm;Eğilmeye karşı sürtünme;Friction against tilting
+housingfea_src_pl_M_Nm;Planet eğilirken küresel rulmanın makaraları biraz kayar. Tasarımdan: 0,05 × yük × yuvarlanma yolunun yarıçapı. 0,05, SKF’nin mineral yağda tam yağ filmi için verdiği kayma sürtünmesi katsayısıdır. Dönen bir rulman daha az direnir, bu yüzden değer bir üst sınırdır.;The rollers of the spherical bearing slide a little when the planet tilts. From the design: 0.05 × load × radius of the raceway. 0.05 is the coefficient of sliding friction SKF gives for a full film of mineral oil. A turning bearing resists less, so the value is an upper bound.
+housingfea_in_nprop_rpm;Pervane devri;Speed of the propeller
+housingfea_src_nprop_rpm;Projenin girdisi. Varsayılan: örnek gövde.;An input of the project. Default: the example.
+housingfea_in_blades;Pervanenin pal sayısı;Number of propeller blades
+housingfea_src_blades;Pervanenin veri sayfasından ya da projenin Motor ve görev sayfasından. Varsayılan: örnek gövde.;From the data sheet of the propeller or the Engine and mission page of the project. Default: the example.
+housingfea_in_nin_rpm;Giriş milinin devri;Speed of the input shaft
+housingfea_src_nin_rpm;Motor çıkış milinin anma devri. Varsayılan: örnek gövde.;The rated speed of the engine output shaft. Default: the example.
+housingfea_in_nmid_rpm;Ara milin devri;Speed of the intermediate shaft
+housingfea_src_nmid_rpm;Ara mil yoksa boş bırak.;Leave it empty without an intermediate shaft.
+housingfea_in_margin_pct;İstenen en küçük rezonans payı;Smallest distance from resonance asked for
+housingfea_src_margin_pct;Bir doğal frekansın uyarı frekansından uzaklığı. Varsayılan: uygulamanın varsayımı, burulma sayfasıyla aynı %10.;The distance of a natural frequency from an excitation. Default: assumption of the app, the same 10 % as on the torsion page.
+housingfea_in_E_MPa;Elastisite modülü;Young's modulus
+housingfea_src_E_MPa;Varsayılan: A357-T6 kum döküm, oda sıcaklığı (uygulamanın varsayımı). Sıcakta düşer.;Default: sand-cast A357-T6 at room temperature (assumption of the app). It falls when hot.
+housingfea_in_nu;Poisson oranı;Poisson's ratio
+housingfea_src_nu;Varsayılan: A357-T6 (uygulamanın varsayımı).;Default: A357-T6 (assumption of the app).
+housingfea_in_rho_kgm3;Yoğunluk;Density
+housingfea_src_rho_kgm3;Varsayılan: A357 (kütle modelinin değeri).;Default: A357 (the value of the mass model).
+housingfea_in_Rp_MPa;Akma dayanımı;Yield strength
+housingfea_src_Rp_MPa;Tasarım verirse dökümün kendi sıcaklığındaki değeridir, çekme dayanımı gibi. Varsayılan: kum döküm A357-T6 için tipik bir tasarım değeri (uygulamanın varsayımı). Dökümcünün değeriyle değiştir.;From a design it is the value at the temperature of the casting, like the tensile strength. Default: a typical design value for sand-cast A357-T6 (assumption of the app). Replace it by the value of the foundry.
+housingfea_in_Rm_MPa;Çekme dayanımı;Tensile strength
+housingfea_src_Rm_MPa;Tasarım verirse dökümün kendi sıcaklığındaki değeridir. Oda değeri, gövdenin alaşımı için malzeme kütüphanesindeki en düşük değerdir. Sıcakta kalan pay A357 için AGARD-AG-299, Çizelge 3.2.4’ten gelir. WE43 için Luxfer MEL DS 467, Şekil 2, ZE41 için MIL-HDBK-5J, Şekil 4.3.6.1.1 kullanılır. Varsayılan: A357-T6 kum döküm, MIL-HDBK-5J, Çizelge 3.9.6.0(b).;From a design it is the value at the temperature of the casting. The value of the cold metal is the least one of the material library for the alloy of the housing. The share left when warm comes from AGARD-AG-299, Table 3.2.4, for A357. WE43 has Luxfer MEL DS 467, Fig. 2, and ZE41 has MIL-HDBK-5J, Fig. 4.3.6.1.1. Default: sand-cast A357-T6, MIL-HDBK-5J, Table 3.9.6.0(b).
+housingfea_in_Sa_MPa;Dayanılan gerilme genliği;Stress amplitude it bears
+housingfea_src_Sa_MPa;Yalnızca tasarım yükünde girilir, limit yükte boş kalır. Yük her uçuşta bir kez sıfırdan tepeye çıkar. A357-T6 için AGARD-AG-299, Şekil 3.2.27’den 37 MPa, döküm katsayısına bölünür. WE43 ve ZE41 için Luxfer MEL DS 467 ve DS 452’nin dönen eğilme deneyleri alınır. Bu deneyler işlenmiş çubukla ve yön değiştiren yükle yapılır, bu yüzden değerin yarısı sayılır. A357’de iki durum arasındaki fark da bu kadardır (varsayım).;Only for the load of the design. Empty at the limit load. The load rises from zero to its peak once a flight. For A357-T6 it is the 37 MPa of AGARD-AG-299, Fig. 3.2.27, over the casting factor. For WE43 and ZE41 it comes from the rotating bending tests of Luxfer MEL DS 467 and DS 452. Those bars are machined and their load changes its sign, so half of the value counts. The same two cases differ by as much for A357 (assumption).
+housingfea_in_Cf;Döküm katsayısı;Casting factor
+housingfea_src_Cf;Döküm kusurlarına karşı gerilmeyi büyüten katsayı. Varsayılan 1,25 uygulamanın varsayımıdır.;It raises the stress to allow for casting flaws. The default, 1.25, is an assumption of the app.
+housingfea_in_Smin;İstenen akma emniyet katsayısı;Yield safety factor asked for
+housingfea_src_Smin;Tablodaki yükte, döküm katsayısından sonra. Varsayılan 1: uygulamanın varsayımı, limit yükte akma olmasın. Normal yükte daha büyük bir değer iste.;At the load of the table, after the casting factor. Default 1: assumption of the app, no yielding at the limit load. Ask for more at the normal load.
+housingfea_in_housingfea_support;Motor tarafındaki bağlantı;Support at the engine side
+housingfea_src_housingfea_support;Motorun bağlantısı bu aşamada bilinmez: uygulamanın varsayımı, motor sonsuz rijittir. İki seçenek arka yüzün kenarını tutar. Sayfa her ikisini de hesaplar ve sonucun ne kadar değiştiğini yazar.;The mount of the engine is not known at this stage: assumption of the app, the engine is infinitely stiff. Both choices hold the edge of the rear face. The page computes both and says how far the result moves.
+choice_housingfea_support_rim;Kenar boyunca cıvatalı;Bolted all round the edge
+choice_housingfea_support_pads;Dört ayak, 30° genişlikte;Four pads, 30° wide
+housingfea_in_h_mm;Eleman boyu;Element size
+housingfea_src_h_mm;Boş: uygulama gövdenin yüzeyine göre seçer. Duvarın kalınlığı boyunca bir ikinci derece eleman vardır.;Empty: the app takes it from the surface of the housing. There is one quadratic element through the thickness of a wall.
+housingfea_col_x_mm;x;x
+housingfea_col_y_mm;y;y
+housingfea_col_D_mm;Çap;Diameter
+housingfea_col_z_mm;z;z
+housingfea_col_part;Parça;Part
+housingfea_col_role;Tür;Kind
+housingfea_col_B_mm;Genişlik;Width
+housingfea_col_z0_mm;İlk yüz z;First face z
+housingfea_col_Fx_N;Kuvvet x;Force x
+housingfea_col_Fy_N;Kuvvet y;Force y
+housingfea_col_Fz_N;Kuvvet z;Force z
+housingfea_col_Mz_Nm;Moment z;Moment z
+housingfea_col_ring_mm;Dış bileziğin eti;Wall of the outer ring
+housingfea_col_liner_mm;Gömleğin eti;Wall of the liner
+housingfea_col_m_kg;Kütle;Mass
+housingfea_col_Id_kgm2;Enine atalet;Diametral inertia
+housingfea_col_a;Parça a;Part a
+housingfea_col_b;Parça b;Part b
+housingfea_col_b_mm;Diş genişliği;Face width
+housingfea_col_dir_deg;Kuvvetin yönü;Direction of the force
+housingfea_col_w_Nmm;Yük;Load
+housingfea_col_c_gb;Rijitlik cγβ;Stiffness cγβ
+housingfea_col_KHb;KHβ;KHβ
+housingfea_col_SH;SH;SH
+housingfea_col_SF;SF;SF
+housingfea_col_fm_Hz;Kavrama frekansı;Meshing frequency
+housingfea_col_helix_um;Helis düzeltmesi;Helix correction
+housingfea_col_crown_um;Diş boyunca bombe;Lead crown
+housingfea_part_input;giriş mili;input shaft
+housingfea_part_mid;ara mil;intermediate shaft
+housingfea_part_idler_r;sağ ara mil;right idler shaft
+housingfea_part_idler_l;sol ara mil;left idler shaft
+housingfea_part_prop;pervane mili;propeller shaft
+housingfea_part_ring1;1. halka dişli;ring gear 1
+housingfea_part_ring2;2. halka dişli;ring gear 2
+housingfea_part_sun;yatağı olmayan güneş;sun without bearings
+housingfea_mesh_planets;planet dişliler;planet gears
+housingfea_mesh_sun;güneş dişli;sun gear
+housingfea_role_roller;makaralı rulman;roller bearing
+housingfea_role_qj;dört noktalı bilyalı rulman;four-point ball bearing
+housingfea_role_ring;halka dişli yuvası;ring gear seat
+housingfea_role_liner;çelik gömleğin rulman yanındaki boyu;steel liner beside its bearing
+housingfea_role_pass;geçiş deliği;hole
+housingfea_role_relief;dişliye açılan boşluk;room cut out for a gear
+housingfea_howto_1;Tasarımdan al, gövdeyi %100 yükle ya da limit yükle doldurur. İstediğin hücreyi değiştir ve yeniden hesapla.;Take from the design fills in the housing at 100 % load or at the limit load. Change any cell and calculate again.
+housingfea_howto_2;İlk hesap bir iki dakika sürebilir. Yalnız yükler, devirler, kavramalar ya da dayanım değişirse sonuç hemen gelir.;The first calculation can take one to two minutes. When only loads, speeds, meshes or strength change, the result comes at once.
+housingfea_howto_3;Önce bağlantı notuna bak: motor tarafındaki kabul sonucu ne kadar değiştiriyorsa, sonuca o kadar güven.;Look at the note on the support first: trust a result only as far as it does not move with the assumed support.
+housingfea_howto_4;Gövde, CAD planının gövdesidir. Pervane milini saran burnun çevresinde üçgen kaburgalar vardır. Kaburgaların sayısını, kalınlığını ve boyunu değiştirip sonucu karşılaştırabilirsin. Büyük bir gerilme ya da yer değiştirme, nereye daha çok kaburga gerektiğini gösterir.;The housing is the one of the CAD plan. Triangular ribs stand round the nose that holds the propeller shaft. You can change the number, thickness and length of the ribs and compare the results. A large stress or displacement shows where more ribs are needed.
+housingfea_sources_1;Geometri: uygulamanın CAD planındaki gövde. İki yarısı, aralarındaki plaka, duvarları, burunları, yuvaları ve flanşı vardır.;Geometry: the housing of the CAD plan of the app. It has two halves, the plate between them, walls, noses, seats and a flange.
+housingfea_sources_2;"Sonlu elemanlar: uygulamanın kendi ikinci derece dörtyüzlüleri. Rijitlik ve kütle matrisleri MATLAB Partial Differential Equation Toolbox’ınkilerle karşılaştırılarak sınandı; hesap için bu ürün gerekmez.";"Finite elements: quadratic tetrahedra of the app itself. Their stiffness and mass matrices are tested against those of the MATLAB Partial Differential Equation Toolbox; the calculation does not need that product."
+housingfea_sources_3;Malzeme ve döküm katsayısı: uygulamanın varsayımı.;Material and casting factor: assumption of the app.
+housingfea_sources_4;Yük dağılımı katsayısı: ISO 6336-1:2019, 7.5. Dişlerin alışmasıyla azalan eğiklik: 7.5.3.2 c), (50).;Face load factor: ISO 6336-1:2019, 7.5. The tilt that running-in takes off: 7.5.3.2 c), (50).
+housingfea_sources_5;Kamalı bağlantının sürtünmesi ve izin verilen eğikliği: E. I. Rivin, Power Transmission Engineering, Ekim 2008, (1), ve NREL/TP-5000-60637 (2013), s. 7 ve 14.;Friction and allowed tilt of the spline: E. I. Rivin, Power Transmission Engineering, October 2008, (1), and NREL/TP-5000-60637 (2013), p. 7 and 14.
+housingfea_sources_6;Kendini hizalayan planetler: General Motors, US 2 936 655, “Self-aligning planetary gearing” (1960).;Planets that align themselves: General Motors, US 2 936 655, “Self-aligning planetary gearing” (1960).
+housingfea_formula_1;K\,u = F,\qquad K\,\phi = (2\pi f_{n})^{2}\,M\,\phi;K\,u = F,\qquad K\,\phi = (2\pi f_{n})^{2}\,M\,\phi
+housingfea_formula_2;k = \frac{1}{\lambda_{max}(C_{xy})};k = \frac{1}{\lambda_{max}(C_{xy})}
+housingfea_formula_3;\frac{1}{k_{h}} = \sum_{i}\left(\frac{(z - z_{a,i})^{3} - (z - z_{b,i})^{3}}{3 E I_{i}} + \frac{z_{b,i} - z_{a,i}}{G A_{s,i}}\right) + \sum_{j} g_{j};\frac{1}{k_{h}} = \sum_{i}\left(\frac{(z - z_{a,i})^{3} - (z - z_{b,i})^{3}}{3 E I_{i}} + \frac{z_{b,i} - z_{a,i}}{G A_{s,i}}\right) + \sum_{j} g_{j}
+housingfea_formula_4;g = \frac{\kappa\ln(r_{o}/r_{i}) - \frac{r_{o}^{2} - r_{i}^{2}}{\kappa\,(r_{o}^{2} + r_{i}^{2})}}{2\pi(1 + \kappa) G t_{w}},\quad \kappa = \frac{3 - \nu}{1 + \nu};g = \frac{\kappa\ln(r_{o}/r_{i}) - \frac{r_{o}^{2} - r_{i}^{2}}{\kappa\,(r_{o}^{2} + r_{i}^{2})}}{2\pi(1 + \kappa) G t_{w}},\quad \kappa = \frac{3 - \nu}{1 + \nu}
+housingfea_formula_5;f = b\,(\theta_{a} - \theta_{b})\cdot n,\qquad \theta = \frac{\delta_{2} - \delta_{1}}{z_{2} - z_{1}};f = b\,(\theta_{a} - \theta_{b})\cdot n,\qquad \theta = \frac{\delta_{2} - \delta_{1}}{z_{2} - z_{1}}
+housingfea_formula_6;q = \frac{|f|\,c_{\gamma\beta}}{2 F_{t} K_{\gamma}/b},\qquad K_{H\beta,g} = 1 + q\ \ (q < 1),\quad \sqrt{4 q}\ \ (q \geq 1);q = \frac{|f|\,c_{\gamma\beta}}{2 F_{t} K_{\gamma}/b},\qquad K_{H\beta,g} = 1 + q\ \ (q < 1),\quad \sqrt{4 q}\ \ (q \geq 1)
+housingfea_formula_7;S = \frac{R_{p0.2}}{C_{f}\,\sigma_{v}};S = \frac{R_{p0.2}}{C_{f}\,\sigma_{v}}
+housingfea_formula_8;M_{\mu} = \frac{2}{\pi}\,\frac{\mu\,T}{\cos 30^{\circ}},\qquad w(x) = c_{\gamma\beta}\left(\delta - F_{\beta y}\,\frac{x}{b} - 4\,C_{\beta}\,\frac{x^{2}}{b^{2}}\right) \ge 0;M_{\mu} = \frac{2}{\pi}\,\frac{\mu\,T}{\cos 30^{\circ}},\qquad w(x) = c_{\gamma\beta}\left(\delta - F_{\beta y}\,\frac{x}{b} - 4\,C_{\beta}\,\frac{x^{2}}{b^{2}}\right) \ge 0
+housingfea_formula_9;F_{\beta x} = \frac{f_{s}}{0.85} + f,\qquad F_{\beta y} = F_{\beta x} - \min(0.15\,F_{\beta x},\ 6\,\mu m);F_{\beta x} = \frac{f_{s}}{0.85} + f,\qquad F_{\beta y} = F_{\beta x} - \min(0.15\,F_{\beta x},\ 6\,\mu m)
+housingfea_scope_1;Bağlantı: arka yüzün kenarı üç yönde de tutulur, motor sonsuz rijit sayılır. Gerçek motor esner: doğal frekanslar bundan düşük, yuvaların yer değiştirmesi büyüktür. Millerin birbirine göre eğikliği bundan az etkilenir.;Support: the edge of the rear face is held in all three directions, the engine counts as infinitely stiff. A real engine gives way: natural frequencies are lower than this and the seats move further. The tilt of the shafts against each other changes less.
+housingfea_scope_2;"Makaralı rulman yuvanın yalnız yüklü yarısına basar. Basınç, kuvvetin yönünden uzaklaştıkça kosinüsle azalır. İtki ve halka dişlinin torku yuvanın bütün yüzüne eşit yayılır. Rulmanın çelik dış bileziği ile varsa çelik gömleği yükün bir bölümünü kendi eğilmesiyle taşır. Hesap bunları yuvada sürtünmesiz kayan halkalar sayar. Dış bilezik gevşek oturur, bu yüzden rijitliğinin yarısı alınır.";"A roller bearing presses on the loaded half of its seat only. The pressure falls off as the cosine of the angle from the force. Thrust and ring torque act evenly on the whole seat. The steel outer ring and the steel liner carry a part of the load by their own bending. They count as rings that slide in the seat without friction. The outer ring sits loosely, so only half of its stiffness is taken."
+housingfea_scope_3;"Rulman, mil ve dişliler rijitlik katmaz; kendi esnemeleri de yoktur. Halka dişli gövdeyi bulunduğu yerde aslında katılaştırır.";Bearings, shafts and gears add no stiffness and do not give way themselves. A ring gear in fact stiffens the housing where it sits.
+housingfea_scope_4;Gövdenin yarıları ve ara plakası tek parça sayılır. Flanş açılmaz, cıvata ve pim delikleri çizilmez, ön gerilme yoktur.;The halves of the housing and the middle plate count as one piece. The flange does not open, the holes of its bolts and dowels are not drawn and there is no preload.
+housingfea_scope_5;Dökümün iç köşelerinde yuvarlatma vardır, modelin köşeleri keskindir. Bu yüzden gerilme bu köşelere, yuvalara ve bağlantıya bir duvar kalınlığından yakın yerde okunmaz. Kaburganın dibinde bu uzaklık, kaburganın kendi kalınlığıdır. Kaburgada okunan gerilme 1,04 ile çarpılır, çünkü yuvarlatmalı ve delikli gerçek gövdede biraz daha yüksek çıkabilir. Köşedeki tepe gerilmesi daha yüksektir. Yorulma için köşeye ayrıca bak.;The casting has fillets in its inner corners, the corners of the model are sharp. So no stress is read closer than one wall thickness to these corners, the seats and the support. At the foot of a rib this distance is the thickness of the rib itself. The stress read at a rib is multiplied by 1.04, because the real housing with its fillets can have a little more. The peak in the corner is higher. For fatigue the corner needs a look of its own.
+housingfea_scope_6;Doğrusal hesap: küçük yer değiştirme, oda sıcaklığı. Alüminyum gövde ile çelik rulmanın ısıl farkı hesapta yoktur.;Linear calculation: small displacements, room temperature. The thermal mismatch of an aluminium housing and steel bearings is not in it.
+housingfea_scope_7;Doğal frekanslarda rulmanlar sonsuz rijittir, dönen parçaların jiroskopik etkisi ve sönüm yoktur.;In the natural frequencies the bearings are infinitely stiff, and there is neither a gyroscopic effect of the turning parts nor damping.
+housingfea_scope_8;KHβ,g yalnız gövdenin payıdır. Taşıyıcının, millerin ve üretim sapmasının payları buna eklenir ya da onu azaltır.;KHβ,g is the share of the housing alone. Those of the carrier, the shafts and the manufacturing errors add to it or cancel part of it.
+housingfea_scope_9;İnce ağda kalan hata, iki ağın farkı kadardır (hata eleman boyunun karesiyle azalır). Sınır %8: uygulamanın varsayımı.;What is left of the error in the fine mesh is about the difference of the two meshes (it falls with the square of the element size). Limit 8 %: assumption of the app.
+housingfea_scope_10;Bombeli kamalı bağlantıda sürtünme her dişte aynı anda en kötü yönde sayılır. Titreşim bu sürtünmeyi gerçekte azaltır, bu yüzden kalan eğiklik genellikle daha küçüktür. Mil dönerken sürtünmenin momenti eğikliğin düzlemine dik etki eder, hesap bunu içerir. Yatağı olmayan bir güneş eğilmekte serbest sayılır: planetler onu tutar.;In a crowned spline the friction counts at every tooth at once in the worst direction. Vibration reduces this friction in reality, so the tilt that is left is usually smaller. While the shaft turns, the moment of the friction acts across the plane of the tilt. The calculation includes this. A sun without bearings counts as free to tilt: its planets hold it.
+housingfea_scope_11;Halka dişliyi tutan pimlerin yuvaları, segman kanalı ve kovanın bunlar için kalınlaşması modelde yoktur.;The model leaves out the pin grooves and the snap ring groove that hold the ring gear, and the thicker sleeve around them.
+housingfea_cov_1_item;Yuva rijitliği ve yük altında kavrama eğikliği;Seat stiffness and mesh tilt under load
+housingfea_cov_2_item;Doğal frekanslar, taşınan kütlelerle;Natural frequencies with the carried masses
+housingfea_cov_3_item;Motor bağlantısı;Engine mount
+housingfea_cov_3_reason;İki rijit bağlantı arasında karşılaştırma vardır, motorun kendi esnekliği yoktur.;Two rigid supports are compared, the flexibility of the engine itself is not there.
+housingfea_cov_4_item;Gerilme;Stress
+housingfea_cov_4_reason;Anma gerilmesidir. Döküm yuvarlatmalarındaki tepe değer yoktur.;It is the nominal stress. The peak in the cast fillets is missing.
+housingfea_cov_5_item;Gövde geometrisi;Geometry of the housing
+housingfea_cov_5_reason;CAD planının gövdesi, burnun kaburgalarıyla. Duvarların kendi kaburgaları, ayak ve kapak yoktur.;The housing of the CAD plan with the ribs of its nose. Ribs on the walls themselves, feet and covers are missing.
+housingfea_cov_6_item;Isıl genleşme ve rulman sıkılığı;Thermal expansion and bearing fits
+housingfea_cov_6_reason;Sıcaklık alanı bilinmez.;The temperature field is not known.
+housingfea_cov_7_item;Flanşın açılması ve cıvatalar;Opening of the flange and bolts
+housingfea_cov_7_reason;"Temas ve ön gerilme doğrusal modele girmez. Cıvataları “Cıvatalı bağlantı ve sıkma torku” sayfası hesaplar.";"Contact and preload do not fit a linear model. The page “Bolted joint and tightening torque” calculates the bolts."
+housingfea_cov_8_item;x = 0 düzlemine göre simetrik olmayan gövde;A housing that is not symmetric about the plane x = 0
+housingfea_cov_8_reason;Model gövdenin yarısını çözer.;The model solves one half of the housing.
+housingfea_row_k;Radyal rijitlik: %s;Radial stiffness: %s
+housingfea_m_k;Birim radyal kuvvet bölü yuvanın ortalama yer değiştirmesi, en yumuşak yönde;Unit radial force over the mean displacement of the seat, in the softest direction
+housingfea_row_kz;Eksenel rijitlik: %s;Axial stiffness: %s
+housingfea_m_kz;"Birim eksenel kuvvet bölü yuvanın ortalama eksenel yer değiştirmesi; düz duvarın eğilmesi";"Unit axial force over the mean axial displacement of the seat; the bending of the flat wall"
+housingfea_row_hand;Radyal rijitlik, el hesabı: %s;Radial stiffness, hand estimate: %s
+housingfea_m_hand;Yuvaya kadar olan ince borular (eğilme ve kesme) ile kendi düzlemindeki halka duvarlar arka arkaya durur. Duvarın eğilmesi ve kabuğun ezilmesi hesapta yoktur.;The thin tubes up to the seat (bending and shear) stand in series with the ring-shaped walls in their own plane. The bending of the walls and the flattening of the shell are not in it.
+housingfea_row_u;Yük altında yer değiştirme: %s;Displacement under the load: %s
+housingfea_m_u;"Yuvanın ortalaması; makaralıda ve halka dişlide eksene dik, dört noktalıda eksen boyunca";"Mean of the seat; across the axis for a roller bearing and a ring gear, along it for a four-point bearing"
+housingfea_row_tilt;Yük altında yuvanın eğikliği: %s;Tilt of the seat under the load: %s
+housingfea_m_tilt;Yuva yüzünün en küçük kareler dönmesi;Least-squares rotation of the seat surface
+housingfea_row_f;Gövdeden gelen kavrama eğikliği: %s;Mesh misalignment from the housing: %s
+housingfea_m_f;İki eksenin eğim farkı, diş kuvveti yönünde, çarpı diş genişliği. Artı: dişler pervane tarafında açılır;Difference of the slopes of the two axes along the tooth force, times the face width. Positive: the teeth part at the propeller end
+housingfea_row_KHb;Yalnız gövdeden gelen KHβ: %s;KHβ from the housing alone: %s
+housingfea_m_KHb;"q = |f| cγβ/(2 Ft Kγ/b); 1 + q, q ≥ 1 ise √(4 q)";"q = |f| cγβ/(2 Ft Kγ/b); 1 + q, for q ≥ 1 √(4 q)"
+housingfea_row_share;Dişlerin kaldırabildiği yük dağılımından kullandığı;Part used of the load distribution the teeth can bear
+housingfea_m_share;En kötü kavramada 100 KHβ,r/KHβ,a;100 KHβ,r/KHβ,a at the worst mesh
+housingfea_row_KHt;Dişlerin gerçekten çalıştığı KHβ: %s;KHβ the teeth really run with: %s
+housingfea_m_KHt;Planetlerde seçilen kaplin, pim ve bombeyle. İki mil arasındaki dişlerde tasarımın helis düzeltmesi ve bombesiyle;For planets with the coupling, the pin and the crown chosen. For the teeth between two shafts with the helix correction and the crown of the design
+housingfea_row_KHa;Dişlerin kaldırabildiği en büyük KHβ: %s;Largest KHβ the teeth can bear: %s
+housingfea_m_KHa;Bu değerde emniyet katsayılarından biri tam istenen değere iner. Emniyet katsayısı verilmemişse boyutlandırmanın KHβ değeridir;At this value one of the safety factors is exactly the one asked for. Without safety factors it is the KHβ of the sizing
+housingfea_row_slope;Dişlerin eğimi: %s;Slope of the teeth: %s
+housingfea_m_slope;Kavrama eğikliği bölü diş genişliği. NASA CR-168114 (cilt II, s. 96) normal çalışmada 0,4 mrad eğimi uygun görür. Bu değer bilgi içindir;Mesh misalignment over the face width. NASA CR-168114 (vol. II, p. 96) accepts 0.4 mrad in normal operation. This value is for information
+housingfea_row_fr;Milin üzerinde rijit dursaydı kavrama eğikliği: %s;Mesh misalignment if it stood rigidly on the shaft: %s
+housingfea_m_fr;İki eksenin eğim farkı, bombeli kamalı bağlantı olmadan;Difference of the slopes of the two axes, without the crowned spline
+housingfea_row_joint;Kaplinin bir mafsalının alması gereken en büyük eğiklik;Largest tilt one joint of the coupling has to take
+housingfea_m_joint;Taşıyıcı ya da çark düz dururken, milin ve kaplinin eğimlerinden;From the slopes of the shaft and the coupling while the carrier or gear stands straight
+housingfea_row_Mfr;Kaplinin geçirdiği moment;Moment the coupling passes on
+housingfea_m_Mfr;Bombeli kamalı bağlantı: (2/π) μ T/cos 30°. Diyafram: rijitlik × eğiklik;Crowned spline: (2/π) μ T/cos 30°. Diaphragm: stiffness × tilt
+housingfea_row_crown;Dişlerin bombesi: %s;Crown of the teeth: %s
+housingfea_m_crown;Tasarımın bombesi. Tasarımda yoksa bu eğiklikte KHβ değerini en küçük yapan simetrik parabol bombe;The crown of the design. Without one, the symmetric parabolic crown with the smallest KHβ at this tilt
+housingfea_row_KHc;Bombeyle dişlerin bütün KHβ değeri: %s;Whole KHβ of the teeth with the crown: %s
+housingfea_m_KHc;Gövdenin eğikliği ile boyutlandırmanın kendi sapması birlikte, dişler alıştıktan sonra;Tilt of the housing together with the deviations of the sizing, after the teeth have run in
+housingfea_row_SH_crowned;Bombeyle kalan çukurlaşma emniyeti: %s;Pitting safety left with the crown: %s
+housingfea_m_SH_crowned;SH √(KHβ/KHβ,c);SH √(KHβ/KHβ,c)
+housingfea_row_SF_crowned;Bombeyle kalan diş dibi emniyeti: %s;Tooth root safety left with the crown: %s
+housingfea_m_SF_crowned;SF KHβ/KHβ,c;SF KHβ/KHβ,c
+housingfea_row_SH_kept;Bu eğiklikle kalan çukurlaşma emniyeti: %s;Pitting safety left with this tilt: %s
+housingfea_m_SH_kept;SH √(KHβ/KHβ,t), bütün sapmalar birlikte;SH √(KHβ/KHβ,t), all deviations together
+housingfea_row_SF_kept;Bu eğiklikle kalan diş dibi emniyeti: %s;Tooth root safety left with this tilt: %s
+housingfea_m_SF_kept;SF KHβ/KHβ,t, bütün sapmalar birlikte;SF KHβ/KHβ,t, all deviations together
+housingfea_row_sigma;En büyük eşdeğer gerilme;Largest equivalent stress
+housingfea_m_sigma;"von Mises, iki ağdan büyük olanı; iç köşelere, yuvalara ve bağlantıya bir duvar kalınlığından yakın yer dışında";"von Mises, the larger of the two meshes; except closer than one wall thickness to inner corners, seats and the support"
+housingfea_row_sigma_thin;Döküm en ince çıkarsa en büyük gerilme;Largest stress where the casting comes out thinnest
+housingfea_m_sigma_thin;Gerilme (t/(t − Δt))² ile büyütülür. Δt, ISO 8062-3:2023 toleransının yarısıdır.;The stress times (t/(t − Δt))². Δt is half the tolerance of ISO 8062-3:2023.
+housingfea_m_zone;Döküm en ince çıkarsa bu bölgedeki en büyük gerilme;Largest stress in this zone where the casting comes out thinnest
+housingfea_row_zone_shell;Gerilme: kabuk;Stress: shell
+housingfea_zone_shell;kabuk;shell
+housingfea_row_zone_rear;Gerilme: arka duvar;Stress: rear wall
+housingfea_zone_rear;arka duvar;rear wall
+housingfea_row_zone_front;Gerilme: ön duvar;Stress: front wall
+housingfea_zone_front;ön duvar;front wall
+housingfea_row_zone_nose;Gerilme: burun;Stress: nose
+housingfea_zone_nose;burun;nose
+housingfea_row_zone_tip;Gerilme: burnun ucundaki halka;Stress: ring at the end of the nose
+housingfea_zone_tip;burnun ucundaki halka;ring at the end of the nose
+housingfea_row_zone_hub;Gerilme: diğer rulman göbekleri;Stress: metal round the other bearings
+housingfea_zone_hub;diğer rulman göbekleri;metal at other bearings
+housingfea_row_zone_plate;Gerilme: ara plaka;Stress: middle plate
+housingfea_zone_plate;ara plaka;middle plate
+housingfea_row_zone_flange;Gerilme: flanş;Stress: flange
+housingfea_zone_flange;flanş;flange
+housingfea_row_zone_rib;Gerilme: kaburgalar;Stress: ribs
+housingfea_zone_rib;kaburgalar;ribs
+housingfea_row_sigma_change;Bu gerilmenin iki ağ arasındaki farkı;Difference of this stress between the two meshes
+housingfea_m_sigma_change;Değer, ince ağın gerilmesi bölü kaba ağın gerilmesi eksi 1’dir. Kaburgaların dışında ince ağ gerilmeyi köşelere daha yakın okur.;The value is the stress of the fine mesh over that of the coarse one less 1. Except at the ribs the fine mesh reads the stress closer to the corners.
+housingfea_row_u_max;En büyük yer değiştirme;Largest displacement
+housingfea_m_u_max;Bütün gövdede;In the whole housing
+housingfea_row_S;Akmaya karşı emniyet katsayısı;Safety factor against yielding
+housingfea_m_S;Rp0,2/(Cf σ), dökümün en ince çıktığı yerde;Rp0.2/(Cf σ), where the casting comes out thinnest
+housingfea_row_S_B;Kırılmaya karşı emniyet katsayısı;Safety factor against breaking
+housingfea_m_S_B;Rm/(1,5 Cf σ), yükün 1,5 katı için;Rm/(1.5 Cf σ), for 1.5 times the load
+housingfea_row_S_D;Yorulmaya karşı emniyet katsayısı;Safety factor against fatigue
+housingfea_m_S_D;Dayanılan genlik bölü gerilmenin yarısı;The amplitude it bears over half the stress
+housingfea_row_mass;Gövdenin kütlesi;Mass of the housing
+housingfea_m_mass;CAD parçasının kapalı biçimli hacmi çarpı yoğunluk;The closed-form volume of the CAD part times the density
+housingfea_row_h;Eleman boyu;Element size
+housingfea_m_h;"Duvar boyunca; kalınlıkta bir ikinci derece eleman";"Along the walls; one quadratic element through the thickness"
+housingfea_row_nodes;İnce ağın düğüm sayısı;Nodes of the fine mesh
+housingfea_m_nodes;Gövdenin x ≥ 0 yarısı, simetrik ve antisimetrik iki çözümle;The half x ≥ 0 of the housing, with a symmetric and an antisymmetric solution
+housingfea_row_change;İki ağ arasındaki en büyük fark;Largest difference between the two meshes
+housingfea_m_change;Yuva rijitlikleri, doğal frekanslar ve en büyük kavrama eğikliği;Seat stiffnesses, natural frequencies and the largest mesh misalignment
+housingfea_row_balance;Yük ile bağlantı tepkisi arasındaki fark;Difference between load and reaction
+housingfea_m_balance;Birim yüklerin en kötüsü;The worst of the unit loads
+housingfea_row_fm;Kavrama frekansı: %s;Meshing frequency: %s
+housingfea_m_fm;Bilgi için, anma devrinde: gövdenin bu bölgede çok sayıda titreşimi vardır, bu model onları tek tek vermez;For information, at the rated speed: the housing has very many vibrations in this range, which this model does not give one by one
+housingfea_row_mode;%s. doğal frekans;Natural frequency %s
+housingfea_m_mode;"Kütlenin %s yönündeki hareketine katkısı %%%s; %s";"It takes part in the motion of the mass along %s with %s %%; %s"
+housingfea_m_mode_local;"Yerel titreşim: kütle bir bütün olarak hemen hiç hareket etmez; %s";"A local vibration: the mass as a whole hardly moves; %s"
+housingfea_side_1;x = 0 düzlemine göre simetrik;symmetric about the plane x = 0
+housingfea_side_2;x = 0 düzlemine göre antisimetrik;antisymmetric about the plane x = 0
+housingfea_m_exc;Anma devrinde;At the rated speed
+housingfea_seat;%s. satır, %s, %s;row %s, %s, %s
+housingfea_pair;%s ile %s;%s and %s
+housingfea_exc_prop;Pervane, turda bir (1P);Propeller, once a turn (1P)
+housingfea_exc_blade;Pal geçişi;Blade passing
+housingfea_exc_blade2;Pal geçişinin iki katı;Twice the blade passing
+housingfea_exc_input;Giriş mili, turda bir;Input shaft, once a turn
+housingfea_exc_mid;Ara mil, turda bir;Intermediate shaft, once a turn
+housingfea_check_mesh_convergence;Ağın yakınsaması;Convergence of the mesh
+housingfea_check_mesh_tilt;Dişlerin kaldırabildiği KHβ değerinden kullandığı;Part used of the KHβ the teeth can bear
+housingfea_check_teeth;Dişlerin düzeltmeyle kalan emniyeti / istenen;Safety of the teeth left with the correction / asked for
+housingfea_check_coupling_tilt;Kaplinin bir mafsalının eğikliği;Tilt of one joint of the coupling
+housingfea_check_yield;Akmaya karşı emniyet;Safety against yielding
+housingfea_check_rupture;Yükün 1,5 katında kırılmaya karşı emniyet;Safety against breaking at 1.5 times the load
+housingfea_check_fatigue;Yorulmaya karşı emniyet;Safety against fatigue
+housingfea_check_resonance;Uyarılara en küçük uzaklık;Smallest distance from an excitation
+housingfea_headline;Gövdeden gelen en büyük kavrama eğikliği;Largest mesh misalignment from the housing
+housingfea_summary;İlk doğal frekans %s Hz, okunabilen en büyük gerilme %s MPa.;First natural frequency %s Hz, largest stress that can be read %s MPa.
+housingfea_summary_tilt;Gövde en çok %s µm kavrama eğikliği verir (%s ile %s).;The housing gives a mesh misalignment of at most %s µm (%s and %s).
+housingfea_summary_none;Gövde hesaplanamadı: %s;The housing could not be computed: %s
+housingfea_reason_inputs;Şu girdiler geçerli olmadan değerlendirilemez: %s.;It cannot be evaluated without valid inputs: %s.
+housingfea_reason_geometry;Tablolardan bir gövde kurulamadı: uyarıya bak.;No housing could be built from the tables: see the warning.
+housingfea_reason_mesh;Bu gövdenin modeli kurulamadı: uyarıya bak.;The model of this housing could not be built: see the warning.
+housingfea_reason_unread;Burnun %s yerinde gerilme okunamıyor (toplam %s yer).;The stress cannot be read at %s places of the nose (of %s).
+housingfea_from_to;%s → %s;%s → %s
+housingfea_empty_msg;%s tablosunda okunacak bir satır yok.;The table %s has no row to read.
+housingfea_empty_action;%s: en az bir satır gir ya da tasarımdan al.;%s: enter at least one row or take it from the design.
+housingfea_cell_msg;%s, %s. satır: %s boş ya da aralığının dışında.;%s, row %s: %s is empty or outside its range.
+housingfea_cell_action;%s. satır, %s: %s ile %s arasında bir değer gir.;Row %s, %s: enter a value between %s and %s.
+housingfea_word_msg;%s, %s. satır: %s seçilmemiş.;%s, row %s: %s is not chosen.
+housingfea_word_action;%s. satır, %s: listeden seç.;Row %s, %s: choose from the list.
+housingfea_mirror_msg;%s, %s. satır: x = 0 düzleminin diğer yanında eşi yok. Model simetrik gövdeyi çözer.;%s, row %s: it has no mirror image across the plane x = 0. The model solves a symmetric housing.
+housingfea_mirror_action;%s. satırın eşini, %s değerinin ters işaretiyle ekle.;Add the mirror image of row %s, with the opposite sign of %s.
+housingfea_no_shaft_msg;%s: iki makaralı yuvası ya da halka dişli yuvası yok, ekseni belirsiz.;%s: it has neither two roller seats nor a ring gear seat, so its axis is not known.
+housingfea_no_shaft_action;%s: %s tablosuna yuvalarını ekle ya da satırı sil.;%s: add its seats to the table %s or delete the row.
+housingfea_no_roller_msg;Tabloda makaralı rulman yuvası yok: gövde hiçbir mili tutmuyor.;The table has no roller bearing seat: the housing holds no shaft.
+housingfea_no_roller_action;%s: en az bir makaralı rulman yuvası ekle.;%s: add at least one roller bearing seat.
+housingfea_no_direction_msg;%s ile %s: diş kuvvetinin yönü boş.;%s and %s: the direction of the tooth force is empty.
+housingfea_no_direction_action;%s: x’ten y’ye doğru ölçülen açıyı gir.;%s: enter the angle measured from x towards y.
+housingfea_nose_msg;Burnun boyu girildi, iç çapı ise girilmedi.;A nose has a length but no inner diameter.
+housingfea_nose_action;%s: bir değer gir. Burun yoksa %s ve %s alanlarını boş bırak.;%s: enter a value. Without a nose leave %s and %s empty.
+housingfea_joint_msg;"Bölme düzlemi z = %s mm’de; bir gövde yarısına duvar ve flanş sığmıyor.";"The parting plane is at z = %s mm; a wall and the flange do not fit into one half."
+housingfea_joint_action;%s: %s ile %s mm arasında bir değer gir.;%s: enter a value between %s and %s mm.
+housingfea_joint_moved_msg;Bir iç duvar bölme düzleminin (z = %s mm) üstüne geliyor: düzlem duvarın yüzüne, z = %s mm’ye alındı.;An inner wall lies across the parting plane (z = %s mm): the plane was moved to the face of the wall, z = %s mm.
+housingfea_joint_moved_action;%s: %s mm girersen not kalkar.;%s: enter %s mm to clear this note.
+housingfea_no_part_msg;Bu ölçülerle gövde parçası kurulamaz: %s;No housing part can be built with these sizes: %s
+housingfea_no_part_action;%s, %s ya da %s değerini değiştir.;Change %s, %s or %s.
+housingfea_cadpart_action;"%s: yuvayı küçült ya da kaydır; ya da %s: büyütün.";"%s: make the seat smaller or move it; or %s: increase it."
+housingfea_mesh_msg;Sonlu eleman modeli kurulamadı (%s).;The finite element model could not be built (%s).
+housingfea_mesh_action;%s: azalt ya da birbirine değen çemberleri ayır (%s, %s).;%s: decrease it, or part the circles that touch each other (%s, %s).
+housingfea_fine_msg;%s mm’lik eleman bu gövdede çok uzun sürer: %s mm alındı.;Elements of %s mm would take very long on this housing: %s mm is taken.
+housingfea_fine_action;%s: en az %s mm gir.;%s: enter at least %s mm.
+housingfea_convergence_msg;Ağ yakınsamadı: %s ve %s mm elemanlı iki ağ %%%s farklı, sınır %%%s.;The mesh has not converged: the two meshes with elements of %s and %s mm differ by %s %%, the limit is %s %%.
+housingfea_unread_msg;Burunda, kaburgaların arasındaki %s yerde gerilme okunamıyor (toplam %s yer). Kaburgalar birbirine çok yakın duruyor ya da elemanlar çok büyük kalıyor. En büyük gerilme orada olabilir, bu yüzden emniyet katsayısı verilmez.;On the nose the stress cannot be read at %s places between the ribs (of %s). The ribs stand too close together, or the elements are too large. The largest stress may lie there, so no safety factor is given.
+housingfea_unread_action;Önce “%s” değerini küçült. Yetmezse “%s” değerini küçült.;First decrease “%s”. If that is not enough, decrease “%s”.
+housingfea_convergence_action;%s: azalt, %s mm dene.;%s: decrease it, try %s mm.
+housingfea_tilt_msg;Gövde yüzünden %s ile %s arasındaki dişler %s µm eğik çalışır. Yük dişin bir ucuna toplanır (KHβ,g = %s). Boyutlandırma bütün sapmalar için KHβ = %s almıştı.;Because of the housing the teeth between %s and %s run %s µm askew. The load gathers at one end of the tooth (KHβ,g = %s). The sizing took KHβ = %s for all deviations together.
+housingfea_tilt_friction;Bombeli kamalı bağlantı olmasaydı eğiklik %s µm olurdu. Kalan eğiklik, yüklü bağlantının sürtünmesinden gelir.;Without the crowned spline it would be %s µm. What is left comes from the friction of the loaded spline.
+housingfea_tilt_stuck;Bombeli kamalı bağlantı bu eğikliği azaltmaz, onsuz da %s µm olurdu. Yüklü bağlantının sürtünmesi, dişlerin düzeltici kuvvetinden büyüktür. Bu yüzden bağlantı neredeyse hiç kaymaz.;The crowned spline does not reduce this tilt, without it it would be %s µm as well. The friction of the loaded spline is stronger than the force with which the teeth straighten the gear. So the spline hardly slides.
+housingfea_tilt_offset;Rijit bağlı bir milde eğiklik %s µm olurdu. Burada daha büyük, çünkü mil halka dişliye göre yana kayıyor ve kısa kaplin aralarında eğik duruyor.;On a rigidly fixed shaft it would be %s µm. Here it is larger, because the shaft moves sideways against the ring gear and the short coupling stands askew between them.
+housingfea_tilt_crown_carries;Planet dişlerine %s µm bombe verilince dişler bu yükü taşır. Çukurlaşma emniyet katsayısı %s olur, en az %s gerekir. Diş dibi eğilme emniyet katsayısı %s olur, en az %s gerekir. Yük dağılımı boyutlandırmada alınandan kötüdür, tasarım yine de yeterlidir.;With a crown of %s µm on the planet teeth the teeth carry this load. The pitting safety factor becomes %s, at least %s is needed. The tooth root bending safety factor becomes %s, at least %s is needed. The load distribution is worse than the sizing assumed, but the design still holds.
+housingfea_tilt_crown_fails;Planet dişlerine %s µm bombe verilse de dişler bu yükü taşımaz. Çukurlaşma emniyet katsayısı %s olur, en az %s gerekir. Diş dibi eğilme emniyet katsayısı %s olur, en az %s gerekir.;Even with a crown of %s µm on the planet teeth the teeth do not carry this load. The pitting safety factor becomes %s, at least %s is needed. The tooth root bending safety factor becomes %s, at least %s is needed.
+housingfea_tilt_bare_fails;Dişler düzeltilmezse bu yükü taşımaz. Çukurlaşma emniyet katsayısı %s olur, en az %s gerekir. Diş dibi eğilme emniyet katsayısı %s olur, en az %s gerekir.;Without a correction the teeth do not carry this load. The pitting safety factor becomes %s, at least %s is needed. The tooth root bending safety factor becomes %s, at least %s is needed.
+housingfea_tilt_action_ring;Önce planet dişlerine %s µm bombe ver, KHβ,g o zaman %s olur. Helis düzeltmesi burada işe yaramaz, çünkü planetler dönerken eğikliğin yönü değişir.;First give the planet teeth a crown of %s µm, KHβ,g is then %s. A helix correction does not help here, because the direction of the tilt changes as the planets go round.
+housingfea_tilt_action_pair;Önce dişleri düzelt. %s µm helis düzeltmesi bu yükteki eğikliği karşılar. Yük yön değiştirebiliyorsa bunun yerine %s µm bombe ver, KHβ,g o zaman %s olur.;First correct the teeth. A helix correction of %s µm balances the tilt at this load. If the load can change its direction, give the teeth a crown of %s µm instead, KHβ,g is then %s.
+housingfea_tilt_enough;Bu yeterlidir, başka bir değişiklik gerekmez.;This is enough, no other change is needed.
+housingfea_tilt_enough_helix;Helis düzeltmesi yeterlidir, başka bir değişiklik gerekmez.;The helix correction is enough, no other change is needed.
+housingfea_tilt_width;Bu yetmez. Yeterli olan en küçük değişiklik daha geniş diştir: %s mm (şimdi %s mm).;This is not enough. The smallest change that is enough is a wider tooth: %s mm (now %s mm).
+housingfea_tilt_less;Bu yetmez. Dişlerin dayanması için eğikliğin en çok %s µm olması gerekir.;This is not enough. For the teeth to hold, the tilt may be %s µm at most.
+housingfea_tilt_align;Daha sert bir gövde tek başına bunu sağlayamaz. “Gövde ve planetler” sayfasında “Gövdeyi boyutlandır” düğmesine bas. Sayfa, planetleri dik tutan en hafif kaplini ve pimi bulur.;A stiffer housing alone does not get there. Press “Size the housing” on the page “Housing and planets”. The page finds the lightest coupling and pin that keep the planets upright.
+housingfea_slope_msg;%s ile %s arasındaki dişler %s mrad eğik çalışır. NASA, normal çalışmada %s mrad eğimi uygun görür (CR-168114, cilt II, s. 96). Bu bir bilgidir, dişlerin dayanıp dayanmadığını emniyet katsayıları söyler.;The teeth between %s and %s run with a slope of %s mrad. NASA accepts %s mrad in normal operation (CR-168114, vol. II, p. 96). This is for information, the safety factors say whether the teeth hold.
+housingfea_slope_action;Eğimi azaltmak istersen gövdeye kaburga ekle ya da “Gövde ve planetler” sayfasına bak.;To make the slope smaller, add ribs to the housing or look at the page “Housing and planets”.
+housingfea_tilt_ribs;Sonra burna kaburga ekle (“%s”).;Then add ribs to the nose (“%s”).
+housingfea_tilt_more_ribs;Sonra gövdeyi sertleştir: önce kaburgaları (“%s”), sonra duvarı (“%s”) artır.;Then stiffen the housing: first increase the ribs (“%s”), then the wall (“%s”).
+housingfea_tilt_span;Bu da yetmezse pervane milinin rulmanlarını birbirinden uzaklaştır.;If this is not enough either, move the bearings of the propeller shaft further apart.
+housingfea_coupling_tilt_msg;Bombeli kamalı bağlantı %s mrad eğilmek zorunda kalıyor, en çok %s mrad eğilebilir. Daha büyük bir eğiklikte yük bağlantının dişlerinin ucuna toplanır ve dişler çabuk aşınır.;The crowned spline has to tilt by %s mrad and may tilt by %s mrad at most. With a larger tilt the load gathers at the ends of the spline teeth and they wear quickly.
+housingfea_coupling_tilt_action;Gövdeyi sertleştir: önce burna kaburga ekle ya da kaburgaları uzat, sonra duvarı kalınlaştır.;Stiffen the housing: first add ribs to the nose or make them longer, then make the wall thicker.
+housingfea_joint_missing_msg;“%s” boş. Bu değer olmadan bombeli kamalı bağlantının eğikliği ve kavramaların yükü hesaplanamaz.;“%s” is empty. Without this value the tilt of the crowned spline and the load on the meshes cannot be calculated.
+housingfea_joint_missing_action;“%s” değerini gir ya da “%s” için “Rijit bağlı” seç.;Enter “%s”, or choose “Fixed rigidly” for “%s”.
+housingfea_joint_order_msg;Kaplinin taşıyıcıdaki kamalı bağlantısı %s mm’de, mildeki %s mm’de duruyor. Mildeki daha önde olmalı.;The spline of the coupling in the carrier stands at %s mm, that on the shaft at %s mm. The one on the shaft must stand further forward.
+housingfea_joint_order_action;“%s” değerini büyüt.;Increase “%s”.
+housingfea_yield_msg;Döküm en ince çıkarsa gerilme %s MPa olur. Yeri: %s. Akmaya karşı emniyet %s, istenen %s.;Where the casting comes out thinnest the stress is %s MPa. Its place: %s. The safety against yielding is %s, asked for is %s.
+housingfea_yield_action;“%s” değerini yaklaşık %s mm yap ve yeniden hesapla. Uyarı sürerse ya da başka bir bölgeyi gösterirse aynı adımı yeniden uygula. “Gövdeyi boyutlandır” düğmesi en hafif tasarımı kendisi arar.;Set “%s” to about %s mm and calculate again. If the warning stays or names another zone, repeat this step. The button “Size the housing” looks for the lightest design itself.
+housingfea_rupture_msg;Döküm en ince çıkarsa gerilme %s MPa olur. Yeri: %s. Yükün 1,5 katında kırılmaya karşı emniyet %s, istenen %s.;Where the casting comes out thinnest the stress is %s MPa. Its place: %s. The safety against breaking at 1.5 times the load is %s, asked for is %s.
+housingfea_rupture_action;“%s” değerini yaklaşık %s mm yap ve yeniden hesapla. Uyarı sürerse ya da başka bir bölgeyi gösterirse aynı adımı yeniden uygula. “Gövdeyi boyutlandır” düğmesi en hafif tasarımı kendisi arar.;Set “%s” to about %s mm and calculate again. If the warning stays or names another zone, repeat this step. The button “Size the housing” looks for the lightest design itself.
+housingfea_fatigue_msg;Döküm en ince çıkarsa gerilme %s MPa olur. Yeri: %s. Yorulmaya karşı emniyet %s, istenen %s.;Where the casting comes out thinnest the stress is %s MPa. Its place: %s. The safety against fatigue is %s, asked for is %s.
+housingfea_fatigue_action;“%s” değerini yaklaşık %s mm yap ve yeniden hesapla. Uyarı sürerse ya da başka bir bölgeyi gösterirse aynı adımı yeniden uygula. “Gövdeyi boyutlandır” düğmesi en hafif tasarımı kendisi arar.;Set “%s” to about %s mm and calculate again. If the warning stays or names another zone, repeat this step. The button “Size the housing” looks for the lightest design itself.
+housingfea_resonance_msg;"%s. doğal frekans %s Hz. Uyarı: %s, %s Hz. Aralarında %%%s fark var, en az %%%s isteniyor. Sonuç kesin değil: hesap gövdenin bağlantısını rijit sayar (%s). Daha yumuşak bir bağlantıda frekans düşer. Gövdenin gerçekte ne kadar titreyeceğini yalnız motor testi gösterir. Testte izin verilen en büyük titreşime dayanıp dayanmadığını “Tam denetim” sayfasındaki ayrıntılı kontrol söyler.";"Natural frequency %s is %s Hz. Excitation: %s, %s Hz. They are %s %% apart, asked for are %s %%. The result is not certain: the calculation takes the support of the housing as rigid (%s). On a softer one the frequency falls. Only the engine test shows how far the housing really vibrates. The detailed check on the page “Full check” says whether it stands the largest vibration that test allows."
+housingfea_resonance_action;Duvarı yalnız bunun için kalınlaştırma. Motorun gerçek bağlantısı belli olunca yeniden hesapla.;Do not make the wall thicker for this alone. Calculate again when the real mount of the engine is known.
+housingfea_large_msg;En büyük yer değiştirme %s mm, %s mm’lik duvarın yarısından fazla: ince bir duvar bu kadar eğilince katılaşır, doğrusal hesap onu fazla yumuşak gösterir.;The largest displacement is %s mm, more than half of the %s mm wall: a thin wall gets stiffer when it bends this far, the linear calculation shows it too soft.
+housingfea_large_action;Duvarı kaburgayla sertleştir. Yetmezse “%s” değerini artır.;Stiffen the wall with ribs. If this is not enough, increase “%s”.
+housingfea_support_msg;Sonuçlar varsayılan bağlantıya dayanır. “%s” yerine “%s” alınınca kaba ağda ilk doğal frekans %s Hz, en yumuşak yuvanın rijitliği %s N/µm olur (%s).;The results rest on the assumed support. With “%s” replaced by “%s” the first natural frequency goes from %s Hz and the stiffness of the softest seat from %s N/µm on the coarse mesh (%s).
+housingfea_support_tilt;En büyük kavrama eğikliği %s µm.;Largest mesh misalignment %s µm.
+housingfea_support_action;"%s: motorun bağlantısına yakın olanı seç; büyük bir fark varsa sonucu yalnız karşılaştırma için kullanın.";"%s: choose the one closer to the mount of the engine; where the difference is large use the result for comparison only."
+housingfea_set_rated;%s gövdesi, %%100 yük;Housing of %s, 100 %% load
+housingfea_set_limit;%s gövdesi, limit yük;Housing of %s, limit load
+housingfea_set_rated_reversed;%s gövdesi, %%100 yük, pervane momenti ters yönde;Housing of %s, 100 %% load, propeller moment reversed
+housingfea_set_limit_reversed;%s gövdesi, limit yük, pervane momenti ters yönde;Housing of %s, limit load, propeller moment reversed
+housingfea_fig_load_title;Yük altında gövdenin yarısı, yer değiştirme %s kat büyütülmüş;One half of the housing under its loads, displacements enlarged %s times
+housingfea_fig_load_scale;von Mises gerilmesi [MPa];von Mises stress [MPa]
+housingfea_fig_mode_title;İlk doğal titreşimde gövdenin yarısı, %s Hz;One half of the housing in its first natural vibration, %s Hz
+housingfea_fig_mode_scale;Yer değiştirme, en büyüğü 1;Displacement, the largest is 1
+housingfea_fig_freq_title;Doğal frekanslar ve uyarılar;Natural frequencies and excitations
+housingfea_fig_freq_mesh;Kavrama frekansı;Meshing frequency
+housingfea_fig_freq_x;Doğal frekansın numarası;Number of the natural frequency
+housingfea_fig_freq_y;Frekans [Hz];Frequency [Hz]

@@ -1,0 +1,46 @@
+id;tr;en
+near_title;Pratikte eşit tasarımlar;Designs that are practically equal
+near_lead;Tablo, en hafifinden en çok %%%s ağır olan %s tasarımı gösterir. Kütle hesabı bu kadar küçük bir farkı ayırt edemez. Bu yüzden seçimi verim, rulman ömrü, parça sayısı ve yük payı belirler.;Within %s %% of the mass of the lightest one, the table shows %s designs. The mass calculation cannot tell such a small difference. So the efficiency, the bearing life, the number of parts and the load reserve decide.
+near_one;Çizilip tartılan tasarımlar içinde en hafifinden en çok %%%s ağır olan başka biri yok.;Of the designs that were drawn and weighed, no other one is at most %s %% heavier than the lightest.
+near_only;Kütlece yakın olup istenen rulman ömrüne ulaşan başka bir tasarım yok.;No other design of nearly equal mass reaches the required bearing life.
+near_asked;İstenen rulman ömrü: %s saat;Required bearing life: %s hours
+near_short_planet;Planet rulmanı istenen ömre ulaşmayan %s tasarım burada gösterilmiyor.;Designs left out because a planet bearing does not reach the required life: %s.
+near_short_place;Bir mil yatağına katalogda uygun rulman bulunmayan %s tasarım burada gösterilmiyor.;Designs left out because the catalogue has no suitable bearing for one place on a shaft: %s.
+near_short_shown;Gösterilen tasarımın kendisi istenen rulman ömrüne ulaşmıyor.;The design shown does not reach the required bearing life itself.
+near_mark_edge;ömür sınırda;life borderline
+near_mark_short;ömür yetersiz;life too short
+near_more;Sınırın içinde tartılmış %s tasarım daha var. Tablo önce her düzenin ve planet sayısının en hafifini gösterir.;There are %s more weighed designs within the limit. The table shows the lightest design of each arrangement and planet count first.
+near_open;Arama, bu sınırın içinde kalabilecek %s tasarım daha gördü. Onları çizip tartmadığı için koşulları sağlayıp sağlamadıkları bilinmiyor.;The search saw %s more designs that may lie within this limit. It did not draw and weigh them, so it is not known whether they meet the conditions.
+near_basis;Kütle, çizilen parçaların kütlesidir. Kütle, verim, parça sayısı ve yük payı işletme sıcaklıkları olmadan hesaplanır. Bütün satırlar aynı yolla hesaplandığı için birbiriyle karşılaştırılabilir.;The mass is that of the drawn parts. The mass, the efficiency, the number of parts and the load reserve are calculated without the running temperatures. All rows are calculated in the same way, so they can be compared.
+near_settled;Gösterilen tasarımın kütlesi işletme sıcaklıklarıyla %s kg oldu. Diğer sayfalar tasarımın bu son hâlini gösterir.;With its running temperatures, the mass of the design shown became %s kg. The other pages show this final state of the design.
+near_others;Diğer tasarımlar da sıcaklıklarıyla ağırlaşabilir ya da bir koşulu sağlamayabilir.;The other designs may also get heavier with their temperatures, or fail a condition.
+near_outside;Gösterilen tasarım bu sınırın dışında. En hafif tasarımdan %%%s ağır.;The design shown is outside this limit. It is %s %% heavier than the lightest one.
+near_moved;İşletme sıcaklıkları hesaba katılınca uygulama gösterilen tasarıma geçti. Tablodaki daha hafif bir tasarım ağırlaştı ya da bir koşulu sağlamadı.;When the running temperatures were included, the app moved to the design shown. A lighter design of the table got heavier or failed a condition.
+near_left;İşletme sıcaklıkları hesaba katılınca %s tasarımının kütlesi %s kg oldu. Uygulama bu yüzden gösterilen tasarıma geçti.;With the running temperatures, the mass of the design %s became %s kg. So the app moved to the design shown.
+near_life_note;Rulman ömrü, istenen ömre ulaşan en hafif katalog rulmanıyla hesaplanır. Milin çapına uyan böyle bir rulman yoksa mil kalınlaştırılır. Planet rulmanlarını uygulama kendisi boyutlandırır.;The bearing life is calculated with the lightest catalogue bearing that reaches the required life. If there is none for the diameter of the shaft, the shaft is made thicker. The app sizes the planet bearings itself.
+near_warm;Ömürler işletme sıcaklıklarıyla hesaplanır. Bu sıcaklıklar gösterilen tasarım için tam hesaptan, diğerleri için kısa bir tahminden gelir.;The lives are calculated with the running temperatures. These come from the full calculation for the design shown, and from a short estimate for the others.
+near_edge;“Ömür sınırda” notu, ömrün istenen değere tahminin hatası kadar yakın olduğunu söyler. Kesin sonucu o tasarımın tam hesabı verir.;The note “life borderline” says that the life is as near to the required one as the error of the estimate. The full calculation of that design gives the final result.
+near_margin_note;Yük payı, tork kaç katına çıkınca ilk dişli ya da planet rulmanı kontrolünün sınırına geldiğini söyler.;The load reserve says at how many times the torque the first check of a gear or a planet bearing reaches its limit.
+near_choose_note;Bir tasarımı seçersen uygulama onu işletme sıcaklıklarıyla hesaplar. Bütün sayfalar, resimler ve raporlar o tasarıma geçer. Sağlanmayan bir koşul varsa Tam denetim sayfası bunu söyler.;If you choose a design, the app calculates it with its running temperatures. All pages, pictures and reports move to that design. If it fails a condition, the page Full check says so.
+near_shown;Gösterilen;Shown
+near_hot_mass;sıcaklıklarla %s;with temperatures %s
+near_choose;Seç;Choose
+near_col_teeth;Diş sayıları;Tooth counts
+near_col_modules;Modül;Module
+near_col_pct;En hafiften fark [%];Above the lightest [%]
+near_col_life;En kısa rulman ömrü [h];Shortest bearing life [h]
+near_col_parts;Parça sayısı;Number of parts
+near_col_margin;Yük payı [kat];Load reserve [times]
+near_col_life_of;En kısa ömürlü rulman;Bearing with the shortest life
+near_col_margin_of;Yük payını belirleyen kontrol;Check that sets the load reserve
+near_table_of;Ömrü ve yük payını belirleyenler;What sets the life and the load reserve
+near_gap;%s: %s Bu, %s için geçerli.;%s: %s This applies to %s.
+near_progress;Kütlesi yakın tasarımlar karşılaştırılıyor: %d. tasarım…;Comparing the designs of nearly equal mass: design %d…
+near_wait;Tablo hesaplanıyor. Bu birkaç saniye sürer.;The table is being calculated. This takes a few seconds.
+near_no_design;Gösterilecek bir tasarım yok.;There is no design to show.
+near_not_kept;Yakın kütleli tasarımların listesi bu sonuçta yok. Yeni bir “Hesapla” listeyi oluşturur.;This result has no list of the designs of nearly equal mass. A new “Calculate” makes the list.
+near_not_weighed;Arama bu sonuçta hiçbir tasarımı çizip tartmadı. Bu yüzden yakın kütleli tasarımlar karşılaştırılamıyor.;In this result, the search drew and weighed no design. So designs of nearly equal mass cannot be compared.
+near_not_calculated;Uygulama bu değeri hesaplayamadı.;The app could not calculate this value.
+near_life_open;“%s” için katalogda uyan bir rulman yok.;The catalogue has no bearing that fits the place “%s”.
+near_life_none;Bu tasarımda yorulma ömrü olan bir rulman yok.;This design has no bearing with a fatigue life.
+near_parts_undrawn;Bu tasarımın parçaları çizilemedi.;The parts of this design could not be drawn.

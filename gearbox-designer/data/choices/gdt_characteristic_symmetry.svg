@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.h1{stroke:none;fill:url(#h1)}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}.thintip{fill:#5b6675;stroke:none}.sign{fill:none;stroke:#1d2733;stroke-width:1.8}.frame{fill:#fff;stroke:#1d2733;stroke-width:1}.zone{fill:#9cc3ef;fill-opacity:.62;stroke:#1b5ca8;stroke-width:1.1}.real{fill:none;stroke:#1d2733;stroke-width:1.7}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="cut" d="M54 14H86V56H122V14H154V80H54Z"/>
+<path class="h1" d="M54 14H86V56H122V14H154V80H54Z"/>
+<rect class="zone" x="99" y="8" width="10" height="58"/>
+<path class="axis" d="M104 2L104 98"/>
+<path class="real" d="M106.26 9.97L106.03 10.85L105.85 11.75L105.73 12.64L105.67 13.55L105.66 14.45L105.67 15.36L105.68 16.27L105.68 17.18L105.64 18.08L105.57 18.98L105.45 19.88L105.29 20.77L105.12 21.66L104.95 22.55L104.8 23.45L104.68 24.35L104.63 25.25L104.64 26.16L104.7 27.07L104.82 27.99L104.97 28.91L105.13 29.83L105.27 30.75L105.38 31.67L105.42 32.58L105.39 33.49L105.29 34.39L105.12 35.28L104.89 36.17L104.63 37.05L104.36 37.93L104.1 38.82L103.87 39.7L103.69 40.59L103.56 41.49L103.48 42.39L103.43 43.29L103.4 44.2L103.36 45.1L103.31 46L103.22 46.9L103.08 47.8L102.9 48.69L102.67 49.58L102.42 50.46L102.17 51.34L101.93 52.23L101.73 53.12L101.59 54.01L101.52 54.92L101.53 55.82L101.6 56.74L101.73 57.66L101.89 58.58L102.05 59.5L102.2 60.42L102.3 61.34L102.35 62.25L102.34 63.16L102.26 64.06"/>
+<path class="thin" d="M54 80L54 96"/>
+<path class="thin" d="M154 80L154 96"/>
+<path class="thin" d="M79 92L58 92"/>
+<path class="thintip" d="M54 92L59 89.6L59 94.4Z"/>
+<path class="thin" d="M79 92L100 92"/>
+<path class="thintip" d="M104 92L99 94.4L99 89.6Z"/>
+<path class="thin" d="M129 92L108 92"/>
+<path class="thintip" d="M104 92L109 89.6L109 94.4Z"/>
+<path class="thin" d="M129 92L150 92"/>
+<path class="thintip" d="M154 92L149 94.4L149 89.6Z"/>
+<rect class="frame" x="4" y="32" width="36" height="36"/>
+<path class="sign" d="M10 50L34 50"/>
+<path class="sign" d="M15 44L29 44"/>
+<path class="sign" d="M15 56L29 56"/>
+</svg>

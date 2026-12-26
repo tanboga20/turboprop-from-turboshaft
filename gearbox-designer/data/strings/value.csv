@@ -1,0 +1,5 @@
+id;tr;en
+value_cause_zero_load;yük yok;no load
+value_cause_unbounded;sınırsız;unbounded
+value_reason_zero_load;Yük girilmediği için kontrol edilecek bir şey yok. Yüksüz bir parçanın emniyet katsayısı ve ömrü sınırsızdır, gerilmesi ve basıncı sıfırdır.;There is no load, so there is nothing to check. A part without load has an unbounded safety factor and life, and zero stress and pressure.
+value_reason_unbounded;Değer sınırsız çıktı (∞), bu yüzden sınırla karşılaştırılamaz.;The value came out unbounded (∞), so it cannot be compared with the limit.

@@ -1,0 +1,8 @@
+id;version;part_kind;surface_type;d_over;d_upto;grade;condition;Ra_um;process_tr;process_en;source_tr;source_en;source_url;read_date
+fx_ra_journal_5;1.0;;bearing_seat_shaft;;80;IT5;;0.4;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_ra_journal_6;1.0;;bearing_seat_shaft;;80;IT6;;0.8;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_ra_journal_large;1.0;;bearing_seat_shaft;80;500;IT6;;1.6;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_ra_seat;1.0;housing;bearing_seat_housing;;500;IT6;;0.8;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_ra_race;1.0;;raceway;;;;rolling;0.2;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_ra_teeth;1.0;;gear_teeth;;;;;0.4;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22
+fx_ra_joint;1.0;housing;joint_face;;;;;1.6;taşlama;grinding;uygulamanın varsayımı: test için;app assumption: for the test;https://example.org/rule;2026-12-22

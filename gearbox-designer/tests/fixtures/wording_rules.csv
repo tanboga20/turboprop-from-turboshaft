@@ -1,0 +1,34 @@
+rule;lang;text;pattern;meaning
+D3;tr;lower;(r|yor|d[ıiuü]|t[ıiuü]|m[ıiuü]ş|m[ae]l[ıi]|s[ıiuü]n|m[ae]z|var|yok|değil|ait|[ae]c[ae]k|[dt][ae]|{<}(gir|seç|artır|azalt|küçült|büyüt|düşür|yükselt|bas|yaz|kullan|bak|sil|et|yap|aç|değiştir|ver|ekle|kaydet|oku|bırak|al|dene|düzelt|yükle|indir|tıkla|dön|say|koy|çiz|hesapla|ölç|belirle|karşılaştır|sor|iste|geç|kapat|uygula|ayarla|gider|tut|ada|taşı|böl|topla|incele|bekle|bul|çık|kur|işaretle|kalınlaştır|incelt|kısalt|uzat|hafiflet|sürdür|başla|dur|gel|kat|çevir|doğrula|dağıt|say)|{<}m[ıiuü])$;the last word of a sentence of more than six words is a finite verb or the particle of a question
+D4siz;tr;lower;{<}(siz|size|sizi|sizin|sizden){>}|[aeıioöuü]n[ıiuü]z([ıiuü]|[ıiuü]n|[ae]|d[ae]|d[ae]n|l[ae])?{>}(?<!{<}deniz)(?<!{<}henüz);"a form of ""siz"""
+D4siz;tr;lower;{<}(girin|seçin|basın|artırın|azaltın|küçültün|büyütün|düşürün|yükseltin|yazın|kullanın|bakın|açın|değiştirin|verin|ekleyin|kaydedin|okuyun|bırakın|deneyin|düzeltin|yükleyin|indirin|tıklayın|dönün|hesaplayın|ölçün|belirleyin|karşılaştırın|isteyin|geçin|kapatın|edin|yapın|denetleyin|giderin|çalıştırın|getirin|ayarlayın|uygulayın|koyun|sayın|tutun|planlayın|silin|adlandırın|taşıyın|bölün|toplayın|inceleyin|bekleyin|işaretleyin|kalınlaştırın|inceltin|kısaltın|uzatın){>};"an imperative of ""siz"""
+D4sen;tr;lower;{<}(sen|senin|sana|seni|senden){>}|(rs[ıiuü]n|yorsun|m[ae]l[ıi]s[ıi]n|c[ae]ks[ıi]n){>};the reader is addressed
+D4sen;en;lower;{<}(you|your|yours){>};the reader is addressed
+D4short;en;lower;{<}(do|does|is|are|was|were|has|have|had|can|could|would|should|must|wo|did)n['’]t{>}|{<}(it|that|there|what|let)['’]s{>}|{<}(you|we|they)['’](re|ll|ve){>}|{<}can['’]t{>};a short form
+D8;;raw;{<}gbd\.|{<}rgb_|\.m(:\d|{>})|{<}commit{>}|{<}iz: |parametre: |{<}Faz \d|{<}Phase \d|adım 2\.\d|{<}TC\d+|{<}LD-\d+|turboprop-from-;an inner name of the app
+D7not;tr;;{<}[Tt]am denetim;the name of a page (full check), chosen by the owner of the app
+label;;id;\s(case|limit)$;a column that names the load case or the limit of a criterion
+D9;;raw;(Tablo|Table|Madde|Clause|PDF s\.|PDF p\.|(?<![A-Za-z\d])[sp]\.|bölüm|chapter|denklem|equation|Şekil|Figure) ?\d;a place in a document outside the parentheses or the source line at the end
+D10;tr;lower;{<}(gir|seç|artır|azalt|küçült|büyüt|düşür|yükselt|bas|yaz|kullan|bak|sil|et|yap|aç|değiştir|ver|ekle|kaydet|oku|bırak|al|dene|düzelt|yükle|indir|tıkla|dön|say|koy|çiz|hesapla|ölç|belirle|karşılaştır|sor|iste|geç|kapat|uygula|ayarla|gider|tut|ada|taşı|böl|topla|incele|bekle|bul|çık|kur|işaretle|kalınlaştır|incelt|kısalt|uzat|hafiflet|sürdür|başla|dur|kontrol et|gel|çevir|doğrula){>}|gerekmez|gerek yok|(m[ae]l[ıi]|[ae]bilirsin){>};a remedy says what to do
+D10;en;lower;{<}(raise|reduce|lower|increase|decrease|enter|choose|use|check|set|press|add|remove|take|make|move|shorten|lengthen|change|give|open|select|turn|compare|read|try|wait|save|start|keep|correct|calculate|ask|see){>}|do not need|nothing to do;a remedy says what to do
+D10;en;lower;^what to do\? %s$;the remedy itself is put in for %s and is checked in its own row
+D12;tr;raw;%[\d.]*[sdfg]['’][a-zçğıöşü];a case ending after a filled-in part
+D3;tr;lower;({<}(ara|sök|it|sık|presle|sakla|taşlat|çek|izle|tak|doldur|boşalt|temizle|yıka|çarp)|{<}(dokun|yap|çalıştır)ma|{<}(ver|güven)me)$;"imperatives of the workshop and the forms of ""do not"""
+D3;tr;lower;{<}(kopyala|bağla|başlat|cıvatala|yenile|hesaplat|daralt)$;more imperatives: copy, fix to, start, bolt, renew, have calculated, narrow
+D10;en;lower;{<}(write|delete|leave){>};more imperatives of a remedy
+source;;id;\ssource$;a column with the sources of a table
+label;;id;\s(tools|when)$;a column that lists the tools of a step or says when a job is due
+label;;id;^[a-z]+_(row|r)_|_cov_\d+_item$;the name of a result or of an item of the scope
+D7not;tr;;{<}[Kk]anat açıklığı;the span of a wing
+D7not;tr;;[Mm]ukavemet moment;the section modulus, which has no other name
+D7not;tr;;{<}lokma takımı{>};a set of sockets
+D7not;tr;;{<}[İi]niş takım;the landing gear of an aircraft
+D7not;tr;^data/(strings/maint|maintenance/);{<}çalıştırma{>};in the texts on maintenance: do not run the engine
+D7not;tr;;{<}(n_offset|offset_min){>};names of rows of the selection table
+D7not;tr;;Araçlar > Seçenekler;a menu of CATIA
+D7not;tr;;Windows Güvenliği;the name of a program of Windows
+D7not;tr;;{<}layout\.offset;the id of a step, for which the page shows its number
+D7not;en;;Tools > Options;a menu of CATIA
+D7not;en;^data/(strings/maint|maintenance/|strings/tools\.csv:tool_production_maintenance);{<}[Tt]ools?{>};in the texts on maintenance a tool is a wrench
+D7not;en;;{<}[Tt]he run-out{>};the run-out of a turning part, not a run
+D7not;tr;^data/(strings/prod|production/);{<}[Kk]abul ölçütü;the measure by which a part is accepted, not an assumption

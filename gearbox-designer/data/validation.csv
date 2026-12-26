@@ -1,0 +1,58 @@
+example;arch;run;stage;quantity;published;app;unit;deviation_pct;pass;source;source_en
+pt6a_1971;M2;free;;rank;;1;–;;1;Düzen de pervane ekseni de serbest bırakıldı. Gerçek düzen M2, 1. sırada çıktı. Sıralanan düzen sayısı: 3.;Both the arrangement and the propeller axis were left free. The real arrangement M2 came out as number 1. Arrangements ranked: 3.
+pt6a_1971;M2;free;;n_ranked;;3;–;;;Sıralanan düzenler, sırasıyla: M2, M1, M3;Arrangements ranked, in order: M2, M1, M3
+pt6a_1971;M2;free;;verdict;;;–;;1;Gerçek düzen M2 ilk iki sırada çıktı.;The real arrangement M2 came out in the first two places.
+pt6a_1971;M2;forced;1;ratio;5.333333333;4.764705882;–;-10.6617647;0;1 + z_r/z_s, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);1 + z_r/z_s, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;1;planets;3;3;–;0;1;"SAE 710433, PDF s. 2 (metin: üç planet; düzen ilk tasarımdan beri az değişti)";"SAE 710433, PDF p. 2 (text: three planets; the arrangement has changed little since the first design)"
+pt6a_1971;M2;forced;1;z_s;27;34;–;25.92592593;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;1;z_p;45;47;–;4.444444444;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;1;z_r;117;128;–;9.401709402;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;1;module;1.322916667;1.25;mm;-5.511811047;;25,4/çap adımı 19,2, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);25.4/diametral pitch 19.2, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;1;face_width;29.718;43;mm;44.69345178;;1,170 in, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);1.170 in, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;1;helix_angle;0;0;°;;;SAE 710433, PDF s. 5 (metin: düz dişli imalatı);SAE 710433, PDF p. 5 (text: spur gear manufacture)
+pt6a_1971;M2;forced;1;pressure_angle;22.5;20;°;-11.11111111;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;ratio;2.826086957;3.157894737;–;11.74089067;0;1 + z_r/z_s, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);1 + z_r/z_s, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;planets;5;5;–;0;1;"SAE 710433, PDF s. 3 (metin: beş planet; düzen ilk tasarımdan beri az değişti)";"SAE 710433, PDF p. 3 (text: five planets; the arrangement has changed little since the first design)"
+pt6a_1971;M2;forced;2;z_s;46;57;–;23.91304348;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;z_p;19;33;–;73.68421053;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;z_r;84;123;–;46.42857143;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;module;2.54;1.5;mm;-40.94488189;;25,4/çap adımı 10, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);25.4/diametral pitch 10, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;face_width;22.606;50;mm;121.1802176;;0,890 in, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);0.890 in, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;2;helix_angle;0;0;°;;;SAE 710433, PDF s. 5 (metin: düz dişli imalatı);SAE 710433, PDF p. 5 (text: spur gear manufacture)
+pt6a_1971;M2;forced;2;pressure_angle;25;20;°;-20;;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;;ratio_total;15.07246377;15.04643963;–;-0.1726601697;;(1 + 117/27)(1 + 84/46), SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);(1 + 117/27)(1 + 84/46), SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;forced;;prop_shaft_d;;55;mm;;;yayımlanmış değer yok;no published value
+pt6a_1971;M2;forced;;verdict;;;–;;0;Uygun çıkmayan değerler: Kademe oranı (1. kademe), Kademe oranı (2. kademe).;Values that did not pass: Stage ratio (stage 1), Stage ratio (stage 2).
+t56_a1;M1;free;;rank;;1;–;;1;Düzen de pervane ekseni de serbest bırakıldı. Gerçek düzen M1, 1. sırada çıktı. Sıralanan düzen sayısı: 2.;Both the arrangement and the propeller axis were left free. The real arrangement M1 came out as number 1. Arrangements ranked: 2.
+t56_a1;M1;free;;n_ranked;;2;–;;;Sıralanan düzenler, sırasıyla: M1, M3;Arrangements ranked, in order: M1, M3
+t56_a1;M1;free;;verdict;;;–;;1;Gerçek düzen M1 ilk iki sırada çıktı.;The real arrangement M1 came out in the first two places.
+t56_a1;M1;forced;1;ratio;3.125;3.131578947;–;0.2105263158;1;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;M1;forced;1;helix_angle;0;0;°;;;SAE 550075, PDF s. 2 (düz dişli);SAE 550075, PDF p. 2 (spur gears)
+t56_a1;M1;forced;1;module;;3;mm;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;1;pressure_angle;;20;°;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;ratio;4;4;–;0;1;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;M1;forced;2;planets;5;5;–;0;1;"US 2,936,655, PDF s. 3–4: tercih edilen planet sayısı; patent T56'yı anmaz, bağlantı bir çıkarım";"US 2,936,655, PDF p. 3–4: the preferred planet count; the patent does not name the T56, the link is an inference"
+t56_a1;M1;forced;2;z_s;;45;–;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;z_p;;45;–;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;z_r;;135;–;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;module;;3;mm;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;face_width;;81;mm;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;helix_angle;;0;°;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;2;pressure_angle;;20;°;;;yayımlanmış değer yok;no published value
+t56_a1;M1;forced;;ratio_total;12.5;12.52631579;–;0.2105263158;;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;M1;forced;;prop_shaft_d;125;140;mm;12;;NASA TM-87014, PDF s. 19, Tablo I, ve s. 21, Şekil 1: pervane milinin ön makaralı ve bilyalı rulmanlarının deliği. Kutu T56/501’indir, aynı aileden, oranı 13,54;NASA TM-87014, PDF p. 19, Table I, and p. 21, Fig. 1: the bore of the front roller and ball bearings of the propeller shaft. The gearbox is that of the T56/501, of the same family, with the ratio 13.54
+t56_a1;M1;forced;;mass_family;254.918912;287.4049469;kg;12.74367392;;Yayımlanan kütle, aynı aileden başka bir kutunundur: T56-A-14 redüksiyon dişli kutusu. Neleri kapsadığı: Belirtilmemiş. Güç hattında 8 dişli ve 16 rulman vardır. NASA CR-168115 (PDF s. 105, Tablo C-II, o yılların üretimi, 562 lb). Güç olarak tablonun sınıfı alındı (5.000 hp). Devirler tip sertifikasından alındı (FAA TCDS E-282, PDF s. 1).;The published mass is that of another gearbox of the same family: T56-A-14 reduction gearbox. What it includes: Not stated. There are 8 gears and 16 bearings in the power train. NASA CR-168115 (PDF p. 105, Table C-II, production of those years, 562 lb). The class of the table was taken as the power (5,000 hp). The speeds come from the type certificate (FAA TCDS E-282, PDF p. 1).
+t56_a1;M1;forced;;verdict;;;–;;1;Karşılaştırılan her değer uygun. Kademe oranları en çok %10 farklıdır. Planet ve güç yolu sayıları birebir aynıdır.;Every value compared passed. The stage ratios differ by at most 10%. The numbers of planets and power paths are exactly right.
+ct7_9;M3;free;;rank;;2;–;;1;Düzen de pervane ekseni de serbest bırakıldı. Gerçek düzen M3, 2. sırada çıktı. Sıralanan düzen sayısı: 2.;Both the arrangement and the propeller axis were left free. The real arrangement M3 came out as number 2. Arrangements ranked: 2.
+ct7_9;M3;free;;n_ranked;;2;–;;;Sıralanan düzenler, sırasıyla: M1, M3;Arrangements ranked, in order: M1, M3
+ct7_9;M3;free;;verdict;;;–;;1;Gerçek düzen M3 ilk iki sırada çıktı.;The real arrangement M3 came out in the first two places.
+ct7_9;M3;forced;;paths;2;2;–;0;1;"ASME 84-GT-257, PDF s. 6 (CT7-5A/7/7E kutusu); -9'a TCDS üzerinden uygulandı: TCDS bu modellerin PGB verisini aynı 0,06291 oranıyla birlikte verir (EASA TCDS IM.E.010, PDF s. 15)";"ASME 84-GT-257, PDF p. 6 (the gearbox of the CT7-5A/7/7E); applied to the -9 through the TCDS, which gives the PGB data of these models together, with the same ratio 0.06291 (EASA TCDS IM.E.010, PDF p. 15)"
+ct7_9;M3;forced;1;ratio;;3.323529412;–;;;yayımlanmış değer yok;no published value
+ct7_9;M3;forced;1;pressure_angle;;20;°;;;yayımlanmış değer yok;no published value
+ct7_9;M3;forced;2;ratio;;4.794871795;–;;;yayımlanmış değer yok;no published value
+ct7_9;M3;forced;2;pressure_angle;;20;°;;;yayımlanmış değer yok;no published value
+ct7_9;M3;forced;;ratio_total;15.89572405;15.93589744;–;0.2527307707;;1/0,06291, EASA TCDS IM.E.010, PDF s. 15;1/0.06291, EASA TCDS IM.E.010, PDF p. 15
+ct7_9;M3;forced;;prop_shaft_d;;90;mm;;;yayımlanmış değer yok;no published value
+ct7_9;M3;forced;;mass_bound;170.5;144.6481777;kg;;;Yalnız üst sınır. Değer, CT7-9B ile CT7-2A motorlarının kuru kütle farkıdır (365,1 − 194,6 kg). Bu fark dişli kutusunu, aksesuar bağlantılarını, tahrik milini ve ön taşıyıcı yapıyı içerir. EASA TCDS IM.E.010, sayı 10 (s. 10 kuru kütle, s. 13 güç ve devir).;Only an upper bound. The value is the difference of the dry masses of the CT7-9B and the CT7-2A (365.1 − 194.6 kg). It includes the gearbox, the accessory pads, the drive shaft and the front structure. EASA TCDS IM.E.010, Issue 10 (p. 10 dry mass, p. 13 power and speed).
+ct7_9;M3;forced;;verdict;;;–;;0;Yayımlanmış bir kademe oranı yok, bu yüzden karşılaştırma yapılamadı.;No stage ratio has been published, so there was nothing to compare.
+pt6_ts1;M4;partial;;design;;;–;;0;Bu oran aralığındaki 14 diş sayısı bileşiminin hiçbiri bütün kontrolleri geçemedi. Sınıra en yakını 17/28/73 (N = 3): L_nm = 281 h (sınır ≥ 8.000 h);None of the 14 combinations of tooth counts in this ratio range passes every check. The one nearest to its limit is 17/28/73 (N = 3): L_nm = 281 h (limit ≥ 8,000 h)

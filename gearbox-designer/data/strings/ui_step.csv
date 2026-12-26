@@ -1,0 +1,6 @@
+id;tr;en
+ui_step_ok;✓ Tamam;✓ Complete
+ui_step_locked;Kilitli. Önce %d. adımı tamamla.;Locked. Complete step %d first.
+ui_step_missing;Boş kalan girdi sayısı: %s;Inputs still empty: %s
+ui_step_conflict;Çelişen girdi: %s;Input in conflict: %s
+ui_step_unknown;Bir sınır hesaplanamıyor. Önceki adımdaki çelişkiyi gider.;A limit cannot be calculated. Resolve the conflict of the step before.

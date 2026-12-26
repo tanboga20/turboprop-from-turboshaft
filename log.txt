@@ -1,0 +1,37 @@
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 0.86 s
+
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 0.84 s
+Running ToothFeaTest
+.......... .......
+Done ToothFeaTest
+__________
+
+
+@s ToothFeaTest;0.0
+@t ToothFeaTest/testBasics;10.4
+@t ToothFeaTest/testOutlineHoldsTheCriticalSection;0.3
+@t ToothFeaTest/testUndercutToothIsDrawn;0.1
+@t ToothFeaTest/testKnownRatios;1.3
+@t ToothFeaTest/testConverges;0.5
+@t ToothFeaTest/testLoadNextToTheFillet;0.1
+@t ToothFeaTest/testNoFoldedElements;1.0
+@t ToothFeaTest/testStressesFollowTheTorque;0.7
+@t ToothFeaTest/testCoarseMeshIsAFinding;0.9
+@t ToothFeaTest/testWithoutTheToolbox;0.1
+@t ToothFeaTest/testToothThatCannotBeMeshed;2.8
+@t ToothFeaTest/testAStepThatFailsIsAWarning;0.1
+@t ToothFeaTest/testDifferenceAdvice;0.8
+@t ToothFeaTest/testNotchOutsideIsosRelation;0.5
+@t ToothFeaTest/testThinRim;0.1
+@t ToothFeaTest/testStudyMeshes;35.2
+@t ToothFeaTest/testInternalIsRefused;2.5
+@t ToothFeaTest;1.9
+@n ToothFeaTest;17;17
+@@ ToothFeaTest: passed 17 failed 0 incomplete 0 (59 s) MATLAB 2
+@d 116
+@box 23
+
+@m 2 MATLABs 82 s
+@@ total: passed 17 failed 0 incomplete 0

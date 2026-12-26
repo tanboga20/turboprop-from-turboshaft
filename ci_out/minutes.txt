@@ -1,0 +1,3 @@
+machine: AMD EPYC 9V45 96-Core Processor                , 4 cores, 16,379 MB
+11:48:16 free 10,481 MB commit left 14,592 MB | 6732:525MB:4s:52th 7844:2MB:0s:6th | windows 0: 0 MB  s
+11:49:16 free 8,213 MB commit left 11,127 MB | 6732:2,672MB:81s:86th 7800:1,348MB:16s:84th 7844:2MB:0s:3th | windows 0: 0 MB  s

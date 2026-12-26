@@ -1,0 +1,4 @@
+characteristic;category;symbol;datum;size_modifier;standard;source_tr;source_en;source_url;read_date;zone
+cylindricity;form;⌭;forbidden;forbidden;ASME;sınama satırı;test row;;;width
+position;location;⌖;required;allowed;ASME;sınama satırı;test row;;;both
+circular_runout;runout;↗;required;forbidden;ASME;sınama satırı;test row;;;width

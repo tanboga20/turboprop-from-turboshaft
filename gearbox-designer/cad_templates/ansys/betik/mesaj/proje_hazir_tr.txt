@@ -1,0 +1,1 @@
+Proje hazır. Açmak için proje klasöründeki govde.wbpj dosyasına çift tıkla.

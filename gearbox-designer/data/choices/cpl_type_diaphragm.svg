@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.h1{stroke:none;fill:url(#h1)}.mark{fill:none;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<defs><pattern id="h1" width="4.6" height="4.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V4.6" stroke="#8592a3" stroke-width=".9"/></pattern></defs>
+<path class="axis" d="M0 50H160"/>
+<path class="cut" d="M10 16H24V42H10Z"/>
+<path class="h1" d="M10 16H24V42H10Z"/>
+<path class="cut" d="M10 58H24V84H10Z"/>
+<path class="h1" d="M10 58H24V84H10Z"/>
+<rect class="body" x="4" y="42" width="34" height="16"/>
+<rect class="body" x="38" y="26" width="6" height="48"/>
+<rect class="key" x="44" y="26" width="4" height="6"/>
+<rect class="key" x="44" y="68" width="4" height="6"/>
+<rect class="key" x="48" y="26" width="2.4" height="48"/>
+<g transform="rotate(3.5 50 50)">
+<rect class="key" x="50.4" y="43" width="36.6" height="14"/>
+</g>
+<g transform="rotate(7 88 52.32)">
+<rect class="key" x="87" y="28.32" width="2.4" height="48"/>
+<rect class="key" x="89.4" y="28.32" width="4" height="6"/>
+<rect class="key" x="89.4" y="70.32" width="4" height="6"/>
+<rect class="body" x="93.4" y="28.32" width="6" height="48"/>
+<rect class="body" x="99.4" y="44.32" width="56" height="16"/>
+<path class="axis" d="M90 52.32H160"/>
+</g>
+</svg>

@@ -1,0 +1,179 @@
+id;tr;en
+cadpages_no_design;Henüz gösterilecek parça yok. Önce “Motor ve görev” sayfasında bir tasarım hesapla.;There are no parts to show yet. Calculate a design first on the page “Engine and mission”.
+cadpages_box_missing;Bu sayfada şimdilik yalnız redüktör var. Aksesuar dişli kutusu henüz hesaplanmadı. Onu da istiyorsan önce “Aksesuar dişli kutusu” sayfasında hesapla.;For now this page holds the reducer only. The accessory gearbox has not been calculated yet. If you want it too, calculate it first on the page “Accessory gearbox”.
+cadpages_plan_failed;Bu tasarımın parçaları çıkarılamadı. %s;The parts of this design could not be worked out. %s
+cadpages_go_design;Motor ve görev sayfasına git;Go to Engine and mission
+cadpages_stale;Tasarımın girdilerini değiştirdin. Buradaki parçalar hâlâ son hesaplanan tasarımın. Yenilemek için tasarımı yeniden hesapla.;You changed the inputs of the design. The parts here still belong to the last design calculated. Calculate the design again to update them.
+cadpages_tab_guide;Nasıl kullanılır?;How to use it
+cadpages_parts_intro;Uygulama, tasarımındaki her parçayı CATIA V5'te senin için çizer. Önce parçaları bu sayfada gözden geçir. Sonra “CATIA'da kur” sekmesine geç ve hepsini tek düğmeyle kurdur. Uygulama kurulan her parçayı ölçer ve tasarımla karşılaştırır.;The app draws every part of your design in CATIA V5 for you. Look through the parts on this page first. Then go to the tab “Build in CATIA” and have them all built with one button. The app measures every part that was built and compares it with the design.
+cadpages_tab_parts;Parçalar;Parts
+cadpages_tab_build;CATIA'da kur;Build in CATIA
+cadpages_tab_warnings;Uyarılar (%s);Warnings (%s)
+cadpages_tab_coverage;Neler çizilir?;What is drawn?
+cadpages_col_take;Çiz;Draw
+cadpages_col_part_no;Parça no;Part no.
+cadpages_col_name;Ad;Name
+cadpages_col_qty;Adet;Qty
+cadpages_col_material;Malzeme;Material
+cadpages_col_mass;Kütle (kg);Mass (kg)
+cadpages_col_source;Kaynak;Source
+cadpages_col_catia;CATIA'da;In CATIA
+cadpages_from_design;tasarımdan;from the design
+cadpages_from_catalog;katalog: %s;catalogue: %s
+cadpages_from_you;senin değişikliğin;changed by you
+cadpages_from_order;siparişle: %s;to order: %s
+cadpages_from_ask;üreticiye sor: %s;ask a maker: %s
+cadpages_not_built;Kurulmadı;Not built
+cadpages_totals;Çizilecek %s çeşit, toplam %s parça var. Kütleleri %s kg. Tablodaki kütleler bir adet içindir.;There are %s kinds of parts to draw, %s pieces in all. Their mass is %s kg. The masses in the table are for one piece.
+cadpages_totals_agb;Bu kütle redüktöründür. Aksesuar dişli kutusu %s kg. Bu sayıda kutunun cıvata ve somunları da var: %s kg. Redüktörün uzayan mili de onun içinde: %s kg. Bu kısım redüktörün kütlesinde de sayıldı. Arama tahmini %s kg idi.;This mass is that of the reducer. The accessory gearbox has a mass of %s kg. That includes its bolts and nuts, %s kg. It also includes the longer shaft of the reducer, %s kg. This part is counted in the mass of the reducer too. The search estimate was %s kg.
+cadpages_totals_oil;Yağ sisteminin çizilen parçaları ayrıca %s kg.;The drawn parts of the oil system add %s kg.
+cadpages_oil_switch;Yağ sistemini de çiz;Draw the oil system too
+cadpages_oil_switch_tip;Bu kutu bütün CAD ve üretim sayfaları için geçerlidir.;This box counts for all CAD and production pages.
+cadpages_oil_failed;Yağ sistemi bu girdilerle yerleştirilemedi. Model onsuz çizildi, gövdede yağ delikleri yok.;The oil system could not be laid out with these inputs. The model is drawn without it, and the housing has no oil holes.
+cadpages_bearing_note;“Temsili” yazan rulmanlar henüz seçilmedi. Ölçüleri kaba bir kuraldan gelir. İlk düğme her biri için yüke ve devre dayanan en hafif rulmanı bulur. Standart rulman yetmezse “siparişle” ya da “üreticiye sor” yazar. Kendin seçmek istersen ikinci düğmeyle hesap sayfasını aç, hesapla ve buraya dön.;Bearings marked “representative” are not selected yet. Their sizes come from a rough rule. The first button finds for each the lightest bearing that carries its load at its speed. Where a standard bearing is not enough, the table says “to order” or “ask a maker”. To select one yourself, open the calculation page with the second button, calculate and come back here.
+cadpages_select_bearings;Rulmanları seç;Select the bearings
+cadpages_select_bearings_tip;Uygulama her rulmanı tasarımdaki yükü ve devriyle hesaplar. Ömrü, statik emniyeti ve devri yeterli olan en hafif rulmanı seçer. Senin seçtiklerin değişmez.;The app calculates each bearing with its load and speed in the design. It takes the lightest one whose life, static safety and speed are sufficient. Those you selected stay.
+cadpages_selector_tip;Bir rulmanı kendin hesapla. “Tasarımdan al” ile girdileri doldur. Bu sayfaya dönünce seçimin o rulmanın yerine geçer.;Calculate one bearing yourself. Fill the inputs with “Take from the design”. When you come back to this page, your selection takes the place of that bearing.
+cadpages_bearings_done;%s rulman seçildi. Tablodaki ölçüler ve kütleler yenilendi.;Bearings selected: %s. The sizes and masses in the table are updated.
+cadpages_bearings_some;%s rulman seçildi. Şunlar için yeterli bir rulman yok: %s. Onlar temsili kaldı. Nedenini “Rulman ömrü ve seçici” sayfasında görebilirsin.;Bearings selected: %s. There is no sufficient bearing for these: %s. They stay representative. The page “Bearing life and selector” shows why.
+cadpages_bearings_none;Şu yerler için yeterli bir rulman yok: %s. Onlar temsili kaldı. Nedenini “Rulman ömrü ve seçici” sayfasında görebilirsin.;There is no sufficient bearing for these: %s. They stay representative. The page “Bearing life and selector” shows why.
+cadpages_bearing_lost;Şu rulmanları başka bir yük için seçmiştin: %s. Tasarım o zamandan beri değişti. Bu yüzden yerlerinde temsili rulmanlar duruyor.;You selected these bearings for another load: %s. The design has changed since. That is why representative bearings stand in their place.
+cadpages_bearing_lost_action;“Parçalar” sekmesindeki “Rulmanları seç” düğmesine bas.;Press “Select the bearings” on the tab “Parts”.
+cadpages_other_bearings;Gövde başka rulmanlarla boyutlandırıldı. Dayanımı, şimdi seçili olan rulmanlarla hesaplanmadı.;The housing was sized with other bearings. Its strength is not calculated with the bearings chosen now.
+cadpages_other_bearings_action;“Gövde ve planetler” sayfasını aç ve “Gövdeyi boyutlandır” düğmesine bas.;Open the page “Housing and planets” and press “Size the housing”.
+cadpages_folder;Çıktı klasörü;Output folder
+cadpages_folder_tip;Uygulama her iş için bu klasörün içinde yeni bir klasör açar. Var olan dosyaların üzerine yazmaz.;The app makes a new folder in this one for every job. It never writes over a file.
+cadpages_open_folder;Klasörü aç;Open the folder
+cadpages_check;CATIA'yı kontrol et;Check CATIA
+cadpages_check_tip;Uygulama CATIA'nın açık olup olmadığına ve yanıt verip vermediğine bakar. CATIA'yı kendisi başlatmaz.;The app looks whether CATIA is open and answers. It does not start CATIA itself.
+cadpages_link_unknown;CATIA'nın açık olup olmadığına henüz bakılmadı. “CATIA'yı kontrol et” düğmesine bas.;The app has not looked for CATIA yet. Press “Check CATIA”.
+cadpages_link_asking;CATIA'dan yanıt bekleniyor.;Waiting for an answer from CATIA.
+cadpages_write;Betikleri yaz;Write the scripts
+cadpages_write_tip;Betik, CATIA'ya bir parçayı adım adım çizdiren küçük bir programdır. Bu düğme betikleri ve kullanma notunu çıktı klasörüne yazar. CATIA'nın açık olması gerekmez.;A script is a small program that makes CATIA draw a part step by step. This button writes the scripts and a note on their use into the output folder. CATIA need not be open.
+cadpages_run;CATIA'da çalıştır;Run in CATIA
+cadpages_run_tip;Betikler açık olan CATIA'da sırayla çalışır. Daha yazılmadılarsa önce yazılırlar.;The scripts run one after the other in the open CATIA. If they are not written yet, they are written first.
+cadpages_stop;Durdur;Stop
+cadpages_stop_tip;O anda kurulan parça tamamlanır, sonra iş durur. Kurulmuş parçalar kalır.;The part being built is finished, then the job stops. The parts already built stay.
+cadpages_compare;Geri okumayı karşılaştır;Compare the read-back
+cadpages_compare_tip;Betikleri uygulamanın dışında çalıştırdıysan bunu kullan. İş klasöründeki job.json dosyasını seç. Uygulama CATIA'nın ölçtüklerini tasarımla karşılaştırır.;Use this if you ran the scripts outside the app. Choose the file job.json in the job folder. The app compares what CATIA measured with the design.
+cadpages_no_parts;Çizilecek parça yok. “Parçalar” sekmesinde en az bir kutuyu işaretle.;There is no part to draw. Tick at least one box on the tab “Parts”.
+cadpages_not_scriptable;Şu parçaların betiği yazılamadı: %s. Uygulama üzerlerindeki bir işlemi CATIA'da kuramıyor (%s). Bu işlemi “Parça düzenleyici” sayfasında sil ya da parçanın kutusunu kaldır.;The scripts of these parts could not be written: %s. The app cannot build one of their operations in CATIA (%s). Delete the operation on the page “Part editor”, or untick the part.
+cadpages_write_failed;Bu klasöre yazılamadı: %s. Başka bir klasör seç.;This folder takes no file: %s. Choose another folder.
+cadpages_as_given;%s;%s
+cadpages_written;%s betik yazıldı. CATIA açıksa “CATIA'da çalıştır” düğmesine bas. Betikleri sonra kendin de çalıştırabilirsin, klasördeki not nasıl yapılacağını anlatır. Klasör: %s;Scripts written: %s. If CATIA is open, press “Run in CATIA”. You can also run the scripts yourself later, the note in the folder tells how. Folder: %s
+cadpages_written_lost;%s Diğer betikler yazıldı. Klasör: %s;%s The other scripts are written. Folder: %s
+cadpages_running;%s / %s kuruluyor: %s. İş bitene kadar CATIA'ya dokunma.;Building %s / %s: %s. Do not touch CATIA until the job is done.
+cadpages_stopping;İş, o anda kurulan parçadan sonra duracak.;The job will stop after the part being built.
+cadpages_run_done;İş bitti. CATIA'da %s dosya kuruldu ve hepsi tasarımla aynı çıktı. Klasör: %s;The job is done. CATIA built %s files, and all of them match the design. Folder: %s
+cadpages_run_again;%s dosyanın hepsi bu işte daha önce kurulmuştu ve tasarımla uyuşuyor. Baştan kurmak için önce “Betikleri yaz” düğmesine bas.;All %s files were already built in this job and match the design. To build them anew, press “Write the scripts” first.
+cadpages_run_mixed;İş bitti ama her dosya beklendiği gibi çıkmadı. Tasarımla aynı: %s. Eksik ya da farklı: %s. Atlanan: %s. Hata veren: %s. Nedenleri “CATIA'da kur” sekmesindeki tabloda.;The job is done, but not every file came out as expected. Same as the design: %s. Missing or different: %s. Skipped: %s. With an error: %s. The table on the tab “Build in CATIA” gives the reasons.
+cadpages_compared;“%s” işi okundu. Sonuç: %s.;The job “%s” was read. Result: %s.
+cadpages_not_job;Bu dosya bir CATIA işi değil. İş klasöründeki job.json dosyasını seç.;This file is not a CATIA job. Choose the file job.json in the job folder.
+cadpages_all_parts;Bütün parçalar;All parts
+cadpages_compare_none;Henüz karşılaştırılacak bir şey yok. Parçalar CATIA'da kurulunca ölçüleri burada tasarımla karşılaştırılır.;There is nothing to compare yet. Once the parts are built in CATIA, their sizes are compared with the design here.
+cadpages_compare_empty;“%s” işinin betikleri hazır ama CATIA'da henüz bir parça kurulmadı.;The scripts of the job “%s” are ready, but no part is built in CATIA yet.
+cadpages_compare_other;“%s” işi şimdiki parçalarla aynı değil. Tasarım, bir parça ya da numaralar o işten sonra değişmiş. Şimdiki parçalar için betikleri yeniden yaz.;The job “%s” is not that of the present parts. The design, a part or the numbers have changed since. Write the scripts again for the present parts.
+cadpages_compare_how;“Değer” sütunu CATIA'da ölçüleni, “Sınır” sütunu tasarımın istediğini gösterir. Tek bir parçanın ayrıntısı için onu soldan seç.;The column “Value” shows what CATIA measured, the column “Limit” what the design asks for. Choose a part at the left to see its details.
+cadpages_click_part;Parçayı tabloda görmek için buraya tıkla.;Click here to see the part in the table.
+cadpages_click_page;“%s” sayfasına gitmek için buraya tıkla.;Click here to go to the page “%s”.
+cadpages_do_housing_differs;Gövdenin kütlesi olarak modeldeki değeri kullan, çünkü o değer çizilen biçimden hesaplanır.;Use the value of the model as the mass of the housing, because it is calculated from the drawn shape.
+cadpages_do_no_room_bore;Bir şey yapman gerekmez.;You need not do anything.
+cadpages_do_agb_front_order;Bu kutuda montaj sırasını elle düzelt. Önce kutuyu mile geçir, sonra milin rulmanlarını ve dişlilerini tak, çünkü kapalı kutu flanşın üstünden geçmez.;For this box, correct the order of assembly by hand. Slide the box onto the shaft before its bearings and gears, because the closed box does not pass over the flange.
+cadpages_do_agb_together;Montaj planına bu iki mili tek bir adım olarak yaz, çünkü tek tek takılamazlar.;Write these two shafts into the assembly plan as a single step, because they cannot be fitted one by one.
+cadpages_coverage_intro;CATIA modeli bir ön tasarım modelidir, üretim çizimi değildir. Aşağıda neyin çizildiğini, neyin eksik olduğunu ve nedenini görürsün.;The CATIA model is that of a preliminary design, not a drawing for production. Below you see what is drawn, what is missing and why.
+cadpages_cover_teeth_item;Dişlilerin ve halkanın dişleri;The teeth of the gears and the ring
+cadpages_cover_teeth_reason;Her diş gerçek evolvent profiliyle çizilir. Helisel dişler de öyledir.;Every tooth is drawn with its true involute profile. So are helical teeth.
+cadpages_cover_root_item;Diş dibi yuvarlatması ve diş ucu pahı;Root fillet and tip chamfer
+cadpages_cover_root_reason;Temel dairenin altında diş yanağı düz çizilir. Diş ucunda pah yoktur. Bu yüzden diş dibi gerilmesi bu modelden okunmaz.;Below the base circle the tooth flank is drawn straight. The tooth tip has no chamfer. So do not read the tooth root stress from this model.
+cadpages_cover_bodies_item;Miller, planet pimleri, taşıyıcı ve gövde;Shafts, planet pins, carrier and housing
+cadpages_cover_bodies_reason;Ana ölçüler tasarımdan gelir. Tasarımda olmayan pah, köşe yuvarlatması ve flanş gibi ölçüler uygulamanın kurallarından gelir.;The main sizes come from the design. Sizes the design does not have, such as chamfers, fillets and flanges, come from rules of the app.
+cadpages_cover_edit_item;Senin değişikliklerin;Your own changes
+cadpages_cover_edit_reason;“Parça düzenleyici” sayfasında miller, pimler ve dişliler değiştirilebilir. Değişiklik buraya ve parça listesine hemen geçer.;Shafts, pins and gears can be changed on the page “Part editor”. A change shows here and in the parts list at once.
+cadpages_cover_bearings_item;Rulmanlar;Rolling bearings
+cadpages_cover_bearings_reason;Delik çapı, dış çap ve genişlik doğrudur. Bilyalar, makaralar ve kafes çizilmez. Seçilmemiş rulmanların ölçüleri temsilidir.;The bore, the outer diameter and the width are right. Balls, rollers and the cage are not drawn. The sizes of bearings that are not selected are representative.
+cadpages_cover_spline_item;Kamalı mil dişleri;Spline teeth
+cadpages_cover_spline_reason;Yeri, çapı, diş sayısı ve modülü bellidir ama dişleri çizilmez. Taşıyıcı ile pervane mili arasındaki kaplinin dişleri bombelidir, bombe de çizilmez. Kama kanalı “Parça düzenleyici” sayfasında eklenebilir.;Their place, diameter, tooth count and module are there, but the teeth are not drawn. The teeth of the coupling between carrier and propeller shaft are crowned, and the crown is not drawn either. A keyway can be added on the page “Part editor”.
+cadpages_cover_small_item;Küçük parçalar (keçe, kapak, mil somunu, cıvata, pim, segman);Small parts (seals, covers, shaft nuts, bolts, pins, snap rings)
+cadpages_cover_small_reason;Gövdenin ve gömlek halkalarının cıvataları, pimler ve halka dişlinin segmanı parça listesindedir. Delikleri ve kanalları modelde vardır, kendileri çizilmez. Keçe, kapak ve mil somununun ölçüleri hesaplanmaz.;The parts list has the bolts of the housing and the screws of the liner rings. It also has the pins and the snap ring of the ring gear. The model shows their holes and grooves, not the parts themselves. The sizes of seals, covers and shaft nuts are not calculated.
+cadpages_cover_material_item;Malzemeler;Materials
+cadpages_cover_material_reason;Her parça CATIA'da kendi malzemesiyle kurulur. ANSYS için aynı malzemelerin dosyası da iş klasörüne yazılır.;Every part is built in CATIA with its material. A file with the same materials for ANSYS is written into the job folder too.
+cadpages_cover_lube_item;Yağ sistemi;Oil system
+cadpages_cover_lube_reason;Memeler, borular, yağ delikleri ve dağıtım bloğu gerçek ölçüleriyle çizilir. Pompa, filtre ve tank yalnız kapladıkları yer kadar birer kutudur. Gerçek parçalar üreticilerden seçilir.;Jets, tubes, oil holes and the manifold are drawn with their real sizes. The pump, the filter and the tank are only shapes of the room they take. The real ones are chosen from a maker.
+cadpages_cover_assembly_item;Montaj;Assembly
+cadpages_cover_assembly_reason;“Montaj” sayfası parçaları yerlerine koyar ve patlatılmış görünüşü kurar. Toplama sırasını “Montaj aşamaları” sayfası gösterir.;The page “Assembly” puts the parts in their places and builds the exploded view. The page “Assembly stages” shows the order in which they are put together.
+cadpages_cover_motion_item;Dönen dişliler;Turning gears
+cadpages_cover_motion_reason;“Montaj” sayfası dişlileri doğru oranla dönen bir CATIA montajı kurar, istenirse filmini de çeker. Uygulamanın içinde dönüş “3B görünüm ve hareket” sayfasında izlenir.;The page “Assembly” builds an assembly in CATIA whose gears turn at the right ratio. It can take a film of it too. Inside the app the page “3D view and motion” shows them turning.
+cadpages_cover_clash_item;Parçaların birbirine girmesi;Parts running into each other
+cadpages_cover_clash_reason;Montaj kurulunca CATIA birbirine giren parça arar. Hareketli montajda dişliler dönmüşken bir kez daha bakar. Bunun için CATIA'da DMU Space Analysis lisansı gerekir. Lisans yoksa bu kontrol “Değerlendirilemedi” olarak görünür.;Once the assembly is built, CATIA looks for parts that run into each other. In the moving assembly it looks again with the gears turned. This needs the licence DMU Space Analysis in CATIA. Without it the check shows as “Not evaluated”.
+cadpages_cover_export_item;STEP, IGES, STL ve DXF dosyaları;STEP, IGES, STL and DXF files
+cadpages_cover_export_reason;“Aktarım” sayfası parçaları ve montajı bu biçimlerde yazar ve her dosyayı yeniden okuyup kontrol eder.;The page “Export” writes the parts and the assembly in these formats and reads every file again to check it.
+cadpages_cover_drawings_item;Teknik resimler ve toleranslar;Drawings and tolerances
+cadpages_cover_drawings_reason;“Teknik resimler” sayfası ölçülü ve toleranslı paftaları hazırlar.;The page “Drawings” prepares the sheets with dimensions and tolerances.
+cadpages_cover_notes3d_item;Modelin üzerinde 3B tolerans yazıları (FT&A);Tolerances written on the 3D model (FT&A)
+cadpages_cover_notes3d_reason;Toleranslar modele değil, teknik resme yazılır.;The tolerances go on the drawing, not on the model.
+cadpages_cover_propholes_item;Pervane flanşının cıvata delikleri;Bolt holes of the propeller flange
+cadpages_cover_propholes_reason;Pervanenin cıvata düzeni yayımlanmışsa delikler modelde vardır. Çapları cıvatanınkiyle aynıdır, arada boşluk yoktur. Merkezleme pimlerinin yeri yayımlanmadığı için onların deliği yok. Yayımlanmış düzen yoksa uygulama cıvataları ve pimleri kendi boyutlandırır. Kesin ölçüleri pervane üreticisinin montaj resminden al.;The holes are in the model when the bolt pattern of the propeller is published. They have the diameter of the bolts, without clearance. The places of the dowels are not published, so there are no holes for them. Without a published pattern the app sizes bolts and dowels itself. Take the exact sizes from the installation drawing of the propeller maker.
+cadpages_parts_guide_1;1. “Parçalar” sekmesinde listeye bak. Çizilmesini istemediğin parçanın kutusunu kaldır. Parçaların numarası bununla değişmez.;1. Look at the list on the tab “Parts”. Untick a part you do not want drawn. The numbers of the parts do not change with it.
+cadpages_parts_guide_2;2. “Temsili” yazan rulman kaldıysa “Rulmanları seç” düğmesine bas. Uygulama gerçek rulmanların ölçülerini alır.;2. If a bearing still says “representative”, press “Select the bearings”. The app then takes the sizes of real bearings.
+cadpages_parts_guide_3;3. “Uyarılar” sekmesini oku. Bir uyarıya tıklarsan parçasına ya da onu düzeltebileceğin sayfaya gidersin.;3. Read the tab “Warnings”. Click a warning to go to its part or to the page where you can correct it.
+cadpages_parts_guide_4;4. CATIA V5'i aç. “CATIA'da kur” sekmesinde “CATIA'yı kontrol et” düğmesine bas. Bağlantı kurulunca “CATIA'da çalıştır” düğmesi açılır.;4. Open CATIA V5. On the tab “Build in CATIA” press “Check CATIA”. Once it is connected, the button “Run in CATIA” becomes active.
+cadpages_parts_guide_5;5. “CATIA'da çalıştır” düğmesine bas ve bitmesini bekle. Bu sırada CATIA'da başka bir şey yapma. Uygulama parçaları sırayla çizer, kaydeder ve ölçer.;5. Press “Run in CATIA” and wait until it is done. Do nothing else in CATIA meanwhile. The app draws, saves and measures the parts one after the other.
+cadpages_parts_guide_6;6. Karşılaştırma tablosuna bak. Hacim, kütle ve dış ölçüler tasarımla aynıysa satır yeşildir. “Unsur”, CATIA ağacındaki tek bir işlemdir, örneğin bir gövde ya da bir cep. Satırdaki sayılar kaç unsurun kurulduğunu ve kaçının istendiğini gösterir.;6. Look at the table of the comparison. A row is green when the volume, the mass and the outer sizes match the design. A “feature” is one operation in the tree of CATIA, for example a solid or a pocket. The numbers of the row show how many features were built and how many were asked for.
+cadpages_parts_guide_7;CATIA başka bir bilgisayardaysa “Betikleri yaz” düğmesine bas ve iş klasörünü o bilgisayara taşı. Klasördeki not ne yapacağını anlatır. İş bitince klasörü geri getir ve “Geri okumayı karşılaştır” düğmesine bas. Geri okuma, CATIA'nın kurduğu parçayı ölçüp dosyaya yazmasıdır.;If CATIA is on another computer, press “Write the scripts” and take the job folder there. The note in the folder tells what to do. When the job is done, bring the folder back and press “Compare the read-back”. The read-back is the file in which CATIA writes what it measured on a part.
+cadpages_num_intro;Her parçanın bir numarası vardır. Aynı numara CATIA dosyasının adında ve parça listesinde geçer. Numaraların nasıl görüneceğini burada sen belirlersin.;Every part has a number. The same number is in the name of its CATIA file and in the parts list. Here you decide what the numbers look like.
+cadpages_num_project;Proje adı;Project name
+cadpages_num_project_tip;Numaranın başında durur. Kısa tut, örneğin RGB ya da PGB.;It stands at the start of the number. Keep it short, for example RGB or PGB.
+cadpages_num_template;Şablon;Template
+cadpages_num_template_tip;Numaranın kalıbıdır. Aşağıdaki simgelerin yerine her parçanın kendi değeri gelir, yazdığın diğer harfler olduğu gibi kalır.;The pattern of the number. Each symbol below is replaced by the value of the part, and any other letters you write stay as they are.
+cadpages_num_reset;Sıfırla;Reset
+cadpages_num_reset_tip;Şablonu ve proje adını uygulamanın varsayılan değerlerine döndürür.;Puts the template and the project name back to the default values of the app.
+cadpages_num_symbol_tip;Simgeyi şablonun sonuna ekler.;Adds the symbol at the end of the template.
+cadpages_num_symbol_proje;Yukarıdaki proje adı.;The project name above.
+cadpages_num_symbol_grup;Parçanın grubu, iki basamak. 01 birinci kademe, 02 ikinci kademe, 03 miller, 04 gövde, 09 satın alınan parçalar.;The group of the part, two digits. 01 first stage, 02 second stage, 03 shafts, 04 housing, 09 bought parts.
+cadpages_num_symbol_sira;Parçanın listedeki sırası, üç basamak. Şablonda bulunması gerekir, yoksa iki parça aynı numarayı alır. Basamak sayısını <sıra:4> gibi yazarak değiştirebilirsin.;The place of the part in the list, three digits. The template must have it, or two parts would get the same number. You can change the digits by writing <sıra:4>.
+cadpages_num_example;Örnek: “%s” parçasının numarası %s, dosyası %s.CATPart olur.;Example: the part “%s” gets the number %s and the file %s.CATPart.
+cadpages_num_col_part_no;Parça no;Part no.
+cadpages_num_col_name;Ad;Name
+cadpages_num_col_group;Grup;Group
+cadpages_num_col_file;CATIA dosya adı;CATIA file name
+cadpages_num_note;CATIA dosya adında Türkçe harfe izin vermez. Bu yüzden dosya adında ş yerine s, ı yerine i yazılır. Numarayı değiştirirsen önceki CATIA işinin dosyaları eski adlarıyla kalır.;CATIA takes no Turkish letters in a file name. So the file name has s for ş and i for ı. If you change the numbers, the files of an earlier CATIA job keep their old names.
+cadpages_bom_intro;Bu sayfa, dişli kutusunu yapmak için gereken bütün parçaları listeler. İngilizcede buna BOM (bill of materials) denir. Listeyi CSV ya da Excel dosyası olarak alabilirsin.;This page lists all the parts needed to make the gearbox. Such a list is called a BOM, a bill of materials. You can take it as a CSV or an Excel file.
+cadpages_bom_summary;%s çeşit, toplam %s parça, %s;%s kinds, %s pieces in all, %s
+cadpages_bom_csv;CSV olarak kaydet;Save as CSV
+cadpages_bom_csv_tip;Yalnız parça listesini yazar. Her tablo programı açar.;Writes the parts list only. Every spreadsheet program opens it.
+cadpages_bom_xlsx;Excel olarak kaydet;Save as Excel
+cadpages_bom_xlsx_tip;Parça listesini, toplamları, imalat kurallarını ve ürün ağacını yazar. Excel'in kurulu olması gerekmez.;Writes the parts list, the totals, the manufacturing rules and the product tree. Excel need not be installed.
+cadpages_bom_file;parca-listesi;parts-list
+cadpages_bom_saved;Kaydedildi: %s;Saved: %s
+cadpages_bom_col_part_no;Parça no;Part no.
+cadpages_bom_col_name;Ad;Name
+cadpages_bom_col_qty;Adet;Qty
+cadpages_bom_col_material;Malzeme;Material
+cadpages_bom_col_make_buy;Temin;Make or buy
+cadpages_bom_col_mass_each_kg;Bir adet (kg);One piece (kg)
+cadpages_bom_col_mass_total_kg;Toplam (kg);Total (kg)
+cadpages_bom_col_mass_readback_kg;CATIA (kg);CATIA (kg)
+cadpages_bom_col_mfg_type;İmalat türü;Manufacturing
+cadpages_bom_col_position;Konum;Position
+cadpages_bom_detail_none;Bir satıra tıkla. Parçanın nasıl yapıldığını ve bunun nedenini burada görürsün.;Click a row. Here you see how the part is made and why.
+cadpages_bom_detail_make;%s, imalat türü:;%s, manufacturing:
+cadpages_bom_detail_buy;%s satın alınır.;%s is bought.
+cadpages_bom_representative;Ölçüleri temsilidir, çünkü katalogdan henüz seçilmedi. “Parça modelleri” sayfasında seçebilirsin.;Its sizes are representative, as it is not selected from a catalogue yet. You can select it on the page “Part models”.
+cadpages_bom_tree_note;Ürün ağacı, hangi parçanın hangi gruba ait olduğunu gösterir. Kalın satırlar dişli kutusu ve gruplarıdır, sayıları altlarındaki parçaların toplamıdır.;The product tree shows which part belongs to which group. The bold rows are the gearbox and its groups, and their numbers are the sums of the parts below them.
+cadpages_bom_total_pieces;Parça sayısı;Number of pieces
+cadpages_bom_total_cad;Hesaplanan kütle;Calculated mass
+cadpages_bom_total_readback;CATIA'da ölçülen kütle;Mass measured in CATIA
+cadpages_bom_total_model;Arama tahmini;Search estimate
+cadpages_bom_total_difference;Hesaplanan ile tahmin arasındaki fark;Calculated mass less the estimate
+cadpages_bom_pieces_note;Listedeki adetlerin toplamı.;The sum of the quantities in the list.
+cadpages_bom_cad_note;Listedeki parçaların hacmi çarpı malzemelerinin yoğunluğu.;The volume of the parts in the list times the density of their materials.
+cadpages_bom_readback_note;CATIA'nın ölçtüğü hacimlerden bulundu.;Found from the volumes CATIA measured.
+cadpages_bom_model_note;Uygulama binlerce tasarımı bu kısa hesapla karşılaştırır.;The app compares thousands of designs by this short calculation.
+cadpages_bom_guide_1;Liste, “Parça modelleri” sayfasında kutusu işaretli olan parçaları gösterir. Bir parçanın kutusunu orada kaldırırsan buradan da çıkar.;The list shows the parts ticked on the page “Part models”. If you untick a part there, it leaves this list too.
+cadpages_bom_guide_2;“Temin” sütunu, parçanın yapılacağını mı satın alınacağını mı gösterir. “İmalat türü” parçanın hangi ham parçadan işleneceğini söyler: dövme, çubuk ya da döküm. Nedeni için satıra tıkla.;The column “Make or buy” shows whether the part is made or bought. “Manufacturing” tells what the part is machined from: a forging, a bar or a casting. Click the row to see why.
+cadpages_bom_guide_3;“CATIA” sütunu, parçalar CATIA'da kurulup ölçülünce dolar. O zamana kadar çizgi görürsün.;The column “CATIA” fills once the parts are built and measured in CATIA. Until then you see a dash.
+cadpages_bom_guide_4;Bir kütle bilinmiyorsa toplam boş kalır. Nedeni “Toplamlar” sekmesindedir. Eksik bir toplam yanıltıcı olurdu.;If a mass is not known, the total stays empty. The tab “Totals” gives the reason. An incomplete total would mislead.
+cadpages_bom_guide_5;Aynı adlı bir dosya varsa üzerine yazılmaz. Yeni dosyanın adına -01 gibi bir ek gelir.;A file of the same name is not written over. The new file gets an ending such as -01.
+cadpages_totals_design;Redüktörün bütün parçaları cıvata, somun, pul ve pimlerle birlikte %s kg. Arama tahmini %s kg idi.;All parts of the reducer weigh %s kg together with the bolts, nuts, washers and pins. The search estimate was %s kg.
+cadpages_totals_own;Diğer sayfalar %s kg gösterir, çünkü burada seçtiğin rulmanlar ve değiştirdiğin parçalar o sayıda yoktur.;The other pages show %s kg, because the bearings you selected here and the parts you changed are not in that number.
+cadpages_totals_with_oil;Yağ sistemiyle birlikte %s kg. Yağ kanalları ve borularının destekleri %s kg, yağ sisteminin parçaları %s kg ekler. Pompa, tank, filtre ve valfler hazır alınır. Kütleleri seçeceğin modele bağlı, bu yüzden bu sayılarda yoklar.;With the oil system it is %s kg. The oilways and the supports of the tubes add %s kg, the parts of the oil system %s kg. The pump, the tank, the filter and the valves are bought ready-made. Their mass depends on the model you choose, so it is not in these numbers.

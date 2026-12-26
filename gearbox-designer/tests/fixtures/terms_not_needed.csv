@@ -1,0 +1,130 @@
+word;reason
+EN;part of the number of a document, a chapter, a part or a release
+PUB;part of the number of a document, a chapter, a part or a release
+PSD;part of the number of a document, a chapter, a part or a release
+P1;part of the number of a document, a chapter, a part or a release
+CP;part of the number of a document, a chapter, a part or a release
+PRC;part of the number of a document, a chapter, a part or a release
+STAT;part of the number of a document, a chapter, a part or a release
+NE;part of the number of a document, a chapter, a part or a release
+IR;part of the number of a document, a chapter, a part or a release
+IV;part of the number of a document, a chapter, a part or a release
+II;part of the number of a document, a chapter, a part or a release
+III;part of the number of a document, a chapter, a part or a release
+XI;part of the number of a document, a chapter, a part or a release
+XII;part of the number of a document, a chapter, a part or a release
+XV;part of the number of a document, a chapter, a part or a release
+XX;part of the number of a document, a chapter, a part or a release
+V;part of the number of a document, a chapter, a part or a release
+D13;part of the number of a document, a chapter, a part or a release
+T01;part of the number of a document, a chapter, a part or a release
+D04;part of the number of a document, a chapter, a part or a release
+A03;part of the number of a document, a chapter, a part or a release
+B06;part of the number of a document, a chapter, a part or a release
+C16;part of the number of a document, a chapter, a part or a release
+R1;part of the number of a document, a chapter, a part or a release
+R19;part of the number of a document, a chapter, a part or a release
+TI;part of the number of a document, a chapter, a part or a release
+LMT;a company named in a source
+GE;a company named in a source
+PTC;a company named in a source
+DINO;a company named in a source
+WS;a company named in a source
+ISCAR;a company named in a source
+KAPP;a company named in a source
+NILES;a company named in a source
+DOT;an institution or a country named in a source
+TU;an institution or a country named in a source
+NREL;an institution or a country named in a source
+LBNL;an institution or a country named in a source
+NPTEL;an institution or a country named in a source
+DSPE;an institution or a country named in a source
+IS;an institution or a country named in a source
+UK;an institution or a country named in a source
+USA;an institution or a country named in a source
+ABD;an institution or a country named in a source
+KC18AX;the name of a product in a source, or of a relation
+HMS5;the name of a product in a source, or of a relation
+HMSA10;the name of a product in a source, or of a relation
+CBS;the name of a product in a source, or of a relation
+HPAL2;the name of a product in a source, or of a relation
+HTP25;the name of a product in a source, or of a relation
+HTP15;the name of a product in a source, or of a relation
+SUMO;the name of a product in a source, or of a relation
+GUN;the name of a product in a source, or of a relation
+ECP;the name of a product in a source, or of a relation
+RADW;the name of a product in a source, or of a relation
+HC;the name of a product in a source, or of a relation
+D4N;the name of a product in a source, or of a relation
+PC;the name of a product in a source, or of a relation
+AFDD00;the name of a product in a source, or of a relation
+UH;the name of an aircraft or of a test programme
+YUH;the name of an aircraft or of a test programme
+AS355E;the name of an aircraft or of a test programme
+EC155;the name of an aircraft or of a test programme
+SECT;the name of an aircraft or of a test programme
+APET;the name of an aircraft or of a test programme
+UTW;the name of an aircraft or of a test programme
+OP;a side of the triangle that the text itself defines
+OQ;a side of the triangle that the text itself defines
+QO;a side of the triangle that the text itself defines
+QP;a side of the triangle that the text itself defines
+NOT;a word written in capitals, not a short form
+VALID;a word written in capitals, not a short form
+BASIC;a word written in capitals, not a short form
+TEMEL;a word written in capitals, not a short form
+OK;a word written in capitals, not a short form
+TEMP;a word written in capitals, not a short form
+RGB;a word written in capitals, not a short form
+BSD;the licence of the source code, or a part of an address
+GUID;the licence of the source code, or a part of an address
+ENU;the licence of the source code, or a part of an address
+F1;a key of the keyboard
+F2;a key of the keyboard
+F3;a key of the keyboard
+F4;a key of the keyboard
+F7;a key of the keyboard
+F8;a key of the keyboard
+F10;a key of the keyboard
+X0;a symbol of the formula beside it
+Y0;a symbol of the formula beside it
+K1;a symbol of the formula beside it
+K2;a symbol of the formula beside it
+S0;a symbol of the formula beside it
+I0;a symbol of the formula beside it
+I20;a symbol of the formula beside it
+FK;a symbol of the formula beside it
+FA;a symbol of the formula beside it
+FM;a symbol of the formula beside it
+FS;a symbol of the formula beside it
+SA;a symbol of the formula beside it
+QA;a symbol of the formula beside it
+QI;a symbol of the formula beside it
+DF;a symbol of the formula beside it
+LF;a symbol of the formula beside it
+EA;a symbol of the formula beside it
+EI;a symbol of the formula beside it
+ES;a symbol of the formula beside it
+UA;a symbol of the formula beside it
+WC;a symbol of the formula beside it
+AS;part of the number of a document, a chapter, a part or a release
+HMS;part of the number of a document, a chapter, a part or a release
+MH;part of the number of a document, a chapter, a part or a release
+ST;part of the number of a document, a chapter, a part or a release
+TP;part of the number of a document, a chapter, a part or a release
+TN;part of the number of a document, a chapter, a part or a release
+TR;part of the number of a document, a chapter, a part or a release
+CP-700;part of the number of a document, a chapter, a part or a release
+PRC-5003;part of the number of a document, a chapter, a part or a release
+PRC-6505;part of the number of a document, a chapter, a part or a release
+NE-12-04;part of the number of a document, a chapter, a part or a release
+CBS-50;the name of a product in a source, or of a relation
+HC-D4N-3;the name of a product in a source, or of a relation
+SUMO-GUN;the name of a product in a source, or of a relation
+GE-700;the name of a product in a source, or of a relation
+PC-12;the name of a product in a source, or of a relation
+N1;a symbol of the formula beside it
+N2;a symbol of the formula beside it
+V5;part of the number of a document, a chapter, a part or a release
+US;an institution or a country named in a source
+MM;a part of the form of a date

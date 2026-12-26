@@ -1,0 +1,1466 @@
+@cpu Intel64 Family 6 Model 207 Stepping 2, GenuineIntel
+@b 1.41 s
+Running HousingSizeTest
+.......... .......... .
+Done HousingSizeTest
+__________
+
+
+@s HousingSizeTest;0.0
+@t HousingSizeTest/testWallComesOutThinner;2.7
+@t HousingSizeTest/testWarmMetalBearsLess;1.5
+@t HousingSizeTest/testEveryAlloyHasItsOwnStrength;71.6
+@t HousingSizeTest/testAllowedKUsesTheRating;0.0
+@t HousingSizeTest/testResonanceCountsThreePercentMoreSpeed;0.0
+@t HousingSizeTest/testSearchFindsTheLightestByHand;1.7
+@t HousingSizeTest/testRibsLeaveRoomForTheOil;0.6
+@t HousingSizeTest/testReasonIsTheConditionTheWallHolds;0.0
+@t HousingSizeTest/testTiltIsTheSumOfItsZones;0.0
+@t HousingSizeTest/testCrownHelpsAMeshOfTwoShafts;0.4
+@t HousingSizeTest/testCrownReachesTheMadePlan;1.8
+@t HousingSizeTest/testZonesReachTheMadePlan;0.9
+@t HousingSizeTest/testBoltsOfAThickFlangeHaveALength;0.7
+@t HousingSizeTest/testLongBoltHasAPlainShank;1.2
+@t HousingSizeTest/testRingStandsAtTheEndOfTheNose;1.3
+@t HousingSizeTest/testNumberOfRibsReachesTheMadePlan;1.1
+@t HousingSizeTest/testCornerOfThePolygonIsNoRib;0.2
+@t HousingSizeTest/testTheSizingJudgesAsThePageDoes;245.5
+@t HousingSizeTest/testRingBetweenCloseRibsIsRead;0.4
+@t HousingSizeTest/testNodeOneWallFromACornerIsRead;0.6
+@t HousingSizeTest/testCarrierPlatesReachTheMadePlan;4.6
+@t HousingSizeTest;5.0
+@n HousingSizeTest;21;21
+@@ HousingSizeTest: passed 21 failed 0 incomplete 0 (342 s) MATLAB 1
+@d 41
+@box 41
+Running LadderTest
+.
+Done LadderTest
+__________
+
+
+@s LadderTest;0.5
+@t LadderTest/testDesignSizedAsAWholeHoldsOnThePageToo;634.5
+@t LadderTest;3.0
+@n LadderTest;11;1
+@@ LadderTest: passed 1 failed 0 incomplete 0 (638 s) MATLAB 1
+@d 7
+@box 7
+Running HousingFeaTest
+.......... .....
+Done HousingFeaTest
+__________
+
+
+@s HousingFeaTest;0.0
+@t HousingFeaTest/testEveryBoreHasItsWholeSurface;145.4
+@t HousingFeaTest/testCrownAgainstTheClosedForm;0.2
+@t HousingFeaTest/testTiltThroughACrownedSpline;0.3
+@t HousingFeaTest/testCouplingJudgesTheGears;96.7
+@t HousingFeaTest/testFootOfTheNoseIsRead;0.1
+@t HousingFeaTest/testCrownOfSeveralMeshes;0.5
+@t HousingFeaTest/testRunningIn;0.1
+@t HousingFeaTest/testCrownOfTheMadePlanets;93.7
+@t HousingFeaTest/testSafetyOfTheTeeth;0.4
+@t HousingFeaTest/testLoadsOnlyCombine;17.6
+@t HousingFeaTest/testThickerWallIsStiffer;34.9
+@t HousingFeaTest/testCoarseMeshIsAFinding;12.0
+@t HousingFeaTest/testTheSupportIsNamed;16.6
+@t HousingFeaTest/testWithoutTheToolbox;0.6
+@t HousingFeaTest/testFaultsOfTheTables;16.0
+@t HousingFeaTest;1.9
+@n HousingFeaTest;43;15
+@@ HousingFeaTest: passed 15 failed 0 incomplete 0 (437 s) MATLAB 1
+@d 58
+@box 54
+Running GearBodyTest
+.........
+================================================================================
+Verification failed in GearBodyTest/testCuresOfAHarmfulResonance.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyNotEmpty failed.
+    --> The value must not be empty.
+    --> The value has a size of [0  0].
+    
+    Actual Value:
+      0x0 empty struct array with fields:
+    
+        id
+        from
+        size
+        mass_kg
+        safety
+        input
+        value
+        text_tr
+        text_en
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\GearBodyTest.m (GearBodyTest.testCuresOfAHarmfulResonance) at 202
+================================================================================
+. .
+================================================================================
+Assertion failed in GearBodyTest/testTheLightestRemedyIsAdvised and it did not run to completion.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\GearBodyTest.m (GearBodyTest.testTheLightestRemedyIsAdvised) at 250
+================================================================================
+.
+Done GearBodyTest
+__________
+
+Failure Summary:
+
+     Name                                         Failed  Incomplete  Reason(s)
+    ==========================================================================================
+     GearBodyTest/testCuresOfAHarmfulResonance      X                 Failed by verification.
+    ------------------------------------------------------------------------------------------
+     GearBodyTest/testTheLightestRemedyIsAdvised    X         X       Failed by assertion.
+
+@s GearBodyTest;0.0
+@t GearBodyTest/testPublishedPlates;0.2
+@t GearBodyTest/testThinRing;0.2
+@t GearBodyTest/testFeetOfTheTeeth;0.1
+@t GearBodyTest/testConicalWebAndTeeth;0.1
+@t GearBodyTest/testAGearAgainstTheToolbox;150.5
+@t GearBodyTest/testWhatTheGearFeels;0.1
+@t GearBodyTest/testThePushOfThePlanets;0.0
+@t GearBodyTest/testWorstAndMostLikelyCase;0.1
+@t GearBodyTest/testVerdictsOfADesign;1.3
+@t GearBodyTest/testCuresOfAHarmfulResonance;18.2
+@t GearBodyTest/testTheRowOfTheFullCheck;17.0
+@t GearBodyTest/testTheLightestRemedyIsAdvised;21.1
+@t GearBodyTest;1.1
+@n GearBodyTest;12;12
+@@ GearBodyTest: passed 10 failed 2 incomplete 1 (210 s) MATLAB 1
+@@ failed: GearBodyTest/testCuresOfAHarmfulResonance
+@@ failed: GearBodyTest/testTheLightestRemedyIsAdvised
+@d 147
+Running HousingFeaTest
+.
+Done HousingFeaTest
+__________
+
+
+@s HousingFeaTest;0.0
+@t HousingFeaTest/testNoseOnAFlatWall;83.4
+@t HousingFeaTest;1.2
+@n HousingFeaTest;43;1
+@@ HousingFeaTest: passed 1 failed 0 incomplete 0 (85 s) MATLAB 1
+@d 148
+Running HousingFeaTest
+.
+================================================================================
+Error occurred in HousingFeaTest/testRibEndsWhereItIsDrawn and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'gbd:calc:housingfea:shape'
+    --------------
+    Error Details:
+    --------------
+    Error using gbd.calc.housingfea.solidMesh
+    1 elements of the mesh are flat or turned inside out.
+    
+    Error in HousingFeaTest/testRibEndsWhereItIsDrawn (line 247)
+                    m = gbd.calc.housingfea.solidMesh(r.parts, h, 5);
+================================================================================
+......... ..
+Done HousingFeaTest
+__________
+
+Failure Summary:
+
+     Name                                      Failed  Incomplete  Reason(s)
+    =========================================================================
+     HousingFeaTest/testRibEndsWhereItIsDrawn    X         X       Errored.
+
+@s HousingFeaTest;0.0
+@t HousingFeaTest/testRibIsTheTriangleItself;17.7
+@t HousingFeaTest/testRibEndsWhereItIsDrawn;20.3
+@t HousingFeaTest/testRibKeepsItsThickness;0.2
+@t HousingFeaTest/testRingsCloseTogetherBesideARib;0.3
+@t HousingFeaTest/testNoElementIsFlatOrTurned;44.0
+@t HousingFeaTest/testFreeEdgeOfARibHasNoStep;37.2
+@t HousingFeaTest/testCornerAtTheFootOfARibCounts;3.5
+@t HousingFeaTest/testRibIsReadWhereTheRuleSays;48.5
+@t HousingFeaTest/testRibIsReadAtAFixedDistance;18.3
+@t HousingFeaTest/testAdviceClearsTheFinding;45.0
+@t HousingFeaTest/testThickerWallOnADesign;2.7
+@t HousingFeaTest/testNoDesignNoSet;0.1
+@t HousingFeaTest;1.0
+@n HousingFeaTest;43;12
+@@ HousingFeaTest: passed 11 failed 1 incomplete 1 (239 s) MATLAB 1
+@@ failed: HousingFeaTest/testRibEndsWhereItIsDrawn
+@d 149
+Running LadderTest
+..........
+Done LadderTest
+__________
+
+
+@s LadderTest;0.4
+@t LadderTest/testLifeOfAStress;0.5
+@t LadderTest/testSlopeOfThePlate;0.1
+@t LadderTest/testFlexiblePinByHand;0.9
+@t LadderTest/testThePlateOfAFlexiblePinIsOfTheMetalOfTheCarrier;0.7
+@t LadderTest/testDiscHoldsUpToItsAngle;1.3
+@t LadderTest/testDetailOfTheDesignReachesThePlan;4.1
+@t LadderTest/testOneStepWithSeveralChecks;0.1
+@t LadderTest/testTiltOfDiscAndPinIsSizedToo;22.1
+@t LadderTest/testPlanetsOnAnOilFilmHaveNoFlexiblePin;26.2
+@t LadderTest/testNoWayIsLeftForAnExpectation;0.1
+@t LadderTest;0.6
+@n LadderTest;11;10
+@@ LadderTest: passed 10 failed 0 incomplete 0 (57 s) MATLAB 1
+@d 150
+Running ToothFeaTest
+.......... .......
+Done ToothFeaTest
+__________
+
+
+@s ToothFeaTest;0.0
+@t ToothFeaTest/testBasics;8.7
+@t ToothFeaTest/testOutlineHoldsTheCriticalSection;0.3
+@t ToothFeaTest/testUndercutToothIsDrawn;0.1
+@t ToothFeaTest/testKnownRatios;2.3
+@t ToothFeaTest/testConverges;0.9
+@t ToothFeaTest/testLoadNextToTheFillet;0.1
+@t ToothFeaTest/testNoFoldedElements;1.7
+@t ToothFeaTest/testStressesFollowTheTorque;1.1
+@t ToothFeaTest/testCoarseMeshIsAFinding;1.5
+@t ToothFeaTest/testWithoutTheToolbox;0.1
+@t ToothFeaTest/testToothThatCannotBeMeshed;4.9
+@t ToothFeaTest/testAStepThatFailsIsAWarning;0.1
+@t ToothFeaTest/testDifferenceAdvice;1.6
+@t ToothFeaTest/testNotchOutsideIsosRelation;1.1
+@t ToothFeaTest/testThinRim;0.2
+@t ToothFeaTest/testStudyMeshes;3.7
+@t ToothFeaTest/testInternalIsRefused;0.5
+@t ToothFeaTest;0.6
+@n ToothFeaTest;17;17
+@@ ToothFeaTest: passed 17 failed 0 incomplete 0 (29 s) MATLAB 1
+@d 151
+@box 101
+Running HousingThermTest
+
+[Terse] Diagnostic logged (2026-12-26 09:42:03): 70.0 s, meshes pass, The mean temperature of the housing is 119 °C. Its hottest and coldest places differ by 37 K. Hottest seat: input shaft, four-point ball bearing (row 1), 133 °C. In the gear pair “input shaft – intermediate shaft” the centre distance grows by 341 µm and the shafts tilt by 0.222 µm.
+
+[Terse] Diagnostic logged (2026-12-26 09:42:28): own size: 24.2 s, The mean temperature of the housing is 119 °C. Its hottest and coldest places differ by 36.6 K. Hottest seat: input shaft, four-point ball bearing (row 1), 133 °C. In the gear pair “input shaft – intermediate shaft” the centre distance grows by 340 µm and the shafts tilt by 0.0398 µm.
+.
+[Terse] Diagnostic logged (2026-12-26 09:42:43): M0: 11.3 s, The mean temperature of the housing is 118 °C. Its hottest and coldest places differ by 15.4 K. Hottest seat: input shaft, four-point ball bearing (row 1), 128 °C. In the gear pair “input shaft – propeller shaft” the centre distance grows by 435 µm and the shafts tilt by 0.703 µm.
+.
+[Terse] Diagnostic logged (2026-12-26 09:43:02): M1: 17.8 s, The mean temperature of the housing is 119 °C. Its hottest and coldest places differ by 36.1 K. Hottest seat: input shaft, four-point ball bearing (row 1), 134 °C. In the gear pair “input shaft – intermediate shaft” the centre distance grows by 287 µm and the shafts tilt by 0.374 µm.
+.
+[Terse] Diagnostic logged (2026-12-26 09:43:49): M2: 45.1 s, The mean temperature of the housing is 116 °C. Its hottest and coldest places differ by 46.5 K. Hottest seat: ring gear 1, ring gear seat (row 1), 135 °C.
+.
+[Terse] Diagnostic logged (2026-12-26 09:44:50): M3: 59.7 s, The mean temperature of the housing is 123 °C. Its hottest and coldest places differ by 18.5 K. Hottest seat: right idler shaft, four-point ball bearing (row 1), 130 °C. In the gear pair “input shaft – left idler shaft” the centre distance grows by 325 µm and the shafts tilt by 3.6 µm.
+.
+[Terse] Diagnostic logged (2026-12-26 09:45:05): M4: 14.4 s, The mean temperature of the housing is 114 °C. Its hottest and coldest places differ by 28 K. Hottest seat: ring gear 1, ring gear seat (row 1), 124 °C.
+.
+Done HousingThermTest
+__________
+
+
+@s HousingThermTest;0.0
+@t HousingThermTest/testAMeshWithAFlatElementIsMadeAgain;97.0
+@t HousingThermTest/testEveryArchitecture(arch=M0);13.1
+@t HousingThermTest/testEveryArchitecture(arch=M1);19.5
+@t HousingThermTest/testEveryArchitecture(arch=M2);46.5
+@t HousingThermTest/testEveryArchitecture(arch=M3);61.2
+@t HousingThermTest/testEveryArchitecture(arch=M4);15.4
+@t HousingThermTest;1.0
+@n HousingThermTest;19;6
+@@ HousingThermTest: passed 6 failed 0 incomplete 0 (254 s) MATLAB 1
+@d 158
+@box 106
+Running HousingFeaTest
+.......... ....
+Done HousingFeaTest
+__________
+
+
+@s HousingFeaTest;0.0
+@t HousingFeaTest/testBasics;3.2
+@t HousingFeaTest/testMatricesAgainstTheToolbox;0.2
+@t HousingFeaTest/testFlatRing;2.2
+@t HousingFeaTest/testClampedCylinder;6.8
+@t HousingFeaTest/testCylinderUnderPressure;0.6
+@t HousingFeaTest/testHousingIsThatOfTheCadPlan;3.7
+@t HousingFeaTest/testMeshHasTheVolumeOfTheCad;19.7
+@t HousingFeaTest/testTwoSeatsOfNearlyOneBoreKeepTheirWalls;0.2
+@t HousingFeaTest/testBalanceReciprocityAndMirror;23.6
+@t HousingFeaTest/testSteelRingsOfASeat;0.3
+@t HousingFeaTest/testPressureOfARoller;0.1
+@t HousingFeaTest/testLoadsOfTheDesigns;0.7
+@t HousingFeaTest/testSeatAHairBeforeTheFace;52.2
+@t HousingFeaTest/testPropellerMomentBothWays;28.5
+@t HousingFeaTest;0.7
+@n HousingFeaTest;43;14
+@@ HousingFeaTest: passed 14 failed 0 incomplete 0 (143 s) MATLAB 1
+@d 170
+@box 115
+Running HousingThermTest
+.......... ..
+[Terse] Diagnostic logged (2026-12-26 09:52:59): 54.3 s, tilt 101.67 %
+
+================================================================================
+Verification failed in HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual         Expected         Error            RelativeError      AbsoluteTolerance
+            ________________    ________    ________________    _________________    _________________
+                                                                                                      
+            105.365360361427      92.9      12.4653603614275    0.134180412932481           0.5       
+    
+    Actual Value:
+         1.053653603614275e+02
+    Expected Value:
+      92.900000000000006
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\HousingThermTest.m (HousingThermTest.testATiltNearItsLimitIsSolvedWithSmallElements) at 264
+================================================================================
+
+================================================================================
+Verification failed in HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual         Expected         Error            RelativeError       AbsoluteTolerance
+            ________________    ________    ________________    __________________    _________________
+                                                                                                       
+            101.699696881911      94.8      6.89969688191121    0.0727816126783883           0.5       
+    
+    Actual Value:
+         1.016996968819112e+02
+    Expected Value:
+      94.799999999999997
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\HousingThermTest.m (HousingThermTest.testATiltNearItsLimitIsSolvedWithSmallElements) at 265
+================================================================================
+
+================================================================================
+Verification failed in HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table (First 50 out of 74 failed indices):
+            Index         Actual             Expected                Error                RelativeError    
+            _____    ________________    ________________    _____________________    _____________________
+                                                                                                           
+             1       123.290888962866    123.29078957277     9.93900961674399e-05     8.06143723402603e-07 
+             2       130.902238195988    130.903030208151    -0.00079201216334468     -6.05037302868611e-06
+             3       112.354586544706    112.35565175242     -0.00106520771400653     -9.48067762851626e-06
+             4       1268.61419646528    1268.60210481168    0.0120916536059212       9.5314784360351e-06  
+             5       129.963797092045    129.96375220713     4.48849154679465e-05     3.45364878327083e-07 
+             6       340.198483690849    340.198405084268    7.86065813827008e-05     2.3106099325548e-07  
+             7       6.03636193869288    6.01332529700391    0.0230366416889742       0.00383093222986823  
+             8       129.332748423669    129.332668715452    7.97082178962683e-05     6.16303820898002e-07 
+             9       331.494771425896    331.496005533295    -0.00123410739917063     -3.72284244326037e-06
+             10      3.94252640787407    3.90723302101419    0.035293386859879        0.0090328338929522   
+             11      127.413489689503    127.413146141202    0.000343548301003693     2.69633323882424e-06 
+             12      323.659847245116    323.663524674961    -0.00367742984531105     -1.13618914859316e-05
+             13      15.1342825594355    15.2084082008471    -0.0741256414116709      -0.00487399078409415 
+             14      129.53990421043     129.539857673686    4.65367448043708e-05     3.59246533384328e-07 
+             15      335.817008845578    335.818750466864    -0.00174162128564603     -5.18619428851066e-06
+             16      4.98033511994606    4.94804494955084    0.0322901703952194       0.00652584419188645  
+             17      126.334498643821    126.334405179133    9.34646876515899e-05     7.39819746798695e-07 
+             18      314.719541735756    314.72302271008     -0.00348097432436134     -1.10604375059272e-05
+             19      13.7779397575412    13.7387540437205    0.0391857138207001       0.00285220287778647  
+             20      129.963797092045    129.96375220713     4.48849154679465e-05     3.45364878327083e-07 
+             21      340.198483690849    340.198405084268    7.86065813827008e-05     2.3106099325548e-07  
+             22      6.03636193869288    6.01332529700391    0.0230366416889742       0.00383093222986823  
+             23      129.332748423669    129.332668715452    7.97082178962683e-05     6.16303820898002e-07 
+             24      331.494771425896    331.496005533295    -0.00123410739917063     -3.72284244326037e-06
+             25      3.94252640787407    3.90723302101419    0.035293386859879        0.0090328338929522   
+             26      127.413489689503    127.413146141202    0.000343548301003693     2.69633323882424e-06 
+             27      323.659847245116    323.663524674961    -0.00367742984531105     -1.13618914859316e-05
+             28      15.1342825594355    15.2084082008471    -0.0741256414116709      -0.00487399078409415 
+             29      129.53990421043     129.539857673686    4.65367448043708e-05     3.59246533384328e-07 
+             30      335.817008845578    335.818750466864    -0.00174162128564603     -5.18619428851066e-06
+             31      4.98033511994606    4.94804494955084    0.0322901703952194       0.00652584419188645  
+             32      126.334498643821    126.334405179133    9.34646876515899e-05     7.39819746798695e-07 
+             33      314.719541735756    314.72302271008     -0.00348097432436134     -1.10604375059272e-05
+             34      13.7779397575412    13.7387540437205    0.0391857138207001       0.00285220287778647  
+             35      129.096844576957    129.098454677594    -0.0016101006366398      -1.24718815624928e-05
+             36      206.564800087677    206.569396651702    -0.00459656402438213     -2.22519119428539e-05
+             37      16.7944796793957    16.7724729121604    0.0220067672352506       0.0013120764809401   
+             38      128.527109759212    128.527846919757    -0.000737160545497773    -5.73541503389532e-06
+             39      201.460138461649    201.461014791655    -0.000876330006320813    -4.34987388119278e-06
+             40      14.9515130663479    14.9762308168396    -0.0247177504916873      -0.00165046538037422 
+             41      127.469492970385    127.469493270136    -2.99750993804082e-07    -2.35155083866885e-09
+             42      173.545591842993    173.547742365165    -0.00215052217188827     -1.23915306680471e-05
+             43      66.4700703133464    66.4761907296615    -0.00612041631512739     -9.20692995183383e-05
+             44      128.723019285565    128.724463132118    -0.00144384655308727     -1.12165669054324e-05
+             45      203.888255648008    203.891515444125    -0.00325979611682214     -1.59878948847946e-05
+             46      15.7234754099675    15.7261787750961    -0.00270336512859082     -0.000171902225407221
+             47      123.952012442518    123.952419094955    -0.000406652436822696    -3.28071400132318e-06
+             48      406.324875606085    406.324127542508    0.000748063576395452     1.84105133239274e-06 
+             49      20.3757586405023    20.4110121699049    -0.035253529402592       -0.00172718183249    
+             50      115.939645551024    115.940257102793    -0.000611551768813001    -5.27471461677715e-06
+    
+    Actual Value:
+        1x74 double
+    Expected Value:
+        1x74 double
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\HousingThermTest.m (HousingThermTest.testATiltNearItsLimitIsSolvedWithSmallElements) at 266
+================================================================================
+
+================================================================================
+Verification failed in HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Index         Actual              Expected                Error              RelativeError    
+            _____    _________________    _________________    ___________________    ____________________
+                                                                                                          
+              1      0.506377452063122    0.640199656246307    -0.133822204183185     -0.209031983815529  
+              3      101.673849410182     101.699696881911     -0.0258474717295485    -0.00025415485514732
+              4      9.39622996040726     9.39370377180505     0.00252618860221077    0.000268923596440528
+    
+    Actual Value:
+       1.0e+02 *
+    
+       0.005063774520631                   0   1.016738494101816   0.093962299604073
+    Expected Value:
+       1.0e+02 *
+    
+       0.006401996562463                   0   1.016996968819112   0.093937037718051
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\HousingThermTest.m (HousingThermTest.testATiltNearItsLimitIsSolvedWithSmallElements) at 267
+================================================================================
+
+================================================================================
+Verification failed in HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Path to failure: <Value>.value
+        --> The numeric values are not equal using "isequaln".
+        --> Failure table:
+                     Actual             Expected               Error              RelativeError    
+                ________________    ________________    ___________________    ____________________
+                                                                                                   
+                101.673849410182    101.699696881911    -0.0258474717295485    -0.00025415485514732
+        
+        Actual double:
+             1.016738494101817e+02
+        Expected double:
+             1.016996968819112e+02
+    
+    Actual Value:
+      struct with fields:
+    
+        label_tr: 'Isınmanın eksen payından kullandığı'
+        label_en: 'Share of the axis allowance the heat uses'
+           value: 1.016738494101817e+02
+            unit: '%'
+           state: 'finding'
+           limit: 100
+           sense: 'max'
+    Expected Value:
+      struct with fields:
+    
+        label_tr: 'Isınmanın eksen payından kullandığı'
+        label_en: 'Share of the axis allowance the heat uses'
+           value: 1.016996968819112e+02
+            unit: '%'
+           state: 'finding'
+           limit: 100
+           sense: 'max'
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\HousingThermTest.m (HousingThermTest.testATiltNearItsLimitIsSolvedWithSmallElements) at 268
+================================================================================
+
+================================================================================
+Verification failed in HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+                 Actual             Expected               Error              RelativeError    
+            ________________    ________________    ___________________    ____________________
+                                                                                               
+            101.673849410182    101.699696881911    -0.0258474717295485    -0.00025415485514732
+    
+    Actual Value:
+         1.016738494101817e+02
+    Expected Value:
+         1.016996968819112e+02
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\HousingThermTest.m (HousingThermTest.testATiltNearItsLimitIsSolvedWithSmallElements) at 270
+================================================================================
+.
+Done HousingThermTest
+__________
+
+Failure Summary:
+
+     Name                                                             Failed  Incomplete  Reason(s)
+    ==============================================================================================================
+     HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements    X                 Failed by verification.
+
+@s HousingThermTest;0.0
+@t HousingThermTest/testBasics;3.9
+@t HousingThermTest/testHollowCylinder;0.2
+@t HousingThermTest/testUniformTemperatureIsStressFree;0.3
+@t HousingThermTest/testLinearTemperatureBendsWithoutStress;0.2
+@t HousingThermTest/testAgainstTheToolbox;1.7
+@t HousingThermTest/testWithoutTheToolbox;0.4
+@t HousingThermTest/testEqualMeshesProveNothing;3.6
+@t HousingThermTest/testAnEvenHousingFollowsTheSimpleRule;6.1
+@t HousingThermTest/testStory;7.2
+@t HousingThermTest/testEveryMeshHasTheSameWettedFaces;202.5
+@t HousingThermTest/testAThickPlateIsReadAtItsOwnThickness;21.9
+@t HousingThermTest/testTheHousingIsThatOfTheDesign;23.3
+@t HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements;203.5
+@t HousingThermTest;0.8
+@n HousingThermTest;19;13
+@@ HousingThermTest: passed 12 failed 1 incomplete 0 (475 s) MATLAB 1
+@@ failed: HousingThermTest/testATiltNearItsLimitIsSolvedWithSmallElements
+@d 196
+@box 127
+Running AgbPartsTest
+.......... ....
+Done AgbPartsTest
+__________
+
+
+@s AgbPartsTest;0.0
+@t AgbPartsTest/testGearPairGivesTheNumbersOfTheBoxAgain(engine=study_t700);35.0
+@t AgbPartsTest/testGearPairGivesTheNumbersOfTheBoxAgain(engine=t56_a1);121.9
+@t AgbPartsTest/testGearPairGivesTheNumbersOfTheBoxAgain(engine=ct7_9);90.2
+@t AgbPartsTest/testShaftGivesTheNumbersOfTheBoxAgain(engine=study_t700);0.8
+@t AgbPartsTest/testShaftGivesTheNumbersOfTheBoxAgain(engine=t56_a1);0.4
+@t AgbPartsTest/testShaftGivesTheNumbersOfTheBoxAgain(engine=ct7_9);0.2
+@t AgbPartsTest/testBearingGivesTheNumbersOfTheBoxAgain(engine=study_t700);3.0
+@t AgbPartsTest/testBearingGivesTheNumbersOfTheBoxAgain(engine=t56_a1);2.3
+@t AgbPartsTest/testBearingGivesTheNumbersOfTheBoxAgain(engine=ct7_9);1.3
+@t AgbPartsTest/testSplinesAndBoltsAreTheOnesOfTheBox(engine=study_t700);0.7
+@t AgbPartsTest/testSplinesAndBoltsAreTheOnesOfTheBox(engine=t56_a1);0.5
+@t AgbPartsTest/testSplinesAndBoltsAreTheOnesOfTheBox(engine=ct7_9);0.4
+@t AgbPartsTest/testHeatOfTheBoxIsThatOfItsLosses(engine=study_t700);0.7
+@t AgbPartsTest/testHeatOfTheBoxIsThatOfItsLosses(engine=ct7_9);0.2
+@t AgbPartsTest;1.0
+@n AgbPartsTest;30;14
+@@ AgbPartsTest: passed 14 failed 0 incomplete 0 (259 s) MATLAB 1
+@d 267
+@box 156
+Running AgbPartsTest
+......
+Done AgbPartsTest
+__________
+
+
+@s AgbPartsTest;0.0
+@t AgbPartsTest/testHeatOfTheBoxIsThatOfItsLosses(engine=t56_a1);0.2
+@t AgbPartsTest/testEveryAccessoryPartHasASet(engine=study_t700);0.5
+@t AgbPartsTest/testEveryAccessoryPartHasASet(engine=t56_a1);0.4
+@t AgbPartsTest/testEveryAccessoryPartHasASet(engine=ct7_9);0.2
+@t AgbPartsTest/testRootFeaOfAnAccessoryGear;1.9
+@t AgbPartsTest/testSelectionsOfTheReducerStay;1.2
+@t AgbPartsTest;0.6
+@n AgbPartsTest;30;6
+@@ AgbPartsTest: passed 6 failed 0 incomplete 0 (5 s) MATLAB 1
+@d 319
+@box 181
+Running AgbPartsTest
+..........
+Done AgbPartsTest
+__________
+
+
+@s AgbPartsTest;0.0
+@t AgbPartsTest/testPartsWithoutTheFlagAreUnchanged;0.9
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=gearpair);0.6
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=shaft);0.4
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=bearing);0.6
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=fits);0.4
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=stack);0.4
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=toothfea);0.4
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=shafthub);0.4
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=bolt);0.5
+@t AgbPartsTest/testSetsWithoutTheFlagAreUnchanged(both=lube);0.5
+@t AgbPartsTest;0.5
+@n AgbPartsTest;30;10
+@@ AgbPartsTest: passed 10 failed 0 incomplete 0 (6 s) MATLAB 1
+@d 322
+@box 184
+Running CarrierFeaTest
+.......... ........
+Done CarrierFeaTest
+__________
+
+
+@s CarrierFeaTest;0.0
+@t CarrierFeaTest/testBasics;17.5
+@t CarrierFeaTest/testFaceLoadFactor;18.3
+@t CarrierFeaTest/testPostsMatter;11.1
+@t CarrierFeaTest/testThePinLeansTowardsPlateB;7.5
+@t CarrierFeaTest/testReactionBalances;8.6
+@t CarrierFeaTest/testBeamsAreStiffer;6.4
+@t CarrierFeaTest/testBeamModel;0.2
+@t CarrierFeaTest/testPinsAndPostsShareTheLoad;0.3
+@t CarrierFeaTest/testAPinLeansOnlyAgainstItsFriction;0.2
+@t CarrierFeaTest/testHeatChangesTheFitOfAPin;0.1
+@t CarrierFeaTest/testStiffPlatesGiveTheTableModel;0.1
+@t CarrierFeaTest/testPostsThatDoNotFit;6.1
+@t CarrierFeaTest/testPostClearsTheGears;2.0
+@t CarrierFeaTest/testCarriersThatCannotBeModelled;0.6
+@t CarrierFeaTest/testEdgesThatNearlyMeet;18.6
+@t CarrierFeaTest/testCoarseMeshIsAFinding;14.8
+@t CarrierFeaTest/testWithoutTheToolbox;0.4
+@t CarrierFeaTest/testEveryPlanetaryStage;123.5
+@t CarrierFeaTest;0.8
+@n CarrierFeaTest;18;18
+@@ CarrierFeaTest: passed 18 failed 0 incomplete 0 (237 s) MATLAB 1
+@d 334
+@box 195
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=ct7_9);411.2
+@t GoalSearchTest;0.8
+@n GoalSearchTest;69;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (412 s) MATLAB 1
+@d 17
+@box 17
+Running SameTeethTest
+
+[Terse] Diagnostic logged (2026-12-26 10:15:11): t56_a1 M1: 299.529 kg, with the same teeth 299.529 kg in 64.1 s, held 0
+
+[Terse] Diagnostic logged (2026-12-26 10:19:06): t56_a1 SH_min 1.12: teeth 279.876 kg (z_1/z_2 = 35/113 · z_s/z_p/z_r = 44/41/126 · N = 5), searched 265.720 kg (z_1/z_2 = 38/125 · z_s/z_p/z_r = 42/38/118 · N = 5)
+
+[Terse] Diagnostic logged (2026-12-26 10:19:06): t56_a1 SH_min 1.38: teeth 331.861 kg (z_1/z_2 = 35/113 · z_s/z_p/z_r = 44/41/126 · N = 5), searched 320.847 kg (z_1/z_2 = 37/116 · z_s/z_p/z_r = 45/45/135 · N = 5)
+
+[Terse] Diagnostic logged (2026-12-26 10:19:06): t56_a1: 39.8 s with the same teeth, 77.0 s searched, for each change
+.
+Done SameTeethTest
+__________
+
+
+@s SameTeethTest;0.0
+@t SameTeethTest/testBesideTheSearch(engine=t56_a1);487.6
+@t SameTeethTest;0.8
+@n SameTeethTest;9;1
+@@ SameTeethTest: passed 1 failed 0 incomplete 0 (488 s) MATLAB 1
+@d 20
+@box 20
+Running ManualTest
+.........
+Done ManualTest
+__________
+
+
+@s ManualTest;415.8
+@t ManualTest/testGivenInputsOfAnExample;416.8
+@t ManualTest/testControlsOfAPage;4.8
+@t ManualTest/testBothLanguagesHaveTheSameSkeleton;3.0
+@t ManualTest/testUnknownPlaceholderFails;1.0
+@t ManualTest/testComparisonWithAnsys;0.8
+@t ManualTest/testNoTypedResultNumbers;0.8
+@t ManualTest/testNoRawIds;1.1
+@t ManualTest/testMarksInALine;0.6
+@t ManualTest/testPartsOfAFormula;17.6
+@t ManualTest;1.0
+@n ManualTest;17;9
+@@ ManualTest: passed 9 failed 0 incomplete 0 (447 s) MATLAB 1
+@d 24
+@box 24
+Running PackageTest
+
+================================================================================
+Verification failed in PackageTest/testInstalledToolboxRuns.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                Actual           Expected           Error            RelativeError       AbsoluteTolerance
+            _______________    ____________    ________________    __________________    _________________
+                                                                                                          
+            82.438900969515    80.873878149    1.56502282051501    0.0193514006788651          1e-06      
+    
+    Actual Value:
+      82.438900969515018
+    Expected Value:
+      80.873878149000006
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\PackageTest.m (PackageTest.testInstalledToolboxRuns) at 134
+================================================================================
+.
+Done PackageTest
+__________
+
+Failure Summary:
+
+     Name                                  Failed  Incomplete  Reason(s)
+    ===================================================================================
+     PackageTest/testInstalledToolboxRuns    X                 Failed by verification.
+
+@s PackageTest;104.3
+@t PackageTest/testInstalledToolboxRuns;340.9
+@t PackageTest;0.8
+@n PackageTest;8;1
+@@ PackageTest: passed 0 failed 1 incomplete 0 (342 s) MATLAB 1
+@@ failed: PackageTest/testInstalledToolboxRuns
+@d 31
+@box 31
+Running NearEqualTest
+.......... ...
+================================================================================
+Verification failed in NearEqualTest/testADesignThatFailsAConditionWarmIsLeftOut.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\NearEqualTest.m (NearEqualTest.testADesignThatFailsAConditionWarmIsLeftOut) at 335
+================================================================================
+
+================================================================================
+Verification failed in NearEqualTest/testADesignThatFailsAConditionWarmIsLeftOut.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\NearEqualTest.m (NearEqualTest.testADesignThatFailsAConditionWarmIsLeftOut) at 339
+================================================================================
+....... .
+Done NearEqualTest
+__________
+
+Failure Summary:
+
+     Name                                                       Failed  Incomplete  Reason(s)
+    ========================================================================================================
+     NearEqualTest/testADesignThatFailsAConditionWarmIsLeftOut    X                 Failed by verification.
+
+@s NearEqualTest;0.0
+@t NearEqualTest/testTheListOfASearch;61.4
+@t NearEqualTest/testOneDesignAlone;6.5
+@t NearEqualTest/testATieHasOneOrder;1.5
+@t NearEqualTest/testEveryArrangementHasItsPlace;4.8
+@t NearEqualTest/testOnlyWeighedDesignsThatHoldAreInIt;2.3
+@t NearEqualTest/testTheValuesAreThoseOfTheOtherPages;14.7
+@t NearEqualTest/testAMissingValueSaysWhy;0.8
+@t NearEqualTest/testAChosenDesignKeepsTheList;13.6
+@t NearEqualTest/testSettlingKeepsTheList;34.7
+@t NearEqualTest/testTheResultKeepsTheTable;10.2
+@t NearEqualTest/testOpeningThePageRunsNoDesign;16.4
+@t NearEqualTest/testTheDesignLeftForItsTemperaturesIsNamed;48.6
+@t NearEqualTest/testADesignThatDoesNotLastIsLeftOut;10.7
+@t NearEqualTest/testADesignThatFailsAConditionWarmIsLeftOut;196.8
+@t NearEqualTest/testTheTextCountsWhatFailsWarm;0.1
+@t NearEqualTest/testALifeNearTheLimitIsMarked;0.0
+@t NearEqualTest/testTheEstimateSaysWhatTheWholeCalculationSays;27.6
+@t NearEqualTest/testTheLeastBoreOfAPlace;1.4
+@t NearEqualTest/testThePageShowsAndChooses;5.3
+@t NearEqualTest/testTheReportHasTheTable;1.0
+@t NearEqualTest/testTheFullReportHasItToo;5.4
+@t NearEqualTest;2.0
+@n NearEqualTest;21;21
+@@ NearEqualTest: passed 20 failed 1 incomplete 0 (466 s) MATLAB 1
+@@ failed: NearEqualTest/testADesignThatFailsAConditionWarmIsLeftOut
+@d 35
+@box 35
+Running ProdPlanTest
+.......... .......... ..........
+Done ProdPlanTest
+__________
+
+
+@s ProdPlanTest;0.0
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M0);13.2
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M1);14.4
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M2);16.9
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M3);75.5
+@t ProdPlanTest/testPlanOfEveryArchitecture(arch=M4);7.0
+@t ProdPlanTest/testEveryHousingPartIsPlanned;11.1
+@t ProdPlanTest/testRollerAndPlainPlanetBearing;47.4
+@t ProdPlanTest/testOnePartThatFailsDoesNotHideTheRest;5.6
+@t ProdPlanTest/testPartsOfAKindWithoutRulesAreNamed;3.9
+@t ProdPlanTest/testPartsOfTheOilSystem;19.4
+@t ProdPlanTest/testMadeUpOilParts;1.4
+@t ProdPlanTest/testTheRingOfALinerIsTurnedAndDrilled;4.3
+@t ProdPlanTest/testLinersAndRingsAreCheckedForTheirMaking;4.0
+@t ProdPlanTest/testEveryKindSaysWhatItsSteelMustDo;0.4
+@t ProdPlanTest/testTheClassOfABoltIsANameInBothLanguages;4.4
+@t ProdPlanTest/testPlanWithoutDrawingProposals;4.0
+@t ProdPlanTest/testPlanReadsOnly;4.9
+@t ProdPlanTest/testOnlyChangedPartsAreMadeAgain;10.3
+@t ProdPlanTest/testManualPartWithoutADesign;0.3
+@t ProdPlanTest/testSettingsRoundTripThroughTheProject;87.2
+@t ProdPlanTest/testStepsMoveOnePlace;27.5
+@t ProdPlanTest/testStateIsQuickWhenNothingChanged;22.5
+@t ProdPlanTest/testCutPlanTakesTheBarParts;4.7
+@t ProdPlanTest/testForgingFollowsTheSteps;0.1
+@t ProdPlanTest/testBlankHoldsThePart(arch=M0);0.5
+@t ProdPlanTest/testBlankHoldsThePart(arch=M1);0.8
+@t ProdPlanTest/testBlankHoldsThePart(arch=M2);0.6
+@t ProdPlanTest/testBlankHoldsThePart(arch=M3);0.6
+@t ProdPlanTest/testBlankHoldsThePart(arch=M4);0.3
+@t ProdPlanTest/testShortRingTeethAreTurned;0.4
+@t ProdPlanTest;1.6
+@n ProdPlanTest;30;30
+@@ ProdPlanTest: passed 30 failed 0 incomplete 0 (395 s) MATLAB 1
+@d 39
+@box 39
+Running FlatRatingPageTest
+.......... ........
+Done FlatRatingPageTest
+__________
+
+
+@s FlatRatingPageTest;0.0
+@t FlatRatingPageTest/testBannerRecommended;8.4
+@t FlatRatingPageTest/testBannerHiddenWithoutRequest;7.7
+@t FlatRatingPageTest/testApplyWritesPct;4.1
+@t FlatRatingPageTest/testInsufficientLinks;7.0
+@t FlatRatingPageTest/testInsufficientKeepsLibraryData;7.2
+@t FlatRatingPageTest/testPanelTableFromCsv;5.6
+@t FlatRatingPageTest/testNoRawUnderscore;44.1
+@t FlatRatingPageTest/testWaitingValuesSayNotGiven;4.2
+@t FlatRatingPageTest/testCornerAssumedAndOutsideFit;15.2
+@t FlatRatingPageTest/testRecommendedWithinTheInput;9.8
+@t FlatRatingPageTest/testNarrowRangeShowsMoreDigits;4.1
+@t FlatRatingPageTest/testLargestRoundsDown;4.1
+@t FlatRatingPageTest/testShownEndsAreAccepted;4.8
+@t FlatRatingPageTest/testCornerRowBelowIsa;0.3
+@t FlatRatingPageTest/testOwnCornerOutsideTheFit;3.3
+@t FlatRatingPageTest/testPanelWithoutEngine;2.0
+@t FlatRatingPageTest/testTraceEntryOfTheRating;2.0
+@t FlatRatingPageTest/testWindowFromBannerToOutputs;285.9
+@t FlatRatingPageTest;1.0
+@n FlatRatingPageTest;18;18
+@@ FlatRatingPageTest: passed 18 failed 0 incomplete 0 (421 s) MATLAB 1
+@d 44
+@box 44
+Running M1Test
+........
+================================================================================
+Verification failed in M1Test/testStudyMapsOntoLegacyInputs.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Path to failure: <Value>.SH_min
+        --> The numeric values are not equal using "isequaln".
+        --> Failure table:
+                Actual    Expected    Error      RelativeError   
+                ______    ________    _____    __________________
+                                                                 
+                 1.25       1.2       0.05     0.0416666666666667
+        
+        Actual double:
+           1.250000000000000
+        Expected double:
+           1.200000000000000
+    
+    Actual Value:
+      struct with fields:
+    
+                      P: 895000
+                   n_PT: 22000
+                 n_prop: 1700
+               i_target: 12.941176470588236
+                  i_tol: 0.005000000000000
+                   T_PT: 3.884827474561264e+02
+                 T_prop: 5.027423790608695e+03
+                 K_over: 1.375000000000000
+              overspeed: 1.100000000000000
+                mission: [3x2 double]
+                L10_req: 12000
+                 s0_min: 2
+                 SH_min: 1.250000000000000
+                 SF_min: 1.500000000000000
+                 m_prop: 76.400000000000006
+                Ip_prop: 15
+                      g: 9.810000000000000
+                 thrust: 20000
+                 M_gyro: 7.190147533497222e+03
+                nz_gyro: 2.500000000000000
+             ult_factor: 1.500000000000000
+             n_cont_max: 1.010000000000000
+             ncr_margin: 1.200000000000000
+               z1_range: [25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40]
+               u1_range: [2.600000000000000 3.800000000000000]
+               zs_range: [18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45]
+               zp_range: [15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70]
+                 N_list: [3 4 5]
+          tip_clear_min: 1
+                alpha_n: 20
+                modules: [2 2.250000000000000 2.500000000000000 2.750000000000000 3 3.500000000000000 4 4.500000000000000 5 5.500000000000000 6 7 8]
+                  beta1: 15
+                   psi1: 0.800000000000000
+                   psi2: 0.800000000000000
+           post_gap_min: 15
+                    rim: 3
+                      f: [1x1 struct]
+                   Kgam: [1.050000000000000 1.150000000000000 1.190000000000000]
+             ZNT_static: 1.600000000000000
+             YNT_static: 2.500000000000000
+             ring_sHlim: 1250
+             ring_sFlim: 420
+        ring_ZNT_static: 1.300000000000000
+        ring_YNT_static: 1.600000000000000
+              YM_planet: 0.700000000000000
+           brg_Dw_ratio: 0.138000000000000
+              brg_pitch: 1.200000000000000
+           brg_Lw_ratio: 0.800000000000000
+               shaft_su: 1240
+               shaft_sy: 1080
+                shaft_E: 205000
+             shaft_bore: 0.600000000000000
+             shaft_step: 5
+        shaft_d0_stage1: 20
+          shaft_d0_prop: 50
+            shaft_d_max: 200
+                     Kf: 2
+                    Kfs: 1.600000000000000
+                     ka: 0.856287951937735
+                     ke: 0.753000000000000
+                 nf_min: 1.500000000000000
+            span1_extra: 50
+              prop_span: 300
+          prop_overhang: 250
+                   M_1P: 2000
+        thrust_spectrum: [3x2 double]
+                 DN_max: 2000000
+              rho_steel: 7.849999999999999e-06
+                 rho_al: 2.680000000000000e-06
+           housing_wall: 5
+         housing_factor: 1.600000000000000
+             misc_share: 0.100000000000000
+            select_band: 0.500000000000000
+              propeller: [2.670000000000000 76.400000000000006 5]
+                    mat: [1x1 struct]
+             ring_steel: 'nitrided'
+                 roller: [1x1 struct]
+                 origin: [1x1 struct]
+    Expected Value:
+      struct with fields:
+    
+                      P: 895000
+                   n_PT: 22000
+                 n_prop: 1700
+               i_target: 12.941176470588236
+                  i_tol: 0.005000000000000
+                   T_PT: 3.884827474561264e+02
+                 T_prop: 5.027423790608695e+03
+                 K_over: 1.375000000000000
+              overspeed: 1.100000000000000
+                mission: [3x2 double]
+                L10_req: 12000
+                 s0_min: 2
+                 SH_min: 1.200000000000000
+                 SF_min: 1.500000000000000
+                 m_prop: 76.400000000000006
+                Ip_prop: 15
+                      g: 9.810000000000000
+                 thrust: 20000
+                 M_gyro: 7.190147533497222e+03
+                nz_gyro: 2.500000000000000
+             ult_factor: 1.500000000000000
+             n_cont_max: 1.010000000000000
+             ncr_margin: 1.200000000000000
+               z1_range: [25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40]
+               u1_range: [2.600000000000000 3.800000000000000]
+               zs_range: [18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45]
+               zp_range: [15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70]
+                 N_list: [3 4 5]
+          tip_clear_min: 1
+                alpha_n: 20
+                modules: [2 2.250000000000000 2.500000000000000 2.750000000000000 3 3.500000000000000 4 4.500000000000000 5 5.500000000000000 6 7 8]
+                  beta1: 15
+                   psi1: 0.800000000000000
+                   psi2: 0.800000000000000
+           post_gap_min: 15
+                    rim: 3
+                      f: [1x1 struct]
+                   Kgam: [1.050000000000000 1.150000000000000 1.190000000000000]
+             ZNT_static: 1.600000000000000
+             YNT_static: 2.500000000000000
+             ring_sHlim: 1250
+             ring_sFlim: 420
+        ring_ZNT_static: 1.300000000000000
+        ring_YNT_static: 1.600000000000000
+              YM_planet: 0.700000000000000
+           brg_Dw_ratio: 0.138000000000000
+              brg_pitch: 1.200000000000000
+           brg_Lw_ratio: 0.800000000000000
+               shaft_su: 1240
+               shaft_sy: 1080
+                shaft_E: 205000
+             shaft_bore: 0.600000000000000
+             shaft_step: 5
+        shaft_d0_stage1: 20
+          shaft_d0_prop: 50
+            shaft_d_max: 200
+                     Kf: 2
+                    Kfs: 1.600000000000000
+                     ka: 0.856287951937735
+                     ke: 0.753000000000000
+                 nf_min: 1.500000000000000
+            span1_extra: 50
+              prop_span: 300
+          prop_overhang: 250
+                   M_1P: 2000
+        thrust_spectrum: [3x2 double]
+                 DN_max: 2000000
+              rho_steel: 7.849999999999999e-06
+                 rho_al: 2.680000000000000e-06
+           housing_wall: 5
+         housing_factor: 1.600000000000000
+             misc_share: 0.100000000000000
+            select_band: 0.500000000000000
+                    mat: [1x1 struct]
+             ring_steel: 'nitrided'
+                 roller: [1x1 struct]
+              propeller: [2.670000000000000 76.400000000000006 5]
+                 origin: [1x1 struct]
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w1\tests\M1Test.m (M1Test.testStudyMapsOntoLegacyInputs) at 193
+================================================================================
+.. ...@cpu Intel64 Family 6 Model 207 Stepping 2, GenuineIntel
+@b 1.33 s
+Running HousingFeaTest
+
+================================================================================
+Verification failed in HousingFeaTest/testEveryArchitecture.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M1, set 1
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.094704258000000e+02
+    Maximum Value (Exclusive):
+       200
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\HousingFeaTest.m (HousingFeaTest.testEveryArchitecture) at 686
+================================================================================
+.
+Done HousingFeaTest
+__________
+
+Failure Summary:
+
+     Name                                  Failed  Incomplete  Reason(s)
+    ===================================================================================
+     HousingFeaTest/testEveryArchitecture    X                 Failed by verification.
+
+@s HousingFeaTest;0.0
+@t HousingFeaTest/testEveryArchitecture;793.4
+@t HousingFeaTest;4.5
+@n HousingFeaTest;43;1
+@@ HousingFeaTest: passed 0 failed 1 incomplete 0 (798 s) MATLAB 2
+@@ failed: HousingFeaTest/testEveryArchitecture
+@d 21
+@box 21
+Running ManualShotsDesignsTest
+
+================================================================================
+Verification failed in ManualShotsDesignsTest/testEveryPictureIsTaken.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             0     0
+        Expected size:
+             1     1
+    
+    Actual Value:
+      0x0 empty cell array
+    Expected Value:
+      1x1 cell array
+    
+        {'calc_bolt_c'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testEveryPictureIsTaken) at 60
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsDesignsTest/testEveryPictureIsTaken.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1     3
+        Expected size:
+             1     2
+    
+    Actual Value:
+      1x3 cell array
+    
+        {'calc_bolt_a'}    {'calc_bolt_b'}    {'calc_bolt_c'}
+    Expected Value:
+      1x2 cell array
+    
+        {'calc_bolt_a'}    {'calc_bolt_b'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testEveryPictureIsTaken) at 61
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsDesignsTest/testEveryPictureIsTaken.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             1     3
+        Expected size:
+             1     2
+    
+    Actual Value:
+      1x3 cell array
+    
+        {'gbman:example'}    {'gbman:callout'}    {'gbman:late'}
+    Expected Value:
+      1x2 cell array
+    
+        {'gbman:example'}    {'gbman:callout'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testEveryPictureIsTaken) at 62
+================================================================================
+.
+================================================================================
+Verification failed in ManualShotsDesignsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      struct with fields:
+    
+              name: 'calc_bolt_page'
+             setup: 'calc_default'
+        identifier: 'gbman:late'
+           message: 'calc_bolt_page: The window did not answer in time and was closed.'
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 82
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsDesignsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             0     0
+        Expected size:
+             1     1
+    
+    Actual Value:
+      0x0 empty cell array
+    Expected Value:
+      1x1 cell array
+    
+        {'calc_bolt_page'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 83
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsDesignsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              3          2          1           0.5     
+    
+    Actual Value:
+         3
+    Expected Value:
+         2
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 84
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsDesignsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error      RelativeError   
+            ______    ________    _____    __________________
+                                                             
+              22         21         1      0.0476190476190476
+    
+    Actual Value:
+        22
+    Expected Value:
+        21
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 85
+================================================================================
+.........
+Done ManualShotsDesignsTest
+__________
+
+Failure Summary:
+
+     Name                                              Failed  Incomplete  Reason(s)
+    ===============================================================================================
+     ManualShotsDesignsTest/testEveryPictureIsTaken      X                 Failed by verification.
+    -----------------------------------------------------------------------------------------------
+     ManualShotsDesignsTest/testWindowWithoutAnAnswer    X                 Failed by verification.
+
+@s ManualShotsDesignsTest;1158.7
+@t ManualShotsDesignsTest/testEveryPictureIsTaken;1372.2
+@t ManualShotsDesignsTest/testWindowWithoutAnAnswer;110.2
+@t ManualShotsDesignsTest/testPartsHoldEveryPictureOnce;4.7
+@t ManualShotsDesignsTest/testEverySetupRuns;0.8
+@t ManualShotsDesignsTest/testCalloutSitsOnItsControl;0.2
+@t ManualShotsDesignsTest/testDrawingIsWhole;0.0
+@t ManualShotsDesignsTest/testCalloutThatIsNotThere;17.5
+@t ManualShotsDesignsTest/testNoDateNoPath;9.9
+@t ManualShotsDesignsTest/testBothLanguagesDiffer;0.0
+@t ManualShotsDesignsTest/testListThatDoesNotHold;4.9
+@t ManualShotsDesignsTest;2.4
+@n ManualShotsDesignsTest;10;10
+@@ ManualShotsDesignsTest: passed 8 failed 2 incomplete 0 (1523 s) MATLAB 2
+@@ failed: ManualShotsDesignsTest/testEveryPictureIsTaken
+@@ failed: ManualShotsDesignsTest/testWindowWithoutAnAnswer
+@d 1
+@box 1
+Running ManualShotsTest
+.
+================================================================================
+Verification failed in ManualShotsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEmpty failed.
+    --> The value must be empty.
+    --> The value has a size of [1  1].
+    
+    Actual Value:
+      struct with fields:
+    
+              name: 'calc_bolt_page'
+             setup: 'calc_default'
+        identifier: 'gbman:late'
+           message: 'calc_bolt_page: The window did not answer in time and was closed.'
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 82
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Sizes do not match.
+        
+        Actual size:
+             0     0
+        Expected size:
+             1     1
+    
+    Actual Value:
+      0x0 empty cell array
+    Expected Value:
+      1x1 cell array
+    
+        {'calc_bolt_page'}
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 83
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              3          2          1           0.5     
+    
+    Actual Value:
+         3
+    Expected Value:
+         2
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 84
+================================================================================
+
+================================================================================
+Verification failed in ManualShotsTest/testWindowWithoutAnAnswer.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error      RelativeError   
+            ______    ________    _____    __________________
+                                                             
+              22         21         1      0.0476190476190476
+    
+    Actual Value:
+        22
+    Expected Value:
+        21
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\ManualShotsTest.m (ManualShotsTest.testWindowWithoutAnAnswer) at 85
+================================================================================
+.........
+Done ManualShotsTest
+__________
+
+Failure Summary:
+
+     Name                                       Failed  Incomplete  Reason(s)
+    ========================================================================================
+     ManualShotsTest/testWindowWithoutAnAnswer    X                 Failed by verification.
+
+@s ManualShotsTest;813.6
+@t ManualShotsTest/testEveryPictureIsTaken;880.7
+@t ManualShotsTest/testWindowWithoutAnAnswer;95.5
+@t ManualShotsTest/testPartsHoldEveryPictureOnce;5.4
+@t ManualShotsTest/testEverySetupRuns;3.2
+@t ManualShotsTest/testCalloutSitsOnItsControl;0.8
+@t ManualShotsTest/testDrawingIsWhole;0.2
+@t ManualShotsTest/testCalloutThatIsNotThere;23.6
+@t ManualShotsTest/testNoDateNoPath;13.1
+@t ManualShotsTest/testBothLanguagesDiffer;0.1
+@t ManualShotsTest/testListThatDoesNotHold;4.5
+@t ManualShotsTest;1.2
+@n ManualShotsTest;10;10
+@@ ManualShotsTest: passed 9 failed 1 incomplete 0 (1028 s) MATLAB 2
+@@ failed: ManualShotsTest/testWindowWithoutAnAnswer
+@d 4
+@box 4
+Running TorsionSimscapeTest
+.@@ failed: the machine did not come to its end; begun and not finished: M1Test TorsionSimscapeTest
+@@ total: passed 262 failed 11 incomplete 2

@@ -1,0 +1,202 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+Running TraceTest
+.......... .......
+Done TraceTest
+__________
+
+@t TraceTest/testAddAndOrder;0.6
+@t TraceTest/testReferenceRequired;0.3
+@t TraceTest/testMissingFieldAndBadOp;0.1
+@t TraceTest/testDuplicateId;0.0
+@t TraceTest/testEmptyFormulaAndChecksAllowed;0.0
+@t TraceTest/testNotesOptional;0.0
+@t TraceTest/testCheckPass;0.0
+@t TraceTest/testStrictOpsShownInTheReport;6.3
+@t TraceTest/testEntryHelpers;0.1
+@t TraceTest/testCheckMessage;0.1
+@t TraceTest/testGuidesOptional;0.1
+@t TraceTest/testGuideRelationsCarryTheEntryValues;0.1
+@t TraceTest/testGuideChecksGiveTheMargins;0.1
+@t TraceTest/testGuideLinesTypeset;0.1
+@t TraceTest/testTaggedSymbolIsOneSymbol;0.0
+@t TraceTest/testGuideNumbersAndUnits;0.0
+@t TraceTest/testGuideChecksCarryUnitsAndLifeInLoad;0.0
+@t TraceTest;2.6
+
+@@ TraceTest: passed 17 failed 0 incomplete 0 (11 s)
+Running M0Test
+.......... .......... .
+Done M0Test
+__________
+
+@t M0Test/testWindow;21.9
+@t M0Test/testCatalogEntry;0.0
+@t M0Test/testCountsEqualAnIndependentRecount;0.1
+@t M0Test/testOffsetRun;15.6
+@t M0Test/testResultHoldsTheGroupAndTheDesignKey;0.1
+@t M0Test/testIntegerRatioTakesASetWithoutHuntingTeeth;2.3
+@t M0Test/testLightestSetWinsWhateverItsTeeth;0.1
+@t M0Test/testDesignIsBuiltFromTheBlocks;3.6
+@t M0Test/testMassAddsUpAndTheEntryGivesIt;0.0
+@t M0Test/testPropShaftReactionsIndependent;0.1
+@t M0Test/testQJCarriesThrustAndGearAxialForce;0.0
+@t M0Test/testGuideOfTheGearDrivenPropellerShaft;1.3
+@t M0Test/testDescriptionAndSummary;0.2
+@t M0Test/testDrawM0UsesDesignDimensions;0.2
+@t M0Test/testNoSetJustAboveTheLowerEndOfTheWindow;3.5
+@t M0Test/testNoValidDesignNamesTheCauses;1.5
+@t M0Test/testGearInsideItsShaftIsNamedAsTheCause;1.0
+@t M0Test/testIntegralPinionIsANote;43.0
+@t M0Test/testOffsetMinimumSizesFromAHeavierModule;11.6
+@t M0Test/testOffsetMinimumStopsTheRun;9.6
+@t M0Test/testGapBetweenM0AndM1;1.0
+@t M0Test;0.9
+
+@@ M0Test: passed 21 failed 0 incomplete 0 (118 s)
+Running M1Test
+..M1Test: 446 designs of the earlier search with 5 planets
+........ .......... .......... ...
+Done M1Test
+__________
+
+@t M1Test/testPlanetCountWithoutRoomSaysWhyItIsHeavy;80.4
+@t M1Test/testSearchEqualsLegacyRun;28.7
+@t M1Test/testWithoutMissionTheDesignsAreTheLegacyOnes;7.4
+@t M1Test/testStudyThroughAdapter;1.7
+@t M1Test/testDesignTorqueDrivesLegacyInputs;0.4
+@t M1Test/testNoToothSetFound;0.7
+@t M1Test/testRatioRangeEqualsParameterModel;0.0
+@t M1Test/testStagesGiveTheWindow;0.0
+@t M1Test/testStudyMapsOntoLegacyInputs;0.5
+@t M1Test/testParametersMappedOntoLegacyInputs;0.5
+@t M1Test/testDuplicatePlanetCountsActLikeUnique;19.3
+@t M1Test/testNoToothSetTrace;0.5
+@t M1Test/testSetsWithoutValidDesign;21.7
+@t M1Test/testNoValidDesignNamesTheDominantCause;242.6
+@t M1Test/testPitchLineSpeedRemovesEveryDesign;180.4
+@t M1Test/testFirstStageOnTheFloorOfTheSearch;33.9
+@t M1Test/testAxisOffsetRemovesEveryDesign;27.4
+@t M1Test/testMalformedInputsDoNotThrow;0.3
+@t M1Test/testResultHoldsTheGroupsAndTheDesignKey;0.1
+@t M1Test/testStudyTraceEntries;0.1
+@t M1Test/testTraceShowsTheValuesBehindItsFormulas;0.2
+@t M1Test/testStudyToothRuleCounts;0.1
+@t M1Test/testStudyTraceMatchesSelectedDesign;0.0
+@t M1Test/testTraceEqualsTheFixture;0.5
+@t M1Test/testTraceTexts;8.8
+@t M1Test/testRingTeethNamedAsACount;0.1
+@t M1Test/testNumbersInTheFormatOfTheirLanguage;0.0
+@t M1Test/testTraceSymbolsAndSources;0.0
+@t M1Test/testCitedLegacyLinesHoldTheirCalls;0.1
+@t M1Test/testGearsAreCheckedOnTheirShafts;0.2
+@t M1Test/testOffsetMinimumSizesTheFirstStageUp;18.4
+@t M1Test/testSummaryFlagsPlanetaryMeshesWithoutHunting;0.1
+@t M1Test/testGearSteelChoosesItsGrade;0.3
+@t M1Test;1.5
+
+@@ M1Test: passed 33 failed 0 incomplete 0 (677 s)
+Running M1SpurTest
+.........
+Done M1SpurTest
+__________
+
+@t M1SpurTest/testSpurMapsOntoLegacyInputs;48.2
+@t M1SpurTest/testSpurStudyRuns;10.8
+@t M1SpurTest/testPitchLineLimitOfASpurStage;0.2
+@t M1SpurTest/testNotesOfTheSpurStage;0.4
+@t M1SpurTest/testSpurDesignNamedInBothLanguages;0.4
+@t M1SpurTest/testSpurDrawnWithStraightTeeth;0.5
+@t M1SpurTest/testScreeningShowsTheSpurStage;0.0
+@t M1SpurTest/testSpurCandidateStoppedByThePitchLineLimit;18.9
+@t M1SpurTest/testUnknownToothDoesNotThrow;0.7
+@t M1SpurTest;4.5
+
+@@ M1SpurTest: passed 9 failed 0 incomplete 0 (85 s)
+Running M2Test
+.......... .......... ...
+Done M2Test
+__________
+
+@t M2Test/testWindow;24.8
+@t M2Test/testCatalogEntry;0.0
+@t M2Test/testPairsEqualAnIndependentRecount;1.0
+@t M2Test/testPruningIsExact;4.3
+@t M2Test/testPitchLineSpeedLimitOfTheDesigns;1.9
+@t M2Test/testPT6ALikeRun;26.8
+@t M2Test/testLowerSpeedRun;13.7
+@t M2Test/testSecondStageBoundsEachResultByItsRelation;4.1
+@t M2Test/testOwnLoadReadingWhereThePlanetBearingSetsTheModule;9.4
+@t M2Test/testGroupsWithoutAPairAndWhatStopsTheOthers;20.2
+@t M2Test/testGroupsWithoutADesignNameWhatStopsThem;0.2
+@t M2Test/testStepsSayWhatTheyAssumeAndWhatMovesThem;2.4
+@t M2Test/testTextsOfARunThatPairsTheSetsOfTwoStages;34.1
+@t M2Test/testResultHoldsTheGroupsAndTheDesignKey;0.3
+@t M2Test/testDesignIsBuiltFromTheBlocks;6.7
+@t M2Test/testMassAddsUpAndTheEntryGivesIt;0.0
+@t M2Test/testPrunedSearchEqualsTheFullSearchOverTheGroups;0.0
+@t M2Test/testPlanetBearingSetsTheModuleOfAStage;5.7
+@t M2Test/testLifeWithTiltSetsTheModule;4.9
+@t M2Test/testDescriptionAndSummary;0.2
+@t M2Test/testDrawM2UsesDesignDimensions;0.8
+@t M2Test/testFiguresAndReportOfTheRun;58.4
+@t M2Test/testNoPairWithFivePlanetsAtALargeRatio;3.1
+@t M2Test;1.0
+
+@@ M2Test: passed 23 failed 0 incomplete 0 (224 s)
+Running M3Test
+.......... .......... .
+Done M3Test
+__________
+
+@t M3Test/testWindow;87.4
+@t M3Test/testCatalogEntry;0.0
+@t M3Test/testPhasingHoldsIndependently;0.6
+@t M3Test/testOffsetIsTheSmallestThatMeetsTheRules;1.6
+@t M3Test/testNoOffsetWhenTheIdlersCannotClear;0.0
+@t M3Test/testIdlersStayBetweenTheAxes;0.2
+@t M3Test/testOffsetRespectsTheMinimum;71.9
+@t M3Test/testOffsetMinAboveEveryDesign;111.7
+@t M3Test/testPitchLineSpeedRemovesEveryDesign;9.6
+@t M3Test/testOffsetMinBelowEveryOffsetChangesNothing;16.2
+@t M3Test/testGuideStatesTheFirstStageLimit;0.1
+@t M3Test/testOneBearingOfTheInputShaft;87.2
+@t M3Test/testSplitTorque;0.1
+@t M3Test/testCT7LikeRun;13.3
+@t M3Test/testIdlerShaftIndependent;0.1
+@t M3Test/testIdlerTipsClearTheShafts;0.1
+@t M3Test/testHuntingRuleAtTheWindowEnds;2.5
+@t M3Test/testMassLabelsAndEnvelope;0.4
+@t M3Test/testTheOffsetStepShowsTheTriangle;0.5
+@t M3Test/testPruningKeepsTheSelection;10.1
+@t M3Test/testDescription;0.1
+@t M3Test;3.6
+
+@@ M3Test: passed 21 failed 0 incomplete 0 (417 s)
+Running M4Test
+.......... .gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+.......
+Done M4Test
+__________
+
+@t M4Test/testWindow;3.6
+@t M4Test/testCatalogEntry;0.0
+@t M4Test/testCountsEqualAnIndependentRecount;0.0
+@t M4Test/testCoaxialStudyRun;8.3
+@t M4Test/testGuideWordsOfTheRingAndTheSun;0.5
+@t M4Test/testDrawnClosesItsFigureOnError;0.1
+@t M4Test/testTraceEqualsTheFixture;0.3
+@t M4Test/testResultHoldsTheGroupsAndTheDesignKey;0.1
+@t M4Test/testDesignIsBuiltFromTheBlocks;1.7
+@t M4Test/testMassAddsUpAndTheEntryGivesIt;0.0
+@t M4Test/testDescriptionAndSummary;0.1
+@t M4Test/testGroupRowsNameTheirCause;82.5
+@t M4Test/testDrawM4UsesDesignDimensions;0.6
+@t M4Test/testFiguresAndReportOfTheRun;44.1
+@t M4Test/testPT6TurboshaftSetPassesTheRules;0.0
+@t M4Test/testNoSetWithFivePlanets;3.1
+@t M4Test/testNoValidDesignNamesTheCauses;1.3
+@t M4Test/testPitchLineSpeedBelowEveryDesign;0.1
+@t M4Test;0.6
+
+@@ M4Test: passed 18 failed 0 incomplete 0 (147 s)
+@@ total: passed 142 failed 0 incomplete 0

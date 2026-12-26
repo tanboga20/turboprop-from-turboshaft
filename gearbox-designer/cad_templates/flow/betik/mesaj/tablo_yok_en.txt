@@ -1,0 +1,2 @@
+Fluent finished, but the comparison table was not written. The reason stands above.
+The results of Fluent are in the files pal_yuzey.csv and gidis.out in the folder sonuc.

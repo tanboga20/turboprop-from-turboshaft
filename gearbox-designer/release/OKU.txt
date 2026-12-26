@@ -1,0 +1,66 @@
+Turboprop Dişli Kutusu Ön Tasarımı (GearboxDesigner)
+====================================================
+
+Bu klasördeki GearboxDesigner.exe turboprop motorların dişli kutusu için ön tasarım yapar.
+MATLAB istemez. Windows 10 ya da Windows 11 (64 bit) ve ücretsiz MATLAB Runtime R2023b gerekir.
+
+1. MATLAB Runtime
+   Runtime, MATLAB ile yazılmış programları çalıştıran pakettir. MathWorks onu ücretsiz verir.
+   - Programı kurulum dosyasıyla (GearboxDesigner-...-Kurulum.exe) kurduysan Runtime kuruludur.
+     2. adıma geç. Kurulum sırasında yaklaşık 1,3 GB indirilir, diskte 3,1 GB yer gerekir.
+   - ZIP dosyasını açtıysan iki yol vardır:
+     a) Bilgisayarında MATLAB R2023b var. Başka bir şey kurman gerekmez.
+        GearboxDesigner-Baslat.cmd dosyasına çift tıkla.
+     b) MATLAB yok. MATLAB Runtime R2023b paketini MathWorks sayfasından indir ve kur.
+        İndirilen dosya yaklaşık 4,6 GB'tır.
+        https://www.mathworks.com/products/compiler/matlab-runtime.html
+   - Başka bir sürümün Runtime paketi bu programı açmaz. R2023b sürümünü seç.
+   - Runtime'ın hazır olup olmadığını görmek için Komut İstemi'ne şunu yaz:
+     where mclmcrrt23_2.dll
+     Bir dosya yolu çıkarsa Runtime hazırdır.
+
+2. Programı açmak
+   GearboxDesigner.exe dosyasına çift tıkla. İlk açılış sonrakilerden uzun sürer.
+   Uygulamayla birlikte siyah bir komut penceresi açılır. Onu kapatma, kapatırsan uygulama da
+   kapanır.
+   Program "Could not find version 23.2 of the MATLAB Runtime" derse Windows, Runtime'ın
+   klasörünü bulamıyordur. O zaman programı GearboxDesigner-Baslat.cmd ile aç.
+
+3. Windows uyarırsa
+   Program imzalı değildir. İmza, bir programı kimin yayımladığını Windows'a gösterir. Bu yüzden
+   ilk açılışta mavi bir pencere çıkabilir. Pencere, Windows'un bilgisayarını koruduğunu yazar.
+   - Dosyayı uygulamanın kendi indirme sayfasından aldıysan "Ek bilgi" yazısına bas.
+   - Sonra "Yine de çalıştır" düğmesine bas.
+   Dosyanın değişmediğini görmek istersen Komut İstemi'ne şunu yaz:
+     certutil -hashfile GearboxDesigner-...-exe.zip SHA256
+   Çıkan değer, indirme sayfasındaki SHA256SUMS.txt dosyasında yazan değerle aynı olmalıdır.
+
+4. Kılavuz
+   Kullanım kılavuzu bu klasördeki Kullanim_Kilavuzu.pdf dosyasıdır. İngilizcesi
+   User_Manual.pdf dosyasıdır. İlk tasarımını "İlk tasarımın" bölümüyle yapabilirsin.
+
+5. Bir hata bulursan
+   Uygulamada "Hakkında" penceresini aç ve "Hata raporu oluştur" düğmesine bas. Yazılan ZIP
+   dosyasını şu sayfada yeni bir kayda ekle ve ne yaptığını yaz:
+   https://github.com/tanboga20/turboprop-gearbox-designer/issues
+   Program hiç açılmıyorsa Komut İstemi'nde bu klasöre geç ve şunu yaz:
+     GearboxDesigner.exe --selftest sonuc.json
+   Program pencere açmadan bir örnek hesaplar. Çalışıyorsa sonuc.json dosyası "ok":true ile
+   başlar. Başlamıyorsa bu dosyayı da kayda ekle.
+
+6. Kaldırmak
+   - Kurulum dosyasıyla kurduysan: Windows ayarlarında Uygulamalar, sonra Yüklü uygulamalar
+     sayfasını aç ve GearboxDesigner'ı kaldır. MATLAB Runtime listede ayrı bir satırdır. Başka
+     bir program onu kullanmıyorsa onu da kaldır.
+   - ZIP dosyasını açtıysan: Klasörü sil.
+   Ayarların ve geçmişteki tasarımların %LOCALAPPDATA%\GearboxDesigner klasöründe kalır. Onları
+   istemiyorsan bu klasörü sil. Kurulum dosyası %LOCALAPPDATA%\MathWorks klasöründe yaklaşık
+   450 MB dosya bırakır. Kurulum bittikten sonra bunları silebilirsin.
+
+Klasördeki diğer dosyalar
+   README.txt               bu yazının İngilizcesi
+   LICENSE-exe.txt          hazır programın lisansı
+   LICENSE-source.txt       kaynak kodunun lisansı (BSD 3-Clause)
+   pages_tr.csv, pages_en.csv   her sayfanın kılavuzdaki yeri
+
+MATLAB®. © 1984-2023 The MathWorks, Inc.

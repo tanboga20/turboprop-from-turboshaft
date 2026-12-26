@@ -1,0 +1,7 @@
+example;input;value
+first;Ts_Nm;1280
+first;ns_rpm;6250
+stage2;Ts_Nm;1280
+stage2;ns_rpm;6250
+stage2;m_mm;4
+stage2;b_mm;50

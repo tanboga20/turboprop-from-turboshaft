@@ -1,0 +1,56 @@
+! mil_kur.mac - builds the propeller shaft, called by mil.inp and pervane.inp in /PREP7
+K_STIFF=1E9                           ! N/mm, a bearing that hardly gives
+
+! ---- the shaft: beams that bend and shear, one cross section for each step of the drawing
+ET,2,BEAM188
+KEYOPT,2,3,2                          ! the shape of the bend within an element is quadratic
+MP,EX,2,E_SHAFT
+MP,PRXY,2,NU_SHAFT
+MP,DENS,2,RHO_SHAFT
+MP,EX,3,1000*E_SHAFT                  ! the hub of the propeller, bolted to the end of the shaft: stiff, its
+MP,PRXY,3,NU_SHAFT                    ! mass is that of the propeller
+MP,DENS,3,0
+TYPE,2
+MAT,2
+*USE,'..\veri\pervane_mil.mac'
+
+! ---- what sits on it: a gear, the propeller. A mass with its moments of inertia
+ET,3,MASS21
+*DO,J,1,N_MASS
+  R,10+J,M_ON(J,2),M_ON(J,2),M_ON(J,2),M_ON(J,3),M_ON(J,3),M_ON(J,4)
+  TYPE,3
+  REAL,10+J
+  E,M_ON(J,1)
+*ENDDO
+ESEL,S,TYPE,,2,3
+CM,SHAFT,ELEM                         ! all this turns with the propeller
+ESEL,ALL
+
+! ---- the bearings: springs from the shaft to the middle of the seat, node PILOT + number of the bearing.
+! ---- A roller bearing holds the shaft across the axis, a four-point ball bearing along it.
+ET,4,COMBIN14,,1
+ET,5,COMBIN14,,2
+ET,6,COMBIN14,,3
+ET,7,MASS21
+KEYOPT,7,3,2                          ! a node that has a place but no mass
+R,9,1E-12
+*DO,I,1,N_BEAR
+  N,PILOT+I,0,0,NZ(B_NODE(I))
+  TYPE,7
+  REAL,9
+  E,PILOT+I
+  R,20+I,K_STIFF
+  REAL,20+I
+  *IF,B_AXIAL(I),EQ,1,THEN
+    TYPE,6
+    E,PILOT+I,B_NODE(I)
+  *ELSE
+    TYPE,4
+    E,PILOT+I,B_NODE(I)
+    TYPE,5
+    E,PILOT+I,B_NODE(I)
+  *ENDIF
+*ENDDO
+
+! ---- the gearbox holds the shaft against turning at the place where it is driven
+D,N_DRIVE,ROTZ,0

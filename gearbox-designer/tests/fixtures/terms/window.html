@@ -1,0 +1,59 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<!-- A page that stands in for the window of the app: a label, two symbols as MATLAB draws them, a
+     button and an HTML part with a card, a table and a formula. It clicks and types as a user does
+     and writes a line per check, ok or FAIL (tests/TermKeysTest.m). -->
+<div class="mwLabel" id="lab"><div class="mwTextNode"><span class="mwTextLine">Rulman omru (L10h) yeter</span></div></div>
+<div class="vc-latexlabel" id="tex"><span class="MathEquation"><span class="MathText">b</span></span></div>
+<div class="vc-latexlabel" id="tex2"><span class="MathEquation"><span class="MathText">K</span><span class="VBox"><span class="MathText">γ</span></span></span></div>
+<button id="btn">L10</button><iframe id="fr" style="width:600px;height:260px"></iframe>
+<script>window.LOG=[];window.onerror=function(m,u,l){LOG.push("ERR "+m+" "+l);};
+/* the script of the window: data/terms.js */
+var H={},EV=[];var host={addEventListener:function(n,f){H[n]=f;},sendEventToMATLAB:function(n,d){EV.push([n,d]);}};
+document.getElementById("fr").srcdoc="<div class=\"card go\" data-click=\"1\">Uyari: interference ve L<sub>10</sub>, yine L<sub>10</sub>.</div><table><tr><td>K<sub>\u03b3</sub> ve K_\u03b3</td></tr><tr><td>ISO 281:2007</td></tr></table><img data-tex=\"S = \\frac{K_{\\gamma}}{b}\" width=\"50\" height=\"20\"><script>document.addEventListener(\"click\",function(e){if(e.target.closest(\"[data-click]\"))parent.LOG.push(\"card\");});</scr"+"ipt>";
+var OUT=[];function ok(n,c,x){OUT.push((c?"ok   ":"FAIL ")+n+(c?"":" :: "+x));}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+function key(doc,k,o){(doc.activeElement||doc.body).dispatchEvent(new (doc.defaultView.KeyboardEvent)("keydown",Object.assign({key:k,bubbles:true,cancelable:true},o||{})));}
+function box(){return document.getElementById("gbd-terms");}
+(async function(){
+ var G={"before": "(?<![A-Za-zçğıöşüÇĞİÖŞÜâîûα-ωΑ-Ω0-9_])", "after": "(?![A-Za-zçğıöşüÇĞİÖŞÜâîûα-ωΑ-Ω0-9_])", "greek": {"gamma": "γ", "alpha": "α"}, "tr": {"entries": [{"id": "L_10", "own": "L_10", "title": "L_10", "kind": "x", "text": "Ömür, bkz. ISO 281:2007.", "page": "calc.bearing", "pageText": "Aç calc.bearing", "where": []}, {"id": "ISO 281", "own": "ISO 281", "title": "ISO 281", "kind": "x", "text": "Standart.", "page": "", "pageText": "", "where": []}, {"id": "girişim", "own": "girişim", "title": "girişim", "kind": "x", "text": "Diş ucu.", "page": "", "pageText": "", "where": []}, {"id": "sıkılık", "own": "sıkılık", "title": "sıkılık", "kind": "x", "text": "Geçme.", "page": "", "pageText": "", "where": ["calc.shafthub"]}, {"id": "K_γ", "own": "K_γ", "title": "K_γ", "kind": "x", "text": "Paylaşım.", "page": "", "pageText": "", "where": []}], "forms": [["L_?10h?(?:,?[1-9])?(?:,[A-Za-z0-9]+)*", [0], 4], ["ISO[\\s-]+281(?::\\d{4})?", [1], 7], ["[iİI]nterference(?:e?s)?", [2, 3], 12], ["K_?γ(?:,?[1-9])?", [4], 3]], "symbols": [["L_10", [0]], ["K_γ", [4]]], "words": {"more": "more", "close": "close", "list": "LIST", "listNote": "note", "none": "none", "all": "all", "formula": "FORMULA"}}, "en": {"entries": [{"id": "L_10", "own": "L_10", "title": "L_10", "kind": "x", "text": "Ömür, bkz. ISO 281:2007.", "page": "calc.bearing", "pageText": "Aç calc.bearing", "where": []}, {"id": "ISO 281", "own": "ISO 281", "title": "ISO 281", "kind": "x", "text": "Standart.", "page": "", "pageText": "", "where": []}, {"id": "girişim", "own": "girişim", "title": "girişim", "kind": "x", "text": "Diş ucu.", "page": "", "pageText": "", "where": []}, {"id": "sıkılık", "own": "sıkılık", "title": "sıkılık", "kind": "x", "text": "Geçme.", "page": "", "pageText": "", "where": ["calc.shafthub"]}, {"id": "K_γ", "own": "K_γ", "title": "K_γ", "kind": "x", "text": "Paylaşım.", "page": "", "pageText": "", "where": []}], "forms": [["L_?10h?(?:,?[1-9])?(?:,[A-Za-z0-9]+)*", [0], 4], ["ISO[\\s-]+281(?::\\d{4})?", [1], 7], ["[iİI]nterference(?:e?s)?", [2, 3], 12], ["K_?γ(?:,?[1-9])?", [4], 3]], "symbols": [["L_10", [0]], ["K_γ", [4]]], "words": {"more": "more", "close": "close", "list": "LIST", "listNote": "note", "none": "none", "all": "all", "formula": "FORMULA"}}, "lang": "tr", "page": "calc.gearpair"};
+ gbdTerms(host,window,G);await wait(700);
+ var fd=document.getElementById("fr").contentDocument,lab=document.getElementById("lab");
+ ok("label marked",lab.querySelector(".gbd-1")&&lab.querySelector(".gbd-1").textContent==="L10h",lab.innerHTML);
+ ok("text of the label unchanged",lab.textContent==="Rulman omru (L10h) yeter",lab.textContent);
+ ok("button not marked",!document.querySelector("#btn .gbd-t"),"");
+ var c=fd.querySelectorAll(".card .gbd-t");ok("card: three words",c.length===3,fd.body.innerHTML);
+ ok("card: second L10 not underlined",c.length===3&&c[1].classList.contains("gbd-1")&&!c[2].classList.contains("gbd-1"),"");
+ ok("subscript kept",fd.querySelector(".card").innerHTML.indexOf("<sub>10</sub>")>0,fd.querySelector(".card").innerHTML);
+ ok("table once",fd.querySelectorAll("table .gbd-1").length===2,fd.querySelectorAll("table .gbd-1").length);
+ var h=fd.body.scrollHeight;
+ c[0].click();ok("click opens, meaning of the page",box()&&box().innerText.indexOf("Diş ucu")>=0,box()&&box().innerText);ok("card did not act",LOG.length===0,LOG.join());
+ ok("nothing moved",fd.body.scrollHeight===h,"");
+ key(document,"Escape");ok("Esc closes",!box(),"");
+ lab.querySelector(".gbd-1").focus();key(document,"Enter");ok("Enter opens",box()&&box().innerText.indexOf("mür")>=0,"");await wait(300);
+ ok("a word inside the box is marked",box()&&box().querySelector("p .gbd-t"),box()&&box().innerHTML);
+ ok("typeset title",box()&&box().querySelector("h4").innerHTML.indexOf("L<sub>10</sub>")===0,box()&&box().querySelector("h4").innerHTML);
+ box().querySelector("p .gbd-t").click();ok("word in the box replaces it",box()&&box().innerText.indexOf("Standart")>=0,box()&&box().innerText);
+ key(document,"Escape");ok("focus comes back",!box()&&document.activeElement===lab.querySelector(".gbd-1"),document.activeElement.outerHTML.slice(0,80));
+ key(fd,"F1");ok("F1 inside a part lists",box()&&box().innerText.indexOf("LIST")>=0&&box().querySelectorAll("details").length===4,box()&&box().innerText);
+ ok("first row has the focus",document.activeElement.tagName==="SUMMARY",document.activeElement.tagName);
+ var a=document.activeElement;key(document,"ArrowDown");ok("arrow goes on",document.activeElement!==a&&document.activeElement.tagName==="SUMMARY","");
+ for(var i=0;i<9;i++)key(document,"Tab");ok("Tab stays in the box",box().contains(document.activeElement),"");
+ key(document,"Escape");
+ fd.querySelector("img").click();ok("formula lists symbols",box()&&box().innerText.indexOf("FORMULA")>=0&&box().querySelectorAll("details").length===1,box()&&box().innerText);
+ document.body.click();ok("click elsewhere closes",!box(),"");
+ ok("drawn symbol K_γ",document.getElementById("tex2").getAttribute("data-symbol")==="K_γ",document.getElementById("tex2").outerHTML);
+ ok("drawn symbol b unknown yet",!document.getElementById("tex").hasAttribute("data-symbol"),"");
+ var own=function(id,n){return {id:id,lang:"tr",entries:[{id:"b",own:"b",title:"b",kind:"x",text:'<p class="here">Diş genişliği = '+n+' mm</p>',page:"",pageText:"",known:false,where:[]}],forms:[["(?<=\\()b(?=[),;])",[0],1]],symbols:[["b",[0]]]};};
+ H.page({Data:own("calc.gearpair",60)});await wait(400);
+ document.getElementById("tex").click();ok("own symbol with its value",box()&&box().innerText.indexOf("= 60 mm")>=0,box()&&box().innerText);
+ H.page({Data:own("calc.gearpair",70)});await wait(300);key(document,"Escape");document.getElementById("tex").click();ok("new value after a calculation",box()&&box().innerText.indexOf("= 70 mm")>=0,box()&&box().innerText);
+ var w=fd.querySelector(".card .gbd-t");w.click();ok("older mark still its word",box().innerText.indexOf("Diş ucu")>=0,box().innerText);
+ H.page({Data:Object.assign(own("calc.shafthub",1),{entries:[],forms:[],symbols:[]})});await wait(900);ok("page change closes",!box(),"");
+ fd.querySelector(".card .gbd-t").click();ok("two meanings by the page",box()&&box().innerText.indexOf("Geçme")>=0,box()&&box().innerText);
+ key(document,"Escape");lab.querySelector(".mwTextLine").textContent="Yeni K_γ";await wait(400);ok("changed label marked again",lab.querySelector(".gbd-t")&&lab.textContent==="Yeni K_γ",lab.innerHTML);
+ document.getElementById("fr").srcdoc="<p>Yeni sayfa ISO 281</p>";await wait(600);fd=document.getElementById("fr").contentDocument;ok("reloaded part marked soon",fd.querySelector(".gbd-t"),fd.body.innerHTML);
+ box()||H.list();ok("list by the button",!!box(),"");box().querySelector("[data-word]").click();ok("link to the glossary",EV.some(function(e){return e[0]==="glossary";}),JSON.stringify(EV));
+ ok("no errors",LOG.filter(function(x){return x.slice(0,3)==="ERR";}).length===0&&!G.error,LOG.join()+G.error);
+ document.body.innerHTML="<pre id=out></pre>";document.getElementById("out").textContent=OUT.join("\n")+"\nDONE";
+})().catch(function(e){document.body.innerHTML="<pre>"+OUT.join("\n")+"\nCRASH "+e.stack+"</pre>";});
+</script></body></html>

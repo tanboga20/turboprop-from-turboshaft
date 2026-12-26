@@ -1,0 +1,6 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+KASA study_t700 1.25 settled 78.885 kg, 71 s
+KASA study_t700 1.25 sized 78.885 86.501  kg, held 0, 787 s
+
+@@ statement done

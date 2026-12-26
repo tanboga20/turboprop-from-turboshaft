@@ -1,0 +1,6 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+KASA pt6a_1971 1.25 settled 36.434 kg, 36 s
+KASA pt6a_1971 1.25 sized 36.434 37.312  kg, held 0, 229 s
+
+@@ statement done

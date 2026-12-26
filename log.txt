@@ -1,0 +1,11 @@
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 1.10 s
+
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 1.24 s
+
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 1.08 s
+
+@m 3 MATLABs 22 s
+@@ total: passed 0 failed 0 incomplete 0

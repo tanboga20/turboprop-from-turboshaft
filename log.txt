@@ -1,0 +1,75 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+   study_t700 0.00 search: M1, drawn 71.89 kg: own 4.98 gears 4.94 planets 4.28 carrier 11.10 ring 2.96 prop 12.01 bearings 6.47 coupling 1.50 housing 21.72 fasteners 1.92
+   study_t700 0.00 search: zs 43 zp 41 zr 125 N 4 m 2 b 50 b/d 0.610 planned K 1.150 SH_min 1.25
+   study_t700 1.25 settled: M1, drawn 82.20 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 29.01 fasteners 1.77
+   study_t700 1.25 settled: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.250 SH_min 1.25
+   study_t700 1.25 sized: M1, drawn 86.26 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 33.06 fasteners 1.77
+   study_t700 1.25 sized: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.250 SH_min 1.25
+
+@@ K study_t700 1.25 held 0 total 86.26 teeth 18.71 carriers 12.51 housing 33.06 rest 21.97 | before sizing 82.20 | spline + straddle | settle 31 s, size 1023 s
+   walls shell 5 mm by cast   ; rear 7 mm by planets rated prop ; front 9.5 mm by stress limit  ; nose 7.5 mm by stress limit  ; tip 5 mm by cast   ; hub 5 mm by cast   ; plate 10 mm by none   ; flange 10 mm by rule   ; rib 9 mm by stress limit  ;
+   use planets prop  0.9926; teeth input mid 0.9511; limit   0.9421; life   0.6859; coupling   0.6703;
+   seen study_t700 1.25: f_Hb of class 4 sun 5.0 planet 5.0 ring 5.5 um
+@@ seen study_t700 1.25 sense 1 mid: rated 1.250 SH 1.3076 SF 1.994 w 148.4 N/mm c 17.93 own 2.70 um tilt 8.04 um crown 6.0 over 1.38 | K with crown 1.333 without 1.576 allowed 1.368
+@@ seen study_t700 1.25 sense 1 ring1: rated 1.250 SH 2.3488 SF 2.056 w 148.4 N/mm c 21.95 own 2.20 um tilt 6.29 um crown 6.0 over 1.38 | K with crown 1.336 without 1.559 allowed 1.713
+@@ seen study_t700 1.25 sense 2 mid: rated 1.250 SH 1.3076 SF 1.994 w 148.4 N/mm c 17.93 own 2.70 um tilt 5.20 um crown 6.0 over 1.38 | K with crown 1.264 without 1.430 allowed 1.368
+@@ seen study_t700 1.25 sense 2 ring1: rated 1.250 SH 2.3488 SF 2.056 w 148.4 N/mm c 21.95 own 2.20 um tilt 6.74 um crown 6.0 over 1.38 | K with crown 1.349 without 1.587 allowed 1.713
+   study_t700 1.25: 19 min gone
+   study_t700 1.35 settled: M1, drawn 82.20 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 29.01 fasteners 1.77
+   study_t700 1.35 settled: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.350 SH_min 1.25
+   study_t700 1.35 sized: M1, drawn 86.01 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 32.82 fasteners 1.77
+   study_t700 1.35 sized: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.350 SH_min 1.25
+
+@@ K study_t700 1.35 held 0 total 86.01 teeth 18.71 carriers 12.51 housing 32.82 rest 21.97 | before sizing 82.20 | spline + straddle | settle 21 s, size 812 s
+   walls shell 5 mm by cast   ; rear 6.5 mm by planets rated prop ; front 9 mm by planets rated prop ; nose 7.5 mm by stress limit  ; tip 5 mm by cast   ; hub 5 mm by cast   ; plate 10 mm by none   ; flange 10 mm by rule   ; rib 9 mm by stress limit  ;
+   use planets prop  0.9997; limit   0.9709; teeth input mid 0.9511; life   0.7180; coupling   0.6755;
+   seen study_t700 1.35: f_Hb of class 4 sun 5.0 planet 5.0 ring 5.5 um
+@@ seen study_t700 1.35 sense 1 mid: rated 1.350 SH 1.2582 SF 1.857 w 148.4 N/mm c 17.93 own 2.92 um tilt 8.34 um crown 7.0 over 1.38 | K with crown 1.353 without 1.604 allowed 1.368
+@@ seen study_t700 1.35 sense 1 ring1: rated 1.350 SH 2.2602 SF 1.915 w 148.4 N/mm c 21.95 own 2.38 um tilt 6.24 um crown 7.0 over 1.38 | K with crown 1.358 without 1.568 allowed 1.724
+@@ seen study_t700 1.35 sense 2 mid: rated 1.350 SH 1.2582 SF 1.857 w 148.4 N/mm c 17.93 own 2.92 um tilt 5.38 um crown 7.0 over 1.38 | K with crown 1.288 without 1.452 allowed 1.368
+@@ seen study_t700 1.35 sense 2 ring1: rated 1.350 SH 2.2602 SF 1.915 w 148.4 N/mm c 21.95 own 2.38 um tilt 6.73 um crown 7.0 over 1.38 | K with crown 1.369 without 1.599 allowed 1.724
+   study_t700 1.35: 33 min gone
+   study_t700 1.20 settled: M1, drawn 82.20 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 29.01 fasteners 1.77
+   study_t700 1.20 settled: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.200 SH_min 1.25
+   study_t700 1.20 sized: M1, drawn 85.89 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 32.69 fasteners 1.77
+   study_t700 1.20 sized: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.200 SH_min 1.25
+
+@@ K study_t700 1.20 held 0 total 85.89 teeth 18.71 carriers 12.51 housing 32.69 rest 21.97 | before sizing 82.20 | spline + straddle | settle 20 s, size 732 s
+   walls shell 5 mm by cast   ; rear 6 mm by planets rated prop ; front 9 mm by stress limit  ; nose 7.5 mm by stress limit  ; tip 5 mm by cast   ; hub 5 mm by cast   ; plate 10 mm by none   ; flange 10 mm by rule   ; rib 9 mm by stress limit  ;
+   use planets prop  0.9991; limit   0.9709; teeth input mid 0.9532; life   0.7829; coupling   0.6756;
+   seen study_t700 1.20: f_Hb of class 4 sun 5.0 planet 5.0 ring 5.5 um
+@@ seen study_t700 1.20 sense 1 mid: rated 1.200 SH 1.3345 SF 2.071 w 148.4 N/mm c 17.93 own 2.59 um tilt 8.69 um crown 7.0 over 1.38 | K with crown 1.353 without 1.603 allowed 1.368
+@@ seen study_t700 1.20 sense 1 ring1: rated 1.200 SH 2.3973 SF 2.135 w 148.4 N/mm c 21.95 own 2.12 um tilt 6.16 um crown 7.0 over 1.38 | K with crown 1.349 without 1.544 allowed 1.708
+@@ seen study_t700 1.20 sense 2 mid: rated 1.200 SH 1.3345 SF 2.071 w 148.4 N/mm c 17.93 own 2.59 um tilt 5.64 um crown 7.0 over 1.38 | K with crown 1.286 without 1.446 allowed 1.368
+@@ seen study_t700 1.20 sense 2 ring1: rated 1.200 SH 2.3973 SF 2.135 w 148.4 N/mm c 21.95 own 2.12 um tilt 6.67 um crown 7.0 over 1.38 | K with crown 1.360 without 1.576 allowed 1.708
+   study_t700 1.20: 45 min gone
+   study_t700 1.30 settled: M1, drawn 82.20 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 29.01 fasteners 1.77
+   study_t700 1.30 settled: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.300 SH_min 1.25
+   study_t700 1.30 sized: M1, drawn 86.15 kg: own 5.37 gears 4.94 planets 4.97 carrier 12.51 ring 3.43 prop 11.97 bearings 6.72 coupling 1.50 housing 32.95 fasteners 1.77
+   study_t700 1.30 sized: zs 43 zp 41 zr 125 N 4 m 2 b 58 b/d 0.707 planned K 1.300 SH_min 1.25
+
+@@ K study_t700 1.30 held 0 total 86.15 teeth 18.71 carriers 12.51 housing 32.95 rest 21.97 | before sizing 82.20 | spline + straddle | settle 21 s, size 731 s
+   walls shell 5 mm by cast   ; rear 7 mm by stress limit  ; front 8 mm by stress limit  ; nose 7.5 mm by stress limit  ; tip 5 mm by cast   ; hub 5 mm by cast   ; plate 10 mm by none   ; flange 10 mm by rule   ; rib 9.5 mm by stress limit  ;
+   use planets prop  0.9968; limit   0.9687; teeth input mid 0.9511; life   0.7387; coupling   0.6793;
+   seen study_t700 1.30: f_Hb of class 4 sun 5.0 planet 5.0 ring 5.5 um
+@@ seen study_t700 1.30 sense 1 mid: rated 1.300 SH 1.2822 SF 1.923 w 148.4 N/mm c 17.93 own 2.81 um tilt 8.16 um crown 7.0 over 1.38 | K with crown 1.346 without 1.589 allowed 1.368
+@@ seen study_t700 1.30 sense 1 ring1: rated 1.300 SH 2.3032 SF 1.983 w 148.4 N/mm c 21.95 own 2.29 um tilt 6.31 um crown 7.0 over 1.38 | K with crown 1.357 without 1.566 allowed 1.719
+@@ seen study_t700 1.30 sense 2 mid: rated 1.300 SH 1.2822 SF 1.923 w 148.4 N/mm c 17.93 own 2.81 um tilt 5.17 um crown 7.0 over 1.38 | K with crown 1.282 without 1.435 allowed 1.368
+@@ seen study_t700 1.30 sense 2 ring1: rated 1.300 SH 2.3032 SF 1.983 w 148.4 N/mm c 21.95 own 2.29 um tilt 6.80 um crown 7.0 over 1.38 | K with crown 1.368 without 1.597 allowed 1.719
+   study_t700 1.30: 58 min gone
+   study_t700 1.50 settled: M1, drawn 89.92 kg: own 5.67 gears 4.94 planets 5.49 carrier 14.55 ring 3.79 prop 11.97 bearings 6.72 coupling 1.50 housing 33.26 fasteners 2.02
+   study_t700 1.50 settled: zs 43 zp 41 zr 125 N 4 m 2.5 b 41 b/d 0.400 planned K 1.500 SH_min 1.25
+   study_t700 1.50 sized: M1, drawn 93.35 kg: own 5.67 gears 4.94 planets 5.49 carrier 14.55 ring 3.79 prop 11.97 bearings 6.72 coupling 1.50 housing 36.69 fasteners 2.02
+   study_t700 1.50 sized: zs 43 zp 41 zr 125 N 4 m 2.5 b 41 b/d 0.400 planned K 1.500 SH_min 1.25
+
+@@ K study_t700 1.50 held 0 total 93.35 teeth 19.89 carriers 14.55 housing 36.69 rest 22.21 | before sizing 89.92 | spline + straddle | settle 23 s, size 756 s
+   walls shell 5 mm by cast   ; rear 6 mm by stress life  ; front 14 mm by stress limit  ; nose 5 mm by cast   ; tip 28 mm by stress limit  ; hub 5 mm by cast   ; plate 10 mm by none   ; flange 10 mm by rule   ; rib 5.5 mm by stress limit  ;
+   use planets prop  0.9964; limit   0.9634; life   0.9595; teeth input mid 0.9511; coupling   0.5299;
+   seen study_t700 1.50: f_Hb of class 4 sun 4.8 planet 4.8 ring 5.0 um
+@@ seen study_t700 1.50 sense 1 mid: rated 1.500 SH 1.2545 SF 1.906 w 168.0 N/mm c 17.93 own 3.67 um tilt 7.50 um crown 7.0 over 1.38 | K with crown 1.313 without 1.536 allowed 1.511
+@@ seen study_t700 1.50 sense 1 ring1: rated 1.500 SH 2.2532 SF 1.964 w 168.0 N/mm c 21.95 own 2.99 um tilt 2.96 um crown 7.0 over 1.38 | K with crown 1.270 without 1.360 allowed 1.964
+@@ seen study_t700 1.50 sense 2 mid: rated 1.500 SH 1.2545 SF 1.906 w 168.0 N/mm c 17.93 own 3.67 um tilt 4.17 um crown 7.0 over 1.38 | K with crown 1.249 without 1.385 allowed 1.511
+@@ seen study_t700 1.50 sense 2 ring1: rated 1.500 SH 2.2532 SF 1.964 w 168.0 N/mm c 21.95 own 2.99 um tilt 3.64 um crown 7.0 over 1.38 | K with crown 1.281 without 1.398 allowed 1.964
+   study_t700 1.50: 71 min gone
+
+@@ statement done

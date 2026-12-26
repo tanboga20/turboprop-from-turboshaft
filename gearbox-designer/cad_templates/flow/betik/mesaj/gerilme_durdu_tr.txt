@@ -1,0 +1,2 @@
+ANSYS çözümü bitiremedi, bu yüzden tablo yazılmadı. ANSYS'in hata satırları aşağıda.
+Aşağıda satır yoksa bilgisayarın belleği yetmemiş olabilir. Öteki programları kapat ve yeniden dene.

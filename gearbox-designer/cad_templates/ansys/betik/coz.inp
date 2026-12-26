@@ -1,0 +1,50 @@
+! ------------------------------------------------------------------------------------------------------
+! coz.inp - solves the housing of the gearbox under four load sets, started by 1_MAPDL.bat
+! Lengths in mm, forces in N, moments in N mm, stresses in MPa. Nothing here depends on one design:
+! the mesh, the loads and the seats of the bearings come from the folder "veri".
+! ------------------------------------------------------------------------------------------------------
+/OUTPUT,cozum,txt                     ! what ANSYS writes from here on goes to calisma\cozum.txt
+/NERR,5,99999999                      ! many warnings of one kind do not stop the run
+/PREP7
+/INPUT,'..\veri\ag','cdb'             ! material, nodes, elements; HELD, SEAT_n and ZONE_n name groups of nodes
+/INPUT,'..\veri\sayilar','inp'        ! how many load sets, seats and zones there are
+D,HELD,ALL,0                          ! the rim at the engine does not move
+FINISH
+
+! ---- the solution, one load step for each load set
+/SOLU
+ANTYPE,STATIC
+EQSLV,PCG,1E-9                        ! iterative solver, for a small need of memory
+OUTRES,ALL,NONE
+OUTRES,NSOL,LAST                      ! keep the displacements,
+OUTRES,STRS,LAST                      ! the stresses
+OUTRES,RSOL,LAST                      ! and the reactions
+NSUBST,1,1,1
+*DO,K,1,N_LOAD
+  FDELE,ALL,ALL
+  *USE,'..\veri\yuk_%K%.mac'          ! the forces on the nodes
+  TIME,K
+  SOLVE
+*ENDDO
+FINISH
+
+! ---- what the comparison needs, one line for each load set, seat and zone
+/POST1
+/GRAPHICS,FULL                        ! average the stress over all elements at a node, inside ones too
+*CFOPEN,'..\sonuc\mapdl','csv'
+*VWRITE
+kind,load,item,1,2,3,4,5,6
+*GET,REV,ACTIVE,0,REV
+*GET,N_NODE,NODE,0,COUNT
+*GET,N_ELEM,ELEM,0,COUNT
+*VWRITE,REV,N_NODE,N_ELEM
+model,0,0,%.1F,%.0F,%.0F
+*DO,K,1,N_LOAD
+  SET,K,LAST
+  *USE,'..\betik\yaz.mac'
+*ENDDO
+*VWRITE
+end,0,0
+*CFCLOS
+FINISH
+/EXIT,NOSAVE

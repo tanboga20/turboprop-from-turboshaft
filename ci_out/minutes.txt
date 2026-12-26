@@ -1,0 +1,21 @@
+machine: AMD EPYC 9V45 96-Core Processor                , 4 cores, 16,379 MB
+11:21:17 free 11,635 MB commit left 15,170 MB | 1972:2MB:0s:6th 7124:470MB:3s:53th | windows 0: 0 MB  s
+11:22:17 free 8,636 MB commit left 11,539 MB | 1972:2MB:0s:3th 3276:1,572MB:70s:85th 7124:2,523MB:79s:84th | windows 0: 0 MB  s
+11:23:17 free 6,297 MB commit left 9,089 MB | 1972:2MB:0s:3th 3276:2,671MB:161s:88th 7124:3,886MB:155s:86th | windows 0: 0 MB  s
+11:24:17 free 5,862 MB commit left 8,127 MB | 1972:2MB:0s:3th 3276:3,145MB:217s:87th 7124:4,415MB:258s:82th | windows 0: 0 MB  s
+11:25:17 free 5,826 MB commit left 7,857 MB | 1972:2MB:0s:3th 3276:3,210MB:268s:86th 7124:4,683MB:367s:80th | windows 0: 0 MB  s
+11:26:17 free 6,013 MB commit left 7,432 MB | 1972:2MB:0s:5th 3276:3,555MB:369s:86th 7124:4,801MB:473s:83th | windows 0: 0 MB  s
+11:27:18 free 5,341 MB commit left 6,795 MB | 1972:2MB:0s:5th 3276:3,914MB:464s:88th 7124:5,154MB:546s:85th | windows 0: 0 MB  s
+11:28:18 free 5,346 MB commit left 6,654 MB | 1972:2MB:0s:3th 3276:4,952MB:549s:85th 7124:4,246MB:615s:80th | windows 0: 0 MB  s
+11:29:18 free 6,427 MB commit left 7,268 MB | 1972:2MB:0s:3th 3276:4,448MB:610s:78th 7124:4,399MB:708s:75th | windows 0: 0 MB  s
+11:30:18 free 6,402 MB commit left 7,883 MB | 1972:2MB:0s:3th 3276:3,764MB:681s:83th 7124:4,439MB:803s:77th | windows 0: 0 MB  s
+11:31:18 free 5,896 MB commit left 6,529 MB | 1972:2MB:0s:5th 3276:5,102MB:753s:80th 7124:4,470MB:877s:83th | windows 0: 0 MB  s
+11:32:18 free 6,704 MB commit left 7,733 MB | 1972:2MB:0s:5th 3276:3,895MB:838s:83th 7124:4,488MB:961s:91th | windows 0: 0 MB  s
+11:33:18 free 5,987 MB commit left 7,217 MB | 1972:2MB:0s:3th 3276:4,201MB:929s:87th 7124:4,628MB:1,041s:105th | windows 0: 0 MB  s
+11:34:18 free 6,006 MB commit left 7,275 MB | 1972:2MB:0s:3th 3276:4,074MB:1,034s:88th 7124:4,708MB:1,137s:102th | windows 0: 0 MB  s
+11:35:18 free 5,647 MB commit left 6,834 MB | 1972:2MB:0s:3th 3276:4,205MB:1,094s:87th 7124:5,047MB:1,216s:101th | windows 0: 0 MB  s
+11:36:18 free 5,409 MB commit left 6,397 MB | 1972:2MB:0s:3th 3276:4,596MB:1,191s:86th 7124:5,100MB:1,300s:112th | windows 0: 0 MB  s
+11:37:19 free 5,386 MB commit left 6,175 MB | 1972:2MB:0s:3th 3276:4,608MB:1,286s:86th 7124:5,314MB:1,402s:109th | windows 0: 0 MB  s
+11:38:19 free 5,214 MB commit left 5,407 MB | 1972:2MB:0s:3th 3276:4,609MB:1,355s:87th 7124:6,097MB:1,490s:108th | windows 0: 0 MB  s
+11:39:19 free 4,692 MB commit left 4,888 MB | 1972:2MB:0s:3th 3276:4,658MB:1,425s:90th 7124:6,588MB:1,563s:106th | windows 0: 0 MB  s
+11:40:19 free 8,152 MB commit left 10,389 MB | 1972:2MB:0s:3th 7124:5,759MB:1,590s:101th | windows 0: 0 MB  s

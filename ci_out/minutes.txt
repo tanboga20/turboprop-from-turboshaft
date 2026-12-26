@@ -1,0 +1,2 @@
+machine: INTEL(R) XEON(R) PLATINUM 8573C, 4 cores, 16,379 MB
+11:18:10 free 11,832 MB commit left 15,228 MB | 3472:2MB:0s:5th 6888:598MB:7s:57th | windows 0: 0 MB  s

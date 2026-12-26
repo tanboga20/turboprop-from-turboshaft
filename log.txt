@@ -1,0 +1,11 @@
+@cpu Intel64 Family 6 Model 207 Stepping 2, GenuineIntel
+@b 1.87 s
+
+@cpu Intel64 Family 6 Model 207 Stepping 2, GenuineIntel
+@b 1.84 s
+
+@cpu Intel64 Family 6 Model 207 Stepping 2, GenuineIntel
+@b 2.02 s
+
+@m 3 MATLABs 31 s
+@@ total: passed 0 failed 0 incomplete 0

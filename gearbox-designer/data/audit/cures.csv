@@ -1,0 +1,27 @@
+id;criteria;order;detail;mass;what_tr;what_en
+crown;teeth_tilted, teeth_tilted_w, mesh_tilt, housing_bend_hot;1;crown_um;0;Planet dişlerine bombe;A crown on the planet teeth
+float;teeth_tilted, teeth_tilted_w, mesh_tilt, housing_bend_hot;2;mount;1;Tek bir yüzer eleman: önce güneş dişli;A single floating member: first the sun gear
+ribs;teeth_tilted, teeth_tilted_w, mesh_tilt, housing_yield, housing_ultimate;3;ribs;1;Gövdeye kaburga;Ribs on the housing
+wall;teeth_tilted, teeth_tilted_w, mesh_tilt, housing_yield, housing_ultimate;4;walls;1;Gövde duvarının yetmeyen bölgesi daha kalın;A thicker wall in the zone of the housing that falls short
+next_gear;teeth_tilted, teeth_tilted_w, pitting, flank_fracture, root_endless, flank_static, root_static, prop_fault, prop_fault_ultimate, overtorque;5;stage;1;Sonraki modül;The next module
+narrower_tooth;teeth_tilted, teeth_tilted_w, mesh_tilt;6;stage;1;Daha dar diş, daha büyük çap;A narrower tooth, a larger diameter
+mesh_oil;scuffing, overtorque;1;flow;0;Dişlere daha çok yağ, ısının istediğinin 1,5 katına kadar;More oil at the teeth, up to 1.5 times what their heat asks for
+colder_oil;scuffing, overtorque;2;Tin_C;0;20 K’ye kadar daha soğuk yağ, bunu uçağın soğutucusu sağlar;Oil up to 20 K colder, which the cooler of the aircraft provides
+gearbox_oil;scuffing, overtorque;3;lube_oil;0;DOD-PRF-85734 dişli kutusu yağı, motor aynı yağı kullanmıyorsa;The gearbox oil DOD-PRF-85734, when the engine does not use the same oil
+superfinish;scuffing, overtorque, micropitting, oil_film;4;Ra_um;0;Daha pürüzsüz diş yüzeyi, Ra 0,2 µm;A smoother tooth surface, Ra 0.2 µm
+dowels;bolts;1;dowels;1;Merkezleme ve pim;A spigot and dowels
+more_bolts;bolts;2;bolts;1;Daha çok cıvata;More bolts
+larger_bolts;bolts;3;bolts;1;Daha büyük cıvata;Larger bolts
+spline_diameter;splines;1;d_o;1;Kamalı milde daha büyük çap;A larger spline diameter
+longer_hub;splines;2;hub_mm;1;Daha uzun göbek;A longer hub
+other_bearing;bearing_life, bearing_static, bearing_choice, bearing_heat;1;bearings;1;Katalogdan başka bir rulman;Another bearing of the catalogue
+aircraft_bearing;bearing_life, bearing_speed, bearing_choice, bearing_heat;2;bearings;1;Sipariş üzerine uçak rulmanı;An aircraft bearing to order
+larger_bore;bearing_life, bearing_static;3;d_o;1;Mil çapı 5 mm daha büyük;Shaft diameter 5 mm larger
+smaller_bore;bearing_speed;3;d_o;0;Rulmanın yerinde daha ince mil;A thinner shaft at the bearing
+clearance_class;bearing_clearance;1;bearings;0;Rulmanda daha büyük boşluk: C3, C4, C5 ya da siparişle özel boşluk seç;More clearance in the bearing: C3, C4, C5 or a special clearance on order
+planet_play;bearing_clearance;2;bearings;0;Planet rulmanında daha büyük boşluk: yazdığın değeri büyüt;More clearance in the planet bearing: make the value you typed larger
+steel_liner;outer_rings_hot, liners_hot;1;liners;1;Gövdeye flanşlı çelik gömlek;A flanged steel liner in the housing
+larger_pipe;oil_lines;1;pipes;1;Bir boy büyük boru;A pipe one size larger
+input_stiffness;torsion_modes;1;d_o;1;Giriş milinin rijitliği: başka bir delik çapı;Stiffness of the input shaft: another bore
+thicker_shaft;shaft_yield, shaft_ultimate, shaft_fatigue, shaft_deflection, shaft_slope, critical_speed, prop_whirl, sudden_stop, prop_fault;1;d_o;1;Mil çapı 5 mm daha büyük;Shaft diameter 5 mm larger
+softer_input;sudden_stop;2;d_o;0;Daha esnek giriş mili;A more flexible input shaft

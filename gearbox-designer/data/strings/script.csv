@@ -1,0 +1,17 @@
+id;tr;en
+script_title;Turboprop redüksiyon dişli kutusunun ön tasarımını yeniden hesaplayan betik (%s).;Script that calculates the preliminary design of a turboprop reduction gearbox again (%s).
+script_about;Bu betiği uygulama yazdı (gbd.report.writeScript). S, girilen değerleri tutar. gbd.run(S) diğer değerleri bunlardan yeniden hesaplar ve tasarımı arar. S.architecture bir düzenin kodu ise yalnız o düzen, 'auto' ise motora uyan bütün düzenler denenir. Sonuç, seçilen tasarım ve hesap adımlarıdır. Betik özeti ekrana yazar. Bir değeri değiştirip betiği yeniden çalıştırınca sonucun nasıl değiştiği görülür.;The app wrote this script (gbd.report.writeScript). S holds the values entered. gbd.run(S) calculates the other values from them again and searches for the design. If S.architecture is the code of an arrangement, only that one is tried. If it is 'auto', every arrangement that suits the engine is tried. The result is the chosen design with its calculation steps. The script shows the summary. Change a value and run the script again to see how the result changes.
+script_run_forced;düzen elle seçildi;arrangement chosen by hand
+script_run_auto;düzen otomatik seçildi;arrangement chosen automatically
+script_run_unknown;düzen bilinmiyor;arrangement not known
+script_path;turboprop-gearbox-designer klasörü MATLAB yolunda olmalı. Değilse betik o klasörden çalıştırılmalı. gbd_setup diğer klasörleri yola ekler.;The turboprop-gearbox-designer folder must be on the MATLAB path. If it is not, run the script from that folder. gbd_setup adds the other folders to the path.
+script_decimal;Sayılarda ondalık işareti noktadır.;Numbers use a decimal point.
+script_step1;Adım 1: motor, uçak ve düzen;Step 1: engine, aircraft and arrangement
+script_step2;Adım 2: pervane, görev ve yükler;Step 2: propeller, mission and loads
+script_step3;Adım 3: sınırlar ve hedef;Step 3: limits and goal
+script_derived;Uygulamanın hesapladığı değerler (gbd.run onları yeniden hesaplar, burada yalnız bilgi içindir):;Values the app calculates (gbd.run calculates them again, they stand here for information only):
+script_choices;seçenekler;choices
+script_source;kaynak;source
+script_not_given;girilmedi;not entered
+script_choice;C, en hafif tasarımın yerine seçilen tasarımı tutar.;C holds the design chosen in place of the lightest one.
+script_settled;Uygulama millerin çaplarını, yatakları ve malzemeleri bu tasarımın kendi sıcaklıklarına göre seçti. W bu seçimleri tutar. Betik onlarla aynı tasarımı yeniden hesaplar. S içinde bir değeri değiştirirsen W geçersiz olur ve tasarım baştan aranır.;The app chose the shaft diameters, bearings and materials for the temperatures of this design. W holds these choices. With them the script calculates the same design again. When you change a value in S, W is out of date and the design is searched anew.

@@ -1,0 +1,42 @@
+id;tr;en
+choice_engine_id_custom;Kendi motorum;Custom engine
+choice_axis_layout_offset;Kaçık (motor eksenine paralel);Offset (parallel to the engine axis)
+choice_axis_layout_coaxial;Eş eksenli (motorla aynı eksende);Coaxial (on the engine axis)
+choice_axis_layout_any;Fark etmez;Either
+choice_prop_rotation_same;Motor miliyle aynı;Same as the engine shaft
+choice_prop_rotation_opposite;Motor milinin tersi;Opposite to the engine shaft
+choice_prop_rotation_any;Fark etmez;Either
+choice_architecture_auto;Otomatik (uyan bütün düzenleri dener);Automatic (tries every one that suits)
+choice_prop_config_tractor;Çekici (önde);Tractor (at the front)
+choice_prop_config_pusher;İtici (arkada);Pusher (at the back)
+choice_gear_steel_carb_1500;Sementasyon çeliği, MQ (σHlim 1.500, σFlim 500 MPa);Case-carburized steel, MQ (σHlim 1,500, σFlim 500 MPa)
+choice_gear_steel_carb_1300;Sementasyon çeliği, ML (σHlim 1.300, σFlim 312 MPa);Case-carburized steel, ML (σHlim 1,300, σFlim 312 MPa)
+choice_stage1_tooth_helical;Helisel (β = 15°);Helical (β = 15°)
+choice_stage1_tooth_spur;Düz (β = 0°);Spur (β = 0°)
+choice_planet_bearing_roller;Makaralı;Roller
+choice_planet_bearing_plain;Kaymalı;Plain
+choice_mat_flown_yes;Evet;Yes
+choice_mat_flown_no;Hayır, denenmiş olanlar da;No, tested ones too
+choice_objective_min_mass;En hafif tasarım;Lightest design
+choice_objective_efficiency;En verimli tasarım;Most efficient design
+choice_objective_overhaul;En uzun bakım aralığı;Longest overhaul interval
+choice_objective_size;En küçük tasarım;Smallest design
+choice_objective_cost;En ucuz tasarım;Cheapest design
+choice_objective_margin;En dayanıklı tasarım;Strongest design
+choice_objective_quiet;En sessiz tasarım;Quietest design
+choice_objective_mix;Birkaç hedef birlikte;Several goals together
+choice_goal_proof_part;Kısa;Short
+choice_goal_proof_complete;Tamamlanana kadar;Until complete
+choice_goal_mass_mode_limited;Sınırlı;Limited
+choice_goal_mass_mode_free;Sınırsız;Unlimited
+choice_goal_size_diameter;Gövde çapı;Housing diameter
+choice_goal_size_length;Gövde boyu;Housing length
+choice_goal_size_offset;Eksen kaçıklığı;Axis offset
+choice_goal_mix_operating;İşletme maliyetine göre;By operating cost
+choice_goal_mix_rotorcraft;Helikopter kutusundaki gibi;As for a helicopter gearbox
+choice_goal_mix_own;Kendi ağırlıklarım;My own weights
+choice_cad_oil_on;Yağ sistemiyle;With the oil system
+choice_cad_oil_off;Yağ sistemi olmadan;Without the oil system
+choice_aircraft_category_auto;Azami kalkış kütlesine göre;By the maximum take-off mass
+choice_aircraft_category_cs23;CS 23: küçük uçak;CS 23: small aircraft
+choice_aircraft_category_cs25;CS 25: yolcu ve nakliye uçağı;CS 25: passenger and cargo aircraft

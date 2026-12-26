@@ -1,0 +1,52 @@
+id;tr;en
+storytoothfea_purpose_1;Diş dibindeki gerilme genellikle ISO 6336 standardının formülüyle bulunur. Bu formül diş dibini basit bir kiriş gibi düşünür. Bu rapor aynı gerilmeyi ikinci bir yolla hesaplar ve iki sonucu karşılaştırır.;The stress at the tooth root is usually found with the formula of ISO 6336. The formula treats the root as a simple beam. This report calculates the same stress in a second way and compares the two results.
+storytoothfea_purpose_2;İkinci yol sonlu eleman analizidir (FEA). Dişin gerçek biçimi binlerce küçük parçaya bölünür ve her parçanın ne kadar zorlandığı hesaplanır. İki sonuç birbirine yakınsa formüle güvenilebilir.;The second way is finite element analysis (FEA). The real shape of the tooth is divided into thousands of small pieces, and the stress of each is calculated. If the two results are close, the formula can be trusted.
+storytoothfea_lead_near;Sonlu eleman analizi ile formül uyuşuyor: %s MPa ve %s MPa, fark yüzde %s.;The finite element analysis and the formula agree: %s MPa and %s MPa, a difference of %s per cent.
+storytoothfea_lead_same;Sonlu eleman analizi ile formül aynı gerilmeyi verir: %s MPa.;The finite element analysis and the formula give the same stress: %s MPa.
+storytoothfea_lead_far;Sonlu eleman analizi ile formül uyuşmuyor: %s MPa ve %s MPa, fark yüzde %s.;The finite element analysis and the formula do not agree: %s MPa and %s MPa, a difference of %s per cent.
+storytoothfea_lead_iso;Yalnız formülün sonucu var: %s MPa. Sonlu eleman analizi yapılamadı.;Only the result of the formula is there: %s MPa. The finite element analysis could not be done.
+storytoothfea_lead_none;Diş dibi gerilmesi hesaplanamadı. Nedeni kontrollerin altında yazar.;The tooth root stress could not be calculated. The reason is written under the checks.
+storytoothfea_1_title;Dişe gelen kuvvet;The force on the tooth
+storytoothfea_1_text;Tork, taksimat dairesinde bir çevre kuvvetine dönüşür.;The torque becomes a force around the pitch circle.
+storytoothfea_1_point;İki yöntemde de kuvvet aynı noktaya konur. Bu nokta, yükü tek bir dişin taşıdığı en üst noktadır. Diş dibi en çok o anda zorlanır.;Both methods put the force at the same point. It is the highest point at which a single tooth carries the load. The root is stressed most at that moment.
+storytoothfea_2_title;Formülün sonucu;The result of the formula
+storytoothfea_2_text;Diş biçimi katsayısı (Y_F) kısa ve kalın bir dişte küçüktür. Gerilme düzeltme katsayısı (Y_S), diş dibi yuvarlatmasında yığılan gerilmeyi ekler.;The tooth form factor (Y_F) is small for a short, thick tooth. The stress correction factor (Y_S) adds the stress that piles up in the root fillet.
+storytoothfea_2_stress;Gerilme bu iki katsayı ve kuvvetten çıkar.;The stress follows from these two factors and the force.
+storytoothfea_3_title;Sonlu eleman analizinin sonucu;The result of the finite element analysis
+storytoothfea_3_text;Yüklü diş ve iki komşusu, jantlarıyla birlikte modellendi. Model %s noktadan oluşur. En büyük gerilme, diş yüzünün diş eksenine %s° eğik olduğu yerdedir. Formül ise 30° ile hesap yapar.;The loaded tooth and its two neighbours were modelled with their rim. The model has %s points. The largest stress is where the tooth surface stands at %s° to the axis of the tooth. The formula works with 30°.
+storytoothfea_3_stress;Karşılaştırma kolay olsun diye analizin sonucu da aynı biçimde yazılır.;To make the comparison easy, the result of the analysis is written in the same form.
+storytoothfea_3_mesh;Sonucun parçaların büyüklüğüne bağlı olmaması gerekir. Bu yüzden analiz daha küçük parçalarla yinelendi. Son iki analizin farkı yüzde %s çıktı.;The result must not depend on the size of the pieces. The analysis was therefore repeated with smaller ones. The last two analyses differ by %s per cent.
+storytoothfea_4_title;İki sonucun farkı;The difference of the two results
+storytoothfea_4_text;Eksi değer, formülün daha büyük gerilme verdiğini gösterir. Bu durumda formül güvenli taraftadır.;A negative value means that the formula gives the larger stress. The formula is then on the safe side.
+storytoothfea_difference_pass;İki yöntem birbirine yakındır. Diş dibi emniyeti için formülün sonucu kullanılabilir.;The two methods are close. The result of the formula can be used for the safety of the tooth root.
+storytoothfea_difference_finding;İki yöntem birbirinden çok uzaktır. Bu diş, formülün varsaydığı biçimden ayrılıyor. Formülün verdiği emniyete tek başına güvenilmemelidir.;The two methods are far apart. This tooth differs from the shape the formula assumes. The safety the formula gives must not be trusted alone.
+storytoothfea_difference_next;Diş biçimini formülün geçerli olduğu aralığa yaklaştır ya da emniyeti büyük olan gerilmeyle hesapla. Uygun değer “Ne yapmalı?” bölümünde yazar.;Bring the tooth shape closer to the range of the formula, or calculate the safety with the larger stress. The section “What to do” gives a suitable value.
+storytoothfea_mesh_pass;Daha küçük parçalar sonucu değiştirmiyor. Analizin sonucu güvenilirdir.;Smaller pieces do not change the result. The result of the analysis is reliable.
+storytoothfea_mesh_finding;Sonuç, parçaların büyüklüğüne göre hâlâ değişiyor. Bu yüzden kesin sayılmaz.;The result still changes with the size of the pieces. It is therefore not final.
+storytoothfea_mesh_next;Diş dibi yuvarlatmasını biraz büyüt. Çok küçük bir yuvarlatmada gerilme bir noktada toplanır.;Make the root fillet a little larger. With a very small fillet the stress gathers at one point.
+storytoothfea_limit_1;Model iki boyutludur ve yükün diş genişliğine eşit dağıldığını varsayar. Titreşimin ve eşit olmayan dağılımın etkisi burada yoktur. Bunlar dişli çifti hesabına K katsayılarıyla girer.;The model is two-dimensional and assumes an even load across the tooth width. Vibration and uneven spread are not included here. They enter the gear pair calculation as K factors.
+storytoothfea_limit_2;Bu rapor bir gerilme verir, bir emniyet katsayısı vermez. Emniyet katsayısı dişli çifti hesabındadır.;This report gives a stress, not a safety factor. The safety factor is in the gear pair calculation.
+storytoothfea_data_root;Diş dibi boyunca gerilme;Stress along the tooth root
+storytoothfea_data_root_note;Tablo, yüklü taraftaki diş dibi yuvarlatmasını nokta nokta izler. Her noktanın gerilmesi, en ince ağın ona en yakın düğümünden alınır.;The table follows the root fillet of the loaded side point by point. The stress of each point is that of the nearest node of the finest mesh.
+storytoothfea_data_meshes;Ağın inceliği ve sonuç;The fineness of the mesh and the result
+storytoothfea_data_meshes_note;Aynı diş, giderek küçülen parçalarla çözüldü. Son sütun, sonucun bir önceki ağa göre değişimidir.;The same tooth was solved with smaller and smaller pieces. The last column is the change of the result from the mesh before.
+storytoothfea_data_nodes;En ince ağın düğümleri;Nodes of the finest mesh
+storytoothfea_data_nodes_note;Tablo, en ince ağın her düğümünün yerini ve en büyük çekme gerilmesini verir.;The table gives the place of every node of the finest mesh and its largest tensile stress.
+storytoothfea_data_elements;En ince ağın elemanları;Elements of the finest mesh
+storytoothfea_data_elements_note;Her satır bir üçgen elemandır. Sütunlar, köşelerinin ve kenar ortalarının düğüm numaralarını verir.;Each row is a triangular element. The columns give the node numbers of its corners and of the middles of its sides.
+storytoothfea_col_along;Yuvarlatma boyunca uzaklık;Distance along the fillet
+storytoothfea_col_x;Dişin ortasından uzaklık x;Distance from the middle of the tooth x
+storytoothfea_col_y;Dişli merkezinden yükseklik y;Height above the gear centre y
+storytoothfea_col_angle;Yüzeyin diş eksenine açısı;Angle of the surface to the tooth axis
+storytoothfea_col_stress;En büyük çekme gerilmesi;Largest tensile stress
+storytoothfea_col_level;Yuvarlatma yarıçapı başına eleman;Elements per fillet radius
+storytoothfea_col_nodes;Düğüm sayısı;Number of nodes
+storytoothfea_col_change;Önceki ağa göre değişim;Change from the mesh before
+storytoothfea_col_node;Düğüm;Node
+storytoothfea_col_element;Eleman;Element
+storytoothfea_col_n1;Düğüm 1;Node 1
+storytoothfea_col_n2;Düğüm 2;Node 2
+storytoothfea_col_n3;Düğüm 3;Node 3
+storytoothfea_col_n4;Düğüm 4;Node 4
+storytoothfea_col_n5;Düğüm 5;Node 5
+storytoothfea_col_n6;Düğüm 6;Node 6

@@ -1,0 +1,952 @@
+@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.54 s
+Running NotationTest
+.
+Done NotationTest
+__________
+
+
+@s NotationTest;0.0
+@t NotationTest/testDesignTexts(Lang=tr,Part=first);757.6
+@t NotationTest;4.5
+@n NotationTest;20;1
+@@ NotationTest: passed 1 failed 0 incomplete 0 (762 s) MATLAB 1
+@d 75
+@box 62
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=study_t700);1150.2
+@t GoalSearchTest;1.8
+@n GoalSearchTest;65;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (1152 s) MATLAB 1
+@d 9
+@box 9
+Running OwnTextTest
+.
+Done OwnTextTest
+__________
+
+
+@s OwnTextTest;289.8
+@t OwnTextTest/testNoStudyWordsInAnotherDesign;717.8
+@t OwnTextTest;1.5
+@n OwnTextTest;13;1
+@@ OwnTextTest: passed 1 failed 0 incomplete 0 (719 s) MATLAB 1
+@d 18
+@box 18
+Running NearEqualTest
+.......... .......... .
+Done NearEqualTest
+__________
+
+
+@s NearEqualTest;0.0
+@t NearEqualTest/testTheListOfASearch;89.7
+@t NearEqualTest/testOneDesignAlone;10.1
+@t NearEqualTest/testATieHasOneOrder;4.4
+@t NearEqualTest/testEveryArrangementHasItsPlace;12.0
+@t NearEqualTest/testOnlyWeighedDesignsThatHoldAreInIt;6.5
+@t NearEqualTest/testTheValuesAreThoseOfTheOtherPages;30.8
+@t NearEqualTest/testAMissingValueSaysWhy;1.8
+@t NearEqualTest/testAChosenDesignKeepsTheList;26.2
+@t NearEqualTest/testSettlingKeepsTheList;57.4
+@t NearEqualTest/testTheResultKeepsTheTable;18.1
+@t NearEqualTest/testOpeningThePageRunsNoDesign;27.5
+@t NearEqualTest/testTheDesignLeftForItsTemperaturesIsNamed;66.8
+@t NearEqualTest/testADesignThatDoesNotLastIsLeftOut;19.8
+@t NearEqualTest/testADesignThatFailsAConditionWarmIsLeftOut;265.8
+@t NearEqualTest/testTheTextCountsWhatFailsWarm;0.1
+@t NearEqualTest/testALifeNearTheLimitIsMarked;0.0
+@t NearEqualTest/testTheEstimateSaysWhatTheWholeCalculationSays;47.4
+@t NearEqualTest/testTheLeastBoreOfAPlace;3.1
+@t NearEqualTest/testThePageShowsAndChooses;11.4
+@t NearEqualTest/testTheReportHasTheTable;1.7
+@t NearEqualTest/testTheFullReportHasItToo;9.2
+@t NearEqualTest;1.6
+@n NearEqualTest;21;21
+@@ NearEqualTest: passed 21 failed 0 incomplete 0 (711 s) MATLAB 1
+@d 35
+@box 35
+Running OwnEngineTest
+.
+Done OwnEngineTest
+__________
+
+
+@s OwnEngineTest;0.0
+@t OwnEngineTest/testEveryStep(id=odd,part=rest);285.8
+@t OwnEngineTest;1.8
+@n OwnEngineTest;20;1
+@@ OwnEngineTest: passed 1 failed 0 incomplete 0 (288 s) MATLAB 1
+@d 68
+Running PackageTest
+....
+Done PackageTest
+__________
+
+
+@s PackageTest;153.8
+@t PackageTest/testFileNames;153.8
+@t PackageTest/testAnotherCommitIsATrial;168.0
+@t PackageTest/testChecksumsMatch;0.7
+@t PackageTest/testNothingExtraInThePackage;25.0
+@t PackageTest;0.7
+@n PackageTest;8;4
+@@ PackageTest: passed 4 failed 0 incomplete 0 (348 s) MATLAB 1
+@d 69
+Running PackageTest
+..
+================================================================================
+PackageTest/testExePackages was filtered.
+    Test Diagnostic: no packages of the executable newer than the sources: make_release('exe')
+================================================================================
+.
+Done PackageTest
+__________
+
+Failure Summary:
+
+     Name                         Failed  Incomplete  Reason(s)
+    ==========================================================================
+     PackageTest/testExePackages              X       Filtered by assumption.
+
+@s PackageTest;168.4
+@t PackageTest/testIcon;175.5
+@t PackageTest/testTexts;0.0
+@t PackageTest/testExePackages;2.6
+@t PackageTest;0.8
+@n PackageTest;8;3
+@@ PackageTest: passed 2 failed 0 incomplete 1 (179 s) MATLAB 1
+@i PackageTest/testExePackages
+@d 70
+@box 60
+Running AppTest
+.
+Done AppTest
+__________
+
+
+@s AppTest;0.0
+@t AppTest/testCustomEngineTakesNothingOfTheStudy;778.6
+@t AppTest;3.6
+@n AppTest;59;1
+@@ AppTest: passed 1 failed 0 incomplete 0 (782 s) MATLAB 1
+@d 115
+@box 84
+Running AppTest
+...
+Done AppTest
+__________
+
+
+@s AppTest;0.0
+@t AppTest/testOutputsWritten;449.5
+@t AppTest/testFiguresOfARunStoppedByTheAxisOffset;137.3
+@t AppTest/testUnexpectedErrorShownAndAppUsable;90.5
+@t AppTest;3.1
+@n AppTest;59;3
+@@ AppTest: passed 3 failed 0 incomplete 0 (680 s) MATLAB 1
+@d 157
+@box 105
+Running ShellTest
+.....@cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.06 s
+Running CadToolsTest
+.......... ......
+Done CadToolsTest
+__________
+
+
+@s CadToolsTest;0.0
+@t CadToolsTest/testEditedPartIsShown;175.8
+@t CadToolsTest/testAnEditedPartKeepsItsOilways;21.2
+@t CadToolsTest/testExcludedPartLeavesThePlan;60.6
+@t CadToolsTest/testCrownComesFromTheHousingPage;218.1
+@t CadToolsTest/testMountsOfTheDesignComeFromTheirPage;95.5
+@t CadToolsTest/testStoppedSizingLeavesTheDesignAsItWas;111.7
+@t CadToolsTest/testWarningLeadsToItsPlace;10.0
+@t CadToolsTest/testRunButtonFollowsTheConnection;10.7
+@t CadToolsTest/testWriteScriptsCreatesTheJobFolder;20.9
+@t CadToolsTest/testOutputFolder;10.8
+@t CadToolsTest/testRunShowsWhatCatiaBuilt;36.0
+@t CadToolsTest/testStoppedRunSaysWhy;18.0
+@t CadToolsTest/testCompareFromAFolder;47.4
+@t CadToolsTest/testEditedPartHasItsScript;33.3
+@t CadToolsTest/testNumberingPreview;9.7
+@t CadToolsTest/testNumberingWarningTakesUserToTheField;7.5
+@t CadToolsTest;9.4
+@n CadToolsTest;37;16
+@@ CadToolsTest: passed 16 failed 0 incomplete 0 (896 s) MATLAB 2
+@d 78
+@box 65
+Running OwnEngineTest
+.
+Done OwnEngineTest
+__________
+
+
+@s OwnEngineTest;0.0
+@t OwnEngineTest/testEveryStep(id=large,part=drawings);2087.1
+@t OwnEngineTest;3.5
+@n OwnEngineTest;20;1
+@@ OwnEngineTest: passed 1 failed 0 incomplete 0 (2091 s) MATLAB 2
+@d 10
+@box 10
+Running CalcSuiteTest
+.
+Done CalcSuiteTest
+__________
+
+
+@s CalcSuiteTest;0.0
+@t CalcSuiteTest/testNoCalculatorThrowsOnBadInput;914.7
+@t CalcSuiteTest;1.8
+@n CalcSuiteTest;13;1
+@@ CalcSuiteTest: passed 1 failed 0 incomplete 0 (917 s) MATLAB 2
+@d 40
+@box 40
+Running GoalSearchTest
+..........
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testSmallestAxisOffsetLeavesTheLargerModules;89.5
+@t GoalSearchTest/testWholeSpaceOfOneArrangement;81.8
+@t GoalSearchTest/testLargeModuleIsNotCutOff;34.3
+@t GoalSearchTest/testStopsAtTheBudgetAndSaysSo;135.8
+@t GoalSearchTest/testASlowComputerFindsTheSame;231.5
+@t GoalSearchTest/testEveryStepOfASearchCountsWork;0.1
+@t GoalSearchTest/testStopKeepsWhatWasFound;34.3
+@t GoalSearchTest/testAStoppedStepKeepsTheBestFound;128.0
+@t GoalSearchTest/testTheEndOfTheWorkKeepsTheBestFound;30.7
+@t GoalSearchTest/testWithoutADesignForTheGoalTheLightestOneThatPassesIsShown;32.8
+@t GoalSearchTest;2.6
+@n GoalSearchTest;65;10
+@@ GoalSearchTest: passed 10 failed 0 incomplete 0 (801 s) MATLAB 2
+@d 103
+@box 77
+Running CadOilClampTest
+.......... .......... .......... ........
+Done CadOilClampTest
+__________
+
+
+@s CadOilClampTest;0.0
+@t CadOilClampTest/testFreeLengthByHand;0.2
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M0);26.6
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M1);9.1
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M2);20.4
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M3);271.0
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M4);1.9
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=pt6a_1971);62.2
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M1s);8.7
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=M4s);1.2
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=pt6a_1971s);21.0
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=kept_t56_a1);44.9
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=kept_ct7_9);5.1
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=kept_m601e);28.7
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=kept_twd10b);7.5
+@t CadOilClampTest/testNoOuterTubeRunsTooFar(code=kept_study_t700);15.1
+@t CadOilClampTest/testTubesToANoseAreHeld;0.1
+@t CadOilClampTest/testTheWholeDesignsHaveNoTubeUnheld(engine=t56_a1);0.0
+@t CadOilClampTest/testTheWholeDesignsHaveNoTubeUnheld(engine=ct7_9);0.0
+@t CadOilClampTest/testTheWholeDesignsHaveNoTubeUnheld(engine=m601e);0.0
+@t CadOilClampTest/testTheWholeDesignsHaveNoTubeUnheld(engine=twd10b);0.0
+@t CadOilClampTest/testTheWholeDesignsHaveNoTubeUnheld(engine=study_t700);0.0
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M0);0.2
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M1);0.4
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M2);0.0
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M3);0.3
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M4);0.0
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=pt6a_1971);0.0
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M1s);0.3
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=M4s);0.0
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=pt6a_1971s);0.0
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=kept_t56_a1);0.1
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=kept_ct7_9);0.1
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=kept_m601e);0.1
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=kept_twd10b);0.1
+@t CadOilClampTest/testTubesPassBeforeTheEndWalls(code=kept_study_t700);0.1
+@t CadOilClampTest/testPostsAndRibsLeaveNoSlit(code=M0);6.5
+@t CadOilClampTest/testPostsAndRibsLeaveNoSlit(code=M1);8.4
+@t CadOilClampTest/testPostsAndRibsLeaveNoSlit(code=M2);6.0
+@t CadOilClampTest;4.2
+@n CadOilClampTest;81;38
+@@ CadOilClampTest: passed 38 failed 0 incomplete 0 (551 s) MATLAB 2
+@d 143
+@box 97
+Running TrialTest
+..
+Done TrialTest
+__________
+
+
+@s TrialTest;0.0
+@t TrialTest/testNothingChangesBeforeTheAnswer;492.2
+@t TrialTest/testTheNewDesignIsKeptAndTheOldOneComesBack;302.0
+@t TrialTest;3.5
+@n TrialTest;11;2
+@@ TrialTest: passed 2 failed 0 incomplete 0 (798 s) MATLAB 2
+@d 169
+@box 114
+Running FilmCalcTest
+.......... @cpu AMD64 Family 25 Model 1 Stepping 1, AuthenticAMD
+@b 2.16 s
+Running ProdPagesTest
+.......... .......... ...
+Done ProdPagesTest
+__________
+
+
+@s ProdPagesTest;0.0
+@t ProdPagesTest/testRelabelAndNotation(page=materials);261.4
+@t ProdPagesTest/testRelabelAndNotation(page=cost);186.7
+@t ProdPagesTest/testRelabelAndNotation(page=sheet);89.9
+@t ProdPagesTest/testAPageOutOfTheWindowFollowsTheLanguage(page=route);25.2
+@t ProdPagesTest/testAPageOutOfTheWindowFollowsTheLanguage(page=dfm);27.4
+@t ProdPagesTest/testAPageOutOfTheWindowFollowsTheLanguage(page=inspection);21.6
+@t ProdPagesTest/testAPageOutOfTheWindowFollowsTheLanguage(page=materials);37.2
+@t ProdPagesTest/testAPageOutOfTheWindowFollowsTheLanguage(page=cost);27.6
+@t ProdPagesTest/testAPageOutOfTheWindowFollowsTheLanguage(page=sheet);22.0
+@t ProdPagesTest/testStaleDesignIsRefused(page=route);19.5
+@t ProdPagesTest/testStaleDesignIsRefused(page=dfm);21.8
+@t ProdPagesTest/testStaleDesignIsRefused(page=inspection);21.0
+@t ProdPagesTest/testStaleDesignIsRefused(page=materials);32.8
+@t ProdPagesTest/testStaleDesignIsRefused(page=cost);24.7
+@t ProdPagesTest/testStaleDesignIsRefused(page=sheet);23.1
+@t ProdPagesTest/testExports(page=route);38.6
+@t ProdPagesTest/testExports(page=dfm);36.2
+@t ProdPagesTest/testExports(page=inspection);44.0
+@t ProdPagesTest/testExports(page=materials);39.3
+@t ProdPagesTest/testExports(page=cost);50.6
+@t ProdPagesTest/testExports(page=sheet);47.4
+@t ProdPagesTest/testReportAndData(page=route);55.0
+@t ProdPagesTest/testReportAndData(page=dfm);44.4
+@t ProdPagesTest;12.6
+@n ProdPagesTest;53;23
+@@ ProdPagesTest: passed 23 failed 0 incomplete 0 (1210 s) MATLAB 3
+@d 61
+@box 57
+Running AcceptanceTest
+..
+Done AcceptanceTest
+__________
+
+
+@s AcceptanceTest;173.0
+@t AcceptanceTest/testEveryExampleComparesItsArchitectures(Example=pt6a_1971);200.0
+@t AcceptanceTest/testEveryExampleComparesItsArchitectures(Example=t56_a1);113.4
+@t AcceptanceTest;1.4
+@n AcceptanceTest;7;2
+@@ AcceptanceTest: passed 2 failed 0 incomplete 0 (315 s) MATLAB 3
+@d 154
+Running LongSessionTest
+.
+Done LongSessionTest
+__________
+
+
+@s LongSessionTest;0.0
+@t LongSessionTest/testPageOutOfTheWindowKeepsItsWork;128.1
+@t LongSessionTest;0.8
+@n LongSessionTest;2;1
+@@ LongSessionTest: passed 1 failed 0 incomplete 0 (129 s) MATLAB 3
+@d 155
+Running PictureChoiceTest
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_way, option own: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_way, option clark: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_way, option high: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_use, option cruise: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_use, option climb: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_use, option loiter: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_use, option mixed: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_family, option naca16: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_family, option clarky: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_material, option aluminium: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_material, option steel: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+
+================================================================================
+Verification failed in PictureChoiceTest/testEveryOptionIsExplainedAndDrawn.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    bl_material, option glass: one row in data/choices/choices.csv, with its drawing and what it is
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> Failure table:
+            Actual    Expected    Error    RelativeError
+            ______    ________    _____    _____________
+                                                        
+              0          1         -1           -1      
+    
+    Actual Value:
+         0
+    Expected Value:
+         1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PictureChoiceTest.m (PictureChoiceTest.testEveryOptionIsExplainedAndDrawn) at 19
+================================================================================
+.........
+Done PictureChoiceTest
+__________
+
+Failure Summary:
+
+     Name                                                  Failed  Incomplete  Reason(s)
+    ===================================================================================================
+     PictureChoiceTest/testEveryOptionIsExplainedAndDrawn    X                 Failed by verification.
+
+@s PictureChoiceTest;0.0
+@t PictureChoiceTest/testEveryOptionIsExplainedAndDrawn;8.4
+@t PictureChoiceTest/testEveryDrawingIsThereAndInOneStyle;6.9
+@t PictureChoiceTest/testToleranceZonesAreThoseOfIso286;1.3
+@t PictureChoiceTest/testTheWordsGiveTheFitsOfIso286;0.6
+@t PictureChoiceTest/testAPressOnACardChooses;1.7
+@t PictureChoiceTest/testACardSaysWhereTheLoadRulesItOut;1.3
+@t PictureChoiceTest/testTheKindOfTheCardsFollowsTheList;2.3
+@t PictureChoiceTest/testTheDesignChoosesByDrawingsToo;6.6
+@t PictureChoiceTest/testTheCardsAnswerMouseAndKeys;3.8
+@t PictureChoiceTest;0.8
+@n PictureChoiceTest;9;9
+@@ PictureChoiceTest: passed 8 failed 1 incomplete 0 (34 s) MATLAB 3
+@@ failed: PictureChoiceTest/testEveryOptionIsExplainedAndDrawn
+@d 156
+@box 104
+Running GoalSearchTest
+.
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testNoGoalFindsALighterDesignOrLoosensACheck(engine=t56_a1);736.2
+@t GoalSearchTest;1.4
+@n GoalSearchTest;65;1
+@@ GoalSearchTest: passed 1 failed 0 incomplete 0 (738 s) MATLAB 3
+@d 13
+@box 13
+Running ProdPackageTest
+.......
+Done ProdPackageTest
+__________
+
+
+@s ProdPackageTest;0.0
+@t ProdPackageTest/testWholePackageReadsBack;213.9
+@t ProdPackageTest/testCatiaFilesOfThisDesign;21.3
+@t ProdPackageTest/testSecondPackageDoesNotOverwrite;13.4
+@t ProdPackageTest/testCancelLeavesNothing;0.8
+@t ProdPackageTest/testItemThatFailsIsListed;7.1
+@t ProdPackageTest/testPage;375.8
+@t ProdPackageTest/testStalePackageIsRefused;128.2
+@t ProdPackageTest;1.4
+@n ProdPackageTest;7;7
+@@ ProdPackageTest: passed 7 failed 0 incomplete 0 (762 s) MATLAB 3
+@d 32
+@box 32
+Running DrwToolTest
+.......... .....
+Done DrwToolTest
+__________
+
+
+@s DrwToolTest;0.0
+@t DrwToolTest/testCatalogListsTheDrawingsTool;0.7
+@t DrwToolTest/testSheetListAndPreview;256.4
+@t DrwToolTest/testNoSheetIsPlannedForADesignThatIsGone;32.8
+@t DrwToolTest/testNoSheetOfTheAssemblyWithoutAllParts;12.9
+@t DrwToolTest/testOverrideSavedInTheProject;69.1
+@t DrwToolTest/testOnlyTheSheetOfTheChangeIsPlannedAnew;26.4
+@t DrwToolTest/testInvalidOverrideShownOnItsRow;39.9
+@t DrwToolTest/testRemovedProposalStaysInTheList;42.1
+@t DrwToolTest/testResetReturnsToTheRule;63.7
+@t DrwToolTest/testCoverageTableListsTheLimits;17.8
+@t DrwToolTest/testNoRuleListVisible;22.7
+@t DrwToolTest/testLanguageOfSheetsSwitches;44.6
+@t DrwToolTest/testPreviewAsPdf;20.6
+@t DrwToolTest/testRunButtonDisabledWithoutCatia;33.8
+@t DrwToolTest/testScriptsAreAddedToTheJob;73.4
+@t DrwToolTest;6.0
+@n DrwToolTest;19;15
+@@ DrwToolTest: passed 15 failed 0 incomplete 0 (763 s) MATLAB 3
+@d 50
+@box 50
+Running AppTest
+.
+================================================================================
+Verification failed in AppTest/testForcedRunShowsItsArchitectureOnly.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> Path to failure: <Value>(6)
+        --> The strings are not equal.
+        
+        Actual string:
+            "80,86"
+        Expected string:
+            "80,87"
+    
+    Actual Value:
+      1x9 string array
+    
+        "kaçık birinci kademe + planet"    "kaçık"    "motorun tersi"    "tasarım bulundu"    "1"    "80,86"    "0,00"    "doğrulanmış"    ""
+    Expected Value:
+      1x9 string array
+    
+        "kaçık birinci kademe + planet"    "kaçık"    "motorun tersi"    "tasarım bulundu"    "1"    "80,87"    "0,00"    "doğrulanmış"    ""
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\AppTest.m (AppTest.testForcedRunShowsItsArchitectureOnly) at 1083
+================================================================================
+.......
+Done AppTest
+__________
+
+Failure Summary:
+
+     Name                                           Failed  Incomplete  Reason(s)
+    ============================================================================================
+     AppTest/testForcedRunShowsItsArchitectureOnly    X                 Failed by verification.
+
+@s AppTest;0.0
+@t AppTest/testComparisonTabAfterAnAutoRun;109.4
+@t AppTest/testForcedRunShowsItsArchitectureOnly;122.3
+@t AppTest/testArchitectureChangeMarksResultsStale;91.8
+@t AppTest/testProgressNamesTheArchitectures;74.8
+@t AppTest/testTooltipsOfArchitectureInputs;66.1
+@t AppTest/testNoCandidateLeftShownInTheWindow;82.8
+@t AppTest/testHistoryRunShowsItsOwnArchitectures;91.5
+@t AppTest/testRunStoppedByItsProgressShownInEveryView;135.8
+@t AppTest;3.5
+@n AppTest;59;8
+@@ AppTest: passed 7 failed 1 incomplete 0 (778 s) MATLAB 3
+@@ failed: AppTest/testForcedRunShowsItsArchitectureOnly
+@d 104
+@box 78
+Running GoalSearchTest
+.......... .....
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=size);320.2
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=overhaul);74.5
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=mass);50.8
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=efficiency);12.6
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=size);8.4
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=margin);11.8
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=overhaul);19.5
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M4,goal=quiet);10.6
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=mass);55.8
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=efficiency);16.2
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=size);13.6
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=margin);14.4
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M0,goal=overhaul);23.1
+@t GoalSearchTest/testOneVariantOfTheFirstStageLeavesThoseOfTheSecond;44.2
+@t GoalSearchTest/testEachDesignIsJudgedWithItsFinalShafts;248.6
+@t GoalSearchTest;5.5
+@n GoalSearchTest;65;15
+@@ GoalSearchTest: passed 15 failed 0 incomplete 0 (930 s) MATLAB 3
+@d 144
+@box 98
+Running AuditRunTest
+....
+Done AuditRunTest
+__________
+
+
+@s AuditRunTest;0.0
+@t AuditRunTest/testOtherDesignsOfTheSearch;152.4
+@t AuditRunTest/testAllLibraryEngines;276.3
+@t AuditRunTest/testAccessoryGearboxIsJudgedAsDrawn;87.5
+@t AuditRunTest/testHousingVibration;11.8
+@t AuditRunTest;3.5
+@n AuditRunTest;18;4
+@@ AuditRunTest: passed 4 failed 0 incomplete 0 (532 s) MATLAB 3
+@d 204
+Running BearingCalcTest
+.......... .......... .......... ....
+Done BearingCalcTest
+__________
+
+
+@s BearingCalcTest;0.0
+@t BearingCalcTest/testHeatTakesFromTheRating;0.1
+@t BearingCalcTest/testBasics;4.7
+@t BearingCalcTest/testThreeStates;0.2
+@t BearingCalcTest/testWarningsPointToTheirFields;2.0
+@t BearingCalcTest/testNoFitLeadsWithABiggerBearing;2.0
+@t BearingCalcTest/testBoreOutsideTheCatalogueNeverAdvisesASmallerBore;2.1
+@t BearingCalcTest/testNoLoadReadsNoBound;0.7
+@t BearingCalcTest/testNoRatedLifeLeavesTheSelectionOpen;0.3
+@t BearingCalcTest/testRowSymbolsTypeset;0.1
+@t BearingCalcTest/testNumbersFollowTheLanguage;0.2
+@t BearingCalcTest/testSummaryOfABearingEntered;0.2
+@t BearingCalcTest/testLifeOnAnEstimatedFatigueLimitNeverPasses;0.2
+@t BearingCalcTest/testCoverage;0.3
+@t BearingCalcTest/testKoyoExample2DeepGroove;0.1
+@t BearingCalcTest/testKoyoExample3LifeFactors;0.1
+@t BearingCalcTest/testKoyoExample6AxialLoad;0.1
+@t BearingCalcTest/testAisoHandValues;0.1
+@t BearingCalcTest/testStudyBearingsReproduceTheTrace;17.7
+@t BearingCalcTest/testFastRollerIsOrderedAsAnAircraftBearing;2.1
+@t BearingCalcTest/testFastFourPointBearingIsAskedFor;0.7
+@t BearingCalcTest/testAircraftRollerWithAnOpenLife;2.6
+@t BearingCalcTest/testTooFastForEveryCage;2.6
+@t BearingCalcTest/testAircraftRollerMeetsTheSameLifeAsAStandardBearing;2.3
+@t BearingCalcTest/testSlowRollerIsNoShortCutToAWeakerLife;0.7
+@t BearingCalcTest/testTypeHasToCarryTheDirectionOfTheLoad;3.9
+@t BearingCalcTest/testTheLowerDnLimitDecides;1.3
+@t BearingCalcTest/testAdviceFollowsTheCriterionThatDecides;0.4
+@t BearingCalcTest/testBearingEnteredFasterThanItsCatalogue;0.3
+@t BearingCalcTest/testStandardBearingComesFirst;0.9
+@t BearingCalcTest/testBearingWithoutLoadIsNamedToo;0.8
+@t BearingCalcTest/testEveryPositionHasABearingOrAReason;15.4
+@t BearingCalcTest/testTheBoreAloneGivesTheSameAnswer;2.6
+@t BearingCalcTest/testTheBearingTakenIsTheFirstOfAll;5.8
+@t BearingCalcTest/testPassingCandidatesRankedByMass;0.8
+@t BearingCalcTest;1.5
+@n BearingCalcTest;34;34
+@@ BearingCalcTest: passed 34 failed 0 incomplete 0 (76 s) MATLAB 3
+@d 205
+Running BearingCatalogTest
+........
+Done BearingCatalogTest
+__________
+
+
+@s BearingCatalogTest;0.0
+@t BearingCatalogTest/testCatalogRowsAndSeries;0.5
+@t BearingCatalogTest/testEveryRowHasASource;0.4
+@t BearingCatalogTest/testDimensionsAgreeWithIso15;0.1
+@t BearingCatalogTest/testAircraftRollers;0.5
+@t BearingCatalogTest/testRowByDesignation;0.1
+@t BearingCatalogTest/testSpeedByCage;0.2
+@t BearingCatalogTest/testFactorsAgreeWithIso281;0.4
+@t BearingCatalogTest/testColumnsAndCache;0.2
+@t BearingCatalogTest;1.2
+@n BearingCatalogTest;8;8
+@@ BearingCatalogTest: passed 8 failed 0 incomplete 0 (4 s) MATLAB 3
+@d 206
+Running BearingSteelTest
+.......
+Done BearingSteelTest
+__________
+
+
+@s BearingSteelTest;0.0
+@t BearingSteelTest/testFactors;0.3
+@t BearingSteelTest/testNoDoubleCredit;0.0
+@t BearingSteelTest/testLifeOfABearing;0.1
+@t BearingSteelTest/testBearingPage;0.2
+@t BearingSteelTest/testPlanetPage;0.6
+@t BearingSteelTest/testNeedsOfADesign;0.0
+@t BearingSteelTest/testEngines;0.9
+@t BearingSteelTest;0.6
+@n BearingSteelTest;7;7
+@@ BearingSteelTest: passed 7 failed 0 incomplete 0 (3 s) MATLAB 3
+@d 207
+Running BladePageTest
+.....@@ failed: the machine did not come to its end; begun and not finished: ShellTest FilmCalcTest BladePageTest
+@@ total: passed 235 failed 3 incomplete 1

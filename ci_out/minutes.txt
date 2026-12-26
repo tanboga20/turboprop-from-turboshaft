@@ -1,0 +1,18 @@
+machine: AMD EPYC 7763 64-Core Processor                , 4 cores, 16,379 MB
+11:25:55 free 10,644 MB commit left 14,797 MB | 1960:2MB:0s:6th 6744:271MB:3s:32th | windows 0: 0 MB  s
+11:26:55 free 8,685 MB commit left 11,987 MB | 1960:2MB:0s:3th 6744:1,461MB:60s:92th 8436:1,613MB:50s:93th | windows 0: 0 MB  s
+11:27:55 free 6,980 MB commit left 10,198 MB | 1960:2MB:0s:3th 6744:2,435MB:137s:103th 8436:2,564MB:142s:86th | windows 0: 0 MB  s
+11:28:55 free 6,765 MB commit left 9,136 MB | 1960:2MB:0s:3th 6744:3,048MB:233s:95th 8436:3,055MB:230s:83th | windows 0: 0 MB  s
+11:29:55 free 6,291 MB commit left 8,209 MB | 1960:2MB:0s:3th 6744:3,847MB:313s:92th 8436:3,206MB:275s:84th | windows 0: 0 MB  s
+11:30:55 free 6,281 MB commit left 7,875 MB | 1960:2MB:0s:4th 6744:4,070MB:408s:95th 8436:3,349MB:340s:87th | windows 0: 0 MB  s
+11:31:55 free 6,958 MB commit left 7,754 MB | 1960:2MB:0s:4th 6744:4,179MB:499s:101th 8436:3,510MB:421s:88th | windows 0: 0 MB  s
+11:32:56 free 7,173 MB commit left 7,425 MB | 1960:2MB:0s:3th 6744:4,505MB:579s:93th 8436:3,677MB:498s:84th | windows 0: 0 MB  s
+11:33:56 free 6,739 MB commit left 7,100 MB | 1960:2MB:0s:3th 6744:4,903MB:650s:91th 8436:3,916MB:603s:84th | windows 0: 0 MB  s
+11:34:56 free 6,567 MB commit left 6,967 MB | 1960:2MB:0s:3th 6744:4,938MB:739s:91th 8436:4,061MB:710s:82th | windows 0: 0 MB  s
+11:35:56 free 5,897 MB commit left 6,283 MB | 1960:2MB:0s:5th 6744:5,568MB:816s:93th 8436:4,182MB:792s:84th | windows 0: 0 MB  s
+11:36:56 free 5,770 MB commit left 6,053 MB | 1960:2MB:0s:5th 6744:5,815MB:895s:93th 8436:4,231MB:874s:82th | windows 0: 0 MB  s
+11:37:56 free 4,863 MB commit left 5,017 MB | 1960:2MB:0s:3th 6744:5,997MB:989s:94th 8436:5,310MB:965s:81th | windows 0: 0 MB  s
+11:38:56 free 5,023 MB commit left 5,170 MB | 1960:2MB:0s:3th 6744:6,177MB:1,078s:101th 8436:5,364MB:1,043s:80th | windows 0: 0 MB  s
+11:39:56 free 6,191 MB commit left 6,840 MB | 1960:2MB:0s:3th 6744:6,249MB:1,133s:93th 8436:4,078MB:1,085s:78th | windows 0: 0 MB  s
+11:40:56 free 8,908 MB commit left 12,441 MB | 1960:2MB:0s:3th 6744:4,757MB:1,180s:109th | windows 0: 0 MB  s
+11:41:56 free 8,467 MB commit left 11,796 MB | 1960:2MB:0s:3th 6744:5,097MB:1,275s:106th | windows 0: 0 MB  s

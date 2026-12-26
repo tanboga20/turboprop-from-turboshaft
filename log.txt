@@ -1,0 +1,3837 @@
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 1.35 s
+Running GoalSearchTest
+.......... .
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=margin);210.4
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=quiet);30.4
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=efficiency);122.1
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=margin);9.8
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=quiet);7.6
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=mass);24.2
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=efficiency);8.3
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=size);9.4
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=margin);14.2
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=overhaul);12.9
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M2,goal=quiet);7.5
+@t GoalSearchTest;2.7
+@n GoalSearchTest;65;11
+@@ GoalSearchTest: passed 11 failed 0 incomplete 0 (460 s) MATLAB 1
+@d 56
+@box 52
+Running CadLinerTest
+.......... .......... .......... .......... ..........
+.......... .......... .....
+Done CadLinerTest
+__________
+
+
+@s CadLinerTest;0.0
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M0);7.8
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M1);17.6
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M2);6.6
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M3);48.6
+@t CadLinerTest/testEverySeatHasItsLiner(arch=M4);3.6
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M0);0.2
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M1);0.1
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M2);0.0
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M3);0.0
+@t CadLinerTest/testTheFourPointBearingStandsFreeInItsLiner(arch=M4);0.0
+@t CadLinerTest/testAFreeRingDoesNotPressOnItsLiner;0.1
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M0);0.4
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M1);0.7
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M2);0.3
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M3);0.4
+@t CadLinerTest/testRollersStayWhereTheCalculationHasThem(arch=M4);0.2
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M0);0.1
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M1);0.4
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M2);0.1
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M3);0.3
+@t CadLinerTest/testPlanWithoutLinersHasNone(arch=M4);0.1
+@t CadLinerTest/testNoClashWithTheLiners(arch=M0);6.6
+@t CadLinerTest/testNoClashWithTheLiners(arch=M1);7.4
+@t CadLinerTest/testNoClashWithTheLiners(arch=M2);8.1
+@t CadLinerTest/testNoClashWithTheLiners(arch=M3);17.3
+@t CadLinerTest/testNoClashWithTheLiners(arch=M4);3.7
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M0);0.1
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M1);0.0
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M2);0.0
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M3);0.0
+@t CadLinerTest/testTheShoulderHoldsTheOuterRingsAndClearsWhatTurns(arch=M4);0.0
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M0);0.1
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M1);0.3
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M2);0.0
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M3);0.2
+@t CadLinerTest/testLinerHoldsWhenHotAndSparesTheHousingWhenCold(arch=M4);0.0
+@t CadLinerTest/testAHotDesignChoosesForItsOwnSeats;0.1
+@t CadLinerTest/testARingAheadOfTheHousingCounts;0.1
+@t CadLinerTest/testTheHandbookSaysHowTightItStays;0.0
+@t CadLinerTest/testLooserFitWouldNotHold;0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M0);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M1);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M2);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M3);0.0
+@t CadLinerTest/testSpacerFillsTheGapOfTheInnerRings(arch=M4);0.0
+@t CadLinerTest/testSelectedBearingsOfUnlikeSize;7.8
+@t CadLinerTest/testNamesInBothLanguages(arch=M0);0.1
+@t CadLinerTest/testNamesInBothLanguages(arch=M1);0.0
+@t CadLinerTest/testNamesInBothLanguages(arch=M2);0.0
+@t CadLinerTest/testNamesInBothLanguages(arch=M3);0.1
+@t CadLinerTest/testNamesInBothLanguages(arch=M4);0.0
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M0);0.4
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M1);0.4
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M2);0.2
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M3);0.1
+@t CadLinerTest/testALinerThatIsPushedStandsBetweenStepAndRing(arch=M4);0.1
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M0);0.0
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M1);0.5
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M2);0.0
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M3);0.0
+@t CadLinerTest/testEveryRingTurnsClearOfTheShaft(arch=M4);0.0
+@t CadLinerTest/testTheLinersOfTheBenchmarkEnginesAreHeld;175.9
+@t CadLinerTest/testTheHoldOfThePropellerShaftOfM0ByHand;0.3
+@t CadLinerTest/testRingsOfCloseShaftsHaveStraightEdges;0.2
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M0);0.3
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M1);0.6
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M2);0.2
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M3);0.3
+@t CadLinerTest/testTheThrustAheadGoesWhereTheHousingLoadsHaveIt(arch=M4);0.2
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M0);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M1);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M2);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M3);0.0
+@t CadLinerTest/testScrewsAndInsertsAreInThePartsList(arch=M4);0.0
+@t CadLinerTest/testAWeakHoldIsSaid;0.0
+@t CadLinerTest;2.3
+@n CadLinerTest;75;75
+@@ CadLinerTest: passed 75 failed 0 incomplete 0 (322 s) MATLAB 1
+@d 26
+@box 26
+Running ManualTest
+...
+Done ManualTest
+__________
+
+
+@s ManualTest;550.7
+@t ManualTest/testTheShortManualIsSound;552.1
+@t ManualTest/testEveryToolHasItsChapter;1.0
+@t ManualTest/testEveryInputIsDescribed;7.8
+@t ManualTest;2.0
+@n ManualTest;17;3
+@@ ManualTest: passed 3 failed 0 incomplete 0 (563 s) MATLAB 1
+@d 34
+@box 34
+Running GoalCheckTest
+.
+Done GoalCheckTest
+__________
+
+
+@s GoalCheckTest;0.0
+@t GoalCheckTest/testTheDesignOfAGoalMeetsWhatTheLightestMeets;438.5
+@t GoalCheckTest;2.1
+@n GoalCheckTest;9;1
+@@ GoalCheckTest: passed 1 failed 0 incomplete 0 (441 s) MATLAB 1
+@d 42
+@box 42
+Running GoalSearchTest
+....
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M1,goal=mass);138.7
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=mass);91.7
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=size);10.5
+@t GoalSearchTest/testSameAsTryingEverything(narrow=M3,goal=overhaul);27.9
+@t GoalSearchTest;4.4
+@n GoalSearchTest;65;4
+@@ GoalSearchTest: passed 4 failed 0 incomplete 0 (273 s) MATLAB 1
+@d 80
+@box 67
+Running StoryTest
+.......... ....
+Done StoryTest
+__________
+
+
+@s StoryTest;0.0
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.gearpair);18.4
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.planetary);58.1
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.special);141.2
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.noise);8.6
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.fits);23.0
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.gdt);35.0
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.stack);9.1
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=advanced.toothfea);3.3
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=advanced.carrierfea);1.9
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=advanced.housingfea);105.0
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=advanced.housingtherm);16.2
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=advanced.torsion);6.6
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=production.heat);5.6
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=production.cutplan);1.9
+@t StoryTest;1.1
+@n StoryTest;52;14
+@@ StoryTest: passed 14 failed 0 incomplete 0 (435 s) MATLAB 1
+@d 92
+@box 71
+Running AppTest
+...
+Done AppTest
+__________
+
+
+@s AppTest;0.0
+@t AppTest/testStudyFlow;650.2
+@t AppTest/testCachedRunEqualsTheRun;76.5
+@t AppTest/testUnchangedValueKeepsTheResultCurrent;252.4
+@t AppTest;1.9
+@n AppTest;59;3
+@@ AppTest: passed 3 failed 0 incomplete 0 (981 s) MATLAB 1
+@d 114
+@box 83
+Running GoalSearchTest
+
+================================================================================
+Assertion failed in GoalSearchTest/testEveryMassStepOfTheMarginGetsADesign(two=ct7_9) and it did not run to completion.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    ct7_9, 10 %
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    assertFalse failed.
+    --> The value must evaluate to "false".
+    
+    Actual Value:
+      logical
+    
+       1
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\GoalSearchTest.m (GoalSearchTest.testEveryMassStepOfTheMarginGetsADesign) at 766
+================================================================================
+.
+Done GoalSearchTest
+__________
+
+Failure Summary:
+
+     Name                                                               Failed  Incomplete  Reason(s)
+    =============================================================================================================
+     GoalSearchTest/testEveryMassStepOfTheMarginGetsADesign(two=ct7_9)    X         X       Failed by assertion.
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testEveryMassStepOfTheMarginGetsADesign(two=ct7_9);370.2
+@t GoalSearchTest;2.3
+@n GoalSearchTest;65;1
+@@ GoalSearchTest: passed 0 failed 1 incomplete 1 (373 s) MATLAB 1
+@@ failed: GoalSearchTest/testEveryMassStepOfTheMarginGetsADesign(two=ct7_9)
+@d 166
+@box 111
+Running GoalSearchTest
+.........
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testLightestVariesTheWidthToo;17.5
+@t GoalSearchTest/testAllowanceNeverCutsInSilence;15.3
+@t GoalSearchTest/testDesignsAreDistinctAndExplained;66.9
+@t GoalSearchTest/testNoHeavierDesignForAnEqualValue;40.5
+@t GoalSearchTest/testReasonsNameTheTwoLargestCauses;5.4
+@t GoalSearchTest/testMixOfOneGoalIsThatGoal;23.4
+@t GoalSearchTest/testCheapestDesign;50.3
+@t GoalSearchTest/testChecksEliminateAndCost;16.3
+@t GoalSearchTest/testRunForTheGoalOfTheInputs;57.1
+@t GoalSearchTest;1.2
+@n GoalSearchTest;65;9
+@@ GoalSearchTest: passed 9 failed 0 incomplete 0 (294 s) MATLAB 1
+@d 194
+@box 125
+Running EngineDataPanelTest
+..........
+Done EngineDataPanelTest
+__________
+
+
+@s EngineDataPanelTest;0.0
+@t EngineDataPanelTest/testMissingDataStandsFirst;0.8
+@t EngineDataPanelTest/testAnotherEngineGetsNoStudyValue;0.2
+@t EngineDataPanelTest/testPanelTellsWhatIsNotOfThisEngine;16.1
+@t EngineDataPanelTest/testDecisionsAreTakenAndUndone;5.0
+@t EngineDataPanelTest/testAcceptedEstimateIsKept;3.1
+@t EngineDataPanelTest/testComputeWaitsForTheMissing;7.8
+@t EngineDataPanelTest/testProjectKeepsOriginAndDecision;0.5
+@t EngineDataPanelTest/testComparisonNamesAChangedOrigin;0.2
+@t EngineDataPanelTest/testSampleValuesAreMarked;2.9
+@t EngineDataPanelTest/testSensitivityLeavesOutWhatNobodyGave;0.2
+@t EngineDataPanelTest;1.3
+@n EngineDataPanelTest;10;10
+@@ EngineDataPanelTest: passed 10 failed 0 incomplete 0 (38 s) MATLAB 1
+@d 211
+Running EngineDataTest
+.........
+Done EngineDataTest
+__________
+
+
+@s EngineDataTest;0.0
+@t EngineDataTest/testStudyRowsAreTheStudysValues;0.1
+@t EngineDataTest/testEveryRowHasASource;0.4
+@t EngineDataTest/testStepsAreComplete;0.5
+@t EngineDataTest/testStepsComeInTheirOrder;0.0
+@t EngineDataTest/testValuesFollowTheirDocuments;0.1
+@t EngineDataTest/testUnknownEngineIsEmpty;0.0
+@t EngineDataTest/testEveryGeneralFieldIsNamed;0.0
+@t EngineDataTest/testGeneralChoicesSayWhatTheyAre;0.3
+@t EngineDataTest/testPropellersHaveCentreAndChord;0.1
+@t EngineDataTest;1.2
+@n EngineDataTest;9;9
+@@ EngineDataTest: passed 9 failed 0 incomplete 0 (3 s) MATLAB 1
+@d 212
+Running EstimateTest
+.......... .......... .
+Done EstimateTest
+__________
+
+
+@s EstimateTest;0.0
+@t EstimateTest/testStaticThrust;0.0
+@t EstimateTest/testThrustInFlight;0.0
+@t EstimateTest/testStaticIsTheLimitOfFlight;0.1
+@t EstimateTest/testThrustIsAbovePublishedThrusts;0.0
+@t EstimateTest/testMomentOfASmallPropeller;0.0
+@t EstimateTest/testDerivativesOfAPublishedEvaluation;0.1
+@t EstimateTest/testMomentOfTheSr7l;0.0
+@t EstimateTest/testMomentOfTheT56Family;0.1
+@t EstimateTest/testMomentAgainstTheWindTunnel;0.1
+@t EstimateTest/testMomentFollowsItsInputs;0.0
+@t EstimateTest/testBeyondTheTheoryIsFlagged;0.0
+@t EstimateTest/testLargestMomentOfAWingMountedPropeller;0.0
+@t EstimateTest/testInertiaLiesJustAbovePublishedPropellers;0.0
+@t EstimateTest/testLimitLoadIsNeverBelowTheFlight;15.7
+@t EstimateTest/testLargePropellerTakesBothMomentsAtLimitLoad;1.1
+@t EstimateTest/testManoeuvreFollowsTheCategoryOfTheAircraft;1.8
+@t EstimateTest/testStepSaysWhichRuleOfTheLimitLoadApplies;36.3
+@t EstimateTest/testDesignsHoldTheFlightAtLimitLoad;72.9
+@t EstimateTest/testShaftOfM1TakesTheLoadsLegacyDoesNotKnow;53.9
+@t EstimateTest/testMomentByTheActivityFactor;0.0
+@t EstimateTest/testMissingInputGivesNaN;0.0
+@t EstimateTest;1.1
+@n EstimateTest;21;21
+@@ EstimateTest: passed 21 failed 0 incomplete 0 (183 s) MATLAB 1
+@d 213
+Running ExportTest
+.......... ..........
+Done ExportTest
+__________
+
+
+@s ExportTest;0.4
+@t ExportTest/testWriterErrorLeavesTheOldFile;1.6
+@t ExportTest/testWriteAtomicKeepsTheExtension;9.3
+@t ExportTest/testMissingFolderIsAWriteError;0.1
+@t ExportTest/testWriterThatWritesNothingIsAWriteError;0.1
+@t ExportTest/testFileHeldOpenIsAWriteError;0.9
+@t ExportTest/testReadOnlyFileIsReplaced;0.0
+@t ExportTest/testWriteAtomicWritesText;0.2
+@t ExportTest/testRewrittenScriptRunsItsNewContent;1.1
+@t ExportTest/testReportWritersLeaveNoTempFiles;57.1
+@t ExportTest/testCalcHtmlHoldsEverySection;3.5
+@t ExportTest/testSymbolTextIsPlainText;0.0
+@t ExportTest/testCalcSheetNumbersAreNumbers;9.7
+@t ExportTest/testInfiniteValuesReadAsThePageShowsThem;13.9
+@t ExportTest/testReportNumbersNeverWriteInf;0.6
+@t ExportTest/testCsvInTheLanguageOfTheInterface;1.0
+@t ExportTest/testPageExportsRefusedWhileStale;4.2
+@t ExportTest/testPageExportsWriteTheirFiles;20.6
+@t ExportTest/testCopyResultGoesToTheClipboard;0.7
+@t ExportTest/testSaveQuestionNamesTheTool;0.3
+@t ExportTest/testExportErrorsAreSaidAsExportErrors;0.4
+@t ExportTest;9.9
+@n ExportTest;20;20
+@@ ExportTest: passed 20 failed 0 incomplete 0 (135 s) MATLAB 1
+@d 214
+Running FactsTest
+..
+Done FactsTest
+__________
+
+
+@s FactsTest;0.0
+@t FactsTest/testNumbers;0.1
+@t FactsTest/testWords;2.8
+@t FactsTest;1.1
+@n FactsTest;2;2
+@@ FactsTest: passed 2 failed 0 incomplete 0 (4 s) MATLAB 1
+@d 215
+Running FailurePageTest
+....
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: the picture is drawn for another size than it has
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 80
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ filtresi lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.823900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: 10. Pervane mili lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.089100000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: 9. Pervane milinin kaplini lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.726300000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: 5. Güneş dişli lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.137900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: 4. Ara mil lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.823900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Kapsam dışı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.210016107097267e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Önlem
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.010983859732747e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Motor güç üretmez
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.283688153853018e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Motordan güç gelmez
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.258650526399413e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Pallerin kendiliğinden bayrak konumuna gelmesi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.726537610868613e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Boşuna gelen talaş uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.385456975872318e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Talaş uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.349553751135865e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ basıncı uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.367505363504092e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Motor durdurulur
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.513008053548633e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ filtresi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.576983859732746e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: tek başına
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.810354820519685e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ memesi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.953967719465493e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ borusu ya da conta
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.864209657624363e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ pompası
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.720596758678554e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Yağ kesilir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.740438162145515e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: biri yeter
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.718548371046782e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    820 px: Pervaneye giden güç kesilir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.230951579198241e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: the picture is drawn for another size than it has
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 80
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ filtresi lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.823900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: 10. Pervane mili lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.089100000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: 9. Pervane milinin kaplini lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.726300000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: 5. Güneş dişli lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.137900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: 4. Ara mil lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.823900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Kapsam dışı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.210016107097267e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Önlem
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.010983859732747e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Motor güç üretmez
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.283688153853018e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Motordan güç gelmez
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.258650526399413e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Pallerin kendiliğinden bayrak konumuna gelmesi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.726537610868613e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Boşuna gelen talaş uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.385456975872318e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Talaş uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.349553751135865e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ basıncı uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.367505363504092e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Motor durdurulur
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.513008053548633e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ filtresi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.576983859732746e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: tek başına
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.810354820519685e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ memesi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.953967719465493e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ borusu ya da conta
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.864209657624363e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ pompası
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.720596758678554e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Yağ kesilir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.740438162145515e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: biri yeter
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.718548371046782e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1100 px: Pervaneye giden güç kesilir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.230951579198241e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: the picture is drawn for another size than it has
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 80
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ filtresi lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.823900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: 10. Pervane mili lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.089100000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: 9. Pervane milinin kaplini lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.726300000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: 5. Güneş dişli lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         2.137900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: 4. Ara mil lies on the legend
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThan failed.
+    --> The value must be less than the maximum value.
+    
+    Actual Value:
+         1.823900000000000e+02
+    Maximum Value (Exclusive):
+       169
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 85
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Kapsam dışı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.210016107097267e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Önlem
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.010983859732747e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Motor güç üretmez
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.283688153853018e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Motordan güç gelmez
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         4.258650526399413e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Pallerin kendiliğinden bayrak konumuna gelmesi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.726537610868613e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Boşuna gelen talaş uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.385456975872318e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Talaş uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.349553751135865e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ basıncı uyarısı
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.367505363504092e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Motor durdurulur
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.513008053548633e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ filtresi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.576983859732746e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: tek başına
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.810354820519685e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ memesi
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.953967719465493e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ borusu ya da conta
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.864209657624363e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ pompası
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.720596758678554e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Yağ kesilir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.740438162145515e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: biri yeter
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         2.718548371046782e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    1600 px: Pervaneye giden güç kesilir
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         3.230951579198241e+02
+    Maximum Value (Inclusive):
+       251
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 89
+================================================================================
+
+================================================================================
+Verification failed in FailurePageTest/testChainFitsASmallPage.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    the picture does not follow the window
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\FailurePageTest.m (FailurePageTest.testChainFitsASmallPage) at 93
+================================================================================
+.
+Done FailurePageTest
+__________
+
+Failure Summary:
+
+     Name                                     Failed  Incomplete  Reason(s)
+    ======================================================================================
+     FailurePageTest/testChainFitsASmallPage    X                 Failed by verification.
+
+@s FailurePageTest;0.0
+@t FailurePageTest/testPageWithoutADesign;2.3
+@t FailurePageTest/testPageOfADesignInBothLanguages;10.2
+@t FailurePageTest/testAPartAndACalculationArePressed;1.3
+@t FailurePageTest/testAnOldResultIsMarked;1.8
+@t FailurePageTest/testChainFitsASmallPage;60.5
+@t FailurePageTest;0.7
+@n FailurePageTest;5;5
+@@ FailurePageTest: passed 4 failed 1 incomplete 0 (77 s) MATLAB 1
+@@ failed: FailurePageTest/testChainFitsASmallPage
+@d 216
+@box 133
+Running M1Test
+.......... .........
+Done M1Test
+__________
+
+
+@s M1Test;15.8
+@t M1Test/testPitchLineSpeedRemovesEveryDesign;119.5
+@t M1Test/testFirstStageOnTheFloorOfTheSearch;58.3
+@t M1Test/testAxisOffsetRemovesEveryDesign;46.9
+@t M1Test/testMalformedInputsDoNotThrow;0.5
+@t M1Test/testResultHoldsTheGroupsAndTheDesignKey;1.4
+@t M1Test/testStudyTraceEntries;0.1
+@t M1Test/testTraceShowsTheValuesBehindItsFormulas;0.5
+@t M1Test/testStudyToothRuleCounts;0.1
+@t M1Test/testStudyTraceMatchesSelectedDesign;0.1
+@t M1Test/testTraceEqualsTheFixture;6.2
+@t M1Test/testTraceTexts;5.1
+@t M1Test/testRingTeethNamedAsACount;0.1
+@t M1Test/testNumbersInTheFormatOfTheirLanguage;0.0
+@t M1Test/testTraceSymbolsAndSources;0.2
+@t M1Test/testCitedLegacyLinesHoldTheirCalls;2.1
+@t M1Test/testGearsAreCheckedOnTheirShafts;0.3
+@t M1Test/testOffsetMinimumSizesTheFirstStageUp;22.1
+@t M1Test/testSummaryFlagsPlanetaryMeshesWithoutHunting;0.8
+@t M1Test/testGearSteelChoosesItsGrade;0.6
+@t M1Test;4.3
+@n M1Test;33;19
+@@ M1Test: passed 19 failed 0 incomplete 0 (269 s) MATLAB 1
+@d 228
+@box 140
+Running PageReportTest
+....
+Done PageReportTest
+__________
+
+
+@s PageReportTest;0.1
+@t PageReportTest/testEveryToolHasTheThreeButtons;445.7
+@t PageReportTest/testButtonsFollowThePage;57.3
+@t PageReportTest/testWithoutEdge;43.0
+@t PageReportTest/testRelabel;33.5
+@t PageReportTest;9.5
+@n PageReportTest;4;4
+@@ PageReportTest: passed 4 failed 0 incomplete 0 (589 s) MATLAB 1
+@d 246
+@box 146
+Running ComparePageTest
+..........
+Done ComparePageTest
+__________
+
+
+@s ComparePageTest;0.0
+@t ComparePageTest/testLastTwoRunsAreCompared;222.5
+@t ComparePageTest/testNothingToCompare;0.4
+@t ComparePageTest/testRunOfAnEarlierSession;9.3
+@t ComparePageTest/testCancelledRunLeavesTheRecords;3.2
+@t ComparePageTest/testChangedAppIsSaid;23.1
+@t ComparePageTest/testSharesOnThePage;26.2
+@t ComparePageTest/testFilesOfThePage;11.4
+@t ComparePageTest/testRelabelAndNoRawIds;104.4
+@t ComparePageTest/testCompareTwoRowsOfTheHistory;72.7
+@t ComparePageTest/testHistoryFileKeepsTheDigest;61.9
+@t ComparePageTest;5.0
+@n ComparePageTest;10;10
+@@ ComparePageTest: passed 10 failed 0 incomplete 0 (540 s) MATLAB 1
+@d 250
+@box 150
+Running CalcPageTest
+....
+================================================================================
+Verification failed in CalcPageTest/testInputsLeaveRoomForTheScrollBar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\CalcPageTest.m (CalcPageTest.testInputsLeaveRoomForTheScrollBar) at 169
+================================================================================
+
+================================================================================
+Verification failed in CalcPageTest/testInputsLeaveRoomForTheScrollBar.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyTrue failed.
+    --> The value must evaluate to "true".
+    
+    Actual Value:
+      logical
+    
+       0
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\CalcPageTest.m (CalcPageTest.testInputsLeaveRoomForTheScrollBar) at 174
+================================================================================
+...... .......... ..
+Done CalcPageTest
+__________
+
+Failure Summary:
+
+     Name                                             Failed  Incomplete  Reason(s)
+    ==============================================================================================
+     CalcPageTest/testInputsLeaveRoomForTheScrollBar    X                 Failed by verification.
+
+@s CalcPageTest;0.0
+@t CalcPageTest/testPageShowsSpecInputsBySection;1.4
+@t CalcPageTest/testComputeFillsHeadlineSummaryAndTables;0.9
+@t CalcPageTest/testAnInputSaysWhatItIs;0.4
+@t CalcPageTest/testLabelsAreNeverCut;0.3
+@t CalcPageTest/testInputsLeaveRoomForTheScrollBar;24.0
+@t CalcPageTest/testHeadlineNamesItsLimit;0.0
+@t CalcPageTest/testNotEvaluatedIsNeverShownAsPassed;0.4
+@t CalcPageTest/testWarningClickGoesToItsField;0.6
+@t CalcPageTest/testInputChangeMarksTheResultStale;0.5
+@t CalcPageTest/testFromDesignOneSetAndSeveral;0.9
+@t CalcPageTest/testAChoiceTheListDoesNotOffer;0.3
+@t CalcPageTest/testFromDesignErrorSaidAsSuch;0.3
+@t CalcPageTest/testResetRestoresDefaults;0.3
+@t CalcPageTest/testLanguageSwitchRelabelsEverything;0.5
+@t CalcPageTest/testPanelsCollapseAndShowTheirTexts;3.2
+@t CalcPageTest/testInputsKeptInTheContext;0.6
+@t CalcPageTest/testComputeAtTheDefaultsKeepsTheInputs;0.3
+@t CalcPageTest/testInputChangeClearsTheContextResult;0.5
+@t CalcPageTest/testProjectInputsTakeTheContextResult;0.5
+@t CalcPageTest/testUnparsableNumberRefusedAtTheField;0.3
+@t CalcPageTest/testFiguresInTabs;0.6
+@t CalcPageTest/testProgrammingErrorOfComputeShownInRed;0.2
+@t CalcPageTest;2.7
+@n CalcPageTest;22;22
+@@ CalcPageTest: passed 21 failed 1 incomplete 0 (40 s) MATLAB 1
+@@ failed: CalcPageTest/testInputsLeaveRoomForTheScrollBar
+@d 256
+Running CalcSharedTest
+.......... ...@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 1.14 s
+Running SameTeethTest
+
+[Terse] Diagnostic logged (2026-12-26 08:34:59): M3 M3: 134.671 kg, with the same teeth 134.671 kg in 19.6 s, held 0
+
+[Terse] Diagnostic logged (2026-12-26 08:37:36): M3 SH_min 1.08: teeth 133.011 kg (z_1/z_2 = 34/111 · z_3/z_4 = 38/185), searched 127.198 kg (z_1/z_2 = 33/115 · z_3/z_4 = 31/142)
+
+[Terse] Diagnostic logged (2026-12-26 08:37:36): M3 SH_min 1.32: teeth 150.811 kg (z_1/z_2 = 34/111 · z_3/z_4 = 38/185), searched 147.652 kg (z_1/z_2 = 36/115 · z_3/z_4 = 38/189)
+
+[Terse] Diagnostic logged (2026-12-26 08:37:36): M3: 23.0 s with the same teeth, 54.6 s searched, for each change
+..
+Done SameTeethTest
+__________
+
+
+@s SameTeethTest;0.0
+@t SameTeethTest/testBesideTheSearch(engine=M3);355.7
+@t SameTeethTest/testNoAnswerIsASearch;15.2
+@t SameTeethTest;1.9
+@n SameTeethTest;9;2
+@@ SameTeethTest: passed 2 failed 0 incomplete 0 (373 s) MATLAB 2
+@d 57
+@box 53
+Running OwnTextTest
+.
+Done OwnTextTest
+__________
+
+
+@s OwnTextTest;191.1
+@t OwnTextTest/testOriginSurvivesTheScript;406.7
+@t OwnTextTest;0.9
+@n OwnTextTest;13;1
+@@ OwnTextTest: passed 1 failed 0 incomplete 0 (408 s) MATLAB 2
+@d 19
+@box 19
+Running MaintDocumentTest
+.......... .......... .......... .......... .........
+================================================================================
+Error occurred in MaintDocumentTest/testWordsOfTheHandbook(arch=M3) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    ''
+    --------------
+    Error Details:
+    --------------
+    Error using assert
+    designCase: the case of M3 gives no design: The M3 calculation could not be completed: Unable to find or open 'C:\Users\runneradmin\AppData\Roaming\MathWorks\MATLAB Add-Ons\Toolboxes\GearboxDesigner\data\engine_data.csv'. Check the path and filename or file permissions.
+    
+    Error in designCase (line 43)
+        assert(res.ok, 'designCase: the case of %s gives no design: %s', code, res.message_en);
+    
+    Error in maintPlanCase (line 16)
+            kept(code) = gbd.maint.plan(designCase(code));
+    
+    Error in MaintDocumentTest>pageOf (line 423)
+        kept(key) = gbd.report.doc.html(gbd.maint.document(maintPlanCase(code)), lang);
+    
+    Error in MaintDocumentTest/testWordsOfTheHandbook (line 287)
+                    page = visible(pageOf(arch, lang{1}));
+================================================================================
+.
+
+================================================================================
+Error occurred in MaintDocumentTest/testWordsOfTheHandbook(arch=M4) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    ''
+    --------------
+    Error Details:
+    --------------
+    Error using assert
+    designCase: the case of M4 gives no design: The calculation stopped with an error: Previously accessible file "C:\Users\runneradmin\AppData\Roaming\MathWorks\MATLAB Add-Ons\Toolboxes\GearboxDesigner\+gbd\+arch\+m4\run.m" is now inaccessible.
+    
+    Error in designCase (line 43)
+        assert(res.ok, 'designCase: the case of %s gives no design: %s', code, res.message_en);
+    
+    Error in maintPlanCase (line 16)
+            kept(code) = gbd.maint.plan(designCase(code));
+    
+    Error in MaintDocumentTest>pageOf (line 423)
+        kept(key) = gbd.report.doc.html(gbd.maint.document(maintPlanCase(code)), lang);
+    
+    Error in MaintDocumentTest/testWordsOfTheHandbook (line 287)
+                    page = visible(pageOf(arch, lang{1}));
+================================================================================
+.
+================================================================================
+Error occurred in MaintDocumentTest/testWordsOfTheHandbook(arch=P2) and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    ''
+    --------------
+    Error Details:
+    --------------
+    Error using assert
+    plainCase: the case of M2 gives no design: The M2 calculation could not be completed: Previously accessible file "C:\Users\runneradmin\AppData\Roaming\MathWorks\MATLAB Add-Ons\Toolboxes\GearboxDesigner\+gbd\+arch\+stage\plainPlanetarySize.m" is now inaccessible.
+    
+    Error in plainCase (line 29)
+        assert(res.ok, 'plainCase: the case of %s gives no design: %s', code, res.message_en);
+    
+    Error in maintPlanCase (line 14)
+            kept(code) = gbd.maint.plan(plainCase('M2'));
+    
+    Error in MaintDocumentTest>pageOf (line 423)
+        kept(key) = gbd.report.doc.html(gbd.maint.document(maintPlanCase(code)), lang);
+    
+    Error in MaintDocumentTest/testWordsOfTheHandbook (line 287)
+                    page = visible(pageOf(arch, lang{1}));
+================================================================================
+......... ....
+Done MaintDocumentTest
+__________
+
+Failure Summary:
+
+     Name                                               Failed  Incomplete  Reason(s)
+    ==================================================================================
+     MaintDocumentTest/testWordsOfTheHandbook(arch=M3)    X         X       Errored.
+    ----------------------------------------------------------------------------------
+     MaintDocumentTest/testWordsOfTheHandbook(arch=M4)    X         X       Errored.
+    ----------------------------------------------------------------------------------
+     MaintDocumentTest/testWordsOfTheHandbook(arch=P2)    X         X       Errored.
+
+@s MaintDocumentTest;0.0
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M0);13.2
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M1);45.1
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M2);9.2
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M3);113.5
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=M4);11.0
+@t MaintDocumentTest/testEveryBearingAndGearHasItsTask(arch=P2);151.7
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M0);6.2
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M1);1.1
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M2);0.7
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M3);0.9
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=M4);0.1
+@t MaintDocumentTest/testEveryTaskSaysWhy(arch=P2);0.0
+@t MaintDocumentTest/testWhyTheBoxIsOpenedSoEarly;11.1
+@t MaintDocumentTest/testStudyPeriodAndItsWords;72.1
+@t MaintDocumentTest/testOwnValuesOfTheUser;5.9
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M0);9.7
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M1);3.5
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M2);2.6
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M3);56.0
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=M4);2.3
+@t MaintDocumentTest/testLubricationPartsAreServiced(arch=P2);0.7
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M0);0.6
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M1);0.1
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M2);0.1
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M3);0.0
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=M4);0.1
+@t MaintDocumentTest/testOrderTakesEveryPartOffOnce(arch=P2);0.1
+@t MaintDocumentTest/testShaftLosesFirstWhatWasPutOnLast;0.8
+@t MaintDocumentTest/testRingComesOffBeforeItsLiner(arch=M0);0.3
+@t MaintDocumentTest/testRingComesOffBeforeItsLiner(arch=M1);0.1
+@t MaintDocumentTest/testRingComesOffBeforeItsLiner(arch=M2);0.0
+@t MaintDocumentTest/testRingComesOffBeforeItsLiner(arch=M3);0.0
+@t MaintDocumentTest/testRingComesOffBeforeItsLiner(arch=M4);0.1
+@t MaintDocumentTest/testRingComesOffBeforeItsLiner(arch=P2);0.0
+@t MaintDocumentTest/testUnknownsOfThePlan;10.0
+@t MaintDocumentTest/testDocumentIsWhole(arch=M0);17.4
+@t MaintDocumentTest/testDocumentIsWhole(arch=M1);0.3
+@t MaintDocumentTest/testDocumentIsWhole(arch=M2);0.1
+@t MaintDocumentTest/testDocumentIsWhole(arch=M3);0.3
+@t MaintDocumentTest/testDocumentIsWhole(arch=M4);0.1
+@t MaintDocumentTest/testDocumentIsWhole(arch=P2);0.1
+@t MaintDocumentTest/testUnknownsAreListedFirst;78.7
+@t MaintDocumentTest/testDocumentFollowsTheRegulationsOrder;76.6
+@t MaintDocumentTest/testDisclaimerOnEveryPage;8.7
+@t MaintDocumentTest/testNumbersOfTheHandbookAreThoseOfThePlan;0.0
+@t MaintDocumentTest/testAnotherEnginesPracticeIsMarkedAsAnExample;0.1
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M0);26.3
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M1);1.8
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M2);24.0
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M3);62.5
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=M4);1.8
+@t MaintDocumentTest/testWordsOfTheHandbook(arch=P2);0.9
+@t MaintDocumentTest/testNamesInQuotesExist;0.8
+@t MaintDocumentTest/testSourcesNameADocumentOnce;0.2
+@t MaintDocumentTest/testDrawings(arch=M0);6.2
+@t MaintDocumentTest/testDrawings(arch=M1);84.9
+@t MaintDocumentTest/testDrawings(arch=M2);17.4
+@t MaintDocumentTest/testDrawings(arch=M3);139.7
+@t MaintDocumentTest/testDrawings(arch=M4);6.7
+@t MaintDocumentTest/testDrawings(arch=P2);10.7
+@t MaintDocumentTest/testExcelReadsBack;5.2
+@t MaintDocumentTest/testHandbookAsAPageWithoutAPrinter;16.0
+@t MaintDocumentTest/testHandbookAsPdf;16.1
+@t MaintDocumentTest/testWithoutADesign;0.2
+@t MaintDocumentTest;14.8
+@n MaintDocumentTest;64;64
+@@ MaintDocumentTest: passed 61 failed 3 incomplete 3 (1148 s) MATLAB 2
+@@ failed: MaintDocumentTest/testWordsOfTheHandbook(arch=M3)
+@@ failed: MaintDocumentTest/testWordsOfTheHandbook(arch=M4)
+@@ failed: MaintDocumentTest/testWordsOfTheHandbook(arch=P2)
+@d 33
+@box 33
+Running PartsTest
+......
+Done PartsTest
+__________
+
+
+@s PartsTest;0.0
+@t PartsTest/testStudyParts;0.5
+@t PartsTest/testOffsetCompoundParts;90.3
+@t PartsTest/testRecomputedPartsEqualTheStoredDesign;10.1
+@t PartsTest/testEveryArchitectureHasItsParts;21.1
+@t PartsTest/testPlanetBearingKind;52.1
+@t PartsTest/testNoDesignGivesEmptyParts;0.7
+@t PartsTest;1.1
+@n PartsTest;6;6
+@@ PartsTest: passed 6 failed 0 incomplete 0 (176 s) MATLAB 2
+@d 82
+Running PdfTest
+.........
+Done PdfTest
+__________
+
+
+@s PdfTest;0.0
+@t PdfTest/testEdgePathOnThisComputer;0.0
+@t PdfTest/testPrintPdfWritesAPdf;3.6
+@t PdfTest/testMissingEdgeSaysSo;0.1
+@t PdfTest/testHungEdgeIsStopped;10.9
+@t PdfTest/testEdgeThatPrintsNothingFails;2.4
+@t PdfTest/testEdgeThatPrintsAfterItsProcessEnds;9.1
+@t PdfTest/testEdgeThatCannotStartFails;0.2
+@t PdfTest/testMissingPageFails;0.1
+@t PdfTest/testCalcPagePdfFallsBackToHtml;29.1
+@t PdfTest;0.9
+@n PdfTest;9;9
+@@ PdfTest: passed 9 failed 0 incomplete 0 (56 s) MATLAB 2
+@d 83
+Running PhysTest
+....
+Done PhysTest
+__________
+
+
+@s PhysTest;0.0
+@t PhysTest/testSpeedOfSound;0.1
+@t PhysTest/testTemperatureDensity;0.0
+@t PhysTest/testOutOfRange;0.1
+@t PhysTest/testRpm2Rads;0.0
+@t PhysTest;0.9
+@n PhysTest;4;4
+@@ PhysTest: passed 4 failed 0 incomplete 0 (1 s) MATLAB 2
+@d 84
+Running PinnedRunTest
+...
+Done PinnedRunTest
+__________
+
+
+@s PinnedRunTest;0.0
+@t PinnedRunTest/testNumbersAndTheirPlaces;0.1
+@t PinnedRunTest/testEverythingElseStaysExact;0.1
+@t PinnedRunTest/testRelativeGap;0.0
+@t PinnedRunTest;0.5
+@n PinnedRunTest;3;3
+@@ PinnedRunTest: passed 3 failed 0 incomplete 0 (1 s) MATLAB 2
+@d 85
+Running PlainBearingCalcTest
+.......... ..........
+Done PlainBearingCalcTest
+__________
+
+
+@s PlainBearingCalcTest;0.0
+@t PlainBearingCalcTest/testBasics;2.3
+@t PlainBearingCalcTest/testDrawingInTwoAxes;2.2
+@t PlainBearingCalcTest/testThreeStates;0.2
+@t PlainBearingCalcTest/testFilmLimitByDiameterAndSpeed;2.1
+@t PlainBearingCalcTest/testWarningsPointToTheirFields;0.7
+@t PlainBearingCalcTest/testPressureAdviceMeetsTheLimit;1.6
+@t PlainBearingCalcTest/testSummarySaysWhetherTheBearingCarriesTheLoad;0.1
+@t PlainBearingCalcTest/testLaminarAdviceKeepsTheLimitMoving;1.4
+@t PlainBearingCalcTest/testLaminarAdviceAtTheEdgesOfTheFilm;1.1
+@t PlainBearingCalcTest/testLaminarAdviceAtTheLeastClearance;3.3
+@t PlainBearingCalcTest/testNumbersFollowTheLanguage;0.0
+@t PlainBearingCalcTest/testCoverage;0.0
+@t PlainBearingCalcTest/testDefaultsAsEstimatedByHand;0.1
+@t PlainBearingCalcTest/testReynoldsAgainstIso7902Part2;0.3
+@t PlainBearingCalcTest/testIso7902Part1Example1ForceFeed;0.1
+@t PlainBearingCalcTest/testConvectionBranchExtrapolatesWithAWarning;0.1
+@t PlainBearingCalcTest/testHeavyLoadBeyondTheTableIsNotEvaluated;0.0
+@t PlainBearingCalcTest/testNoFilmIsNotEvaluated;0.0
+@t PlainBearingCalcTest/testCharacteristicsAreCachedPerRatio;0.6
+@t PlainBearingCalcTest/testPlanetSetFromTheDesign;58.2
+@t PlainBearingCalcTest;0.7
+@n PlainBearingCalcTest;20;20
+@@ PlainBearingCalcTest: passed 20 failed 0 incomplete 0 (75 s) MATLAB 2
+@d 86
+Running PlainDesignTest
+.
+================================================================================
+Verification failed in PlainDesignTest/testOldProjectKeepsTheRollerBearing.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M4.R.best_N{1}.mass.drawn: 80.176068075646242, kept 80.188005675521481
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         1.488701430428893e-04
+    Maximum Value (Inclusive):
+         1.000000000000000e-12
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\verifyPinned.m (verifyPinned) at 38
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PlainDesignTest.m (PlainDesignTest.testOldProjectKeepsTheRollerBearing) at 395
+================================================================================
+
+[Terse] Diagnostic logged (2026-12-26 09:09:59): M4.R: not the digest of Intel64 Family 6 Model 207 Stepping 2, GenuineIntel (R2023b), so compared by its numbers: 2 of 744 differ, by at most 1.5e-04 (M4.R.best_N{1}.mass.drawn)
+
+================================================================================
+Verification failed in PlainDesignTest/testOldProjectKeepsTheRollerBearing.
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M4.trace(11).outputs.value{14}: 80.176068075646242, kept 80.188005675521481
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+         1.488701430428893e-04
+    Maximum Value (Inclusive):
+         1.000000000000000e-12
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\verifyPinned.m (verifyPinned) at 38
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PlainDesignTest.m (PlainDesignTest.testOldProjectKeepsTheRollerBearing) at 396
+================================================================================
+
+[Terse] Diagnostic logged (2026-12-26 09:09:59): M4.trace: not the digest of Intel64 Family 6 Model 207 Stepping 2, GenuineIntel (R2023b), so compared by its numbers: 5 of 497 differ, by at most 1.5e-04 (M4.trace(11).outputs.value{14})
+...
+Done PlainDesignTest
+__________
+
+Failure Summary:
+
+     Name                                                 Failed  Incomplete  Reason(s)
+    ==================================================================================================
+     PlainDesignTest/testOldProjectKeepsTheRollerBearing    X                 Failed by verification.
+
+@s PlainDesignTest;0.0
+@t PlainDesignTest/testReportWorkbookAndScriptOfAPlainDesign;50.6
+@t PlainDesignTest/testOldProjectKeepsTheRollerBearing;3.6
+@t PlainDesignTest/testM0AndM3IgnoreTheInput;139.1
+@t PlainDesignTest/testDrawnWithItsBushes;52.8
+@t PlainDesignTest;0.7
+@n PlainDesignTest;16;4
+@@ PlainDesignTest: passed 3 failed 1 incomplete 0 (247 s) MATLAB 2
+@@ failed: PlainDesignTest/testOldProjectKeepsTheRollerBearing
+@d 87
+Running PlainPlanetTest
+.......... .......... ..
+Done PlainPlanetTest
+__________
+
+
+@s PlainPlanetTest;0.0
+@t PlainPlanetTest/testFilmTableEqualsTheSolver;1.9
+@t PlainPlanetTest/testBetweenTheWidthsOfTheTable;2.2
+@t PlainPlanetTest/testPlainPlanetEqualsTheCalculator;2.4
+@t PlainPlanetTest/testLimitsAreTheCalculators;0.6
+@t PlainPlanetTest/testEachCause;0.0
+@t PlainPlanetTest/testFilmLimitFollowsDiameterAndSpeed;0.0
+@t PlainPlanetTest/testTransientFilmAtBothSpeeds;0.0
+@t PlainPlanetTest/testStepsOfTheFilmLimit;0.0
+@t PlainPlanetTest/testTransientFilmBetweenTheTwoSpeeds;0.0
+@t PlainPlanetTest/testLowerSpeedsOfAStage;0.7
+@t PlainPlanetTest/testStatesHoldTheFilmOverTheirRange;0.1
+@t PlainPlanetTest/testHotterOilThinsTheFilm;0.0
+@t PlainPlanetTest/testPrunedSearchIsExact;2.9
+@t PlainPlanetTest/testSlowPlanetHasNoFilm;0.0
+@t PlainPlanetTest/testNoSilentPass;0.1
+@t PlainPlanetTest/testStageWithPlainPlanets;0.4
+@t PlainPlanetTest/testFastPt6StagePasses;0.2
+@t PlainPlanetTest/testTheCauseIsTheNearestOfAllDiameters;0.2
+@t PlainPlanetTest/testTheLimitThatStandsAloneInTheWay;0.3
+@t PlainPlanetTest/testTheMessageNamesTheRealObstacle;0.1
+@t PlainPlanetTest/testGapAndGearsAsWithRollers;0.5
+@t PlainPlanetTest/testFastEnoughForTheSearch;0.9
+@t PlainPlanetTest;0.8
+@n PlainPlanetTest;22;22
+@@ PlainPlanetTest: passed 22 failed 0 incomplete 0 (15 s) MATLAB 2
+@d 88
+Running PlanetMountTest
+........
+Done PlanetMountTest
+__________
+
+
+@s PlanetMountTest;0.3
+@t PlanetMountTest/testMomentOfTheTeeth;0.3
+@t PlanetMountTest/testAPlanetThatIsFreeLinesUpWithBoth;0.1
+@t PlanetMountTest/testASunThatTiltsAloneLoadsTheRing;0.1
+@t PlanetMountTest/testCrownLetsTheCarrierTiltMore;0.0
+@t PlanetMountTest/testFlatDiaphragmAgainstTheClosedForm;0.1
+@t PlanetMountTest/testADiaphragmPassesItsStiffnessOn;0.0
+@t PlanetMountTest/testMountsOfADesign;1.3
+@t PlanetMountTest/testAFlexiblePinIsSizedForItsOwnLength;0.6
+@t PlanetMountTest;0.4
+@n PlanetMountTest;8;8
+@@ PlanetMountTest: passed 8 failed 0 incomplete 0 (3 s) MATLAB 2
+@d 89
+Running PlanetaryCalcTest
+.......... .......... ..........
+Done PlanetaryCalcTest
+__________
+
+
+@s PlanetaryCalcTest;0.0
+@t PlanetaryCalcTest/testBasics;1.6
+@t PlanetaryCalcTest/testAssemblyAdviceWaitsForCoaxiality;0.1
+@t PlanetaryCalcTest/testAssemblyAdviceKeepsTheNeighbourClearance;1.0
+@t PlanetaryCalcTest/testThreeStates;0.3
+@t PlanetaryCalcTest/testWarningsPointToTheirFields;1.8
+@t PlanetaryCalcTest/testNumbersFollowTheLanguage;0.0
+@t PlanetaryCalcTest/testSummaryNamesTheValueNearestToItsLimit;0.2
+@t PlanetaryCalcTest/testTheWidthAdvisedMeetsTheLimit;1.0
+@t PlanetaryCalcTest/testCoverage;0.0
+@t PlanetaryCalcTest/testLynwanderSpeedsAndLoads;0.1
+@t PlanetaryCalcTest/testLynwanderAssemblyCondition;0.2
+@t PlanetaryCalcTest/testNeighbourClearance;0.5
+@t PlanetaryCalcTest/testPostGapNeedsItsAllowance;0.7
+@t PlanetaryCalcTest/testSweepFindsTheNeighbourCollision;0.4
+@t PlanetaryCalcTest/testSweepPassesEveryCorrectStage;1.2
+@t PlanetaryCalcTest/testSweepFindsAWrongTooth;0.3
+@t PlanetaryCalcTest/testSweepOfTheDesignsSeesTheRingTipInTheRoot;2.7
+@t PlanetaryCalcTest/testSweepIsQuick;0.2
+@t PlanetaryCalcTest/testKgamFromTheDesignTable;0.5
+@t PlanetaryCalcTest/testRollerFcFollowsIsoTr1281;0.4
+@t PlanetaryCalcTest/testRingInsideItsBaseCircle;3.8
+@t PlanetaryCalcTest/testRingTipKeepsClearOfThePlanetRoot;0.5
+@t PlanetaryCalcTest/testTheStudysRingIsMadeWithShorterTeeth;1.0
+@t PlanetaryCalcTest/testRingTextOnlyWhereARingIsMadeShorter;1.5
+@t PlanetaryCalcTest/testBearingLifeAdviceFollowsTheGoverningLoad;0.3
+@t PlanetaryCalcTest/testLegacyInputsTakeEveryInput;0.1
+@t PlanetaryCalcTest/testThinPlanetRimTakesTheRimFactor;0.4
+@t PlanetaryCalcTest/testFormulasRateTheRootAsTheCodeDoes;0.0
+@t PlanetaryCalcTest/testStudyStageReproducesTheTrace;0.9
+@t PlanetaryCalcTest/testEveryPlanetaryStageOfEveryArchitecture;0.5
+@t PlanetaryCalcTest;0.7
+@n PlanetaryCalcTest;30;30
+@@ PlanetaryCalcTest: passed 30 failed 0 incomplete 0 (23 s) MATLAB 2
+@d 90
+@box 69
+Running CadAgbPlanTest
+.......... ......
+Done CadAgbPlanTest
+__________
+
+
+@s CadAgbPlanTest;0.0
+@t CadAgbPlanTest/testPlanWithoutTheAccessoryGearboxIsUnchanged;36.8
+@t CadAgbPlanTest/testTheOilSystemIsPlannedBesideTheBox;71.0
+@t CadAgbPlanTest/testWithoutACalculatedBoxThePlanSaysSo;0.7
+@t CadAgbPlanTest/testEveryPartOfTheTrainIsPlanned(engine=study_t700);0.9
+@t CadAgbPlanTest/testEveryPartOfTheTrainIsPlanned(engine=t56_a1);252.8
+@t CadAgbPlanTest/testEveryPartOfTheTrainIsPlanned(engine=ct7_9);86.5
+@t CadAgbPlanTest/testEveryPartOfTheTrainIsPlanned(engine=M2);0.1
+@t CadAgbPlanTest/testEveryPartOfTheTrainIsPlanned(engine=M0);21.0
+@t CadAgbPlanTest/testABoxInFrontGoesOnBeforeTheFlange(engine=study_t700);18.6
+@t CadAgbPlanTest/testABoxInFrontGoesOnBeforeTheFlange(engine=t56_a1);0.0
+@t CadAgbPlanTest/testABoxInFrontGoesOnBeforeTheFlange(engine=ct7_9);0.1
+@t CadAgbPlanTest/testABoxInFrontGoesOnBeforeTheFlange(engine=M2);0.2
+@t CadAgbPlanTest/testABoxInFrontGoesOnBeforeTheFlange(engine=M0);0.0
+@t CadAgbPlanTest/testNoPartRunsIntoAnother(engine=study_t700);33.3
+@t CadAgbPlanTest/testNoPartRunsIntoAnother(engine=t56_a1);39.8
+@t CadAgbPlanTest/testNoPartRunsIntoAnother(engine=ct7_9);33.4
+@t CadAgbPlanTest;5.6
+@n CadAgbPlanTest;57;16
+@@ CadAgbPlanTest: passed 16 failed 0 incomplete 0 (601 s) MATLAB 2
+@d 116
+@box 85
+Running WidthSearchTest
+.......... 
+================================================================================
+Verification failed in WidthSearchTest/testFixedRatioIsTheOldSearch.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual           Expected             Error               RelativeError        AbsoluteTolerance
+            ________________    ____________    ___________________    _____________________    _________________
+                                                                                                                 
+            80.8559293785863    80.873878149    -0.0179487704137102    -0.000221935324786105          1e-06      
+    
+    Actual Value:
+      80.855929378586296
+    Expected Value:
+      80.873878149000006
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\WidthSearchTest.m (WidthSearchTest.testFixedRatioIsTheOldSearch) at 136
+================================================================================
+
+================================================================================
+Verification failed in WidthSearchTest/testFixedRatioIsTheOldSearch.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual           Expected            Error             RelativeError        AbsoluteTolerance
+            ________________    ____________    _________________    ____________________    _________________
+                                                                                                              
+            69.9644631551839    70.128945609    -0.16448245381612    -0.00234542887231163          1e-06      
+    
+    Actual Value:
+      69.964463155183878
+    Expected Value:
+      70.128945608999999
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\WidthSearchTest.m (WidthSearchTest.testFixedRatioIsTheOldSearch) at 143
+================================================================================
+..
+Done WidthSearchTest
+__________
+
+Failure Summary:
+
+     Name                                          Failed  Incomplete  Reason(s)
+    ===========================================================================================
+     WidthSearchTest/testFixedRatioIsTheOldSearch    X                 Failed by verification.
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testSameAsTheSearchForTheGoal(code=M0);30.3
+@t WidthSearchTest/testSameAsTheSearchForTheGoal(code=M1);113.9
+@t WidthSearchTest/testSameAsTheSearchForTheGoal(code=M2);21.5
+@t WidthSearchTest/testSameAsTheSearchForTheGoal(code=M3);183.6
+@t WidthSearchTest/testSameAsTheSearchForTheGoal(code=M4);9.9
+@t WidthSearchTest/testTheRunIsThatOfItsDesign(code=M0);3.3
+@t WidthSearchTest/testTheRunIsThatOfItsDesign(code=M1);2.8
+@t WidthSearchTest/testTheRunIsThatOfItsDesign(code=M2);2.2
+@t WidthSearchTest/testTheRunIsThatOfItsDesign(code=M3);2.8
+@t WidthSearchTest/testTheRunIsThatOfItsDesign(code=M4);2.2
+@t WidthSearchTest/testFixedRatioIsTheOldSearch;64.8
+@t WidthSearchTest/testSourceSaysWhoGaveTheRatio;60.8
+@t WidthSearchTest;2.4
+@n WidthSearchTest;32;12
+@@ WidthSearchTest: passed 11 failed 1 incomplete 0 (500 s) MATLAB 2
+@@ failed: WidthSearchTest/testFixedRatioIsTheOldSearch
+@d 146
+@box 100
+Running CadOilLayoutTest
+.......... .......... .......... .......... ...
+Done CadOilLayoutTest
+__________
+
+
+@s CadOilLayoutTest;0.0
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M0);5.1
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M1);4.1
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M2);1.3
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M3);38.1
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M4);0.9
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M1p);33.2
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M2p);2.3
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M4rp);4.0
+@t CadOilLayoutTest/testNothingIsLeftDry(code=pt6a_1971);32.2
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M1s);3.6
+@t CadOilLayoutTest/testNothingIsLeftDry(code=M4s);0.6
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M0);0.5
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M1);0.9
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M2);0.3
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M3);1.2
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M4);0.1
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M1p);1.0
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M2p);0.2
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M4rp);0.1
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=pt6a_1971);0.2
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M1s);0.9
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=M4s);0.1
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=kept_t56_a1);16.6
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=kept_ct7_9);3.6
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=kept_m601e);12.2
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=kept_twd10b);4.0
+@t CadOilLayoutTest/testRoutesClearTheTurningParts(place=kept_study_t700);7.3
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M0);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M1);0.5
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M2);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M3);0.2
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M4);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M1p);0.5
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M2p);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M4rp);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=pt6a_1971);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M1s);0.6
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=M4s);0.0
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=kept_t56_a1);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=kept_ct7_9);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=kept_m601e);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=kept_twd10b);0.1
+@t CadOilLayoutTest/testJetsPointAtTheirTarget(place=kept_study_t700);0.1
+@t CadOilLayoutTest;1.7
+@n CadOilLayoutTest;138;43
+@@ CadOilLayoutTest: passed 43 failed 0 incomplete 0 (179 s) MATLAB 2
+@d 179
+@box 117
+Running MainSelfTest
+.
+================================================================================
+Verification failed in MainSelfTest/testSelftestJson.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual           Expected             Error               RelativeError        AbsoluteTolerance
+            ________________    ____________    ___________________    _____________________    _________________
+                                                                                                                 
+            80.8559293785863    80.873878149    -0.0179487704137102    -0.000221935324786105          1e-06      
+    
+    Actual Value:
+      80.855929378586296
+    Expected Value:
+      80.873878149000006
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\MainSelfTest.m (verifySelftestJson) at 86
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\MainSelfTest.m (MainSelfTest.testSelftestJson) at 57
+================================================================================
+..
+Done MainSelfTest
+__________
+
+Failure Summary:
+
+     Name                           Failed  Incomplete  Reason(s)
+    ============================================================================
+     MainSelfTest/testSelftestJson    X                 Failed by verification.
+
+@s MainSelfTest;214.9
+@t MainSelfTest/testStudyCase;216.3
+@t MainSelfTest/testSelftestJson;1.3
+@t MainSelfTest/testUsageErrors;0.8
+@t MainSelfTest;5.6
+@n MainSelfTest;3;3
+@@ MainSelfTest: passed 2 failed 1 incomplete 0 (224 s) MATLAB 2
+@@ failed: MainSelfTest/testSelftestJson
+@d 191
+Running MaintIntervalTest
+.......... .......... .....
+Done MaintIntervalTest
+__________
+
+
+@s MaintIntervalTest;0.0
+@t MaintIntervalTest/testPublishedPractice;0.1
+@t MaintIntervalTest/testBearingSet;0.1
+@t MaintIntervalTest/testReliabilityAtTheRequiredLife;0.0
+@t MaintIntervalTest/testPeriodFallsAsThePercentageRises;0.1
+@t MaintIntervalTest/testLivesOfEveryDesign;0.7
+@t MaintIntervalTest/testChosenBearingGivesItsOwnLife;0.5
+@t MaintIntervalTest/testPlainBearingHasNoFatigueLife;1.2
+@t MaintIntervalTest/testNoIntervalWithoutItsReason;1.7
+@t MaintIntervalTest/testOverhaulFollowsThePercentage;0.1
+@t MaintIntervalTest/testUnusableReliabilityOrLifeIsNoCrash;0.6
+@t MaintIntervalTest/testShortPeriodsAreRoundedDownToo;0.1
+@t MaintIntervalTest/testBearingThatIsNotThereDoesNotCount;0.0
+@t MaintIntervalTest/testNoteNamesEverySourceOfTheLives;0.4
+@t MaintIntervalTest/testOwnIntervalWinsAndTellsItsChance;0.1
+@t MaintIntervalTest/testAnotherEnginesIntervalIsOnlyAnExample;0.1
+@t MaintIntervalTest/testOvertorqueZonesOfTheStudy;0.7
+@t MaintIntervalTest/testOverspeedZones;0.4
+@t MaintIntervalTest/testSuddenStopNeedsTheTorsionTool;0.5
+@t MaintIntervalTest/testEveryEventSaysWhatToDoAndWhy;0.7
+@t MaintIntervalTest/testDutyOfTheLives;0.4
+@t MaintIntervalTest/testListOfEveryDesign;2.3
+@t MaintIntervalTest/testTimesAreEstimatesFromTheirParts;0.6
+@t MaintIntervalTest/testTextsReadInBothLanguages;11.9
+@t MaintIntervalTest/testDataFiles;0.7
+@t MaintIntervalTest/testBrokenRowNamesItsPlace;0.3
+@t MaintIntervalTest;1.4
+@n MaintIntervalTest;25;25
+@@ MaintIntervalTest: passed 25 failed 0 incomplete 0 (26 s) MATLAB 2
+@d 192
+@box 123
+Running M3Test
+.......... .......... .
+Done M3Test
+__________
+
+
+@s M3Test;9.9
+@t M3Test/testWindow;9.9
+@t M3Test/testCatalogEntry;0.1
+@t M3Test/testPhasingHoldsIndependently;0.8
+@t M3Test/testOffsetIsTheSmallestThatMeetsTheRules;1.7
+@t M3Test/testNoOffsetWhenTheIdlersCannotClear;0.0
+@t M3Test/testIdlersStayBetweenTheAxes;0.2
+@t M3Test/testOffsetRespectsTheMinimum;67.4
+@t M3Test/testOffsetMinAboveEveryDesign;77.1
+@t M3Test/testPitchLineSpeedRemovesEveryDesign;20.7
+@t M3Test/testOffsetMinBelowEveryOffsetChangesNothing;14.0
+@t M3Test/testGuideStatesTheFirstStageLimit;0.1
+@t M3Test/testOneBearingOfTheInputShaft;71.5
+@t M3Test/testSplitTorque;0.1
+@t M3Test/testCT7LikeRun;12.9
+@t M3Test/testIdlerShaftIndependent;0.2
+@t M3Test/testIdlerTipsClearTheShafts;0.2
+@t M3Test/testHuntingRuleAtTheWindowEnds;2.9
+@t M3Test/testMassLabelsAndEnvelope;0.5
+@t M3Test/testTheOffsetStepShowsTheTriangle;0.5
+@t M3Test/testPruningKeepsTheSelection;6.5
+@t M3Test/testDescription;0.1
+@t M3Test;5.1
+@n M3Test;21;21
+@@ M3Test: passed 21 failed 0 incomplete 0 (293 s) MATLAB 2
+@d 210
+@box 132
+Running SketchSheetTest
+......
+================================================================================
+Error occurred in SketchSheetTest/testPictureOfTheWindowWaitsForTheWorkspace and it did not run to completion.
+    ---------
+    Error ID:
+    ---------
+    'MATLAB:print:HeadlessFigureUnsupported'
+    --------------
+    Error Details:
+    --------------
+    Error using exportapp
+    Running using -nodisplay or other startup options that prevent figures from displaying is not supported.
+    
+    Error in GearboxDesigner>@(part)exportapp(app.UIFigure,part) (line 1129)
+                gbd.io.writeAtomic(file, @(part) exportapp(app.UIFigure, part));
+    
+    Error in gbd.io.writeAtomic (line 36)
+        writer(tmp);
+    
+    Error in GearboxDesigner/exportScreenshot (line 1129)
+                gbd.io.writeAtomic(file, @(part) exportapp(app.UIFigure, part));
+    
+    Error in SketchSheetTest/testPictureOfTheWindowWaitsForTheWorkspace (line 238)
+                exportScreenshot(app, fullfile(folder, 'app.png'));
+================================================================================
+..
+Done SketchSheetTest
+__________
+
+Failure Summary:
+
+     Name                                                        Failed  Incomplete  Reason(s)
+    ===========================================================================================
+     SketchSheetTest/testPictureOfTheWindowWaitsForTheWorkspace    X         X       Errored.
+
+@s SketchSheetTest;0.0
+@t SketchSheetTest/testFromSheetLocksViewsAndKeysAnnotations;68.4
+@t SketchSheetTest/testEditedToleranceBecomesOverride;6.0
+@t SketchSheetTest/testNewGeometryGoesToBackground;18.0
+@t SketchSheetTest/testDashedLinesComeAsStrokes;0.7
+@t SketchSheetTest/testWayThereAndBackBetweenThePages;98.7
+@t SketchSheetTest/testFreeDrawingGoesOntoASheet;15.0
+@t SketchSheetTest/testPictureOfTheWindowWaitsForTheWorkspace;45.9
+@t SketchSheetTest/testOpenDrawingIsNotLostUnasked;16.8
+@t SketchSheetTest;9.5
+@n SketchSheetTest;8;8
+@@ SketchSheetTest: passed 7 failed 1 incomplete 1 (279 s) MATLAB 2
+@@ failed: SketchSheetTest/testPictureOfTheWindowWaitsForTheWorkspace
+@d 217
+@box 134
+Running CadPartBodyTest
+.......... .......... .....
+Done CadPartBodyTest
+__________
+
+
+@s CadPartBodyTest;0.0
+@t CadPartBodyTest/testShaftProfileStepsAtSeats;0.2
+@t CadPartBodyTest/testShaftVolumeClosedForm;0.2
+@t CadPartBodyTest/testEveryPartGoesOnTheShaft;0.2
+@t CadPartBodyTest/testNothingPassesTheTeethOfAShaft;0.6
+@t CadPartBodyTest/testCarrierPinsAtTheViewAngles;0.1
+@t CadPartBodyTest/testCarrierPostFilletsKeepClearOfThePlanets;0.1
+@t CadPartBodyTest/testCarrierPostsClearPlanetsSunAndRing;0.1
+@t CadPartBodyTest/testCarrierWithoutRoomForPosts;0.9
+@t CadPartBodyTest/testCarrierVolume;0.8
+@t CadPartBodyTest/testCarrierHubLeavesThePinsFree;0.8
+@t CadPartBodyTest/testCarrierHubThatMeetsThePins;0.8
+@t CadPartBodyTest/testHullOfOneCircle;0.1
+@t CadPartBodyTest/testHullOfTwoCirclesIsTheBelt;0.0
+@t CadPartBodyTest/testHullOfFourCircles;0.0
+@t CadPartBodyTest/testInnerCircleDropped;0.2
+@t CadPartBodyTest/testHousingVolumeClosedForm;4.3
+@t CadPartBodyTest/testHousingVolumeWithOverlaps;11.1
+@t CadPartBodyTest/testHousingHalvesShareTheJointFlange;0.1
+@t CadPartBodyTest/testHousingSeatsAtWallStations;18.1
+@t CadPartBodyTest/testPlateBetweenTheHalves;11.4
+@t CadPartBodyTest/testHousingFindings;7.7
+@t CadPartBodyTest/testBodiesHaveTheirNamedReferences;0.1
+@t CadPartBodyTest/testPartsAreComplete;0.6
+@t CadPartBodyTest/testFindingsReadInBothLanguages;0.2
+@t CadPartBodyTest/testBadInputRefused;0.1
+@t CadPartBodyTest;6.8
+@n CadPartBodyTest;25;25
+@@ CadPartBodyTest: passed 25 failed 0 incomplete 0 (66 s) MATLAB 2
+@d 230
+Running CadPartGearTest
+.......... .......... ....
+Done CadPartGearTest
+__________
+
+
+@s CadPartGearTest;0.0
+@t CadPartGearTest/testSpurGearVolumeClosedForm;0.1
+@t CadPartGearTest/testHelicalGearKeepsTransverseArea;0.0
+@t CadPartGearTest/testWebOnlyWhenRoomForIt;0.0
+@t CadPartGearTest/testHubLength;0.0
+@t CadPartGearTest/testBoreEdgesAreBroken;0.0
+@t CadPartGearTest/testFeatureNamesFixedAndUnique;0.1
+@t CadPartGearTest/testHandOfHelix;0.0
+@t CadPartGearTest/testSurfacesTagged;0.0
+@t CadPartGearTest/testSizesThatMakeNoGearRefused;0.1
+@t CadPartGearTest/testGearShaftCarriesItsJournals;0.1
+@t CadPartGearTest/testGearShaftIsTheUnionWhereverTheTeethSit;0.3
+@t CadPartGearTest/testShoulderAsThickAsTheTipCircle;0.2
+@t CadPartGearTest/testRoomForTheCutterBesideTheTeeth;0.0
+@t CadPartGearTest/testTeethThatDoNotFitTheShaftRefused;0.1
+@t CadPartGearTest/testRingInternalTeeth;0.0
+@t CadPartGearTest/testRingCutShorter;0.0
+@t CadPartGearTest/testPinAndBearingRings;0.1
+@t CadPartGearTest/testBearingWithoutSelectionIsRepresentative;0.0
+@t CadPartGearTest/testBearingFromASelection;0.0
+@t CadPartGearTest/testPlanetOnRollers;1.8
+@t CadPartGearTest/testPlanetOnAPlainBearing;0.4
+@t CadPartGearTest/testEveryPartHasItsNamedReferences;0.0
+@t CadPartGearTest/testEveryPartIsFilled;0.1
+@t CadPartGearTest/testGroupQuantityAndSources;0.0
+@t CadPartGearTest;4.2
+@n CadPartGearTest;24;24
+@@ CadPartGearTest: passed 24 failed 0 incomplete 0 (8 s) MATLAB 2
+@d 231
+Running CadPartPlanTest
+......
+Done CadPartPlanTest
+__________
+
+
+@s CadPartPlanTest;0.0
+@t CadPartPlanTest/testSelectionFromTheCalculator;306.0
+@t CadPartPlanTest/testBearingSelectionsWithoutAResult;0.8
+@t CadPartPlanTest/testPlainPlanetBearingsHaveNoRollers;136.1
+@t CadPartPlanTest/testGearCutOnItsShaft;41.7
+@t CadPartPlanTest/testBearingsWithoutRoomAreNamed;1.9
+@t CadPartPlanTest/testFindingsReadInBothLanguages;1.2
+@t CadPartPlanTest;15.6
+@n CadPartPlanTest;118;6
+@@ CadPartPlanTest: passed 6 failed 0 incomplete 0 (503 s) MATLAB 2
+@d 232
+Running CadRunPagesTest
+.......... .......
+Done CadRunPagesTest
+__________
+
+
+@s CadRunPagesTest;0.0
+@t CadRunPagesTest/testCatalogListsThePages;2.4
+@t CadRunPagesTest/testEveryPageSaysWhatToDoWithoutCatia;47.1
+@t CadRunPagesTest/testNoDesign;1.6
+@t CadRunPagesTest/testAssemblyShowsPlacesAndConstraints;2.5
+@t CadRunPagesTest/testRunBuildsAndCompares;34.3
+@t CadRunPagesTest/testAssemblyWithItsBoltsNeedsTheCatalogue;8.2
+@t CadRunPagesTest/testConstraintThatDoesNotHoldIsShown;8.0
+@t CadRunPagesTest/testExplodeGapIsKeptAndReset;3.8
+@t CadRunPagesTest/testPartsMissingForTheAssembly;2.6
+@t CadRunPagesTest/testStoppedJobKeepsTheReason;4.4
+@t CadRunPagesTest/testExportPageWritesDxfWithoutCatia;28.0
+@t CadRunPagesTest/testExportBuildsWhatIsMissingFirst;25.4
+@t CadRunPagesTest/testExportGoesOnWithoutAPartWhoseScriptIsGone;54.5
+@t CadRunPagesTest/testExportSaysWhenCatiaWaits;10.1
+@t CadRunPagesTest/testLinkPageShowsTheWholeJob;8.3
+@t CadRunPagesTest/testStatusSlotAtStartupAndWorded;34.6
+@t CadRunPagesTest/testTextsOfTheDictionary;0.3
+@t CadRunPagesTest;14.3
+@n CadRunPagesTest;17;17
+@@ CadRunPagesTest: passed 17 failed 0 incomplete 0 (290 s) MATLAB 2
+@d 233
+Running CadRunnerTest
+.......... .......
+Done CadRunnerTest
+__________
+
+
+@s CadRunnerTest;0.2
+@t CadRunnerTest/testOkScriptReturnsItsOutput;6.0
+@t CadRunnerTest/testExitCodes;0.4
+@t CadRunnerTest/testUnhandledErrorIsNeverOk;0.3
+@t CadRunnerTest/testAScriptThatIsNotThereHasItsOwnState;0.0
+@t CadRunnerTest/testTimeoutKillsOnlyItsOwnProcess;2.9
+@t CadRunnerTest/testStoppedRunNamesItsStep;5.1
+@t CadRunnerTest/testLongOutputDoesNotBlock;0.4
+@t CadRunnerTest/testOutputBeforeATimeoutIsKept;3.1
+@t CadRunnerTest/testLettersOutsideASCII;0.1
+@t CadRunnerTest/testPathWithSpacesAndRelativePath;0.4
+@t CadRunnerTest/testMissingCscriptReported;0.0
+@t CadRunnerTest/testRunLogAppended;6.5
+@t CadRunnerTest/testProbeWithoutCatiaSaysWhatToDo;0.2
+@t CadRunnerTest/testProbeScriptWithoutCatia;0.1
+@t CadRunnerTest/testProbeStates;1.3
+@t CadRunnerTest/testProbeScriptNeverStartsCatia;0.0
+@t CadRunnerTest/testTexts;0.1
+@t CadRunnerTest;7.2
+@n CadRunnerTest;17;17
+@@ CadRunnerTest: passed 17 failed 0 incomplete 0 (34 s) MATLAB 2
+@d 234
+@box 142
+Running MassModelTest
+
+================================================================================
+Verification failed in MassModelTest/testEngineAgreesAndTheLightestIsShown(engine=twd10b).
+    ----------------
+    Test Diagnostic:
+    ----------------
+    M3
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyLessThanOrEqual failed.
+    --> The value must be less than or equal to the maximum value.
+    
+    Actual Value:
+      63.354896469898726
+    Maximum Value (Inclusive):
+      62.938737658903790
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w2\tests\MassModelTest.m (MassModelTest.testEngineAgreesAndTheLightestIsShown) at 70
+================================================================================
+......
+Done MassModelTest
+__________
+
+Failure Summary:
+
+     Name                                                                Failed  Incomplete  Reason(s)
+    =================================================================================================================
+     MassModelTest/testEngineAgreesAndTheLightestIsShown(engine=twd10b)    X                 Failed by verification.
+
+@s MassModelTest;0.0
+@t MassModelTest/testEngineAgreesAndTheLightestIsShown(engine=twd10b);234.5
+@t MassModelTest/testEngineAgreesAndTheLightestIsShown(engine=m601e);116.3
+@t MassModelTest/testBoltsOfTheJointAreThoseOfTheDrawing;34.9
+@t MassModelTest/testWeighingPutsTheLightestDrawnDesignFirst;0.4
+@t MassModelTest/testADesignIsWeighedOnce;1.5
+@t MassModelTest/testConditionsComeBeforeTheMass;0.3
+@t MassModelTest;7.3
+@n MassModelTest;22;6
+@@ MassModelTest: passed 5 failed 1 incomplete 0 (395 s) MATLAB 2
+@@ failed: MassModelTest/testEngineAgreesAndTheLightestIsShown(engine=twd10b)
+@d 251
+@box 151
+Running WordingTest
+......
+Done WordingTest
+__________
+
+
+@s WordingTest;0.0
+@t WordingTest/testRewrittenFilesFollowTheGuide;165.6
+@t WordingTest/testTheListNamesEachFileOnce;0.1
+@t WordingTest/testTheApprovedTextPasses;4.6
+@t WordingTest/testTextsOfCodeAreRead;2.2
+@t WordingTest/testTheTermsAreComplete;8.3
+@t WordingTest/testAWordOfTwoMeaningsIsExplainedAsItsPageUsesIt;0.4
+@t WordingTest;8.5
+@n WordingTest;6;6
+@@ WordingTest: passed 6 failed 0 incomplete 0 (190 s) MATLAB 2
+@d 253
+Running WorkbookTest
+......
+Done WorkbookTest
+__________
+
+
+@s WorkbookTest;0.9
+@t WorkbookTest/testWorkbookSheetsInTheLanguage;23.1
+@t WorkbookTest/testSheetNamesOfTheTools;0.6
+@t WorkbookTest/testWorkbookNumbersMatchTheResult;2.8
+@t WorkbookTest/testWorkbookWithoutADesign;0.9
+@t WorkbookTest/testProductionSheets;11.2
+@t WorkbookTest/testExcelPageRefusesStaleAndWritesTheBook;57.5
+@t WorkbookTest;7.8
+@n WorkbookTest;6;6
+@@ WorkbookTest: passed 6 failed 0 incomplete 0 (104 s) MATLAB 2
+@d 254
+Running WorkshopDocumentsTest
+....
+Done WorkshopDocumentsTest
+__________
+
+
+@s WorkshopDocumentsTest;0.0
+@t WorkshopDocumentsTest/testEveryPageGivesADocument;81.3
+@t WorkshopDocumentsTest/testUnrunCatiaIsSaid;1.9
+@t WorkshopDocumentsTest/testChangedPartSaysWhatChanged;1.8
+@t WorkshopDocumentsTest/testWithoutADesignThePagesSayWhy;0.7
+@t WorkshopDocumentsTest;1.6
+@n WorkshopDocumentsTest;4;4
+@@ WorkshopDocumentsTest: passed 4 failed 0 incomplete 0 (87 s) MATLAB 2
+@d 255
+@box 153
+@cpu AMD64 Family 26 Model 2 Stepping 1, AuthenticAMD
+@b 1.09 s
+Running CadOilPartsTest
+.......... .......... .......... .......... ..........
+......
+Done CadOilPartsTest
+__________
+
+
+@s CadOilPartsTest;0.0
+@t CadOilPartsTest/testNozzleBoreIsTheCalculatedOne(code=pt6a_1971);61.5
+@t CadOilPartsTest/testNozzleBoreIsTheCalculatedOne(code=M1s);57.0
+@t CadOilPartsTest/testNozzleBoreIsTheCalculatedOne(code=M4s);4.2
+@t CadOilPartsTest/testNozzleBoreIsTheCalculatedOne(code=pt6a_1971s);9.6
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M0);8.0
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M1);2.9
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M2);7.6
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M3);114.7
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M4);1.0
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M1p);39.2
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M2p);4.3
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M4p);2.5
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=pt6a_1971);0.0
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M1s);0.4
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=M4s);0.0
+@t CadOilPartsTest/testEveryTubeCanBeBent(code=pt6a_1971s);0.0
+@t CadOilPartsTest/testPumpEnvelopeFollowsItsDisplacement;0.5
+@t CadOilPartsTest/testSleeveVolumeByHand;0.5
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M0);0.0
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M1);0.4
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M2);0.0
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M3);0.2
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M4);0.1
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M1p);0.4
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M2p);0.0
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M4p);0.0
+@t CadOilPartsTest/testTankHoldsItsVolume(code=pt6a_1971);0.0
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M1s);0.3
+@t CadOilPartsTest/testTankHoldsItsVolume(code=M4s);0.0
+@t CadOilPartsTest/testTankHoldsItsVolume(code=pt6a_1971s);0.0
+@t CadOilPartsTest/testEnvelopesAreMarked;0.4
+@t CadOilPartsTest/testNamesInBothLanguages(code=M0);0.4
+@t CadOilPartsTest/testNamesInBothLanguages(code=M1);0.5
+@t CadOilPartsTest/testNamesInBothLanguages(code=M2);0.2
+@t CadOilPartsTest/testNamesInBothLanguages(code=M3);0.3
+@t CadOilPartsTest/testNamesInBothLanguages(code=M4);0.2
+@t CadOilPartsTest/testNamesInBothLanguages(code=M1p);0.8
+@t CadOilPartsTest/testNamesInBothLanguages(code=M2p);0.2
+@t CadOilPartsTest/testNamesInBothLanguages(code=M4p);0.1
+@t CadOilPartsTest/testNamesInBothLanguages(code=pt6a_1971);0.3
+@t CadOilPartsTest/testNamesInBothLanguages(code=M1s);0.5
+@t CadOilPartsTest/testNamesInBothLanguages(code=M4s);0.1
+@t CadOilPartsTest/testNamesInBothLanguages(code=pt6a_1971s);0.2
+@t CadOilPartsTest/testOlderKindsAreUnchanged;0.3
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M0);7.2
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M1);13.8
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M2);10.2
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M3);20.5
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M4);5.5
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M1p);15.3
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M2p);10.7
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M4p);2.9
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=pt6a_1971);9.0
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M1s);17.8
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=M4s);7.6
+@t CadOilPartsTest/testNothingRunsIntoAnything(code=pt6a_1971s);7.9
+@t CadOilPartsTest;3.4
+@n CadOilPartsTest;65;56
+@@ CadOilPartsTest: passed 56 failed 0 incomplete 0 (452 s) MATLAB 3
+@d 59
+@box 55
+Running OwnTextTest
+..........
+Done OwnTextTest
+__________
+
+
+@s OwnTextTest;191.9
+@t OwnTextTest/testSourcesOfTheTraceAreTheEnginesOwn;192.9
+@t OwnTextTest/testMissingDataIsNeverAPass;1.4
+@t OwnTextTest/testMissingDataIsNamedEverywhere;64.6
+@t OwnTextTest/testPublishedValuesAreListedWithTheirKind;0.1
+@t OwnTextTest/testInstalledMassFactorOnlyForTheStudy;0.3
+@t OwnTextTest/testThePt6aRestsOnItsAssumption;30.4
+@t OwnTextTest/testTheTorqueLimitSizesTheGearbox;1.6
+@t OwnTextTest/testEstimatesAreShownWithTheirRange;0.2
+@t OwnTextTest/testShaftOfTheT56IsSizedByItsDesignMoment;0.1
+@t OwnTextTest/testAllowedOneP;0.2
+@t OwnTextTest;3.0
+@n OwnTextTest;13;10
+@@ OwnTextTest: passed 10 failed 0 incomplete 0 (295 s) MATLAB 3
+@d 25
+@box 25
+Running PackageTest
+
+================================================================================
+Verification failed in PackageTest/testInstalledToolboxRuns.
+    ---------------------
+    Framework Diagnostic:
+    ---------------------
+    verifyEqual failed.
+    --> The numeric values are not equal using "isequaln".
+    --> The error was not within absolute tolerance.
+    --> Failure table:
+                 Actual           Expected             Error               RelativeError        AbsoluteTolerance
+            ________________    ____________    ___________________    _____________________    _________________
+                                                                                                                 
+            80.8559293785863    80.873878149    -0.0179487704137102    -0.000221935324786105          1e-06      
+    
+    Actual Value:
+      80.855929378586296
+    Expected Value:
+      80.873878149000006
+    ------------------
+    Stack Information:
+    ------------------
+    In D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\w3\tests\PackageTest.m (PackageTest.testInstalledToolboxRuns) at 134
+================================================================================
+.
+Done PackageTest
+__________
+
+Failure Summary:
+
+     Name                                  Failed  Incomplete  Reason(s)
+    ===================================================================================
+     PackageTest/testInstalledToolboxRuns    X                 Failed by verification.
+
+@s PackageTest;99.4
+@t PackageTest/testInstalledToolboxRuns;872.8
+@t PackageTest;1.2
+@n PackageTest;8;1
+@@ PackageTest: passed 0 failed 1 incomplete 0 (874 s) MATLAB 3
+@@ failed: PackageTest/testInstalledToolboxRuns
+@d 31
+@box 31
+Running DrwRulesTest
+.......... .......... .
+Done DrwRulesTest
+__________
+
+
+@s DrwRulesTest;0.0
+@t DrwRulesTest/testEveryRuleHasASource;6.8
+@t DrwRulesTest/testRuleIdsUniqueAndVersioned;0.1
+@t DrwRulesTest/testFitClassesParse;0.3
+@t DrwRulesTest/testSeatClassesOfTheBearingTable;0.5
+@t DrwRulesTest/testNamedSeatClasses;0.1
+@t DrwRulesTest/testFrameRulesCoverEveryCharacteristic;0.0
+@t DrwRulesTest/testFormToleranceRulesHaveNoDatums;0.0
+@t DrwRulesTest/testDatumsOfEveryFrameAreDefined;0.1
+@t DrwRulesTest/testPositionMayStandWithoutADatum;0.1
+@t DrwRulesTest/testCoaxialityAllowedForBoresAndSeats;0.1
+@t DrwRulesTest/testHowEachCharacteristicIsMeasured;0.0
+@t DrwRulesTest/testEveryProposedSeatHasOneRoughness;0.1
+@t DrwRulesTest/testSheetConstantsLabelled;0.0
+@t DrwRulesTest/testOneFrameStandardWithItsNote;0.0
+@t DrwRulesTest/testNoItTableInTheRuleFiles;0.0
+@t DrwRulesTest/testTextsReadable;0.2
+@t DrwRulesTest/testRuleKind;0.0
+@t DrwRulesTest/testGearRunout;0.2
+@t DrwRulesTest/testSmallFiles;0.5
+@t DrwRulesTest/testBrokenRuleFileNamesTheRow;3.9
+@t DrwRulesTest/testChangedFileIsReadAgain;0.3
+@t DrwRulesTest;1.8
+@n DrwRulesTest;21;21
+@@ DrwRulesTest: passed 21 failed 0 incomplete 0 (15 s) MATLAB 3
+@d 51
+Running DrwSymbolTest
+.....
+[Terse] Diagnostic logged (2026-12-26 08:59:05): ABCDEFGHIJKLMNOPQRSTUVWXYZ: 86.06 mm, rendered 86.07 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:05): 0123456789: 27.17 mm, rendered 27.17 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): ÇĞİÖŞÜçğıöşü: 33.67 mm, rendered 33.67 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): abcdefghijklmnopqrstuvwxyz: 62.19 mm, rendered 62.20 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): M: 4.07 mm, rendered 4.07 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): W: 4.61 mm, rendered 4.62 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): 0,0055: 14.94 mm, rendered 14.95 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): Ra 0,8: 14.40 mm, rendered 14.40 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): Ø16 k5: 15.75 mm, rendered 15.77 mm
+
+[Terse] Diagnostic logged (2026-12-26 08:59:06): ön tasarım çıktısıdır, üretim onayı değildir: 89.61 mm, rendered 89.62 mm
+..... .......... ..
+Done DrwSymbolTest
+__________
+
+
+@s DrwSymbolTest;0.0
+@t DrwSymbolTest/testElementsOfASheet;0.1
+@t DrwSymbolTest/testArcRunsAnticlockwise;0.0
+@t DrwSymbolTest/testFaultyElementRefused;0.1
+@t DrwSymbolTest/testBoundsOfElements;0.1
+@t DrwSymbolTest/testValuesWithLeadingZeroNoTrailingZeros;0.1
+@t DrwSymbolTest/testTextWidthNotBelowTheRenderedWidth;0.7
+@t DrwSymbolTest/testWidthsAndCapitalsOfTheFont;0.5
+@t DrwSymbolTest/testEveryCharacteristicHasASymbol;0.2
+@t DrwSymbolTest/testSymbolsStayInTheirBox;0.1
+@t DrwSymbolTest/testCylindricityLinesTouchTheCircle;0.0
+@t DrwSymbolTest/testFrameWithDatumsHasOneCellPerDatum;0.0
+@t DrwSymbolTest/testPatternOfZonesStandsApartFromTheValue;0.0
+@t DrwSymbolTest/testFrameCellsFitTheirTexts;0.0
+@t DrwSymbolTest/testModifierIsACircledLetter;0.0
+@t DrwSymbolTest/testFrameOfTheCalculator;0.0
+@t DrwSymbolTest/testDatumSymbolStandsOnTheFeature;0.1
+@t DrwSymbolTest/testSurfaceSymbol;0.1
+@t DrwSymbolTest/testBalloonNumberCentred;0.0
+@t DrwSymbolTest/testProjectionSymbolIsFirstAngle;0.0
+@t DrwSymbolTest/testTitleBlockHasEveryField;0.1
+@t DrwSymbolTest/testTitleBlockSizeFromSheetRules;0.0
+@t DrwSymbolTest/testTitleBlockTextsStayInTheirFields;0.6
+@t DrwSymbolTest;0.9
+@n DrwSymbolTest;22;22
+@@ DrwSymbolTest: passed 22 failed 0 incomplete 0 (4 s) MATLAB 3
+@d 52
+Running DrwToolTest
+....
+Done DrwToolTest
+__________
+
+
+@s DrwToolTest;0.0
+@t DrwToolTest/testRunShowsWhatCatiaDrew;179.1
+@t DrwToolTest/testCompareReadsWhatIsThere;32.0
+@t DrwToolTest/testNoDesignMessage;1.5
+@t DrwToolTest/testNoRawIdsOnThePage;73.8
+@t DrwToolTest;1.8
+@n DrwToolTest;19;4
+@@ DrwToolTest: passed 4 failed 0 incomplete 0 (288 s) MATLAB 3
+@d 53
+Running EachOneTest
+.....
+Done EachOneTest
+__________
+
+
+@s EachOneTest;73.3
+@t EachOneTest/testEachIsNamedOnce;73.3
+@t EachOneTest/testEveryOrderGivesTheSame;94.3
+@t EachOneTest/testTheWidthsAreSearchedOnce;9.5
+@t EachOneTest/testAnErrorOfProgressStopsAll;82.8
+@t EachOneTest/testWhenItSuits;0.0
+@t EachOneTest;1.3
+@n EachOneTest;5;5
+@@ EachOneTest: passed 5 failed 0 incomplete 0 (261 s) MATLAB 3
+@d 54
+Running EfficiencyCalcTest
+.......... .......... ....
+Done EfficiencyCalcTest
+__________
+
+
+@s EfficiencyCalcTest;0.0
+@t EfficiencyCalcTest/testBasics;2.2
+@t EfficiencyCalcTest/testExternalMeshLoss;0.1
+@t EfficiencyCalcTest/testRangeOfTheFriction;0.0
+@t EfficiencyCalcTest/testManyAtOnceAsEachAlone;0.1
+@t EfficiencyCalcTest/testFactorsOfThePlanetBearing;0.0
+@t EfficiencyCalcTest/testInternalMeshLoss;0.0
+@t EfficiencyCalcTest/testLossFactorOfThePaper;0.0
+@t EfficiencyCalcTest/testWindage;0.0
+@t EfficiencyCalcTest/testPalmgren;0.0
+@t EfficiencyCalcTest/testMeanDiameter;0.0
+@t EfficiencyCalcTest/testStudyLosses;45.8
+@t EfficiencyCalcTest/testSpeedsAndLoadsOfThePlanetaryStage;1.0
+@t EfficiencyCalcTest/testLoadShareScalesTheTorqueOnly;4.1
+@t EfficiencyCalcTest/testLossesUnchangedAtFullSpeed;137.7
+@t EfficiencyCalcTest/testSpeedShareScalesEverySpeed;4.3
+@t EfficiencyCalcTest/testLossWithoutTheLoad;2.2
+@t EfficiencyCalcTest/testEveryArchitectureHasLosses;2.6
+@t EfficiencyCalcTest/testOneMissionStepGivesTheSameLoads;1.8
+@t EfficiencyCalcTest/testLossesOutsideTheirRange;0.2
+@t EfficiencyCalcTest/testPageWarnings;0.5
+@t EfficiencyCalcTest/testPowerOfAMeshAgainstTheInputPower;0.9
+@t EfficiencyCalcTest/testTableCellsHaveUpperLimits;0.8
+@t EfficiencyCalcTest/testPumpPowerIsAddedToTheFilmLoss;0.0
+@t EfficiencyCalcTest/testEfficiencyColumnDoesNotChangeTheRanking;1.5
+@t EfficiencyCalcTest;1.3
+@n EfficiencyCalcTest;24;24
+@@ EfficiencyCalcTest: passed 24 failed 0 incomplete 0 (207 s) MATLAB 3
+@d 55
+@box 51
+Running CalcSuiteTest
+....
+Done CalcSuiteTest
+__________
+
+
+@s CalcSuiteTest;0.0
+@t CalcSuiteTest/testEveryCalculatorPageOpensComputesAndTakesFromDesign;380.5
+@t CalcSuiteTest/testADesignFillsAChoiceFromItsList;51.0
+@t CalcSuiteTest/testNoHandleByNameInCalculators;0.9
+@t CalcSuiteTest/testDataFilesCarrySources;3.8
+@t CalcSuiteTest;19.1
+@n CalcSuiteTest;13;4
+@@ CalcSuiteTest: passed 4 failed 0 incomplete 0 (455 s) MATLAB 3
+@d 106
+@box 80
+Running AgbRunTest
+.
+Done AgbRunTest
+__________
+
+
+@s AgbRunTest;105.4
+@t AgbRunTest/testTheSameInputGivesTheSameBox(turboprop=t56_a1);403.2
+@t AgbRunTest;10.3
+@n AgbRunTest;23;1
+@@ AgbRunTest: passed 1 failed 0 incomplete 0 (413 s) MATLAB 3
+@d 133
+@box 90
+Running GoalSearchTest
+....
+Done GoalSearchTest
+__________
+
+
+@s GoalSearchTest;0.0
+@t GoalSearchTest/testCostIsBestFoundAndSaysWhatItLeavesOut;69.5
+@t GoalSearchTest/testCheapestIsFoundWhereMostShaftsBend;442.2
+@t GoalSearchTest/testMinutesWithoutOil;32.4
+@t GoalSearchTest/testBadOptions;7.7
+@t GoalSearchTest;1.9
+@n GoalSearchTest;65;4
+@@ GoalSearchTest: passed 4 failed 0 incomplete 0 (554 s) MATLAB 3
+@d 153
+@box 103
+Running WidthSearchTest
+.
+Done WidthSearchTest
+__________
+
+
+@s WidthSearchTest;0.0
+@t WidthSearchTest/testNeverHeavierThanAFixedRatio(double=M3,duty=mission);148.1
+@t WidthSearchTest;2.3
+@n WidthSearchTest;32;1
+@@ WidthSearchTest: passed 1 failed 0 incomplete 0 (150 s) MATLAB 3
+@d 193
+@box 124
+Running StoryTest
+.........
+Done StoryTest
+__________
+
+
+@s StoryTest;0.0
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.bearing);76.4
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.plainbearing);13.1
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.shaft);6.1
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.shafthub);25.5
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.bolt);30.3
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.efficiency);6.6
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.lube);8.7
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.thermal);196.2
+@t StoryTest/testNumbersInTheFormulaGiveTheResult(id=calc.film);19.1
+@t StoryTest;4.6
+@n StoryTest;52;9
+@@ StoryTest: passed 9 failed 0 incomplete 0 (387 s) MATLAB 3
+@d 203
+@box 130
+Running StatusTest
+.......... ..
+Done StatusTest
+__________
+
+
+@s StatusTest;0.2
+@t StatusTest/testNothingDoneAfterTheRun;136.6
+@t StatusTest/testEveryConditionOfTheCheckHasItsCell;114.5
+@t StatusTest/testConditionsStandWhereTheirPartIs;4.4
+@t StatusTest/testChangedInput;21.1
+@t StatusTest/testChangedMaterial;10.5
+@t StatusTest/testAnotherDesignOfTheList;12.6
+@t StatusTest/testSizesOfTheHousing;25.2
+@t StatusTest/testEditedPart;92.7
+@t StatusTest/testPartsOfCatia;250.4
+@t StatusTest/testSentencesNameTheButtons;4.0
+@t StatusTest/testPageInBothLanguages;47.5
+@t StatusTest/testReportAndWorkbook;257.3
+@t StatusTest;47.2
+@n StatusTest;12;12
+@@ StatusTest: passed 12 failed 0 incomplete 0 (1024 s) MATLAB 3
+@d 218
+@box 135
+Running DrwSheetTest
+.......... ........
+[Terse] Diagnostic logged (2026-12-26 10:15:11): M0 pinion A3 1:2: 0.62
+
+[Terse] Diagnostic logged (2026-12-26 10:15:40): M0 gear A3 1:2: 0.72
+
+[Terse] Diagnostic logged (2026-12-26 10:15:40): M0 prop_shaft A3 1:2: 0.81
+
+[Terse] Diagnostic logged (2026-12-26 10:15:40): M0 housing_rear A1 1:2: 0.62
+
+[Terse] Diagnostic logged (2026-12-26 10:15:40): M0 housing_front A1 1:2: 0.62
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 liner_pinion_rear A2 2:1: 0.77
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 liner_pinion_front A2 2:1: 0.68
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 retainer_pinion A3 1:1: 0.64
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 spacer_pinion A3 2:1: 0.52
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 liner_prop_in A1 2:1: 0.47
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 liner_prop_out A1 2:1: 0.54
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 retainer_prop A3 1:2: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 spacer_prop A3 1:1: 0.30
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 spacer_prop_a A3 1:1: 0.48
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M0 spacer_prop_b A3 1:1: 0.39
+.
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 pinion A3 1:2: 0.58
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 gear A3 1:2: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 mid_shaft A3 1:1: 0.57
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 sun A3 1:1: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 planet A3 1:1: 0.42
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 planet_pin A3 2:1: 0.64
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 ring A3 1:2: 0.60
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 carrier A2 1:2: 0.42
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 prop_shaft A2 1:2: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 coupling A3 1:1: 0.52
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 housing_rear A1 1:2: 0.43
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 housing_mid A2 1:2: 0.72
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 housing_front A1 1:2: 0.56
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 liner_pinion_rear A2 2:1: 0.55
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 liner_pinion_front A2 2:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 retainer_pinion A3 1:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 spacer_pinion A3 2:1: 0.32
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 liner_mid_rear A2 2:1: 0.55
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 liner_mid_front A2 2:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:42): M1 retainer_mid A3 1:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 spacer_mid A3 2:1: 0.32
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 liner_prop_in A1 2:1: 0.41
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 liner_prop_out A1 2:1: 0.46
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 retainer_prop A3 1:2: 0.29
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 spacer_prop A3 2:1: 0.69
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 spacer_mid_a A3 2:1: 0.32
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 spacer_mid_b A3 2:1: 0.33
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M1 spacer_prop_a A3 1:2: 0.26
+. 
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 quill A3 1:1: 0.25
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 sun1 A3 1:2: 0.37
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 planet1 A3 1:1: 0.42
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 planet_pin1 A3 2:1: 0.56
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 ring1 A1 1:1: 0.45
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 carrier1 A2 1:2: 0.60
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 inter A3 1:1: 0.37
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 sun2 A1 1:1: 0.42
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 planet2 A3 1:1: 0.58
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 planet_pin2 A3 2:1: 0.65
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 ring2 A3 1:5: 0.48
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 carrier2 A1 1:2: 0.51
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 prop_shaft A2 1:2: 0.41
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 coupling A2 2:1: 0.85
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 housing_rear A1 1:2: 0.50
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 housing_front A0 1:2: 0.49
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 liner_prop_in A1 2:1: 0.61
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 liner_prop_out A1 2:1: 0.73
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 retainer_prop A3 1:2: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 spacer_prop A3 1:1: 0.39
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M2 spacer_prop_a A3 1:2: 0.32
+.
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M3 pinion A3 1:1: 0.71
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M3 idler_gear A3 1:2: 0.45
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M3 idler_pinion A3 1:2: 0.48
+
+[Terse] Diagnostic logged (2026-12-26 10:15:43): M3 gear A2 1:2: 0.57
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 prop_shaft A2 1:2: 0.42
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 housing_rear A1 1:2: 0.61
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 housing_mid A1 1:2: 0.78
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 housing_front A0 1:2: 0.48
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 liner_pinion_rear A2 2:1: 0.43
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_pinion A3 2:1: 0.23
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 liner_idler_rear A1 2:1: 0.43
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 liner_idler_front A1 2:1: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_idler A3 2:1: 0.63
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 liner_prop_in A1 2:1: 0.53
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 liner_prop_out A1 2:1: 0.63
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 retainer_prop A3 1:2: 0.35
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_prop A3 1:1: 0.34
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_idler_pinion_a A3 2:1: 0.62
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_idler_pinion_b A3 2:1: 0.67
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_idler_pinion_c A3 2:1: 0.62
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_prop_a A3 1:1: 0.53
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M3 spacer_prop_b A3 1:1: 0.43
+.
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 sun A3 1:1: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 planet A3 1:1: 0.63
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 planet_pin A3 1:1: 0.46
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 ring A1 1:1: 0.45
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 carrier A3 1:5: 0.57
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 prop_shaft A2 1:2: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 coupling A3 1:1: 0.55
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 housing_rear A2 1:2: 0.65
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 housing_front A1 1:2: 0.47
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 liner_prop_in A1 2:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 liner_prop_out A1 2:1: 0.50
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 retainer_prop A3 1:2: 0.31
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 spacer_prop A3 1:1: 0.28
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M4 spacer_prop_a A3 1:2: 0.25
+.
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M1p pinion A3 1:1: 0.73
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M1p gear A3 1:2: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M1p mid_shaft A3 1:1: 0.70
+
+[Terse] Diagnostic logged (2026-12-26 10:15:44): M1p sun A3 1:1: 0.45
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p planet A3 1:1: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p planet_pin A3 2:1: 0.71
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p ring A3 1:2: 0.59
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p carrier A2 1:2: 0.45
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p prop_shaft A2 1:2: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p coupling A3 1:1: 0.52
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p housing_rear A1 1:2: 0.46
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p housing_mid A2 1:2: 0.80
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p housing_front A1 1:2: 0.58
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p liner_pinion_rear A2 2:1: 0.55
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p liner_pinion_front A2 2:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p retainer_pinion A3 1:1: 0.45
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p spacer_pinion A3 2:1: 0.32
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p liner_mid_rear A2 2:1: 0.60
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p liner_mid_front A2 2:1: 0.49
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p retainer_mid A3 1:1: 0.49
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p spacer_mid A3 2:1: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p liner_prop_in A1 2:1: 0.41
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p liner_prop_out A1 2:1: 0.46
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p retainer_prop A3 1:2: 0.29
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p spacer_prop A3 2:1: 0.69
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p spacer_mid_a A3 2:1: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p spacer_mid_b A3 2:1: 0.37
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M1p spacer_prop_a A3 1:2: 0.26
+.
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p quill A3 1:1: 0.25
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p sun1 A3 1:2: 0.39
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p planet1 A3 1:1: 0.43
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p planet_pin1 A3 2:1: 0.73
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p ring1 A1 1:1: 0.47
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p carrier1 A3 1:5: 0.51
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p inter A3 1:1: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p sun2 A1 1:1: 0.49
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p planet2 A3 1:1: 0.63
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p planet_pin2 A3 1:1: 0.39
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p ring2 A3 1:5: 0.52
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p carrier2 A1 1:2: 0.58
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p prop_shaft A2 1:2: 0.41
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p coupling A2 2:1: 0.85
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p housing_rear A1 1:2: 0.54
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p housing_front A1 1:5: 0.35
+
+[Terse] Diagnostic logged (2026-12-26 10:15:45): M2p liner_prop_in A1 2:1: 0.61
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M2p liner_prop_out A1 2:1: 0.73
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M2p retainer_prop A3 1:2: 0.38
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M2p spacer_prop A3 1:1: 0.39
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M2p spacer_prop_a A3 1:2: 0.32
+.
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p sun A3 1:1: 0.40
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p planet A3 1:1: 0.66
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p planet_pin A3 1:1: 0.64
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p ring A1 1:1: 0.49
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p carrier A3 1:5: 0.62
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p prop_shaft A2 1:2: 0.36
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p coupling A3 1:1: 0.55
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p housing_rear A2 1:2: 0.67
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p housing_front A1 1:2: 0.48
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p liner_prop_in A1 2:1: 0.44
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p liner_prop_out A1 2:1: 0.50
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p retainer_prop A3 1:2: 0.31
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p spacer_prop A3 1:1: 0.28
+
+[Terse] Diagnostic logged (2026-12-26 10:15:46): M4p spacer_prop_a A3 1:2: 0.25
+..... .......... ..........
+........@@ failed: the machine did not come to its end; begun and not finished: CalcSharedTest DrwSheetTest
+@@ total: passed 817 failed 13 incomplete 5

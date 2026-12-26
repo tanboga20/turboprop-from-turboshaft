@@ -1,0 +1,35 @@
+gbd_setup: paths added for D:\a\turboprop-from-turboshaft\turboprop-from-turboshaft\gearbox-designer
+   pt6a_1971 0.00 search: M2, drawn 36.45 kg: own 2.03 planets 2.53 carrier 11.31 ring 2.65 prop 5.21 bearings 2.23 coupling 0.67 housing 8.68 fasteners 1.13
+   pt6a_1971 0.00 search: zs 57 zp 33 zr 123 N 5 m 1.5 b 50 b/d 1.010 planned K 1.150 SH_min 1.25
+
+@@ K pt6a_1971 1.25 ended: MATLAB:nonExistentField | Unrecognized field name "t".
+   one:28
+   khbOwn:13
+   run_items:7
+   pt6a_1971 1.25: 0 min gone
+
+@@ K pt6a_1971 1.35 ended: MATLAB:nonExistentField | Unrecognized field name "t".
+   one:28
+   khbOwn:13
+   run_items:7
+   pt6a_1971 1.35: 0 min gone
+
+@@ K pt6a_1971 1.20 ended: MATLAB:nonExistentField | Unrecognized field name "t".
+   one:28
+   khbOwn:13
+   run_items:7
+   pt6a_1971 1.20: 0 min gone
+
+@@ K pt6a_1971 1.30 ended: MATLAB:nonExistentField | Unrecognized field name "t".
+   one:28
+   khbOwn:13
+   run_items:7
+   pt6a_1971 1.30: 0 min gone
+
+@@ K pt6a_1971 1.50 ended: MATLAB:nonExistentField | Unrecognized field name "t".
+   one:28
+   khbOwn:13
+   run_items:7
+   pt6a_1971 1.50: 0 min gone
+
+@@ statement done

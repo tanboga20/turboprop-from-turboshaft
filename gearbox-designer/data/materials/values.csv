@@ -1,0 +1,554 @@
+grade;property;lo_C;T_C;value;unit;given;role;used;basis;how;condition_tr;condition_en;source;page
+P53;rho;;;7.83e-6;kg/mm³;;app;production;;table;;;src_p_P53;
+P53;E;;;206000;MPa;;app;production, cad;;table;;;src_p_P53, src_c_P53;
+P53;E;;;1.958e5;MPa;28.4 Msi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;167
+P53;nu;;;0.3;-;;app;cad;;table;;;src_c_P53;
+P53;alpha;24;93;11.26e-6;1/K;;app;;typical;table;;;src_car_p53;2
+P53;alpha;24;149;11.62e-6;1/K;;app;;typical;table;;;src_car_p53;2
+P53;alpha;24;204;1.182e-5;1/K;;app;cad;;table;;;src_c_P53;
+P53;alpha;24;260;12.06e-6;1/K;;app;;typical;table;;;src_car_p53;2
+P53;alpha;24;316;12.25e-6;1/K;;app;;typical;table;;;src_car_p53;2
+P53;Rm;;;1172;MPa;;app;production, cad;;table;;;src_p_P53, src_c_P53;
+P53;Rm;;;1234;MPa;179 ksi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;167
+P53;Rp02;;;965;MPa;;app;production, cad;;table;;;src_p_P53, src_c_P53;
+P53;Rp02;;;986;MPa;143 ksi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;167
+P53;K1c;;;126.4;MPa√m;115 ksi√in;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_p53;4
+P53;K1c;;;142.8;MPa√m;130 ksi√in;alt;;mean;table;Numune ince kaldı, değer yaklaşıktır;The specimen was too thin, the value is approximate;src_cr191057;168
+P53;K1c;;;126;MPa√m;;alt;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+P53;C;;;0.1;%;;app;production;;table;;;src_p_P53;
+P53;T_temper;;;204;°C;400 °F;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_p53;3
+P53;Tmax;;;200;°C;;app;production;;table;;;src_p_P53;
+P53;case_HRC_lo;;;61.5;HRC;;app;production;;table;;;src_p_P53;
+P53;case_HRC_hi;;;62;HRC;;app;production;;table;;;src_p_P53;
+P53;core_HRC_lo;;;34;HRC;;app;production;;table;;;src_p_P53;
+P53;core_HRC_hi;;;37;HRC;;app;production;;table;;;src_p_P53;
+P53;bend_mean;;;2048;MPa;297 ksi;app;;mean;table;Tek diş deneyi, hassas dövme dişli;Single tooth test, near-net forged gear;src_cr191057;154
+P53;bend_mean;;;1750;MPa;253.8 ksi;alt;;mean;table;Tek diş deneyi, R = 0,1;Single tooth test, R = 0.1;src_tm217121;7
+P53;bend_low;;;1793;MPa;260 ksi;app;;mean;table;Tek diş deneyi, üç sapma aşağısı;Single tooth test, three deviations below;src_cr191057;154
+P53;bend_low;;;1545;MPa;224.1 ksi;alt;;mean;table;Tek diş deneyi, R = 0,1, üç sapma aşağısı;Single tooth test, R = 0.1, three deviations below;src_tm217121;7
+P53;pit_L50;;;134;Mcycle;;app;;mean;table;NASA dişli deneyi, 1,71 GPa;NASA gear test, 1.71 GPa;src_tm215009;6
+P53;own_sH;;;1041;MPa;151 ksi;app;;design;table;Pratt & Whitney’nin tasarım sınırı, 10¹⁰ çevrim;Design limit of Pratt & Whitney, 10¹⁰ cycles;src_cr168114;20
+P53;own_sF;;;413.7;MPa;60 ksi;app;;design;table;Pratt & Whitney’nin tasarım sınırı, 10¹⁰ çevrim;Design limit of Pratt & Whitney, 10¹⁰ cycles;src_cr168114;20
+9310;rho;;;7.85e-6;kg/mm³;;app;production;;table;;;src_p_9310;
+9310;Rm;;;1207;MPa;;app;production;;table;;;src_p_9310;
+9310;Rm;;;1248;MPa;181 ksi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;160
+9310;Rm;;;1150;MPa;;alt;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+9310;Rp02;;;1069;MPa;;app;production;;table;;;src_p_9310;
+9310;Rp02;;;979.1;MPa;142 ksi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;160
+9310;Rp02;;;900;MPa;;alt;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+9310;K1c;;;120;MPa√m;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+9310;C;;;0.1;%;;app;production;;table;;;src_p_9310;
+9310;T_temper;;;149;°C;300 °F;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_cr191057;142
+9310;Tmax;;;150;°C;;app;production;;table;;;src_p_9310;
+9310;case_HRC_lo;;;60;HRC;;app;production;;table;;;src_p_9310;
+9310;case_HRC_hi;;;62;HRC;;app;production;;table;;;src_p_9310;
+9310;core_HRC_lo;;;35;HRC;;app;production;;table;;;src_p_9310;
+9310;core_HRC_hi;;;39;HRC;;app;production;;table;;;src_p_9310;
+9310;case_fatigue;;;1050;MPa;;app;;typical;table;Sertleştirilmiş numune, dönen eğilme, 20 milyon çevrim;Case-hardened specimen, rotating bending, 20 million cycles;src_ad_gkh;29
+9310;bend_mean;;;1324;MPa;192 ksi;app;;mean;table;Tek diş deneyi, hassas dövme dişli;Single tooth test, near-net forged gear;src_cr191057;154
+9310;bend_mean;;;1928;MPa;279.6 ksi;alt;;mean;table;Tek diş deneyi, R = 0,1;Single tooth test, R = 0.1;src_tm217121;7
+9310;bend_low;;;1055;MPa;153 ksi;app;;mean;table;Tek diş deneyi, üç sapma aşağısı;Single tooth test, three deviations below;src_cr191057;154
+9310;bend_low;;;1659;MPa;240.6 ksi;alt;;mean;table;Tek diş deneyi, R = 0,1, üç sapma aşağısı;Single tooth test, R = 0.1, three deviations below;src_tm217121;7
+9310;pit_L10;;;48;Mcycle;;app;;mean;table;NASA dişli deneyi, 1,71 GPa, iki kez vakumda ergitilmiş;NASA gear test, 1.71 GPa, double vacuum melted;src_tm104496;4
+9310;pit_L10;;;18.8;Mcycle;;alt;;mean;table;NASA dişli deneyi, 1,71 GPa, vakumda yeniden ergitilmiş;NASA gear test, 1.71 GPa, vacuum remelted;src_tm104496;4
+9310;pit_L50;;;200;Mcycle;;app;;mean;table;NASA dişli deneyi, 1,71 GPa, iki kez vakumda ergitilmiş;NASA gear test, 1.71 GPa, double vacuum melted;src_tm104496;4
+9310;pit_L50;;;46;Mcycle;;alt;;mean;table;NASA dişli deneyi, 1,71 GPa, vakumda yeniden ergitilmiş;NASA gear test, 1.71 GPa, vacuum remelted;src_tm104496;4
+9310;own_sH;;;868.7;MPa;126 ksi;app;;design;table;Pratt & Whitney’nin tasarım sınırı, 10¹⁰ çevrim;Design limit of Pratt & Whitney, 10¹⁰ cycles;src_cr168114;20
+9310;own_sF;;;344.7;MPa;50 ksi;app;;design;table;Pratt & Whitney’nin tasarım sınırı, 10¹⁰ çevrim;Design limit of Pratt & Whitney, 10¹⁰ cycles;src_cr168114;20
+18CrNiMo7-6;rho;;;7.85e-6;kg/mm³;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;E;;;210000;MPa;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;Rm;;;1080;MPa;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;Rp02;;;785;MPa;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;C;;;0.17;%;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;case_HRC_lo;;;60;HRC;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;case_HRC_hi;;;63;HRC;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;core_HRC_lo;;;35;HRC;;app;production;;table;;;src_p_18CrNiMo7-6;
+18CrNiMo7-6;core_HRC_hi;;;41;HRC;;app;production;;table;;;src_p_18CrNiMo7-6;
+M50NiL;rho;;;7.85e-6;kg/mm³;;app;production;;table;;;src_p_M50NiL;
+M50NiL;E;;;203000;MPa;;app;production, cad;;table;;;src_p_M50NiL, src_c_M50NiL;
+M50NiL;nu;;;0.3;-;;app;cad;;table;;;src_c_M50NiL;
+M50NiL;alpha;21;204;1.12e-5;1/K;;app;cad;;table;;;src_c_M50NiL;
+M50NiL;alpha;20;200;10.8e-6;1/K;;alt;;typical;table;;;src_ad_50nil;2
+M50NiL;Rm;;;1400;MPa;;app;production, cad;;table;;;src_p_M50NiL, src_c_M50NiL;
+M50NiL;Rm;;;1358;MPa;197 ksi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;167
+M50NiL;Rp02;;;1200;MPa;;app;production, cad;;table;;;src_p_M50NiL, src_c_M50NiL;
+M50NiL;Rp02;;;1117;MPa;162 ksi;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;167
+M50NiL;K1c;;;65;MPa√m;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_trans;2
+M50NiL;K1c;;;65.16;MPa√m;59.3 ksi√in;alt;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;169
+M50NiL;C;;;0.13;%;;app;production;;table;;;src_p_M50NiL;
+M50NiL;T_temper;;;550;°C;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_50nil;1
+M50NiL;Tmax;;;316;°C;;app;production;;table;;;src_p_M50NiL;
+M50NiL;Tmax;;;400;°C;;alt;;typical;table;;;src_ad_50nil;1
+M50NiL;Tmax;;;524;°C;975 °F;alt;;typical;table;;;src_nhbb;1
+M50NiL;case_HRC_lo;;;60;HRC;;app;production;;table;;;src_p_M50NiL;
+M50NiL;case_HRC_hi;;;64;HRC;;app;production;;table;;;src_p_M50NiL;
+M50NiL;core_HRC_lo;;;40;HRC;;app;production;;table;;;src_p_M50NiL;
+M50NiL;core_HRC_hi;;;48;HRC;;app;production;;table;;;src_p_M50NiL;
+M50NiL;bend_mean;;;1937;MPa;281 ksi;app;;mean;table;Tek diş deneyi, hassas dövme dişli;Single tooth test, near-net forged gear;src_cr191057;154
+M50NiL;bend_low;;;1662;MPa;241 ksi;app;;mean;table;Tek diş deneyi, üç sapma aşağısı;Single tooth test, three deviations below;src_cr191057;154
+M50NiL;pit_L10;;;217;Mcycle;;app;;mean;table;NASA dişli deneyi, 1,71 GPa, iki kez vakumda ergitilmiş;NASA gear test, 1.71 GPa, double vacuum melted;src_tm104496;4
+M50NiL;pit_L50;;;496;Mcycle;;app;;mean;table;NASA dişli deneyi, 1,71 GPa, iki kez vakumda ergitilmiş;NASA gear test, 1.71 GPa, double vacuum melted;src_tm104496;4
+N13;rho;;;7.84e-6;kg/mm³;;app;production;;table;;;src_p_N13;
+N13;E;;;206000;MPa;;app;production, cad;;table;;;src_p_N13, src_c_N13;
+N13;nu;;;0.3;-;;app;cad;;table;;;src_c_N13;
+N13;alpha;20;100;1.18e-5;1/K;;app;cad;;table;;;src_c_N13;
+N13;Rm;;;1250;MPa;;app;production, cad;;table;;;src_p_N13, src_c_N13;
+N13;Rp02;;;1060;MPa;;app;production, cad;;table;;;src_p_N13, src_c_N13;
+N13;K1c;;;100;MPa√m;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_trans;2
+N13;K1c;;;180;MPa√m;;alt;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+N13;C;;;0.3;%;;app;production;;table;;;src_p_N13;
+N13;T_temper;;;600;°C;;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_ad_trans;3
+N13;Tmax;;;450;°C;;app;production;;table;;;src_p_N13;
+N13;case_HV;;;850;HV;;app;production;;table;;;src_p_N13;
+N13;core_HRC_lo;;;39;HRC;;app;production;;table;;;src_p_N13;
+N13;core_HRC_hi;;;43;HRC;;app;production;;table;;;src_p_N13;
+N13;case_fatigue;;;1140;MPa;;app;;typical;table;Sertleştirilmiş numune, dönen eğilme, 20 milyon çevrim;Case-hardened specimen, rotating bending, 20 million cycles;src_ad_gkh;29
+4340;rho;;;7.85e-6;kg/mm³;;app;production;;table;;;src_p_4340;
+4340;rho;;;7.833e-6;kg/mm³;0.283 lb/in³;alt;;typical;table;;;src_car_4340;1
+4340;E;;;205000;MPa;;app;production, cad;;table;;;src_p_4340, src_c_4340;
+4340;E;;;1.999e5;MPa;29.0 Msi;alt;;design;table;;;src_mil5j;2-22
+4340;nu;;;0.29;-;;app;cad;;table;;;src_c_4340;
+4340;nu;;;0.32;-;;alt;;design;table;;;src_mil5j;2-22
+4340;alpha;20;150;1.23e-5;1/K;;app;cad;;table;;;src_c_4340;
+4340;alpha;21;93;1.233e-5;1/K;6.85e-6 1/°F;alt;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-26
+4340;alpha;21;149;1.278e-5;1/K;7.1e-6 1/°F;alt;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-26
+4340;k;;93;37.9;W/(m·K);21.9 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-26
+4340;k;;149;38.25;W/(m·K);22.1 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-26
+4340;k;;;37.48;W/(m·K);;alt;;typical;table;;;src_car_4340;1
+4340;Rm;;;1240;MPa;;app;production, cad;;table;;;src_p_4340, src_c_4340;
+4340;Rp02;;;1080;MPa;;app;production, cad;;table;;;src_p_4340, src_c_4340;
+4340;fatigue;;;445.4;MPa;64.6 ksi;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim, eğrinin denklemi;Smooth specimen, 10 million cycles, equation of the curve;src_mil5j;2-47
+4340;fatigue;;;459.9;MPa;66.7 ksi;alt;;typical;computed;Pürüzsüz numune, 10 milyon çevrim, eğrinin denklemi;Smooth specimen, 10 million cycles, equation of the curve;src_mil5j;2-55
+4340;fatigue_start;;;490;MPa;71 ksi;app;;typical;computed;Pürüzsüz numunede sıfırdan yüke giden 50 bin çevrim için eğrinin denkleminden hesaplandı;Smooth specimen, from zero to the load, 50 thousand cycles, equation of the curve;src_mil5j;2-55
+4340;mean_slope;;;0.287;–;64.6, 50.2 ksi;app;;typical;computed;10 milyon çevrimde tam değişken yükün ve sıfırdan yüke giden yükün değerlerinden hesaplandı;10 million cycles: between a fully reversed load and one from zero to the load;src_mil5j;2-47, 2-55
+4340;fretting;;;279;MPa;620 MPa;app;;typical;graph;40–44 HRC, eğme, R = 0,1. Önce aşındırılmış, sonra sürtünerek denenmiş numune;40–44 HRC, bending, R = 0.1. Worn first and then tested while it rubs;src_prevey;Fig. 6
+4340;fretting_start;;;391;MPa;870 MPa;app;;typical;graph;Aynı deney, 69 bin çevrimde kırılan numune. Eğri 50 bin çevrimde 890 MPa verir;The same test, a specimen that broke after 69 thousand cycles. At 50 thousand cycles the curve gives 890 MPa;src_prevey;Fig. 6
+4340;fatigue_left;;20;1;–;;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim;Smooth specimen, 10 million cycles;src_mil5j;2-47
+4340;fatigue_left;;316;0.86;–;600 °F;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim;Smooth specimen, 10 million cycles;src_mil5j;2-49
+4340;C;;;0.4;%;;app;production;;table;;;src_p_4340;
+4340;Tmax;;;425;°C;;app;production;;table;;;src_p_4340;
+4340;Tmax;;;480;°C;;alt;;typical;table;Kafes olarak;As a cage;src_timken;15
+4340;core_HRC_lo;;;38;HRC;;app;production;;table;;;src_p_4340;
+4340;core_HRC_hi;;;42;HRC;;app;production;;table;;;src_p_4340;
+52100;rho;;;7.8e-6;kg/mm³;;app;production;;table;;;src_p_52100;
+52100;E;;;210000;MPa;;app;production, cad;;table;;;src_p_52100, src_c_52100;
+52100;nu;;;0.3;-;;app;cad;;table;;;src_c_52100;
+52100;alpha;20;300;1.2e-5;1/K;;app;cad;;table;;;src_c_52100;
+52100;Rm;;;2300;MPa;;app;cad;;table;;;src_c_52100;
+52100;Rp02;;;1700;MPa;;app;cad;;table;;;src_c_52100;
+52100;C;;;1.0;%;;app;production;;table;;;src_p_52100;
+52100;Tmax;;;177;°C;;app;production;;table;;;src_p_52100;
+52100;Tmax;;;154;°C;310 °F;alt;;typical;table;;;src_nhbb;1
+52100;Tmax;;;177;°C;350 °F;alt;;typical;table;;;src_timken;40
+52100;core_HRC_lo;;;61;HRC;;app;production;;table;;;src_p_52100;
+52100;core_HRC_hi;;;61;HRC;;app;production;;table;;;src_p_52100;
+M50;rho;;;7.97e-6;kg/mm³;;app;production;;table;;;src_p_M50;
+M50;E;;;203000;MPa;;app;production;;table;;;src_p_M50;
+M50;C;;;0.8;%;;app;production;;table;;;src_p_M50;
+M50;Tmax;;;371;°C;;app;production;;table;;;src_p_M50;
+M50;Tmax;;;427;°C;800 °F;alt;;typical;table;;;src_timken;40
+M50;Tmax;;;524;°C;975 °F;alt;;typical;table;;;src_nhbb;1
+M50;core_HRC_lo;;;62;HRC;;app;production;;table;;;src_p_M50;
+M50;core_HRC_hi;;;64;HRC;;app;production;;table;;;src_p_M50;
+A357;rho;;;2.68e-6;kg/mm³;;app;production, mass;;table;;;src_p_A357, src_m_a357;
+A357;rho;;;2.685e-6;kg/mm³;0.097 lb/in³;alt;;typical;table;;;src_mil5j;3-511
+A357;E;;;72000;MPa;;app;production, cad, elastic;;table;;;src_p_A357, src_c_A357, src_e_a357;
+A357;E;;;7.171e4;MPa;10.4 Msi;alt;;design;table;;;src_mil5j;3-511
+A357;nu;;;0.33;-;;app;cad, elastic;;table;;;src_c_A357, src_e_a357;
+A357;alpha;20;150;2.15e-5;1/K;;app;cad, thermal;;table;;;src_c_A357, src_t_a357;
+A357;alpha;20;100;2.16e-5;1/K;12.0e-6 1/°F;alt;;typical;table;;;src_mil5j;3-511
+A357;k;;;138;W/(m·K);;alt;;;table;Dövme gövde kapağı;Forged housing cover;src_tp2367;
+A357;k;;25;152.3;W/(m·K);88 Btu/(h·ft·°F);app;thermal;typical;table;;;src_mil5j, src_t_a357;3-511
+A357;cp;;;900;J/(kg·K);;app;thermal;;table;;;src_t_a357;
+A357;cp;;100;963;J/(kg·K);0.23 Btu/(lb·°F);alt;;typical;table;;;src_mil5j;3-511
+A357;Rm;;;310;MPa;;app;production, cad;;table;;;src_p_A357, src_c_A357;
+A357;Rm;;;310.3;MPa;45 ksi;alt;;min;table;En az değer, dökümün işaretli bölgesi, sınıf 1;Least value, designated area of the casting, class 1;src_mil5j;3-511
+A357;Rm;;;262;MPa;38 ksi;alt;;min;table;En az değer, dökümün işaretsiz bölgesi, sınıf 10;Least value, area of the casting that is not designated, class 10;src_mil5j;3-511
+A357;Rp02;;;240;MPa;;app;production, cad;;table;;;src_p_A357, src_c_A357;
+A357;Rp02;;;241.3;MPa;35 ksi;alt;;min;table;En az değer, dökümün işaretli bölgesi, sınıf 1;Least value, designated area of the casting, class 1;src_mil5j;3-511
+A357;Rp02;;;193.1;MPa;28 ksi;alt;;min;table;En az değer, dökümün işaretsiz bölgesi, sınıf 10;Least value, area of the casting that is not designated, class 10;src_mil5j;3-511
+A357;limit;;;192;MPa;;app;elastic;;table;;;src_e_a357;
+A357;Tmax;;;150;°C;;app;production;;table;;;src_p_A357;
+16NCD13;rho;;;7.8e-6;kg/mm³;7800 kg/m³;app;;typical;table;;;src_ad_fadh;2
+16NCD13;alpha;20;100;11.3e-6;1/K;;app;;typical;table;;;src_ad_fadh;2
+16NCD13;Rm;;;1350;MPa;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_fadh;1
+16NCD13;Rp02;;;1000;MPa;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_fadh;1
+16NCD13;K1c;;;130;MPa√m;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+16NCD13;C;;;0.16;%;;app;;typical;table;;;src_ad_fadh;1
+16NCD13;T_temper;;;150;°C;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_fadh;1
+16NCD13;Tmax;;;150;°C;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+16NCD13;case_HV;;;700;HV;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_ad_fadh;1
+16NCD13;case_fatigue;;;1100;MPa;;app;;typical;table;Sertleştirilmiş numune, dönen eğilme, 20 milyon çevrim;Case-hardened specimen, rotating bending, 20 million cycles;src_ad_gkh;29
+C61;rho;;;7.972e-6;kg/mm³;0.2880 lb/in³;app;;typical;table;;;src_car_c61;2
+C61;alpha;24;93;9.54e-6;1/K;5.30e-6 1/°F;app;;typical;table;;;src_car_c61;2
+C61;alpha;24;204;9.594e-6;1/K;5.33e-6 1/°F;app;;typical;table;;;src_car_c61;2
+C61;Rm;;;1655;MPa;240 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;Rm;;204;1517;MPa;220 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;Rm;;316;1517;MPa;220 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;Rm;;;1551;MPa;225 ksi;alt;;min;table;Şartnamenin en az değeri;Least value of the specification;src_tm217121;6
+C61;Rp02;;;1551;MPa;225 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;Rp02;;204;1379;MPa;200 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;Rp02;;316;1344;MPa;195 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;Rp02;;;1434;MPa;208 ksi;alt;;min;table;Şartnamenin en az değeri;Least value of the specification;src_tm217121;6
+C61;K1c;;;142.8;MPa√m;130 ksi√in;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;4
+C61;K1c;;;153.8;MPa√m;140 ksi√in;alt;;mean;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_tm217121;6
+C61;C;;;0.15;%;;app;;typical;table;;;src_car_c61;1
+C61;T_temper;;;482;°C;900 °F;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;5
+C61;case_HRC_lo;;;60;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_tm217121;2
+C61;case_HRC_hi;;;62;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_tm217121;2
+C61;core_HRC_lo;;;47;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;3
+C61;core_HRC_hi;;;50;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c61;3
+C61;bend_mean;;;1993;MPa;289.1 ksi;app;;mean;table;Tek diş deneyi, R = 0,1;Single tooth test, R = 0.1;src_tm217121;7
+C61;bend_low;;;1607;MPa;233.1 ksi;app;;mean;table;Tek diş deneyi, R = 0,1, üç sapma aşağısı;Single tooth test, R = 0.1, three deviations below;src_tm217121;7
+C64;rho;;;7.972e-6;kg/mm³;0.2880 lb/in³;app;;typical;table;;;src_car_c64;2
+C64;alpha;24;93;9.522e-6;1/K;5.29e-6 1/°F;app;;typical;table;;;src_car_c64;2
+C64;alpha;24;204;9.324e-6;1/K;5.18e-6 1/°F;app;;typical;table;;;src_car_c64;2
+C64;Rm;;;1579;MPa;229 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c64;4
+C64;Rp02;;;1372;MPa;199 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c64;4
+C64;K1c;;;93.4;MPa√m;85 ksi√in;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c64;4
+C64;K1c;;;80.22;MPa√m;73 ksi√in;alt;;mean;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_tm217121;6
+C64;C;;;0.11;%;;app;;typical;table;;;src_car_c64;1
+C64;T_temper;;;496;°C;925 °F;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c64;5
+C64;case_HRC_lo;;;62;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_car_c64;1
+C64;case_HRC_hi;;;64;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_car_c64;1
+C64;core_HRC_lo;;;47;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c64;3
+C64;core_HRC_hi;;;50;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_c64;3
+C64;bend_mean;;;1939;MPa;281.3 ksi;app;;mean;table;Tek diş deneyi, R = 0,1;Single tooth test, R = 0.1;src_tm217121;7
+C64;bend_low;;;1538;MPa;223.0 ksi;app;;mean;table;Tek diş deneyi, R = 0,1, üç sapma aşağısı;Single tooth test, R = 0.1, three deviations below;src_tm217121;7
+CBS600;Rm;;;1276;MPa;185 ksi;app;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;160
+CBS600;Rp02;;;951.5;MPa;138 ksi;app;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;160
+CBS600;C;;;0.17;%;;app;;typical;table;;;src_cr191057;157
+CBS600;T_temper;;;316;°C;600 °F;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_cr191057;142
+CBS600;case_HRC_lo;;;58;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_cr191057;142
+CBS600;case_HRC_hi;;;59;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_cr191057;142
+CBS600;core_HRC_lo;;;39;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_cr191057;142
+CBS600;core_HRC_hi;;;41;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_cr191057;142
+CBS600;bend_mean;;;2034;MPa;295 ksi;app;;mean;table;Tek diş deneyi, hassas dövme dişli;Single tooth test, near-net forged gear;src_cr191057;154
+CBS600;bend_low;;;1737;MPa;252 ksi;app;;mean;table;Tek diş deneyi, üç sapma aşağısı;Single tooth test, three deviations below;src_cr191057;154
+CBS600;pit_L10;;;160;Mcycle;;app;;estimate;table;NASA dişli deneyi, 20 dişlide 2 arıza, tahmin;NASA gear test, 2 failures in 20 gears, estimate;src_tm81421;18
+CBS600;pit_L50;;;370;Mcycle;;app;;estimate;table;NASA dişli deneyi, 20 dişlide 2 arıza, tahmin;NASA gear test, 2 failures in 20 gears, estimate;src_tm81421;18
+X2M;case_HRC_lo;;;60;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_tm81421;17
+X2M;case_HRC_hi;;;60;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_tm81421;17
+X2M;core_HRC_lo;;;47;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_tm81421;17
+X2M;core_HRC_hi;;;47;HRC;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_tm81421;17
+X2M;pit_L10;;;38.4;Mcycle;;app;;mean;table;NASA dişli deneyi, 1,71 GPa;NASA gear test, 1.71 GPa;src_tm81421;18
+X2M;pit_L10;;;0.8;Mcycle;;alt;;mean;table;NASA dişli deneyi, 1,71 GPa;NASA gear test, 1.71 GPa;src_tm81421;18
+X2M;own_sH;;;1041;MPa;151 ksi;app;;design;table;Pratt & Whitney’nin tasarım sınırı, 10¹⁰ çevrim;Design limit of Pratt & Whitney, 10¹⁰ cycles;src_cr168114;20
+X2M;own_sF;;;413.7;MPa;60 ksi;app;;design;table;Pratt & Whitney’nin tasarım sınırı, 10¹⁰ çevrim;Design limit of Pratt & Whitney, 10¹⁰ cycles;src_cr168114;20
+P675;rho;;;7.75e-6;kg/mm³;0.2800 lb/in³;app;;typical;table;;;src_car_p675;3
+P675;E;;;2.041e5;MPa;29.6 Msi;app;;typical;table;;;src_car_p675;3
+P675;alpha;25;149;1.021e-5;1/K;5.67e-6 1/°F;app;;typical;table;;;src_car_p675;3
+P675;alpha;25;204;1.042e-5;1/K;5.79e-6 1/°F;app;;typical;table;;;src_car_p675;3
+P675;Rm;;;1276;MPa;185 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_p675;6
+P675;Rp02;;;986;MPa;143 ksi;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_p675;6
+P675;K1c;;;137.4;MPa√m;125 ksi√in;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_tm217121;6
+P675;C;;;0.07;%;;app;;typical;table;;;src_car_p675;1
+P675;T_temper;;;316;°C;600 °F;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_car_p675;6
+P675;case_HRC_lo;;;60;HRC;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_car_p675;1
+FND;rho;;;7.8e-6;kg/mm³;7800 kg/m³;app;;typical;table;;;src_ad_fnd;2
+FND;alpha;20;100;11.6e-6;1/K;;app;;typical;table;;;src_ad_fnd;2
+FND;alpha;20;300;12.4e-6;1/K;;app;;typical;table;;;src_ad_fnd;2
+FND;Rm;;;1400;MPa;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_fnd;1
+FND;Rp02;;;1120;MPa;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_fnd;1
+FND;K1c;;;120;MPa√m;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+FND;C;;;0.15;%;;app;;typical;table;;;src_ad_fnd;1
+FND;T_temper;;;300;°C;;app;;typical;table;Parçanın içi (çekirdek), sementasyon çevriminden geçmiş;Inside of the part (the core), after the carburizing cycle;src_ad_fnd;1
+FND;Tmax;;;250;°C;;app;;typical;table;Üreticinin karşılaştırma tablosu;Comparison table of the maker;src_ad_gkh;29
+FND;case_HV;;;700;HV;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_ad_fnd;1
+FND;case_fatigue;;;1093;MPa;;app;;typical;table;Sertleştirilmiş numune, dönen eğilme, 20 milyon çevrim;Case-hardened specimen, rotating bending, 20 million cycles;src_ad_gkh;29
+GKP;rho;;;7.8e-6;kg/mm³;7800 kg/m³;app;;typical;table;;;src_ad_gkp;2
+GKP;alpha;20;100;11.8e-6;1/K;;app;;typical;table;;;src_ad_gkp;2
+GKP;Rm;;;1430;MPa;;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_ad_gkp;1
+GKP;Rp02;;;1280;MPa;;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_ad_gkp;1
+GKP;C;;;0.30;%;;app;;typical;table;;;src_ad_gkp;1
+GKP;T_temper;;;600;°C;;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_ad_gkp;1
+GKP;case_HV;;;850;HV;;app;;typical;table;Sertleştirilmiş yüzey;Hardened surface;src_ad_gkp;2
+N135;Rm;;;860;MPa;;app;;typical;table;Kesit 38–76 mm;Section 38–76 mm;src_car_n135;2
+N135;Rm;;;930;MPa;;alt;;typical;table;Kesit 38 mm’ye kadar;Section up to 38 mm;src_car_n135;2
+N135;Rp02;;;620;MPa;;app;;typical;table;Kesit 38–76 mm;Section 38–76 mm;src_car_n135;2
+N135;Rp02;;;690;MPa;;alt;;typical;table;Kesit 38 mm’ye kadar;Section up to 38 mm;src_car_n135;2
+N135;C;;;0.40;%;;app;;typical;table;;;src_car_n135;1
+N135;T_temper;;;649;°C;1200 °F;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_car_n135;2
+N135;core_HRC_lo;;;33;HRC;;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_cr179625;5.8-3
+N135;core_HRC_hi;;;37;HRC;;app;;typical;table;Parçanın içi, nitrürlemeden önceki ıslah hâli;Inside of the part, quenched and tempered before nitriding;src_cr179625;5.8-3
+S132;case_HRC_lo;;;60;HRC;;app;;min;table;Sertleştirilmiş yüzey;Hardened surface;src_cr179625;5.8-2
+S132;core_HRC_lo;;;36;HRC;;app;;typical;table;AGBT halka dişlisinin ıslah sertliği;Hardness of the core of the AGBT ring gear;src_cr179625;5.8-2
+S132;core_HRC_lo;;;40;HRC;;alt;;typical;table;AGBT milinin ıslah sertliği;Hardness of the core of the AGBT shaft;src_cr179625;5.8-3
+S132;core_HRC_hi;;;40;HRC;;app;;typical;table;AGBT halka dişlisinin ıslah sertliği;Hardness of the core of the AGBT ring gear;src_cr179625;5.8-2
+S132;core_HRC_hi;;;45;HRC;;alt;;typical;table;AGBT milinin ıslah sertliği;Hardness of the core of the AGBT shaft;src_cr179625;5.8-3
+M300;Rm;;;2103;MPa;305 ksi;app;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;160
+M300;Rp02;;;2041;MPa;296 ksi;app;;mean;table;Ortalama, 5 deney;Mean of 5 tests;src_cr191057;160
+M300;C;;;0.01;%;;app;;typical;table;;;src_cr191057;157
+M300;T_temper;;;482;°C;900 °F;app;;typical;table;;;src_cr191057;142
+M300;core_HRC_lo;;;53;HRC;;app;;typical;table;;;src_cr191057;142
+M300;core_HRC_hi;;;54;HRC;;app;;typical;table;;;src_cr191057;142
+M300;bend_mean;;;1475;MPa;214 ksi;app;;mean;table;Tek diş deneyi, hassas dövme dişli;Single tooth test, near-net forged gear;src_cr191057;154
+M300;bend_low;;;1138;MPa;165 ksi;app;;mean;table;Tek diş deneyi, üç sapma aşağısı;Single tooth test, three deviations below;src_cr191057;154
+300M;rho;;;7.833e-6;kg/mm³;0.283 lb/in³;app;;typical;table;;;src_car_300m;1
+300M;E;;;1.999e5;MPa;29.0 Msi;app;;design;table;;;src_mil5j;2-22
+300M;nu;;;0.32;-;;app;;design;table;;;src_mil5j;2-22
+300M;alpha;-18;93;11.34e-6;1/K;;app;;typical;table;;;src_car_300m;1
+300M;k;;;37.49;W/(m·K);;app;;typical;table;;;src_car_300m;1
+300M;cp;;;448;J/(kg·K);;app;;typical;table;;;src_car_300m;1
+300M;Rm;;;1931;MPa;280 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;2-22
+300M;Rm;;;1986;MPa;;alt;;typical;table;Tipik değer;Typical value;src_car_300m;2
+300M;Rp02;;;1586;MPa;230 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;2-22
+300M;Rp02;;;1669;MPa;;alt;;typical;table;Tipik değer;Typical value;src_car_300m;2
+300M;fatigue;;;634.3;MPa;92.0 ksi;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim, eğrinin denklemi;Smooth specimen, 10 million cycles, equation of the curve;src_mil5j;2-60
+300M;K1c;;;66;MPa√m;;app;;typical;table;Tipik değer;Typical value;src_car_300m;2
+300M;C;;;0.42;%;;app;;typical;table;;;src_car_300m;1
+300M;T_temper;;;302;°C;575 °F;app;;typical;table;;;src_car_300m;2
+300M;core_HRC_lo;;;52;HRC;;app;;typical;table;;;src_cr195479;43
+300M;core_HRC_hi;;;55;HRC;;app;;typical;table;;;src_cr195479;43
+4130;rho;;;7.833e-6;kg/mm³;0.283 lb/in³;app;;typical;table;;;src_mil5j;2-24
+4130;E;;;1.999e5;MPa;29.0 Msi;app;;design;table;;;src_mil5j;2-24
+4130;nu;;;0.32;-;;app;;design;table;;;src_mil5j;2-24
+4130;alpha;21;93;1.233e-5;1/K;6.85e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-26
+4130;k;;93;42.4;W/(m·K);24.5 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-26
+4130;Rm;;;620.5;MPa;90 ksi;app;;design;table;Normalize edilmiş, 4,8 mm’den kalın;Normalized, thicker than 4.8 mm;src_mil5j;2-24
+4130;Rp02;;;482.6;MPa;70 ksi;app;;design;table;Normalize edilmiş, 4,8 mm’den kalın;Normalized, thicker than 4.8 mm;src_mil5j;2-24
+AERMET;rho;;;7.889e-6;kg/mm³;0.285 lb/in³;app;;typical;table;;;src_mil5j;2-108
+AERMET;E;;;1.931e5;MPa;28.0 Msi;app;;design;table;;;src_mil5j;2-108
+AERMET;nu;;;0.305;-;;app;;design;table;;;src_mil5j;2-108
+AERMET;Rm;;;1896;MPa;275 ksi;app;;design;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;2-108
+AERMET;Rp02;;;1620;MPa;235 ksi;app;;design;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;2-108
+AERMET;K1c;;;133;MPa√m;121 ksi√in;app;;mean;table;Tipik değer;Typical value;src_mil5j;2-4
+AERMET;K1c;;;109.9;MPa√m;100 ksi√in;alt;;typical;table;Tipik değer;Typical value;src_tm217121;6
+TI64;rho;;;4.429e-6;kg/mm³;0.160 lb/in³;app;;typical;table;;;src_mil5j;5-58
+TI64;E;;;1.165e5;MPa;16.9 Msi;app;;design;table;;;src_mil5j;5-58
+TI64;nu;;;0.31;-;;app;;design;table;;;src_mil5j;5-58
+TI64;alpha;21;93;9e-6;1/K;5.0e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;5-60
+TI64;alpha;21;149;9.18e-6;1/K;5.1e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;5-60
+TI64;k;;93;7.615;W/(m·K);4.4 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;5-60
+TI64;k;;149;8.134;W/(m·K);4.7 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;5-60
+TI64;cp;;93;565.2;J/(kg·K);0.135 Btu/(lb·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;5-60
+TI64;Rm;;;896.3;MPa;130 ksi;app;;min;table;En az değer, dövme, 50–150 mm;Least value, forging, 50–150 mm;src_mil5j;5-58
+TI64;Rm;;;930.8;MPa;135 ksi;alt;;min;table;En az değer, dövme, 50 mm’ye kadar;Least value, forging, up to 50 mm;src_mil5j;5-58
+TI64;Rp02;;;827.4;MPa;120 ksi;app;;min;table;En az değer, dövme, 50–150 mm;Least value, forging, 50–150 mm;src_mil5j;5-58
+TI64;Rp02;;;861.8;MPa;125 ksi;alt;;min;table;En az değer, dövme, 50 mm’ye kadar;Least value, forging, up to 50 mm;src_mil5j;5-58
+TI64;fatigue;;;282.7;MPa;41.0 ksi;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim, eğrinin denklemi;Smooth specimen, 10 million cycles, equation of the curve;src_mil5j;5-67
+TI64;fatigue_start;;;323.4;MPa;46.9 ksi;app;;typical;computed;Pürüzsüz numunede sıfırdan yüke giden 50 bin çevrim için eğrinin denkleminden hesaplandı;Smooth specimen, from zero to the load, 50 thousand cycles, equation of the curve;src_mil5j;5-67
+TI64;mean_slope;;;0.163;–;41.0, 29.6 ksi;app;;typical;computed;10 milyon çevrimde ortalama gerilmenin 0 ve 483 MPa olduğu iki değerden hesaplandı;10 million cycles: between a mean stress of 0 and of 483 MPa;src_mil5j;5-67
+TI64;fretting;;;109;MPa;35 ksi;app;;typical;table;Tavlanmış, bilye püskürtülmemiş, R = 0,1, 21 MPa yüzey basıncı, 5 milyon çevrimde kırılmadı;Annealed, not shot peened, R = 0.1, contact pressure 21 MPa, no failure in 5 million cycles;src_hoeppner;16
+TI64;fretting_start;;;217;MPa;70 ksi;app;;typical;table;Aynı deney, en kısa ömür 58 300 çevrim;The same test, the shortest life 58 300 cycles;src_hoeppner;16
+TI64;fretting_cured;;;155;MPa;40 ksi, 40 %;app;;typical;computed;Bilye püskürtülmüş numune 10 milyon çevrim boyunca kendi üstünde sürtünür. Kayma aşınmasının aldığı yüzde 40 düşüldü, değer R = 0,1 için çevrildi;Shot peened specimen rubbing on itself, 10 million cycles. Less the 40 percent that wear by sliding took, converted to R = 0.1;src_betts;AFML-TR-71-212
+TI64;fatigue_left;;20;1;–;;app;;typical;computed;Delikli numune, 10 milyon çevrim;Specimen with a hole, 10 million cycles;src_mil5j;5-70
+TI64;fatigue_left;;204;0.93;–;400 °F;app;;typical;computed;Delikli numune, 10 milyon çevrim;Specimen with a hole, 10 million cycles;src_mil5j;5-71
+TI64;K1c;;;65.93;MPa√m;60 ksi√in;app;;mean;table;Tipik değer;Typical value;src_mil5j;5-4
+TI64;K1c;;;41.76;MPa√m;38 ksi√in;alt;;min;table;Raporun başvuru değeri;Reference value of the report;src_mil5j;5-4
+TI64;Tmax;;;260;°C;500 °F;app;;typical;table;Bağlantı elemanı olarak;As a fastener;src_rp1228;2
+155PH;rho;;;7.833e-6;kg/mm³;0.283 lb/in³;app;;typical;table;;;src_mil5j;2-169
+155PH;E;;;1.965e5;MPa;28.5 Msi;app;;design;table;;;src_mil5j;2-169
+155PH;nu;;;0.27;-;;app;;design;table;;;src_mil5j;2-169
+155PH;alpha;21;93;1.125e-5;1/K;6.25e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-172
+155PH;k;;149;17.91;W/(m·K);10.35 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-172
+155PH;Rm;;;1069;MPa;155 ksi;app;;min;table;H1025 hâli, en az değer;Condition H1025, least value;src_mil5j;2-169
+155PH;Rp02;;;999.7;MPa;145 ksi;app;;min;table;H1025 hâli, en az değer;Condition H1025, least value;src_mil5j;2-169
+174PH;rho;;;7.833e-6;kg/mm³;0.283 lb/in³;app;;typical;table;;;src_mil5j;2-199
+174PH;E;;;1.965e5;MPa;28.5 Msi;app;;design;table;;;src_mil5j;2-199
+174PH;nu;;;0.27;-;;app;;design;table;;;src_mil5j;2-199
+174PH;alpha;21;93;1.134e-5;1/K;6.3e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-201
+174PH;k;;93;17.31;W/(m·K);10.0 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;2-201
+174PH;Rm;;;1069;MPa;155 ksi;app;;min;table;H1025 hâli, en az değer;Condition H1025, least value;src_mil5j;2-199
+174PH;Rp02;;;999.7;MPa;145 ksi;app;;min;table;H1025 hâli, en az değer;Condition H1025, least value;src_mil5j;2-199
+174PH;fatigue;;;615;MPa;89.2 ksi;app;;typical;computed;Pürüzsüz numune, H900 hâli, 10 milyon çevrim;Smooth specimen, condition H900, 10 million cycles;src_mil5j;2-204
+174PH;Tmax;;;316;°C;600 °F;app;;typical;table;Bağlantı elemanı olarak;As a fastener;src_rp1228;2
+BG42;Tmax;;;482;°C;;app;;typical;table;;;src_timken;41
+BG42;Tmax;;;510;°C;950 °F;alt;;typical;table;;;src_nhbb;1
+BG42;core_HRC_lo;;;61;HRC;;app;;typical;table;;;src_nhbb;1
+BG42;core_HRC_hi;;;65;HRC;;app;;typical;table;;;src_nhbb;1
+C30;T_temper;;;475;°C;;app;;typical;table;;;src_ete_c30;2
+C30;Tmax;;;454;°C;850 °F;app;;typical;table;;;src_nhbb;1
+C30;core_HRC_lo;;;58;HRC;;app;;typical;table;;;src_ete_c30;2
+C30;core_HRC_hi;;;60;HRC;;app;;typical;table;;;src_ete_c30;2
+XD15;rho;;;7.7e-6;kg/mm³;7700 kg/m³;app;;typical;table;;;src_ad_xd15;2
+XD15;alpha;20;100;10.40e-6;1/K;;app;;typical;table;;;src_ad_xd15;2
+XD15;alpha;20;200;10.55e-6;1/K;;app;;typical;table;;;src_ad_xd15;2
+XD15;C;;;0.42;%;;app;;typical;table;;;src_ad_xd15;1
+XD15;T_temper;;;180;°C;;app;;typical;table;;;src_ad_xd15;1
+XD15;core_HRC_lo;;;59;HRC;;app;;typical;table;;;src_ad_xd15;1
+XD15;core_HRC_hi;;;59;HRC;;app;;typical;table;;;src_ad_xd15;1
+SI3N4;rho;;;3.211e-6;kg/mm³;0.116 lb/in³;app;;typical;table;;;src_cr191079;41
+SI3N4;E;;;322000;MPa;322 GPa;app;;typical;graph;Grafikten okundu;Read off a graph;src_ornl;36
+SI3N4;E;;;308000;MPa;308 GPa;alt;;typical;graph;Grafikten okundu;Read off a graph;src_ornl;36
+SI3N4;nu;;;0.272;-;;app;;typical;graph;Grafikten okundu;Read off a graph;src_ornl;36
+SIFEBR;Tmax;;;260;°C;;app;;typical;table;Kafes olarak;As a cage;src_timken;15
+BRASS;Tmax;;;190;°C;;app;;typical;table;Kafes olarak;As a cage;src_timken;15
+C937;rho;;;8.86e-6;kg/mm³;8860 kg/m³;app;;typical;table;;;src_concast;1
+C937;E;;;75800;MPa;;app;;typical;table;;;src_concast;1
+C937;alpha;20;200;17.8e-6;1/K;;app;;typical;table;;;src_concast;1
+C937;k;;;46.9;W/(m·K);;app;;typical;table;;;src_concast;1
+C937;cp;;;377.1;J/(kg·K);;app;;typical;table;;;src_concast;1
+C937;Rm;;;241;MPa;;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_concast;1
+C937;Rp02;;;138;MPa;;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_concast;1
+C355;rho;;;2.713e-6;kg/mm³;0.098 lb/in³;app;;typical;table;;;src_mil5j;3-502
+C355;E;;;6.964e4;MPa;10.1 Msi;app;;design;table;;;src_mil5j;3-502
+C355;nu;;;0.33;-;;app;;design;table;;;src_mil5j;3-502
+C355;alpha;20;100;2.232e-5;1/K;12.4e-6 1/°F;app;;typical;table;;;src_mil5j;3-502
+C355;k;;25;152.3;W/(m·K);88 Btu/(h·ft·°F);app;;typical;table;;;src_mil5j;3-502
+C355;cp;;100;963;J/(kg·K);0.23 Btu/(lb·°F);app;;typical;table;;;src_mil5j;3-502
+C355;Rm;;;262;MPa;38 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_cr191057;181
+C355;Rm;;;284.8;MPa;41.3 ksi;alt;;mean;table;Ortalama, 24 deney;Mean of 24 tests;src_cr191057;180
+C355;Rp02;;;241.3;MPa;35 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_cr191057;181
+C355;Rp02;;;242;MPa;35.1 ksi;alt;;mean;table;Ortalama, 24 deney;Mean of 24 tests;src_cr191057;180
+C355;K1c;;;19.34;MPa√m;17.6 ksi√in;app;;mean;table;;;src_cr191057;168
+C355;Tmax;;;204;°C;400 °F;app;;typical;table;;;src_cr191057;181
+A356;rho;;;2.685e-6;kg/mm³;0.097 lb/in³;app;;typical;table;;;src_mil5j;3-508
+A356;E;;;7.171e4;MPa;10.4 Msi;app;;design;table;;;src_mil5j;3-508
+A356;nu;;;0.33;-;;app;;design;table;;;src_mil5j;3-508
+A356;alpha;21;100;2.151e-5;1/K;11.95e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;3-505
+A356;alpha;21;149;2.205e-5;1/K;12.25e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;3-505
+A356;k;;25;152.3;W/(m·K);88 Btu/(h·ft·°F);app;;typical;table;;;src_mil5j;3-508
+A356;cp;;100;963;J/(kg·K);0.23 Btu/(lb·°F);app;;typical;table;;;src_mil5j;3-508
+A356;Rm;;;220.6;MPa;32 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;3-508
+A356;Rp02;;;151.7;MPa;22 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;3-508
+ZE41;rho;;;1.84e-6;kg/mm³;1840 kg/m³;app;;typical;table;;;src_lux_ze41;2
+ZE41;rho;;;1.816e-6;kg/mm³;0.0656 lb/in³;alt;;typical;table;;;src_mil5j;4-49
+ZE41;E;;;44100;MPa;44.1 GPa;app;;typical;table;;;src_lux_ze41;2
+ZE41;E;;;4.482e4;MPa;6.5 Msi;alt;;design;table;;;src_mil5j;4-49
+ZE41;nu;;;0.35;-;;app;;typical;table;;;src_lux_ze41;2
+ZE41;alpha;;;27.1e-6;1/K;;app;;typical;table;;;src_lux_ze41;2
+ZE41;alpha;20;100;2.79e-5;1/K;15.5e-6 1/°F;alt;;typical;table;;;src_mil5j;4-49
+ZE41;k;;;109;W/(m·K);;app;;typical;table;;;src_lux_ze41;2
+ZE41;k;;93;126.3;W/(m·K);73 Btu/(h·ft·°F);alt;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;4-50
+ZE41;cp;;;960;J/(kg·K);;app;;typical;table;;;src_lux_ze41;2
+ZE41;Rm;;;179.3;MPa;26 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;4-49
+ZE41;Rm;;;200;MPa;;alt;;min;table;Şartnamenin en az değeri;Least value of the specification;src_lux_ze41;2
+ZE41;Rm;;;220.6;MPa;32.0 ksi;alt;;mean;table;Ortalama, 24 deney;Mean of 24 tests;src_cr191057;180
+ZE41;Rp02;;;120.7;MPa;17.5 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;4-49
+ZE41;Rp02;;;135;MPa;;alt;;min;table;Şartnamenin en az değeri;Least value of the specification;src_lux_ze41;2
+ZE41;Rp02;;;144.8;MPa;21.0 ksi;alt;;mean;table;Ortalama, 24 deney;Mean of 24 tests;src_cr191057;180
+ZE41;K1c;;;13.52;MPa√m;12.3 ksi√in;app;;mean;table;;;src_cr191057;168
+ZE41;K1c;;;15.1;MPa√m;;alt;;typical;table;;;src_lux_ze41;2
+ZE41;Tmax;;;150;°C;;app;;typical;table;;;src_lux_ze41;1
+ZE41;Tmax;;;160;°C;320 °F;alt;;typical;table;;;src_cr191057;181
+WE43;rho;;;1.84e-6;kg/mm³;1840 kg/m³;app;;typical;table;;;src_lux_we43;1
+WE43;E;;;45000;MPa;45.0 GPa;app;;typical;table;;;src_lux_we43;1
+WE43;nu;;;0.27;-;;app;;typical;table;;;src_lux_we43;1
+WE43;alpha;;;26.7e-6;1/K;;app;;typical;table;;;src_lux_we43;1
+WE43;k;;;51;W/(m·K);;app;;typical;table;;;src_lux_we43;1
+WE43;cp;;;966;J/(kg·K);;app;;typical;table;;;src_lux_we43;1
+WE43;Rm;;;220;MPa;;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_lux_we43;1
+WE43;Rm;;;275.1;MPa;39.9 ksi;alt;;mean;table;Ortalama, 24 deney;Mean of 24 tests;src_cr191057;180
+WE43;Rp02;;;172;MPa;;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_lux_we43;1
+WE43;Rp02;;;184.1;MPa;26.7 ksi;alt;;mean;table;Ortalama, 24 deney;Mean of 24 tests;src_cr191057;180
+WE43;K1c;;;16.04;MPa√m;14.6 ksi√in;app;;mean;table;Numune ince kaldı, değer yaklaşıktır;The specimen was too thin, the value is approximate;src_cr191057;168
+WE43;Tmax;;;250;°C;;app;;typical;table;Uzun süreli kullanım;Long exposure;src_lux_we43;1
+WE43;Tmax;;;300;°C;;alt;;typical;table;Kısa süreli kullanım;Short exposure;src_lux_we43;1
+EV31;rho;;;1.82e-6;kg/mm³;1820 kg/m³;app;;typical;table;;;src_lux_ev31;1
+EV31;E;;;44800;MPa;44.8 GPa;app;;typical;table;;;src_lux_ev31;1
+EV31;nu;;;0.27;-;;app;;typical;table;;;src_lux_ev31;1
+EV31;alpha;;;26.3e-6;1/K;;app;;typical;table;;;src_lux_ev31;1
+EV31;k;;;116;W/(m·K);;app;;typical;table;;;src_lux_ev31;1
+EV31;cp;;;1086;J/(kg·K);;app;;typical;table;;;src_lux_ev31;1
+EV31;Rm;;;248;MPa;;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_lux_ev31;1
+EV31;Rm;;;280;MPa;;alt;;typical;table;Tipik değer;Typical value;src_lux_ev31;2
+EV31;Rp02;;;145;MPa;;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_lux_ev31;1
+EV31;Rp02;;;170;MPa;;alt;;typical;table;Tipik değer;Typical value;src_lux_ev31;2
+EV31;K1c;;;15.5;MPa√m;;app;;typical;table;;;src_lux_ev31;2
+EV31;Tmax;;;200;°C;;app;;typical;table;;;src_lux_ev31;1
+AZ91;rho;;;1.805e-6;kg/mm³;0.0652 lb/in³;app;;typical;table;;;src_mil5j;4-31
+AZ91;E;;;4.482e4;MPa;6.5 Msi;app;;design;table;;;src_mil5j;4-31
+AZ91;nu;;;0.35;-;;app;;design;table;;;src_mil5j;4-31
+AZ91;alpha;18;100;2.52e-5;1/K;14e-6 1/°F;app;;typical;table;;;src_mil5j;4-31
+AZ91;k;;100;70.96;W/(m·K);41 Btu/(h·ft·°F);app;;typical;table;;;src_mil5j;4-31
+AZ91;Rm;;;117.2;MPa;17 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;4-31
+AZ91;Rp02;;;82.74;MPa;12 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;4-31
+AZ92;rho;;;1.824e-6;kg/mm³;0.0659 lb/in³;app;;typical;table;;;src_mil5j;4-34
+AZ92;E;;;4.482e4;MPa;6.5 Msi;app;;design;table;;;src_mil5j;4-34
+AZ92;nu;;;0.35;-;;app;;design;table;;;src_mil5j;4-34
+AZ92;Rm;;;117.2;MPa;17 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;4-34
+AZ92;Rp02;;;93.08;MPa;13.5 ksi;app;;min;table;En az değer, dökümün her yeri;Least value, any area of the casting;src_mil5j;4-34
+6061;rho;;;2.70e-6;kg/mm³;;app;mass;;table;;;src_m_al6061;
+6061;rho;;;2.713e-6;kg/mm³;0.098 lb/in³;alt;;typical;table;;;src_mil5j;3-269
+6061;E;;;6.826e4;MPa;9.9 Msi;alt;;design;table;;;src_mil5j;3-269
+6061;nu;;;0.33;-;;app;;design;table;;;src_mil5j;3-269
+6061;alpha;21;93;2.34e-5;1/K;13.0e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;3-273
+6061;alpha;21;149;2.385e-5;1/K;13.25e-6 1/°F;app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;3-273
+6061;k;;93;161;W/(m·K);93 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;3-273
+6061;Rm;;;289.6;MPa;42 ksi;alt;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;3-269
+6061;Rp02;;;241.3;MPa;35 ksi;alt;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;3-269
+6061;fatigue;;;109.6;MPa;15.9 ksi;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim, eğrinin denklemi;Smooth specimen, 10 million cycles, equation of the curve;src_mil5j;3-289
+6061;E;;;68900;MPa;;app;cad;;table;;;src_c_6061;
+6061;alpha;20;100;2.36e-5;1/K;;app;cad;;table;;;src_c_6061;
+6061;Rm;;;310;MPa;;app;cad;;table;;;src_c_6061;
+6061;Rp02;;;276;MPa;;app;cad;;table;;;src_c_6061;
+5052;rho;;;2.685e-6;kg/mm³;0.097 lb/in³;app;;typical;table;;;src_mil5j;3-220
+5052;E;;;6.964e4;MPa;10.1 Msi;app;;design;table;;;src_mil5j;3-220
+5052;nu;;;0.33;-;;app;;design;table;;;src_mil5j;3-220
+5052;Rm;;;213.7;MPa;31 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;3-220
+5052;Rp02;;;158.6;MPa;23 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;3-220
+7075;rho;;;2.796e-6;kg/mm³;0.101 lb/in³;app;;typical;table;;;src_mil5j;3-382
+7075;E;;;6.895e4;MPa;10.0 Msi;app;;design;table;;;src_mil5j;3-382
+7075;nu;;;0.33;-;;app;;design;table;;;src_mil5j;3-382
+7075;Rm;;;441.3;MPa;64 ksi;app;;design;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;3-382
+7075;Rp02;;;379.2;MPa;55 ksi;app;;design;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;3-382
+A286;rho;;;7.944e-6;kg/mm³;0.287 lb/in³;app;;typical;table;;;src_mil5j;6-6
+A286;E;;;2.006e5;MPa;29.1 Msi;app;;design;table;;;src_mil5j;6-6
+A286;nu;;;0.31;-;;app;;design;table;;;src_mil5j;6-6
+A286;alpha;21;93;1.651e-5;1/K;9.17e-6 1/°F;app;;typical;table;;;src_car_a286;2
+A286;k;;150;15.03;W/(m·K);104.2 Btu·in/(h·ft²·°F);app;;typical;table;;;src_car_a286;2
+A286;cp;;;460.5;J/(kg·K);0.1100 Btu/(lb·°F);app;;typical;table;;;src_car_a286;2
+A286;Rm;;;896.3;MPa;130 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;6-6
+A286;Rm;;;1103;MPa;160 ksi;alt;;typical;table;Bağlantı elemanı olarak;As a fastener;src_rp1228;5
+A286;Rp02;;;586.1;MPa;85 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;6-6
+A286;Tmax;;;649;°C;1200 °F;app;;typical;table;Bağlantı elemanı olarak;As a fastener;src_rp1228;2
+718;rho;;;8.221e-6;kg/mm³;0.297 lb/in³;app;;typical;table;;;src_mil5j;6-53
+718;E;;;2.027e5;MPa;29.4 Msi;app;;design;table;;;src_mil5j;6-53
+718;nu;;;0.29;-;;app;;design;table;;;src_mil5j;6-53
+718;alpha;25;93;12.8e-6;1/K;;app;;typical;table;;;src_car_718;2
+718;alpha;25;204;13.5e-6;1/K;;app;;typical;table;;;src_car_718;2
+718;k;;93;12.72;W/(m·K);7.35 Btu/(h·ft·°F);app;;typical;graph;Grafikten okundu;Read off a graph;src_mil5j;6-51
+718;Rm;;;1276;MPa;185 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;6-53
+718;Rm;;;1517;MPa;220 ksi;alt;;typical;table;Dövülmüş saplamanın hâli;Condition of the bolt;src_cr179625;5.2-5
+718;Rp02;;;1034;MPa;150 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;6-53
+718;Rp02;;;1310;MPa;190 ksi;alt;;typical;table;Dövülmüş saplamanın hâli;Condition of the bolt;src_cr179625;5.2-5
+718;fatigue;;;459.9;MPa;66.7 ksi;app;;typical;computed;Pürüzsüz numune, 10 milyon çevrim, eğrinin denklemi;Smooth specimen, 10 million cycles, equation of the curve;src_mil5j;6-72
+718;Tmax;;;482;°C;900 °F;app;;typical;table;Bağlantı elemanı olarak;As a fastener;src_rp1228;2
+MP35N;rho;;;8.415e-6;kg/mm³;0.304 lb/in³;app;;typical;table;;;src_mil5j;7-22
+MP35N;E;;;2.344e5;MPa;34.0 Msi;app;;design;table;;;src_mil5j;7-22
+MP35N;Rm;;;1793;MPa;260 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;7-22
+MP35N;Rp02;;;1586;MPa;230 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;7-22
+WASP;rho;;;8.249e-6;kg/mm³;0.298 lb/in³;app;;typical;table;;;src_mil5j;6-91
+WASP;E;;;2.11e5;MPa;30.6 Msi;app;;design;table;;;src_mil5j;6-91
+WASP;Rm;;;1207;MPa;175 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;6-91
+WASP;Rp02;;;827.4;MPa;120 ksi;app;;min;table;Şartnamenin en az değeri;Least value of the specification;src_mil5j;6-91
+321;rho;;;8.027e-6;kg/mm³;;app;mass;;table;;;src_m_stainless;
+321;rho;;;7.872e-6;kg/mm³;0.2844 lb/in³;alt;;typical;table;;;src_car_321;1
+321;alpha;0;649;1.872e-5;1/K;10.4e-6 1/°F;app;;typical;table;;;src_car_321;1
+321;E;;;193000;MPa;;app;cad;;table;;;src_c_321;
+321;alpha;0;100;1.66e-5;1/K;;app;cad;;table;;;src_c_321;
+321;Rm;;;515;MPa;;app;cad;;table;;;src_c_321;
+321;Rp02;;;205;MPa;;app;cad;;table;;;src_c_321;
+304;rho;;;8.0e-6;kg/mm³;8000 kg/m³;app;mass;typical;table;;;src_c_304;
+304;E;;;193000;MPa;193 GPa;app;cad;typical;table;;;src_c_304;
+304;alpha;0;100;1.72e-5;1/K;;app;cad;typical;table;;;src_c_304;
+304;Rm;;;515;MPa;;app;cad;min;table;;;src_c_304;
+304;Rp02;;;205;MPa;;app;cad;min;table;;;src_c_304;
+304;k;;100;16.2;W/(m·K);;app;;typical;table;;;src_c_304;
+304;cp;0;100;500;J/(kg·K);;app;;typical;table;;;src_c_304;
+347;rho;;;7.889e-6;kg/mm³;0.2850 lb/in³;app;;typical;table;;;src_car_347;1
+347;E;;;1.931e5;MPa;28.0 Msi;app;;typical;table;;;src_car_347;2
+347;alpha;0;649;1.872e-5;1/K;10.4e-6 1/°F;app;;typical;table;;;src_car_347;2
+FKM;Tmax;;;204;°C;;app;;typical;table;;;src_parker;2-5
+FKM;Tmin;;;-26;°C;;app;;typical;table;;;src_parker;2-5
+HNBR;Tmax;;;150;°C;;app;;typical;table;;;src_parker;2-5
+HNBR;Tmin;;;-48;°C;;app;;typical;table;;;src_parker;2-5
+carb_steel;rho;;;7.85e-6;kg/mm³;;app;mass;;table;;;src_m_carb_steel;
+carb_steel;E;;;205000;MPa;;app;elastic;;table;;;src_e_carb_steel;
+carb_steel;nu;;;0.29;-;;app;elastic;;table;;;src_e_carb_steel;
+carb_steel;alpha;;;11.9e-6;1/K;;app;thermal;;table;;;src_t_carb_steel;
+carb_steel;k;;;38;W/(m·K);;app;thermal;;table;;;src_t_carb_steel;
+carb_steel;cp;;;460;J/(kg·K);;app;thermal;;table;;;src_t_carb_steel;
+nitr_steel;rho;;;7.85e-6;kg/mm³;;app;mass;;table;;;src_m_nitr_steel;
+nitr_steel;E;;;205000;MPa;;app;elastic;;table;;;src_e_nitr_steel;
+nitr_steel;nu;;;0.29;-;;app;elastic;;table;;;src_e_nitr_steel;
+nitr_steel;alpha;;;12.3e-6;1/K;;app;thermal;;table;;;src_t_nitr_steel;
+nitr_steel;k;;;38;W/(m·K);;app;thermal;;table;;;src_t_nitr_steel;
+nitr_steel;cp;;;460;J/(kg·K);;app;thermal;;table;;;src_t_nitr_steel;
+bearing_steel;rho;;;7.85e-6;kg/mm³;;app;mass;;table;;;src_m_bearing_steel;
+bearing_steel;E;;;208000;MPa;;app;elastic;;table;;;src_e_bearing_steel;
+bearing_steel;nu;;;0.3;-;;app;elastic;;table;;;src_e_bearing_steel;
+bearing_steel;alpha;;;11.7e-6;1/K;;app;thermal;;table;;;src_t_bearing_steel;
+bearing_steel;k;;;45;W/(m·K);;app;thermal;;table;;;src_t_bearing_steel;
+bearing_steel;cp;;;460;J/(kg·K);;app;thermal;;table;;;src_t_bearing_steel;

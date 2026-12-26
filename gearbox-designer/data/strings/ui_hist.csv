@@ -1,0 +1,20 @@
+id;tr;en
+ui_hist_intro;Son 50 hesap burada, en yenisi en üstte. Girdiler ve özetler bu bilgisayarda saklanır. Bu oturumda yaptığın bir hesabın sonucu hemen açılır. Daha eski bir hesabı açarsan uygulama onu yeniden hesaplar. Düzenin yanındaki “otomatik” sözü düzeni uygulamanın, “elle” sözü senin seçtiğini gösterir. N, planet sayısıdır.;Your last 50 calculations are here, the newest at the top. Their inputs and summaries are stored on this computer. A result from this session opens at once. If you open an older one, the app calculates it again. Beside the arrangement, “automatic” means that the app chose it, and “manual” means that you did. N is the number of planets.
+ui_hist_col_no;No.;No.
+ui_hist_col_time;Zaman;Time
+ui_hist_col_inputs;Girdiler (güç · devirler · oran);Inputs (power · speeds · ratio)
+ui_hist_col_arch;Düzen;Arrangement
+ui_hist_col_teeth;Diş sayıları;Tooth counts
+ui_hist_col_n;N;N
+ui_hist_col_mass;Kütle [kg];Mass [kg]
+ui_hist_col_state;Durum;State
+ui_hist_load;Girdileri yükle;Load the inputs
+ui_hist_show;Sonucu göster;Show the result
+ui_hist_delete;Sil;Delete
+ui_hist_clear;Geçmişi temizle;Clear the history
+ui_hist_ok;Tasarım bulundu;Design found
+ui_hist_failed;Tasarım bulunamadı;No design found
+ui_hist_forced;senin seçimin;your choice
+ui_hist_auto;otomatik;automatic
+ui_hist_flat;%s kW (%%%s kısılmış);%s kW (reduced by %s%%)
+ui_hist_note_input;Geçmişteki hesabın “%s” girdisi bu sürümde yok. Uygulama onu atladı.;The input “%s” of the earlier calculation is not in this version. The app left it out.

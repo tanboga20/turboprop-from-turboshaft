@@ -1,0 +1,70 @@
+id;tr;en
+cad_part_pinion;Pinyon;Pinion
+cad_part_gear;Çark;Gear
+cad_part_sun;Güneş dişli;Sun gear
+cad_part_planet;Planet dişli;Planet gear
+cad_part_planet_pin;Planet pimi;Planet pin
+cad_part_planet_rollers;Planet makaraları;Planet rollers
+cad_part_ring;Halka dişli;Ring gear
+cad_part_carrier;Planet taşıyıcı;Planet carrier
+cad_part_mid_shaft;Ara mil;Intermediate shaft
+cad_part_quill;Yüzer güneş mili;Floating sun shaft
+cad_part_inter;Kademeler arası mil;Interstage shaft
+cad_part_prop_shaft;Pervane mili;Propeller shaft
+cad_part_coupling;Bombeli kamalı kaplin;Crowned spline coupling
+cad_part_coupling_disc;İnce diyaframlı kaplin;Coupling with thin diaphragms
+cad_part_coupling_hub;Kaplinin mil flanşı;Shaft flange of the coupling
+cad_part_idler_gear;Ara mil çarkı;Idler gear
+cad_part_idler_pinion;Ara mil pinyonu;Idler pinion
+cad_part_housing_rear;Arka gövde yarısı;Rear housing half
+cad_part_housing_mid;Ara gövde plakası;Middle housing plate
+cad_part_housing_front;Ön gövde yarısı;Front housing half
+cad_part_brg_pinion_roller;Giriş mili makaralı rulmanı;Input shaft roller bearing
+cad_part_brg_pinion_qj;Giriş mili dört noktalı bilyalı rulmanı (QJ);Input shaft four-point contact ball bearing (QJ)
+cad_part_brg_mid_roller;Ara mil makaralı rulmanı;Intermediate shaft roller bearing
+cad_part_brg_mid_qj;Ara mil dört noktalı bilyalı rulmanı (QJ);Intermediate shaft four-point contact ball bearing (QJ)
+cad_part_brg_idler_roller;Ara mil makaralı rulmanı;Idler shaft roller bearing
+cad_part_brg_idler_qj;Ara mil dört noktalı bilyalı rulmanı (QJ);Idler shaft four-point contact ball bearing (QJ)
+cad_part_brg_prop_roller;Pervane mili makaralı rulmanı;Propeller shaft roller bearing
+cad_part_brg_prop_qj;Pervane mili dört noktalı bilyalı rulmanı (QJ);Propeller shaft four-point contact ball bearing (QJ)
+cad_stage_suffix;(%d. kademe);(stage %d)
+cad_representative;temsili;representative
+cad_state_pass;geçti;passed
+cad_state_finding;uygun değil;failed
+cad_state_not_evaluated;değerlendirilemedi;not evaluated
+cad_finding_carrier_post_narrow;Taşıyıcı direğine yer kalmıyor. Planetler ve güneş ile direk arasında %s mm boşluk bırakılınca direğin çapı %s mm çıkıyor. Bu çap sıfırdan büyük olmalı. Planet sayısını azalt ya da planetlerin arasını aç.;No room is left for a carrier post. With a clearance of %s mm to the planets and the sun, its diameter comes to %s mm. This diameter must be above zero. Reduce the number of planets or increase the gap between them.
+cad_part_oil_jet;Yağ memesi;Oil jet
+cad_part_oil_tube;Yağ borusu;Oil tube
+cad_part_oil_clamp;Boru kelepçesi;Tube clamp
+cad_part_oil_manifold;Yağ dağıtım bloğu;Oil manifold
+cad_part_oil_sleeve;Taşıyıcının yağ aktarma gömleği;Oil transfer sleeve of the carrier
+cad_part_oil_pin_plug;Planet piminin tapası;Plug of the planet pin
+cad_part_oil_filter;Yağ filtresi, baypas valfi ve tıkanma göstergesiyle;Oil filter with bypass valve and clogging indicator
+cad_part_oil_regulator;Basınç ayar valfi;Pressure regulating valve
+cad_part_oil_thermostat;Soğutucunun sıcaklık valfi;Temperature valve of the cooler
+cad_part_oil_sample;Yağ numune vanası;Oil sampling valve
+cad_part_oil_chip;Talaş dedektörü;Chip detector
+cad_part_oil_drain;Yağ tahliye tapası;Oil drain plug
+cad_part_oil_breather;Havalandırma;Breather
+cad_part_oil_pump;Yağ pompası, aksesuar dişli kutusunda;Oil pump, on the accessory gearbox
+cad_part_oil_tank;Yağ tankı;Oil tank
+cad_envelope;zarf ölçüsü;envelope size
+cad_part_liner_pinion_rear;Giriş mili, arka rulman gömleği;Input shaft, rear bearing liner
+cad_part_liner_pinion_front;Giriş mili, ön rulman gömleği;Input shaft, front bearing liner
+cad_part_liner_mid_rear;Ara mil, arka rulman gömleği;Intermediate shaft, rear bearing liner
+cad_part_liner_mid_front;Ara mil, ön rulman gömleği;Intermediate shaft, front bearing liner
+cad_part_liner_idler_rear;Ara mil, arka rulman gömleği;Idler shaft, rear bearing liner
+cad_part_liner_idler_front;Ara mil, ön rulman gömleği;Idler shaft, front bearing liner
+cad_part_liner_prop_in;Pervane mili, iç rulman gömleği;Propeller shaft, inner bearing liner
+cad_part_liner_prop_out;Pervane mili, dış rulman gömleği;Propeller shaft, outer bearing liner
+cad_part_spacer_pinion;Giriş mili, iki rulman arası halka;Input shaft, ring between two bearings
+cad_part_spacer_mid;Ara mil, iki rulman arası halka;Intermediate shaft, ring between two bearings
+cad_part_spacer_idler;Ara mil, iki rulman arası halka;Idler shaft, ring between two bearings
+cad_part_spacer_prop;Pervane mili, iki rulman arası halka;Propeller shaft, ring between two bearings
+cad_part_retainer_pinion;Giriş mili, gömlek tutma halkası;Input shaft, liner retaining ring
+cad_part_retainer_mid;Ara mil, gömlek tutma halkası;Intermediate shaft, liner retaining ring
+cad_part_retainer_idler;Ara mil, gömlek tutma halkası;Idler shaft, liner retaining ring
+cad_part_retainer_prop;Pervane mili, gömlek tutma halkası;Propeller shaft, liner retaining ring
+cad_part_oil_bore_plug;Giriş milinin iç tapası;Plug in the bore of the input shaft
+cad_part_oil_bore_ring;Giriş milinin iç halkası, yağı tutar;Ring in the bore of the input shaft that holds the oil
+cad_part_oil_coupling_ring;Kaplinin iç halkası, yağı tutar;Ring in the bore of the coupling that holds the oil

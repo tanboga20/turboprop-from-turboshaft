@@ -1,0 +1,11 @@
+chapter;part;tool
+start_window;1;
+design_engine;3;design.engine
+design_arch;3;design.arch
+design_result;3;design.result
+design_history;3;design.history
+calc_gearpair;3;calc.gearpair
+calc_shaft;3;calc.shaft
+calc_bolt;3;calc.bolt
+calc_lube;3;calc.lube
+reports_report;3;reports.report

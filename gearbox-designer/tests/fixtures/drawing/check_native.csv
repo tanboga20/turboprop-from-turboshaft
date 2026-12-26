@@ -1,0 +1,28 @@
+part;item;name;type;value
+gear;start;;;2026-12-22T03:00:00
+gear;view;section_A;section;0.5
+gear;view;end;front;0.5
+gear;dim;D01;diameter;178.5
+gear;dimtext;D01;before;Ø
+gear;dimtext;D01;after;
+gear;dim;D02;diameter;70.00004
+gear;dimtext;D02;before;Ø
+gear;dimtext;D02;after; H7
+gear;dim;D03;linear;42.125
+gear;dimtext;D03;before;
+gear;dimtext;D03;after;
+gear;text;1;;Güneş dişlisi
+gear;text;2;;Üretim onayı değildir.
+gear;text;3;;Modül
+gear;text;4;;3
+gear;text;5;;Köşeler; 0,3 x 45°
+gear;text;6;;A
+gear;gdt;bore_position;position;Ø0,0055|A
+gear;geom;line;;4
+gear;geom;circle;;0
+gear;geom;arc;;1
+gear;export;gear.pdf;pdf;48213
+gear;export;gear.dxf;dxf;102400
+gear;saved;gear.CATDrawing;;1
+gear;closed;;;1
+gear;end;;;21.4

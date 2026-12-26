@@ -1,0 +1,167 @@
+engine;param;value;asked;kind;source
+tp400;P_TO_kW;8251;1;published;EASA E.033 Issue 08, take-off, uprated, PDF p. 7
+tp400;P_MC_kW;7971;1;published;EASA E.033 Issue 08, maximum continuous, PDF p. 7
+tp400;n_out_rpm;8360;1;published;EASA E.033 Issue 08, low pressure spool at 100 %, PDF p. 8
+tp400;n_prop_rpm;842;1;published;EASA P.012 Issue 04; 8360 / 9.929 (EASA E.033), PDF p. 7
+tp400;D_prop_m;5.334;1;published;EASA P.012 Issue 04, PDF p. 6
+tp400;prop_blades;8;1;published;EASA P.012 Issue 04, PDF p. 5
+tp400;prop_mass_kg;683;1;published;EASA P.012 Issue 04, maximum, PDF p. 6
+tp400;V_cruise_kmh;725.919;1;derived;cruise at Mach 0.68 (Machine Design, 17 Feb 2005, after Wikipedia, Europrop TP400), standard air
+tp400;n_cruise_pct;86.6983;1;derived;730 rpm in normal cruise (Flug Revue, May 2006, after Wikipedia, Europrop TP400)
+tp400;h_cruise_m;10668;1;published;EASA.A.169 Issue 07: 35,000 ft, PDF p. 11
+tp400;MTOW_kg;137500;1;published;EASA.A.169 Issue 07, PDF p. 12
+tp400;n_cont_pct;100.5;0;published;EASA E.033 Issue 08: propeller 846 rpm continuous, PDF p. 13
+tp400;n_over_pct;112.6;0;published;EASA E.033 Issue 08: propeller 948 rpm transient, PDF p. 13
+tp400;b_wing_m;42.357;0;published;EASA.A.169 Issue 07, PDF p. 7
+tp400;M_tip_max;0.98;1;chosen;the limit a user sets for the blade tips: this propeller reaches 0.97 in cruise
+tp400;axis_layout;any;1;chosen;either axis will do
+tp400;prop_config;tractor;1;chosen;propeller in front of the engine
+tp400;L10_req_h;5000;1;chosen;bearing life a user asks for
+tp400;gear_steel;carb_1500;1;chosen;the first steel of the list
+tp400;mission_mode;continuous;1;chosen;no mission profile known
+tp400;onep_mode;left_out;1;chosen;no 1P moment known
+ae2100d2a;P_TO_kW;3458;1;published;EASA IM.E.040 Issue 01, PDF p. 6
+ae2100d2a;P_MC_kW;3458;1;published;EASA IM.E.040 Issue 01, PDF p. 6
+ae2100d2a;n_out_rpm;14267;1;published;EASA IM.E.040 Issue 01, power turbine, PDF p. 9
+ae2100d2a;n_prop_rpm;1020.7;1;published;EASA IM.E.040 Issue 01, PDF p. 9
+ae2100d2a;D_prop_m;4.115;1;published;EASA P.087 Issue 03, PDF p. 6
+ae2100d2a;prop_blades;6;1;published;EASA P.087 Issue 03, PDF p. 5
+ae2100d2a;prop_mass_kg;326;1;published;EASA P.087 Issue 03, approximate, PDF p. 6
+ae2100d2a;V_cruise_kmh;600.284;1;derived;EASA.A.407 Issue 05: MMO 0.55 at 30,000 ft, standard air, PDF p. 7
+ae2100d2a;h_cruise_m;9144;1;published;EASA.A.407 Issue 05: 30,000 ft, PDF p. 8
+ae2100d2a;MTOW_kg;30500;1;published;EASA.A.407 Issue 05, PDF p. 8
+ae2100d2a;n_cont_pct;103.5;0;published;EASA P.087 Issue 03: propeller 1057 rpm continuous, PDF p. 8
+ae2100d2a;n_over_pct;112;0;published;EASA P.087 Issue 03: propeller 1143 rpm transient, PDF p. 8
+ae2100d2a;T_lim_Nm;2348;0;published;EASA IM.E.040 Issue 01, engine shaft, PDF p. 9
+ae2100d2a;T_transient_Nm;2621;0;published;EASA IM.E.040 Issue 01, engine shaft, PDF p. 9
+ae2100d2a;b_wing_m;28.7;0;published;EASA.A.407 Issue 05, PDF p. 6
+ae2100d2a;M_tip_max;0.95;1;chosen;the limit a user sets for the blade tips: this propeller reaches 0.91 at the MMO of the aircraft
+ae2100d2a;axis_layout;any;1;chosen;either axis will do
+ae2100d2a;prop_config;tractor;1;chosen;propeller in front of the engine
+ae2100d2a;L10_req_h;5000;1;chosen;bearing life a user asks for
+ae2100d2a;gear_steel;carb_1500;1;chosen;the first steel of the list
+ae2100d2a;mission_mode;continuous;1;chosen;no mission profile known
+ae2100d2a;onep_mode;left_out;1;chosen;no 1P moment known
+dart532;P_TO_kW;1394;1;published;EASA.A.036 Issue 08, Dart 532-7: 1870 shp, wet take-off, PDF p. 11
+dart532;P_MC_kW;1368;1;published;EASA.A.036 Issue 08, Dart 532-7: 1835 shp, PDF p. 11
+dart532;n_out_rpm;15000;1;published;EASA E.065 Issue 1; EASA.A.036 Issue 08, PDF p. 11
+dart532;n_prop_rpm;1395;1;published;FAA P-899 Rev 25, PDF p. 1; EASA E.065 Issue 1: 15000 rpm x 0.093, PDF p. 6
+dart532;D_prop_m;3.505;1;published;EASA.A.036 Issue 08: 11.5 ft, PDF p. 13
+dart532;prop_blades;4;1;published;EASA.A.036 Issue 08, PDF p. 13
+dart532;prop_mass_kg;193.2;1;published;FAA P-899 Rev 25: 426 lb, approximate, PDF p. 1
+dart532;V_cruise_kmh;444;1;derived;EUROCONTROL Aircraft Performance Database, F27: 240 kt true airspeed in cruise, an indication
+dart532;h_cruise_m;7620;1;published;EASA.A.036 Issue 08: 25,000 ft, PDF p. 13
+dart532;MTOW_kg;20410;1;published;EASA.A.036 Issue 08: 45,000 lb, PDF p. 8
+dart532;n_over_pct;113.333;0;derived;EASA.A.036 Issue 08: 17,000 rpm for 20 s, PDF p. 12
+dart532;M_tip_max;0.95;1;chosen;the limit a user sets for the blade tips: this propeller reaches 0.92 at this speed
+dart532;axis_layout;any;1;chosen;either axis will do
+dart532;prop_config;tractor;1;chosen;propeller in front of the engine
+dart532;L10_req_h;5000;1;chosen;bearing life a user asks for
+dart532;gear_steel;carb_1500;1;chosen;the first steel of the list
+dart532;mission_mode;continuous;1;chosen;no mission profile known
+dart532;onep_mode;left_out;1;chosen;no 1P moment known
+m601e;P_TO_kW;560;1;published;EASA E.070 Issue 09, PDF p. 7
+m601e;P_MC_kW;490;1;published;EASA E.070 Issue 09, PDF p. 7
+m601e;n_out_rpm;31023;1;published;EASA E.070 Issue 09, free turbine at propeller 2080 rpm, PDF p. 11
+m601e;n_prop_rpm;2080;1;published;EASA E.070 Issue 09; EASA P.029 Issue 05, PDF p. 11
+m601e;D_prop_m;2.3;1;published;EASA P.029 Issue 05, PDF p. 5
+m601e;prop_blades;5;1;published;EASA P.029 Issue 05, PDF p. 5
+m601e;prop_mass_kg;83.7;1;published;EASA P.029 Issue 05, approximate, PDF p. 5
+m601e;V_cruise_kmh;library;1;published;data/examples.csv
+m601e;h_cruise_m;library;1;published;data/examples.csv
+m601e;MTOW_kg;library;1;published;data/examples.csv
+m601e;K_transient;1.06;0;published;EASA E.070 Issue 09: 106 % torque for 30 s, PDF p. 11
+m601e;S_wing_m2;library;0;published;data/examples.csv
+m601e;b_wing_m;library;0;published;data/examples.csv
+m601e;V_climb_kmh;library;0;published;data/examples.csv
+m601e;M_tip_max;library;1;chosen;data/examples.csv
+m601e;axis_layout;library;1;chosen;data/examples.csv
+m601e;prop_config;library;1;chosen;data/examples.csv
+m601e;L10_req_h;library;1;chosen;data/examples.csv
+m601e;gear_steel;library;1;chosen;data/examples.csv
+m601e;mission_mode;library;1;chosen;data/examples.csv
+m601e;onep_mode;left_out;1;chosen;no 1P moment known
+tpe331_10t;P_TO_kW;533;1;published;EASA.A.359 Issue 08, PDF p. 36
+tpe331_10t;P_MC_kW;533;1;published;EASA.A.359 Issue 08, PDF p. 36
+tpe331_10t;n_out_rpm;41730.3;1;derived;FAA E4WE Rev 34: 1591 rpm x 26.229, PDF p. 2 and 4
+tpe331_10t;n_prop_rpm;library;1;published;data/examples.csv
+tpe331_10t;D_prop_m;2.692;1;published;EASA.A.359 Issue 08, PDF p. 36
+tpe331_10t;prop_blades;4;1;published;EASA.A.359 Issue 08, PDF p. 36
+tpe331_10t;prop_mass_kg;74.8;1;published;EASA IM.P.127 Issue 03, T10574 blades, PDF p. 4
+tpe331_10t;V_cruise_kmh;library;1;published;data/examples.csv
+tpe331_10t;h_cruise_m;library;1;published;data/examples.csv
+tpe331_10t;MTOW_kg;library;1;published;data/examples.csv
+tpe331_10t;n_cont_pct;101;0;published;FAA E4WE Rev 34; 1607 rpm in EASA.A.359, PDF p. 15
+tpe331_10t;n_over_pct;104;0;published;FAA E4WE Rev 34, PDF p. 15
+tpe331_10t;S_wing_m2;library;0;published;data/examples.csv
+tpe331_10t;b_wing_m;library;0;published;data/examples.csv
+tpe331_10t;V_climb_kmh;library;0;published;data/examples.csv
+tpe331_10t;M_tip_max;library;1;chosen;data/examples.csv
+tpe331_10t;axis_layout;library;1;chosen;data/examples.csv
+tpe331_10t;prop_config;library;1;chosen;data/examples.csv
+tpe331_10t;L10_req_h;library;1;chosen;data/examples.csv
+tpe331_10t;gear_steel;library;1;chosen;data/examples.csv
+tpe331_10t;mission_mode;library;1;chosen;data/examples.csv
+tpe331_10t;onep_mode;left_out;1;chosen;no 1P moment known
+rr250b17f;P_TO_kW;335.6;1;published;FAA E10CE Rev 15: 450 shp, PDF p. 3
+rr250b17f;P_MC_kW;335.6;1;published;FAA E10CE Rev 15: 450 shp, PDF p. 3
+rr250b17f;n_out_rpm;33290;1;published;FAA E10CE Rev 15, power turbine at 100 %, PDF p. 9
+rr250b17f;n_prop_rpm;library;1;published;data/examples.csv
+rr250b17f;D_prop_m;2.1;1;published;EASA.A.011 Issue 07: 2100 mm, PDF p. 12
+rr250b17f;prop_blades;5;1;published;EASA.A.011 Issue 07, PDF p. 12
+rr250b17f;prop_mass_kg;45;1;published;EASA P.093 Issue 01, MTV-5, the heaviest variant, PDF p. 6
+rr250b17f;V_cruise_kmh;library;1;derived;data/examples.csv
+rr250b17f;h_cruise_m;library;1;published;data/examples.csv
+rr250b17f;MTOW_kg;library;1;published;data/examples.csv
+rr250b17f;S_wing_m2;library;0;published;data/examples.csv
+rr250b17f;b_wing_m;library;0;published;data/examples.csv
+rr250b17f;T_lim_Nm;97.97;0;derived;FAA E10CE Rev 15: 1185 lb ft at the propeller shaft / 16.399, PDF p. 9
+rr250b17f;K_transient;1.0278;0;derived;FAA E10CE Rev 15: 1218 / 1185 lb ft, 10 s, PDF p. 9
+rr250b17f;n_cont_pct;105;0;published;FAA E10CE Rev 15, power turbine, PDF p. 9
+rr250b17f;n_over_pct;110;0;published;FAA E10CE Rev 15, power turbine, 15 s, PDF p. 9
+rr250b17f;V_climb_kmh;library;0;assumed;data/examples.csv
+rr250b17f;M_tip_max;library;1;chosen;data/examples.csv
+rr250b17f;axis_layout;library;1;chosen;data/examples.csv
+rr250b17f;prop_config;library;1;chosen;data/examples.csv
+rr250b17f;L10_req_h;library;1;chosen;data/examples.csv
+rr250b17f;gear_steel;library;1;chosen;data/examples.csv
+rr250b17f;mission_mode;library;1;chosen;data/examples.csv
+rr250b17f;onep_mode;left_out;1;chosen;no 1P moment known
+twd10b;P_TO_kW;705;1;published;EASA E.129 Issue 01, PDF p. 5
+twd10b;P_MC_kW;574;1;published;EASA E.129 Issue 01, PDF p. 5
+twd10b;n_out_rpm;22517.2;1;derived;EASA E.129 Issue 01: 1682 rpm x 24445 / 1826, PDF p. 7
+twd10b;n_prop_rpm;library;1;published;data/examples.csv
+twd10b;D_prop_m;2.824;1;published;EASA IM.P.129 Issue 01: 111.2 in, the largest diameter of the propeller of the library, PDF p. 7
+twd10b;prop_blades;5;1;published;EASA.A.058 Issue 12, PDF p. 6
+twd10b;prop_mass_kg;104.3;1;published;EASA IM.P.129 Issue 01, HC-B5MP-3 with M10876 blades, PDF p. 7
+twd10b;V_cruise_kmh;library;1;published;data/examples.csv
+twd10b;h_cruise_m;library;1;published;data/examples.csv
+twd10b;MTOW_kg;library;1;published;data/examples.csv
+twd10b;S_wing_m2;library;0;published;data/examples.csv
+twd10b;b_wing_m;library;0;published;data/examples.csv
+twd10b;V_climb_kmh;library;0;assumed;data/examples.csv
+twd10b;M_tip_max;library;1;chosen;data/examples.csv
+twd10b;axis_layout;library;1;chosen;data/examples.csv
+twd10b;prop_config;library;1;chosen;data/examples.csv
+twd10b;L10_req_h;library;1;chosen;data/examples.csv
+twd10b;gear_steel;library;1;chosen;data/examples.csv
+twd10b;mission_mode;library;1;chosen;data/examples.csv
+twd10b;onep_mode;left_out;1;chosen;no 1P moment known
+tpr90;P_TO_kW;90;1;published;UST Magazine 31, p. 66: 90 kW continuous
+tpr90;P_MC_kW;90;1;published;UST Magazine 31, p. 66
+tpr90;n_out_rpm;80000;1;published;UST Magazine 31, p. 66
+tpr90;n_prop_rpm;2272;1;published;UST Magazine 31, p. 66
+tpr90;D_prop_m;1.9;1;published;EASA P.038 Issue 03, the largest, PDF p. 5
+tpr90;prop_blades;3;1;published;EASA P.038 Issue 03, PDF p. 5
+tpr90;prop_mass_kg;6;1;published;EASA P.038 Issue 03, PDF p. 5
+tpr90;V_cruise_kmh;370;1;published;JMB Aircraft, brochure of the VL3 of 2022 with this engine: largest cruise speed, true airspeed at 20,000 ft, PDF p. 21, 24
+tpr90;h_cruise_m;6096;1;published;JMB Aircraft, brochure of the VL3 of 2022 with this engine: 20,000 ft, PDF p. 24
+tpr90;MTOW_kg;600;1;published;JMB Aircraft, brochure of the VL3 of 2022 with this engine, PDF p. 21
+tpr90;b_wing_m;8.44;0;published;JMB Aircraft, brochure of the VL3 of 2022 with this engine, PDF p. 21
+tpr90;M_tip_max;0.9;1;chosen;the limit a user sets for the blade tips
+tpr90;axis_layout;any;1;chosen;either axis will do
+tpr90;prop_config;tractor;1;chosen;propeller in front of the engine
+tpr90;L10_req_h;3000;1;published;UST Magazine 31, p. 66: the engine is rated for 3000 hours between overhauls
+tpr90;gear_steel;carb_1500;1;chosen;the first steel of the list
+tpr90;mission_mode;continuous;1;chosen;no mission profile known
+tpr90;onep_mode;left_out;1;chosen;no 1P moment known

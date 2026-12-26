@@ -1,0 +1,16 @@
+id;tr;en
+ui_card_title;Seçilen tasarım;Chosen design
+ui_card_none_title;Henüz hesap yok;No calculation yet
+ui_card_none_note;“Motor ve görev” sayfasında üç adımı tamamla ve Hesapla düğmesine bas. Seçilen tasarım burada görünür.;Complete the three steps on the “Engine and mission” page and press Calculate. The chosen design appears here.
+ui_card_fail_title;Bu girdilere uygun tasarım bulunamadı;No design was found for these inputs
+ui_card_note;Arama tahmini, uygulamanın binlerce tasarımı karşılaştırdığı kısa hesaptır. Her adımın formülünü ve kaynağını “Hesap adımları” sayfasında bulabilirsin.;The search estimate is the short calculation by which the app compares thousands of designs. You find the formula and the source of every step on the “Calculation steps” page.
+ui_card_mass;Hesaplanan kütle, çizilen parçaların kütlesidir. Aksesuar tahrikleri, yağ sistemi, keçeler ve sensörler bu kütlede yoktur.;The calculated mass is the mass of the drawn parts. The accessory drives, the oil system, the seals and the sensors are not in it.
+ui_card_groups;Uygulama her grup için ayrı bir tasarım seçer. Planetli düzenlerde grup, planet sayısıdır (N). Yeşil satır, bunların arasından seçilen tasarımdır.;The app chooses a separate design for each group. In arrangements with planets a group is a planet count (N). The green row is the design chosen among them.
+ui_card_fail_next;Girdileri “%s” sayfasında bu nedenlere göre değiştir ve yeniden hesapla. Her düzenin nedeni “%s” sayfasında da yazar.;Change the inputs on the “%s” page by these reasons and calculate again. The “%s” page gives the reason of each arrangement too.
+ui_card_fail_next_one;Girdileri “%s” sayfasında bu nedene göre değiştir ve yeniden hesapla. Yalnız bir düzen hesaplandı. “%s” alanında otomatik seçimi seçersen uygulama diğerlerini de dener.;Change the inputs on the “%s” page by this reason and calculate again. Only one arrangement was calculated. With the automatic choice in “%s” the app tries the others too.
+ui_card_start_title;Hesap başlamadı;The calculation did not start
+ui_card_start_next;Yukarıda adı geçen girdileri “%s” sayfasında düzelt ve yeniden hesapla.;Correct the inputs named above on the “%s” page and calculate again.
+ui_card_error_title;Hesap bir hatayla durdu;The calculation stopped with an error
+ui_card_error_next;Bu, girdilerin değil uygulamanın hatasıdır. Yeniden hesapla. Hata sürerse Hakkında penceresindeki “%s” düğmesine bas.;This is an error of the app, not of the inputs. Calculate again. If the error stays, press “%s” in the About window.
+ui_card_next;Ne yapmalı? %s;What to do? %s
+ui_card_more;Hesaplanan ve montajlı kütle neden farklı?;Why do the calculated and the installed mass differ?

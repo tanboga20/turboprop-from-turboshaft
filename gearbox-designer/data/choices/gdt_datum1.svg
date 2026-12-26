@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.thin{fill:none;stroke:#5b6675;stroke-width:.7}.hidden{fill:none;stroke:#5b6675;stroke-width:.8;stroke-dasharray:3 2}.dot{fill:#c3cad4;stroke:none}.dotkey{fill:#1b5ca8;stroke:none}.zoneline{fill:none;stroke:#1b5ca8;stroke-width:1.1}.zonefillsoft{fill:#9cc3ef;fill-opacity:.45;stroke:none}.soft{fill:#eceff4;stroke:none}</style>
+<path class="soft" d="M66.6 54.6L140.6 54.6L140.6 10.6L66.6 10.6Z"/>
+<path class="thin" d="M66.6 54.6L140.6 54.6L140.6 10.6L66.6 10.6Z"/>
+<path class="soft" d="M38 78L66.6 54.6L66.6 10.6L38 34Z"/>
+<path class="thin" d="M38 78L66.6 54.6L66.6 10.6L38 34Z"/>
+<path class="zonefillsoft" d="M38 78L112 78L140.6 54.6L66.6 54.6Z"/>
+<path class="zoneline" d="M38 78L112 78L140.6 54.6L66.6 54.6Z"/>
+<circle class="dot" cx="82.6" cy="32.6" r="3"/>
+<circle class="dot" cx="124.6" cy="32.6" r="3"/>
+<circle class="dot" cx="52.3" cy="44.3" r="3"/>
+<circle class="dotkey" cx="57.5" cy="73.5" r="4"/>
+<circle class="dotkey" cx="105.5" cy="73.5" r="4"/>
+<circle class="dotkey" cx="98.1" cy="59.1" r="4"/>
+<path class="hidden" d="M38 34L112 34L112 78"/>
+<path class="hidden" d="M112 34L140.6 10.6"/>
+</svg>

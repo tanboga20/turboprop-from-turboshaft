@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.cut{fill:#dbe3ed;stroke:#1d2733;stroke-width:1.1}.body{fill:#f7f9fb;stroke:#1d2733;stroke-width:1.1}.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.axis{fill:none;stroke:#5b6675;stroke-width:.7;stroke-dasharray:9 2 1.6 2}</style>
+<path class="body" d="M10 50C10 46 22 44 40 43.5L118 43C136 43 150 47 153 50C150 53 136 57 118 57L40 56.5C22 56 10 54 10 50Z"/>
+<path class="body" d="M20 46L12 28H22L34 45Z"/>
+<path class="body" d="M20 54L12 72H22L34 55Z"/>
+<path class="body" d="M74 43L78 1H92L104 43Z"/>
+<path class="cut" d="M62 20H96C99 22 99 26 96 28H62Z"/>
+<rect class="key" x="58.6" y="9" width="3.4" height="30" rx="1.6"/>
+<path class="key" d="M58.6 21C53 22 51 24 51 24C51 24 53 26 58.6 27Z"/>
+<path class="body" d="M74 57L78 99H92L104 57Z"/>
+<path class="cut" d="M62 72H96C99 74 99 78 96 80H62Z"/>
+<rect class="key" x="58.6" y="61" width="3.4" height="30" rx="1.6"/>
+<path class="key" d="M58.6 73C53 74 51 76 51 76C51 76 53 78 58.6 79Z"/>
+<path class="axis" d="M4 50L158 50"/>
+</svg>

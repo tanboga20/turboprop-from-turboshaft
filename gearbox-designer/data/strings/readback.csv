@@ -1,0 +1,30 @@
+id;tr;en
+readback_blank;boş;empty
+readback_no_part;parça numarası olmayan satırlar;rows without a part number
+readback_diff;“%s” sayfası, %s, satır %s, “%s” sütunu: yazılan %s, okunan %s.;Sheet “%s”, %s, row %s, column “%s”: written %s, read %s.
+readback_diff_rows;“%s” sayfası, %s: yazılan satır sayısı %s, okunan satır sayısı %s.;Sheet “%s”, %s: number of rows written %s, number of rows read %s.
+readback_pdf_missing;Dosya açılamadı. Silinmiş ya da başka bir programda açık olabilir.;The file could not be opened. It may have been deleted or be open in another program.
+readback_pdf_head;Bu dosya bir PDF değil. Dosyayı yeniden oluştur.;This file is not a PDF. Write the file again.
+readback_pdf_end;PDF yarım kalmış, dosyanın sonu yok. Dosyayı yeniden oluştur.;The PDF is incomplete, its end is missing. Write the file again.
+readback_pdf_no_page;PDF içinde hiç sayfa yok. Dosyayı yeniden oluştur.;The PDF has no page. Write the file again.
+readback_pdf_packed;PDF tam. Sayfa sayısı okunamadı, çünkü sayfa listesi sıkıştırılmış.;The PDF is whole. The number of its pages could not be read, because the list of pages is compressed.
+readback_state_written;yazıldı;written
+readback_state_skipped;yazılmadı;not written
+readback_list_read;Paketin listesi okundu. Satır sayısı: %s.;The list of the package was read. Number of rows: %s.
+readback_no_list;Klasörde paketin listesi yok. Liste olmadan dosyaların tam olup olmadığı anlaşılamaz. Paketi yeniden oluştur.;The folder has no list of the package. Without it nobody can tell whether the files are complete. Create the package again.
+readback_list_form;Paketin listesi okunamadı. Liste değişmiş ya da bozulmuş olabilir. Paketi yeniden oluştur.;The list of the package could not be read. It may have been changed or damaged. Create the package again.
+readback_list_newer;Bu paketi uygulamanın daha yeni bir sürümü oluşturmuş (liste sürümü %s). Dosyalar kontrol edilmedi. Uygulamayı güncelle, sonra paketi yeniden kontrol et.;A newer version of the app created this package (list version %s). The files were not checked. Update the app, then check the package again.
+readback_skipped;Dosya yazılmadı. Neden: %s;The file was not written. Reason: %s
+readback_no_reason;nedeni listede yok;the list gives no reason
+readback_missing;Dosya listede var ama klasörde yok. Silinmiş ya da taşınmış olabilir. Paketi yeniden oluştur.;The file is in the list but not in the folder. It may have been deleted or moved. Create the package again.
+readback_size;Dosyanın boyutu %s bayt, listede %s yazıyor. Dosya sonradan değişmiş. Paketi yeniden oluştur.;The size of the file is %s bytes, the list says %s. The file was changed later. Create the package again.
+readback_strange;Bu dosya listede yok. Sonradan eklenmiş olabilir. Paketin parçası değilse çıkar.;This file is not in the list. It may have been added later. Take it out if it does not belong to the package.
+readback_unreadable;Uygulama bu dosyayı okuyamadı. Dosya bozuk olabilir. Paketi yeniden oluştur. Ayrıntı: %s;The app could not read this file. It may be damaged. Create the package again. Details: %s
+readback_no_reader;Uygulama bu dosya türünü okuyamaz. Yalnız dosyanın varlığı ve boyutu kontrol edildi.;The app has no reader for this kind of file. Only its presence and its size were checked.
+readback_ok;Geri okundu.;Read back.
+readback_ok_sheets;Geri okundu. Çalışma sayfası sayısı: %s.;Read back. Number of worksheets: %s.
+readback_ok_rows;Geri okundu. Satır sayısı: %s.;Read back. Number of rows: %s.
+readback_ok_pages;Geri okundu. Sayfa sayısı: %s.;Read back. Number of pages: %s.
+readback_ok_entities;Geri okundu. Çizim öğesi sayısı: %s.;Read back. Number of drawing entities: %s.
+readback_csv_row;Satır %s içinde %s hücre var, ilk satırda %s. Dosya bozulmuş olabilir. Paketi yeniden oluştur.;Row %s has %s cells, the first row has %s. The file may be damaged. Create the package again.
+readback_html_end;Sayfa yarım kalmış, sonu yok. Dosyayı yeniden oluştur.;The page is incomplete, its end is missing. Write the file again.

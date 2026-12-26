@@ -1,0 +1,4 @@
+shot;tool;setup;callouts;caption_tr;caption_en
+start_window_fresh;design.engine;empty;shell_menu,shell_search,project_about_button,group_calc,tool_calc_bolt_title;Pencere.;The window.
+start_window_search;design.engine;search;shell_search_placeholder;Arama.;The search.
+start_window_about;design.engine;about;project_about_report;Hakkında penceresi.;The About window.

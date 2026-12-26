@@ -1,0 +1,114 @@
+id;tr;en
+storygearpair_part;Dişli çifti;The gear pair
+storygearpair_purpose_1;Bir dişli çifti torku birbirine değen dişlerle iletir. Bu hesap iki soruyu yanıtlar. Dişler bu yükü uzun süre taşır mı? Dişler birbirine takılmadan döner mi?;A gear pair passes the torque on through teeth that touch. This calculation answers two questions. Do the teeth carry this load for a long time? Do they turn without catching on each other?
+storygearpair_purpose_2;Dişler iki yerden hasar görür. Yüzeyde küçük çukurlar açılabilir, buna çukurlaşma denir. Diş dibi ise eğilerek çatlayabilir. Hesap ikisini de sürekli yükte ve kısa süren en büyük torkta kontrol eder. Küçük dişliye pinyon, büyüğüne çark denir.;Teeth fail in two places. Small pits can open in the surface, which is called pitting. The root of the tooth can crack in bending. The calculation checks both, under the continuous load and under the largest torque of a short time. The small gear is called the pinion.
+storygearpair_name_pit;çukurlaşma;pitting
+storygearpair_name_root1;pinyonun diş dibi;the tooth root of the pinion
+storygearpair_name_root2;çarkın diş dibi;the tooth root of the gear
+storygearpair_name_pit_st;kısa süreli torkta çukurlaşma;pitting under the short-time torque
+storygearpair_name_root1_st;kısa süreli torkta pinyonun diş dibi;the tooth root of the pinion under the short-time torque
+storygearpair_name_root2_st;kısa süreli torkta çarkın diş dibi;the tooth root of the gear under the short-time torque
+storygearpair_name_v;çevre hızı;the pitch line speed
+storygearpair_name_eps;kavrama oranı;the contact ratio
+storygearpair_name_undercut;alttan kesilme;undercut
+storygearpair_name_interference;dişlerin birbirine takılması (girişim);interference of the teeth
+storygearpair_name_pointed;sivri diş ucu;a pointed tooth tip
+storygearpair_name_thin;ince diş ucu;a thin tooth tip
+storygearpair_name_shift;profil kaydırma toplamı;the sum of the profile shifts
+storygearpair_name_backlash;diş boşluğu;the backlash
+storygearpair_1_title;Dişlilerin ölçüleri;The size of the gears
+storygearpair_1_text;Dişlinin çapını diş sayısı ile modül belirler. Modül, dişin büyüklüğünü gösterir. Dişler eğikse çap biraz büyür. Taksimat dairesi, bu ölçülerin verildiği dairedir.;The number of teeth and the module set the diameter of a gear. The module gives the size of the teeth. Slanted teeth make the diameter a little larger. The pitch circle is the circle on which these sizes are given.
+storygearpair_1_base;Diş yanağı evolvent denen bir eğridir. Bu eğri temel daireden başlar.;The flank of a tooth is a curve called an involute. This curve starts at the base circle.
+storygearpair_1_centre_external;Eksen aralığı, iki milin ekseni arasındaki uzaklıktır. Kaydırılmamış dişlerde iki yarıçapın toplamıdır.;The centre distance is the distance between the axes of the two shafts. For teeth without a shift it is the sum of the two radii.
+storygearpair_1_centre_internal;Eksen aralığı, iki milin ekseni arasındaki uzaklıktır. Çark içten dişli bir halkadır. Bu yüzden kaydırılmamış dişlerde iki yarıçapın farkıdır.;The centre distance is the distance between the axes of the two shafts. The gear is a ring with teeth inside. For teeth without a shift it is therefore the difference of the two radii.
+storygearpair_1_given;Eksen aralığı girildi. Dişler bu aralıkta şu açıyla kavrar.;The centre distance was entered. At this distance the teeth mesh at the following angle.
+storygearpair_1_noshift;Dişler kaydırılmamıştır. Çalışma açısı bu yüzden alın kavrama açısına eşittir.;The teeth have no shift. The working angle is therefore equal to the transverse pressure angle.
+storygearpair_1_shift;Profil kaydırma, dişin kesiciye göre dışa ya da içe alınmasıdır. Kaydırma kavrama açısını değiştirir. Uygulama önce bu açının evolvent değerini bulur. Açının kendisi bu değerden adım adım aranır.;Profile shift moves the tooth outwards or inwards from the cutter. It changes the pressure angle. The app first finds the involute value of this angle. The angle itself is then searched from this value step by step.
+storygearpair_1_aw;Çalışan eksen aralığı bu açıdan bulunur.;The working centre distance follows from this angle.
+storygearpair_1_tip;Diş ucu çapı, dişlinin en dış çapıdır. İçten dişli halkada en iç çaptır.;The tip diameter is the outermost diameter of a gear. In a ring with teeth inside it is the innermost one.
+storygearpair_inv;çalışma açısının evolvent değeri;involute value of the working angle
+storygearpair_2_title;Yükü kaç diş paylaşır?;How many teeth share the load
+storygearpair_2_text;Kavrama oranı, aynı anda ortalama kaç diş çiftinin değdiğini gösterir. Değer 1’in altına inerse bir diş bırakır, yenisi daha değmemiş olur. O zaman hareket kesilir.;The contact ratio gives how many pairs of teeth touch at once on average. Below 1 a tooth lets go before the next one touches. The motion then breaks off.
+storygearpair_2_helix;Eğik dişlerde bir diş, genişliği boyunca yavaş yavaş kavramaya girer. Atlama oranı bunun katkısıdır.;A slanted tooth comes into mesh gradually across its width. The overlap ratio is what this adds.
+storygearpair_3_title;Dişe gelen kuvvetler;The forces on the teeth
+storygearpair_3_text;Teğetsel kuvvet torku iletir. Taksimat dairesine teğettir.;The tangential force passes the torque on. It is tangent to the pitch circle.
+storygearpair_3_radial;Dişin yüzeyi eğik olduğu için iki dişli birbirini iter. Bu radyal kuvvet işe yaramaz ama rulmanları yükler.;The flank is slanted, so the two gears push each other apart. This radial force does no work, but it loads the bearings.
+storygearpair_3_axial;Eğik diş ayrıca mili ekseni boyunca iter.;A slanted tooth also pushes the shaft along its axis.
+storygearpair_3_speed;Çevre hızı, taksimat dairesindeki bir noktanın hızıdır. Hız arttıkça titreşim ve yağlama önem kazanır.;The pitch line speed is the speed of a point on the pitch circle. The higher it is, the more vibration and lubrication matter.
+storygearpair_beta_b;temel dairedeki helis açısı;helix angle at the base circle
+storygearpair_4_title;Diş yüzeyindeki basınç;The pressure on the tooth surface
+storygearpair_4_text;İki diş çok dar bir şeritte değer. Bu şeritteki basınca temas gerilmesi denir (Hertz basıncı). Bölge katsayısı (Z_H), yüzeylerin eğriliğini hesaba katar.;Two teeth touch along a very narrow strip. The pressure there is called the contact stress (Hertzian pressure). The zone factor (Z_H) accounts for the curvature of the surfaces.
+storygearpair_4_eps;Kavrama oranı katsayısı (Z_ε), yükün dişler arasında paylaşılmasının etkisidir.;The contact ratio factor (Z_ε) is the effect of sharing the load between the teeth.
+storygearpair_4_ratio;Diş sayılarının oranı, eğriliklerin ne kadar farklı olduğunu gösterir.;The ratio of the tooth counts shows how different the curvatures are.
+storygearpair_u;diş sayılarının oranı;ratio of the tooth counts
+storygearpair_4_sigma;Temas gerilmesinde iki tür katsayı vardır. Z katsayıları dişin biçimini ve malzemesini hesaba katar. K katsayıları yükü büyütür, çünkü gerçek yük darbelidir ve dişlere eşit dağılmaz.;The contact stress has two kinds of factors. The Z factors account for the shape and the material of the teeth. The K factors raise the load, because the real load comes with shocks and is not shared evenly.
+storygearpair_5_title;Çukurlaşma emniyet katsayısı;The pitting safety factor
+storygearpair_5_text;Yüzeyin dayanabildiği gerilme malzemenin sınır değeridir. Bu değer iki katsayıyla düzeltilir: istenen ömür (Z_NT) ve yağın etkisi (Z_LvR). Emniyet katsayısı, bu gerilmenin temas gerilmesine oranıdır.;The stress the surface can bear is the limit value of the material. Two factors correct it: the life asked for (Z_NT) and the effect of the oil (Z_LvR). The safety factor is this stress over the contact stress.
+storygearpair_5_least;Çiftin emniyetini zayıf olan dişli belirler.;The weaker gear decides the safety of the pair.
+storygearpair_6_title;Diş dibindeki gerilme;The stress at the tooth root
+storygearpair_6_text;Diş, dibinden tutulan kısa bir kiriş gibi eğilir. Önce yükün diş genişliği boyunca nasıl dağıldığı bulunur. Bunun için dişin yüksekliği gerekir.;A tooth bends like a short beam held at its root. The spread of the load across the tooth width comes first. The height of the tooth is needed for it.
+storygearpair_h;diş yüksekliği;tooth depth
+storygearpair_rb;diş genişliğinin yüksekliğe oranı;face width over tooth depth
+storygearpair_6_width;Bu oran en az 3 alınır (ISO 6336-1).;This ratio is taken as at least 3 (ISO 6336-1).
+storygearpair_6_iso;Diş biçimi katsayısı (Y_F) kısa ve kalın bir dişte küçüktür. Gerilme düzeltme katsayısı (Y_S), diş dibi yuvarlatmasında yığılan gerilmeyi ekler. İkisi de dişin kök eğrisinden bulunur (ISO 6336-3, B yöntemi).;The tooth form factor (Y_F) is small for a short, thick tooth. The stress correction factor (Y_S) adds the stress that piles up in the root fillet. Both are found from the root curve of the tooth (ISO 6336-3, Method B).
+storygearpair_6_simple;Bu dişlide sade bir yöntem kullanılır. Dişin biçimi ile yuvarlatmanın etkisi tek bir katsayıdadır (Y_FS). Bu katsayı yalnız diş sayısından bulunur ve profil kaydırmayı hesaba katmaz.;A simple method is used for this gear. One factor holds the shape of the tooth and the effect of the fillet (Y_FS). It follows from the tooth count alone and leaves the profile shift out.
+storygearpair_7_title;Diş dibi emniyet katsayısı;The tooth root safety factor
+storygearpair_7_text;Malzemenin sınır değeri, istenen ömür (Y_NT), yükün yönü (Y_M) ve dişin büyüklüğü (Y_X) ile düzeltilir. 2 sayısı, sınır değerin ölçüldüğü deney dişlisinden gelir.;The limit value of the material is corrected for the life asked for (Y_NT), the direction of the load (Y_M) and the size of the tooth (Y_X). The number 2 comes from the test gear on which the limit value was measured.
+storygearpair_8_title;Kısa süreli torkta emniyet;The safety under the short-time torque
+storygearpair_8_text;Motor kısa bir süre anma torkundan büyük bir tork verebilir. Bu tork, anma torkunun K_st katıdır. Kısa sürdüğü için malzeme daha büyük bir gerilmeye dayanır. Temas gerilmesi torkun kareköküyle artar.;The engine can give a torque above the rated one for a short time. This torque is K_st times the rated one. Because it is short, the material bears a larger stress. The contact stress grows with the square root of the torque.
+storygearpair_8_root;Diş dibi gerilmesi torkla aynı oranda artar.;The tooth root stress grows in proportion to the torque.
+storygearpair_9_title;Dayanım payı;The strength margin
+storygearpair_9_text;Her emniyet katsayısı, istenen en küçük değere bölünür. Dayanım payı bunların en küçüğüdür. 1’in altı yetersizdir.;Each safety factor is divided by its smallest allowed value. The strength margin is the smallest of these. Below 1 is not enough.
+storygearpair_10_title;Dişlerin biçimi;The shape of the teeth
+storygearpair_10_text;Diş sayısı azsa kesici, dişin dibini oyar. Buna alttan kesilme denir ve dişi zayıflatır. Profil kaydırma en az şu değerde olmalıdır.;With few teeth the cutter hollows out the root. This is called undercut, and it weakens the tooth. The profile shift must be at least this value.
+storygearpair_10_start;Dişler evolvent eğrisi üzerinde değmelidir. Aşağıdaki uzaklık, değmenin temel daireden ne kadar sonra başladığını gösterir. Değer eksi çıkarsa bir dişin ucu, karşı dişin dibine takılır.;The teeth must touch on their involute curves. The distance below shows how far beyond the base circle the contact starts. If it is negative, the tip of one tooth catches the root of the other.
+storygearpair_10_tip;Diş ucunun kalınlığı da kontrol edilir. İnce bir uç sertleştirilince gevrekleşir ve kırılır. Uygulama en az 0,4 modül kalınlık ister.;The thickness of the tooth tip is checked too. A thin tip becomes brittle when it is hardened, and it breaks. The app asks for at least 0.4 modules.
+storygearpair_11_title;Diş boşluğu;The backlash
+storygearpair_11_text;Diş boşluğu, iki diş arasında bırakılan küçük aralıktır. Boşluk olmazsa dişler ısınınca sıkışır. Uygulama iki dişin kalınlığını çalışma dairesinde bulur ve kalan aralığı hesaplar. Yüzeye dik ölçülen boşluk bundan biraz küçüktür.;The backlash is the small gap left between two teeth. Without it the teeth jam when they warm up. The app finds the thickness of both teeth at the working circle and calculates the gap that remains. Measured square to the surface, the gap is a little smaller.
+storygearpair_S_H_pass;Bu hesaba göre diş yüzeyinde çukurlaşma beklenmez.;By this calculation no pitting is expected on the tooth surface.
+storygearpair_S_H_finding;Yüzeydeki basınç fazla. Dişlerde zamanla küçük çukurlar açılır, dişliler titrer ve gürültü yapar.;The pressure on the surface is too high. Small pits open in the teeth in time, and the gears vibrate and make noise.
+storygearpair_S_H_next;Diş genişliğini ya da modülü artır. Yüzeyi daha sert bir çelik de yardımcı olur.;Raise the face width or the module. A steel with a harder surface also helps.
+storygearpair_S_F_pass;Bu hesaba göre diş dibi sürekli yükte çatlamaz.;By this calculation the tooth root does not crack under the continuous load.
+storygearpair_S_F_finding;Diş dibindeki gerilme fazla. Diş zamanla dibinden çatlar ve kırılır.;The stress at the tooth root is too high. The tooth cracks at its root in time and breaks off.
+storygearpair_S_F_next;Modülü artır. Diş genişliğini artırmak da yardımcı olur.;Raise the module. A larger face width also helps.
+storygearpair_S_H_st_pass;Yüzey, kısa süreli torku da taşır.;The surface also carries the short-time torque.
+storygearpair_S_H_st_finding;Kısa süreli tork yüzeyi ezer ve kalıcı iz bırakır.;The short-time torque crushes the surface and leaves lasting marks.
+storygearpair_S_H_st_next;Diş genişliğini ya da modülü artır. Kısa süreli torku sınırlamak da yardımcı olur.;Raise the face width or the module. Limiting the short-time torque also helps.
+storygearpair_S_F_st_pass;Diş dibi, kısa süreli torku da taşır.;The tooth root also carries the short-time torque.
+storygearpair_S_F_st_finding;Diş, kısa süreli torkta dibinden kırılabilir.;The tooth can break at its root under the short-time torque.
+storygearpair_S_F_st_next;Modülü artır. Kısa süreli torku sınırlamak da yardımcı olur.;Raise the module. Limiting the short-time torque also helps.
+storygearpair_v_pass;Çevre hızı izin verilen değerin altındadır.;The pitch line speed is below the allowed value.
+storygearpair_v_finding;Dişler çok hızlı döner. Bu hızda titreşim, hava sürtünmesi ve ısı hızla artar. Hesaptaki titreşim katsayısı artık geçerli olmayabilir.;The teeth run very fast. At this speed vibration, windage and heat grow quickly. The vibration factor of the calculation may no longer hold.
+storygearpair_v_next;Pinyonun çapını ya da devrini azalt.;Reduce the diameter or the speed of the pinion.
+storygearpair_eps_pass;Bir diş bırakmadan yenisi değer. Hareket kesilmez.;A new tooth touches before the last one lets go. The motion does not break off.
+storygearpair_eps_finding;Bir diş bıraktığında yenisi daha değmemiştir. Hareket kesilir ve dişler çarpar.;The next tooth has not touched when one lets go. The motion breaks off and the teeth knock.
+storygearpair_eps_next;Diş sayılarını ya da diş yüksekliğini artır. Daha küçük bir kavrama açısı da yardımcı olur.;Raise the tooth counts or the tooth height. A smaller pressure angle also helps.
+storygearpair_undercut_pass;Kesici, dişin dibini oymaz.;The cutter does not hollow out the root of the tooth.
+storygearpair_undercut_finding;Kesici, dişin dibini oyar. Diş zayıflar ve değme alanı küçülür.;The cutter hollows out the root of the tooth. The tooth becomes weaker and the contact area smaller.
+storygearpair_undercut_next;Bu dişlinin profil kaydırma katsayısını ya da diş sayısını artır.;Raise the profile shift or the number of teeth of this gear.
+storygearpair_start_pass;Değme, evolvent eğrisi üzerinde başlar.;The contact starts on the involute curve.
+storygearpair_start_finding;Karşı dişin ucu temel dairenin içine iner. Dişler birbirine takılır.;The tip of the mating tooth reaches inside the base circle. The teeth catch on each other.
+storygearpair_start_next;Bu dişlinin profil kaydırma katsayısını artır ya da karşı dişlinin diş ucu çapını küçült.;Raise the profile shift of this gear or reduce the tip diameter of the mating gear.
+storygearpair_form_pass;Karşı dişin ucu, dişin evolvent bölümüne değer.;The tip of the mating tooth meets the involute part of the tooth.
+storygearpair_form_finding;Karşı dişin ucu, diş dibi yuvarlatmasına değer. Yuvarlatma bu değmeye göre biçimlenmemiştir.;The tip of the mating tooth touches the fillet at the root. The fillet is not shaped for this contact.
+storygearpair_form_next;Bu dişlinin profil kaydırma katsayısını artır ya da karşı dişlinin diş ucu çapını küçült.;Raise the profile shift of this gear or reduce the tip diameter of the mating gear.
+storygearpair_tipbase_pass;Halkanın diş uçları temel dairenin dışındadır. Dişin bütün yüzeyi evolventtir.;The tooth tips of the ring lie outside the base circle. The whole flank is an involute.
+storygearpair_tipbase_finding;Halkanın diş uçları temel dairenin içine taşar. Orada evolvent yoktur ve dişler düzgün kavramaz.;The tooth tips of the ring reach inside the base circle. There is no involute there, and the teeth do not mesh properly.
+storygearpair_tipbase_next;Halkanın diş ucu çapını artır.;Raise the tip diameter of the ring.
+storygearpair_trochoid_pass;Pinyonun dişleri, halkanın dişlerine çarpmadan kavramadan çıkar.;The teeth of the pinion leave the mesh without striking the teeth of the ring.
+storygearpair_trochoid_finding;Pinyonun dişi kavramadan çıkarken halkanın diş ucuna çarpar.;A tooth of the pinion strikes the tooth tip of the ring as it leaves the mesh.
+storygearpair_trochoid_next;İki dişlinin diş sayıları arasındaki farkı artır. Halkanın diş ucunu kısaltmak da yardımcı olur.;Raise the difference between the two tooth counts. Shortening the tooth tips of the ring also helps.
+storygearpair_pointed_pass;Diş ucunda kalınlık vardır.;The tooth tip has some thickness.
+storygearpair_pointed_finding;Dişin iki yüzü uçta birleşir. Sivri uç kırılır, dayanım hesabı da bu dişler için geçerli değildir.;The two faces of the tooth meet at the tip. A pointed tip breaks, and the strength calculation does not hold for such teeth.
+storygearpair_pointed_next;Bu dişlinin profil kaydırma katsayısını ya da diş ucu çapını azalt.;Reduce the profile shift or the tip diameter of this gear.
+storygearpair_thin_pass;Diş ucu yeterince kalındır.;The tooth tip is thick enough.
+storygearpair_thin_finding;Diş ucu ince. Sertleştirmede uç bütün kalınlığınca sertleşir ve gevrek olur.;The tooth tip is thin. When it is hardened, the tip hardens right through and becomes brittle.
+storygearpair_thin_next;Bu dişlinin profil kaydırma katsayısını ya da diş ucu çapını azalt.;Reduce the profile shift or the tip diameter of this gear.
+storygearpair_shift_pass;Girilen kaydırmalar, girilen eksen aralığına sığar.;The shifts entered fit the centre distance entered.
+storygearpair_shift_finding;Dişler girilen eksen aralığına göre fazla kalındır. Dişliler bu aralıkta takılamaz.;The teeth are too thick for the centre distance entered. The gears cannot be assembled at this distance.
+storygearpair_shift_next;Profil kaydırma katsayılarını azalt ya da eksen aralığını artır.;Reduce the profile shifts or raise the centre distance.
+storygearpair_backlash_pass;Diş boşluğu istenen değerin üstündedir.;The backlash is above the value asked for.
+storygearpair_backlash_finding;Diş boşluğu istenen değerin altındadır. Dişler ısınınca sıkışabilir.;The backlash is below the value asked for. The teeth can jam when they warm up.
+storygearpair_backlash_next;Dişleri biraz ince yap: diş kalınlığı sapmasını daha eksi bir değere getir.;Make the teeth a little thinner: set the tooth thickness deviation to a more negative value.
+storygearpair_limit_1;Yük, titreşim ve dağılım katsayıları (K) bu hesabın girdisidir. Uygulama onları gerçek millerden ve gövdeden hesaplamaz. Bu katsayılar küçük seçilirse sonuç gerçekte olduğundan iyi çıkar.;The factors for load, vibration and spread (K) are inputs of this calculation. The app does not calculate them from the real shafts and housing. If they are chosen too small, the result looks better than it is.
+storygearpair_limit_2;Diş yüzeyinin sıyrılarak kaynaması (yağ filminin yırtılması) hesaplanmaz. Hızlı ve yüklü dişlilerde bu ayrıca kontrol edilmelidir.;Scuffing, the welding of the surfaces when the oil film breaks, is not calculated. For fast and loaded gears it must be checked separately.

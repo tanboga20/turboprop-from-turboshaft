@@ -1,0 +1,36 @@
+example;arch;stage;quantity;value;unit;source;source_en
+pt6a_1971;M2;1;z_s;27;–;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;z_p;45;–;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;z_r;117;–;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;ratio;5.333333333;–;1 + z_r/z_s, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);1 + z_r/z_s, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;planets;3;–;"SAE 710433, PDF s. 2 (metin: üç planet; düzen ilk tasarımdan beri az değişti)";"SAE 710433, PDF p. 2 (text: three planets; the arrangement has changed little since the first design)"
+pt6a_1971;M2;1;module;1.322916667;mm;25,4/çap adımı 19,2, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);25.4/diametral pitch 19.2, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;pressure_angle;22.5;°;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;face_width;29.718;mm;1,170 in, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);1.170 in, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;1;helix_angle;0;°;SAE 710433, PDF s. 5 (metin: düz dişli imalatı);SAE 710433, PDF p. 5 (text: spur gear manufacture)
+pt6a_1971;M2;2;z_s;46;–;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;z_p;19;–;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;z_r;84;–;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;ratio;2.826086957;–;1 + z_r/z_s, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);1 + z_r/z_s, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;planets;5;–;"SAE 710433, PDF s. 3 (metin: beş planet; düzen ilk tasarımdan beri az değişti)";"SAE 710433, PDF p. 3 (text: five planets; the arrangement has changed little since the first design)"
+pt6a_1971;M2;2;module;2.54;mm;25,4/çap adımı 10, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);25.4/diametral pitch 10, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;pressure_angle;25;°;SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;face_width;22.606;mm;0,890 in, SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);0.890 in, SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+pt6a_1971;M2;2;helix_angle;0;°;SAE 710433, PDF s. 5 (metin: düz dişli imalatı);SAE 710433, PDF p. 5 (text: spur gear manufacture)
+pt6a_1971;M2;;ratio_total;15.07246377;–;(1 + 117/27)(1 + 84/46), SAE 710433, Tablo 2, PDF s. 5 (güncel üretim, 750 hp);(1 + 117/27)(1 + 84/46), SAE 710433, Table 2, PDF p. 5 (Current Production at 750 hp)
+t56_a1;M1;1;ratio;3.125;–;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;M1;1;helix_angle;0;°;SAE 550075, PDF s. 2 (düz dişli);SAE 550075, PDF p. 2 (spur gears)
+t56_a1;M1;2;ratio;4;–;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;M1;2;planets;5;–;"NASA TM-87014, PDF s. 19, Tablo I ve II: aynı aileden T56/501 kutusu, 5 planet; o kutunun oranı 13,54";"NASA TM-87014, PDF p. 19, Tables I and II: the T56/501 gearbox of the same family, 5 planets; the ratio of that gearbox is 13.54"
+t56_a1;M1;;ratio_total;12.5;–;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;M1;;prop_shaft_d;125;mm;NASA TM-87014, PDF s. 19, Tablo I, ve s. 21, Şekil 1: pervane milinin ön makaralı ve bilyalı rulmanlarının deliği. Kutu T56/501’indir, aynı aileden, oranı 13,54;NASA TM-87014, PDF p. 19, Table I, and p. 21, Fig. 1: the bore of the front roller and ball bearings of the propeller shaft. The gearbox is that of the T56/501, of the same family, with the ratio 13.54
+ct7_9;M3;;paths;2;–;"ASME 84-GT-257, PDF s. 6 (CT7-5A/7/7E kutusu); -9'a TCDS üzerinden uygulandı: TCDS bu modellerin PGB verisini aynı 0,06291 oranıyla birlikte verir (EASA TCDS IM.E.010, PDF s. 15)";"ASME 84-GT-257, PDF p. 6 (the gearbox of the CT7-5A/7/7E); applied to the -9 through the TCDS, which gives the PGB data of these models together, with the same ratio 0.06291 (EASA TCDS IM.E.010, PDF p. 15)"
+ct7_9;M3;;ratio_total;15.89572405;–;1/0,06291, EASA TCDS IM.E.010, PDF s. 15;1/0.06291, EASA TCDS IM.E.010, PDF p. 15
+pt6_ts1;M4;1;z_s;17;–;SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)
+pt6_ts1;M4;1;z_p;28;–;SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)
+pt6_ts1;M4;1;z_r;73;–;SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)
+pt6_ts1;M4;1;ratio;5.294117647;–;1 + z_r/z_s, SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);1 + z_r/z_s, SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)
+pt6_ts1;M4;1;planets;3;–;"SAE 710433, PDF s. 2 (metin: üç planet; düzen ilk tasarımdan beri az değişti)";"SAE 710433, PDF p. 2 (text: three planets; the arrangement has changed little since the first design)"
+pt6_ts1;M4;1;module;2.116666667;mm;25,4/çap adımı 12, SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);25.4/diametral pitch 12, SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)
+pt6_ts1;M4;1;pressure_angle;25;°;SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)
+pt6_ts1;M4;1;face_width;29.718;mm;1,170 in, SAE 710433, Tablo 2, PDF s. 5 (ilk üretim, 550 hp);1.170 in, SAE 710433, Table 2, PDF p. 5 (Initial Production at 550 hp)

@@ -1,0 +1,103 @@
+id;tr;en
+goal_mass;En hafif;Lightest
+goal_efficiency;En verimli;Most efficient
+goal_overhaul;En uzun bakım aralığı;Longest time between overhauls
+goal_size;En küçük;Smallest
+goal_cost;En ucuz;Cheapest
+goal_margin;En dayanıklı;Largest load reserve
+goal_quiet;En sessiz;Quietest
+goal_mix;Birleşik hedef;Combined goal
+goal_stop_teeth;Seçilen tasarımın diş sayıları bu girdilerin oran ve montaj kurallarına uymuyor. Hedefi yeniden ara.;The tooth counts of the chosen design do not meet the ratio and assembly rules of these inputs. Search for the goal again.
+goal_stop_layout;Seçilen tasarımın dişlileri bu girdilerle birbirine çarpmadan yerleşmiyor. Hedefi yeniden ara.;The gears of the chosen design do not fit beside each other with these inputs. Search for the goal again.
+goal_stop_least;Seçilen tasarım bu girdilere uygun değil: %s = %s çıktı, en az %s olmalı.;The chosen design does not suit these inputs: %s = %s, but it must be at least %s.
+goal_stop_most;Seçilen tasarım bu girdilere uygun değil: %s = %s çıktı, en çok %s olabilir.;The chosen design does not suit these inputs: %s = %s, but it may be at most %s.
+goal_stop_where;Bu değerin yeri: %s.;This value belongs to the %s.
+goal_stop_stage;kademe;stage
+goal_stop_in;giriş mili;input shaft
+goal_stop_mid;ara mil;intermediate shaft
+goal_stop_prop;pervane mili;propeller shaft
+goal_stage_purpose;Bu adım, seçilen tasarımın bu kademesini hesaplar. Modül ve diş genişliği seçilen tasarımdan gelir. Dişlilerin temas ve diş dibi emniyeti hem sürekli torkta hem kısa süreli torkta kontrol edilir. Adımın kuvvetleri ve ölçüleri milleri, rulmanları ve gövdeyi boyutlandırır.;This step calculates this stage of the chosen design. The module and the face width come from the chosen design. The contact and tooth root safety of the gears is checked both at the continuous and at the short-time torque. The forces and dimensions of this step size the shafts, the bearings and the housing.
+goal_stage_purpose_planet;Bu adım, seçilen tasarımın bu planet kademesini hesaplar. Güneş girişte, taşıyıcı çıkıştadır. Halka dişli dönmez. Modül ve diş genişliği seçilen tasarımdan gelir. İki kavramanın temas ve diş dibi emniyeti hem sürekli torkta hem kısa süreli torkta kontrol edilir. Planetler arasındaki boşluk ve planet rulmanı da kontrol edilir.;This step calculates this planetary stage of the chosen design. The sun is the input, the carrier is the output and the ring is fixed. The module and the face width come from the chosen design. The contact and tooth root safety of both meshes is checked both at the continuous and at the short-time torque. The gap between the planets and the planet bearing are checked too.
+goal_stage_method;Modül ve genişlik: seçilen tasarımda %s = %s mm ve %s = %s değerindedir. Hedef araması ISO 54 listesindeki modülleri dener. Her modülü %s ile %s arasındaki genişlik oranlarıyla dener.;Module and width: the chosen design has %s = %s mm and %s = %s. The search for a goal tries the modules of the ISO 54 list. It tries each module with width ratios from %s to %s.
+goal_stage_speed;Çevre hızı sınırı %s, uçak dişlilerinin yüksek hassasiyet sınıfı içindir. Helisel kademede 200, düz kademede 100 m/s değerindedir (NASA RP-1152, Tablo 1).;The pitch line speed limit %s is that of the high precision class of aircraft gears. It is 200 m/s for a helical and 100 m/s for a spur stage (NASA RP-1152, Table 1).
+goal_stage_least;%s = %s mm, bu genişlikte bütün kontrollerden geçen en küçük modüldür.;%s = %s mm is the smallest module that passes every check with this width.
+goal_stage_larger;%s = %s mm seçilen tasarımdan gelir. Bu genişlikte bütün kontrollerden geçen en küçük modül %s mm olurdu.;%s = %s mm comes from the chosen design. The smallest module that passes every check with this width would be %s mm.
+goal_stage_KHb;Genişlik boyunca yük dağılımı katsayısı %s olarak seçilen tasarımdan gelir. Yükün diş genişliği boyunca ne kadar eşit dağıldığını gösterir.;The load distribution factor across the width, %s, comes with the chosen design. It shows how evenly the load spreads across the face width.
+goal_select_title;Tasarım seçimi: hedefe göre seçilen tasarım;Design selection: the design chosen for a goal
+goal_select_purpose;Bu adım, seçilen tasarımı ve uyması gereken sınırları gösterir. Tasarım “%s” hedefinin aramasından seçildi. Uygulama bu hesapta arama yapmadı, seçilen tasarımı aynı bağıntılarla yeniden hesapladı.;This step shows the chosen design and the limits it must keep. The design was chosen from the search for the goal “%s”. The app did not search in this calculation. It calculated the chosen design again with the same relations.
+goal_select_purpose_own;Bu adım, seçilen tasarımı ve uyması gereken sınırları gösterir. Tasarım, aramanın bulduğu tasarımlar arasından elle seçildi. Uygulama bu hesapta arama yapmadı, seçilen tasarımı aynı bağıntılarla yeniden hesapladı.;This step shows the chosen design and the limits it must keep. The design was picked by hand from the designs a search found. The app did not search in this calculation. It calculated the chosen design again with the same relations.
+goal_select_method;Çevre hızı her kademede sınırının altında kalmalıdır. En küçük eksen kaçıklığı verildiyse tasarım ona da ulaşmalıdır. Uygulama, sınırlardan geçen tasarımları sayar.;The pitch line speed must stay below its limit in every stage. If a smallest axis offset is given, the design must reach it too. The app counts the designs that pass the limits.
+goal_select_design;Sınırlardan geçen tasarım.;The design that passes the limits.
+goal_select_meaning;Başka diş sayılarının, modüllerin ve genişliklerin neden seçilmediğini hedef araması gösterir.;The search for the goal shows why other tooth counts, modules and widths were not chosen.
+goal_select_next;Bu, hesabın son adımıdır: seçilen tasarım gösterilir.;This is the last step of the calculation: the chosen design is shown.
+goal_select_assumptions;Hedef araması bütün diş sayılarını, listedeki modülleri ve %s ile %s arasındaki genişlik oranlarını dener. Profil kaydırma, helis açısı, kavrama açısı ve yüksek kavrama oranlı dişler aranmaz.;The search for a goal tries all tooth counts, the modules of the list and width ratios from %s to %s. It does not try profile shift, helix angle, pressure angle or teeth of high contact ratio.
+goal_select_note;Seçilen tasarım bir hedef için bulundu, en hafif tasarım olmayabilir. Kütlesi aynı kütle modeliyle hesaplanır.;The chosen design was found for a goal and may not be the lightest one. Its mass is calculated with the same mass model.
+goal_other_arrangement;Gösterilen tasarım başka bir düzendedir ve bir hedef için seçildi. Bu düzen aranmadı.;The design shown has another arrangement and was chosen for a goal. This arrangement was not searched.
+goal_arch_lead_teeth;En hafif tasarımın dişleri dayanmadı. Gösterilen tasarım, dişleri dayanan en hafif tasarımdır. Diğer düzenlerin kütlesinde bu kontrol yoktur.;The teeth of the lightest design did not hold. The design shown is the lightest one whose teeth hold. The masses of the other arrangements do not include this check.
+goal_arch_lead_planet;En hafif tasarımın planet rulmanı işletme sıcaklığında yeterince uzun dayanmadı. Gösterilen tasarım, dişleri ve planet rulmanları dayanan en hafif tasarımdır. Diğer düzenlerin kütlesinde bu kontrol yoktur.;The planet bearing of the lightest design did not last long enough at its running temperature. The design shown is the lightest one whose teeth and planet bearings hold. The masses of the other arrangements do not include this check.
+goal_arch_lead_hot;Aramanın en hafif tasarımı işletme sıcaklıklarında ağırlaştı. Gösterilen tasarım, sıcaklıklarıyla hesaplananların en hafifidir. Diğer düzenlerin kütlesi sıcaklıklar olmadan hesaplandı.;The lightest design of the search got heavier at its running temperatures. The design shown is the lightest of those calculated at their temperatures. The masses of the other arrangements do not include them.
+goal_arch_lead;Gösterilen tasarım bir hedef için seçildi. Diğer düzenler bu hesapta aranmadı.;The design shown was chosen for a goal. The other arrangements were not searched in this calculation.
+goal_part_gears;dişliler ve taşıyıcı;gears and carrier
+goal_part_shafts;miller;shafts
+goal_part_bearings;rulmanlar;bearings
+goal_part_housing;gövde;housing
+goal_part_rest;kaplin, cıvatalar ve pimler;coupling, bolts and pins
+goal_part_mesh;diş temasındaki kayıp;loss in the tooth contact
+goal_part_bearing;rulmanlardaki kayıp;loss in the bearings
+goal_part_windage;dönen dişlilerin hava kaybı;air drag of the turning gears
+goal_mix_operating;İşletme maliyetine göre;By operating cost
+goal_mix_rotorcraft;Helikopter kutusundaki gibi;As for a helicopter gearbox
+goal_mix_operating_source;Ağırlıklar bir pervaneli yolcu uçağı çalışmasından gelir. Çalışma, kutudaki %10 iyileşmenin işletme maliyetini ne kadar düşürdüğünü verir. Kütlede %0,25–0,50, bakımda %0,15–0,25, fiyatta %0,18–0,24, güç kaybında en çok %0,02 düşer. Uygulama bu aralıkların ortasını alır. (NASA CR-168113, 1985, Şekil 4.6-17, s. 191);The weights come from a study of a propeller airliner. It gives how much an improvement of 10% in the gearbox lowers the operating cost. It falls by 0.25–0.50% for mass and by 0.15–0.25% for maintenance. It falls by 0.18–0.24% for price and by at most 0.02% for power loss. The app takes the middles of these ranges. (NASA CR-168113, 1985, Figure 4.6-17, p. 191)
+goal_mix_rotorcraft_source;Bir helikopter kutusunun düzeni bu ağırlıklarla seçildi: kütle 0,5, gürültü 0,3, ömür 0,2. (NASA CR-191057, s. 17);The arrangement of a helicopter gearbox was chosen with these weights: mass 0.5, noise 0.3, life 0.2. (NASA CR-191057, p. 17)
+goal_not_available;Bu hedefin hesabı uygulamanın bu sürümünde yok. Başka bir hedef seç.;The calculation of this goal is not in this version of the app. Choose another goal.
+goal_none;Koşulları sağlayan bir tasarım bulunamadı. En hafif tasarımın kütlesi %s kg.;No design was found that meets the conditions. The lightest design has a mass of %s kg.
+goal_none_near;Sınıra en yakın tasarımda %s %s çıktı. İstenen sınır %s.;In the design closest to the limit, %s came out as %s. The limit asked for is %s.
+goal_none_stopped;Arama yarıda durduruldu. Koşulları sağlayan bir tasarım yine de olabilir.;The search was stopped early. There may still be a design that meets the conditions.
+goal_none_time;Arama süresi doldu. Koşulları sağlayan bir tasarım yine de olabilir.;The search ran out of time. There may still be a design that meets the conditions.
+goal_none_advice;Koşulu gevşet ya da kütle payını artır.;Relax the condition or raise the mass allowance.
+goal_cause_mass;kütle;the mass
+goal_cause_D_max;gövde çapı;the housing diameter
+goal_cause_L_max;gövde boyu;the housing length
+goal_cause_eta_min;verim;the efficiency
+goal_cause_life_min;ilk bakıma kadar süre;the time to the first overhaul
+goal_cause_dry_min;yağsız çalışma süresi;the time without oil
+goal_measure_mass;Kütle;Mass
+goal_measure_efficiency;Güç kaybı;Power loss
+goal_measure_overhaul;İlk bakıma kadar süre;Time to the first overhaul
+goal_measure_size;Gövde ölçüsü;Housing size
+goal_measure_cost;Maliyet;Cost
+goal_measure_margin;Yük payı;Load reserve
+goal_measure_quiet;Gürültü göstergesi;Noise index
+goal_why_value;%s: %s. En hafif tasarımda %s.;%s: %s. The lightest design has %s.
+goal_why_mass;Kütlesi %s kg, en hafif tasarımdan %s kg fazladır.;Its mass is %s kg, %s kg more than the lightest design.
+goal_why_mix;Birleşik puanı %s. En hafif tasarımın puanı 0 olur, küçük puan daha iyidir.;Its combined score is %s. The lightest design counts as 0, and a lower score is better.
+goal_why_two;Farkın en büyük iki nedeni: %s ve %s.;The two largest causes of the difference: %s and %s.
+goal_why_one;Farkın en büyük nedeni: %s.;The largest cause of the difference: %s.
+goal_why_less;%s (%s azaldı);%s (lower by %s)
+goal_why_more;%s (%s arttı);%s (higher by %s)
+goal_why_life;Süreyi en çok şu rulman belirler: %s. Yorulmaların %%%s kadarı oradan gelir.;This bearing limits the time most: %s. It causes %s %% of the fatigue failures.
+goal_why_margin;Tork artınca sınırına ilk gelen kontrol %s. Bu, torkun %s katında olur.;The check that reaches its limit first is %s. That happens at %s times the torque.
+goal_why_design;En hafif tasarımdan farkı: %s.;It differs from the lightest design in this: %s.
+goal_why_teeth;En hafif tasarımdan yalnız diş sayılarıyla ayrılır.;It differs from the lightest design only in its tooth counts.
+goal_diff_arch;%s düzeni (en hafifte %s);arrangement %s (lightest: %s)
+goal_diff_planets;%s planet (en hafifte %s);%s planets (lightest: %s)
+goal_diff_module;%d. kademede modül %s mm (en hafifte %s mm);in stage %d the module is %s mm (lightest: %s mm)
+goal_diff_width;%d. kademede diş genişliği %s mm (en hafifte %s mm);in stage %d the face width is %s mm (lightest: %s mm)
+goal_none_measure;Bu hedef hiçbir tasarımda hesaplanamadı. %s;This goal could not be calculated for any design. %s
+goal_none_floor;Hiçbir tasarımda %s değeri %s sınırından daha iyi olamaz. İstenen sınır %s.;In no design can %s be better than %s. The limit asked for is %s.
+goal_why_lightest;Dayanım koşullarını sağlayan en hafif tasarımdır. Kütlesi %s kg.;It is the lightest design that meets the strength conditions. Its mass is %s kg.
+goal_why_same;Bulunan en sessiz tasarımın göstergesi yalnız %s daha düşüktür. Hesap %s altındaki farkları ayırt edemez. Bu yüzden en hafif tasarım gösterilir.;The noise index of the quietest design found is only %s lower. The calculation cannot tell differences below %s apart. So the lightest design is shown.
+goal_why_quietest;Ondan sessiz bir tasarım bulunamadı.;No quieter design was found.
+goal_cost_known;Bu tutar yalnız fiyatı bilinen işleri içerir. Satın alınan parçalar içinde değildir. Fiyatı bilinmeyenler: %s.;This amount covers only the work with a known price. Bought parts are not in it. No price is known for: %s.
+goal_cost_all;Bu tutar yapılan parçaların bütün işlerini içerir. Satın alınan parçalar içinde değildir.;This amount covers all the work on the made parts. Bought parts are not in it.
+goal_cost_none;Maliyet hesaplanamadı. Şu parçanın bir işleminin süresi bilinmiyor: %s.;The cost could not be calculated. The time of one operation is not known for this part: %s.
+goal_cost_material;Malzeme;Material
+goal_beyond;Kütle payını kaldırırsan %s kg'lık bir tasarım daha iyi sonuç verir. %s: %s yerine %s.;Without the mass allowance, a design of %s kg does better. %s: %s instead of %s.
+goal_beyond_only;Kütle payını kaldırırsan %s kg'lık bir tasarım koşulları sağlar.;Without the mass allowance, a design of %s kg meets the conditions.
+goal_beyond_unheard;Fark %s altında kalır, hesap bunu ayırt edemez.;The difference is below %s, which the calculation cannot tell apart.
+goal_beyond_same;Kütle payını kaldırmak sonucu değiştirmez. En iyi tasarım o zaman %s kg olur, değeri yine %s.;Removing the mass allowance does not change the result. The best design would then be %s kg, and its value would still be %s.
+goal_beyond_none;Kütle payını kaldırmak daha iyi bir tasarım vermez.;Removing the mass allowance gives no better design.
+goal_beyond_open;Kütle payı olmadan da arandı, daha iyi bir tasarım bulunamadı. Arama sonuna kadar sürmedi, bu yüzden sonuç kesin değildir.;The search without the mass allowance found no better design. It did not reach its end, so this is not certain.
+goal_beyond_unsearched;Kütle payı olmadan daha iyi bir tasarım var mı, bilinmiyor. Arama oraya gelmeden bitti.;Whether there is a better design without the mass allowance is not known. The search ended before it got there.
+goal_so_far_stopped;Aramayı durdurdun. Bu, o ana kadar bulunan en iyi tasarımdır.;You stopped the search. This is the best design found until then.
+goal_so_far_time;Arama %d saniyede daha iyi bir tasarım bulamadı. Daha iyisinin olmadığı ise kanıtlanmadı. Daha hızlı bir bilgisayar aynı sürede daha çok tasarım dener.;The search found no better design in %d seconds. It is not proven that there is none. A faster computer tries more designs in that time.

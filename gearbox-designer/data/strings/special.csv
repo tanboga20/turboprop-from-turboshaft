@@ -1,0 +1,424 @@
+id;tr;en
+special_sec_fault;Pervane kumandası arızası;Propeller control fault
+special_sec_over;Aşırı tork;Overtorque
+special_sec_speed;Aşırı devir;Overspeed
+special_sec_dry;Yağsız çalışma;Running without oil
+special_sec_limit;Gereken emniyet katsayıları;Safety factors required
+special_sec_parts;Parçalar;Parts
+special_sec_heat;Isı ağı;Thermal network
+special_src_range;Aralık: uygulamanın varsayımı, girdiyi makul değerlerde tutan geniş bir sınır.;Range: assumption of the app, a wide limit that keeps the input plausible.
+special_in_kprop;Arızada torkun katı;Torque factor of the fault
+special_help_kprop;Pervane kumandası bozulursa pervane birden çok büyük bir tork isteyebilir. Katsayı, bu torkun ortalama kalkış torkunun kaç katı olduğunu söyler.;If the propeller control fails, the propeller can ask for a very large torque at once. The factor says how many times the mean take-off torque it is.
+special_src_kprop;14 CFR 25.361: 1,25 × 1,6 = 2. Turboprop motorda sınır torku, ortalama torkun 1,25 katıdır (a)(2)(i). Kumanda arızasında bu tork 1,6 ile çarpılır (a)(1)(iii). Kendi hesabın varsa onu gir. Madde motorun bağlantısı içindir. Dişli kutusunun parçalarına uygulamak uygulamanın seçimidir.;14 CFR 25.361: 1.25 × 1.6 = 2. The limit torque of a turboprop is 1.25 times its mean torque (a)(2)(i). For a fault of the control it is multiplied by 1.6 (a)(1)(iii). Enter your own calculation if you have one. The paragraph is for the engine mount. Using it for the parts of the gearbox is a choice of the app.
+special_in_kult;Kırılma yükünün katı;Factor to the breaking load
+special_help_kult;Arıza yükünde parça kalıcı şekil değiştirmemeli. Bunun bu kadar katında eğilebilir ama kırılmamalı.;At the load of the fault a part must not deform for good. At this many times that load it may bend but must not break.
+special_src_kult;14 CFR 25.303: 1,5.;14 CFR 25.303: 1.5.
+special_in_kover;Aşırı torkun katı;Overtorque factor
+special_help_kover;Motor kısa süre kalkış torkundan fazlasını verebilir. Katsayı, bu torkun kalkış torkunun kaç katı olduğunu söyler.;For a short time the engine can give more than its take-off torque. The factor says how many times as much.
+special_src_kover;Motorun tip sertifikasından. Tasarımda projenin geçici tork sınırı.;From the type certificate of the engine. In a design the transient torque limit of the project.
+special_in_tover_min;Aşırı torkun süresi;Duration of the overtorque
+special_help_tover_min;Dişlerin bu yükü kaç dakika taşıyacağı. Bu sürede dişler sonlu sayıda yüklenir, bu yüzden sonsuz ömür aranmaz.;For how many minutes the teeth carry this load. They are loaded a limited number of times, so no endless life is asked for.
+special_src_tover_min;14 CFR 33.84 ve CS-E 820: toplam 15 dakika. Kural yalnız serbest türbinli motorlarda ve böyle bir tork için onay istenirse geçerlidir.;14 CFR 33.84 and CS-E 820: 15 minutes in all. The rule holds only for engines with a free power turbine, and only when such a torque is to be approved.
+special_in_Thot_C;En sıcak yağ girişi;Hottest oil at the inlet
+special_help_Thot_C;Kural, deneyi yağın serviste olabileceği en yüksek sıcaklıkta ister. Bunu motor üreticisi bilir. Bilmiyorsan normal giriş sıcaklığını bırak.;The rule asks for the test with the hottest oil that can occur in service. The engine maker knows it. If you do not, leave the normal inlet temperature.
+special_src_Thot_C;14 CFR 33.84(b)(3). Tasarımda yağlama hesabının giriş sıcaklığı.;14 CFR 33.84(b)(3). In a design the inlet temperature of the lubrication calculation.
+special_in_Tscuff_C;Yağın yenme sıcaklığı;Scuffing temperature of oil
+special_help_Tscuff_C;Dişlerin arası bu sıcaklığa gelirse dişlilerin yarısında yüzeyler bir an kaynayıp kopar. Buna yenme denir. Boş bırakırsan seçtiğin yağın değeri kullanılır. Ayrıntısı “Yağ filmi ve yenme” sayfasındadır.;When it is this hot between the teeth, the surfaces weld and tear for an instant on half of the gears. This is called scuffing. If you leave the field empty, the value of the oil you chose is used. The page “Oil film and scuffing” has the details.
+special_src_Tscuff_C;Boş alanda yağın değeri: MIL-PRF-23699 için 218 °C, MIL-PRF-7808 için 204 °C (Errichello, Gear Technology 05/1991, Tablo 2). DOD-PRF-85734 için 247 °C, uygulamanın kendi tahminidir.;With an empty field the value of the oil: 218 °C for MIL-PRF-23699 and 204 °C for MIL-PRF-7808 (Errichello, Gear Technology 05/1991, Table 2). For DOD-PRF-85734 247 °C, an estimate of the app.
+special_in_nover_pct;Aşırı devir sınırı;Overspeed limit
+special_help_nover_pct;Motorun çıkabileceği en yüksek devri, anma devrinin yüzdesi olarak gir. Bu sayıyı motor üreticisi verir. Boş bırakırsan uygulama yargılamaz, yalnız ilk parçanın hangi devirde akacağını yazar.;Enter the highest speed the engine can reach, in per cent of its rated speed. The engine maker gives this number. If you leave it empty, the app gives no verdict and only says at which speed the first part yields.
+special_src_nover_pct;Motorun tip sertifikasından. Karşılaştırma için: 14 CFR 33.27 ve CS-E 840 fan, kompresör ve türbin rotorlarında yüzde 120 ister, dişlileri saymaz.;From the type certificate of the engine. For comparison: 14 CFR 33.27 and CS-E 840 ask for 120 per cent for the rotors of fan, compressor and turbine. They do not name gears.
+special_in_dry_pct;Yağ kesilince tork;Torque after the loss
+special_help_dry_pct;Yağ bitince pilot gücü azaltır. Azami sürekli torkun yüzde kaçıyla uçulacağını gir. Tork azaldıkça dişliler yavaş ısınır.;When the oil is gone, the pilot reduces the power. Enter the share of the maximum continuous torque used to fly on. The lower the torque, the more slowly the gears heat up.
+special_src_dry_pct;Uygulamanın varsayımı: yüzde 50. 14 CFR 29.927(c) bu torku başvuru sahibine bırakır.;Assumption of the app: 50 per cent. 14 CFR 29.927(c) leaves this torque to the applicant.
+special_in_need_min;İstenen yağsız süre;Minutes wanted without oil
+special_help_need_min;Kutunun yağsız en az kaç dakika çalışmasını istiyorsun? Boş bırakırsan koşul yoktur, uygulama yalnız süreyi yazar.;For how many minutes at least must the gearbox run without oil? If you leave it empty, there is no condition and the app only gives the time.
+special_src_need_min;Senin isteğin. Helikopterlerde kural 30 dakikadır (14 CFR 29.927(c), kategori A). Turboprop için böyle bir kural bulunamadı.;Your own wish. For helicopters the rule is 30 minutes (14 CFR 29.927(c), category A). No such rule was found for turboprops.
+special_in_special_oil;Yağın türü;Kind of oil
+special_help_special_oil;Yağ kesilmeden önceki yağ. Kutunun ne kadar sıcakken yağsız kaldığını belirler.;The oil before the loss. It decides how hot the gearbox is when the oil stops.
+special_src_special_oil;Yağlama hesabındaki yağ.;The oil of the lubrication calculation.
+special_in_Tin_C;Yağın giriş sıcaklığı;Oil temperature at the inlet
+special_help_Tin_C;Yağ kesilmeden önce kutuya bu sıcaklıkta yağ girer.;The oil enters the gearbox at this temperature before the loss.
+special_src_Tin_C;Tasarımda yağlama hesabının girdisi.;In a design the input of the lubrication calculation.
+special_in_Tair_C;Çevredeki havanın sıcaklığı;Temperature of the air around
+special_help_Tair_C;Yağ gidince ısı yalnız gövdenin dışından havaya çıkar.;Without oil the heat leaves only through the outside of the housing into the air.
+special_src_Tair_C;Tasarımda yağlama hesabının girdisi, sıcak gün.;In a design the input of the lubrication calculation, a hot day.
+special_in_tooth_steel;Dişli çeliği;Steel of the gears
+special_help_tooth_steel;Çelik ısınınca yumuşar. Pyrowear 53 sertliğini AISI 9310 gibi az alaşımlı çeliklerden daha iyi korur.;Steel gets softer when it is hot. Pyrowear 53 keeps its hardness better than steels of low alloy such as AISI 9310.
+special_src_tooth_steel;Pyrowear 53: üreticinin grafiği (Carpenter, 2025). AISI 9310 için ölçüm bulunamadı, AISI 8620’ninki kullanılır (NASA TN D-8031): uygulamanın varsayımı.;Pyrowear 53: the chart of the maker (Carpenter, 2025). No measurement was found for AISI 9310, so that of AISI 8620 is used (NASA TN D-8031): assumption of the app.
+special_in_gear_HRC;Diş yüzeyinin sertliği;Hardness of the tooth surface
+special_help_gear_HRC;Dişin oda sıcaklığındaki yüzey sertliği.;The surface hardness of the teeth at room temperature.
+special_src_gear_HRC;Malzeme tablosundaki en düşük değer.;The lowest value of the material table.
+special_in_brg_steel;Rulman çeliği;Steel of the bearings
+special_help_brg_steel;Standart rulmanlar 52100 çeliğindendir. Uçak motoru rulmanlarının çoğu M50’dir ve sıcakta çok daha sert kalır.;Standard bearings are made of 52100 steel. Most aircraft engine bearings are of M50, which stays much harder when hot.
+special_src_brg_steel;Sıcak sertlik: NASA TN D-6632. Varsayılan 52100, çünkü rulman henüz seçilmemiştir.;Hot hardness: NASA TN D-6632. Default 52100, because no bearing is chosen yet.
+special_in_brg_HRC;Rulmanın sertliği;Hardness of the bearings
+special_help_brg_HRC;Bileziklerin ve makaraların oda sıcaklığındaki sertliği.;The hardness of rings and rollers at room temperature.
+special_src_brg_HRC;Uygulamanın varsayımı: 62 HRC.;Assumption of the app: 62 HRC.
+special_in_brg_class;Rulmanın boşluk sınıfı;Clearance class
+special_help_brg_class;Yağsız kutuda iç parçalar dıştakilerden çok ısınır ve rulmanın boşluğunu kapatır. C4 bu listedeki en büyük boşluktur.;Without oil the inner parts get much hotter than the outer ones and close the clearance of the bearing. C4 is the largest clearance in this list.
+special_src_brg_class;Varsayılan C4: sıcak çalışan bu kutularda listenin en çok boşluk bırakan sınıfı.;Default C4: of this list, the class that leaves the most clearance in these hot gearboxes.
+special_in_liner_mm;Çelik gömleğin kalınlığı;Wall of the steel liners
+special_help_liner_mm;Rulman yuvasındaki çelik gömlek, sıcakta gövdenin açılmasını azaltır. Gömlek yoksa 0 gir.;A steel liner in the bearing seat keeps it from opening in the heat. Enter 0 without liners.
+special_src_liner_mm;Tasarımda parça planından.;In a design from the part plan.
+special_in_liner_pm;Gömleğin sıkılığı;Tightness of the liner
+special_help_liner_pm;Gömlek gövdeye sıkı geçer. Yuvasından ne kadar büyük olduğunu, çapının binde biri olarak gir.;The liner sits tight in the housing. Enter how much larger it is than its hole, in thousandths of its diameter.
+special_src_liner_pm;Uygulamanın varsayımı, “Sıcaklık ve genleşme” sayfasındaki gibi.;Assumption of the app, as on the page “Temperature and expansion”.
+special_in_mat_gear;Dişlilerin malzemesi;Material of the gears
+special_help_mat_gear;Isınınca dişlilerin ne kadar büyüyeceğini belirler.;It sets how much the gears grow when they warm up.
+special_src_mat_gear;Tasarımdan alınca parçanın kendi malzemesi gelir. Değerleri malzeme kütüphanesindendir. Uygulamanın varsayımı: kütüphanede bulunmayan bir değer benzer bir metalden alınır.;Taken from the design it is the material of the part. Its values are those of the material library. Assumption of the app: a value the library lacks is that of a similar metal.
+special_in_mat_ring;Halka dişlinin malzemesi;Material of the ring gear
+special_help_mat_ring;Isınınca halka dişlinin ne kadar büyüyeceğini belirler. Planetlerle arasındaki diş boşluğu buna bağlıdır.;It sets how much the ring gear grows when it warms up. The backlash to the planets depends on it.
+special_src_mat_ring;Tasarımdan alınca parçanın kendi malzemesi gelir. Değerleri malzeme kütüphanesindendir. Uygulamanın varsayımı: kütüphanede bulunmayan bir değer benzer bir metalden alınır.;Taken from the design it is the material of the part. Its values are those of the material library. Assumption of the app: a value the library lacks is that of a similar metal.
+special_in_mat_shaft;Millerin malzemesi;Material of the shafts
+special_help_mat_shaft;Milin ısınınca ne kadar uzayacağını ve rulman bileziğini ne kadar sıkacağını belirler.;It sets how much a shaft lengthens when it warms up and how hard it presses on the ring of its bearing.
+special_src_mat_shaft;Tasarımdan alınca parçanın kendi malzemesi gelir. Değerleri malzeme kütüphanesindendir. Uygulamanın varsayımı: kütüphanede bulunmayan bir değer benzer bir metalden alınır.;Taken from the design it is the material of the part. Its values are those of the material library. Assumption of the app: a value the library lacks is that of a similar metal.
+special_in_mat_carrier;Planet taşıyıcının malzemesi;Material of the planet carrier
+special_help_mat_carrier;Isınınca güneş ile planetlerin eksenleri arasındaki uzaklık bu malzemeyle büyür.;The distance between the axes of the sun and the planets grows with this material when it warms up.
+special_src_mat_carrier;Tasarımdan alınca parçanın kendi malzemesi gelir. Değerleri malzeme kütüphanesindendir. Uygulamanın varsayımı: kütüphanede bulunmayan bir değer benzer bir metalden alınır.;Taken from the design it is the material of the part. Its values are those of the material library. Assumption of the app: a value the library lacks is that of a similar metal.
+special_in_mat_housing;Gövdenin malzemesi;Material of the housing
+special_help_mat_housing;Isınınca rulman yuvalarının ve dişli eksenleri arasındaki uzaklığın ne kadar büyüyeceğini belirler.;It sets how much the bearing seats and the distances between the gear axes grow in the heat.
+special_src_mat_housing;Tasarımdan alınca parçanın kendi malzemesi gelir. Değerleri malzeme kütüphanesindendir. Uygulamanın varsayımı: kütüphanede bulunmayan bir değer benzer bir metalden alınır.;Taken from the design it is the material of the part. Its values are those of the material library. Assumption of the app: a value the library lacks is that of a similar metal.
+special_in_SHmin;Çukurlaşma emniyet katsayısı;Pitting safety factor
+special_help_SHmin;Aşırı torkta diş yüzeyinin emniyet katsayısı en az bu kadar olmalı.;In the overtorque the safety factor of the tooth surface must be at least this.
+special_src_SHmin;Projenin girdisi.;Input of the project.
+special_in_SFmin;Diş dibi emniyet katsayısı;Tooth root safety factor
+special_help_SFmin;Aşırı torkta diş dibinin emniyet katsayısı en az bu kadar olmalı.;In the overtorque the safety factor of the tooth root must be at least this.
+special_src_SFmin;Projenin girdisi.;Input of the project.
+special_in_s0min;Rulmanın statik emniyeti;Static safety of the bearings
+special_help_s0min;Aşırı torkta rulmanların statik emniyet katsayısı en az bu kadar olmalı.;In the overtorque the static safety factor of the bearings must be at least this.
+special_src_s0min;Projenin girdisi.;Input of the project.
+special_in_teeth;Dişler;Teeth
+special_help_teeth;Her satır, bir kavramadaki bir dişlidir. Emniyet katsayıları kalkış torkundaki statik değerlerdir. “Dişli çifti” sayfasında bulunur.;Each row is one gear of one mesh. The safety factors are the static ones at the take-off torque. The page “Gear pair” has them.
+special_src_teeth;Tasarımın statik diş hesabından, kalkış torkuna çevrilmiş.;From the static rating of the teeth in the design, brought to the take-off torque.
+special_in_shafting;Miller;Shafts
+special_help_shafting;Her satır bir mildir. Dişli kuvvetleri torkla büyür, pervanenin ağırlığı ve itkisi büyümez. Bu yüzden ayrı sütunlardadır.;Each row is a shaft. The gear forces grow with the torque, the weight and thrust of the propeller do not. So they stand in columns of their own.
+special_src_shafting;Tasarımın mil hesabından, sürekli yükler.;From the shaft calculation of the design, steady loads.
+special_in_carriers;Planet taşıyıcılar;Planet carriers
+special_help_carriers;Her satır bir planet taşıyıcıdır. Pimler ve direkler, iki plaka arasında kiriş gibi eğilir.;Each row is a planet carrier. Pins and posts bend like beams between the two plates.
+special_src_carriers;Tasarımın parça planından.;From the part plan of the design.
+special_in_rotors;Dönen parçalar;Turning parts
+special_help_rotors;Hızlı dönen parçayı merkezkaç kuvvet dışa doğru gerer. Yarıçap, parçanın en dış noktasınadır.;The centrifugal force stretches a fast part outwards. The radius reaches to its outermost point.
+special_src_rotors;Tasarımın parça planından ve devirlerinden.;From the part plan of the design and its speeds.
+special_in_rollers;Rulmanlar;Bearings
+special_help_rollers;Her satır bir rulmandır. Planet rulmanında planetin merkezkaç kuvveti ayrı sütundadır, çünkü devirle büyür. Devir, bir bileziğin diğerine göre devridir.;Each row is a bearing. For a planet bearing the centrifugal force of the planet has a column of its own, because it grows with the speed. The speed is that of one ring against the other.
+special_src_rollers;Planet rulmanları tasarımdan. Diğer rulmanlar henüz seçilmedi. Onlar için tasarımın istediği en küçük statik yük sayısı yazılır, bu yüzden emniyetleri de istenen kadar çıkar.;The planet bearings are those of the design. The other bearings are not chosen yet. For them the table has the least static load rating the design asks for, so their safety comes out as the one asked for.
+special_in_joints;Cıvatalı flanşlar;Bolted flanges
+special_help_joints;Flanş kayarsa torku cıvatalar ya da merkezleme pimleri kesmeyle taşır. Her satırda bir flanşın bütün cıvataları ya da bütün pimleri vardır. Pervanenin cıvata dizisi bilinmiyorsa onun flanşı tabloda yoktur.;If a flange slips, its bolts or its dowels carry the torque in shear. Each row has all bolts or all dowels of one flange. If the bolt pattern of the propeller is not known, its flange is not in the table.
+special_src_joints;“Cıvatalı bağlantı ve sıkma torku” sayfasının cıvataları. Pervane flanşı parça planından: torku pimler taşır, cıvatalar düz uçuşun itkisini ve ağırlığını. Gerçekte torkun bir bölümünü flanşların sürtünmesi taşır. Cıvataların ne kadar sıkılacağını pervanenin üreticisi verir, bu yüzden sürtünme burada sayılmaz.;The bolts of the page “Bolted joint and tightening torque”. The propeller flange is that of the part plan: the dowels carry the torque, the bolts the thrust and weight of level flight. In fact friction between the flanges carries a part of the torque. It is not counted here, because the maker of the propeller sets the tightness.
+special_in_Tref_C;Isı hesabının yağ sıcaklığı;Oil temperature of the heats
+special_help_Tref_C;“Noktalar” tablosundaki ısılar bu yağ sıcaklığı için hesaplanmıştır. Yağ daha sıcak olursa uygulama ısıları ona göre değiştirir.;The heats of the table “Places” were calculated for this oil temperature. If the oil is hotter, the app changes them to fit.
+special_src_Tref_C;“Sıcaklık ve genleşme” sayfasından.;From the page “Temperature and expansion”.
+special_in_top_pct;Kalkış gücü / sürekli güç;Take-off / continuous power
+special_help_top_pct;Kalkış gücünün azami sürekli güce oranı. Isı ağının yükleri azami sürekli güçtedir.;The take-off power over the maximum continuous power. The loads of the thermal network are those of the maximum continuous power.
+special_src_top_pct;Projenin girdisi.;Input of the project.
+special_in_nodes;Noktalar;Places
+special_help_nodes;Kutu, her birinin tek sıcaklığı olan yerlere bölünür. Tablo bunların ısı sığasını ve orada oluşan ısıyı verir.;The gearbox is divided into places with one temperature each. The table gives their heat capacity and the heat made there.
+special_src_nodes;“Sıcaklık ve genleşme” sayfasındaki aynı tablo.;The same table of the page “Temperature and expansion”.
+special_in_links;Isı yolları;Heat paths
+special_help_links;İki nokta arasındaki ısı geçişi.;The heat transfer between two places.
+special_src_links;“Sıcaklık ve genleşme” sayfasındaki aynı tablo.;The same table of the page “Temperature and expansion”.
+special_in_oilways;Yağ yolları;Oil paths
+special_help_oilways;Yağın hangi noktadan geçip nereye gittiği. Yağ kesilince hepsi durur.;Which places the oil passes and where it goes. All of them stop when the oil is gone.
+special_src_oilways;“Sıcaklık ve genleşme” sayfasındaki aynı tablo.;The same table of the page “Temperature and expansion”.
+special_in_pairs;Dişli çiftleri;Gear pairs
+special_help_pairs;Sürtünme ısısı bu tablodan bulunur.;The friction heat is found from this table.
+special_src_pairs;“Sıcaklık ve genleşme” sayfasındaki aynı tablo.;The same table of the page “Temperature and expansion”.
+special_in_bearings;Rulmanların boşluğu;Clearance of the bearings
+special_help_bearings;Rulmanların ölçüleri ve geçmeleri. Boşluğun ne zaman kapandığı bunlardan bulunur.;Sizes and fits of the bearings. They tell when the clearance closes.
+special_src_bearings;“Sıcaklık ve genleşme” sayfasındaki aynı tablo.;The same table of the page “Temperature and expansion”.
+choice_special_oil_mil23699;MIL-PRF-23699 (Eastman Turbo Oil 2380);MIL-PRF-23699 (Eastman Turbo Oil 2380)
+choice_special_oil_mil7808;MIL-PRF-7808 (AeroShell Turbine Oil 308);MIL-PRF-7808 (AeroShell Turbine Oil 308)
+choice_tooth_steel_p53;Pyrowear 53;Pyrowear 53
+choice_tooth_steel_c9310;AISI 9310 ya da benzeri;AISI 9310 or alike
+choice_special_oil_dod85734;DOD-PRF-85734 (AeroShell Turbine Oil 555);DOD-PRF-85734 (AeroShell Turbine Oil 555)
+choice_brg_steel_s52100;52100, standart rulman;52100, standard bearing
+choice_brg_steel_m50;M50, uçak rulmanı;M50, aircraft bearing
+special_col_part;Parça;Part
+special_col_SH;Yanak emniyeti, statik;Flank safety, static
+special_col_SF;Diş dibi emniyeti, statik;Root safety, static
+special_col_Z_st;Statik ömür katsayısı, yanak;Static life factor, flank
+special_col_Y_st;Statik ömür katsayısı, diş dibi;Static life factor, root
+special_col_cyc_min;Yük döngüsü;Load cycles
+special_col_dTt_K;Dişin yağdan sıcaklığı;Tooth over the oil
+special_col_dTtmax_K;Aynısı, en kötü;The same, worst
+special_col_dT_K;Temastaki ani ısınma;Flash in the contact
+special_col_stage;Taşıyıcının satırı;Row of the carrier
+special_col_d_o;Dış çap;Outer diameter
+special_col_d_i;İç çap;Inner diameter
+special_col_T;Tork;Torque
+special_col_M_T;Moment, torkla;Moment, with torque
+special_col_M_0;Moment, sabit;Moment, fixed
+special_col_F_T;Eksenel kuvvet, torkla;Axial force, with torque
+special_col_F_0;Eksenel kuvvet, sabit;Axial force, fixed
+special_col_Re;Akma dayanımı;Yield strength
+special_col_Rm;Çekme dayanımı;Tensile strength
+special_col_N;Planet sayısı;Planets
+special_col_a;Pim dairesinin yarıçapı;Radius of the pins
+special_col_Kg;Yük paylaşımı;Load sharing
+special_col_d_pin;Pimin çapı;Pin diameter
+special_col_d_bore;Pimin deliği;Pin bore
+special_col_L;Plakaların arası;Between the plates
+special_col_b;Planetin genişliği;Planet width
+special_col_post_w;Direğin eni, çevre yönünde;Post width, round the circle
+special_col_post_t;Direğin kalınlığı, yarıçap yönünde;Post depth, along the radius
+special_col_t;Plakanın kalınlığı;Plate thickness
+special_col_R_o;Plakanın dış yarıçapı;Outer radius
+special_col_R_i;Plakanın iç yarıçapı;Inner radius
+special_col_m;Planetin kütlesi;Planet mass
+special_col_n;Devir ya da adet;Speed or number
+special_col_r_o;En dış yarıçap;Outermost radius
+special_col_C0;Statik yük sayısı;Static load rating
+special_col_P_T;Yük, torkla;Load, with torque
+special_col_P_0;Yük, sabit;Load, fixed
+special_col_F_c;Merkezkaç kuvvet;Centrifugal force
+special_col_A_s;Gerilme kesiti;Stress area
+special_col_D_t;Cıvata dairesi;Bolt circle
+special_col_F_A;Cıvatadaki eksenel kuvvet;Axial force on a bolt
+special_part_stage1_pinion;Birinci kademe, pinyon;First stage, pinion
+special_part_stage1_gear;Birinci kademe, çark;First stage, gear
+special_part_stage1_sp_sun;Birinci kademe, güneş dişli;First stage, sun gear
+special_part_stage1_sp_planet;Birinci kademe, planet, güneş tarafı;First stage, planet, sun side
+special_part_stage1_pr_planet;Birinci kademe, planet, halka tarafı;First stage, planet, ring side
+special_part_stage1_pr_ring;Birinci kademe, halka dişli;First stage, ring gear
+special_part_stage2_pinion;İkinci kademe, pinyon;Second stage, pinion
+special_part_stage2_gear;İkinci kademe, çark;Second stage, gear
+special_part_stage2_sp_sun;İkinci kademe, güneş dişli;Second stage, sun gear
+special_part_stage2_sp_planet;İkinci kademe, planet, güneş tarafı;Second stage, planet, sun side
+special_part_stage2_pr_planet;İkinci kademe, planet, halka tarafı;Second stage, planet, ring side
+special_part_stage2_pr_ring;İkinci kademe, halka dişli;Second stage, ring gear
+special_part_shaft_inp;Giriş mili;Input shaft
+special_part_shaft_mid;Ara mil;Intermediate shaft
+special_part_shaft_idler;Ara mil;Idler shaft
+special_part_shaft_quill;Güneş dişlinin mili;Shaft of the sun gear
+special_part_shaft_inter;Kademeler arası mil;Interstage shaft
+special_part_shaft_prop;Pervane mili;Propeller shaft
+special_part_carrier;Planet taşıyıcı;Planet carrier
+special_part_planet_rollers;Planet rulmanı;Planet bearing
+special_part_sun;Güneş dişli;Sun gear
+special_part_planet;Planet dişli;Planet gear
+special_part_carrier1;Planet taşıyıcı (1. kademe);Planet carrier (stage 1)
+special_part_planet_rollers1;Planet rulmanı (1. kademe);Planet bearing (stage 1)
+special_part_sun1;Güneş dişli (1. kademe);Sun gear (stage 1)
+special_part_planet1;Planet dişli (1. kademe);Planet gear (stage 1)
+special_part_carrier2;Planet taşıyıcı (2. kademe);Planet carrier (stage 2)
+special_part_planet_rollers2;Planet rulmanı (2. kademe);Planet bearing (stage 2)
+special_part_sun2;Güneş dişli (2. kademe);Sun gear (stage 2)
+special_part_planet2;Planet dişli (2. kademe);Planet gear (stage 2)
+special_part_pinion;Giriş pinyonu;Input pinion
+special_part_gear;Çark;Gear
+special_part_idler_gear;Ara mil çarkı;Idler gear
+special_part_idler_pinion;Ara mil pinyonu;Idler pinion
+special_part_joint_housing;Gövdenin cıvataları;Bolts of the housing
+special_part_joint_prop;Pervane flanşının cıvataları;Bolts of the propeller flange
+special_part_dowels_prop;Pervane flanşının merkezleme pimleri;Dowels of the propeller flange
+special_part_brg_inp_roller;Giriş milinin makaralı rulmanı;Input shaft, roller bearing
+special_part_brg_inp_QJ;Giriş milinin bilyalı rulmanı;Input shaft, ball bearing
+special_part_brg_mid_roller;Ara milin makaralı rulmanı;Intermediate shaft, roller bearing
+special_part_brg_mid_QJ;Ara milin bilyalı rulmanı;Intermediate shaft, ball bearing
+special_part_brg_idler_roller;Ara milin makaralı rulmanı;Idler shaft, roller bearing
+special_part_brg_idler_QJ;Ara milin bilyalı rulmanı;Idler shaft, ball bearing
+special_part_brg_prop_QJ;Pervane milinin bilyalı rulmanı;Propeller shaft, ball bearing
+special_part_brg_prop_roller_out;Pervane milinin dış makaralı rulmanı;Propeller shaft, outer roller bearing
+special_part_brg_prop_roller_in;Pervane milinin iç makaralı rulmanı;Propeller shaft, inner roller bearing
+special_unnamed;Satır %s;Row %s
+special_set_label;Bütün dişli kutusu (%s);The whole gearbox (%s)
+special_what_flank;diş yanağı;tooth flank
+special_what_root;diş dibi;tooth root
+special_what_yield;kalıcı şekil değiştirme;permanent deformation
+special_what_break;kırılma;breaking
+special_what_raceway;rulman yolunda ezilme;dents in the raceway
+special_what_scuffing;yenme;scuffing
+special_what_scuffing_worst;yenme, en kötü hesapta;scuffing, in the worst run
+special_what_pin;pimin eğilmesi;bending of the pin
+special_what_post;direğin eğilmesi;bending of the post
+special_what_plate;plakanın gerilmesi;stress of the plate
+special_what_burst;dönmenin verdiği gerilme;stress from the rotation
+special_case_prop_fault;Pervane arızası;Propeller fault
+special_case_prop_fault_ultimate;Pervane arızası, kırılma;Propeller fault, breaking
+special_case_overtorque;Aşırı tork;Overtorque
+special_case_carrier_stress;Taşıyıcının gerilmesi;Stress of the carrier
+special_case_overspeed;Aşırı devir;Overspeed
+special_case_planet_out;Bir planet boşta;One planet out
+special_end_play;rulmanın boşluğu kapanır ve rulman sıkışmaya başlar;the clearance closes and the bearing begins to jam
+special_end_backlash;dişlerin arasındaki boşluk kapanır ve dişliler sıkışır;the gap between the teeth closes and the gears jam
+special_end_raceway;ısınan rulman yolu yükü taşıyamaz ve ezilir;the hot raceway cannot carry the load and is dented
+special_end_brg_range;rulman, çeliğinin ölçüldüğü en yüksek sıcaklığı aşar ve hesap burada biter;the bearing gets hotter than its steel was ever measured and the calculation ends here
+special_end_tooth;ısınan diş torku taşıyamaz;the hot tooth cannot carry the torque
+special_end_range;diş, çeliğinin ölçüldüğü en yüksek sıcaklığı aşar ve hesap burada biter;the tooth gets hotter than its steel was ever measured and the calculation ends here
+special_end_film;kaymalı yatağın yağ filmi hemen biter ve yatak sarar;the plain bearing loses its oil film at once and seizes
+special_check_prop_fault;Pervane arızasında hiçbir parça akmıyor;No part yields in a propeller fault
+special_check_prop_fault_ultimate;Kırılma yükünde hiçbir parça kırılmıyor;No part breaks at the ultimate load
+special_check_overtorque;Aşırı torka dayanıyor;Withstands the overtorque
+special_check_carrier_stress;Planet taşıyıcı akmıyor;The planet carrier does not yield
+special_check_overspeed;Aşırı devirde akmıyor;Does not yield at overspeed
+special_check_planet_out;Bir planet boşta kalırsa;If one planet carries nothing
+special_check_oil_loss;Yağsız çalışma süresi;Time without oil
+special_prop_fault_pass;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı.;Weakest place: %s, %s. The safety factor is %s and must be at least %s.
+special_prop_fault_finding;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. Arızanın torkunda bu parça kalıcı olarak şekil değiştirir.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. With the torque of the fault this part deforms for good.
+special_prop_fault_ultimate_pass;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı.;Weakest place: %s, %s. The safety factor is %s and must be at least %s.
+special_prop_fault_ultimate_finding;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. Arıza yükünün kırılma katında bu parça kopabilir.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. At the ultimate load of the fault this part can break.
+special_overtorque_pass;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı.;Weakest place: %s, %s. The safety factor is %s and must be at least %s.
+special_overtorque_finding;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. Motor bu torku dakikalarca verirse parça hasar görebilir.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. If the engine gives this torque for minutes, the part can be damaged.
+special_overtorque_unsure;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. En iyi tahminde dişler yenmez. Dişin sıcaklığı tam bilinmediği için sonuç kesin değil.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. By the best estimate the teeth do not scuff. The temperature of the teeth is not known exactly, so the result is not certain.
+special_carrier_stress_pass;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı.;Weakest place: %s, %s. The safety factor is %s and must be at least %s.
+special_carrier_stress_finding;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. Kısa süreli en büyük torkta taşıyıcı kalıcı olarak eğilir ve dişler çarpık oturur.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. At the largest short torque the carrier bends for good and the teeth sit askew.
+special_overspeed_pass;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı.;Weakest place: %s, %s. The safety factor is %s and must be at least %s.
+special_overspeed_finding;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. Bu devirde merkezkaç kuvvet parçayı genişletir ve parça eski ölçüsüne dönmez.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. At this speed the centrifugal force stretches the part and it does not return to its size.
+special_planet_out_pass;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı.;Weakest place: %s, %s. The safety factor is %s and must be at least %s.
+special_planet_out_finding;En zayıf yer: %s, %s. Emniyet katsayısı %s, en az %s olmalı. Kalan planetler torku tek başına taşıyamaz. Bunu isteyen bir kural yoktur, bilgi için yazılır.;Weakest place: %s, %s. The safety factor is %s and must be at least %s. The other planets cannot carry the torque alone. No rule asks for this, it is information.
+special_planet_out_action;Tasarımı değiştirmen gerekmez. Bir talaş dedektörü rulmanın bozulduğunu erken haber verir, ama arızayı önlemez.;You do not have to change the design. A chip detector warns early of a failing bearing, but it does not prevent the failure.
+special_act_flank;Dişi genişlet ya da çapı büyüt.;Make the teeth wider or the diameter larger.
+special_act_root;Modülü büyüt ya da dişi genişlet.;Increase the module or make the teeth wider.
+special_act_yield;Kesiti büyüt: milde dış çapı artır, flanşta cıvata ya da pim ekle.;Increase the section: a larger outer diameter for a shaft, more bolts or dowels for a flange.
+special_act_break;Kesiti büyüt: milde dış çapı artır, flanşta cıvata ya da pim ekle.;Increase the section: a larger outer diameter for a shaft, more bolts or dowels for a flange.
+special_act_raceway;Statik yük sayısı daha büyük bir rulman seç.;Choose a bearing with a larger static load rating.
+special_act_scuffing;Diş yüzeyini parlat (Ra 0,2 µm) ya da daha küçük bir modül seç.;Choose smoother flanks (Ra 0.2 µm) or a smaller module.
+special_act_scuffing_worst;Dişlere daha çok ya da daha soğuk yağ ver. Bu tork için denemede dişin sıcaklığını ölç.;Give the teeth more or cooler oil. Measure the temperature of the teeth in a test at this torque.
+special_act_pin;Pimin çapını artır ya da deliğini küçült.;Increase the diameter of the pin or decrease its bore.
+special_act_post;Direkleri genişlet ya da kalınlaştır.;Make the posts wider or thicker.
+special_act_plate;Plakaları kalınlaştır.;Increase the thickness of the plates.
+special_act_burst;Çapı küçült ya da daha dayanıklı bir çelik seç.;Decrease the diameter or choose a stronger steel.
+special_oil_loss_pass;Kutu en kötü hesapta bile yağsız %s dakika çalışır. İstenen %s dakika.;Even in the worst run the gearbox lasts %s min without oil. Wanted: %s min.
+special_oil_loss_finding;Kutu yağsız en çok %s dakika çalışır, istenen %s dakika. İlk sınıra “%s” ulaşır: %s.;The gearbox runs for at most %s min without oil, less than the %s min wanted. “%s” reaches the first limit: %s.
+special_oil_loss_unsure;Kutu yağsız en çok %s dakika çalışır, ama en kötü hesapta yalnız %s dakika. İstenen %s dakika, bu yüzden sonuç kesin değil. En kötü hesapta ilk sınıra “%s” ulaşır: %s.;The gearbox runs for at most %s min without oil, but in the worst run only %s minutes. The time wanted is %s min, so the result is not certain. In the worst run “%s” reaches the first limit: %s.
+special_dry_act_play;“%s” değerini azalt, daha geniş boşluklu bir rulman ya da ayrı bir yedek yağ püskürtmesi seç.;Decrease “%s”, choose bearings with more clearance or add an emergency oil spray.
+special_dry_act_backlash;“%s” değerini azalt, dişlerin arasındaki boşluğu büyüt ya da ayrı bir yedek yağ püskürtmesi ekle.;Decrease “%s”, give the teeth more backlash or add an emergency oil spray.
+special_dry_act_raceway;“%s” değerini azalt, M50 çeliğinden ya da daha büyük bir rulman seç.;Decrease “%s”, choose a bearing of M50 steel or a larger one.
+special_dry_act_brg_range;“%s” değerini azalt ya da M50 çeliğinden rulman seç. M50 daha yüksek sıcaklıkta ölçülmüştür.;Decrease “%s” or choose bearings of M50 steel. M50 was measured at higher temperatures.
+special_dry_act_tooth;“%s” değerini azalt ya da ayrı bir yedek yağ püskürtmesi ekle.;Decrease “%s” or add an emergency oil spray.
+special_dry_act_range;“%s” değerini azalt ya da ayrı bir yedek yağ püskürtmesi ekle.;Decrease “%s” or add an emergency oil spray.
+special_dry_act_film;“%s” değerini azaltmak yetmez. Kaymalı yatakta mili bilya yerine ince bir yağ filmi taşır. Onun yerine rulman seç ya da yedek bir yağ kaynağı ekle.;Decreasing “%s” is not enough. In a plain bearing a thin oil film carries the shaft instead of balls or rollers. Choose rolling bearings in its place or add a second oil supply.
+special_start_play;“%s” yağ varken bile boşluksuz kalıyor. Bu yüzden yağsız süre sıfır çıkıyor.;“%s” has no clearance left even with oil. So the time without oil comes out as zero.
+special_start_play_action;“%s” için daha geniş bir sınıf seç. Rulmanın sıcaktaki boşluğunu “Sıcaklık ve genleşme” sayfası gösterir.;Choose a wider class for “%s”. The page “Temperature and expansion” shows the clearance of the bearing in the heat.
+special_start_backlash;“%s” yağ varken bile boşluksuz kalabiliyor. Bu yüzden yağsız süre sıfır çıkıyor.;“%s” may have no backlash left even with oil. So the time without oil comes out as zero.
+special_start_backlash_action;Önce “Sıcaklık ve genleşme” sayfasındaki uyarıları gider. Sonra “%s” değerini azaltmayı dene.;First remove the warnings of the page “Temperature and expansion”. Then try a lower “%s”.
+special_start_raceway;“%s” seçilen torku yağ varken bile taşımıyor.;“%s” does not carry the chosen torque even with oil.
+special_start_raceway_action;Önce “Sıcaklık ve genleşme” sayfasındaki uyarıları gider. Sonra “%s” değerini azaltmayı dene.;First remove the warnings of the page “Temperature and expansion”. Then try a lower “%s”.
+special_start_brg_range;“%s” yağ varken bile çok sıcak. Bu yüzden yağsız süre sıfır çıkıyor.;“%s” is too hot even with oil. So the time without oil comes out as zero.
+special_start_brg_range_action;Önce “Sıcaklık ve genleşme” sayfasındaki uyarıları gider. Sonra “%s” değerini azaltmayı dene.;First remove the warnings of the page “Temperature and expansion”. Then try a lower “%s”.
+special_start_tooth;“%s” seçilen torku yağ varken bile taşımıyor.;“%s” does not carry the chosen torque even with oil.
+special_start_tooth_action;Önce “Sıcaklık ve genleşme” sayfasındaki uyarıları gider. Sonra “%s” değerini azaltmayı dene.;First remove the warnings of the page “Temperature and expansion”. Then try a lower “%s”.
+special_start_range;“%s” yağ varken bile çok sıcak.;“%s” is too hot even with oil.
+special_start_range_action;Önce “Sıcaklık ve genleşme” sayfasındaki uyarıları gider. Sonra “%s” değerini azaltmayı dene.;First remove the warnings of the page “Temperature and expansion”. Then try a lower “%s”.
+special_start_film;“%s” yağ olmadan hiç taşıyamaz, çünkü yükü yağ filmi taşır.;“%s” cannot carry anything without oil, because its oil film carries the load.
+special_start_film_action;Yağsız çalışma gerekiyorsa planetlerde rulman seç. “%s” değerini azaltmak yetmez.;If running without oil is needed, choose rolling bearings in the planets. A lower “%s” is not enough.
+special_reason_none;Bu durum için tabloda parça yok.;The tables hold no part for this case.
+special_reason_inputs;Şu girdi eksik ya da aralığının dışında: %s.;This input is missing or out of its range: %s.
+special_reason_network;Isı ağının tabloları boş. “Tasarımdan al” onları doldurur.;The tables of the thermal network are empty. “Take from the design” fills them.
+special_table_msg;“%s” tablosu okunamadı, çünkü bir sütunu eksik ya da yanlış türde.;The table “%s” could not be read, because a column is missing or of the wrong kind.
+special_table_action;“%s” tablosunu tasarımdan yeniden doldur ya da eksik sütunu gir.;Enter the missing column of the table “%s” or fill it from the design again.
+special_empty_msg;“%s” tablosu boş. Bu parçalar hiçbir durumda hesaplanmadı.;The table “%s” is empty. These parts were not calculated in any case.
+special_empty_action;“Tasarımdan al” ile tabloyu doldur ya da parçaları satır satır gir.;Fill the table with “Take from the design” or enter the parts row by row.
+special_row_msg;“%s” tablosunun %s. satırında eksik ya da olamayacak bir değer var.;The table “%s” has a missing or impossible value in row %s.
+special_row_action;“%s” tablosunda o satırın değerlerini gir. Kullanmıyorsan bütün satırı sil.;Enter the values of that row of the table “%s”. If you do not use it, delete the whole row.
+special_stage_msg;“%s” tablosunun %s. satırındaki taşıyıcı numarası, “Planet taşıyıcılar” tablosunda yok.;The table “%s” names a carrier in row %s that is not in the table “Planet carriers”.
+special_stage_action;“%s” tablosunda taşıyıcının satır numarasını yaz, planet kademesinde değilse 0 yaz.;Enter the row number of the carrier in the table “%s”, or 0 outside a planetary stage.
+special_row_prop_fault;Pervane arızası, %s: %s;Propeller fault, %s: %s
+special_row_prop_fault_ultimate;Pervane arızası, kırılma, %s: %s;Propeller fault, breaking, %s: %s
+special_row_overtorque;Aşırı tork, %s: %s;Overtorque, %s: %s
+special_row_carrier_stress;Taşıyıcı, en büyük kısa tork, %s: %s;Carrier, largest short torque, %s: %s
+special_row_overspeed;Aşırı devir, %s: %s;Overspeed, %s: %s
+special_row_planet_out;Bir planet boşta, %s: %s;One planet out, %s: %s
+special_m_item;Emniyet katsayısı, en az %s olmalı.;Safety factor, at least %s is required.
+special_row_n_yield;İlk parçanın aktığı devir;Speed at which the first part yields
+special_m_n_yield;Anma devrinin yüzdesi. İlk akan parça: %s.;In per cent of the rated speed. The first part to yield: %s.
+special_row_side;Güneş dişliyi yana iten kuvvet, %s;Force that pushes the sun sideways, %s
+special_m_side;Planetlerin kuvvetleri normalde birbirini dengeler. Biri eksilince en çok yüklenen planet %s kat yük alır. Güneş dişli yüzerse bu kuvvet onu yana kaydırır. Bir dayanağa ihtiyacı vardır.;Normally the forces of the planets cancel. If one is missing, the hardest loaded planet takes %s times its load. A floating sun gear is pushed aside by this force. It needs a stop.
+special_row_dry_mid;Yağsız çalışma süresi, orta hesap;Time without oil, middle run
+special_row_oil_loss;Yağsız çalışma süresi, en kötü hesap;Time without oil, worst run
+special_row_dry_slow;Yağsız çalışma süresi, en çok;Time without oil, at most
+special_m_dry;İlk sınıra “%s” ulaşır: %s. O anda %s °C.;“%s” reaches the first limit: %s. It is at %s °C then.
+special_m_dry_none;120 dakikaya kadar bir sınıra ulaşılmaz. Daha uzunu hesaplanmaz.;No limit is reached within 120 minutes. Nothing longer is calculated.
+special_row_dry_film;Kalan yağın dişleri koruduğu süre;Time the rest of the oil protects the teeth
+special_m_dry_film;Bu süre hesaplanamaz, NASA’nın deneylerinden alındı. En kötü hesapta %s, en iyi hesapta %s dakika. Sonra dişler kuru sürtünür ve yenme başlar.;This time cannot be calculated, it is taken from tests of NASA. It is %s minutes in the worst run and %s in the best. After it the teeth rub dry and scuffing begins.
+special_row_end_play;İlk rulmanın boşluğu kapanır;The first bearing loses its clearance
+special_row_end_backlash;İlk dişli çifti sıkışır;The first gear pair jams
+special_row_end_raceway;İlk rulman yolu yükü taşıyamaz olur;The first raceway cannot carry the load
+special_row_end_brg_range;İlk rulman ölçülmüş aralığı aşar;The first bearing leaves the measured range
+special_row_end_soft;İlk rulmanın sertliği 58 HRC’nin altına iner;The first bearing falls below 58 HRC
+special_row_end_tooth;İlk diş torku taşıyamaz olur;The first tooth cannot carry the torque
+special_row_end_range;İlk diş ölçülmüş aralığı aşar;The first tooth leaves the measured range
+special_m_end;Orta hesap. Parça: %s, o anda %s °C.;Middle run. Part: %s, at %s °C then.
+special_row_T;En sıcak dişli, %s dakika sonra;Hottest gear after %s minutes
+special_m_T;Orta hesap. Yer: %s.;Middle run. Place: %s.
+special_row_SH_hot;Çukurlaşma emniyeti, sürenin sonunda;Pitting safety factor at the end of the time
+special_row_SF_hot;Diş dibi emniyeti, sürenin sonunda;Tooth root safety factor at the end of the time
+special_m_hot;Çelik ısınınca yumuşar. Yağ varken bu torkta statik değer %s idi.;The steel gets softer when it is hot. With oil the static value at this torque was %s.
+special_headline;En küçük emniyet oranı;Smallest safety ratio
+special_summary_pass;Kutu özel durumlara dayanıyor. Sınıra en yakın yer: %s, %s. Durum: %s.;The gearbox withstands the special cases. Closest to its limit: %s, %s. Case: %s.
+special_summary_finding;Kutu özel durumlardan birine dayanmıyor. En zayıf yer: %s, %s. Durum: %s.;The gearbox does not withstand one of the special cases. Weakest place: %s, %s. Case: %s.
+special_summary_unsure;Kutunun özel durumlara dayandığı kesin değil. En zayıf yer: %s, %s. Durum: %s. En iyi tahminde burası da dayanıyor.;It is not certain that the gearbox withstands the special cases. Weakest place: %s, %s. Case: %s. By the best estimate it holds there too.
+special_summary_oil;Kutu özel yüklere dayanıyor, ama en kötü hesapta istenen süre kadar yağsız çalışamıyor. Yüklerde sınıra en yakın yer: %s, %s. Durum: %s.;The gearbox withstands the special loads, but in the worst run it does not last the time wanted without oil. Closest to its limit under load: %s, %s. Case: %s.
+special_summary_not_evaluated;Özel durumların bir bölümü hesaplanamadı. Hesaplananlarda en zayıf yer: %s, %s. Durum: %s.;Some of the special cases could not be calculated. Weakest place of the others: %s, %s. Case: %s.
+special_summary_none;Özel durumlar hesaplanamadı. Nedeni kontrollerin altında yazar.;The special cases could not be calculated. The reason is written under the checks.
+special_minutes;Yağ biterse bu tasarım en çok %s dakika çalışabilir. Orta hesap %s, en kötü hesap %s dakika verir. İlk sınıra “%s” ulaşır: %s.;If the oil is lost, this design can run for at most %s minutes. The middle run gives %s and the worst run %s minutes. “%s” reaches the first limit: %s.
+special_minutes_none;Yağ biterse bu tasarım bir dakika bile çalışamaz. İlk sınıra “%s” ulaşır: %s.;If the oil is lost, this design does not even run for one minute. “%s” reaches the first limit: %s.
+special_minutes_long;Yağ biterse bu tasarım 120 dakikadan uzun çalışabilir. Bu en iyi hesaptır. Orta hesap %s, en kötü hesap %s dakika verir.;If the oil is lost, this design can run for more than 120 minutes. That is the best run. The middle run gives %s and the worst run %s minutes.
+special_summary_no_need;“%s” boş olduğu için bu süre yargılanmadı.;“%s” is empty, so there is no verdict on this time.
+special_summary_no_speed;“%s” boş olduğu için aşırı devir yargılanmadı.;“%s” is empty, so there is no verdict on the overspeed.
+special_fig_ratio;Emniyet katsayısı / gereken;Safety factor / required
+special_fig_cases_title;Her durumun en zayıf parçası;The weakest part of each case
+special_fig_teeth;En sıcak diş;Hottest tooth
+special_fig_bearings;En sıcak rulman;Hottest bearing
+special_fig_case;Gövde;Housing
+special_fig_end;Orta hesapta son;End of the middle run
+special_fig_most;En çok;At most
+special_fig_time;Yağ bittikten sonra geçen süre [min];Time after the loss of oil [min]
+special_fig_temperature;Sıcaklık [°C];Temperature [°C]
+special_fig_dry_title;Yağ bitince sıcaklıklar;Temperatures after the loss of oil
+special_fig_no_teeth;Dişlerin emniyet katsayıları tabloda yok.;The table has no safety factors of the teeth.
+special_fig_strength_title;Isınan dişlerin dayanımı;Strength of the hot teeth
+special_fig_SF;Diş dibi;Tooth root
+special_fig_SH;Diş yanağı;Tooth flank
+special_fig_one;Taşıma sınırı;Limit
+special_fig_safety;Statik emniyet katsayısı;Static safety factor
+special_fig_no_play;Rulmanların boşluk sınıfı bilinmiyor.;The clearance class of the bearings is not known.
+special_fig_play_title;Rulmanların boşluğu nasıl kapanıyor?;How the clearance of the bearings closes
+special_fig_clearance;Boşluk [µm];Clearance [µm]
+special_data_cases;Özel durumların bütün emniyet katsayıları;All safety factors of the special cases
+special_data_cases_note;Her durumda her parçanın emniyet katsayısı ve gereken değer.;The safety factor of every part in every case, and the one required.
+special_data_case;Durum;Case
+special_data_part;Parça;Part
+special_data_what;Nasıl bozulur?;How it fails
+special_data_value;Emniyet katsayısı;Safety factor
+special_data_need;Gereken;Required
+special_data_ratio;Oran;Ratio
+special_data_dry;Yağ bitince sıcaklıklar;Temperatures after the loss of oil
+special_data_dry_note;Orta hesap. Her sütun kutunun bir yeridir.;Middle run. Each column is a place of the gearbox.
+special_data_play;Yağ bitince rulman boşlukları;Clearances after the loss of oil
+special_data_play_note;Orta hesap. Sıfırın altında rulman sıkışır.;Middle run. Below zero the bearing jams.
+special_data_time;Süre;Time
+special_howto_1;“Tasarımdan al” bütün tabloları doldurur. Bu bir iki saniye sürer.;“Take from the design” fills all tables. It takes a second or two.
+special_howto_2;Motorun aşırı devir sınırını ve en yüksek yağ sıcaklığını üreticinin belgesinden gir.;Enter the overspeed limit of the engine and its highest oil temperature from the document of the maker.
+special_howto_3;Yağ bitince uçağın hangi torkla döneceğine karar ver. Yağsız süre en çok buna bağlıdır.;Decide with which torque the aircraft flies home without oil. The time depends on it most.
+special_howto_4;Yağsız çalışmada en az bir süre istiyorsan “İstenen yağsız süre” alanına yaz. Boş alan koşul koymaz.;If you want a least time without oil, enter it in “Minutes wanted without oil”. An empty field sets no condition.
+special_howto_5;Birinci çizim, her durumda önce hangi parçanın zorlandığını gösterir.;The first drawing shows which part is strained first in each case.
+special_sources_1;Pervane arızası: 14 CFR 25.361(a)(1)(iii), 25.361(a)(2)(i) ve 25.303.;Propeller fault: 14 CFR 25.361(a)(1)(iii), 25.361(a)(2)(i) and 25.303.
+special_sources_2;Aşırı tork: 14 CFR 33.84 ve CS-E 820. Aşırı devir: CS-E 830. Karşılaştırma için 14 CFR 33.27 ve CS-E 840.;Overtorque: 14 CFR 33.84 and CS-E 820. Overspeed: CS-E 830. For comparison 14 CFR 33.27 and CS-E 840.
+special_sources_3;Yağsız çalışma deneyleri: NASA/TM-2011-217106, NASA/TM-2014-218396 (dişliler), NASA TM X-71867 ve TP-2367 (helikopter kutusu). Kural (helikopter): 14 CFR 29.927(c).;Tests without oil: NASA/TM-2011-217106, NASA/TM-2014-218396 (gears), NASA TM X-71867 and TP-2367 (helicopter gearbox). Rule (helicopters): 14 CFR 29.927(c).
+special_sources_4;Sıcak sertlik: Carpenter Technology, Pyrowear 53 (2025). NASA TN D-8031 (1975) ve NASA TN D-6632 (1972).;Hot hardness: Carpenter Technology, Pyrowear 53 (2025). NASA TN D-8031 (1975) and NASA TN D-6632 (1972).
+special_sources_5;Rulmanda en az 58 HRC: D. P. Townsend, NASA TM-106562 (1994). Yağsız sürtünme: R. Errichello, Gear Technology, Mayıs/Haziran 1991.;At least 58 HRC in a bearing: D. P. Townsend, NASA TM-106562 (1994). Friction without oil: R. Errichello, Gear Technology, May/June 1991.
+special_formula_1;S = \frac{R_e}{\sqrt{(M/W_b + F/A)^2 + 3 (T/W_t)^2}};S = \frac{R_e}{\sqrt{(M/W_b + F/A)^2 + 3 (T/W_t)^2}}
+special_formula_2;\sigma = \rho (\omega r_o)^2;\sigma = \rho (\omega r_o)^2
+special_formula_3;F_{P,N-1} = g F_P;F_{P,N-1} = g F_P
+special_formula_4;H(T) = H_{20} - \alpha (T - 21)^{\beta};H(T) = H_{20} - \alpha (T - 21)^{\beta}
+special_formula_5;S_{hot} = S \cdot HV(T)/HV(20);S_{hot} = S \cdot HV(T)/HV(20)
+special_scope_1;Kontroller tek tek parçalara bakar. Bir parça bozulduktan sonra diğerlerine ne olduğu hesaplanmaz.;The checks look at one part at a time. What happens to the others after a part has failed is not calculated.
+special_scope_2;Yağsız süre bir büyüklük mertebesidir, söz değildir. NASA’nın deneylerinde aynı dişliler 2 ile 43 dakika arasında dayandı. 150 kW taşıyan bir helikopter kutusu 28 dakika dayandı. Aynı kutu, rulman kafesleri çelikten olunca iki saatten uzun çalıştı.;The time without oil is an order of magnitude and no promise. In tests of NASA alike gears lasted between 2 and 43 minutes. A helicopter gearbox at 150 kW lasted 28 minutes. With bearing cages of steel the same gearbox ran for more than two hours.
+special_scope_3;Planet pimleri için taşıyıcının plakaları rijit sayılır. Direkler için plakaların eğilmesi ve pimin yuvasında yatması da hesaba katılır. “Planet taşıyıcı (FEA)” sayfası pimlerin eğikliğini daha doğru hesaplar, ama gerilmeyi vermez.;For the planet pins the plates of the carrier are taken as rigid. For the posts the plates bend and the pins lean in their bores. The “Planet carrier (FEA)” page calculates the tilt of the pins better, but it gives no stress.
+special_scope_4;Bu sayfa uçuşa elverişlilik vermez. Onay için kuralın istediği deneyler gerekir.;This page grants no airworthiness. Approval needs the tests the rules ask for.
+special_cov_1_item;Pervane arızası ve bunun kırılma yükü;Propeller fault and its breaking load
+special_cov_2_item;Dakikalarca süren aşırı tork;Overtorque that lasts for minutes
+special_cov_3_item;Aşırı devirde dönen parçalar;Turning parts at overspeed
+special_cov_4_item;Bir planetin boşta kalması;A planet that carries nothing
+special_cov_5_item;Yağsız çalışma süresi;Time without oil
+special_cov_5_reason;Kalan yağın dişleri ne kadar koruduğu deneylerden alınır. Dişlerin aşınması ve şekil değiştirmesi süreyi etkilemez.;How long the rest of the oil protects the teeth is taken from tests. Wear and deformation of the teeth do not change the time.
+special_cov_6_item;Isınan çeliğin dayanımı;Strength of the hot steel
+special_cov_6_reason;Dayanımın sertlikle birlikte azaldığı varsayılır. Uzun süre sıcak kalan çeliğin kalıcı yumuşaması hesaplanmaz.;The strength is taken to fall with the hardness. What steel loses for good after a long time in the heat is not calculated.
+special_cov_7_item;Planet taşıyıcının gerilmesi;Stress of the planet carrier
+special_cov_7_reason;Pimler ve direkler kiriş gibi hesaplanır. Deliklerin ve köşelerin çentik etkisi yoktur.;Pins and posts are calculated as beams. The notch effect of holes and corners is left out.
+special_cov_8_item;Kamalı bağlantılar ve kaplin;Splines and coupling
+special_cov_8_reason;Kamaların arıza yükleri bu sayfada hesaplanmaz. Basınçlarını “Mil–göbek bağlantıları” sayfası verir.;The splines are not calculated here for the loads of a fault. The page “Shaft–hub connections” gives their pressure.
+special_cov_9_item;Yangın, yıldırım, kuş çarpması;Fire, lightning, bird strike
+special_cov_9_reason;Bunlar deneyle gösterilir. Ön tasarımda hesaplanmaz.;These are shown by test. They are not calculated in a preliminary design.

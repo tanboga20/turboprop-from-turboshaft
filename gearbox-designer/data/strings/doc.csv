@@ -1,0 +1,31 @@
+id;tr;en
+doc_kicker;Turboprop dişli kutusu ön tasarımı;Preliminary design of a turboprop gearbox
+doc_foot;Bu belge bir ön tasarım hesabıdır. Üretim ya da uçuş kararı yalnız bu belgeyle verilmez.;This document is a preliminary design calculation. No production or flight decision rests on it alone.
+doc_page;Sayfa;Page
+doc_contents;Bu belgede neler var?;What this document holds
+doc_sec_purpose;Bu rapor neyi yanıtlıyor?;What this report answers
+doc_sec_inputs;Hangi girdiler kullanıldı?;Which inputs were used
+doc_sec_method;Nasıl hesaplandı?;How it was calculated
+doc_sec_results;Sonuçlar;Results
+doc_sec_figures;Çizimler;Drawings
+doc_sec_checks;Kontroller ve anlamları;The checks and what they mean
+doc_sec_actions;Ne yapmalı?;What to do
+doc_sec_limits;Neler kontrol edilmedi?;What was not checked
+doc_sec_sources;Kaynaklar;Sources
+doc_appendix;Ek: ayrıntılar;Appendix: details
+doc_none_purpose;Bu belge için bir amaç yazılmadı.;No purpose is written for this document.
+doc_none_inputs;Bu hesabın girdisi yok.;This calculation has no inputs.
+doc_none_method;Bu belge bir hesap anlatmaz. Yalnız sonuçları toplar.;This document describes no calculation. It only collects results.
+doc_none_results;Sonuç yok, çünkü hesap tamamlanmadı.;There is no result, because the calculation did not finish.
+doc_none_figures;Bu hesabın çizimi yok.;This calculation has no drawing.
+doc_none_checks;Bu hesap bulduğu değerleri bir sınırla karşılaştırmaz.;This calculation does not compare its values with a limit.
+doc_none_actions;Bu belge bir öneri içermiyor.;This document holds no advice.
+doc_none_limits;Bu belge için bir sınır yazılmadı. Bu, her şeyin kontrol edildiği anlamına gelmez.;No limit is written for this document. This does not mean that everything was checked.
+doc_none_sources;Bu belge için bir kaynak yazılmadı.;No source is written for this document.
+doc_source;Kaynak: %s;Source: %s
+doc_figure;Çizim %d: %s;Drawing %d: %s
+doc_figure_error;%s çizilemedi. Raporun diğer bölümleri bundan etkilenmez. Hatanın nedeni: %s;%s could not be drawn. The other parts of the report are not affected. Reason for the error: %s
+doc_check_numbers;Bulunan değer %s, sınır %s.;Value found %s, limit %s.
+doc_check_value;Bulunan değer %s.;Value found %s.
+doc_check_limit;Sınır %s.;Limit %s.
+doc_check_next;Ne yapmalı?;What to do:

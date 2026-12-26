@@ -1,0 +1,65 @@
+id;tr;en
+engdata_title;Motorun kendi verileri;The engine's own data
+engdata_intro;Uygulama her motoru kendi verisiyle hesaplar. Bir veri yayımlanmamışsa burada söyler ve kararı sana bırakır. Başka bir motorun değerini sana söylemeden kullanmaz.;The app calculates every engine with its own data. If a value is not published, it says so here and leaves the decision to you. It never uses a value of another engine without telling you.
+engdata_no_engine;Önce yukarıdaki listeden motorunu seç. Motorun listede yoksa “%s” seçeneğini seç ve değerlerini kendin gir. Seçimden sonra hangi verilerin eksik olduğu burada yazar.;First choose your engine in the list above. If it is not in the list, choose “%s” and enter its values yourself. After that, this panel says which data are missing.
+engdata_own_engine;Bu motor uygulamanın kütüphanesinde yok, bu yüzden verilerini sen girersin. Her satır verinin neye yaradığını ve nerede bulunduğunu söyler. Tip sertifikaları (TCDS) EASA ve FAA sitelerinde herkese açıktır.;This engine is not in the library of the app, so you enter its data. Each row says what the value is for and where to find it. The type certificates (TCDS) are open to all on the sites of EASA and the FAA.
+engdata_complete;Karar bekleyen veri yok.;No data wait for your decision.
+engdata_group_blocks;Hesaplamadan önce gereken: %d;Needed before you calculate: %d
+engdata_note_blocks;Uygulama bunları kendiliğinden dolduramaz. Sen karar verene kadar “Hesapla” bekler.;The app cannot fill these in by itself. “Calculate” waits until you decide.
+engdata_group_open;Bilinmeyen: %d;Not known: %d
+engdata_note_open;Bu değerler olmadan da hesaplayabilirsin. Değer yoksa ona bağlı kontrol yapılmaz ve sonuçta bu yazar. “Bu değer olmadan devam et” yalnız kararını kaydeder.;You can calculate without these values. Without a value, the check that needs it is not made, and the result says so. “Go on without it” only records your decision.
+engdata_group_estimated;Tahminle doldurulan: %d;Filled with an estimate: %d
+engdata_note_estimated;Bu motor için bir değer girilmedi. Uygulama şimdiden her satırda yazan değeri kullanıyor. “Bu değeri kullan” yalnız kararını kaydeder.;No value was given for this engine. The app already uses the one named in each row. “Use this value” only records your decision.
+engdata_group_without;Senin kararınla hesap dışında: %d;Left out by your decision: %d
+engdata_group_known;Bilinen: %d;Known: %d
+engdata_group_design;Uygulamanın hesapladığı: %d;Worked out by the app: %d
+engdata_note_family;Aynı ailenin başka bir motorundan alınan: %s.;Taken from another engine of the same family: %s.
+engdata_effect;Neyi etkiler:;What it affects:
+engdata_where;Nerede bulunur:;Where to find it:
+engdata_used;Kullanılan değer:;Value in use:
+engdata_now;Şimdi ne kullanılıyor:;What is used now:
+engdata_way_enter;Değeri gir;Enter the value
+engdata_way_estimate;Tahmini kullan;Use an estimate
+engdata_way_lacks;Tahmin için eksikleri gir;Enter what the estimate needs
+engdata_way_accept;Bu değeri kullan;Use this value
+engdata_way_usual;8.000 saati kullan;Use 8,000 hours
+engdata_way_without;Bu değer olmadan devam et;Go on without it
+engdata_way_continuous;Sürekli görevi seç;Choose continuous duty
+engdata_way_left_out;1P momenti olmadan devam et;Go on without the 1P moment
+engdata_way_undo;Kararı geri al;Undo the decision
+engdata_no_estimate;Bu değer için güvenilir bir tahmin yöntemi yok.;There is no reliable method to estimate this value.
+engdata_lacks;Tahmin için şunlar da gerekir: %s. “%s” düğmesi seni ilk eksik alana götürür.;The estimate also needs: %s. The button “%s” takes you to the first missing field.
+engdata_waits;Şimdi bir değer kullanılmıyor. Yukarıya motorun ve pervanenin değerlerini girince uygulama bunu kendisi tahmin eder.;No value is used now. Once you enter the values of the engine and the propeller above, the app estimates this by itself.
+engdata_decided_estimated;Bu değeri kullanmaya karar verdin.;You decided to use this value.
+engdata_decided_without;Bu değer olmadan devam ediyorsun.;You decided to go on without this value.
+engdata_more_open;Nerede bulunur, şimdi ne kullanılıyor?;Where is it found, and what is used now?
+engdata_more_where;Nerede bulunur?;Where is it found?
+engdata_more;Neyi etkiler, nerede bulunur?;What does it affect, and where is it found?
+engdata_note_step;Bunların ne işe yaradığı ve nerede bulunduğu “Motorun kendi verileri” bölümünde yazıyor.;The section “The engine's own data” says what these are for and where to find them.
+engdata_steps;%d adım;%d steps
+engdata_sources;Değerleri ve kaynaklarını göster;Show the values and their sources
+engdata_from_design;Uygulama bunu tasarımın kendi mili ve rulmanlarından hesaplar.;The app calculates this from the shaft and the bearings of the design.
+engdata_why_K_transient;Motor kısa bir süre, sürekli torkundan fazlasını verebilir. Dişliler ve miller bu torku da taşımalıdır.;For a short time the engine can give more than its continuous torque. The gears and the shafts must carry this torque too.
+engdata_where_K_transient;Motorun tip sertifikasında (TCDS) kısa süreli tork sınırı olarak yazar. Bulduğun torku “%s” alanına gir. Katsayıyı uygulama bu torktan hesaplar.;The type certificate of the engine (TCDS) gives it as the short-time torque limit. Enter that torque in the field “%s”. The app works the factor out from it.
+engdata_why_thrust_N;Pervane uçağı çekerken kendi milini de çeker. Bu kuvveti pervane milinin rulmanları taşır. İtki büyüdükçe rulmanlar da büyür.;The propeller pulls the aircraft and its own shaft with it. The bearings of the propeller shaft carry this force. The larger the thrust, the larger the bearings.
+engdata_where_thrust_N;Pervane üreticisinin performans tablosunda yazar: uçak dururken, kalkış gücündeki itki.;The performance table of the propeller maker gives it: the thrust at take-off power while the aircraft stands still.
+engdata_why_prop_Ip_kgm2;Uçak yön değiştirirken dönen pervane buna direnir ve kendi milini eğer. Atalet momenti büyüdükçe bu yük artar ve mil kalınlaşır.;When the aircraft turns, the spinning propeller resists and bends its own shaft. The larger the moment of inertia, the larger this load and the thicker the shaft.
+engdata_where_prop_Ip_kgm2;Belgelerde çoğu zaman yazmaz. Pervanenin üreticisinden iste.;Documents mostly do not give it. Ask the maker of the propeller.
+engdata_why_mission_F_N;Görevin her adımındaki itki, pervane milinin rulmanlarının ömrünü belirler.;The thrust in each step of the mission sets the life of the bearings of the propeller shaft.
+engdata_where_mission_F_N;Uçağın görev hesabında yazar: her adımın hızındaki itki.;The mission calculation of the aircraft gives it: the thrust at the speed of each step.
+engdata_waiting;“Hesapla” şunları bekliyor: %s.;“Calculate” is waiting for: %s.
+engdata_history;" · kaynağı değişen: %s";" · new source for: %s"
+engdata_sample_note;Örnek değer, tasarımının değeri değil;Sample value, not of your design
+engdata_origin_published;yayımlanmış veri;published data
+engdata_origin_family;aynı ailenin başka bir motorunun verisi;data of another engine of the same family
+engdata_origin_study;bu örnek için seçilen değer;value chosen for this example
+engdata_origin_assumed;varsayım;assumption
+engdata_origin_estimate;tahmin;estimate
+engdata_origin_bound;üst sınır;upper bound
+engdata_origin_rule;yönetmelik;regulation
+engdata_origin_design;tasarımın kendisi;the design itself
+engdata_origin_agb;aksesuar dişli kutusundan;from the accessory gearbox
+engdata_origin_user;elle girilen değer;value entered by hand
+engdata_origin_continuous;sürekli görev seçimi;the choice of continuous duty
+engdata_origin_left_out;hesap dışı bırakma kararı;the decision to leave it out
+engdata_origin_none;veri yok;no data

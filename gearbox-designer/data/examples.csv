@@ -1,0 +1,331 @@
+example;param;value;source;source_en
+study_t700;name_tr;T700 (turboşaft, 1.200 shp);;
+study_t700;name_en;T700 (turboshaft, 1,200 shp);;
+study_t700;engine_id;study_t700;bu örnek için seçilen değer;value chosen for this example
+study_t700;propeller_id;study_pc12;bu örnek için seçilen değer (PC-12 sınıfı pervane);value chosen for this example (a propeller of the PC-12 class)
+study_t700;T_lim_Nm;NaN;verilmedi: bu örneğin sertifikalı bir tork sınırı yok;not given: this example has no certified torque limit
+study_t700;P_req_kW;NaN;verilmedi: bu örnekte uçağın istediği bir kalkış gücü yok;not given: this example has no take-off power that the aircraft needs
+study_t700;dT_hot_C;0;bu örnek için seçilen değer;value chosen for this example
+study_t700;h_TO_m;0;bu örnek için seçilen değer;value chosen for this example
+study_t700;T_corner_C;NaN;verilmedi: bu örneğin bir köşe sıcaklığı yok;not given: this example has no corner temperature
+study_t700;flat_pct;NaN;verilmedi: bu örnek motoru kendi anma gücüyle kullanır;not given: this example uses the engine at its own rating
+study_t700;M_tip_max;0.85;bu örnek için seçilen değer;value chosen for this example
+study_t700;M_tip_static_max;NaN;verilmedi: bu örneğin statik uç Mach sınırı yok;not given: this example has no static tip Mach limit
+study_t700;V_cruise_kmh;450;bu örnek için seçilen değer;value chosen for this example
+study_t700;h_cruise_m;6000;bu örnek için seçilen değer;value chosen for this example
+study_t700;MTOW_kg;5000;bu örnek için seçilen değer;value chosen for this example
+study_t700;gyro_yaw_rads;2.5;14 CFR 23.371: manevrada sapma hızı 2,5 rad/s;14 CFR 23.371: yaw rate in the manoeuvre 2.5 rad/s
+study_t700;gyro_pitch_rads;1;14 CFR 23.371: manevrada yunuslama hızı 1,0 rad/s;14 CFR 23.371: pitch rate in the manoeuvre 1.0 rad/s
+study_t700;gyro_nz;2.5;14 CFR 23.371: manevrada yük katsayısı 2,5;14 CFR 23.371: load factor in the manoeuvre 2.5
+study_t700;axis_layout;offset;bu örnek için seçilen değer (M1: kaçık birinci kademe ve planet kademesi);value chosen for this example (M1: an offset first stage and a planetary stage)
+study_t700;offset_min_mm;NaN;verilmedi: bu örnek en küçük eksen kaçıklığını vermez;not given: this example gives no smallest axis offset
+study_t700;prop_rotation;any;bu örnek için seçilen değer;value chosen for this example
+study_t700;architecture;M1;bu örnek için seçilen değer (M1: kaçık birinci kademe ve planet kademesi);value chosen for this example (M1: an offset first stage and a planetary stage)
+study_t700;prop_config;pusher;bu örnek için seçilen değer;value chosen for this example
+study_t700;n_prop_rpm;1700;bu örnek için seçilen değer: PT6A-67A’nın pervane devri (EASA TCDS IM.E.008, PDF s. 11);value chosen for this example: the propeller speed of the PT6A-67A (EASA TCDS IM.E.008, PDF p. 11)
+study_t700;gear_steel;carb_1500;bu örnek için seçilen değer (sementasyon çeliği, σHlim 1500 MPa);value chosen for this example (carburized steel, σHlim 1500 MPa)
+study_t700;planet_counts;3 4 5;bu örnek için seçilen değer (planet sayıları);value chosen for this example (planet counts)
+study_t700;stage1_tooth;helical;bu örnek için seçilen değer (helisel birinci kademe, 15°);value chosen for this example (helical first stage, 15°)
+study_t700;planet_bearing;roller;bu örnek için seçilen değer (makaralı planet yatağı);value chosen for this example (roller planet bearings)
+study_t700;m_min_mm;2;bu örnek için seçilen değer (modül listesi 2 mm’den başlar);value chosen for this example (the module list starts at 2 mm)
+study_t700;face_width_ratio;NaN;verilmedi: uygulama en hafif tasarımı veren oranı kendisi arar;not given: the app itself searches for the ratio that gives the lightest design
+study_t700;SH_min;1.2;bu örnek için seçilen değer;value chosen for this example
+study_t700;SF_min;1.5;bu örnek için seçilen değer;value chosen for this example
+study_t700;p_plain_MPa;7;bu örnek için seçilen değer;value chosen for this example
+study_t700;T_oil_in_C;70;bu örnek için seçilen değer;value chosen for this example
+study_t700;T_oil_out_C;100;bu örnek için seçilen değer;value chosen for this example
+study_t700;planet_play_um;5;bu örnek için seçilen değer;value chosen for this example
+study_t700;case_tilt_mrad;0.1;bu örnek için seçilen değer;value chosen for this example
+study_t700;brg_class;CN;bu örnek için seçilen değer;value chosen for this example
+study_t700;T_brg_C;120;bu örnek için seçilen değer;value chosen for this example
+study_t700;cleanliness;normal;bu örnek için seçilen değer;value chosen for this example
+study_t700;shaft_brg_steel;catalogue;bu örnek için seçilen değer;value chosen for this example
+study_t700;planet_steel;catalogue;bu örnek için seçilen değer;value chosen for this example
+study_t700;brg_steel_a;1;bu örnek için seçilen değer;value chosen for this example
+study_t700;objective;min_mass;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_proof;part;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_minutes;2;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_mass_mode;limited;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_mass_pct;50;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_eta_min_pct;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_life_min_h;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_D_max_mm;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_L_max_mm;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_dry_min;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_dry_pct;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_size;diameter;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_mix;operating;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_mass;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_efficiency;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_overhaul;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_size;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_cost;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_margin;NaN;bu örnek için seçilen değer;value chosen for this example
+study_t700;goal_w_quiet;NaN;bu örnek için seçilen değer;value chosen for this example
+pt6a_1971;name_tr;PT6A (1971 üretim standardı, SAE 710433);;
+pt6a_1971;name_en;PT6A (1971 production standard, SAE 710433);;
+pt6a_1971;engine_id;pt6a_1971;SAE 710433, PDF s. 7: 750 shp, dişli kutusunun sertifikalı azami gücü, kalkış gücü olarak;SAE 710433, PDF p. 7: 750 shp, the certified maximum of the gearbox, as the take-off power
+pt6a_1971;propeller_id;hc_b3tn3d_t10282;FAA TCDS A9EA, Rev. 23, PDF s. 11, 14, 15: 1969’dan beri PT6A-27 ile, sonra PT6A-34 ile onaylı pervane. Kitaplıktaki motorun model numarası belli değildir, eşleme örnek varsayımıdır;FAA TCDS A9EA, Rev. 23, PDF p. 11, 14, 15: the propeller certified with the PT6A-27 since 1969 and later with the PT6A-34. The engine of the library has no model number, so the pairing is an example assumption
+pt6a_1971;n_out_rpm;33000;"SAE 630042 (ön baskı 624B), Tablo 1, PDF s. 3; 1971 kutusunun tasarım devrindeki kavrama frekansları da bu devri verir (SAE 710433, PDF s. 6)";"SAE 630042 (preprint 624B), Table 1, PDF p. 3; the mesh frequencies of the 1971 gearbox at its design speed give this speed too (SAE 710433, PDF p. 6)"
+pt6a_1971;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
+pt6a_1971;dT_hot_C;0;varsayılan;default
+pt6a_1971;h_TO_m;0;varsayılan;default
+pt6a_1971;T_corner_C;NaN;"örnek varsayımı: verilmedi; köşe sıcaklığı yayımlanmadı (15 °C, ISA deniz seviyesi, alınır)";"example assumption: not given; no corner temperature is published (15 °C, ISA sea level, is taken)"
+pt6a_1971;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
+pt6a_1971;M_tip_max;0.92;örnek varsayımı: yayımlanmış bir sınır yok. Onaylı pervane seyirde bu uç Mach’a ulaşır: 2,591 m, 2110 rpm ve 93,6 m/s ile 0,917 (3048 m). Sınır bunun hemen üstüne kondu;example assumption: no limit is published. The certified propeller reaches this tip Mach number in cruise: 0.917 with 2.591 m, 2110 rpm and 93.6 m/s (3048 m). The limit is set just above it
+pt6a_1971;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
+pt6a_1971;n_cruise_pct;96.37;FAA TCDS A9EA, Rev. 23, PDF s. 11, 14, 15: bu pervaneyle en yüksek sürekli devir 2110 rpm, örneğin 2189,4 rpm’inin %96,37’si;FAA TCDS A9EA, Rev. 23, PDF p. 11, 14, 15: the highest continuous speed with this propeller is 2110 rpm, 96.37 % of the 2189.4 rpm of the example
+pt6a_1971;V_cruise_kmh;337;Twin Otter, PT6A-34 ile (dehavilland.com/twin-otter, özellikler tablosu): 10.000 ft’te 182 kt gerçek hız;Twin Otter with PT6A-34 (dehavilland.com/twin-otter, specification table): 182 kt true airspeed at 10,000 ft
+pt6a_1971;h_cruise_m;3048;Twin Otter, PT6A-34 ile (dehavilland.com/twin-otter, özellikler tablosu): 10.000 ft’te 182 kt gerçek hız;Twin Otter with PT6A-34 (dehavilland.com/twin-otter, specification table): 182 kt true airspeed at 10,000 ft
+pt6a_1971;MTOW_kg;5670;FAA TCDS A9EA, Rev. 23, PDF s. 12, 15: azami kalkış kütlesi 12.500 lb, iki PT6A-27 ya da PT6A-34 ile;FAA TCDS A9EA, Rev. 23, PDF p. 12, 15: maximum take-off mass 12,500 lb with two PT6A-27 or PT6A-34
+pt6a_1971;S_wing_m2;39.02;EASA TCDS IM.A.575, Issue 6, PDF s. 7: DHC-6 Twin Otter’ın kanat alanı 420 ft²;EASA TCDS IM.A.575, Issue 6, PDF p. 7: wing area of the DHC-6 Twin Otter, 420 ft²
+pt6a_1971;b_wing_m;19.81;EASA TCDS IM.A.575, Issue 6, PDF s. 7: DHC-6 Twin Otter’ın kanat açıklığı 65 ft;EASA TCDS IM.A.575, Issue 6, PDF p. 7: wing span of the DHC-6 Twin Otter, 65 ft
+pt6a_1971;V_climb_kmh;204;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=DHC6: 5000 ft’e kadar ilk tırmanış 110 kt. Kaynak bu değerlerin yalnız fikir verdiğini yazar;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=DHC6: initial climb to 5000 ft at 110 kt. The source calls its values indicative only
+pt6a_1971;axis_layout;coaxial;SAE 710433, Şekil 1, PDF s. 3;SAE 710433, Fig. 1, PDF p. 3
+pt6a_1971;offset_min_mm;NaN;"örnek varsayımı: verilmedi; en küçük eksen kaçıklığı şartı yayımlanmadı";"example assumption: not given; no smallest axis offset is published"
+pt6a_1971;prop_rotation;any;"örnek varsayımı: dönüş yönü şartı yayımlanmadı; girdi serbest";"example assumption: no rotation requirement is published; the input is left free"
+pt6a_1971;architecture;auto;varsayılan (otomatik: taramayı geçen her mimari);default (automatic: every architecture that passes the screening)
+pt6a_1971;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+pt6a_1971;n_prop_rpm;2189.4;"33.000/15,0725 (SAE 710433, Tablo 2, PDF s. 5: 1971 kutusunun diş sayılarından toplam oran; SAE 630042 (ön baskı 624B) Tablo 1'in 2200 rpm'i, PDF s. 3, 1963'ün anma değeri)";"33000/15.0725 (SAE 710433, Table 2, PDF p. 5: the overall ratio from the tooth counts of the 1971 gearbox; the 2200 rpm of SAE 630042 (preprint 624B) Table 1, PDF p. 3, is the nominal value of 1963)"
+pt6a_1971;mission_mode;continuous;"örnek varsayımı: bu motorun görev verisi yayımlanmadı; bütün ömür azami sürekli torkta sayıldı, bu da çoğu görevden ağırdır";"example assumption: no mission of this engine is published; the whole life is taken at the maximum continuous torque, which is heavier than most missions"
+pt6a_1971;L10_req_h;8000;"örnek varsayımı: yaklaşık 8.000 saat, bir motor üreticisinin 1978’deki olağan tasarım değeri (NASA CR-135192, PDF s. 158); bu motorun verisi değildir";"example assumption: about 8,000 hours, the usual design value of an engine maker in 1978 (NASA CR-135192, PDF p. 158); it is no data of this engine"
+pt6a_1971;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"
+pt6a_1971;planet_counts;3 4 5;varsayılan;default
+pt6a_1971;stage1_tooth;helical;"varsayılan; yalnız M1'in kaçık birinci kademesi okur, eş eksenli PT6A'da etkisiz (dişlileri düz: SAE 710433, PDF s. 5)";"default; only the offset first stage of M1 reads it, so it has no effect on the coaxial PT6A (whose gears are spur: SAE 710433, PDF p. 5)"
+pt6a_1971;planet_bearing;plain;SAE 710433, PDF s. 2–3: planetler kaymalı yataklarda (burç);SAE 710433, PDF p. 2–3: the planets run on plain bearings (bushings)
+pt6a_1971;m_min_mm;1.25;"yayımlanan birinci kademe modülü 1,323 mm (25,4/çap adımı 19,2, SAE 710433, Tablo 2, PDF s. 5); 1,25 mm, modül serisinde onun hemen altındaki değer";"the published module of the first stage is 1.323 mm (25.4/diametral pitch 19.2, SAE 710433, Table 2, PDF p. 5); 1.25 mm is the value of the module series just below it"
+pt6a_1971;face_width_ratio;NaN;verilmedi, varsayılan: uygulama en hafif tasarımı veren oranı kendisi arar;not given, default: the app itself searches for the ratio that gives the lightest design
+pt6a_1971;SH_min;1.2;varsayılan;default
+pt6a_1971;SF_min;1.5;varsayılan;default
+pt6a_1971;p_plain_MPa;7;varsayılan;default
+pt6a_1971;T_oil_in_C;70;varsayılan;default
+pt6a_1971;T_oil_out_C;120;"örnek varsayımı: bu motorun verisi değildir. Genel makinelerin 100 °C sınırıyla (ISO 7902-3:2026, Tablo 4) birinci kademenin hiçbir yatağı geçmez. Uçak planet yatakları daha sıcak çalışabilir: NASA deneyinde yağ yatağa yaklaşık 120 °C’de girdi ve en çok 30 °C ısındı (NTRS 20010033258, PDF s. 6). Bir planet yatağı patenti girişte 60–120 °C, yatakta 15–25 °C ısınma verir (US 12,173,661 B2)";"example assumption: it is no data of this engine. With the 100 °C limit of general machinery (ISO 7902-3:2026, Table 4) no bearing of the first stage passes. Planet bearings of aircraft can run hotter: in a NASA test the oil entered at about 120 °C and heated up by at most 30 °C (NTRS 20010033258, PDF p. 6). A patent on planet bearings gives 60–120 °C at the inlet and a rise of 15–25 °C (US 12,173,661 B2)"
+pt6a_1971;planet_play_um;5;varsayılan;default
+pt6a_1971;case_tilt_mrad;0.1;varsayılan;default
+pt6a_1971;brg_class;CN;varsayılan;default
+pt6a_1971;T_brg_C;120;varsayılan;default
+pt6a_1971;cleanliness;normal;varsayılan;default
+pt6a_1971;shaft_brg_steel;catalogue;varsayılan;default
+pt6a_1971;planet_steel;catalogue;varsayılan;default
+pt6a_1971;brg_steel_a;1;varsayılan;default
+pt6a_1971;objective;min_mass;varsayılan;default
+pt6a_1971;goal_proof;part;varsayılan;default
+pt6a_1971;goal_minutes;2;varsayılan;default
+pt6a_1971;goal_mass_mode;limited;varsayılan;default
+pt6a_1971;goal_mass_pct;50;varsayılan;default
+pt6a_1971;goal_eta_min_pct;NaN;varsayılan;default
+pt6a_1971;goal_life_min_h;NaN;varsayılan;default
+pt6a_1971;goal_D_max_mm;NaN;varsayılan;default
+pt6a_1971;goal_L_max_mm;NaN;varsayılan;default
+pt6a_1971;goal_dry_min;NaN;varsayılan;default
+pt6a_1971;goal_dry_pct;NaN;varsayılan;default
+pt6a_1971;goal_size;diameter;varsayılan;default
+pt6a_1971;goal_mix;operating;varsayılan;default
+pt6a_1971;goal_w_mass;NaN;varsayılan;default
+pt6a_1971;goal_w_efficiency;NaN;varsayılan;default
+pt6a_1971;goal_w_overhaul;NaN;varsayılan;default
+pt6a_1971;goal_w_size;NaN;varsayılan;default
+pt6a_1971;goal_w_cost;NaN;varsayılan;default
+pt6a_1971;goal_w_margin;NaN;varsayılan;default
+pt6a_1971;goal_w_quiet;NaN;varsayılan;default
+t56_a1;name_tr;T56-A-1 (SAE 550075);;
+t56_a1;name_en;T56-A-1 (SAE 550075);;
+t56_a1;engine_id;t56_a1;"SAE 550075, PDF s. 2: 3460 shp, asgari anma değerinin mil gücü (725 lb jet itkisiyle birlikte eşdeğer güç asgari 3750 ESHP, tipik 3860 ESHP), kalkış gücü olarak; motor devri; 1600 lb, redüksiyon dişlisiyle tam motor ağırlığı, kuru kütle olarak (makale kuru demez)";"SAE 550075, PDF p. 2: 3460 shp, the shaft power of the minimum rating (with the 725 lb jet thrust, an equivalent power of 3750 ESHP minimum, 3860 ESHP typical), as the take-off power; the engine speed; 1600 lb, the weight of the complete engine with its reduction gear, as the dry mass (the paper does not say dry)"
+t56_a1;propeller_id;t56a1_prop;SAE 550075, PDF s. 2 (pervane milinin tasarım yük durumu);SAE 550075, PDF p. 2 (the design load case of the propeller shaft)
+t56_a1;T_lim_Nm;2322;örnek varsayımı: motorun tork sınırı yayımlanmadı, kutunun anma gücü kullanıldı: pervane milindeki 4500 hp askeri ram anma gücü, girişte P/ω (SAE 550075, PDF s. 3);example assumption: the engine's torque limit is not published, the rating of the gearbox is used: its military ram rating of 4500 hp at the propeller shaft, P/ω at its input (SAE 550075, PDF p. 3)
+t56_a1;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
+t56_a1;dT_hot_C;0;varsayılan;default
+t56_a1;h_TO_m;0;varsayılan;default
+t56_a1;T_corner_C;NaN;"örnek varsayımı: verilmedi; köşe sıcaklığı yayımlanmadı (15 °C, ISA deniz seviyesi, alınır)";"example assumption: not given; no corner temperature is published (15 °C, ISA sea level, is taken)"
+t56_a1;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
+t56_a1;D_prop_m;4.115;NASA CR-135192, PDF s. 21, Tablo 3.1-II: 501-D13 kurulumunda pervane çapı 13,5 ft. FAA TCDS P-898, Rev. 6, s. 1: Aeroproducts 606 pervanesi de 13 ft 6 in. Bu, T56-A-1’in sivil ailesidir (501-D13);NASA CR-135192, PDF p. 21, Table 3.1-II: propeller diameter 13.5 ft in the 501-D13 installation. FAA TCDS P-898, Rev. 6, p. 1: the Aeroproducts 606 propeller too is 13 ft 6 in. This is the civil family of the T56-A-1 (501-D13)
+t56_a1;M_tip_max;0.95;örnek varsayımı: yayımlanmış bir sınır yok. 4,115 m’lik pervane T56-A-1’in 1104 rpm’inde ve 501-D13’ün seyir hızında bu uç Mach’a ulaşır: 0,946 (6096 m). Sınır bunun hemen üstüne kondu;example assumption: no limit is published. The propeller of 4.115 m reaches this tip Mach number at the 1104 rpm of the T56-A-1 and the cruise speed of the 501-D13: 0.946 (6096 m). The limit is set just above it
+t56_a1;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
+t56_a1;n_cruise_pct;100;FAA TCDS E-282, Rev. 30, PDF s. 6, not 10: motor sabit devirde çalışır, olağan sınırlar %99–101. Bu, T56-A-1’in sivil ailesidir (501-D13);FAA TCDS E-282, Rev. 30, PDF p. 6, note 10: the engine runs at constant speed, its normal limits are 99–101 %. This is the civil family of the T56-A-1 (501-D13)
+t56_a1;V_cruise_kmh;652;NASA CR-135192, PDF s. 21, Tablo 3.1-II: 501-D13’ün seyir noktası, 20.000 ft’te 352 kt gerçek hız. Bu, T56-A-1’in sivil ailesidir (501-D13);NASA CR-135192, PDF p. 21, Table 3.1-II: the cruise point of the 501-D13, 352 kt true airspeed at 20,000 ft. This is the civil family of the T56-A-1 (501-D13)
+t56_a1;h_cruise_m;6096;NASA CR-135192, PDF s. 21, Tablo 3.1-II: 501-D13’ün seyir noktası, 20.000 ft’te 352 kt gerçek hız. Bu, T56-A-1’in sivil ailesidir (501-D13);NASA CR-135192, PDF p. 21, Table 3.1-II: the cruise point of the 501-D13, 352 kt true airspeed at 20,000 ft. This is the civil family of the T56-A-1 (501-D13)
+t56_a1;MTOW_kg;51256;FAA TCDS 4A22, Rev. 14, s. 2: azami kalkış kütlesi 113.000 lb, dört 501-D13 ile. Bu, T56-A-1’in sivil ailesidir (501-D13);FAA TCDS 4A22, Rev. 14, p. 2: maximum take-off mass 113,000 lb with four 501-D13. This is the civil family of the T56-A-1 (501-D13)
+t56_a1;axis_layout;offset;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;offset_min_mm;NaN;"örnek varsayımı: verilmedi; en küçük eksen kaçıklığı şartı yayımlanmadı";"example assumption: not given; no smallest axis offset is published"
+t56_a1;prop_rotation;any;"örnek varsayımı: dönüş yönü şartı yayımlanmadı; girdi serbest";"example assumption: no rotation requirement is published; the input is left free"
+t56_a1;architecture;auto;varsayılan (otomatik: taramayı geçen her mimari);default (automatic: every architecture that passes the screening)
+t56_a1;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+t56_a1;n_prop_rpm;1104;13.800/12,5 (SAE 550075, PDF s. 2);13800/12.5 (SAE 550075, PDF p. 2)
+t56_a1;prop_blades;4;FAA TCDS P-898, Rev. 6, s. 1: 501-D13’ün Aeroproducts 606 pervanesinin dört pali vardır. Bu, T56-A-1’in sivil ailesidir (501-D13);FAA TCDS P-898, Rev. 6, p. 1: the Aeroproducts 606 propeller of the 501-D13 has four blades. This is the civil family of the T56-A-1 (501-D13)
+t56_a1;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"
+t56_a1;planet_counts;3 4 5;varsayılan;default
+t56_a1;stage1_tooth;spur;SAE 550075, PDF s. 2;SAE 550075, PDF p. 2
+t56_a1;planet_bearing;roller;varsayılan;default
+t56_a1;m_min_mm;2;varsayılan;default
+t56_a1;face_width_ratio;NaN;verilmedi, varsayılan: uygulama en hafif tasarımı veren oranı kendisi arar;not given, default: the app itself searches for the ratio that gives the lightest design
+t56_a1;SH_min;1.2;varsayılan;default
+t56_a1;SF_min;1.5;varsayılan;default
+t56_a1;p_plain_MPa;7;varsayılan;default
+t56_a1;T_oil_in_C;70;varsayılan;default
+t56_a1;T_oil_out_C;100;varsayılan;default
+t56_a1;planet_play_um;5;varsayılan;default
+t56_a1;case_tilt_mrad;0.1;varsayılan;default
+t56_a1;brg_class;CN;varsayılan;default
+t56_a1;T_brg_C;120;varsayılan;default
+t56_a1;cleanliness;normal;varsayılan;default
+t56_a1;brg_steel_a;1;varsayılan;default
+t56_a1;objective;min_mass;varsayılan;default
+t56_a1;goal_proof;part;varsayılan;default
+t56_a1;goal_minutes;2;varsayılan;default
+t56_a1;goal_mass_mode;limited;varsayılan;default
+t56_a1;goal_mass_pct;50;varsayılan;default
+t56_a1;goal_eta_min_pct;NaN;varsayılan;default
+t56_a1;goal_life_min_h;NaN;varsayılan;default
+t56_a1;goal_D_max_mm;NaN;varsayılan;default
+t56_a1;goal_L_max_mm;NaN;varsayılan;default
+t56_a1;goal_dry_min;NaN;varsayılan;default
+t56_a1;goal_dry_pct;NaN;varsayılan;default
+t56_a1;goal_size;diameter;varsayılan;default
+t56_a1;goal_mix;operating;varsayılan;default
+t56_a1;goal_w_mass;NaN;varsayılan;default
+t56_a1;goal_w_efficiency;NaN;varsayılan;default
+t56_a1;goal_w_overhaul;NaN;varsayılan;default
+t56_a1;goal_w_size;NaN;varsayılan;default
+t56_a1;goal_w_cost;NaN;varsayılan;default
+t56_a1;goal_w_margin;NaN;varsayılan;default
+t56_a1;goal_w_quiet;NaN;varsayılan;default
+ct7_9;name_tr;CT7-9B/-9C (TCDS);;
+ct7_9;name_en;CT7-9B/-9C (TCDS);;
+ct7_9;engine_id;ct7_9;"EASA TCDS IM.E.010 (CT7-9B ve -9C): kuru kütle PDF s. 10; normal kalkış ve azami sürekli güç PDF s. 13 (5 dk APR anma gücü 1394 kW, PDF s. 13: torku 605 N·m, tork sınırının altında); çıkış devri PDF s. 19; tork sınırı 692 N·m PDF s. 20";"EASA TCDS IM.E.010 (CT7-9B and -9C): dry mass PDF p. 10; normal take-off and maximum continuous power PDF p. 13 (the 5 min APR rating of 1394 kW, PDF p. 13, gives 605 N·m, under the torque limit); output speed PDF p. 19; torque limit 692 N·m PDF p. 20"
+ct7_9;propeller_id;dowty_r389;UK CAA TCDS UK.TC.P.00004, sayı 01, PDF s. 4, 6: CT7-9B için onaylı pervane;UK CAA TCDS UK.TC.P.00004, Issue 01, PDF p. 4, 6: the propeller approved for the CT7-9B
+ct7_9;P_req_kW;NaN;"örnek varsayımı: verilmedi; uçağın istediği kalkış gücü yayımlanmadı (flat rating aralığının üst ucu yok)";"example assumption: not given; the take-off power the aircraft needs is not published (no upper end of the flat rating range)"
+ct7_9;dT_hot_C;0;varsayılan;default
+ct7_9;h_TO_m;0;varsayılan;default
+ct7_9;flat_pct;NaN;"örnek varsayımı: verilmedi; motor kendi anma gücüyle kullanılır";"example assumption: not given; the engine is used at its own rating"
+ct7_9;M_tip_max;0.92;örnek varsayımı: yayımlanmış bir sınır yok. Onaylı pervane seyirde bu uç Mach’a ulaşır: 3,353 m, 1384 rpm ve 145,6 m/s ile 0,915 (7620 m). Sınır bunun hemen üstüne kondu;example assumption: no limit is published. The approved propeller reaches this tip Mach number in cruise: 0.915 with 3.353 m, 1384 rpm and 145.6 m/s (7620 m). The limit is set just above it
+ct7_9;M_tip_static_max;NaN;"örnek varsayımı: verilmedi; statik uç Mach sınırı yayımlanmadı (statik uç Mach < 1 kuralı yine geçerli)";"example assumption: not given; no static tip Mach limit is published (the rule static tip Mach < 1 still holds)"
+ct7_9;n_cruise_pct;100;EASA TCDS IM.E.010, sayı 10, PDF s. 19: sürekli çalışmada pervane 1249–1396 rpm arasında dönebilir. Seyirde anma devri alındı, uç hızı orada en yüksektir;EASA TCDS IM.E.010, Issue 10, PDF p. 19: in continuous operation the propeller may turn at 1249–1396 rpm. The rated speed is taken in cruise, where the tip speed is highest
+ct7_9;V_cruise_kmh;524;Saab 340 (saab.com/products/saab-340): en yüksek seyir hızı 283 kt gerçek hız;Saab 340 (saab.com/products/saab-340): maximum cruise speed 283 kt true airspeed
+ct7_9;h_cruise_m;7620;örnek varsayımı: kaynak 283 kt için irtifa vermez. En yüksek uçuş irtifası, 25.000 ft, alındı (Saab 340, saab.com/products/saab-340). Hava orada en soğuk, uç Mach en büyüktür;example assumption: the source gives no altitude for the 283 kt. The highest flight altitude, 25,000 ft, is taken (Saab 340, saab.com/products/saab-340). The air is coldest there and the tip Mach number largest
+ct7_9;MTOW_kg;13155;FAA TCDS A52EU, Rev. 22, PDF s. 4: azami kalkış kütlesi 29.000 lb, CT7-9B’li model. Yapılan değişikliğe göre 28.500 ile 30.000 lb arasındadır;FAA TCDS A52EU, Rev. 22, PDF p. 4: maximum take-off mass 29,000 lb, the model with the CT7-9B. It lies between 28,500 and 30,000 lb by modification state
+ct7_9;S_wing_m2;41.8;UK CAA TCDS UK.TC.A.00163, Issue 1, PDF s. 16, 18: Saab 340B’nin kanat alanı;UK CAA TCDS UK.TC.A.00163, Issue 1, PDF p. 16, 18: wing area of the Saab 340B
+ct7_9;b_wing_m;21.44;UK CAA TCDS UK.TC.A.00163, Issue 1, PDF s. 16, 18: Saab 340B’nin kanat açıklığı;UK CAA TCDS UK.TC.A.00163, Issue 1, PDF p. 16, 18: wing span of the Saab 340B
+ct7_9;V_climb_kmh;259;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=SF34: 5000 ft’e kadar ilk tırmanış 140 kt. Kaynak bu değerlerin yalnız fikir verdiğini yazar;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=SF34: initial climb to 5000 ft at 140 kt. The source calls its values indicative only
+ct7_9;axis_layout;offset;"ASME 84-GT-257, PDF s. 6 (CT7-5A/7/7E kutusu); -9'a TCDS üzerinden uygulandı: TCDS bu modellerin PGB verisini aynı 0,06291 oranıyla birlikte verir (EASA TCDS IM.E.010, PDF s. 15)";"ASME 84-GT-257, PDF p. 6 (the gearbox of the CT7-5A/7/7E); applied to the -9 through the TCDS, which gives the PGB data of these models together, with the same ratio 0.06291 (EASA TCDS IM.E.010, PDF p. 15)"
+ct7_9;offset_min_mm;NaN;"örnek varsayımı: verilmedi; en küçük eksen kaçıklığı şartı yayımlanmadı";"example assumption: not given; no smallest axis offset is published"
+ct7_9;prop_rotation;any;"örnek varsayımı: dönüş yönü şartı yayımlanmadı; girdi serbest";"example assumption: no rotation requirement is published; the input is left free"
+ct7_9;architecture;auto;varsayılan (otomatik: taramayı geçen her mimari);default (automatic: every architecture that passes the screening)
+ct7_9;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+ct7_9;n_prop_rpm;1384;"EASA TCDS IM.E.010, PDF s. 13, 15: 22.000 × 0,06291; s. 13'teki dipnot bunu başvuru değeri sayar (sürekli sınır 1396 rpm)";"EASA TCDS IM.E.010, PDF p. 13, 15: 22000 × 0.06291; the footnote on p. 13 calls it a reference value (continuous limit 1396 rpm)"
+ct7_9;mission_mode;continuous;"örnek varsayımı: bu motorun görev verisi yayımlanmadı; bütün ömür azami sürekli torkta sayıldı, bu da çoğu görevden ağırdır";"example assumption: no mission of this engine is published; the whole life is taken at the maximum continuous torque, which is heavier than most missions"
+ct7_9;L10_req_h;8000;"örnek varsayımı: yaklaşık 8.000 saat, bir motor üreticisinin 1978’deki olağan tasarım değeri (NASA CR-135192, PDF s. 158); bu motorun verisi değildir";"example assumption: about 8,000 hours, the usual design value of an engine maker in 1978 (NASA CR-135192, PDF p. 158); it is no data of this engine"
+ct7_9;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"
+ct7_9;planet_counts;3 4 5;varsayılan;default
+ct7_9;stage1_tooth;helical;varsayılan;default
+ct7_9;planet_bearing;roller;varsayılan;default
+ct7_9;m_min_mm;2;varsayılan;default
+ct7_9;face_width_ratio;NaN;verilmedi, varsayılan: uygulama en hafif tasarımı veren oranı kendisi arar;not given, default: the app itself searches for the ratio that gives the lightest design
+ct7_9;SH_min;1.2;varsayılan;default
+ct7_9;SF_min;1.5;varsayılan;default
+ct7_9;p_plain_MPa;7;varsayılan;default
+ct7_9;T_oil_in_C;70;varsayılan;default
+ct7_9;T_oil_out_C;100;varsayılan;default
+ct7_9;planet_play_um;5;varsayılan;default
+ct7_9;case_tilt_mrad;0.1;varsayılan;default
+ct7_9;brg_class;CN;varsayılan;default
+ct7_9;T_brg_C;120;varsayılan;default
+ct7_9;cleanliness;normal;varsayılan;default
+ct7_9;shaft_brg_steel;catalogue;varsayılan;default
+ct7_9;planet_steel;catalogue;varsayılan;default
+ct7_9;brg_steel_a;1;varsayılan;default
+ct7_9;objective;min_mass;varsayılan;default
+ct7_9;goal_proof;part;varsayılan;default
+ct7_9;goal_minutes;2;varsayılan;default
+ct7_9;goal_mass_mode;limited;varsayılan;default
+ct7_9;goal_mass_pct;50;varsayılan;default
+ct7_9;goal_eta_min_pct;NaN;varsayılan;default
+ct7_9;goal_life_min_h;NaN;varsayılan;default
+ct7_9;goal_D_max_mm;NaN;varsayılan;default
+ct7_9;goal_L_max_mm;NaN;varsayılan;default
+ct7_9;goal_dry_min;NaN;varsayılan;default
+ct7_9;goal_dry_pct;NaN;varsayılan;default
+ct7_9;goal_size;diameter;varsayılan;default
+ct7_9;goal_mix;operating;varsayılan;default
+ct7_9;goal_w_mass;NaN;varsayılan;default
+ct7_9;goal_w_efficiency;NaN;varsayılan;default
+ct7_9;goal_w_overhaul;NaN;varsayılan;default
+ct7_9;goal_w_size;NaN;varsayılan;default
+ct7_9;goal_w_cost;NaN;varsayılan;default
+ct7_9;goal_w_margin;NaN;varsayılan;default
+ct7_9;goal_w_quiet;NaN;varsayılan;default
+pt6_ts1;P_TO_kW;410.1;SAE 710433, Tablo 2, PDF s. 5: ilk üretim sütununun başlığındaki 550 hp;SAE 710433, Table 2, PDF p. 5: the 550 hp in the heading of the Initial Production column
+pt6_ts1;P_MC_kW;410.1;"örnek varsayımı: P_MC = P_TO; belge azami sürekli gücü sayı olarak vermez; boyutlandırma okumaz, ama kayıplar, verim ve yağa geçen ısı bu güçte hesaplanır ve bu varsayıma dayanır";"example assumption: P_MC = P_TO; the document gives no maximum continuous power as a number; the sizing does not read it, but the losses, the efficiency and the heat into the oil are computed at this power and rest on this assumption"
+pt6_ts1;n_out_rpm;33000;SAE 630042 (ön baskı 624B), Tablo 1, PDF s. 3;SAE 630042 (preprint 624B), Table 1, PDF p. 3
+pt6_ts1;n_prop_rpm;6230;SAE 630042 (ön baskı 624B), Tablo 1, PDF s. 3: turboşaftın çıkış devri, pervane devri değil;SAE 630042 (preprint 624B), Table 1, PDF p. 3: the output speed of the turboshaft, not a propeller speed
+pt6_ts1;T_transient_Nm;NaN;"örnek varsayımı: verilmedi; turboşaftın geçici tork sınırı yayımlanmadı";"example assumption: not given; the transient torque limit of the turboshaft is not published"
+pt6_ts1;T_lim_Nm;NaN;"örnek varsayımı: verilmedi; turboşaftın sürekli tork sınırı yayımlanmadı";"example assumption: not given; the continuous torque limit of the turboshaft is not published"
+pt6_ts1;planet_bearing;roller;"örnek varsayımı: kademe sınaması uygulamanın varsayılanı olan makaralı yatağı alır; gerçek planetler kaymalı yataklardadır (SAE 710433, PDF s. 2–3)";"example assumption: the stage-level check takes the roller bearing, the default of the app; the real planets run on plain bearings (SAE 710433, PDF p. 2–3)"
+pt6_ts1;m_min_mm;2;varsayılan;default
+m601e;name_tr;M601E (TCDS);;
+m601e;name_en;M601E (TCDS);;
+m601e;engine_id;m601e;"EASA TCDS E.070, sayı 09 (21 Haziran 2021): 560 kW kalkış, 490 kW sürekli güç, kuru kütle 207 kg PDF s. 7; serbest türbin devri 31.023 rpm (pervane 2080 rpm) ve 30 s için %106 tork PDF s. 11";"EASA TCDS E.070, Issue 09 (21 June 2021): take-off power 560 kW, continuous power 490 kW, dry mass 207 kg PDF p. 7; free turbine speed 31,023 rpm (propeller 2080 rpm) and 106 % torque for 30 s PDF p. 11"
+m601e;propeller_id;avia_v510;EASA TCDS EASA.A.026, sayı 35, PDF s. 25: M601E ile onaylı 5 palli V 510 pervanesi, çap 2300 mm;EASA TCDS EASA.A.026, Issue 35, PDF p. 25: the 5-blade propeller V 510 approved with the M601E, diameter 2300 mm
+m601e;n_prop_rpm;2080;EASA TCDS E.070, sayı 09, PDF s. 11: pervane devri;EASA TCDS E.070, Issue 09, PDF p. 11: propeller speed
+m601e;M_tip_max;0.9;"örnek varsayımı: pal ucunun Mach sınırı yayımlanmamış; metal palli pervane için seçildi";"example assumption: no tip Mach limit is published; chosen for a propeller with metal blades"
+m601e;V_cruise_kmh;370;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=L410: seyirde gerçek hız 200 kt. Kaynak bu değerlerin yalnız fikir verdiğini yazar;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=L410: true airspeed in cruise 200 kt. The source says that these values are only an indication
+m601e;h_cruise_m;4250;EASA TCDS EASA.A.026, sayı 35, PDF s. 26: en yüksek uçuş irtifası;EASA TCDS EASA.A.026, Issue 35, PDF p. 26: highest flight altitude
+m601e;MTOW_kg;6400;EASA TCDS EASA.A.026, sayı 35, PDF s. 26: en büyük kalkış kütlesi;EASA TCDS EASA.A.026, Issue 35, PDF p. 26: maximum take-off mass
+m601e;S_wing_m2;34.86;EASA TCDS EASA.A.026, sayı 35, PDF s. 24: kanat alanı;EASA TCDS EASA.A.026, Issue 35, PDF p. 24: wing area
+m601e;b_wing_m;19.479;EASA TCDS EASA.A.026, sayı 35, PDF s. 24: kanat açıklığı;EASA TCDS EASA.A.026, Issue 35, PDF p. 24: wing span
+m601e;V_climb_kmh;213;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=L410: 5000 ft’e kadar ilk tırmanış 115 kt. Kaynak bu değerlerin yalnız fikir verdiğini yazar;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=L410: initial climb to 5000 ft at 115 kt. The source says that these values are only an indication
+m601e;axis_layout;any;örnek varsayımı: pervane ekseninin yeri seçilmedi, uygulama iki yeri de dener;example assumption: no position is chosen for the propeller axis, the app tries both
+m601e;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+m601e;mission_mode;continuous;"örnek varsayımı: bu motorun görev verisi bulunmadı; bütün ömür azami sürekli torkta sayıldı, bu da çoğu görevden ağırdır";"example assumption: no mission of this engine was found; the whole life is taken at the maximum continuous torque, which is heavier than most missions"
+m601e;L10_req_h;5000;"örnek varsayımı: ön tasarım için seçilen rulman ömrü; bu motorun verisi değildir";"example assumption: a bearing life chosen for a preliminary design; it is no data of this engine"
+m601e;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"
+tpe331_10t;name_tr;TPE331-10T (TCDS);;
+tpe331_10t;name_en;TPE331-10T (TCDS);;
+tpe331_10t;engine_id;tpe331_10t;"EASA TCDS EASA.A.359, sayı 08, PDF s. 36: 533 kW kalkış ve sürekli güç (uçaktaki güç); FAA TCDS E4WE, Rev. 34: pervane mili 1591 rpm PDF s. 2, dişli oranı 26,229 ve kuru ağırlık 375 lb PDF s. 4. Motor devri 1591 x 26,229 olarak hesaplandı";"EASA TCDS EASA.A.359, Issue 08, PDF p. 36: take-off and continuous power 533 kW (as installed in the aircraft); FAA TCDS E4WE, Rev. 34: propeller shaft 1591 rpm PDF p. 2, gear ratio 26.229 and dry weight 375 lb PDF p. 4. The engine speed is computed as 1591 x 26.229"
+tpe331_10t;propeller_id;hc_b4tn5_t10574;EASA TCDS EASA.A.359, sayı 08, PDF s. 36: TPE331-10T ile onaylı 4 palli HC-B4TN-5 pervanesi;EASA TCDS EASA.A.359, Issue 08, PDF p. 36: the 4-blade propeller HC-B4TN-5 approved with the TPE331-10T
+tpe331_10t;n_prop_rpm;1591;FAA TCDS E4WE, Rev. 34, PDF s. 2: pervane milinin devri;FAA TCDS E4WE, Rev. 34, PDF p. 2: speed of the propeller shaft
+tpe331_10t;M_tip_max;0.9;"örnek varsayımı: pal ucunun Mach sınırı yayımlanmamış; metal palli pervane için seçildi";"example assumption: no tip Mach limit is published; chosen for a propeller with metal blades"
+tpe331_10t;V_cruise_kmh;389;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=D228: seyirde gerçek hız 210 kt. Kaynak bu değerlerin yalnız fikir verdiğini yazar;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=D228: true airspeed in cruise 210 kt. The source says that these values are only an indication
+tpe331_10t;h_cruise_m;4572;EASA TCDS EASA.A.359, sayı 08, PDF s. 38: en yüksek uçuş irtifası 15.000 ft;EASA TCDS EASA.A.359, Issue 08, PDF p. 38: highest flight altitude 15,000 ft
+tpe331_10t;MTOW_kg;6200;EASA TCDS EASA.A.359, sayı 08, PDF s. 38: en büyük kalkış kütlesi;EASA TCDS EASA.A.359, Issue 08, PDF p. 38: maximum take-off mass
+tpe331_10t;S_wing_m2;32;EASA TCDS EASA.A.359, sayı 08, PDF s. 35: kanat alanı;EASA TCDS EASA.A.359, Issue 08, PDF p. 35: wing area
+tpe331_10t;b_wing_m;16.97;EASA TCDS EASA.A.359, sayı 08, PDF s. 35: kanat açıklığı;EASA TCDS EASA.A.359, Issue 08, PDF p. 35: wing span
+tpe331_10t;V_climb_kmh;204;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=D228: 5000 ft’e kadar ilk tırmanış 110 kt. Kaynak bu değerlerin yalnız fikir verdiğini yazar;EUROCONTROL Aircraft Performance Database, learningzone.eurocontrol.int/ilp/customs/ATCPFDB/details.aspx?ICAO=D228: initial climb to 5000 ft at 110 kt. The source says that these values are only an indication
+tpe331_10t;axis_layout;any;örnek varsayımı: pervane ekseninin yeri seçilmedi, uygulama iki yeri de dener;example assumption: no position is chosen for the propeller axis, the app tries both
+tpe331_10t;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+tpe331_10t;mission_mode;continuous;"örnek varsayımı: bu motorun görev verisi bulunmadı; bütün ömür azami sürekli torkta sayıldı, bu da çoğu görevden ağırdır";"example assumption: no mission of this engine was found; the whole life is taken at the maximum continuous torque, which is heavier than most missions"
+tpe331_10t;L10_req_h;5000;"örnek varsayımı: ön tasarım için seçilen rulman ömrü; bu motorun verisi değildir";"example assumption: a bearing life chosen for a preliminary design; it is no data of this engine"
+tpe331_10t;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"
+twd10b;name_tr;TWD-10B (TCDS);;
+twd10b;name_en;TWD-10B (TCDS);;
+twd10b;engine_id;twd10b;"EASA TCDS E.129, sayı 01: 705 kW kalkış, 574 kW sürekli güç, kuru kütle 230 kg (+%2) PDF s. 5; pervane 1682 rpm ve çevrim 24445 / 1826 PDF s. 7. Motor devri bu çevrimle hesaplandı";"EASA TCDS E.129, Issue 01: take-off power 705 kW, continuous power 574 kW, dry mass 230 kg (+2 %) PDF p. 5; propeller 1682 rpm and the ratio 24445 / 1826 PDF p. 7. The engine speed is computed with this ratio"
+twd10b;propeller_id;hc_b5mp3_m10876;örnek varsayımı: bu motorun kendi pervanesinin belgesi bulunamadı. Aynı uçağın başka bir motorla onaylı pervanesi alındı (EASA TCDS EASA.A.058, sayı 12, PDF s. 6);example assumption: the data sheet of this engine’s own propeller was not found. The propeller approved for the same aircraft with another engine is taken (EASA TCDS EASA.A.058, Issue 12, PDF p. 6)
+twd10b;n_prop_rpm;1682;EASA TCDS E.129, sayı 01, PDF s. 7: kalkışta pervane devri;EASA TCDS E.129, Issue 01, PDF p. 7: propeller speed at take-off
+twd10b;M_tip_max;0.9;"örnek varsayımı: pal ucunun Mach sınırı yayımlanmamış; metal palli pervane için seçildi";"example assumption: no tip Mach limit is published; chosen for a propeller with metal blades"
+twd10b;V_cruise_kmh;355;EASA TCDS EASA.A.058, sayı 12, PDF s. 6: en yüksek işletme hızı. Belge gösterge hızı verir, burada gerçek hız sayıldı;EASA TCDS EASA.A.058, Issue 12, PDF p. 6: highest operating speed. The document gives the indicated speed, here it is taken as the true speed
+twd10b;h_cruise_m;3000;EASA TCDS EASA.A.058, sayı 12, PDF s. 7: oksijensiz en yüksek uçuş irtifası;EASA TCDS EASA.A.058, Issue 12, PDF p. 7: highest flight altitude without oxygen
+twd10b;MTOW_kg;6500;EASA TCDS EASA.A.058, sayı 12, PDF s. 7: ilk türün en büyük kalkış kütlesi;EASA TCDS EASA.A.058, Issue 12, PDF p. 7: maximum take-off mass of the first variant
+twd10b;S_wing_m2;39.72;EASA TCDS EASA.A.058, sayı 12, PDF s. 5: kanat alanı;EASA TCDS EASA.A.058, Issue 12, PDF p. 5: wing area
+twd10b;b_wing_m;22.06;EASA TCDS EASA.A.058, sayı 12, PDF s. 5: kanat açıklığı;EASA TCDS EASA.A.058, Issue 12, PDF p. 5: wing span
+twd10b;V_climb_kmh;200;örnek varsayımı: bu boyda bir uçak için seçilen tırmanış hızı;example assumption: climb speed chosen for an aircraft of this size
+twd10b;axis_layout;any;örnek varsayımı: pervane ekseninin yeri seçilmedi, uygulama iki yeri de dener;example assumption: no position is chosen for the propeller axis, the app tries both
+twd10b;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+twd10b;mission_mode;continuous;"örnek varsayımı: bu motorun görev verisi bulunmadı; bütün ömür azami sürekli torkta sayıldı, bu da çoğu görevden ağırdır";"example assumption: no mission of this engine was found; the whole life is taken at the maximum continuous torque, which is heavier than most missions"
+twd10b;L10_req_h;5000;"örnek varsayımı: ön tasarım için seçilen rulman ömrü; bu motorun verisi değildir";"example assumption: a bearing life chosen for a preliminary design; it is no data of this engine"
+twd10b;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"
+rr250b17f;name_tr;250-B17F (TCDS);;
+rr250b17f;name_en;250-B17F (TCDS);;
+rr250b17f;engine_id;rr250b17f;"FAA TCDS E10CE, Rev. 15 (1 Eylül 2000): kalkışta ve sürekli çalışmada 450 shp (335,6 kW), pervane mili 2030 rpm ve çevrim oranı 16,399 PDF s. 3; kuru ağırlık 212 lb PDF s. 5; pervane milinde sürekli tork sınırı 1185 lb·ft, güç türbininin %100 devri 33.290 rpm PDF s. 9. Motor milindeki tork 1185 / 16,399 ile hesaplandı; 10 s için izin verilen 1218 lb·ft bunun 1,0278 katıdır";"FAA TCDS E10CE, Rev. 15 (1 September 2000): 450 shp (335.6 kW) for take-off and continuous, propeller shaft 2030 rpm and ratio 16.399 PDF p. 3; dry weight 212 lb PDF p. 5; continuous torque limit at the propeller shaft 1185 lb·ft, 100 % speed of the power turbine 33,290 rpm PDF p. 9. The torque at the engine shaft is computed as 1185 / 16.399; the 1218 lb·ft allowed for 10 s are 1.0278 times that"
+rr250b17f;propeller_id;mt_mtv5_210;EASA TCDS EASA.A.011, sayı 07, PDF s. 12: 250-B17F/2 ile onaylı 5 palli MTV-5 pervanesi;EASA TCDS EASA.A.011, Issue 07, PDF p. 12: the 5-blade propeller MTV-5 approved with the 250-B17F/2
+rr250b17f;n_prop_rpm;2030;FAA TCDS E10CE, Rev. 15, PDF s. 3: pervane devri;FAA TCDS E10CE, Rev. 15, PDF p. 3: propeller speed
+rr250b17f;M_tip_max;0.9;örnek varsayımı: pal ucunun Mach sınırı yayımlanmamış;example assumption: no tip Mach limit is published
+rr250b17f;V_cruise_kmh;348;EASA TCDS EASA.A.011, sayı 07, PDF s. 13: en yüksek yapısal seyir hızı 188 kt. Belge gösterge hızı verir, burada gerçek hız sayıldı;EASA TCDS EASA.A.011, Issue 07, PDF p. 13: maximum structural cruising speed 188 kt. The document gives the indicated speed, here it is taken as the true speed
+rr250b17f;h_cruise_m;7620;EASA TCDS EASA.A.011, sayı 07, PDF s. 13: en yüksek uçuş irtifası 25.000 ft;EASA TCDS EASA.A.011, Issue 07, PDF p. 13: highest flight altitude 25,000 ft
+rr250b17f;MTOW_kg;2130;EASA TCDS EASA.A.011, sayı 07, PDF s. 13: en büyük kalkış kütlesi;EASA TCDS EASA.A.011, Issue 07, PDF p. 13: maximum take-off mass
+rr250b17f;S_wing_m2;14.3;EASA TCDS EASA.A.011, sayı 07, PDF s. 12: kanat alanı;EASA TCDS EASA.A.011, Issue 07, PDF p. 12: wing area
+rr250b17f;b_wing_m;11.6;EASA TCDS EASA.A.011, sayı 07, PDF s. 12: kanat açıklığı;EASA TCDS EASA.A.011, Issue 07, PDF p. 12: wing span
+rr250b17f;V_climb_kmh;180;örnek varsayımı: bu uçağın tırmanış hızı açılan belgelerde yok. Düşük bir hız seçildi, çünkü düşük hızda pervanenin 1P momenti büyür;example assumption: the opened documents give no climb speed of this aircraft. A low speed is chosen, because the 1P moment of the propeller grows at a low speed
+rr250b17f;axis_layout;any;örnek varsayımı: pervane ekseninin yeri seçilmedi, uygulama iki yeri de dener;example assumption: no position is chosen for the propeller axis, the app tries both
+rr250b17f;prop_config;tractor;örnek varsayımı: boyutlandırma okumaz;example assumption: the sizing does not read it
+rr250b17f;mission_mode;continuous;"örnek varsayımı: bu motorun görev verisi bulunmadı; bütün ömür azami sürekli torkta sayıldı, bu da çoğu görevden ağırdır";"example assumption: no mission of this engine was found; the whole life is taken at the maximum continuous torque, which is heavier than most missions"
+rr250b17f;L10_req_h;5000;"örnek varsayımı: ön tasarım için seçilen rulman ömrü; bu motorun verisi değildir";"example assumption: a bearing life chosen for a preliminary design; it is no data of this engine"
+rr250b17f;gear_steel;carb_1500;"örnek varsayımı: motorun dişli çeliği yayımlanmadı; sementasyon çeliği, kalite sınıfı MQ";"example assumption: the gear steel of the engine is not published; case-carburized steel, quality grade MQ"

@@ -1,0 +1,4 @@
+Fluent did not finish the solution. The most frequent reasons:
+  - The Ansys licence was not reached. Connect to the network or the VPN of your school and try again.
+  - The memory was too small. Close other programs, or choose a coarser mesh in the app.
+What Fluent wrote is in the file fluent.txt in the folder calisma. Its last lines tell the reason.

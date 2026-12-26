@@ -1,0 +1,1 @@
+ANSYS palın gerilmesini ve doğal frekanslarını çözüyor. Yaklaşık 1 dakika sürer. Bu pencereyi kapatma.

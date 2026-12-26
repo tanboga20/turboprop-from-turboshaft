@@ -1,0 +1,20 @@
+name: Suggest an idea · Fikir öner
+description: Something the app should do or do better. · Uygulamanın yapması ya da daha iyi yapması gereken bir şey.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do? · Ne yapmak istiyorsun?
+      description: Describe the task, not only the button. · Yalnız düğmeyi değil, yapacağın işi anlat.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today? · Bunu bugün nasıl yapıyorsun?
+  - type: textarea
+    id: source
+    attributes:
+      label: Is there a method or a source for it? · Bunun bir yöntemi ya da kaynağı var mı?
+      description: Name the standard, the paper or the book with its page. Do not attach the document. · Standardı, bildiriyi ya da kitabı sayfasıyla yaz. Belgeyi ekleme.

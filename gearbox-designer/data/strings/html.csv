@@ -1,0 +1,56 @@
+id;tr;en
+html_kicker;Turboprop redüksiyon dişli kutusu ön tasarımı;Preliminary design of a turboprop reduction gearbox
+html_title;Hesap adımları raporu;Report of the calculation steps
+html_status_ok;Tasarım bulundu. Değerlendirilebilen bütün kontroller uygun.;A design was found. Every check that could be evaluated passed.
+html_summary;Özet;Summary
+html_steps;Adımlar;Steps
+html_no_trace;Gösterilecek hesap adımı yok. Hesap ilk adımdan önce, girdiler kontrol edilirken durdu.;There are no calculation steps to show. The calculation stopped before its first step, while the inputs were checked.
+html_formula;Formül;Formula
+html_note;Not:;Note:
+html_inputs;Girdiler;Inputs
+html_outputs;Çıktılar;Outputs
+html_checks;Kontroller;Checks
+html_reference;Yöntemin kaynağı:;Reference of the method:
+html_production;Üretim sayfaları;Production pages
+html_production_text;Bu rapor hesabı anlatır. Parçaların nasıl üretileceğini uygulamanın aşağıdaki sayfaları gösterir. Hepsi aynı tasarımın ölçülerini kullanır.;This report explains the calculation. How the parts are made is shown by the pages of the app below. All of them use the sizes of the same design.
+html_guide_purpose;Amaç;Purpose
+html_guide_method;Yöntem;Method
+html_guide_design;Bu tasarımda;For this design
+html_guide_meaning;Sonuç ne anlama geliyor;What the result means
+html_guide_next;Sonraki adım;Next step
+html_guide_assumptions;Varsayımlar;Assumptions
+html_quantity;Büyüklük;Quantity
+html_value;Değer;Value
+html_unit;Birim;Unit
+html_source;Kaynak;Source
+html_check;Kontrol;Check
+html_condition;Koşul;Condition
+html_limit;Sınır;Limit
+html_result;Sonuç;Result
+html_no_checks;Bu adımda kontrol yok.;This step has no checks.
+html_no_checks_short;kontrol yok;no checks
+html_footer;Değerler doğrudan hesaptan gelir ve bu sayfada değiştirilemez. Ondalık işareti her yerde virgüldür (2,5 gibi). Binler nokta ile ayrılır (1.703,5 gibi).;The values come directly from the calculation and cannot be changed on this page. The decimal sign is a point everywhere (as in 2.5). A comma separates the thousands (as in 1,703.5).
+html_params;Girdiler ve sınırlar;Inputs and limits
+html_parameter;Büyüklük;Quantity
+html_compare;Düzenlerin karşılaştırması;Comparison of the arrangements
+html_compare_note;“Sıra” sütunu düzenleri hafiften ağıra dizer. “Kütle farkı”, bir tasarımın en hafifinden kaç kilogram ağır olduğunu gösterir. Kalın satır, seçilen tasarımdır. Buradaki kütleler, her tasarımın çizilen parçalarının kütlesidir.;The “Rank” column orders the arrangements from light to heavy. “Extra mass” shows how many kilograms heavier a design is than the lightest one. The row in bold is the chosen design. The masses here are those of the drawn parts of each design.
+html_code;Kod;Code
+html_architecture;Düzen;Arrangement
+html_state;Durum;State
+html_rank;Sıra;Rank
+html_mass;Kütle;Mass
+html_dm;Kütle farkı;Extra mass
+html_label;Doğrulama;Validation
+html_reason;Neden;Reason
+html_cand_title;%s düzeninin hesap adımları (seçilmeyen düzen);Calculation steps of arrangement %s (not chosen)
+html_cand_no_trace;Bu düzenin hesap adımı yok. Hesabı ilk adımdan önce durdu.;This arrangement has no calculation steps. Its calculation stopped before its first step.
+html_validation;Doğrulama;Validation
+html_validation_note;Bu tablo, seçilen düzenin doğrulama kaydını gösterir. Uygulama gerçek dişli kutularını önceden iki kez hesapladı ve sonuçlar yayımlanmış değerlerle karşılaştırıldı. Serbest hesapta düzeni uygulama seçti. Düzeni sabit hesapta gerçek düzen verildi. Bu rapordaki tasarım bu karşılaştırmada yoktur.;This table shows the validation record of the chosen arrangement. The app calculated real gearboxes twice beforehand, and the results were compared with the published values. In the free calculation the app chose the arrangement. In the calculation with a fixed arrangement the real one was given. The design of this report is not part of this comparison.
+html_validation_none;Bu düzen için doğrulama kaydı yok.;There is no validation record for this arrangement.
+html_label_basis;Dayanak;Basis
+html_example;Örnek;Example
+html_run;Hesap;Calculation
+html_stage;Kademe;Stage
+html_published;Yayımlanan;Published
+html_app;Uygulama;App
+html_deviation;Fark;Difference

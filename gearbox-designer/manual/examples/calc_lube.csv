@@ -1,0 +1,6 @@
+example;input;value
+gearbox;lube_heat;1 3660 1 0 / 1 3650 3 0 / 3 860 2 0 / 3 1220 1 0 / 3 230 2 0 / 3 260 1 0 / 3 1190 3 0
+narrowline;lube_heat;1 3660 1 0 / 1 3650 3 0 / 3 860 2 0 / 3 1220 1 0 / 3 230 2 0 / 3 260 1 0 / 3 1190 3 0
+narrowline;dp_mm;6
+lessair;lube_heat;1 3660 1 0 / 1 3650 3 0 / 3 860 2 0 / 3 1220 1 0 / 3 230 2 0 / 3 260 1 0 / 3 1190 3 0
+lessair;mair_kgs;0.15

@@ -1,0 +1,5 @@
+id;value;unit;source_tr;source_en;source_url;read_date
+margin_left;20;mm;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+scale_a;0.5;–;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+scale_b;2;–;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+scale_c;1;–;uygulamanın varsayımı: sınama satırı;app assumption: test row;;

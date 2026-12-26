@@ -1,0 +1,147 @@
+id;tr;en
+ladder_part_core;pimin gövdesi;the core of the pin
+ladder_part_sleeve;pimin kovanı;the sleeve of the pin
+ladder_part_seat;pimin ön plakadaki oturağı;the seat of the pin in the front plate
+ladder_part_plate;taşıyıcının ön plakası;the front plate of the carrier
+ladder_part_weld;kovanın kaynağı;the weld of the sleeve
+ladder_part_room;planetin içindeki yer;the room inside the planet
+ladder_part_disc;diyafram;the diaphragm
+ladder_part_buckling;diyaframın burkulması;the buckling of the diaphragm
+ladder_part_tube;iki diyaframı birleştiren boru;the tube that joins the two diaphragms
+ladder_part_flange;mildeki flanş;the flange on the shaft
+ladder_part_bolts;kaplinin cıvataları;the bolts of the coupling
+ladder_part_width;diyaframa kalan yer;the room for the diaphragm
+ladder_part_angle;izin verilen eğiklik;the tilt it can take
+ladder_part_spline;bombeli kamalı bağlantı;the crowned spline
+ladder_part_rollers;planetin rulmanı;the planet bearing
+ladder_intro;Bu sayfa gövdenin her bölgesini gerektiği kadar kalın yapar. Pervane planetlerle dönüyorsa, planetleri dik tutan parçaları da seçer. Bulduğu en hafif yolu alır.;This page makes each zone of the housing as thick as it needs to be. Where planets drive the propeller, it also chooses the parts that keep them upright. It takes the lightest way it finds.
+ladder_coupling;Kaplin;Coupling
+ladder_mount;Planet pimi;Planet pin
+ladder_auto;Uygulama seçsin;Let the app choose
+ladder_auto_what;Uygulama bütün yolları gövdeyle birlikte karşılaştırır. Dişlerin ve parçaların dayandığı yollardan, bulduğu en hafifini alır.;The app compares all the ways together with the housing. It takes the lightest one it finds whose teeth and parts hold.
+ladder_spline;Bombeli kamalı bağlantı;Crowned spline
+ladder_spline_what;Kamalı bağlantının dişleri biraz yuvarlaktır. Mil bu dişlerin üstünde biraz eğilebilir. En hafif ve en basit yoldur, ama sürtünme eğikliğin bir kısmını geçirir.;The teeth of the spline are slightly rounded. The shaft can tilt a little on them. This is the lightest and simplest way, but friction passes a part of the tilt on.
+ladder_diaphragm;Diyafram;Diaphragm
+ladder_diaphragm_what;İki ince çelik disk torku taşır ve kolayca eğilir. Sürtünme yoktur, yağ istemez. Kamalı bağlantıdan ağırdır ve daha çok yer ister.;Two thin steel discs carry the torque and bend easily. There is no friction, and no oil is needed. It is heavier than a spline and needs more room.
+ladder_straddle;İki uçtan tutulan pim;Pin held at both ends
+ladder_straddle_what;Pim, taşıyıcının iki plakasında durur. Serttir ve çok kullanılır. Taşıyıcı eğilince planet de eğilir.;The pin stands in both plates of the carrier. It is stiff and widely used. When the carrier tilts, the planet tilts too.
+ladder_flexpin;Esnek pim;Flexible pin
+ladder_flexpin_what;İnce bir gövde yalnız ön plakada tutulur. Rulman, gövdenin ucuna kaynaklı kovanın üstünde döner. Taşıyıcı eğilince planet dik kalır.;A slender core is held in the front plate only. The bearing turns on a sleeve welded to the end of the core. When the carrier tilts, the planet stays upright.
+ladder_compute;Gövdeyi boyutlandır;Size the housing
+ladder_compute_tip;Gövdeyi, kaplini, planet pimini ve taşıyıcıyı birlikte boyutlandırır. Gövde çok kez çözülür. Bu, motora ve bilgisayara göre 5–30 dakika sürer.;Sizes the housing, the coupling, the planet pins and the carrier together. The housing is solved many times. This takes 5 to 30 minutes, depending on the engine and the computer.
+ladder_further;Daha hafifini ara;Look for a lighter one
+ladder_further_tip;Bulunan gövdeden yola çıkar ve biraz daha ince duvarlar dener. Yaklaşık ilk hesap kadar sürer. Gövde hiçbir zaman ağırlaşmaz.;Goes on from the housing found and tries slightly thinner walls. It takes about as long as the first calculation. The housing never gets heavier.
+ladder_clear;Boyutları kaldır;Remove the sizes
+ladder_clear_tip;Gövde, kaplin ve pim uygulamanın ilk ölçülerine döner.;The housing, the coupling and the pins go back to the first sizes of the app.
+ladder_progress;%s Hesap %d sürüyor.;%s Solution %d is running.
+ladder_progress_title;Gövde boyutlanıyor;The housing is being sized
+ladder_progress_note;Durdurursan o ana kadar bulunan en hafif sağlam tasarım kalır.;If you stop it, the lightest design found so far that holds is kept.
+ladder_memory;Bilgisayarda %s GB boş bellek var. Bu hesap yaklaşık %s GB ister. Kullanmadığın programları kapat, yoksa hesap çok uzun sürer.;The computer has %s GB of free memory. This calculation needs about %s GB. Close the programs you do not use, or it will take much longer.
+ladder_stopped;Hesabı durdurdun. Koşulları sağlayan bir tasarım henüz bulunmamıştı. Önceki ölçüler duruyor.;You stopped the calculation. No design that meets the conditions had been found yet. The sizes from before remain.
+ladder_stopped_kept;Hesabı durdurdun. O ana kadar bulunan en hafif sağlam tasarım kaldı.;You stopped the calculation. The lightest design found so far that holds is kept.
+ladder_further_stopped;Hesabı durdurdun. Daha hafif bir gövde henüz bulunmamıştı. Önceki ölçüler duruyor.;You stopped the calculation. No lighter housing had been found yet. The sizes from before remain.
+ladder_no_plan;Gövde boyutlanamadı, çünkü dişlilerin arasında duvarlara yetecek yer yok. Önceki ölçüler duruyor.;The housing was not sized, because there is not enough room for its walls between the gears. The sizes from before remain.
+ladder_stage_0;Hazırlık: planet taşıyıcının plakaları boyutlanıyor.;Preparation: the plates of the planet carrier are being sized.
+ladder_stage_1;1/4: gövdenin bölgeleri boyutlanıyor.;1/4: the zones of the housing are being sized.
+ladder_stage_2;2/4: planetleri dik tutan parçalar aranıyor.;2/4: looking for the parts that keep the planets upright.
+ladder_stage_3;3/4: planetleri tutmanın yolları kütleye göre karşılaştırılıyor.;3/4: the ways to hold the planets are being compared by mass.
+ladder_stage_4;4/4: her yol için gövde ince ağla yeniden boyutlanıyor.;4/4: for each way, the housing is being sized again with the fine mesh.
+ladder_stage_further;Bulunan gövdenin yakınında daha hafifi aranıyor.;Looking for a lighter housing near the one found.
+ladder_not_yet;Bu tasarım için henüz hesaplanmadı.;Not yet computed for this design.
+ladder_walls_gone;Tasarım değişti. Gövdenin duvarları yeniden kuraldaki kalınlıkta. “Gövdeyi boyutlandır” düğmesine bir daha bas.;The design has changed. The walls of the housing have the thickness of the rule again. Press “Size the housing” once more.
+ladder_tab_zones;Bölgeler;Zones
+ladder_tab_limits;Koşullar;Conditions
+ladder_tab_steps;Planetleri dik tutma;Keeping the planets upright
+ladder_tab_checks;Parçaların kontrolü;Checks of the parts
+ladder_col_step;Basamak;Step
+ladder_col_coupling;Kaplin;Coupling
+ladder_col_mount;Planet pimi;Planet pin
+ladder_col_SH;SH;SH
+ladder_col_SF;SF;SF
+ladder_col_crown;Bombe (µm);Crown (µm)
+ladder_col_mass;Kütle farkı (kg);Mass difference (kg)
+ladder_col_result;Sonuç;Result
+ladder_col_number;No;No
+ladder_col_zone;Bölge;Zone
+ladder_col_before;Önce (mm);Before (mm)
+ladder_col_after;Sonra (mm);After (mm)
+ladder_col_kg_before;Önce (kg);Before (kg)
+ladder_col_kg_after;Sonra (kg);After (kg)
+ladder_col_why;Kalınlığı belirleyen;What decides the thickness
+ladder_col_limit;Koşul;Condition
+ladder_col_asked;İstenen;Asked for
+ladder_col_was;Önce;Before
+ladder_col_now;Sonra;After
+ladder_col_verdict;Sonuç;Result
+ladder_sum;Toplam;Sum
+ladder_final;Son hâli;Final
+ladder_runs;Gövde %d kez çözüldü. Bunların %d tanesinde sayfanın ince ağı kullanıldı. Dayanım en ince duvarla, kütle çizimdeki duvarla hesaplanır. İkisinin farkı döküm toleransıdır.;The housing was solved %d times, %d of them with the fine mesh of the page. Strength is judged with the thinnest wall, mass with the wall on the drawing. The difference is the casting tolerance.
+ladder_why_zone_cast;Bundan ince dökülemez;Cannot be cast thinner
+ladder_why_zone_oil;Kaburgaların arasında yağ deliğinin yeri;Room for the oil hole between the ribs
+ladder_why_zone_rule;Flanşın kuralı;The rule for the flange
+ladder_why_zone_none;Birkaç koşul birlikte;Several conditions together
+ladder_why_zone_coupling;Kaplinin eğikliği;The tilt of the coupling
+ladder_why_zone_planets;Planet dişlerinin yükü;The load on the planet teeth
+ladder_why_zone_disc;Diyaframın eğikliği;The tilt of the diaphragm
+ladder_why_zone_pin;Esnek pimin eğikliği;The tilt of the flexible pin
+ladder_why_zone_carrier;Taşıyıcının burulması;The twist of the carrier
+ladder_why_zone_teeth;Dişlerin yükü: %s – %s;The load on the teeth: %s – %s
+ladder_why_zone_limit;En büyük yükte dayanım;Strength at the largest load
+ladder_why_zone_life;Yorulma;Fatigue
+ladder_why_zone_at;%s (%s);%s (%s)
+ladder_limit_limit;En büyük yükte dayanım (en zayıf bölge);Strength at the largest load (weakest zone)
+ladder_limit_life;Uçuş uçuş tekrarlanan yükte yorulma (en zayıf bölge);Fatigue from the load of every flight (weakest zone)
+ladder_limit_coupling;Kaplinin eğikliği;Tilt of the coupling
+ladder_limit_planets;Planet dişlerinde izin verilen yük;Allowed load on the planet teeth
+ladder_limit_disc;Diyaframda izin verilen eğiklik;Allowed tilt of the diaphragm
+ladder_limit_pin;Esnek pimde izin verilen eğiklik;Allowed tilt of the flexible pin
+ladder_limit_teeth;Dişlerde izin verilen yük: %s – %s;Allowed load on the teeth: %s – %s
+ladder_limit_carrier;Küçük yükte dişin kenarındaki yük, %s. kademe;Load at the edge of the tooth at part load, stage %s
+ladder_asked_min;en az %s;at least %s
+ladder_asked_max;en çok %s;at most %s
+ladder_verdict_0;Tutuyor;Holds
+ladder_verdict_1;Tutmuyor;Does not hold
+ladder_note;Diş yüzeyinin emniyeti SH, diş dibininki SF ile yazılır. İkisi de bütün diş çiftlerinin en küçük değeridir. Yük, çalışma yükünün dişlere gelen hâlidir. Kütle farkı birinci basamağa göredir. “Son hâli” satırı seçilen gövdeyle hesaplanmıştır.;The safety of the tooth flank is written SH, that of the tooth root SF. Both are the smallest value of all pairs of gears. The load is the working load as it reaches the teeth. The mass difference is against the first step. The row “Final” is computed with the housing taken.
+ladder_result_ok;Dayanıyor;Holds
+ladder_result_teeth;Dişler yetmiyor;The teeth do not hold
+ladder_result_parts;Dişler dayanıyor. Yetmeyen: %s;The teeth hold. What falls short: %s
+ladder_result_both;Dişler yetmiyor. Yetmeyen parça: %s;The teeth do not hold. What falls short too: %s
+ladder_result_quick;(gövdesi ayrıca çözülmedi);(its own housing not solved)
+ladder_found;Bütün koşullar tutuyor. Parçaların toplam kütlesi %s kg, farkı %s kg. Bu ölçüler artık tasarımın parçasıdır.;All conditions hold. The parts weigh %s kg together, a difference of %s kg. These sizes now belong to the design.
+ladder_open;Gövde dayanıyor, ama planet taşıyıcının plakaları boyutlanmadı. Bu yüzden tasarım henüz tamamlanmadı. Parçaların toplam kütlesi şimdilik %s kg, farkı %s kg.;The housing holds, but the plates of the planet carrier are not sized. So the design is not finished yet. For now the parts weigh %s kg together, a difference of %s kg.
+ladder_open_toolbox;Onu kurduktan sonra “Gövdeyi boyutlandır” düğmesine bir daha bas.;Install it and press “Size the housing” once more.
+ladder_open_again;“Gövdeyi boyutlandır” düğmesine bir daha bas. Plakalar yine boyutlanmazsa nedenini Planet taşıyıcı (FEA) sayfasında oku.;Press “Size the housing” once more. If the plates are still not sized, read the reason on the page Planet carrier (FEA).
+ladder_further_offer;Duvarlar dayanıyor, daha uzun bir arama yüzde 1–2 daha hafif bir tasarım bulabilir.;The walls hold, and a longer search may find a design 1 to 2 % lighter.
+ladder_further_found;Daha uzun arama %s kg kazandırdı, istersen yeniden arayabilirsin.;The longer search saved %s kg, and you can search again.
+ladder_further_none;Daha uzun arama daha hafif bir gövde bulmadı, ölçüler aynı kaldı.;The longer search found no lighter housing, so the sizes stayed the same.
+ladder_ribs;Burnun çevresinde %d kaburga var, kurallar %d kaburga ister.;There are %d ribs round the nose, the rules ask for %d.
+ladder_wider;Gövdenin çapı %s mm büyüdü, kütleye katıldı. Boyutlanan duvarlarla yağ, dönen dişlilere değmeden çıkışa ulaşamıyordu.;The diameter of the housing grew by %s mm, and the mass includes it. With the sized walls the oil could not get to the outlet without touching the turning gears.
+ladder_taken;Kaplin: %s. Planet pimi: %s. Planet dişlerinin bombesi %s µm.;Coupling: %s. Planet pin: %s. The crown of the planet teeth is %s µm.
+ladder_dry;%s kg daha hafif bir yol da dayanıyordu. Ama o yolda bazı dişler ya da rulmanlar yağsız kalırdı.;A way that is %s kg lighter held too. But some teeth or bearings would get no oil there.
+ladder_ways;Diğer yolların en hafifi yaklaşık %s kg daha ağır olurdu.;The lightest of the other ways would be about %s kg heavier.
+ladder_carrier;%s. kademede taşıyıcı plakası %s mm. Planet dişleri %s µm eğik taşlanır.;Stage %s: the carrier plates are %s mm thick. The planet teeth are ground with a slope of %s µm.
+ladder_no_step;Koşulların hepsi tutmadı. Tasarımda bulunan en iyi ölçüler duruyor.;Not all conditions hold. The design keeps the best sizes that were found.
+ladder_short;Tutmayan: %s.;What does not hold: %s.
+ladder_no_teeth;Dişlerde SH = %s ve SF = %s kaldı.;The teeth are left with SH = %s and SF = %s.
+ladder_need_width;Ya da dişler %s mm genişlemeli.;Or the teeth have to be %s mm wider.
+ladder_no_parts;Yetmeyen parça: %s.;What falls short: %s.
+ladder_check;%d. basamak: %s;Step %d: %s
+ladder_life_used;Ömrünün %% %s kadarı kullanılıyor.;%s %% of its life is used up.
+ladder_why_core;Pimin gövdesi yükle ve eğiklikle bükülür. Gerilme en büyük yükte akma sınırının altında kalmalı.;The core of the pin is bent by the load and the tilt. At the largest load the stress has to stay below the yield limit.
+ladder_why_sleeve;Kovan, rulmanın yükünü gövdenin ucuna taşır.;The sleeve takes the load of the bearing to the end of the core.
+ladder_why_seat;Pim deliğe sıkı geçer. Yük bu sıkılığı hiçbir yerde açmamalı, yoksa yüzeyler birbirine sürter.;The pin is pressed into its hole. The load must not open this fit anywhere, or the surfaces rub on each other.
+ladder_why_seat_yield;Sıkılığın ve en büyük yükün basıncı birlikte deliği ezmemeli.;The pressure of the fit and of the largest load together must not crush the hole.
+ladder_why_join;Pim takılırken taşıyıcı ısıtılır, pim soğutulur. Taşıyıcı bu sıcaklıktan fazla ısınmamalı.;For joining, the carrier is heated and the pin is cooled. The carrier must not get warmer than this.
+ladder_why_plate;Pimlerin momentleri ön plakayı büker.;The moments of the pins bend the front plate.
+ladder_why_weld;Kaynak, kovanı pimin gövdesine bağlar. Çeliğin yarısı kadar dayandığı varsayılır.;The weld joins the sleeve to the core of the pin. It is assumed to be half as strong as the steel.
+ladder_why_room;Pimin gövdesi, kovan ve aralarındaki boşluk planetin içine sığmalı.;The core of the pin, the sleeve and the gap between them have to fit inside the planet.
+ladder_why_disc;Diskte tork, eğilme ve eksen boyunca kayma birlikte sayılır.;In the disc the torque, the tilt and the shift along the axis are counted together.
+ladder_why_buckling;Tork ince diski dalgalandırmamalı.;The torque must not make the thin disc buckle.
+ladder_why_tube;Boru, torku birinci diskten ikincisine taşır.;The tube takes the torque from the first disc to the second.
+ladder_why_flange;Flanş, torku diskten mile taşır.;The flange takes the torque from the disc to the shaft.
+ladder_why_bolts;Cıvatalar torku kesme kuvvetiyle taşır.;The bolts carry the torque in shear.
+ladder_why_spline;Bombeli kamalı bağlantı sürekli olarak en çok 1 mrad eğilebilir (AGMA 6123).;A crowned spline can run with a tilt of at most 1 mrad (AGMA 6123).
+ladder_guide_1;1. Kaplini ve planet pimini uygulamaya bırak ya da kartlardan birini seç. Kart seçersen uygulama yalnız onu hesaplar.;1. Leave the coupling and the planet pin to the app, or take one of the cards. When you take a card, the app computes only that one.
+ladder_guide_2;2. “Gövdeyi boyutlandır” düğmesine bas. Uygulama gövdeyi birkaç kez çözer. Her bölgeyi koşulların izin verdiği kadar inceltir.;2. Press “Size the housing”. The app solves the housing several times. It makes each zone as thin as the conditions allow.
+ladder_guide_3;3. Tablo her bölgenin kalınlığını ve onu neyin belirlediğini gösterir. Ölçüler 3B modele, çizimlere, parça listesine ve kütleye girer.;3. The table shows the thickness of each zone and what decides it. The sizes go into the 3D model, the drawings, the parts list and the mass.
+ladder_guide_4;Bir koşul tutmazsa sayfa onu yazar. O zaman “Motor ve görev” sayfasında dişleri daha geniş bir tasarım ara.;If a condition does not hold, the page names it. Then look for a design with wider teeth on the page “Engine and mission”.

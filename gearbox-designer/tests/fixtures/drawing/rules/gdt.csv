@@ -1,0 +1,8 @@
+id;version;part_kind;surface_type;pick;characteristic;zone;value_rule;value_arg;value_at;datums;modifier;pattern;condition;explain_tr;explain_en;source_tr;source_en;source_url;read_date
+datum_bore;1.0;gear;gear_bore;first;;;datum;A;;;;;;eksen;axis;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+datum_ends;1.0;shaft;bearing_seat_shaft;ends;;;datum;A-B;;;;;;ortak eksen;common axis;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+cyl;1.0;;bearing_seat_shaft;all;cylindricity;width;it_fraction;IT5/2;surface;;;;;biçim;form;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+pos;1.0;carrier;pin_bore;all;position;dia;fixed;0.01;;A|B-C;mmc;;;yer;place;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+grade;1.0;;gear_teeth;all;;;gear_class;5;;;;;;sınıf;class;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+teeth;1.0;gear;gear_teeth;all;circular_runout;width;gear_runout;grade;;A;;;;salgı;run-out;uygulamanın varsayımı: sınama satırı;app assumption: test row;;
+spline;1.0;;spline_seat;all;;;spline_class;5h;;;;;;kama;spline;uygulamanın varsayımı: sınama satırı;app assumption: test row;;

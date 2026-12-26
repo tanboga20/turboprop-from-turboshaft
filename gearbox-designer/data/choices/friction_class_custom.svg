@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+<style>.key{fill:#9cc3ef;stroke:#1b5ca8;stroke-width:1.5}.line{fill:none;stroke:#1d2733;stroke-width:1.1}.thin{fill:none;stroke:#5b6675;stroke-width:.7}.markthin{fill:none;stroke:#1b5ca8;stroke-width:.8}.marktip{fill:#1b5ca8;stroke:none}</style>
+<path class="key" d="M54 70L48 60L48 46L60 46L60 60Z"/>
+<path class="key" d="M82 74L76 84L76 97L88 97L88 84Z"/>
+<path class="markthin" d="M45 52L35 52"/>
+<path class="marktip" d="M30 52L36 49.12L36 54.88Z"/>
+<path class="markthin" d="M63 52L73 52"/>
+<path class="marktip" d="M78 52L72 54.88L72 49.12Z"/>
+<path class="markthin" d="M73 91L63 91"/>
+<path class="marktip" d="M58 91L64 88.12L64 93.88Z"/>
+<path class="markthin" d="M91 91L101 91"/>
+<path class="marktip" d="M106 91L100 93.88L100 88.12Z"/>
+<path class="line" d="M12 72L152 72"/>
+<path class="line" d="M12 66L12 78"/>
+<path class="line" d="M47 66L47 78"/>
+<path class="line" d="M82 66L82 78"/>
+<path class="line" d="M117 66L117 78"/>
+<path class="line" d="M152 66L152 78"/>
+<path class="thin" d="M29.5 69L29.5 75"/>
+<path class="thin" d="M64.5 69L64.5 75"/>
+<path class="thin" d="M99.5 69L99.5 75"/>
+<path class="thin" d="M134.5 69L134.5 75"/>
+</svg>
